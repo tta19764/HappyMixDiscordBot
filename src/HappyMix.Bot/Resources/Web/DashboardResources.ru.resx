@@ -2887,6 +2887,104 @@
 <data name="Games_SteamLabelError" xml:space="preserve"><value>Название аккаунта — до 32 символов.</value></data>
 <data name="Stats_ShowAccounts" xml:space="preserve"><value>Показывать статистику для</value></data>
 <data name="Stats_ShowAccountsHelp" xml:space="preserve"><value>Ваши группы видят карточку для каждого отмеченного аккаунта. Снимите все отметки, чтобы прекратить показ; сохранённая статистика будет удалена.</value></data>
+
+<data name="Phasmo_GhostsTab" xml:space="preserve"><value>База призраков</value></data>
+<data name="Phasmo_FinderTab" xml:space="preserve"><value>Поиск призраков</value></data>
+<data name="Phasmo_Evidence" xml:space="preserve"><value>Улики</value></data>
+<data name="Phasmo_Forced" xml:space="preserve"><value>Обязательная</value></data>
+<data name="Phasmo_Extra" xml:space="preserve"><value>Дополнительная</value></data>
+
+<data name="Phasmo_GhostsTitle" xml:space="preserve"><value>База призраков</value></data>
+<data name="Phasmo_GhostsLead" xml:space="preserve"><value>Изучайте характеристики призраков и определяйте их по уникальным особенностям.</value></data>
+<data name="Phasmo_SearchGhosts" xml:space="preserve"><value>Поиск призраков...</value></data>
+<data name="Phasmo_Details" xml:space="preserve"><value>Подробнее</value></data>
+<data name="Phasmo_Hunts" xml:space="preserve"><value>Порог начала охоты</value></data>
+<data name="Phasmo_Speed" xml:space="preserve"><value>Базовая скорость</value></data>
+<data name="Phasmo_Distinctive" xml:space="preserve"><value>Отличительная черта</value></data>
+<data name="Phasmo_DistinctiveHelp" xml:space="preserve"><value>У призрака есть уникальное поведение, позволяющее его распознать.</value></data>
+
+<data name="Phasmo_FinderTitle" xml:space="preserve"><value>Поиск призраков</value></data>
+<data name="Phasmo_FinderLead" xml:space="preserve"><value>Используйте интерактивный инструмент, чтобы сузить круг возможных призраков на основе улик и уровня сложности.</value></data>
+<data name="Phasmo_NeedsScript" xml:space="preserve"><value>Для использования поиска призраков требуется JavaScript.</value></data>
+<data name="Phasmo_EvidenceHelp" xml:space="preserve"><value>Выберите обнаруженные или исключённые улики.</value></data>
+
+<data name="Phasmo_State_Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+<data name="Phasmo_State_Confirmed" xml:space="preserve"><value>Подтверждено</value></data>
+<data name="Phasmo_State_RuledOut" xml:space="preserve"><value>Исключено</value></data>
+<data name="Phasmo_StillToFind" xml:space="preserve"><value>Осталось найти</value></data>
+<data name="Phasmo_AllFound" xml:space="preserve"><value>Все найдены</value></data>
+<data name="Phasmo_NoEvidenceToFind" xml:space="preserve"><value>Улик для поиска нет</value></data>
+
+<data name="Phasmo_Out_Lacks" xml:space="preserve"><value>Отсутствует</value></data>
+<data name="Phasmo_Out_Forced" xml:space="preserve"><value>Обязательная улика</value></data>
+<data name="Phasmo_Out_Has" xml:space="preserve"><value>Присутствует</value></data>
+<data name="Phasmo_Out_Count" xml:space="preserve"><value>{0}</value></data>
+<data name="Phasmo_Fits" xml:space="preserve"><value>Подходит</value></data>
+<data name="Phasmo_Matches" xml:space="preserve"><value>Совпадения</value></data>
+<data name="Phasmo_MatchesHelp" xml:space="preserve"><value>Совпадения</value></data>
+<data name="Phasmo_Reset" xml:space="preserve"><value>Сбросить</value></data>
+
+<data name="Phasmo_ZeroTitle" xml:space="preserve"><value>Нет подходящих призраков</value></data>
+<data name="Phasmo_ZeroHelp" xml:space="preserve"><value>Ни один призрак не соответствует выбранным уликам и настройкам сложности.</value></data>
+<data name="Phasmo_NoGhostsFound" xml:space="preserve"><value>Призраки не найдены.</value></data>
+<data name="Phasmo_NoneLeft" xml:space="preserve"><value>Подходящих призраков не осталось.</value></data>
+<data name="Phasmo_RuledOutGhosts" xml:space="preserve"><value>Исключённые призраки</value></data>
+<data name="Phasmo_PossibleOf" xml:space="preserve"><value>возможных призраков</value></data>
+
+<data name="Phasmo_General" xml:space="preserve"><value>Общая информация</value></data>
+<data name="Phasmo_Strength" xml:space="preserve"><value>Сильные стороны</value></data>
+<data name="Phasmo_Weakness" xml:space="preserve"><value>Слабости</value></data>
+<data name="Phasmo_Abilities" xml:space="preserve"><value>Уникальные способности</value></data>
+<data name="Phasmo_HuntBehaviour" xml:space="preserve"><value>Поведение во время охоты</value></data>
+<data name="Phasmo_Events" xml:space="preserve"><value>События призрака</value></data>
+<data name="Phasmo_Notes" xml:space="preserve"><value>Дополнительные заметки</value></data>
+<data name="Phasmo_Detection" xml:space="preserve"><value>Обнаружение</value></data>
+<data name="Phasmo_Unverified" xml:space="preserve"><value>Непроверенная информация</value></data>
+<data name="Phasmo_Verified" xml:space="preserve"><value>Проверено: {0}</value></data>
+<data name="Phasmo_Close" xml:space="preserve"><value>Закрыть</value></data>
+
+<data name="Phasmo_HuntThreshold" xml:space="preserve"><value>Порог начала охоты</value></data>
+<data name="Phasmo_BaseSpeed" xml:space="preserve"><value>Базовая скорость</value></data>
+<data name="Phasmo_ForcedNote" xml:space="preserve"><value>Обязательные улики: {0}</value></data>
+
+<data name="Phasmo_Difficulty" xml:space="preserve"><value>Сложность</value></data>
+<data name="Phasmo_EvidenceN" xml:space="preserve"><value>Улик: {0}</value></data>
+<data name="Phasmo_Diff_amateur" xml:space="preserve"><value>Любитель</value></data>
+<data name="Phasmo_Diff_intermediate" xml:space="preserve"><value>Средний уровень</value></data>
+<data name="Phasmo_Diff_professional" xml:space="preserve"><value>Профессионал</value></data>
+<data name="Phasmo_Diff_nightmare" xml:space="preserve"><value>Кошмар</value></data>
+<data name="Phasmo_Diff_insanity" xml:space="preserve"><value>Безумие</value></data>
+<data name="Phasmo_Diff_custom" xml:space="preserve"><value>Своя сложность</value></data>
+<data name="Phasmo_CustomCount" xml:space="preserve"><value>Количество улик для своей сложности</value></data>
+<data name="Phasmo_ForcedRule" xml:space="preserve"><value>Учитывать обязательные улики</value></data>
+<data name="Phasmo_ForcedHelp" xml:space="preserve"><value>Обязательные улики всегда присутствуют на контрактах с уменьшенным количеством улик.</value></data>
+
+<data name="Phasmo_SearchPossible" xml:space="preserve"><value>Поиск возможных призраков</value></data>
+<data name="Phasmo_Sort" xml:space="preserve"><value>Сортировка</value></data>
+<data name="Phasmo_SortName" xml:space="preserve"><value>По имени</value></data>
+<data name="Phasmo_SortMatches" xml:space="preserve"><value>По совпадениям</value></data>
+<data name="Phasmo_KindsLegend" xml:space="preserve"><value>Типы механик</value></data>
+
+<data name="Phasmo_Kind_Guaranteed" xml:space="preserve"><value>Гарантированная</value></data>
+<data name="Phasmo_Kind_Conditional" xml:space="preserve"><value>Условная</value></data>
+<data name="Phasmo_Kind_Random" xml:space="preserve"><value>Случайная</value></data>
+<data name="Phasmo_Kind_Statistical" xml:space="preserve"><value>Статистическая</value></data>
+<data name="Phasmo_Kind_Other" xml:space="preserve"><value>Другая</value></data>
+
+<data name="Phasmo_Kind_Guaranteed_Help" xml:space="preserve"><value>Всегда происходит при указанных условиях.</value></data>
+<data name="Phasmo_Kind_Conditional_Help" xml:space="preserve"><value>Происходит только при выполнении определённых условий.</value></data>
+<data name="Phasmo_Kind_Random_Help" xml:space="preserve"><value>Может произойти случайным образом и не является гарантированным.</value></data>
+<data name="Phasmo_Kind_Statistical_Help" xml:space="preserve"><value>Основано на статистических наблюдениях, а не на гарантированном результате.</value></data>
+<data name="Phasmo_Kind_Other_Help" xml:space="preserve"><value>Другие задокументированные механики призраков.</value></data>
+
+<data name="Phasmo_Ev_emf" xml:space="preserve"><value>Уровень ЭМП 5</value></data>
+<data name="Phasmo_Ev_dots" xml:space="preserve"><value>Проектор D.O.T.S.</value></data>
+<data name="Phasmo_Ev_uv" xml:space="preserve"><value>Ультрафиолет</value></data>
+<data name="Phasmo_Ev_freezing" xml:space="preserve"><value>Низкая температура</value></data>
+<data name="Phasmo_Ev_orb" xml:space="preserve"><value>Призрачный огонёк</value></data>
+<data name="Phasmo_Ev_writing" xml:space="preserve"><value>Записи в книге</value></data>
+<data name="Phasmo_Ev_spiritbox" xml:space="preserve"><value>Радиоприёмник</value></data>
+
 <data name="Polls_Type" xml:space="preserve"><value>Тип голосования</value></data>
 <data name="Polls_Type_all" xml:space="preserve"><value>Все</value></data>
 <data name="Polls_Type_choice" xml:space="preserve"><value>Выбор варианта</value></data>
