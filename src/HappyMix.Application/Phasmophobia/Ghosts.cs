@@ -64,18 +64,18 @@ public static class GhostDatabase
     ];
 
     /// <summary>The languages with their own ghost text besides English.</summary>
-    public static readonly IReadOnlyList<string> Languages = ["uk", "ru"];
+    public static readonly IReadOnlyList<string> Languages = ["en", "uk", "ru"];
 
-    private static readonly Lazy<IReadOnlyList<Ghost>> English = new(() => Read("ghosts.json") ?? throw new InvalidOperationException("ghosts.json isn't embedded."));
+    private static readonly Lazy<IReadOnlyList<Ghost>> Default = new(() => Read($"ghosts.{Languages[0]}.json") ?? throw new InvalidOperationException("ghosts.en.json isn't embedded."));
     private static readonly Dictionary<string, Lazy<IReadOnlyList<Ghost>>> Translated = Languages.ToDictionary(language => language,
         language => new Lazy<IReadOnlyList<Ghost>>(() => Translate(Read($"ghosts.{language}.json") ?? [], language)));
 
     /// <summary>Every ghost, alphabetical, in English.</summary>
-    public static IReadOnlyList<Ghost> Ghosts => English.Value;
+    public static IReadOnlyList<Ghost> Ghosts => Default.Value;
 
     /// <summary>Every ghost with its text in the culture's language when there is one (English otherwise), alphabetical in it.</summary>
     public static IReadOnlyList<Ghost> For(System.Globalization.CultureInfo culture) =>
-        Translated.TryGetValue(culture.TwoLetterISOLanguageName, out var ghosts) ? ghosts.Value : English.Value;
+        Translated.TryGetValue(culture.TwoLetterISOLanguageName, out var ghosts) ? ghosts.Value : Default.Value;
 
     public static Ghost? Find(string? id) => Ghosts.FirstOrDefault(ghost => string.Equals(ghost.Id, id, StringComparison.OrdinalIgnoreCase));
 
@@ -97,7 +97,7 @@ public static class GhostDatabase
     {
         var byId = translated.ToDictionary(ghost => ghost.Id);
         var comparer = StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo(language), ignoreCase: true);
-        return English.Value.Select(ghost => byId.TryGetValue(ghost.Id, out var text) ? Overlay(ghost, text) : ghost)
+        return Default.Value.Select(ghost => byId.TryGetValue(ghost.Id, out var text) ? Overlay(ghost, text) : ghost)
             .OrderBy(ghost => ghost.Name, comparer).ToArray();
     }
 
