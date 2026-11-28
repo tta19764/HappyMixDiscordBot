@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\HappyMix.Domain\HappyMix.Domain.csproj" />
@@ -12,7 +12,9 @@
 
   <ItemGroup>
     <!-- The Phasmophobia ghost database (Game features), read by GhostDatabase: English plus uk/ru text. -->
-    <EmbeddedResource Include="Phasmophobia\ghosts*.json" LogicalName="HappyMix.Phasmophobia.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Phasmophobia\ghosts.en.json" LogicalName="HappyMix.Phasmophobia.ghosts.json" />
+    <EmbeddedResource Include="Phasmophobia\ghosts.uk.json" LogicalName="HappyMix.Phasmophobia.ghosts.uk.json" WithCulture="false" />
+    <EmbeddedResource Include="Phasmophobia\ghosts.ru.json" LogicalName="HappyMix.Phasmophobia.ghosts.ru.json" WithCulture="false" />
   </ItemGroup>
 
   <PropertyGroup>
