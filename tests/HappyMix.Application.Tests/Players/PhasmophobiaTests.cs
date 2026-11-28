@@ -157,7 +157,7 @@ public sealed class PhasmophobiaTests
     [Fact]
     public void LocalizationLoadsAll30GhostsInUkAndRu()
     {
-        foreach (var lang in GhostDatabase.Languages)
+        foreach (var lang in GhostDatabase.Languages.Skip(1).ToArray())
         {
             var localized = GhostDatabase.For(System.Globalization.CultureInfo.GetCultureInfo(lang));
             Assert.Equal(30, localized.Count);

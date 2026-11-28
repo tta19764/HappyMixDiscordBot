@@ -66,7 +66,7 @@ public static class GhostDatabase
     /// <summary>The languages with their own ghost text besides English.</summary>
     public static readonly IReadOnlyList<string> Languages = ["en", "uk", "ru"];
 
-    private static readonly Lazy<IReadOnlyList<Ghost>> Default = new(() => Read($"ghosts.{Languages[0]}.json") ?? throw new InvalidOperationException("ghosts.json isn't embedded."));
+    private static readonly Lazy<IReadOnlyList<Ghost>> Default = new(() => Read($"ghosts.{Languages[0]}.json") ?? throw new InvalidOperationException("ghosts.en.json isn't embedded."));
     private static readonly Dictionary<string, Lazy<IReadOnlyList<Ghost>>> Translated = Languages.ToDictionary(language => language,
         language => new Lazy<IReadOnlyList<Ghost>>(() => Translate(Read($"ghosts.{language}.json") ?? [], language)));
 
