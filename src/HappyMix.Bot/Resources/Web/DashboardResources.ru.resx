@@ -3155,4 +3155,5 @@
 <data name="Util_SaveChannels" xml:space="preserve"><value>Сохранить</value></data>
 <data name="Util_ChannelsSaved" xml:space="preserve"><value>Каналы карт сохранены: {0}</value></data>
 <data name="Util_ChannelCreated" xml:space="preserve"><value>Создан {0} и выбран каналом карты</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Сначала сохраните каналы карт выше: сканирование читает именно их.</value></data>
 </root>

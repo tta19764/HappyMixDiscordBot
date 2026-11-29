@@ -167,6 +167,7 @@
                         <details class="hm-util__edit">
                             <summary>@T["Util_Edit"]</summary>
                             <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
+                                @Html.AntiForgeryToken()
                                 @{ await Fields("edit-" + clip.Id.ToString("N"), clip, null); }
                                 <div class="hm-row">
                                     <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
@@ -175,6 +176,7 @@
                             @if (Model.CanRemove(clip))
                             {
                                 <form method="post" action="@Model.Url/@clip.Id/delete">
+                                    @Html.AntiForgeryToken()
                                     <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
                                 </form>
                             }
@@ -207,6 +209,7 @@
                         <button type="button" class="hm-btn hm-btn--sm" data-util-play="@embed" data-util-title="@MapName(clip.Map)">@T["Util_Watch"]</button>
                     }
                     <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
+                        @Html.AntiForgeryToken()
                         @{ await Fields("sort-" + clip.Id.ToString("N"), clip, null); }
                         <div class="hm-row">
                             <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
@@ -215,6 +218,7 @@
                     @if (Model.CanRemove(clip))
                     {
                         <form method="post" action="@Model.Url/@clip.Id/delete">
+                            @Html.AntiForgeryToken()
                             <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
                         </form>
                     }
@@ -233,6 +237,7 @@
         </div>
         <p class="hm-help">@T["Util_AddHelp"]</p>
         <form method="post" action="@Model.Url/add" class="hm-stack">
+            @Html.AntiForgeryToken()
             <div class="hm-field">
                 <label class="hm-label" for="add-link">@T["Util_Link"]</label>
                 <input class="hm-input" id="add-link" name="Link" type="url" required placeholder="https://vt.tiktok.com/…">
@@ -257,6 +262,7 @@
                 <p class="hm-callout hm-callout--warn">@T["Util_ChannelsGuessed"]</p>
             }
             <form method="post" action="@Model.Url/channels" class="hm-stack">
+                @Html.AntiForgeryToken()
                 <div class="hm-util__chans">
                     @foreach (string map in Model.Maps)
                     {
@@ -322,7 +328,12 @@
                     }
                 </p>
             }
+            @if (Model.MapChannels.Count == 0)
+            {
+                <p class="hm-help">@T["Util_ScanNeedsChannels"]</p>
+            }
             <form method="post" action="@Model.Url/scan" class="hm-row">
+                @Html.AntiForgeryToken()
                 <button type="submit" class="hm-btn" disabled="@(Model.Scan?.Running == true || Model.MapChannels.Count == 0)">@DashboardIcons.Render("refresh")@T["Util_ScanButton"]</button>
             </form>
         </section>

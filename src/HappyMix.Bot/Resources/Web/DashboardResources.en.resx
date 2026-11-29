@@ -3157,4 +3157,5 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Util_SaveChannels" xml:space="preserve"><value>Save</value></data>
 <data name="Util_ChannelsSaved" xml:space="preserve"><value>Map channels saved: {0}</value></data>
 <data name="Util_ChannelCreated" xml:space="preserve"><value>Created {0} and set it as the map channel</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Save the map channels above first; the scan reads those channels.</value></data>
 </root>
