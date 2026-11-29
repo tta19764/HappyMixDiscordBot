@@ -18,8 +18,8 @@ public sealed record GameFeatureInfo(string Key, string Name, string AppId, stri
 /// <summary>The games that have features. New games are added here and get a card and a page of their own.</summary>
 public static class GameFeatureCatalog
 {
-    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "meta", "recaps", "digest"]);
-    public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest"]);
+    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "meta", "recaps", "digest", "week"]);
+    public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest", "week", "utility"]);
     public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder", "maps"]);
     public static readonly IReadOnlyList<GameFeatureInfo> All = [Dota2, Cs2, Phasmophobia];
 
@@ -248,7 +248,7 @@ public sealed partial class DashboardController
         if (game.Placeholder)
             return [text["Features_StatusSoon"].Value];
         if (game == GameFeatureCatalog.Phasmophobia)
-            return [text["Phasmo_Status", GhostDatabase.Ghosts.Count].Value];
+            return [text["Phasmo_Status", GhostDatabase.Ghosts.Count, MapDatabase.Maps.Count].Value];
         var lines = new List<string> { text[mine.Shares ? "Features_StatusSharing" : "Features_StatusNotSharing"].Value };
         if (game == GameFeatureCatalog.Dota2)
             lines.Add(meta.Schedule == MetaSchedule.Off || meta.ChannelId is null
@@ -277,4 +277,11 @@ public sealed partial class DashboardController
 public sealed record PhasmoDataReport(HappyMix.Bot.Services.GamePatch? Patch, IReadOnlyList<HappyMix.Bot.Services.DataCheckStatus> Checks)
 {
     public bool NeedsCheck => Checks.Any(check => check.NeedsCheck);
+
+    /// <summary>
+    /// What a dismissal covers: the newest patch and the data check dates. A new patch or a new data check shows the
+    /// card again.
+    /// </summary>
+    public string DismissKey => string.Join('|', Patch?.Title ?? "", Patch?.Date.ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "",
+        string.Join(',', Checks.Select(check => check.Check.Id + ":" + check.Check.CheckedOn.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture))));
 }

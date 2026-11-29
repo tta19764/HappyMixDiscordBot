@@ -3158,4 +3158,11 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Util_ChannelsSaved" xml:space="preserve"><value>Map channels saved: {0}</value></data>
 <data name="Util_ChannelCreated" xml:space="preserve"><value>Created {0} and set it as the map channel</value></data>
 <data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Save the map channels above first; the scan reads those channels.</value></data>
+<data name="Feature_ghosts" xml:space="preserve"><value>Ghost database</value></data>
+<data name="Feature_finder" xml:space="preserve"><value>Evidence finder</value></data>
+<data name="Feature_maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Feature_week" xml:space="preserve"><value>This week in esports</value></data>
+<data name="Feature_utility" xml:space="preserve"><value>Utility lineups</value></data>
+<data name="Phasmo_DataDismiss" xml:space="preserve"><value>Dismiss until the next patch</value></data>
+<data name="Phasmo_Status" xml:space="preserve"><value>{0} ghosts, the evidence finder and {1} maps</value></data>
 </root>
