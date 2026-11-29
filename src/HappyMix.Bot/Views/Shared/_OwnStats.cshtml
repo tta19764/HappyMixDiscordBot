@@ -87,7 +87,7 @@
                     </span>
                     @if (shownAccount.Dota is { } fetched)
                     {
-                        <span class="hm-statcard__when">@Ago(fetched.FetchedAt)</span>
+                        <span class="hm-statcard__when">@Ago(fetched.ShownAt)</span>
                     }
                 </footer>
             </article>
@@ -137,7 +137,7 @@
                     </span>
                     @if (shownAccount.Cs2 is { } csFetched)
                     {
-                        <span class="hm-statcard__when">@Ago(csFetched.FetchedAt)</span>
+                        <span class="hm-statcard__when">@Ago(csFetched.ShownAt)</span>
                     }
                 </footer>
             </article>

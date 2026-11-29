@@ -348,6 +348,8 @@ public sealed class GameStatsTests
         var mine = (await sender.Send(new GetMyStatsQuery(Kai))).Value;
         Assert.Equal(StatsStatus.Error, mine.Dota!.Status);
         Assert.Equal(45, GameStats.Read<DotaProfile>(mine.Dota)!.RankTier);
+        // The card shows when the numbers were read, not when the failed lookup happened.
+        Assert.Equal(mine.Dota.FetchedAt - GameStats.FreshFor, mine.Dota.ShownAt);
     }
 
     [Fact]

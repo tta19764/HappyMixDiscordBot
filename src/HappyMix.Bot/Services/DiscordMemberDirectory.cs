@@ -21,14 +21,35 @@ public interface IMemberDirectory
 }
 
 /// <summary>
-/// Lists server members with paged REST calls (1,000 per page) and caches the result briefly.
+/// Lists server members with paged REST calls (1,000 per page) and caches the result. Discord's join, leave, ban and
+/// member-update events clear a server's list at once; <see cref="Lifetime"/> only covers events the bot missed.
 /// Listing members needs the Server Members Intent in the Developer Portal; without it rosters fall back to IDs.
 /// </summary>
-internal sealed class DiscordMemberDirectory(DiscordSocketClient client) : IMemberDirectory
+internal sealed class DiscordMemberDirectory : IMemberDirectory
 {
-    private static readonly TimeSpan Lifetime = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(10);
+    private readonly DiscordSocketClient client;
     private readonly ConcurrentDictionary<ulong, (DateTimeOffset Loaded, IReadOnlyDictionary<ulong, MemberProfile> Members)> cache = new();
     private readonly ConcurrentDictionary<ulong, SemaphoreSlim> locks = new();
+    /// <summary>Goes up with every change event, so a list loaded while a member changed isn't kept.</summary>
+    private readonly ConcurrentDictionary<ulong, long> versions = new();
+
+    public DiscordMemberDirectory(DiscordSocketClient client)
+    {
+        this.client = client;
+        client.UserJoined += member => Forget(member.Guild.Id);
+        client.UserLeft += (guild, _) => Forget(guild.Id);
+        client.UserBanned += (_, guild) => Forget(guild.Id);
+        client.GuildMemberUpdated += (_, member) => Forget(member.Guild.Id);
+    }
+
+    /// <summary>Drops the server's cached member list; the next read loads it again.</summary>
+    internal Task Forget(ulong guildId)
+    {
+        versions.AddOrUpdate(guildId, 1, (_, version) => version + 1);
+        cache.TryRemove(guildId, out _);
+        return Task.CompletedTask;
+    }
 
     public async Task<(IReadOnlyDictionary<ulong, MemberProfile> Members, bool Available)> GetMembersAsync(ulong guildId,
         CancellationToken cancellationToken = default)
@@ -43,6 +64,7 @@ internal sealed class DiscordMemberDirectory(DiscordSocketClient client) : IMemb
             if (cache.TryGetValue(guildId, out hit) && DateTimeOffset.UtcNow - hit.Loaded < Lifetime)
                 return (hit.Members, true);
 
+            long version = versions.GetValueOrDefault(guildId);
             var members = new Dictionary<ulong, MemberProfile>();
             var guild = await client.Rest.GetGuildAsync(guildId);
             await foreach (var page in guild.GetUsersAsync().WithCancellation(cancellationToken))
@@ -52,7 +74,9 @@ internal sealed class DiscordMemberDirectory(DiscordSocketClient client) : IMemb
                         member.GetDisplayAvatarUrl(size: 64), InServer: true, member.IsBot);
             }
 
-            cache[guildId] = (DateTimeOffset.UtcNow, members);
+            // A member changed while the list was loading: use it this once, but don't keep it.
+            if (versions.GetValueOrDefault(guildId) == version)
+                cache[guildId] = (DateTimeOffset.UtcNow, members);
             return (members, true);
         }
         catch (HttpException)

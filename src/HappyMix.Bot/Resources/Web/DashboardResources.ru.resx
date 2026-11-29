@@ -2723,7 +2723,7 @@
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Выберите правильное расписание, день и час.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Сначала выберите или создайте канал.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Игровые функции</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>Страница «Игровые функции» показывает игры с дополнительными возможностями на этом сервере — карточками, таблицей или списком, с поиском. У каждой игры своя страница с вкладками. На вкладке статистики — ваши карточки с тем же переключателем, что и на вкладках «Статистика» групп, кнопка «Обновить мою статистику» и, если запрос не удался, точная причина под «Почему?». Для Dota 2 есть также мета-герои: выберите патч, роль, ранг, порядок и минимальную частоту выбора, затем нажмите «Искать». Мета-оценка — самый низкий процент побед, который герой вероятно имеет с учётом количества игр, поэтому несколько удачных игр не выводят героя наверх; героев, которых берут меньше чем в 1% матчей, по умолчанию скрыто. На вкладке «Публикации в Discord» администраторы сервера выбирают канал (или создают #dota-meta), публикуют сразу или каждый день, раз в два дня или раз в неделю. Phasmophobia отмечена как «Скоро»: её страница уже есть, а функции появятся позже.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>Страница «Игровые функции» показывает игры с дополнительными возможностями на этом сервере — карточками, таблицей или списком, с поиском. У каждой игры своя страница с вкладками. На вкладке статистики — ваши карточки с тем же переключателем, что и на вкладках «Статистика» групп, кнопка «Обновить мою статистику» и, если запрос не удался, точная причина под «Почему?». Для Dota 2 есть также мета-герои: выберите патч, роль, ранг, порядок и минимальную частоту выбора, затем нажмите «Искать». Мета-оценка — самый низкий процент побед, который герой вероятно имеет с учётом количества игр, поэтому несколько удачных игр не выводят героя наверх; героев, которых берут меньше чем в 1% матчей, по умолчанию скрыто. На вкладке «Публикации в Discord» администраторы сервера выбирают канал (или создают #dota-meta), публикуют сразу или каждый день, раз в два дня или раз в неделю. Phasmophobia отмечена как «Скоро»: её страница уже есть, а функции появятся позже. Страницы Dota 2 и CS2 также имеют «Эта неделя»: матчи команд, за которыми следит сервер, по дням с первого дня недели сервера; администраторы могут также публиковать неделю в канале каждой игры.</value></data>
 <data name="Meta_Count" xml:space="preserve"><value>Героев на линию</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
 <data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Мета-герои</value></data>
@@ -3037,4 +3037,21 @@
 <data name="Play_Lead" xml:space="preserve"><value>Узнайте, кто будет играть в игру, чтобы понять, хватит ли людей.</value></data>
 <data name="Polls_Type_play" xml:space="preserve"><value>Будете играть?</value></data>
 <data name="Polls_Type_playHelp" xml:space="preserve"><value>Узнайте, кто будет играть в игру: буду, возможно или не буду.</value></data>
+<data name="Stats_LastRefreshFailed" xml:space="preserve"><value>Последнее обновление не удалось; это прежние данные.</value></data>
+<data name="Phasmo_CrossOut" xml:space="preserve"><value>Вычеркнуть {0}</value></data>
+<data name="Phasmo_CrossOutHelp" xml:space="preserve"><value>Вычеркните призрака, которого вы исключили по поведению; нажмите ещё раз, чтобы вернуть.</value></data>
+<data name="Esports_WeekPostTitle" xml:space="preserve"><value>Матчи {0} на этой неделе · {1}–{2}</value></data>
+<data name="Esports_WeekTbd" xml:space="preserve"><value>Время уточняется</value></data>
+<data name="Esports_WeekLive" xml:space="preserve"><value>В эфире</value></data>
+<data name="Esports_WeeklyPost" xml:space="preserve"><value>Расписание на неделю</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>В первый день недели с 10:00 — матчи недели в канале каждой игры</value></data>
+<data name="Esports_WeekStart" xml:space="preserve"><value>Неделя начинается с</value></data>
+<data name="Esports_WeekStartHelp" xml:space="preserve"><value>Для публикации расписания на неделю и вкладки «Эта неделя» на страницах Dota 2 и CS2.</value></data>
+<data name="Esports_WeekTab" xml:space="preserve"><value>Эта неделя</value></data>
+<data name="Esports_WeekTitle" xml:space="preserve"><value>Матчи на этой неделе</value></data>
+<data name="Esports_WeekLead" xml:space="preserve"><value>Матчи команд, за которыми следит этот сервер, {0}–{1}.</value></data>
+<data name="Esports_WeekProblem" xml:space="preserve"><value>Расписание матчей сейчас не удалось загрузить. Попробуйте позже.</value></data>
+<data name="Esports_WeekNone" xml:space="preserve"><value>На этой неделе у команд, за которыми следит сервер, матчей нет.</value></data>
+<data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Команды, первый день недели и публикация на неделю — в настройках сервера.</value></data>
+<data name="Esports_WeekSettings" xml:space="preserve"><value>Открыть настройки</value></data>
 </root>

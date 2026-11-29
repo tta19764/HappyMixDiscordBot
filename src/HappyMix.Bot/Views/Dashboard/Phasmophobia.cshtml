@@ -142,7 +142,7 @@
                     <div class="hm-evbtns">
                         @foreach (var type in evidence)
                         {
-                            <button type="button" class="hm-evbtn" data-evidence="@type.Id" data-state="unknown">
+                            <button type="button" class="hm-evbtn hm-ev--@type.Id" data-evidence="@type.Id" data-state="unknown">
                                 @DashboardIcons.Render(type.Icon, cssClass: "hm-evbtn__icon")
                                 <span class="hm-evbtn__name">@EvidenceName(type.Id)</span>
                                 <span class="hm-evbtn__state" data-state-label>@T["Phasmo_State_Unknown"]</span>
@@ -156,8 +156,14 @@
                 <fieldset class="hm-stack hm-stack--sm">
                     <legend class="hm-label">@T["Phasmo_Difficulty"]</legend>
                     <div class="hm-field">
-                        <label class="hm-sr-only" for="phasmo-difficulty">@T["Phasmo_Difficulty"]</label>
-                        <select class="hm-select" id="phasmo-difficulty" data-phasmo-difficulty>
+                        <div class="hm-pills" role="group" aria-label="@T["Phasmo_Difficulty"]" data-pills-for="phasmo-difficulty">
+                            @foreach (var preset in GhostDatabase.Difficulties)
+                            {
+                                <button type="button" class="hm-pill" data-value="@preset.Id" aria-pressed="false">@T[$"Phasmo_Diff_{preset.Id}"]@(preset.Id == "custom" ? "" : " · " + preset.EvidenceCount)</button>
+                            }
+                        </div>
+                        @* The pills drive this select, which the finder script reads. *@
+                        <select class="hm-select" id="phasmo-difficulty" data-phasmo-difficulty hidden>
                             @foreach (var preset in GhostDatabase.Difficulties)
                             {
                                 <option value="@preset.Id" data-count="@preset.EvidenceCount">@T[$"Phasmo_Diff_{preset.Id}"] · @T["Phasmo_EvidenceN", preset.EvidenceCount]</option>
@@ -165,8 +171,14 @@
                         </select>
                     </div>
                     <div class="hm-field" data-phasmo-custom hidden>
-                        <label class="hm-label" for="phasmo-count">@T["Phasmo_CustomCount"]</label>
-                        <select class="hm-select" id="phasmo-count" data-phasmo-count>
+                        <span class="hm-label" id="phasmo-count-label">@T["Phasmo_CustomCount"]</span>
+                        <div class="hm-pills" role="group" aria-labelledby="phasmo-count-label" data-pills-for="phasmo-count">
+                            @for (int count = 0; count <= 3; count++)
+                            {
+                                <button type="button" class="hm-pill" data-value="@count" aria-pressed="false">@count</button>
+                            }
+                        </div>
+                        <select class="hm-select" id="phasmo-count" data-phasmo-count hidden>
                             @for (int count = 3; count >= 0; count--)
                             {
                                 <option value="@count">@T["Phasmo_EvidenceN", count]</option>
@@ -185,7 +197,7 @@
                 <div class="hm-finder__bar">
                     <h3 aria-live="polite"><span data-phasmo-left>@Model.Ghosts.Count</span> @T["Phasmo_PossibleOf", Model.Ghosts.Count]</h3>
                     <div class="hm-row">
-                        <input class="hm-input" type="search" placeholder="@T["Phasmo_SearchPossible"]" aria-label="@T["Phasmo_SearchPossible"]" data-phasmo-search>
+                        <label class="hm-finder__search">@DashboardIcons.Render("search")<input class="hm-input" type="search" placeholder="@T["Phasmo_SearchPossible"]" aria-label="@T["Phasmo_SearchPossible"]" data-phasmo-search></label>
                         <label class="hm-sr-only" for="phasmo-sort">@T["Phasmo_Sort"]</label>
                         <select class="hm-select" id="phasmo-sort" data-phasmo-sort>
                             <option value="name">@T["Phasmo_SortName"]</option>
@@ -212,6 +224,8 @@
                                     <span class="hm-badge hm-badge--mint" title="@T["Phasmo_DistinctiveHelp"]">@T["Phasmo_Distinctive"]</span>
                                 }
                                 <span class="hm-badge" data-result-matches></span>
+                                <button type="button" class="hm-result__cross" data-ghost-cross aria-pressed="false"
+                                        aria-label="@T["Phasmo_CrossOut", ghost.Name]" title="@T["Phasmo_CrossOutHelp"]">@DashboardIcons.Render("cross")</button>
                             </div>
                             @{ EvidenceIcons(ghost, labels: false); }
                             <p class="hm-result__status" data-result-status></p>

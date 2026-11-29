@@ -102,6 +102,7 @@ public static class DependencyInjection
         services.AddSingleton<DiscordGroupNotifier>();
         services.AddSingleton<IGroupNotifier>(provider => provider.GetRequiredService<DiscordGroupNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IRecapPublisher, DiscordRecapPublisher>();
+        services.AddSingleton<HappyMix.Application.Esports.IEsportsWeekPublisher, DiscordEsportsWeekPublisher>();
         services.AddHttpClient(HeroEmojis.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(8));
         services.AddSingleton<HeroEmojis>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IDotaMetaPublisher, DiscordDotaMetaPublisher>();
@@ -143,6 +144,11 @@ public static class DependencyInjection
             JobKey metaKey = new("post-dota-meta");
             scheduler.AddJob<RunDotaMetaScheduleJob>(job => job.WithIdentity(metaKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(metaKey).StartAt(DateBuilder.FutureDate(8, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
+
+            JobKey esportsWeekKey = new("post-esports-weeks");
+            scheduler.AddJob<PostEsportsWeeksJob>(job => job.WithIdentity(esportsWeekKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(esportsWeekKey).StartAt(DateBuilder.FutureDate(7, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
 
             JobKey digestKey = new("post-weekly-digests");

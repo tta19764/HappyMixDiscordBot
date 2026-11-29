@@ -41,6 +41,9 @@ public sealed record GameFeaturesPage(ulong GuildId, string GuildName, bool IsAd
     IReadOnlyList<(ulong Id, string Name)> Channels, string TimeZone, BannerModel? Banner, string DefaultTab = "stats")
 {
     public string Url => $"/game-features/{GuildId}/{Game.Key}";
+
+    /// <summary>The followed teams' matches of the server's esports week (Dota 2 and CS2 pages).</summary>
+    public HappyMix.Application.Esports.EsportsWeek? Week { get; init; }
 }
 
 /// <summary>
@@ -144,8 +147,10 @@ public sealed partial class DashboardController
         }
         var channels = discord.GetGuild(guildId)?.TextChannels.OrderBy(channel => channel.Position).Select(channel => (channel.Id, channel.Name)).ToArray()
             ?? [];
+        var week = info.Placeholder ? null
+            : (await sender.Send(new HappyMix.Application.Esports.GetEsportsWeekQuery(guildId, options.Value.TimeZoneId), HttpContext.RequestAborted)).Value;
         return View("GameFeature", new GameFeaturesPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info, data, channels,
-            (await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).Id, TakeFeaturesBanner(), searched ? "meta" : "stats"));
+            (await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).Id, TakeFeaturesBanner(), searched ? "meta" : "stats") { Week = week });
     }
 
     [HttpPost("/game-features/{guildId}/{game}/stats/share")]

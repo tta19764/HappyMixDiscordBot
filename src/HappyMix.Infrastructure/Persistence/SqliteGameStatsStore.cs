@@ -43,7 +43,11 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
         return (await db.Database.SqlQuery<CacheRow>($"SELECT * FROM GameStatsCache WHERE UserId IN (SELECT value FROM json_each({ids}))").ToListAsync())
             .Where(row => Enum.TryParse<StatsGame>(row.Game, out _) && Enum.TryParse<StatsStatus>(row.Status, out _))
             .Select(row => new CachedStats(Parse(row.UserId), Enum.Parse<StatsGame>(row.Game), Enum.Parse<StatsStatus>(row.Status), row.Payload,
-                DateTimeOffset.FromUnixTimeSeconds(row.FetchedUtc), row.Reason) { SteamId = row.SteamId.Length == 0 ? null : row.SteamId })
+                DateTimeOffset.FromUnixTimeSeconds(row.FetchedUtc), row.Reason)
+            {
+                SteamId = row.SteamId.Length == 0 ? null : row.SteamId,
+                SucceededAt = row.SucceededUtc is { } succeeded ? DateTimeOffset.FromUnixTimeSeconds(succeeded) : null
+            })
             .ToArray();
     }
 
@@ -51,10 +55,11 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
     {
         await using var db = await factory.CreateDbContextAsync();
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO GameStatsCache (UserId, SteamId, Game, Status, Payload, FetchedUtc, Reason)
-            VALUES ({Id(stats.UserId)}, {stats.SteamId ?? ""}, {stats.Game.ToString()}, {stats.Status.ToString()}, {stats.Payload}, {stats.FetchedAt.ToUnixTimeSeconds()}, {stats.Reason})
+            INSERT INTO GameStatsCache (UserId, SteamId, Game, Status, Payload, FetchedUtc, Reason, SucceededUtc)
+            VALUES ({Id(stats.UserId)}, {stats.SteamId ?? ""}, {stats.Game.ToString()}, {stats.Status.ToString()}, {stats.Payload}, {stats.FetchedAt.ToUnixTimeSeconds()}, {stats.Reason},
+                {stats.SucceededAt?.ToUnixTimeSeconds()})
             ON CONFLICT (UserId, SteamId, Game) DO UPDATE SET Status = excluded.Status, Payload = excluded.Payload, FetchedUtc = excluded.FetchedUtc,
-                Reason = excluded.Reason
+                Reason = excluded.Reason, SucceededUtc = excluded.SucceededUtc
             """);
     }
 
@@ -233,5 +238,5 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
     private sealed record MatchRow(string UserId, string Game, string MatchId, long StartedUtc, long Duration, long Won, string? Pick, string? Image,
         long Kills, long Deaths, long Assists, double? Headshots, string? Score);
     private sealed record DetailRow(string Game, string MatchId, string Payload);
-    private sealed record CacheRow(string UserId, string SteamId, string Game, string Status, string? Payload, long FetchedUtc, string? Reason);
+    private sealed record CacheRow(string UserId, string SteamId, string Game, string Status, string? Payload, long FetchedUtc, string? Reason, long? SucceededUtc);
 }

@@ -52,6 +52,37 @@ internal sealed class PandaScoreClient : IPandaScoreClient, IGuildMatchFeed
         var reminderEnd = referenceTime.AddMinutes(preferences.ReminderMinutes).AddTicks(1);
         var upcomingEnd = includeReminderLookahead && preferences.Notifications.HasFlag(EsportsNotifications.Reminders)
             && reminderEnd > end ? reminderEnd : end;
+        var matches = await CollectAsync(start, end, upcomingEnd, preferences, cancellationToken);
+        return new EsportsMatchDay(date, matches.OrderBy(match => match.BeginAt)
+            .ThenBy(match => match.Game).ThenBy(match => match.Id).ToArray());
+    }
+
+    /// <summary>A week of matches changes slowly: kept this long per week and set of followed teams.</summary>
+    private static readonly TimeSpan WeekFor = TimeSpan.FromMinutes(30);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (DateTimeOffset At, IReadOnlyList<EsportsMatch> Matches)> Weeks = new();
+
+    public async Task<IReadOnlyList<EsportsMatch>> GetWeekAsync(DateOnly weekStart, string timeZoneId, GuildEsportsPreferences preferences,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(_options.Token))
+            throw new InvalidOperationException("A PandaScore API token is required. Set PandaScore__Token.");
+        var zone = TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
+        DateTimeOffset start = GetUtcBoundary(weekStart, zone), end = GetUtcBoundary(weekStart.AddDays(7), zone);
+        string key = string.Join('|', start.ToString("O", CultureInfo.InvariantCulture), end.ToString("O", CultureInfo.InvariantCulture),
+            string.Join(',', preferences.CounterStrikeTeamIds ?? []), string.Join(',', preferences.Dota2TeamIds ?? []),
+            string.Join(',', (preferences.CounterStrikeTeamAliases ?? []).Values), string.Join(',', (preferences.Dota2TeamAliases ?? []).Values));
+        if (Weeks.TryGetValue(key, out var saved) && DateTimeOffset.UtcNow - saved.At < WeekFor)
+            return saved.Matches;
+        var matches = (await CollectAsync(start, end, end, preferences, cancellationToken))
+            .OrderBy(match => match.BeginAt).ThenBy(match => match.Game).ThenBy(match => match.Id).ToArray();
+        Weeks[key] = (DateTimeOffset.UtcNow, matches);
+        return matches;
+    }
+
+    /// <summary>Followed teams' matches of both games: upcoming starts until <paramref name="upcomingEnd"/>, running ones and finished ones.</summary>
+    private async Task<List<EsportsMatch>> CollectAsync(DateTimeOffset start, DateTimeOffset end, DateTimeOffset upcomingEnd,
+        GuildEsportsPreferences preferences, CancellationToken cancellationToken)
+    {
         var disciplines = new[]
         {
             (Game: Esport.CounterStrike2, Path: "csgo", Teams: preferences.CounterStrikeTeamIds ?? _options.CounterStrikeTeamIds ??
@@ -86,9 +117,7 @@ internal sealed class PandaScoreClient : IPandaScoreClient, IGuildMatchFeed
                     _options.IncludedTournamentTiers.Contains(tier, StringComparer.OrdinalIgnoreCase))
                 .Select(match => match.ToDomain(discipline.Game)));
         }
-
-        return new EsportsMatchDay(date, matches.OrderBy(match => match.BeginAt)
-            .ThenBy(match => match.Game).ThenBy(match => match.Id).ToArray());
+        return matches;
     }
 
     /// <summary>

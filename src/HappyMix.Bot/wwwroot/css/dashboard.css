@@ -2515,14 +2515,66 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
     letter-spacing: .01em;
 }
 .hm-journal .hm-ghost, .hm-journal .hm-result { background: rgb(247 240 220 / .82); border-color: var(--hm-border); box-shadow: 1px 2px 0 rgb(60 40 15 / .08); }
-/* Evidence list like the journal's: a confirmed entry is circled in ink, a ruled-out one struck through. */
-.hm-journal .hm-evbtn { background: transparent; border-color: transparent; border-bottom: 1px dashed var(--hm-border); border-radius: 0; }
-.hm-journal .hm-evbtn[data-state="confirmed"] { background: transparent; border-color: transparent; border-bottom-color: var(--hm-border); }
-.hm-journal .hm-evbtn[data-state="confirmed"] .hm-evbtn__name { outline: 2px solid var(--hm-journal-ink); outline-offset: 2px; border-radius: 999px; padding: 0 .4rem; color: var(--hm-journal-ink); }
-.hm-journal .hm-evbtn[data-state="ruled-out"], .hm-journal .hm-evbtn[data-state="ruledout"] { background: transparent; border-color: transparent; border-bottom-color: var(--hm-border); }
-.hm-journal .hm-evbtn[data-state="ruled-out"] .hm-evbtn__name, .hm-journal .hm-evbtn[data-state="ruledout"] .hm-evbtn__name {
-    text-decoration: line-through 2px var(--hm-danger); color: var(--hm-text-subtle);
-}
 .hm-journal .hm-ghostdlg::backdrop { background: rgb(20 14 6 / .55); }
 .hm-journal .hm-input, .hm-journal .hm-select { background-color: var(--hm-sunken); color: var(--hm-text); border-color: var(--hm-border-strong); }
 .hm-journal .hm-input::placeholder { color: var(--hm-text-subtle); }
+
+/* Wide screens: the page grows with the window instead of staying 72rem wide; card grids add columns on their own.
+   Long text keeps a readable line length through the components' own limits. */
+@media (min-width: 100rem) { :root { --hm-shell: 92rem; } }
+@media (min-width: 125rem) { :root { --hm-shell: 116rem; } }
+@media (min-width: 160rem) { :root { --hm-shell: 144rem; } }
+
+/* v0.1.14 evidence finder: each evidence has its own colour, used on the tiles and on the ghosts' chips. A found
+   evidence is a filled tile, a ruled-out one dashed and struck through; colours are fixed so they read on the paper. */
+.hm-journal .hm-ev--emf { --hm-ev: #c43c3b; --hm-ev-ink: #fff4f2; }
+.hm-journal .hm-ev--dots { --hm-ev: #4f7f1c; --hm-ev-ink: #f4fbe9; }
+.hm-journal .hm-ev--uv { --hm-ev: #5d55c4; --hm-ev-ink: #f3f2ff; }
+.hm-journal .hm-ev--freezing { --hm-ev: #2c75bf; --hm-ev-ink: #eef6ff; }
+.hm-journal .hm-ev--orb { --hm-ev: #12805f; --hm-ev-ink: #ebfbf4; }
+.hm-journal .hm-ev--writing { --hm-ev: #9a5f10; --hm-ev-ink: #fff6e6; }
+.hm-journal .hm-ev--spiritbox { --hm-ev: #bf4a22; --hm-ev-ink: #fff2ec; }
+.hm-journal .hm-evbtns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hm-space-2); }
+.hm-journal .hm-evbtn { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; padding: var(--hm-space-2) var(--hm-space-3);
+    border: 2px solid var(--hm-ev); border-radius: var(--hm-radius-md); background: var(--hm-sunken); min-height: 2.75rem; }
+.hm-journal .hm-evbtn__state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hm-journal .hm-evbtn__icon { grid-row: auto; color: var(--hm-ev); }
+.hm-journal .hm-evbtn__mark { grid-row: auto; border: 0; background: none; }
+.hm-journal .hm-evbtn__name { font-family: inherit; color: var(--hm-text); }
+.hm-journal .hm-evbtn:hover { background: color-mix(in srgb, var(--hm-ev) 12%, var(--hm-sunken)); }
+.hm-journal .hm-evbtn[data-state="confirmed"] { background: var(--hm-ev); border-color: var(--hm-ev); }
+.hm-journal .hm-evbtn[data-state="confirmed"] .hm-evbtn__name, .hm-journal .hm-evbtn[data-state="confirmed"] .hm-evbtn__icon,
+.hm-journal .hm-evbtn[data-state="confirmed"] .hm-evbtn__mark { color: var(--hm-ev-ink); background: none; }
+.hm-journal .hm-evbtn[data-state="ruledout"] { border-style: dashed; border-color: var(--hm-border-strong); background: transparent; }
+.hm-journal .hm-evbtn[data-state="ruledout"] .hm-evbtn__name { text-decoration: line-through 2px; color: var(--hm-text-subtle); }
+.hm-journal .hm-evbtn[data-state="ruledout"] .hm-evbtn__icon, .hm-journal .hm-evbtn[data-state="ruledout"] .hm-evbtn__mark { color: var(--hm-text-subtle); background: none; }
+.hm-journal .hm-ev { border-color: var(--hm-ev); color: var(--hm-ev); background: transparent; border-width: 2px; }
+.hm-journal .hm-ev[data-mark="confirmed"] { background: var(--hm-ev); color: var(--hm-ev-ink); }
+.hm-pills { display: flex; flex-wrap: wrap; gap: var(--hm-space-1); }
+.hm-pill { min-height: 2rem; padding: 0 var(--hm-space-3); border: 1px solid var(--hm-border-strong); border-radius: 999px; background: transparent;
+    color: var(--hm-text); font: inherit; font-size: var(--hm-fs-sm); cursor: pointer; }
+.hm-pill:hover { background: var(--hm-hover); }
+.hm-pill[aria-pressed="true"] { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-surface); font-weight: 600; }
+.hm-pill:focus-visible { outline: 3px solid var(--hm-focus); outline-offset: 1px; }
+.hm-finder__search { position: relative; display: flex; align-items: center; flex: 1 1 14rem; }
+.hm-finder__search .hm-icon { position: absolute; left: .65rem; width: 1rem; height: 1rem; color: var(--hm-text-subtle); pointer-events: none; }
+.hm-finder__search .hm-input { width: 100%; padding-left: 2.1rem; }
+.hm-finder__bar .hm-finder__search .hm-input { width: 100%; }
+.hm-result__cross { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem;
+    border: 1px solid transparent; border-radius: var(--hm-radius-md); background: none; color: var(--hm-text-subtle); cursor: pointer; }
+.hm-result__cross:hover { border-color: var(--hm-border-strong); color: var(--hm-text); }
+.hm-result__cross .hm-icon { width: 1rem; height: 1rem; }
+.hm-result.is-crossed { opacity: .6; }
+.hm-result.is-crossed .hm-result__name { text-decoration: line-through 2px var(--hm-danger); }
+.hm-result.is-crossed .hm-result__cross { color: var(--hm-danger); border-color: var(--hm-danger-border); }
+
+/* Esports this week (Dota 2 and CS2 game pages). */
+.hm-esweek__day h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-fs-md); }
+.hm-esweek__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hm-esweek__match { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto auto; align-items: center; gap: var(--hm-space-2) var(--hm-space-3);
+    padding: var(--hm-space-2) var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface-2); }
+.hm-esweek__match.is-live { border-color: var(--hm-danger-border); }
+.hm-esweek__match.is-done { opacity: .8; }
+.hm-esweek__time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hm-esweek__score { font-variant-numeric: tabular-nums; font-weight: 700; }
+.hm-esweek__league { grid-column: 2 / -1; font-size: var(--hm-fs-xs); color: var(--hm-text-subtle); }
