@@ -1,0 +1,339 @@
+@using HappyMix.Application.Abstractions.Utility
+@model UtilityPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Util_Title"].Value + " · Counter-Strike 2";
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "game-features", Model.IsAdmin, "Features_Title", T["Features_Lead"]);
+    string gameUrl = $"/game-features/{Model.GuildId}/cs2";
+    var sides = Enum.GetValues<UtilitySide>();
+    var kinds = Enum.GetValues<UtilityKind>();
+    string MapName(string id) => UtilityMaps.NameOf(id);
+    string KindName(UtilityKind? kind) => kind is { } value ? T[$"Util_Kind_{value}"].Value : "?";
+    string Filter(string? map = null, UtilitySide? side = null, UtilityKind? kind = null) =>
+        Model.Url + QueryString.Create(new Dictionary<string, string?>
+        {
+            ["map"] = map, ["side"] = side?.ToString(), ["kind"] = kind?.ToString(), ["q"] = string.IsNullOrWhiteSpace(Model.Query) ? null : Model.Query
+        }.Where(pair => pair.Value is not null)).Value;
+    var shown = Model.Shown.ToArray();
+    var unsorted = Model.Unsorted.ToArray();
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+<header class="hm-gamehead">
+    <div>
+        <a class="hm-gamehead__back" href="@gameUrl">@DashboardIcons.Render("back")Counter-Strike 2</a>
+        <h2 class="hm-gamehead__name">@T["Util_Title"]</h2>
+        <p class="hm-help">@T["Util_Lead"]</p>
+    </div>
+</header>
+
+@* One list of position names per map, used by the landing and throwing inputs (pick one or type a new one). *@
+@foreach (string map in Model.Maps)
+{
+    <datalist id="util-pos-@map">
+        @foreach (string name in Model.PositionsFor(map))
+        {
+            <option value="@name"></option>
+        }
+    </datalist>
+}
+
+@{
+    // The map, side, grenade, landing and throwing fields, shared by the add form and each sort/edit form.
+    async Task Fields(string prefix, UtilityClip? clip, string? map)
+    {
+        string chosen = clip?.Map ?? map ?? Model.Maps[0];
+        <div class="hm-util__fields">
+            <div class="hm-field">
+                <label class="hm-label" for="@prefix-map">@T["Util_Map"]</label>
+                <select class="hm-select" id="@prefix-map" name="Map" data-util-map required>
+                    @foreach (string id in Model.Maps)
+                    {
+                        <option value="@id" selected="@(id == chosen)">@MapName(id)</option>
+                    }
+                </select>
+            </div>
+            <div class="hm-field">
+                <span class="hm-label" id="@prefix-side">@T["Util_Side"]</span>
+                <div class="hm-pills" role="radiogroup" aria-labelledby="@prefix-side">
+                    @foreach (var side in sides)
+                    {
+                        <label class="hm-pill hm-util__radio"><input type="radio" name="Side" value="@side" checked="@(clip?.Side == side)" required>@side</label>
+                    }
+                </div>
+            </div>
+            <div class="hm-field">
+                <span class="hm-label" id="@prefix-kind">@T["Util_Kind"]</span>
+                <div class="hm-pills" role="radiogroup" aria-labelledby="@prefix-kind">
+                    @foreach (var kind in kinds)
+                    {
+                        <label class="hm-pill hm-util__radio hm-util-k--@kind.ToString().ToLowerInvariant()"><input type="radio" name="Kind" value="@kind" checked="@(clip?.Kind == kind)" required>@KindName(kind)</label>
+                    }
+                </div>
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="@prefix-landing">@T["Util_Landing"]</label>
+                <input class="hm-input" id="@prefix-landing" name="Landing" value="@clip?.Landing" list="util-pos-@chosen" data-util-pos
+                       maxlength="40" required autocomplete="off" placeholder="@T["Util_PositionHint"]">
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="@prefix-from">@T["Util_From"]</label>
+                <input class="hm-input" id="@prefix-from" name="From" value="@clip?.ThrowFrom" list="util-pos-@chosen" data-util-pos
+                       maxlength="40" autocomplete="off" placeholder="@T["Util_Optional"]">
+            </div>
+        </div>
+    }
+
+    void Source(UtilityClip clip)
+    {
+        <a class="hm-util__src" href="@clip.Url" target="_blank" rel="noopener noreferrer">
+            @(clip.Provider == ClipProvider.TikTok ? "TikTok" : "Instagram") · @clip.Url.Replace("https://", "")
+        </a>
+    }
+}
+
+<div class="hm-stack hm-stack--lg hm-util">
+    @* Filters: maps as pills, then side, grenade and a search over position names. *@
+    <nav class="hm-pills" aria-label="@T["Util_Map"]">
+        <a class="hm-pill" href="@Filter(null, Model.Side, Model.Kind)" aria-current="@(Model.Map is null ? "page" : "false")">@T["Util_AllMaps"]</a>
+        @foreach (string id in Model.Maps)
+        {
+            int count = Model.Clips.Count(clip => clip.Map == id && clip.Sorted);
+            <a class="hm-pill" href="@Filter(id, Model.Side, Model.Kind)" aria-current="@(Model.Map == id ? "page" : "false")">@MapName(id) <span class="hm-count">@count</span></a>
+        }
+    </nav>
+
+    <section class="hm-card hm-stack" id="library" aria-labelledby="library-title">
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="library-title">@(Model.Map is { } current ? MapName(current) : T["Util_AllMaps"].Value) <span class="hm-count">@shown.Length</span></h2>
+        </div>
+        <form class="hm-row hm-util__filters" method="get" action="@Model.Url">
+            @if (Model.Map is not null)
+            {
+                <input type="hidden" name="map" value="@Model.Map">
+            }
+            <select class="hm-select" name="side" aria-label="@T["Util_Side"]">
+                <option value="">@T["Util_AnySide"]</option>
+                @foreach (var side in sides)
+                {
+                    <option value="@side" selected="@(Model.Side == side)">@side</option>
+                }
+            </select>
+            <select class="hm-select" name="kind" aria-label="@T["Util_Kind"]">
+                <option value="">@T["Util_AnyKind"]</option>
+                @foreach (var kind in kinds)
+                {
+                    <option value="@kind" selected="@(Model.Kind == kind)">@KindName(kind)</option>
+                }
+            </select>
+            <input class="hm-input" type="search" name="q" value="@Model.Query" placeholder="@T["Util_Search"]" aria-label="@T["Util_Search"]"
+                   list="@(Model.Map is { } listed ? "util-pos-" + listed : null)">
+            <button type="submit" class="hm-btn">@DashboardIcons.Render("search")@T["Util_Filter"]</button>
+        </form>
+
+        @if (shown.Length == 0)
+        {
+            <p class="hm-empty-note">@T["Util_None"]</p>
+        }
+        <ul class="hm-util__grid">
+            @foreach (var clip in shown.OrderBy(clip => clip.Map).ThenBy(clip => clip.Landing, StringComparer.OrdinalIgnoreCase).ThenBy(clip => clip.Side))
+            {
+                <li class="hm-util__card hm-util-k--@clip.Kind.ToString()!.ToLowerInvariant()">
+                    <div class="hm-util__top">
+                        <span class="hm-badge hm-util__kind">@KindName(clip.Kind)</span>
+                        <span class="hm-badge hm-util__side hm-util__side--@clip.Side.ToString()!.ToLowerInvariant()">@clip.Side</span>
+                        @if (Model.Map is null)
+                        {
+                            <span class="hm-badge hm-badge--inherit">@MapName(clip.Map)</span>
+                        }
+                    </div>
+                    <p class="hm-util__landing">@clip.Landing</p>
+                    @if (clip.ThrowFrom is { } from)
+                    {
+                        <p class="hm-help">@T["Util_FromValue", from]</p>
+                    }
+                    <div class="hm-row hm-util__actions">
+                        @if (clip.EmbedUrl is { } embed)
+                        {
+                            <button type="button" class="hm-btn hm-btn--primary hm-btn--sm" data-util-play="@embed" data-util-title="@clip.Landing">@T["Util_Watch"]</button>
+                        }
+                        <a class="hm-btn hm-btn--ghost hm-btn--sm" href="@clip.Url" target="_blank" rel="noopener noreferrer">@T["Util_Open"]</a>
+                    </div>
+                    @if (Model.CanEdit(clip))
+                    {
+                        <details class="hm-util__edit">
+                            <summary>@T["Util_Edit"]</summary>
+                            <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
+                                @{ await Fields("edit-" + clip.Id.ToString("N"), clip, null); }
+                                <div class="hm-row">
+                                    <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
+                                </div>
+                            </form>
+                            @if (Model.CanRemove(clip))
+                            {
+                                <form method="post" action="@Model.Url/@clip.Id/delete">
+                                    <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+                                </form>
+                            }
+                        </details>
+                    }
+                </li>
+            }
+        </ul>
+    </section>
+
+    @* Videos found by a scan that still need their side, grenade and landing. Anyone can sort them. *@
+    <section class="hm-card hm-stack" id="unsorted" aria-labelledby="unsorted-title">
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="unsorted-title">@T["Util_Unsorted"] <span class="hm-count">@unsorted.Length</span></h2>
+        </div>
+        <p class="hm-help">@T["Util_UnsortedHelp"]</p>
+        @foreach (var clip in unsorted.Take(30))
+        {
+            <details class="hm-util__todo">
+                <summary>
+                    <strong>@MapName(clip.Map)</strong> · @{ Source(clip); }
+                    @if (clip.ChannelId is { } channel && clip.MessageId is { } message)
+                    {
+                        <a class="hm-help" href="https://discord.com/channels/@Model.GuildId/@channel/@message" target="_blank" rel="noopener noreferrer">@T["Util_Message"]</a>
+                    }
+                </summary>
+                <div class="hm-util__todobody">
+                    @if (clip.EmbedUrl is { } embed)
+                    {
+                        <button type="button" class="hm-btn hm-btn--sm" data-util-play="@embed" data-util-title="@MapName(clip.Map)">@T["Util_Watch"]</button>
+                    }
+                    <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
+                        @{ await Fields("sort-" + clip.Id.ToString("N"), clip, null); }
+                        <div class="hm-row">
+                            <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
+                        </div>
+                    </form>
+                    @if (Model.CanRemove(clip))
+                    {
+                        <form method="post" action="@Model.Url/@clip.Id/delete">
+                            <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+                        </form>
+                    }
+                </div>
+            </details>
+        }
+        @if (unsorted.Length > 30)
+        {
+            <p class="hm-help">@T["Util_MoreUnsorted", unsorted.Length - 30]</p>
+        }
+    </section>
+
+    <section class="hm-card hm-stack" id="add" aria-labelledby="add-title">
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="add-title">@T["Util_AddTitle"]</h2>
+        </div>
+        <p class="hm-help">@T["Util_AddHelp"]</p>
+        <form method="post" action="@Model.Url/add" class="hm-stack">
+            <div class="hm-field">
+                <label class="hm-label" for="add-link">@T["Util_Link"]</label>
+                <input class="hm-input" id="add-link" name="Link" type="url" required placeholder="https://vt.tiktok.com/…">
+            </div>
+            @{ await Fields("add", null, Model.Map); }
+            <div class="hm-row">
+                <button type="submit" class="hm-btn hm-btn--primary">@DashboardIcons.Render("plus")@T["Util_AddButton"]</button>
+            </div>
+        </form>
+    </section>
+
+    @if (Model.IsAdmin)
+    {
+        @* Which channel holds which map: links posted there are added for that map, and the scan reads them. *@
+        <section class="hm-card hm-stack" id="channels" aria-labelledby="channels-title">
+            <div class="hm-card__head" style="margin: 0">
+                <h2 class="hm-card__title" id="channels-title">@T["Util_ChannelsTitle"]</h2>
+            </div>
+            <p class="hm-help">@T["Util_ChannelsHelp"]</p>
+            @if (Model.MapChannels.Count == 0)
+            {
+                <p class="hm-callout hm-callout--warn">@T["Util_ChannelsGuessed"]</p>
+            }
+            <form method="post" action="@Model.Url/channels" class="hm-stack">
+                <div class="hm-util__chans">
+                    @foreach (string map in Model.Maps)
+                    {
+                        ulong? chosen = Model.ChannelFor(map);
+                        <label class="hm-label" for="chan-@map">@MapName(map)</label>
+                        <input type="hidden" name="maps" value="@map">
+                        <select class="hm-select" id="chan-@map" name="channels">
+                            <option value="">@T["Util_NoChannel"]</option>
+                            @foreach (var (id, name, category) in Model.TextChannels)
+                            {
+                                <option value="@id" selected="@(id == chosen)">#@name@(category is null ? "" : " · " + category)</option>
+                            }
+                        </select>
+                        @if (chosen is null)
+                        {
+                            <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm" formaction="@Model.Url/channels/create" formnovalidate
+                                    name="createMap" value="@map">@DashboardIcons.Render("plus")@T["Util_CreateChannel"]</button>
+                        }
+                        else
+                        {
+                            <span></span>
+                        }
+                    }
+                    <input class="hm-input" name="extraMap" maxlength="30" placeholder="@T["Util_OtherMap"]" aria-label="@T["Util_OtherMap"]">
+                    <select class="hm-select" name="extraChannel" aria-label="@T["Util_OtherMapChannel"]">
+                        <option value="">@T["Util_NoChannel"]</option>
+                        @foreach (var (id, name, category) in Model.TextChannels)
+                        {
+                            <option value="@id">#@name@(category is null ? "" : " · " + category)</option>
+                        }
+                    </select>
+                    <span></span>
+                </div>
+                <div class="hm-field">
+                    <label class="hm-label" for="chan-category">@T["Util_CreateIn"]</label>
+                    <select class="hm-select" id="chan-category" name="categoryId">
+                        <option value="">@T["Util_NoCategory"]</option>
+                        @foreach (var (id, name) in Model.Categories)
+                        {
+                            <option value="@id" selected="@(name.Contains("cs", StringComparison.OrdinalIgnoreCase) || name.Contains("counter", StringComparison.OrdinalIgnoreCase))">@name</option>
+                        }
+                    </select>
+                </div>
+                <div class="hm-row">
+                    <button type="submit" class="hm-btn hm-btn--primary">@T["Util_SaveChannels"]</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="hm-card hm-stack" id="scan" aria-labelledby="scan-title">
+            <div class="hm-card__head" style="margin: 0">
+                <h2 class="hm-card__title" id="scan-title">@T["Util_ScanTitle"]</h2>
+            </div>
+            <p class="hm-help">@T["Util_ScanHelp"]</p>
+            @if (Model.Scan is { } scan)
+            {
+                <p class="@(scan.Error is null ? "hm-help" : "hm-callout hm-callout--warn")">
+                    @(scan.Running ? T["Util_ScanRunning"] : T["Util_ScanDone"])
+                    · @T["Util_ScanCounts", scan.Channels, scan.Links, scan.Added, scan.Dead, scan.Known, scan.Unknown]
+                    @if (scan.Error is { } error)
+                    {
+                        <br>@error
+                    }
+                </p>
+            }
+            <form method="post" action="@Model.Url/scan" class="hm-row">
+                <button type="submit" class="hm-btn" disabled="@(Model.Scan?.Running == true || Model.MapChannels.Count == 0)">@DashboardIcons.Render("refresh")@T["Util_ScanButton"]</button>
+            </form>
+        </section>
+    }
+</div>
+
+<dialog class="hm-dialog hm-util__player" data-util-player aria-labelledby="util-player-title">
+    <div class="hm-row" style="justify-content: space-between">
+        <h2 id="util-player-title" data-util-player-title></h2>
+        <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-util-close aria-label="@T["Util_Close"]">@DashboardIcons.Render("cross")</button>
+    </div>
+    <iframe title="@T["Util_Video"]" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" data-util-frame></iframe>
+</dialog>
+<script src="~/js/utility.js" asp-append-version="true" defer></script>

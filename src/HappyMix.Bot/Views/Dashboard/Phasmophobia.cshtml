@@ -26,7 +26,39 @@
 <nav class="hm-gtabs" aria-label="@Model.Game.Name" data-group-tabs data-default-tab="ghosts">
     <a class="hm-tab-c-ghosts" href="#ghosts" data-tab="ghosts">@DashboardIcons.Render("ghost")@T["Phasmo_GhostsTab"] <span class="hm-count">@Model.Ghosts.Count</span></a>
     <a class="hm-tab-c-finder" href="#finder" data-tab="finder">@DashboardIcons.Render("search")@T["Phasmo_FinderTab"]</a>
+    <a class="hm-tab-c-maps" href="#maps" data-tab="maps">@DashboardIcons.Render("map")@T["Phasmo_MapsTab"] <span class="hm-count">@Model.Maps.Count</span></a>
 </nav>
+
+@if (Model.DataReport is { } report)
+{
+    @* Admins only, outside the page cache: is the built-in data still right for the newest patch? *@
+    <details class="hm-callout @(report.NeedsCheck ? "hm-callout--warn" : "hm-callout--info") hm-datacheck" open="@report.NeedsCheck">
+        <summary><strong>@(report.NeedsCheck ? T["Phasmo_DataCheckNeeded"] : T["Phasmo_DataCheckOk"])</strong></summary>
+        <p>
+            @if (report.Patch is { } patch)
+            {
+                @T["Phasmo_DataLatestPatch"] <a href="@patch.Url" target="_blank" rel="noopener noreferrer">@patch.Title</a>
+                <span> · @patch.Date.ToString("d", System.Globalization.CultureInfo.CurrentCulture)</span>
+            }
+            else
+            {
+                @T["Phasmo_DataPatchUnknown"]
+            }
+        </p>
+        <ul class="hm-datacheck__list">
+            @foreach (var status in report.Checks)
+            {
+                <li>
+                    <span class="hm-badge @(status.NeedsCheck ? "hm-badge--warn" : "hm-badge--mint")">@(status.NeedsCheck ? T["Phasmo_DataStatusCheck"] : T["Phasmo_DataStatusOk"])</span>
+                    <strong>@T[$"Phasmo_Data_{status.Check.Id}"]</strong>
+                    @T["Phasmo_DataCheckedOn", status.Check.CheckedOn.ToString("d", System.Globalization.CultureInfo.CurrentCulture),
+                        status.Check.GameVersion ?? T["Phasmo_DataVersionUnknown"].Value]
+                </li>
+            }
+        </ul>
+        <p class="hm-help">@T["Phasmo_DataCheckHelp"]</p>
+    </details>
+}
 
 @{
     // The evidence a ghost shows, as icons: forced evidence is marked, extra evidence (The Mimic's orbs) is dashed.
@@ -59,6 +91,27 @@
                 <li><span class="hm-badge @KindClass(fact.Kind)">@T[$"Phasmo_Kind_{fact.Kind}"]</span><span>@fact.Text</span></li>
             }
         </ul>
+    }
+
+    // Wiki pictures under a map section, closed until opened; they load only when shown and open full size on click.
+    void Pictures(IReadOnlyList<(string Label, string Image)> pictures)
+    {
+        if (pictures.Count == 0)
+            return;
+        <details class="hm-map__pics">
+            <summary>@T["Phasmo_MapPictures", pictures.Count]</summary>
+            <ul>
+                @foreach (var (label, image) in pictures)
+                {
+                    <li>
+                        <a href="@MapDatabase.ImageUrl(image)" target="_blank" rel="noopener noreferrer">
+                            <img src="@MapDatabase.ImageUrl(image, 320)" alt="@label" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                        </a>
+                        <span>@label</span>
+                    </li>
+                }
+            </ul>
+        </details>
     }
 
     void KindLegend()
@@ -252,6 +305,100 @@
                 </details>
             </div>
         </div>
+    </section>
+
+    @* Tab C: maps — hiding spots, cursed possessions, fuse box and tips. The picker shows one map at a time. *@
+    <section class="hm-card hm-stack" id="maps" aria-labelledby="maps-title" data-group-panel="maps" data-phasmo-maps>
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="maps-title">@T["Phasmo_MapsTitle"]</h2>
+        </div>
+        <p class="hm-help">@T["Phasmo_MapsLead"]</p>
+        <div class="hm-pills" role="group" aria-label="@T["Phasmo_MapsTitle"]">
+            @for (int i = 0; i < Model.Maps.Count; i++)
+            {
+                <button type="button" class="hm-pill" data-map-pick="@Model.Maps[i].Id" aria-pressed="@(i == 0 ? "true" : "false")">@Model.Maps[i].Name</button>
+            }
+        </div>
+        @for (int i = 0; i < Model.Maps.Count; i++)
+        {
+            var map = Model.Maps[i];
+            <article class="hm-map hm-stack" data-map="@map.Id" aria-labelledby="map-@map.Id" hidden="@(i != 0)">
+                <header class="hm-map__head">
+                    <h3 id="map-@map.Id">@map.Name</h3>
+                    <span class="hm-badge">@T[$"Phasmo_MapSize_{map.Size}"]</span>
+                    <span class="hm-badge hm-badge--inherit">@T["Phasmo_MapFloors", map.Floors]</span>
+                    <span class="hm-badge hm-badge--inherit">@T["Phasmo_MapRooms", map.Rooms]</span>
+                </header>
+                <div class="hm-map__grid">
+                    <section class="hm-map__part">
+                        <h4>@DashboardIcons.Render("shield") @T["Phasmo_HidingSpots", map.HidingSpots.Count]</h4>
+                        <ul class="hm-map__rooms">
+                            @foreach (var (room, count) in map.HidingRooms)
+                            {
+                                <li>@room@(count > 1 ? " ×" + count : "")</li>
+                            }
+                        </ul>
+                        @if (map.HidingCounts is { Count: 4 } counts)
+                        {
+                            <table class="hm-map__counts">
+                                <caption>@T["Phasmo_HidingOpen"]</caption>
+                                <tr>
+                                    @foreach (string id in new[] { "amateur", "intermediate", "professional", "nightmare", "insanity" })
+                                    {
+                                        <th scope="col">@T[$"Phasmo_Diff_{id}"]</th>
+                                    }
+                                </tr>
+                                <tr>
+                                    @foreach (int count in counts)
+                                    {
+                                        <td>@count</td>
+                                    }
+                                    <td>0</td>
+                                </tr>
+                            </table>
+                            <p class="hm-help">@T["Phasmo_HidingPlayers"]</p>
+                        }
+                        @{ Pictures(map.HidingPictures.Select(p => (p.Room, p.Image)).ToArray()); }
+                    </section>
+                    <section class="hm-map__part">
+                        <h4>@DashboardIcons.Render("sparkle") @T["Phasmo_CursedTitle"]</h4>
+                        <dl class="hm-map__cursed">
+                            @foreach (var spot in map.Cursed.OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item)))
+                            {
+                                <dt>@T[$"Phasmo_Cursed_{spot.Item}"]</dt>
+                                <dd>@spot.Place</dd>
+                            }
+                        </dl>
+                        @{
+                            var cursedPictures = map.Cursed.Where(spot => spot.Image is not null)
+                                .OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item))
+                                .Select(spot => (T[$"Phasmo_Cursed_{spot.Item}"].Value, spot.Image!)).ToList();
+                            if (map.CursedImage is { } all)
+                                cursedPictures.Add((T["Phasmo_CursedTitle"].Value, all));
+                            Pictures(cursedPictures);
+                        }
+                    </section>
+                    <section class="hm-map__part">
+                        <h4>@DashboardIcons.Render("bolt") @T["Phasmo_FuseBox"]</h4>
+                        <p>@(map.FuseBox ?? T["Phasmo_FuseBoxUnknown"].Value)</p>
+                        @if (map.PlanImage is { } plan)
+                        {
+                            Pictures([(T["Phasmo_MapPlan"].Value, plan)]);
+                        }
+                    </section>
+                    <section class="hm-map__part">
+                        <h4>@DashboardIcons.Render("info") @T["Phasmo_MapTips"]</h4>
+                        <ul class="hm-map__tips">
+                            @foreach (string tip in map.Tips)
+                            {
+                                <li>@tip</li>
+                            }
+                        </ul>
+                    </section>
+                </div>
+                <footer class="hm-help"><a href="@map.Source" target="_blank" rel="noopener noreferrer">@T["Phasmo_MapSource"]</a></footer>
+            </article>
+        }
     </section>
 </div>
 

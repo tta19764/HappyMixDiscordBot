@@ -2723,7 +2723,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Choose a valid schedule, day and hour.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Choose or create a channel first.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Game features</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week. Dota 2 and CS2 pages also have This week: the followed teams’ matches day by day, from the day the server’s week starts; admins can also have the week posted in each game’s esports channel.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week. Dota 2 and CS2 pages also have This week: the followed teams’ matches day by day, from the day the server’s week starts; admins can also have the week posted in each game’s esports channel. Phasmophobia also has Maps: each map’s official hiding spots, where every cursed possession spawns and tips. The CS2 page has Utility: lineup videos by map, side, grenade and landing spot; add one there or with /utility add.</value></data>
 
 <data name="Meta_Count" xml:space="preserve"><value>Heroes per lane</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Top {0}</value></data>
@@ -3056,4 +3056,105 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Esports_WeekNone" xml:space="preserve"><value>No matches this week for the followed teams.</value></data>
 <data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Followed teams, the week’s first day and the weekly post are in the server settings.</value></data>
 <data name="Esports_WeekSettings" xml:space="preserve"><value>Open settings</value></data>
+<data name="Phasmo_MapsTab" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_MapsTitle" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_MapsLead" xml:space="preserve"><value>Pick a map to see its official hiding spots, where each cursed possession spawns, the fuse box and tips. The Restricted versions use part of a map and can differ.</value></data>
+<data name="Phasmo_MapSize_small" xml:space="preserve"><value>Small</value></data>
+<data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Medium</value></data>
+<data name="Phasmo_MapSize_large" xml:space="preserve"><value>Large</value></data>
+<data name="Phasmo_MapFloors" xml:space="preserve"><value>Floors: {0}</value></data>
+<data name="Phasmo_MapRooms" xml:space="preserve"><value>Rooms: {0}</value></data>
+<data name="Phasmo_HidingSpots" xml:space="preserve"><value>Hiding spots ({0})</value></data>
+<data name="Phasmo_HidingOpen" xml:space="preserve"><value>Open hiding spots by difficulty</value></data>
+<data name="Phasmo_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
+<data name="Phasmo_CursedTitle" xml:space="preserve"><value>Cursed possessions</value></data>
+<data name="Phasmo_Cursed_mirror" xml:space="preserve"><value>Haunted Mirror</value></data>
+<data name="Phasmo_Cursed_musicbox" xml:space="preserve"><value>Music Box</value></data>
+<data name="Phasmo_Cursed_ouija" xml:space="preserve"><value>Ouija Board</value></data>
+<data name="Phasmo_Cursed_circle" xml:space="preserve"><value>Summoning Circle</value></data>
+<data name="Phasmo_Cursed_tarot" xml:space="preserve"><value>Tarot Cards</value></data>
+<data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
+<data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
+<data name="Phasmo_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Its places aren’t added as text yet: see the room plan below. The site map in the truck shows it, except on Nightmare and Insanity.</value></data>
+<data name="Phasmo_MapTips" xml:space="preserve"><value>Tips</value></data>
+<data name="Phasmo_MapSource" xml:space="preserve"><value>Source: Phasmophobia Wiki</value></data>
+<data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Game data may be out of date: check the wiki</value></data>
+<data name="Phasmo_DataCheckOk" xml:space="preserve"><value>Game data is up to date with the latest patch</value></data>
+<data name="Phasmo_DataLatestPatch" xml:space="preserve"><value>Latest patch on Steam:</value></data>
+<data name="Phasmo_DataPatchUnknown" xml:space="preserve"><value>The latest patch couldn’t be read from Steam right now.</value></data>
+<data name="Phasmo_DataStatusCheck" xml:space="preserve"><value>Check</value></data>
+<data name="Phasmo_DataStatusOk" xml:space="preserve"><value>Up to date</value></data>
+<data name="Phasmo_Data_ghosts" xml:space="preserve"><value>Ghosts</value></data>
+<data name="Phasmo_Data_maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>checked {0}, game version {1}</value></data>
+<data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>not recorded</value></data>
+<data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Only admins see this. The data is built into the bot: after a patch, compare it with the wiki and ask for an update if something changed.</value></data>
+<data name="Phasmo_MapPictures" xml:space="preserve"><value>Pictures from the wiki ({0})</value></data>
+<data name="Phasmo_MapPlan" xml:space="preserve"><value>Room plan</value></data>
+<data name="Util_Title" xml:space="preserve"><value>Utility</value></data>
+<data name="Util_Lead" xml:space="preserve"><value>Lineup videos from the server, sorted by map, side, grenade and where it lands.</value></data>
+<data name="Util_Map" xml:space="preserve"><value>Map</value></data>
+<data name="Util_AllMaps" xml:space="preserve"><value>All maps</value></data>
+<data name="Util_Side" xml:space="preserve"><value>Side</value></data>
+<data name="Util_AnySide" xml:space="preserve"><value>Any side</value></data>
+<data name="Util_Kind" xml:space="preserve"><value>Grenade</value></data>
+<data name="Util_AnyKind" xml:space="preserve"><value>Any grenade</value></data>
+<data name="Util_Kind_Smoke" xml:space="preserve"><value>Smoke</value></data>
+<data name="Util_Kind_Flash" xml:space="preserve"><value>Flash</value></data>
+<data name="Util_Kind_Molotov" xml:space="preserve"><value>Molotov</value></data>
+<data name="Util_Kind_Grenade" xml:space="preserve"><value>HE</value></data>
+<data name="Util_Kind_Decoy" xml:space="preserve"><value>Decoy</value></data>
+<data name="Util_Landing" xml:space="preserve"><value>Lands at</value></data>
+<data name="Util_From" xml:space="preserve"><value>Thrown from</value></data>
+<data name="Util_FromValue" xml:space="preserve"><value>From {0}</value></data>
+<data name="Util_PositionHint" xml:space="preserve"><value>Pick from the list or type a new name</value></data>
+<data name="Util_Optional" xml:space="preserve"><value>Optional</value></data>
+<data name="Util_Search" xml:space="preserve"><value>Search positions</value></data>
+<data name="Util_Filter" xml:space="preserve"><value>Filter</value></data>
+<data name="Util_None" xml:space="preserve"><value>No lineups here yet.</value></data>
+<data name="Util_Watch" xml:space="preserve"><value>Watch</value></data>
+<data name="Util_Open" xml:space="preserve"><value>Open link</value></data>
+<data name="Util_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Util_Save" xml:space="preserve"><value>Save</value></data>
+<data name="Util_Remove" xml:space="preserve"><value>Remove</value></data>
+<data name="Util_Unsorted" xml:space="preserve"><value>To sort</value></data>
+<data name="Util_UnsortedHelp" xml:space="preserve"><value>Videos found in the map channels. Watch one, then set its side, grenade and landing spot. Anyone can help.</value></data>
+<data name="Util_Message" xml:space="preserve"><value>Message</value></data>
+<data name="Util_MoreUnsorted" xml:space="preserve"><value>{0} more after these.</value></data>
+<data name="Util_AddTitle" xml:space="preserve"><value>Add a lineup</value></data>
+<data name="Util_AddHelp" xml:space="preserve"><value>Paste a TikTok or Instagram link. New position names are saved for the map, so others can pick them. In Discord: /utility add.</value></data>
+<data name="Util_Link" xml:space="preserve"><value>Video link</value></data>
+<data name="Util_AddButton" xml:space="preserve"><value>Add</value></data>
+<data name="Util_Add_Added" xml:space="preserve"><value>Lineup added</value></data>
+<data name="Util_Add_Duplicate" xml:space="preserve"><value>This video is already in the library</value></data>
+<data name="Util_Add_Dead" xml:space="preserve"><value>That video isn’t available anymore</value></data>
+<data name="Util_Add_NotAVideo" xml:space="preserve"><value>That isn’t a TikTok or Instagram video link</value></data>
+<data name="Util_Add_MissingDetails" xml:space="preserve"><value>Fill in the map, side, grenade and landing spot</value></data>
+<data name="Util_Saved" xml:space="preserve"><value>Lineup saved</value></data>
+<data name="Util_Removed" xml:space="preserve"><value>Lineup removed</value></data>
+<data name="Util_ScanTitle" xml:space="preserve"><value>Scan map channels</value></data>
+<data name="Util_ScanHelp" xml:space="preserve"><value>Only admins see this. Reads the map channels set above, checks each TikTok and Instagram link and keeps the working ones under To sort, with the channel’s map. Links already in the library are skipped.</value></data>
+<data name="Util_ScanCategory" xml:space="preserve"><value>Category</value></data>
+<data name="Util_ScanButton" xml:space="preserve"><value>Scan</value></data>
+<data name="Util_ScanRunning" xml:space="preserve"><value>Scanning…</value></data>
+<data name="Util_ScanDone" xml:space="preserve"><value>Last scan</value></data>
+<data name="Util_ScanCounts" xml:space="preserve"><value>{0} channels, {1} links: {2} added, {3} dead, {4} already known, {5} unchecked</value></data>
+<data name="Util_ScanStarted" xml:space="preserve"><value>Scan started</value></data>
+<data name="Util_ScanStartedHelp" xml:space="preserve"><value>Reload this page to see how far it got. Found videos appear under To sort.</value></data>
+<data name="Util_ScanNotStarted" xml:space="preserve"><value>No map channels are set, or a scan is already running</value></data>
+<data name="Util_Close" xml:space="preserve"><value>Close</value></data>
+<data name="Util_Video" xml:space="preserve"><value>Lineup video</value></data>
+<data name="Util_ChannelsTitle" xml:space="preserve"><value>Map channels</value></data>
+<data name="Util_ChannelsHelp" xml:space="preserve"><value>Only admins see this. Pick the channel that holds each map’s lineups, or create one. Links posted there are added for that map by themselves (the bot reacts ✅), and the scan reads these channels.</value></data>
+<data name="Util_ChannelsGuessed" xml:space="preserve"><value>Nothing is saved yet: channels below are guessed from their names. Check them and press Save.</value></data>
+<data name="Util_NoChannel" xml:space="preserve"><value>No channel</value></data>
+<data name="Util_CreateChannel" xml:space="preserve"><value>Create</value></data>
+<data name="Util_CreateIn" xml:space="preserve"><value>Create new channels in</value></data>
+<data name="Util_NoCategory" xml:space="preserve"><value>No category</value></data>
+<data name="Util_OtherMap" xml:space="preserve"><value>Other map name</value></data>
+<data name="Util_OtherMapChannel" xml:space="preserve"><value>Channel for the other map</value></data>
+<data name="Util_SaveChannels" xml:space="preserve"><value>Save</value></data>
+<data name="Util_ChannelsSaved" xml:space="preserve"><value>Map channels saved: {0}</value></data>
+<data name="Util_ChannelCreated" xml:space="preserve"><value>Created {0} and set it as the map channel</value></data>
 </root>

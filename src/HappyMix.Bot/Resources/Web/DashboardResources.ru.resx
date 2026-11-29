@@ -2723,7 +2723,7 @@
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Выберите правильное расписание, день и час.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Сначала выберите или создайте канал.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Игровые функции</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>Страница «Игровые функции» показывает игры с дополнительными возможностями на этом сервере — карточками, таблицей или списком, с поиском. У каждой игры своя страница с вкладками. На вкладке статистики — ваши карточки с тем же переключателем, что и на вкладках «Статистика» групп, кнопка «Обновить мою статистику» и, если запрос не удался, точная причина под «Почему?». Для Dota 2 есть также мета-герои: выберите патч, роль, ранг, порядок и минимальную частоту выбора, затем нажмите «Искать». Мета-оценка — самый низкий процент побед, который герой вероятно имеет с учётом количества игр, поэтому несколько удачных игр не выводят героя наверх; героев, которых берут меньше чем в 1% матчей, по умолчанию скрыто. На вкладке «Публикации в Discord» администраторы сервера выбирают канал (или создают #dota-meta), публикуют сразу или каждый день, раз в два дня или раз в неделю. Phasmophobia отмечена как «Скоро»: её страница уже есть, а функции появятся позже. Страницы Dota 2 и CS2 также имеют «Эта неделя»: матчи команд, за которыми следит сервер, по дням с первого дня недели сервера; администраторы могут также публиковать неделю в канале каждой игры.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>Страница «Игровые функции» показывает игры с дополнительными возможностями на этом сервере — карточками, таблицей или списком, с поиском. У каждой игры своя страница с вкладками. На вкладке статистики — ваши карточки с тем же переключателем, что и на вкладках «Статистика» групп, кнопка «Обновить мою статистику» и, если запрос не удался, точная причина под «Почему?». Для Dota 2 есть также мета-герои: выберите патч, роль, ранг, порядок и минимальную частоту выбора, затем нажмите «Искать». Мета-оценка — самый низкий процент побед, который герой вероятно имеет с учётом количества игр, поэтому несколько удачных игр не выводят героя наверх; героев, которых берут меньше чем в 1% матчей, по умолчанию скрыто. На вкладке «Публикации в Discord» администраторы сервера выбирают канал (или создают #dota-meta), публикуют сразу или каждый день, раз в два дня или раз в неделю. Phasmophobia отмечена как «Скоро»: её страница уже есть, а функции появятся позже. Страницы Dota 2 и CS2 также имеют «Эта неделя»: матчи команд, за которыми следит сервер, по дням с первого дня недели сервера; администраторы могут также публиковать неделю в канале каждой игры. У Phasmophobia также есть «Карты»: официальные укрытия каждой карты, где появляется каждый проклятый предмет, и советы. Страница CS2 имеет «Гранаты»: видео с лайнапами по карте, стороне, гранате и месту падения; добавьте там или командой /utility add.</value></data>
 <data name="Meta_Count" xml:space="preserve"><value>Героев на линию</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
 <data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Мета-герои</value></data>
@@ -3054,4 +3054,105 @@
 <data name="Esports_WeekNone" xml:space="preserve"><value>На этой неделе у команд, за которыми следит сервер, матчей нет.</value></data>
 <data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Команды, первый день недели и публикация на неделю — в настройках сервера.</value></data>
 <data name="Esports_WeekSettings" xml:space="preserve"><value>Открыть настройки</value></data>
+<data name="Phasmo_MapsTab" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_MapsTitle" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_MapsLead" xml:space="preserve"><value>Выберите карту: официальные укрытия, где появляется каждый проклятый предмет, щиток и советы. Ограниченные версии используют часть карты и могут отличаться.</value></data>
+<data name="Phasmo_MapSize_small" xml:space="preserve"><value>Маленькая</value></data>
+<data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Средняя</value></data>
+<data name="Phasmo_MapSize_large" xml:space="preserve"><value>Большая</value></data>
+<data name="Phasmo_MapFloors" xml:space="preserve"><value>Этажей: {0}</value></data>
+<data name="Phasmo_MapRooms" xml:space="preserve"><value>Комнат: {0}</value></data>
+<data name="Phasmo_HidingSpots" xml:space="preserve"><value>Укрытия ({0})</value></data>
+<data name="Phasmo_HidingOpen" xml:space="preserve"><value>Открытые укрытия по сложности</value></data>
+<data name="Phasmo_HidingPlayers" xml:space="preserve"><value>На средней сложности и выше 3 или 4 игрока могут открыть ещё одно-два.</value></data>
+<data name="Phasmo_CursedTitle" xml:space="preserve"><value>Проклятые предметы</value></data>
+<data name="Phasmo_Cursed_mirror" xml:space="preserve"><value>Проклятое зеркало</value></data>
+<data name="Phasmo_Cursed_musicbox" xml:space="preserve"><value>Музыкальная шкатулка</value></data>
+<data name="Phasmo_Cursed_ouija" xml:space="preserve"><value>Доска Уиджи</value></data>
+<data name="Phasmo_Cursed_circle" xml:space="preserve"><value>Круг призыва</value></data>
+<data name="Phasmo_Cursed_tarot" xml:space="preserve"><value>Карты Таро</value></data>
+<data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Кукла вуду</value></data>
+<data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Обезьянья лапа</value></data>
+<data name="Phasmo_FuseBox" xml:space="preserve"><value>Щиток</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Его места ещё не добавлены текстом: смотрите план комнат ниже. Схема в фургоне показывает его, кроме сложности «Кошмар» и «Безумие».</value></data>
+<data name="Phasmo_MapTips" xml:space="preserve"><value>Советы</value></data>
+<data name="Phasmo_MapSource" xml:space="preserve"><value>Источник: Phasmophobia Wiki</value></data>
+<data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Данные игры могут быть устаревшими: проверьте вики</value></data>
+<data name="Phasmo_DataCheckOk" xml:space="preserve"><value>Данные игры соответствуют последнему патчу</value></data>
+<data name="Phasmo_DataLatestPatch" xml:space="preserve"><value>Последний патч в Steam:</value></data>
+<data name="Phasmo_DataPatchUnknown" xml:space="preserve"><value>Последний патч сейчас не удалось прочитать из Steam.</value></data>
+<data name="Phasmo_DataStatusCheck" xml:space="preserve"><value>Проверить</value></data>
+<data name="Phasmo_DataStatusOk" xml:space="preserve"><value>Актуально</value></data>
+<data name="Phasmo_Data_ghosts" xml:space="preserve"><value>Призраки</value></data>
+<data name="Phasmo_Data_maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>проверено {0}, версия игры {1}</value></data>
+<data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>не указана</value></data>
+<data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Это видят только администраторы. Данные встроены в бота: после патча сравните их с вики и попросите обновление, если что-то изменилось.</value></data>
+<data name="Phasmo_MapPictures" xml:space="preserve"><value>Изображения из вики ({0})</value></data>
+<data name="Phasmo_MapPlan" xml:space="preserve"><value>План комнат</value></data>
+<data name="Util_Title" xml:space="preserve"><value>Гранаты</value></data>
+<data name="Util_Lead" xml:space="preserve"><value>Видео с лайнапами с сервера по карте, стороне, гранате и месту падения.</value></data>
+<data name="Util_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Util_AllMaps" xml:space="preserve"><value>Все карты</value></data>
+<data name="Util_Side" xml:space="preserve"><value>Сторона</value></data>
+<data name="Util_AnySide" xml:space="preserve"><value>Любая сторона</value></data>
+<data name="Util_Kind" xml:space="preserve"><value>Граната</value></data>
+<data name="Util_AnyKind" xml:space="preserve"><value>Любая граната</value></data>
+<data name="Util_Kind_Smoke" xml:space="preserve"><value>Дым</value></data>
+<data name="Util_Kind_Flash" xml:space="preserve"><value>Флешка</value></data>
+<data name="Util_Kind_Molotov" xml:space="preserve"><value>Молотов</value></data>
+<data name="Util_Kind_Grenade" xml:space="preserve"><value>Осколочная</value></data>
+<data name="Util_Kind_Decoy" xml:space="preserve"><value>Обманка</value></data>
+<data name="Util_Landing" xml:space="preserve"><value>Куда падает</value></data>
+<data name="Util_From" xml:space="preserve"><value>Откуда кидать</value></data>
+<data name="Util_FromValue" xml:space="preserve"><value>Откуда: {0}</value></data>
+<data name="Util_PositionHint" xml:space="preserve"><value>Выберите из списка или введите новое название</value></data>
+<data name="Util_Optional" xml:space="preserve"><value>Необязательно</value></data>
+<data name="Util_Search" xml:space="preserve"><value>Поиск позиций</value></data>
+<data name="Util_Filter" xml:space="preserve"><value>Фильтр</value></data>
+<data name="Util_None" xml:space="preserve"><value>Здесь пока нет лайнапов.</value></data>
+<data name="Util_Watch" xml:space="preserve"><value>Смотреть</value></data>
+<data name="Util_Open" xml:space="preserve"><value>Открыть ссылку</value></data>
+<data name="Util_Edit" xml:space="preserve"><value>Изменить</value></data>
+<data name="Util_Save" xml:space="preserve"><value>Сохранить</value></data>
+<data name="Util_Remove" xml:space="preserve"><value>Убрать</value></data>
+<data name="Util_Unsorted" xml:space="preserve"><value>Разобрать</value></data>
+<data name="Util_UnsortedHelp" xml:space="preserve"><value>Видео, найденные в каналах карт. Посмотрите и укажите сторону, гранату и место падения. Помочь может любой.</value></data>
+<data name="Util_Message" xml:space="preserve"><value>Сообщение</value></data>
+<data name="Util_MoreUnsorted" xml:space="preserve"><value>Ещё {0} после этих.</value></data>
+<data name="Util_AddTitle" xml:space="preserve"><value>Добавить лайнап</value></data>
+<data name="Util_AddHelp" xml:space="preserve"><value>Вставьте ссылку TikTok или Instagram. Новые названия позиций сохраняются для карты, чтобы другие могли их выбрать. В Discord: /utility add.</value></data>
+<data name="Util_Link" xml:space="preserve"><value>Ссылка на видео</value></data>
+<data name="Util_AddButton" xml:space="preserve"><value>Добавить</value></data>
+<data name="Util_Add_Added" xml:space="preserve"><value>Лайнап добавлен</value></data>
+<data name="Util_Add_Duplicate" xml:space="preserve"><value>Это видео уже есть в библиотеке</value></data>
+<data name="Util_Add_Dead" xml:space="preserve"><value>Это видео больше недоступно</value></data>
+<data name="Util_Add_NotAVideo" xml:space="preserve"><value>Это не ссылка на видео TikTok или Instagram</value></data>
+<data name="Util_Add_MissingDetails" xml:space="preserve"><value>Укажите карту, сторону, гранату и место падения</value></data>
+<data name="Util_Saved" xml:space="preserve"><value>Лайнап сохранён</value></data>
+<data name="Util_Removed" xml:space="preserve"><value>Лайнап убран</value></data>
+<data name="Util_ScanTitle" xml:space="preserve"><value>Сканировать каналы карт</value></data>
+<data name="Util_ScanHelp" xml:space="preserve"><value>Это видят только администраторы. Читает каналы карт, выбранные выше, проверяет каждую ссылку TikTok и Instagram и сохраняет рабочие в «Разобрать» с картой канала. Ссылки, которые уже есть в библиотеке, пропускаются.</value></data>
+<data name="Util_ScanCategory" xml:space="preserve"><value>Категория</value></data>
+<data name="Util_ScanButton" xml:space="preserve"><value>Сканировать</value></data>
+<data name="Util_ScanRunning" xml:space="preserve"><value>Сканирование…</value></data>
+<data name="Util_ScanDone" xml:space="preserve"><value>Последнее сканирование</value></data>
+<data name="Util_ScanCounts" xml:space="preserve"><value>{0} каналов, {1} ссылок: добавлено {2}, мёртвых {3}, уже известных {4}, непроверенных {5}</value></data>
+<data name="Util_ScanStarted" xml:space="preserve"><value>Сканирование началось</value></data>
+<data name="Util_ScanStartedHelp" xml:space="preserve"><value>Обновите страницу, чтобы увидеть прогресс. Найденные видео появятся в «Разобрать».</value></data>
+<data name="Util_ScanNotStarted" xml:space="preserve"><value>Каналы карт не выбраны, или сканирование уже идёт</value></data>
+<data name="Util_Close" xml:space="preserve"><value>Закрыть</value></data>
+<data name="Util_Video" xml:space="preserve"><value>Видео с лайнапом</value></data>
+<data name="Util_ChannelsTitle" xml:space="preserve"><value>Каналы карт</value></data>
+<data name="Util_ChannelsHelp" xml:space="preserve"><value>Это видят только администраторы. Выберите канал с лайнапами каждой карты или создайте его. Ссылки, отправленные туда, добавляются для этой карты сами (бот ставит ✅), а сканирование читает эти каналы.</value></data>
+<data name="Util_ChannelsGuessed" xml:space="preserve"><value>Пока ничего не сохранено: каналы ниже угаданы по названиям. Проверьте и нажмите «Сохранить».</value></data>
+<data name="Util_NoChannel" xml:space="preserve"><value>Без канала</value></data>
+<data name="Util_CreateChannel" xml:space="preserve"><value>Создать</value></data>
+<data name="Util_CreateIn" xml:space="preserve"><value>Создавать новые каналы в</value></data>
+<data name="Util_NoCategory" xml:space="preserve"><value>Без категории</value></data>
+<data name="Util_OtherMap" xml:space="preserve"><value>Название другой карты</value></data>
+<data name="Util_OtherMapChannel" xml:space="preserve"><value>Канал для другой карты</value></data>
+<data name="Util_SaveChannels" xml:space="preserve"><value>Сохранить</value></data>
+<data name="Util_ChannelsSaved" xml:space="preserve"><value>Каналы карт сохранены: {0}</value></data>
+<data name="Util_ChannelCreated" xml:space="preserve"><value>Создан {0} и выбран каналом карты</value></data>
 </root>
