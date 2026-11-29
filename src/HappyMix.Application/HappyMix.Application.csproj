@@ -15,6 +15,10 @@
     <EmbeddedResource Include="Phasmophobia\ghosts.en.json" LogicalName="HappyMix.Phasmophobia.ghosts.en.json" WithCulture="false" />
     <EmbeddedResource Include="Phasmophobia\ghosts.uk.json" LogicalName="HappyMix.Phasmophobia.ghosts.uk.json" WithCulture="false" />
     <EmbeddedResource Include="Phasmophobia\ghosts.ru.json" LogicalName="HappyMix.Phasmophobia.ghosts.ru.json" WithCulture="false" />
+    <!-- The maps (hiding spots, cursed possessions, tips), read by MapDatabase. -->
+    <EmbeddedResource Include="Phasmophobia\maps.en.json" LogicalName="HappyMix.Phasmophobia.maps.en.json" WithCulture="false" />
+    <EmbeddedResource Include="Phasmophobia\maps.uk.json" LogicalName="HappyMix.Phasmophobia.maps.uk.json" WithCulture="false" />
+    <EmbeddedResource Include="Phasmophobia\maps.ru.json" LogicalName="HappyMix.Phasmophobia.maps.ru.json" WithCulture="false" />
   </ItemGroup>
 
   <PropertyGroup>

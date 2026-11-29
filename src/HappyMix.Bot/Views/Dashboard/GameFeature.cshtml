@@ -56,6 +56,11 @@
     {
         <a class="hm-tab-c-week" href="#week" data-tab="week">@DashboardIcons.Render("calendar")@T["Esports_WeekTab"]</a>
     }
+    @if (Model.Game == GameFeatureCatalog.Cs2)
+    {
+        @* The utility library is its own page. *@
+        <a class="hm-tab-c-utility" href="/game-features/@Model.GuildId/cs2/utility">@DashboardIcons.Render("sparkle")@T["Util_Title"]</a>
+    }
     @if (dota)
     {
         <a class="hm-tab-c-meta" href="#meta" data-tab="meta">@DashboardIcons.Render("trophy")@T["Meta_Tab"]</a>

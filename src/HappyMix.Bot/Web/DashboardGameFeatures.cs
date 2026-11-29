@@ -20,7 +20,7 @@ public static class GameFeatureCatalog
 {
     public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "meta", "recaps", "digest"]);
     public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest"]);
-    public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder"]);
+    public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder", "maps"]);
     public static readonly IReadOnlyList<GameFeatureInfo> All = [Dota2, Cs2, Phasmophobia];
 
     public static GameFeatureInfo? Find(string? key) => All.FirstOrDefault(game => string.Equals(game.Key, key, StringComparison.OrdinalIgnoreCase));
@@ -51,8 +51,12 @@ public sealed record GameFeaturesPage(ulong GuildId, string GuildName, bool IsAd
 /// contract can show for it (see <see cref="EvidenceFinder.ShownSets"/>), so the page filters instantly with the
 /// server's rules instead of a copy of them in JavaScript.
 /// </summary>
-public sealed record PhasmophobiaPage(ulong GuildId, string GuildName, bool IsAdmin, GameFeatureInfo Game, IReadOnlyList<Ghost> Ghosts)
+public sealed record PhasmophobiaPage(ulong GuildId, string GuildName, bool IsAdmin, GameFeatureInfo Game, IReadOnlyList<Ghost> Ghosts,
+    IReadOnlyList<PhasmoMap> Maps)
 {
+    /// <summary>For admins: the newest patch on Steam (null when it couldn't be read) and whether each data set needs a look.</summary>
+    public PhasmoDataReport? DataReport { get; init; }
+
     public string Url => $"/game-features/{GuildId}/{Game.Key}";
 
     private static readonly System.Text.Json.JsonSerializerOptions Json = new(System.Text.Json.JsonSerializerDefaults.Web);
@@ -127,8 +131,20 @@ public sealed partial class DashboardController
             return NotFound();
         RememberServer(guildId);
         if (info == GameFeatureCatalog.Phasmophobia)
-            return View("Phasmophobia", new PhasmophobiaPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info,
-                GhostDatabase.For(System.Globalization.CultureInfo.CurrentUICulture)));
+        {
+            bool admin = member.GuildPermissions.Administrator;
+            var culture = System.Globalization.CultureInfo.CurrentUICulture;
+            PhasmoDataReport? report = null;
+            if (admin)
+            {
+                var latest = await HttpContext.RequestServices.GetRequiredService<HappyMix.Bot.Services.PhasmoPatches>().LatestAsync(HttpContext.RequestAborted);
+                report = new PhasmoDataReport(latest, PhasmoDataChecks.All.Select(check => HappyMix.Bot.Services.DataCheckStatus.For(check, latest)).ToArray());
+            }
+            return View("Phasmophobia", new PhasmophobiaPage(guildId, GuildName(guildId), admin, info, GhostDatabase.For(culture), MapDatabase.For(culture))
+            {
+                DataReport = report
+            });
+        }
 
         GameFeatures data;
         bool searched = patch is not null || role is not null || rank is not null || sort is not null || minPick is not null;
@@ -255,4 +271,10 @@ public sealed partial class DashboardController
         string key = GameFeatureCatalog.Find(game)?.Key ?? GameFeatureCatalog.Dota2.Key;
         return Redirect($"/game-features/{guildId}/{key}#{anchor}");
     }
+}
+
+/// <summary>The admin card on the Phasmophobia page: the newest game patch and whether the built-in data needs re-checking.</summary>
+public sealed record PhasmoDataReport(HappyMix.Bot.Services.GamePatch? Patch, IReadOnlyList<HappyMix.Bot.Services.DataCheckStatus> Checks)
+{
+    public bool NeedsCheck => Checks.Any(check => check.NeedsCheck);
 }

@@ -87,7 +87,7 @@ if (typeof document !== "undefined") {
         const nameList = ids => ids.map(id => names[id]).join(", ");
         const collator = new Intl.Collator(document.documentElement.lang || undefined, { sensitivity: "base" });
 
-        const buttons = [...root.querySelectorAll("[data-evidence]")];
+        const buttons = [...root.querySelectorAll("button[data-evidence]")];
         const difficulty = root.querySelector("[data-phasmo-difficulty]");
         const custom = root.querySelector("[data-phasmo-custom]");
         const customCount = root.querySelector("[data-phasmo-count]");
@@ -211,4 +211,14 @@ if (typeof document !== "undefined") {
         search.addEventListener("input", render);
         render();
     })();
+}
+
+// Maps tab: the picker shows one map at a time.
+for (const maps of document.querySelectorAll("[data-phasmo-maps]")) {
+    const picks = [...maps.querySelectorAll("[data-map-pick]")];
+    for (const pick of picks)
+        pick.addEventListener("click", () => {
+            for (const other of picks) other.setAttribute("aria-pressed", String(other === pick));
+            for (const map of maps.querySelectorAll("[data-map]")) map.hidden = map.dataset.map !== pick.dataset.mapPick;
+        });
 }

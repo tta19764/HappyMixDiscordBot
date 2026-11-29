@@ -67,7 +67,9 @@ public static class DependencyInjection
             // GuildPresences (privileged) only when Live should read Discord "Playing" statuses: it must also be switched on
             // in the Discord Developer Portal, or Discord refuses the connection.
             GatewayIntents = GatewayIntents.Guilds | GatewayIntents.GuildVoiceStates | GatewayIntents.GuildMessagePolls
-                | (LivePresenceWatcher.Enabled(configuration) ? GatewayIntents.GuildPresences : GatewayIntents.None),
+                | (LivePresenceWatcher.Enabled(configuration) ? GatewayIntents.GuildPresences : GatewayIntents.None)
+                // GuildMessages + MessageContent (privileged) let links posted in CS2 map channels go into the utility library.
+                | (UtilityChannelWatcher.Enabled(configuration) ? GatewayIntents.GuildMessages | GatewayIntents.MessageContent : GatewayIntents.None),
             LogGatewayIntentWarnings = true
         });
 
@@ -90,6 +92,15 @@ public static class DependencyInjection
         });
         services.AddSingleton<SteamArt>();
         services.AddSingleton<GameNewsService>();
+        services.AddSingleton<PhasmoPatches>();
+        // Utility video links: redirects are read, not followed, so a TikTok short link shows where it goes.
+        services.AddHttpClient(UtilityLibrary.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; HappyMixBot/1.0)");
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+        services.AddSingleton<UtilityLibrary>();
+        services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway, DiscordGameNewsGateway>();
         services.AddSingleton<DiscordLiveNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());

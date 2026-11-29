@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "tanglewood",
+    "name": "6 Tanglewood Drive",
+    "size": "small",
+    "floors": 2,
+    "rooms": 12,
+    "hidingSpots": [
+      "Foyer",
+      "Foyer",
+      "Hobby Room",
+      "Ensuite",
+      "Garage",
+      "Basement"
+    ],
+    "hidingCounts": [
+      6,
+      4,
+      3,
+      2
+    ],
+    "hidingImages": [
+      "2/23/Tanglewood_Foyer_1_available.png",
+      "a/ae/Tanglewood_Foyer_2_available.png",
+      "c/c7/Tanglewood_Hobby_Room_available.png",
+      "f/fa/Tanglewood_Ensuite_available.png",
+      "a/a3/Tanglewood_Garage_available.png",
+      "1/1e/Tanglewood_Basement_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Foyer, on the wall next to the Master Bedroom door",
+        "image": "6/63/Tanglewood-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Master Bedroom, in the attached closet",
+        "image": "a/a3/Tanglewood-Music2.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Basement, on the train table",
+        "image": "2/25/Tanglewood-Ouija2.png"
+      },
+      {
+        "item": "circle",
+        "place": "Basement",
+        "image": "4/44/Tanglewood-Circle2.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Living Room, on the table next to the couch",
+        "image": "4/4c/Tanglewood-Cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Nancy's Room, in front of the big teddy bear",
+        "image": "6/67/Tanglewood-Doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Garage, on the wheelbarrow",
+        "image": "7/73/Tanglewood-Paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Closet doors have slats: you can watch a hunting ghost through them, but it can't see you.",
+      "Loop around the train table, the dining table, the car in the garage or the living room coffee table."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/6_Tanglewood_Drive",
+    "cursedImage": null,
+    "planImage": "c/cd/Rooms_Tanglewood.png"
+  },
+  {
+    "id": "edgefield",
+    "name": "42 Edgefield Road",
+    "size": "small",
+    "floors": 3,
+    "rooms": 16,
+    "hidingSpots": [
+      "Utility",
+      "Garage",
+      "Upstairs Hallway",
+      "Upstairs Hallway",
+      "Small Blue Bedroom",
+      "Large Blue Bedroom",
+      "Master Bedroom",
+      "Master Bedroom",
+      "Basement"
+    ],
+    "hidingCounts": [
+      9,
+      6,
+      4,
+      2
+    ],
+    "hidingImages": [
+      "3/3c/Edgefield_Utility_available.png",
+      "0/05/Edgefield_Garage_available.png",
+      "c/c7/Edgefield_Upstairs_Hallway_1_available.png",
+      "4/4f/Edgefield_Upstairs_Hallway_2_available.png",
+      "d/d8/Edgefield_Small_Blue_Bedroom_available.png",
+      "4/42/Edgefield_Large_Blue_Bedroom_available.png",
+      "d/d6/Edgefield_Master_Bedroom_1_available.png",
+      "0/0b/Edgefield_Master_Bedroom_2_available.png",
+      "d/d8/Edgefield_Basement_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Hallway, in front of the stairs to the second floor",
+        "image": "f/fa/Hauntedmirror_edgefield_hallway.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Living Room, on the table with a lamp",
+        "image": "0/09/Musicbox_edgefield_livingroom.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Utility, under a metal rack",
+        "image": "f/fb/Ouija_edgefield_utility.png"
+      },
+      {
+        "item": "circle",
+        "place": "Basement, in the segmented room",
+        "image": "8/8f/Summoningcircle_edgefield_basement.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Foyer, on the table at the front",
+        "image": "6/65/Tarotcards_edgefield_hallway.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Large Blue Bedroom, on the bed",
+        "image": "d/d1/Voodoodoll_edgefield_largebluebedroom.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Nursery, on top of the blue dresser",
+        "image": "a/a0/Monkeypaw_edgefield.jpeg"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Unofficial spots that are never blocked: behind the cupboard at the end of the hallway, behind the living room bookshelf, behind the basement shelves."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/42_Edgefield_Road",
+    "cursedImage": null,
+    "planImage": "8/8f/Rooms_Edgefield.png"
+  },
+  {
+    "id": "ridgeview",
+    "name": "10 Ridgeview Court",
+    "size": "small",
+    "floors": 3,
+    "rooms": 16,
+    "hidingSpots": [
+      "Living Room",
+      "Master Bedroom",
+      "Garage",
+      "Garage",
+      "Upstairs Hallway",
+      "Upstairs Hallway",
+      "Upstairs Hallway",
+      "Boy's Bedroom",
+      "Basement",
+      "Basement"
+    ],
+    "hidingCounts": null,
+    "hidingImages": [
+      "3/39/Ridgeview_Living_Room_available.png",
+      "8/81/Ridgeview_Master_Bedroom_available.png",
+      "e/e8/Ridgeview_Garage_1_available.png",
+      "8/8a/Ridgeview_Garage_2_available.png",
+      "7/75/Ridgeview_Upstairs_Hallway_1_available.png",
+      "7/76/Ridgeview_Upstairs_Hallway_2_available.png",
+      "5/5c/Ridgeview_Upstairs_Hallway_3_available.png",
+      "4/4d/Ridgeview_Boys_Bedroom_available.png",
+      "d/d9/Ridgeview_Basement_1_available.png",
+      "d/d0/Ridgeview_Basement_2_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Hallway, above the lamp near the stairs",
+        "image": "a/a8/Hauntedmirror_ridgeview_hallway_0.6.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Girls Bedroom, on the table",
+        "image": "3/36/Musicbox_ridgeview_girlsbedroom.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Utility, on the shelf",
+        "image": "f/f8/Ouija_ridgeview_utility.png"
+      },
+      {
+        "item": "circle",
+        "place": "Basement, in front of the stairs",
+        "image": "0/01/Summoningcircle_ridgeview_basement.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Foyer, on the table next to the entrance",
+        "image": "5/5d/Tarotcards_ridgeview_foyer_0.6.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Hallway, on the bench",
+        "image": "4/40/Voodoodoll_ridgeview_hallway.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Boys Bedroom, on a table",
+        "image": "6/64/Monkeypaw_ridgeview.jpg"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Unofficial spots: behind the kitchen fridge, behind the hallway piano or computer.",
+      "Loop around the dining table or the basement shelves (the shelves opposite a fuse box spot are easiest)."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/10_Ridgeview_Court",
+    "cursedImage": null,
+    "planImage": "5/51/Rooms_Ridgeview.png"
+  },
+  {
+    "id": "nells-diner",
+    "name": "Nell's Diner",
+    "size": "small",
+    "floors": 1,
+    "rooms": 14,
+    "hidingSpots": [
+      "Hallway",
+      "Break Room",
+      "Storage",
+      "Cooler Room"
+    ],
+    "hidingCounts": [
+      4,
+      4,
+      3,
+      2
+    ],
+    "hidingImages": [
+      "5/50/Nells_Hallway_available.png",
+      "c/cb/Nells_Break_Room_available.png",
+      "c/c0/Nells_Storage_available.png",
+      "f/fb/Nells_Cooler_Room_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Break Room",
+        "image": "f/f0/NellsDiner-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Manager's Office",
+        "image": "c/ca/NellsDiner-Box.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Janitors Closet",
+        "image": "4/44/NellsDiner-Ouija.png"
+      },
+      {
+        "item": "circle",
+        "place": "Men's Bathroom",
+        "image": "1/10/NellsDiner-Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Counter Area",
+        "image": "c/cc/NellsDiner-Tarot.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Dining Area",
+        "image": "9/96/NellsDiner-Voodoo.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Kitchen",
+        "image": "6/66/NellsDiner-Paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Loop around the kitchen island, the dining area or the counter.",
+      "With the power on, the Cooler Room is cooled to 1 °C instead of heated: don't mistake it for freezing temperatures."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Nell%27s_Diner",
+    "cursedImage": null,
+    "planImage": "b/bd/Rooms_Nells_Diner.png"
+  },
+  {
+    "id": "grafton",
+    "name": "Grafton Farmhouse",
+    "size": "small",
+    "floors": 3,
+    "rooms": 14,
+    "hidingSpots": [
+      "Kitchen",
+      "Utility Room",
+      "Dining Room",
+      "Work Room",
+      "Upstairs Hallway",
+      "Master Bedroom",
+      "Child Bedroom",
+      "Twin Bedroom",
+      "Attic"
+    ],
+    "hidingCounts": [
+      9,
+      7,
+      5,
+      4
+    ],
+    "hidingImages": [
+      "6/66/Grafton_Kitchen_available.png",
+      "5/51/Grafton_Utility_available.png",
+      "c/c5/Grafton_Dining_Room_available.png",
+      "8/82/Grafton_Work_Room_available.png",
+      "8/8a/Grafton_Upstairs_Hallway_available.png",
+      "5/58/Grafton_Master_Bedroom_available.png",
+      "f/fa/Grafton_Child_Bedroom_available.png",
+      "a/a8/Grafton_Twin_Bedroom_available.png",
+      "f/f6/Grafton_Attic_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Master Bedroom",
+        "image": "e/e8/Grafton-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Twin Bedroom",
+        "image": "3/3d/Grafton-Box.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Attic",
+        "image": "3/3d/Grafton-Ouija.png"
+      },
+      {
+        "item": "circle",
+        "place": "Child Bedroom",
+        "image": "0/03/Grafton-Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Library",
+        "image": "7/7e/Grafton-Tarot.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Work Room",
+        "image": "1/1c/Grafton-Voodoo.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Dining Room",
+        "image": "3/30/Grafton-Paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Loop around the kitchen island, the living room piano or the dining table.",
+      "Some rooms aren't warmed by the power and stay at the weather's temperature."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Grafton_Farmhouse",
+    "cursedImage": null,
+    "planImage": "3/37/Rooms_Grafton.png"
+  },
+  {
+    "id": "willow",
+    "name": "13 Willow Street",
+    "size": "small",
+    "floors": 2,
+    "rooms": 10,
+    "hidingSpots": [
+      "Living Room",
+      "Kitchen",
+      "Gym",
+      "Master Bedroom",
+      "Master Bedroom",
+      "Studio",
+      "Basement Bar",
+      "Basement Utility"
+    ],
+    "hidingCounts": [
+      8,
+      5,
+      3,
+      1
+    ],
+    "hidingImages": [
+      "2/2f/Willow_Living_Room_available.png",
+      "9/95/Willow_Kitchen_available.png",
+      "8/85/Willow_Gym_available.png",
+      "0/0b/Willow_Master_Bedroom_1_available.png",
+      "9/9a/Willow_Master_Bedroom_2_available.png",
+      "8/8f/Willow_Studio_available.png",
+      "6/61/Willow_Basement_Bar_available.png",
+      "d/da/Willow_Basement_Utility_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Gym, on the wall between the main room and the bathroom",
+        "image": "6/63/Willow-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Living Room, in a bookcase",
+        "image": "f/f0/Willow-MusicBox.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Basement Living Room, on a cabinet next to the Basement Utility door",
+        "image": "6/60/Willow-Ouija.png"
+      },
+      {
+        "item": "circle",
+        "place": "Kitchen",
+        "image": "5/5f/Willow-Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Basement Bar, on the end table between two armchairs",
+        "image": "3/38/Willow-Cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Master Bedroom, on the cat cave in a corner",
+        "image": "0/07/Willow-Voodoo.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Studio, in a bookcase",
+        "image": "3/3b/Willow-Monkey.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Loop around the dining table or the living room couch."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/13_Willow_Street",
+    "cursedImage": null,
+    "planImage": "f/f6/Rooms_Willow.png"
+  },
+  {
+    "id": "woodwind",
+    "name": "Camp Woodwind",
+    "size": "small",
+    "floors": 1,
+    "rooms": 11,
+    "hidingSpots": [
+      "Campfire",
+      "Picnic Area",
+      "Picnic Area",
+      "Yellow Tent",
+      "Kids' Area",
+      "Kids' Area",
+      "Food Tent"
+    ],
+    "hidingCounts": [
+      7,
+      5,
+      3,
+      2
+    ],
+    "hidingImages": [
+      "3/39/CWW_Campfire_available.png",
+      "4/42/CWW_Picnic_1_available.png",
+      "1/1a/CWW_Picnic_2_available.png",
+      "5/55/CWW_Yellow_Tent_available.png",
+      "2/27/CWW_Kids_Area_1_available.png",
+      "6/65/CWW_Kids_Area_2_available.png",
+      "b/bc/CWW_Food_Tent_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Campfire, leaning on the tree with string lights",
+        "image": "d/d8/Woodwind_Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Yellow Tent",
+        "image": "4/43/Woodwind_MusicBox.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Games Tent",
+        "image": "2/2e/Woodwind_Ouija.png"
+      },
+      {
+        "item": "circle",
+        "place": "Food Tent",
+        "image": "a/ab/Woodwind_Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Picnic Area, on a picnic table",
+        "image": "d/d2/Woodwind_Tarot.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "In front of the small cyan tent next to the Red Tent",
+        "image": "1/11/Woodwind_Voodoo.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Lovers Bench, left side, next to the marshmallow sticks",
+        "image": "9/9a/Woodwind_MonkeyPaw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Risky spots the ghost often walks into: the cooler boxes by the White Tent, behind the boxes in the Food Tent, the barrels by the Games Tent.",
+      "Safer: hide in the small tents."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Camp_Woodwind",
+    "cursedImage": null,
+    "planImage": "7/78/Rooms_Camp_Woodwind.png"
+  },
+  {
+    "id": "point-hope",
+    "name": "Point Hope",
+    "size": "medium",
+    "floors": 10,
+    "rooms": 16,
+    "hidingSpots": [
+      "Entry Hallway",
+      "Entry Bathroom",
+      "Living Room",
+      "Living Room",
+      "Living Room",
+      "Kitchen",
+      "Dining Room",
+      "Master Bedroom",
+      "Child Bedroom",
+      "Maintenance Room",
+      "Lantern Room Bottom"
+    ],
+    "hidingCounts": [
+      11,
+      8,
+      7,
+      5
+    ],
+    "hidingImages": [
+      "7/7e/PH_Entry_Hallway_available.png",
+      "9/96/PH_Entry_Bathroom_available.png",
+      "a/a7/PH_Living_Room_1_available.png",
+      "0/01/PH_Living_Room_2_available.png",
+      "9/91/PH_Living_Room_3_available.png",
+      "5/52/PH_Kitchen_available.png",
+      "5/58/PH_Dining_Room_available.png",
+      "8/88/PH_Master_Bedroom_available.png",
+      "d/da/PH_Child_Bedroom_available.png",
+      "1/12/PH_Maintenance_Room_available.png",
+      "4/48/PH_Lantern_Bottom_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Dining Room, beside a cupboard",
+        "image": "6/63/PH-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Master Bedroom, on the vanity table",
+        "image": "b/bc/PH-Box.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Games Room, on a shelf",
+        "image": "2/2c/PH-Ouija.png"
+      },
+      {
+        "item": "circle",
+        "place": "Bathroom floor",
+        "image": "5/5f/PH-Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Living Room, on the table between two couches",
+        "image": "2/2e/PH-Cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Child Bedroom, on a wooden chest of drawers",
+        "image": "6/62/PH-Doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Maintenance Room, on the desk with the wooden horse",
+        "image": "9/9d/PH-Paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "A lighthouse: many small floors joined by one staircase, so the ghost is often close.",
+      "Restricted version: a small map using part of the lighthouse; cursed items are in other places."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Point_Hope",
+    "cursedImage": null,
+    "planImage": "1/11/Rooms_Point_Hope.png"
+  },
+  {
+    "id": "bleasdale",
+    "name": "Bleasdale Farmhouse",
+    "size": "medium",
+    "floors": 3,
+    "rooms": 21,
+    "hidingSpots": [
+      "Foyer",
+      "Utility Room",
+      "Upstairs Hallway",
+      "Master Bedroom",
+      "Study",
+      "Attic Space",
+      "Attic Bedroom",
+      "Garden",
+      "Side Path"
+    ],
+    "hidingCounts": [
+      9,
+      8,
+      6,
+      5
+    ],
+    "hidingImages": [
+      "e/ef/Bleasdale_Foyer_available.png",
+      "e/e8/Bleasdale_Utility_available.png",
+      "1/18/Bleasdale_Upstairs_Hallway_available.png",
+      "4/4f/Bleasdale_Master_Bedroom_available.png",
+      "2/28/Bleasdale_Study_available.png",
+      "a/a9/Bleasdale_Attic_Space_available.png",
+      "c/c8/Bleasdale_Attic_Bedroom_available.png",
+      "a/ad/Bleasdale_Garden_available.png",
+      "f/fa/Bleasdale_Side_Path_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Trophy Room, by a cabinet",
+        "image": "8/8c/Bleasdalereworked_mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Tea Room, on the shelf",
+        "image": "6/60/Bleasdalereworked_box.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Living Room, next to a couch",
+        "image": "0/01/Bleasdalereworked_board.png"
+      },
+      {
+        "item": "circle",
+        "place": "Utility Room",
+        "image": "7/7a/Bleasdalereworked_circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Attic Bedroom, on the table",
+        "image": "7/7c/Bleasdalereworked_cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Master Bedroom, in front of the bed",
+        "image": "e/e0/Bleasdalereworked_doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Study, on a bookshelf",
+        "image": "a/a8/Bleasdalereworked_paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Loop around the Trophy Room display cases, the dining table or the living room couches.",
+      "The Garden Porch, Garden and Side Path are part of the investigation area."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Bleasdale_Farmhouse",
+    "cursedImage": null,
+    "planImage": "0/03/Rooms_Bleasdale.png"
+  },
+  {
+    "id": "prison",
+    "name": "Prison",
+    "size": "medium",
+    "floors": 2,
+    "rooms": 31,
+    "hidingSpots": [
+      "Entrance",
+      "Cafeteria",
+      "Infirmary",
+      "Cafeteria Security"
+    ],
+    "hidingCounts": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "hidingImages": [
+      "6/6c/Prison_Entrance_available.png",
+      "7/7f/Prison_Cafeteria_available.png",
+      "0/0f/Prison_Infirmary_available.png",
+      "6/60/Prison_Cafeteria_Security_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Entrance hallway, under a row of chairs",
+        "image": "e/e6/Prison-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Entrance hallway, in the black crate",
+        "image": "9/92/Prison-Music_.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Entrance hallway, on the floor behind the table with the crates",
+        "image": "8/81/Prison-Board.png"
+      },
+      {
+        "item": "circle",
+        "place": "Entrance hallway, at the end",
+        "image": "3/3b/Prison-Circle_.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Entrance hallway, in the blue crate",
+        "image": "d/dc/Prison-Cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Entrance hallway, on the table between the crates",
+        "image": "6/69/Prison-Doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Entrance hallway, beside the blue crate on the table",
+        "image": "d/d3/Monkeypaw_prison.jpg"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "All cursed items are together in the entrance hallway.",
+      "Very few official hiding spots: plan where to run before the first hunt."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Prison",
+    "cursedImage": null,
+    "planImage": "0/04/Rooms_Prison.png"
+  },
+  {
+    "id": "maple-lodge",
+    "name": "Maple Lodge Campsite",
+    "size": "medium",
+    "floors": 3,
+    "rooms": 28,
+    "hidingSpots": [
+      "Entrance",
+      "Campsite A",
+      "Campsite A",
+      "Campsite A",
+      "Campsite A",
+      "Campsite A",
+      "Staff Storage Area",
+      "Staff Storage Area",
+      "Campsite B",
+      "Campsite B",
+      "Campsite B",
+      "Campsite B",
+      "North East Path",
+      "Picnic Area",
+      "Cabin Bedroom"
+    ],
+    "hidingCounts": [
+      15,
+      11,
+      8,
+      4
+    ],
+    "hidingImages": [
+      "8/8d/MLC_Entrance_available.png",
+      "9/9e/MLC_Campsite_A_1_available.png",
+      "d/dc/MLC_Campsite_A_2_available.png",
+      "b/ba/MLC_Campsite_A_3_available.png",
+      "7/75/MLC_Campsite_A_4_available.png",
+      "8/8a/MLC_Campsite_A_5_available.png",
+      "1/18/MLC_Staff_Storage_1_available.png",
+      "e/ec/MLC_Staff_Storage_2_available.png",
+      "4/41/MLC_Campsite_B_1_available.png",
+      "6/6c/MLC_Campsite_B_2_available.png",
+      "9/9a/MLC_Campsite_B_3_available.png",
+      "3/31/MLC_Campsite_B_4_available.png",
+      "a/a5/MLC_North_East_Path_available.png",
+      "3/35/MLC_Picnic_available.png",
+      "4/4a/MLC_Cabin_Bedroom_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Reception Building",
+        "image": "8/8f/Maple-rework-mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Campfire B, on a cut log",
+        "image": "8/8b/Maple-rework-musicbox.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Cleaning Closet, on the shelf",
+        "image": "9/95/Maple-rework-board.png"
+      },
+      {
+        "item": "circle",
+        "place": "Cabin Kitchen",
+        "image": "b/bb/Maple-rework-circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Picnic Area, on the table with poker cards",
+        "image": "0/07/Maple-rework-tarot-cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Campfire A, leaning against a log",
+        "image": "a/af/Maple-rework-doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Staff Storage Area, on a barrel",
+        "image": "3/3c/Maple-rework-paw.png"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "Long loop: Reception Building, Campsite B and Staff Storage Area. Picnic tables loop too.",
+      "Restroom toilet stalls are decent hiding: the ghost rarely walks into them."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Maple_Lodge_Campsite",
+    "cursedImage": null,
+    "planImage": "b/bc/Rooms_Maple_Lodge.png"
+  },
+  {
+    "id": "brownstone",
+    "name": "Brownstone High School",
+    "size": "large",
+    "floors": 2,
+    "rooms": 64,
+    "hidingSpots": [
+      "Library",
+      "Classroom 6",
+      "Classroom 8",
+      "Classroom 11",
+      "Classroom 12",
+      "Classroom 15",
+      "Downstairs Boys' Bathroom",
+      "Downstairs Male Teachers' Bathroom",
+      "Downstairs Girls' Bathroom",
+      "Downstairs Female Teachers' Bathroom",
+      "Classroom 20",
+      "Classroom 27",
+      "Classroom 31",
+      "Classroom 33",
+      "Classroom 36",
+      "Science Classroom 3",
+      "Science Classroom 4",
+      "Upstairs Boys' Bathroom",
+      "Upstairs Male Teachers' Bathroom",
+      "Upstairs Girls' Bathroom",
+      "Upstairs Female Teachers' Bathroom"
+    ],
+    "hidingCounts": [
+      21,
+      17,
+      13,
+      5
+    ],
+    "hidingImages": [
+      "0/01/BHS_Library_available.png",
+      "6/63/BHS_Classroom_6_available.png",
+      "1/15/BHS_Classroom_8_available.png",
+      "6/65/BHS_Classroom_11_available.png",
+      "0/02/BHS_Classroom_12_available.png",
+      "0/06/BHS_Classroom_15_available.png",
+      "9/90/BHS_Downstairs_Boys_available.png",
+      "a/aa/BHS_Downstairs_Male_available.png",
+      "a/a4/BHS_Downstairs_Girls_available.png",
+      "8/83/BHS_Downstairs_Female_available.png",
+      "c/c0/BHS_Classroom_20_available.png",
+      "9/96/BHS_Classroom_27_available.png",
+      "1/1d/BHS_Classroom_31_available.png",
+      "a/a2/BHS_Classroom_33_available.png",
+      "d/d1/BHS_Classroom_36_available.png",
+      "8/8d/BHS_Science_3_available.png",
+      "6/6a/BHS_Science_4_available.png",
+      "f/f0/BHS_Upstairs_Boys_available.png",
+      "c/c0/BHS_Upstairs_Male_available.png",
+      "e/ee/BHS_Upstairs_Girls_available.png",
+      "7/7f/BHS_Upstairs_Female_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "mirror",
+        "place": "Lobby, behind the right column",
+        "image": "1/11/School-Mirror.png"
+      },
+      {
+        "item": "musicbox",
+        "place": "Lobby, on a bench along the right wall",
+        "image": "1/1e/School-Music.png"
+      },
+      {
+        "item": "ouija",
+        "place": "Lobby, behind the left column",
+        "image": "a/a8/School-Board.png"
+      },
+      {
+        "item": "circle",
+        "place": "Lobby, at the end",
+        "image": "2/23/School-Circle.png"
+      },
+      {
+        "item": "tarot",
+        "place": "Lobby, on a bench along the left wall",
+        "image": "2/2b/School-Cards.png"
+      },
+      {
+        "item": "voodoo",
+        "place": "Lobby, on a bench at the end",
+        "image": "e/eb/School-Doll.png"
+      },
+      {
+        "item": "monkeypaw",
+        "place": "Lobby, on a box in front of the right column",
+        "image": "d/d9/Monkeypaw_brownstone.jpg"
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "All cursed items are in the Lobby (the Restricted versions use other places).",
+      "The map is big: staying far from the ghost is often safer than hiding."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Brownstone_High_School",
+    "cursedImage": null,
+    "planImage": "0/02/Rooms_Brownstone_High_School.png"
+  },
+  {
+    "id": "sunny-meadows",
+    "name": "Sunny Meadows Mental Institution",
+    "size": "large",
+    "floors": 2,
+    "rooms": 69,
+    "hidingSpots": [
+      "Manager's Office",
+      "Infirmary",
+      "West Visitors' Room",
+      "Classroom",
+      "Utility Room",
+      "Servants' Room 2",
+      "Servant Dining Room",
+      "Boiler House",
+      "Male Room 1",
+      "Male Wing",
+      "Male Wing",
+      "Male Wing",
+      "Male Day Room",
+      "Male Dorm Room",
+      "Female Room 4",
+      "Female Wing",
+      "Female Wing",
+      "Female Day Room",
+      "Female Dorm Room",
+      "Basement Corridor",
+      "Matron Office",
+      "Basement Storage",
+      "Hospital Room 2",
+      "Operating Room",
+      "Morgue",
+      "Morgue",
+      "Basement East Corridor",
+      "Restricted Area"
+    ],
+    "hidingCounts": [
+      28,
+      26,
+      25,
+      23
+    ],
+    "hidingImages": [
+      "2/20/SM_Managers_available.png",
+      "b/b4/SM_Infirmary_available.png",
+      "c/c5/SM_West_Visitors_available.png",
+      "b/b9/SM_Classroom_available.png",
+      "c/c5/SM_Utility_available.png",
+      "a/a7/SM_Servants_Room_available.png",
+      "9/99/SM_Servants_Dining_available.png",
+      "3/33/SM_Boiler_available.png",
+      "7/77/SM_Male_Room_1_available.png",
+      "c/c9/SM_Male_Wing_1_available.png",
+      "0/01/SM_Male_Wing_2_available.png",
+      "d/db/SM_Male_Wing_3_available.png",
+      "3/34/SM_Male_Day_available.png",
+      "a/a2/SM_Male_Dorm_available.png",
+      "6/62/SM_Female_Room_4_available.png",
+      "8/85/SM_Female_Wing_1_available.png",
+      "a/a7/SM_Female_Wing_2_available.png",
+      "e/ee/SM_Female_Day_available.png",
+      "3/38/SM_Female_Dorm_available.png",
+      "3/32/SM_Basement_Corridor_available.png",
+      "1/12/SM_Matron_available.png",
+      "5/52/SM_Basement_Storage_available.png",
+      "6/64/SM_Hospital_Room_2_available.png",
+      "9/95/SM_Operating_available.png",
+      "2/2c/SM_Morgue_1_available.png",
+      "0/04/SM_Morgue_2_available.png",
+      "b/ba/SM_Basement_East_Corridor_available.png",
+      "d/d8/SM_Restricted_Area_available.png"
+    ],
+    "cursed": [
+      {
+        "item": "monkeypaw",
+        "place": "Chapel, at the foot of the large crucifix",
+        "image": null
+      },
+      {
+        "item": "circle",
+        "place": "Chapel, in the middle",
+        "image": null
+      },
+      {
+        "item": "mirror",
+        "place": "Chapel, around the Summoning Circle",
+        "image": null
+      },
+      {
+        "item": "musicbox",
+        "place": "Chapel, around the Summoning Circle",
+        "image": null
+      },
+      {
+        "item": "ouija",
+        "place": "Chapel, around the Summoning Circle",
+        "image": null
+      },
+      {
+        "item": "tarot",
+        "place": "Chapel, around the Summoning Circle",
+        "image": null
+      },
+      {
+        "item": "voodoo",
+        "place": "Chapel, around the Summoning Circle",
+        "image": null
+      }
+    ],
+    "fuseBox": null,
+    "tips": [
+      "When a hunt starts, the doors out of the ghost's wing lock if you're in the same wing: know the hiding spots in your wing.",
+      "All cursed items are in the Chapel."
+    ],
+    "source": "https://phasmophobia.fandom.com/wiki/Sunny_Meadows_Mental_Institution",
+    "cursedImage": "1/14/Sunny_Meadows_Cursed_Possessions.png",
+    "planImage": "a/ae/Rooms_Sunny_Meadows.png"
+  }
+]

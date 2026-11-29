@@ -1,0 +1,17 @@
+{
+  "en": [
+    "**v0.1.15 · CS2 utility library and Phasmophobia maps**\nThe CS2 page has a new **Utility** page: lineup videos from TikTok and Instagram, sorted by map, side, grenade and where it lands. Press **Watch** to play one right on the page, or filter by map, side, grenade and position.",
+    "**Adding lineups**\nPost a link in a map's channel and the bot adds it for that map (it reacts ✅). Then set its side, grenade and landing spot under **To sort**. You can also add one with `/utility add` or on the dashboard. Position names come from lists you can pick from or extend with your own. `/utility find` lists lineups in Discord. Admins choose or create each map's channel, and a scan brings in the videos already posted there. Dead links are skipped.",
+    "**Phasmophobia maps**\nThe Phasmophobia page has a **Maps** tab: official hiding spots, open spots per difficulty, where each cursed possession spawns, and tips, with pictures from the wiki. Admins see a warning when a new game patch is out and the built-in data should be checked against the wiki. The evidence finder's difficulty buttons and Reset work again."
+  ],
+  "uk": [
+    "**v0.1.15 · Бібліотека гранат CS2 і карти Phasmophobia**\nСторінка CS2 має нову сторінку **«Гранати»**: відео з лайнапами з TikTok та Instagram за картою, стороною, гранатою й місцем падіння. Натисніть **«Дивитися»**, щоб відтворити відео просто на сторінці, або фільтруйте за картою, стороною, гранатою й позицією.",
+    "**Додавання лайнапів**\nНадішліть посилання в канал карти — бот додасть його для цієї карти (поставить ✅). Потім укажіть сторону, гранату й місце падіння в розділі **«Розібрати»**. Також можна додати командою `/utility add` або на панелі. Назви позицій вибираються зі списків, які можна доповнювати своїми. `/utility find` показує лайнапи в Discord. Адміністратори вибирають або створюють канал кожної карти, а сканування додає відео, які вже там є. Мертві посилання пропускаються.",
+    "**Карти Phasmophobia**\nСторінка Phasmophobia має вкладку **«Карти»**: офіційні схованки, скільки їх відкрито на кожній складності, де з’являється кожен проклятий предмет, і поради — із зображеннями з вікі. Адміністратори бачать попередження, коли виходить новий патч і вбудовані дані варто звірити з вікі. Кнопки складності й «Скинути» в пошуку доказів знову працюють."
+  ],
+  "ru": [
+    "**v0.1.15 · Библиотека гранат CS2 и карты Phasmophobia**\nУ CS2 появилась страница **«Гранаты»**: видео с лайнапами из TikTok и Instagram по карте, стороне, гранате и месту падения. Нажмите **«Смотреть»**, чтобы воспроизвести видео прямо на странице, или фильтруйте по карте, стороне, гранате и позиции.",
+    "**Добавление лайнапов**\nОтправьте ссылку в канал карты — бот добавит её для этой карты (поставит ✅). Затем укажите сторону, гранату и место падения в разделе **«Разобрать»**. Также можно добавить командой `/utility add` или на панели. Названия позиций выбираются из списков, которые можно дополнять своими. `/utility find` показывает лайнапы в Discord. Администраторы выбирают или создают канал каждой карты, а сканирование добавляет видео, которые там уже есть. Мёртвые ссылки пропускаются.",
+    "**Карты Phasmophobia**\nНа странице Phasmophobia есть вкладка **«Карты»**: официальные укрытия, сколько их открыто на каждой сложности, где появляется каждый проклятый предмет, и советы — с изображениями из вики. Администраторы видят предупреждение, когда выходит новый патч и встроенные данные стоит сверить с вики. Кнопки сложности и «Сбросить» в поиске улик снова работают."
+  ]
+}
