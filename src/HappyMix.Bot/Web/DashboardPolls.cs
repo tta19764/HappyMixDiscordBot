@@ -94,14 +94,17 @@ public sealed partial class DashboardController
     /// </summary>
     [HttpPost("/votes/{guildId}/buy")]
     public async Task<IActionResult> CreateBuyVote(ulong guildId, Guid? groupId, Guid requestId, string? game, int minutes, string? audience,
-        ulong[]? members, ulong? channelId, string? returnUrl, [FromServices] PollMessages messages)
+        ulong[]? members, ulong? channelId, string? returnUrl, [FromServices] PollMessages messages, string? purpose = null)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
             return NotMember();
         ulong? channel = groupId is { } group ? await messages.GroupChannelAsync(guildId, group)
             : channelId is > 0 and var picked && PostableChannels(guildId, actor.UserId).Any(item => item.Id == picked) ? picked : null;
-        var result = await sender.Send(new CreateBuyVoteCommand(actor, groupId, game ?? "", text["Buy_Question"].Value, TimeSpan.FromMinutes(minutes),
-            requestId == Guid.Empty ? Guid.NewGuid() : requestId, channel, members ?? [], audience == "everyone"), HttpContext.RequestAborted);
+        // The same form starts "will you buy" and "will you play" votes; purpose=play picks the second.
+        bool play = purpose == "play";
+        var result = await sender.Send(new CreateBuyVoteCommand(actor, groupId, game ?? "", text[play ? "Play_Question" : "Buy_Question"].Value,
+            TimeSpan.FromMinutes(minutes), requestId == Guid.Empty ? Guid.NewGuid() : requestId, channel, members ?? [], audience == "everyone",
+            play ? PollPurpose.Play : PollPurpose.Buy), HttpContext.RequestAborted);
         if (result.IsSuccess)
             await SyncPollAsync(messages, guildId, result.Value);
         return PollRedirect(guildId, groupId, returnUrl, result.IsSuccess ? text["Polls_Started"].Value : null,

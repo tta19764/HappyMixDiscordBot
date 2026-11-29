@@ -9,11 +9,13 @@
     Microsoft.AspNetCore.Html.IHtmlContent Icon(string kind) => DashboardIcons.Render(kind switch { "game" => "games", "series" => "series", "film" => "films", "anime" => "anime", _ => "hash" });
     // The page uses the icon set; Discord shows the answers' emoji instead.
     string[] BuyIcons = ["check", "idea", "done", "minus"];
+    string[] PlayIcons = ["games", "idea", "minus"];
     // A buy vote's answers are fixed: shown translated, each with its icon.
     string Label(HappyMix.Application.Abstractions.Polls.Poll poll, HappyMix.Application.Abstractions.Polls.PollOption option) =>
-        poll.IsBuy ? T[$"Buy_Option_{option.Position}"].Value : option.Label;
+        poll.IsGameVote ? T[$"{poll.AnswerPrefix}_Option_{option.Position}"].Value : option.Label;
     Microsoft.AspNetCore.Html.IHtmlContent OptionIcon(HappyMix.Application.Abstractions.Polls.Poll poll, HappyMix.Application.Abstractions.Polls.PollOption option) =>
-        poll.IsBuy ? DashboardIcons.Render(BuyIcons[option.Position % BuyIcons.Length]) : Icon(option.Kind);
+        poll.IsBuy ? DashboardIcons.Render(BuyIcons[option.Position % BuyIcons.Length])
+        : poll.IsPlay ? DashboardIcons.Render(PlayIcons[option.Position % PlayIcons.Length]) : Icon(option.Kind);
     string Span(TimeSpan span) => span.TotalHours >= 24
         ? T["Polls_Span_dh", (int)span.TotalDays, span.Hours].Value
         : span.TotalMinutes >= 60 ? T["Polls_Span_hm", (int)span.TotalHours, span.Minutes].Value : T["Polls_Span_m", Math.Max(1, (int)Math.Ceiling(span.TotalMinutes))].Value;
@@ -38,7 +40,7 @@
             .OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase).ToArray();
         return names.Length <= 6 ? string.Join(", ", names) : string.Join(", ", names.Take(6)) + " " + T["Arg0_more", names.Length - 6].Value;
     }
-    string TypeOf(HappyMix.Application.Abstractions.Polls.Poll poll) => poll.IsBuy ? "buy" : "choice";
+    string TypeOf(HappyMix.Application.Abstractions.Polls.Poll poll) => poll.IsBuy ? "buy" : poll.IsPlay ? "play" : "choice";
     // Where a new vote is posted and who votes in it: the same for every vote type.
     async Task WhereAndWho(string id)
     {
@@ -89,7 +91,8 @@
         <div class="hm-row hm-poll-filter" role="group" aria-label="@T["Polls_FilterType"]" data-poll-filter hidden>
             <button type="button" class="hm-chip" aria-pressed="true" data-poll-filter-type="">@T["Polls_Type_all"]</button>
             <button type="button" class="hm-chip" aria-pressed="false" data-poll-filter-type="choice">@DashboardIcons.Render("votes")@T["Polls_Type_choice"]</button>
-            <button type="button" class="hm-chip" aria-pressed="false" data-poll-filter-type="buy">@DashboardIcons.Render("games")@T["Polls_Type_buy"]</button>
+            <button type="button" class="hm-chip" aria-pressed="false" data-poll-filter-type="buy">@DashboardIcons.Render("check")@T["Polls_Type_buy"]</button>
+            <button type="button" class="hm-chip" aria-pressed="false" data-poll-filter-type="play">@DashboardIcons.Render("games")@T["Polls_Type_play"]</button>
         </div>
     }
     async Task AddToWatchlist(HappyMix.Application.Abstractions.Polls.PollOption leader)
@@ -166,7 +169,7 @@
                     @T["Polls_By", Model.Names.Name(poll.CreatorId, Localize)] ·
                     @T["Polls_ClosesIn", Span(poll.ClosesAt - Model.Now)] ·
                     @(Model.Electorate(poll) is { } total ? T["Polls_VotedOf", voters, total] : T["Polls_Voted_Count", voters])
-                    <span class="hm-badge @(poll.IsBuy ? "hm-badge--custom" : "")">@T["Polls_Type_" + TypeOf(poll)]</span>
+                    <span class="hm-badge @(poll.IsGameVote ? "hm-badge--custom" : "")">@T["Polls_Type_" + TypeOf(poll)]</span>
                     @if (poll.Multiple) { <span class="hm-badge">@T["Polls_Multiple"]</span> }
                     @if (poll.IsBuy) { <span class="hm-help">@T["Buy_SteamNote"]</span> }
                 </p>
@@ -251,7 +254,11 @@
             </label>
             <label class="hm-poll-type">
                 <input type="radio" name="@tabs-type" value="buy">
-                <span>@DashboardIcons.Render("games", cssClass: "hm-heading-icon")<b>@T["Polls_Type_buy"]</b><small>@T["Polls_Type_buyHelp"]</small></span>
+                <span>@DashboardIcons.Render("check", cssClass: "hm-heading-icon")<b>@T["Polls_Type_buy"]</b><small>@T["Polls_Type_buyHelp"]</small></span>
+            </label>
+            <label class="hm-poll-type">
+                <input type="radio" name="@tabs-type" value="play">
+                <span>@DashboardIcons.Render("games", cssClass: "hm-heading-icon")<b>@T["Polls_Type_play"]</b><small>@T["Polls_Type_playHelp"]</small></span>
             </label>
         </fieldset>
         <form class="hm-stack hm-poll-new__choice" id="@formId" method="post" action="@Model.NewUrl" asp-antiforgery="false" data-poll-form>
@@ -333,22 +340,30 @@
             <div><button class="hm-btn hm-btn--primary">@T["Polls_StartButton"]</button></div>
         </form>
 
-        @{ string buyId = "poll-buy-" + (board.GroupId?.ToString("N") ?? "server"); }
-        <form class="hm-stack hm-poll-buy hm-poll-new__buy" id="@buyId" method="post" action="@Model.BuyUrl" asp-antiforgery="false" data-poll-form>
+        @* One template per game vote: "will you buy" (with Steam owners counted) and "will you play". *@
+        @foreach (string gameKind in new[] { "buy", "play" })
+        {
+        bool playKind = gameKind == "play";
+        string prefix = playKind ? "Play" : "Buy";
+        string[] answers = playKind ? PlayVote.Labels : BuyVote.Labels;
+        string[] icons = playKind ? PlayIcons : BuyIcons;
+        string buyId = $"poll-{gameKind}-" + (board.GroupId?.ToString("N") ?? "server");
+        <form class="hm-stack hm-poll-buy hm-poll-new__@gameKind" id="@buyId" method="post" action="@Model.BuyUrl" asp-antiforgery="false" data-poll-form>
                 @Html.AntiForgeryToken()
+                <input type="hidden" name="purpose" value="@gameKind">
                 <input type="hidden" name="requestId" value="@Guid.NewGuid()">
                 <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
                 @if (board.GroupId is { } buyGroup)
                 {
                     <input type="hidden" name="groupId" value="@buyGroup">
                 }
-                <p class="hm-help">@T["Buy_Lead"]</p>
+                <p class="hm-help">@T[prefix + "_Lead"]</p>
                 <div class="hm-poll-buy__preview" aria-label="@T["Buy_Answers"]">
                     <span class="hm-label">@T["Buy_Answers"]</span>
                     <ul>
-                        @for (int position = 0; position < BuyVote.Labels.Length; position++)
+                        @for (int position = 0; position < answers.Length; position++)
                         {
-                            <li>@DashboardIcons.Render(BuyIcons[position])@T[$"Buy_Option_{position}"]</li>
+                            <li>@DashboardIcons.Render(icons[position])@T[$"{prefix}_Option_{position}"]</li>
                         }
                     </ul>
                 </div>
@@ -368,15 +383,19 @@
                         <select class="hm-select" id="@buyId-minutes" name="minutes">
                             @foreach (var (minutes, key) in PollDurations.Choices)
                             {
-                                <option value="@minutes" selected="@(minutes == 4320)">@T[key]</option>
+                                <option value="@minutes" selected="@(minutes == (playKind ? 1440 : 4320))">@T[key]</option>
                             }
                         </select>
                     </div>
                 </div>
-                <p class="hm-help">@T["Buy_SteamHelpAll"]</p>
+                @if (!playKind)
+                {
+                    <p class="hm-help">@T["Buy_SteamHelpAll"]</p>
+                }
                 @{ await WhereAndWho(buyId); }
-                <div><button class="hm-btn hm-btn--primary">@T[Model.IsGroup ? "Buy_StartButton" : "Buy_StartButtonServer"]</button></div>
+                <div><button class="hm-btn hm-btn--primary">@T[playKind ? "Polls_StartButton" : Model.IsGroup ? "Buy_StartButton" : "Buy_StartButtonServer"]</button></div>
         </form>
+        }
     </div>
 
     <div class="hm-stack hm-subpanel" id="@tabs-results" role="tabpanel" aria-labelledby="@tabs-results-tab" data-tab-panel>
@@ -402,13 +421,13 @@
                             <h4 class="hm-row" style="gap: var(--hm-space-2)">@DashboardIcons.Render("done", cssClass: "hm-heading-icon")@poll.Question</h4>
                             <p class="hm-help">@T["Polls_EndedAt", Local(poll.EndedAt).ToString(period == "today" ? "HH:mm" : "ddd d MMM, HH:mm", CultureInfo.CurrentCulture)] ·
                                 @T["Polls_Voted_Count", Model.VoterCount(poll)]
-                                <span class="hm-badge @(poll.IsBuy ? "hm-badge--custom" : "")">@T["Polls_Type_" + TypeOf(poll)]</span></p>
+                                <span class="hm-badge @(poll.IsGameVote ? "hm-badge--custom" : "")">@T["Polls_Type_" + TypeOf(poll)]</span></p>
                         </header>
                         <div class="hm-poll__options">
                             @foreach (var option in poll.Options.OrderByDescending(option => poll.Count(option.Position)).ThenBy(option => option.Position))
                             {
                                 int count = poll.Count(option.Position);
-                                bool winner = !poll.IsBuy && leader?.Position == option.Position;
+                                bool winner = !poll.IsGameVote && leader?.Position == option.Position;
                                 <div class="hm-poll__option @(winner ? "is-winner" : "")" style="--share: @((count * 100 / max).ToString(CultureInfo.InvariantCulture))%">
                                     <span class="hm-poll__label"><span>@if (winner) {@DashboardIcons.Render("trophy", cssClass: "hm-heading-icon")}<span aria-hidden="true">@OptionIcon(poll, option)</span> @Label(poll, option)
                                         @if (option.Url is { } url)

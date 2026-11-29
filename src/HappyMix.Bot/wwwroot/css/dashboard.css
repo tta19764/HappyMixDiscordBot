@@ -2342,8 +2342,10 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-poll-type > span small { grid-column: 2; color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
 .hm-poll-type input:checked + span { border-color: var(--hm-brand); background: var(--hm-brand-tint); box-shadow: inset 0 0 0 1px var(--hm-brand); }
 .hm-poll-type input:focus-visible + span { outline: 2px solid var(--hm-brand); outline-offset: 2px; }
-.hm-poll-new:has(.hm-poll-types input[value="buy"]:checked) .hm-poll-new__choice { display: none; }
-.hm-poll-new:has(.hm-poll-types input[value="choice"]:checked) .hm-poll-new__buy { display: none; }
+.hm-poll-new:has(.hm-poll-types input:checked):not(:has(.hm-poll-types input[value="choice"]:checked)) .hm-poll-new__choice { display: none; }
+.hm-poll-new:has(.hm-poll-types input:checked):not(:has(.hm-poll-types input[value="buy"]:checked)) .hm-poll-new__buy { display: none; }
+.hm-poll-new:has(.hm-poll-types input:checked):not(:has(.hm-poll-types input[value="play"]:checked)) .hm-poll-new__play { display: none; }
+.hm-poll--play { border-left-color: var(--hm-inherit); }
 .hm-poll-buy__preview ul { list-style: none; margin: var(--hm-space-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--hm-space-2); }
 .hm-poll-buy__preview li { display: inline-flex; align-items: center; gap: 6px; padding: 4px var(--hm-space-2); border: 1px solid var(--hm-border);
     border-radius: 999px; font-size: var(--hm-fs-sm); }
@@ -2463,3 +2465,64 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-results--out .hm-result__status { color: var(--hm-danger); }
 .hm-results--out .hm-ghost__clues, .hm-results--out .hm-help { display: none; }
 .hm-finder__out summary { cursor: pointer; font-weight: 600; padding: var(--hm-space-2) 0; }
+
+/* Phasmophobia journal: the page's cards, entries and evidence list look like the in-game paper journal, in both themes.
+   The dashboard's colour tokens are redefined as paper and ink, so every component on the page follows. */
+.hm-journal {
+    color-scheme: light;
+    --hm-surface: #efe4c8;
+    --hm-surface-2: #f4ebd3;
+    --hm-sunken: #f7f0dc;
+    --hm-hover: #e9dcba;
+    --hm-border: #cbb88f;
+    --hm-border-strong: #a8916a;
+    --hm-border-hover: #7d6a4a;
+    --hm-text: #2a2117;
+    --hm-text-muted: #45392a;
+    --hm-text-subtle: #5d4f3b;
+    --hm-brand: #2a2117;
+    --hm-brand-hover: #44372a;
+    --hm-brand-ink: #f4ebd3;
+    --hm-brand-tint: #e4d6b4;
+    --hm-brand-line: #a8916a;
+    --hm-mint: #2f5b2a;
+    --hm-mint-tint: #dfe3c4;
+    --hm-mint-line: #8ea576;
+    --hm-danger: #8f2418;
+    --hm-danger-tint: #efd2bf;
+    --hm-danger-border: #c98f7c;
+    --hm-warn: #6e4a08;
+    --hm-warn-tint: #ecdcb2;
+    --hm-warn-line: #b88c3a;
+    --hm-inherit: #24496e;
+    --hm-inherit-tint: #dcdcc8;
+    --hm-inherit-line: #8ea2b8;
+    --hm-focus: #24496e;
+    --hm-journal-ink: #23304f;
+    --hm-journal-line: rgb(84 110 150 / .16);
+    color: var(--hm-text);
+}
+/* Notebook pages: ruled lines, a margin rule and a typewriter heading face. */
+.hm-journal .hm-card, .hm-journal .hm-ghostdlg {
+    background-color: var(--hm-surface);
+    background-image: linear-gradient(90deg, transparent 2.4rem, rgb(170 60 50 / .22) 2.4rem, rgb(170 60 50 / .22) calc(2.4rem + 1px), transparent calc(2.4rem + 1px)),
+        repeating-linear-gradient(transparent 0 1.6rem, var(--hm-journal-line) 1.6rem calc(1.6rem + 1px));
+    border-color: var(--hm-border-strong);
+    box-shadow: 0 1px 0 rgb(60 40 15 / .12), 0 8px 22px rgb(40 25 5 / .18);
+}
+.hm-journal h2, .hm-journal h3, .hm-journal .hm-evbtn__name, .hm-journal .hm-ghost__head h3 {
+    font-family: "Courier New", Courier, ui-monospace, monospace;
+    letter-spacing: .01em;
+}
+.hm-journal .hm-ghost, .hm-journal .hm-result { background: rgb(247 240 220 / .82); border-color: var(--hm-border); box-shadow: 1px 2px 0 rgb(60 40 15 / .08); }
+/* Evidence list like the journal's: a confirmed entry is circled in ink, a ruled-out one struck through. */
+.hm-journal .hm-evbtn { background: transparent; border-color: transparent; border-bottom: 1px dashed var(--hm-border); border-radius: 0; }
+.hm-journal .hm-evbtn[data-state="confirmed"] { background: transparent; border-color: transparent; border-bottom-color: var(--hm-border); }
+.hm-journal .hm-evbtn[data-state="confirmed"] .hm-evbtn__name { outline: 2px solid var(--hm-journal-ink); outline-offset: 2px; border-radius: 999px; padding: 0 .4rem; color: var(--hm-journal-ink); }
+.hm-journal .hm-evbtn[data-state="ruled-out"], .hm-journal .hm-evbtn[data-state="ruledout"] { background: transparent; border-color: transparent; border-bottom-color: var(--hm-border); }
+.hm-journal .hm-evbtn[data-state="ruled-out"] .hm-evbtn__name, .hm-journal .hm-evbtn[data-state="ruledout"] .hm-evbtn__name {
+    text-decoration: line-through 2px var(--hm-danger); color: var(--hm-text-subtle);
+}
+.hm-journal .hm-ghostdlg::backdrop { background: rgb(20 14 6 / .55); }
+.hm-journal .hm-input, .hm-journal .hm-select { background-color: var(--hm-sunken); color: var(--hm-text); border-color: var(--hm-border-strong); }
+.hm-journal .hm-input::placeholder { color: var(--hm-text-subtle); }

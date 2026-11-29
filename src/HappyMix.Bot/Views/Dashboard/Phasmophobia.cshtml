@@ -72,6 +72,10 @@
     }
 }
 
+@* The ghost database, finder and ghost entries are the same for everyone: rendered once per language and kept until
+   the app restarts (the data is built into the app, so a new version is the only change). *@
+<cache vary-by-culture="true" priority="@Microsoft.Extensions.Caching.Memory.CacheItemPriority.NeverRemove">
+<div class="hm-journal">
 <div class="hm-stack hm-stack--lg">
     @* Tab A: every ghost as a card; a card's Details opens its full entry. *@
     <section class="hm-card hm-stack" id="ghosts" aria-labelledby="ghosts-title" data-group-panel="ghosts" data-phasmo-db>
@@ -323,3 +327,6 @@
         </div>
     </dialog>
 }
+</div>
+</cache>
+<script src="~/js/phasmophobia.js" asp-append-version="true" defer></script>

@@ -17,7 +17,7 @@ namespace HappyMix.Application.Polls;
 /// straight away.
 /// </summary>
 public sealed record CreateBuyVoteCommand(GroupActor Actor, Guid? GroupId, string Game, string QuestionFormat, TimeSpan Duration, Guid RequestId,
-    ulong? ChannelId = null, IReadOnlyList<ulong>? Audience = null, bool Everyone = false) : ICommand<Guid>;
+    ulong? ChannelId = null, IReadOnlyList<ulong>? Audience = null, bool Everyone = false, PollPurpose Purpose = PollPurpose.Buy) : ICommand<Guid>;
 
 /// <summary>
 /// After a Steam import: marks the person "Already have" in open buy votes they can vote in (their groups' votes, server
@@ -74,16 +74,21 @@ internal sealed class BuyVoteHandlers(IPollStore polls, IAccountLinkStore accoun
         if (question.Length > PollRules.QuestionLength)
             question = question[..(PollRules.QuestionLength - 1)] + "…";
         var now = clock.UtcNow;
-        var options = BuyVote.Labels.Select((label, position) => new PollOption(position, label, BuyVote.Kind, null)).ToArray();
+        // "Will you play" votes have their own answers and nobody is counted automatically.
+        bool play = command.Purpose == PollPurpose.Play;
+        var options = (play ? PlayVote.Labels : BuyVote.Labels)
+            .Select((label, position) => new PollOption(position, label, play ? PlayVote.Kind : BuyVote.Kind, null)).ToArray();
         var poll = new Poll(command.RequestId, actor.GuildId, command.GroupId, creator, question, false, everyone, now,
             now + command.Duration, null, options, group is null && !everyone ? voters : [], [])
         {
             ChannelId = command.ChannelId,
-            Purpose = PollPurpose.Buy,
+            Purpose = play ? PollPurpose.Play : PollPurpose.Buy,
             GameKey = game.Key,
             GameName = game.Name
         };
         await polls.CreateAsync(poll);
+        if (play)
+            return command.RequestId;
         foreach (ulong member in voters.Where(member => Owns(libraries, links.Accounts(member), game.Key, game.Name)))
             await polls.VoteAsync(poll.Id, member, [BuyVote.Have]);
         return command.RequestId;

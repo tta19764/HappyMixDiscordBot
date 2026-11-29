@@ -400,6 +400,11 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.13 play votes, Phasmophobia journal and page cache
+
+- Play votes: `PollPurpose.Play` with `PlayVote` answers (Playing, Maybe, Not playing), stored as Purpose `play`. They reuse the buy vote's command (`CreateBuyVoteCommand` with `Purpose`), dashboard form (`purpose=play`), Discord card and buttons; nobody is counted from Steam. `/vote play` starts one.
+- Phasmophobia: `.hm-journal` redefines the colour tokens as paper and ink (CSS only). The ghost list, finder and entries are wrapped in `<cache vary-by-culture>`; the data is embedded, so a new release (restart) is the only change. `phasmophobia.js` is now included on the page (it was missing). Static files requested with `?v=` get `Cache-Control: public, max-age=31536000, immutable`.
+
 ### v0.1.10 per-server cache, Live notices for free people and Phasmophobia
 
 - Per-server cache (`Infrastructure/Caching`, `Microsoft.Extensions.Caching.Hybrid` 10.9.0, which matches the 10.0.11 packages): `CachedAccountLinkStore`, `CachedGuildGroupStore` and `CachedGuildSettingsStore` wrap the SQLite stores. Reads go through `GuildCache.GetAsync`; every write goes through `GuildCache.WriteAsync`, which raises the server's generation (part of every key) and removes its `guild:{id}` tag, so a read that started before a write is never served after it. Settings writes also clear the list of every server's settings. Entries last at most 10 minutes. Values are kept as instances (`Cached<T>` is `[ImmutableObject]`), so cached records must only be replaced with `with`. `CachedStoreTests` fails for a write method that doesn't clear the cache.
