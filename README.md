@@ -400,6 +400,19 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.15 CS2 utility library and Phasmophobia maps
+
+- CS2 utility library (`/game-features/{guild}/cs2/utility`, `UtilityLibrary`, `SqliteUtilityStore`, tables `UtilityClips`, `UtilityPositions`, `UtilityChannels`): TikTok and Instagram lineup videos with map, side, grenade, landing and optional throwing spot. `ClipLinks` reads links and embed-fixer mirrors (kktiktok, ddinstagram, …) as the same video; one row per server and video. Links are checked before saving: a TikTok `vt.` link must redirect to a `/video/<id>`, an Instagram embed page must not show `EmbedBrokenMedia`; dead links are never saved, unanswered ones are kept. Full TikTok links can't be checked.
+- Map channels: admins pick or create a channel per map. `UtilityChannelWatcher` adds links posted there for that map (reacts ✅); it needs the privileged Message Content intent (`Utility:WatchChannels`, on by default; set it to false where the Developer Portal switch is off). The scan reads those channels (up to 5,000 messages each) in the background. `/utility add`, `/utility find` and `/utility scan`; `map` defaults to the channel's map. Position names: built-in callouts per map plus names the server adds (autocomplete and `<datalist>` accept new ones). Videos play in the provider's own player (TikTok `player/v1`, Instagram `/embed/`).
+- Phasmophobia maps (`maps.en/uk/ru.json`, `MapDatabase`): official hiding spots by room, open spots per difficulty, cursed possession spots and tips for 13 maps from the wiki, with wiki picture links (shown from the wiki's image server, not checked against the text). Fuse box rooms aren't in the text yet; the room plan is shown instead. `PhasmoPatches` reads the newest patch from Steam news (6 hours); admins see a warning while `PhasmoDataChecks` is older or has no game version.
+- Fix: the evidence finder script stopped at the ghost results (they matched `[data-evidence]`), so difficulty, Reset and the first render didn't work since v0.1.14.
+
+### v0.1.14 esports week, evidence finder redesign and calmer stats
+
+- `GetEsportsWeekQuery` and the This week tab on Dota 2 and CS2 pages; `PostEsportsWeeksCommand` posts each game's week once on the server's week start day from 10:00.
+- Phasmophobia evidence finder: coloured evidence tiles, difficulty pills, crossing out ghosts.
+- Stats cards show the last successful load (`GameStatsCache.SucceededUtc`); failed refreshes are quiet on other members' cards. Wider pages on large screens.
+
 ### v0.1.13 play votes, Phasmophobia journal and page cache
 
 - Play votes: `PollPurpose.Play` with `PlayVote` answers (Playing, Maybe, Not playing), stored as Purpose `play`. They reuse the buy vote's command (`CreateBuyVoteCommand` with `Purpose`), dashboard form (`purpose=play`), Discord card and buttons; nobody is counted from Steam. `/vote play` starts one.
