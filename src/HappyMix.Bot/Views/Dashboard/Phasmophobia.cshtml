@@ -32,7 +32,8 @@
 @if (Model.DataReport is { } report)
 {
     @* Admins only, outside the page cache: is the built-in data still right for the newest patch? *@
-    <details class="hm-callout @(report.NeedsCheck ? "hm-callout--warn" : "hm-callout--info") hm-datacheck" open="@report.NeedsCheck">
+    <details class="hm-callout @(report.NeedsCheck ? "hm-callout--warn" : "hm-callout--info") hm-datacheck" open="@report.NeedsCheck"
+             data-datacheck="@report.DismissKey">
         <summary><strong>@(report.NeedsCheck ? T["Phasmo_DataCheckNeeded"] : T["Phasmo_DataCheckOk"])</strong></summary>
         <p>
             @if (report.Patch is { } patch)
@@ -57,6 +58,9 @@
             }
         </ul>
         <p class="hm-help">@T["Phasmo_DataCheckHelp"]</p>
+        <div class="hm-row">
+            <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-datacheck-dismiss>@DashboardIcons.Render("cross")@T["Phasmo_DataDismiss"]</button>
+        </div>
     </details>
 }
 

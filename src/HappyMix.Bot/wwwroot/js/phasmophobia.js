@@ -222,3 +222,15 @@ for (const maps of document.querySelectorAll("[data-phasmo-maps]")) {
             for (const map of maps.querySelectorAll("[data-map]")) map.hidden = map.dataset.map !== pick.dataset.mapPick;
         });
 }
+
+// Admin data check: Dismiss hides the card in this browser until a new patch or a new data check changes its key.
+for (const card of document.querySelectorAll("[data-datacheck]")) {
+    const storageKey = "hm-phasmo-datacheck";
+    let dismissed = null;
+    try { dismissed = localStorage.getItem(storageKey); } catch { /* storage off: always shown */ }
+    if (dismissed === card.dataset.datacheck) card.hidden = true;
+    card.querySelector("[data-datacheck-dismiss]")?.addEventListener("click", () => {
+        try { localStorage.setItem(storageKey, card.dataset.datacheck); } catch { /* storage off: hidden until reload */ }
+        card.hidden = true;
+    });
+}

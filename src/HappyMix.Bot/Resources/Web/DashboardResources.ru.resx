@@ -3155,4 +3155,12 @@
 <data name="Util_SaveChannels" xml:space="preserve"><value>Сохранить</value></data>
 <data name="Util_ChannelsSaved" xml:space="preserve"><value>Каналы карт сохранены: {0}</value></data>
 <data name="Util_ChannelCreated" xml:space="preserve"><value>Создан {0} и выбран каналом карты</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Сначала сохраните каналы карт выше: сканирование читает именно их.</value></data>
+<data name="Feature_ghosts" xml:space="preserve"><value>База призраков</value></data>
+<data name="Feature_finder" xml:space="preserve"><value>Поиск улик</value></data>
+<data name="Feature_maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Feature_week" xml:space="preserve"><value>Киберспорт этой недели</value></data>
+<data name="Feature_utility" xml:space="preserve"><value>Лайнапы гранат</value></data>
+<data name="Phasmo_DataDismiss" xml:space="preserve"><value>Скрыть до следующего патча</value></data>
+<data name="Phasmo_Status" xml:space="preserve"><value>{0} призраков, поиск улик и {1} карт</value></data>
 </root>
