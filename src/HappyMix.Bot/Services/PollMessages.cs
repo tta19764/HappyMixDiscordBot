@@ -140,7 +140,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
             }
         }
 
-        if (poll.IsBuy)
+        if (poll.IsGameVote)
         {
             // A buy vote is the bot's own card with four buttons, so votes counted from Steam libraries show too.
             var card = await target.SendMessageAsync(components: BuildBuyCard(poll, await LanguageAsync(poll), now, DashboardUrl(poll)),
@@ -205,7 +205,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
     {
         string language = await LanguageAsync(poll);
         var (media, progress) = await DetailsAsync(poll, cancellationToken);
-        var cards = poll.IsBuy ? BuildBuyCard(poll, language, clock.UtcNow, DashboardUrl(poll))
+        var cards = poll.IsGameVote ? BuildBuyCard(poll, language, clock.UtcNow, DashboardUrl(poll))
             : BuildCards(poll, media, progress, language, clock.UtcNow, DashboardUrl(poll));
         try
         {
@@ -400,22 +400,26 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         int max = Math.Max(1, poll.Options.Max(option => poll.Count(option.Position)));
         string game = BuyVote.StoreUrl(poll.GameKey) is { } store ? $"[{Format.Sanitize(poll.GameName ?? poll.Question)}]({store})" : Format.Sanitize(poll.GameName ?? poll.Question);
         var container = new ContainerBuilder().WithAccentColor(closed ? new Color(0xF1C40F) : new Color(0x4CAF7A));
-        container.AddComponent(new TextDisplayBuilder(Trim($"## {(closed ? "🏁" : "🛒")} {Format.Sanitize(poll.Question)}\n{T("Buy_CardLead", game)}", 1000)));
+        // Buy and play votes share this card; their answers, emoji and summary come from the vote's kind.
+        string prefix = poll.AnswerPrefix;
+        string[] emoji = poll.IsPlay ? PlayVote.Emoji : BuyVote.Emoji;
+        container.AddComponent(new TextDisplayBuilder(Trim($"## {(closed ? "🏁" : poll.IsPlay ? "🎮" : "🛒")} {Format.Sanitize(poll.Question)}\n{T("Buy_CardLead", game)}", 1000)));
         container.AddComponent(new SeparatorBuilder(true, SeparatorSpacingSize.Small, null));
         foreach (var option in poll.Options)
         {
             int count = poll.Count(option.Position);
             int filled = (int)Math.Round(count * 10.0 / max);
             var who = poll.Votes.Where(vote => vote.Position == option.Position).Select(vote => $"<@{vote.UserId}>").ToArray();
-            string line = $"**{BuyVote.Emoji[option.Position % BuyVote.Emoji.Length]} {T($"Buy_Option_{option.Position}")}**"
+            string line = $"**{emoji[option.Position % emoji.Length]} {T($"{prefix}_Option_{option.Position}")}**"
                 + $"\n`{new string('█', filled)}{new string('░', 10 - filled)}` **{count}**"
                 + (who.Length == 0 ? "" : " · " + string.Join(" ", who.Take(20)) + (who.Length > 20 ? " …" : ""));
             container.AddComponent(new TextDisplayBuilder(line));
         }
         container.AddComponent(new SeparatorBuilder(true, SeparatorSpacingSize.Small, null));
         string footer = closed
-            ? T("Buy_Summary", poll.Count(BuyVote.Ready), poll.Count(BuyVote.Willing), poll.Count(BuyVote.Have), poll.Count(BuyVote.Not))
-            : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>") + " · " + T("Polls_Voters", voters) + " · " + T("Buy_SteamNote");
+            ? poll.IsPlay ? T("Play_Summary", poll.Count(PlayVote.Yes), poll.Count(PlayVote.Maybe), poll.Count(PlayVote.No))
+                : T("Buy_Summary", poll.Count(BuyVote.Ready), poll.Count(BuyVote.Willing), poll.Count(BuyVote.Have), poll.Count(BuyVote.Not))
+            : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>") + " · " + T("Polls_Voters", voters) + (poll.IsBuy ? " · " + T("Buy_SteamNote") : "");
         container.AddComponent(new TextDisplayBuilder("-# " + footer));
 
         var message = new ComponentBuilderV2().AddComponent(container);
@@ -423,9 +427,9 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         {
             var answers = new ActionRowBuilder();
             foreach (var option in poll.Options)
-                answers.WithButton(new ButtonBuilder(Trim(T($"Buy_Option_{option.Position}"), 80),
+                answers.WithButton(new ButtonBuilder(Trim(T($"{prefix}_Option_{option.Position}"), 80),
                     $"{BuyPrefix}:{poll.GuildId}:{poll.Id:N}:{option.Position.ToString(CultureInfo.InvariantCulture)}",
-                    option.Position == BuyVote.Not ? ButtonStyle.Secondary : ButtonStyle.Primary, emote: new Emoji(BuyVote.Emoji[option.Position % BuyVote.Emoji.Length])));
+                    option.Position == poll.Options.Count - 1 ? ButtonStyle.Secondary : ButtonStyle.Primary, emote: new Emoji(emoji[option.Position % emoji.Length])));
             message.AddComponent(answers);
             var more = new ActionRowBuilder().WithButton(new ButtonBuilder(T("Polls_ClearVote"), $"{ClearPrefix}:{poll.GuildId}:{poll.Id:N}", ButtonStyle.Secondary));
             if (dashboardUrl is not null)

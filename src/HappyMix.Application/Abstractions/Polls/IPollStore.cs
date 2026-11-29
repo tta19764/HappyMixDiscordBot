@@ -26,6 +26,11 @@ public sealed record Poll(Guid Id, ulong GuildId, Guid? GroupId, ulong CreatorId
     /// <summary>For a buy vote: the game's name.</summary>
     public string? GameName { get; init; }
     public bool IsBuy => Purpose == PollPurpose.Buy;
+    public bool IsPlay => Purpose == PollPurpose.Play;
+    /// <summary>A vote about one game with fixed answers: "will you buy" or "will you play".</summary>
+    public bool IsGameVote => IsBuy || IsPlay;
+    /// <summary>The resource prefix of a game vote's answers and texts: Buy or Play.</summary>
+    public string AnswerPrefix => IsPlay ? "Play" : "Buy";
 
     public bool IsClosed(DateTimeOffset now) => ClosedAt is not null || now >= ClosesAt;
 
@@ -39,7 +44,19 @@ public sealed record Poll(Guid Id, ulong GuildId, Guid? GroupId, ulong CreatorId
         : Options.OrderByDescending(option => Count(option.Position)).ThenBy(option => option.Position).First();
 }
 
-public enum PollPurpose { Choice = 0, Buy = 1 }
+public enum PollPurpose { Choice = 0, Buy = 1, Play = 2 }
+
+/// <summary>The three answers of a "will you play this game" vote, in order.</summary>
+public static class PlayVote
+{
+    public const int Yes = 0;
+    public const int Maybe = 1;
+    public const int No = 2;
+    public const string Kind = "play";
+    /// <summary>English answers, stored with the vote; pages and Discord show the translated ones by position.</summary>
+    public static readonly string[] Labels = ["Playing", "Maybe", "Not playing"];
+    public static readonly string[] Emoji = ["🎮", "🤔", "🚫"];
+}
 
 /// <summary>
 /// The four answers of a "will you buy this game" vote, in order. Members who own the game in their imported Steam

@@ -76,7 +76,15 @@ if (enabled)
         .SetDefaultCulture("en")
         .AddSupportedCultures("en", "uk", "ru")
         .AddSupportedUICultures("en", "uk", "ru"));
-    app.UseStaticFiles();
+    // Versioned files (asp-append-version adds ?v=<hash>) never change under the same address: browsers keep them a year.
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        OnPrepareResponse = context =>
+        {
+            if (context.Context.Request.Query.ContainsKey("v"))
+                context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+        }
+    });
     app.UseRouting();
     app.UseAuthentication();
     app.UseAuthorization();

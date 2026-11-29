@@ -381,7 +381,7 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
             games.TryAdd(game.Name, new PollSuggestion(game.Name, "game", game.Provider == "steam" ? $"https://store.steampowered.com/app/{game.ExternalId}" : null, "wanted", 0, 0, null, 1));
         foreach (var poll in history)
         {
-            if (poll.IsBuy && poll.GameName is { } asked)
+            if (poll.IsGameVote && poll.GameName is { } asked)
                 games.TryAdd(asked, new PollSuggestion(asked, "game", BuyVote.StoreUrl(poll.GameKey), "history", 1, 0, null));
             foreach (var option in poll.Options.Where(option => option.Kind == "game"))
                 games.TryAdd(option.Label, new PollSuggestion(option.Label, "game", option.Url, "history", 1, 0, null));

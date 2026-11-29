@@ -63,6 +63,27 @@ public sealed class VoteModule(ISender sender, PollMessages messages, IOptions<C
         await FollowupAsync(NotificationText.Get(Language, "Polls_Started"), ephemeral: true);
     }
 
+    [SlashCommand("play", "Ask who is going to play a game: playing, maybe, or not playing.")]
+    public async Task PlayAsync(
+        [Summary(description: "The game: a name or a Steam store link"), MaxLength(300)] string game,
+        [Summary(description: "Only members of this group vote"), Autocomplete(typeof(VoteGroupAutocomplete))] string? group = null,
+        [Summary(description: "When voting ends"), Choice("1 hour", 60), Choice("3 hours", 180), Choice("12 hours", 720), Choice("1 day", 1440),
+         Choice("3 days", 4320)] int duration = 1440)
+    {
+        await DeferAsync(ephemeral: true);
+        Guid? groupId = Guid.TryParse(group, out var parsed) ? parsed : null;
+        var result = await sender.Send(new CreateBuyVoteCommand(Actor(), groupId, game, NotificationText.Get(Language, "Play_Question"),
+            TimeSpan.FromMinutes(duration), Guid.NewGuid(), Context.Channel.Id, Everyone: groupId is null,
+            Purpose: HappyMix.Application.Abstractions.Polls.PollPurpose.Play));
+        if (result.IsFailure)
+        {
+            await FollowupAsync(Message(result.Error.Description), ephemeral: true);
+            return;
+        }
+        await messages.SyncAsync(result.Value, Context.Guild.Id);
+        await FollowupAsync(NotificationText.Get(Language, "Polls_Started"), ephemeral: true);
+    }
+
     [SlashCommand("list", "Show open votes you can take part in.")]
     public async Task ListAsync()
     {
@@ -120,7 +141,7 @@ public sealed class VoteModule(ISender sender, PollMessages messages, IOptions<C
         }
         var poll = result.Value;
         string chosen = string.Join(", ", poll.Options.Where(option => positions.Contains(option.Position))
-            .Select(option => poll.IsBuy ? NotificationText.Get(Language, $"Buy_Option_{option.Position}") : option.Label));
+            .Select(option => poll.IsGameVote ? NotificationText.Get(Language, $"{poll.AnswerPrefix}_Option_{option.Position}") : option.Label));
         await FollowupAsync(positions.Length == 0 ? NotificationText.Get(Language, "Polls_VoteRemoved") : NotificationText.Get(Language, "Polls_YouPicked", chosen),
             ephemeral: true, allowedMentions: AllowedMentions.None);
         await messages.SyncAsync(poll);

@@ -46,7 +46,7 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
                                Purpose, GameKey, GameName)
             VALUES ({id}, {Id(poll.GuildId)}, {group}, {Id(poll.CreatorId)}, {poll.Question}, {poll.Multiple}, {poll.Everyone},
                     {poll.CreatedAt.ToUnixTimeSeconds()}, {poll.ClosesAt.ToUnixTimeSeconds()}, NULL, {(poll.ChannelId is { } channel ? Id(channel) : null)},
-                    {(poll.IsBuy ? "buy" : null)}, {poll.GameKey}, {poll.GameName})
+                    {(poll.IsBuy ? "buy" : poll.IsPlay ? "play" : null)}, {poll.GameKey}, {poll.GameName})
             """);
         foreach (var option in poll.Options)
             await db.Database.ExecuteSqlInterpolatedAsync($"""
@@ -183,7 +183,7 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
                 MessageId = row.MessageId is { } message ? Parse(message) : null,
                 Finalized = row.Finalized,
                 Native = row.Native,
-                Purpose = row.Purpose == "buy" ? PollPurpose.Buy : PollPurpose.Choice,
+                Purpose = row.Purpose switch { "buy" => PollPurpose.Buy, "play" => PollPurpose.Play, _ => PollPurpose.Choice },
                 GameKey = row.GameKey,
                 GameName = row.GameName
             });

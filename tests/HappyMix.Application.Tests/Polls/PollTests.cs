@@ -143,6 +143,24 @@ public sealed class PollTests
     }
 
     [Fact]
+    public async Task PlayVotesHaveThreeAnswersAndCountNobodyAutomatically()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var group = await fixture.GroupAsync(Organizer, [Kai, Mira]);
+        var players = fixture.Database.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>();
+        await players.SaveAsync(new(Kai, "steam:548430", "Deep Rock Galactic", "steam", "548430",
+            HappyMix.Application.Abstractions.Players.GamePreference.Can, true, 600, 0, fixture.Clock.UtcNow));
+        var id = (await fixture.Sender.Send(new CreateBuyVoteCommand(Actor(Organizer), group, "Deep Rock Galactic", "Will you play {0}?",
+            TimeSpan.FromHours(3), Guid.NewGuid(), Purpose: PollPurpose.Play))).Value;
+        var poll = (await fixture.Sender.Send(new GetPollQuery(Actor(Mira), id))).Value;
+        Assert.Equal((true, false, "Will you play Deep Rock Galactic?"), (poll.IsPlay, poll.IsBuy, poll.Question));
+        Assert.Equal(PlayVote.Labels, poll.Options.Select(option => option.Label));
+        Assert.Empty(poll.Votes); // owning it isn't an answer to "will you play"
+        Assert.Empty((await fixture.Sender.Send(new SyncBuyVotesCommand(Kai))).Value);
+        Assert.True((await fixture.Sender.Send(new VotePollCommand(Actor(Mira), id, [PlayVote.Maybe]))).IsSuccess);
+    }
+
+    [Fact]
     public void BuyVoteGamesComeFromLinksGroupGamesOrNames()
     {
         GroupGame[] games = [new(Guid.NewGuid(), Guid.NewGuid(), "Dota 2", "steam", "570")];

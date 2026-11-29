@@ -1,0 +1,14 @@
+{
+  "en": [
+    "**v0.1.13 · Will you play? and the Phasmophobia journal**\nVotes have a third type: **Will you play?** Ask about one game and people answer **Playing**, **Maybe** or **Not playing**, in a group, for the whole server or for chosen people. Start one on the Votes page or with `/vote play` in Discord.",
+    "**Phasmophobia journal**\nThe Phasmophobia page now looks like the in-game journal: lined paper, typewriter headings, confirmed evidence circled and ruled-out evidence struck through. The Evidence Finder's buttons and search now work, and the page loads faster because its ghost data is prepared once and reused."
+  ],
+  "uk": [
+    "**v0.1.13 · «Чи гратимете?» і журнал Phasmophobia**\nГолосування мають третій тип: **«Чи гратимете?»** Запитайте про одну гру, а учасники відповідають **«Гратиму»**, **«Можливо»** або **«Не гратиму»** — у групі, для всього сервера чи для вибраних людей. Почніть його на сторінці голосувань або командою `/vote play` у Discord.",
+    "**Журнал Phasmophobia**\nСторінка Phasmophobia тепер схожа на журнал із гри: лінований папір, заголовки друкарською машинкою, підтверджені докази обведено, а виключені — закреслено. Кнопки й пошук «Пошуку привидів» тепер працюють, а сторінка відкривається швидше, бо дані про привидів готуються один раз і використовуються повторно."
+  ],
+  "ru": [
+    "**v0.1.13 · «Будете играть?» и журнал Phasmophobia**\nУ голосований появился третий тип: **«Будете играть?»** Спросите об одной игре, а участники отвечают **«Буду играть»**, **«Возможно»** или **«Не буду играть»** — в группе, для всего сервера или для выбранных людей. Начните его на странице голосований или командой `/vote play` в Discord.",
+    "**Журнал Phasmophobia**\nСтраница Phasmophobia теперь похожа на журнал из игры: линованная бумага, заголовки печатной машинкой, подтверждённые улики обведены, а исключённые — зачёркнуты. Кнопки и поиск «Поиска призраков» теперь работают, а страница открывается быстрее, потому что данные о призраках готовятся один раз и используются повторно."
+  ]
+}

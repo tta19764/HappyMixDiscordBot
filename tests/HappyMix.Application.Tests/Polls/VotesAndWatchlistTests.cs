@@ -233,6 +233,22 @@ public sealed class VotesAndWatchlistTests
     }
 
     [Fact]
+    public void PlayVotesGetTheirOwnAnswersAndNoSteamNote()
+    {
+        var options = PlayVote.Labels.Select((label, position) => new PollOption(position, label, PlayVote.Kind, null)).ToArray();
+        var poll = new Poll(Guid.NewGuid(), Guild, null, 7, "Will you play Lethal Company?", false, true, Now, Now.AddDays(1), null, options, [],
+            [new PollVote(7, PlayVote.Yes), new PollVote(8, PlayVote.Maybe)])
+        { Purpose = PollPurpose.Play, GameKey = "name:lethal company", GameName = "Lethal Company" };
+        var all = Flatten(PollMessages.BuildBuyCard(poll, "en", Now, null).Components).ToArray();
+        string text = string.Join('\n', all.OfType<TextDisplayComponent>().Select(item => item.Content));
+        Assert.Contains("**🎮 Playing**", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("Steam", text, StringComparison.Ordinal);
+        Assert.Equal(["Playing", "Maybe", "Not playing", "Take back my vote"], all.OfType<ButtonComponent>().Select(button => button.Label));
+        var ended = Flatten(PollMessages.BuildBuyCard(poll with { ClosedAt = Now }, "en", Now, null).Components).ToArray();
+        Assert.Contains(ended.OfType<TextDisplayComponent>(), item => item.Content.Contains("1 playing · 1 maybe · 0 not playing", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void TitleVotesBecomeCardsWithPostersAndStayWithinDiscordLimits()
     {
         var poll = Sample();
