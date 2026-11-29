@@ -64,6 +64,15 @@ public sealed record CachedStats(ulong UserId, StatsGame Game, StatsStatus Statu
 {
     /// <summary>The Steam account the card is for: the main account or a twink.</summary>
     public string? SteamId { get; init; }
+
+    /// <summary>
+    /// When the shown numbers were last read successfully. A failed lookup keeps the earlier numbers and this time, so
+    /// a card never claims to be fresher than its data. Null when no lookup has worked yet.
+    /// </summary>
+    public DateTimeOffset? SucceededAt { get; init; }
+
+    /// <summary>The time to show as "updated": the last successful lookup, or the last try when none worked.</summary>
+    public DateTimeOffset ShownAt => SucceededAt ?? FetchedAt;
 }
 
 /// <param name="Reason">Why there's no profile: the service's answer, a missing setting, or what the player can fix.</param>

@@ -25,6 +25,8 @@ public sealed class ServerSettingsForm
     public bool Maps { get; set; }
     public bool Results { get; set; }
     public bool MatchStarts { get; set; }
+    public DayOfWeek WeekStart { get; set; } = DayOfWeek.Monday;
+    public bool WeeklyPost { get; set; }
     public ulong[] OrganizerRoles { get; set; } = [];
     public GameSettingsForm Cs { get; set; } = new();
     public GameSettingsForm Dota { get; set; } = new();
@@ -94,6 +96,8 @@ public sealed partial class DashboardController
             Maps = prefs.Notifications.HasFlag(EsportsNotifications.Maps),
             Results = prefs.Notifications.HasFlag(EsportsNotifications.Results),
             MatchStarts = prefs.MatchStarts,
+            WeekStart = prefs.WeekStart,
+            WeeklyPost = prefs.WeeklyPost,
             OrganizerRoles = prefs.OrganizerRoleIds ?? [],
             Cs = ToGameForm(prefs.CounterStrikeChannelId, prefs.CounterStrikePingRoleId, prefs.CounterStrikeTeamIds,
                 prefs.CounterStrikeTwitchChannels, prefs.CounterStrikeTeamAliases, names),
@@ -186,10 +190,12 @@ public sealed partial class DashboardController
             form.OrganizerRoles.Distinct().ToArray(), form.Cs.PingRole, form.Dota.PingRole, cs.Catalog, dota.Catalog,
             cs.Twitch, dota.Twitch, form.Cs.Channel, form.Dota.Channel, form.MatchStarts,
             CommunityDefaults.Normalize(form.Cs.Language), CommunityDefaults.Normalize(form.Dota.Language),
-            form.Cs.Discovery(), form.Dota.Discovery());
+            form.Cs.Discovery(), form.Dota.Discovery(), form.WeekStart, form.WeeklyPost);
 
         var result = await sender.Send(new UpdateGuildSettingsCommand(guildId, options.Value.TimeZoneId,
-            saved => saved with { ChannelId = form.ChannelId, TimeZoneId = zone.Id, Preferences = preferences }),
+            // The week already posted is kept, so saving settings never posts the same week again.
+            saved => saved with { ChannelId = form.ChannelId, TimeZoneId = zone.Id,
+                Preferences = preferences with { WeeklyPostedFor = saved.Preferences?.WeeklyPostedFor } }),
             HttpContext.RequestAborted);
         if (result.IsFailure)
         {

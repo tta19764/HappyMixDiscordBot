@@ -188,6 +188,17 @@
                             <label class="hm-check"><input asp-for="MatchStarts"><span>@T["Match_starts"]<small>@T["When_a_followed_match_goes_live"]</small></span></label>
                             <label class="hm-check"><input asp-for="Maps"><span>@T["Map_results"]<small>@T["After_each_map"]</small></span></label>
                             <label class="hm-check"><input asp-for="Results"><span>@T["Match_results"]<small>@T["Final_score"]</small></span></label>
+                            <label class="hm-check"><input asp-for="WeeklyPost"><span>@T["Esports_WeeklyPost"]<small>@T["Esports_WeeklyPostHelp"]</small></span></label>
+                        </div>
+                        <div class="hm-field" style="margin-top: var(--hm-space-3)">
+                            <label class="hm-label" asp-for="WeekStart">@T["Esports_WeekStart"]</label>
+                            <select class="hm-select" asp-for="WeekStart">
+                                @foreach (var day in new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday })
+                                {
+                                    <option value="@day">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day))</option>
+                                }
+                            </select>
+                            <p class="hm-help">@T["Esports_WeekStartHelp"]</p>
                         </div>
                     </fieldset>
                 </div>

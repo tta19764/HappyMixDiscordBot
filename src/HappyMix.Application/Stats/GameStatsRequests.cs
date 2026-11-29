@@ -401,8 +401,16 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         where T : class
     {
         string? payload = fetch.Profile is null ? null : JsonSerializer.Serialize(fetch.Profile, GameStats.Json);
+        var before = previous.FirstOrDefault(item => item.Game == game);
+        // A failed lookup (also one that timed out) keeps the earlier numbers and when they were read.
+        DateTimeOffset? succeeded = fetch.Status switch
+        {
+            StatsStatus.Ok => now,
+            StatsStatus.Error => before?.SucceededAt ?? (before is { Status: StatsStatus.Ok } ? before.FetchedAt : null),
+            _ => null
+        };
         if (fetch.Status == StatsStatus.Error)
-            payload = previous.FirstOrDefault(item => item.Game == game)?.Payload;
+            payload = before?.Payload;
         // Errors are warnings; "no public data" and "no FACEIT account" are the player's own settings, so information.
         // The server id goes in a scope, so the entry shows in that server's Logs (without one it is bot-wide).
         using (guildId is { } guild ? logger.BeginScope(new Dictionary<string, object> { ["GuildId"] = guild }) : null)
@@ -414,7 +422,8 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         }
         await store.SaveCachedAsync(new CachedStats(userId, game, fetch.Status, payload, now, fetch.Status == StatsStatus.Ok ? null : fetch.Reason)
         {
-            SteamId = steamId
+            SteamId = steamId,
+            SucceededAt = succeeded
         });
     }
 

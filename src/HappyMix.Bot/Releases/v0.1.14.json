@@ -1,0 +1,17 @@
+{
+  "en": [
+    "**v0.1.14 · This week in esports and a new evidence finder**\nThe Dota 2 and CS2 pages have a **This week** tab with the followed teams' matches day by day, including scores and live games. Server admins choose the day the week starts and can have the week's matches posted in each game's esports channel on that day.",
+    "**Phasmophobia evidence finder**\nEvidence is now a set of colored tiles: filled when found, struck through when ruled out. Difficulty is a row of buttons, and you can cross out ghosts you ruled out by their behavior. Crossed-out ghosts move to the bottom.",
+    "**Calmer game stats and wider pages**\nStats cards now show when their numbers were last loaded successfully. A failed refresh no longer shows as an error on other members' cards. Pages also use more of the width on large screens."
+  ],
+  "uk": [
+    "**v0.1.14 · Кіберспорт цього тижня та новий пошук доказів**\nСторінки Dota 2 і CS2 мають вкладку **«Цей тиждень»** з матчами команд, за якими стежить сервер, по днях — з рахунком і матчами наживо. Адміністратори вибирають, з якого дня починається тиждень, і можуть публікувати матчі тижня в каналі кожної гри цього дня.",
+    "**Пошук доказів Phasmophobia**\nДокази тепер — кольорові плитки: заповнені, коли знайдені, і закреслені, коли виключені. Складність — це ряд кнопок, а привидів, яких ви виключили за поведінкою, можна викреслити. Вони переміщуються вниз списку.",
+    "**Спокійніша статистика й ширші сторінки**\nКартки статистики тепер показують, коли дані востаннє вдалося завантажити. Невдале оновлення більше не показується як помилка на картках інших учасників. На великих екранах сторінки також займають більше ширини."
+  ],
+  "ru": [
+    "**v0.1.14 · Киберспорт этой недели и новый поиск улик**\nСтраницы Dota 2 и CS2 имеют вкладку **«Эта неделя»** с матчами команд, за которыми следит сервер, по дням — со счётом и матчами в эфире. Администраторы выбирают, с какого дня начинается неделя, и могут публиковать матчи недели в канале каждой игры в этот день.",
+    "**Поиск улик Phasmophobia**\nУлики теперь — цветные плитки: заполненные, когда найдены, и зачёркнутые, когда исключены. Сложность — это ряд кнопок, а призраков, которых вы исключили по поведению, можно вычеркнуть. Они перемещаются вниз списка.",
+    "**Спокойная статистика и более широкие страницы**\nКарточки статистики теперь показывают, когда данные в последний раз удалось загрузить. Неудачное обновление больше не показывается как ошибка на карточках других участников. На больших экранах страницы также занимают больше ширины."
+  ]
+}

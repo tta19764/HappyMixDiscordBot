@@ -262,8 +262,9 @@
                                     </span>
                                     @if (cached is not null)
                                     {
-                                        <span class="hm-statcard__when @(cached.Status == StatsStatus.Error ? "hm-statcard__when--error" : "")">
-                                            @(cached.Status == StatsStatus.Error && cached.Payload is not null ? T[dota ? "Stats_StaleDota" : "Stats_StaleCs2"].Value + " · " : "")@Ago(cached.FetchedAt)
+                                        @* A failed refresh isn't news to others: the card shows the last numbers and when they were read. *@
+                                        <span class="hm-statcard__when">
+                                            @Ago(cached.ShownAt)
                                         </span>
                                     }
                                 </footer>

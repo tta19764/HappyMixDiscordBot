@@ -36,8 +36,13 @@ public sealed record GuildEsportsPreferences(
     string? CounterStrikeLanguage = null,
     string? Dota2Language = null,
     StreamDiscoveryPreferences? CounterStrikeDiscovery = null,
-    StreamDiscoveryPreferences? Dota2Discovery = null)
+    StreamDiscoveryPreferences? Dota2Discovery = null,
+    DayOfWeek WeekStart = DayOfWeek.Monday,
+    bool WeeklyPost = false,
+    string? WeeklyPostedFor = null)
 {
+    // WeekStart: the first day of the server's esports week. WeeklyPost: post the week's matches in each game's channel
+    // on that day. WeeklyPostedFor: the week (its first date, yyyy-MM-dd) already posted, so it's posted once.
     public static GuildEsportsPreferences Default { get; } = new();
 
     public ulong? ChannelFor(Esport game) => game == Esport.CounterStrike2 ? CounterStrikeChannelId : Dota2ChannelId;

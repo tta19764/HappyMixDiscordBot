@@ -2723,7 +2723,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Choose a valid schedule, day and hour.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Choose or create a channel first.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Game features</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week. Dota 2 and CS2 pages also have This week: the followed teams’ matches day by day, from the day the server’s week starts; admins can also have the week posted in each game’s esports channel.</value></data>
 
 <data name="Meta_Count" xml:space="preserve"><value>Heroes per lane</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Top {0}</value></data>
@@ -3039,4 +3039,21 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Play_Lead" xml:space="preserve"><value>Find out who is going to play a game, so you know if there are enough people.</value></data>
 <data name="Polls_Type_play" xml:space="preserve"><value>Will you play?</value></data>
 <data name="Polls_Type_playHelp" xml:space="preserve"><value>Ask who is going to play a game: playing, maybe or not playing.</value></data>
+<data name="Stats_LastRefreshFailed" xml:space="preserve"><value>The last refresh didn’t work; these are the earlier numbers.</value></data>
+<data name="Phasmo_CrossOut" xml:space="preserve"><value>Cross out {0}</value></data>
+<data name="Phasmo_CrossOutHelp" xml:space="preserve"><value>Cross out a ghost you ruled out by its behaviour; click again to bring it back.</value></data>
+<data name="Esports_WeekPostTitle" xml:space="preserve"><value>{0} matches this week · {1}–{2}</value></data>
+<data name="Esports_WeekTbd" xml:space="preserve"><value>Time to be decided</value></data>
+<data name="Esports_WeekLive" xml:space="preserve"><value>Live</value></data>
+<data name="Esports_WeeklyPost" xml:space="preserve"><value>Weekly schedule</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>On the first day of the week, from 10:00, the week’s matches in each game’s channel</value></data>
+<data name="Esports_WeekStart" xml:space="preserve"><value>Week starts on</value></data>
+<data name="Esports_WeekStartHelp" xml:space="preserve"><value>Used for the weekly schedule post and the This week tab on the Dota 2 and CS2 pages.</value></data>
+<data name="Esports_WeekTab" xml:space="preserve"><value>This week</value></data>
+<data name="Esports_WeekTitle" xml:space="preserve"><value>Matches this week</value></data>
+<data name="Esports_WeekLead" xml:space="preserve"><value>Matches of the teams this server follows, {0}–{1}.</value></data>
+<data name="Esports_WeekProblem" xml:space="preserve"><value>The match schedule couldn’t be loaded right now. Try again later.</value></data>
+<data name="Esports_WeekNone" xml:space="preserve"><value>No matches this week for the followed teams.</value></data>
+<data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Followed teams, the week’s first day and the weekly post are in the server settings.</value></data>
+<data name="Esports_WeekSettings" xml:space="preserve"><value>Open settings</value></data>
 </root>

@@ -112,6 +112,31 @@ if (typeof document !== "undefined") {
             }
         }));
         let marks = {};
+        // Ghosts the player crossed out by hand (from behaviour): still listed, at the bottom, not counted as left.
+        const crossed = new Set();
+
+        // Pill buttons pick a value for a hidden select, which the rest of the finder reads.
+        for (const group of root.querySelectorAll("[data-pills-for]")) {
+            const select = document.getElementById(group.dataset.pillsFor);
+            const pills = [...group.querySelectorAll("[data-value]")];
+            const sync = () => pills.forEach(pill => pill.setAttribute("aria-pressed", String(pill.dataset.value === select.value)));
+            for (const pill of pills)
+                pill.addEventListener("click", () => {
+                    select.value = pill.dataset.value;
+                    sync();
+                    select.dispatchEvent(new Event("change"));
+                });
+            select.addEventListener("change", sync);
+            sync();
+        }
+        for (const entry of items) {
+            const cross = entry.item.querySelector("[data-ghost-cross]");
+            cross?.addEventListener("click", () => {
+                const id = entry.item.dataset.ghostId;
+                if (crossed.has(id)) crossed.delete(id); else crossed.add(id);
+                render();
+            });
+        }
 
         const evidenceCount = () => {
             const option = difficulty.selectedOptions[0];
@@ -129,7 +154,9 @@ if (typeof document !== "undefined") {
             custom.hidden = difficulty.value !== "custom";
             root.querySelector("[data-phasmo-zero]").hidden = count !== 0;
             const results = items.map(entry => ({ ...entry, result: phasmoEvaluate(entry.ghost, marks, count, forced) }));
-            results.sort((a, b) => (sort.value === "matches" ? b.result.matches - a.result.matches : 0) || collator.compare(a.name, b.name));
+            const isCrossed = entry => crossed.has(entry.item.dataset.ghostId);
+            results.sort((a, b) => isCrossed(a) - isCrossed(b)
+                || (sort.value === "matches" ? b.result.matches - a.result.matches : 0) || collator.compare(a.name, b.name));
             let left = 0, out = 0;
             for (const { item, result, distinctive, ghost } of results) {
                 for (const chip of item.querySelectorAll("[data-ev]")) {
@@ -146,9 +173,12 @@ if (typeof document !== "undefined") {
                 matches.hidden = result.matches === 0;
                 matches.textContent = format(t.tMatches, result.matches);
                 item.classList.toggle("is-standout", count === 0 && distinctive);
+                const struck = crossed.has(item.dataset.ghostId);
+                item.classList.toggle("is-crossed", struck);
+                item.querySelector("[data-ghost-cross]")?.setAttribute("aria-pressed", String(struck));
                 item.hidden = !matchesSearch(item, query);
                 (result.possible ? possibleList : outList).append(item);
-                if (result.possible) left++; else out++;
+                if (result.possible && !struck) left++; else if (!result.possible) out++;
             }
             root.querySelector("[data-phasmo-left]").textContent = left;
             root.querySelector("[data-phasmo-none]").hidden = left > 0;
@@ -172,6 +202,7 @@ if (typeof document !== "undefined") {
         }
         root.querySelector("[data-phasmo-reset]").addEventListener("click", () => {
             marks = {};
+            crossed.clear();
             buttons.forEach(show);
             render();
         });
