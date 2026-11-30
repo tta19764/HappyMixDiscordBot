@@ -97,25 +97,17 @@
         </ul>
     }
 
-    // Wiki pictures under a map section, closed until opened; they load only when shown and open full size on click.
-    void Pictures(IReadOnlyList<(string Label, string Image)> pictures)
+    // A wiki picture that opens large in the page's viewer (data-zoom); without scripts the link opens the picture.
+    void Shot(string image, string label, string? detail = null, int width = 360)
     {
-        if (pictures.Count == 0)
-            return;
-        <details class="hm-map__pics">
-            <summary>@T["Phasmo_MapPictures", pictures.Count]</summary>
-            <ul>
-                @foreach (var (label, image) in pictures)
-                {
-                    <li>
-                        <a href="@MapDatabase.ImageUrl(image)" target="_blank" rel="noopener noreferrer">
-                            <img src="@MapDatabase.ImageUrl(image, 320)" alt="@label" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                        </a>
-                        <span>@label</span>
-                    </li>
-                }
-            </ul>
-        </details>
+        <a class="hm-shot" href="@MapDatabase.ImageUrl(image, 1600)" target="_blank" rel="noopener noreferrer"
+           data-zoom="@MapDatabase.ImageUrl(image, 1600)" data-zoom-caption="@(detail is null ? label : label + " · " + detail)">
+            <img src="@MapDatabase.ImageUrl(image, width)" alt="@label" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <span class="hm-shot__text"><strong>@label</strong>@if (detail is not null)
+            {
+                <span>@detail</span>
+            }</span>
+        </a>
     }
 
     void KindLegend()
@@ -311,100 +303,137 @@
         </div>
     </section>
 
-    @* Tab C: maps — hiding spots, cursed possessions, fuse box and tips. The picker shows one map at a time. *@
+    @* Tab C: maps. The picker (grouped by size) shows one map at a time; every picture opens large in the viewer below. *@
     <section class="hm-card hm-stack" id="maps" aria-labelledby="maps-title" data-group-panel="maps" data-phasmo-maps>
         <div class="hm-card__head" style="margin: 0">
             <h2 class="hm-card__title" id="maps-title">@T["Phasmo_MapsTitle"]</h2>
         </div>
         <p class="hm-help">@T["Phasmo_MapsLead"]</p>
-        <div class="hm-pills" role="group" aria-label="@T["Phasmo_MapsTitle"]">
-            @for (int i = 0; i < Model.Maps.Count; i++)
+        <div class="hm-mapsel" role="group" aria-label="@T["Phasmo_MapsTitle"]">
+            @foreach (var group in Model.Maps.GroupBy(map => map.Size))
             {
-                <button type="button" class="hm-pill" data-map-pick="@Model.Maps[i].Id" aria-pressed="@(i == 0 ? "true" : "false")">@Model.Maps[i].Name</button>
+                <div class="hm-mapsel__group">
+                    <span class="hm-mapsel__size">@T[$"Phasmo_MapSize_{group.Key}"]</span>
+                    <div class="hm-pills">
+                        @foreach (var map in group)
+                        {
+                            <button type="button" class="hm-pill" data-map-pick="@map.Id" aria-pressed="@(map == Model.Maps[0] ? "true" : "false")">@map.Name</button>
+                        }
+                    </div>
+                </div>
             }
         </div>
-        @for (int i = 0; i < Model.Maps.Count; i++)
+        @foreach (var map in Model.Maps)
         {
-            var map = Model.Maps[i];
-            <article class="hm-map hm-stack" data-map="@map.Id" aria-labelledby="map-@map.Id" hidden="@(i != 0)">
-                <header class="hm-map__head">
-                    <h3 id="map-@map.Id">@map.Name</h3>
-                    <span class="hm-badge">@T[$"Phasmo_MapSize_{map.Size}"]</span>
-                    <span class="hm-badge hm-badge--inherit">@T["Phasmo_MapFloors", map.Floors]</span>
-                    <span class="hm-badge hm-badge--inherit">@T["Phasmo_MapRooms", map.Rooms]</span>
-                </header>
-                <div class="hm-map__grid">
-                    <section class="hm-map__part">
-                        <h4>@DashboardIcons.Render("shield") @T["Phasmo_HidingSpots", map.HidingSpots.Count]</h4>
+            var cursed = map.Cursed.OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item)).ToArray();
+            <article class="hm-map" data-map="@map.Id" aria-labelledby="map-@map.Id" hidden="@(map != Model.Maps[0])">
+                <div class="hm-map__hero">
+                    <div class="hm-map__intro">
+                        <h3 id="map-@map.Id">@map.Name</h3>
+                        <dl class="hm-map__facts">
+                            <div><dt>@T["Phasmo_FactSize"]</dt><dd>@T[$"Phasmo_MapSize_{map.Size}"]</dd></div>
+                            <div><dt>@T["Phasmo_FactFloors"]</dt><dd>@map.Floors</dd></div>
+                            <div><dt>@T["Phasmo_FactRooms"]</dt><dd>@map.Rooms</dd></div>
+                            <div><dt>@T["Phasmo_FactHiding"]</dt><dd>@map.HidingSpots.Count</dd></div>
+                        </dl>
+                        <div class="hm-map__note">
+                            <h4>@DashboardIcons.Render("bolt")@T["Phasmo_FuseBox"]</h4>
+                            <p>@(map.FuseBox ?? T["Phasmo_FuseBoxUnknown"].Value)</p>
+                        </div>
+                        <div class="hm-map__note">
+                            <h4>@DashboardIcons.Render("info")@T["Phasmo_MapTips"]</h4>
+                            <ul>
+                                @foreach (string tip in map.Tips)
+                                {
+                                    <li>@tip</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    @if (map.PlanImage is { } plan)
+                    {
+                        <div class="hm-map__plan">@{ Shot(plan, T["Phasmo_MapPlan"].Value, map.Name, 720); }</div>
+                    }
+                </div>
+
+                <section class="hm-map__block" aria-labelledby="map-@map.Id-hiding">
+                    <h4 id="map-@map.Id-hiding">@DashboardIcons.Render("shield")@T["Phasmo_HidingSpots", map.HidingSpots.Count]</h4>
+                    @if (map.HidingCounts is { Count: 4 } counts)
+                    {
+                        <p class="hm-help">@T["Phasmo_HidingOpen"]</p>
+                        @* One box per difficulty; the boxes wrap instead of a table that can overflow. *@
+                        <ul class="hm-diffs">
+                            @foreach (var (id, count) in new[] { "amateur", "intermediate", "professional", "nightmare", "insanity" }.Zip(counts.Append(0)))
+                            {
+                                <li class="hm-diffs__item@(count == 0 ? " is-none" : "")"><b>@count</b><span>@T[$"Phasmo_Diff_{id}"]</span></li>
+                            }
+                        </ul>
+                        <p class="hm-help">@T["Phasmo_HidingPlayers"]</p>
+                    }
+                    @{ var hidingPictures = map.HidingPictures.ToArray(); }
+                    @if (hidingPictures.Length > 0)
+                    {
+                        <ul class="hm-shots">
+                            @foreach (var (room, image) in hidingPictures)
+                            {
+                                <li>@{ Shot(image, room); }</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
                         <ul class="hm-map__rooms">
                             @foreach (var (room, count) in map.HidingRooms)
                             {
                                 <li>@room@(count > 1 ? " ×" + count : "")</li>
                             }
                         </ul>
-                        @if (map.HidingCounts is { Count: 4 } counts)
-                        {
-                            <table class="hm-map__counts">
-                                <caption>@T["Phasmo_HidingOpen"]</caption>
-                                <tr>
-                                    @foreach (string id in new[] { "amateur", "intermediate", "professional", "nightmare", "insanity" })
-                                    {
-                                        <th scope="col">@T[$"Phasmo_Diff_{id}"]</th>
-                                    }
-                                </tr>
-                                <tr>
-                                    @foreach (int count in counts)
-                                    {
-                                        <td>@count</td>
-                                    }
-                                    <td>0</td>
-                                </tr>
-                            </table>
-                            <p class="hm-help">@T["Phasmo_HidingPlayers"]</p>
-                        }
-                        @{ Pictures(map.HidingPictures.Select(p => (p.Room, p.Image)).ToArray()); }
-                    </section>
-                    <section class="hm-map__part">
-                        <h4>@DashboardIcons.Render("sparkle") @T["Phasmo_CursedTitle"]</h4>
-                        <dl class="hm-map__cursed">
-                            @foreach (var spot in map.Cursed.OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item)))
+                    }
+                </section>
+
+                <section class="hm-map__block" aria-labelledby="map-@map.Id-cursed">
+                    <h4 id="map-@map.Id-cursed">@DashboardIcons.Render("sparkle")@T["Phasmo_CursedTitle"]</h4>
+                    @if (cursed.All(spot => spot.Image is not null))
+                    {
+                        <ul class="hm-shots hm-shots--wide">
+                            @foreach (var spot in cursed)
                             {
-                                <dt>@T[$"Phasmo_Cursed_{spot.Item}"]</dt>
-                                <dd>@spot.Place</dd>
-                            }
-                        </dl>
-                        @{
-                            var cursedPictures = map.Cursed.Where(spot => spot.Image is not null)
-                                .OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item))
-                                .Select(spot => (T[$"Phasmo_Cursed_{spot.Item}"].Value, spot.Image!)).ToList();
-                            if (map.CursedImage is { } all)
-                                cursedPictures.Add((T["Phasmo_CursedTitle"].Value, all));
-                            Pictures(cursedPictures);
-                        }
-                    </section>
-                    <section class="hm-map__part">
-                        <h4>@DashboardIcons.Render("bolt") @T["Phasmo_FuseBox"]</h4>
-                        <p>@(map.FuseBox ?? T["Phasmo_FuseBoxUnknown"].Value)</p>
-                        @if (map.PlanImage is { } plan)
-                        {
-                            Pictures([(T["Phasmo_MapPlan"].Value, plan)]);
-                        }
-                    </section>
-                    <section class="hm-map__part">
-                        <h4>@DashboardIcons.Render("info") @T["Phasmo_MapTips"]</h4>
-                        <ul class="hm-map__tips">
-                            @foreach (string tip in map.Tips)
-                            {
-                                <li>@tip</li>
+                                <li>@{ Shot(spot.Image!, T[$"Phasmo_Cursed_{spot.Item}"].Value, spot.Place); }</li>
                             }
                         </ul>
-                    </section>
-                </div>
-                <footer class="hm-help"><a href="@map.Source" target="_blank" rel="noopener noreferrer">@T["Phasmo_MapSource"]</a></footer>
+                    }
+                    else
+                    {
+                        <div class="hm-map__split">
+                            <dl class="hm-map__cursed">
+                                @foreach (var spot in cursed)
+                                {
+                                    <div><dt>@T[$"Phasmo_Cursed_{spot.Item}"]</dt><dd>@spot.Place</dd></div>
+                                }
+                            </dl>
+                            @if (map.CursedImage is { } all)
+                            {
+                                <div>@{ Shot(all, T["Phasmo_CursedTitle"].Value, map.Name, 720); }</div>
+                            }
+                        </div>
+                    }
+                </section>
+                <p class="hm-help hm-map__source">@T["Phasmo_ZoomHint"] · <a href="@map.Source" target="_blank" rel="noopener noreferrer">@T["Phasmo_MapSource"]</a></p>
             </article>
         }
     </section>
 </div>
+
+@* The picture viewer for the Maps tab: arrows step through the open map's pictures. *@
+<dialog class="hm-zoom" data-zoom-dialog aria-label="@T["Phasmo_MapsTitle"]">
+    <figure>
+        <img alt="" referrerpolicy="no-referrer" data-zoom-img>
+        <figcaption><span data-zoom-caption></span> <span class="hm-zoom__count" data-zoom-count></span></figcaption>
+    </figure>
+    <button type="button" class="hm-zoom__btn hm-zoom__prev" data-zoom-prev aria-label="@T["Phasmo_ZoomPrev"]">@DashboardIcons.Render("chevron")</button>
+    <button type="button" class="hm-zoom__btn hm-zoom__next" data-zoom-next aria-label="@T["Phasmo_ZoomNext"]">@DashboardIcons.Render("chevron")</button>
+    <button type="button" class="hm-zoom__btn hm-zoom__close" data-zoom-close aria-label="@T["Phasmo_ZoomClose"]">@DashboardIcons.Render("cross")</button>
+</dialog>
 
 @* One dialog per ghost with its full entry. *@
 @foreach (var ghost in Model.Ghosts)

@@ -3062,8 +3062,6 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Phasmo_MapSize_small" xml:space="preserve"><value>Small</value></data>
 <data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Medium</value></data>
 <data name="Phasmo_MapSize_large" xml:space="preserve"><value>Large</value></data>
-<data name="Phasmo_MapFloors" xml:space="preserve"><value>Floors: {0}</value></data>
-<data name="Phasmo_MapRooms" xml:space="preserve"><value>Rooms: {0}</value></data>
 <data name="Phasmo_HidingSpots" xml:space="preserve"><value>Hiding spots ({0})</value></data>
 <data name="Phasmo_HidingOpen" xml:space="preserve"><value>Open hiding spots by difficulty</value></data>
 <data name="Phasmo_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
@@ -3076,7 +3074,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
 <data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
 <data name="Phasmo_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
-<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Its places aren’t added as text yet: see the room plan below. The site map in the truck shows it, except on Nightmare and Insanity.</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Its places aren’t added as text yet: see the room plan. The site map in the truck shows it, except on Nightmare and Insanity.</value></data>
 <data name="Phasmo_MapTips" xml:space="preserve"><value>Tips</value></data>
 <data name="Phasmo_MapSource" xml:space="preserve"><value>Source: Phasmophobia Wiki</value></data>
 <data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Game data may be out of date: check the wiki</value></data>
@@ -3090,7 +3088,6 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>checked {0}, game version {1}</value></data>
 <data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>not recorded</value></data>
 <data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Only admins see this. The data is built into the bot: after a patch, compare it with the wiki and ask for an update if something changed.</value></data>
-<data name="Phasmo_MapPictures" xml:space="preserve"><value>Pictures from the wiki ({0})</value></data>
 <data name="Phasmo_MapPlan" xml:space="preserve"><value>Room plan</value></data>
 <data name="Util_Title" xml:space="preserve"><value>Utility</value></data>
 <data name="Util_Lead" xml:space="preserve"><value>Lineup videos from the server, sorted by map, side, grenade and where it lands.</value></data>
@@ -3165,4 +3162,12 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Feature_utility" xml:space="preserve"><value>Utility lineups</value></data>
 <data name="Phasmo_DataDismiss" xml:space="preserve"><value>Dismiss until the next patch</value></data>
 <data name="Phasmo_Status" xml:space="preserve"><value>{0} ghosts, the evidence finder and {1} maps</value></data>
+<data name="Phasmo_FactSize" xml:space="preserve"><value>Size</value></data>
+<data name="Phasmo_FactFloors" xml:space="preserve"><value>Floors</value></data>
+<data name="Phasmo_FactRooms" xml:space="preserve"><value>Rooms</value></data>
+<data name="Phasmo_FactHiding" xml:space="preserve"><value>Hiding spots</value></data>
+<data name="Phasmo_ZoomHint" xml:space="preserve"><value>Click a picture to see it large</value></data>
+<data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Previous picture</value></data>
+<data name="Phasmo_ZoomNext" xml:space="preserve"><value>Next picture</value></data>
+<data name="Phasmo_ZoomClose" xml:space="preserve"><value>Close</value></data>
 </root>

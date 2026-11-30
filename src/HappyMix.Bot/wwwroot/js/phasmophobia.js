@@ -234,3 +234,38 @@ for (const card of document.querySelectorAll("[data-datacheck]")) {
         card.hidden = true;
     });
 }
+
+// Map pictures open large in the viewer; arrows (buttons or keys) step through the open map's pictures.
+(() => {
+    const viewer = document.querySelector("[data-zoom-dialog]");
+    if (!viewer?.showModal) return;
+    const img = viewer.querySelector("[data-zoom-img]");
+    const caption = viewer.querySelector("[data-zoom-caption]");
+    const count = viewer.querySelector("[data-zoom-count]");
+    let shots = [], at = 0;
+    const show = index => {
+        at = (index + shots.length) % shots.length;
+        img.src = shots[at].dataset.zoom;
+        img.alt = shots[at].dataset.zoomCaption;
+        caption.textContent = shots[at].dataset.zoomCaption;
+        count.textContent = shots.length > 1 ? `${at + 1} / ${shots.length}` : "";
+        viewer.querySelectorAll("[data-zoom-prev], [data-zoom-next]").forEach(button => button.hidden = shots.length < 2);
+    };
+    document.addEventListener("click", event => {
+        const shot = event.target.closest?.("[data-zoom]");
+        if (!shot || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        shots = [...(shot.closest("[data-map]") ?? document).querySelectorAll("[data-zoom]")];
+        show(shots.indexOf(shot));
+        viewer.showModal();
+    });
+    viewer.querySelector("[data-zoom-prev]").addEventListener("click", () => show(at - 1));
+    viewer.querySelector("[data-zoom-next]").addEventListener("click", () => show(at + 1));
+    viewer.querySelector("[data-zoom-close]").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") show(at - 1);
+        else if (event.key === "ArrowRight") show(at + 1);
+    });
+    viewer.addEventListener("close", () => { img.removeAttribute("src"); });
+})();
