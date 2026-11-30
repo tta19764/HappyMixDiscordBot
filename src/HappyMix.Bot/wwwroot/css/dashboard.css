@@ -2580,32 +2580,9 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-esweek__league { grid-column: 2 / -1; font-size: var(--hm-fs-xs); color: var(--hm-text-subtle); }
 
 /* Phasmophobia maps tab and the admin data check. */
-.hm-map { border-top: 1px solid var(--hm-border); padding-top: var(--hm-space-3); }
-.hm-map__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); }
-.hm-map__head h3 { margin: 0; margin-right: var(--hm-space-2); }
-.hm-map__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--hm-space-3); }
-.hm-map__part { padding: var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-sunken); }
-.hm-map__part h4 { display: flex; align-items: center; gap: var(--hm-space-1); margin: 0 0 var(--hm-space-2); }
-.hm-map__part h4 .hm-icon { width: 1rem; height: 1rem; }
-.hm-map__part p { margin: 0; }
-.hm-map__rooms { display: flex; flex-wrap: wrap; gap: var(--hm-space-1); margin: 0 0 var(--hm-space-2); padding: 0; list-style: none; }
-.hm-map__rooms li { padding: .15rem .55rem; border: 1px solid var(--hm-border-strong); border-radius: 999px; font-size: var(--hm-fs-sm); }
-.hm-map__counts { width: 100%; border-collapse: collapse; font-size: var(--hm-fs-sm); text-align: center; }
-.hm-map__counts caption { text-align: left; color: var(--hm-text-subtle); padding-bottom: var(--hm-space-1); }
-.hm-map__counts th, .hm-map__counts td { padding: .2rem; border: 1px solid var(--hm-border); }
-.hm-map__counts th { font-weight: 600; }
-.hm-map__cursed { display: grid; grid-template-columns: max-content 1fr; gap: var(--hm-space-1) var(--hm-space-3); margin: 0; }
-.hm-map__cursed dt { font-weight: 600; }
-.hm-map__cursed dd { margin: 0; }
-.hm-map__tips { margin: 0; padding-left: 1.1rem; }
 .hm-datacheck summary { cursor: pointer; }
 .hm-datacheck p { margin: var(--hm-space-2) 0 0; }
 .hm-datacheck__list { margin: var(--hm-space-2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--hm-space-1); }
-.hm-map__pics { margin-top: var(--hm-space-2); }
-.hm-map__pics summary { cursor: pointer; color: var(--hm-text-subtle); font-size: var(--hm-fs-sm); }
-.hm-map__pics ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--hm-space-2); margin: var(--hm-space-2) 0 0; padding: 0; list-style: none; }
-.hm-map__pics li { display: grid; gap: .2rem; font-size: var(--hm-fs-sm); }
-.hm-map__pics img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hm-radius-md); border: 1px solid var(--hm-border); background: var(--hm-surface); }
 
 /* CS2 utility library: one colour per grenade, cards in a grid, and the video player dialog. */
 .hm-tab-c-utility { --hm-tab-c: var(--hm-c-sky); }
@@ -2643,3 +2620,62 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 a.hm-pill { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
 .hm-util__filters .hm-select { width: auto; flex: 0 1 12rem; }
 .hm-util__chans { display: grid; grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr) max-content; gap: var(--hm-space-2) var(--hm-space-3); align-items: center; }
+
+/* Phasmophobia maps: size-grouped picker, a hero with facts and the room plan, difficulty boxes, picture grids and a viewer. */
+.hm-mapsel { display: grid; gap: var(--hm-space-2); }
+.hm-mapsel__group { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--hm-space-2); align-items: start; }
+.hm-mapsel__size { padding-top: .4rem; font-size: var(--hm-fs-sm); font-weight: 600; color: var(--hm-text-subtle); text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 40rem) { .hm-mapsel__group { grid-template-columns: 1fr; gap: var(--hm-space-1); } .hm-mapsel__size { padding: 0; } }
+.hm-map { display: grid; gap: var(--hm-space-4); padding-top: var(--hm-space-4); border-top: 1px solid var(--hm-border); }
+.hm-map__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--hm-space-4); align-items: start; }
+@media (max-width: 60rem) { .hm-map__hero { grid-template-columns: 1fr; } }
+.hm-map__intro { display: grid; gap: var(--hm-space-3); }
+.hm-map__intro h3 { margin: 0; font-size: var(--hm-fs-xl, 1.5rem); }
+.hm-map__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--hm-space-2); margin: 0; }
+.hm-map__facts div { padding: var(--hm-space-2) var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-sunken); }
+.hm-map__facts dt { font-size: var(--hm-fs-sm); color: var(--hm-text-subtle); }
+.hm-map__facts dd { margin: 0; font-size: var(--hm-fs-lg); font-weight: 700; }
+.hm-map__note h4, .hm-map__block h4 { display: flex; align-items: center; gap: var(--hm-space-2); margin: 0 0 var(--hm-space-2); }
+.hm-map__note h4 .hm-icon, .hm-map__block h4 .hm-icon { width: 1.1rem; height: 1.1rem; flex: none; }
+.hm-map__note p { margin: 0; }
+.hm-map__note ul { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--hm-space-1); }
+.hm-map__plan .hm-shot img { aspect-ratio: auto; max-height: 26rem; object-fit: contain; background: var(--hm-surface); }
+.hm-map__block { display: grid; gap: var(--hm-space-2); }
+.hm-map__block > .hm-help { margin: 0; }
+.hm-diffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: var(--hm-space-2); margin: 0; padding: 0; list-style: none; }
+.hm-diffs__item { display: grid; gap: .1rem; padding: var(--hm-space-2) var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-sunken); min-width: 0; }
+.hm-diffs__item b { font-size: var(--hm-fs-lg); line-height: 1.1; }
+.hm-diffs__item span { font-size: var(--hm-fs-sm); color: var(--hm-text-subtle); overflow-wrap: anywhere; }
+.hm-diffs__item.is-none { opacity: .6; }
+.hm-map__rooms { display: flex; flex-wrap: wrap; gap: var(--hm-space-1); margin: 0; padding: 0; list-style: none; }
+.hm-map__rooms li { padding: .15rem .55rem; border: 1px solid var(--hm-border-strong); border-radius: 999px; font-size: var(--hm-fs-sm); }
+.hm-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--hm-space-3); margin: 0; padding: 0; list-style: none; }
+.hm-shots--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.hm-shot { display: grid; gap: var(--hm-space-1); color: inherit; text-decoration: none; border-radius: var(--hm-radius-md); }
+.hm-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hm-radius-md);
+    border: 1px solid var(--hm-border); background: var(--hm-surface); transition: transform .15s ease, box-shadow .15s ease; }
+.hm-shot:hover img { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / .18); }
+.hm-shot:focus-visible { outline: 3px solid var(--hm-focus); outline-offset: 2px; }
+.hm-shot__text { display: grid; font-size: var(--hm-fs-sm); line-height: 1.3; }
+.hm-shot__text span { color: var(--hm-text-subtle); }
+.hm-map__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--hm-space-4); align-items: start; }
+@media (max-width: 60rem) { .hm-map__split { grid-template-columns: 1fr; } }
+.hm-map__cursed { display: grid; gap: var(--hm-space-2); margin: 0; }
+.hm-map__cursed div { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); gap: var(--hm-space-2); }
+.hm-map__cursed dt { font-weight: 600; }
+.hm-map__cursed dd { margin: 0; }
+.hm-map__source { margin: 0; }
+.hm-zoom { width: min(96vw, 80rem); max-width: none; max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+.hm-zoom::backdrop { background: rgb(5 5 5 / .85); }
+.hm-zoom figure { margin: 0; display: grid; gap: var(--hm-space-2); justify-items: center; }
+.hm-zoom img { display: block; max-width: 100%; max-height: 84vh; width: auto; height: auto; border-radius: var(--hm-radius-md); background: #111; }
+.hm-zoom figcaption { color: #f2f2f2; font-size: var(--hm-fs-sm); text-align: center; }
+.hm-zoom__count { opacity: .7; }
+.hm-zoom__btn { position: fixed; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0;
+    border-radius: 999px; background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; }
+.hm-zoom__btn:hover { background: rgb(255 255 255 / .26); }
+.hm-zoom__btn:focus-visible { outline: 3px solid var(--hm-focus); }
+.hm-zoom__btn .hm-icon { width: 1.25rem; height: 1.25rem; }
+.hm-zoom__prev { left: 1rem; top: 50%; transform: translateY(-50%) rotate(90deg); }
+.hm-zoom__next { right: 1rem; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+.hm-zoom__close { right: 1rem; top: 1rem; }
