@@ -1,0 +1,14 @@
+{
+  "en": [
+    "**v0.1.17 · Phasmophobia maps you can see and weekly match posts you control**\nThe Phasmophobia **Maps** tab is redesigned: maps are grouped by size, each opens with its facts, fuse box note and tips next to the room plan, and hiding spots and cursed possessions are picture grids. Click any picture to see it large right on the page, and step through the rest with the arrows. Open hiding spots per difficulty no longer spill out of the card.",
+    "**Weekly esports post**\nThe week's Dota 2 and CS2 matches now reach servers that use the main announcement channel too. In server settings, admins choose which games are posted, the channel (one for both, or each game's own) and the time. **Post this week now** sends the current week right away."
+  ],
+  "uk": [
+    "**v0.1.17 · Наочні карти Phasmophobia і допис матчів на тиждень за вашими налаштуваннями**\nВкладку **«Карти»** Phasmophobia оновлено: карти згруповано за розміром, кожна відкривається з основними даними, щитком і порадами поруч із планом кімнат, а схованки й прокляті предмети показано сітками зображень. Натисніть на будь-яке зображення, щоб збільшити його просто на сторінці, і гортайте решту стрілками. Кількість відкритих схованок за складністю більше не вилазить за межі картки.",
+    "**Допис кіберспорту на тиждень**\nМатчі Dota 2 і CS2 на тиждень тепер публікуються й на серверах, де для ігор використовується основний канал оголошень. У налаштуваннях сервера адміністратори вибирають, які ігри публікувати, канал (один для обох або канал кожної гри) і час. **«Опублікувати тиждень зараз»** надсилає поточний тиждень одразу."
+  ],
+  "ru": [
+    "**v0.1.17 · Наглядные карты Phasmophobia и публикация матчей на неделю по вашим настройкам**\nВкладка **«Карты»** Phasmophobia обновлена: карты сгруппированы по размеру, каждая открывается с основными данными, щитком и советами рядом с планом комнат, а укрытия и проклятые предметы показаны сетками изображений. Нажмите на любое изображение, чтобы увеличить его прямо на странице, и листайте остальные стрелками. Количество открытых укрытий по сложности больше не вылезает за пределы карточки.",
+    "**Публикация киберспорта на неделю**\nМатчи Dota 2 и CS2 на неделю теперь публикуются и на серверах, где для игр используется основной канал объявлений. В настройках сервера администраторы выбирают, какие игры публиковать, канал (один для обеих или канал каждой игры) и время. **«Опубликовать неделю сейчас»** отправляет текущую неделю сразу."
+  ]
+}

@@ -32,4 +32,23 @@ public sealed class EsportsWeekTests
         Assert.Contains("1:0 · Live", embed.Description, StringComparison.Ordinal);
         Assert.Empty(week.For(Esport.CounterStrike2));
     }
+
+    [Fact]
+    public void TheWeeklyPostGoesToItsChannelThenTheGameChannelThenTheServerChannel()
+    {
+        var preferences = new HappyMix.Application.Abstractions.Guilds.GuildEsportsPreferences(Dota2ChannelId: 20);
+        Assert.Equal(20UL, preferences.WeeklyChannelFor(Esport.Dota2, 10));
+        Assert.Equal(10UL, preferences.WeeklyChannelFor(Esport.CounterStrike2, 10));
+        Assert.Null(preferences.WeeklyChannelFor(Esport.CounterStrike2, 0));
+        Assert.Equal(30UL, (preferences with { WeeklyChannelId = 30 }).WeeklyChannelFor(Esport.Dota2, 10));
+        Assert.False((preferences with { WeeklyDota2 = false }).WeeklyFor(Esport.Dota2));
+    }
+
+    [Fact]
+    public void SettingsSavedBeforeTheWeeklyOptionsKeepTheirDefaults()
+    {
+        var old = System.Text.Json.JsonSerializer.Deserialize<HappyMix.Application.Abstractions.Guilds.GuildEsportsPreferences>(
+            """{"WeeklyPost":true,"WeekStart":1}""")!;
+        Assert.Equal((10, true, true, (ulong?)null), (old.WeeklyHour, old.WeeklyCounterStrike, old.WeeklyDota2, old.WeeklyChannelId));
+    }
 }

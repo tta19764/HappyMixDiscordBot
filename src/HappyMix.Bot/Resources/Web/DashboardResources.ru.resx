@@ -3044,7 +3044,7 @@
 <data name="Esports_WeekTbd" xml:space="preserve"><value>Время уточняется</value></data>
 <data name="Esports_WeekLive" xml:space="preserve"><value>В эфире</value></data>
 <data name="Esports_WeeklyPost" xml:space="preserve"><value>Расписание на неделю</value></data>
-<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>В первый день недели с 10:00 — матчи недели в канале каждой игры</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>В первый день недели во время ниже — матчи недели команд, за которыми следит сервер</value></data>
 <data name="Esports_WeekStart" xml:space="preserve"><value>Неделя начинается с</value></data>
 <data name="Esports_WeekStartHelp" xml:space="preserve"><value>Для публикации расписания на неделю и вкладки «Эта неделя» на страницах Dota 2 и CS2.</value></data>
 <data name="Esports_WeekTab" xml:space="preserve"><value>Эта неделя</value></data>
@@ -3060,8 +3060,6 @@
 <data name="Phasmo_MapSize_small" xml:space="preserve"><value>Маленькая</value></data>
 <data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Средняя</value></data>
 <data name="Phasmo_MapSize_large" xml:space="preserve"><value>Большая</value></data>
-<data name="Phasmo_MapFloors" xml:space="preserve"><value>Этажей: {0}</value></data>
-<data name="Phasmo_MapRooms" xml:space="preserve"><value>Комнат: {0}</value></data>
 <data name="Phasmo_HidingSpots" xml:space="preserve"><value>Укрытия ({0})</value></data>
 <data name="Phasmo_HidingOpen" xml:space="preserve"><value>Открытые укрытия по сложности</value></data>
 <data name="Phasmo_HidingPlayers" xml:space="preserve"><value>На средней сложности и выше 3 или 4 игрока могут открыть ещё одно-два.</value></data>
@@ -3074,7 +3072,7 @@
 <data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Кукла вуду</value></data>
 <data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Обезьянья лапа</value></data>
 <data name="Phasmo_FuseBox" xml:space="preserve"><value>Щиток</value></data>
-<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Его места ещё не добавлены текстом: смотрите план комнат ниже. Схема в фургоне показывает его, кроме сложности «Кошмар» и «Безумие».</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Его места ещё не добавлены текстом: смотрите план комнат. Схема в фургоне показывает его, кроме сложности «Кошмар» и «Безумие».</value></data>
 <data name="Phasmo_MapTips" xml:space="preserve"><value>Советы</value></data>
 <data name="Phasmo_MapSource" xml:space="preserve"><value>Источник: Phasmophobia Wiki</value></data>
 <data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Данные игры могут быть устаревшими: проверьте вики</value></data>
@@ -3088,7 +3086,6 @@
 <data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>проверено {0}, версия игры {1}</value></data>
 <data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>не указана</value></data>
 <data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Это видят только администраторы. Данные встроены в бота: после патча сравните их с вики и попросите обновление, если что-то изменилось.</value></data>
-<data name="Phasmo_MapPictures" xml:space="preserve"><value>Изображения из вики ({0})</value></data>
 <data name="Phasmo_MapPlan" xml:space="preserve"><value>План комнат</value></data>
 <data name="Util_Title" xml:space="preserve"><value>Гранаты</value></data>
 <data name="Util_Lead" xml:space="preserve"><value>Видео с лайнапами с сервера по карте, стороне, гранате и месту падения.</value></data>
@@ -3163,4 +3160,21 @@
 <data name="Feature_utility" xml:space="preserve"><value>Лайнапы гранат</value></data>
 <data name="Phasmo_DataDismiss" xml:space="preserve"><value>Скрыть до следующего патча</value></data>
 <data name="Phasmo_Status" xml:space="preserve"><value>{0} призраков, поиск улик и {1} карт</value></data>
+<data name="Phasmo_FactSize" xml:space="preserve"><value>Размер</value></data>
+<data name="Phasmo_FactFloors" xml:space="preserve"><value>Этажи</value></data>
+<data name="Phasmo_FactRooms" xml:space="preserve"><value>Комнаты</value></data>
+<data name="Phasmo_FactHiding" xml:space="preserve"><value>Укрытия</value></data>
+<data name="Phasmo_ZoomHint" xml:space="preserve"><value>Нажмите на изображение, чтобы увеличить</value></data>
+<data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Предыдущее изображение</value></data>
+<data name="Phasmo_ZoomNext" xml:space="preserve"><value>Следующее изображение</value></data>
+<data name="Phasmo_ZoomClose" xml:space="preserve"><value>Закрыть</value></data>
+<data name="Esports_WeeklyGames" xml:space="preserve"><value>Игры в публикации на неделю</value></data>
+<data name="Esports_WeeklyChannel" xml:space="preserve"><value>Канал для публикации на неделю</value></data>
+<data name="Esports_WeeklyChannelEach" xml:space="preserve"><value>Канал каждой игры</value></data>
+<data name="Esports_WeeklyHour" xml:space="preserve"><value>Время публикации</value></data>
+<data name="Esports_WeeklyWhereHelp" xml:space="preserve"><value>«Канал каждой игры» — это канал CS2 или Dota 2 ниже, а если его нет — канал объявлений. Время — в часовом поясе сервера.</value></data>
+<data name="Esports_WeeklyPostNow" xml:space="preserve"><value>Опубликовать неделю сейчас</value></data>
+<data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Использует сохранённые настройки — сначала сохраните изменения.</value></data>
+<data name="Esports_WeekPosted" xml:space="preserve"><value>Матчи недели опубликованы ({0})</value></data>
+<data name="Esports_WeekPostedNone" xml:space="preserve"><value>Ничего не опубликовано: на этой неделе нет матчей выбранных игр или не выбран канал</value></data>
 </root>
