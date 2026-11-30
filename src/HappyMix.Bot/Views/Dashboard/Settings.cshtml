@@ -200,6 +200,40 @@
                             </select>
                             <p class="hm-help">@T["Esports_WeekStartHelp"]</p>
                         </div>
+                        @* The weekly post: which games, where and when; Post now sends this week with the saved settings. *@
+                        <div class="hm-weekpost" id="esports-week">
+                            <span class="hm-label">@T["Esports_WeeklyGames"]</span>
+                            <div class="hm-checks">
+                                <label class="hm-check"><input asp-for="WeeklyCs"><span>Counter-Strike 2</span></label>
+                                <label class="hm-check"><input asp-for="WeeklyDota"><span>Dota 2</span></label>
+                            </div>
+                            <div class="hm-fields">
+                                <div class="hm-field">
+                                    <label class="hm-label" asp-for="WeeklyChannelId">@T["Esports_WeeklyChannel"]</label>
+                                    <select class="hm-select" asp-for="WeeklyChannelId">
+                                        <option value="0">@T["Esports_WeeklyChannelEach"]</option>
+                                        @foreach (var channel in settingsPage.Channels.Where(item => item.Value != "0" && item.Value != ""))
+                                        {
+                                            <option value="@channel.Value" selected="@(channel.Value == Model.WeeklyChannelId.ToString(System.Globalization.CultureInfo.InvariantCulture))">@channel.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="hm-field">
+                                    <label class="hm-label" asp-for="WeeklyHour">@T["Esports_WeeklyHour"]</label>
+                                    <select class="hm-select" asp-for="WeeklyHour">
+                                        @for (int hour = 0; hour < 24; hour++)
+                                        {
+                                            <option value="@hour">@hour.ToString("00", System.Globalization.CultureInfo.InvariantCulture):00</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="hm-help">@T["Esports_WeeklyWhereHelp"]</p>
+                            <div class="hm-row">
+                                <button type="submit" class="hm-btn hm-btn--sm" formaction="/settings/@settingsPage.GuildId/esports-week" formnovalidate>@DashboardIcons.Render("bell")@T["Esports_WeeklyPostNow"]</button>
+                                <span class="hm-help">@T["Esports_WeeklyPostNowHelp"]</span>
+                            </div>
+                        </div>
                     </fieldset>
                 </div>
             </section>

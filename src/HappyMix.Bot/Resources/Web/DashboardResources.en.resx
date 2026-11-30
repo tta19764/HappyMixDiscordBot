@@ -3046,7 +3046,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Esports_WeekTbd" xml:space="preserve"><value>Time to be decided</value></data>
 <data name="Esports_WeekLive" xml:space="preserve"><value>Live</value></data>
 <data name="Esports_WeeklyPost" xml:space="preserve"><value>Weekly schedule</value></data>
-<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>On the first day of the week, from 10:00, the week’s matches in each game’s channel</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>On the first day of the week, at the time below, the week’s matches of the followed teams</value></data>
 <data name="Esports_WeekStart" xml:space="preserve"><value>Week starts on</value></data>
 <data name="Esports_WeekStartHelp" xml:space="preserve"><value>Used for the weekly schedule post and the This week tab on the Dota 2 and CS2 pages.</value></data>
 <data name="Esports_WeekTab" xml:space="preserve"><value>This week</value></data>
@@ -3170,4 +3170,13 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Previous picture</value></data>
 <data name="Phasmo_ZoomNext" xml:space="preserve"><value>Next picture</value></data>
 <data name="Phasmo_ZoomClose" xml:space="preserve"><value>Close</value></data>
+<data name="Esports_WeeklyGames" xml:space="preserve"><value>Games in the weekly post</value></data>
+<data name="Esports_WeeklyChannel" xml:space="preserve"><value>Weekly post channel</value></data>
+<data name="Esports_WeeklyChannelEach" xml:space="preserve"><value>Each game’s channel</value></data>
+<data name="Esports_WeeklyHour" xml:space="preserve"><value>Post at</value></data>
+<data name="Esports_WeeklyWhereHelp" xml:space="preserve"><value>“Each game’s channel” uses the channel set for CS2 or Dota 2 below, or the announcement channel when a game has none. The time is in the server’s time zone.</value></data>
+<data name="Esports_WeeklyPostNow" xml:space="preserve"><value>Post this week now</value></data>
+<data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Uses the saved settings; save changes first.</value></data>
+<data name="Esports_WeekPosted" xml:space="preserve"><value>This week’s matches were posted ({0})</value></data>
+<data name="Esports_WeekPostedNone" xml:space="preserve"><value>Nothing was posted: no matches this week for the chosen games, or no channel is set</value></data>
 </root>

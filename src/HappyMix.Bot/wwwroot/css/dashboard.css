@@ -2679,3 +2679,5 @@ a.hm-pill { display: inline-flex; align-items: center; gap: .35rem; text-decorat
 .hm-zoom__prev { left: 1rem; top: 50%; transform: translateY(-50%) rotate(90deg); }
 .hm-zoom__next { right: 1rem; top: 50%; transform: translateY(-50%) rotate(-90deg); }
 .hm-zoom__close { right: 1rem; top: 1rem; }
+.hm-weekpost { display: grid; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); }
+.hm-weekpost .hm-row { align-items: center; gap: var(--hm-space-2); }

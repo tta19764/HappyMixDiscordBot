@@ -39,13 +39,29 @@ public sealed record GuildEsportsPreferences(
     StreamDiscoveryPreferences? Dota2Discovery = null,
     DayOfWeek WeekStart = DayOfWeek.Monday,
     bool WeeklyPost = false,
-    string? WeeklyPostedFor = null)
+    string? WeeklyPostedFor = null,
+    int WeeklyHour = 10,
+    ulong? WeeklyChannelId = null,
+    bool WeeklyCounterStrike = true,
+    bool WeeklyDota2 = true)
 {
-    // WeekStart: the first day of the server's esports week. WeeklyPost: post the week's matches in each game's channel
-    // on that day. WeeklyPostedFor: the week (its first date, yyyy-MM-dd) already posted, so it's posted once.
+    // WeekStart: the first day of the server's esports week. WeeklyPost: post the week's matches on that day from
+    // WeeklyHour (server time), for the games switched on (WeeklyCounterStrike, WeeklyDota2), in WeeklyChannelId or
+    // else each game's channel or else the server's announcement channel. WeeklyPostedFor: the week (its first date,
+    // yyyy-MM-dd) already posted, so it's posted once.
     public static GuildEsportsPreferences Default { get; } = new();
 
     public ulong? ChannelFor(Esport game) => game == Esport.CounterStrike2 ? CounterStrikeChannelId : Dota2ChannelId;
+
+    /// <summary>Whether the weekly post includes <paramref name="game"/>.</summary>
+    public bool WeeklyFor(Esport game) => game == Esport.CounterStrike2 ? WeeklyCounterStrike : WeeklyDota2;
+
+    /// <summary>
+    /// Where a game's week goes: the weekly post channel, else the game's channel, else the server's announcement
+    /// channel (<paramref name="serverChannel"/>); null when none is set.
+    /// </summary>
+    public ulong? WeeklyChannelFor(Esport game, ulong serverChannel) =>
+        WeeklyChannelId ?? ChannelFor(game) ?? (serverChannel == 0 ? null : serverChannel);
 
     /// <summary>The notification language of <paramref name="game"/>: the saved choice, else the community default.</summary>
     public string LanguageFor(Esport game, CommunityDefaults defaults) =>

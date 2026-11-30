@@ -27,6 +27,12 @@ public sealed class ServerSettingsForm
     public bool MatchStarts { get; set; }
     public DayOfWeek WeekStart { get; set; } = DayOfWeek.Monday;
     public bool WeeklyPost { get; set; }
+    [Range(0, 23)]
+    public int WeeklyHour { get; set; } = 10;
+    /// <summary>The channel for the weekly post; 0 posts each game in its own channel (or the announcement channel).</summary>
+    public ulong WeeklyChannelId { get; set; }
+    public bool WeeklyCs { get; set; } = true;
+    public bool WeeklyDota { get; set; } = true;
     public ulong[] OrganizerRoles { get; set; } = [];
     public GameSettingsForm Cs { get; set; } = new();
     public GameSettingsForm Dota { get; set; } = new();
@@ -98,6 +104,10 @@ public sealed partial class DashboardController
             MatchStarts = prefs.MatchStarts,
             WeekStart = prefs.WeekStart,
             WeeklyPost = prefs.WeeklyPost,
+            WeeklyHour = prefs.WeeklyHour,
+            WeeklyChannelId = prefs.WeeklyChannelId ?? 0,
+            WeeklyCs = prefs.WeeklyCounterStrike,
+            WeeklyDota = prefs.WeeklyDota2,
             OrganizerRoles = prefs.OrganizerRoleIds ?? [],
             Cs = ToGameForm(prefs.CounterStrikeChannelId, prefs.CounterStrikePingRoleId, prefs.CounterStrikeTeamIds,
                 prefs.CounterStrikeTwitchChannels, prefs.CounterStrikeTeamAliases, names),
@@ -190,7 +200,8 @@ public sealed partial class DashboardController
             form.OrganizerRoles.Distinct().ToArray(), form.Cs.PingRole, form.Dota.PingRole, cs.Catalog, dota.Catalog,
             cs.Twitch, dota.Twitch, form.Cs.Channel, form.Dota.Channel, form.MatchStarts,
             CommunityDefaults.Normalize(form.Cs.Language), CommunityDefaults.Normalize(form.Dota.Language),
-            form.Cs.Discovery(), form.Dota.Discovery(), form.WeekStart, form.WeeklyPost);
+            form.Cs.Discovery(), form.Dota.Discovery(), form.WeekStart, form.WeeklyPost, null, Math.Clamp(form.WeeklyHour, 0, 23),
+            form.WeeklyChannelId == 0 ? null : form.WeeklyChannelId, form.WeeklyCs, form.WeeklyDota);
 
         var result = await sender.Send(new UpdateGuildSettingsCommand(guildId, options.Value.TimeZoneId,
             // The week already posted is kept, so saving settings never posts the same week again.
@@ -204,6 +215,19 @@ public sealed partial class DashboardController
         }
         TempData["SettingsMessage"] = text["Server_settings_saved"].Value;
         return RedirectToAction(nameof(Settings), new { guildId });
+    }
+
+    /// <summary>Admins: posts this week's matches now with the saved weekly post settings.</summary>
+    [HttpPost("/settings/{guildId}/esports-week")]
+    public async Task<IActionResult> PostEsportsWeekNow(ulong guildId)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { GuildPermissions.Administrator: true })
+            return Forbid();
+        var result = await sender.Send(new HappyMix.Application.Esports.PostEsportsWeekNowCommand(guildId, options.Value.TimeZoneId,
+            HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<CommunityDefaults>>().Value.LanguageCode), HttpContext.RequestAborted);
+        TempData["SettingsMessage"] = result.IsFailure ? text["Esports_WeekProblem"].Value
+            : result.Value == 0 ? text["Esports_WeekPostedNone"].Value : text["Esports_WeekPosted", result.Value].Value;
+        return Redirect($"/settings/{guildId}#esports-week");
     }
 
     private void ApplyDiscovery(GameSettingsForm form, string? language, StreamDiscoveryPreferences? discovery)

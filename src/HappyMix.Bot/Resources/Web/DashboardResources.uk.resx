@@ -3044,7 +3044,7 @@
 <data name="Esports_WeekTbd" xml:space="preserve"><value>Час уточнюється</value></data>
 <data name="Esports_WeekLive" xml:space="preserve"><value>Наживо</value></data>
 <data name="Esports_WeeklyPost" xml:space="preserve"><value>Розклад на тиждень</value></data>
-<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>У перший день тижня з 10:00 — матчі тижня в каналі кожної гри</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>У перший день тижня в час нижче — матчі тижня команд, за якими стежить сервер</value></data>
 <data name="Esports_WeekStart" xml:space="preserve"><value>Тиждень починається з</value></data>
 <data name="Esports_WeekStartHelp" xml:space="preserve"><value>Для допису з розкладом на тиждень і вкладки «Цей тиждень» на сторінках Dota 2 і CS2.</value></data>
 <data name="Esports_WeekTab" xml:space="preserve"><value>Цей тиждень</value></data>
@@ -3168,4 +3168,13 @@
 <data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Попереднє зображення</value></data>
 <data name="Phasmo_ZoomNext" xml:space="preserve"><value>Наступне зображення</value></data>
 <data name="Phasmo_ZoomClose" xml:space="preserve"><value>Закрити</value></data>
+<data name="Esports_WeeklyGames" xml:space="preserve"><value>Ігри в дописі на тиждень</value></data>
+<data name="Esports_WeeklyChannel" xml:space="preserve"><value>Канал для допису на тиждень</value></data>
+<data name="Esports_WeeklyChannelEach" xml:space="preserve"><value>Канал кожної гри</value></data>
+<data name="Esports_WeeklyHour" xml:space="preserve"><value>Час допису</value></data>
+<data name="Esports_WeeklyWhereHelp" xml:space="preserve"><value>«Канал кожної гри» — це канал CS2 чи Dota 2 нижче, а якщо його немає — канал оголошень. Час — у часовому поясі сервера.</value></data>
+<data name="Esports_WeeklyPostNow" xml:space="preserve"><value>Опублікувати тиждень зараз</value></data>
+<data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Використовує збережені налаштування — спершу збережіть зміни.</value></data>
+<data name="Esports_WeekPosted" xml:space="preserve"><value>Матчі тижня опубліковано ({0})</value></data>
+<data name="Esports_WeekPostedNone" xml:space="preserve"><value>Нічого не опубліковано: цього тижня немає матчів вибраних ігор або не вибрано канал</value></data>
 </root>
