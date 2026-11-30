@@ -400,6 +400,11 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.17 Phasmophobia maps redesign and configurable weekly esports post
+
+- Phasmophobia Maps tab: picker grouped by size; a hero with facts (`.hm-map__facts`), fuse box note and tips beside the room plan; hiding spots and cursed possessions as picture grids (`.hm-shots`); open hiding spots per difficulty as wrapping boxes (`.hm-diffs`) instead of a table. Pictures open in an in-page viewer (`<dialog data-zoom-dialog>`, 1600 px wiki copies) with previous/next buttons and arrow keys; without scripts the link opens the picture.
+- Weekly esports post: `GuildEsportsPreferences` gains `WeeklyHour`, `WeeklyChannelId`, `WeeklyCounterStrike` and `WeeklyDota2` (JSON, defaults 10, null, true, true). `WeeklyChannelFor` picks the weekly channel, else the game's channel, else the server's announcement channel; before, games without their own channel were skipped. `PostEsportsWeekNowCommand` (POST `/settings/{guild}/esports-week`) posts the current week at once and marks it posted.
+
 ### v0.1.15 CS2 utility library and Phasmophobia maps
 
 - CS2 utility library (`/game-features/{guild}/cs2/utility`, `UtilityLibrary`, `SqliteUtilityStore`, tables `UtilityClips`, `UtilityPositions`, `UtilityChannels`): TikTok and Instagram lineup videos with map, side, grenade, landing and optional throwing spot. `ClipLinks` reads links and embed-fixer mirrors (kktiktok, ddinstagram, …) as the same video; one row per server and video. Links are checked before saving: a TikTok `vt.` link must redirect to a `/video/<id>`, an Instagram embed page must not show `EmbedBrokenMedia`; dead links are never saved, unanswered ones are kept. Full TikTok links can't be checked.
