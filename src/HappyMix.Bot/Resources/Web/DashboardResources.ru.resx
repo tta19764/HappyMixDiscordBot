@@ -3180,8 +3180,8 @@
 <data name="Util_LineupsTab" xml:space="preserve"><value>Лайнапы</value></data>
 <data name="Util_PositionsTab" xml:space="preserve"><value>Позиции</value></data>
 <data name="Util_PositionsLead" xml:space="preserve"><value>Места падения и броска для каждой карты: названия на трёх языках и где они на карте.</value></data>
-<data name="Util_PositionsHelp" xml:space="preserve"><value>Откройте позицию (или «Новая позиция»), затем проведите по карте, чтобы нарисовать её область, и нажмите «Сохранить». Нажмите на область, чтобы открыть её позицию. Добавлять и менять позиции может любой, убирать — администраторы.</value></data>
-<data name="Util_DrawHint" xml:space="preserve"><value>Проведите по карте, чтобы нарисовать область открытой позиции.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Откройте позицию (или «Новая позиция»), затем нажимайте на карте, чтобы поставить точки вокруг неё, или проведите для прямоугольника, и нажмите «Сохранить». Когда ничего не открыто, нажмите на форму, чтобы открыть её позицию. Добавлять и менять позиции может любой, убирать — администраторы.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Нажимайте, чтобы ставить точки вокруг места (минимум 3), или проведите для прямоугольника; «Отменить точку» убирает последнюю.</value></data>
 <data name="Util_NewPosition" xml:space="preserve"><value>Новая позиция</value></data>
 <data name="Util_OnMap" xml:space="preserve"><value>На карте</value></data>
 <data name="Util_UsedBy" xml:space="preserve"><value>Лайнапов: {0}</value></data>
@@ -3205,5 +3205,13 @@
 <data name="Util_MapHelp" xml:space="preserve"><value>Нажмите на место, чтобы увидеть его лайнапы; ещё раз — чтобы увидеть все.</value></data>
 <data name="Util_ShowAll" xml:space="preserve"><value>Показать все</value></data>
 <data name="Util_ShowOnMap" xml:space="preserve"><value>На карте</value></data>
-<data name="Util_AddMapHelp" xml:space="preserve"><value>Нажмите на место на карте, чтобы выбрать его местом падения, или проведите, чтобы нарисовать область для названия выше.</value></data>
+<data name="Util_UndoDot" xml:space="preserve"><value>Отменить точку</value></data>
+<data name="Util_AreaFew" xml:space="preserve"><value>Для формы нужно минимум 3 точки.</value></data>
+<data name="Util_PickOnMap" xml:space="preserve"><value>Выбор на карте</value></data>
+<data name="Util_PickLanding" xml:space="preserve"><value>Куда падает</value></data>
+<data name="Util_PickFrom" xml:space="preserve"><value>Откуда кидать</value></data>
+<data name="Util_PinLanding" xml:space="preserve"><value>Падает</value></data>
+<data name="Util_PinFrom" xml:space="preserve"><value>Откуда</value></data>
+<data name="Util_PickHint" xml:space="preserve"><value>Нажмите на карте, куда падает граната, затем откуда её бросают — будет выбрана позиция в этом месте.</value></data>
+<data name="Util_PickMiss" xml:space="preserve"><value>В этом месте нет позиции. Нарисуйте её на вкладке «Позиции» или введите название.</value></data>
 </root>

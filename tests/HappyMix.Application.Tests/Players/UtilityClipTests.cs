@@ -99,7 +99,36 @@ public sealed class UtilityClipTests
     {
         Assert.Null(PositionArea.From(0.1, 0.1, 0, 0.2));
         Assert.Null(PositionArea.From(null, 0.1, 0.2, 0.2));
-        Assert.Equal(new PositionArea(0.9, 0, 0.1, 0.5), PositionArea.From(0.9, -1, 0.5, 0.5));
+        var rect = PositionArea.From(0.9, -1, 0.5, 0.5)!;
+        Assert.Equal((0.9, 0.0, 0.1, 0.5), (rect.X, rect.Y, Math.Round(rect.W, 4), rect.H));
+    }
+
+    [Theory]
+    [InlineData("0.1,0.1 0.3,0.1 0.2,0.4", 3)]
+    [InlineData("0.1,0.1 0.3,0.1 0.2,0.4 0.1,0.1", 3)] // the closing point repeats the first
+    [InlineData("-1,0.5 2,0.5 0.5,0.9", 3)] // kept inside the picture
+    public void ShapesAreReadAsInvariantText(string text, int points)
+    {
+        var area = PositionArea.Parse(text);
+        Assert.NotNull(area);
+        Assert.Equal(points, area.Points.Count);
+        Assert.Equal(area.Shape, PositionArea.Parse(area.Shape)!.Shape);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("0.1,0.1 0.3,0.1")] // two points
+    [InlineData("0,1,0.1 0.3,0.1 0.2,0.4")] // comma decimals
+    [InlineData("0.1,0.1 0.1001,0.1 0.1002,0.1001")] // too small to see
+    public void BrokenShapesAreRejected(string text) => Assert.Null(PositionArea.Parse(text));
+
+    [Fact]
+    public void ShapesKnowWhatIsInside()
+    {
+        var triangle = PositionArea.Parse("0.1,0.1 0.5,0.1 0.1,0.5")!;
+        Assert.True(triangle.Contains(0.15, 0.15));
+        Assert.False(triangle.Contains(0.45, 0.45));
+        Assert.Equal(0.2333, Math.Round(triangle.CenterX, 4));
     }
 
     [Fact]
@@ -107,7 +136,7 @@ public sealed class UtilityClipTests
     {
         var saved = new UtilityPosition[]
         {
-            new("mirage", "jungle", "Джунглі", null, new PositionArea(0.1, 0.1, 0.1, 0.1)),
+            new("mirage", "jungle", "Джунглі", null, PositionArea.Rect(0.1, 0.1, 0.1, 0.1)),
             new("mirage", "Window", Hidden: true),
             new("mirage", "Ledge")
         };
@@ -130,7 +159,7 @@ public sealed class UtilityClipTests
         var clip = new UtilityClip(Guid.NewGuid(), 7, ClipProvider.TikTok, "1", "u", "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "jungle", null, null, 3,
             DateTimeOffset.FromUnixTimeSeconds(1_800_000_000));
         await store.AddAsync(clip, CancellationToken.None);
-        await store.SavePositionAsync(7, new UtilityPosition("mirage", "Mid Window", "Вікно", "Окно", new PositionArea(0.4, 0.4, 0.1, 0.05)), "Window", 3,
+        await store.SavePositionAsync(7, new UtilityPosition("mirage", "Mid Window", "Вікно", "Окно", PositionArea.Parse("0.4,0.4 0.5,0.4 0.45,0.45")), "Window", 3,
             CancellationToken.None);
         var saved = await store.PositionsAsync(7, CancellationToken.None);
         var positions = UtilityMaps.Positions("mirage", saved);

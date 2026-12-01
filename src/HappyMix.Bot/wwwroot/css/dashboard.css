@@ -2698,18 +2698,9 @@ a.hm-pill { display: inline-flex; align-items: center; gap: .35rem; text-decorat
 .hm-umap img { display: block; width: 100%; height: auto; pointer-events: none; }
 .hm-umap--draw { cursor: crosshair; }
 .hm-umap__over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.hm-umap__from { fill: rgb(255 214 102 / .18); stroke: #ffd666; stroke-width: .4; stroke-dasharray: 1.2 .8; vector-effect: non-scaling-stroke; }
 .hm-umap__arrow { stroke: #ffd666; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.hm-umap__spot { position: absolute; display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem; padding: .15rem .25rem;
-    border: 2px solid rgb(120 200 255 / .9); border-radius: 4px; background: rgb(60 150 230 / .22); color: #fff; font: inherit; font-size: .72rem;
-    line-height: 1.1; text-align: left; cursor: pointer; overflow: hidden; }
-.hm-umap__spot:hover, .hm-umap__spot[aria-pressed="true"], .hm-umap__spot.is-active { background: rgb(60 150 230 / .45); border-color: #fff; z-index: 2; }
-.hm-umap__spot--static { pointer-events: none; }
 .hm-umap__label { text-shadow: 0 1px 2px #000, 0 0 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-umap__count { flex: none; min-width: 1.1rem; padding: 0 .25rem; border-radius: 999px; background: #fff; color: #10263d; text-align: center; font-size: .7rem; }
-.hm-umap__draft { position: absolute; border: 2px dashed #ffd666; background: rgb(255 214 102 / .22); border-radius: 4px; pointer-events: none; z-index: 3; }
-.hm-uadd { display: grid; gap: var(--hm-space-2); }
-.hm-uadd .hm-umap { max-width: 40rem; }
 .hm-posrow { border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-sunken); }
 .hm-posrow[open] { border-color: var(--hm-accent); }
 .hm-posrow summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); padding: var(--hm-space-2) var(--hm-space-3); cursor: pointer; }
@@ -2721,3 +2712,30 @@ a.hm-pill { display: inline-flex; align-items: center; gap: .35rem; text-decorat
 .hm-poslist { display: grid; gap: var(--hm-space-2); max-height: 70vh; overflow: auto; padding-right: 2px; }
 [data-pos-hint].is-done { color: var(--hm-success, inherit); }
 .hm-umap__over [hidden] { display: none; }
+
+/* Utility map shapes: polygons in an SVG over the picture (0–100 box), chips and tags at their corner, dots and pins. */
+.hm-umap__shape { fill: rgb(60 150 230 / .22); stroke: rgb(120 200 255 / .95); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hm-umap__shape--spot { pointer-events: visiblePainted; cursor: pointer; }
+.hm-umap__shape--spot:hover, .hm-umap__shape.is-picked { fill: rgb(60 150 230 / .45); stroke: #fff; }
+.hm-umap__shape.is-editing { opacity: .25; }
+.hm-umap__shape.is-landing { fill: rgb(90 200 120 / .4); stroke: #8df0a8; }
+.hm-umap__shape.is-from { fill: rgb(255 214 102 / .3); stroke: #ffd666; }
+.hm-umap__from { fill: rgb(255 214 102 / .22); stroke: #ffd666; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.hm-umap__draft { fill: rgb(255 214 102 / .25); stroke: #ffd666; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+polyline.hm-umap__draft { fill: none; }
+.hm-umap__chip { position: absolute; display: inline-flex; align-items: center; gap: .25rem; max-width: 45%; padding: .1rem .35rem; transform: translateY(-110%);
+    border: 1px solid rgb(120 200 255 / .9); border-radius: 999px; background: rgb(16 38 61 / .85); color: #fff; font: inherit; font-size: .72rem; line-height: 1.2; cursor: pointer; z-index: 2; }
+.hm-umap__chip:hover, .hm-umap__chip[aria-pressed="true"] { background: #2d6fb0; border-color: #fff; }
+.hm-umap__tag { position: absolute; transform: translateY(-110%); max-width: 40%; padding: 0 .3rem; border-radius: 4px; background: rgb(16 38 61 / .8);
+    color: #fff; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.hm-umap__tag.is-editing { opacity: .3; }
+.hm-umap__dots { position: absolute; inset: 0; pointer-events: none; }
+.hm-umap__dot { position: absolute; width: .6rem; height: .6rem; margin: -.3rem 0 0 -.3rem; border-radius: 50%; background: #ffd666; border: 2px solid #10263d; }
+.hm-umap__dot.is-first { width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; background: #fff; }
+.hm-umap--pick { cursor: pointer; max-width: 40rem; }
+.hm-umap__pin { position: absolute; transform: translate(-50%, -50%); padding: .05rem .35rem; border-radius: 999px; font-size: .7rem; font-weight: 700;
+    color: #10263d; pointer-events: none; z-index: 3; box-shadow: 0 1px 3px rgb(0 0 0 / .5); }
+.hm-umap__pin--landing { background: #8df0a8; }
+.hm-umap__pin--from { background: #ffd666; }
+.hm-upick { grid-column: 1 / -1; display: grid; gap: var(--hm-space-2); }
+.hm-upick .hm-help { margin: 0; }

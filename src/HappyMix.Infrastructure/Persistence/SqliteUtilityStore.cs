@@ -53,8 +53,9 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId);
         return (await db.Database.SqlQuery<PositionRow>(
-                $"SELECT Map, Name, NameUk, NameRu, X, Y, W, H, Hidden FROM UtilityPositions WHERE GuildId = {guild}").ToListAsync(cancellationToken))
-            .Select(row => new UtilityPosition(row.Map, row.Name, row.NameUk, row.NameRu, PositionArea.From(row.X, row.Y, row.W, row.H),
+                $"SELECT Map, Name, NameUk, NameRu, X, Y, W, H, Shape, Hidden FROM UtilityPositions WHERE GuildId = {guild}").ToListAsync(cancellationToken))
+            .Select(row => new UtilityPosition(row.Map, row.Name, row.NameUk, row.NameRu,
+                PositionArea.Parse(row.Shape) ?? PositionArea.From(row.X, row.Y, row.W, row.H),
                 Hidden: row.Hidden != 0)).ToArray();
     }
 
@@ -81,7 +82,7 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
                 if (UtilityMaps.IsBuiltIn(map, renamedFrom))
                     await db.Database.ExecuteSqlInterpolatedAsync($"""
                         INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, Hidden) VALUES ({guild}, {map}, {renamedFrom}, {user}, 1)
-                        ON CONFLICT (GuildId, Map, Name) DO UPDATE SET Hidden = 1, NameUk = NULL, NameRu = NULL, X = NULL, Y = NULL, W = NULL, H = NULL
+                        ON CONFLICT (GuildId, Map, Name) DO UPDATE SET Hidden = 1, NameUk = NULL, NameRu = NULL, X = NULL, Y = NULL, W = NULL, H = NULL, Shape = NULL
                         """, cancellationToken);
                 else
                     await db.Database.ExecuteSqlInterpolatedAsync(
@@ -97,12 +98,13 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
                 $"UPDATE UtilityClips SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {renamedFrom} COLLATE NOCASE",
                 cancellationToken);
         }
+        // The shape is the source; the box around it is kept for older readers.
         var area = position.Area;
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, NameUk, NameRu, X, Y, W, H, Hidden)
-            VALUES ({guild}, {map}, {position.Name}, {user}, {position.NameUk}, {position.NameRu}, {area?.X}, {area?.Y}, {area?.W}, {area?.H}, 0)
+            INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, NameUk, NameRu, X, Y, W, H, Shape, Hidden)
+            VALUES ({guild}, {map}, {position.Name}, {user}, {position.NameUk}, {position.NameRu}, {area?.X}, {area?.Y}, {area?.W}, {area?.H}, {area?.Shape}, 0)
             ON CONFLICT (GuildId, Map, Name) DO UPDATE SET NameUk = excluded.NameUk, NameRu = excluded.NameRu,
-                X = excluded.X, Y = excluded.Y, W = excluded.W, H = excluded.H, Hidden = 0
+                X = excluded.X, Y = excluded.Y, W = excluded.W, H = excluded.H, Shape = excluded.Shape, Hidden = 0
             """, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
@@ -178,7 +180,8 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
 
     private sealed record ClipRow(string Id, string GuildId, string Provider, string VideoKey, string Url, string Map, string? Side, string? Kind,
         string? Landing, string? ThrowFrom, string? ChannelId, string? MessageId, string AddedBy, long AddedUtc);
-    private sealed record PositionRow(string Map, string Name, string? NameUk, string? NameRu, double? X, double? Y, double? W, double? H, long Hidden);
+    private sealed record PositionRow(string Map, string Name, string? NameUk, string? NameRu, double? X, double? Y, double? W, double? H, string? Shape,
+        long Hidden);
     private sealed record ImageStamp(string Map, long UpdatedUtc);
     private sealed record ImageRow(string Map, string ContentType, byte[] Data, long UpdatedUtc);
     private sealed record ChannelRow(string ChannelId, string Map);

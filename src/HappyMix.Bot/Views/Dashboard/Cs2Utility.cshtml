@@ -88,6 +88,24 @@
                 <input class="hm-input" id="@prefix-from" name="From" value="@clip?.ThrowFrom" list="util-pos-@chosen" data-util-pos
                        maxlength="40" autocomplete="off" placeholder="@T["Util_Optional"]">
             </div>
+            @* Tap the map: the position whose shape holds the point fills in Lands at or Thrown from. *@
+            <div class="hm-upick" data-upick>
+                <div class="hm-pills" role="group" aria-label="@T["Util_PickOnMap"]">
+                    <button type="button" class="hm-pill" data-upick-mode="landing" aria-pressed="true">@T["Util_PickLanding"]</button>
+                    <button type="button" class="hm-pill" data-upick-mode="from" aria-pressed="false">@T["Util_PickFrom"]</button>
+                </div>
+                <div class="hm-umap hm-umap--pick" data-upick-map hidden>
+                    <img alt="" draggable="false" loading="lazy" data-upick-img>
+                    <svg class="hm-umap__over" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <g data-upick-shapes></g>
+                        <line class="hm-umap__arrow" data-upick-arrow hidden></line>
+                    </svg>
+                    <span class="hm-umap__pin hm-umap__pin--from" data-upick-pin="from" hidden>@T["Util_PinFrom"]</span>
+                    <span class="hm-umap__pin hm-umap__pin--landing" data-upick-pin="landing" hidden>@T["Util_PinLanding"]</span>
+                </div>
+                <p class="hm-help" data-upick-msg data-hint="@T["Util_PickHint"]" data-miss="@T["Util_PickMiss"]">@T["Util_PickHint"]</p>
+                <p class="hm-help" data-upick-noimage hidden>@T["Util_NoMapImage"]</p>
+            </div>
         </div>
     }
 
@@ -107,8 +125,8 @@
         var spots = lineups.GroupBy(clip => clip.Landing!, StringComparer.OrdinalIgnoreCase)
             .Select(group => (Name: group.First().Landing!, Area: Model.AreaOf(current, group.Key), Count: group.Count())).ToArray();
         string? image = Model.ImageUrl(current);
-        string Area(PositionArea? area) => area is null ? "" : FormattableString.Invariant($"{area.X},{area.Y},{area.W},{area.H}");
-        string Box(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%;width:{area.W * 100:0.##}%;height:{area.H * 100:0.##}%");
+        string Area(PositionArea? area) => area?.Shape ?? "";
+        string Corner(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%");
     }
     @* Map first: pick a map, then side and grenade; the map shows the landing spots that have matching lineups. *@
     <nav class="hm-pills" aria-label="@T["Util_Map"]">
@@ -146,13 +164,17 @@
                 {
                     <div class="hm-umap" data-umap>
                         <img src="@image" alt="@MapName(current)" draggable="false">
-                        <svg class="hm-umap__over" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            <rect class="hm-umap__from" data-uview-from hidden></rect>
+                        <svg class="hm-umap__over" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            @foreach (var spot in spots.Where(spot => spot.Area is not null))
+                            {
+                                <polygon class="hm-umap__shape hm-umap__shape--spot" points="@spot.Area!.SvgPoints" data-uview-poly="@spot.Name"><title>@Model.PositionName(current, spot.Name)</title></polygon>
+                            }
+                            <polygon class="hm-umap__from" data-uview-from hidden></polygon>
                             <line class="hm-umap__arrow" data-uview-arrow hidden></line>
                         </svg>
                         @foreach (var spot in spots.Where(spot => spot.Area is not null))
                         {
-                            <button type="button" class="hm-umap__spot" style="@Box(spot.Area!)" data-uview-spot="@spot.Name" aria-pressed="false"
+                            <button type="button" class="hm-umap__chip" style="@Corner(spot.Area!)" data-uview-spot="@spot.Name" aria-pressed="false"
                                     title="@Model.PositionName(current, spot.Name)">
                                 <span class="hm-umap__label">@Model.PositionName(current, spot.Name)</span>
                                 <b class="hm-umap__count" data-uview-count>@spot.Count</b>
@@ -294,19 +316,6 @@
                 <input class="hm-input" id="add-link" name="Link" type="url" required placeholder="https://vt.tiktok.com/…">
             </div>
             @{ await Fields("add", null, Model.CurrentMap); }
-            @* Click a spot to use it as the landing, or drag on the map to draw the landing area (saved for that name). *@
-            <div class="hm-uadd" data-uadd>
-                <p class="hm-help">@T["Util_AddMapHelp"]</p>
-                <div class="hm-umap hm-umap--draw" data-uadd-map hidden>
-                    <img alt="" draggable="false" data-uadd-img>
-                    <div class="hm-umap__draft" data-uadd-draft hidden></div>
-                </div>
-                <p class="hm-help" data-uadd-noimage hidden>@T["Util_NoMapImage"]</p>
-                <input type="hidden" name="LandingX" data-uadd-x>
-                <input type="hidden" name="LandingY" data-uadd-y>
-                <input type="hidden" name="LandingW" data-uadd-w>
-                <input type="hidden" name="LandingH" data-uadd-h>
-            </div>
             <div class="hm-row">
                 <button type="submit" class="hm-btn hm-btn--primary">@DashboardIcons.Render("plus")@T["Util_AddButton"]</button>
             </div>
@@ -416,7 +425,7 @@
     {
         img = Model.ImageUrl(id),
         spots = Model.PositionsOn(id).Where(position => position.Area is not null)
-            .Select(position => new { n = position.Name, l = position.DisplayName(Model.Language), a = new[] { position.Area!.X, position.Area.Y, position.Area.W, position.Area.H } })
+            .Select(position => new { n = position.Name, l = position.DisplayName(Model.Language), s = position.Area!.Shape })
     });
 }
 <script type="application/json" id="umap-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(mapData))</script>

@@ -11,10 +11,8 @@ public sealed class UtilityPositionForm
     public string? Name { get; set; }
     public string? NameUk { get; set; }
     public string? NameRu { get; set; }
-    public double? X { get; set; }
-    public double? Y { get; set; }
-    public double? W { get; set; }
-    public double? H { get; set; }
+    /// <summary>The drawn shape as "x,y x,y …" (invariant numbers); empty clears it.</summary>
+    public string? Shape { get; set; }
 }
 
 public sealed partial class DashboardController
@@ -57,7 +55,7 @@ public sealed partial class DashboardController
         if (!name.Equals(original, StringComparison.OrdinalIgnoreCase) && positions.Any(position => position.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
             return PositionsDone(guildId, map, text["Util_PositionExists", name].Value, true);
         await store.SavePositionAsync(guildId, new UtilityPosition(map, name, UtilityMaps.CleanPosition(form.NameUk), UtilityMaps.CleanPosition(form.NameRu),
-            PositionArea.From(form.X, form.Y, form.W, form.H)), original, member.Id, HttpContext.RequestAborted);
+            PositionArea.Parse(form.Shape)), original, member.Id, HttpContext.RequestAborted);
         return PositionsDone(guildId, map, text["Util_PositionSaved", name].Value, false, name);
     }
 
