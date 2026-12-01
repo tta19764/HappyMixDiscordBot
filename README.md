@@ -400,6 +400,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.19 position shapes and picking spots on the map
+
+- Fix: position areas were dropped when saving with the dashboard in Ukrainian or Russian (model binding read "0.42" with a decimal comma). `PositionArea` is now a polygon (3–64 `MapPoint`s) sent and stored as invariant text in `UtilityPositions.Shape` (migration `AddUtilityPositionShapes`); X–H stay as the box around it and older rectangles still load.
+- Positions tab: tap to add dots, drag for a rectangle, Undo dot; with nothing open, a tap opens the position under it. The Lineups map draws SVG polygons with a chip per spot.
+- Lineup forms (add, sort, edit): tap the map for where it lands and where it's thrown from; the smallest position shape holding the point fills the name (`shapeAt`), with pins and an arrow.
+
 ### v0.1.18 CS2 lineups on the map and the Positions tab
 
 - Positions (`UtilityPosition`, migration `AddUtilityPositionAreas`): `UtilityPositions` gains `NameUk`, `NameRu`, an area (`X`, `Y`, `W`, `H` as parts of the map picture) and `Hidden` for built-in callouts a server removed. `UtilityMaps.Positions` merges built-in callouts with the server's rows. `SavePositionAsync` renames a position everywhere, lineups included; a renamed built-in callout is hidden under its old name.
