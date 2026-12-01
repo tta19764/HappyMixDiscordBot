@@ -93,4 +93,70 @@ public sealed class UtilityClipTests
         Assert.Equal([(101UL, "dust2"), (102UL, "office")], channels.OrderBy(channel => channel.ChannelId).Select(channel => (channel.ChannelId, channel.Map)));
         Assert.Empty(await store.ChannelsAsync(8, CancellationToken.None));
     }
+
+    [Fact]
+    public void AreasStayInsideThePicture()
+    {
+        Assert.Null(PositionArea.From(0.1, 0.1, 0, 0.2));
+        Assert.Null(PositionArea.From(null, 0.1, 0.2, 0.2));
+        Assert.Equal(new PositionArea(0.9, 0, 0.1, 0.5), PositionArea.From(0.9, -1, 0.5, 0.5));
+    }
+
+    [Fact]
+    public void PositionsMergeBuiltInNamesTranslationsAndHiddenOnes()
+    {
+        var saved = new UtilityPosition[]
+        {
+            new("mirage", "jungle", "Джунглі", null, new PositionArea(0.1, 0.1, 0.1, 0.1)),
+            new("mirage", "Window", Hidden: true),
+            new("mirage", "Ledge")
+        };
+        var positions = UtilityMaps.Positions("mirage", saved);
+        var jungle = positions.Single(position => position.Name.Equals("Jungle", StringComparison.OrdinalIgnoreCase));
+        Assert.True(jungle.BuiltIn);
+        Assert.Equal("Джунглі", jungle.DisplayName("uk"));
+        Assert.Equal(jungle.Name, jungle.DisplayName("ru"));
+        Assert.NotNull(jungle.Area);
+        Assert.DoesNotContain(positions, position => position.Name == "Window");
+        Assert.Contains(positions, position => position.Name == "Ledge" && !position.BuiltIn);
+        Assert.True(jungle.Matches("джун"));
+    }
+
+    [Fact]
+    public async Task RenamingAPositionUpdatesLineupsAndHidesTheOldCallout()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IUtilityStore>();
+        var clip = new UtilityClip(Guid.NewGuid(), 7, ClipProvider.TikTok, "1", "u", "mirage", UtilitySide.T, UtilityKind.Smoke, "Window", "jungle", null, null, 3,
+            DateTimeOffset.FromUnixTimeSeconds(1_800_000_000));
+        await store.AddAsync(clip, CancellationToken.None);
+        await store.SavePositionAsync(7, new UtilityPosition("mirage", "Mid Window", "Вікно", "Окно", new PositionArea(0.4, 0.4, 0.1, 0.05)), "Window", 3,
+            CancellationToken.None);
+        var saved = await store.PositionsAsync(7, CancellationToken.None);
+        var positions = UtilityMaps.Positions("mirage", saved);
+        Assert.DoesNotContain(positions, position => position.Name == "Window");
+        var renamed = positions.Single(position => position.Name == "Mid Window");
+        Assert.Equal(("Вікно", "Окно", 0.4), (renamed.NameUk, renamed.NameRu, renamed.Area!.X));
+        Assert.Equal("Mid Window", (await store.ListAsync(7, CancellationToken.None)).Single().Landing);
+
+        await store.RemovePositionAsync(7, "mirage", "Jungle", builtIn: true, 3, CancellationToken.None);
+        Assert.DoesNotContain(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
+        await store.AddPositionAsync(7, "mirage", "Jungle", 3, CancellationToken.None);
+        Assert.Contains(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
+    }
+
+    [Fact]
+    public async Task MapPicturesAreSavedReplacedAndRemoved()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IUtilityStore>();
+        byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4, 5];
+        await store.SetMapImageAsync(7, "mirage", "image/png", png, CancellationToken.None);
+        Assert.Equal(png, (await store.MapImageAsync(7, "mirage", CancellationToken.None))!.Data);
+        Assert.True((await store.MapImagesAsync(7, CancellationToken.None)).ContainsKey("mirage"));
+        await store.SetMapImageAsync(7, "mirage", null, null, CancellationToken.None);
+        Assert.Null(await store.MapImageAsync(7, "mirage", CancellationToken.None));
+        Assert.Equal("image/png", HappyMix.Bot.Web.DashboardController.ImageType(png));
+        Assert.Null(HappyMix.Bot.Web.DashboardController.ImageType("<svg></svg>"u8));
+    }
 }

@@ -3177,4 +3177,33 @@
 <data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Використовує збережені налаштування — спершу збережіть зміни.</value></data>
 <data name="Esports_WeekPosted" xml:space="preserve"><value>Матчі тижня опубліковано ({0})</value></data>
 <data name="Esports_WeekPostedNone" xml:space="preserve"><value>Нічого не опубліковано: цього тижня немає матчів вибраних ігор або не вибрано канал</value></data>
+<data name="Util_LineupsTab" xml:space="preserve"><value>Лайнапи</value></data>
+<data name="Util_PositionsTab" xml:space="preserve"><value>Позиції</value></data>
+<data name="Util_PositionsLead" xml:space="preserve"><value>Місця падіння й кидка для кожної карти: назви трьома мовами й де вони на карті.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Відкрийте позицію (або «Нова позиція»), потім проведіть по карті, щоб намалювати її область, і натисніть «Зберегти». Натисніть на область, щоб відкрити її позицію. Додавати й змінювати позиції може будь-хто, прибирати — адміністратори.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Проведіть по карті, щоб намалювати область відкритої позиції.</value></data>
+<data name="Util_NewPosition" xml:space="preserve"><value>Нова позиція</value></data>
+<data name="Util_OnMap" xml:space="preserve"><value>На карті</value></data>
+<data name="Util_UsedBy" xml:space="preserve"><value>Лайнапів: {0}</value></data>
+<data name="Util_AreaSet" xml:space="preserve"><value>Область на карті задано.</value></data>
+<data name="Util_AreaNone" xml:space="preserve"><value>Області на карті ще немає.</value></data>
+<data name="Util_ClearArea" xml:space="preserve"><value>Прибрати область</value></data>
+<data name="Util_HidePosition" xml:space="preserve"><value>Приховати</value></data>
+<data name="Util_PositionNeedsName" xml:space="preserve"><value>Введіть англійську назву</value></data>
+<data name="Util_PositionExists" xml:space="preserve"><value>{0} вже є на цій карті</value></data>
+<data name="Util_PositionSaved" xml:space="preserve"><value>{0} збережено</value></data>
+<data name="Util_PositionRemoved" xml:space="preserve"><value>{0} прибрано</value></data>
+<data name="Util_MapImageTitle" xml:space="preserve"><value>Зображення карти {0}</value></data>
+<data name="Util_MapImageHelp" xml:space="preserve"><value>Це бачать лише адміністратори. Завантажте вигляд карти згори (добре підходить радар): PNG, JPEG або WebP до 4 МБ. Області зберігаються як частини зображення, тож при заміні використовуйте той самий вигляд.</value></data>
+<data name="Util_MapImageUpload" xml:space="preserve"><value>Завантажити</value></data>
+<data name="Util_MapImageSaved" xml:space="preserve"><value>Зображення карти збережено</value></data>
+<data name="Util_MapImageRemoved" xml:space="preserve"><value>Зображення карти прибрано</value></data>
+<data name="Util_MapImageInvalid" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 4 МБ</value></data>
+<data name="Util_NoMapImage" xml:space="preserve"><value>Для цієї карти ще немає зображення.</value></data>
+<data name="Util_NoMapImageAdmin" xml:space="preserve"><value>Для цієї карти ще немає зображення — завантажте його нижче.</value></data>
+<data name="Util_NotOnMap" xml:space="preserve"><value>Ще не на карті:</value></data>
+<data name="Util_MapHelp" xml:space="preserve"><value>Натисніть на місце, щоб побачити його лайнапи; ще раз — щоб побачити всі.</value></data>
+<data name="Util_ShowAll" xml:space="preserve"><value>Показати всі</value></data>
+<data name="Util_ShowOnMap" xml:space="preserve"><value>На карті</value></data>
+<data name="Util_AddMapHelp" xml:space="preserve"><value>Натисніть на місце на карті, щоб вибрати його як місце падіння, або проведіть, щоб намалювати область для назви вище.</value></data>
 </root>

@@ -15,6 +15,31 @@ public sealed record UtilityPage(ulong GuildId, string GuildName, bool IsAdmin, 
     /// <summary>The server's map channels (channel id → map); empty until an admin sets them.</summary>
     public IReadOnlyDictionary<ulong, string> MapChannels { get; init; } = new Dictionary<ulong, string>();
 
+    /// <summary>When each map's uploaded picture last changed, by map (maps without a picture are missing).</summary>
+    public IReadOnlyDictionary<string, DateTimeOffset> MapImages { get; init; } = new Dictionary<string, DateTimeOffset>();
+
+    /// <summary>The viewer's two-letter language, for position names.</summary>
+    public string Language { get; init; } = "en";
+
+    /// <summary>The map shown on the map view: the chosen one, else the map with most sorted lineups, else Mirage.</summary>
+    public string CurrentMap => Map ?? Clips.Where(clip => clip.Sorted).GroupBy(clip => clip.Map).OrderByDescending(group => group.Count())
+        .Select(group => group.Key).FirstOrDefault() ?? UtilityMaps.Known[0].Id;
+
+    /// <summary>The address of a map's picture (changes when it's replaced), or null without one.</summary>
+    public string? ImageUrl(string map) => MapImages.TryGetValue(map, out var at)
+        ? $"/game-features/{GuildId}/cs2/utility/maps/{Uri.EscapeDataString(map)}/image?v={at.ToUnixTimeSeconds()}" : null;
+
+    /// <summary>The map's positions with their names and areas.</summary>
+    public IReadOnlyList<UtilityPosition> PositionsOn(string map) => UtilityMaps.Positions(map, Positions);
+
+    /// <summary>A position's name in the viewer's language; names not in the list are shown as stored.</summary>
+    public string PositionName(string map, string? name) => name is null ? "" :
+        PositionsOn(map).FirstOrDefault(position => position.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.DisplayName(Language) ?? name;
+
+    /// <summary>A position's area, if it has one.</summary>
+    public PositionArea? AreaOf(string map, string? name) => name is null ? null :
+        PositionsOn(map).FirstOrDefault(position => position.Name.Equals(name, StringComparison.OrdinalIgnoreCase))?.Area;
+
     /// <summary>The server's text channels, for picking map channels (admins only).</summary>
     public IReadOnlyList<(ulong Id, string Name, string? Category)> TextChannels { get; init; } = [];
 
@@ -57,6 +82,11 @@ public sealed class UtilityForm
     public UtilityKind? Kind { get; set; }
     public string? Landing { get; set; }
     public string? From { get; set; }
+    /// <summary>A landing area drawn on the map (parts of the picture), saved for the landing position.</summary>
+    public double? LandingX { get; set; }
+    public double? LandingY { get; set; }
+    public double? LandingW { get; set; }
+    public double? LandingH { get; set; }
 }
 
 public sealed partial class DashboardController
@@ -85,17 +115,27 @@ public sealed partial class DashboardController
             string.IsNullOrWhiteSpace(map) ? null : UtilityMaps.IdFor(map), side, kind, q, categories, library.ScanFor(guildId), banner)
         {
             MapChannels = await library.ChannelsAsync(guildId, HttpContext.RequestAborted),
-            TextChannels = textChannels
+            TextChannels = textChannels,
+            MapImages = await store.MapImagesAsync(guildId, HttpContext.RequestAborted),
+            Language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
         });
     }
 
     [HttpPost("/game-features/{guildId}/cs2/utility/add")]
-    public async Task<IActionResult> AddUtility(ulong guildId, UtilityForm form, [FromServices] UtilityLibrary library)
+    public async Task<IActionResult> AddUtility(ulong guildId, UtilityForm form, [FromServices] UtilityLibrary library, [FromServices] IUtilityStore store)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         var (outcome, clip) = await library.AddAsync(guildId, member.Id, form.Link ?? "", form.Map ?? "", form.Side, form.Kind, form.Landing, form.From,
             HttpContext.RequestAborted);
+        // A landing area drawn on the map is saved for the landing position (new or existing).
+        if (clip is { Landing: { } landing } && PositionArea.From(form.LandingX, form.LandingY, form.LandingW, form.LandingH) is { } area)
+        {
+            var existing = UtilityMaps.Positions(clip.Map, await store.PositionsAsync(guildId, HttpContext.RequestAborted))
+                .FirstOrDefault(position => position.Name.Equals(landing, StringComparison.OrdinalIgnoreCase));
+            await store.SavePositionAsync(guildId, (existing ?? new UtilityPosition(clip.Map, landing)) with { Area = area }, null, member.Id,
+                HttpContext.RequestAborted);
+        }
         return UtilityDone(guildId, clip?.Map ?? form.Map, text[$"Util_Add_{outcome}"].Value, null, outcome != AddOutcome.Added);
     }
 

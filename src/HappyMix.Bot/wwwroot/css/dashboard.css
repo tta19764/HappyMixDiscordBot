@@ -2681,3 +2681,43 @@ a.hm-pill { display: inline-flex; align-items: center; gap: .35rem; text-decorat
 .hm-zoom__close { right: 1rem; top: 1rem; }
 .hm-weekpost { display: grid; gap: var(--hm-space-2); margin-top: var(--hm-space-3); padding: var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); }
 .hm-weekpost .hm-row { align-items: center; gap: var(--hm-space-2); }
+
+/* Utility map: the picture with landing spots (percent boxes), the throw arrow, drawing, and the position editor. */
+.hm-tab-c-positions { --hm-tab-c: var(--hm-c-amber); }
+.hm-uview__filters { display: flex; flex-wrap: wrap; gap: var(--hm-space-2) var(--hm-space-4); }
+.hm-uview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--hm-space-4); align-items: start; }
+@media (max-width: 64rem) { .hm-uview { grid-template-columns: 1fr; } }
+.hm-uview__map { display: grid; gap: var(--hm-space-2); position: sticky; top: var(--hm-space-3); }
+@media (max-width: 64rem) { .hm-uview__map { position: static; } }
+.hm-uview__list { display: grid; gap: var(--hm-space-2); align-content: start; }
+.hm-uview__loose { display: grid; gap: var(--hm-space-1); }
+.hm-uview__picked { margin: 0; }
+.hm-util__grid--list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.hm-linkbtn { border: 0; padding: 0; background: none; color: var(--hm-link, var(--hm-accent)); font: inherit; text-decoration: underline; cursor: pointer; }
+.hm-umap { position: relative; border-radius: var(--hm-radius-md); overflow: hidden; border: 1px solid var(--hm-border); background: #0c0d10; user-select: none; touch-action: none; }
+.hm-umap img { display: block; width: 100%; height: auto; pointer-events: none; }
+.hm-umap--draw { cursor: crosshair; }
+.hm-umap__over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.hm-umap__from { fill: rgb(255 214 102 / .18); stroke: #ffd666; stroke-width: .4; stroke-dasharray: 1.2 .8; vector-effect: non-scaling-stroke; }
+.hm-umap__arrow { stroke: #ffd666; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hm-umap__spot { position: absolute; display: flex; align-items: flex-start; justify-content: space-between; gap: .2rem; padding: .15rem .25rem;
+    border: 2px solid rgb(120 200 255 / .9); border-radius: 4px; background: rgb(60 150 230 / .22); color: #fff; font: inherit; font-size: .72rem;
+    line-height: 1.1; text-align: left; cursor: pointer; overflow: hidden; }
+.hm-umap__spot:hover, .hm-umap__spot[aria-pressed="true"], .hm-umap__spot.is-active { background: rgb(60 150 230 / .45); border-color: #fff; z-index: 2; }
+.hm-umap__spot--static { pointer-events: none; }
+.hm-umap__label { text-shadow: 0 1px 2px #000, 0 0 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-umap__count { flex: none; min-width: 1.1rem; padding: 0 .25rem; border-radius: 999px; background: #fff; color: #10263d; text-align: center; font-size: .7rem; }
+.hm-umap__draft { position: absolute; border: 2px dashed #ffd666; background: rgb(255 214 102 / .22); border-radius: 4px; pointer-events: none; z-index: 3; }
+.hm-uadd { display: grid; gap: var(--hm-space-2); }
+.hm-uadd .hm-umap { max-width: 40rem; }
+.hm-posrow { border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-sunken); }
+.hm-posrow[open] { border-color: var(--hm-accent); }
+.hm-posrow summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); padding: var(--hm-space-2) var(--hm-space-3); cursor: pointer; }
+.hm-posrow summary .hm-icon { width: 1rem; height: 1rem; }
+.hm-posrow__tags { display: inline-flex; gap: var(--hm-space-1); margin-left: auto; }
+.hm-posform { padding: 0 var(--hm-space-3) var(--hm-space-3); }
+.hm-posform__names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--hm-space-2); }
+.hm-posform .hm-help { margin: 0; }
+.hm-poslist { display: grid; gap: var(--hm-space-2); max-height: 70vh; overflow: auto; padding-right: 2px; }
+[data-pos-hint].is-done { color: var(--hm-success, inherit); }
+.hm-umap__over [hidden] { display: none; }
