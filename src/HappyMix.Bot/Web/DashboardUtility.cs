@@ -82,11 +82,6 @@ public sealed class UtilityForm
     public UtilityKind? Kind { get; set; }
     public string? Landing { get; set; }
     public string? From { get; set; }
-    /// <summary>A landing area drawn on the map (parts of the picture), saved for the landing position.</summary>
-    public double? LandingX { get; set; }
-    public double? LandingY { get; set; }
-    public double? LandingW { get; set; }
-    public double? LandingH { get; set; }
 }
 
 public sealed partial class DashboardController
@@ -122,20 +117,12 @@ public sealed partial class DashboardController
     }
 
     [HttpPost("/game-features/{guildId}/cs2/utility/add")]
-    public async Task<IActionResult> AddUtility(ulong guildId, UtilityForm form, [FromServices] UtilityLibrary library, [FromServices] IUtilityStore store)
+    public async Task<IActionResult> AddUtility(ulong guildId, UtilityForm form, [FromServices] UtilityLibrary library)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         var (outcome, clip) = await library.AddAsync(guildId, member.Id, form.Link ?? "", form.Map ?? "", form.Side, form.Kind, form.Landing, form.From,
             HttpContext.RequestAborted);
-        // A landing area drawn on the map is saved for the landing position (new or existing).
-        if (clip is { Landing: { } landing } && PositionArea.From(form.LandingX, form.LandingY, form.LandingW, form.LandingH) is { } area)
-        {
-            var existing = UtilityMaps.Positions(clip.Map, await store.PositionsAsync(guildId, HttpContext.RequestAborted))
-                .FirstOrDefault(position => position.Name.Equals(landing, StringComparison.OrdinalIgnoreCase));
-            await store.SavePositionAsync(guildId, (existing ?? new UtilityPosition(clip.Map, landing)) with { Area = area }, null, member.Id,
-                HttpContext.RequestAborted);
-        }
         return UtilityDone(guildId, clip?.Map ?? form.Map, text[$"Util_Add_{outcome}"].Value, null, outcome != AddOutcome.Added);
     }
 

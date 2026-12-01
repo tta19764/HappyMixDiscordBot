@@ -10,8 +10,7 @@
     var positions = Model.PositionsOn(map);
     var used = Model.Clips.Where(clip => clip.Map == map).SelectMany(clip => new[] { clip.Landing, clip.ThrowFrom }).OfType<string>()
         .GroupBy(name => name, StringComparer.OrdinalIgnoreCase).ToDictionary(group => group.Key, group => group.Count(), StringComparer.OrdinalIgnoreCase);
-    string Box(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%;width:{area.W * 100:0.##}%;height:{area.H * 100:0.##}%");
-    string Num(double? value) => value is { } number ? number.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) : "";
+    string Label(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%");
 }
 <partial name="_ServerNav" model="nav" />
 @if (Model.Banner is { } banner)
@@ -39,17 +38,14 @@
     </nav>
 
     @{
-        // One position's form: names in three languages and the area drawn on the map (hidden fields the map fills in).
-        async Task PositionForm(UtilityPosition? position, string id)
+        // One position's form: names in three languages and the shape drawn on the map (a hidden field the map fills in).
+        async Task PositionForm(UtilityPosition? position)
         {
             <form method="post" action="@baseUrl/save" class="hm-stack hm-posform" data-posform>
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="Map" value="@map">
                 <input type="hidden" name="Original" value="@position?.Name">
-                <input type="hidden" name="X" value="@Num(position?.Area?.X)" data-pos-x>
-                <input type="hidden" name="Y" value="@Num(position?.Area?.Y)" data-pos-y>
-                <input type="hidden" name="W" value="@Num(position?.Area?.W)" data-pos-w>
-                <input type="hidden" name="H" value="@Num(position?.Area?.H)" data-pos-h>
+                <input type="hidden" name="Shape" value="@position?.Area?.Shape" data-pos-shape-input>
                 <div class="hm-posform__names">
                     <label class="hm-field"><span class="hm-label">English</span>
                         <input class="hm-input" name="Name" value="@position?.Name" maxlength="40" required autocomplete="off"></label>
@@ -58,9 +54,10 @@
                     <label class="hm-field"><span class="hm-label">Русский</span>
                         <input class="hm-input" name="NameRu" value="@position?.NameRu" maxlength="40" autocomplete="off" placeholder="@T["Util_Optional"]"></label>
                 </div>
-                <p class="hm-help" data-pos-state data-has="@T["Util_AreaSet"]" data-none="@T["Util_AreaNone"]">@(position?.Area is null ? T["Util_AreaNone"] : T["Util_AreaSet"])</p>
+                <p class="hm-help" data-pos-state data-has="@T["Util_AreaSet"]" data-none="@T["Util_AreaNone"]" data-few="@T["Util_AreaFew"]">@(position?.Area is null ? T["Util_AreaNone"] : T["Util_AreaSet"])</p>
                 <div class="hm-row">
                     <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
+                    <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-pos-undo>@T["Util_UndoDot"]</button>
                     <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-pos-clear>@T["Util_ClearArea"]</button>
                     @if (position is not null && Model.IsAdmin)
                     {
@@ -82,13 +79,19 @@
                 {
                     <div class="hm-umap hm-umap--draw" data-pmap>
                         <img src="@image" alt="@UtilityMaps.NameOf(map)" draggable="false">
+                        <svg class="hm-umap__over" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            @foreach (var position in positions.Where(position => position.Area is not null))
+                            {
+                                <polygon class="hm-umap__shape" points="@position.Area!.SvgPoints" data-pos-shape="@position.Name" data-shape="@position.Area.Shape"></polygon>
+                            }
+                            <polygon class="hm-umap__draft" data-draft-shape hidden></polygon>
+                            <polyline class="hm-umap__draft" data-draft-line hidden></polyline>
+                        </svg>
                         @foreach (var position in positions.Where(position => position.Area is not null))
                         {
-                            <div class="hm-umap__spot hm-umap__spot--static" style="@Box(position.Area!)" data-pos-rect="@position.Name">
-                                <span class="hm-umap__label">@position.DisplayName(Model.Language)</span>
-                            </div>
+                            <span class="hm-umap__tag" style="@Label(position.Area!)" data-pos-tag="@position.Name">@position.DisplayName(Model.Language)</span>
                         }
-                        <div class="hm-umap__draft" data-pos-draft hidden></div>
+                        <div class="hm-umap__dots" data-draft-dots></div>
                     </div>
                     <p class="hm-help" data-pos-hint>@T["Util_DrawHint"]</p>
                 }
@@ -100,7 +103,7 @@
             <div class="hm-uview__list hm-stack">
                 <details class="hm-posrow hm-posrow--new" id="pos-new" data-posrow>
                     <summary>@DashboardIcons.Render("plus")<strong>@T["Util_NewPosition"]</strong></summary>
-                    @{ await PositionForm(null, "new"); }
+                    @{ await PositionForm(null); }
                 </details>
                 <input class="hm-input" type="search" placeholder="@T["Util_Search"]" aria-label="@T["Util_Search"]" data-pos-search>
                 <div class="hm-poslist">
@@ -125,7 +128,7 @@
                                     }
                                 </span>
                             </summary>
-                            @{ await PositionForm(position, position.Name); }
+                            @{ await PositionForm(position); }
                         </details>
                     }
                 </div>

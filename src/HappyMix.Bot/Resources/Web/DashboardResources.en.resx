@@ -3182,8 +3182,8 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Util_LineupsTab" xml:space="preserve"><value>Lineups</value></data>
 <data name="Util_PositionsTab" xml:space="preserve"><value>Positions</value></data>
 <data name="Util_PositionsLead" xml:space="preserve"><value>Landing and throwing spots for each map: their names in three languages and where they are on the map.</value></data>
-<data name="Util_PositionsHelp" xml:space="preserve"><value>Open a position (or New position), then drag on the map to draw its area and press Save. Tap an area to open its position. Anyone can add and edit positions; admins can remove them.</value></data>
-<data name="Util_DrawHint" xml:space="preserve"><value>Drag on the map to draw the open position’s area.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Open a position (or New position), then tap the map to place dots around it or drag for a rectangle, and press Save. With nothing open, tap a shape to open its position. Anyone can add and edit positions; admins can remove them.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Tap to add dots around the spot (at least 3), or drag for a rectangle; Undo dot removes the last one.</value></data>
 <data name="Util_NewPosition" xml:space="preserve"><value>New position</value></data>
 <data name="Util_OnMap" xml:space="preserve"><value>On the map</value></data>
 <data name="Util_UsedBy" xml:space="preserve"><value>{0} lineups</value></data>
@@ -3207,5 +3207,13 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Util_MapHelp" xml:space="preserve"><value>Tap a spot to see its lineups; tap it again to see all.</value></data>
 <data name="Util_ShowAll" xml:space="preserve"><value>Show all</value></data>
 <data name="Util_ShowOnMap" xml:space="preserve"><value>On the map</value></data>
-<data name="Util_AddMapHelp" xml:space="preserve"><value>Tap a spot on the map to use it as the landing, or drag to draw the landing area for the name above.</value></data>
+<data name="Util_UndoDot" xml:space="preserve"><value>Undo dot</value></data>
+<data name="Util_AreaFew" xml:space="preserve"><value>Add at least 3 dots for a shape.</value></data>
+<data name="Util_PickOnMap" xml:space="preserve"><value>Choose on the map</value></data>
+<data name="Util_PickLanding" xml:space="preserve"><value>Where it lands</value></data>
+<data name="Util_PickFrom" xml:space="preserve"><value>Where it’s thrown from</value></data>
+<data name="Util_PinLanding" xml:space="preserve"><value>Lands</value></data>
+<data name="Util_PinFrom" xml:space="preserve"><value>From</value></data>
+<data name="Util_PickHint" xml:space="preserve"><value>Tap the map where the grenade lands, then where it’s thrown from: the position there is chosen.</value></data>
+<data name="Util_PickMiss" xml:space="preserve"><value>No position covers that point. Draw one on the Positions tab, or type a name.</value></data>
 </root>

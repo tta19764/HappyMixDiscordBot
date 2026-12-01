@@ -35,25 +35,89 @@ public sealed record UtilityClip(Guid Id, ulong GuildId, ClipProvider Provider, 
 /// <summary>A server channel set as a map's utility channel: links posted there belong to that map.</summary>
 public sealed record UtilityChannel(ulong ChannelId, string Map);
 
+/// <summary>A point on a map picture, as parts of its width and height (0–1).</summary>
+public readonly record struct MapPoint(double X, double Y);
+
 /// <summary>
-/// A rectangle on a map picture, as parts of its width and height (0–1), so it fits the picture at any size.
+/// A shape on a map picture: a polygon of 3–64 points kept as parts of the picture's width and height, so it fits the
+/// picture at any size. Saved as <see cref="Shape"/> text ("x,y x,y …" with dots), which reads the same in every
+/// language. <see cref="X"/>–<see cref="H"/> is the box around it.
 /// </summary>
-public sealed record PositionArea(double X, double Y, double W, double H)
+public sealed record PositionArea(IReadOnlyList<MapPoint> Points)
 {
-    /// <summary>The area kept inside the picture, at least 1% wide and high; null when the numbers make no rectangle.</summary>
+    public const int MaxPoints = 64;
+
+    public double X => Points.Min(point => point.X);
+    public double Y => Points.Min(point => point.Y);
+    public double W => Points.Max(point => point.X) - X;
+    public double H => Points.Max(point => point.Y) - Y;
+
+    /// <summary>The middle of the shape (the average of its points), for arrows.</summary>
+    public double CenterX => Points.Average(point => point.X);
+    public double CenterY => Points.Average(point => point.Y);
+
+    /// <summary>The points as text: "x,y x,y …", invariant numbers with up to 4 decimals.</summary>
+    public string Shape => string.Join(' ', Points.Select(point =>
+        point.X.ToString("0.####", CultureInfo.InvariantCulture) + "," + point.Y.ToString("0.####", CultureInfo.InvariantCulture)));
+
+    /// <summary>The points for an SVG polygon drawn in a 0–100 box.</summary>
+    public string SvgPoints => string.Join(' ', Points.Select(point =>
+        (point.X * 100).ToString("0.##", CultureInfo.InvariantCulture) + "," + (point.Y * 100).ToString("0.##", CultureInfo.InvariantCulture)));
+
+    /// <summary>
+    /// Reads <see cref="Shape"/> text. Points are kept inside the picture; null when there are fewer than 3 different
+    /// points, more than <see cref="MaxPoints"/>, or the shape is too small to see.
+    /// </summary>
+    public static PositionArea? Parse(string? shape)
+    {
+        if (string.IsNullOrWhiteSpace(shape))
+            return null;
+        var points = new List<MapPoint>();
+        foreach (string pair in shape.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            string[] parts = pair.Split(',');
+            if (parts.Length != 2 || !double.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out double x)
+                || !double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double y) || !double.IsFinite(x) || !double.IsFinite(y))
+                return null;
+            var point = new MapPoint(Math.Round(Math.Clamp(x, 0, 1), 4), Math.Round(Math.Clamp(y, 0, 1), 4));
+            if (points.Count == 0 || points[^1] != point)
+                points.Add(point);
+        }
+        if (points.Count > 1 && points[0] == points[^1])
+            points.RemoveAt(points.Count - 1);
+        if (points.Distinct().Count() < 3 || points.Count > MaxPoints)
+            return null;
+        var area = new PositionArea(points);
+        return area.W < 0.005 || area.H < 0.005 ? null : area;
+    }
+
+    /// <summary>A rectangle (older areas were saved as one); null when the numbers make no rectangle.</summary>
     public static PositionArea? From(double? x, double? y, double? w, double? h)
     {
         if (x is not { } left || y is not { } top || w is not { } width || h is not { } height
             || !double.IsFinite(left + top + width + height) || width <= 0 || height <= 0)
             return null;
-        left = Math.Clamp(left, 0, 0.99);
-        top = Math.Clamp(top, 0, 0.99);
-        return new PositionArea(Math.Round(left, 4), Math.Round(top, 4), Math.Round(Math.Clamp(width, 0.01, 1 - left), 4),
-            Math.Round(Math.Clamp(height, 0.01, 1 - top), 4));
+        return Rect(left, top, width, height);
     }
 
-    public double CenterX => X + W / 2;
-    public double CenterY => Y + H / 2;
+    /// <summary>A rectangle kept inside the picture, at least 1% wide and high.</summary>
+    public static PositionArea Rect(double x, double y, double w, double h)
+    {
+        double left = Math.Round(Math.Clamp(x, 0, 0.99), 4), top = Math.Round(Math.Clamp(y, 0, 0.99), 4);
+        double right = Math.Round(left + Math.Clamp(w, 0.01, 1 - left), 4), bottom = Math.Round(top + Math.Clamp(h, 0.01, 1 - top), 4);
+        return new PositionArea([new(left, top), new(right, top), new(right, bottom), new(left, bottom)]);
+    }
+
+    /// <summary>Whether a point is inside the shape.</summary>
+    public bool Contains(double x, double y)
+    {
+        bool inside = false;
+        for (int i = 0, j = Points.Count - 1; i < Points.Count; j = i++)
+            if ((Points[i].Y > y) != (Points[j].Y > y)
+                && x < (Points[j].X - Points[i].X) * (y - Points[i].Y) / (Points[j].Y - Points[i].Y) + Points[i].X)
+                inside = !inside;
+        return inside;
+    }
 }
 
 /// <summary>
