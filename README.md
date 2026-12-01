@@ -400,6 +400,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.18 CS2 lineups on the map and the Positions tab
+
+- Positions (`UtilityPosition`, migration `AddUtilityPositionAreas`): `UtilityPositions` gains `NameUk`, `NameRu`, an area (`X`, `Y`, `W`, `H` as parts of the map picture) and `Hidden` for built-in callouts a server removed. `UtilityMaps.Positions` merges built-in callouts with the server's rows. `SavePositionAsync` renames a position everywhere, lineups included; a renamed built-in callout is hidden under its old name.
+- Map pictures: `UtilityMapImages` (one PNG, JPEG or WebP per map, up to 4 MB, type checked from the first bytes), uploaded by admins on the Positions tab and served at `/game-features/{guild}/cs2/utility/maps/{map}/image?v=` with a long private cache.
+- Positions tab (`/game-features/{guild}/cs2/positions`): members add, rename, translate and draw positions (drag on the map; a tap opens a position); admins hide or remove them and upload pictures.
+- Lineups tab: map-first view with side and grenade filters, landing spots on the map with counts, an arrow from the throwing spot's area, and spots without an area listed below. The add form picks a spot on the map or draws a landing area (`LandingX`–`LandingH`), saved for that position. Discord autocomplete shows names in the user's locale and matches all three names.
+
 ### v0.1.17 Phasmophobia maps redesign and configurable weekly esports post
 
 - Phasmophobia Maps tab: picker grouped by size; a hero with facts (`.hm-map__facts`), fuse box note and tips beside the room plan; hiding spots and cursed possessions as picture grids (`.hm-shots`); open hiding spots per difficulty as wrapping boxes (`.hm-diffs`) instead of a table. Pictures open in an in-page viewer (`<dialog data-zoom-dialog>`, 1600 px wiki copies) with previous/next buttons and arrow keys; without scripts the link opens the picture.

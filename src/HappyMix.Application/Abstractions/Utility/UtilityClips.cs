@@ -35,8 +35,50 @@ public sealed record UtilityClip(Guid Id, ulong GuildId, ClipProvider Provider, 
 /// <summary>A server channel set as a map's utility channel: links posted there belong to that map.</summary>
 public sealed record UtilityChannel(ulong ChannelId, string Map);
 
-/// <summary>A landing or throwing position name a server added for a map, on top of the built-in callouts.</summary>
-public sealed record UtilityPosition(string Map, string Name);
+/// <summary>
+/// A rectangle on a map picture, as parts of its width and height (0–1), so it fits the picture at any size.
+/// </summary>
+public sealed record PositionArea(double X, double Y, double W, double H)
+{
+    /// <summary>The area kept inside the picture, at least 1% wide and high; null when the numbers make no rectangle.</summary>
+    public static PositionArea? From(double? x, double? y, double? w, double? h)
+    {
+        if (x is not { } left || y is not { } top || w is not { } width || h is not { } height
+            || !double.IsFinite(left + top + width + height) || width <= 0 || height <= 0)
+            return null;
+        left = Math.Clamp(left, 0, 0.99);
+        top = Math.Clamp(top, 0, 0.99);
+        return new PositionArea(Math.Round(left, 4), Math.Round(top, 4), Math.Round(Math.Clamp(width, 0.01, 1 - left), 4),
+            Math.Round(Math.Clamp(height, 0.01, 1 - top), 4));
+    }
+
+    public double CenterX => X + W / 2;
+    public double CenterY => Y + H / 2;
+}
+
+/// <summary>
+/// A landing or throwing position on a map. <see cref="Name"/> is the English name and what lineups store; the
+/// Ukrainian and Russian names are shown in those languages when set. <see cref="BuiltIn"/>: one of the common callouts
+/// (it can still get names and an area). <see cref="Hidden"/>: a built-in callout the server removed.
+/// </summary>
+public sealed record UtilityPosition(string Map, string Name, string? NameUk = null, string? NameRu = null, PositionArea? Area = null,
+    bool BuiltIn = false, bool Hidden = false)
+{
+    /// <summary>The name for a two-letter language code, falling back to the English one.</summary>
+    public string DisplayName(string? language) => language switch
+    {
+        "uk" when !string.IsNullOrWhiteSpace(NameUk) => NameUk,
+        "ru" when !string.IsNullOrWhiteSpace(NameRu) => NameRu,
+        _ => Name
+    };
+
+    /// <summary>Whether <paramref name="text"/> is part of any of its names.</summary>
+    public bool Matches(string text) => text.Length == 0 || Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+        || (NameUk?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false) || (NameRu?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false);
+}
+
+/// <summary>A map picture a server uploaded, for drawing and showing positions.</summary>
+public sealed record UtilityMapImage(string Map, string ContentType, byte[] Data, DateTimeOffset UpdatedAt);
 
 /// <summary>A server's utility videos and the position names it added.</summary>
 public interface IUtilityStore
@@ -54,8 +96,25 @@ public interface IUtilityStore
 
     Task<IReadOnlyList<UtilityPosition>> PositionsAsync(ulong guildId, CancellationToken cancellationToken);
 
-    /// <summary>Remembers a position name for a map; names differing only in case are the same.</summary>
+    /// <summary>Remembers a position name for a map (and shows it again if it was hidden); names differing only in case are the same.</summary>
     Task AddPositionAsync(ulong guildId, string map, string name, ulong userId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Saves a position's names and area. With <paramref name="renamedFrom"/> the old name is replaced everywhere,
+    /// lineups included; a renamed built-in callout is hidden under its old name.
+    /// </summary>
+    Task SavePositionAsync(ulong guildId, UtilityPosition position, string? renamedFrom, ulong userId, CancellationToken cancellationToken);
+
+    /// <summary>Removes a position (a built-in callout is hidden instead). Lineups keep their landing name.</summary>
+    Task RemovePositionAsync(ulong guildId, string map, string name, bool builtIn, ulong userId, CancellationToken cancellationToken);
+
+    /// <summary>When each map's picture was last changed, by map.</summary>
+    Task<IReadOnlyDictionary<string, DateTimeOffset>> MapImagesAsync(ulong guildId, CancellationToken cancellationToken);
+
+    Task<UtilityMapImage?> MapImageAsync(ulong guildId, string map, CancellationToken cancellationToken);
+
+    /// <summary>Saves a map picture; null data removes it.</summary>
+    Task SetMapImageAsync(ulong guildId, string map, string? contentType, byte[]? data, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UtilityChannel>> ChannelsAsync(ulong guildId, CancellationToken cancellationToken);
 
@@ -164,9 +223,26 @@ public static class UtilityMaps
         return clean.Length > 40 ? clean[..40].TrimEnd() : clean;
     }
 
-    /// <summary>Built-in callouts for the map plus the server's own names, without repeats, alphabetical.</summary>
+    /// <summary>Built-in callouts for the map plus the server's own names, without hidden ones, alphabetical.</summary>
     public static IReadOnlyList<string> PositionsFor(string map, IEnumerable<UtilityPosition> saved) =>
-        (Known.FirstOrDefault(known => known.Id == map)?.Callouts ?? [])
-        .Concat(saved.Where(position => position.Map == map).Select(position => position.Name))
-        .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        Positions(map, saved).Select(position => position.Name).ToArray();
+
+    /// <summary>
+    /// The map's positions: built-in callouts (with the server's names and area when it saved them) and the server's
+    /// own, alphabetical; hidden callouts are left out.
+    /// </summary>
+    public static IReadOnlyList<UtilityPosition> Positions(string map, IEnumerable<UtilityPosition> saved)
+    {
+        var builtIn = (Known.FirstOrDefault(known => known.Id == map)?.Callouts ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var own = saved.Where(position => position.Map == map).GroupBy(position => position.Name, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+        return builtIn.Select(name => own.TryGetValue(name, out var row) ? row with { BuiltIn = true } : new UtilityPosition(map, name, BuiltIn: true))
+            .Concat(own.Values.Where(row => !builtIn.Contains(row.Name)))
+            .Where(position => !position.Hidden)
+            .OrderBy(position => position.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    /// <summary>Whether <paramref name="name"/> is one of the map's built-in callouts.</summary>
+    public static bool IsBuiltIn(string map, string name) =>
+        Known.FirstOrDefault(known => known.Id == map)?.Callouts.Contains(name, StringComparer.OrdinalIgnoreCase) == true;
 }

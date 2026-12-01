@@ -52,16 +52,104 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId);
-        return (await db.Database.SqlQuery<PositionRow>($"SELECT Map, Name FROM UtilityPositions WHERE GuildId = {guild}").ToListAsync(cancellationToken))
-            .Select(row => new UtilityPosition(row.Map, row.Name)).ToArray();
+        return (await db.Database.SqlQuery<PositionRow>(
+                $"SELECT Map, Name, NameUk, NameRu, X, Y, W, H, Hidden FROM UtilityPositions WHERE GuildId = {guild}").ToListAsync(cancellationToken))
+            .Select(row => new UtilityPosition(row.Map, row.Name, row.NameUk, row.NameRu, PositionArea.From(row.X, row.Y, row.W, row.H),
+                Hidden: row.Hidden != 0)).ToArray();
     }
 
     public async Task AddPositionAsync(ulong guildId, string map, string name, ulong userId, CancellationToken cancellationToken)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT OR IGNORE INTO UtilityPositions (GuildId, Map, Name, AddedBy) VALUES ({Id(guildId)}, {map}, {name}, {Id(userId)})
+            INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy) VALUES ({Id(guildId)}, {map}, {name}, {Id(userId)})
+            ON CONFLICT (GuildId, Map, Name) DO UPDATE SET Hidden = 0
             """, cancellationToken);
+    }
+
+    public async Task SavePositionAsync(ulong guildId, UtilityPosition position, string? renamedFrom, ulong userId, CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        string guild = Id(guildId), map = position.Map, user = Id(userId);
+        if (renamedFrom is not null && !renamedFrom.Equals(position.Name, StringComparison.Ordinal))
+        {
+            bool sameName = renamedFrom.Equals(position.Name, StringComparison.OrdinalIgnoreCase);
+            if (!sameName)
+            {
+                // The old name: a built-in callout is hidden, a server's own row goes away.
+                if (UtilityMaps.IsBuiltIn(map, renamedFrom))
+                    await db.Database.ExecuteSqlInterpolatedAsync($"""
+                        INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, Hidden) VALUES ({guild}, {map}, {renamedFrom}, {user}, 1)
+                        ON CONFLICT (GuildId, Map, Name) DO UPDATE SET Hidden = 1, NameUk = NULL, NameRu = NULL, X = NULL, Y = NULL, W = NULL, H = NULL
+                        """, cancellationToken);
+                else
+                    await db.Database.ExecuteSqlInterpolatedAsync(
+                        $"DELETE FROM UtilityPositions WHERE GuildId = {guild} AND Map = {map} AND Name = {renamedFrom}", cancellationToken);
+            }
+            else
+                await db.Database.ExecuteSqlInterpolatedAsync(
+                    $"UPDATE UtilityPositions SET Name = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Name = {renamedFrom}", cancellationToken);
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"UPDATE UtilityClips SET Landing = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Landing = {renamedFrom} COLLATE NOCASE",
+                cancellationToken);
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"UPDATE UtilityClips SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {renamedFrom} COLLATE NOCASE",
+                cancellationToken);
+        }
+        var area = position.Area;
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, NameUk, NameRu, X, Y, W, H, Hidden)
+            VALUES ({guild}, {map}, {position.Name}, {user}, {position.NameUk}, {position.NameRu}, {area?.X}, {area?.Y}, {area?.W}, {area?.H}, 0)
+            ON CONFLICT (GuildId, Map, Name) DO UPDATE SET NameUk = excluded.NameUk, NameRu = excluded.NameRu,
+                X = excluded.X, Y = excluded.Y, W = excluded.W, H = excluded.H, Hidden = 0
+            """, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
+
+    public async Task RemovePositionAsync(ulong guildId, string map, string name, bool builtIn, ulong userId, CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        if (builtIn)
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO UtilityPositions (GuildId, Map, Name, AddedBy, Hidden) VALUES ({guild}, {map}, {name}, {Id(userId)}, 1)
+                ON CONFLICT (GuildId, Map, Name) DO UPDATE SET Hidden = 1
+                """, cancellationToken);
+        else
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"DELETE FROM UtilityPositions WHERE GuildId = {guild} AND Map = {map} AND Name = {name}", cancellationToken);
+    }
+
+    public async Task<IReadOnlyDictionary<string, DateTimeOffset>> MapImagesAsync(ulong guildId, CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        return (await db.Database.SqlQuery<ImageStamp>($"SELECT Map, UpdatedUtc FROM UtilityMapImages WHERE GuildId = {guild}")
+                .ToListAsync(cancellationToken))
+            .ToDictionary(row => row.Map, row => DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
+    }
+
+    public async Task<UtilityMapImage?> MapImageAsync(ulong guildId, string map, CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        var row = await db.Database.SqlQuery<ImageRow>(
+            $"SELECT Map, ContentType, Data, UpdatedUtc FROM UtilityMapImages WHERE GuildId = {guild} AND Map = {map}").FirstOrDefaultAsync(cancellationToken);
+        return row is null ? null : new UtilityMapImage(row.Map, row.ContentType, row.Data, DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
+    }
+
+    public async Task SetMapImageAsync(ulong guildId, string map, string? contentType, byte[]? data, CancellationToken cancellationToken)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        if (data is null || contentType is null)
+            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM UtilityMapImages WHERE GuildId = {guild} AND Map = {map}", cancellationToken);
+        else
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO UtilityMapImages (GuildId, Map, ContentType, Data, UpdatedUtc) VALUES ({guild}, {map}, {contentType}, {data}, {DateTimeOffset.UtcNow.ToUnixTimeSeconds()})
+                ON CONFLICT (GuildId, Map) DO UPDATE SET ContentType = excluded.ContentType, Data = excluded.Data, UpdatedUtc = excluded.UpdatedUtc
+                """, cancellationToken);
     }
 
     public async Task<IReadOnlyList<UtilityChannel>> ChannelsAsync(ulong guildId, CancellationToken cancellationToken)
@@ -90,6 +178,8 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
 
     private sealed record ClipRow(string Id, string GuildId, string Provider, string VideoKey, string Url, string Map, string? Side, string? Kind,
         string? Landing, string? ThrowFrom, string? ChannelId, string? MessageId, string AddedBy, long AddedUtc);
-    private sealed record PositionRow(string Map, string Name);
+    private sealed record PositionRow(string Map, string Name, string? NameUk, string? NameRu, double? X, double? Y, double? W, double? H, long Hidden);
+    private sealed record ImageStamp(string Map, long UpdatedUtc);
+    private sealed record ImageRow(string Map, string ContentType, byte[] Data, long UpdatedUtc);
     private sealed record ChannelRow(string ChannelId, string Map);
 }

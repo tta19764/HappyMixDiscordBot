@@ -131,9 +131,12 @@ public sealed class UtilityPositionAutocomplete : AutocompleteHandler
         string query = (autocompleteInteraction.Data.Current.Value as string ?? "").Trim();
         string map = UtilityMaps.IdFor(autocompleteInteraction.Data.Options.FirstOrDefault(option => option.Name == "map")?.Value as string ?? "");
         var saved = await services.GetRequiredService<IUtilityStore>().PositionsAsync(context.Guild.Id, CancellationToken.None);
-        var names = UtilityMaps.PositionsFor(map, saved).Where(name => name.Contains(query, StringComparison.OrdinalIgnoreCase)).Take(24).ToList();
-        if (UtilityMaps.CleanPosition(query) is { } typed && !names.Contains(typed, StringComparer.OrdinalIgnoreCase))
-            names.Insert(0, typed);
-        return AutocompletionResult.FromSuccess(names.Take(25).Select(name => new AutocompleteResult(name, name)));
+        string language = (autocompleteInteraction.UserLocale ?? "en")[..2];
+        var results = UtilityMaps.Positions(map, saved).Where(position => position.Matches(query)).Take(24)
+            .Select(position => new AutocompleteResult(position.DisplayName(language) == position.Name ? position.Name
+                : $"{position.DisplayName(language)} ({position.Name})", position.Name)).ToList();
+        if (UtilityMaps.CleanPosition(query) is { } typed && !results.Any(result => typed.Equals(result.Value as string, StringComparison.OrdinalIgnoreCase)))
+            results.Insert(0, new AutocompleteResult(typed, typed));
+        return AutocompletionResult.FromSuccess(results.Take(25));
     }
 }

@@ -3179,4 +3179,33 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Uses the saved settings; save changes first.</value></data>
 <data name="Esports_WeekPosted" xml:space="preserve"><value>This week’s matches were posted ({0})</value></data>
 <data name="Esports_WeekPostedNone" xml:space="preserve"><value>Nothing was posted: no matches this week for the chosen games, or no channel is set</value></data>
+<data name="Util_LineupsTab" xml:space="preserve"><value>Lineups</value></data>
+<data name="Util_PositionsTab" xml:space="preserve"><value>Positions</value></data>
+<data name="Util_PositionsLead" xml:space="preserve"><value>Landing and throwing spots for each map: their names in three languages and where they are on the map.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Open a position (or New position), then drag on the map to draw its area and press Save. Tap an area to open its position. Anyone can add and edit positions; admins can remove them.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Drag on the map to draw the open position’s area.</value></data>
+<data name="Util_NewPosition" xml:space="preserve"><value>New position</value></data>
+<data name="Util_OnMap" xml:space="preserve"><value>On the map</value></data>
+<data name="Util_UsedBy" xml:space="preserve"><value>{0} lineups</value></data>
+<data name="Util_AreaSet" xml:space="preserve"><value>Area on the map is set.</value></data>
+<data name="Util_AreaNone" xml:space="preserve"><value>No area on the map yet.</value></data>
+<data name="Util_ClearArea" xml:space="preserve"><value>Clear area</value></data>
+<data name="Util_HidePosition" xml:space="preserve"><value>Hide</value></data>
+<data name="Util_PositionNeedsName" xml:space="preserve"><value>Enter the English name</value></data>
+<data name="Util_PositionExists" xml:space="preserve"><value>{0} already exists on this map</value></data>
+<data name="Util_PositionSaved" xml:space="preserve"><value>{0} saved</value></data>
+<data name="Util_PositionRemoved" xml:space="preserve"><value>{0} removed</value></data>
+<data name="Util_MapImageTitle" xml:space="preserve"><value>{0} map picture</value></data>
+<data name="Util_MapImageHelp" xml:space="preserve"><value>Only admins see this. Upload a top-down picture of the map (a radar picture works well): PNG, JPEG or WebP up to 4 MB. Areas are kept as parts of the picture, so use the same layout when you replace it.</value></data>
+<data name="Util_MapImageUpload" xml:space="preserve"><value>Upload</value></data>
+<data name="Util_MapImageSaved" xml:space="preserve"><value>Map picture saved</value></data>
+<data name="Util_MapImageRemoved" xml:space="preserve"><value>Map picture removed</value></data>
+<data name="Util_MapImageInvalid" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture up to 4 MB</value></data>
+<data name="Util_NoMapImage" xml:space="preserve"><value>This map has no picture yet.</value></data>
+<data name="Util_NoMapImageAdmin" xml:space="preserve"><value>This map has no picture yet: upload one below.</value></data>
+<data name="Util_NotOnMap" xml:space="preserve"><value>Not on the map yet:</value></data>
+<data name="Util_MapHelp" xml:space="preserve"><value>Tap a spot to see its lineups; tap it again to see all.</value></data>
+<data name="Util_ShowAll" xml:space="preserve"><value>Show all</value></data>
+<data name="Util_ShowOnMap" xml:space="preserve"><value>On the map</value></data>
+<data name="Util_AddMapHelp" xml:space="preserve"><value>Tap a spot on the map to use it as the landing, or drag to draw the landing area for the name above.</value></data>
 </root>

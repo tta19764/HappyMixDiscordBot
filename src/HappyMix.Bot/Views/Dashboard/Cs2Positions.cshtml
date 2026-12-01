@@ -1,0 +1,156 @@
+@using HappyMix.Application.Abstractions.Utility
+@model UtilityPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Util_PositionsTab"].Value + " · Counter-Strike 2";
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "game-features", Model.IsAdmin, "Features_Title", T["Features_Lead"]);
+    string map = Model.CurrentMap;
+    string baseUrl = $"/game-features/{Model.GuildId}/cs2/positions";
+    string? image = Model.ImageUrl(map);
+    var positions = Model.PositionsOn(map);
+    var used = Model.Clips.Where(clip => clip.Map == map).SelectMany(clip => new[] { clip.Landing, clip.ThrowFrom }).OfType<string>()
+        .GroupBy(name => name, StringComparer.OrdinalIgnoreCase).ToDictionary(group => group.Key, group => group.Count(), StringComparer.OrdinalIgnoreCase);
+    string Box(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%;width:{area.W * 100:0.##}%;height:{area.H * 100:0.##}%");
+    string Num(double? value) => value is { } number ? number.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) : "";
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+<header class="hm-gamehead">
+    <div>
+        <a class="hm-gamehead__back" href="/game-features/@Model.GuildId/cs2">@DashboardIcons.Render("back")Counter-Strike 2</a>
+        <h2 class="hm-gamehead__name">@T["Util_PositionsTab"]</h2>
+        <p class="hm-help">@T["Util_PositionsLead"]</p>
+    </div>
+</header>
+<nav class="hm-gtabs" aria-label="@T["Util_Title"]">
+    <a class="hm-tab-c-utility" href="/game-features/@Model.GuildId/cs2/utility?map=@map">@DashboardIcons.Render("sparkle")@T["Util_LineupsTab"]</a>
+    <a class="hm-tab-c-positions" href="@baseUrl?map=@map" aria-current="page">@DashboardIcons.Render("map")@T["Util_PositionsTab"]</a>
+</nav>
+
+<div class="hm-stack hm-stack--lg hm-util">
+    <nav class="hm-pills" aria-label="@T["Util_Map"]">
+        @foreach (string id in Model.Maps)
+        {
+            <a class="hm-pill" href="@baseUrl?map=@id" aria-current="@(id == map ? "page" : "false")">@UtilityMaps.NameOf(id)</a>
+        }
+    </nav>
+
+    @{
+        // One position's form: names in three languages and the area drawn on the map (hidden fields the map fills in).
+        async Task PositionForm(UtilityPosition? position, string id)
+        {
+            <form method="post" action="@baseUrl/save" class="hm-stack hm-posform" data-posform>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="Map" value="@map">
+                <input type="hidden" name="Original" value="@position?.Name">
+                <input type="hidden" name="X" value="@Num(position?.Area?.X)" data-pos-x>
+                <input type="hidden" name="Y" value="@Num(position?.Area?.Y)" data-pos-y>
+                <input type="hidden" name="W" value="@Num(position?.Area?.W)" data-pos-w>
+                <input type="hidden" name="H" value="@Num(position?.Area?.H)" data-pos-h>
+                <div class="hm-posform__names">
+                    <label class="hm-field"><span class="hm-label">English</span>
+                        <input class="hm-input" name="Name" value="@position?.Name" maxlength="40" required autocomplete="off"></label>
+                    <label class="hm-field"><span class="hm-label">Українська</span>
+                        <input class="hm-input" name="NameUk" value="@position?.NameUk" maxlength="40" autocomplete="off" placeholder="@T["Util_Optional"]"></label>
+                    <label class="hm-field"><span class="hm-label">Русский</span>
+                        <input class="hm-input" name="NameRu" value="@position?.NameRu" maxlength="40" autocomplete="off" placeholder="@T["Util_Optional"]"></label>
+                </div>
+                <p class="hm-help" data-pos-state data-has="@T["Util_AreaSet"]" data-none="@T["Util_AreaNone"]">@(position?.Area is null ? T["Util_AreaNone"] : T["Util_AreaSet"])</p>
+                <div class="hm-row">
+                    <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
+                    <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-pos-clear>@T["Util_ClearArea"]</button>
+                    @if (position is not null && Model.IsAdmin)
+                    {
+                        <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm" formaction="@baseUrl/delete" formnovalidate>@DashboardIcons.Render("trash")@(position.BuiltIn ? T["Util_HidePosition"] : T["Util_Remove"])</button>
+                    }
+                </div>
+            </form>
+        }
+    }
+
+    <section class="hm-card hm-stack" id="editor" aria-labelledby="editor-title" data-peditor>
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="editor-title">@UtilityMaps.NameOf(map) <span class="hm-count">@positions.Count</span></h2>
+        </div>
+        <p class="hm-help">@T["Util_PositionsHelp"]</p>
+        <div class="hm-uview">
+            <div class="hm-uview__map">
+                @if (image is not null)
+                {
+                    <div class="hm-umap hm-umap--draw" data-pmap>
+                        <img src="@image" alt="@UtilityMaps.NameOf(map)" draggable="false">
+                        @foreach (var position in positions.Where(position => position.Area is not null))
+                        {
+                            <div class="hm-umap__spot hm-umap__spot--static" style="@Box(position.Area!)" data-pos-rect="@position.Name">
+                                <span class="hm-umap__label">@position.DisplayName(Model.Language)</span>
+                            </div>
+                        }
+                        <div class="hm-umap__draft" data-pos-draft hidden></div>
+                    </div>
+                    <p class="hm-help" data-pos-hint>@T["Util_DrawHint"]</p>
+                }
+                else
+                {
+                    <p class="hm-callout">@(Model.IsAdmin ? T["Util_NoMapImageAdmin"] : T["Util_NoMapImage"])</p>
+                }
+            </div>
+            <div class="hm-uview__list hm-stack">
+                <details class="hm-posrow hm-posrow--new" id="pos-new" data-posrow>
+                    <summary>@DashboardIcons.Render("plus")<strong>@T["Util_NewPosition"]</strong></summary>
+                    @{ await PositionForm(null, "new"); }
+                </details>
+                <input class="hm-input" type="search" placeholder="@T["Util_Search"]" aria-label="@T["Util_Search"]" data-pos-search>
+                <div class="hm-poslist">
+                    @foreach (var position in positions)
+                    {
+                        <details class="hm-posrow" id="pos-@position.Name" data-posrow data-pos-name="@position.Name"
+                                 data-pos-search-text="@($"{position.Name} {position.NameUk} {position.NameRu}".ToLowerInvariant())">
+                            <summary>
+                                <strong>@position.DisplayName(Model.Language)</strong>
+                                @if (position.DisplayName(Model.Language) != position.Name)
+                                {
+                                    <span class="hm-help">@position.Name</span>
+                                }
+                                <span class="hm-posrow__tags">
+                                    @if (position.Area is not null)
+                                    {
+                                        <span class="hm-badge hm-badge--mint">@T["Util_OnMap"]</span>
+                                    }
+                                    @if (used.TryGetValue(position.Name, out int count))
+                                    {
+                                        <span class="hm-badge hm-badge--inherit">@T["Util_UsedBy", count]</span>
+                                    }
+                                </span>
+                            </summary>
+                            @{ await PositionForm(position, position.Name); }
+                        </details>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @if (Model.IsAdmin)
+    {
+        <section class="hm-card hm-stack" id="picture" aria-labelledby="picture-title">
+            <div class="hm-card__head" style="margin: 0">
+                <h2 class="hm-card__title" id="picture-title">@T["Util_MapImageTitle", UtilityMaps.NameOf(map)]</h2>
+            </div>
+            <p class="hm-help">@T["Util_MapImageHelp"]</p>
+            <form method="post" action="@baseUrl/image" enctype="multipart/form-data" class="hm-row">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="map" value="@map">
+                <input class="hm-input" type="file" name="image" accept="image/png,image/jpeg,image/webp" required aria-label="@T["Util_MapImageTitle", UtilityMaps.NameOf(map)]">
+                <button type="submit" class="hm-btn hm-btn--primary">@T["Util_MapImageUpload"]</button>
+                @if (image is not null)
+                {
+                    <button type="submit" class="hm-btn hm-btn--ghost" name="remove" value="true" formnovalidate>@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+                }
+            </form>
+        </section>
+    }
+</div>
+<script src="~/js/utility.js" asp-append-version="true" defer></script>

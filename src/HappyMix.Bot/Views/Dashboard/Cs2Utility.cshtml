@@ -29,14 +29,18 @@
         <p class="hm-help">@T["Util_Lead"]</p>
     </div>
 </header>
+<nav class="hm-gtabs" aria-label="@T["Util_Title"]">
+    <a class="hm-tab-c-utility" href="@Model.Url?map=@Model.CurrentMap" aria-current="page">@DashboardIcons.Render("sparkle")@T["Util_LineupsTab"]</a>
+    <a class="hm-tab-c-positions" href="/game-features/@Model.GuildId/cs2/positions?map=@Model.CurrentMap">@DashboardIcons.Render("map")@T["Util_PositionsTab"]</a>
+</nav>
 
 @* One list of position names per map, used by the landing and throwing inputs (pick one or type a new one). *@
 @foreach (string map in Model.Maps)
 {
     <datalist id="util-pos-@map">
-        @foreach (string name in Model.PositionsFor(map))
+        @foreach (var position in Model.PositionsOn(map))
         {
-            <option value="@name"></option>
+            <option value="@position.Name" label="@(position.DisplayName(Model.Language) == position.Name ? null : position.DisplayName(Model.Language))"></option>
         }
     </datalist>
 }
@@ -96,95 +100,142 @@
 }
 
 <div class="hm-stack hm-stack--lg hm-util">
-    @* Filters: maps as pills, then side, grenade and a search over position names. *@
+    @{
+        string current = Model.CurrentMap;
+        var lineups = Model.Clips.Where(clip => clip.Sorted && clip.Map == current)
+            .OrderBy(clip => Model.PositionName(current, clip.Landing), StringComparer.CurrentCultureIgnoreCase).ThenBy(clip => clip.Side).ToArray();
+        var spots = lineups.GroupBy(clip => clip.Landing!, StringComparer.OrdinalIgnoreCase)
+            .Select(group => (Name: group.First().Landing!, Area: Model.AreaOf(current, group.Key), Count: group.Count())).ToArray();
+        string? image = Model.ImageUrl(current);
+        string Area(PositionArea? area) => area is null ? "" : FormattableString.Invariant($"{area.X},{area.Y},{area.W},{area.H}");
+        string Box(PositionArea area) => FormattableString.Invariant($"left:{area.X * 100:0.##}%;top:{area.Y * 100:0.##}%;width:{area.W * 100:0.##}%;height:{area.H * 100:0.##}%");
+    }
+    @* Map first: pick a map, then side and grenade; the map shows the landing spots that have matching lineups. *@
     <nav class="hm-pills" aria-label="@T["Util_Map"]">
-        <a class="hm-pill" href="@Filter(null, Model.Side, Model.Kind)" aria-current="@(Model.Map is null ? "page" : "false")">@T["Util_AllMaps"]</a>
         @foreach (string id in Model.Maps)
         {
             int count = Model.Clips.Count(clip => clip.Map == id && clip.Sorted);
-            <a class="hm-pill" href="@Filter(id, Model.Side, Model.Kind)" aria-current="@(Model.Map == id ? "page" : "false")">@MapName(id) <span class="hm-count">@count</span></a>
+            <a class="hm-pill" href="@Filter(id, Model.Side, Model.Kind)#library" aria-current="@(current == id ? "page" : "false")">@MapName(id) <span class="hm-count">@count</span></a>
         }
     </nav>
 
-    <section class="hm-card hm-stack" id="library" aria-labelledby="library-title">
+    <section class="hm-card hm-stack" id="library" aria-labelledby="library-title" data-uview data-side="@Model.Side" data-kind="@Model.Kind">
         <div class="hm-card__head" style="margin: 0">
-            <h2 class="hm-card__title" id="library-title">@(Model.Map is { } current ? MapName(current) : T["Util_AllMaps"].Value) <span class="hm-count">@shown.Length</span></h2>
+            <h2 class="hm-card__title" id="library-title">@MapName(current) <span class="hm-count" data-uview-total>@lineups.Length</span></h2>
         </div>
-        <form class="hm-row hm-util__filters" method="get" action="@Model.Url">
-            @if (Model.Map is not null)
-            {
-                <input type="hidden" name="map" value="@Model.Map">
-            }
-            <select class="hm-select" name="side" aria-label="@T["Util_Side"]">
-                <option value="">@T["Util_AnySide"]</option>
+        <div class="hm-uview__filters">
+            <div class="hm-pills" role="group" aria-label="@T["Util_Side"]">
+                <button type="button" class="hm-pill" data-uview-side="" aria-pressed="true">@T["Util_AnySide"]</button>
                 @foreach (var side in sides)
                 {
-                    <option value="@side" selected="@(Model.Side == side)">@side</option>
+                    <button type="button" class="hm-pill" data-uview-side="@side" aria-pressed="false">@side</button>
                 }
-            </select>
-            <select class="hm-select" name="kind" aria-label="@T["Util_Kind"]">
-                <option value="">@T["Util_AnyKind"]</option>
+            </div>
+            <div class="hm-pills" role="group" aria-label="@T["Util_Kind"]">
+                <button type="button" class="hm-pill" data-uview-kind="" aria-pressed="true">@T["Util_AnyKind"]</button>
                 @foreach (var kind in kinds)
                 {
-                    <option value="@kind" selected="@(Model.Kind == kind)">@KindName(kind)</option>
+                    <button type="button" class="hm-pill hm-util-k--@kind.ToString().ToLowerInvariant()" data-uview-kind="@kind" aria-pressed="false">@KindName(kind)</button>
                 }
-            </select>
-            <input class="hm-input" type="search" name="q" value="@Model.Query" placeholder="@T["Util_Search"]" aria-label="@T["Util_Search"]"
-                   list="@(Model.Map is { } listed ? "util-pos-" + listed : null)">
-            <button type="submit" class="hm-btn">@DashboardIcons.Render("search")@T["Util_Filter"]</button>
-        </form>
+            </div>
+        </div>
 
-        @if (shown.Length == 0)
-        {
-            <p class="hm-empty-note">@T["Util_None"]</p>
-        }
-        <ul class="hm-util__grid">
-            @foreach (var clip in shown.OrderBy(clip => clip.Map).ThenBy(clip => clip.Landing, StringComparer.OrdinalIgnoreCase).ThenBy(clip => clip.Side))
-            {
-                <li class="hm-util__card hm-util-k--@clip.Kind.ToString()!.ToLowerInvariant()">
-                    <div class="hm-util__top">
-                        <span class="hm-badge hm-util__kind">@KindName(clip.Kind)</span>
-                        <span class="hm-badge hm-util__side hm-util__side--@clip.Side.ToString()!.ToLowerInvariant()">@clip.Side</span>
-                        @if (Model.Map is null)
+        <div class="hm-uview">
+            <div class="hm-uview__map">
+                @if (image is not null)
+                {
+                    <div class="hm-umap" data-umap>
+                        <img src="@image" alt="@MapName(current)" draggable="false">
+                        <svg class="hm-umap__over" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <rect class="hm-umap__from" data-uview-from hidden></rect>
+                            <line class="hm-umap__arrow" data-uview-arrow hidden></line>
+                        </svg>
+                        @foreach (var spot in spots.Where(spot => spot.Area is not null))
                         {
-                            <span class="hm-badge hm-badge--inherit">@MapName(clip.Map)</span>
+                            <button type="button" class="hm-umap__spot" style="@Box(spot.Area!)" data-uview-spot="@spot.Name" aria-pressed="false"
+                                    title="@Model.PositionName(current, spot.Name)">
+                                <span class="hm-umap__label">@Model.PositionName(current, spot.Name)</span>
+                                <b class="hm-umap__count" data-uview-count>@spot.Count</b>
+                            </button>
                         }
                     </div>
-                    <p class="hm-util__landing">@clip.Landing</p>
-                    @if (clip.ThrowFrom is { } from)
-                    {
-                        <p class="hm-help">@T["Util_FromValue", from]</p>
-                    }
-                    <div class="hm-row hm-util__actions">
-                        @if (clip.EmbedUrl is { } embed)
+                }
+                else
+                {
+                    <p class="hm-callout">@T["Util_NoMapImage"] <a href="/game-features/@Model.GuildId/cs2/positions?map=@current">@T["Util_PositionsTab"]</a></p>
+                }
+                @{ var loose = spots.Where(spot => spot.Area is null || image is null).ToArray(); }
+                @if (loose.Length > 0)
+                {
+                    <div class="hm-uview__loose">
+                        @if (image is not null)
                         {
-                            <button type="button" class="hm-btn hm-btn--primary hm-btn--sm" data-util-play="@embed" data-util-title="@clip.Landing">@T["Util_Watch"]</button>
+                            <span class="hm-help">@T["Util_NotOnMap"]</span>
                         }
-                        <a class="hm-btn hm-btn--ghost hm-btn--sm" href="@clip.Url" target="_blank" rel="noopener noreferrer">@T["Util_Open"]</a>
-                    </div>
-                    @if (Model.CanEdit(clip))
-                    {
-                        <details class="hm-util__edit">
-                            <summary>@T["Util_Edit"]</summary>
-                            <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
-                                @Html.AntiForgeryToken()
-                                @{ await Fields("edit-" + clip.Id.ToString("N"), clip, null); }
-                                <div class="hm-row">
-                                    <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
-                                </div>
-                            </form>
-                            @if (Model.CanRemove(clip))
+                        <div class="hm-pills">
+                            @foreach (var spot in loose)
                             {
-                                <form method="post" action="@Model.Url/@clip.Id/delete">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
-                                </form>
+                                <button type="button" class="hm-pill" data-uview-spot="@spot.Name" aria-pressed="false">@Model.PositionName(current, spot.Name) <b data-uview-count>@spot.Count</b></button>
                             }
-                        </details>
+                        </div>
+                    </div>
+                }
+                <p class="hm-help">@T["Util_MapHelp"]</p>
+            </div>
+
+            <div class="hm-uview__list">
+                <p class="hm-help hm-uview__picked" data-uview-picked hidden><span data-uview-picked-name></span> · <button type="button" class="hm-linkbtn" data-uview-clear>@T["Util_ShowAll"]</button></p>
+                <p class="hm-empty-note" data-uview-none hidden="@(lineups.Length > 0)">@T["Util_None"]</p>
+                <ul class="hm-util__grid hm-util__grid--list">
+                    @foreach (var clip in lineups)
+                    {
+                        <li class="hm-util__card hm-util-k--@clip.Kind.ToString()!.ToLowerInvariant()" data-uview-card data-side="@clip.Side" data-kind="@clip.Kind"
+                            data-landing="@clip.Landing" data-landing-area="@Area(Model.AreaOf(current, clip.Landing))" data-from-area="@Area(Model.AreaOf(current, clip.ThrowFrom))">
+                            <div class="hm-util__top">
+                                <span class="hm-badge hm-util__kind">@KindName(clip.Kind)</span>
+                                <span class="hm-badge hm-util__side hm-util__side--@clip.Side.ToString()!.ToLowerInvariant()">@clip.Side</span>
+                            </div>
+                            <p class="hm-util__landing">@Model.PositionName(current, clip.Landing)</p>
+                            @if (clip.ThrowFrom is { } from)
+                            {
+                                <p class="hm-help">@T["Util_FromValue", Model.PositionName(current, from)]</p>
+                            }
+                            <div class="hm-row hm-util__actions">
+                                @if (clip.EmbedUrl is { } embed)
+                                {
+                                    <button type="button" class="hm-btn hm-btn--primary hm-btn--sm" data-util-play="@embed" data-util-title="@Model.PositionName(current, clip.Landing)">@T["Util_Watch"]</button>
+                                }
+                                @if (image is not null && Model.AreaOf(current, clip.Landing) is not null)
+                                {
+                                    <button type="button" class="hm-btn hm-btn--ghost hm-btn--sm" data-uview-show>@T["Util_ShowOnMap"]</button>
+                                }
+                                <a class="hm-btn hm-btn--ghost hm-btn--sm" href="@clip.Url" target="_blank" rel="noopener noreferrer">@T["Util_Open"]</a>
+                            </div>
+                            @if (Model.CanEdit(clip))
+                            {
+                                <details class="hm-util__edit">
+                                    <summary>@T["Util_Edit"]</summary>
+                                    <form method="post" action="@Model.Url/@clip.Id/save" class="hm-stack">
+                                        @Html.AntiForgeryToken()
+                                        @{ await Fields("edit-" + clip.Id.ToString("N"), clip, null); }
+                                        <div class="hm-row">
+                                            <button type="submit" class="hm-btn hm-btn--primary hm-btn--sm">@T["Util_Save"]</button>
+                                        </div>
+                                    </form>
+                                    @if (Model.CanRemove(clip))
+                                    {
+                                        <form method="post" action="@Model.Url/@clip.Id/delete">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+                                        </form>
+                                    }
+                                </details>
+                            }
+                        </li>
                     }
-                </li>
-            }
-        </ul>
+                </ul>
+            </div>
+        </div>
     </section>
 
     @* Videos found by a scan that still need their side, grenade and landing. Anyone can sort them. *@
@@ -242,7 +293,20 @@
                 <label class="hm-label" for="add-link">@T["Util_Link"]</label>
                 <input class="hm-input" id="add-link" name="Link" type="url" required placeholder="https://vt.tiktok.com/…">
             </div>
-            @{ await Fields("add", null, Model.Map); }
+            @{ await Fields("add", null, Model.CurrentMap); }
+            @* Click a spot to use it as the landing, or drag on the map to draw the landing area (saved for that name). *@
+            <div class="hm-uadd" data-uadd>
+                <p class="hm-help">@T["Util_AddMapHelp"]</p>
+                <div class="hm-umap hm-umap--draw" data-uadd-map hidden>
+                    <img alt="" draggable="false" data-uadd-img>
+                    <div class="hm-umap__draft" data-uadd-draft hidden></div>
+                </div>
+                <p class="hm-help" data-uadd-noimage hidden>@T["Util_NoMapImage"]</p>
+                <input type="hidden" name="LandingX" data-uadd-x>
+                <input type="hidden" name="LandingY" data-uadd-y>
+                <input type="hidden" name="LandingW" data-uadd-w>
+                <input type="hidden" name="LandingH" data-uadd-h>
+            </div>
             <div class="hm-row">
                 <button type="submit" class="hm-btn hm-btn--primary">@DashboardIcons.Render("plus")@T["Util_AddButton"]</button>
             </div>
@@ -347,4 +411,13 @@
     </div>
     <iframe title="@T["Util_Video"]" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" data-util-frame></iframe>
 </dialog>
+@{
+    var mapData = Model.Maps.ToDictionary(id => id, id => new
+    {
+        img = Model.ImageUrl(id),
+        spots = Model.PositionsOn(id).Where(position => position.Area is not null)
+            .Select(position => new { n = position.Name, l = position.DisplayName(Model.Language), a = new[] { position.Area!.X, position.Area.Y, position.Area.W, position.Area.H } })
+    });
+}
+<script type="application/json" id="umap-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(mapData))</script>
 <script src="~/js/utility.js" asp-append-version="true" defer></script>
