@@ -400,6 +400,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.20 activity stats and inactive cleanup
+
+- `ActivityTracker` (hosted, `Activity:Track`, default on; adds the non-privileged GuildMessages intent) counts voice seconds and message counts per server, member, channel and UTC day in `ActivityDaily`; `ActivityGuilds` keeps when counting started (migration `AddActivity`). Open voice stretches are written every 5 minutes, on leave/move, on disconnect and on shutdown. Bots and the AFK channel aren't counted; thread messages count for the parent channel.
+- Admin **Activity** tab (`/activity/{guild}`): Overview (totals, chart by day, top members and channels), Members and Channels tables (search, sort), and Cleanup for 14–180 idle days.
+- Cleanup kicks members (`/activity/{guild}/kick`) or deletes channels (`/activity/{guild}/delete-channels`), at most 100 per request, re-checking each one server-side; bots, owner, administrators, newcomers, people in voice and rules/system/AFK/updates/widget/safety channels are skipped. Needs the Server Members Intent for the full member list, plus Kick Members / Manage Channels.
+
 ### v0.1.19 position shapes and picking spots on the map
 
 - Fix: position areas were dropped when saving with the dashboard in Ukrainian or Russian (model binding read "0.42" with a decimal comma). `PositionArea` is now a polygon (3–64 `MapPoint`s) sent and stored as invariant text in `UtilityPositions.Shape` (migration `AddUtilityPositionShapes`); X–H stay as the box around it and older rectangles still load.
