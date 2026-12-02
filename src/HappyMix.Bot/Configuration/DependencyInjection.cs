@@ -69,7 +69,9 @@ public static class DependencyInjection
             GatewayIntents = GatewayIntents.Guilds | GatewayIntents.GuildVoiceStates | GatewayIntents.GuildMessagePolls
                 | (LivePresenceWatcher.Enabled(configuration) ? GatewayIntents.GuildPresences : GatewayIntents.None)
                 // GuildMessages + MessageContent (privileged) let links posted in CS2 map channels go into the utility library.
-                | (UtilityChannelWatcher.Enabled(configuration) ? GatewayIntents.GuildMessages | GatewayIntents.MessageContent : GatewayIntents.None),
+                | (UtilityChannelWatcher.Enabled(configuration) ? GatewayIntents.GuildMessages | GatewayIntents.MessageContent : GatewayIntents.None)
+                // GuildMessages (not privileged) lets Activity count messages per member and channel; the text isn't read.
+                | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None),
             LogGatewayIntentWarnings = true
         });
 
@@ -101,6 +103,7 @@ public static class DependencyInjection
         }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddSingleton<UtilityLibrary>();
         services.AddHostedService<UtilityChannelWatcher>();
+        services.AddHostedService<ActivityTracker>();
         services.AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway, DiscordGameNewsGateway>();
         services.AddSingleton<DiscordLiveNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());

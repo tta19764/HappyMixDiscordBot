@@ -1,0 +1,239 @@
+@model ActivityPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Activity_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "activity", true, "Activity_Title", T["Activity_Lead"]);
+    string Duration(long seconds) => seconds < 60 ? (seconds == 0 ? "—" : T["Activity_Minutes", 1].Value)
+        : seconds < 3600 ? T["Activity_Minutes", seconds / 60].Value
+        : T["Activity_Hours", seconds / 3600, seconds % 3600 / 60].Value;
+    string Seen(DateTimeOffset? at) => at is { } value ? value.ToLocalTime().ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture) : T["Activity_Never"].Value;
+    string Day(DateTimeOffset? at) => at is { } value ? value.ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture) : "—";
+    var people = Model.Members.Where(member => !member.IsBot).ToList();
+    long voice = people.Sum(member => member.VoiceSeconds);
+    int messages = people.Sum(member => member.Messages);
+    int activeMembers = people.Count(member => member.VoiceSeconds > 0 || member.Messages > 0);
+    int activeChannels = Model.Channels.Count(channel => channel.VoiceSeconds > 0 || channel.Messages > 0);
+    long topDay = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.VoiceSeconds));
+    int topMessages = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.Messages));
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg hm-act">
+    <nav class="hm-gtabs" aria-label="@T["Activity_Title"]">
+        @foreach (string view in ActivityPage.Views)
+        {
+            <a href="@Model.Url(view: view)" aria-current="@(view == Model.View ? "page" : "false")">@T["Activity_View_" + view]</a>
+        }
+    </nav>
+
+    <div class="hm-row hm-act__filters">
+        @if (Model.View != "cleanup")
+        {
+            <nav class="hm-pills" aria-label="@T["Activity_Period"]">
+                @foreach (string range in ActivityPage.Ranges)
+                {
+                    <a class="hm-pill" href="@Model.Url(range: range)" aria-current="@(range == Model.Range ? "page" : "false")">@T["Activity_Range_" + range]</a>
+                }
+            </nav>
+        }
+        else
+        {
+            <nav class="hm-pills" aria-label="@T["Activity_IdleFor"]">
+                <span class="hm-label">@T["Activity_IdleFor"]</span>
+                @foreach (int days in ActivityPage.IdleChoices)
+                {
+                    <a class="hm-pill" href="@Model.Url(idle: days)" aria-current="@(days == Model.IdleDays ? "page" : "false")">@T["Activity_Days", days]</a>
+                }
+            </nav>
+        }
+        <p class="hm-help">@(Model.TrackingSince is { } since ? T["Activity_TrackingSince", Day(since)] : T["Activity_NotStarted"])</p>
+    </div>
+
+    @if (!Model.MembersAvailable)
+    {
+        <p class="hm-callout">@T["Activity_NoMemberList"]</p>
+    }
+
+    @if (Model.View == "overview")
+    {
+        <div class="hm-act__tiles">
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_VoiceTime"]</span><strong>@Duration(voice)</strong></div>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_Messages"]</span><strong>@messages.ToString("N0")</strong></div>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_ActiveMembers"]</span><strong>@activeMembers <small>/ @people.Count</small></strong></div>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_ActiveChannels"]</span><strong>@activeChannels <small>/ @Model.Channels.Count</small></strong></div>
+        </div>
+
+        <section class="hm-card hm-stack" aria-labelledby="act-days">
+            <h2 class="hm-card__title" id="act-days">@T["Activity_ByDay"]</h2>
+            @if (Model.Days.Count == 0)
+            {
+                <p class="hm-help">@T["Activity_NoData"]</p>
+            }
+            else
+            {
+                <div class="hm-act__chart" role="img" aria-label="@T["Activity_ByDay"]">
+                    @foreach (var day in Model.Days)
+                    {
+                        <div class="hm-act__bar" title="@day.Day.ToString("d MMM", System.Globalization.CultureInfo.CurrentCulture) · @Duration(day.VoiceSeconds) · @T["Activity_MessagesCount", day.Messages] · @T["Activity_PeopleCount", day.People]">
+                            <span class="hm-act__voice" style="height:@((day.VoiceSeconds * 100 / topDay).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
+                            <span class="hm-act__msg" style="height:@((day.Messages * 100 / topMessages).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
+                        </div>
+                    }
+                </div>
+                <p class="hm-help"><span class="hm-act__key hm-act__key--voice"></span>@T["Activity_VoiceTime"] <span class="hm-act__key hm-act__key--msg"></span>@T["Activity_Messages"]</p>
+            }
+        </section>
+
+        <div class="hm-act__two">
+            <section class="hm-card hm-stack" aria-labelledby="act-topm">
+                <h2 class="hm-card__title" id="act-topm">@T["Activity_TopMembers"]</h2>
+                <ol class="hm-act__top">
+                    @foreach (var member in people.Where(member => member.VoiceSeconds > 0 || member.Messages > 0).OrderByDescending(member => member.VoiceSeconds).ThenByDescending(member => member.Messages).Take(8))
+                    {
+                        <li><span>@member.Name</span><span class="hm-help">@Duration(member.VoiceSeconds) · @T["Activity_MessagesCount", member.Messages]</span></li>
+                    }
+                </ol>
+                <a href="@Model.Url(view: "members")">@T["Activity_SeeAll"]</a>
+            </section>
+            <section class="hm-card hm-stack" aria-labelledby="act-topc">
+                <h2 class="hm-card__title" id="act-topc">@T["Activity_TopChannels"]</h2>
+                <ol class="hm-act__top">
+                    @foreach (var channel in Model.Channels.Where(channel => channel.VoiceSeconds > 0 || channel.Messages > 0).OrderByDescending(channel => channel.VoiceSeconds + channel.Messages * 60L).Take(8))
+                    {
+                        <li><span>@DashboardIcons.Render(channel.Kind == "voice" ? "voice" : "hash")@channel.Name</span><span class="hm-help">@(channel.Kind == "voice" ? Duration(channel.VoiceSeconds) : T["Activity_MessagesCount", channel.Messages].Value)</span></li>
+                    }
+                </ol>
+                <a href="@Model.Url(view: "channels")">@T["Activity_SeeAll"]</a>
+            </section>
+        </div>
+    }
+    else if (Model.View == "members")
+    {
+        <section class="hm-card hm-stack" data-act-table>
+            <input class="hm-input" type="search" placeholder="@T["Activity_Search"]" aria-label="@T["Activity_Search"]" data-act-search>
+            <div class="hm-act__scroll">
+                <table class="hm-act__table">
+                    <thead><tr>
+                        <th><button type="button" data-act-sort="0" data-type="text">@T["Activity_Member"]</button></th>
+                        <th><button type="button" data-act-sort="1" data-type="num" aria-sort="descending">@T["Activity_VoiceTime"]</button></th>
+                        <th><button type="button" data-act-sort="2" data-type="num">@T["Activity_Messages"]</button></th>
+                        <th><button type="button" data-act-sort="3" data-type="num">@T["Activity_LastSeen"]</button></th>
+                        <th><button type="button" data-act-sort="4" data-type="num">@T["Activity_Joined"]</button></th>
+                    </tr></thead>
+                    <tbody>
+                        @foreach (var member in Model.Members.OrderByDescending(member => member.VoiceSeconds).ThenByDescending(member => member.Messages))
+                        {
+                            <tr data-act-row="@($"{member.Name} {member.Username}".ToLowerInvariant())">
+                                <td data-v="@member.Name"><span class="hm-act__who">@if (member.AvatarUrl is not null) { <img src="@member.AvatarUrl" alt="" width="24" height="24" loading="lazy"> }@member.Name
+                                    @if (member.IsBot) { <span class="hm-badge">@T["Activity_Bot"]</span> }</span></td>
+                                <td data-v="@member.VoiceSeconds">@Duration(member.VoiceSeconds)</td>
+                                <td data-v="@member.Messages">@member.Messages.ToString("N0")</td>
+                                <td data-v="@(member.LastSeen?.ToUnixTimeSeconds() ?? 0)">@Seen(member.LastSeen)</td>
+                                <td data-v="@(member.JoinedAt?.ToUnixTimeSeconds() ?? 0)">@Day(member.JoinedAt)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+    else if (Model.View == "channels")
+    {
+        <section class="hm-card hm-stack" data-act-table>
+            <input class="hm-input" type="search" placeholder="@T["Activity_Search"]" aria-label="@T["Activity_Search"]" data-act-search>
+            <div class="hm-act__scroll">
+                <table class="hm-act__table">
+                    <thead><tr>
+                        <th><button type="button" data-act-sort="0" data-type="text">@T["Activity_Channel"]</button></th>
+                        <th><button type="button" data-act-sort="1" data-type="num" aria-sort="descending">@T["Activity_VoiceTime"]</button></th>
+                        <th><button type="button" data-act-sort="2" data-type="num">@T["Activity_Messages"]</button></th>
+                        <th><button type="button" data-act-sort="3" data-type="num">@T["Activity_LastActive"]</button></th>
+                        <th><button type="button" data-act-sort="4" data-type="num">@T["Activity_Created"]</button></th>
+                    </tr></thead>
+                    <tbody>
+                        @foreach (var channel in Model.Channels.OrderByDescending(channel => channel.VoiceSeconds).ThenByDescending(channel => channel.Messages))
+                        {
+                            <tr data-act-row="@($"{channel.Name} {channel.Category}".ToLowerInvariant())">
+                                <td data-v="@channel.Name"><span class="hm-act__who">@DashboardIcons.Render(channel.Kind == "voice" ? "voice" : "hash")@channel.Name
+                                    @if (channel.Category is not null) { <span class="hm-help">@channel.Category</span> }
+                                    @if (channel.InVoiceNow > 0) { <span class="hm-badge hm-badge--mint">@T["Activity_InVoiceNow", channel.InVoiceNow]</span> }</span></td>
+                                <td data-v="@channel.VoiceSeconds">@(channel.Kind == "voice" ? Duration(channel.VoiceSeconds) : "—")</td>
+                                <td data-v="@channel.Messages">@channel.Messages.ToString("N0")</td>
+                                <td data-v="@(channel.LastSeen?.ToUnixTimeSeconds() ?? 0)">@Seen(channel.LastSeen)</td>
+                                <td data-v="@channel.CreatedAt.ToUnixTimeSeconds()">@Day(channel.CreatedAt)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+    else
+    {
+        @if (Model.TrackingTooShort)
+        {
+            <p class="hm-callout">@T["Activity_TooShort", Model.IdleDays]</p>
+        }
+        var inactiveMembers = Model.InactiveMembers.ToList();
+        var inactiveChannels = Model.InactiveChannels.ToList();
+
+        <section class="hm-card hm-stack" aria-labelledby="act-im">
+            <h2 class="hm-card__title" id="act-im">@T["Activity_InactiveMembers"] <span class="hm-count">@inactiveMembers.Count</span></h2>
+            <p class="hm-help">@T["Activity_InactiveMembersHelp", Model.IdleDays]</p>
+            @if (inactiveMembers.Count == 0)
+            {
+                <p class="hm-help">@T["Activity_NoneInactive"]</p>
+            }
+            else
+            {
+                <form method="post" action="/activity/@Model.GuildId/kick" class="hm-stack" data-act-cleanup data-confirm-text="@T["Activity_ConfirmKick"]">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Idle" value="@Model.IdleDays">
+                    <label class="hm-check"><input type="checkbox" data-act-all> @T["Activity_SelectAll"]</label>
+                    <div class="hm-checks">
+                        @foreach (var member in inactiveMembers)
+                        {
+                            <label class="hm-check"><input type="checkbox" name="Ids" value="@member.Id">
+                                <span>@member.Name <span class="hm-help">@T["Activity_LastSeenShort", Seen(member.LastSeen)]</span></span></label>
+                        }
+                    </div>
+                    <div class="hm-row">
+                        <button class="hm-btn hm-btn--danger" disabled data-act-submit data-label="@T["Activity_KickSelected"]">@T["Activity_KickSelected"]</button>
+                    </div>
+                </form>
+            }
+        </section>
+
+        <section class="hm-card hm-stack" aria-labelledby="act-ic">
+            <h2 class="hm-card__title" id="act-ic">@T["Activity_InactiveChannels"] <span class="hm-count">@inactiveChannels.Count</span></h2>
+            <p class="hm-help">@T["Activity_InactiveChannelsHelp", Model.IdleDays]</p>
+            @if (inactiveChannels.Count == 0)
+            {
+                <p class="hm-help">@T["Activity_NoneInactive"]</p>
+            }
+            else
+            {
+                <form method="post" action="/activity/@Model.GuildId/delete-channels" class="hm-stack" data-act-cleanup data-confirm-text="@T["Activity_ConfirmDelete"]">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Idle" value="@Model.IdleDays">
+                    <label class="hm-check"><input type="checkbox" data-act-all> @T["Activity_SelectAll"]</label>
+                    <div class="hm-checks">
+                        @foreach (var channel in inactiveChannels)
+                        {
+                            <label class="hm-check"><input type="checkbox" name="Ids" value="@channel.Id">
+                                <span>@DashboardIcons.Render(channel.Kind == "voice" ? "voice" : "hash")@channel.Name <span class="hm-help">@(channel.Category is null ? "" : channel.Category + " · ")@T["Activity_LastSeenShort", Seen(channel.LastSeen)]</span></span></label>
+                        }
+                    </div>
+                    <div class="hm-row">
+                        <button class="hm-btn hm-btn--danger" disabled data-act-submit data-label="@T["Activity_DeleteSelected"]">@T["Activity_DeleteSelected"]</button>
+                    </div>
+                </form>
+            }
+        </section>
+    }
+</div>
+<script src="~/js/activity.js" asp-append-version="true" defer></script>

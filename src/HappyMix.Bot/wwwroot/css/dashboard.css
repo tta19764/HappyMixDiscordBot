@@ -2739,3 +2739,29 @@ polyline.hm-umap__draft { fill: none; }
 .hm-umap__pin--from { background: #ffd666; }
 .hm-upick { grid-column: 1 / -1; display: grid; gap: var(--hm-space-2); }
 .hm-upick .hm-help { margin: 0; }
+
+/* Activity tab: stat tiles, a bar per day (voice and messages side by side), sortable tables. */
+.hm-act__filters { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.hm-act__tiles { display: grid; gap: var(--hm-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.hm-act__tile { display: grid; gap: var(--hm-space-1); }
+.hm-act__tile strong { font-size: 1.5rem; }
+.hm-act__tile small { font-size: var(--hm-fs-sm); color: var(--hm-text-subtle); font-weight: 500; }
+.hm-act__chart { display: flex; align-items: flex-end; gap: 2px; height: 10rem; padding-top: var(--hm-space-2); border-bottom: 1px solid var(--hm-border); overflow-x: auto; }
+.hm-act__bar { flex: 1 0 .5rem; max-width: 2rem; height: 100%; display: flex; align-items: flex-end; gap: 1px; }
+.hm-act__bar:hover { background: var(--hm-surface-2); }
+.hm-act__voice, .hm-act__msg { flex: 1; min-height: 1px; border-radius: 2px 2px 0 0; }
+.hm-act__voice, .hm-act__key--voice { background: var(--hm-brand); }
+.hm-act__msg, .hm-act__key--msg { background: var(--hm-c-mint); }
+.hm-act__key { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin: 0 var(--hm-space-1) 0 var(--hm-space-2); vertical-align: middle; }
+.hm-act__two { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.hm-act__top { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--hm-space-2); }
+.hm-act__top li { display: flex; justify-content: space-between; gap: var(--hm-space-3); }
+.hm-act__scroll { overflow-x: auto; }
+.hm-act__table { width: 100%; border-collapse: collapse; font-size: var(--hm-fs-sm); }
+.hm-act__table th, .hm-act__table td { padding: var(--hm-space-2); border-bottom: 1px solid var(--hm-border); text-align: left; white-space: nowrap; }
+.hm-act__table th button { all: unset; cursor: pointer; font-weight: 700; color: var(--hm-text-muted); }
+.hm-act__table th button:focus-visible { outline: 2px solid var(--hm-focus); }
+.hm-act__table th button[aria-sort="descending"]::after { content: " ↓"; }
+.hm-act__table th button[aria-sort="ascending"]::after { content: " ↑"; }
+.hm-act__who { display: inline-flex; align-items: center; gap: var(--hm-space-2); }
+.hm-act__who img { border-radius: 50%; }

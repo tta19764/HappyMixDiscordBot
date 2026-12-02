@@ -377,6 +377,7 @@ public static class SideNavOrder
     public static readonly SideNavLink[] Admin =
     [
         new("settings", "settings", "Settings", "settings"),
+        new("activity", "activity", "Activity_Title", "stats"),
         new("logs", "logs", "Logs_Title", "logs")
     ];
 

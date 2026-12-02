@@ -1,0 +1,79 @@
+using HappyMix.Application.Abstractions.Activity;
+using HappyMix.Bot.Web;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace HappyMix.Application.Tests.Persistence;
+
+public sealed class SqliteActivityStoreTests
+{
+    private static readonly DateTimeOffset Noon = new(2026, 12, 1, 12, 0, 0, TimeSpan.Zero);
+
+    [Fact]
+    public async Task VoiceOverMidnightIsSplitBetweenDaysAndTotalsAddUp()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        var lateEvening = new DateTimeOffset(2026, 12, 1, 23, 30, 0, TimeSpan.Zero);
+        await store.AddVoiceAsync(1, 10, 100, lateEvening, lateEvening.AddHours(1));
+        await store.AddVoiceAsync(1, 10, 100, Noon, Noon.AddMinutes(10));
+        await store.AddMessageAsync(1, 10, 200, Noon);
+        await store.AddMessageAsync(1, 11, 200, Noon);
+        await store.AddMessageAsync(2, 10, 300, Noon);
+
+        var days = await store.DaysAsync(1, Noon.AddDays(-1));
+        Assert.Equal([2400L, 1800L], days.Select(day => day.VoiceSeconds));
+        Assert.Equal(2, days[0].People);
+
+        var member = Assert.Single(await store.MembersAsync(1, null), total => total.Id == 10);
+        Assert.Equal(3600 + 600, member.VoiceSeconds);
+        Assert.Equal(1, member.Messages);
+        Assert.Equal(lateEvening.AddHours(1), member.LastSeen);
+
+        var channels = await store.ChannelsAsync(1, null);
+        Assert.Equal(2, channels.Single(total => total.Id == 200).Messages);
+    }
+
+    [Fact]
+    public async Task PeriodLimitsTotalsButLastSeenIsAllTime()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        await store.AddMessageAsync(1, 10, 100, Noon.AddDays(-40));
+        var member = Assert.Single(await store.MembersAsync(1, Noon.AddDays(-7)));
+        Assert.Equal(0, member.Messages);
+        Assert.Equal(Noon.AddDays(-40), member.LastSeen);
+
+        await store.ForgetChannelsAsync(1, [100]);
+        Assert.Empty(await store.ChannelsAsync(1, null));
+    }
+
+    [Fact]
+    public async Task TrackingStartIsKeptFromTheFirstCall()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        Assert.Null(await store.TrackingSinceAsync(1));
+        await store.StartAsync(1, Noon);
+        await store.StartAsync(1, Noon.AddDays(3));
+        Assert.Equal(Noon, await store.TrackingSinceAsync(1));
+    }
+
+    [Fact]
+    public void CleanupSkipsNewcomersProtectedBotsAndBusyChannels()
+    {
+        var old = Noon.AddDays(-100);
+        MemberActivityRow Member(ulong id, DateTimeOffset? seen, DateTimeOffset? joined = null, bool bot = false, bool keep = false) =>
+            new(id, "m" + id, null, null, joined ?? old, 0, 0, seen, bot, keep);
+        ChannelActivityRow Channel(ulong id, DateTimeOffset? seen, int inVoice = 0, bool keep = false) =>
+            new(id, "c" + id, "voice", null, old, 0, 0, seen, inVoice, keep);
+        var page = new ActivityPage(1, "s", "cleanup", "30d", 30, old, Noon,
+            [Member(1, null), Member(2, Noon.AddDays(-5)), Member(3, null, joined: Noon.AddDays(-3)), Member(4, null, bot: true),
+                Member(5, null, keep: true), Member(6, Noon.AddDays(-50))],
+            [Channel(10, null), Channel(11, null, inVoice: 2), Channel(12, null, keep: true), Channel(13, Noon.AddDays(-1))],
+            [], true, null);
+
+        Assert.Equal([1UL, 6UL], page.InactiveMembers.Select(member => member.Id));
+        Assert.Equal([10UL], page.InactiveChannels.Select(channel => channel.Id));
+        Assert.False(page.TrackingTooShort);
+    }
+}
