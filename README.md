@@ -400,6 +400,11 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.22 personal profile and voice time per channel
+
+- Profile shows the member's own activity (`MemberChannelsAsync`, `MemberDaysAsync`; rank among members) and own settings: Steam accounts, stats sharing (`POST /profile/{guild}/stats`), do-not-disturb summary, groups, linked accounts, birthday. The server summary and admin settings list were removed.
+- `ActivityChannelDaily` (migration `AddActivityChannelVoice`) holds time each voice channel had anyone in it, counted once; channel and server voice totals read it, member totals stay per person. Existing days are filled with the longest single member's time per channel. Tracking re-seeds voice sessions on `Connected` after a resumed connection.
+
 ### v0.1.21 profile, members page and birthdays
 
 - Profile (`/profile/{guild}`): birthday form (`UserBirthdays`, migration `AddBirthdays`, year optional and private), links to own availability, games and linked accounts, a server/bot summary, and for administrators each main setting with an Edit link. Personal linked accounts moved to `/profile/{guild}/links` (`/links/{guild}` redirects); the side panel Linked accounts link opens the admin page.
