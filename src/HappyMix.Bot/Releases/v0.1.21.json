@@ -1,0 +1,17 @@
+{
+  "en": [
+    "**v0.1.21 · Your profile, and a Members page for everyone**\nThe new **Profile** page shows your birthday, quick links to your availability and games, and a short summary of the server and HappyMix. Your linked accounts are now a tab of the profile. Administrators also see every main setting with an **Edit** link to where it's changed.",
+    "**Members: availability, games and birthdays**\nThe new **Members** page shows everyone's availability (moved from the Availability page), the games on members' lists with who wants to play, who can and who won't, and upcoming birthdays (day and month only). The **Linked accounts** page in the side panel is now for administrators.",
+    "**Activity counts bot posts**\nMessages from bots count in the Activity stats, and cleanup checks each channel's newest message on Discord, so channels HappyMix posts in (like esports announcements) no longer show as inactive."
+  ],
+  "uk": [
+    "**v0.1.21 · Ваш профіль і сторінка «Учасники» для всіх**\nНова сторінка **«Профіль»** показує ваш день народження, швидкі посилання на вашу доступність та ігри й короткий огляд сервера та HappyMix. Пов’язані акаунти тепер — вкладка профілю. Адміністратори також бачать усі основні налаштування з посиланням **«Змінити»**.",
+    "**Учасники: доступність, ігри та дні народження**\nНова сторінка **«Учасники»** показує доступність усіх (перенесено зі сторінки «Доступність»), ігри зі списків учасників — хто хоче грати, хто може, а хто не буде — і найближчі дні народження (лише день і місяць). Сторінка **«Пов’язані акаунти»** в боковій панелі тепер для адміністраторів.",
+    "**Активність рахує пости ботів**\nПовідомлення ботів враховуються в статистиці, а очищення перевіряє найновіше повідомлення каналу в Discord, тож канали, куди пише HappyMix (як-от анонси кіберспорту), більше не вважаються неактивними."
+  ],
+  "ru": [
+    "**v0.1.21 · Ваш профиль и страница «Участники» для всех**\nНовая страница **«Профиль»** показывает ваш день рождения, быстрые ссылки на вашу доступность и игры и краткий обзор сервера и HappyMix. Связанные аккаунты теперь — вкладка профиля. Администраторы также видят все основные настройки со ссылкой **«Изменить»**.",
+    "**Участники: доступность, игры и дни рождения**\nНовая страница **«Участники»** показывает доступность всех (перенесено со страницы «Доступность»), игры из списков участников — кто хочет играть, кто может, а кто не будет — и ближайшие дни рождения (только день и месяц). Страница **«Связанные аккаунты»** в боковой панели теперь для администраторов.",
+    "**Активность считает посты ботов**\nСообщения ботов учитываются в статистике, а очистка проверяет самое новое сообщение канала в Discord, поэтому каналы, куда пишет HappyMix (например, анонсы киберспорта), больше не считаются неактивными."
+  ]
+}

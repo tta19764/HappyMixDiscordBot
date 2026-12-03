@@ -400,6 +400,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.21 profile, members page and birthdays
+
+- Profile (`/profile/{guild}`): birthday form (`UserBirthdays`, migration `AddBirthdays`, year optional and private), links to own availability, games and linked accounts, a server/bot summary, and for administrators each main setting with an Edit link. Personal linked accounts moved to `/profile/{guild}/links` (`/links/{guild}` redirects); the side panel Linked accounts link opens the admin page.
+- Members (`/members/{guild}`): Availability (the members board moved from `/availability?view=members`, which redirects), Games (members' lists grouped by game with Want/Can/Won't), Birthdays (upcoming, day and month only).
+- Activity: messages from bots and webhooks are counted; cleanup reads each quiet channel's newest Discord message (Read Message History) before calling it inactive, also on delete.
+
 ### v0.1.20 activity stats and inactive cleanup
 
 - `ActivityTracker` (hosted, `Activity:Track`, default on; adds the non-privileged GuildMessages intent) counts voice seconds and message counts per server, member, channel and UTC day in `ActivityDaily`; `ActivityGuilds` keeps when counting started (migration `AddActivity`). Open voice stretches are written every 5 minutes, on leave/move, on disconnect and on shutdown. Bots and the AFK channel aren't counted; thread messages count for the parent channel.
