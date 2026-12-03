@@ -9,7 +9,8 @@
     string Seen(DateTimeOffset? at) => at is { } value ? value.ToLocalTime().ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture) : T["Activity_Never"].Value;
     string Day(DateTimeOffset? at) => at is { } value ? value.ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture) : "—";
     var people = Model.Members.Where(member => !member.IsBot).ToList();
-    long voice = people.Sum(member => member.VoiceSeconds);
+    // A channel's time counts once while anyone is in it, so the total is the channels' time, not everyone's added up.
+    long voice = Model.Channels.Sum(channel => channel.VoiceSeconds);
     // Messages include bots' posts (announcements, alerts), like the channel stats.
     int messages = Model.Members.Sum(member => member.Messages);
     int activeMembers = people.Count(member => member.VoiceSeconds > 0 || member.Messages > 0);

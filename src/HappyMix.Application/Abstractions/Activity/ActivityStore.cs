@@ -17,15 +17,24 @@ public interface IActivityStore
     /// <summary>Adds time spent in a voice channel; a stretch over midnight (UTC) is split between the days.</summary>
     Task AddVoiceAsync(ulong guildId, ulong userId, ulong channelId, DateTimeOffset from, DateTimeOffset until, CancellationToken cancellationToken = default);
 
+    /// <summary>Adds time a voice channel had anyone in it (counted once, however many people), split by UTC day.</summary>
+    Task AddChannelVoiceAsync(ulong guildId, ulong channelId, DateTimeOffset from, DateTimeOffset until, CancellationToken cancellationToken = default);
+
     Task AddMessageAsync(ulong guildId, ulong userId, ulong channelId, DateTimeOffset at, CancellationToken cancellationToken = default);
 
     /// <summary>Totals per member since <paramref name="since"/> (all time when null).</summary>
     Task<IReadOnlyList<ActivityTotal>> MembersAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default);
 
-    /// <summary>Totals per channel since <paramref name="since"/> (all time when null).</summary>
+    /// <summary>Totals per channel since <paramref name="since"/> (all time when null); voice time is time with anyone in the channel.</summary>
     Task<IReadOnlyList<ActivityTotal>> ChannelsAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ActivityDay>> DaysAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default);
+
+    /// <summary>One member's totals per channel since <paramref name="since"/> (all time when null).</summary>
+    Task<IReadOnlyList<ActivityTotal>> MemberChannelsAsync(ulong guildId, ulong userId, DateTimeOffset? since, CancellationToken cancellationToken = default);
+
+    /// <summary>One member's activity per UTC day since <paramref name="since"/>.</summary>
+    Task<IReadOnlyList<ActivityDay>> MemberDaysAsync(ulong guildId, ulong userId, DateTimeOffset since, CancellationToken cancellationToken = default);
 
     /// <summary>Drops the rows of channels that were deleted, so they leave the lists.</summary>
     Task ForgetChannelsAsync(ulong guildId, IReadOnlyCollection<ulong> channelIds, CancellationToken cancellationToken = default);

@@ -3288,7 +3288,7 @@
 <data name="Members_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
 <data name="Members_InDays" xml:space="preserve"><value>Через {0} дн.</value></data>
 <data name="Profile_Title" xml:space="preserve"><value>Профіль</value></data>
-<data name="Profile_Lead" xml:space="preserve"><value>Ваш день народження й акаунти, а також короткий огляд сервера та HappyMix.</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Ваша активність на сервері та ваші налаштування: Steam, показ статистики, «Не турбувати», групи, пов’язані акаунти й день народження.</value></data>
 <data name="Profile_MyGames" xml:space="preserve"><value>Мої ігри ({0} хочу · {1})</value></data>
 <data name="Profile_Birthday" xml:space="preserve"><value>День народження</value></data>
 <data name="Profile_BirthdayHelp" xml:space="preserve"><value>Учасники бачать день і місяць на сторінці «Учасники». Рік необов’язковий, і бачите його лише ви.</value></data>
@@ -3299,31 +3299,20 @@
 <data name="Profile_BirthdaySaved" xml:space="preserve"><value>День народження збережено.</value></data>
 <data name="Profile_BirthdayRemoved" xml:space="preserve"><value>День народження видалено.</value></data>
 <data name="Profile_BirthdayInvalid" xml:space="preserve"><value>Такої дати немає. Перевірте день, місяць і рік.</value></data>
-<data name="Profile_Server" xml:space="preserve"><value>{0} коротко</value></data>
-<data name="Profile_Channels_Label" xml:space="preserve"><value>Канали</value></data>
-<data name="Profile_Voice" xml:space="preserve"><value>голос.</value></data>
-<data name="Profile_Voice30" xml:space="preserve"><value>Час у голосі, 30 днів</value></data>
-<data name="Profile_Messages30" xml:space="preserve"><value>Повідомлення, 30 днів</value></data>
-<data name="Profile_BotJoined" xml:space="preserve"><value>на сервері з {0}</value></data>
-<data name="Profile_Settings" xml:space="preserve"><value>Налаштування сервера</value></data>
-<data name="Profile_SettingsHelp" xml:space="preserve"><value>Що налаштовано зараз. «Змінити» відкриває місце, де це змінюється. Бачать лише адміністратори.</value></data>
-<data name="Profile_Edit" xml:space="preserve"><value>Змінити</value></data>
-<data name="Profile_NotSet" xml:space="preserve"><value>Не налаштовано</value></data>
-<data name="Profile_On" xml:space="preserve"><value>Увімкнено</value></data>
-<data name="Profile_Off" xml:space="preserve"><value>Вимкнено</value></data>
-<data name="Profile_Everyone" xml:space="preserve"><value>Усі</value></data>
-<data name="Profile_Set_Channel" xml:space="preserve"><value>Канал оголошень</value></data>
-<data name="Profile_Set_TimeZone" xml:space="preserve"><value>Часовий пояс</value></data>
-<data name="Profile_Set_Reminder" xml:space="preserve"><value>Нагадування про матч</value></data>
-<data name="Profile_Set_Organizers" xml:space="preserve"><value>Хто може створювати групи</value></data>
-<data name="Profile_Set_Weekly" xml:space="preserve"><value>Тижневий пост кіберспорту</value></data>
-<data name="Profile_Set_Utility" xml:space="preserve"><value>Канали лайнапів CS2</value></data>
-<data name="Profile_Channels" xml:space="preserve"><value>Каналів: {0}</value></data>
-<data name="Profile_Teams" xml:space="preserve"><value>Команд: {0}</value></data>
-<data name="Profile_SeeStats" xml:space="preserve"><value>Статистика й очищення</value></data>
-<data name="Profile_SeeLogs" xml:space="preserve"><value>Що робив HappyMix</value></data>
 <data name="Guide_members_Title" xml:space="preserve"><value>Учасники</value></data>
 <data name="Guide_members_Body" xml:space="preserve"><value>Усі учасники сервера в одному місці. «Доступність» показує, хто вільний у вибраний день, з календарем на місяць. «Ігри» показує ігри зі списків учасників: хто хоче грати, хто може, а хто не буде (найбажаніші першими; пошук за назвою або всі ігри). «Дні народження» показує найближчі дні народження лише з днем і місяцем.</value></data>
 <data name="Guide_profile_Title" xml:space="preserve"><value>Профіль</value></data>
-<data name="Guide_profile_Body" xml:space="preserve"><value>Ваша сторінка на сервері: вкажіть день народження (рік необов’язковий і приватний), відкрийте свою доступність та ігри й керуйте пов’язаними акаунтами на вкладці «Мої пов’язані акаунти». Тут також короткий огляд сервера й HappyMix (учасники, канали, групи, активність за 30 днів). Адміністратори бачать і всі основні налаштування з посиланням «Змінити».</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Ваша сторінка на сервері. «Моя активність» показує ваш час у голосі й повідомлення за 7, 30, 90 днів або весь час, ваше місце серед учасників, графік за днями й канали, де ви найактивніші. «Мої налаштування» збирають ваші акаунти Steam, показ статистики, «Не турбувати», групи й пов’язані акаунти (окрема вкладка) з посиланнями, щоб їх змінити. Тут же вкажіть день народження: рік необов’язковий, і бачите його лише ви.</value></data>
+<data name="Profile_MyActivity" xml:space="preserve"><value>Моя активність</value></data>
+<data name="Profile_Rank" xml:space="preserve"><value>№{0} з {1}</value></data>
+<data name="Profile_MyChannels" xml:space="preserve"><value>Де я найактивніший</value></data>
+<data name="Profile_MySettings" xml:space="preserve"><value>Мої налаштування</value></data>
+<data name="Profile_NoSteam" xml:space="preserve"><value>Акаунт Steam не під’єднано.</value></data>
+<data name="Profile_ManageSteam" xml:space="preserve"><value>Під’єднати чи змінити акаунти Steam</value></data>
+<data name="Profile_StatsNeedSteam" xml:space="preserve"><value>Під’єднайте Steam, щоб показувати статистику Dota 2 і CS2 своїм групам.</value></data>
+<data name="Profile_Dnd" xml:space="preserve"><value>Не турбувати</value></data>
+<data name="Profile_DndNone" xml:space="preserve"><value>Години «Не турбувати» не задано.</value></data>
+<data name="Profile_DndSummary" xml:space="preserve"><value>Щотижневих проміжків: {0}, майбутніх дат: {1}.</value></data>
+<data name="Profile_ManageDnd" xml:space="preserve"><value>Змінити «Не турбувати»</value></data>
+<data name="Profile_NoGroups" xml:space="preserve"><value>Ви ще не в жодній групі.</value></data>
 </root>

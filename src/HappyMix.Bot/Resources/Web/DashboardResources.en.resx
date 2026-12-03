@@ -3290,7 +3290,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Members_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
 <data name="Members_InDays" xml:space="preserve"><value>In {0} days</value></data>
 <data name="Profile_Title" xml:space="preserve"><value>Profile</value></data>
-<data name="Profile_Lead" xml:space="preserve"><value>Your birthday and accounts, and a short summary of the server and HappyMix.</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Your own activity on the server and your settings: Steam, stats sharing, do-not-disturb, groups, linked accounts and birthday.</value></data>
 <data name="Profile_MyGames" xml:space="preserve"><value>My games ({0} want · {1})</value></data>
 <data name="Profile_Birthday" xml:space="preserve"><value>Birthday</value></data>
 <data name="Profile_BirthdayHelp" xml:space="preserve"><value>Members see the day and month on the Members page. The year is optional and only you see it.</value></data>
@@ -3301,31 +3301,20 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_BirthdaySaved" xml:space="preserve"><value>Birthday saved.</value></data>
 <data name="Profile_BirthdayRemoved" xml:space="preserve"><value>Birthday removed.</value></data>
 <data name="Profile_BirthdayInvalid" xml:space="preserve"><value>That date doesn’t exist. Check the day, month and year.</value></data>
-<data name="Profile_Server" xml:space="preserve"><value>{0} at a glance</value></data>
-<data name="Profile_Channels_Label" xml:space="preserve"><value>Channels</value></data>
-<data name="Profile_Voice" xml:space="preserve"><value>voice</value></data>
-<data name="Profile_Voice30" xml:space="preserve"><value>Voice time, 30 days</value></data>
-<data name="Profile_Messages30" xml:space="preserve"><value>Messages, 30 days</value></data>
-<data name="Profile_BotJoined" xml:space="preserve"><value>on the server since {0}</value></data>
-<data name="Profile_Settings" xml:space="preserve"><value>Server settings</value></data>
-<data name="Profile_SettingsHelp" xml:space="preserve"><value>What’s set up now. Edit opens the place where it’s changed. Only administrators see this.</value></data>
-<data name="Profile_Edit" xml:space="preserve"><value>Edit</value></data>
-<data name="Profile_NotSet" xml:space="preserve"><value>Not set</value></data>
-<data name="Profile_On" xml:space="preserve"><value>On</value></data>
-<data name="Profile_Off" xml:space="preserve"><value>Off</value></data>
-<data name="Profile_Everyone" xml:space="preserve"><value>Everyone</value></data>
-<data name="Profile_Set_Channel" xml:space="preserve"><value>Announcement channel</value></data>
-<data name="Profile_Set_TimeZone" xml:space="preserve"><value>Time zone</value></data>
-<data name="Profile_Set_Reminder" xml:space="preserve"><value>Match reminder</value></data>
-<data name="Profile_Set_Organizers" xml:space="preserve"><value>Who can organize groups</value></data>
-<data name="Profile_Set_Weekly" xml:space="preserve"><value>Weekly esports post</value></data>
-<data name="Profile_Set_Utility" xml:space="preserve"><value>CS2 lineup channels</value></data>
-<data name="Profile_Channels" xml:space="preserve"><value>{0} channels</value></data>
-<data name="Profile_Teams" xml:space="preserve"><value>{0} teams</value></data>
-<data name="Profile_SeeStats" xml:space="preserve"><value>Stats and cleanup</value></data>
-<data name="Profile_SeeLogs" xml:space="preserve"><value>What HappyMix did</value></data>
 <data name="Guide_members_Title" xml:space="preserve"><value>Members</value></data>
 <data name="Guide_members_Body" xml:space="preserve"><value>Everyone on the server in one place. Availability shows who is free on a chosen day, with a month calendar of how many people are free. Games lists the games on members’ lists with who wants to play, who can and who won’t (most wanted first; search by name, or show all games). Birthdays lists upcoming birthdays with day and month only.</value></data>
 <data name="Guide_profile_Title" xml:space="preserve"><value>Profile</value></data>
-<data name="Guide_profile_Body" xml:space="preserve"><value>Your own page in the server: set your birthday (the year is optional and private), open your availability and games, and manage your linked accounts on the Linked accounts tab. It also sums up the server and HappyMix (members, channels, groups, 30-day activity). Administrators also see every main setting with an Edit link to where it’s changed.</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Your own page in the server. My activity shows your time in voice and your messages for 7, 30 or 90 days or all time, your place among members, a chart by day and the channels you use most. My settings gathers your Steam accounts, stats sharing, do-not-disturb, groups and linked accounts (on their own tab), each with a link to change it. Set your birthday here too: the year is optional and only you see it.</value></data>
+<data name="Profile_MyActivity" xml:space="preserve"><value>My activity</value></data>
+<data name="Profile_Rank" xml:space="preserve"><value>#{0} of {1}</value></data>
+<data name="Profile_MyChannels" xml:space="preserve"><value>Where I’m most active</value></data>
+<data name="Profile_MySettings" xml:space="preserve"><value>My settings</value></data>
+<data name="Profile_NoSteam" xml:space="preserve"><value>No Steam account linked.</value></data>
+<data name="Profile_ManageSteam" xml:space="preserve"><value>Link or change Steam accounts</value></data>
+<data name="Profile_StatsNeedSteam" xml:space="preserve"><value>Link a Steam account to share your Dota 2 and CS2 stats with your groups.</value></data>
+<data name="Profile_Dnd" xml:space="preserve"><value>Do not disturb</value></data>
+<data name="Profile_DndNone" xml:space="preserve"><value>No do-not-disturb hours set.</value></data>
+<data name="Profile_DndSummary" xml:space="preserve"><value>{0} weekly ranges, {1} upcoming dates.</value></data>
+<data name="Profile_ManageDnd" xml:space="preserve"><value>Change do-not-disturb</value></data>
+<data name="Profile_NoGroups" xml:space="preserve"><value>You’re not in any group yet.</value></data>
 </root>
