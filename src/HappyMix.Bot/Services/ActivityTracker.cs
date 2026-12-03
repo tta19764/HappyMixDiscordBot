@@ -8,7 +8,7 @@ namespace HappyMix.Bot.Services;
 /// <summary>
 /// Counts time members spend in voice channels and the messages they send (only the count, never the text), per channel and day.
 /// Open voice stretches are written every few minutes, when someone leaves or moves, and on shutdown, so a restart loses
-/// at most a few minutes. The AFK channel and bots aren't counted. Turn off with <c>Activity:Track</c> = false.
+/// at most a few minutes. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
 /// </summary>
 public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivityStore store, TimeProvider clock, IConfiguration configuration,
     ILogger<ActivityTracker> logger) : IHostedService, IDisposable
@@ -77,7 +77,8 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
 
     private Task OnMessageAsync(SocketMessage message)
     {
-        if (message is not SocketUserMessage { Author.IsBot: false, Channel: SocketGuildChannel channel } || message.Author.IsWebhook)
+        // Bot and webhook posts count too (HappyMix's own announcements included), so channels the bots use stay active.
+        if (message is not SocketUserMessage { Channel: SocketGuildChannel channel })
             return Task.CompletedTask;
         // Threads count for their parent channel, so a busy forum or channel shows its threads' messages.
         ulong channelId = channel is SocketThreadChannel { ParentChannel: { } parent } ? parent.Id : channel.Id;

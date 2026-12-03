@@ -1984,7 +1984,7 @@
 <data name="Guide_game-news_Title" xml:space="preserve"><value>Game news subscriptions</value></data>
 <data name="Guide_game-news_Body" xml:space="preserve"><value>Create a subscription using a Steam App ID or store link and game name. HappyMix creates a channel and notification role. Members can join existing subscriptions or unsubscribe to remove their role. Creators and administrators can delete a subscription, its channel and role. Steam news is checked every ten minutes. Release, update and playtest headings are inferred from announcements. Member portraits require access to the Discord member list. Each subscription chooses what to post: patch notes, other announcements from the game's Steam page, and press articles. New subscriptions post patch notes and announcements; the creator or an administrator can change this on the game's card. New channels are created under Bot Notifications.</value></data>
 <data name="Guide_links_Title" xml:space="preserve"><value>Linked accounts</value></data>
-<data name="Guide_links_Body" xml:space="preserve"><value>Create a linking request from your primary account and open the approval link while signed in as the alternate. Both accounts must belong to the server. Review schedule conflicts before approving. Linked accounts share group membership and availability. Discord permissions remain attached to each account. Review the unlink preview before separating accounts. Administrators can manage links from their account tools.</value></data>
+<data name="Guide_links_Body" xml:space="preserve"><value>Your own links are on the Profile page, Linked accounts tab: create a linking request from your primary account and open the approval link while signed in as the alternate. Both accounts must belong to the server. Linked accounts share group membership and availability; Discord permissions stay with each account. Review the unlink preview before separating accounts. The Linked accounts page in the side panel is for administrators: link any two members and see every link on the server.</value></data>
 <data name="Guide_settings_Title" xml:space="preserve"><value>Server settings and esports</value></data>
 <data name="Guide_settings_Body" xml:space="preserve"><value>Administrators configure announcement channels, time zone, reminders and notification types. “Where match posts go” shows which channel each game posts to and in which language, and warns when a channel mixes languages or is named for the other game; one click gives that game its own channel. CS2 and Dota 2 each have their own notification language, followed teams, Twitch channels and ping role; a new server starts with Ukrainian. Optional stream discovery links other live broadcasts naming both teams. By default it prefers Ukrainian-language streams and Ukrainian country and community tags; switch to custom lists to change them. Tick and order the ranking criteria. Country tags are self-declared, not verified location. Twitch credentials are required. Newly created channels use Bot Notifications.</value></data>
 <data name="Notifications_CreateChannel" xml:space="preserve"><value>Create a channel in Bot Notifications (reuses the game channel if it exists)</value></data>
@@ -3273,4 +3273,59 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Activity_Skipped" xml:space="preserve"><value>{0} were skipped: they became active, are protected, or the bot lacks permission (Kick Members / Manage Channels, and a role above theirs).</value></data>
 <data name="Guide_activity_Title" xml:space="preserve"><value>Activity</value></data>
 <data name="Guide_activity_Body" xml:space="preserve"><value>Administrators see how much time each member and voice channel spends in voice, and how many messages each member and channel has, for 7, 30 or 90 days or all time, with a chart by day and sortable tables. Only counts are kept, never what people write. Cleanup lists members and channels with no activity for a chosen period (bots, the owner, administrators and the server’s important channels are left out), so you can remove members (kick, not ban) or delete channels after a confirmation.</value></data>
+<data name="Members_Title" xml:space="preserve"><value>Members</value></data>
+<data name="Members_Lead" xml:space="preserve"><value>Everyone on the server ({0}): who’s free, what they want to play and whose birthday is coming.</value></data>
+<data name="Members_Tab_availability" xml:space="preserve"><value>Availability</value></data>
+<data name="Members_Tab_games" xml:space="preserve"><value>Games</value></data>
+<data name="Members_Tab_birthdays" xml:space="preserve"><value>Birthdays</value></data>
+<data name="Members_Games_want" xml:space="preserve"><value>Someone wants to play</value></data>
+<data name="Members_Games_all" xml:space="preserve"><value>All games</value></data>
+<data name="Members_GamesHelp" xml:space="preserve"><value>Games from members’ lists: who wants to play, who can, and who won’t.</value></data>
+<data name="Members_EditMyGames" xml:space="preserve"><value>Edit my games</value></data>
+<data name="Members_NoGames" xml:space="preserve"><value>No games match. Members add games on the My games page.</value></data>
+<data name="Members_BirthdaysHelp" xml:space="preserve"><value>Upcoming birthdays, nearest first. Only day and month are shown.</value></data>
+<data name="Members_SetMyBirthday" xml:space="preserve"><value>Set my birthday</value></data>
+<data name="Members_NoBirthdays" xml:space="preserve"><value>Nobody has added a birthday yet.</value></data>
+<data name="Members_Today" xml:space="preserve"><value>Today</value></data>
+<data name="Members_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+<data name="Members_InDays" xml:space="preserve"><value>In {0} days</value></data>
+<data name="Profile_Title" xml:space="preserve"><value>Profile</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Your birthday and accounts, and a short summary of the server and HappyMix.</value></data>
+<data name="Profile_MyGames" xml:space="preserve"><value>My games ({0} want · {1})</value></data>
+<data name="Profile_Birthday" xml:space="preserve"><value>Birthday</value></data>
+<data name="Profile_BirthdayHelp" xml:space="preserve"><value>Members see the day and month on the Members page. The year is optional and only you see it.</value></data>
+<data name="Profile_Day" xml:space="preserve"><value>Day</value></data>
+<data name="Profile_Month" xml:space="preserve"><value>Month</value></data>
+<data name="Profile_Year" xml:space="preserve"><value>Year</value></data>
+<data name="Profile_SeeBirthdays" xml:space="preserve"><value>See members’ birthdays</value></data>
+<data name="Profile_BirthdaySaved" xml:space="preserve"><value>Birthday saved.</value></data>
+<data name="Profile_BirthdayRemoved" xml:space="preserve"><value>Birthday removed.</value></data>
+<data name="Profile_BirthdayInvalid" xml:space="preserve"><value>That date doesn’t exist. Check the day, month and year.</value></data>
+<data name="Profile_Server" xml:space="preserve"><value>{0} at a glance</value></data>
+<data name="Profile_Channels_Label" xml:space="preserve"><value>Channels</value></data>
+<data name="Profile_Voice" xml:space="preserve"><value>voice</value></data>
+<data name="Profile_Voice30" xml:space="preserve"><value>Voice time, 30 days</value></data>
+<data name="Profile_Messages30" xml:space="preserve"><value>Messages, 30 days</value></data>
+<data name="Profile_BotJoined" xml:space="preserve"><value>on the server since {0}</value></data>
+<data name="Profile_Settings" xml:space="preserve"><value>Server settings</value></data>
+<data name="Profile_SettingsHelp" xml:space="preserve"><value>What’s set up now. Edit opens the place where it’s changed. Only administrators see this.</value></data>
+<data name="Profile_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Profile_NotSet" xml:space="preserve"><value>Not set</value></data>
+<data name="Profile_On" xml:space="preserve"><value>On</value></data>
+<data name="Profile_Off" xml:space="preserve"><value>Off</value></data>
+<data name="Profile_Everyone" xml:space="preserve"><value>Everyone</value></data>
+<data name="Profile_Set_Channel" xml:space="preserve"><value>Announcement channel</value></data>
+<data name="Profile_Set_TimeZone" xml:space="preserve"><value>Time zone</value></data>
+<data name="Profile_Set_Reminder" xml:space="preserve"><value>Match reminder</value></data>
+<data name="Profile_Set_Organizers" xml:space="preserve"><value>Who can organize groups</value></data>
+<data name="Profile_Set_Weekly" xml:space="preserve"><value>Weekly esports post</value></data>
+<data name="Profile_Set_Utility" xml:space="preserve"><value>CS2 lineup channels</value></data>
+<data name="Profile_Channels" xml:space="preserve"><value>{0} channels</value></data>
+<data name="Profile_Teams" xml:space="preserve"><value>{0} teams</value></data>
+<data name="Profile_SeeStats" xml:space="preserve"><value>Stats and cleanup</value></data>
+<data name="Profile_SeeLogs" xml:space="preserve"><value>What HappyMix did</value></data>
+<data name="Guide_members_Title" xml:space="preserve"><value>Members</value></data>
+<data name="Guide_members_Body" xml:space="preserve"><value>Everyone on the server in one place. Availability shows who is free on a chosen day, with a month calendar of how many people are free. Games lists the games on members’ lists with who wants to play, who can and who won’t (most wanted first; search by name, or show all games). Birthdays lists upcoming birthdays with day and month only.</value></data>
+<data name="Guide_profile_Title" xml:space="preserve"><value>Profile</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Your own page in the server: set your birthday (the year is optional and private), open your availability and games, and manage your linked accounts on the Linked accounts tab. It also sums up the server and HappyMix (members, channels, groups, 30-day activity). Administrators also see every main setting with an Edit link to where it’s changed.</value></data>
 </root>

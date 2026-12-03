@@ -15,7 +15,7 @@
 {
 <nav class="hm-crumbs" aria-label="@T["Breadcrumb"]">
     <a href="/">@T["Servers"]</a><span aria-hidden="true">/</span>
-    <a href="/links/@Model.GuildId">@T["Linked_accounts"]</a><span aria-hidden="true">/</span>
+    <a href="/profile/@Model.GuildId/links">@T["Linked_accounts"]</a><span aria-hidden="true">/</span>
     <span>@T["Approve"]</span>
 </nav>
 }
@@ -39,7 +39,7 @@
             {
                 <h1 style="font-size: var(--hm-fs-xl)">@T["Can_t_use_this_link"]</h1>
                 <p>@Model.Error</p>
-                <a class="hm-btn" href="/links/@Model.GuildId">@T["Back_to_linked_accounts"]</a>
+                <a class="hm-btn" href="/profile/@Model.GuildId/links">@T["Back_to_linked_accounts"]</a>
             }
         </div>
     </section>

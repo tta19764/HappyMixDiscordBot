@@ -9,7 +9,12 @@ namespace HappyMix.Bot.Web;
 /// </summary>
 public sealed partial class DashboardController
 {
+    /// <summary>Old address of the personal page (still used by older messages): it now lives on the Profile page.</summary>
     [HttpGet("/links/{guildId}")]
+    public IActionResult LinksMoved(ulong guildId) => RedirectPermanent($"/profile/{guildId}/links");
+
+    /// <summary>Your linked accounts, a tab of your Profile. Administrators manage everyone's links at /links/{guild}/admin.</summary>
+    [HttpGet("/profile/{guildId}/links")]
     public async Task<IActionResult> Links(ulong guildId)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, { } viewer, _))
@@ -32,7 +37,7 @@ public sealed partial class DashboardController
         // Shown once. Only a hash of the secret is stored.
         TempData["LinkUrl"] = $"{Request.Scheme}://{Request.Host}/links/{guildId}/approve/{result.Value.RequestId}?t={Uri.EscapeDataString(result.Value.Token)}";
         TempData["LinkExpires"] = result.Value.ExpiresAt.ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture);
-        return Redirect($"/links/{guildId}#new-link");
+        return Redirect($"/profile/{guildId}/links#new-link");
     }
 
     [HttpPost("/links/{guildId}/requests/{requestId:guid}/revoke")]
@@ -44,7 +49,7 @@ public sealed partial class DashboardController
         var result = await sender.Send(new RevokeAccountLinkRequestCommand(guildId, actor.UserId, requestId), HttpContext.RequestAborted);
         TempData["GroupBannerKind"] = result.IsSuccess ? "success" : "error";
         TempData["GroupBannerTitle"] = result.IsSuccess ? text["Link_request_revoked"].Value : text.Message(result.Error.Description).Value;
-        return Redirect($"/links/{guildId}");
+        return Redirect($"/profile/{guildId}/links");
     }
 
     [HttpGet("/links/{guildId}/approve/{requestId:guid}")]
@@ -75,7 +80,7 @@ public sealed partial class DashboardController
             TempData["GroupBannerKind"] = "warn";
             TempData["GroupBannerText"] = text["The_link_is_saved_but_Discord_group_roles_didn_t_update_A"].Value;
         }
-        return Redirect($"/links/{guildId}");
+        return Redirect($"/profile/{guildId}/links");
     }
 
     [HttpGet("/links/{guildId}/unlink/{alternateId}")]
@@ -89,7 +94,7 @@ public sealed partial class DashboardController
         {
             TempData["GroupBannerKind"] = "error";
             TempData["GroupBannerTitle"] = text.Message(preview.Error.Description).Value;
-            return Redirect($"/links/{guildId}");
+            return Redirect($"/profile/{guildId}/links");
         }
 
         var (members, available) = await memberDirectory.GetMembersAsync(guildId, HttpContext.RequestAborted);
@@ -118,7 +123,7 @@ public sealed partial class DashboardController
                 TempData["GroupBannerText"] = text["The_accounts_are_unlinked_but_Discord_group_roles_didn_t_update_A"].Value;
             }
         }
-        return Redirect($"/links/{guildId}");
+        return Redirect($"/profile/{guildId}/links");
     }
 
     private async Task<IActionResult> RenderLinksAsync(ulong guildId, ulong userId, GroupViewer viewer, BannerModel? banner)

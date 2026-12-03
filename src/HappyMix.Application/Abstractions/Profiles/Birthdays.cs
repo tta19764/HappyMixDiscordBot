@@ -1,0 +1,35 @@
+namespace HappyMix.Application.Abstractions.Profiles;
+
+/// <summary>
+/// A person's birthday. The year is optional and only the person sees it; other members see day and month.
+/// It belongs to the Discord account, so every server the person shares with HappyMix shows it.
+/// </summary>
+public sealed record Birthday(ulong UserId, int Month, int Day, int? Year = null)
+{
+    /// <summary>A valid date (29 February allowed), with a year from 1900 up to this year.</summary>
+    public static Birthday? Create(ulong userId, int month, int day, int? year, int thisYear)
+    {
+        if (month is < 1 or > 12 || day < 1 || day > DateTime.DaysInMonth(2024, month))
+            return null;
+        if (year is { } value && (value < 1900 || value > thisYear || (month == 2 && day == 29 && !DateTime.IsLeapYear(value))))
+            return null;
+        return new Birthday(userId, month, day, year);
+    }
+
+    /// <summary>The next birthday on or after <paramref name="today"/>; 29 February falls on 28 February in other years.</summary>
+    public DateOnly Next(DateOnly today)
+    {
+        var date = On(today.Year);
+        return date >= today ? date : On(today.Year + 1);
+    }
+
+    private DateOnly On(int year) => new(year, Month, Math.Min(Day, DateTime.DaysInMonth(year, Month)));
+}
+
+public interface IBirthdayStore
+{
+    Task<Birthday?> GetAsync(ulong userId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Birthday>> ListForAsync(IReadOnlyCollection<ulong> userIds, CancellationToken cancellationToken = default);
+    Task SaveAsync(Birthday birthday, CancellationToken cancellationToken = default);
+    Task RemoveAsync(ulong userId, CancellationToken cancellationToken = default);
+}

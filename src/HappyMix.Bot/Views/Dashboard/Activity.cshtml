@@ -10,7 +10,8 @@
     string Day(DateTimeOffset? at) => at is { } value ? value.ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture) : "—";
     var people = Model.Members.Where(member => !member.IsBot).ToList();
     long voice = people.Sum(member => member.VoiceSeconds);
-    int messages = people.Sum(member => member.Messages);
+    // Messages include bots' posts (announcements, alerts), like the channel stats.
+    int messages = Model.Members.Sum(member => member.Messages);
     int activeMembers = people.Count(member => member.VoiceSeconds > 0 || member.Messages > 0);
     int activeChannels = Model.Channels.Count(channel => channel.VoiceSeconds > 0 || channel.Messages > 0);
     long topDay = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.VoiceSeconds));
@@ -92,7 +93,7 @@
             <section class="hm-card hm-stack" aria-labelledby="act-topm">
                 <h2 class="hm-card__title" id="act-topm">@T["Activity_TopMembers"]</h2>
                 <ol class="hm-act__top">
-                    @foreach (var member in people.Where(member => member.VoiceSeconds > 0 || member.Messages > 0).OrderByDescending(member => member.VoiceSeconds).ThenByDescending(member => member.Messages).Take(8))
+                    @foreach (var member in Model.Members.Where(member => member.VoiceSeconds > 0 || member.Messages > 0).OrderByDescending(member => member.VoiceSeconds).ThenByDescending(member => member.Messages).Take(8))
                     {
                         <li><span>@member.Name</span><span class="hm-help">@Duration(member.VoiceSeconds) · @T["Activity_MessagesCount", member.Messages]</span></li>
                     }

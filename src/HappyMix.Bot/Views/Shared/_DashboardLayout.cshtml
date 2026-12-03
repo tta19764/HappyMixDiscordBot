@@ -78,7 +78,7 @@
                                 @foreach (var link in serverLinks)
                                 {
                                     <div class="hm-side__item" data-nav-key="@link.Key">
-                                        <a class="hm-side__link hm-side__c-@link.Key" href="/@link.Path/@side.GuildId" title="@T[link.Label]" aria-current="@(section == link.Key ? "page" : null)">
+                                        <a class="hm-side__link hm-side__c-@link.Key" href="/@link.Path/@side.GuildId@link.Suffix" title="@T[link.Label]" aria-current="@(section == link.Key ? "page" : null)">
                                             @DashboardIcons.Render(link.Icon)<span class="hm-side__text">@T[link.Label]</span>
                                         </a>
                                         <span class="hm-side__move">
@@ -97,7 +97,7 @@
                                     @foreach (var link in adminLinks)
                                     {
                                         <div class="hm-side__item" data-nav-key="@link.Key">
-                                        <a class="hm-side__link hm-side__c-@link.Key" href="/@link.Path/@side.GuildId" title="@T[link.Label]" aria-current="@(section == link.Key ? "page" : null)">
+                                        <a class="hm-side__link hm-side__c-@link.Key" href="/@link.Path/@side.GuildId@link.Suffix" title="@T[link.Label]" aria-current="@(section == link.Key ? "page" : null)">
                                             @DashboardIcons.Render(link.Icon)<span class="hm-side__text">@T[link.Label]</span>
                                         </a>
                                         <span class="hm-side__move">

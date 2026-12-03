@@ -111,6 +111,16 @@ public sealed partial class DashboardController
                     total?.LastSeen, inVoice, important);
             }).ToList();
 
+        if (view == "cleanup")
+        {
+            // Tracking only knows messages since it started; Discord's newest message fills the gap for quiet-looking channels.
+            var idleBefore = now.AddDays(-idleDays);
+            var quiet = channels.Where(channel => channel.LastSeen is null || channel.LastSeen < idleBefore).Select(channel => channel.Id).ToArray();
+            var newest = await LastMessagesAsync(guild, quiet, cancel);
+            channels = channels.Select(channel => newest.GetValueOrDefault(channel.Id) is var at && at != default && (channel.LastSeen is null || at > channel.LastSeen)
+                ? channel with { LastSeen = at } : channel).ToList();
+        }
+
         var days = await activity.DaysAsync(guildId, since ?? now.AddDays(-90), cancel);
         var banner = TempData["ActivityMessage"] is string message
             ? new BannerModel(TempData["ActivityKind"] as string ?? "success", message)
@@ -163,6 +173,9 @@ public sealed partial class DashboardController
         int idle = ActivityPage.IdleChoices.Contains(form.Idle) ? form.Idle : 30;
         var idleBefore = time.GetUtcNow().AddDays(-idle);
         var seen = (await activity.ChannelsAsync(guildId, null, HttpContext.RequestAborted)).ToDictionary(total => total.Id, total => total.LastSeen);
+        foreach (var (id, at) in await LastMessagesAsync(guild, form.Ids.Distinct().Take(CleanupLimit).ToArray(), HttpContext.RequestAborted))
+            if (seen.GetValueOrDefault(id) is not { } tracked || at > tracked)
+                seen[id] = at;
         var deleted = new List<ulong>();
         int failed = 0;
         foreach (ulong id in form.Ids.Distinct().Take(CleanupLimit))
@@ -190,6 +203,31 @@ public sealed partial class DashboardController
         LogCleanup(log, guildId, admin.Id, "channels", deleted.Count, failed);
         ActivityResult(text["Activity_Deleted", deleted.Count].Value, failed);
         return Redirect($"/activity/{guildId}?view=cleanup&idle={idle}");
+    }
+
+    /// <summary>
+    /// When the newest message in each channel was posted, from Discord (any author, bots included). Channels the bot can't
+    /// read are left out; at most 100 channels, 8 at a time.
+    /// </summary>
+    private static async Task<Dictionary<ulong, DateTimeOffset>> LastMessagesAsync(SocketGuild guild, IReadOnlyCollection<ulong> ids,
+        CancellationToken cancellationToken)
+    {
+        var result = new System.Collections.Concurrent.ConcurrentDictionary<ulong, DateTimeOffset>();
+        var channels = ids.Take(CleanupLimit).Select(guild.GetChannel).OfType<SocketTextChannel>().Where(channel => channel is not SocketThreadChannel);
+        await Parallel.ForEachAsync(channels, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cancellationToken }, async (channel, cancel) =>
+        {
+            try
+            {
+                var messages = await channel.GetMessagesAsync(1, options: new RequestOptions { CancelToken = cancel }).FlattenAsync();
+                if (messages.FirstOrDefault() is { } last)
+                    result[channel.Id] = last.Timestamp;
+            }
+            catch (Discord.Net.HttpException)
+            {
+                // No Read Message History here: the tracked activity is all there is.
+            }
+        });
+        return new Dictionary<ulong, DateTimeOffset>(result);
     }
 
     private void ActivityResult(string message, int failed)

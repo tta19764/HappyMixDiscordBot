@@ -12,7 +12,7 @@
 
 <nav class="hm-crumbs" aria-label="@T["Breadcrumb"]">
     <a href="/">@T["Servers"]</a><span aria-hidden="true">/</span>
-    <a href="/links/@Model.GuildId">@T["Linked_accounts"]</a><span aria-hidden="true">/</span>
+    <a href="/profile/@Model.GuildId/links">@T["Linked_accounts"]</a><span aria-hidden="true">/</span>
     <span>@T["Unlink"]</span>
 </nav>
 <div class="hm-page-head">
@@ -36,7 +36,7 @@
     </dl>
     <p class="hm-help">@T["Memberships_and_invitations_accepted_while_linked_stay_with_Arg0_Unrelated_Discord_roles", primaryName]</p>
     <div class="hm-row" style="justify-content: flex-end">
-        <a class="hm-btn hm-btn--ghost" href="/links/@Model.GuildId">@T["Cancel"]</a>
+        <a class="hm-btn hm-btn--ghost" href="/profile/@Model.GuildId/links">@T["Cancel"]</a>
         <button class="hm-btn hm-btn--danger">@T["Unlink_Arg0", alternateName]</button>
     </div>
 </form>

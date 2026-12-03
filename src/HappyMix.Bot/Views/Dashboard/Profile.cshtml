@@ -1,0 +1,95 @@
+@model ProfilePage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Profile_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "profile", Model.IsAdmin, "Profile_Title", T["Profile_Lead"]);
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    string Hours(long seconds) => seconds < 3600 ? T["Activity_Minutes", seconds / 60].Value : T["Activity_Hours", seconds / 3600, seconds % 3600 / 60].Value;
+    string Day(DateTimeOffset? at) => at is { } value ? value.ToString("d MMM yyyy", culture) : "—";
+    var birthday = Model.Birthday;
+    string name = string.IsNullOrEmpty(Model.Me.DisplayName) ? Model.Me.Username ?? "" : Model.Me.DisplayName;
+}
+<partial name="_ServerNav" model="nav" />
+<partial name="_ProfileTabs" model='(Model.GuildId, "profile")' />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg hm-profile">
+    <section class="hm-card hm-profile__me" aria-label="@name">
+        <partial name="_Avatar" model="new AvatarModel(Model.Me, name)" />
+        <div>
+            <h2>@name</h2>
+            @if (Model.Me.Username is { } username && username != name)
+            {
+                <p class="hm-help">@@@username</p>
+            }
+        </div>
+        <div class="hm-row hm-profile__links">
+            <a class="hm-btn hm-btn--sm" href="/availability/@Model.GuildId">@DashboardIcons.Render("availability")@T["Availability"]</a>
+            <a class="hm-btn hm-btn--sm" href="/games/@Model.GuildId">@DashboardIcons.Render("games")@T["Profile_MyGames", Model.WantGames, Model.AllGames]</a>
+            <a class="hm-btn hm-btn--sm" href="/profile/@Model.GuildId/links">@DashboardIcons.Render("links")@T["My_linked_accounts"]</a>
+        </div>
+    </section>
+
+    <section class="hm-card hm-stack" id="birthday" aria-labelledby="birthday-title">
+        <h2 class="hm-card__title" id="birthday-title">@DashboardIcons.Render("cake")@T["Profile_Birthday"]</h2>
+        <p class="hm-help">@T["Profile_BirthdayHelp"]</p>
+        <form method="post" action="/profile/@Model.GuildId/birthday" class="hm-row hm-profile__bday">
+            @Html.AntiForgeryToken()
+            <label class="hm-field"><span class="hm-label">@T["Profile_Day"]</span>
+                <input class="hm-input" type="number" name="Day" min="1" max="31" required value="@birthday?.Day"></label>
+            <label class="hm-field"><span class="hm-label">@T["Profile_Month"]</span>
+                <select class="hm-select" name="Month" required>
+                    <option value=""></option>
+                    @for (int month = 1; month <= 12; month++)
+                    {
+                        <option value="@month" selected="@(birthday?.Month == month)">@culture.DateTimeFormat.GetMonthName(month)</option>
+                    }
+                </select></label>
+            <label class="hm-field"><span class="hm-label">@T["Profile_Year"]</span>
+                <input class="hm-input" type="number" name="Year" min="1900" max="@Model.ThisYear" value="@birthday?.Year" placeholder="@T["Util_Optional"]"></label>
+            <button type="submit" class="hm-btn hm-btn--primary">@T["Util_Save"]</button>
+            @if (birthday is not null)
+            {
+                <button type="submit" class="hm-btn hm-btn--ghost" name="Remove" value="true" formnovalidate>@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+            }
+        </form>
+        <a href="/members/@Model.GuildId?tab=birthdays">@T["Profile_SeeBirthdays"]</a>
+    </section>
+
+    <section class="hm-card hm-stack" aria-labelledby="server-title">
+        <h2 class="hm-card__title" id="server-title">@T["Profile_Server", Model.GuildName]</h2>
+        <div class="hm-act__tiles">
+            <a class="hm-card hm-act__tile" href="/members/@Model.GuildId"><span class="hm-label">@T["Members_Title"]</span><strong>@Model.Members</strong></a>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Profile_Channels_Label"]</span><strong>@Model.TextChannels <small>+ @Model.VoiceChannels @T["Profile_Voice"]</small></strong></div>
+            <a class="hm-card hm-act__tile" href="/groups/@Model.GuildId"><span class="hm-label">@T["Groups"]</span><strong>@Model.Groups</strong></a>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Profile_Voice30"]</span><strong>@Hours(Model.Voice30)</strong></div>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Profile_Messages30"]</span><strong>@Model.Messages30.ToString("N0")</strong></div>
+            <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_ActiveMembers"]</span><strong>@Model.Active30</strong></div>
+        </div>
+        <p class="hm-help">
+            HappyMix @(Model.Version ?? "") · @T["Profile_BotJoined", Day(Model.BotJoined)]
+            @if (Model.TrackingSince is { } since) { <span>· @T["Activity_TrackingSince", Day(since)]</span> }
+        </p>
+    </section>
+
+    @if (Model.IsAdmin)
+    {
+        <section class="hm-card hm-stack" aria-labelledby="settings-title">
+            <h2 class="hm-card__title" id="settings-title">@DashboardIcons.Render("settings")@T["Profile_Settings"]</h2>
+            <p class="hm-help">@T["Profile_SettingsHelp"]</p>
+            <dl class="hm-profile__settings">
+                @foreach (var line in Model.Settings)
+                {
+                    <div>
+                        <dt>@line.Label</dt>
+                        <dd class="@(line.Set ? "" : "hm-muted")">@line.Value</dd>
+                        <dd><a href="@line.Href">@T["Profile_Edit"]</a></dd>
+                    </div>
+                }
+            </dl>
+        </section>
+    }
+</div>

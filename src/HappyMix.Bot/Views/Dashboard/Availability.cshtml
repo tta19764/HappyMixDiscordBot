@@ -18,7 +18,7 @@
     <nav class="hm-segment" aria-label="Availability view">
         <a href="@baseUrl" aria-current="@(Model.IsWeekly || Model.IsMembers ? null : "page")">@DashboardIcons.Render("clock")@T["Calendar_Availability"]</a>
         <a href="@weeklyUrl" aria-current="@(Model.IsWeekly ? "page" : null)">@DashboardIcons.Render("calendar")@T["Weekly_timetable"]</a>
-        <a href="@baseUrl?view=members" aria-current="@(Model.IsMembers ? "page" : null)">@DashboardIcons.Render("users")@T["Members"]</a>
+        <a href="/members/@Model.GuildId">@DashboardIcons.Render("users")@T["Members"]</a>
     </nav>
     @if (Model.IsWeekly)
     {

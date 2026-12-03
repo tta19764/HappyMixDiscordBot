@@ -134,11 +134,14 @@ public sealed partial class DashboardController(ISender sender, DiscordSocketCli
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
 
+        // Everyone's availability moved to the Members page.
+        if (view == "members")
+            return RedirectPermanent(MembersAvailabilityUrl(guildId, Request.Query["date"]));
         RememberServer(guildId);
         var banner = TempData["MessageTitle"] is string title
             ? new BannerModel(TempData["MessageKind"] as string ?? "success", title, TempData["Message"] as string)
             : null;
-        return await RenderAvailabilityAsync(guildId, member, view is "weekly" or "members" ? view : "today",
+        return await RenderAvailabilityAsync(guildId, member, view is "weekly" ? view : "today",
             edit, saved, banner, new AvailabilityForm());
     }
 
