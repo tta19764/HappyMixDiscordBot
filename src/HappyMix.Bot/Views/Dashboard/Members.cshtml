@@ -1,0 +1,99 @@
+@model MembersPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Members_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "members", Model.CanConfigure, "Members_Title", T["Members_Lead", Model.MemberCount]);
+    string baseUrl = $"/members/{Model.GuildId}";
+    string DayMonth(Birthday birthday) => new DateOnly(2024, birthday.Month, birthday.Day).ToString("d MMMM", System.Globalization.CultureInfo.CurrentCulture);
+}
+@using HappyMix.Application.Abstractions.Profiles
+<partial name="_ServerNav" model="nav" />
+
+<nav class="hm-gtabs" aria-label="@T["Members_Title"]">
+    <a href="@baseUrl" aria-current="@(Model.Tab == "availability" ? "page" : "false")">@DashboardIcons.Render("availability")@T["Members_Tab_availability"]</a>
+    <a href="@baseUrl?tab=games" aria-current="@(Model.Tab == "games" ? "page" : "false")">@DashboardIcons.Render("games")@T["Members_Tab_games"]</a>
+    <a href="@baseUrl?tab=birthdays" aria-current="@(Model.Tab == "birthdays" ? "page" : "false")">@DashboardIcons.Render("cake")@T["Members_Tab_birthdays"]</a>
+</nav>
+
+@if (Model.Board is { } board)
+{
+    <section class="hm-card hm-members-view" aria-label="@T["Members_availability"]">
+        <partial name="_MembersBoard" model="board" />
+    </section>
+}
+else if (Model.Tab == "games")
+{
+    <div class="hm-stack hm-stack--lg">
+        <form class="hm-row hm-mgames__filters" method="get" action="@baseUrl">
+            <input type="hidden" name="tab" value="games">
+            <nav class="hm-pills" aria-label="@T["Members_Tab_games"]">
+                @foreach (string filter in MembersPage.Filters)
+                {
+                    <a class="hm-pill" href="@baseUrl?tab=games&filter=@filter@(string.IsNullOrWhiteSpace(Model.Search) ? "" : "&q=" + Uri.EscapeDataString(Model.Search))"
+                       aria-current="@(filter == Model.Filter ? "page" : "false")">@T["Members_Games_" + filter]</a>
+                }
+            </nav>
+            <input type="hidden" name="filter" value="@Model.Filter">
+            <input class="hm-input" type="search" name="q" value="@Model.Search" placeholder="@T["Activity_Search"]" aria-label="@T["Activity_Search"]">
+        </form>
+        <p class="hm-help">@T["Members_GamesHelp"] <a href="/games/@Model.GuildId">@T["Members_EditMyGames"]</a></p>
+        @if (Model.Games.Count == 0)
+        {
+            <p class="hm-callout">@T["Members_NoGames"]</p>
+        }
+        else
+        {
+            <ul class="hm-mgames">
+                @foreach (var game in Model.Games)
+                {
+                    <li class="hm-card hm-mgames__item">
+                        <span class="hm-mygames__art" aria-hidden="true">
+                            @DashboardIcons.Render("games")
+                            @if (MyGamesPage.Art(game.Sample) is { } art)
+                            {
+                                <img src="@art" alt="" loading="lazy" decoding="async" width="92" height="43" data-game-art
+                                     data-art-fallback="@HappyMix.Bot.Services.SteamArt.Fallback(MyGamesPage.SteamAppId(game.Sample)!)">
+                            }
+                        </span>
+                        <div class="hm-stack hm-stack--sm">
+                            <strong>@game.Name</strong>
+                            @foreach (var (people, key, css) in new[] { (game.Want, "Games_Want", "mint"), (game.Can, "Games_Can", "custom"), (game.Wont, "Games_Wont", "inherit") })
+                            {
+                                @if (people.Count > 0)
+                                {
+                                    <p class="hm-mgames__who"><span class="hm-badge hm-badge--@css">@T[key] · @people.Count</span>
+                                        @string.Join(", ", people.Select(person => string.IsNullOrEmpty(person.DisplayName) ? "…" + (person.Id % 10000) : person.DisplayName))</p>
+                                }
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+}
+else
+{
+    <section class="hm-card hm-stack" aria-labelledby="bd-title">
+        <h2 class="hm-card__title" id="bd-title">@T["Members_Tab_birthdays"] <span class="hm-count">@Model.Birthdays.Count</span></h2>
+        <p class="hm-help">@T["Members_BirthdaysHelp"] <a href="/profile/@Model.GuildId#birthday">@T["Members_SetMyBirthday"]</a></p>
+        @if (Model.Birthdays.Count == 0)
+        {
+            <p class="hm-callout">@T["Members_NoBirthdays"]</p>
+        }
+        else
+        {
+            <ul class="hm-bdays">
+                @foreach (var row in Model.Birthdays)
+                {
+                    <li class="hm-bdays__item @(row.InDays == 0 ? "hm-bdays__item--today" : "")">
+                        <partial name="_Avatar" model="new AvatarModel(row.Member, string.IsNullOrEmpty(row.Member.DisplayName) ? row.Member.Id.ToString() : row.Member.DisplayName)" />
+                        <span class="hm-bdays__name">@(string.IsNullOrEmpty(row.Member.DisplayName) ? "…" + (row.Member.Id % 10000) : row.Member.DisplayName)</span>
+                        <span class="hm-bdays__date">@DayMonth(row.Birthday)</span>
+                        <span class="hm-badge @(row.InDays == 0 ? "hm-badge--mint" : "")">@(row.InDays == 0 ? DashboardIcons.Render("cake") : null)@(row.InDays switch { 0 => T["Members_Today"].Value, 1 => T["Members_Tomorrow"].Value, _ => T["Members_InDays", row.InDays].Value })</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}

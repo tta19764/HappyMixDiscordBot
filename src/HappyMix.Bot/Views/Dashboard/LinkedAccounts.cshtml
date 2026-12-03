@@ -6,7 +6,7 @@
     ViewData["NavGuildName"] = Model.GuildName;
     var view = Model.View;
     string Localize(string key) => T.Message(key);
-    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "links", Model.Viewer.CanConfigure, "Linked accounts",
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "profile", Model.Viewer.CanConfigure, "Profile_Title",
         T["Connect_an_alternate_account_twink_so_HappyMix_treats_both_as_one_member"]);
     var zone = TimeZoneInfo.TryFindSystemTimeZoneById(Model.TimeZone, out var found) ? found : TimeZoneInfo.Utc;
     string Time(DateTimeOffset value) => TimeZoneInfo.ConvertTime(value, zone).ToString("d MMM HH:mm", CultureInfo.CurrentCulture);
@@ -15,10 +15,7 @@
 }
 
 <partial name="_ServerNav" model="nav" />
-@if (Model.Viewer.CanConfigure)
-{
-    <partial name="_LinkTabs" model="(Model.GuildId, false)" />
-}
+<partial name="_ProfileTabs" model='(Model.GuildId, "links")' />
 
 
 @if (Model.Banner is { } banner)

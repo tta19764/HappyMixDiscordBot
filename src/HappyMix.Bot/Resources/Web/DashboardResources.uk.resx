@@ -1984,7 +1984,7 @@
 <data name="Guide_game-news_Title" xml:space="preserve"><value>Підписки на новини ігор</value></data>
 <data name="Guide_game-news_Body" xml:space="preserve"><value>Створіть підписку за ID гри Steam або посиланням на магазин і назвою гри. HappyMix створить канал і роль для сповіщень. Учасники можуть приєднатися до наявної підписки або відписатися, щоб зняти роль. Автори й адміністратори можуть видалити підписку, канал і роль. Новини Steam перевіряються кожні десять хвилин. Тип новини визначається за оголошенням. Для портретів потрібен доступ до списку учасників Discord. Кожна підписка обирає, що публікувати: патчноути, інші оголошення зі сторінки гри в Steam і статті преси. Нові підписки публікують патчноути й оголошення; автор або адміністратор може змінити це на картці гри. Нові канали створюються в категорії Bot Notifications.</value></data>
 <data name="Guide_links_Title" xml:space="preserve"><value>Пов’язані акаунти</value></data>
-<data name="Guide_links_Body" xml:space="preserve"><value>Створіть запит з основного акаунта й відкрийте посилання підтвердження, увійшовши з додаткового. Обидва акаунти мають бути на сервері. Перед підтвердженням перегляньте конфлікти розкладів. Пов’язані акаунти мають спільне членство в групах і доступність. Права Discord належать кожному акаунту окремо. Перед роз’єднанням перегляньте наслідки. Адміністратори можуть керувати зв’язками у своїх інструментах.</value></data>
+<data name="Guide_links_Body" xml:space="preserve"><value>Ваші зв’язки — на сторінці «Профіль», вкладка «Мої пов’язані акаунти»: створіть запит з основного акаунта й відкрийте посилання, увійшовши як другий акаунт. Обидва акаунти мають бути на сервері. Пов’язані акаунти мають спільні групи й доступність; дозволи Discord лишаються в кожного акаунта свої. Перегляньте попередній перегляд перед роз’єднанням. Сторінка «Пов’язані акаунти» в боковій панелі — для адміністраторів: зв’язати будь-яких двох учасників і бачити всі зв’язки на сервері.</value></data>
 <data name="Guide_settings_Title" xml:space="preserve"><value>Налаштування сервера й кіберспорт</value></data>
 <data name="Guide_settings_Body" xml:space="preserve"><value>Адміністратори налаштовують канали оголошень, часовий пояс, нагадування й типи сповіщень. Блок «Куди надходять дописи про матчі» показує, у який канал і якою мовою публікує кожна гра, та попереджає, якщо канал змішує мови або названий для іншої гри; одним натисканням можна дати грі окремий канал. CS2 і Dota 2 мають власну мову сповіщень, відстежувані команди, канали Twitch і роль для згадок; новий сервер починає з української. Необов’язковий пошук трансляцій додає інші прямі трансляції з назвами обох команд. Типово він надає перевагу україномовним трансляціям і українським тегам країни та спільноти; щоб змінити їх, оберіть власні списки. Позначте й упорядкуйте критерії ранжування. Теги країн обирають самі стримери; це не перевірене місцеперебування. Потрібні облікові дані Twitch. Нові канали створюються в Bot Notifications.</value></data>
 <data name="Notifications_CreateChannel" xml:space="preserve"><value>Створити канал у Bot Notifications (наявний канал гри буде використано повторно)</value></data>
@@ -3271,4 +3271,59 @@
 <data name="Activity_Skipped" xml:space="preserve"><value>Пропущено {0}: вони стали активними, захищені або бот не має дозволу (Kick Members / Manage Channels і роль вище за їхню).</value></data>
 <data name="Guide_activity_Title" xml:space="preserve"><value>Активність</value></data>
 <data name="Guide_activity_Body" xml:space="preserve"><value>Адміністратори бачать, скільки часу кожен учасник і голосовий канал проводить у голосі та скільки повідомлень має кожен учасник і канал — за 7, 30, 90 днів або весь час, з графіком за днями й таблицями з сортуванням. Зберігаються лише числа, а не те, що люди пишуть. «Очищення» показує учасників і канали без активності за вибраний період (боти, власник, адміністратори й важливі канали сервера не показуються), щоб вигнати учасників (не бан) або видалити канали після підтвердження.</value></data>
+<data name="Members_Title" xml:space="preserve"><value>Учасники</value></data>
+<data name="Members_Lead" xml:space="preserve"><value>Усі на сервері ({0}): хто вільний, у що хочуть грати й у кого скоро день народження.</value></data>
+<data name="Members_Tab_availability" xml:space="preserve"><value>Доступність</value></data>
+<data name="Members_Tab_games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Members_Tab_birthdays" xml:space="preserve"><value>Дні народження</value></data>
+<data name="Members_Games_want" xml:space="preserve"><value>Хтось хоче грати</value></data>
+<data name="Members_Games_all" xml:space="preserve"><value>Усі ігри</value></data>
+<data name="Members_GamesHelp" xml:space="preserve"><value>Ігри зі списків учасників: хто хоче грати, хто може, а хто не буде.</value></data>
+<data name="Members_EditMyGames" xml:space="preserve"><value>Змінити мої ігри</value></data>
+<data name="Members_NoGames" xml:space="preserve"><value>Немає ігор. Учасники додають ігри на сторінці «Мої ігри».</value></data>
+<data name="Members_BirthdaysHelp" xml:space="preserve"><value>Найближчі дні народження. Показано лише день і місяць.</value></data>
+<data name="Members_SetMyBirthday" xml:space="preserve"><value>Вказати мій день народження</value></data>
+<data name="Members_NoBirthdays" xml:space="preserve"><value>Ще ніхто не вказав день народження.</value></data>
+<data name="Members_Today" xml:space="preserve"><value>Сьогодні</value></data>
+<data name="Members_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
+<data name="Members_InDays" xml:space="preserve"><value>Через {0} дн.</value></data>
+<data name="Profile_Title" xml:space="preserve"><value>Профіль</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Ваш день народження й акаунти, а також короткий огляд сервера та HappyMix.</value></data>
+<data name="Profile_MyGames" xml:space="preserve"><value>Мої ігри ({0} хочу · {1})</value></data>
+<data name="Profile_Birthday" xml:space="preserve"><value>День народження</value></data>
+<data name="Profile_BirthdayHelp" xml:space="preserve"><value>Учасники бачать день і місяць на сторінці «Учасники». Рік необов’язковий, і бачите його лише ви.</value></data>
+<data name="Profile_Day" xml:space="preserve"><value>День</value></data>
+<data name="Profile_Month" xml:space="preserve"><value>Місяць</value></data>
+<data name="Profile_Year" xml:space="preserve"><value>Рік</value></data>
+<data name="Profile_SeeBirthdays" xml:space="preserve"><value>Дні народження учасників</value></data>
+<data name="Profile_BirthdaySaved" xml:space="preserve"><value>День народження збережено.</value></data>
+<data name="Profile_BirthdayRemoved" xml:space="preserve"><value>День народження видалено.</value></data>
+<data name="Profile_BirthdayInvalid" xml:space="preserve"><value>Такої дати немає. Перевірте день, місяць і рік.</value></data>
+<data name="Profile_Server" xml:space="preserve"><value>{0} коротко</value></data>
+<data name="Profile_Channels_Label" xml:space="preserve"><value>Канали</value></data>
+<data name="Profile_Voice" xml:space="preserve"><value>голос.</value></data>
+<data name="Profile_Voice30" xml:space="preserve"><value>Час у голосі, 30 днів</value></data>
+<data name="Profile_Messages30" xml:space="preserve"><value>Повідомлення, 30 днів</value></data>
+<data name="Profile_BotJoined" xml:space="preserve"><value>на сервері з {0}</value></data>
+<data name="Profile_Settings" xml:space="preserve"><value>Налаштування сервера</value></data>
+<data name="Profile_SettingsHelp" xml:space="preserve"><value>Що налаштовано зараз. «Змінити» відкриває місце, де це змінюється. Бачать лише адміністратори.</value></data>
+<data name="Profile_Edit" xml:space="preserve"><value>Змінити</value></data>
+<data name="Profile_NotSet" xml:space="preserve"><value>Не налаштовано</value></data>
+<data name="Profile_On" xml:space="preserve"><value>Увімкнено</value></data>
+<data name="Profile_Off" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Profile_Everyone" xml:space="preserve"><value>Усі</value></data>
+<data name="Profile_Set_Channel" xml:space="preserve"><value>Канал оголошень</value></data>
+<data name="Profile_Set_TimeZone" xml:space="preserve"><value>Часовий пояс</value></data>
+<data name="Profile_Set_Reminder" xml:space="preserve"><value>Нагадування про матч</value></data>
+<data name="Profile_Set_Organizers" xml:space="preserve"><value>Хто може створювати групи</value></data>
+<data name="Profile_Set_Weekly" xml:space="preserve"><value>Тижневий пост кіберспорту</value></data>
+<data name="Profile_Set_Utility" xml:space="preserve"><value>Канали лайнапів CS2</value></data>
+<data name="Profile_Channels" xml:space="preserve"><value>Каналів: {0}</value></data>
+<data name="Profile_Teams" xml:space="preserve"><value>Команд: {0}</value></data>
+<data name="Profile_SeeStats" xml:space="preserve"><value>Статистика й очищення</value></data>
+<data name="Profile_SeeLogs" xml:space="preserve"><value>Що робив HappyMix</value></data>
+<data name="Guide_members_Title" xml:space="preserve"><value>Учасники</value></data>
+<data name="Guide_members_Body" xml:space="preserve"><value>Усі учасники сервера в одному місці. «Доступність» показує, хто вільний у вибраний день, з календарем на місяць. «Ігри» показує ігри зі списків учасників: хто хоче грати, хто може, а хто не буде (найбажаніші першими; пошук за назвою або всі ігри). «Дні народження» показує найближчі дні народження лише з днем і місяцем.</value></data>
+<data name="Guide_profile_Title" xml:space="preserve"><value>Профіль</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Ваша сторінка на сервері: вкажіть день народження (рік необов’язковий і приватний), відкрийте свою доступність та ігри й керуйте пов’язаними акаунтами на вкладці «Мої пов’язані акаунти». Тут також короткий огляд сервера й HappyMix (учасники, канали, групи, активність за 30 днів). Адміністратори бачать і всі основні налаштування з посиланням «Змінити».</value></data>
 </root>

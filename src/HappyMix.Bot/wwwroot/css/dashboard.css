@@ -1700,7 +1700,8 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-side .hm-menu__panel { color: var(--hm-text); }
 .hm-side__c-availability { --hm-side-c: #72ddb4; } .hm-side__c-events { --hm-side-c: #f2b64b; } .hm-side__c-game-news { --hm-side-c: #f2906f; }
 .hm-side__c-groups { --hm-side-c: #ee8ec6; } .hm-side__c-votes { --hm-side-c: #afa2ff; } .hm-side__c-links { --hm-side-c: #6cb8f2; }
-.hm-side__c-settings, .hm-side__c-logs { --hm-side-c: #b9c1cc; }
+.hm-side__c-settings, .hm-side__c-logs, .hm-side__c-activity { --hm-side-c: #b9c1cc; }
+.hm-side__c-members { --hm-side-c: #7fd6b5; } .hm-side__c-profile { --hm-side-c: #f2b56c; }
 
 /* Collapsed: icons only, names stay as tooltips and accessible names. The choice is remembered per browser. */
 .hm-collapsed .hm-side { flex-basis: var(--hm-side-w-collapsed); width: var(--hm-side-w-collapsed); }
@@ -2765,3 +2766,32 @@ polyline.hm-umap__draft { fill: none; }
 .hm-act__table th button[aria-sort="ascending"]::after { content: " ↑"; }
 .hm-act__who { display: inline-flex; align-items: center; gap: var(--hm-space-2); }
 .hm-act__who img { border-radius: 50%; }
+
+/* Members page: games with who wants them, and upcoming birthdays. */
+.hm-mgames__filters { justify-content: space-between; flex-wrap: wrap; }
+.hm-mgames__filters .hm-input { max-width: 20rem; }
+.hm-mgames { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.hm-mgames__item { display: flex; gap: var(--hm-space-3); align-items: flex-start; }
+.hm-mgames__who { margin: 0; font-size: var(--hm-fs-sm); color: var(--hm-text-muted); }
+.hm-mgames__who .hm-badge { margin-right: var(--hm-space-1); }
+.hm-bdays { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-bdays__item { display: flex; align-items: center; gap: var(--hm-space-3); padding: var(--hm-space-2); border-radius: var(--hm-radius-md); }
+.hm-bdays__item--today { background: var(--hm-mint-tint); }
+.hm-bdays__name { flex: 1; font-weight: 600; }
+.hm-bdays__date { color: var(--hm-text-muted); }
+
+/* Profile page. */
+.hm-profile__me { display: flex; align-items: center; gap: var(--hm-space-4); flex-wrap: wrap; }
+.hm-profile__me h2 { margin: 0; }
+.hm-profile__me .hm-avatar { width: 3.5rem; height: 3.5rem; }
+.hm-profile__links { margin-left: auto; flex-wrap: wrap; }
+.hm-profile__bday { align-items: flex-end; flex-wrap: wrap; }
+.hm-profile__bday .hm-input[type="number"] { width: 7rem; }
+a.hm-act__tile { color: inherit; text-decoration: none; }
+a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
+.hm-profile__settings { margin: 0; display: grid; }
+.hm-profile__settings > div { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr auto; gap: var(--hm-space-3); padding: var(--hm-space-2) 0; border-bottom: 1px solid var(--hm-border); }
+.hm-profile__settings dt { font-weight: 600; }
+.hm-profile__settings dd { margin: 0; }
+@media (max-width: 40rem) { .hm-profile__settings > div { grid-template-columns: 1fr auto; } .hm-profile__settings dt { grid-column: 1 / -1; } }
+.hm-profile .hm-card__title .hm-icon { margin-right: var(--hm-space-2); vertical-align: -.15em; }

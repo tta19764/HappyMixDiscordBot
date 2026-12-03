@@ -188,6 +188,8 @@ public static class DashboardIcons
         ["groups"] = ["M6 5h4v4H6z", "M4 19v-6h8v6", "M15 7h4v4h-4z", "M14 19v-5h7v5"],
         ["votes"] = ["M4 20h16", "M6 20v-8h3v8", "M11 20V6h3v14", "M16 20v-5h3v5"],
         ["links"] = ["M10 7H5v10h5", "M14 7h5v10h-5", "M8 12h8"],
+        ["user"] = ["M12 4a4 4 0 1 1 0 8a4 4 0 0 1 0-8z", "M4 21c1-4 4-6 8-6s7 2 8 6"],
+        ["cake"] = ["M4 21h16", "M5 21v-7h14v7", "M5 17c2 1 4 1 7 0s5-1 7 0", "M12 14v-3", "M12 8c-1-1-1-2 0-3c1 1 1 2 0 3z"],
         ["settings"] = ["M4 7h9", "M17 7h3", "M13 4v6", "M4 17h3", "M11 17h9", "M7 14v6"],
         ["logs"] = ["M5 4h14v16H5z", "M8 8h8", "M8 12h8", "M8 16h5"],
         ["guide"] = ["M5 4h10l4 4v12H5z", "M15 4v4h4", "M9 13h6", "M9 16h4"],
@@ -352,7 +354,8 @@ public static class DashboardTheme
 }
 
 /// <summary>A side panel link: key, URL segment, resource key of the label, icon.</summary>
-public sealed record SideNavLink(string Key, string Path, string Label, string Icon);
+/// <summary>A side panel link to /{Path}/{guild}{Suffix}.</summary>
+public sealed record SideNavLink(string Key, string Path, string Label, string Icon, string Suffix = "");
 
 /// <summary>
 /// The side panel's links and the order each person put them in. The order is kept per browser in a cookie, like the
@@ -365,19 +368,21 @@ public static class SideNavOrder
     public static readonly SideNavLink[] Server =
     [
         new("availability", "availability", "Availability", "availability"),
+        new("members", "members", "Members_Title", "users"),
         new("events", "events", "Events", "events"),
         new("game-news", "game-news", "GameNews_Title", "news"),
         new("game-features", "game-features", "Features_Title", "trophy"),
         new("groups", "groups", "Groups", "groups"),
         new("my-games", "games", "Games_Title", "games"),
         new("votes", "votes", "Polls_Title", "votes"),
-        new("links", "links", "Linked_accounts", "links")
+        new("profile", "profile", "Profile_Title", "user")
     ];
 
     public static readonly SideNavLink[] Admin =
     [
         new("settings", "settings", "Settings", "settings"),
         new("activity", "activity", "Activity_Title", "stats"),
+        new("links", "links", "Linked_accounts", "links", "/admin"),
         new("logs", "logs", "Logs_Title", "logs")
     ];
 

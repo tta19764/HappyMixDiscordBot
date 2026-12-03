@@ -10,7 +10,7 @@
     string LinkedTime(DateTimeOffset value) => TimeZoneInfo.ConvertTime(value, zone).ToString("g", System.Globalization.CultureInfo.CurrentCulture);
 }
 <partial name="_ServerNav" model='new ServerNavModel(Model.Link.GuildId, Model.Link.GuildName, "links", Model.Link.Viewer.CanConfigure, "Linked accounts", T["Connect_an_alternate_account_twink_so_HappyMix_treats_both_as_one_member"])' />
-<partial name="_LinkTabs" model="(Model.Link.GuildId, true)" />
+
 @if (ViewData["Banner"] is BannerModel banner)
 {
     <partial name="_Banner" model="banner" />
