@@ -16,6 +16,8 @@ public sealed class SqliteActivityStoreTests
         var lateEvening = new DateTimeOffset(2026, 12, 1, 23, 30, 0, TimeSpan.Zero);
         await store.AddVoiceAsync(1, 10, 100, lateEvening, lateEvening.AddHours(1));
         await store.AddVoiceAsync(1, 10, 100, Noon, Noon.AddMinutes(10));
+        await store.AddChannelVoiceAsync(1, 100, lateEvening, lateEvening.AddHours(1));
+        await store.AddChannelVoiceAsync(1, 100, Noon, Noon.AddMinutes(10));
         await store.AddMessageAsync(1, 10, 200, Noon);
         await store.AddMessageAsync(1, 11, 200, Noon);
         await store.AddMessageAsync(2, 10, 300, Noon);
@@ -56,6 +58,28 @@ public sealed class SqliteActivityStoreTests
         await store.StartAsync(1, Noon);
         await store.StartAsync(1, Noon.AddDays(3));
         Assert.Equal(Noon, await store.TrackingSinceAsync(1));
+    }
+
+    [Fact]
+    public async Task ChannelVoiceCountsOnceAndMembersKeepTheirOwnTime()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        // Two people in the same channel for the same hour: the channel had one hour, each member one hour.
+        await store.AddVoiceAsync(1, 10, 100, Noon, Noon.AddHours(1));
+        await store.AddVoiceAsync(1, 11, 100, Noon, Noon.AddHours(1));
+        await store.AddChannelVoiceAsync(1, 100, Noon, Noon.AddHours(1));
+        await store.AddMessageAsync(1, 10, 100, Noon);
+
+        var channel = Assert.Single(await store.ChannelsAsync(1, null));
+        Assert.Equal(3600, channel.VoiceSeconds);
+        Assert.Equal(1, channel.Messages);
+        var day = Assert.Single(await store.DaysAsync(1, Noon.AddDays(-1)));
+        Assert.Equal((3600L, 1, 2), (day.VoiceSeconds, day.Messages, day.People));
+        Assert.Equal(3600, Assert.Single(await store.MemberChannelsAsync(1, 11, null)).VoiceSeconds);
+        Assert.Equal(3600, Assert.Single(await store.MemberDaysAsync(1, 10, Noon.AddDays(-1))).VoiceSeconds);
+        Assert.Equal(2, ProfilePage.Rank([3600, 7200, 0], 3600));
+        Assert.Null(ProfilePage.Rank([3600], 0));
     }
 
     [Fact]

@@ -1,9 +1,7 @@
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
-using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Abstractions.Profiles;
-using HappyMix.Application.Abstractions.Utility;
 using HappyMix.Application.Guilds;
 using HappyMix.Bot.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -25,13 +23,21 @@ public sealed record MembersPage(ulong GuildId, string GuildName, bool CanConfig
     public static readonly string[] Filters = ["want", "all"];
 }
 
-/// <summary>One line of the settings summary, linking to where it's changed.</summary>
-public sealed record SettingLine(string Label, string Value, string Href, bool Set = true);
+/// <summary>A channel you were active in, for your Profile.</summary>
+public sealed record ProfileChannelRow(string Name, bool Voice, long VoiceSeconds, int Messages);
 
-/// <summary>Your profile in a server: birthday, links to your own settings, and a short summary of the server and HappyMix.</summary>
-public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, MemberProfile Me, Birthday? Birthday, int ThisYear,
-    int WantGames, int AllGames, int Members, int TextChannels, int VoiceChannels, int Groups, string? Version, DateTimeOffset? BotJoined,
-    DateTimeOffset? TrackingSince, long Voice30, int Messages30, int Active30, IReadOnlyList<SettingLine> Settings, BannerModel? Banner);
+/// <summary>
+/// Your profile in a server: your activity there (voice time, messages, channels, by day) and your own settings: birthday,
+/// Steam accounts, stats sharing, do-not-disturb, groups and linked accounts.
+/// </summary>
+public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, MemberProfile Me, Birthday? Birthday, int ThisYear, string Range,
+    long VoiceSeconds, int Messages, DateTimeOffset? LastSeen, int? VoiceRank, int? MessageRank, int Ranked, IReadOnlyList<ActivityDay> Days,
+    IReadOnlyList<ProfileChannelRow> Channels, DateTimeOffset? TrackingSince, IReadOnlyList<SteamAccount> Steam, bool SharesStats, int WantGames,
+    int AllGames, int WeeklyQuiet, int DateQuiet, DateTimeOffset? QuietUntil, IReadOnlyList<(Guid Id, string Name)> Groups, BannerModel? Banner)
+{
+    /// <summary>Place among members with any activity of that kind in the period (1 = most), or null without any.</summary>
+    public static int? Rank(IEnumerable<long> others, long mine) => mine <= 0 ? null : others.Count(value => value > mine) + 1;
+}
 
 /// <summary>The birthday form on the Profile page.</summary>
 public sealed class BirthdayForm
@@ -109,33 +115,58 @@ public sealed partial class DashboardController
     }
 
     [HttpGet("/profile/{guildId}")]
-    public async Task<IActionResult> Profile(ulong guildId, [FromServices] IBirthdayStore birthdays, [FromServices] IPlayerGameStore games,
-        [FromServices] IActivityStore activity, [FromServices] IUtilityStore utility, [FromServices] IWebHostEnvironment environment)
+    public async Task<IActionResult> Profile(ulong guildId, string? range, [FromServices] IBirthdayStore birthdays, [FromServices] IPlayerGameStore games,
+        [FromServices] IActivityStore activity)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         RememberServer(guildId);
         var cancel = HttpContext.RequestAborted;
         var guild = discord.GetGuild(guildId);
-        bool admin = member.GuildPermissions.Administrator;
+        range = ActivityPage.Ranges.Contains(range) ? range! : "30d";
+        var since = ActivityPage.Since(range, clock.UtcNow);
         var (profiles, available) = await memberDirectory.GetMembersAsync(guildId, cancel);
         var me = new MemberNames(profiles, available).Get(member.Id) is { InServer: true } known ? known
             : new MemberProfile(member.Id, member.DisplayName, member.Username, member.GetDisplayAvatarUrl(), true, false);
+
+        var everyone = await activity.MembersAsync(guildId, since, cancel);
+        var mine = everyone.FirstOrDefault(total => total.Id == member.Id);
+        var channels = (await activity.MemberChannelsAsync(guildId, member.Id, since, cancel))
+            .Select(total => (total, channel: guild?.GetChannel(total.Id)))
+            .Where(item => item.channel is not null)
+            .Select(item => new ProfileChannelRow(item.channel!.Name, item.channel is SocketVoiceChannel, item.total.VoiceSeconds, item.total.Messages))
+            .OrderByDescending(row => row.VoiceSeconds + row.Messages * 60L).Take(8).ToArray();
+        var days = await activity.MemberDaysAsync(guildId, member.Id, since ?? clock.UtcNow.AddDays(-90), cancel);
+
         var myGames = await games.ListAsync(member.Id);
-        var since = clock.UtcNow.AddDays(-30);
-        var totals = await activity.MembersAsync(guildId, since, cancel);
-        var saved = (await sender.Send(new GetGuildSettingsQuery(guildId), cancel)).Value;
-        int groupCount = await GetGroupActorAsync(guildId) is ({ } actor, _, _)
-            && await sender.Send(new GetVisibleGroupsQuery(actor, MembersOnly: false), cancel) is { IsSuccess: true } visible ? visible.Value.Length : 0;
-        var lines = admin ? SettingLines(guildId, guild, saved, (await utility.ChannelsAsync(guildId, cancel)).Count) : [];
+        var quiet = (await sender.Send(new HappyMix.Application.Quiet.GetQuietOverviewQuery(member.Id), cancel)).Value;
+        var groups = await GetGroupActorAsync(guildId) is ({ } actor, _, _)
+            && await sender.Send(new GetVisibleGroupsQuery(actor, MembersOnly: true), cancel) is { IsSuccess: true } visible
+            ? visible.Value.Select(group => (group.Id, group.Name)).OrderBy(group => group.Name, StringComparer.CurrentCultureIgnoreCase).ToArray()
+            : [];
 
         ViewData["NavGuildName"] = GuildName(guildId);
-        return View("Profile", new ProfilePage(guildId, GuildName(guildId), admin, me, await birthdays.GetAsync(member.Id, cancel), clock.UtcNow.Year,
+        return View("Profile", new ProfilePage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, me,
+            await birthdays.GetAsync(member.Id, cancel), clock.UtcNow.Year, range,
+            mine?.VoiceSeconds ?? 0, mine?.Messages ?? 0, mine?.LastSeen,
+            ProfilePage.Rank(everyone.Select(total => total.VoiceSeconds), mine?.VoiceSeconds ?? 0),
+            ProfilePage.Rank(everyone.Select(total => (long)total.Messages), mine?.Messages ?? 0),
+            everyone.Count, days, channels, await activity.TrackingSinceAsync(guildId, cancel),
+            await games.ListSteamAsync(member.Id), (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(member.Id), cancel)).Value.Shares,
             myGames.Count(game => game.Preference == GamePreference.Want), myGames.Count,
-            guild?.MemberCount ?? profiles.Count, guild?.TextChannels.Count(channel => channel is not SocketVoiceChannel and not SocketThreadChannel) ?? 0,
-            guild?.VoiceChannels.Count ?? 0, groupCount, LatestRelease(environment), guild?.CurrentUser?.JoinedAt,
-            await activity.TrackingSinceAsync(guildId, cancel), totals.Sum(total => total.VoiceSeconds), totals.Sum(total => total.Messages),
-            totals.Count(total => total.VoiceSeconds > 0 || total.Messages > 0), lines, TakeProfileBanner()));
+            quiet.Schedule.Weekly.Count, quiet.Schedule.Dates.Count(dates => dates.End > clock.UtcNow), quiet.QuietUntil,
+            groups, TakeProfileBanner()));
+    }
+
+    /// <summary>The stats sharing switch on the Profile page (same as on My games), back to the Profile.</summary>
+    [HttpPost("/profile/{guildId}/stats")]
+    public async Task<IActionResult> ShareProfileStats(ulong guildId, bool share, bool pick, string[]? accounts)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        var mine = await ShareStatsAsync(member.Id, guildId, share, pick, accounts);
+        ProfileBanner("success", text[mine.Shares ? "Stats_Shared" : "Stats_Unshared"].Value);
+        return Redirect($"/profile/{guildId}#settings");
     }
 
     [HttpPost("/profile/{guildId}/birthday")]
@@ -166,47 +197,4 @@ public sealed partial class DashboardController
 
     private BannerModel? TakeProfileBanner() =>
         TempData["ProfileTitle"] is string title ? new BannerModel(TempData["ProfileKind"] as string ?? "success", title) : null;
-
-    /// <summary>The newest release notes file shipped with the bot ("v0.1.20"), as its version.</summary>
-    private static string? LatestRelease(IWebHostEnvironment environment)
-    {
-        string folder = Path.Combine(environment.ContentRootPath, "Releases");
-        if (!Directory.Exists(folder))
-            return null;
-        return Directory.GetFiles(folder, "v*.json").Select(Path.GetFileNameWithoutExtension).OfType<string>()
-            .Select(name => (name, version: Version.TryParse(name[1..], out var parsed) ? parsed : null)).Where(item => item.version is not null)
-            .OrderByDescending(item => item.version).Select(item => item.name).FirstOrDefault();
-    }
-
-    /// <summary>What an administrator set up, each line linking to the dashboard area that changes it.</summary>
-    private List<SettingLine> SettingLines(ulong guildId, SocketGuild? guild, GuildSettings? saved, int utilityChannels)
-    {
-        string Channel(ulong? id) => id is { } value && value != 0 ? "#" + (guild?.GetChannel(value)?.Name ?? value.ToString(System.Globalization.CultureInfo.InvariantCulture)) : "";
-        string none = text["Profile_NotSet"].Value, on = text["Profile_On"].Value, off = text["Profile_Off"].Value;
-        var prefs = saved?.Preferences ?? GuildEsportsPreferences.Default;
-        string settings = $"/settings/{guildId}";
-        var lines = new List<SettingLine>
-        {
-            new(text["Profile_Set_Channel"].Value, Channel(saved?.ChannelId) is { Length: > 0 } main ? main : none, settings + "#defaults", saved?.ChannelId is > 0),
-            new(text["Profile_Set_TimeZone"].Value, saved?.TimeZoneId ?? options.Value.TimeZoneId, settings + "#defaults"),
-            new(text["Profile_Set_Reminder"].Value, text["Activity_Minutes", prefs.ReminderMinutes].Value, settings + "#defaults"),
-            new(text["Profile_Set_Organizers"].Value, prefs.OrganizerRoleIds is { Length: > 0 } roles
-                ? string.Join(", ", roles.Select(id => "@" + (guild?.GetRole(id)?.Name ?? "?"))) : text["Profile_Everyone"].Value, settings + "#OrganizerRoles"),
-            new("Counter-Strike 2", Esports(prefs.CounterStrikeTeamIds?.Length ?? 0, Channel(prefs.CounterStrikeChannelId), none), settings + "#routes",
-                prefs.CounterStrikeTeamIds is { Length: > 0 }),
-            new("Dota 2", Esports(prefs.Dota2TeamIds?.Length ?? 0, Channel(prefs.Dota2ChannelId), none), settings + "#routes", prefs.Dota2TeamIds is { Length: > 0 }),
-            new(text["Profile_Set_Weekly"].Value, prefs.WeeklyPost
-                ? $"{on} · {System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(prefs.WeekStart)} {prefs.WeeklyHour:00}:00 {Channel(prefs.WeeklyChannelId)}".TrimEnd()
-                : off, settings + "#esports-week", prefs.WeeklyPost),
-            new(text["Profile_Set_Utility"].Value, utilityChannels > 0 ? text["Profile_Channels", utilityChannels].Value : none,
-                $"/game-features/{guildId}/cs2/utility", utilityChannels > 0),
-            new(text["Activity_Title"].Value, text["Profile_SeeStats"].Value, $"/activity/{guildId}"),
-            new(text["Linked_accounts"].Value, text["Manage_links"].Value, $"/links/{guildId}/admin"),
-            new(text["Logs_Title"].Value, text["Profile_SeeLogs"].Value, $"/logs/{guildId}"),
-        };
-        return lines;
-    }
-
-    private string Esports(int teams, string channel, string none) =>
-        teams == 0 ? none : text["Profile_Teams", teams].Value + (channel.Length > 0 ? " · " + channel : "");
 }

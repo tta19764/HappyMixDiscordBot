@@ -40,6 +40,34 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         }
     }
 
+    public async Task AddChannelVoiceAsync(ulong guildId, ulong channelId, DateTimeOffset from, DateTimeOffset until,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        foreach (var (day, seconds, stop) in Split(from, until))
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO ActivityChannelDaily (GuildId, ChannelId, Day, VoiceSeconds, LastUtc)
+                VALUES ({Id(guildId)}, {Id(channelId)}, {day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}, {seconds}, {stop.ToUnixTimeSeconds()})
+                ON CONFLICT (GuildId, ChannelId, Day) DO UPDATE SET
+                    VoiceSeconds = VoiceSeconds + excluded.VoiceSeconds, LastUtc = MAX(LastUtc, excluded.LastUtc)
+                """, cancellationToken);
+    }
+
+    /// <summary>A stretch of time cut at UTC midnights: each day's whole seconds and where that piece ends.</summary>
+    private static IEnumerable<(DateOnly Day, long Seconds, DateTimeOffset Stop)> Split(DateTimeOffset from, DateTimeOffset until)
+    {
+        var at = from.ToUniversalTime();
+        while (at < until)
+        {
+            var midnight = new DateTimeOffset(at.UtcDateTime.Date.AddDays(1), TimeSpan.Zero);
+            var stop = midnight < until ? midnight : until.ToUniversalTime();
+            long seconds = (long)Math.Round((stop - at).TotalSeconds);
+            if (seconds > 0)
+                yield return (DateOnly.FromDateTime(at.UtcDateTime), seconds, stop);
+            at = stop;
+        }
+    }
+
     public async Task AddMessageAsync(ulong guildId, ulong userId, ulong channelId, DateTimeOffset at, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
@@ -75,12 +103,15 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string from = Day(since);
+        // Voice from ActivityChannelDaily (time with anyone in the channel), messages from ActivityDaily.
         var rows = await db.Database.SqlQuery<TotalRow>($"""
-            SELECT ChannelId AS Id,
-                   SUM(CASE WHEN Day >= {from} THEN VoiceSeconds ELSE 0 END) AS VoiceSeconds,
-                   SUM(CASE WHEN Day >= {from} THEN Messages ELSE 0 END) AS Messages,
-                   MAX(LastUtc) AS LastUtc
-            FROM ActivityDaily WHERE GuildId = {Id(guildId)} GROUP BY ChannelId
+            SELECT Id, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, MAX(LastUtc) AS LastUtc FROM (
+                SELECT ChannelId AS Id, SUM(CASE WHEN Day >= {from} THEN VoiceSeconds ELSE 0 END) AS VoiceSeconds, 0 AS Messages, MAX(LastUtc) AS LastUtc
+                FROM ActivityChannelDaily WHERE GuildId = {Id(guildId)} GROUP BY ChannelId
+                UNION ALL
+                SELECT ChannelId, 0, SUM(CASE WHEN Day >= {from} THEN Messages ELSE 0 END), MAX(LastUtc)
+                FROM ActivityDaily WHERE GuildId = {Id(guildId)} GROUP BY ChannelId)
+            GROUP BY Id
             """).ToListAsync(cancellationToken);
         return Totals(rows);
     }
@@ -94,8 +125,36 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string from = Day(since);
         var rows = await db.Database.SqlQuery<DayRow>($"""
-            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, COUNT(DISTINCT UserId) AS People
-            FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND Day >= {from} GROUP BY Day ORDER BY Day
+            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, SUM(People) AS People FROM (
+                SELECT Day, VoiceSeconds, 0 AS Messages, 0 AS People FROM ActivityChannelDaily WHERE GuildId = {Id(guildId)} AND Day >= {from}
+                UNION ALL
+                SELECT Day, 0, SUM(Messages), COUNT(DISTINCT UserId) FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND Day >= {from} GROUP BY Day)
+            GROUP BY Day ORDER BY Day
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => new ActivityDay(DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds,
+            (int)row.Messages, (int)row.People)).ToArray();
+    }
+
+    public async Task<IReadOnlyList<ActivityTotal>> MemberChannelsAsync(ulong guildId, ulong userId, DateTimeOffset? since,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string from = Day(since);
+        var rows = await db.Database.SqlQuery<TotalRow>($"""
+            SELECT ChannelId AS Id, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, MAX(LastUtc) AS LastUtc
+            FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND UserId = {Id(userId)} AND Day >= {from} GROUP BY ChannelId
+            """).ToListAsync(cancellationToken);
+        return Totals(rows);
+    }
+
+    public async Task<IReadOnlyList<ActivityDay>> MemberDaysAsync(ulong guildId, ulong userId, DateTimeOffset since,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string from = Day(since);
+        var rows = await db.Database.SqlQuery<DayRow>($"""
+            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, 1 AS People
+            FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND UserId = {Id(userId)} AND Day >= {from} GROUP BY Day ORDER BY Day
             """).ToListAsync(cancellationToken);
         return rows.Select(row => new ActivityDay(DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds,
             (int)row.Messages, (int)row.People)).ToArray();
@@ -109,6 +168,8 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         string ids = System.Text.Json.JsonSerializer.Serialize(channelIds.Select(Id));
         await db.Database.ExecuteSqlInterpolatedAsync(
             $"DELETE FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND ChannelId IN (SELECT value FROM json_each({ids}))", cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"DELETE FROM ActivityChannelDaily WHERE GuildId = {Id(guildId)} AND ChannelId IN (SELECT value FROM json_each({ids}))", cancellationToken);
     }
 
     private static string Day(DateTimeOffset? at) =>

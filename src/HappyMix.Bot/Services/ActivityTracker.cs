@@ -8,13 +8,16 @@ namespace HappyMix.Bot.Services;
 /// <summary>
 /// Counts time members spend in voice channels and the messages they send (only the count, never the text), per channel and day.
 /// Open voice stretches are written every few minutes, when someone leaves or moves, and on shutdown, so a restart loses
-/// at most a few minutes. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
+/// at most a few minutes. A channel's voice time counts once while anyone is in it, however many people are there. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
 /// </summary>
 public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivityStore store, TimeProvider clock, IConfiguration configuration,
     ILogger<ActivityTracker> logger) : IHostedService, IDisposable
 {
     private static readonly TimeSpan FlushEvery = TimeSpan.FromMinutes(5);
     private readonly ConcurrentDictionary<(ulong Guild, ulong User), (ulong Channel, DateTimeOffset Since)> sessions = new();
+    /// <summary>Voice channels with anyone in them, since when: a channel's time counts once, however many people are there.</summary>
+    private readonly ConcurrentDictionary<(ulong Guild, ulong Channel), DateTimeOffset> occupied = new();
+    private readonly object gate = new();
     private ITimer? timer;
 
     public static bool Enabled(IConfiguration configuration) => configuration.GetValue("Activity:Track", true);
@@ -28,6 +31,7 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         discord.UserVoiceStateUpdated += OnVoiceAsync;
         discord.MessageReceived += OnMessageAsync;
         discord.Disconnected += OnDisconnectedAsync;
+        discord.Connected += OnConnectedAsync;
         timer = clock.CreateTimer(_ => _ = FlushAsync(closeAll: false), null, FlushEvery, FlushEvery);
         return Task.CompletedTask;
     }
@@ -39,6 +43,7 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         discord.UserVoiceStateUpdated -= OnVoiceAsync;
         discord.MessageReceived -= OnMessageAsync;
         discord.Disconnected -= OnDisconnectedAsync;
+        discord.Connected -= OnConnectedAsync;
         timer?.Dispose();
         await FlushAsync(closeAll: true);
     }
@@ -49,10 +54,21 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
     private async Task OnGuildAvailableAsync(SocketGuild guild)
     {
         var now = clock.GetUtcNow();
-        foreach (var channel in guild.VoiceChannels.Where(channel => channel.Id != guild.AFKChannel?.Id))
-            foreach (var user in channel.ConnectedUsers.Where(user => !user.IsBot))
-                sessions.TryAdd((guild.Id, user.Id), (channel.Id, now));
+        lock (gate)
+            foreach (var channel in guild.VoiceChannels.Where(channel => channel.Id != guild.AFKChannel?.Id))
+                foreach (var user in channel.ConnectedUsers.Where(user => !user.IsBot))
+                {
+                    sessions.TryAdd((guild.Id, user.Id), (channel.Id, now));
+                    occupied.TryAdd((guild.Id, channel.Id), now);
+                }
         await RunAsync(() => store.StartAsync(guild.Id, now), guild.Id);
+    }
+
+    /// <summary>After a resumed connection Discord doesn't announce servers again, so everyone in voice is picked up here.</summary>
+    private async Task OnConnectedAsync()
+    {
+        foreach (var guild in discord.Guilds.Where(guild => guild.IsConnected))
+            await OnGuildAvailableAsync(guild);
     }
 
     /// <summary>While disconnected the bot can't see who leaves, so open stretches end here and start again when the server is back.</summary>
@@ -67,12 +83,24 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
             return Task.CompletedTask;
         var now = clock.GetUtcNow();
         var key = (guild.Id, user.Id);
-        Task write = Task.CompletedTask;
-        if (sessions.TryRemove(key, out var open))
-            write = RunAsync(() => store.AddVoiceAsync(guild.Id, user.Id, open.Channel, open.Since, now), guild.Id);
-        if (after.VoiceChannel is { } joined && joined.Id != guild.AFKChannel?.Id)
-            sessions[key] = (joined.Id, now);
-        return write;
+        var writes = new List<Task>();
+        lock (gate)
+        {
+            if (sessions.TryRemove(key, out var open))
+            {
+                writes.Add(RunAsync(() => store.AddVoiceAsync(guild.Id, user.Id, open.Channel, open.Since, now), guild.Id));
+                // The last one out ends the channel's stretch.
+                if (!sessions.Any(item => item.Key.Guild == guild.Id && item.Value.Channel == open.Channel)
+                    && occupied.TryRemove((guild.Id, open.Channel), out var since))
+                    writes.Add(RunAsync(() => store.AddChannelVoiceAsync(guild.Id, open.Channel, since, now), guild.Id));
+            }
+            if (after.VoiceChannel is { } joined && joined.Id != guild.AFKChannel?.Id)
+            {
+                sessions[key] = (joined.Id, now);
+                occupied.TryAdd((guild.Id, joined.Id), now);
+            }
+        }
+        return Task.WhenAll(writes);
     }
 
     private Task OnMessageAsync(SocketMessage message)
@@ -100,6 +128,17 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
             else if (!sessions.TryUpdate(key, (open.Channel, now), open))
                 continue;
             await RunAsync(() => store.AddVoiceAsync(key.Guild, key.User, open.Channel, open.Since, now), key.Guild);
+        }
+        foreach (var (key, since) in occupied.ToArray())
+        {
+            if (closeAll)
+            {
+                if (!occupied.TryRemove(new KeyValuePair<(ulong, ulong), DateTimeOffset>(key, since)))
+                    continue;
+            }
+            else if (!occupied.TryUpdate(key, now, since))
+                continue;
+            await RunAsync(() => store.AddChannelVoiceAsync(key.Guild, key.Channel, since, now), key.Guild);
         }
     }
 
