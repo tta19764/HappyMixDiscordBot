@@ -400,6 +400,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.23 personal watch list, group pictures and birthday messages
+
+- Profile tab My watch list (`/profile/{guild}/watch`): a personal list stored in `WatchItems` with server 0 and a group id made from the Discord id (`PersonalWatchlist`), using the group watchlist commands; titles from the member's groups (filter by group and kind) can be added in one click, and own titles show which groups track them.
+- Steam name and picture on the Profile via `ISteamDirectory.GetPersonasAsync` (GetPlayerSummaries, cached for an hour). Groups on the Profile show picture, description, tags and size.
+- Group pictures (`GroupImages`, PNG/JPEG/WebP up to 2 MB) set by people who manage the group in its Settings; served at `/groups/{guild}/{group}/image`.
+- Birthday messages: `BirthdayAlerts` (off, on the day, 1/3/7 days before) per member and server; `SendBirthdayAlertsJob` runs every 15 minutes, sends DMs from 9:00 server time, skips do-not-disturb and records sends in `BirthdayAlertsSent`. Migration `AddGroupImagesAndBirthdayAlerts`.
+- Voice time and messages by day are separate charts (`_ActivityChart`) with grid lines, axis values, dates, total and daily average, on the Profile and Activity pages.
+
 ### v0.1.22 personal profile and voice time per channel
 
 - Profile shows the member's own activity (`MemberChannelsAsync`, `MemberDaysAsync`; rank among members) and own settings: Steam accounts, stats sharing (`POST /profile/{guild}/stats`), do-not-disturb summary, groups, linked accounts, birthday. The server summary and admin settings list were removed.

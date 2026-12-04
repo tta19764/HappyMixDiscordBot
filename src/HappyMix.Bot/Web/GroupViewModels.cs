@@ -78,6 +78,9 @@ public sealed record GroupPage(
     /// <summary>The group's tags, shown under its name.</summary>
     public IReadOnlyList<string> Tags { get; init; } = [];
 
+    /// <summary>When the group's picture was last set; null without one.</summary>
+    public DateTimeOffset? ImageAt { get; init; }
+
     /// <summary>Votes of the group, for people who can see the roster.</summary>
     public PollsModel? Polls { get; init; }
 

@@ -15,8 +15,6 @@
     int messages = Model.Members.Sum(member => member.Messages);
     int activeMembers = people.Count(member => member.VoiceSeconds > 0 || member.Messages > 0);
     int activeChannels = Model.Channels.Count(channel => channel.VoiceSeconds > 0 || channel.Messages > 0);
-    long topDay = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.VoiceSeconds));
-    int topMessages = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.Messages));
 }
 <partial name="_ServerNav" model="nav" />
 @if (Model.Banner is { } banner)
@@ -77,16 +75,10 @@
             }
             else
             {
-                <div class="hm-act__chart" role="img" aria-label="@T["Activity_ByDay"]">
-                    @foreach (var day in Model.Days)
-                    {
-                        <div class="hm-act__bar" title="@day.Day.ToString("d MMM", System.Globalization.CultureInfo.CurrentCulture) · @Duration(day.VoiceSeconds) · @T["Activity_MessagesCount", day.Messages] · @T["Activity_PeopleCount", day.People]">
-                            <span class="hm-act__voice" style="height:@((day.VoiceSeconds * 100 / topDay).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
-                            <span class="hm-act__msg" style="height:@((day.Messages * 100 / topMessages).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
-                        </div>
-                    }
+                <div class="hm-charts">
+                    <partial name="_ActivityChart" model='new ActivityChart("chart-voice", T["Activity_VoiceTime"].Value, true, Model.Days, true)' />
+                    <partial name="_ActivityChart" model='new ActivityChart("chart-msg", T["Activity_Messages"].Value, false, Model.Days, true)' />
                 </div>
-                <p class="hm-help"><span class="hm-act__key hm-act__key--voice"></span>@T["Activity_VoiceTime"] <span class="hm-act__key hm-act__key--msg"></span>@T["Activity_Messages"]</p>
             }
         </section>
 

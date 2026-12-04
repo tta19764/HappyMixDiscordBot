@@ -84,4 +84,14 @@ public interface ISteamDirectory
     /// profiles; an empty result when Steam can't be asked.
     /// </summary>
     Task<IReadOnlyDictionary<string, string>> GetPlayingAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Steam profile names and pictures by SteamID64 (absent when Steam can't be asked). Needs the API key; names and
+    /// pictures are shown even for private profiles.
+    /// </summary>
+    Task<IReadOnlyDictionary<string, SteamPersona>> GetPersonasAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<string, SteamPersona>>(new Dictionary<string, SteamPersona>());
 }
+
+/// <summary>A Steam account's public name and profile picture.</summary>
+public sealed record SteamPersona(string Name, string? AvatarUrl);

@@ -2747,13 +2747,22 @@ polyline.hm-umap__draft { fill: none; }
 .hm-act__tile { display: grid; gap: var(--hm-space-1); }
 .hm-act__tile strong { font-size: 1.5rem; }
 .hm-act__tile small { font-size: var(--hm-fs-sm); color: var(--hm-text-subtle); font-weight: 500; }
-.hm-act__chart { display: flex; align-items: flex-end; gap: 2px; height: 10rem; padding-top: var(--hm-space-2); border-bottom: 1px solid var(--hm-border); overflow-x: auto; }
-.hm-act__bar { flex: 1 0 .5rem; max-width: 2rem; height: 100%; display: flex; align-items: flex-end; gap: 1px; }
-.hm-act__bar:hover { background: var(--hm-surface-2); }
-.hm-act__voice, .hm-act__msg { flex: 1; min-height: 1px; border-radius: 2px 2px 0 0; }
-.hm-act__voice, .hm-act__key--voice { background: var(--hm-brand); }
-.hm-act__msg, .hm-act__key--msg { background: var(--hm-c-mint); }
-.hm-act__key { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin: 0 var(--hm-space-1) 0 var(--hm-space-2); vertical-align: middle; }
+.hm-charts { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.hm-chart { margin: 0; display: grid; gap: var(--hm-space-2); min-width: 0; }
+.hm-chart__head { display: flex; justify-content: space-between; gap: var(--hm-space-2); flex-wrap: wrap; align-items: baseline; }
+.hm-chart__plot { position: relative; height: 11rem; margin-left: 3.5rem; margin-top: .5rem; }
+.hm-chart__line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--hm-border); }
+.hm-chart__line:last-of-type { border-top-style: solid; }
+.hm-chart__line span { position: absolute; right: calc(100% + .4rem); top: -.55rem; font-size: .7rem; line-height: 1.1; color: var(--hm-text-subtle); white-space: nowrap; }
+.hm-chart__bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+.hm-chart__bar, .hm-chart__x span { flex: 1 1 0; min-width: 2px; }
+.hm-chart__bar { height: 100%; display: flex; align-items: flex-end; }
+.hm-chart__bar:hover { background: var(--hm-surface-2); }
+.hm-chart__bar span { width: 100%; min-height: 1px; border-radius: 2px 2px 0 0; }
+.hm-chart--voice .hm-chart__bar span { background: var(--hm-brand); }
+.hm-chart--msg .hm-chart__bar span { background: var(--hm-c-mint); }
+.hm-chart__x { display: flex; gap: 2px; margin-left: 3.5rem; font-size: .7rem; color: var(--hm-text-subtle); }
+.hm-chart__x span { white-space: nowrap; overflow: visible; }
 .hm-act__two { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .hm-act__top { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--hm-space-2); }
 .hm-act__top li { display: flex; justify-content: space-between; gap: var(--hm-space-3); }
@@ -2800,6 +2809,16 @@ a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
 .hm-profile__setting p { margin: 0; }
 .hm-profile__steam { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-1); }
 .hm-profile__steam li { display: flex; align-items: center; gap: var(--hm-space-2); flex-wrap: wrap; }
-.hm-profile__groups { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); }
+.hm-profile__groups { display: grid; gap: var(--hm-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.hm-profile__group { display: flex; gap: var(--hm-space-3); align-items: flex-start; color: inherit; text-decoration: none; padding: var(--hm-space-3); }
+.hm-profile__group:hover { border-color: var(--hm-brand); }
+.hm-profile__group-text { display: grid; gap: var(--hm-space-1); min-width: 0; }
+.hm-profile__group-desc { font-size: var(--hm-fs-sm); color: var(--hm-text-muted); overflow-wrap: anywhere; }
+.hm-group-pic { width: 3.5rem; height: 3.5rem; flex: none; border-radius: var(--hm-radius, .5rem); object-fit: cover; background: var(--hm-surface-2); }
+.hm-group-pic--lg { width: 5rem; height: 5rem; }
+.hm-group-pic--empty { display: grid; place-items: center; color: var(--hm-text-subtle); }
+.hm-profile__persona { display: flex; align-items: center; gap: var(--hm-space-2); margin: var(--hm-space-1) 0 0; font-size: var(--hm-fs-sm); color: var(--hm-text-muted); }
+.hm-profile__persona img { border-radius: 4px; }
+.hm-profile__steam-pic { border-radius: 4px; }
 .hm-act__tile small:empty { display: none; }
 .hm-act__top .hm-icon { width: 1rem; height: 1rem; margin-right: var(--hm-space-1); vertical-align: -.15em; }

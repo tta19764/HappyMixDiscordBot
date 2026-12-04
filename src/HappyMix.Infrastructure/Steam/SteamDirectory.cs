@@ -116,6 +116,59 @@ internal sealed partial class SteamDirectory(IHttpClientFactory clients, IConfig
         return playing;
     }
 
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SteamPersona Persona, DateTimeOffset At)> Personas = new();
+
+    public async Task<IReadOnlyDictionary<string, SteamPersona>> GetPersonasAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken)
+    {
+        var found = new Dictionary<string, SteamPersona>(StringComparer.Ordinal);
+        var now = DateTimeOffset.UtcNow;
+        var missing = new List<string>();
+        foreach (string id in steamIds.Where(SteamIds.IsSteamId64).Distinct(StringComparer.Ordinal))
+        {
+            if (Personas.TryGetValue(id, out var cached) && now - cached.At < TimeSpan.FromHours(1))
+                found[id] = cached.Persona;
+            else
+                missing.Add(id);
+        }
+        if (ApiKey is not { } key || missing.Count == 0)
+            return found;
+        try
+        {
+            using var client = clients.CreateClient(HttpClientName);
+            foreach (var batch in missing.Chunk(100))
+            {
+                using var document = JsonDocument.Parse(await client.GetStringAsync(
+                    $"https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?key={Uri.EscapeDataString(key)}&steamids={string.Join(',', batch)}",
+                    cancellationToken));
+                foreach (var (id, persona) in ParsePersonas(document.RootElement))
+                {
+                    found[id] = persona;
+                    Personas[id] = (persona, now);
+                }
+            }
+        }
+        catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            LogLookupFailed(logger, "personas", error);
+        }
+        return found;
+    }
+
+    /// <summary>Profile names and pictures from GetPlayerSummaries: <c>personaname</c> and <c>avatarfull</c>.</summary>
+    internal static IEnumerable<(string SteamId, SteamPersona Persona)> ParsePersonas(JsonElement root)
+    {
+        if (!root.TryGetProperty("response", out var response) || !response.TryGetProperty("players", out var players) || players.ValueKind != JsonValueKind.Array)
+            yield break;
+        foreach (var player in players.EnumerateArray())
+            if (player.TryGetProperty("steamid", out var id) && SteamIds.IsSteamId64(id.GetString())
+                && player.TryGetProperty("personaname", out var name) && name.GetString() is { Length: > 0 } persona)
+            {
+                string? avatar = player.TryGetProperty("avatarfull", out var full) ? full.GetString()
+                    : player.TryGetProperty("avatarmedium", out var medium) ? medium.GetString() : null;
+                yield return (id.GetString()!, new SteamPersona(persona, avatar is { Length: > 0 } && avatar.StartsWith("https://", StringComparison.Ordinal) ? avatar : null));
+            }
+    }
+
     /// <summary>Accounts in a game, from GetPlayerSummaries: <c>gameextrainfo</c> is the game's name (public profiles only).</summary>
     internal static IEnumerable<(string SteamId, string Game)> ParsePlaying(JsonElement root)
     {

@@ -33,13 +33,26 @@ public sealed record ProfileChannelRow(string Name, bool Voice, long VoiceSecond
 public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, MemberProfile Me, Birthday? Birthday, int ThisYear, string Range,
     long VoiceSeconds, int Messages, DateTimeOffset? LastSeen, int? VoiceRank, int? MessageRank, int Ranked, IReadOnlyList<ActivityDay> Days,
     IReadOnlyList<ProfileChannelRow> Channels, DateTimeOffset? TrackingSince, IReadOnlyList<SteamAccount> Steam, bool SharesStats, int WantGames,
-    int AllGames, int WeeklyQuiet, int DateQuiet, DateTimeOffset? QuietUntil, IReadOnlyList<(Guid Id, string Name)> Groups, BannerModel? Banner)
+    int AllGames, int WeeklyQuiet, int DateQuiet, DateTimeOffset? QuietUntil, IReadOnlyList<ProfileGroup> Groups, BannerModel? Banner)
 {
+    /// <summary>Steam profile names and pictures, by SteamID64 (empty when Steam can't be asked).</summary>
+    public IReadOnlyDictionary<string, SteamPersona> Personas { get; init; } = new Dictionary<string, SteamPersona>();
+
+    /// <summary>How many days before other members' birthdays a message comes; null when off.</summary>
+    public int? BirthdayAlert { get; init; }
+
+    /// <summary>The main Steam account's name and picture, for the header.</summary>
+    public SteamPersona? MainPersona => Steam.OrderByDescending(account => account.IsMain)
+        .Select(account => Personas.GetValueOrDefault(account.SteamId)).FirstOrDefault(persona => persona is not null);
+
     /// <summary>Place among members with any activity of that kind in the period (1 = most), or null without any.</summary>
     public static int? Rank(IEnumerable<long> others, long mine) => mine <= 0 ? null : others.Count(value => value > mine) + 1;
 }
 
 /// <summary>The birthday form on the Profile page.</summary>
+/// <summary>A group on the Profile page: picture, name, description, tags and size.</summary>
+public sealed record ProfileGroup(Guid Id, string Name, string? Description, IReadOnlyList<string> Tags, int Members, DateTimeOffset? ImageAt);
+
 public sealed class BirthdayForm
 {
     public int Month { get; set; }
@@ -115,7 +128,7 @@ public sealed partial class DashboardController
     }
 
     [HttpGet("/profile/{guildId}")]
-    public async Task<IActionResult> Profile(ulong guildId, string? range, [FromServices] IBirthdayStore birthdays, [FromServices] IPlayerGameStore games,
+    public async Task<IActionResult> Profile(ulong guildId, string? range, [FromServices] IBirthdayStore birthdays, [FromServices] IPlayerGameStore games, [FromServices] ISteamDirectory steam,
         [FromServices] IActivityStore activity)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
@@ -142,8 +155,12 @@ public sealed partial class DashboardController
         var quiet = (await sender.Send(new HappyMix.Application.Quiet.GetQuietOverviewQuery(member.Id), cancel)).Value;
         var groups = await GetGroupActorAsync(guildId) is ({ } actor, _, _)
             && await sender.Send(new GetVisibleGroupsQuery(actor, MembersOnly: true), cancel) is { IsSuccess: true } visible
-            ? visible.Value.Select(group => (group.Id, group.Name)).OrderBy(group => group.Name, StringComparer.CurrentCultureIgnoreCase).ToArray()
+            ? visible.Value.OrderBy(group => group.Name, StringComparer.CurrentCultureIgnoreCase).ToArray()
             : [];
+        var tags = groups.Length == 0 ? new Dictionary<Guid, string[]>()
+            : (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancel)).Value;
+        var stamps = groups.Length == 0 ? new Dictionary<Guid, DateTimeOffset>() : await groupImages.StampsAsync(guildId, cancel);
+        var steamAccounts = await games.ListSteamAsync(member.Id);
 
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("Profile", new ProfilePage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, me,
@@ -152,10 +169,15 @@ public sealed partial class DashboardController
             ProfilePage.Rank(everyone.Select(total => total.VoiceSeconds), mine?.VoiceSeconds ?? 0),
             ProfilePage.Rank(everyone.Select(total => (long)total.Messages), mine?.Messages ?? 0),
             everyone.Count, days, channels, await activity.TrackingSinceAsync(guildId, cancel),
-            await games.ListSteamAsync(member.Id), (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(member.Id), cancel)).Value.Shares,
+            steamAccounts, (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(member.Id), cancel)).Value.Shares,
             myGames.Count(game => game.Preference == GamePreference.Want), myGames.Count,
             quiet.Schedule.Weekly.Count, quiet.Schedule.Dates.Count(dates => dates.End > clock.UtcNow), quiet.QuietUntil,
-            groups, TakeProfileBanner()));
+            groups.Select(group => new ProfileGroup(group.Id, group.Name, group.Description, tags.GetValueOrDefault(group.Id) ?? [], group.Members.Append(group.OrganizerId).Distinct().Count(),
+                stamps.TryGetValue(group.Id, out var at) ? at : null)).ToArray(), TakeProfileBanner())
+        {
+            Personas = await steam.GetPersonasAsync(steamAccounts.Select(account => account.SteamId).ToArray(), cancel),
+            BirthdayAlert = await birthdays.GetAlertAsync(guildId, member.Id, cancel),
+        });
     }
 
     /// <summary>The stats sharing switch on the Profile page (same as on My games), back to the Profile.</summary>
@@ -167,6 +189,18 @@ public sealed partial class DashboardController
         var mine = await ShareStatsAsync(member.Id, guildId, share, pick, accounts);
         ProfileBanner("success", text[mine.Shares ? "Stats_Shared" : "Stats_Unshared"].Value);
         return Redirect($"/profile/{guildId}#settings");
+    }
+
+    /// <summary>Whether, and how many days before, to get a DM about other members' birthdays in this server.</summary>
+    [HttpPost("/profile/{guildId}/birthday-alerts")]
+    public async Task<IActionResult> SaveBirthdayAlerts(ulong guildId, int? daysBefore, [FromServices] IBirthdayStore birthdays)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        int? days = daysBefore is { } value && BirthdayAlert.Choices.Contains(value) ? value : null;
+        await birthdays.SetAlertAsync(guildId, member.Id, days, HttpContext.RequestAborted);
+        ProfileBanner("success", text[days is null ? "Profile_AlertsOff" : "Profile_AlertsOn"].Value);
+        return Redirect($"/profile/{guildId}#birthday");
     }
 
     [HttpPost("/profile/{guildId}/birthday")]

@@ -3288,7 +3288,7 @@
 <data name="Members_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
 <data name="Members_InDays" xml:space="preserve"><value>Через {0} дн.</value></data>
 <data name="Profile_Title" xml:space="preserve"><value>Профіль</value></data>
-<data name="Profile_Lead" xml:space="preserve"><value>Ваша активність на сервері та ваші налаштування: Steam, показ статистики, «Не турбувати», групи, пов’язані акаунти й день народження.</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Ваша активність на сервері та ваші налаштування: Steam, показ статистики, «Не турбувати», групи, пов’язані акаунти, день народження й список перегляду.</value></data>
 <data name="Profile_MyGames" xml:space="preserve"><value>Мої ігри ({0} хочу · {1})</value></data>
 <data name="Profile_Birthday" xml:space="preserve"><value>День народження</value></data>
 <data name="Profile_BirthdayHelp" xml:space="preserve"><value>Учасники бачать день і місяць на сторінці «Учасники». Рік необов’язковий, і бачите його лише ви.</value></data>
@@ -3302,7 +3302,7 @@
 <data name="Guide_members_Title" xml:space="preserve"><value>Учасники</value></data>
 <data name="Guide_members_Body" xml:space="preserve"><value>Усі учасники сервера в одному місці. «Доступність» показує, хто вільний у вибраний день, з календарем на місяць. «Ігри» показує ігри зі списків учасників: хто хоче грати, хто може, а хто не буде (найбажаніші першими; пошук за назвою або всі ігри). «Дні народження» показує найближчі дні народження лише з днем і місяцем.</value></data>
 <data name="Guide_profile_Title" xml:space="preserve"><value>Профіль</value></data>
-<data name="Guide_profile_Body" xml:space="preserve"><value>Ваша сторінка на сервері. «Моя активність» показує ваш час у голосі й повідомлення за 7, 30, 90 днів або весь час, ваше місце серед учасників, графік за днями й канали, де ви найактивніші. «Мої налаштування» збирають ваші акаунти Steam, показ статистики, «Не турбувати», групи й пов’язані акаунти (окрема вкладка) з посиланнями, щоб їх змінити. Тут же вкажіть день народження: рік необов’язковий, і бачите його лише ви.</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Ваша сторінка на сервері. «Моя активність» показує ваш час у голосі й повідомлення за 7, 30, 90 днів або весь час, ваше місце серед учасників, окремі графіки за днями для голосу й повідомлень і канали, де ви найактивніші. «Мої налаштування» збирають ваші акаунти Steam (з іменем і зображенням зі Steam), показ статистики, «Не турбувати», ваші групи (зображення, опис і теги) та пов’язані акаунти з посиланнями, щоб їх змінити. Тут же вкажіть день народження й виберіть, чи отримувати повідомлення про дні народження інших учасників: у сам день або за 1, 3 чи 7 днів. Вкладка «Мій список перегляду» зберігає ваші серіали, аніме й фільми та показує, що дивляться ваші групи, щоб ви могли це додати.</value></data>
 <data name="Profile_MyActivity" xml:space="preserve"><value>Моя активність</value></data>
 <data name="Profile_Rank" xml:space="preserve"><value>№{0} з {1}</value></data>
 <data name="Profile_MyChannels" xml:space="preserve"><value>Де я найактивніший</value></data>
@@ -3315,4 +3315,32 @@
 <data name="Profile_DndSummary" xml:space="preserve"><value>Щотижневих проміжків: {0}, майбутніх дат: {1}.</value></data>
 <data name="Profile_ManageDnd" xml:space="preserve"><value>Змінити «Не турбувати»</value></data>
 <data name="Profile_NoGroups" xml:space="preserve"><value>Ви ще не в жодній групі.</value></data>
+<data name="Activity_AxisHours" xml:space="preserve"><value>{0} год</value></data>
+<data name="Activity_ChartTotal" xml:space="preserve"><value>Разом {0} · у середньому {1} на день</value></data>
+<data name="Group_Image" xml:space="preserve"><value>Зображення групи</value></data>
+<data name="Group_ImageHelp" xml:space="preserve"><value>PNG, JPEG або WebP до 2 МБ. Показується на сторінці групи та в профілях учасників.</value></data>
+<data name="Group_ImageSave" xml:space="preserve"><value>Завантажити зображення</value></data>
+<data name="Group_ImageSaved" xml:space="preserve"><value>Зображення групи збережено.</value></data>
+<data name="Group_ImageRemoved" xml:space="preserve"><value>Зображення групи прибрано.</value></data>
+<data name="Group_ImageInvalid" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 2 МБ.</value></data>
+<data name="Profile_WatchTab" xml:space="preserve"><value>Мій список перегляду</value></data>
+<data name="Profile_WatchMine" xml:space="preserve"><value>Мій список перегляду</value></data>
+<data name="Profile_WatchMineHelp" xml:space="preserve"><value>Ваш власний список серіалів, аніме й фільмів: наступна серія, де ви зупинилися, і що вже переглянуто. Бачите його лише ви, на кожному сервері.</value></data>
+<data name="Profile_WatchAlsoIn" xml:space="preserve"><value>Також у: {0}</value></data>
+<data name="Profile_WatchFromGroups" xml:space="preserve"><value>З моїх груп</value></data>
+<data name="Profile_WatchFromGroupsHelp" xml:space="preserve"><value>Що дивляться ваші групи і де кожна з них зараз. Додайте будь-яку назву до свого списку.</value></data>
+<data name="Profile_WatchAllGroups" xml:space="preserve"><value>Усі групи</value></data>
+<data name="Profile_WatchAllKinds" xml:space="preserve"><value>Усе</value></data>
+<data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Тут поки нічого немає.</value></data>
+<data name="Profile_WatchOnMyList" xml:space="preserve"><value>У моєму списку</value></data>
+<data name="Profile_WatchAddMine" xml:space="preserve"><value>Додати до мого списку</value></data>
+<data name="Profile_Alerts" xml:space="preserve"><value>Повідомляти про дні народження інших учасників</value></data>
+<data name="Profile_AlertsNever" xml:space="preserve"><value>Не повідомляти</value></data>
+<data name="Profile_AlertsOnDay" xml:space="preserve"><value>У сам день</value></data>
+<data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>За {0} дн.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Бот надішле вам особисте повідомлення від 9:00 за часом сервера, після ваших годин «Не турбувати».</value></data>
+<data name="Profile_AlertsOn" xml:space="preserve"><value>Повідомлення про дні народження ввімкнено.</value></data>
+<data name="Profile_AlertsOff" xml:space="preserve"><value>Повідомлення про дні народження вимкнено.</value></data>
+<data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сьогодні день народження у {0} на сервері {1}.</value></data>
+<data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 У {0} на сервері {1} день народження {2} (через {3} дн.).</value></data>
 </root>

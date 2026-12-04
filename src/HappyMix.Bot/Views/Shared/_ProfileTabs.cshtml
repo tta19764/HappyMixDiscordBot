@@ -2,5 +2,6 @@
 @* The Profile page's tabs: your profile and server summary, and your linked accounts. *@
 <nav class="hm-gtabs" aria-label="@T["Profile_Title"]">
     <a href="/profile/@Model.GuildId" aria-current="@(Model.Tab == "profile" ? "page" : "false")">@DashboardIcons.Render("users")@T["Profile_Title"]</a>
+    <a href="/profile/@Model.GuildId/watch" aria-current="@(Model.Tab == "watch" ? "page" : "false")">@DashboardIcons.Render("watch")@T["Profile_WatchTab"]</a>
     <a href="/profile/@Model.GuildId/links" aria-current="@(Model.Tab == "links" ? "page" : "false")">@DashboardIcons.Render("links")@T["My_linked_accounts"]</a>
 </nav>

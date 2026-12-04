@@ -3290,7 +3290,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Members_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
 <data name="Members_InDays" xml:space="preserve"><value>In {0} days</value></data>
 <data name="Profile_Title" xml:space="preserve"><value>Profile</value></data>
-<data name="Profile_Lead" xml:space="preserve"><value>Your own activity on the server and your settings: Steam, stats sharing, do-not-disturb, groups, linked accounts and birthday.</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Your own activity on the server and your settings: Steam, stats sharing, do-not-disturb, groups, linked accounts, birthday and your watch list.</value></data>
 <data name="Profile_MyGames" xml:space="preserve"><value>My games ({0} want · {1})</value></data>
 <data name="Profile_Birthday" xml:space="preserve"><value>Birthday</value></data>
 <data name="Profile_BirthdayHelp" xml:space="preserve"><value>Members see the day and month on the Members page. The year is optional and only you see it.</value></data>
@@ -3304,7 +3304,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Guide_members_Title" xml:space="preserve"><value>Members</value></data>
 <data name="Guide_members_Body" xml:space="preserve"><value>Everyone on the server in one place. Availability shows who is free on a chosen day, with a month calendar of how many people are free. Games lists the games on members’ lists with who wants to play, who can and who won’t (most wanted first; search by name, or show all games). Birthdays lists upcoming birthdays with day and month only.</value></data>
 <data name="Guide_profile_Title" xml:space="preserve"><value>Profile</value></data>
-<data name="Guide_profile_Body" xml:space="preserve"><value>Your own page in the server. My activity shows your time in voice and your messages for 7, 30 or 90 days or all time, your place among members, a chart by day and the channels you use most. My settings gathers your Steam accounts, stats sharing, do-not-disturb, groups and linked accounts (on their own tab), each with a link to change it. Set your birthday here too: the year is optional and only you see it.</value></data>
+<data name="Guide_profile_Body" xml:space="preserve"><value>Your own page in the server. My activity shows your time in voice and your messages for 7, 30 or 90 days or all time, your place among members, separate charts by day for voice and messages, and the channels you use most. My settings gathers your Steam accounts (with their Steam name and picture), stats sharing, do-not-disturb, your groups (picture, description and tags) and linked accounts, each with a link to change it. Set your birthday here, and choose whether to get a message about other members’ birthdays: on the day or 1, 3 or 7 days before. The My watch list tab keeps your own series, anime and films, and shows what your groups watch so you can add it.</value></data>
 <data name="Profile_MyActivity" xml:space="preserve"><value>My activity</value></data>
 <data name="Profile_Rank" xml:space="preserve"><value>#{0} of {1}</value></data>
 <data name="Profile_MyChannels" xml:space="preserve"><value>Where I’m most active</value></data>
@@ -3317,4 +3317,32 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_DndSummary" xml:space="preserve"><value>{0} weekly ranges, {1} upcoming dates.</value></data>
 <data name="Profile_ManageDnd" xml:space="preserve"><value>Change do-not-disturb</value></data>
 <data name="Profile_NoGroups" xml:space="preserve"><value>You’re not in any group yet.</value></data>
+<data name="Activity_AxisHours" xml:space="preserve"><value>{0} h</value></data>
+<data name="Activity_ChartTotal" xml:space="preserve"><value>Total {0} · {1} a day on average</value></data>
+<data name="Group_Image" xml:space="preserve"><value>Group picture</value></data>
+<data name="Group_ImageHelp" xml:space="preserve"><value>PNG, JPEG or WebP up to 2 MB. Shown on the group page and on members’ profiles.</value></data>
+<data name="Group_ImageSave" xml:space="preserve"><value>Upload picture</value></data>
+<data name="Group_ImageSaved" xml:space="preserve"><value>Group picture saved.</value></data>
+<data name="Group_ImageRemoved" xml:space="preserve"><value>Group picture removed.</value></data>
+<data name="Group_ImageInvalid" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture up to 2 MB.</value></data>
+<data name="Profile_WatchTab" xml:space="preserve"><value>My watch list</value></data>
+<data name="Profile_WatchMine" xml:space="preserve"><value>My watch list</value></data>
+<data name="Profile_WatchMineHelp" xml:space="preserve"><value>Your own list of series, anime and films: next episode, where you stopped and what you’ve finished. Only you see it, in every server.</value></data>
+<data name="Profile_WatchAlsoIn" xml:space="preserve"><value>Also in: {0}</value></data>
+<data name="Profile_WatchFromGroups" xml:space="preserve"><value>From my groups</value></data>
+<data name="Profile_WatchFromGroupsHelp" xml:space="preserve"><value>What your groups watch, with how far each group is. Add any title to your own list.</value></data>
+<data name="Profile_WatchAllGroups" xml:space="preserve"><value>All groups</value></data>
+<data name="Profile_WatchAllKinds" xml:space="preserve"><value>Everything</value></data>
+<data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Nothing here yet.</value></data>
+<data name="Profile_WatchOnMyList" xml:space="preserve"><value>On my list</value></data>
+<data name="Profile_WatchAddMine" xml:space="preserve"><value>Add to my list</value></data>
+<data name="Profile_Alerts" xml:space="preserve"><value>Tell me about other members’ birthdays</value></data>
+<data name="Profile_AlertsNever" xml:space="preserve"><value>Don’t tell me</value></data>
+<data name="Profile_AlertsOnDay" xml:space="preserve"><value>On the day</value></data>
+<data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>{0} day(s) before</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>The bot sends you a direct message from 9:00 server time, after your do-not-disturb hours.</value></data>
+<data name="Profile_AlertsOn" xml:space="preserve"><value>Birthday messages are on.</value></data>
+<data name="Profile_AlertsOff" xml:space="preserve"><value>Birthday messages are off.</value></data>
+<data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Today is the birthday of {0} in {1}.</value></data>
+<data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 {0} in {1} will have a birthday on {2} (in {3} day(s)).</value></data>
 </root>

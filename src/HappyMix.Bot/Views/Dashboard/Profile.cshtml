@@ -1,3 +1,4 @@
+@using HappyMix.Application.Abstractions.Profiles
 @model ProfilePage
 @{
     Layout = "_DashboardLayout";
@@ -11,8 +12,6 @@
     var birthday = Model.Birthday;
     string name = string.IsNullOrEmpty(Model.Me.DisplayName) ? Model.Me.Username ?? "" : Model.Me.DisplayName;
     string baseUrl = $"/profile/{Model.GuildId}";
-    long topVoice = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.VoiceSeconds));
-    int topMessages = Model.Days.Count == 0 ? 1 : Math.Max(1, Model.Days.Max(day => day.Messages));
 }
 <partial name="_ServerNav" model="nav" />
 <partial name="_ProfileTabs" model='(Model.GuildId, "profile")' />
@@ -29,6 +28,16 @@
             @if (Model.Me.Username is { } username && username != name)
             {
                 <p class="hm-help">@@@username</p>
+            }
+            @if (Model.MainPersona is { } mainPersona)
+            {
+                <p class="hm-profile__persona">
+                    @if (mainPersona.AvatarUrl is { } steamAvatar)
+                    {
+                        <img src="@steamAvatar" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer" />
+                    }
+                    <span>Steam: @mainPersona.Name</span>
+                </p>
             }
         </div>
         <div class="hm-row hm-profile__links">
@@ -54,16 +63,10 @@
         </div>
         @if (Model.Days.Count > 0)
         {
-            <div class="hm-act__chart" role="img" aria-label="@T["Activity_ByDay"]">
-                @foreach (var day in Model.Days)
-                {
-                    <div class="hm-act__bar" title="@day.Day.ToString("d MMM", culture) · @Duration(day.VoiceSeconds) · @T["Activity_MessagesCount", day.Messages]">
-                        <span class="hm-act__voice" style="height:@((day.VoiceSeconds * 100 / topVoice).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
-                        <span class="hm-act__msg" style="height:@((day.Messages * 100 / topMessages).ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span>
-                    </div>
-                }
+            <div class="hm-charts">
+                <partial name="_ActivityChart" model='new ActivityChart("chart-voice", T["Activity_VoiceTime"].Value, true, Model.Days)' />
+                <partial name="_ActivityChart" model='new ActivityChart("chart-msg", T["Activity_Messages"].Value, false, Model.Days)' />
             </div>
-            <p class="hm-help"><span class="hm-act__key hm-act__key--voice"></span>@T["Activity_VoiceTime"] <span class="hm-act__key hm-act__key--msg"></span>@T["Activity_Messages"]</p>
         }
         @if (Model.Channels.Count > 0)
         {
@@ -100,8 +103,17 @@
                 <ul class="hm-profile__steam">
                     @foreach (var account in Model.Steam)
                     {
+                        var persona = Model.Personas.GetValueOrDefault(account.SteamId);
                         <li>
-                            <a href="@account.ProfileUrl" target="_blank" rel="noopener">@(account.Label ?? account.SteamId)</a>
+                            @if (persona?.AvatarUrl is { } picture)
+                            {
+                                <img class="hm-profile__steam-pic" src="@picture" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer" />
+                            }
+                            <a href="@account.ProfileUrl" target="_blank" rel="noopener">@(persona?.Name ?? account.Label ?? account.SteamId)</a>
+                            @if (persona is not null && account.Label is { } label && label != persona.Name)
+                            {
+                                <span class="hm-help">@label</span>
+                            }
                             <span class="hm-badge">@T[account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span>
                             @if (account.Verified)
                             {
@@ -141,12 +153,33 @@
             }
             else
             {
-                <p class="hm-profile__groups">
-                    @foreach (var (id, group) in Model.Groups)
+                <div class="hm-profile__groups">
+                    @foreach (var group in Model.Groups)
                     {
-                        <a class="hm-badge hm-badge--custom" href="/groups/@Model.GuildId/@id">@group</a>
+                        <a class="hm-card hm-profile__group" href="/groups/@Model.GuildId/@group.Id">
+                            @if (group.ImageAt is { } at)
+                            {
+                                <img class="hm-group-pic" src="@DashboardController.GroupImageUrl(Model.GuildId, group.Id, at)" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span class="hm-group-pic hm-group-pic--empty" aria-hidden="true">@DashboardIcons.Render("users")</span>
+                            }
+                            <span class="hm-profile__group-text">
+                                <strong>@group.Name</strong>
+                                <small class="hm-help">@T["Arg0_members", group.Members]</small>
+                                @if (!string.IsNullOrWhiteSpace(group.Description))
+                                {
+                                    <span class="hm-profile__group-desc">@group.Description</span>
+                                }
+                                @if (group.Tags.Count > 0)
+                                {
+                                    <partial name="_GroupTags" model="group.Tags" />
+                                }
+                            </span>
+                        </a>
                     }
-                </p>
+                </div>
             }
         </div>
 
@@ -180,5 +213,18 @@
             }
         </form>
         <a href="/members/@Model.GuildId?tab=birthdays">@T["Profile_SeeBirthdays"]</a>
+        <form method="post" action="@baseUrl/birthday-alerts" class="hm-row hm-profile__bday">
+            @Html.AntiForgeryToken()
+            <label class="hm-field"><span class="hm-label">@T["Profile_Alerts"]</span>
+                <select class="hm-select" name="daysBefore">
+                    <option value="" selected="@(Model.BirthdayAlert is null)">@T["Profile_AlertsNever"]</option>
+                    @foreach (int days in BirthdayAlert.Choices)
+                    {
+                        <option value="@days" selected="@(Model.BirthdayAlert == days)">@(days == 0 ? T["Profile_AlertsOnDay"] : T["Profile_AlertsDaysBefore", days])</option>
+                    }
+                </select></label>
+            <button type="submit" class="hm-btn">@T["Util_Save"]</button>
+        </form>
+        <p class="hm-help">@T["Profile_AlertsHelp"]</p>
     </section>
 </div>
