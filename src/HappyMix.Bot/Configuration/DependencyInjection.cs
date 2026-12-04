@@ -180,6 +180,11 @@ public static class DependencyInjection
             scheduler.AddTrigger(trigger => trigger.ForJob(heldKey).StartNow()
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(1).RepeatForever()));
 
+            JobKey birthdayKey = new("send-birthday-alerts");
+            scheduler.AddJob<SendBirthdayAlertsJob>(job => job.WithIdentity(birthdayKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(birthdayKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(15).RepeatForever()));
+
             JobKey liveKey = new("sync-steam-playing");
             scheduler.AddJob<SyncSteamPlayingJob>(job => job.WithIdentity(liveKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(liveKey).StartNow()

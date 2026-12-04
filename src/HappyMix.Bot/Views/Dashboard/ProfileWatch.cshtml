@@ -1,0 +1,107 @@
+@using HappyMix.Application.Abstractions.Watch
+@using HappyMix.Application.Watch
+@using HappyMix.Bot.Services
+@model ProfileWatchPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Profile_WatchTab"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "profile", Model.IsAdmin, "Profile_Title", T["Profile_Lead"]);
+    string baseUrl = $"/profile/{Model.GuildId}/watch";
+    string Filter(string group, string kind) => $"{baseUrl}?group={group}&kind={kind}#suggestions";
+    string returnUrl = Filter(Model.Group, Model.Kind);
+    Microsoft.AspNetCore.Html.IHtmlContent Icon(string kind) => DashboardIcons.Render(kind switch { "series" => "series", "film" => "films", "anime" => "anime", _ => "watch" });
+    string KindLabel(string kind) => kind switch { "series" => T["Tag_series"].Value, "anime" => T["Tag_anime"].Value, "film" => T["Tag_films"].Value, _ => T["Profile_WatchAllKinds"].Value };
+}
+<partial name="_ServerNav" model="nav" />
+<partial name="_ProfileTabs" model='(Model.GuildId, "watch")' />
+@if (TempData["ProfileTitle"] is string title)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model='new BannerModel(TempData["ProfileKind"] as string ?? "success", title, null)' /></div>
+}
+
+<div class="hm-stack hm-stack--lg">
+    <partial name="_Watchlist" model="Model.Mine" />
+
+    <section class="hm-card hm-section hm-stack" id="suggestions" aria-labelledby="suggestions-title">
+        <div>
+            <h2 id="suggestions-title">@DashboardIcons.Render("users", cssClass: "hm-heading-icon")@T["Profile_WatchFromGroups"]</h2>
+            <p class="hm-help">@T["Profile_WatchFromGroupsHelp"]</p>
+        </div>
+        @if (Model.Groups.Count == 0)
+        {
+            <p class="hm-help">@T["Profile_NoGroups"]</p>
+        }
+        else
+        {
+            <nav class="hm-pills" aria-label="@T["Groups"]">
+                <a class="hm-pill" href="@Filter("all", Model.Kind)" aria-current="@(Model.Group == "all" ? "page" : "false")">@T["Profile_WatchAllGroups"]</a>
+                @foreach (var (id, name) in Model.Groups)
+                {
+                    <a class="hm-pill" href="@Filter(id.ToString(), Model.Kind)" aria-current="@(Model.Group == id.ToString() ? "page" : "false")">@name</a>
+                }
+            </nav>
+            <nav class="hm-pills" aria-label="@T["Media_Kind"]">
+                @foreach (string kind in ProfileWatchPage.Kinds)
+                {
+                    <a class="hm-pill" href="@Filter(Model.Group, kind)" aria-current="@(Model.Kind == kind ? "page" : "false")">@KindLabel(kind)</a>
+                }
+            </nav>
+            @if (Model.Suggestions.Count == 0)
+            {
+                <p class="hm-subtle">@T["Profile_WatchNoSuggestions"]</p>
+            }
+            else
+            {
+                <div class="hm-watch-list">
+                    @foreach (var suggestion in Model.Suggestions)
+                    {
+                        var item = suggestion.Entry.Item;
+                        var media = suggestion.Entry.Media;
+                        <article class="hm-watch-item hm-watch-item--@item.Kind">
+                            @if ((item.ImageUrl ?? media?.ImageUrl) is { } poster)
+                            {
+                                <img class="hm-watch-item__poster" src="@poster" alt="" loading="lazy" referrerpolicy="no-referrer">
+                            }
+                            else
+                            {
+                                <span class="hm-watch-item__poster hm-watch-item__poster--empty" aria-hidden="true">@Icon(item.Kind)</span>
+                            }
+                            <div class="hm-watch-item__body">
+                                <h4>
+                                    @if (item.Url is { } link) { <a href="@link" target="_blank" rel="noopener noreferrer">@item.Title</a> } else { @item.Title }
+                                </h4>
+                                @if (media is not null)
+                                {
+                                    <p class="hm-help">@Icon(item.Kind) @PollMessages.Details(media, Model.Mine.Language)</p>
+                                }
+                                <p class="hm-help">
+                                    <a href="/groups/@Model.GuildId/@suggestion.GroupId#watchlist">@suggestion.GroupName</a> ·
+                                    @T["Watch_Status_" + item.Status]@if (item.Status == WatchStatus.Watching && WatchKinds.HasEpisodes(item.Kind)) {<text> · @T["Watch_Next", item.Season, item.Episode]</text>}
+                                </p>
+                                <div class="hm-watch-item__actions">
+                                    @if (suggestion.OnMyList)
+                                    {
+                                        <span class="hm-badge hm-badge--mint">@DashboardIcons.Render("done")@T["Profile_WatchOnMyList"]</span>
+                                    }
+                                    else
+                                    {
+                                        <form method="post" action="@baseUrl">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="kind" value="@item.Kind">
+                                            <input type="hidden" name="title" value="@item.Title">
+                                            <input type="hidden" name="url" value="@item.Url">
+                                            <input type="hidden" name="source" value="@item.Source">
+                                            <input type="hidden" name="externalId" value="@item.ExternalId">
+                                            <input type="hidden" name="returnUrl" value="@returnUrl">
+                                            <button class="hm-btn hm-btn--primary hm-btn--sm">@T["Profile_WatchAddMine"]</button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        }
+    </section>
+</div>

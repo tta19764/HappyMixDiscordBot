@@ -1,0 +1,42 @@
+@model ActivityChart
+@using HappyMix.Application.Abstractions.Activity
+@{
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    string Duration(long seconds) => seconds == 0 ? "—" : seconds < 3600 ? T["Activity_Minutes", Math.Max(1, seconds / 60)].Value
+        : T["Activity_Hours", seconds / 3600, seconds % 3600 / 60].Value;
+    string Axis(double value) => Model.Unit switch
+    {
+        3600 => T["Activity_AxisHours", value.ToString("0.#", culture)].Value,
+        60 => T["Activity_Minutes", value.ToString("0.#", culture)].Value,
+        _ => value.ToString("N0", culture)
+    };
+    string Tip(ActivityDay day) => day.Day.ToString("ddd d MMM", culture) + " · "
+        + (Model.Voice ? Duration(day.VoiceSeconds) : T["Activity_MessagesCount", day.Messages].Value)
+        + (Model.ShowPeople ? " · " + T["Activity_PeopleCount", day.People].Value : "");
+    string Pct(double value) => value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    long total = Model.Days.Sum(Model.Value);
+}
+<figure class="hm-chart @(Model.Voice ? "hm-chart--voice" : "hm-chart--msg")" aria-labelledby="@Model.Id">
+    <figcaption class="hm-chart__head">
+        <span class="hm-label" id="@Model.Id">@DashboardIcons.Render(Model.Voice ? "voice" : "hash")@Model.Title</span>
+        <span class="hm-help">@T["Activity_ChartTotal", Model.Voice ? Duration(total) : total.ToString("N0", culture), Model.Voice ? Duration(Model.Days.Count == 0 ? 0 : total / Model.Days.Count) : (Model.Days.Count == 0 ? 0 : (double)total / Model.Days.Count).ToString("0.#", culture)]</span>
+    </figcaption>
+    <div class="hm-chart__plot" role="img" aria-label="@Model.Title">
+        @for (int line = ActivityChart.Lines; line >= 0; line--)
+        {
+            <div class="hm-chart__line" style="bottom:@Pct(line * 100.0 / ActivityChart.Lines)%"><span>@Axis(line * Model.Step)</span></div>
+        }
+        <div class="hm-chart__bars">
+            @foreach (var day in Model.Days)
+            {
+                <div class="hm-chart__bar" title="@Tip(day)"><span style="height:@Pct(Model.Height(day))%"></span></div>
+            }
+        </div>
+    </div>
+    <div class="hm-chart__x" aria-hidden="true">
+        @for (int index = 0; index < Model.Days.Count; index++)
+        {
+            <span>@(index % Model.LabelEvery == 0 ? Model.Days[index].Day.ToString("d MMM", culture) : "")</span>
+        }
+    </div>
+</figure>

@@ -10,8 +10,8 @@
 }
 <section class="hm-card hm-section hm-stack hm-watch" id="watchlist" aria-labelledby="watchlist-title">
     <div>
-        <h2 id="watchlist-title">@DashboardIcons.Render("watch", cssClass: "hm-heading-icon")@T["Watch_Title"]</h2>
-        <p class="hm-help">@T[board.CanEdit ? "Watch_HelpEdit" : "Watch_HelpView"]</p>
+        <h2 id="watchlist-title">@DashboardIcons.Render("watch", cssClass: "hm-heading-icon")@T[Model.Personal ? "Profile_WatchMine" : "Watch_Title"]</h2>
+        <p class="hm-help">@T[Model.Personal ? "Profile_WatchMineHelp" : board.CanEdit ? "Watch_HelpEdit" : "Watch_HelpView"]</p>
     </div>
     @if (Model.Error is not null)
     {
@@ -117,6 +117,10 @@
                             else if (item.FinishedAt is { } finished)
                             {
                                 <p class="hm-help">@DashboardIcons.Render("done")@T["Watch_FinishedOn", finished.ToLocalTime().ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture)]</p>
+                            }
+                            @if (Model.Trackers.TryGetValue(item.Id, out var trackers) && trackers.Count > 0)
+                            {
+                                <p class="hm-help">@DashboardIcons.Render("users")@T["Profile_WatchAlsoIn", string.Join(", ", trackers)]</p>
                             }
 
                             @if (board.CanEdit)

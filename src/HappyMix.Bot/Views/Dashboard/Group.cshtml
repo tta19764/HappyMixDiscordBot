@@ -22,7 +22,11 @@
 }
 
 <div class="hm-page-head">
-    <div>
+    @if (Model.ImageAt is { } imageAt)
+    {
+        <img class="hm-group-pic hm-group-pic--lg" src="@DashboardController.GroupImageUrl(Model.GuildId, group.Id, imageAt)" alt="" />
+    }
+    <div style="flex: 1">
         <nav class="hm-page-head__crumb" aria-label="@T["Breadcrumb"]"><a href="/">@T["Servers"]</a><span aria-hidden="true">/</span><a href="@Model.BackUrl">@T["Groups"]</a><span aria-hidden="true">/</span><span>@group.Name</span></nav>
         <h1>@group.Name</h1>
         <div class="hm-row" style="gap: var(--hm-space-2)">
@@ -687,6 +691,25 @@
                             <p class="hm-error" id="description-error">@DashboardIcons.Render("alert")@error</p>
                         }
                         <div><button class="hm-btn">@T["Save_description"]</button></div>
+                    </form>
+                    <form class="hm-stack hm-stack--sm" method="post" action="@Model.Url/image" enctype="multipart/form-data" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <label class="hm-label hm-group-settings__title" for="group-image">@T["Group_Image"] <span class="hm-label__opt">@T["Optional"]</span></label>
+                        <div class="hm-row" style="gap: var(--hm-space-3); align-items: center; flex-wrap: wrap">
+                            @if (Model.ImageAt is { } current)
+                            {
+                                <img class="hm-group-pic" src="@DashboardController.GroupImageUrl(Model.GuildId, group.Id, current)" alt="" />
+                            }
+                            <input class="hm-input" id="group-image" type="file" name="image" accept="image/png,image/jpeg,image/webp" />
+                        </div>
+                        <p class="hm-help">@T["Group_ImageHelp"]</p>
+                        <div class="hm-row" style="gap: var(--hm-space-2)">
+                            <button class="hm-btn">@T["Group_ImageSave"]</button>
+                            @if (Model.ImageAt is not null)
+                            {
+                                <button class="hm-btn hm-btn--ghost" name="remove" value="true" formnovalidate>@DashboardIcons.Render("trash")@T["Util_Remove"]</button>
+                            }
+                        </div>
                     </form>
                 </div>
             }

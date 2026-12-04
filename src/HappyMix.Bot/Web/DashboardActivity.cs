@@ -260,3 +260,41 @@ public sealed partial class DashboardController
     [LoggerMessage(Level = LogLevel.Information, Message = "Activity cleanup in server {GuildId} by {AdminId}: removed {Removed} {What}, skipped {Failed}")]
     private static partial void LogCleanup(ILogger logger, ulong guildId, ulong adminId, string what, int removed, int failed);
 }
+
+/// <summary>
+/// One bar chart by day (voice time or messages) with grid lines: the axis top is rounded up to a tidy step, voice in
+/// hours (or minutes when every day is under an hour).
+/// </summary>
+public sealed record ActivityChart(string Id, string Title, bool Voice, IReadOnlyList<ActivityDay> Days, bool ShowPeople = false)
+{
+    public const int Lines = 4;
+
+    public long Value(ActivityDay day) => Voice ? day.VoiceSeconds : day.Messages;
+
+    /// <summary>Seconds per axis unit: 3600 (hours), 60 (minutes) or 1 (messages).</summary>
+    public int Unit => !Voice ? 1 : Days.Count > 0 && Days.Max(day => day.VoiceSeconds) >= 3600 ? 3600 : 60;
+
+    /// <summary>Distance between grid lines, in axis units.</summary>
+    public double Step => NiceStep(Days.Count == 0 ? 0 : Days.Max(Value) / (double)Unit, Lines);
+
+    public double Top => Step * Lines;
+
+    /// <summary>Bar height in percent of the axis top.</summary>
+    public double Height(ActivityDay day) => Math.Min(100, Value(day) / (double)Unit * 100 / Top);
+
+    /// <summary>Show a date under every n-th bar so labels don't crowd: about seven labels in all.</summary>
+    public int LabelEvery => Math.Max(1, (int)Math.Ceiling(Days.Count / 7.0));
+
+    /// <summary>The smallest 1, 2 or 5 times a power of ten that fits <paramref name="max"/> in <paramref name="lines"/> steps.</summary>
+    public static double NiceStep(double max, int lines)
+    {
+        if (max <= 0)
+            return 1;
+        double raw = max / lines;
+        double power = Math.Pow(10, Math.Floor(Math.Log10(raw)));
+        foreach (double factor in new[] { 1d, 2, 5, 10 })
+            if (factor * power >= raw - 1e-9)
+                return Math.Max(factor * power, 1);
+        return 10 * power;
+    }
+}

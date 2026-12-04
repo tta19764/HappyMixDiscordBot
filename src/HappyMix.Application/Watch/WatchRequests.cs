@@ -49,6 +49,19 @@ public sealed record UpdateWatchItemCommand(GroupActor Actor, Guid GroupId, Guid
 
 public sealed record RemoveWatchItemCommand(GroupActor Actor, Guid GroupId, Guid ItemId) : ICommand<bool>;
 
+/// <summary>
+/// Each person's own watch list works like a group's, under a group id made from their Discord id. It isn't tied to a
+/// server (stored with server 0), so the same list shows in every server, and only its owner sees or changes it.
+/// </summary>
+public static class PersonalWatchlist
+{
+    private static readonly byte[] Prefix = [0x70, 0x77, 0x6C, 0x69, 0x73, 0x74, 0x00, 0x01];
+
+    public static Guid IdFor(ulong userId) => new([.. Prefix, .. BitConverter.GetBytes(userId)]);
+
+    public static bool IsPersonal(Guid groupId, ulong userId) => groupId == IdFor(userId);
+}
+
 public static class WatchKinds
 {
     public static readonly string[] All = ["series", "anime", "film"];
@@ -81,22 +94,24 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
 
     public async Task<Result<WatchBoard>> Handle(GetWatchlistQuery query, CancellationToken cancellationToken)
     {
-        if (await GroupAsync(query.Actor, query.GroupId) is not { CanViewRoster: true } group)
+        var access = await AccessAsync(query.Actor, query.GroupId);
+        if (!access.CanView)
             return Result.Failure<WatchBoard>(NotFound);
         var entries = new List<WatchEntry>();
-        foreach (var item in await store.ListAsync(query.Actor.GuildId, query.GroupId))
+        foreach (var item in await store.ListAsync(access.StoreGuild, query.GroupId))
             entries.Add(new WatchEntry(item, item.Source is { } source && item.ExternalId is { } id
                 ? await catalog.GetAsync(new MediaRef(source, id), cancellationToken) : null));
         var ordered = entries.OrderBy(entry => entry.Item.Status switch { WatchStatus.Watching => 0, WatchStatus.Planned => 1, WatchStatus.Watched => 2, _ => 3 })
             .ThenByDescending(entry => entry.Item.Status == WatchStatus.Watched ? entry.Item.FinishedAt : entry.Item.UpdatedAt).ToArray();
-        return new WatchBoard(query.GroupId, group.Summary.CanManage, ordered, catalog.SupportsFilms);
+        return new WatchBoard(query.GroupId, access.CanManage, ordered, catalog.SupportsFilms);
     }
 
     public async Task<Result<WatchItem>> Handle(AddWatchItemCommand command, CancellationToken cancellationToken)
     {
-        if (await GroupAsync(command.Actor, command.GroupId) is not { } group)
+        var access = await AccessAsync(command.Actor, command.GroupId);
+        if (!access.Found)
             return Result.Failure<WatchItem>(NotFound);
-        if (!group.Summary.CanManage)
+        if (!access.CanManage)
             return Result.Failure<WatchItem>(Forbidden);
         if (!WatchKinds.All.Contains(command.Kind))
             return Result.Failure<WatchItem>(new ErrorDescriptor("Watch.Kind", "Choose a series, film or anime."));
@@ -109,8 +124,8 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
                 command.Url is { Length: > 0 } ? "That link wasn't recognised. Add the title too." : "Search for a title, paste a link, or type a title."));
         string? link = media?.Url ?? (Uri.TryCreate(command.Url, UriKind.Absolute, out var parsed) && parsed.Scheme is "https" or "http" ? parsed.ToString() : null);
         var now = clock.UtcNow;
-        ulong addedBy = (await accountLinks.LoadAsync(command.Actor.GuildId)).Member(command.Actor.UserId);
-        return await store.AddAsync(new WatchItem(Guid.NewGuid(), command.Actor.GuildId, command.GroupId, media?.Kind is "series" or "film" or "anime" ? media.Kind : command.Kind,
+        ulong addedBy = access.StoreGuild == 0 ? command.Actor.UserId : (await accountLinks.LoadAsync(command.Actor.GuildId)).Member(command.Actor.UserId);
+        return await store.AddAsync(new WatchItem(Guid.NewGuid(), access.StoreGuild, command.GroupId, media?.Kind is "series" or "film" or "anime" ? media.Kind : command.Kind,
             title, link, media?.ImageUrl, media?.Source, media?.ExternalId, WatchStatus.Planned, 1, 1, null, addedBy, now, now, null));
     }
 
@@ -159,7 +174,7 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
     public async Task<Result<bool>> Handle(RemoveWatchItemCommand command, CancellationToken cancellationToken)
     {
         var (item, error) = await EditableAsync(command.Actor, command.GroupId, command.ItemId);
-        return item is null ? Result.Failure<bool>(error!) : await store.RemoveAsync(command.Actor.GuildId, item.Id);
+        return item is null ? Result.Failure<bool>(error!) : await store.RemoveAsync(item.GuildId, item.Id);
     }
 
     /// <summary>
@@ -196,11 +211,22 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
 
     private async Task<(WatchItem? Item, ErrorDescriptor? Error)> EditableAsync(GroupActor actor, Guid groupId, Guid itemId)
     {
-        if (await GroupAsync(actor, groupId) is not { } group || await store.GetAsync(actor.GuildId, itemId) is not { } item || item.GroupId != groupId)
+        var access = await AccessAsync(actor, groupId);
+        if (!access.Found || await store.GetAsync(access.StoreGuild, itemId) is not { } item || item.GroupId != groupId)
             return (null, NotFound);
-        return group.Summary.CanManage ? (item, null) : (null, Forbidden);
+        return access.CanManage ? (item, null) : (null, Forbidden);
     }
 
-    private async Task<GroupDetail?> GroupAsync(GroupActor actor, Guid groupId) =>
-        (await sender.Send(new GetGroupDetailQuery(actor, groupId))) is { IsSuccess: true } result ? result.Value : null;
+    /// <summary>
+    /// What the actor may do with a list: a group's follows the group's rules; their own personal list is theirs alone and
+    /// is stored with server 0.
+    /// </summary>
+    private async Task<(bool Found, bool CanView, bool CanManage, ulong StoreGuild)> AccessAsync(GroupActor actor, Guid groupId)
+    {
+        if (PersonalWatchlist.IsPersonal(groupId, actor.UserId))
+            return (true, true, true, 0);
+        return (await sender.Send(new GetGroupDetailQuery(actor, groupId))) is { IsSuccess: true } result
+            ? (true, result.Value.CanViewRoster, result.Value.Summary.CanManage, actor.GuildId)
+            : (false, false, false, actor.GuildId);
+    }
 }

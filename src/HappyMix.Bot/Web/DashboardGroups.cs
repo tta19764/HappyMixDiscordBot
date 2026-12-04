@@ -370,6 +370,7 @@ public sealed partial class DashboardController
             Live = await LoadLiveAsync(guildId, actor, group, cancellationToken),
             Stats = await LoadStatsAsync(actor, group, cancellationToken),
             Tags = (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancellationToken)).Value.GetValueOrDefault(groupId) ?? [],
+            ImageAt = (await groupImages.StampsAsync(guildId, cancellationToken)).TryGetValue(groupId, out var imageAt) ? imageAt : null,
             Watch = watch,
             Events = events,
             BoardEvents = board is null ? BoardEvents.Empty
