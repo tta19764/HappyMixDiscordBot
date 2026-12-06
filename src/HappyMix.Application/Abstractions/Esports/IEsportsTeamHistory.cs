@@ -1,0 +1,29 @@
+using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Domain.Esports;
+
+namespace HappyMix.Application.Abstractions.Esports;
+
+/// <summary>A tournament a team plays in (or is listed for).</summary>
+/// <param name="Status">"running" or "upcoming".</param>
+/// <param name="Tier">PandaScore's tier: s, a, b, c or d.</param>
+/// <param name="Prizepool">The prize as the provider writes it, like "1000000 United States Dollar".</param>
+public sealed record EsportsTournament(long Id, string Name, string LeagueName, string? SerieName, DateTimeOffset? BeginAt, DateTimeOffset? EndAt,
+    string Status, string? Tier, string? Prizepool, string? LeagueImageUrl, int Teams);
+
+/// <summary>
+/// One team's page: its last finished series (newest first) with their maps or games, its next series, and the
+/// tournaments it is in. <see cref="MapDetails"/> is false when the provider's plan doesn't give per-map details
+/// (CS2 map names and rounds), so only series scores and map winners are shown.
+/// </summary>
+public sealed record EsportsTeamHistory(EsportsTeam? Team, IReadOnlyList<EsportsMatch> Recent, IReadOnlyList<EsportsMatch> Upcoming,
+    IReadOnlyList<EsportsTournament> Tournaments, bool MapDetails);
+
+/// <summary>Past and coming series and tournaments of one esports team (PandaScore).</summary>
+public interface IEsportsTeamHistory
+{
+    /// <summary>The teams a server follows in <paramref name="game"/>: its own choice, else the deployment's default teams.</summary>
+    IReadOnlyList<long> FollowedTeams(Esport game, GuildEsportsPreferences preferences);
+
+    /// <summary>The team's last <paramref name="count"/> finished series, its next series and its tournaments.</summary>
+    Task<EsportsTeamHistory> GetAsync(Esport game, long teamId, int count, CancellationToken cancellationToken);
+}

@@ -16,4 +16,13 @@ public sealed record EsportsGame(
     /// <summary>PandaScore can report a finished game and winner before setting its completion flag.</summary>
     public bool HasResult => Complete ||
         (WinnerId is > 0 && string.Equals(Status, "finished", StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>CS2: the map's name, like "Mirage", when the provider gives game details.</summary>
+    public string? Map { get; init; }
+
+    /// <summary>CS2: rounds won by each team on this map, when the provider gives game details.</summary>
+    public IReadOnlyList<EsportsTeamResult> Rounds { get; init; } = [];
+
+    /// <summary>How long the map or game lasted, in seconds, once finished.</summary>
+    public int? LengthSeconds { get; init; }
 }

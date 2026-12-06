@@ -1,0 +1,268 @@
+@using System.Globalization
+@using HappyMix.Domain.Esports
+@model EsportsPage
+@{
+    Layout = "_DashboardLayout";
+    string gameName = Model.Game.DisplayName();
+    ViewData["Title"] = gameName + " · " + T["Esports_Title"].Value;
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "esports", Model.IsAdmin, "Esports_Title", T["Esports_Lead"]);
+    var culture = CultureInfo.CurrentCulture;
+    var zone = HappyMix.Application.Guilds.LocalTimes.FindZone(Model.TimeZone) ?? TimeZoneInfo.Utc;
+    var data = Model.Data;
+    var history = data.History;
+    long? teamId = data.Selected;
+    bool cs = Model.Game == Esport.CounterStrike2;
+    string When(DateTimeOffset? at) => at is { } value ? TimeZoneInfo.ConvertTime(value, zone).ToString("d MMM, HH:mm", culture) : T["Esports_WeekTbd"].Value;
+    string Day(DateTimeOffset? at) => at is { } value ? TimeZoneInfo.ConvertTime(value, zone).ToString("d MMM yyyy", culture) : "—";
+    string Length(int? seconds) => seconds is > 0 ? T["Esports_Minutes", (int)Math.Round(seconds.Value / 60.0)].Value : "";
+    string Tier(string? tier) => tier is { Length: > 0 } ? T["Esports_Tier", tier.ToUpperInvariant()].Value : "";
+    // The followed team's side first, then its opponent.
+    (EsportsOpponent? Us, EsportsOpponent? Them) Sides(EsportsMatch match) =>
+        (match.Opponents.FirstOrDefault(team => team.Id == teamId), match.Opponents.FirstOrDefault(team => team.Id != teamId));
+    int Score(EsportsMatch match, long? id) => match.Results.FirstOrDefault(result => result.TeamId == id)?.Score ?? 0;
+    var recent = history?.Recent ?? [];
+    int wins = recent.Count(match => match.WinnerId == teamId);
+    int losses = recent.Count(match => match.WinnerId is { } winner && winner != teamId);
+    var played = recent.SelectMany(match => match.Games.Where(game => game.HasResult)).ToArray();
+    int mapWins = played.Count(game => game.WinnerId == teamId);
+    var mapStats = played.Where(game => game.Map is not null).GroupBy(game => game.Map!)
+        .Select(group => (Map: group.Key, Played: group.Count(), Won: group.Count(game => game.WinnerId == teamId),
+            For: group.Sum(game => game.Rounds.FirstOrDefault(round => round.TeamId == teamId)?.Score ?? 0),
+            Against: group.Sum(game => game.Rounds.Where(round => round.TeamId != teamId).Sum(round => round.Score))))
+        .OrderByDescending(item => item.Played).ThenByDescending(item => item.Won).ToArray();
+}
+<partial name="_ServerNav" model="nav" />
+
+<nav class="hm-pills hm-esports__games" aria-label="@T["Esports_Title"]">
+    @foreach (var (slug, game) in EsportsPage.Games)
+    {
+        <a class="hm-pill" href="/esports/@Model.GuildId/@slug" aria-current="@(slug == Model.Slug ? "page" : "false")">@game.DisplayName()</a>
+    }
+</nav>
+
+<div class="hm-stack hm-stack--lg">
+    <section class="hm-card hm-stack" aria-labelledby="teams-title">
+        <div class="hm-card__head" style="margin: 0">
+            <h2 class="hm-card__title" id="teams-title">@DashboardIcons.Render("shield", cssClass: "hm-heading-icon")@T["Esports_Teams", gameName]</h2>
+        </div>
+        @if (data.Followed.Count == 0)
+        {
+            <p class="hm-empty-note">@T["Esports_NoTeams"]</p>
+        }
+        else
+        {
+            <nav class="hm-esteams" aria-label="@T["Esports_Teams", gameName]">
+                @foreach (var team in data.Followed)
+                {
+                    <a class="hm-esteams__team" href="@Model.Url?team=@team.Id.ToString(CultureInfo.InvariantCulture)" aria-current="@(team.Id == teamId ? "page" : "false")">
+                        @if (team.ImageUrl is not null)
+                        {
+                            <img src="@team.ImageUrl" alt="" width="28" height="28" loading="lazy" />
+                        }
+                        <span>@team.Name</span>
+                    </a>
+                }
+            </nav>
+        }
+        @if (Model.IsAdmin)
+        {
+            <p class="hm-help">@T["Esports_TeamsAdminHelp"] <a href="/settings/@Model.GuildId">@T["Esports_WeekSettings"]</a></p>
+        }
+    </section>
+
+    @if (data.Problem is not null)
+    {
+        <section class="hm-card"><p class="hm-empty-note">@T["Esports_TeamProblem"]</p></section>
+    }
+    else if (history is not null)
+    {
+        var name = history.Team?.Name ?? data.Followed.FirstOrDefault(team => team.Id == teamId)?.Name ?? "";
+        <section class="hm-card hm-stack" aria-labelledby="form-title">
+            <div class="hm-esteam__head">
+                @if (history.Team?.ImageUrl is { } logo)
+                {
+                    <img src="@logo" alt="" width="56" height="56" />
+                }
+                <div>
+                    <h2 id="form-title">@name</h2>
+                    <p class="hm-help">@T["Esports_FormLead", recent.Count]</p>
+                </div>
+            </div>
+            <div class="hm-act__tiles">
+                <div class="hm-card hm-act__tile"><span class="hm-label">@T["Esports_Series"]</span><strong>@T["Stats_WinsLosses", wins, losses]</strong></div>
+                <div class="hm-card hm-act__tile"><span class="hm-label">@T[cs ? "Esports_Maps" : "Esports_Games"]</span><strong>@T["Stats_WinsLosses", mapWins, played.Length - mapWins]</strong></div>
+                <div class="hm-card hm-act__tile"><span class="hm-label">@T["Esports_Form"]</span>
+                    <div class="hm-form" role="img" aria-label="@T["Esports_FormLabel", wins, losses]">
+                        @foreach (var match in recent.Reverse())
+                        {
+                            <span class="hm-form__@(match.WinnerId == teamId ? "w" : "l")"></span>
+                        }
+                    </div>
+                </div>
+            </div>
+            @if (mapStats.Length > 0)
+            {
+                <h3>@T["Esports_MapPool"]</h3>
+                <table class="hm-act__table hm-esmaps">
+                    <thead><tr><th>@T["Esports_Map"]</th><th>@T["Esports_Played"]</th><th>@T["Esports_WinRate"]</th><th>@T["Esports_Rounds"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in mapStats)
+                        {
+                            <tr>
+                                <td>@item.Map</td>
+                                <td>@item.Played</td>
+                                <td>@((item.Won * 100.0 / item.Played).ToString("0", culture))%</td>
+                                <td>@item.For : @item.Against</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else if (cs && !history.MapDetails)
+            {
+                <p class="hm-help">@T["Esports_NoMapDetails"]</p>
+            }
+        </section>
+
+        <section class="hm-card hm-stack" aria-labelledby="next-title">
+            <h2 id="next-title">@DashboardIcons.Render("calendar", cssClass: "hm-heading-icon")@T["Esports_Next"]</h2>
+            @if (history.Upcoming.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Esports_NoNext"]</p>
+            }
+            else
+            {
+                <ul class="hm-esseries">
+                    @foreach (var match in history.Upcoming)
+                    {
+                        var (us, them) = Sides(match);
+                        <li class="hm-esseries__item @(match.IsRunning ? "is-live" : "")">
+                            <div class="hm-esseries__row">
+                                <span class="hm-esseries__when">@When(match.BeginAt)</span>
+                                <span class="hm-esseries__teams"><b>@(us?.Name ?? name)</b><span class="hm-subtle"> vs </span><b>@(them?.Name ?? T["Esports_Tbd"].Value)</b></span>
+                                @if (match.IsRunning)
+                                {
+                                    <span class="hm-esseries__score">@Score(match, us?.Id) : @Score(match, them?.Id)</span>
+                                    <span class="hm-badge hm-badge--danger">@T["Esports_WeekLive"]</span>
+                                }
+                                @if (match.BestOf is { } bestOf)
+                                {
+                                    <span class="hm-badge">@T["Esports_BestOf", bestOf]</span>
+                                }
+                            </div>
+                            <span class="hm-esseries__event">@match.LeagueName · @match.TournamentName</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="hm-card hm-stack" aria-labelledby="tournaments-title">
+            <h2 id="tournaments-title">@DashboardIcons.Render("trophy", cssClass: "hm-heading-icon")@T["Esports_Tournaments"]</h2>
+            <p class="hm-help">@T["Esports_TournamentsLead", name]</p>
+            @if (history.Tournaments.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Esports_NoTournaments"]</p>
+            }
+            else
+            {
+                <ul class="hm-estours">
+                    @foreach (var tournament in history.Tournaments)
+                    {
+                        <li class="hm-estours__item">
+                            @if (tournament.LeagueImageUrl is not null)
+                            {
+                                <img src="@tournament.LeagueImageUrl" alt="" width="40" height="40" loading="lazy" />
+                            }
+                            <div class="hm-estours__text">
+                                <b>@tournament.LeagueName@(tournament.SerieName is { } serie && !serie.Contains(tournament.LeagueName, StringComparison.OrdinalIgnoreCase) ? " · " + serie : "")</b>
+                                <span>@(tournament.SerieName is { } full && full.Contains(tournament.LeagueName, StringComparison.OrdinalIgnoreCase) ? full + " · " : "")@tournament.Name</span>
+                                <small class="hm-help">
+                                    @Day(tournament.BeginAt) – @Day(tournament.EndAt)
+                                    @if (Tier(tournament.Tier) is { Length: > 0 } tier) { <text> · @tier</text> }
+                                    @if (tournament.Prizepool is { } prize) { <text> · @prize</text> }
+                                    @if (tournament.Teams > 0) { <text> · @T["Esports_TeamCount", tournament.Teams]</text> }
+                                </small>
+                            </div>
+                            <span class="hm-badge @(tournament.Status == "running" ? "hm-badge--danger" : "")">@T[tournament.Status == "running" ? "Esports_Running" : "Esports_Upcoming"]</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="hm-card hm-stack" aria-labelledby="recent-title">
+            <h2 id="recent-title">@DashboardIcons.Render("stats", cssClass: "hm-heading-icon")@T["Esports_Recent"]</h2>
+            @if (recent.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Esports_NoRecent"]</p>
+            }
+            else
+            {
+                <ul class="hm-esseries">
+                    @foreach (var match in recent)
+                    {
+                        var (us, them) = Sides(match);
+                        bool won = match.WinnerId == teamId;
+                        var games = match.Games.Where(game => game.HasResult).ToArray();
+                        <li class="hm-esseries__item @(won ? "is-win" : "is-loss")">
+                            <details>
+                                <summary class="hm-esseries__row">
+                                    <span class="hm-esseries__when">@Day(match.EndAt ?? match.BeginAt)</span>
+                                    <span class="hm-esseries__teams">
+                                        <b>@(us?.Name ?? name)</b><span class="hm-subtle"> vs </span>
+                                        @if (them?.ImageUrl is { } theirs)
+                                        {
+                                            <img src="@theirs" alt="" width="20" height="20" loading="lazy" />
+                                        }
+                                        <b>@(them?.Name ?? "?")</b>
+                                    </span>
+                                    <span class="hm-esseries__score">@Score(match, us?.Id) : @Score(match, them?.Id)</span>
+                                    <span class="hm-badge @(won ? "hm-badge--ok" : "hm-badge--danger")">@T[won ? "Esports_Won" : "Esports_Lost"]</span>
+                                    @DashboardIcons.Render("chevron", cssClass: "hm-esseries__chevron")
+                                </summary>
+                                <span class="hm-esseries__event">@match.LeagueName · @match.TournamentName@(Tier(match.Tier) is { Length: > 0 } tier ? " · " + tier : "")</span>
+                                @if (games.Length == 0)
+                                {
+                                    <p class="hm-help">@T["Esports_NoGames"]</p>
+                                }
+                                else
+                                {
+                                    <table class="hm-act__table hm-esgames">
+                                        <thead><tr>
+                                            <th>#</th>
+                                            @if (cs) { <th>@T["Esports_Map"]</th><th>@T["Esports_Rounds"]</th> }
+                                            <th>@T["Esports_Winner"]</th>
+                                            <th>@T["Esports_Length"]</th>
+                                        </tr></thead>
+                                        <tbody>
+                                            @foreach (var game in games)
+                                            {
+                                                var winner = match.Opponents.FirstOrDefault(team => team.Id == game.WinnerId);
+                                                <tr class="@(game.WinnerId == teamId ? "is-win" : "is-loss")">
+                                                    <td>@game.Position</td>
+                                                    @if (cs)
+                                                    {
+                                                        <td>@(game.Map ?? "—")</td>
+                                                        <td>@(game.Rounds.Count > 0 ? $"{game.Rounds.FirstOrDefault(round => round.TeamId == us?.Id)?.Score ?? 0} : {game.Rounds.FirstOrDefault(round => round.TeamId == them?.Id)?.Score ?? 0}" : "—")</td>
+                                                    }
+                                                    <td>@(winner?.Name ?? "—")</td>
+                                                    <td>@Length(game.LengthSeconds)</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                }
+                            </details>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+
+    @if (Model.Week is { } week)
+    {
+        <partial name="_EsportsWeek" model="new EsportsWeekModel(Model.GuildId, Model.IsAdmin, Model.Game, week)" />
+    }
+</div>

@@ -33,7 +33,16 @@ public sealed record DotaProfile(long AccountId, string? Persona, int? RankTier,
     public IReadOnlyList<DotaPeer> Peers { get; init; } = [];
     /// <summary>The medal once a day, kept by the bot: OpenDota only knows the current one. Oldest first.</summary>
     public IReadOnlyList<DotaRankPoint> RankHistory { get; init; } = [];
+    /// <summary>The last (up to) 20 matches of every kind, newest first, to list and filter on the card.</summary>
+    public IReadOnlyList<DotaGame> Games { get; init; } = [];
 }
+
+/// <summary>One of the last matches on a Dota 2 card.</summary>
+/// <param name="Kind">"ranked" (ranked matchmaking), "normal" (unranked matchmaking), "turbo", or "other" (custom lobbies, events, other modes).</param>
+/// <param name="Mode">The game mode as a lower-case code like all_pick, when known.</param>
+/// <param name="Party">Played in a party (with others queued together).</param>
+public sealed record DotaGame(long MatchId, DateTimeOffset StartedAt, int DurationSeconds, bool Won, string? Hero, string? Image,
+    int Kills, int Deaths, int Assists, int Gpm, int Xpm, string Kind, string? Mode, bool Party);
 
 /// <param name="Form">Newest first: W for a win, L for a loss.</param>
 /// <param name="Streak">Positive: wins in a row; negative: losses in a row.</param>

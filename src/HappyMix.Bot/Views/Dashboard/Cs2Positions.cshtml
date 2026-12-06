@@ -146,8 +146,8 @@
             <form method="post" action="@baseUrl/image" enctype="multipart/form-data" class="hm-row">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="map" value="@map">
-                <input class="hm-input" type="file" name="image" accept="image/png,image/jpeg,image/webp" required aria-label="@T["Util_MapImageTitle", UtilityMaps.NameOf(map)]">
-                <button type="submit" class="hm-btn hm-btn--primary">@T["Util_MapImageUpload"]</button>
+                @await Html.PartialAsync("_ImagePicker", new ImagePickerModel("map-image", "image", T["Util_MapImageTitle", UtilityMaps.NameOf(map)].Value, 1024, image))
+                <button type="submit" class="hm-btn hm-btn--primary" data-image-submit>@T["Util_MapImageUpload"]</button>
                 @if (image is not null)
                 {
                     <button type="submit" class="hm-btn hm-btn--ghost" name="remove" value="true" formnovalidate>@DashboardIcons.Render("trash")@T["Util_Remove"]</button>

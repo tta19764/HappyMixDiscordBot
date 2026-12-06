@@ -1,0 +1,20 @@
+{
+  "en": [
+    "**v0.1.24 · Esports page, picture window, muted time and your last Dota 2 games**\nEsports has its own page for **Counter-Strike 2** and **Dota 2** in the side panel. Pick a followed team to see its form over the last 10 matches, every recent match with its maps (CS2 map names and rounds when the data plan allows it, Dota 2 game winners and lengths), its next matches and the tournaments it plays in. The week's schedule moved there too.",
+    "**A better way to add pictures**\nGroup and map pictures now open a window: drag a picture in or choose a file, then drag and zoom to pick the square area to keep. Only PNG, JPEG and WebP files are taken.",
+    "**Muted time**\nThe Activity page and your Profile show how long people spend in voice with the microphone off (muted by themselves or a moderator, or deafened). It is counted from this update.",
+    "**Your last 20 Dota 2 games**\nDota 2 stats cards list the last 20 games of every kind, with the hero, result, K/D/A, GPM/XPM, mode and length. Chips show only ranked, unranked, Turbo or other games."
+  ],
+  "uk": [
+    "**v0.1.24 · Сторінка кіберспорту, вікно для зображень, час без мікрофона й ваші останні ігри Dota 2**\nКіберспорт отримав власну сторінку для **Counter-Strike 2** і **Dota 2** в бічній панелі. Виберіть відстежувану команду, щоб побачити її форму за останні 10 матчів, кожен недавній матч із картами (у CS2 — назви карт і раунди, якщо дозволяє тариф даних, у Dota 2 — переможці й тривалість ігор), наступні матчі та турніри, у яких вона грає. Розклад тижня теж переїхав туди.",
+    "**Зручніше додавати зображення**\nЗображення групи й карти тепер відкривають вікно: перетягніть зображення або виберіть файл, потім перетягуйте й масштабуйте, щоб вибрати квадратну ділянку. Приймаються лише файли PNG, JPEG і WebP.",
+    "**Час без мікрофона**\nСторінка «Активність» і ваш «Профіль» показують, скільки часу люди проводять у голосі з вимкненим мікрофоном (вимкнули самі, модератор або вимкнено звук). Рахується з цього оновлення.",
+    "**Ваші останні 20 ігор Dota 2**\nКартки статистики Dota 2 показують останні 20 ігор усіх типів: герой, результат, K/D/A, GPM/XPM, режим і тривалість. Фільтр показує лише рейтингові, звичайні, турбо або інші ігри."
+  ],
+  "ru": [
+    "**v0.1.24 · Страница киберспорта, окно для изображений, время без микрофона и ваши последние игры Dota 2**\nКиберспорт получил свою страницу для **Counter-Strike 2** и **Dota 2** в боковой панели. Выберите отслеживаемую команду, чтобы увидеть её форму за последние 10 матчей, каждый недавний матч с картами (в CS2 — названия карт и раунды, если позволяет тариф данных, в Dota 2 — победители и длительность игр), следующие матчи и турниры, в которых она играет. Расписание недели тоже переехало туда.",
+    "**Удобнее добавлять изображения**\nИзображения группы и карты теперь открывают окно: перетащите изображение или выберите файл, затем перетаскивайте и масштабируйте, чтобы выбрать квадратную область. Принимаются только файлы PNG, JPEG и WebP.",
+    "**Время без микрофона**\nСтраница «Активность» и ваш «Профиль» показывают, сколько времени люди проводят в голосе с выключенным микрофоном (выключили сами, модератор или выключен звук). Считается с этого обновления.",
+    "**Ваши последние 20 игр Dota 2**\nКарточки статистики Dota 2 показывают последние 20 игр всех типов: герой, результат, K/D/A, GPM/XPM, режим и длительность. Фильтр показывает только рейтинговые, обычные, турбо или другие игры."
+  ]
+}

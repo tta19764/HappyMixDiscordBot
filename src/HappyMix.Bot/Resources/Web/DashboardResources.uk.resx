@@ -1978,7 +1978,7 @@
 <data name="Guide_weekly_Title" xml:space="preserve"><value>Тижневий розклад і копіювання</value></data>
 <data name="Guide_weekly_Body" xml:space="preserve"><value>Відкрийте «Тижневий розклад» і змініть день тижня. Додайте діапазони вільного часу або «Не турбувати»: кожен діапазон має тип, а вільний час — ще й упевненість (точно чи можливо). Збережіть день; розклад повторюється щотижня. «Копіювати день» переносить години, упевненість, «Не турбувати» й часовий пояс. Вставте скопійований текст у редактор іншого дня, застосуйте його, а потім збережіть цей день. Ctrl+C і Ctrl+V працюють у полі копіювання.</value></data>
 <data name="Guide_groups_Title" xml:space="preserve"><value>Групи та спільний розклад</value></data>
-<data name="Guide_groups_Body" xml:space="preserve"><value>Створіть групу, додайте опис та ігри й запросіть учасників сервера. На сторінці групи рядок вкладок угорі перемикає огляд, доступність, учасників, події, голосування, список перегляду, ігри й налаштування. Запрошені приймають запрошення в Discord або на сайті й отримують роль групи. На дошці групи видно доступність учасників. Відкриту групу бачать усі в розділі «Відкриті для вступу»: люди просяться, а організатор їх приймає. Учасники можуть пропонувати ігри з будь-якої платформи, а організатор додає їх. Організатори й модератори керують групою. Відновлення ролей призначає їх за збереженим складом. Вихід знімає роль групи. Закриття видаляє склад і роль. «Огляд» показує групу з першого погляду: найближчу подію з тими, хто йде, і кнопками відповіді, хто вільний сьогодні й грає зараз, останню спільну гру й результати тижня, топ ігор і відкриті голосування.</value></data>
+<data name="Guide_groups_Body" xml:space="preserve"><value>Створіть групу, додайте опис та ігри й запросіть учасників сервера. На сторінці групи рядок вкладок угорі перемикає огляд, доступність, учасників, події, голосування, список перегляду, ігри й налаштування. Запрошені приймають запрошення в Discord або на сайті й отримують роль групи. На дошці групи видно доступність учасників. Відкриту групу бачать усі в розділі «Відкриті для вступу»: люди просяться, а організатор їх приймає. Учасники можуть пропонувати ігри з будь-якої платформи, а організатор додає їх. Організатори й модератори керують групою. Відновлення ролей призначає їх за збереженим складом. Вихід знімає роль групи. Закриття видаляє склад і роль. «Огляд» показує групу з першого погляду: найближчу подію з тими, хто йде, і кнопками відповіді, хто вільний сьогодні й грає зараз, останню спільну гру й результати тижня, топ ігор і відкриті голосування. Зображення групи вибирають у вікні: перетягніть його або виберіть файл PNG, JPEG чи WebP, потім перетягуйте й масштабуйте, щоб вибрати квадратну ділянку.</value></data>
 <data name="Guide_events_Title" xml:space="preserve"><value>Події та запрошення</value></data>
 <data name="Guide_events_Body" xml:space="preserve"><value>Створіть подію для групи або оберіть окремих учасників. Задайте дати, години й часовий пояс. Для повторюваної події погодьтеся один раз, щоб приєднатися до серії; відмовляйтеся чи скасовуйте участь в окремих датах, не змінюючи інших. Організатор підтверджує кожну дату, коли достатньо людей можуть прийти, і може скасувати одну дату або решту серії. Підтверджені події відображаються в доступності. Відкрийте «Сповіщення в каналі» групи чи події, щоб обрати канал або створити канал з її назвою, задати мову й час нагадування та за бажання публікувати оновлення про заплановані, підтверджені чи скасовані події. Події використовують налаштування групи, доки не отримають власні. Нагадування згадують учасників, які погодилися, та організатора лише тоді, коли їх немає в жодному голосовому каналі сервера, враховуючи пов’язані акаунти. Повторювана подія надсилає кожному одне запрошення: «Прийняти всі дати» або «Відхилити всі дати» відповідає за всю серію. Скасовані події та дати видаляються за кілька хвилин після скасування.</value></data>
 <data name="Guide_game-news_Title" xml:space="preserve"><value>Підписки на новини ігор</value></data>
@@ -2723,7 +2723,7 @@
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Виберіть правильний розклад, день і годину.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Спершу виберіть або створіть канал.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Ігрові функції</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>Сторінка «Ігрові функції» показує ігри з додатковими можливостями на цьому сервері — картками, таблицею або списком, з пошуком. Кожна гра має власну сторінку з вкладками. На вкладці статистики — ваші картки з тим самим перемикачем, що й на вкладках «Статистика» груп, кнопка «Оновити мою статистику» і, якщо запит не вдався, точна причина під «Чому?». Для Dota 2 є також мета-герої: виберіть патч, роль, ранг, порядок і мінімальну частоту вибору, а потім натисніть «Шукати». Мета-оцінка — найнижчий відсоток перемог, який герой імовірно має з огляду на кількість ігор, тож кілька вдалих ігор не виводять героя нагору; героїв, яких беруть менше ніж в 1% матчів, за замовчуванням приховано. На вкладці «Публікації в Discord» адміністратори сервера вибирають канал (або створюють #dota-meta), публікують одразу або щодня, раз на два дні чи раз на тиждень. Phasmophobia позначено як «Незабаром»: її сторінка вже є, а функції з’являться згодом. Сторінки Dota 2 і CS2 також мають «Цей тиждень»: матчі команд, за якими стежить сервер, по днях від першого дня тижня сервера; адміністратори можуть також публікувати тиждень у каналі кожної гри. Phasmophobia також має «Карти»: офіційні схованки кожної карти, де з’являється кожен проклятий предмет, і поради. Сторінка CS2 має «Гранати»: відео з лайнапами за картою, стороною, гранатою й місцем падіння; додайте там або командою /utility add.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>Сторінка «Ігрові функції» показує ігри з додатковими можливостями на цьому сервері — картками, таблицею або списком, з пошуком. Кожна гра має власну сторінку з вкладками. На вкладці статистики — ваші картки з тим самим перемикачем, що й на вкладках «Статистика» груп, кнопка «Оновити мою статистику» і, якщо запит не вдався, точна причина під «Чому?». Для Dota 2 є також мета-герої: виберіть патч, роль, ранг, порядок і мінімальну частоту вибору, а потім натисніть «Шукати». Мета-оцінка — найнижчий відсоток перемог, який герой імовірно має з огляду на кількість ігор, тож кілька вдалих ігор не виводять героя нагору; героїв, яких беруть менше ніж в 1% матчів, за замовчуванням приховано. На вкладці «Публікації в Discord» адміністратори сервера вибирають канал (або створюють #dota-meta), публікують одразу або щодня, раз на два дні чи раз на тиждень. Phasmophobia позначено як «Незабаром»: її сторінка вже є, а функції з’являться згодом. Сторінки Dota 2 і CS2 також мають «Цей тиждень»: матчі команд, за якими стежить сервер, по днях від першого дня тижня сервера; адміністратори можуть також публікувати тиждень у каналі кожної гри. Phasmophobia також має «Карти»: офіційні схованки кожної карти, де з’являється кожен проклятий предмет, і поради. Сторінка CS2 має «Гранати»: відео з лайнапами за картою, стороною, гранатою й місцем падіння; додайте там або командою /utility add. Картки Dota 2 також показують останні 20 ігор усіх типів із фільтром: лише рейтингові, звичайні, турбо або інші. Кіберспорт (тиждень, результати команд і турніри) має власну сторінку.</value></data>
 <data name="Meta_Count" xml:space="preserve"><value>Героїв на лінію</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
 <data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Мета-герої</value></data>
@@ -3270,7 +3270,7 @@
 <data name="Activity_Deleted" xml:space="preserve"><value>Видалено каналів: {0}.</value></data>
 <data name="Activity_Skipped" xml:space="preserve"><value>Пропущено {0}: вони стали активними, захищені або бот не має дозволу (Kick Members / Manage Channels і роль вище за їхню).</value></data>
 <data name="Guide_activity_Title" xml:space="preserve"><value>Активність</value></data>
-<data name="Guide_activity_Body" xml:space="preserve"><value>Адміністратори бачать, скільки часу кожен учасник і голосовий канал проводить у голосі та скільки повідомлень має кожен учасник і канал — за 7, 30, 90 днів або весь час, з графіком за днями й таблицями з сортуванням. Зберігаються лише числа, а не те, що люди пишуть. «Очищення» показує учасників і канали без активності за вибраний період (боти, власник, адміністратори й важливі канали сервера не показуються), щоб вигнати учасників (не бан) або видалити канали після підтвердження.</value></data>
+<data name="Guide_activity_Body" xml:space="preserve"><value>Адміністратори бачать, скільки часу кожен учасник і голосовий канал проводить у голосі та скільки повідомлень має кожен учасник і канал — за 7, 30, 90 днів або весь час, з графіком за днями й таблицями з сортуванням. Зберігаються лише числа, а не те, що люди пишуть. «Очищення» показує учасників і канали без активності за вибраний період (боти, власник, адміністратори й важливі канали сервера не показуються), щоб вигнати учасників (не бан) або видалити канали після підтвердження. Час у голосі з вимкненим мікрофоном (вимкнув сам, модератор або вимкнено звук) показано окремим стовпцем і в кожному профілі.</value></data>
 <data name="Members_Title" xml:space="preserve"><value>Учасники</value></data>
 <data name="Members_Lead" xml:space="preserve"><value>Усі на сервері ({0}): хто вільний, у що хочуть грати й у кого скоро день народження.</value></data>
 <data name="Members_Tab_availability" xml:space="preserve"><value>Доступність</value></data>
@@ -3343,4 +3343,68 @@
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Повідомлення про дні народження вимкнено.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сьогодні день народження у {0} на сервері {1}.</value></data>
 <data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 У {0} на сервері {1} день народження {2} (через {3} дн.).</value></data>
+<data name="Image_Choose" xml:space="preserve"><value>Вибрати зображення</value></data>
+<data name="Image_DropHint" xml:space="preserve"><value>або перетягніть зображення на попередній перегляд</value></data>
+<data name="Image_DropTitle" xml:space="preserve"><value>Перетягніть зображення сюди</value></data>
+<data name="Image_Types" xml:space="preserve"><value>PNG, JPEG або WebP</value></data>
+<data name="Image_Browse" xml:space="preserve"><value>Вибрати файл</value></data>
+<data name="Image_CropHelp" xml:space="preserve"><value>Перетягуйте зображення, щоб вибрати потрібну ділянку; масштабуйте повзунком, коліщатком миші або + і −.</value></data>
+<data name="Image_Zoom" xml:space="preserve"><value>Масштаб</value></data>
+<data name="Image_Another" xml:space="preserve"><value>Вибрати інше</value></data>
+<data name="Image_Use" xml:space="preserve"><value>Використати цю ділянку</value></data>
+<data name="Image_ErrorType" xml:space="preserve"><value>Можна використати лише зображення PNG, JPEG або WebP (.png, .jpg, .jpeg, .webp).</value></data>
+<data name="Image_ErrorRead" xml:space="preserve"><value>Цей файл не вдалося прочитати як зображення. Спробуйте інший.</value></data>
+<data name="Image_ErrorBig" xml:space="preserve"><value>Зображення завелике (понад 20 МБ).</value></data>
+<data name="Activity_Muted" xml:space="preserve"><value>Без мікрофона</value></data>
+<data name="Activity_MutedHelp" xml:space="preserve"><value>Час у голосі з вимкненим мікрофоном (вимкнув сам, модератор або вимкнено звук). Рахується з цього оновлення.</value></data>
+<data name="Activity_MutedShare" xml:space="preserve"><value>{0}% часу в голосі</value></data>
+<data name="Dota_Games" xml:space="preserve"><value>Останні {0} ігор</value></data>
+<data name="Dota_GamesFilter" xml:space="preserve"><value>Тип гри</value></data>
+<data name="Dota_Games_all" xml:space="preserve"><value>Усі</value></data>
+<data name="Dota_Games_ranked" xml:space="preserve"><value>Рейтингові</value></data>
+<data name="Dota_Games_normal" xml:space="preserve"><value>Звичайні</value></data>
+<data name="Dota_Games_turbo" xml:space="preserve"><value>Турбо</value></data>
+<data name="Dota_Games_other" xml:space="preserve"><value>Інші</value></data>
+<data name="Dota_GameWon" xml:space="preserve"><value>Перемога</value></data>
+<data name="Dota_GameLost" xml:space="preserve"><value>Поразка</value></data>
+<data name="Dota_GameOpen" xml:space="preserve"><value>Відкрити матч на OpenDota</value></data>
+<data name="Esports_Title" xml:space="preserve"><value>Кіберспорт</value></data>
+<data name="Esports_Lead" xml:space="preserve"><value>Відстежувані команди: результати з картами, наступні матчі, турніри й розклад тижня.</value></data>
+<data name="Esports_Teams" xml:space="preserve"><value>Відстежувані команди {0}</value></data>
+<data name="Esports_NoTeams" xml:space="preserve"><value>Цей сервер не відстежує команд у цій грі.</value></data>
+<data name="Esports_TeamsAdminHelp" xml:space="preserve"><value>Відстежувані команди вибирають у</value></data>
+<data name="Esports_TeamProblem" xml:space="preserve"><value>Не вдалося завантажити матчі команди. Спробуйте пізніше.</value></data>
+<data name="Esports_FormLead" xml:space="preserve"><value>За останні {0} завершених матчів.</value></data>
+<data name="Esports_Series" xml:space="preserve"><value>Матчі</value></data>
+<data name="Esports_Maps" xml:space="preserve"><value>Карти</value></data>
+<data name="Esports_Games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Esports_Form" xml:space="preserve"><value>Форма</value></data>
+<data name="Esports_FormLabel" xml:space="preserve"><value>{0} перемог, {1} поразок, від найстаріших</value></data>
+<data name="Esports_MapPool" xml:space="preserve"><value>Зіграні карти</value></data>
+<data name="Esports_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Esports_Played" xml:space="preserve"><value>Зіграно</value></data>
+<data name="Esports_WinRate" xml:space="preserve"><value>Відсоток перемог</value></data>
+<data name="Esports_Rounds" xml:space="preserve"><value>Раунди</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Назви карт і раунди потребують історичного тарифу PandaScore, тому показано лише рахунки й переможців карт.</value></data>
+<data name="Esports_Next" xml:space="preserve"><value>Наступні матчі</value></data>
+<data name="Esports_NoNext" xml:space="preserve"><value>Матчів поки не заплановано.</value></data>
+<data name="Esports_Tbd" xml:space="preserve"><value>Буде визначено</value></data>
+<data name="Esports_BestOf" xml:space="preserve"><value>Bo{0}</value></data>
+<data name="Esports_Tournaments" xml:space="preserve"><value>Турніри</value></data>
+<data name="Esports_TournamentsLead" xml:space="preserve"><value>Поточні й майбутні турніри, у яких грає {0}.</value></data>
+<data name="Esports_NoTournaments" xml:space="preserve"><value>Поточних чи майбутніх турнірів не знайдено.</value></data>
+<data name="Esports_Tier" xml:space="preserve"><value>Рівень {0}</value></data>
+<data name="Esports_TeamCount" xml:space="preserve"><value>команд: {0}</value></data>
+<data name="Esports_Running" xml:space="preserve"><value>Триває</value></data>
+<data name="Esports_Upcoming" xml:space="preserve"><value>Незабаром</value></data>
+<data name="Esports_Recent" xml:space="preserve"><value>Останні результати</value></data>
+<data name="Esports_NoRecent" xml:space="preserve"><value>Завершених матчів ще немає.</value></data>
+<data name="Esports_Won" xml:space="preserve"><value>Перемога</value></data>
+<data name="Esports_Lost" xml:space="preserve"><value>Поразка</value></data>
+<data name="Esports_NoGames" xml:space="preserve"><value>Немає результатів карт для цього матчу.</value></data>
+<data name="Esports_Winner" xml:space="preserve"><value>Переможець</value></data>
+<data name="Esports_Length" xml:space="preserve"><value>Тривалість</value></data>
+<data name="Esports_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Guide_esports_Title" xml:space="preserve"><value>Кіберспорт</value></data>
+<data name="Guide_esports_Body" xml:space="preserve"><value>Кожна кіберспортивна гра (Counter-Strike 2 і Dota 2) має власну сторінку. Виберіть одну з відстежуваних команд сервера, щоб побачити її форму за останні 10 матчів, кожен недавній матч із картами (у CS2 — назви карт і раунди, якщо дозволяє тариф PandaScore; у Dota 2 — переможці й тривалість ігор), наступні матчі та поточні й майбутні турніри, у яких вона грає. Сторінка також показує кіберспортивний тиждень сервера для цієї гри. Адміністратори вибирають команди в налаштуваннях.</value></data>
 </root>

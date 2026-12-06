@@ -1978,7 +1978,7 @@
 <data name="Guide_weekly_Title" xml:space="preserve"><value>Weekly timetable and copying</value></data>
 <data name="Guide_weekly_Body" xml:space="preserve"><value>Open Weekly timetable and edit a weekday. Add free time or do-not-disturb ranges: each range has a type, and free time also has a certainty (Definite or Tentative). Save the day; the schedule repeats weekly. Copy day includes hours, certainty, do not disturb and time zone. Paste the copied text into another day’s editor, apply it, then save that day. Ctrl+C and Ctrl+V work in the copy field.</value></data>
 <data name="Guide_groups_Title" xml:space="preserve"><value>Groups and shared availability</value></data>
-<data name="Guide_groups_Body" xml:space="preserve"><value>Create a group, add its description and games, and invite server members. Inside a group, the tab row at the top switches between Overview, Availability, Members, Events, Votes, Watchlist, Games and Settings. Invitees accept in Discord or the dashboard to join and receive the group role. The group board shows members’ availability. An open group is listed for everyone under “Open to join”: people ask to join and the organizer lets them in. Members can suggest games, found on any platform, for the organizer to add. Organizers and moderators manage the group. Role repair restores roles from saved membership. Leaving removes your group role. Closing a group deletes its membership records and role. Overview shows the group at a glance: the next event with who's going and buttons to answer, who's free today and playing now, the latest game together and the week's record, the top games and open votes.</value></data>
+<data name="Guide_groups_Body" xml:space="preserve"><value>Create a group, add its description and games, and invite server members. Inside a group, the tab row at the top switches between Overview, Availability, Members, Events, Votes, Watchlist, Games and Settings. Invitees accept in Discord or the dashboard to join and receive the group role. The group board shows members’ availability. An open group is listed for everyone under “Open to join”: people ask to join and the organizer lets them in. Members can suggest games, found on any platform, for the organizer to add. Organizers and moderators manage the group. Role repair restores roles from saved membership. Leaving removes your group role. Closing a group deletes its membership records and role. Overview shows the group at a glance: the next event with who's going and buttons to answer, who's free today and playing now, the latest game together and the week's record, the top games and open votes. A group picture is chosen in a window: drop it or pick a PNG, JPEG or WebP file, then drag and zoom to choose the square area to keep.</value></data>
 <data name="Guide_events_Title" xml:space="preserve"><value>Events and invitations</value></data>
 <data name="Guide_events_Body" xml:space="preserve"><value>Create an event for a group or choose individual members. Set its dates, hours and time zone. For a recurring event, accept once to join the series; decline or withdraw from individual dates without changing the others. The organizer confirms each date when enough people can attend, and can cancel one date or the remaining series. Confirmed events appear in availability. Open Channel notifications on a group or event to choose or create a channel named after it, set the language and reminder lead time, and optionally post updates when events are scheduled, confirmed or canceled. Events use their group’s settings until they get their own. Reminders mention accepted participants and the organizer only when they are absent from every server voice channel, including linked accounts. A repeating event sends each person one invitation: Accept all dates or Decline all dates answers the whole series. Canceled events and dates are erased a few minutes after cancellation.</value></data>
 <data name="Guide_game-news_Title" xml:space="preserve"><value>Game news subscriptions</value></data>
@@ -2723,7 +2723,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Meta_Err_Schedule" xml:space="preserve"><value>Choose a valid schedule, day and hour.</value></data>
 <data name="Meta_Err_Channel" xml:space="preserve"><value>Choose or create a channel first.</value></data>
 <data name="Guide_features_Title" xml:space="preserve"><value>Game features</value></data>
-<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week. Dota 2 and CS2 pages also have This week: the followed teams’ matches day by day, from the day the server’s week starts; admins can also have the week posted in each game’s esports channel. Phasmophobia also has Maps: each map’s official hiding spots, where every cursed possession spawns and tips. The CS2 page has Utility: lineup videos by map, side, grenade and landing spot; add one there or with /utility add.</value></data>
+<data name="Guide_features_Body" xml:space="preserve"><value>The Game features page lists the games that have extras on this server, as cards, a table or a list, with a search. Each game has its own page with tabs. Your stats tab shows your cards with the same switch as on group Stats tabs, a Refresh me button and, when a lookup fails, the exact reason under “Why?”. Dota 2 also has Meta heroes: pick the patch, role, rank, order and minimum pick rate, then press Search. The meta score is the lowest win rate a hero is likely to have given its number of games, so a few lucky games don't top the list; heroes picked in under 1% of matches are hidden by default. On Posting in Discord, server admins choose a channel (or create #dota-meta), post right away or set it to post every day, every two days or once a week. Dota 2 and CS2 pages also have This week: the followed teams’ matches day by day, from the day the server’s week starts; admins can also have the week posted in each game’s esports channel. Phasmophobia also has Maps: each map’s official hiding spots, where every cursed possession spawns and tips. The CS2 page has Utility: lineup videos by map, side, grenade and landing spot; add one there or with /utility add. Dota 2 cards also list the last 20 games of every kind, with chips to show only ranked, unranked, Turbo or other games. Esports (the week, team results and tournaments) has its own page.</value></data>
 
 <data name="Meta_Count" xml:space="preserve"><value>Heroes per lane</value></data>
 <data name="Meta_TopN" xml:space="preserve"><value>Top {0}</value></data>
@@ -3272,7 +3272,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Activity_Deleted" xml:space="preserve"><value>Deleted {0} channels.</value></data>
 <data name="Activity_Skipped" xml:space="preserve"><value>{0} were skipped: they became active, are protected, or the bot lacks permission (Kick Members / Manage Channels, and a role above theirs).</value></data>
 <data name="Guide_activity_Title" xml:space="preserve"><value>Activity</value></data>
-<data name="Guide_activity_Body" xml:space="preserve"><value>Administrators see how much time each member and voice channel spends in voice, and how many messages each member and channel has, for 7, 30 or 90 days or all time, with a chart by day and sortable tables. Only counts are kept, never what people write. Cleanup lists members and channels with no activity for a chosen period (bots, the owner, administrators and the server’s important channels are left out), so you can remove members (kick, not ban) or delete channels after a confirmation.</value></data>
+<data name="Guide_activity_Body" xml:space="preserve"><value>Administrators see how much time each member and voice channel spends in voice, and how many messages each member and channel has, for 7, 30 or 90 days or all time, with a chart by day and sortable tables. Only counts are kept, never what people write. Cleanup lists members and channels with no activity for a chosen period (bots, the owner, administrators and the server’s important channels are left out), so you can remove members (kick, not ban) or delete channels after a confirmation. Time spent muted in voice (by themself or a moderator, or deafened) is shown as its own column and on each Profile.</value></data>
 <data name="Members_Title" xml:space="preserve"><value>Members</value></data>
 <data name="Members_Lead" xml:space="preserve"><value>Everyone on the server ({0}): who’s free, what they want to play and whose birthday is coming.</value></data>
 <data name="Members_Tab_availability" xml:space="preserve"><value>Availability</value></data>
@@ -3345,4 +3345,68 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Birthday messages are off.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Today is the birthday of {0} in {1}.</value></data>
 <data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 {0} in {1} will have a birthday on {2} (in {3} day(s)).</value></data>
+<data name="Image_Choose" xml:space="preserve"><value>Choose picture</value></data>
+<data name="Image_DropHint" xml:space="preserve"><value>or drop a picture on the preview</value></data>
+<data name="Image_DropTitle" xml:space="preserve"><value>Drag a picture here</value></data>
+<data name="Image_Types" xml:space="preserve"><value>PNG, JPEG or WebP</value></data>
+<data name="Image_Browse" xml:space="preserve"><value>Choose a file</value></data>
+<data name="Image_CropHelp" xml:space="preserve"><value>Drag the picture to choose the area to keep; zoom with the slider, the mouse wheel or + and −.</value></data>
+<data name="Image_Zoom" xml:space="preserve"><value>Zoom</value></data>
+<data name="Image_Another" xml:space="preserve"><value>Choose another</value></data>
+<data name="Image_Use" xml:space="preserve"><value>Use this area</value></data>
+<data name="Image_ErrorType" xml:space="preserve"><value>Only PNG, JPEG or WebP pictures (.png, .jpg, .jpeg, .webp) can be used.</value></data>
+<data name="Image_ErrorRead" xml:space="preserve"><value>This file couldn’t be read as a picture. Try another one.</value></data>
+<data name="Image_ErrorBig" xml:space="preserve"><value>The picture is too large (over 20 MB).</value></data>
+<data name="Activity_Muted" xml:space="preserve"><value>Muted</value></data>
+<data name="Activity_MutedHelp" xml:space="preserve"><value>Time in voice with the microphone off (muted by themself or a moderator, or deafened). Counted since this update.</value></data>
+<data name="Activity_MutedShare" xml:space="preserve"><value>{0}% of voice time</value></data>
+<data name="Dota_Games" xml:space="preserve"><value>Last {0} games</value></data>
+<data name="Dota_GamesFilter" xml:space="preserve"><value>Game type</value></data>
+<data name="Dota_Games_all" xml:space="preserve"><value>All</value></data>
+<data name="Dota_Games_ranked" xml:space="preserve"><value>Ranked</value></data>
+<data name="Dota_Games_normal" xml:space="preserve"><value>Unranked</value></data>
+<data name="Dota_Games_turbo" xml:space="preserve"><value>Turbo</value></data>
+<data name="Dota_Games_other" xml:space="preserve"><value>Other</value></data>
+<data name="Dota_GameWon" xml:space="preserve"><value>Won</value></data>
+<data name="Dota_GameLost" xml:space="preserve"><value>Lost</value></data>
+<data name="Dota_GameOpen" xml:space="preserve"><value>Open the match on OpenDota</value></data>
+<data name="Esports_Title" xml:space="preserve"><value>Esports</value></data>
+<data name="Esports_Lead" xml:space="preserve"><value>Followed teams: their results with maps, next matches, tournaments and this week’s schedule.</value></data>
+<data name="Esports_Teams" xml:space="preserve"><value>Followed {0} teams</value></data>
+<data name="Esports_NoTeams" xml:space="preserve"><value>This server follows no teams in this game.</value></data>
+<data name="Esports_TeamsAdminHelp" xml:space="preserve"><value>Choose the followed teams in</value></data>
+<data name="Esports_TeamProblem" xml:space="preserve"><value>The team’s matches couldn’t be loaded right now. Try again later.</value></data>
+<data name="Esports_FormLead" xml:space="preserve"><value>Over the last {0} finished matches.</value></data>
+<data name="Esports_Series" xml:space="preserve"><value>Matches</value></data>
+<data name="Esports_Maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Esports_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Esports_Form" xml:space="preserve"><value>Form</value></data>
+<data name="Esports_FormLabel" xml:space="preserve"><value>{0} wins, {1} losses, oldest first</value></data>
+<data name="Esports_MapPool" xml:space="preserve"><value>Maps played</value></data>
+<data name="Esports_Map" xml:space="preserve"><value>Map</value></data>
+<data name="Esports_Played" xml:space="preserve"><value>Played</value></data>
+<data name="Esports_WinRate" xml:space="preserve"><value>Win rate</value></data>
+<data name="Esports_Rounds" xml:space="preserve"><value>Rounds</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Map names and rounds need PandaScore’s historical plan, so only scores and map winners are shown.</value></data>
+<data name="Esports_Next" xml:space="preserve"><value>Next matches</value></data>
+<data name="Esports_NoNext" xml:space="preserve"><value>No matches scheduled yet.</value></data>
+<data name="Esports_Tbd" xml:space="preserve"><value>TBD</value></data>
+<data name="Esports_BestOf" xml:space="preserve"><value>Bo{0}</value></data>
+<data name="Esports_Tournaments" xml:space="preserve"><value>Tournaments</value></data>
+<data name="Esports_TournamentsLead" xml:space="preserve"><value>Running and coming tournaments {0} takes part in.</value></data>
+<data name="Esports_NoTournaments" xml:space="preserve"><value>No running or coming tournaments are known.</value></data>
+<data name="Esports_Tier" xml:space="preserve"><value>Tier {0}</value></data>
+<data name="Esports_TeamCount" xml:space="preserve"><value>{0} teams</value></data>
+<data name="Esports_Running" xml:space="preserve"><value>Running</value></data>
+<data name="Esports_Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+<data name="Esports_Recent" xml:space="preserve"><value>Recent results</value></data>
+<data name="Esports_NoRecent" xml:space="preserve"><value>No finished matches yet.</value></data>
+<data name="Esports_Won" xml:space="preserve"><value>Won</value></data>
+<data name="Esports_Lost" xml:space="preserve"><value>Lost</value></data>
+<data name="Esports_NoGames" xml:space="preserve"><value>No map results for this match.</value></data>
+<data name="Esports_Winner" xml:space="preserve"><value>Winner</value></data>
+<data name="Esports_Length" xml:space="preserve"><value>Length</value></data>
+<data name="Esports_Minutes" xml:space="preserve"><value>{0} min</value></data>
+<data name="Guide_esports_Title" xml:space="preserve"><value>Esports</value></data>
+<data name="Guide_esports_Body" xml:space="preserve"><value>Each esports game (Counter-Strike 2 and Dota 2) has its own page. Pick one of the server’s followed teams to see its form over the last 10 matches, every recent match with its maps (map names and rounds in CS2 when the PandaScore plan allows it; game winners and lengths in Dota 2), its next matches and the running and coming tournaments it takes part in. The page also shows the server’s esports week for that game. Administrators choose the teams in Settings.</value></data>
 </root>

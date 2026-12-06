@@ -114,9 +114,10 @@
                     <thead><tr>
                         <th><button type="button" data-act-sort="0" data-type="text">@T["Activity_Member"]</button></th>
                         <th><button type="button" data-act-sort="1" data-type="num" aria-sort="descending">@T["Activity_VoiceTime"]</button></th>
-                        <th><button type="button" data-act-sort="2" data-type="num">@T["Activity_Messages"]</button></th>
-                        <th><button type="button" data-act-sort="3" data-type="num">@T["Activity_LastSeen"]</button></th>
-                        <th><button type="button" data-act-sort="4" data-type="num">@T["Activity_Joined"]</button></th>
+                        <th><button type="button" data-act-sort="2" data-type="num" title="@T["Activity_MutedHelp"]">@T["Activity_Muted"]</button></th>
+                        <th><button type="button" data-act-sort="3" data-type="num">@T["Activity_Messages"]</button></th>
+                        <th><button type="button" data-act-sort="4" data-type="num">@T["Activity_LastSeen"]</button></th>
+                        <th><button type="button" data-act-sort="5" data-type="num">@T["Activity_Joined"]</button></th>
                     </tr></thead>
                     <tbody>
                         @foreach (var member in Model.Members.OrderByDescending(member => member.VoiceSeconds).ThenByDescending(member => member.Messages))
@@ -125,6 +126,7 @@
                                 <td data-v="@member.Name"><span class="hm-act__who">@if (member.AvatarUrl is not null) { <img src="@member.AvatarUrl" alt="" width="24" height="24" loading="lazy"> }@member.Name
                                     @if (member.IsBot) { <span class="hm-badge">@T["Activity_Bot"]</span> }</span></td>
                                 <td data-v="@member.VoiceSeconds">@Duration(member.VoiceSeconds)</td>
+                                <td data-v="@member.MutedSeconds">@(member.MutedSeconds > 0 ? Duration(member.MutedSeconds) : "—")</td>
                                 <td data-v="@member.Messages">@member.Messages.ToString("N0")</td>
                                 <td data-v="@(member.LastSeen?.ToUnixTimeSeconds() ?? 0)">@Seen(member.LastSeen)</td>
                                 <td data-v="@(member.JoinedAt?.ToUnixTimeSeconds() ?? 0)">@Day(member.JoinedAt)</td>

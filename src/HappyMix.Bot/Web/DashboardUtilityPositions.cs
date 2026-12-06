@@ -91,7 +91,7 @@ public sealed partial class DashboardController
             await store.SetMapImageAsync(guildId, mapId, null, null, HttpContext.RequestAborted);
             return PositionsDone(guildId, mapId, text["Util_MapImageRemoved"].Value, false);
         }
-        if (image is null || image.Length == 0 || image.Length > MaxMapImageBytes)
+        if (image is null || image.Length == 0 || image.Length > MaxMapImageBytes || !ImageNameAllowed(image.FileName))
             return PositionsDone(guildId, mapId, text["Util_MapImageInvalid"].Value, true);
         using var buffer = new MemoryStream();
         await image.CopyToAsync(buffer, HttpContext.RequestAborted);
@@ -115,6 +115,10 @@ public sealed partial class DashboardController
     }
 
     /// <summary>The picture's type from its first bytes (PNG, JPEG or WebP); null for anything else.</summary>
+    /// <summary>Picture files are taken only with a PNG, JPEG or WebP extension (the content is checked too, by <see cref="ImageType"/>).</summary>
+    internal static bool ImageNameAllowed(string? fileName) =>
+        Path.GetExtension(fileName ?? "").ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".webp";
+
     internal static string? ImageType(ReadOnlySpan<byte> data) =>
         data.Length > 12 && data[..8].SequenceEqual(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }) ? "image/png"
         : data.Length > 3 && data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF ? "image/jpeg"

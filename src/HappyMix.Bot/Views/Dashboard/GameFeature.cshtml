@@ -52,10 +52,8 @@
 
 <nav class="hm-gtabs" aria-label="@Model.Game.Name" data-group-tabs data-default-tab="@Model.DefaultTab">
     <a class="hm-tab-c-stats" href="#stats" data-tab="stats">@DashboardIcons.Render("stats")@T["Features_MyStats"]</a>
-    @if (Model.Week is not null)
-    {
-        <a class="hm-tab-c-week" href="#week" data-tab="week">@DashboardIcons.Render("calendar")@T["Esports_WeekTab"]</a>
-    }
+    @* Esports (the week, followed teams' results and tournaments) is its own page. *@
+    <a class="hm-tab-c-week" href="/esports/@Model.GuildId/@Model.Game.Key">@DashboardIcons.Render("shield")@T["Esports_Title"]</a>
     @if (Model.Game == GameFeatureCatalog.Cs2)
     {
         @* The utility library is its own page. *@
@@ -73,66 +71,6 @@
 </nav>
 
 <div class="hm-stack hm-stack--lg">
-    @if (Model.Week is { } week)
-    {
-        var esport = dota ? HappyMix.Domain.Esports.Esport.Dota2 : HappyMix.Domain.Esports.Esport.CounterStrike2;
-        var weekZone = HappyMix.Application.Guilds.LocalTimes.FindZone(week.TimeZone) ?? TimeZoneInfo.Utc;
-        var byDay = week.For(esport).GroupBy(match => match.BeginAt is { } at ? DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, weekZone).DateTime) : week.Start).ToArray();
-        <section class="hm-card hm-stack hm-esweek" id="week" aria-labelledby="week-title" data-group-panel="week">
-            <div>
-                <h2 id="week-title">@DashboardIcons.Render("calendar", cssClass: "hm-heading-icon")@T["Esports_WeekTitle"]</h2>
-                <p class="hm-help">@T["Esports_WeekLead", week.Start.ToString("d MMM", culture), week.End.ToString("d MMM", culture)]</p>
-            </div>
-            @if (week.Problem is not null)
-            {
-                <p class="hm-empty-note">@T["Esports_WeekProblem"]</p>
-            }
-            else if (byDay.Length == 0)
-            {
-                <p class="hm-empty-note">@T["Esports_WeekNone"]</p>
-            }
-            @foreach (var day in byDay)
-            {
-                <div class="hm-esweek__day">
-                    <h3>@culture.TextInfo.ToTitleCase(day.Key.ToString("dddd d MMMM", culture))</h3>
-                    <ul class="hm-esweek__list">
-                        @foreach (var match in day)
-                        {
-                            var opponents = match.Opponents.ToArray();
-                            var scores = match.Results.ToArray();
-                            <li class="hm-esweek__match @(match.IsRunning ? "is-live" : match.IsFinished ? "is-done" : "")">
-                                <span class="hm-esweek__time">@(match.BeginAt is { } at ? TimeZoneInfo.ConvertTime(at, weekZone).ToString("HH:mm", culture) : T["Esports_WeekTbd"].Value)</span>
-                                <span class="hm-esweek__teams">
-                                    @if (opponents.Length == 2)
-                                    {
-                                        <b>@opponents[0].Name</b><span class="hm-subtle"> vs </span><b>@opponents[1].Name</b>
-                                    }
-                                    else
-                                    {
-                                        <b>@match.Name</b>
-                                    }
-                                </span>
-                                @if (scores.Length == 2 && (match.IsFinished || match.IsRunning))
-                                {
-                                    <span class="hm-esweek__score">@scores[0].Score : @scores[1].Score</span>
-                                }
-                                @if (match.IsRunning)
-                                {
-                                    <span class="hm-badge hm-badge--danger">@T["Esports_WeekLive"]</span>
-                                }
-                                <span class="hm-esweek__league">@match.LeagueName</span>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            }
-            @if (Model.IsAdmin)
-            {
-                <p class="hm-help">@T["Esports_WeekAdminHelp"] <a href="/settings/@Model.GuildId">@T["Esports_WeekSettings"]</a></p>
-            }
-        </section>
-    }
-
     <section class="hm-card hm-stack hm-stats" id="stats" aria-labelledby="stats-title" data-group-panel="stats">
         <div>
             <h2 id="stats-title">@DashboardIcons.Render("stats", cssClass: "hm-heading-icon")@T["Features_MyStats"]</h2>
