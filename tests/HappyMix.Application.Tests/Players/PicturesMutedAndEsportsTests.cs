@@ -93,6 +93,14 @@ public sealed class PicturesMutedAndEsportsTests
         Assert.Equal([2L], PandaScoreTeamHistory.Played(all).Select(item => item.Id));
         Assert.Equal(new DateTimeOffset(2026, 12, 9, 18, 0, 0, TimeSpan.Zero), all.Single(item => item.Id == 4).BeginAt);
 
+        // Details add the map and rounds to the list's maps; a map without details keeps its winner and length.
+        var merged = PandaScoreTeamHistory.WithMaps(series.Games, PandaScoreTeamHistory.ParseGames(details.RootElement));
+        Assert.Equal([("Mirage", 2400), ((string?)null, 2100)], merged.Select(game => (game.Map, game.LengthSeconds!.Value)));
+        Assert.Equal(13, merged[0].Rounds.Single(round => round.TeamId == 1).Score);
+        // csgo/games/{id} answers with one game, not a list.
+        using var single = JsonDocument.Parse("""{"id":12,"position":2,"status":"finished","map":{"name":"Nuke"},"winner":{"id":2}}""");
+        Assert.Equal("Nuke", Assert.Single(PandaScoreTeamHistory.ParseGames(single.RootElement)).Map);
+
         var map = Assert.Single(PandaScoreTeamHistory.ParseGames(details.RootElement));
         Assert.Equal(("Mirage", 13, 9), (map.Map, map.Rounds.Single(round => round.TeamId == 1).Score, map.Rounds.Single(round => round.TeamId == 2).Score));
     }

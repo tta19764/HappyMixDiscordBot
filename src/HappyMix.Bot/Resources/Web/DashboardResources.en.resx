@@ -3387,7 +3387,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Esports_Played" xml:space="preserve"><value>Played</value></data>
 <data name="Esports_WinRate" xml:space="preserve"><value>Win rate</value></data>
 <data name="Esports_Rounds" xml:space="preserve"><value>Rounds</value></data>
-<data name="Esports_NoMapDetails" xml:space="preserve"><value>Map names and rounds need PandaScore’s historical plan, so only scores and map winners are shown.</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Map names and rounds aren’t available from PandaScore for these matches: they need its historical plan, so only scores, map winners and lengths are shown. Administrators see PandaScore’s answer on the Logs page.</value></data>
 <data name="Esports_Next" xml:space="preserve"><value>Next matches</value></data>
 <data name="Esports_NoNext" xml:space="preserve"><value>No matches scheduled yet.</value></data>
 <data name="Esports_Tbd" xml:space="preserve"><value>TBD</value></data>

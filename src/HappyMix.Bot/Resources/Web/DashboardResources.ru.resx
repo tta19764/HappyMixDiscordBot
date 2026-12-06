@@ -3385,7 +3385,7 @@
 <data name="Esports_Played" xml:space="preserve"><value>Сыграно</value></data>
 <data name="Esports_WinRate" xml:space="preserve"><value>Процент побед</value></data>
 <data name="Esports_Rounds" xml:space="preserve"><value>Раунды</value></data>
-<data name="Esports_NoMapDetails" xml:space="preserve"><value>Названия карт и раунды требуют исторического тарифа PandaScore, поэтому показаны только счета и победители карт.</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Названия карт и раунды для этих матчей PandaScore не отдаёт: они требуют его исторического тарифа, поэтому показаны только счета, победители и длительность карт. Администраторы видят ответ PandaScore на странице журналов.</value></data>
 <data name="Esports_Next" xml:space="preserve"><value>Следующие матчи</value></data>
 <data name="Esports_NoNext" xml:space="preserve"><value>Матчей пока не запланировано.</value></data>
 <data name="Esports_Tbd" xml:space="preserve"><value>Будет определено</value></data>
