@@ -83,6 +83,16 @@ public sealed class PicturesMutedAndEsportsTests
             [{"id":11,"position":1,"status":"finished","complete":true,"map":{"name":"Mirage"},"winner":{"id":1},
               "rounds_score":[{"team_id":1,"score":13},{"team_id":2,"score":9}]}]
             """);
+        using var past = JsonDocument.Parse("""
+            [{"id":1,"status":"canceled","winner_id":null,"opponents":[],"results":[{"team_id":1,"score":0},{"team_id":2,"score":0}]},
+             {"id":2,"status":"finished","winner_id":2,"end_at":"2026-12-01T18:00:00Z"},
+             {"id":3,"status":"finished","winner_id":null,"end_at":"2026-12-02T18:00:00Z"},
+             {"id":4,"status":"not_started","scheduled_at":"2026-12-09T18:00:00Z"}]
+            """);
+        var all = PandaScoreTeamHistory.Matches(past.RootElement, Esport.CounterStrike2).ToArray();
+        Assert.Equal([2L], PandaScoreTeamHistory.Played(all).Select(item => item.Id));
+        Assert.Equal(new DateTimeOffset(2026, 12, 9, 18, 0, 0, TimeSpan.Zero), all.Single(item => item.Id == 4).BeginAt);
+
         var map = Assert.Single(PandaScoreTeamHistory.ParseGames(details.RootElement));
         Assert.Equal(("Mirage", 13, 9), (map.Map, map.Rounds.Single(round => round.TeamId == 1).Score, map.Rounds.Single(round => round.TeamId == 2).Score));
     }

@@ -62,6 +62,7 @@
     }
     @if (dota)
     {
+        <a class="hm-tab-c-games" href="#games" data-tab="games">@DashboardIcons.Render("games")@T["Dota_GamesTab"]</a>
         <a class="hm-tab-c-meta" href="#meta" data-tab="meta">@DashboardIcons.Render("trophy")@T["Meta_Tab"]</a>
         @if (Model.IsAdmin)
         {
@@ -78,6 +79,33 @@
         </div>
         <partial name="_OwnStats" model="own" />
     </section>
+
+    @if (dota)
+    {
+        // The last games of each account whose stats are shown, apart from the stats cards.
+        var mine = data.Mine;
+        var gameAccounts = (mine.Accounts.Count > 0 ? mine.Accounts.Where(item => item.Show).Select(item => (Label: (string?)(item.Account.Label ?? item.SteamId), item.Dota))
+                : mine.SteamId is { } only ? [(Label: (string?)null, mine.Dota)] : [])
+            .Select(item => (item.Label, Profile: HappyMix.Application.Stats.GameStats.Read<DotaProfile>(item.Dota))).Where(item => item.Profile is { Games.Count: > 0 }).ToArray();
+        <section class="hm-card hm-stack" id="games" aria-labelledby="games-title" data-group-panel="games">
+            <div>
+                <h2 id="games-title">@DashboardIcons.Render("games", cssClass: "hm-heading-icon")@T["Dota_GamesTitle"]</h2>
+                <p class="hm-help">@T["Dota_GamesLead"]</p>
+            </div>
+            @if (!mine.Shares || gameAccounts.Length == 0)
+            {
+                <p class="hm-empty-note">@T["Dota_GamesEmpty"]</p>
+            }
+            @foreach (var (label, profile) in gameAccounts)
+            {
+                if (gameAccounts.Length > 1 && label is not null)
+                {
+                    <h3 class="hm-stats__account">@label</h3>
+                }
+                <partial name="_DotaGames" model="profile" />
+            }
+        </section>
+    }
 
     @if (dota)
     {

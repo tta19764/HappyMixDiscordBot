@@ -400,6 +400,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.25 last games tab, games together by type and esports fixes
+
+- The last 20 Dota 2 games (`_DotaGames`) left the stats cards (`_DotaMore`) for their own Last games tab (`#games`) on the Dota 2 game page, one list per shared account.
+- Recent games together on a group's Dota 2 Stats tab get the same CSS-only kind chips, read from the saved match details (`MatchDetail.Ranked`, `Mode`); games without details yet show under All only.
+- `PandaScoreTeamHistory` keeps only finished series with a winner for recent results (it asks for three times as many to fill 10) and uses `scheduled_at` when `begin_at` is empty.
+
 ### v0.1.24 esports page, picture window, muted time and last Dota 2 games
 
 - Esports page per game (`/esports/{guild}/{cs2|dota-2}`, side panel link `esports`): `GetEsportsTeamPageQuery` reads the followed teams and, through `IEsportsTeamHistory` (`PandaScoreTeamHistory`), the chosen team's last 10 finished series, its running and coming series and its tournaments (PandaScore tournament lists filtered by `teams`, plus the tournaments of its coming series). CS2 map names and rounds come from `csgo/matches/{id}/games`, which needs PandaScore's historical plan; a 401/403 is remembered for 6 hours and the page shows series scores and map winners. The esports week moved from the game pages to this page (`_EsportsWeek`).

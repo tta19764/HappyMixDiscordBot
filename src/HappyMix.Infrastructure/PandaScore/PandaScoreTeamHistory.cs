@@ -51,14 +51,15 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
         string path = Path(game);
         string title = game == Esport.CounterStrike2 ? "&filter[videogame_title]=cs-2" : "";
         string team = teamId.ToString(CultureInfo.InvariantCulture);
-        var pastTask = GetAsync($"{path}/matches/past?filter[opponent_id]={team}&sort=-end_at&per_page={count}{title}", cancellationToken);
+        // "past" also lists canceled and postponed series (no winner, no date): extra are asked for and those are left out.
+        var pastTask = GetAsync($"{path}/matches/past?filter[opponent_id]={team}&sort=-end_at&per_page={Math.Min(50, count * 3)}{title}", cancellationToken);
         var runningTask = GetAsync($"{path}/matches/running?filter[opponent_id]={team}&per_page=10{title}", cancellationToken);
         var upcomingTask = GetAsync($"{path}/matches/upcoming?filter[opponent_id]={team}&sort=begin_at&per_page=20{title}", cancellationToken);
         using var past = await pastTask;
         using var running = await runningTask;
         using var upcoming = await upcomingTask;
 
-        var recent = Matches(past.RootElement, game).ToList();
+        var recent = Played(Matches(past.RootElement, game)).Take(count).ToList();
         bool details = game == Esport.CounterStrike2 && await AddMapsAsync(recent, cancellationToken);
         var next = Matches(running.RootElement, game).Concat(Matches(upcoming.RootElement, game))
             .GroupBy(match => match.Id).Select(group => group.First())
@@ -162,6 +163,11 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
             league.ValueKind == JsonValueKind.Object ? Text(league, "image_url") : null, teamCount);
     }
 
+    /// <summary>Series that were played to a result: finished with a winner. Canceled, postponed and unscored ones are left out.</summary>
+    internal static IEnumerable<EsportsMatch> Played(IEnumerable<EsportsMatch> matches) =>
+        matches.Where(match => match.IsFinished && match.WinnerId is > 0)
+            .OrderByDescending(match => match.EndAt ?? match.BeginAt ?? DateTimeOffset.MinValue);
+
     internal static IEnumerable<EsportsMatch> Matches(JsonElement list, Esport game) =>
         list.ValueKind != JsonValueKind.Array ? [] : list.EnumerateArray().Select(match => Match(match, game)).OfType<EsportsMatch>();
 
@@ -180,7 +186,8 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
             : [];
         var tournament = match.TryGetProperty("tournament", out var tournamentElement) && tournamentElement.ValueKind == JsonValueKind.Object ? tournamentElement : default;
         bool hasTournament = tournament.ValueKind == JsonValueKind.Object;
-        return new EsportsMatch(id, Text(match, "name") ?? "", Time(match, "begin_at"), Text(match, "status") ?? "",
+        // A series that hasn't started has no begin_at yet; its planned time is scheduled_at.
+        return new EsportsMatch(id, Text(match, "name") ?? "", Time(match, "begin_at") ?? Time(match, "scheduled_at"), Text(match, "status") ?? "",
             match.TryGetProperty("league", out var league) && league.ValueKind == JsonValueKind.Object ? Text(league, "name") ?? "" : "",
             hasTournament ? Text(tournament, "name") ?? "" : "", opponents, results,
             match.TryGetProperty("games", out var games) ? ParseGames(games) : [], Long(match, "winner_id"),

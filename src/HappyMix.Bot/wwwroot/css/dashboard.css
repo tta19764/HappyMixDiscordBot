@@ -2905,3 +2905,12 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-estours__item { display: flex; align-items: center; gap: var(--hm-space-3); padding: var(--hm-space-2) var(--hm-space-3); border-radius: var(--hm-radius); background: var(--hm-surface-2); }
 .hm-estours__item img { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: none; }
 .hm-estours__text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+
+/* Games together: the same kind chips as a Dota 2 card's last games. */
+.hm-recaps:has([data-games-kind="ranked"]:checked) .hm-recap:not([data-kind="ranked"]),
+.hm-recaps:has([data-games-kind="normal"]:checked) .hm-recap:not([data-kind="normal"]),
+.hm-recaps:has([data-games-kind="turbo"]:checked) .hm-recap:not([data-kind="turbo"]),
+.hm-recaps:has([data-games-kind="other"]:checked) .hm-recap:not([data-kind="other"]) { display: none; }
+
+.hm-tab-c-games { --hm-tab-c: var(--hm-c-violet); }
+.hm-dotagames__filter { margin-top: 0; }

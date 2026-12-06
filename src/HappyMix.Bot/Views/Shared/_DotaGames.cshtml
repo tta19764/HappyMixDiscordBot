@@ -1,0 +1,41 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@model DotaProfile
+@* One Dota 2 account's last (up to) 20 games of every kind, with chips to show one kind (CSS only). *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var profile = Model;
+    string filter = "dg-" + Guid.NewGuid().ToString("N")[..8];
+    string[] kinds = ["all", "ranked", "normal", "turbo", "other"];
+}
+    <div class="hm-dotagames">
+        <div class="hm-dotagames__filter" role="radiogroup" aria-label="@T["Dota_GamesFilter"]">
+            @foreach (string kind in kinds.Where(kind => kind == "all" || profile.Games.Any(game => game.Kind == kind)))
+            {
+                int count = kind == "all" ? profile.Games.Count : profile.Games.Count(game => game.Kind == kind);
+                <label class="hm-chip"><input type="radio" name="@filter" value="@kind" checked="@(kind == "all")" data-games-kind="@kind">@T["Dota_Games_" + kind] <small>@count</small></label>
+            }
+        </div>
+        <ul class="hm-dotagames__list">
+            @foreach (var game in profile.Games)
+            {
+                string mode = game.Mode is { } code ? T["Recap_Mode_" + code].Value : T["Dota_Games_" + game.Kind].Value;
+                <li class="hm-dotagames__row @(game.Won ? "is-win" : "is-loss")" data-kind="@game.Kind">
+                    @if (game.Image is not null)
+                    {
+                        <img src="@game.Image" alt="" width="48" height="27" loading="lazy" />
+                    }
+                    <span class="hm-dotagames__hero">
+                        <b>@(game.Hero ?? "—")</b>
+                        <small>@(game.Kind == "ranked" ? T["Dota_Games_ranked"].Value + " · " : "")@mode@(game.Party ? " · " + T["Dota_Party"].Value : "")</small>
+                    </span>
+                    <span class="hm-dotagames__kda">@game.Kills/@game.Deaths/@game.Assists <small>@game.Gpm.ToString(culture) / @game.Xpm.ToString(culture)</small></span>
+                    <span class="hm-dotagames__when">
+                        <b class="hm-dotagames__result">@T[game.Won ? "Dota_GameWon" : "Dota_GameLost"]</b>
+                        <small><time datetime="@game.StartedAt.ToString("O")">@game.StartedAt.ToLocalTime().ToString("d MMM", culture)</time> · @TimeSpan.FromSeconds(game.DurationSeconds).ToString(game.DurationSeconds >= 3600 ? @"h\:mm\:ss" : @"m\:ss", culture)</small>
+                    </span>
+                    <a class="hm-dotagames__link" href="https://www.opendota.com/matches/@game.MatchId.ToString(CultureInfo.InvariantCulture)" target="_blank" rel="noopener" aria-label="@T["Dota_GameOpen"]">@DashboardIcons.Render("arrow")</a>
+                </li>
+            }
+        </ul>
+    </div>
