@@ -58,6 +58,7 @@
         </div>
         <div class="hm-act__tiles">
             <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_VoiceTime"]</span><strong>@Duration(Model.VoiceSeconds)</strong><small>@Rank(Model.VoiceRank)</small></div>
+            <div class="hm-card hm-act__tile" title="@T["Activity_MutedHelp"]"><span class="hm-label">@T["Activity_Muted"]</span><strong>@Duration(Model.MutedSeconds)</strong><small>@(Model.VoiceSeconds > 0 && Model.MutedSeconds > 0 ? T["Activity_MutedShare", Math.Round(Model.MutedSeconds * 100.0 / Model.VoiceSeconds)].Value : "")</small></div>
             <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_Messages"]</span><strong>@Model.Messages.ToString("N0")</strong><small>@Rank(Model.MessageRank)</small></div>
             <div class="hm-card hm-act__tile"><span class="hm-label">@T["Activity_LastSeen"]</span><strong>@Day(Model.LastSeen)</strong></div>
         </div>

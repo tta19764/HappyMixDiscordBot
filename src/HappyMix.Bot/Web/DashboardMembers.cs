@@ -35,6 +35,9 @@ public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, 
     IReadOnlyList<ProfileChannelRow> Channels, DateTimeOffset? TrackingSince, IReadOnlyList<SteamAccount> Steam, bool SharesStats, int WantGames,
     int AllGames, int WeeklyQuiet, int DateQuiet, DateTimeOffset? QuietUntil, IReadOnlyList<ProfileGroup> Groups, BannerModel? Banner)
 {
+    /// <summary>The part of <see cref="VoiceSeconds"/> spent muted.</summary>
+    public long MutedSeconds { get; init; }
+
     /// <summary>Steam profile names and pictures, by SteamID64 (empty when Steam can't be asked).</summary>
     public IReadOnlyDictionary<string, SteamPersona> Personas { get; init; } = new Dictionary<string, SteamPersona>();
 
@@ -177,6 +180,7 @@ public sealed partial class DashboardController
         {
             Personas = await steam.GetPersonasAsync(steamAccounts.Select(account => account.SteamId).ToArray(), cancel),
             BirthdayAlert = await birthdays.GetAlertAsync(guildId, member.Id, cancel),
+            MutedSeconds = mine?.MutedSeconds ?? 0,
         });
     }
 

@@ -2822,3 +2822,86 @@ a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
 .hm-profile__steam-pic { border-radius: 4px; }
 .hm-act__tile small:empty { display: none; }
 .hm-act__top .hm-icon { width: 1rem; height: 1rem; margin-right: var(--hm-space-1); vertical-align: -.15em; }
+
+/* Picture fields: a preview with a button, and the window to drop, choose and frame a picture. */
+.hm-imgpick { display: flex; gap: var(--hm-space-3); align-items: center; flex-wrap: wrap; }
+.hm-imgpick__preview { width: 4.5rem; height: 4.5rem; flex: none; display: grid; place-items: center; overflow: hidden;
+    border: 1px dashed var(--hm-border-strong); border-radius: var(--hm-radius-lg); background: var(--hm-surface-2); color: var(--hm-text-subtle); }
+.hm-imgpick__preview img { width: 100%; height: 100%; object-fit: cover; }
+.hm-imgpick__preview svg { width: 1.75rem; height: 1.75rem; }
+.hm-imgpick__preview.is-drop-target { border-color: var(--hm-accent); border-style: solid; }
+.hm-imgpick__dialog { width: min(32rem, calc(100vw - 2rem)); }
+.hm-imgpick__dialog.is-drop-target .hm-imgpick__drop { border-color: var(--hm-accent); background: color-mix(in srgb, var(--hm-accent) 10%, var(--hm-surface-2)); }
+.hm-imgpick__head { justify-content: space-between; align-items: center; }
+.hm-imgpick__drop { display: grid; justify-items: center; gap: var(--hm-space-2); padding: var(--hm-space-5) var(--hm-space-4); text-align: center;
+    border: 2px dashed var(--hm-border-strong); border-radius: var(--hm-radius-lg); background: var(--hm-surface-2); transition: border-color .15s, background .15s; }
+.hm-imgpick__drop[hidden], .hm-imgpick__crop[hidden] { display: none; }
+.hm-imgpick__drop-icon { width: 2.25rem; height: 2.25rem; color: var(--hm-accent); }
+.hm-imgpick__crop { display: grid; gap: var(--hm-space-3); justify-items: center; }
+.hm-imgpick__crop canvas { width: min(100%, 20rem); aspect-ratio: 1; border-radius: var(--hm-radius-lg); cursor: grab; touch-action: none;
+    background: repeating-conic-gradient(var(--hm-surface-2) 0 25%, var(--hm-surface) 0 50%) 0 0 / 1rem 1rem;
+    outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+.hm-imgpick__crop canvas:active { cursor: grabbing; }
+.hm-imgpick__zoom { display: flex; gap: var(--hm-space-2); align-items: center; width: min(100%, 20rem); }
+.hm-imgpick__zoom input { flex: 1; accent-color: var(--hm-accent); }
+.hm-imgpick__actions { justify-content: flex-end; flex-wrap: wrap; gap: var(--hm-space-2); }
+
+/* A Dota 2 card's last games: chips filter by kind (ranked, unranked, Turbo, other) without scripts. */
+.hm-dotagames__filter { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); margin: var(--hm-space-2) 0; }
+.hm-dotagames__filter .hm-chip { min-height: 2rem; padding: 0 var(--hm-space-3); font-size: var(--hm-fs-xs); cursor: pointer; }
+.hm-dotagames__filter .hm-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.hm-dotagames__filter .hm-chip:has(input:checked) { border-color: var(--hm-accent); background: color-mix(in srgb, var(--hm-accent) 14%, transparent); color: var(--hm-text); }
+.hm-dotagames__filter .hm-chip:has(input:focus-visible) { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+.hm-dotagames__filter small { color: var(--hm-text-subtle); margin-left: .25rem; }
+.hm-dotagames__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-1); }
+.hm-dotagames__row { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: var(--hm-space-3); align-items: center;
+    padding: var(--hm-space-2); border-left: 3px solid var(--hm-c-red, #c0392b); border-radius: var(--hm-radius); background: var(--hm-surface-2); font-size: var(--hm-fs-sm); }
+.hm-dotagames__row.is-win { border-left-color: var(--hm-c-green, #2e9e5b); }
+.hm-dotagames__row img { width: 3rem; height: auto; border-radius: .25rem; }
+.hm-dotagames__row small { display: block; color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-dotagames__hero b, .hm-dotagames__when b { display: block; }
+.hm-dotagames__row.is-win .hm-dotagames__result { color: var(--hm-c-green, #2e9e5b); }
+.hm-dotagames__row.is-loss .hm-dotagames__result { color: var(--hm-c-red, #c0392b); }
+.hm-dotagames__kda, .hm-dotagames__when { text-align: right; font-variant-numeric: tabular-nums; }
+.hm-dotagames__link { color: var(--hm-text-subtle); display: grid; place-items: center; }
+.hm-dotagames__link svg { width: 1rem; height: 1rem; }
+.hm-dotagames:has([data-games-kind="ranked"]:checked) .hm-dotagames__row:not([data-kind="ranked"]),
+.hm-dotagames:has([data-games-kind="normal"]:checked) .hm-dotagames__row:not([data-kind="normal"]),
+.hm-dotagames:has([data-games-kind="turbo"]:checked) .hm-dotagames__row:not([data-kind="turbo"]),
+.hm-dotagames:has([data-games-kind="other"]:checked) .hm-dotagames__row:not([data-kind="other"]) { display: none; }
+@media (max-width: 30rem) { .hm-dotagames__row { grid-template-columns: auto 1fr auto; } .hm-dotagames__kda, .hm-dotagames__link { display: none; } }
+
+/* Esports page: a game switch, followed team chips, the team's form, series with maps, and tournaments. */
+.hm-esports__games { margin-bottom: var(--hm-space-4); }
+.hm-esteams { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); }
+.hm-esteams__team { display: inline-flex; align-items: center; gap: var(--hm-space-2); min-height: 2.5rem; padding: 0 var(--hm-space-3);
+    border: 1px solid var(--hm-border); border-radius: 999px; background: var(--hm-surface-2); color: var(--hm-text); text-decoration: none; font-weight: 600; }
+.hm-esteams__team:hover { border-color: var(--hm-border-strong); }
+.hm-esteams__team[aria-current="page"] { border-color: var(--hm-accent); background: color-mix(in srgb, var(--hm-accent) 14%, var(--hm-surface-2)); }
+.hm-esteams__team img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+.hm-esteam__head { display: flex; align-items: center; gap: var(--hm-space-3); }
+.hm-esteam__head img { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+.hm-esteam__head h2 { margin: 0; }
+.hm-esseries { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-esseries__item { padding: var(--hm-space-2) var(--hm-space-3); border-left: 3px solid var(--hm-border-strong); border-radius: var(--hm-radius); background: var(--hm-surface-2); }
+.hm-esseries__item.is-win { border-left-color: var(--hm-c-green); }
+.hm-esseries__item.is-loss { border-left-color: var(--hm-c-red); }
+.hm-esseries__item.is-live { border-left-color: var(--hm-c-red); }
+.hm-esseries__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2) var(--hm-space-3); }
+summary.hm-esseries__row { cursor: pointer; list-style: none; }
+summary.hm-esseries__row::-webkit-details-marker { display: none; }
+.hm-esseries__when { min-width: 6.5rem; color: var(--hm-text-muted); font-size: var(--hm-fs-sm); font-variant-numeric: tabular-nums; }
+.hm-esseries__teams { flex: 1; min-width: 12rem; display: inline-flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.hm-esseries__teams img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+.hm-esseries__score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hm-esseries__event { display: block; margin-top: var(--hm-space-1); color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-esseries__chevron { width: 1rem; height: 1rem; color: var(--hm-text-subtle); transition: transform .15s; }
+details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
+.hm-esgames { margin-top: var(--hm-space-2); }
+.hm-esgames tr.is-win td:first-child { box-shadow: inset 3px 0 var(--hm-c-green); }
+.hm-esgames tr.is-loss td:first-child { box-shadow: inset 3px 0 var(--hm-c-red); }
+.hm-badge--ok { background: color-mix(in srgb, var(--hm-c-green) 18%, transparent); color: var(--hm-text); }
+.hm-estours { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-estours__item { display: flex; align-items: center; gap: var(--hm-space-3); padding: var(--hm-space-2) var(--hm-space-3); border-radius: var(--hm-radius); background: var(--hm-surface-2); }
+.hm-estours__item img { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: none; }
+.hm-estours__text { flex: 1; display: grid; gap: 2px; min-width: 0; }

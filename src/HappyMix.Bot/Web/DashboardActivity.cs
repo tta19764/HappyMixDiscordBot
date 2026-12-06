@@ -7,7 +7,7 @@ namespace HappyMix.Bot.Web;
 
 /// <summary>One member's activity in the chosen period, with what the cleanup panel needs.</summary>
 public sealed record MemberActivityRow(ulong Id, string Name, string? Username, string? AvatarUrl, DateTimeOffset? JoinedAt, long VoiceSeconds,
-    int Messages, DateTimeOffset? LastSeen, bool IsBot, bool Protected);
+    int Messages, DateTimeOffset? LastSeen, bool IsBot, bool Protected, long MutedSeconds = 0);
 
 /// <summary>One channel's activity in the chosen period. <c>Kind</c> is "voice", "text" or "forum".</summary>
 public sealed record ChannelActivityRow(ulong Id, string Name, string Kind, string? Category, DateTimeOffset CreatedAt, long VoiceSeconds,
@@ -85,7 +85,7 @@ public sealed partial class DashboardController
             var total = memberTotals.GetValueOrDefault(user.Id);
             return new MemberActivityRow(user.Id, user.DisplayName, user.Username, user.GetDisplayAvatarUrl(size: 64), user.JoinedAt,
                 total?.VoiceSeconds ?? 0, total?.Messages ?? 0, total?.LastSeen, user.IsBot,
-                Protected: user.Id == guild.OwnerId || user.GuildPermissions.Administrator);
+                Protected: user.Id == guild.OwnerId || user.GuildPermissions.Administrator, MutedSeconds: total?.MutedSeconds ?? 0);
         }).ToList();
         var known = members.Select(member => member.Id).ToHashSet();
         // Without the member list, rows come from tracked activity only (names fall back to the bot's cache).
@@ -94,7 +94,7 @@ public sealed partial class DashboardController
             {
                 var user = guild.GetUser(total.Id);
                 return new MemberActivityRow(total.Id, user?.DisplayName ?? "…" + (total.Id % 10000), user?.Username, user?.GetDisplayAvatarUrl(size: 64),
-                    user?.JoinedAt, total.VoiceSeconds, total.Messages, total.LastSeen, user?.IsBot ?? false, Protected: true);
+                    user?.JoinedAt, total.VoiceSeconds, total.Messages, total.LastSeen, user?.IsBot ?? false, Protected: true, total.MutedSeconds);
             }));
 
         var channels = guild.Channels.Where(channel => channel is (SocketVoiceChannel or SocketTextChannel or SocketForumChannel) and not SocketThreadChannel)

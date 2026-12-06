@@ -44,12 +44,28 @@ public sealed record EsportsMatch(
 
     /// <summary>Whether this series has a confirmed upcoming lifecycle status.</summary>
     public bool IsScheduled => string.Equals(Status, "not_started", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The number of maps or games the series is played to (best of N), when known.</summary>
+    public int? BestOf { get; init; }
+
+    /// <summary>The stage or season the tournament belongs to, like "Major 2026".</summary>
+    public string? SerieName { get; init; }
+
+    /// <summary>PandaScore's tournament tier (s, a, b, c or d), when known.</summary>
+    public string? Tier { get; init; }
+
+    /// <summary>When the series ended, once finished.</summary>
+    public DateTimeOffset? EndAt { get; init; }
 }
 /// <summary>A team identified by the provider.</summary>
 /// <param name="Id">Provider team ID.</param>
 /// <param name="Name">Display name, never used for subscription matching.</param>
 /// <param name="Acronym">Short name such as "NAVI", if the provider has one. Used to recognise the team in stream titles.</param>
-public sealed record EsportsOpponent(long Id, string Name, string? Acronym = null);
+public sealed record EsportsOpponent(long Id, string Name, string? Acronym = null)
+{
+    /// <summary>The team's logo, when the provider has one.</summary>
+    public string? ImageUrl { get; init; }
+}
 
 /// <summary>A team's series score.</summary>
 /// <param name="TeamId">Provider team ID.</param>

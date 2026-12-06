@@ -8,7 +8,8 @@ namespace HappyMix.Bot.Services;
 /// <summary>
 /// Counts time members spend in voice channels and the messages they send (only the count, never the text), per channel and day.
 /// Open voice stretches are written every few minutes, when someone leaves or moves, and on shutdown, so a restart loses
-/// at most a few minutes. A channel's voice time counts once while anyone is in it, however many people are there. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
+/// at most a few minutes. A channel's voice time counts once while anyone is in it, however many people are there. Time a member
+/// spends muted (by themself or by a moderator, deafened included) is counted apart, as part of their voice time. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
 /// </summary>
 public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivityStore store, TimeProvider clock, IConfiguration configuration,
     ILogger<ActivityTracker> logger) : IHostedService, IDisposable
@@ -17,6 +18,8 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
     private readonly ConcurrentDictionary<(ulong Guild, ulong User), (ulong Channel, DateTimeOffset Since)> sessions = new();
     /// <summary>Voice channels with anyone in them, since when: a channel's time counts once, however many people are there.</summary>
     private readonly ConcurrentDictionary<(ulong Guild, ulong Channel), DateTimeOffset> occupied = new();
+    /// <summary>Members in voice with their microphone off, in which channel and since when.</summary>
+    private readonly ConcurrentDictionary<(ulong Guild, ulong User), (ulong Channel, DateTimeOffset Since)> muted = new();
     private readonly object gate = new();
     private ITimer? timer;
 
@@ -60,6 +63,8 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
                 {
                     sessions.TryAdd((guild.Id, user.Id), (channel.Id, now));
                     occupied.TryAdd((guild.Id, channel.Id), now);
+                    if (IsMuted(user))
+                        muted.TryAdd((guild.Id, user.Id), (channel.Id, now));
                 }
         await RunAsync(() => store.StartAsync(guild.Id, now), guild.Id);
     }
@@ -76,7 +81,7 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
 
     private Task OnVoiceAsync(SocketUser user, SocketVoiceState before, SocketVoiceState after)
     {
-        if (user.IsBot || (before.VoiceChannel?.Id == after.VoiceChannel?.Id))
+        if (user.IsBot)
             return Task.CompletedTask;
         var guild = after.VoiceChannel?.Guild ?? before.VoiceChannel?.Guild;
         if (guild is null)
@@ -86,6 +91,19 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         var writes = new List<Task>();
         lock (gate)
         {
+            // A muted stretch ends when the member unmutes, moves or leaves, and starts while muted in a counted channel.
+            bool mutedNow = after.VoiceChannel is { } here && here.Id != guild.AFKChannel?.Id && IsMuted(after);
+            if (muted.TryGetValue(key, out var quiet) && (!mutedNow || quiet.Channel != after.VoiceChannel?.Id)
+                && muted.TryRemove(key, out quiet))
+            {
+                var stretch = quiet;
+                writes.Add(RunAsync(() => store.AddMutedAsync(guild.Id, user.Id, stretch.Channel, stretch.Since, now), guild.Id));
+            }
+            if (mutedNow)
+                muted.TryAdd(key, (after.VoiceChannel!.Id, now));
+            if (before.VoiceChannel?.Id == after.VoiceChannel?.Id)
+                return Task.WhenAll(writes);
+
             if (sessions.TryRemove(key, out var open))
             {
                 writes.Add(RunAsync(() => store.AddVoiceAsync(guild.Id, user.Id, open.Channel, open.Since, now), guild.Id));
@@ -140,7 +158,21 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
                 continue;
             await RunAsync(() => store.AddChannelVoiceAsync(key.Guild, key.Channel, since, now), key.Guild);
         }
+        foreach (var (key, open) in muted.ToArray())
+        {
+            if (closeAll)
+            {
+                if (!muted.TryRemove(new KeyValuePair<(ulong, ulong), (ulong, DateTimeOffset)>(key, open)))
+                    continue;
+            }
+            else if (!muted.TryUpdate(key, (open.Channel, now), open))
+                continue;
+            await RunAsync(() => store.AddMutedAsync(key.Guild, key.User, open.Channel, open.Since, now), key.Guild);
+        }
     }
+
+    /// <summary>Muted by themself or by a moderator; deafened counts too, since Discord turns the microphone off with it.</summary>
+    internal static bool IsMuted(IVoiceState state) => state.IsSelfMuted || state.IsMuted || state.IsSelfDeafened || state.IsDeafened;
 
     private async Task RunAsync(Func<Task> write, ulong guildId)
     {

@@ -400,6 +400,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.24 esports page, picture window, muted time and last Dota 2 games
+
+- Esports page per game (`/esports/{guild}/{cs2|dota-2}`, side panel link `esports`): `GetEsportsTeamPageQuery` reads the followed teams and, through `IEsportsTeamHistory` (`PandaScoreTeamHistory`), the chosen team's last 10 finished series, its running and coming series and its tournaments (PandaScore tournament lists filtered by `teams`, plus the tournaments of its coming series). CS2 map names and rounds come from `csgo/matches/{id}/games`, which needs PandaScore's historical plan; a 401/403 is remembered for 6 hours and the page shows series scores and map winners. The esports week moved from the game pages to this page (`_EsportsWeek`).
+- Picture fields (`_ImagePicker`, group picture and CS2 map picture): a window to drop or choose a file, checked by extension and type (PNG, JPEG, WebP), then dragged and zoomed to a square area that is saved as WebP (or PNG) in the form's field. The server also checks the file name (`ImageNameAllowed`) besides the content. Without scripts the plain file field shows.
+- Muted voice time: `ActivityTracker` counts time members spend muted or deafened (by themselves or a moderator) in `ActivityDaily.MutedSeconds` (migration `AddActivityMuted`); shown as a column on Activity and a tile on the Profile.
+- Dota 2 cards keep the last 20 matches of every kind (`DotaProfile.Games`, one more OpenDota call per refresh) and list them with chips for ranked, unranked, Turbo and other games (CSS only).
+
 ### v0.1.23 personal watch list, group pictures and birthday messages
 
 - Profile tab My watch list (`/profile/{guild}/watch`): a personal list stored in `WatchItems` with server 0 and a group id made from the Discord id (`PersonalWatchlist`), using the group watchlist commands; titles from the member's groups (filter by group and kind) can be added in one click, and own titles show which groups track them.

@@ -1879,3 +1879,171 @@ document.addEventListener("click", async event => {
         location.href = link.href;
     }
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// Picture fields: a button opens a window where a picture is dropped or chosen. Only PNG, JPEG and WebP files are
+// taken (by extension and type); the picture is then dragged and zoomed to pick the square area to keep, which is
+// saved as a new file in the form's field and sent. A picture can also be dropped on the field's preview.
+(() => {
+    const allowed = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" };
+    const maxSource = 20 * 1024 * 1024;
+    for (const picker of document.querySelectorAll("[data-image-picker]")) {
+        const input = picker.querySelector("[data-image-input]");
+        const dialog = picker.querySelector("dialog");
+        if (!input || !dialog?.showModal || typeof DataTransfer === "undefined") continue;
+        const form = input.form;
+        const source = picker.querySelector("[data-image-source]");
+        const drop = picker.querySelector("[data-image-drop]");
+        const crop = picker.querySelector("[data-image-crop]");
+        const canvas = picker.querySelector("[data-image-canvas]");
+        const zoom = picker.querySelector("[data-image-zoom]");
+        const error = picker.querySelector("[data-image-error]");
+        const apply = picker.querySelector("[data-image-apply]");
+        const again = picker.querySelector("[data-image-again]");
+        const preview = picker.querySelector("[data-image-preview]");
+        const context = canvas.getContext("2d");
+        const size = Number(picker.dataset.size) || 512;
+        let image = null, name = "picture", cx = 0, cy = 0;
+
+        input.hidden = true;
+        picker.querySelector("[data-image-open]").hidden = false;
+        picker.querySelector("[data-image-hint]").hidden = false;
+        form?.querySelectorAll("[data-image-submit]").forEach(button => { button.hidden = true; });
+
+        // The image's scale on the canvas: the shorter side fills the square, times the zoom.
+        const scale = () => image ? canvas.width / Math.min(image.width, image.height) * Number(zoom.value) : 1;
+        const clamp = () => {
+            const half = canvas.width / 2 / scale();
+            cx = Math.min(Math.max(cx, half), image.width - half);
+            cy = Math.min(Math.max(cy, half), image.height - half);
+        };
+        const draw = () => {
+            if (!image) return;
+            clamp();
+            const half = canvas.width / 2 / scale();
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, cx - half, cy - half, half * 2, half * 2, 0, 0, canvas.width, canvas.height);
+        };
+        const showError = text => { error.textContent = text; error.hidden = !text; };
+        const reset = () => {
+            image = null;
+            crop.hidden = true;
+            drop.hidden = false;
+            again.hidden = true;
+            apply.disabled = true;
+            showError("");
+        };
+        const open = () => { reset(); dialog.showModal(); };
+
+        const load = file => {
+            showError("");
+            if (!file) return;
+            const extension = (file.name.split(".").pop() ?? "").toLowerCase();
+            if (!allowed[extension] || (file.type && !Object.values(allowed).includes(file.type))) { showError(picker.dataset.errorType); return; }
+            if (file.size > maxSource) { showError(picker.dataset.errorBig); return; }
+            const url = URL.createObjectURL(file);
+            const picture = new Image();
+            picture.onload = () => {
+                URL.revokeObjectURL(url);
+                image = picture;
+                name = file.name.replace(/\.[^.]+$/, "") || "picture";
+                cx = picture.width / 2;
+                cy = picture.height / 2;
+                zoom.value = "1";
+                drop.hidden = true;
+                crop.hidden = false;
+                again.hidden = false;
+                apply.disabled = false;
+                draw();
+                canvas.focus({ preventScroll: true });
+            };
+            picture.onerror = () => { URL.revokeObjectURL(url); showError(picker.dataset.errorRead); };
+            picture.src = url;
+        };
+
+        picker.querySelector("[data-image-open]").addEventListener("click", open);
+        picker.querySelector("[data-image-browse]").addEventListener("click", () => source.click());
+        again.addEventListener("click", () => { reset(); source.click(); });
+        source.addEventListener("change", () => { load(source.files[0]); source.value = ""; });
+        picker.querySelectorAll("[data-image-cancel]").forEach(button => button.addEventListener("click", () => dialog.close()));
+        dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+        // Drag and drop: anywhere on the open window, or on the field's preview (which opens the window).
+        const dropOn = (element, opening) => {
+            element.addEventListener("dragover", event => {
+                if (![...event.dataTransfer.types].includes("Files")) return;
+                event.preventDefault();
+                event.dataTransfer.dropEffect = "copy";
+                element.classList.add("is-drop-target");
+            });
+            element.addEventListener("dragleave", event => {
+                if (!element.contains(event.relatedTarget)) element.classList.remove("is-drop-target");
+            });
+            element.addEventListener("drop", event => {
+                if (!event.dataTransfer.files.length) return;
+                event.preventDefault();
+                element.classList.remove("is-drop-target");
+                if (opening) open();
+                load(event.dataTransfer.files[0]);
+            });
+        };
+        dropOn(dialog, false);
+        dropOn(preview, true);
+
+        // Moving the picture: drag with a mouse or finger, the wheel or the slider zooms, arrow keys nudge.
+        let drag = null;
+        canvas.addEventListener("pointerdown", event => {
+            if (!image) return;
+            drag = { x: event.clientX, y: event.clientY, cx, cy };
+            canvas.setPointerCapture(event.pointerId);
+        });
+        canvas.addEventListener("pointermove", event => {
+            if (!drag) return;
+            const ratio = canvas.width / canvas.getBoundingClientRect().width / scale();
+            cx = drag.cx - (event.clientX - drag.x) * ratio;
+            cy = drag.cy - (event.clientY - drag.y) * ratio;
+            draw();
+        });
+        const stop = () => { drag = null; };
+        canvas.addEventListener("pointerup", stop);
+        canvas.addEventListener("pointercancel", stop);
+        canvas.addEventListener("wheel", event => {
+            if (!image) return;
+            event.preventDefault();
+            zoom.value = String(Math.min(4, Math.max(1, Number(zoom.value) * (event.deltaY < 0 ? 1.1 : 1 / 1.1))));
+            draw();
+        }, { passive: false });
+        canvas.addEventListener("keydown", event => {
+            const step = 20 / scale();
+            const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+            if (moves[event.key]) { event.preventDefault(); cx += moves[event.key][0]; cy += moves[event.key][1]; draw(); }
+            else if (event.key === "+" || event.key === "=") { zoom.value = String(Math.min(4, Number(zoom.value) + 0.1)); draw(); }
+            else if (event.key === "-") { zoom.value = String(Math.max(1, Number(zoom.value) - 0.1)); draw(); }
+            else if (event.key === "Enter") { event.preventDefault(); apply.click(); }
+        });
+        zoom.addEventListener("input", draw);
+
+        // Keeping the area: cut it at the saved size, put it in the form's field, show it and send the form.
+        apply.addEventListener("click", () => {
+            if (!image) return;
+            const half = canvas.width / 2 / scale();
+            const out = document.createElement("canvas");
+            out.width = out.height = Math.max(1, Math.min(size, Math.round(half * 2)));
+            out.getContext("2d").drawImage(image, cx - half, cy - half, half * 2, half * 2, 0, 0, out.width, out.height);
+            apply.disabled = true;
+            out.toBlob(blob => {
+                if (!blob) { apply.disabled = false; showError(picker.dataset.errorRead); return; }
+                const extension = blob.type === "image/webp" ? "webp" : blob.type === "image/jpeg" ? "jpg" : "png";
+                const files = new DataTransfer();
+                files.items.add(new File([blob], `${name}.${extension}`, { type: blob.type }));
+                input.files = files.files;
+                const shown = document.createElement("img");
+                shown.alt = "";
+                shown.src = URL.createObjectURL(blob);
+                preview.replaceChildren(shown);
+                dialog.close();
+                if (form?.requestSubmit) form.requestSubmit(); else form?.submit();
+            }, "image/webp", 0.92);
+        });
+    }
+})();

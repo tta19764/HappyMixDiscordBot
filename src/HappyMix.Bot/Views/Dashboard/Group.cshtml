@@ -694,17 +694,12 @@
                     </form>
                     <form class="hm-stack hm-stack--sm" method="post" action="@Model.Url/image" enctype="multipart/form-data" asp-antiforgery="false">
                         @Html.AntiForgeryToken()
-                        <label class="hm-label hm-group-settings__title" for="group-image">@T["Group_Image"] <span class="hm-label__opt">@T["Optional"]</span></label>
-                        <div class="hm-row" style="gap: var(--hm-space-3); align-items: center; flex-wrap: wrap">
-                            @if (Model.ImageAt is { } current)
-                            {
-                                <img class="hm-group-pic" src="@DashboardController.GroupImageUrl(Model.GuildId, group.Id, current)" alt="" />
-                            }
-                            <input class="hm-input" id="group-image" type="file" name="image" accept="image/png,image/jpeg,image/webp" />
-                        </div>
+                        <span class="hm-label hm-group-settings__title">@T["Group_Image"] <span class="hm-label__opt">@T["Optional"]</span></span>
+                        @await Html.PartialAsync("_ImagePicker", new ImagePickerModel("group-image", "image", T["Group_Image"].Value, 512,
+                            Model.ImageAt is { } current ? DashboardController.GroupImageUrl(Model.GuildId, group.Id, current) : null))
                         <p class="hm-help">@T["Group_ImageHelp"]</p>
                         <div class="hm-row" style="gap: var(--hm-space-2)">
-                            <button class="hm-btn">@T["Group_ImageSave"]</button>
+                            <button class="hm-btn" data-image-submit>@T["Group_ImageSave"]</button>
                             @if (Model.ImageAt is not null)
                             {
                                 <button class="hm-btn hm-btn--ghost" name="remove" value="true" formnovalidate>@DashboardIcons.Render("trash")@T["Util_Remove"]</button>

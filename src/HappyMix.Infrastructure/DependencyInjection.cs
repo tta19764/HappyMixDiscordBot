@@ -130,6 +130,7 @@ public static class DependencyInjection
             client.BaseAddress = new Uri(provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<PandaScoreOptions>>().Value.BaseUrl));
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IEsportsTeamDirectory, PandaScoreTeamDirectory>();
+        services.AddSingleton<IEsportsTeamHistory, PandaScoreTeamHistory>();
 
         return services;
     }

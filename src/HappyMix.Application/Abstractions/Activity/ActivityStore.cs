@@ -1,7 +1,8 @@
 namespace HappyMix.Application.Abstractions.Activity;
 
 /// <summary>Time in voice and messages sent for one member or channel over a period, and when it was last active (all time).</summary>
-public sealed record ActivityTotal(ulong Id, long VoiceSeconds, int Messages, DateTimeOffset? LastSeen);
+/// <param name="MutedSeconds">Members: the part of their voice time spent muted. Channels: 0.</param>
+public sealed record ActivityTotal(ulong Id, long VoiceSeconds, int Messages, DateTimeOffset? LastSeen, long MutedSeconds = 0);
 
 /// <summary>A server's activity on one UTC day.</summary>
 public sealed record ActivityDay(DateOnly Day, long VoiceSeconds, int Messages, int People);
@@ -19,6 +20,9 @@ public interface IActivityStore
 
     /// <summary>Adds time a voice channel had anyone in it (counted once, however many people), split by UTC day.</summary>
     Task AddChannelVoiceAsync(ulong guildId, ulong channelId, DateTimeOffset from, DateTimeOffset until, CancellationToken cancellationToken = default);
+
+    /// <summary>Adds time a member spent muted in a voice channel, split by UTC day.</summary>
+    Task AddMutedAsync(ulong guildId, ulong userId, ulong channelId, DateTimeOffset from, DateTimeOffset until, CancellationToken cancellationToken = default);
 
     Task AddMessageAsync(ulong guildId, ulong userId, ulong channelId, DateTimeOffset at, CancellationToken cancellationToken = default);
 

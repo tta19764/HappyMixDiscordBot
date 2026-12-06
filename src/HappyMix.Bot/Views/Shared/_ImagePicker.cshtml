@@ -1,0 +1,50 @@
+@model ImagePickerModel
+@* A picture field: drop or choose a picture, check its type, pick the square area to keep. dashboard.js runs it; without scripts the plain file field shows. *@
+<div class="hm-imgpick" data-image-picker data-size="@Model.Size"
+     data-error-type="@T["Image_ErrorType"]" data-error-read="@T["Image_ErrorRead"]" data-error-big="@T["Image_ErrorBig"]">
+    <div class="hm-imgpick__preview" data-image-preview>
+        @if (Model.CurrentUrl is { } url)
+        {
+            <img src="@url" alt="" />
+        }
+        else
+        {
+            @DashboardIcons.Render("image")
+        }
+    </div>
+    <div class="hm-stack hm-stack--sm">
+        <input class="hm-input" id="@Model.Id" type="file" name="@Model.Name" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+               required="@Model.Required" aria-label="@Model.Title" data-image-input />
+        <button type="button" class="hm-btn" data-image-open hidden>@DashboardIcons.Render("upload")@T["Image_Choose"]</button>
+        <span class="hm-help" data-image-hint hidden>@T["Image_DropHint"]</span>
+    </div>
+    <dialog class="hm-dialog hm-imgpick__dialog" aria-labelledby="@(Model.Id)-title">
+        <div class="hm-stack">
+            <div class="hm-row hm-imgpick__head">
+                <h2 id="@(Model.Id)-title">@Model.Title</h2>
+                <button type="button" class="hm-btn hm-btn--ghost hm-btn--icon" data-image-cancel aria-label="@T["Cancel"]">@DashboardIcons.Render("cross")</button>
+            </div>
+            <input type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden data-image-source tabindex="-1" aria-hidden="true" />
+            <div class="hm-imgpick__drop" data-image-drop>
+                @DashboardIcons.Render("upload", cssClass: "hm-imgpick__drop-icon")
+                <strong>@T["Image_DropTitle"]</strong>
+                <span class="hm-help">@T["Image_Types"]</span>
+                <button type="button" class="hm-btn hm-btn--primary" data-image-browse>@T["Image_Browse"]</button>
+            </div>
+            <p class="hm-error" role="alert" data-image-error hidden></p>
+            <div class="hm-imgpick__crop" data-image-crop hidden>
+                <canvas width="640" height="640" data-image-canvas tabindex="0" aria-label="@T["Image_CropHelp"]"></canvas>
+                <label class="hm-imgpick__zoom">
+                    <span class="hm-label">@T["Image_Zoom"]</span>
+                    <input type="range" min="1" max="4" step="0.01" value="1" data-image-zoom />
+                </label>
+                <p class="hm-help">@T["Image_CropHelp"]</p>
+            </div>
+            <div class="hm-row hm-imgpick__actions">
+                <button type="button" class="hm-btn hm-btn--ghost" data-image-again hidden>@T["Image_Another"]</button>
+                <button type="button" class="hm-btn hm-btn--ghost" data-image-cancel>@T["Cancel"]</button>
+                <button type="button" class="hm-btn hm-btn--primary" data-image-apply disabled>@DashboardIcons.Render("check")@T["Image_Use"]</button>
+            </div>
+        </div>
+    </dialog>
+</div>

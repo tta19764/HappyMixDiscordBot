@@ -35,7 +35,7 @@ public sealed partial class DashboardController
             return Redirect(back);
         }
         byte[]? data = null;
-        if (image is { Length: > 0 and <= MaxGroupImageBytes })
+        if (image is { Length: > 0 and <= MaxGroupImageBytes } && ImageNameAllowed(image.FileName))
         {
             using var buffer = new MemoryStream();
             await image.CopyToAsync(buffer, HttpContext.RequestAborted);

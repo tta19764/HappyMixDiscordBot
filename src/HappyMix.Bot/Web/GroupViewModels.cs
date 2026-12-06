@@ -191,3 +191,11 @@ public sealed record LiveModel(HappyMix.Application.Live.GroupLive State, TimeZo
     /// <summary>Whole minutes between two moments, at least one.</summary>
     public static int Minutes(DateTimeOffset from, DateTimeOffset to) => Math.Max(1, (int)(to - from).TotalMinutes);
 }
+
+/// <summary>
+/// A picture field: a button opens a window where a picture is dropped or chosen, checked (PNG, JPEG or WebP) and cut to
+/// the chosen square area before it is sent as <see cref="Name"/>. Without scripts the plain file field is shown.
+/// </summary>
+/// <param name="Size">The side of the saved square picture, in pixels.</param>
+/// <param name="CurrentUrl">The picture saved now, shown as the preview.</param>
+public sealed record ImagePickerModel(string Id, string Name, string Title, int Size, string? CurrentUrl = null, bool Required = false);

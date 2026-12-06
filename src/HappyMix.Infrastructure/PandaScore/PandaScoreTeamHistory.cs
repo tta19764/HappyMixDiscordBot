@@ -1,0 +1,240 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using HappyMix.Application.Abstractions.Esports;
+using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Domain.Esports;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace HappyMix.Infrastructure.PandaScore;
+
+/// <summary>
+/// A team's last and next series and its tournaments, from PandaScore. Answers are kept in memory (a team for 15 minutes,
+/// the tournament lists for an hour, finished maps for good) so the page stays well inside the provider's request limit.
+/// CS2 map names and rounds need PandaScore's historical plan: when the token is refused for them, that is remembered for
+/// a few hours and the page shows series scores and map winners only.
+/// </summary>
+internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClientFactory, IOptions<PandaScoreOptions> options, TimeProvider time,
+    ILogger<PandaScoreTeamHistory> logger) : IEsportsTeamHistory
+{
+    private static readonly TimeSpan TeamFor = TimeSpan.FromMinutes(15);
+    private static readonly TimeSpan TournamentsFor = TimeSpan.FromHours(1);
+    private static readonly TimeSpan LockedFor = TimeSpan.FromHours(6);
+    private readonly ConcurrentDictionary<(Esport, long, int), (DateTimeOffset Expires, EsportsTeamHistory History)> teams = new();
+    private readonly ConcurrentDictionary<Esport, (DateTimeOffset Expires, IReadOnlyList<(EsportsTournament Tournament, long[] Teams)> List)> tournaments = new();
+    /// <summary>Finished CS2 maps by series id: they don't change.</summary>
+    private readonly ConcurrentDictionary<long, IReadOnlyList<EsportsGame>> maps = new();
+    private DateTimeOffset mapsLockedUntil;
+
+    public IReadOnlyList<long> FollowedTeams(Esport game, GuildEsportsPreferences preferences)
+    {
+        var settings = options.Value;
+        long[] ids = game == Esport.CounterStrike2
+            ? preferences.CounterStrikeTeamIds ?? settings.CounterStrikeTeamIds ?? Aliases(preferences.CounterStrikeTeamAliases ?? settings.CounterStrikeTeamAliases,
+                PandaScoreOptions.BuiltInCounterStrikeTeamIds)
+            : preferences.Dota2TeamIds ?? settings.Dota2TeamIds ?? Aliases(preferences.Dota2TeamAliases ?? settings.Dota2TeamAliases,
+                PandaScoreOptions.BuiltInDota2TeamIds);
+        return ids.Distinct().ToArray();
+    }
+
+    private static long[] Aliases(Dictionary<string, long> aliases, long[] fallback) => aliases.Count > 0 ? aliases.Values.ToArray() : fallback;
+
+    public async Task<EsportsTeamHistory> GetAsync(Esport game, long teamId, int count, CancellationToken cancellationToken)
+    {
+        var now = time.GetUtcNow();
+        if (teams.TryGetValue((game, teamId, count), out var saved) && saved.Expires > now)
+            return saved.History;
+
+        string path = Path(game);
+        string title = game == Esport.CounterStrike2 ? "&filter[videogame_title]=cs-2" : "";
+        string team = teamId.ToString(CultureInfo.InvariantCulture);
+        var pastTask = GetAsync($"{path}/matches/past?filter[opponent_id]={team}&sort=-end_at&per_page={count}{title}", cancellationToken);
+        var runningTask = GetAsync($"{path}/matches/running?filter[opponent_id]={team}&per_page=10{title}", cancellationToken);
+        var upcomingTask = GetAsync($"{path}/matches/upcoming?filter[opponent_id]={team}&sort=begin_at&per_page=20{title}", cancellationToken);
+        using var past = await pastTask;
+        using var running = await runningTask;
+        using var upcoming = await upcomingTask;
+
+        var recent = Matches(past.RootElement, game).ToList();
+        bool details = game == Esport.CounterStrike2 && await AddMapsAsync(recent, cancellationToken);
+        var next = Matches(running.RootElement, game).Concat(Matches(upcoming.RootElement, game))
+            .GroupBy(match => match.Id).Select(group => group.First())
+            .OrderBy(match => match.BeginAt ?? DateTimeOffset.MaxValue).ToArray();
+
+        // Tournaments: the ones listing the team, and the ones of its coming series (listed teams can lag behind the schedule).
+        var listed = (await TournamentsAsync(game, cancellationToken)).Where(item => item.Teams.Contains(teamId)).Select(item => item.Tournament);
+        var fromMatches = TournamentsOf(running.RootElement, "running").Concat(TournamentsOf(upcoming.RootElement, "upcoming"));
+        var all = listed.Concat(fromMatches).GroupBy(tournament => tournament.Id)
+            .Select(group => group.OrderByDescending(tournament => tournament.Teams).First() with
+            {
+                Status = group.Any(tournament => tournament.Status == "running") ? "running" : "upcoming"
+            })
+            .OrderBy(tournament => tournament.Status == "running" ? 0 : 1).ThenBy(tournament => tournament.BeginAt ?? DateTimeOffset.MaxValue)
+            .ToArray();
+
+        var opponent = recent.Concat(next).SelectMany(match => match.Opponents).FirstOrDefault(item => item.Id == teamId);
+        var history = new EsportsTeamHistory(opponent is null ? null : new EsportsTeam(opponent.Id, opponent.Name, opponent.Acronym, null, opponent.ImageUrl),
+            recent, next, all, game == Esport.Dota2 || details);
+        if (teams.Count > 200)
+            teams.Clear();
+        teams[(game, teamId, count)] = (now + TeamFor, history);
+        return history;
+    }
+
+    /// <summary>Adds map names and rounds to finished CS2 series; false when the plan doesn't allow it.</summary>
+    private async Task<bool> AddMapsAsync(List<EsportsMatch> recent, CancellationToken cancellationToken)
+    {
+        if (time.GetUtcNow() < mapsLockedUntil)
+            return false;
+        for (int index = 0; index < recent.Count; index++)
+        {
+            var match = recent[index];
+            if (!maps.TryGetValue(match.Id, out var games))
+            {
+                try
+                {
+                    using var document = await GetAsync($"csgo/matches/{match.Id.ToString(CultureInfo.InvariantCulture)}/games", cancellationToken);
+                    games = ParseGames(document.RootElement);
+                }
+                catch (HttpRequestException error) when (error.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                {
+                    mapsLockedUntil = time.GetUtcNow() + LockedFor;
+                    LogMapsLocked(logger);
+                    return false;
+                }
+                catch (HttpRequestException)
+                {
+                    continue; // One series without details keeps the scores from the list; it's asked again next time.
+                }
+                if (maps.Count > 2000)
+                    maps.Clear();
+                maps[match.Id] = games;
+            }
+            if (games.Count > 0)
+                recent[index] = match with { Games = games };
+        }
+        return true;
+    }
+
+    private async Task<IReadOnlyList<(EsportsTournament Tournament, long[] Teams)>> TournamentsAsync(Esport game, CancellationToken cancellationToken)
+    {
+        var now = time.GetUtcNow();
+        if (tournaments.TryGetValue(game, out var saved) && saved.Expires > now)
+            return saved.List;
+        string path = Path(game);
+        string title = game == Esport.CounterStrike2 ? "&filter[videogame_title]=cs-2" : "";
+        var list = new List<(EsportsTournament, long[])>();
+        foreach (string status in new[] { "running", "upcoming" })
+        {
+            using var document = await GetAsync($"{path}/tournaments/{status}?sort=begin_at&per_page=100{title}", cancellationToken);
+            if (document.RootElement.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (var item in document.RootElement.EnumerateArray())
+            {
+                long[] ids = item.TryGetProperty("teams", out var listed) && listed.ValueKind == JsonValueKind.Array
+                    ? listed.EnumerateArray().Select(team => Long(team, "id")).OfType<long>().ToArray() : [];
+                if (Tournament(item, item, status, ids.Length) is { } tournament)
+                    list.Add((tournament, ids));
+            }
+        }
+        tournaments[game] = (now + TournamentsFor, list);
+        return list;
+    }
+
+    private static IEnumerable<EsportsTournament> TournamentsOf(JsonElement matches, string status) =>
+        matches.ValueKind != JsonValueKind.Array ? [] : matches.EnumerateArray()
+            .Where(match => match.TryGetProperty("tournament", out var tournament) && tournament.ValueKind == JsonValueKind.Object)
+            .Select(match => Tournament(match.GetProperty("tournament"), match, status, 0)).OfType<EsportsTournament>();
+
+    /// <summary>A tournament from its own object; league and serie come from <paramref name="owner"/> (the tournament or a match).</summary>
+    private static EsportsTournament? Tournament(JsonElement tournament, JsonElement owner, string status, int teamCount)
+    {
+        if (Long(tournament, "id") is not { } id || Text(tournament, "name") is not { } name)
+            return null;
+        var league = owner.TryGetProperty("league", out var leagueElement) && leagueElement.ValueKind == JsonValueKind.Object ? leagueElement : default;
+        var serie = owner.TryGetProperty("serie", out var serieElement) && serieElement.ValueKind == JsonValueKind.Object ? serieElement : default;
+        return new EsportsTournament(id, name, league.ValueKind == JsonValueKind.Object ? Text(league, "name") ?? "" : "",
+            serie.ValueKind == JsonValueKind.Object ? Text(serie, "full_name") ?? Text(serie, "name") : null,
+            Time(tournament, "begin_at"), Time(tournament, "end_at"), status, Text(tournament, "tier"), Text(tournament, "prizepool"),
+            league.ValueKind == JsonValueKind.Object ? Text(league, "image_url") : null, teamCount);
+    }
+
+    internal static IEnumerable<EsportsMatch> Matches(JsonElement list, Esport game) =>
+        list.ValueKind != JsonValueKind.Array ? [] : list.EnumerateArray().Select(match => Match(match, game)).OfType<EsportsMatch>();
+
+    internal static EsportsMatch? Match(JsonElement match, Esport game)
+    {
+        if (Long(match, "id") is not { } id)
+            return null;
+        var opponents = new List<EsportsOpponent>();
+        if (match.TryGetProperty("opponents", out var slots) && slots.ValueKind == JsonValueKind.Array)
+            foreach (var slot in slots.EnumerateArray())
+                if (slot.TryGetProperty("opponent", out var team) && team.ValueKind == JsonValueKind.Object && Long(team, "id") is { } teamId)
+                    opponents.Add(new EsportsOpponent(teamId, Text(team, "name") ?? "?", Text(team, "acronym")) { ImageUrl = Text(team, "image_url") });
+        var results = match.TryGetProperty("results", out var scores) && scores.ValueKind == JsonValueKind.Array
+            ? scores.EnumerateArray().Where(item => Long(item, "team_id") is not null)
+                .Select(item => new EsportsTeamResult(Long(item, "team_id")!.Value, (int)(Long(item, "score") ?? 0))).ToArray()
+            : [];
+        var tournament = match.TryGetProperty("tournament", out var tournamentElement) && tournamentElement.ValueKind == JsonValueKind.Object ? tournamentElement : default;
+        bool hasTournament = tournament.ValueKind == JsonValueKind.Object;
+        return new EsportsMatch(id, Text(match, "name") ?? "", Time(match, "begin_at"), Text(match, "status") ?? "",
+            match.TryGetProperty("league", out var league) && league.ValueKind == JsonValueKind.Object ? Text(league, "name") ?? "" : "",
+            hasTournament ? Text(tournament, "name") ?? "" : "", opponents, results,
+            match.TryGetProperty("games", out var games) ? ParseGames(games) : [], Long(match, "winner_id"),
+            hasTournament ? Long(tournament, "id") : null, game)
+        {
+            BestOf = (int?)Long(match, "number_of_games"),
+            SerieName = match.TryGetProperty("serie", out var serie) && serie.ValueKind == JsonValueKind.Object ? Text(serie, "full_name") : null,
+            Tier = hasTournament ? Text(tournament, "tier") : null,
+            EndAt = Time(match, "end_at")
+        };
+    }
+
+    /// <summary>Maps or games: winner, length, and for CS2 game details the map and rounds per team ("rounds_score").</summary>
+    internal static IReadOnlyList<EsportsGame> ParseGames(JsonElement games) =>
+        games.ValueKind != JsonValueKind.Array ? [] : games.EnumerateArray()
+            .Where(game => Long(game, "id") is not null)
+            .Select(game => new EsportsGame(Long(game, "id")!.Value, (int)(Long(game, "position") ?? 0), Text(game, "status") ?? "",
+                game.TryGetProperty("complete", out var complete) && complete.ValueKind == JsonValueKind.True,
+                game.TryGetProperty("winner", out var winner) && winner.ValueKind == JsonValueKind.Object ? Long(winner, "id") : null)
+            {
+                Map = game.TryGetProperty("map", out var map) && map.ValueKind == JsonValueKind.Object ? Text(map, "name") : null,
+                Rounds = game.TryGetProperty("rounds_score", out var rounds) && rounds.ValueKind == JsonValueKind.Array
+                    ? rounds.EnumerateArray().Where(item => Long(item, "team_id") is not null)
+                        .Select(item => new EsportsTeamResult(Long(item, "team_id")!.Value, (int)(Long(item, "score") ?? 0))).ToArray()
+                    : [],
+                LengthSeconds = (int?)Long(game, "length")
+            })
+            .OrderBy(game => game.Position)
+            .ToArray();
+
+    private static string Path(Esport game) => game == Esport.Dota2 ? "dota2" : "csgo";
+
+    private async Task<JsonDocument> GetAsync(string path, CancellationToken cancellationToken)
+    {
+        string? token = options.Value.Token;
+        if (string.IsNullOrWhiteSpace(token))
+            throw new InvalidOperationException("A PandaScore API token is required. Set PandaScore__Token.");
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var response = await httpClientFactory.CreateClient(PandaScoreTeamDirectory.HttpClientName).SendAsync(request, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
+        return await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
+    }
+
+    private static string? Text(JsonElement element, string name) =>
+        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString() is { Length: > 0 } text ? text.Trim() : null;
+
+    private static long? Long(JsonElement element, string name) =>
+        element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number) ? number : null;
+
+    private static DateTimeOffset? Time(JsonElement element, string name) =>
+        Text(element, name) is { } text && DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at) ? at : null;
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "PandaScore refused CS2 map details (they need its historical plan); showing series scores only.")]
+    private static partial void LogMapsLocked(ILogger logger);
+}
