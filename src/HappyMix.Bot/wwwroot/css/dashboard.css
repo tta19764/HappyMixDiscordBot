@@ -2911,3 +2911,6 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-recaps:has([data-games-kind="normal"]:checked) .hm-recap:not([data-kind="normal"]),
 .hm-recaps:has([data-games-kind="turbo"]:checked) .hm-recap:not([data-kind="turbo"]),
 .hm-recaps:has([data-games-kind="other"]:checked) .hm-recap:not([data-kind="other"]) { display: none; }
+
+.hm-tab-c-games { --hm-tab-c: var(--hm-c-violet); }
+.hm-dotagames__filter { margin-top: 0; }
