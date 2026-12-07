@@ -376,6 +376,7 @@ public static class SideNavOrder
         new("game-news", "game-news", "GameNews_Title", "news"),
         new("game-features", "game-features", "Features_Title", "trophy"),
         new("esports", "esports", "Esports_Title", "shield"),
+        new("clips", "clips", "Clips_Title", "films"),
         new("groups", "groups", "Groups", "groups"),
         new("my-games", "games", "Games_Title", "games"),
         new("votes", "votes", "Polls_Title", "votes"),

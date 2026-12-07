@@ -21,6 +21,9 @@ public sealed record GroupsPage(
     /// <summary>Tags of the listed groups.</summary>
     public IReadOnlyDictionary<Guid, string[]> Tags { get; init; } = new Dictionary<Guid, string[]>();
 
+    /// <summary>When each group with a picture last changed it (the picture's cache key).</summary>
+    public IReadOnlyDictionary<Guid, DateTimeOffset> Images { get; init; } = new Dictionary<Guid, DateTimeOffset>();
+
     public string Url(GroupDirectoryFilter? filter = null, int? page = null, string? search = null)
     {
         var query = new List<string>();

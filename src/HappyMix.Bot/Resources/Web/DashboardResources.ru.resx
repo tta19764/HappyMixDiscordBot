@@ -2653,7 +2653,7 @@
 <data name="Guide_stats_Title" xml:space="preserve"><value>Статистика</value></data>
 <data name="Guide_stats_Body" xml:space="preserve"><value>Группы, играющие в Dota 2 или CS2, имеют вкладку «Статистика» с карточкой для каждого участника. Показ выключен, пока вы не включите «Показывать мою игровую статистику моим группам»; тогда он действует для всех ваших групп, а выключение удаляет сохранённую статистику и матчи. Карточки Dota 2 берутся из OpenDota и требуют включённого «Expose Public Match Data» в Dota 2: медаль, последние 30 дней, частые герои, самая частая роль (позиции из STRATZ, если у бота есть ключ, иначе линии), изменение медали с тех пор, как бот начал сохранять её ежедневно, оценка MMR по рейтинговым победам и поражениям (настоящий MMR не публичный), последние 20 матчей со средними показателями и с кем вы играете чаще всего. Карточки CS2 берутся из FACEIT (уровень, Elo, K/D, хедшоты, карты), если у бота есть ключ FACEIT. «Дуэты» показывают участников, которые больше всего играли в одной команде. Когда двое или больше участников, делящихся статистикой, играют один матч, он появляется в «Недавних совместных играх», а организатор может также публиковать эти итоги в канале группы. Бот обновляет карточки каждый час, а матчи — примерно каждые полчаса; «Обновить мою статистику» сразу перезагружает ваши. Если на странице «Мои игры» привязаны твинк-аккаунты, выберите, какие из них видят ваши группы: карточка для каждого аккаунта, все или ни одного. Карточки Dota 2 учитывают только рейтинговые матчи; «Недавние совместные игры» — все режимы. Каждая совместная игра также показывает весь матч: счёт, режим и всех игроков обеих команд с У/С/П, ценностью, GPM/XPM, добиваниями и уроном (Dota 2, из STRATZ или OpenDota) или ADR, хедшотами и MVP (CS2, из FACEIT); участники группы выделены. Игроки, скрывающие данные матчей, показаны без имени.</value></data>
 <data name="Recap_Title" xml:space="preserve"><value>Недавние совместные игры</value></data>
-<data name="Recap_None" xml:space="preserve"><value>За последние две недели совместных игр нет. Когда двое или больше участников, которые делятся статистикой, играют в одном матче, он появится здесь.</value></data>
+<data name="Recap_None" xml:space="preserve"><value>За последний месяц совместных игр нет. Когда двое или больше участников, которые делятся статистикой, играют в одном матче, он появится здесь.</value></data>
 <data name="Recap_Result_won" xml:space="preserve"><value>Победа</value></data>
 <data name="Recap_Result_lost" xml:space="preserve"><value>Поражение</value></data>
 <data name="Recap_Result_split" xml:space="preserve"><value>По разные стороны</value></data>
@@ -2812,7 +2812,7 @@
 <data name="Dota_Solo" xml:space="preserve"><value>Соло</value></data>
 <data name="Dota_Party" xml:space="preserve"><value>В пати</value></data>
 <data name="Dota_BestWith" xml:space="preserve"><value>Больше всего игр вместе с</value></data>
-<data name="Stats_WithGroup" xml:space="preserve"><value>С группой, 14 дней</value></data>
+<data name="Stats_WithGroup" xml:space="preserve"><value>С группой, 30 дней</value></data>
 <data name="Stats_Duos" xml:space="preserve"><value>Дуэты</value></data>
 <data name="Stats_DuosHelp" xml:space="preserve"><value>Участники, которые больше всего играли в одной команде в рейтинговых матчах, за всё время, данные OpenDota.</value></data>
 <data name="Ov_NextEvent" xml:space="preserve"><value>Следующее событие</value></data>
@@ -2828,7 +2828,7 @@
 <data name="Ov_Latest" xml:space="preserve"><value>Последняя</value></data>
 <data name="Ov_Week" xml:space="preserve"><value>{0}, 7 дней</value></data>
 <data name="Ov_TogetherShare" xml:space="preserve"><value>Совместные игры появятся, когда хотя бы двое участников поделятся статистикой.</value></data>
-<data name="Ov_TogetherNone" xml:space="preserve"><value>Нет совместных игр за последние две недели.</value></data>
+<data name="Ov_TogetherNone" xml:space="preserve"><value>Нет совместных игр за последний месяц.</value></data>
 <data name="Ov_TopGames" xml:space="preserve"><value>Топ игр</value></data>
 <data name="Ov_NoGames" xml:space="preserve"><value>Игр ещё не добавлено.</value></data>
 <data name="Ov_OpenVotes" xml:space="preserve"><value>Открытые голосования: {0}</value></data>
@@ -3411,4 +3411,19 @@
 <data name="Dota_GamesTitle" xml:space="preserve"><value>Мои последние 20 игр</value></data>
 <data name="Dota_GamesLead" xml:space="preserve"><value>Ваши последние игры Dota 2 всех типов. Фильтр показывает только рейтинговые, обычные, турбо или другие игры. Обновляется вместе с карточкой статистики.</value></data>
 <data name="Dota_GamesEmpty" xml:space="preserve"><value>Игр пока нет. Включите показ статистики на вкладке «Ваша игровая статистика» или нажмите там «Обновить мою статистику».</value></data>
+<data name="Clips_Title" xml:space="preserve"><value>Клипы</value></data>
+<data name="Clips_Lead" xml:space="preserve"><value>Клипы Outplayed, опубликованные в открытых каналах сервера, по играм.</value></data>
+<data name="Clips_Games" xml:space="preserve"><value>Игры</value></data>
+<data name="Clips_All" xml:space="preserve"><value>Все игры</value></data>
+<data name="Clips_Empty" xml:space="preserve"><value>Клипов пока нет</value></data>
+<data name="Clips_EmptyText" xml:space="preserve"><value>Опубликуйте ссылку Outplayed (outplayed.tv/…) в любом открытом канале, и она появится здесь. Администраторы также могут просмотреть старые сообщения.</value></data>
+<data name="Clips_OpenOutplayed" xml:space="preserve"><value>Открыть в Outplayed</value></data>
+<data name="Clips_OpenMessage" xml:space="preserve"><value>Сообщение в Discord</value></data>
+<data name="Clips_Scan" xml:space="preserve"><value>Найти старые клипы</value></data>
+<data name="Clips_Scanning" xml:space="preserve"><value>Ищем клипы…</value></data>
+<data name="Clips_ScanHelp" xml:space="preserve"><value>Просматривает последние 1000 сообщений каждого открытого канала в поисках ссылок Outplayed. Занимает несколько минут.</value></data>
+<data name="Clips_ScanStarted" xml:space="preserve"><value>Ищем старые клипы. Обновите страницу через несколько минут.</value></data>
+<data name="Clips_ScanBusy" xml:space="preserve"><value>Поиск клипов уже идёт.</value></data>
+<data name="Guide_clips_Title" xml:space="preserve"><value>Клипы</value></data>
+<data name="Guide_clips_Body" xml:space="preserve"><value>Каждая ссылка Outplayed, опубликованная в открытом канале, попадает в библиотеку клипов сервера, по игре из ссылки. Клипы воспроизводятся прямо на странице; каждый также ведёт на Outplayed и на сообщение в Discord. Удаление сообщения убирает клип. Каналы, которые не видит @everyone, пропускаются. Администраторы могут нажать «Найти старые клипы», чтобы просмотреть последние 1000 сообщений каждого канала.</value></data>
 </root>

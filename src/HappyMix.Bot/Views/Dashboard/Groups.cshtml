@@ -94,7 +94,17 @@ else
             string organizerName = Model.Names.Name(group.OrganizerId, Localize);
             <section class="hm-card hm-group-card" aria-labelledby="group-@group.Id">
                 <div class="hm-group-card__head">
-                    <a class="hm-server__name" id="group-@group.Id" href="@url">@group.Name</a>
+                    <span class="hm-group-card__title">
+                        @if (Model.Images.TryGetValue(group.Id, out var imageAt))
+                        {
+                            <img class="hm-group-pic hm-group-pic--sm" src="@DashboardController.GroupImageUrl(Model.GuildId, group.Id, imageAt)" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="hm-group-pic hm-group-pic--sm hm-group-pic--empty" aria-hidden="true">@DashboardIcons.Render("users")</span>
+                        }
+                        <a class="hm-server__name" id="group-@group.Id" href="@url">@group.Name</a>
+                    </span>
                     <span class="hm-group-card__badges">
                         <partial name="_GroupBadge" model="(group.Relation, Model.Viewer.CanModerate)" />
                         @if (group.Open)

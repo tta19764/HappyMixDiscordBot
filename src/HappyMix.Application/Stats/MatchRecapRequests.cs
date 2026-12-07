@@ -31,11 +31,12 @@ public static class MatchRecaps
     /// <summary>How often one person's match history is read.</summary>
     public static readonly TimeSpan FetchEvery = TimeSpan.FromMinutes(30);
     /// <summary>The Stats tab lists games together from this far back.</summary>
-    public static readonly TimeSpan ShowFor = TimeSpan.FromDays(14);
+    public static readonly TimeSpan ShowFor = TimeSpan.FromDays(30);
     /// <summary>Only matches this recent are posted, so turning on the channel (or a new member) doesn't post old games.</summary>
     public static readonly TimeSpan PostWithin = TimeSpan.FromDays(1);
-    public static readonly TimeSpan KeepFor = TimeSpan.FromDays(30);
-    public const int MaxShown = 10;
+    public static readonly TimeSpan KeepFor = TimeSpan.FromDays(31);
+    /// <summary>Games together shown per game and kind (ranked, unranked, Turbo, other): up to this many of each.</summary>
+    public const int PerKind = 20;
     /// <summary>Whole matches read per scheduled run (one STRATZ, OpenDota or FACEIT call each), newest first.</summary>
     public const int DetailsPerRun = 8;
 
@@ -73,6 +74,33 @@ public static class MatchRecaps
         }
         return found;
     }
+
+    /// <summary>
+    /// A Dota 2 game's kind for the filter chips: ranked, normal (unranked), turbo or other; from the lobby saved with the
+    /// match, else from the whole match once read; "unknown" when neither is known. Null for other games.
+    /// </summary>
+    public static string? KindOf(GroupRecap recap)
+    {
+        if (recap.Game != StatsGame.Dota2)
+            return null;
+        if (recap.Players.Select(player => player.Kind).FirstOrDefault(kind => kind is not null) is { } kind)
+            return kind;
+        return recap.Detail switch
+        {
+            null => "unknown",
+            { Ranked: true } => "ranked",
+            { Mode: "turbo" } => "turbo",
+            { Mode: "all_pick" or "captains_mode" or "random_draft" or "single_draft" or "all_random" or "captains_draft" } => "normal",
+            _ => "other"
+        };
+    }
+
+    /// <summary>Up to <see cref="PerKind"/> games together of each game and kind, newest first.</summary>
+    public static GroupRecap[] Shown(IEnumerable<GroupRecap> recaps) =>
+        recaps.GroupBy(recap => (recap.Game, Kind: KindOf(recap)))
+            .SelectMany(kind => kind.OrderByDescending(recap => recap.StartedAt).Take(PerKind))
+            .OrderByDescending(recap => recap.StartedAt)
+            .ToArray();
 
     /// <summary>Matches at least two of <paramref name="members"/> played, newest first.</summary>
     public static IReadOnlyList<GroupRecap> Find(Guid groupId, IReadOnlyCollection<ulong> members, IEnumerable<PlayerMatch> matches,
@@ -127,8 +155,7 @@ internal sealed partial class MatchRecapHandlers(IGameStatsStore store, IGameSta
                 if (groupGames.Count == 0 || members.Length < 2)
                     continue;
                 // Games together shown on the Stats tab get their whole match read once: every player of both teams.
-                var shown = MatchRecaps.Find(group.Id, members, await store.ListMatchesAsync(members, now - MatchRecaps.ShowFor), groupGames)
-                    .Take(MatchRecaps.MaxShown).ToArray();
+                var shown = MatchRecaps.Shown(MatchRecaps.Find(group.Id, members, await store.ListMatchesAsync(members, now - MatchRecaps.ShowFor), groupGames));
                 detailsLeft -= await FetchDetailsAsync(shown, detailsLeft, cancellationToken);
                 var recent = await store.ListMatchesAsync(members, now - MatchRecaps.PostWithin);
                 bool post = await store.GetRecapChannelAsync(guildId, group.Id);

@@ -2653,7 +2653,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Guide_stats_Title" xml:space="preserve"><value>Stats</value></data>
 <data name="Guide_stats_Body" xml:space="preserve"><value>Groups that play Dota 2 or CS2 have a Stats tab with a card for each member. Sharing is off until you turn on “Show my game stats to my groups”; it then applies to all your groups, and turning it off deletes the saved stats and matches. Dota 2 cards come from OpenDota and need “Expose Public Match Data” on in Dota 2: medal, the last 30 days, most played heroes, most played role (positions from STRATZ when the bot has a key, otherwise lanes), medal change since the bot started saving it daily, an MMR estimate from ranked wins and losses (the real MMR isn't public), the last 20 matches with averages, and who you play with most. CS2 cards come from FACEIT (level, Elo, K/D, headshots, maps) when the bot has a FACEIT key. Duos lists the members who played on the same team the most. When two or more sharing members play the same match, it appears under Recent games together, and the organizer can also have these recaps posted in the group's channel. The bot refreshes cards every hour and matches about every half hour; Refresh me reloads your own right away. With twink accounts linked on My games, choose which accounts your groups see: one card per account, all of them or none. Dota 2 cards count ranked matchmaking games only; Recent games together count every mode. Each game together also shows the whole match: the score, the mode and every player of both teams with K/D/A, net worth, GPM/XPM, last hits and damage (Dota 2, from STRATZ or OpenDota) or ADR, headshots and MVPs (CS2, from FACEIT), with group members highlighted. Players who keep their match data private are shown without a name.</value></data>
 <data name="Recap_Title" xml:space="preserve"><value>Recent games together</value></data>
-<data name="Recap_None" xml:space="preserve"><value>No games together in the last two weeks. When two or more members who share their stats play the same match, it shows up here.</value></data>
+<data name="Recap_None" xml:space="preserve"><value>No games together in the last month. When two or more members who share their stats play the same match, it shows up here.</value></data>
 <data name="Recap_Result_won" xml:space="preserve"><value>Won</value></data>
 <data name="Recap_Result_lost" xml:space="preserve"><value>Lost</value></data>
 <data name="Recap_Result_split" xml:space="preserve"><value>Opposite sides</value></data>
@@ -2813,7 +2813,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Dota_Solo" xml:space="preserve"><value>Solo</value></data>
 <data name="Dota_Party" xml:space="preserve"><value>In a party</value></data>
 <data name="Dota_BestWith" xml:space="preserve"><value>Most games with</value></data>
-<data name="Stats_WithGroup" xml:space="preserve"><value>With the group, 14 days</value></data>
+<data name="Stats_WithGroup" xml:space="preserve"><value>With the group, 30 days</value></data>
 <data name="Stats_Duos" xml:space="preserve"><value>Duos</value></data>
 <data name="Stats_DuosHelp" xml:space="preserve"><value>Members who played on the same team the most in ranked matches, all time, from OpenDota.</value></data>
 <data name="Ov_NextEvent" xml:space="preserve"><value>Next event</value></data>
@@ -2829,7 +2829,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Ov_Latest" xml:space="preserve"><value>Latest</value></data>
 <data name="Ov_Week" xml:space="preserve"><value>{0}, 7 days</value></data>
 <data name="Ov_TogetherShare" xml:space="preserve"><value>Games together show up once at least two members share their stats.</value></data>
-<data name="Ov_TogetherNone" xml:space="preserve"><value>No games together in the last two weeks.</value></data>
+<data name="Ov_TogetherNone" xml:space="preserve"><value>No games together in the last month.</value></data>
 <data name="Ov_TopGames" xml:space="preserve"><value>Top games</value></data>
 <data name="Ov_NoGames" xml:space="preserve"><value>No games added yet.</value></data>
 <data name="Ov_OpenVotes" xml:space="preserve"><value>Open votes: {0}</value></data>
@@ -3413,4 +3413,19 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Dota_GamesTitle" xml:space="preserve"><value>My last 20 games</value></data>
 <data name="Dota_GamesLead" xml:space="preserve"><value>Your last Dota 2 games of every kind. Use the chips to show only ranked, unranked, Turbo or other games. Updated with your stats card.</value></data>
 <data name="Dota_GamesEmpty" xml:space="preserve"><value>No games yet. Share your stats on the Your game stats tab, or press Refresh me there.</value></data>
+<data name="Clips_Title" xml:space="preserve"><value>Clips</value></data>
+<data name="Clips_Lead" xml:space="preserve"><value>Outplayed clips posted in the server’s public channels, sorted by game.</value></data>
+<data name="Clips_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Clips_All" xml:space="preserve"><value>All games</value></data>
+<data name="Clips_Empty" xml:space="preserve"><value>No clips yet</value></data>
+<data name="Clips_EmptyText" xml:space="preserve"><value>Post an Outplayed link (outplayed.tv/…) in any public channel and it shows up here. Administrators can also scan older messages.</value></data>
+<data name="Clips_OpenOutplayed" xml:space="preserve"><value>Open on Outplayed</value></data>
+<data name="Clips_OpenMessage" xml:space="preserve"><value>Discord message</value></data>
+<data name="Clips_Scan" xml:space="preserve"><value>Find older clips</value></data>
+<data name="Clips_Scanning" xml:space="preserve"><value>Looking for clips…</value></data>
+<data name="Clips_ScanHelp" xml:space="preserve"><value>Reads the last 1,000 messages of each public channel for Outplayed links. Takes a few minutes.</value></data>
+<data name="Clips_ScanStarted" xml:space="preserve"><value>Looking for older clips. Reload the page in a few minutes.</value></data>
+<data name="Clips_ScanBusy" xml:space="preserve"><value>A search for clips is already running.</value></data>
+<data name="Guide_clips_Title" xml:space="preserve"><value>Clips</value></data>
+<data name="Guide_clips_Body" xml:space="preserve"><value>Every Outplayed link posted in a public channel goes into the server’s clip library, sorted by the game in the link. Clips play right on the page; each also links to Outplayed and to the Discord message. Deleting the message removes the clip. Channels @everyone can’t see are skipped. Administrators can press Find older clips to read back through the last 1,000 messages of each channel.</value></data>
 </root>

@@ -1,0 +1,98 @@
+@using System.Globalization
+@model ClipsPage
+@{
+    Layout = "_DashboardLayout";
+    var library = Model.Library;
+    var chosen = library.Games.FirstOrDefault(game => game.Game == library.Game);
+    ViewData["Title"] = chosen is null ? T["Clips_Title"].Value : chosen.Name + " · " + T["Clips_Title"].Value;
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "clips", Model.IsAdmin, "Clips_Title", T["Clips_Lead"]);
+    var culture = CultureInfo.CurrentCulture;
+    string Localize(string key) => T.Message(key);
+}
+
+<partial name="_ServerNav" model="nav" />
+
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-toolbar">
+    <nav class="hm-filters" aria-label="@T["Clips_Games"]">
+        <a class="hm-chip" href="@Model.Url(null)" aria-current="@(library.Game is null ? "page" : null)">@T["Clips_All"] <span class="hm-count">@library.Games.Sum(game => game.Count)</span></a>
+        @foreach (var game in library.Games)
+        {
+            <a class="hm-chip" href="@Model.Url(game.Game)" aria-current="@(library.Game == game.Game ? "page" : null)">@game.Name <span class="hm-count">@game.Count</span></a>
+        }
+    </nav>
+    @if (Model.IsAdmin)
+    {
+        <form method="post" action="/clips/@Model.GuildId/scan" asp-antiforgery="false">
+            @Html.AntiForgeryToken()
+            <button class="hm-btn" disabled="@Model.Scanning" title="@T["Clips_ScanHelp"]">@DashboardIcons.Render("refresh")@T[Model.Scanning ? "Clips_Scanning" : "Clips_Scan"]</button>
+        </form>
+    }
+</div>
+
+@if (library.Clips.Count == 0)
+{
+    <section class="hm-card">
+        <div class="hm-empty">
+            <span class="hm-empty__icon">@DashboardIcons.Render("films", "width: 1.5rem; height: 1.5rem")</span>
+            <h2>@T["Clips_Empty"]</h2>
+            <p>@T["Clips_EmptyText"]</p>
+        </div>
+    </section>
+}
+else
+{
+    <div class="hm-clips">
+        @foreach (var clip in library.Clips)
+        {
+            string message = $"https://discord.com/channels/{clip.GuildId}/{clip.ChannelId}/{clip.MessageId}";
+            <article class="hm-card hm-clip">
+                @if (clip.VideoUrl is { } video)
+                {
+                    <video class="hm-clip__video" controls preload="none" playsinline poster="@clip.ImageUrl" src="@video"></video>
+                }
+                else
+                {
+                    <a class="hm-clip__video hm-clip__video--link" href="@clip.Url" target="_blank" rel="noopener noreferrer" aria-label="@T["Clips_OpenOutplayed"]">
+                        @if (clip.ImageUrl is { } image)
+                        {
+                            <img src="@image" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            @DashboardIcons.Render("films", "width: 2rem; height: 2rem")
+                        }
+                    </a>
+                }
+                <div class="hm-clip__meta">
+                    <a class="hm-game-tag" href="@Model.Url(clip.Game)">@clip.GameName</a>
+                    <span><partial name="_MemberAvatars" model="MemberStacks.For(Model.Names, clip.AuthorId, [], Localize, true)" />@Model.Names.Name(clip.AuthorId, Localize)</span>
+                    <time datetime="@clip.PostedAt.ToString("O", CultureInfo.InvariantCulture)">@clip.PostedAt.ToString("d MMM yyyy", culture)</time>
+                </div>
+                <div class="hm-clip__links">
+                    <a class="hm-btn hm-btn--ghost" href="@clip.Url" target="_blank" rel="noopener noreferrer">@T["Clips_OpenOutplayed"]</a>
+                    <a class="hm-btn hm-btn--ghost" href="@message" target="_blank" rel="noopener noreferrer">@T["Clips_OpenMessage"]</a>
+                </div>
+            </article>
+        }
+    </div>
+
+    @if (library.PageCount > 1)
+    {
+        <nav class="hm-pager" aria-label="@T["Pages"]">
+            @if (library.Page > 1)
+            {
+                <a class="hm-btn" href="@Model.Url(library.Game, library.Page - 1)" rel="prev">@T["Previous"]</a>
+            }
+            <span class="hm-pager__status">@T["Page_Arg0_of_Arg1", library.Page, library.PageCount]</span>
+            @if (library.Page < library.PageCount)
+            {
+                <a class="hm-btn" href="@Model.Url(library.Game, library.Page + 1)" rel="next">@T["Next"]</a>
+            }
+        </nav>
+    }
+}

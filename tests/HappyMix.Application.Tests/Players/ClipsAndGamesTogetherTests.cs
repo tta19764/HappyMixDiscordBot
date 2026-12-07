@@ -1,0 +1,100 @@
+using System.Text.Json;
+using HappyMix.Application.Abstractions.Clips;
+using HappyMix.Application.Abstractions.Stats;
+using HappyMix.Application.Clips;
+using HappyMix.Application.Stats;
+using HappyMix.Application.Tests.Persistence;
+using HappyMix.Infrastructure.Clips;
+using HappyMix.Infrastructure.Stats;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace HappyMix.Application.Tests.Players;
+
+/// <summary>Games together per kind over a month, and the Outplayed clip library.</summary>
+public sealed class ClipsAndGamesTogetherTests
+{
+    private static readonly DateTimeOffset Start = new(2026, 12, 1, 0, 0, 0, TimeSpan.Zero);
+
+    private static GroupRecap Recap(int number, string? kind) => Recap(number.ToString(System.Globalization.CultureInfo.InvariantCulture), number, kind);
+
+    private static GroupRecap Recap(string id, int number, string? kind) => new(Guid.Empty, StatsGame.Dota2, id, Start.AddHours(number), 1800,
+        [new PlayerMatch(1, StatsGame.Dota2, id, Start.AddHours(number), 1800, true, null, null, 0, 0, 0, Kind: kind),
+         new PlayerMatch(2, StatsGame.Dota2, id, Start.AddHours(number), 1800, true, null, null, 0, 0, 0, Kind: kind)]);
+
+    [Fact]
+    public void GamesTogetherKeepTwentyOfEachKindNewestFirst()
+    {
+        var recaps = Enumerable.Range(1, 30).Select(id => Recap(id, "ranked"))
+            .Concat(Enumerable.Range(31, 25).Select(id => Recap(id, "normal")))
+            .Concat(Enumerable.Range(56, 3).Select(id => Recap(id, "turbo")))
+            .Concat([Recap(60, null)]);
+        var shown = MatchRecaps.Shown(recaps);
+        Assert.Equal(20, shown.Count(recap => MatchRecaps.KindOf(recap) == "ranked"));
+        Assert.Equal(20, shown.Count(recap => MatchRecaps.KindOf(recap) == "normal"));
+        Assert.Equal(3, shown.Count(recap => MatchRecaps.KindOf(recap) == "turbo"));
+        Assert.Equal("unknown", MatchRecaps.KindOf(shown[0]));
+        Assert.Equal(shown.OrderByDescending(recap => recap.StartedAt), shown);
+        // The newest ranked games stay, the oldest go.
+        Assert.DoesNotContain(shown, recap => recap.MatchId == "1");
+        // Without a saved kind, the whole match tells it.
+        var read = Recap(70, null) with { Detail = new MatchDetail(StatsGame.Dota2, "70", 0, [], [], "turbo") };
+        Assert.Equal("turbo", MatchRecaps.KindOf(read));
+    }
+
+    [Fact]
+    public void DotaMatchesKeepTheirKind()
+    {
+        using var matches = JsonDocument.Parse("""
+            [{"match_id":1,"start_time":1000,"player_slot":1,"radiant_win":true,"lobby_type":7,"game_mode":22},
+             {"match_id":2,"start_time":1000,"player_slot":1,"radiant_win":true,"lobby_type":0,"game_mode":23},
+             {"match_id":3,"start_time":1000,"player_slot":1,"radiant_win":true}]
+            """);
+        var parsed = GameStatsDirectory.ParseDotaMatches(5, matches.RootElement, new Dictionary<int, (string, string?)>());
+        Assert.Equal(["ranked", "turbo", null], parsed.Select(match => match.Kind));
+        Assert.StartsWith("date=30&", GameStatsDirectory.MonthMatchesQuery);
+    }
+
+    [Fact]
+    public void OutplayedLinksGiveTheGameAndClip()
+    {
+        const string text = "Check out my video! #Phasmophobia | Captured by #Outplayed\nhttps://outplayed.tv/phasmophobia/kkQrvW and again https://outplayed.tv/phasmophobia/kkQrvW";
+        var link = Assert.Single(OutplayedLinks.Find(text));
+        Assert.Equal(("phasmophobia", "kkQrvW", "https://outplayed.tv/phasmophobia/kkQrvW"), (link.Game, link.ClipId, link.Url));
+        Assert.Equal("Phasmophobia", OutplayedLinks.GameName(link.Game, text));
+        Assert.Equal("CounterStrike2", OutplayedLinks.GameName("counter-strike-2", "#CounterStrike2 https://outplayed.tv/counter-strike-2/abc"));
+        Assert.Equal("League Of Legends", OutplayedLinks.GameName("league_of_legends", null));
+        Assert.Empty(OutplayedLinks.Find("https://example.com/phasmophobia/kkQrvW"));
+    }
+
+    [Fact]
+    public void ClipPagesGiveOnlyOutplayedMedia()
+    {
+        const string page = """
+            <meta property="og:image" content="https://uploads.outplayed.tv/media/a.jpg"/>
+            <meta property="og:video:url" content="https://evil.example/a.mp4"/>
+            <meta property="og:video:secure_url" content="https://uploads.outplayed.tv/media/a.mp4"/>
+            """;
+        Assert.Equal(new OutplayedMedia("https://uploads.outplayed.tv/media/a.mp4", "https://uploads.outplayed.tv/media/a.jpg"), OutplayedMediaReader.Parse(page));
+        Assert.Equal(new OutplayedMedia(null, null), OutplayedMediaReader.Parse("""<meta property="og:video" content="https://evil.example/a.mp4"/>"""));
+    }
+
+    [Fact]
+    public async Task TheClipLibraryListsByGameAndForgetsDeletedMessages()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IClipStore>();
+        OutplayedClip Clip(string id, string game, ulong message, int hour) =>
+            new(1, id, game, game == "phasmophobia" ? "Phasmophobia" : "Dota 2", $"https://outplayed.tv/{game}/{id}", 10, message, 20, Start.AddHours(hour), null, null);
+        Assert.True(await store.AddAsync(Clip("a", "phasmophobia", 100, 1)));
+        Assert.False(await store.AddAsync(Clip("a", "phasmophobia", 100, 1)));
+        await store.AddAsync(Clip("b", "phasmophobia", 101, 2));
+        await store.AddAsync(Clip("c", "dota-2", 102, 3));
+
+        Assert.Equal([("phasmophobia", "Phasmophobia", 2), ("dota-2", "Dota 2", 1)], (await store.GamesAsync(1)).Select(game => (game.Game, game.Name, game.Count)));
+        var (clips, total) = await store.ListAsync(1, "phasmophobia", 0, 1);
+        Assert.Equal(("b", 2), (Assert.Single(clips).ClipId, total));
+        Assert.True(await store.ExistsAsync(1, "c"));
+        Assert.Equal(1, await store.RemoveMessageAsync(1, 102));
+        Assert.Equal(2, (await store.ListAsync(1, null, 0, 10)).Total);
+    }
+}

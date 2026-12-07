@@ -41,7 +41,10 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         + "&project=xp_per_min&project=lane_role&project=is_roaming&project=party_size&project=game_mode&project=lobby_type"
         + "&project=radiant_win&project=player_slot&project=start_time&project=hero_id";
     /// <summary>OpenDota's player matches of every kind (ranked, unranked, Turbo and others), for the card's list of games.</summary>
-    internal const string AllMatchesQuery = "limit=20&project=kills&project=deaths&project=assists&project=gold_per_min"
+    internal const string AllMatchesQuery = "limit=20&" + MatchFields;
+    /// <summary>A month of player matches of every kind, for finding games together.</summary>
+    internal const string MonthMatchesQuery = "date=30&" + MatchFields;
+    private const string MatchFields = "project=kills&project=deaths&project=assists&project=gold_per_min"
         + "&project=xp_per_min&project=party_size&project=game_mode&project=lobby_type&project=duration"
         + "&project=radiant_win&project=player_slot&project=start_time&project=hero_id";
     private DateOnly callsDay;
@@ -207,8 +210,8 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
             {
                 if (GameStats.DotaAccountId(steamId64) is not { } accountId)
                     return new(StatsStatus.NoAccount, null, "The Steam ID isn't a valid SteamID64.");
-                // Recaps of games together count every mode, not only ranked.
-                using var recent = await OpenDotaAsync($"players/{accountId.ToString(CultureInfo.InvariantCulture)}/recentMatches", null, cancellationToken);
+                // Recaps of games together count every mode, not only ranked: a month of them, so each kind can show 20.
+                using var recent = await OpenDotaAsync($"players/{accountId.ToString(CultureInfo.InvariantCulture)}/matches", MonthMatchesQuery, cancellationToken);
                 return new(StatsStatus.Ok, ParseDotaMatches(userId, recent.RootElement, await HeroesAsync(cancellationToken)));
             }
 
@@ -778,8 +781,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                 bool radiant = (Int(match, "player_slot") ?? 0) < 128;
                 bool radiantWon = match.TryGetProperty("radiant_win", out var won) && won.ValueKind == JsonValueKind.True;
                 int? mode = Int(match, "game_mode"), lobby = Int(match, "lobby_type");
-                string kind = lobby == RankedLobby ? "ranked" : mode == 23 ? "turbo"
-                    : lobby == 0 && mode is 1 or 2 or 3 or 4 or 5 or 16 or 22 ? "normal" : "other";
+                string kind = DotaKind(lobby, mode)!;
                 var known = heroes.TryGetValue(hero, out var found) ? found : ((string Name, string? Image)?)null;
                 return new DotaGame((long)Number(match, "match_id")!.Value, DateTimeOffset.FromUnixTimeSeconds((long)Number(match, "start_time")!.Value),
                     Int(match, "duration") ?? 0, radiant == radiantWon, known?.Name ?? (hero > 0 ? "#" + hero.ToString(CultureInfo.InvariantCulture) : null),
@@ -791,7 +793,13 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
             .Take(20)
             .ToArray();
 
-    /// <summary>OpenDota's recentMatches: the side is Radiant when player_slot is below 128.</summary>
+    /// <summary>Ranked, turbo, normal (matchmaking in a usual mode) or other; null when OpenDota sent neither lobby nor mode.</summary>
+    internal static string? DotaKind(int? lobby, int? mode) =>
+        lobby is null && mode is null ? null
+        : lobby == RankedLobby ? "ranked" : mode == 23 ? "turbo"
+        : lobby == 0 && mode is 1 or 2 or 3 or 4 or 5 or 16 or 22 ? "normal" : "other";
+
+    /// <summary>OpenDota's player matches: the side is Radiant when player_slot is below 128.</summary>
     internal static IReadOnlyList<PlayerMatch> ParseDotaMatches(ulong userId, JsonElement recent, IReadOnlyDictionary<int, (string Name, string? Image)> heroes) =>
         recent.ValueKind != JsonValueKind.Array ? [] : recent.EnumerateArray()
             .Where(match => Number(match, "match_id") is not null && Number(match, "start_time") is not null)
@@ -804,7 +812,8 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                 return new PlayerMatch(userId, StatsGame.Dota2, ((long)Number(match, "match_id")!.Value).ToString(CultureInfo.InvariantCulture),
                     DateTimeOffset.FromUnixTimeSeconds((long)Number(match, "start_time")!.Value), Int(match, "duration") ?? 0, radiant == radiantWon,
                     known?.Name ?? (hero > 0 ? "#" + hero.ToString(CultureInfo.InvariantCulture) : null), known?.Image,
-                    Int(match, "kills") ?? 0, Int(match, "deaths") ?? 0, Int(match, "assists") ?? 0);
+                    Int(match, "kills") ?? 0, Int(match, "deaths") ?? 0, Int(match, "assists") ?? 0,
+                    Kind: DotaKind(Int(match, "lobby_type"), Int(match, "game_mode")));
             })
             .ToArray();
 
