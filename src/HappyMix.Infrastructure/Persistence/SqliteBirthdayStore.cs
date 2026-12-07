@@ -36,26 +36,24 @@ internal sealed class SqliteBirthdayStore(IDbContextFactory<HappyMixDbContext> f
         await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM UserBirthdays WHERE UserId = {Id(userId)}", cancellationToken);
     }
 
-    public async Task<int?> GetAlertAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<int>> GetAlertsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId), user = Id(userId);
-        var rows = await db.Database.SqlQuery<long>($"SELECT DaysBefore AS Value FROM BirthdayAlerts WHERE GuildId = {guild} AND UserId = {user}")
-            .ToListAsync(cancellationToken);
-        return rows is [var days, ..] ? (int)days : null;
+        return (await db.Database.SqlQuery<long>($"SELECT DaysBefore AS Value FROM BirthdayAlerts WHERE GuildId = {guild} AND UserId = {user} ORDER BY DaysBefore")
+            .ToListAsync(cancellationToken)).Select(days => (int)days).ToArray();
     }
 
-    public async Task SetAlertAsync(ulong guildId, ulong userId, int? daysBefore, CancellationToken cancellationToken = default)
+    public async Task SetAlertsAsync(ulong guildId, ulong userId, IReadOnlyCollection<int> daysBefore, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         string guild = Id(guildId), user = Id(userId);
-        if (daysBefore is not { } days)
-            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM BirthdayAlerts WHERE GuildId = {guild} AND UserId = {user}", cancellationToken);
-        else
-            await db.Database.ExecuteSqlInterpolatedAsync($"""
-                INSERT INTO BirthdayAlerts (GuildId, UserId, DaysBefore) VALUES ({guild}, {user}, {days})
-                ON CONFLICT (GuildId, UserId) DO UPDATE SET DaysBefore = excluded.DaysBefore
-                """, cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM BirthdayAlerts WHERE GuildId = {guild} AND UserId = {user}", cancellationToken);
+        foreach (int days in daysBefore.Distinct())
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT INTO BirthdayAlerts (GuildId, UserId, DaysBefore) VALUES ({guild}, {user}, {days})", cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<BirthdayAlert>> AlertsAsync(CancellationToken cancellationToken = default)
@@ -66,12 +64,12 @@ internal sealed class SqliteBirthdayStore(IDbContextFactory<HappyMixDbContext> f
             (int)row.DaysBefore)).ToArray();
     }
 
-    public async Task<bool> MarkSentAsync(ulong guildId, ulong userId, ulong birthdayUserId, int year, CancellationToken cancellationToken = default)
+    public async Task<bool> MarkSentAsync(ulong guildId, ulong userId, ulong birthdayUserId, int year, int daysBefore, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId), user = Id(userId), birthday = Id(birthdayUserId);
         return await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT OR IGNORE INTO BirthdayAlertsSent (GuildId, UserId, BirthdayUserId, Year) VALUES ({guild}, {user}, {birthday}, {year})
+            INSERT OR IGNORE INTO BirthdayAlertsSent (GuildId, UserId, BirthdayUserId, Year, DaysBefore) VALUES ({guild}, {user}, {birthday}, {year}, {daysBefore})
             """, cancellationToken) > 0;
     }
 

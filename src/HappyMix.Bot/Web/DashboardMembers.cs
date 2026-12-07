@@ -42,7 +42,7 @@ public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, 
     public IReadOnlyDictionary<string, SteamPersona> Personas { get; init; } = new Dictionary<string, SteamPersona>();
 
     /// <summary>How many days before other members' birthdays a message comes; null when off.</summary>
-    public int? BirthdayAlert { get; init; }
+    public IReadOnlyList<int> BirthdayAlerts { get; init; } = [];
 
     /// <summary>The main Steam account's name and picture, for the header.</summary>
     public SteamPersona? MainPersona => Steam.OrderByDescending(account => account.IsMain)
@@ -179,7 +179,7 @@ public sealed partial class DashboardController
                 stamps.TryGetValue(group.Id, out var at) ? at : null)).ToArray(), TakeProfileBanner())
         {
             Personas = await steam.GetPersonasAsync(steamAccounts.Select(account => account.SteamId).ToArray(), cancel),
-            BirthdayAlert = await birthdays.GetAlertAsync(guildId, member.Id, cancel),
+            BirthdayAlerts = await birthdays.GetAlertsAsync(guildId, member.Id, cancel),
             MutedSeconds = mine?.MutedSeconds ?? 0,
         });
     }
@@ -195,15 +195,15 @@ public sealed partial class DashboardController
         return Redirect($"/profile/{guildId}#settings");
     }
 
-    /// <summary>Whether, and how many days before, to get a DM about other members' birthdays in this server.</summary>
+    /// <summary>When to get a DM about other members' birthdays in this server: any of the choices, or none.</summary>
     [HttpPost("/profile/{guildId}/birthday-alerts")]
-    public async Task<IActionResult> SaveBirthdayAlerts(ulong guildId, int? daysBefore, [FromServices] IBirthdayStore birthdays)
+    public async Task<IActionResult> SaveBirthdayAlerts(ulong guildId, int[]? daysBefore, [FromServices] IBirthdayStore birthdays)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
-        int? days = daysBefore is { } value && BirthdayAlert.Choices.Contains(value) ? value : null;
-        await birthdays.SetAlertAsync(guildId, member.Id, days, HttpContext.RequestAborted);
-        ProfileBanner("success", text[days is null ? "Profile_AlertsOff" : "Profile_AlertsOn"].Value);
+        var days = (daysBefore ?? []).Where(BirthdayAlert.Choices.Contains).Distinct().ToArray();
+        await birthdays.SetAlertsAsync(guildId, member.Id, days, HttpContext.RequestAborted);
+        ProfileBanner("success", text[days.Length == 0 ? "Profile_AlertsOff" : "Profile_AlertsOn"].Value);
         return Redirect($"/profile/{guildId}#birthday");
     }
 

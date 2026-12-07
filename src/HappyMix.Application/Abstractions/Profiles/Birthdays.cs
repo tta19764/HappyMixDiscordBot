@@ -33,20 +33,24 @@ public interface IBirthdayStore
     Task SaveAsync(Birthday birthday, CancellationToken cancellationToken = default);
     Task RemoveAsync(ulong userId, CancellationToken cancellationToken = default);
 
-    /// <summary>How many days before a member's birthday this person wants a message in this server; null when off.</summary>
-    Task<int?> GetAlertAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
+    /// <summary>How many days before a member's birthday this person wants messages in this server, soonest first; empty when off.</summary>
+    Task<IReadOnlyList<int>> GetAlertsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
 
-    Task SetAlertAsync(ulong guildId, ulong userId, int? daysBefore, CancellationToken cancellationToken = default);
+    /// <summary>Replaces the person's choices; an empty list turns birthday messages off.</summary>
+    Task SetAlertsAsync(ulong guildId, ulong userId, IReadOnlyCollection<int> daysBefore, CancellationToken cancellationToken = default);
 
-    /// <summary>Everyone who asked for birthday messages, in every server.</summary>
+    /// <summary>Every chosen time of everyone who asked for birthday messages, in every server.</summary>
     Task<IReadOnlyList<BirthdayAlert>> AlertsAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Notes that the message was sent; false when it already was (so it isn't sent twice).</summary>
-    Task<bool> MarkSentAsync(ulong guildId, ulong userId, ulong birthdayUserId, int year, CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Notes that the message for one chosen time was sent; false when it already was (so it isn't sent twice).
+    /// </summary>
+    Task<bool> MarkSentAsync(ulong guildId, ulong userId, ulong birthdayUserId, int year, int daysBefore, CancellationToken cancellationToken = default);
 }
 
 /// <summary>Someone who wants a message <see cref="DaysBefore"/> days before other members' birthdays (0 = on the day).</summary>
 public sealed record BirthdayAlert(ulong GuildId, ulong UserId, int DaysBefore)
 {
-    public static readonly int[] Choices = [0, 1, 3, 7];
+    /// <summary>The times a person can pick, any number of them: on the day, a day, 3 days, a week, two weeks or a month before.</summary>
+    public static readonly int[] Choices = [0, 1, 3, 7, 14, 30];
 }

@@ -3338,7 +3338,7 @@
 <data name="Profile_AlertsNever" xml:space="preserve"><value>Не повідомляти</value></data>
 <data name="Profile_AlertsOnDay" xml:space="preserve"><value>У сам день</value></data>
 <data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>За {0} дн.</value></data>
-<data name="Profile_AlertsHelp" xml:space="preserve"><value>Бот надішле вам особисте повідомлення від 9:00 за часом сервера, після ваших годин «Не турбувати».</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Позначте скільки завгодно варіантів. Кожен — окреме особисте повідомлення, яке надходить із 9:00 за часом сервера, після ваших годин «Не турбувати». Залиште всі порожніми, щоб не отримувати жодного.</value></data>
 <data name="Profile_AlertsOn" xml:space="preserve"><value>Повідомлення про дні народження ввімкнено.</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Повідомлення про дні народження вимкнено.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сьогодні день народження у {0} на сервері {1}.</value></data>
@@ -3444,4 +3444,7 @@
 <data name="Clips_DeletedHere" xml:space="preserve"><value>Кліп видалено лише з бібліотеки</value></data>
 <data name="Clips_DeletedHereText" xml:space="preserve"><value>Повідомлення в Discord не вдалося видалити: боту потрібен дозвіл «Керувати повідомленнями» в цьому каналі. Видаліть його в Discord самостійно.</value></data>
 <data name="Clips_DeleteMissing" xml:space="preserve"><value>Цей кліп уже видалено.</value></data>
+<data name="Profile_AlertsWeek" xml:space="preserve"><value>За тиждень</value></data>
+<data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>За два тижні</value></data>
+<data name="Profile_AlertsMonth" xml:space="preserve"><value>За місяць</value></data>
 </root>

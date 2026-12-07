@@ -214,16 +214,25 @@
             }
         </form>
         <a href="/members/@Model.GuildId?tab=birthdays">@T["Profile_SeeBirthdays"]</a>
-        <form method="post" action="@baseUrl/birthday-alerts" class="hm-row hm-profile__bday">
+        <form method="post" action="@baseUrl/birthday-alerts" class="hm-profile__alerts">
             @Html.AntiForgeryToken()
-            <label class="hm-field"><span class="hm-label">@T["Profile_Alerts"]</span>
-                <select class="hm-select" name="daysBefore">
-                    <option value="" selected="@(Model.BirthdayAlert is null)">@T["Profile_AlertsNever"]</option>
+            <fieldset class="hm-field">
+                <legend class="hm-label">@T["Profile_Alerts"]</legend>
+                <div class="hm-checks">
                     @foreach (int days in BirthdayAlert.Choices)
                     {
-                        <option value="@days" selected="@(Model.BirthdayAlert == days)">@(days == 0 ? T["Profile_AlertsOnDay"] : T["Profile_AlertsDaysBefore", days])</option>
+                        string label = days switch
+                        {
+                            0 => T["Profile_AlertsOnDay"].Value,
+                            7 => T["Profile_AlertsWeek"].Value,
+                            14 => T["Profile_AlertsTwoWeeks"].Value,
+                            30 => T["Profile_AlertsMonth"].Value,
+                            _ => T["Profile_AlertsDaysBefore", days].Value
+                        };
+                        <label class="hm-check"><input type="checkbox" name="daysBefore" value="@days" checked="@Model.BirthdayAlerts.Contains(days)"> @label</label>
                     }
-                </select></label>
+                </div>
+            </fieldset>
             <button type="submit" class="hm-btn">@T["Util_Save"]</button>
         </form>
         <p class="hm-help">@T["Profile_AlertsHelp"]</p>

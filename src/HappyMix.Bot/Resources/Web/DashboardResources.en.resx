@@ -3340,7 +3340,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_AlertsNever" xml:space="preserve"><value>Don’t tell me</value></data>
 <data name="Profile_AlertsOnDay" xml:space="preserve"><value>On the day</value></data>
 <data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>{0} day(s) before</value></data>
-<data name="Profile_AlertsHelp" xml:space="preserve"><value>The bot sends you a direct message from 9:00 server time, after your do-not-disturb hours.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Tick any number of times. Each one is its own direct message, sent from 9:00 server time, after your do-not-disturb hours. Leave all unticked to get none.</value></data>
 <data name="Profile_AlertsOn" xml:space="preserve"><value>Birthday messages are on.</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Birthday messages are off.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Today is the birthday of {0} in {1}.</value></data>
@@ -3446,4 +3446,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Clips_DeletedHere" xml:space="preserve"><value>Clip deleted from the library only</value></data>
 <data name="Clips_DeletedHereText" xml:space="preserve"><value>The Discord message couldn’t be deleted: the bot needs the Manage Messages permission in that channel. Delete it in Discord yourself.</value></data>
 <data name="Clips_DeleteMissing" xml:space="preserve"><value>That clip was already deleted.</value></data>
+<data name="Profile_AlertsWeek" xml:space="preserve"><value>A week before</value></data>
+<data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>Two weeks before</value></data>
+<data name="Profile_AlertsMonth" xml:space="preserve"><value>A month before</value></data>
 </root>
