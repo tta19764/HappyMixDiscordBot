@@ -195,15 +195,19 @@ public sealed partial class DashboardController
         return Redirect($"/profile/{guildId}#settings");
     }
 
-    /// <summary>When to get a DM about other members' birthdays in this server: any of the choices, or none.</summary>
+    /// <summary>When to get a DM about other members' birthdays in this server: ticked quick picks and typed day counts, or none.</summary>
     [HttpPost("/profile/{guildId}/birthday-alerts")]
-    public async Task<IActionResult> SaveBirthdayAlerts(ulong guildId, int[]? daysBefore, [FromServices] IBirthdayStore birthdays)
+    public async Task<IActionResult> SaveBirthdayAlerts(ulong guildId, int[]? daysBefore, string? customDays, [FromServices] IBirthdayStore birthdays)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
-        var days = (daysBefore ?? []).Where(BirthdayAlert.Choices.Contains).Distinct().ToArray();
+        if (BirthdayAlert.Parse(daysBefore, customDays) is not { } days)
+        {
+            ProfileBanner("error", text["Profile_AlertsInvalid", BirthdayAlert.MaxDays, BirthdayAlert.MaxTimes].Value);
+            return Redirect($"/profile/{guildId}#birthday");
+        }
         await birthdays.SetAlertsAsync(guildId, member.Id, days, HttpContext.RequestAborted);
-        ProfileBanner("success", text[days.Length == 0 ? "Profile_AlertsOff" : "Profile_AlertsOn"].Value);
+        ProfileBanner("success", text[days.Count == 0 ? "Profile_AlertsOff" : "Profile_AlertsOn"].Value);
         return Redirect($"/profile/{guildId}#birthday");
     }
 

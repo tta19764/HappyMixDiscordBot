@@ -3338,7 +3338,7 @@
 <data name="Profile_AlertsNever" xml:space="preserve"><value>Не сообщать</value></data>
 <data name="Profile_AlertsOnDay" xml:space="preserve"><value>В сам день</value></data>
 <data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>За {0} дн.</value></data>
-<data name="Profile_AlertsHelp" xml:space="preserve"><value>Отметьте сколько угодно вариантов. Каждый — отдельное личное сообщение, которое приходит с 9:00 по времени сервера, после ваших часов «Не беспокоить». Оставьте все пустыми, чтобы не получать ни одного.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Отметьте готовые варианты и/или введите своё число дней до дня рождения (0 — в сам день, до 365). Каждый вариант — отдельное личное сообщение, которое приходит с 9:00 по времени сервера, после ваших часов «Не беспокоить». Оставьте всё пустым, чтобы не получать ни одного.</value></data>
 <data name="Profile_AlertsOn" xml:space="preserve"><value>Сообщения о днях рождения включены.</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Сообщения о днях рождения выключены.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сегодня день рождения у {0} на сервере {1}.</value></data>
@@ -3447,4 +3447,20 @@
 <data name="Profile_AlertsWeek" xml:space="preserve"><value>За неделю</value></data>
 <data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>За две недели</value></data>
 <data name="Profile_AlertsMonth" xml:space="preserve"><value>За месяц</value></data>
+<data name="Profile_AlertsCustom" xml:space="preserve"><value>Своё число дней до</value></data>
+<data name="Profile_AlertsCustomHint" xml:space="preserve"><value>напр. 10, 45, 60</value></data>
+<data name="Profile_AlertsInvalid" xml:space="preserve"><value>Введите целые числа дней от 0 до {0} через запятую и выберите не больше {1} вариантов всего.</value></data>
+<data name="Clips_Filters" xml:space="preserve"><value>Фильтры</value></data>
+<data name="Clips_Sender" xml:space="preserve"><value>Автор</value></data>
+<data name="Clips_AnySender" xml:space="preserve"><value>Кто угодно</value></data>
+<data name="Clips_From" xml:space="preserve"><value>С</value></data>
+<data name="Clips_To" xml:space="preserve"><value>По</value></data>
+<data name="Clips_Order" xml:space="preserve"><value>Порядок</value></data>
+<data name="Clips_Newest" xml:space="preserve"><value>Сначала новые</value></data>
+<data name="Clips_Oldest" xml:space="preserve"><value>Сначала старые</value></data>
+<data name="Clips_Apply" xml:space="preserve"><value>Применить</value></data>
+<data name="Clips_Count" xml:space="preserve"><value>Клипов: {0}</value></data>
+<data name="Clips_Posted" xml:space="preserve"><value>Опубликовано</value></data>
+<data name="Clips_Length" xml:space="preserve"><value>Длительность</value></data>
+<data name="Clips_EmptyFiltered" xml:space="preserve"><value>Нет клипов по этим фильтрам. Измените их или нажмите «Очистить».</value></data>
 </root>

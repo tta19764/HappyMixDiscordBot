@@ -3338,7 +3338,7 @@
 <data name="Profile_AlertsNever" xml:space="preserve"><value>Не повідомляти</value></data>
 <data name="Profile_AlertsOnDay" xml:space="preserve"><value>У сам день</value></data>
 <data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>За {0} дн.</value></data>
-<data name="Profile_AlertsHelp" xml:space="preserve"><value>Позначте скільки завгодно варіантів. Кожен — окреме особисте повідомлення, яке надходить із 9:00 за часом сервера, після ваших годин «Не турбувати». Залиште всі порожніми, щоб не отримувати жодного.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Позначте готові варіанти та/або введіть власну кількість днів до дня народження (0 — у сам день, до 365). Кожен варіант — окреме особисте повідомлення, яке надходить із 9:00 за часом сервера, після ваших годин «Не турбувати». Залиште все порожнім, щоб не отримувати жодного.</value></data>
 <data name="Profile_AlertsOn" xml:space="preserve"><value>Повідомлення про дні народження ввімкнено.</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Повідомлення про дні народження вимкнено.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сьогодні день народження у {0} на сервері {1}.</value></data>
@@ -3447,4 +3447,20 @@
 <data name="Profile_AlertsWeek" xml:space="preserve"><value>За тиждень</value></data>
 <data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>За два тижні</value></data>
 <data name="Profile_AlertsMonth" xml:space="preserve"><value>За місяць</value></data>
+<data name="Profile_AlertsCustom" xml:space="preserve"><value>Власна кількість днів до</value></data>
+<data name="Profile_AlertsCustomHint" xml:space="preserve"><value>напр. 10, 45, 60</value></data>
+<data name="Profile_AlertsInvalid" xml:space="preserve"><value>Введіть цілі числа днів від 0 до {0} через кому та виберіть не більше {1} варіантів загалом.</value></data>
+<data name="Clips_Filters" xml:space="preserve"><value>Фільтри</value></data>
+<data name="Clips_Sender" xml:space="preserve"><value>Автор</value></data>
+<data name="Clips_AnySender" xml:space="preserve"><value>Будь-хто</value></data>
+<data name="Clips_From" xml:space="preserve"><value>З</value></data>
+<data name="Clips_To" xml:space="preserve"><value>По</value></data>
+<data name="Clips_Order" xml:space="preserve"><value>Порядок</value></data>
+<data name="Clips_Newest" xml:space="preserve"><value>Спершу нові</value></data>
+<data name="Clips_Oldest" xml:space="preserve"><value>Спершу старі</value></data>
+<data name="Clips_Apply" xml:space="preserve"><value>Застосувати</value></data>
+<data name="Clips_Count" xml:space="preserve"><value>Кліпів: {0}</value></data>
+<data name="Clips_Posted" xml:space="preserve"><value>Опубліковано</value></data>
+<data name="Clips_Length" xml:space="preserve"><value>Тривалість</value></data>
+<data name="Clips_EmptyFiltered" xml:space="preserve"><value>Немає кліпів за цими фільтрами. Змініть їх або натисніть «Очистити».</value></data>
 </root>

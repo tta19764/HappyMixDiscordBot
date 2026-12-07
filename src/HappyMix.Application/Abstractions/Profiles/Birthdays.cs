@@ -51,6 +51,28 @@ public interface IBirthdayStore
 /// <summary>Someone who wants a message <see cref="DaysBefore"/> days before other members' birthdays (0 = on the day).</summary>
 public sealed record BirthdayAlert(ulong GuildId, ulong UserId, int DaysBefore)
 {
-    /// <summary>The times a person can pick, any number of them: on the day, a day, 3 days, a week, two weeks or a month before.</summary>
+    /// <summary>Quick picks on the Profile page: on the day, a day, 3 days, a week, two weeks or a month before.</summary>
     public static readonly int[] Choices = [0, 1, 3, 7, 14, 30];
+
+    /// <summary>The most days before a birthday a message can come: a year.</summary>
+    public const int MaxDays = 365;
+
+    /// <summary>How many times one person can choose.</summary>
+    public const int MaxTimes = 10;
+
+    /// <summary>
+    /// The person's times: the ticked quick picks plus the typed numbers (separated by commas or spaces), each from 0 to
+    /// <see cref="MaxDays"/>, soonest first, at most <see cref="MaxTimes"/>. Null when something typed isn't such a number.
+    /// </summary>
+    public static IReadOnlyList<int>? Parse(IEnumerable<int>? picked, string? typed)
+    {
+        var days = new SortedSet<int>((picked ?? []).Where(value => value is >= 0 and <= MaxDays));
+        foreach (string part in (typed ?? "").Split([',', ';', ' '], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (!int.TryParse(part, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int value) || value > MaxDays)
+                return null;
+            days.Add(value);
+        }
+        return days.Count > MaxTimes ? null : days.ToArray();
+    }
 }

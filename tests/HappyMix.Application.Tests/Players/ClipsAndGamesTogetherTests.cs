@@ -118,4 +118,67 @@ public sealed class ClipsAndGamesTogetherTests
         Assert.Equal(1, await store.RemoveMessageAsync(1, 102));
         Assert.Equal(1, (await store.ListAsync(1, everything, null, 0, 10)).Total);
     }
+
+    [Fact]
+    public void ClipLengthComesFromTheMovieHeader()
+    {
+        // mvhd version 0: time scale 1000, duration 36275 → 36 s; version 1 uses 64-bit times.
+        byte[] v0 = [0, 0, 0, 108, (byte)'m', (byte)'v', (byte)'h', (byte)'d', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x03, 0xE8, 0, 0, 0x8D, 0xB3, .. new byte[80]];
+        Assert.Equal(36, OutplayedMediaReader.MovieLength(v0));
+        byte[] v1 = [0, 0, 0, 120, (byte)'m', (byte)'v', (byte)'h', (byte)'d', 1, 0, 0, 0, .. new byte[16], 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0x0E, 0x10, .. new byte[80]];
+        Assert.Equal(120, OutplayedMediaReader.MovieLength(v1));
+        Assert.Null(OutplayedMediaReader.MovieLength(new byte[64]));
+    }
+
+    [Fact]
+    public void GamePicturesNeedTheSameName()
+    {
+        using var search = JsonDocument.Parse("""
+            {"items":[{"name":"Counter-Strike 2 Soundtrack","tiny_image":"https://cdn.example/a.jpg"},{"name":"Counter-Strike 2","tiny_image":"https://cdn.example/b.jpg"}]}
+            """);
+        Assert.Equal("https://cdn.example/b.jpg", SteamGameArtLookup.Pick(search.RootElement, "CounterStrike2"));
+        Assert.Null(SteamGameArtLookup.Pick(search.RootElement, "Valorant"));
+    }
+
+    [Fact]
+    public void BirthdayTimesTakeTypedDays()
+    {
+        Assert.Equal([0, 10, 30, 45], HappyMix.Application.Abstractions.Profiles.BirthdayAlert.Parse([30, 0], "45, 10 10"));
+        Assert.Empty(HappyMix.Application.Abstractions.Profiles.BirthdayAlert.Parse(null, " ")!);
+        Assert.Null(HappyMix.Application.Abstractions.Profiles.BirthdayAlert.Parse(null, "400"));
+        Assert.Null(HappyMix.Application.Abstractions.Profiles.BirthdayAlert.Parse(null, "-3"));
+        Assert.Null(HappyMix.Application.Abstractions.Profiles.BirthdayAlert.Parse(null, "1,2,3,4,5,6,7,8,9,10,11"));
+    }
+
+    [Fact]
+    public void ClipFiltersComeFromTheAddress()
+    {
+        var filters = HappyMix.Bot.Web.ClipFilters.Read("42", "2026-12-10", "2026-12-01", "oldest");
+        Assert.Equal((42UL, new DateOnly(2026, 12, 1), new DateOnly(2026, 12, 10), true), (filters.Author!.Value, filters.From!.Value, filters.To!.Value, filters.Oldest));
+        Assert.Equal(["sender=42", "from=2026-12-01", "to=2026-12-10", "sort=oldest"], filters.Query());
+        Assert.False(HappyMix.Bot.Web.ClipFilters.Read("x", "12/01/2026", null, "newest").Any);
+    }
+
+    [Fact]
+    public async Task ClipsFilterBySenderDaysAndOrderAndShowTheGamePicture()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IClipStore>();
+        for (int day = 1; day <= 4; day++)
+            await store.AddAsync(new OutplayedClip(1, "c" + day.ToString(System.Globalization.CultureInfo.InvariantCulture), "phasmophobia", "Phasmophobia",
+                "https://outplayed.tv/phasmophobia/x", 10, 10, 100UL + (ulong)day, day % 2 == 0 ? 20UL : 21UL, Start.AddDays(day), null, null, 30 + day));
+        Assert.False(await store.HasGameArtAsync("phasmophobia"));
+        await store.SetGameArtAsync("phasmophobia", "https://cdn.example/p.jpg", Start);
+        Assert.True(await store.HasGameArtAsync("phasmophobia"));
+
+        var all = new ClipFilter(20, ClipView.All, null);
+        var bySender = await store.ListAsync(1, all with { Author = 21 }, null, 0, 10);
+        Assert.Equal(["c3", "c1"], bySender.Clips.Select(entry => entry.Clip.ClipId));
+        Assert.Equal("https://cdn.example/p.jpg", bySender.Clips[0].GameImageUrl);
+        Assert.Equal(33, bySender.Clips[0].Clip.LengthSeconds);
+        var days = await store.ListAsync(1, all with { Since = Start.AddDays(2), Until = Start.AddDays(4), Oldest = true }, null, 0, 10);
+        Assert.Equal(["c2", "c3"], days.Clips.Select(entry => entry.Clip.ClipId));
+        Assert.Equal([(20UL, 2), (21UL, 2)], (await store.AuthorsAsync(1, all with { Author = 21 })).OrderBy(item => item.UserId).Select(item => (item.UserId, item.Count)));
+        Assert.Equal("https://cdn.example/p.jpg", Assert.Single(await store.GamesAsync(1, all)).ImageUrl);
+    }
 }

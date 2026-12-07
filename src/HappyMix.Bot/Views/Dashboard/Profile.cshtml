@@ -233,6 +233,9 @@
                     }
                 </div>
             </fieldset>
+            <label class="hm-field"><span class="hm-label">@T["Profile_AlertsCustom"]</span>
+                <input class="hm-input" name="customDays" inputmode="numeric" pattern="[0-9 ,;]*" maxlength="60" placeholder="@T["Profile_AlertsCustomHint"]"
+                       value="@string.Join(", ", Model.BirthdayAlerts.Where(days => !BirthdayAlert.Choices.Contains(days)))"></label>
             <button type="submit" class="hm-btn">@T["Util_Save"]</button>
         </form>
         <p class="hm-help">@T["Profile_AlertsHelp"]</p>

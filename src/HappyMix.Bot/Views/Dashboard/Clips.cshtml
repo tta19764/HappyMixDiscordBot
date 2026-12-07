@@ -4,6 +4,7 @@
 @{
     Layout = "_DashboardLayout";
     var library = Model.Library;
+    var filters = Model.Filters;
     var current = ClipsPage.Views.First(item => item.View == library.View);
     var chosen = library.Games.FirstOrDefault(game => game.Game == library.Game);
     ViewData["Title"] = (chosen is null ? "" : chosen.Name + " · ") + T[current.Label].Value + " · " + T["Clips_Title"].Value;
@@ -11,9 +12,14 @@
     var culture = CultureInfo.CurrentCulture;
     string Localize(string key) => T.Message(key);
     string here = Model.Here;
+    string Length(int seconds) => seconds >= 3600
+        ? TimeSpan.FromSeconds(seconds).ToString(@"h\:mm\:ss", CultureInfo.InvariantCulture)
+        : TimeSpan.FromSeconds(seconds).ToString(@"m\:ss", CultureInfo.InvariantCulture);
+    string Day(DateOnly? day) => day?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "";
     // My clips shows only for members who posted any.
     var views = ClipsPage.Views.Where(item => item.View != ClipView.Mine || library.MineCount > 0 || library.View == ClipView.Mine);
-    string empty = library.View switch
+    bool bySender = library.View != ClipView.Mine;
+    string empty = filters.Any ? "Clips_EmptyFiltered" : library.View switch
     {
         ClipView.Favorites => "Clips_EmptyFavorites",
         ClipView.Mine => "Clips_EmptyMine",
@@ -41,7 +47,13 @@
         <a class="hm-chip" href="@Model.Url(library.View)" aria-current="@(library.Game is null ? "page" : null)">@T["Clips_AllGames"] <span class="hm-count">@library.Games.Sum(game => game.Count)</span></a>
         @foreach (var game in library.Games)
         {
-            <a class="hm-chip" href="@Model.Url(library.View, game.Game)" aria-current="@(library.Game == game.Game ? "page" : null)">@game.Name <span class="hm-count">@game.Count</span></a>
+            <a class="hm-chip" href="@Model.Url(library.View, game.Game)" aria-current="@(library.Game == game.Game ? "page" : null)">
+                @if (game.ImageUrl is { } art)
+                {
+                    <img class="hm-clip__gameart hm-clip__gameart--chip" src="@art" alt="" loading="lazy" />
+                }
+                @game.Name <span class="hm-count">@game.Count</span>
+            </a>
         }
     </nav>
     @if (Model.IsAdmin && library.View == ClipView.All)
@@ -52,6 +64,40 @@
         </form>
     }
 </div>
+
+<form class="hm-card hm-clipfilter" method="get" action="@Model.Path(library.View)" aria-label="@T["Clips_Filters"]">
+    @if (library.Game is { } game)
+    {
+        <input type="hidden" name="game" value="@game" />
+    }
+    @if (bySender)
+    {
+        <label class="hm-field"><span class="hm-label">@T["Clips_Sender"]</span>
+            <select class="hm-select" name="sender">
+                <option value="">@T["Clips_AnySender"]</option>
+                @foreach (var author in library.Authors.OrderBy(item => Model.Names.Name(item.UserId, Localize), StringComparer.CurrentCultureIgnoreCase))
+                {
+                    <option value="@author.UserId" selected="@(filters.Author == author.UserId)">@Model.Names.Name(author.UserId, Localize) (@author.Count)</option>
+                }
+            </select></label>
+    }
+    <label class="hm-field"><span class="hm-label">@T["Clips_From"]</span>
+        <input class="hm-input" type="date" name="from" value="@Day(filters.From)" /></label>
+    <label class="hm-field"><span class="hm-label">@T["Clips_To"]</span>
+        <input class="hm-input" type="date" name="to" value="@Day(filters.To)" /></label>
+    <label class="hm-field"><span class="hm-label">@T["Clips_Order"]</span>
+        <select class="hm-select" name="sort">
+            <option value="">@T["Clips_Newest"]</option>
+            <option value="oldest" selected="@filters.Oldest">@T["Clips_Oldest"]</option>
+        </select></label>
+    <div class="hm-clipfilter__actions">
+        <button class="hm-btn hm-btn--primary">@DashboardIcons.Render("search")@T["Clips_Apply"]</button>
+        @if (filters.Any)
+        {
+            <a class="hm-btn hm-btn--ghost" href="@Model.Url(library.View, library.Game, filters: false)">@T["Clear"]</a>
+        }
+    </div>
+</form>
 
 @if (library.Clips.Count == 0)
 {
@@ -65,39 +111,60 @@
 }
 else
 {
+    <p class="hm-help" style="margin-bottom: var(--hm-space-3)" aria-live="polite">@T["Clips_Count", library.Total]</p>
     <div class="hm-clips">
         @foreach (var entry in library.Clips)
         {
             var clip = entry.Clip;
             string message = $"https://discord.com/channels/{clip.GuildId}/{clip.ChannelId}/{clip.MessageId}";
             string action = $"/clips/{Model.GuildId}/{Uri.EscapeDataString(clip.ClipId)}";
+            var posted = TimeZoneInfo.ConvertTime(clip.PostedAt, Model.Zone);
             <article class="hm-card hm-clip" id="clip-@clip.ClipId">
-                @if (clip.VideoUrl is { } video)
-                {
-                    <video class="hm-clip__video" controls preload="none" playsinline poster="@clip.ImageUrl" src="@video"></video>
-                }
-                else
-                {
-                    <a class="hm-clip__video hm-clip__video--link" href="@clip.Url" target="_blank" rel="noopener noreferrer" aria-label="@T["Clips_OpenOutplayed"]">
-                        @if (clip.ImageUrl is { } image)
+                <div class="hm-clip__media">
+                    @if (clip.VideoUrl is { } video)
+                    {
+                        <video class="hm-clip__video" controls preload="none" playsinline poster="@clip.ImageUrl" src="@video"></video>
+                    }
+                    else
+                    {
+                        <a class="hm-clip__video hm-clip__video--link" href="@clip.Url" target="_blank" rel="noopener noreferrer" aria-label="@T["Clips_OpenOutplayed"]">
+                            @if (clip.ImageUrl is { } image)
+                            {
+                                <img src="@image" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                @DashboardIcons.Render("films", "width: 2rem; height: 2rem")
+                            }
+                        </a>
+                    }
+                    @if (clip.LengthSeconds is { } seconds)
+                    {
+                        <span class="hm-clip__length" title="@T["Clips_Length"]">@Length(seconds)</span>
+                    }
+                </div>
+                <div class="hm-clip__game">
+                    <a href="@Model.Url(library.View, clip.Game)">
+                        @if (entry.GameImageUrl is { } art)
                         {
-                            <img src="@image" alt="" loading="lazy" />
+                            <img class="hm-clip__gameart" src="@art" alt="" loading="lazy" />
                         }
                         else
                         {
-                            @DashboardIcons.Render("films", "width: 2rem; height: 2rem")
+                            <span class="hm-clip__gameart hm-clip__gameart--empty" aria-hidden="true">@DashboardIcons.Render("games")</span>
                         }
+                        <strong>@clip.GameName</strong>
                     </a>
-                }
-                <div class="hm-clip__meta">
-                    <a class="hm-game-tag" href="@Model.Url(library.View, clip.Game)">@clip.GameName</a>
-                    <span><partial name="_MemberAvatars" model="MemberStacks.For(Model.Names, clip.AuthorId, [], Localize, true)" />@Model.Names.Name(clip.AuthorId, Localize)</span>
-                    <time datetime="@clip.PostedAt.ToString("O", CultureInfo.InvariantCulture)">@clip.PostedAt.ToString("d MMM yyyy", culture)</time>
                     @if (entry.Favorite)
                     {
-                        <span class="hm-badge hm-badge--open">@DashboardIcons.Render("sparkle")@T["Clips_ServerFavorite"]</span>
+                        <span class="hm-badge hm-badge--open">@DashboardIcons.Render("trophy")@T["Clips_ServerFavorite"]</span>
                     }
                 </div>
+                <dl class="hm-clip__facts">
+                    <div><dt>@T["Clips_Sender"]</dt><dd><partial name="_MemberAvatars" model="MemberStacks.For(Model.Names, clip.AuthorId, [], Localize, true)" />@Model.Names.Name(clip.AuthorId, Localize)</dd></div>
+                    <div><dt>@T["Clips_Posted"]</dt><dd><time datetime="@clip.PostedAt.ToString("O", CultureInfo.InvariantCulture)">@posted.ToString("d MMM yyyy, HH:mm", culture)</time></dd></div>
+                    <div><dt>@T["Clips_Length"]</dt><dd>@(clip.LengthSeconds is { } length ? Length(length) : "—")</dd></div>
+                </dl>
                 <div class="hm-clip__links">
                     <form method="post" action="@action/favorite" asp-antiforgery="false">
                         @Html.AntiForgeryToken()

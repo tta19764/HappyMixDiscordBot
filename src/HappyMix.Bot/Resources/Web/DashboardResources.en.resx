@@ -3340,7 +3340,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_AlertsNever" xml:space="preserve"><value>Don’t tell me</value></data>
 <data name="Profile_AlertsOnDay" xml:space="preserve"><value>On the day</value></data>
 <data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>{0} day(s) before</value></data>
-<data name="Profile_AlertsHelp" xml:space="preserve"><value>Tick any number of times. Each one is its own direct message, sent from 9:00 server time, after your do-not-disturb hours. Leave all unticked to get none.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Tick quick picks and/or type your own numbers of days before (0 = on the day, up to 365). Each time is its own direct message, sent from 9:00 server time, after your do-not-disturb hours. Leave everything empty to get none.</value></data>
 <data name="Profile_AlertsOn" xml:space="preserve"><value>Birthday messages are on.</value></data>
 <data name="Profile_AlertsOff" xml:space="preserve"><value>Birthday messages are off.</value></data>
 <data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Today is the birthday of {0} in {1}.</value></data>
@@ -3449,4 +3449,20 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Profile_AlertsWeek" xml:space="preserve"><value>A week before</value></data>
 <data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>Two weeks before</value></data>
 <data name="Profile_AlertsMonth" xml:space="preserve"><value>A month before</value></data>
+<data name="Profile_AlertsCustom" xml:space="preserve"><value>Your own days before</value></data>
+<data name="Profile_AlertsCustomHint" xml:space="preserve"><value>e.g. 10, 45, 60</value></data>
+<data name="Profile_AlertsInvalid" xml:space="preserve"><value>Type whole numbers of days from 0 to {0}, separated by commas, and choose at most {1} times in all.</value></data>
+<data name="Clips_Filters" xml:space="preserve"><value>Filters</value></data>
+<data name="Clips_Sender" xml:space="preserve"><value>Sender</value></data>
+<data name="Clips_AnySender" xml:space="preserve"><value>Anyone</value></data>
+<data name="Clips_From" xml:space="preserve"><value>From</value></data>
+<data name="Clips_To" xml:space="preserve"><value>To</value></data>
+<data name="Clips_Order" xml:space="preserve"><value>Order</value></data>
+<data name="Clips_Newest" xml:space="preserve"><value>Newest first</value></data>
+<data name="Clips_Oldest" xml:space="preserve"><value>Oldest first</value></data>
+<data name="Clips_Apply" xml:space="preserve"><value>Apply</value></data>
+<data name="Clips_Count" xml:space="preserve"><value>{0} clip(s)</value></data>
+<data name="Clips_Posted" xml:space="preserve"><value>Posted</value></data>
+<data name="Clips_Length" xml:space="preserve"><value>Length</value></data>
+<data name="Clips_EmptyFiltered" xml:space="preserve"><value>No clips match these filters. Change them or press Clear.</value></data>
 </root>

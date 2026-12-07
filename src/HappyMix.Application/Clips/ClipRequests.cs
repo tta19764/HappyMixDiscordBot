@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Domain.Abstractions;
@@ -60,20 +61,19 @@ public sealed record RemoveClipCommand(ulong GuildId, string ClipId) : ICommand<
 /// <summary>A clip the viewer may see, or null.</summary>
 public sealed record GetClipQuery(ulong GuildId, string ClipId, IReadOnlyCollection<ulong>? Channels) : IQuery<OutplayedClip?>;
 
-/// <summary>The server's clip library: one view, one page of one game or all.</summary>
-/// <param name="Channels">The channels the viewer can see; null for every channel.</param>
-public sealed record GetClipLibraryQuery(ulong GuildId, ulong ViewerId, ClipView View, string? Game, int Page, IReadOnlyCollection<ulong>? Channels)
-    : IQuery<ClipLibrary>;
+/// <summary>The server's clip library: one view and its filters, one page of one game or all.</summary>
+public sealed record GetClipLibraryQuery(ulong GuildId, ClipFilter Filter, string? Game, int Page) : IQuery<ClipLibrary>;
 
 /// <param name="Game">The chosen game, or null for all games.</param>
+/// <param name="Authors">Who posted clips in this view, for the sender filter.</param>
 /// <param name="MineCount">How many clips the viewer posted, so My clips shows only for those who have any.</param>
 public sealed record ClipLibrary(ClipView View, IReadOnlyList<ClipGame> Games, string? Game, IReadOnlyList<ClipEntry> Clips, int Total, int Page,
-    int PageCount, int MineCount)
+    int PageCount, int MineCount, IReadOnlyList<ClipAuthor> Authors)
 {
     public const int PageSize = 24;
 }
 
-internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
+internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGameArtLookup art, IClock clock) :
     ICommandHandler<SaveOutplayedClipsCommand, int>, ICommandHandler<RemoveMessageClipsCommand, int>,
     ICommandHandler<SetClipFavoriteCommand, bool>, ICommandHandler<RemoveClipCommand, OutplayedClip?>,
     IQueryHandler<GetClipQuery, OutplayedClip?>, IQueryHandler<GetClipLibraryQuery, ClipLibrary>
@@ -87,10 +87,14 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
                 continue;
             // Without the page's video the clip is still kept, with links to Outplayed and the message.
             var found = await media.GetAsync(link.Url, cancellationToken);
-            if (await store.AddAsync(new OutplayedClip(command.GuildId, link.ClipId, link.Game, OutplayedLinks.GameName(link.Game, command.Text), link.Url,
-                    command.ChannelId, command.ViewChannelId, command.MessageId, command.AuthorId, command.PostedAt, found?.VideoUrl, found?.ImageUrl),
-                    cancellationToken))
-                added++;
+            string name = OutplayedLinks.GameName(link.Game, command.Text);
+            if (!await store.AddAsync(new OutplayedClip(command.GuildId, link.ClipId, link.Game, name, link.Url, command.ChannelId, command.ViewChannelId,
+                    command.MessageId, command.AuthorId, command.PostedAt, found?.VideoUrl, found?.ImageUrl, found?.LengthSeconds), cancellationToken))
+                continue;
+            added++;
+            // The game's picture is looked up once, with the first clip of the game.
+            if (!await store.HasGameArtAsync(link.Game, cancellationToken) && await art.FindAsync(name, cancellationToken) is (true, var picture))
+                await store.SetGameArtAsync(link.Game, picture, clock.UtcNow, cancellationToken);
         }
         return added;
     }
@@ -120,15 +124,16 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
 
     public async Task<Result<ClipLibrary>> Handle(GetClipLibraryQuery query, CancellationToken cancellationToken)
     {
-        var filter = new ClipFilter(query.ViewerId, query.View, query.Channels);
+        var filter = query.Filter;
         var games = await store.GamesAsync(query.GuildId, filter, cancellationToken);
-        int mine = query.View == ClipView.Mine ? games.Sum(game => game.Count)
-            : (await store.GamesAsync(query.GuildId, filter with { View = ClipView.Mine }, cancellationToken)).Sum(game => game.Count);
+        var authors = await store.AuthorsAsync(query.GuildId, filter, cancellationToken);
+        int mine = (await store.GamesAsync(query.GuildId, new ClipFilter(filter.ViewerId, ClipView.Mine, filter.Channels), cancellationToken))
+            .Sum(game => game.Count);
         string? game = games.FirstOrDefault(item => item.Game == query.Game)?.Game;
         int total = game is null ? games.Sum(item => item.Count) : games.First(item => item.Game == game).Count;
         int pages = Math.Max(1, (total + ClipLibrary.PageSize - 1) / ClipLibrary.PageSize);
         int page = Math.Clamp(query.Page, 1, pages);
         var (clips, _) = await store.ListAsync(query.GuildId, filter, game, (page - 1) * ClipLibrary.PageSize, ClipLibrary.PageSize, cancellationToken);
-        return new ClipLibrary(query.View, games, game, clips, total, page, pages, mine);
+        return new ClipLibrary(filter.View, games, game, clips, total, page, pages, mine, authors);
     }
 }

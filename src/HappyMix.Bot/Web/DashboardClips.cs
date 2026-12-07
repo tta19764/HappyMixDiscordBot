@@ -5,27 +5,68 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HappyMix.Bot.Web;
 
+/// <summary>The filters of the clip pages: who posted, the posting days (server time) and the order.</summary>
+public sealed record ClipFilters(ulong? Author, DateOnly? From, DateOnly? To, bool Oldest)
+{
+    public bool Any => Author is not null || From is not null || To is not null || Oldest;
+
+    /// <summary>The filters from the address; unknown values are ignored, and a range given backwards is turned around.</summary>
+    public static ClipFilters Read(string? sender, string? from, string? to, string? sort)
+    {
+        static DateOnly? Day(string? value) =>
+            DateOnly.TryParseExact(value, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var day)
+                ? day : null;
+        ulong? author = ulong.TryParse(sender, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out ulong id) ? id : null;
+        DateOnly? start = Day(from), end = Day(to);
+        if (start is { } a && end is { } b && a > b)
+            (start, end) = (end, start);
+        return new(author, start, end, sort == "oldest");
+    }
+
+    /// <summary>The address part of the filters, empty when none is set.</summary>
+    public IEnumerable<string> Query()
+    {
+        if (Author is { } author)
+            yield return "sender=" + author.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        if (From is { } from)
+            yield return "from=" + from.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        if (To is { } to)
+            yield return "to=" + to.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        if (Oldest)
+            yield return "sort=oldest";
+    }
+}
+
 /// <summary>The server's Outplayed clip library: all clips, the server's favourites, the viewer's own clips or favourites.</summary>
-public sealed record ClipsPage(ulong GuildId, string GuildName, bool IsAdmin, ClipLibrary Library, MemberNames Names, bool Scanning, BannerModel? Banner)
+public sealed record ClipsPage(ulong GuildId, string GuildName, bool IsAdmin, ClipLibrary Library, ClipFilters Filters, TimeZoneInfo Zone, MemberNames Names,
+    bool Scanning, BannerModel? Banner)
 {
     /// <summary>Each view's address part and label.</summary>
     public static readonly (ClipView View, string Path, string Label, string Icon)[] Views =
     [
         (ClipView.All, "", "Clips_All", "films"),
-        (ClipView.Favorites, "favorites", "Clips_Favorites", "sparkle"),
+        (ClipView.Favorites, "favorites", "Clips_Favorites", "trophy"),
         (ClipView.Mine, "mine", "Clips_Mine", "user"),
         (ClipView.MyFavorites, "mine/favorites", "Clips_MyFavorites", "sparkle")
     ];
 
-    public string Url(ClipView view, string? game = null, int page = 1)
+    /// <summary>A clip page's address, keeping the filters unless <paramref name="filters"/> is false.</summary>
+    public string Url(ClipView view, string? game = null, int page = 1, bool filters = true)
     {
-        string path = Views.First(item => item.View == view).Path;
         var query = new List<string>();
         if (game is not null)
             query.Add("game=" + Uri.EscapeDataString(game));
+        if (filters)
+            query.AddRange(Filters.Query());
         if (page > 1)
             query.Add("page=" + page.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        return $"/clips/{GuildId}" + (path.Length > 0 ? "/" + path : "") + (query.Count > 0 ? "?" + string.Join('&', query) : "");
+        return Path(view) + (query.Count > 0 ? "?" + string.Join('&', query) : "");
+    }
+
+    public string Path(ClipView view)
+    {
+        string part = Views.First(item => item.View == view).Path;
+        return $"/clips/{GuildId}" + (part.Length > 0 ? "/" + part : "");
     }
 
     /// <summary>This page's address, for coming back after a button.</summary>
@@ -35,32 +76,43 @@ public sealed record ClipsPage(ulong GuildId, string GuildName, bool IsAdmin, Cl
 public sealed partial class DashboardController
 {
     [HttpGet("/clips/{guildId}")]
-    public Task<IActionResult> Clips(ulong guildId, string? game, [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
-        ClipsAsync(guildId, ClipView.All, game, page, watcher);
+    public Task<IActionResult> Clips(ulong guildId, string? game, [FromQuery(Name = "sender")] string? by, string? from, string? to, string? sort,
+        [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
+        ClipsAsync(guildId, ClipView.All, game, ClipFilters.Read(by, from, to, sort), page, watcher);
 
     [HttpGet("/clips/{guildId}/favorites")]
-    public Task<IActionResult> ClipFavorites(ulong guildId, string? game, [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
-        ClipsAsync(guildId, ClipView.Favorites, game, page, watcher);
+    public Task<IActionResult> ClipFavorites(ulong guildId, string? game, [FromQuery(Name = "sender")] string? by, string? from, string? to, string? sort,
+        [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
+        ClipsAsync(guildId, ClipView.Favorites, game, ClipFilters.Read(by, from, to, sort), page, watcher);
 
     [HttpGet("/clips/{guildId}/mine")]
-    public Task<IActionResult> MyClips(ulong guildId, string? game, [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
-        ClipsAsync(guildId, ClipView.Mine, game, page, watcher);
+    public Task<IActionResult> MyClips(ulong guildId, string? game, string? from, string? to, string? sort,
+        [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
+        ClipsAsync(guildId, ClipView.Mine, game, ClipFilters.Read(null, from, to, sort), page, watcher);
 
     [HttpGet("/clips/{guildId}/mine/favorites")]
-    public Task<IActionResult> MyClipFavorites(ulong guildId, string? game, [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
-        ClipsAsync(guildId, ClipView.MyFavorites, game, page, watcher);
+    public Task<IActionResult> MyClipFavorites(ulong guildId, string? game, [FromQuery(Name = "sender")] string? by, string? from, string? to, string? sort,
+        [FromServices] OutplayedClipWatcher watcher, int page = 1) =>
+        ClipsAsync(guildId, ClipView.MyFavorites, game, ClipFilters.Read(by, from, to, sort), page, watcher);
 
-    private async Task<IActionResult> ClipsAsync(ulong guildId, ClipView view, string? game, int page, OutplayedClipWatcher watcher)
+    private async Task<IActionResult> ClipsAsync(ulong guildId, ClipView view, string? game, ClipFilters filters, int page, OutplayedClipWatcher watcher)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         RememberServer(guildId);
         var cancel = HttpContext.RequestAborted;
-        var library = (await sender.Send(new GetClipLibraryQuery(guildId, member.Id, view, game, page, ClipChannels(guildId, member, watcher)), cancel)).Value;
+        var zone = await GetGuildZoneAsync(guildId, cancel);
+        // The day range is in server time: from the start of the first day to the end of the last.
+        DateTimeOffset? Start(DateOnly? day) => day is { } value
+            ? new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(value.ToDateTime(TimeOnly.MinValue), DateTimeKind.Unspecified), zone), TimeSpan.Zero)
+            : null;
+        var filter = new ClipFilter(member.Id, view, ClipChannels(guildId, member, watcher), filters.Author, Start(filters.From),
+            Start(filters.To?.AddDays(1)), filters.Oldest);
+        var library = (await sender.Send(new GetClipLibraryQuery(guildId, filter, game, page), cancel)).Value;
         var (members, available) = await memberDirectory.GetMembersAsync(guildId, cancel);
         ViewData["NavGuildName"] = GuildName(guildId);
-        return View("Clips", new ClipsPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, library, new MemberNames(members, available),
-            watcher.Scanning(guildId), TakeBanner()));
+        return View("Clips", new ClipsPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, library, filters, zone,
+            new MemberNames(members, available), watcher.Scanning(guildId), TakeBanner()));
     }
 
     /// <summary>Administrators see clips from every channel; everyone else only from channels they can open.</summary>
