@@ -74,17 +74,19 @@ public sealed class ProfileExtrasTests
     {
         using var database = await SqliteTestDatabase.CreateAsync();
         var store = database.Services.GetRequiredService<IBirthdayStore>();
-        await store.SetAlertAsync(1, 7, 3);
-        await store.SetAlertAsync(1, 7, 1);
-        await store.SetAlertAsync(2, 8, 0);
-        Assert.Equal(1, await store.GetAlertAsync(1, 7));
-        Assert.Equal(2, (await store.AlertsAsync()).Count);
-        await store.SetAlertAsync(2, 8, null);
-        Assert.Null(await store.GetAlertAsync(2, 8));
+        await store.SetAlertsAsync(1, 7, [3]);
+        await store.SetAlertsAsync(1, 7, [30, 1, 0, 1]);
+        await store.SetAlertsAsync(2, 8, [0]);
+        Assert.Equal([0, 1, 30], await store.GetAlertsAsync(1, 7));
+        Assert.Equal(4, (await store.AlertsAsync()).Count);
+        await store.SetAlertsAsync(2, 8, []);
+        Assert.Empty(await store.GetAlertsAsync(2, 8));
 
-        Assert.True(await store.MarkSentAsync(1, 7, 9, 2026));
-        Assert.False(await store.MarkSentAsync(1, 7, 9, 2026));
-        Assert.True(await store.MarkSentAsync(1, 7, 9, 2027));
+        // Each chosen time sends its own message once a year.
+        Assert.True(await store.MarkSentAsync(1, 7, 9, 2026, 30));
+        Assert.False(await store.MarkSentAsync(1, 7, 9, 2026, 30));
+        Assert.True(await store.MarkSentAsync(1, 7, 9, 2026, 0));
+        Assert.True(await store.MarkSentAsync(1, 7, 9, 2027, 30));
 
         var today = new DateOnly(2026, 12, 4);
         Birthday[] all = [new(7, 12, 5), new(9, 12, 5), new(10, 12, 4), new(11, 1, 1)];

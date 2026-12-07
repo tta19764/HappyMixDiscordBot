@@ -95,7 +95,7 @@ public sealed record StatsFetch<T>(StatsStatus Status, T? Profile, string? Reaso
 /// <param name="Image">Dota 2: the hero picture.</param>
 /// <param name="Score">CS2: the final score from this player's side, like "13 / 9".</param>
 public sealed record PlayerMatch(ulong UserId, StatsGame Game, string MatchId, DateTimeOffset StartedAt, int DurationSeconds, bool Won,
-    string? Pick, string? Image, int Kills, int Deaths, int Assists, double? Headshots = null, string? Score = null);
+    string? Pick, string? Image, int Kills, int Deaths, int Assists, double? Headshots = null, string? Score = null, string? Kind = null);
 
 /// <summary>A match two or more members of a group played together.</summary>
 public sealed record GroupRecap(Guid GroupId, StatsGame Game, string MatchId, DateTimeOffset StartedAt, int DurationSeconds,

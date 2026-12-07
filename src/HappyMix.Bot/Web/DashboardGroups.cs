@@ -35,7 +35,7 @@ public sealed partial class DashboardController
         var (members, available) = await memberDirectory.GetMembersAsync(guildId, cancellationToken);
         var tags = (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancellationToken)).Value;
         return View("Groups", new GroupsPage(guildId, GuildName(guildId), viewer, canCreate, chosen, q?.Trim(), directory,
-            new MemberNames(members, available), TakeBanner()) { Tags = tags });
+            new MemberNames(members, available), TakeBanner()) { Tags = tags, Images = await groupImages.StampsAsync(guildId, cancellationToken) });
     }
 
     [HttpGet("/groups/{guildId}/new")]

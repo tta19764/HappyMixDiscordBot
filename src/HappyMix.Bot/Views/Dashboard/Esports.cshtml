@@ -118,7 +118,7 @@
                     </tbody>
                 </table>
             }
-            else if (cs && !history.MapDetails)
+            else if (cs && recent.Count > 0)
             {
                 <p class="hm-help">@T["Esports_NoMapDetails"]</p>
             }
@@ -205,6 +205,7 @@
                         var (us, them) = Sides(match);
                         bool won = match.WinnerId == teamId;
                         var games = match.Games.Where(game => game.HasResult).ToArray();
+                        bool maps = cs && games.Any(game => game.Map is not null);
                         <li class="hm-esseries__item @(won ? "is-win" : "is-loss")">
                             <details>
                                 <summary class="hm-esseries__row">
@@ -231,7 +232,7 @@
                                     <table class="hm-act__table hm-esgames">
                                         <thead><tr>
                                             <th>#</th>
-                                            @if (cs) { <th>@T["Esports_Map"]</th><th>@T["Esports_Rounds"]</th> }
+                                            @if (maps) { <th>@T["Esports_Map"]</th><th>@T["Esports_Rounds"]</th> }
                                             <th>@T["Esports_Winner"]</th>
                                             <th>@T["Esports_Length"]</th>
                                         </tr></thead>
@@ -241,7 +242,7 @@
                                                 var winner = match.Opponents.FirstOrDefault(team => team.Id == game.WinnerId);
                                                 <tr class="@(game.WinnerId == teamId ? "is-win" : "is-loss")">
                                                     <td>@game.Position</td>
-                                                    @if (cs)
+                                                    @if (maps)
                                                     {
                                                         <td>@(game.Map ?? "—")</td>
                                                         <td>@(game.Rounds.Count > 0 ? $"{game.Rounds.FirstOrDefault(round => round.TeamId == us?.Id)?.Score ?? 0} : {game.Rounds.FirstOrDefault(round => round.TeamId == them?.Id)?.Score ?? 0}" : "—")</td>

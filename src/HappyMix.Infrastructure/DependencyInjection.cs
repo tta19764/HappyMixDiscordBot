@@ -59,6 +59,15 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IActivityStore, SqliteActivityStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup, HappyMix.Infrastructure.Clips.SteamGameArtLookup>();
+        services.AddHttpClient(HappyMix.Infrastructure.Clips.SteamGameArtLookup.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddHttpClient(HappyMix.Infrastructure.Clips.OutplayedMediaReader.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0 (+https://github.com/tta19764/HappyMixDiscordBot)");
+        });
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IGameStatsStore, SqliteGameStatsStore>();
         services.AddHttpClient(HappyMix.Infrastructure.Stats.GameStatsDirectory.OpenDotaClient, client =>
         {

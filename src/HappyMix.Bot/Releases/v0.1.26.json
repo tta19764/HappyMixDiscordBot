@@ -1,0 +1,26 @@
+{
+  "en": [
+    "**v0.1.26 · Outplayed clip library, more games together, group pictures and your own birthday reminders**\nA new **Clips** page collects every Outplayed link posted in the server's text channels, sorted by game. Clips play right on the page with their thumbnail, length, the game's picture, who posted them and when, and link to Outplayed and the Discord message. You only see clips from channels you can open.",
+    "**Favourites and your own clips**\nMark any clip as **My favourite** or a **Server favourite**. The **Favourites**, **My favourites** and **My clips** tabs list them, by game. Filter any tab by sender, by date range, and newest or oldest first.",
+    "**For administrators**\n**Delete clip** takes a clip out of the library and deletes its Discord message (the bot needs Manage Messages in that channel). **Find older clips** reads the last 1,000 messages of each channel for older links.",
+    "**More games together**\nA group's **Recent games together** now looks back a month and shows up to 20 games of each kind: ranked, unranked, Turbo and other.",
+    "**Group pictures and birthday reminders**\nGroup cards on the **Groups** page show each group's picture. On your profile, birthday reminders take any number of times: tick quick picks (up to a month before) or type your own days, up to a year before.",
+    "**Esports maps**\nWhen PandaScore doesn't give a match's maps and rounds, the esports page says why, and administrators see PandaScore's answer on the Logs page."
+  ],
+  "uk": [
+    "**v0.1.26 · Бібліотека кліпів Outplayed, більше спільних ігор, зображення груп і власні нагадування про дні народження**\nНова сторінка **«Кліпи»** збирає всі посилання Outplayed із текстових каналів сервера, за іграми. Кліпи відтворюються просто на сторінці з мініатюрою, тривалістю, зображенням гри, автором і датою, а також ведуть на Outplayed і на повідомлення в Discord. Ви бачите лише кліпи з каналів, які можете відкрити.",
+    "**Улюблені та ваші кліпи**\nПозначте будь-який кліп як **«Моє улюблене»** або **«Улюблене сервера»**. Вкладки **«Улюблені»**, **«Мої улюблені»** і **«Мої кліпи»** показують їх за іграми. Будь-яку вкладку можна фільтрувати за автором, діапазоном дат і порядком (спершу нові чи старі).",
+    "**Для адміністраторів**\n**«Видалити кліп»** прибирає кліп із бібліотеки та видаляє його повідомлення в Discord (боту потрібен дозвіл «Керувати повідомленнями» в цьому каналі). **«Знайти старіші кліпи»** переглядає останні 1000 повідомлень кожного каналу.",
+    "**Більше спільних ігор**\nСписок **«Останні спільні ігри»** групи тепер охоплює місяць і показує до 20 ігор кожного типу: рейтингові, звичайні, турбо та інші.",
+    "**Зображення груп і нагадування про дні народження**\nКартки на сторінці **«Групи»** показують зображення групи. У профілі нагадувань про дні народження може бути скільки завгодно: позначте готові варіанти (до місяця наперед) або введіть власну кількість днів, до року наперед.",
+    "**Карти в кіберспорті**\nКоли PandaScore не надає карти й раунди матчу, сторінка кіберспорту пояснює чому, а адміністратори бачать відповідь PandaScore на сторінці журналів."
+  ],
+  "ru": [
+    "**v0.1.26 · Библиотека клипов Outplayed, больше совместных игр, изображения групп и свои напоминания о днях рождения**\nНовая страница **«Клипы»** собирает все ссылки Outplayed из текстовых каналов сервера, по играм. Клипы воспроизводятся прямо на странице с миниатюрой, длительностью, изображением игры, автором и датой, а также ведут на Outplayed и на сообщение в Discord. Вы видите только клипы из каналов, которые можете открыть.",
+    "**Избранное и ваши клипы**\nОтметьте любой клип как **«В моё избранное»** или **«Избранное сервера»**. Вкладки **«Избранное»**, **«Моё избранное»** и **«Мои клипы»** показывают их по играм. Любую вкладку можно фильтровать по автору, диапазону дат и порядку (сначала новые или старые).",
+    "**Для администраторов**\n**«Удалить клип»** убирает клип из библиотеки и удаляет его сообщение в Discord (боту нужно право «Управлять сообщениями» в этом канале). **«Найти старые клипы»** просматривает последние 1000 сообщений каждого канала.",
+    "**Больше совместных игр**\nСписок **«Последние совместные игры»** группы теперь охватывает месяц и показывает до 20 игр каждого типа: рейтинговые, обычные, турбо и другие.",
+    "**Изображения групп и напоминания о днях рождения**\nКарточки на странице **«Группы»** показывают изображение группы. В профиле напоминаний о днях рождения может быть сколько угодно: отметьте готовые варианты (до месяца вперёд) или введите своё число дней, до года вперёд.",
+    "**Карты в киберспорте**\nКогда PandaScore не отдаёт карты и раунды матча, страница киберспорта объясняет почему, а администраторы видят ответ PandaScore на странице журналов."
+  ]
+}

@@ -13,8 +13,8 @@ using Quartz;
 namespace HappyMix.Bot.Jobs;
 
 /// <summary>
-/// Every 15 minutes, sends a DM to members who asked to hear about other members' birthdays (on the day or some days
-/// before). Messages go out from 9:00 in the server's time zone, wait while the person is in do-not-disturb, and are
+/// Every 15 minutes, sends a DM to members who asked to hear about other members' birthdays (on the day and/or some days
+/// before; each chosen time is its own message). Messages go out from 9:00 in the server's time zone, wait while the person is in do-not-disturb, and are
 /// sent once per birthday and year.
 /// </summary>
 [DisallowConcurrentExecution]
@@ -53,7 +53,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
                     continue;
                 var lines = new List<string>();
                 foreach (var birthday in due)
-                    if (await birthdays.MarkSentAsync(guild.Id, alert.UserId, birthday.UserId, birthday.Next(today).Year, cancel))
+                    if (await birthdays.MarkSentAsync(guild.Id, alert.UserId, birthday.UserId, birthday.Next(today).Year, alert.DaysBefore, cancel))
                         lines.Add(people.TryGetValue(birthday.UserId, out var person) ? Format.Sanitize(person.DisplayName) : $"<@{birthday.UserId}>");
                 if (lines.Count > 0)
                     await SendAsync(guild, alert.UserId, Text(language, guild.Name, lines, alert.DaysBefore, due[0].Next(today)), cancel);

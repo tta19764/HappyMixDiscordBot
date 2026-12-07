@@ -85,39 +85,94 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
         return history;
     }
 
-    /// <summary>Adds map names and rounds to finished CS2 series; false when the plan doesn't allow it.</summary>
+    /// <summary>
+    /// Adds map names and rounds to finished CS2 series. True when at least one map name was found. A series whose
+    /// details couldn't be read keeps the list's winners and lengths and is asked again next time; the reason is logged.
+    /// </summary>
     private async Task<bool> AddMapsAsync(List<EsportsMatch> recent, CancellationToken cancellationToken)
     {
-        if (time.GetUtcNow() < mapsLockedUntil)
-            return false;
+        bool found = false;
         for (int index = 0; index < recent.Count; index++)
         {
+            if (time.GetUtcNow() < mapsLockedUntil)
+                return found;
             var match = recent[index];
-            if (!maps.TryGetValue(match.Id, out var games))
+            if (!maps.TryGetValue(match.Id, out var details))
             {
-                try
+                details = await MapsOfAsync(match, cancellationToken);
+                if (details is null)
+                    continue;
+                // Only answers with maps are kept for good: one without may be filled in later by the provider.
+                if (details.Any(game => game.Map is not null))
                 {
-                    using var document = await GetAsync($"csgo/matches/{match.Id.ToString(CultureInfo.InvariantCulture)}/games", cancellationToken);
-                    games = ParseGames(document.RootElement);
+                    if (maps.Count > 2000)
+                        maps.Clear();
+                    maps[match.Id] = details;
                 }
-                catch (HttpRequestException error) when (error.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-                {
-                    mapsLockedUntil = time.GetUtcNow() + LockedFor;
-                    LogMapsLocked(logger);
-                    return false;
-                }
-                catch (HttpRequestException)
-                {
-                    continue; // One series without details keeps the scores from the list; it's asked again next time.
-                }
-                if (maps.Count > 2000)
-                    maps.Clear();
-                maps[match.Id] = games;
             }
-            if (games.Count > 0)
-                recent[index] = match with { Games = games };
+            recent[index] = match with { Games = WithMaps(match.Games, details) };
+            found |= details.Any(game => game.Map is not null);
         }
-        return true;
+        return found;
+    }
+
+    /// <summary>The list's maps (winner, length) with the map name and rounds of the details, matched by id or position.</summary>
+    internal static IReadOnlyList<EsportsGame> WithMaps(IReadOnlyCollection<EsportsGame> listed, IReadOnlyList<EsportsGame> details)
+    {
+        if (listed.Count == 0)
+            return details;
+        return listed.Select(game => (details.FirstOrDefault(detail => detail.Id == game.Id) ?? details.FirstOrDefault(detail => detail.Position == game.Position))
+                is { } detail
+                ? game with { Map = detail.Map ?? game.Map, Rounds = detail.Rounds.Count > 0 ? detail.Rounds : game.Rounds, LengthSeconds = game.LengthSeconds ?? detail.LengthSeconds }
+                : game)
+            .OrderBy(game => game.Position).ToArray();
+    }
+
+    /// <summary>
+    /// One series' maps: csgo/matches/{id}/games, or, when that isn't found, each map from csgo/games/{id}. Null when they
+    /// couldn't be read; a refusal (401/403: the plan has no historical data) stops asking for a few hours.
+    /// </summary>
+    private async Task<IReadOnlyList<EsportsGame>?> MapsOfAsync(EsportsMatch match, CancellationToken cancellationToken)
+    {
+        string id = match.Id.ToString(CultureInfo.InvariantCulture);
+        try
+        {
+            using var document = await GetAsync($"csgo/matches/{id}/games", cancellationToken);
+            return ParseGames(document.RootElement);
+        }
+        catch (HttpRequestException error) when (error.StatusCode == HttpStatusCode.NotFound && match.Games.Count > 0)
+        {
+            var games = new List<EsportsGame>();
+            try
+            {
+                foreach (var game in match.Games)
+                {
+                    using var document = await GetAsync($"csgo/games/{game.Id.ToString(CultureInfo.InvariantCulture)}", cancellationToken);
+                    games.AddRange(ParseGames(document.RootElement));
+                }
+                return games;
+            }
+            catch (HttpRequestException inner)
+            {
+                return Failed(inner, id);
+            }
+        }
+        catch (HttpRequestException error)
+        {
+            return Failed(error, id);
+        }
+    }
+
+    private IReadOnlyList<EsportsGame>? Failed(HttpRequestException error, string matchId)
+    {
+        if (error.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            mapsLockedUntil = time.GetUtcNow() + LockedFor;
+            LogMapsLocked(logger, (int)error.StatusCode);
+        }
+        else
+            LogMapsFailed(logger, matchId, error.StatusCode is { } status ? (int)status : 0, error.Message);
+        return null;
     }
 
     private async Task<IReadOnlyList<(EsportsTournament Tournament, long[] Teams)>> TournamentsAsync(Esport game, CancellationToken cancellationToken)
@@ -202,7 +257,7 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
 
     /// <summary>Maps or games: winner, length, and for CS2 game details the map and rounds per team ("rounds_score").</summary>
     internal static IReadOnlyList<EsportsGame> ParseGames(JsonElement games) =>
-        games.ValueKind != JsonValueKind.Array ? [] : games.EnumerateArray()
+        (games.ValueKind == JsonValueKind.Array ? games.EnumerateArray().ToArray() : games.ValueKind == JsonValueKind.Object ? [games] : [])
             .Where(game => Long(game, "id") is not null)
             .Select(game => new EsportsGame(Long(game, "id")!.Value, (int)(Long(game, "position") ?? 0), Text(game, "status") ?? "",
                 game.TryGetProperty("complete", out var complete) && complete.ValueKind == JsonValueKind.True,
@@ -242,6 +297,9 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
     private static DateTimeOffset? Time(JsonElement element, string name) =>
         Text(element, name) is { } text && DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at) ? at : null;
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "PandaScore refused CS2 map details (they need its historical plan); showing series scores only.")]
-    private static partial void LogMapsLocked(ILogger logger);
+    [LoggerMessage(Level = LogLevel.Warning, Message = "PandaScore refused CS2 map details with HTTP {Status}: map names and rounds need its historical plan. Showing series scores only; asking again in 6 hours.")]
+    private static partial void LogMapsLocked(ILogger logger, int status);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't read the CS2 maps of PandaScore series {MatchId} (HTTP {Status}): {Reason}")]
+    private static partial void LogMapsFailed(ILogger logger, string matchId, int status, string reason);
 }

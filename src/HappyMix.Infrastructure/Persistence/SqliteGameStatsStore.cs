@@ -85,9 +85,10 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
         await using var transaction = await db.Database.BeginTransactionAsync();
         foreach (var match in matches)
             await db.Database.ExecuteSqlInterpolatedAsync($"""
-                INSERT OR IGNORE INTO PlayerMatches (UserId, Game, MatchId, StartedUtc, Duration, Won, Pick, Image, Kills, Deaths, Assists, Headshots, Score)
+                INSERT INTO PlayerMatches (UserId, Game, MatchId, StartedUtc, Duration, Won, Pick, Image, Kills, Deaths, Assists, Headshots, Score, Kind)
                 VALUES ({Id(match.UserId)}, {match.Game.ToString()}, {match.MatchId}, {match.StartedAt.ToUnixTimeSeconds()}, {match.DurationSeconds},
-                    {(match.Won ? 1 : 0)}, {match.Pick}, {match.Image}, {match.Kills}, {match.Deaths}, {match.Assists}, {match.Headshots}, {match.Score})
+                    {(match.Won ? 1 : 0)}, {match.Pick}, {match.Image}, {match.Kills}, {match.Deaths}, {match.Assists}, {match.Headshots}, {match.Score}, {match.Kind})
+                ON CONFLICT (UserId, Game, MatchId) DO UPDATE SET Kind = COALESCE(PlayerMatches.Kind, excluded.Kind)
                 """);
         await transaction.CommitAsync();
     }
@@ -103,7 +104,7 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
                 $"SELECT * FROM PlayerMatches WHERE StartedUtc >= {from} AND UserId IN (SELECT value FROM json_each({ids}))").ToListAsync())
             .Where(row => Enum.TryParse<StatsGame>(row.Game, out _))
             .Select(row => new PlayerMatch(Parse(row.UserId), Enum.Parse<StatsGame>(row.Game), row.MatchId, DateTimeOffset.FromUnixTimeSeconds(row.StartedUtc),
-                (int)row.Duration, row.Won == 1, row.Pick, row.Image, (int)row.Kills, (int)row.Deaths, (int)row.Assists, row.Headshots, row.Score))
+                (int)row.Duration, row.Won == 1, row.Pick, row.Image, (int)row.Kills, (int)row.Deaths, (int)row.Assists, row.Headshots, row.Score, row.Kind))
             .ToArray();
     }
 
@@ -236,7 +237,7 @@ internal sealed class SqliteGameStatsStore(IDbContextFactory<HappyMixDbContext> 
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
 
     private sealed record MatchRow(string UserId, string Game, string MatchId, long StartedUtc, long Duration, long Won, string? Pick, string? Image,
-        long Kills, long Deaths, long Assists, double? Headshots, string? Score);
+        long Kills, long Deaths, long Assists, double? Headshots, string? Score, string? Kind);
     private sealed record DetailRow(string Game, string MatchId, string Payload);
     private sealed record CacheRow(string UserId, string SteamId, string Game, string Status, string? Payload, long FetchedUtc, string? Reason, long? SucceededUtc);
 }

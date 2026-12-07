@@ -400,6 +400,15 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.26 clip library, games together by month, group pictures and birthday times
+
+- `OutplayedClipWatcher` saves Outplayed links (`OutplayedLinks`) from every text channel and thread into `OutplayedClips`, with the channel whose members may see them (`ViewChannelId`, a public thread's parent); deleted messages remove their clips, and administrators can scan the last 1,000 messages per channel.
+- `/clips/{guild}` (All, Favourites, My clips, My favourites) filters by game, sender, days in server time and order; members see clips from channels they can open. Favourites live in `ClipFavorites` (user `0` is the server's). Admin delete marks the clip `Removed` and deletes the Discord message.
+- `OutplayedMediaReader` reads og:video/og:image (outplayed.tv only) and the clip length from the MP4 movie header with range requests; `SteamGameArtLookup` finds a game's Steam picture by exact name once per game (`ClipGameArt`).
+- Games together look back 30 days and keep up to 20 per kind (`MatchRecaps.Shown`); `PlayerMatches.Kind` comes from OpenDota's lobby and mode (`players/{id}/matches?date=30`).
+- Group cards show the group picture; birthday reminders keep several times per member (`BirthdayAlerts` keyed by `DaysBefore`, quick picks or typed days 0-365, up to 10).
+- Esports: missing CS2 map details are explained on the page and PandaScore's refusal is logged.
+
 ### v0.1.25 last games tab, games together by type and esports fixes
 
 - The last 20 Dota 2 games (`_DotaGames`) left the stats cards (`_DotaMore`) for their own Last games tab (`#games`) on the Dota 2 game page, one list per shared account.

@@ -28,15 +28,8 @@
     string When(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, zone).ToString("ddd d MMM, HH:mm", culture);
     string Thousands(int? value) => value is not { } number ? "–" : number >= 10000 ? (number / 1000.0).ToString("0.0", culture) + "k" : number.ToString("N0", culture);
     string Side(MatchDetail match, MatchSide side) => match.Game == StatsGame.Dota2 && side.Name is "Radiant" or "Dire" ? T["Recap_Side_" + side.Name].Value : side.Name;
-    // Dota 2 games together by kind, for the filter chips: ranked, unranked, Turbo or other (unknown until the match is read).
-    string Kind(GroupRecap recap) => recap.Detail switch
-    {
-        null => "unknown",
-        { Ranked: true } => "ranked",
-        { Mode: "turbo" } => "turbo",
-        { Mode: "all_pick" or "captains_mode" or "random_draft" or "single_draft" or "all_random" or "captains_draft" } => "normal",
-        _ => "other"
-    };
+    // Dota 2 games together by kind, for the filter chips: ranked, unranked, Turbo or other.
+    string Kind(GroupRecap recap) => MatchRecaps.KindOf(recap) ?? "unknown";
     string Mode(MatchDetail match)
     {
         var parts = new List<string>();
