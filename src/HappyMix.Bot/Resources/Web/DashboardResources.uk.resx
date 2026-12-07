@@ -3412,18 +3412,36 @@
 <data name="Dota_GamesLead" xml:space="preserve"><value>Ваші останні ігри Dota 2 усіх типів. Фільтр показує лише рейтингові, звичайні, турбо або інші ігри. Оновлюється разом із карткою статистики.</value></data>
 <data name="Dota_GamesEmpty" xml:space="preserve"><value>Ігор поки немає. Увімкніть поширення статистики на вкладці «Ваша ігрова статистика» або натисніть там «Оновити мою статистику».</value></data>
 <data name="Clips_Title" xml:space="preserve"><value>Кліпи</value></data>
-<data name="Clips_Lead" xml:space="preserve"><value>Кліпи Outplayed, опубліковані у відкритих каналах сервера, за іграми.</value></data>
+<data name="Clips_Lead" xml:space="preserve"><value>Кліпи Outplayed, опубліковані в текстових каналах сервера, за іграми. Ви бачите кліпи з каналів, які можете відкрити.</value></data>
 <data name="Clips_Games" xml:space="preserve"><value>Ігри</value></data>
-<data name="Clips_All" xml:space="preserve"><value>Усі ігри</value></data>
+<data name="Clips_All" xml:space="preserve"><value>Усі кліпи</value></data>
 <data name="Clips_Empty" xml:space="preserve"><value>Кліпів ще немає</value></data>
-<data name="Clips_EmptyText" xml:space="preserve"><value>Опублікуйте посилання Outplayed (outplayed.tv/…) у будь-якому відкритому каналі, і воно з’явиться тут. Адміністратори також можуть переглянути старіші повідомлення.</value></data>
+<data name="Clips_EmptyText" xml:space="preserve"><value>Опублікуйте посилання Outplayed (outplayed.tv/…) у будь-якому текстовому каналі, і воно з’явиться тут. Адміністратори також можуть переглянути старіші повідомлення.</value></data>
 <data name="Clips_OpenOutplayed" xml:space="preserve"><value>Відкрити в Outplayed</value></data>
 <data name="Clips_OpenMessage" xml:space="preserve"><value>Повідомлення в Discord</value></data>
 <data name="Clips_Scan" xml:space="preserve"><value>Знайти старіші кліпи</value></data>
 <data name="Clips_Scanning" xml:space="preserve"><value>Шукаємо кліпи…</value></data>
-<data name="Clips_ScanHelp" xml:space="preserve"><value>Переглядає останні 1000 повідомлень кожного відкритого каналу в пошуках посилань Outplayed. Займає кілька хвилин.</value></data>
+<data name="Clips_ScanHelp" xml:space="preserve"><value>Переглядає останні 1000 повідомлень кожного текстового каналу в пошуках посилань Outplayed. Займає кілька хвилин.</value></data>
 <data name="Clips_ScanStarted" xml:space="preserve"><value>Шукаємо старіші кліпи. Оновіть сторінку за кілька хвилин.</value></data>
 <data name="Clips_ScanBusy" xml:space="preserve"><value>Пошук кліпів уже триває.</value></data>
 <data name="Guide_clips_Title" xml:space="preserve"><value>Кліпи</value></data>
-<data name="Guide_clips_Body" xml:space="preserve"><value>Кожне посилання Outplayed, опубліковане у відкритому каналі, потрапляє до бібліотеки кліпів сервера, за грою з посилання. Кліпи відтворюються просто на сторінці; кожен також веде на Outplayed і на повідомлення в Discord. Видалення повідомлення прибирає кліп. Канали, яких не бачить @everyone, пропускаються. Адміністратори можуть натиснути «Знайти старіші кліпи», щоб переглянути останні 1000 повідомлень кожного каналу.</value></data>
+<data name="Guide_clips_Body" xml:space="preserve"><value>Кожне посилання Outplayed, опубліковане в текстовому каналі, потрапляє до бібліотеки кліпів сервера, за грою з посилання; ви бачите кліпи з каналів, які можете відкрити. Кліпи відтворюються просто на сторінці й ведуть на Outplayed і на повідомлення в Discord. Позначте кліп як свій улюблений або як улюблений сервера: «Улюблені» показує вибір сервера, «Мої улюблені» — ваш, а «Мої кліпи» — ті, що опублікували ви. Адміністратори можуть видалити кліп (разом із його повідомленням у Discord) і натиснути «Знайти старіші кліпи», щоб переглянути останні 1000 повідомлень кожного каналу.</value></data>
+<data name="Clips_AllGames" xml:space="preserve"><value>Усі ігри</value></data>
+<data name="Clips_Favorites" xml:space="preserve"><value>Улюблені</value></data>
+<data name="Clips_Mine" xml:space="preserve"><value>Мої кліпи</value></data>
+<data name="Clips_MyFavorites" xml:space="preserve"><value>Мої улюблені</value></data>
+<data name="Clips_EmptyFavorites" xml:space="preserve"><value>Улюблених кліпів сервера ще немає. Натисніть «Улюблене сервера» на кліпі, щоб додати його сюди.</value></data>
+<data name="Clips_EmptyMine" xml:space="preserve"><value>Ви ще не публікували кліпів Outplayed.</value></data>
+<data name="Clips_EmptyMyFavorites" xml:space="preserve"><value>Ваших улюблених кліпів ще немає. Натисніть «Моє улюблене» на кліпі, щоб додати його сюди.</value></data>
+<data name="Clips_FavoriteMine" xml:space="preserve"><value>Моє улюблене</value></data>
+<data name="Clips_UnfavoriteMine" xml:space="preserve"><value>У моїх улюблених</value></data>
+<data name="Clips_FavoriteServer" xml:space="preserve"><value>Улюблене сервера</value></data>
+<data name="Clips_UnfavoriteServer" xml:space="preserve"><value>Улюблене сервера ✓</value></data>
+<data name="Clips_ServerFavorite" xml:space="preserve"><value>Улюблене сервера</value></data>
+<data name="Clips_Delete" xml:space="preserve"><value>Видалити кліп</value></data>
+<data name="Clips_DeleteQuestion" xml:space="preserve"><value>Видалити цей кліп із бібліотеки та видалити його повідомлення в Discord? Інші посилання з цього повідомлення теж зникнуть.</value></data>
+<data name="Clips_Deleted" xml:space="preserve"><value>Кліп видалено з бібліотеки та Discord.</value></data>
+<data name="Clips_DeletedHere" xml:space="preserve"><value>Кліп видалено лише з бібліотеки</value></data>
+<data name="Clips_DeletedHereText" xml:space="preserve"><value>Повідомлення в Discord не вдалося видалити: боту потрібен дозвіл «Керувати повідомленнями» в цьому каналі. Видаліть його в Discord самостійно.</value></data>
+<data name="Clips_DeleteMissing" xml:space="preserve"><value>Цей кліп уже видалено.</value></data>
 </root>

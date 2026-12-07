@@ -1,19 +1,25 @@
 using System.Globalization;
+using System.Text.Json;
 using HappyMix.Application.Abstractions.Clips;
 using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
 
-/// <summary>Outplayed clips posted in each server (OutplayedClips).</summary>
+/// <summary>
+/// Outplayed clips posted in each server (OutplayedClips) and their favourites (ClipFavorites; user "0" is the server's).
+/// A clip an administrator removed stays as a row with Removed = 1, so a later scan doesn't bring it back.
+/// </summary>
 internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> factory) : IClipStore
 {
+    private const string Server = "0";
+
     public async Task<bool> AddAsync(OutplayedClip clip, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         return await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT OR IGNORE INTO OutplayedClips (GuildId, ClipId, Game, GameName, Url, ChannelId, MessageId, AuthorId, PostedUtc, VideoUrl, ImageUrl)
-            VALUES ({Id(clip.GuildId)}, {clip.ClipId}, {clip.Game}, {clip.GameName}, {clip.Url}, {Id(clip.ChannelId)}, {Id(clip.MessageId)},
-                {Id(clip.AuthorId)}, {clip.PostedAt.ToUnixTimeSeconds()}, {clip.VideoUrl}, {clip.ImageUrl})
+            INSERT OR IGNORE INTO OutplayedClips (GuildId, ClipId, Game, GameName, Url, ChannelId, ViewChannelId, MessageId, AuthorId, PostedUtc, VideoUrl, ImageUrl)
+            VALUES ({Id(clip.GuildId)}, {clip.ClipId}, {clip.Game}, {clip.GameName}, {clip.Url}, {Id(clip.ChannelId)}, {Id(clip.ViewChannelId)},
+                {Id(clip.MessageId)}, {Id(clip.AuthorId)}, {clip.PostedAt.ToUnixTimeSeconds()}, {clip.VideoUrl}, {clip.ImageUrl})
             """, cancellationToken) > 0;
     }
 
@@ -25,49 +31,109 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
             .ToListAsync(cancellationToken)).FirstOrDefault() > 0;
     }
 
-    public async Task<IReadOnlyList<ClipGame>> GamesAsync(ulong guildId, CancellationToken cancellationToken = default)
+    public async Task<OutplayedClip?> GetAsync(ulong guildId, string clipId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId);
+        var rows = await db.Database.SqlQuery<ClipRow>($"""
+            SELECT o.*, 0 AS Favorite, 0 AS MyFavorite FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.ClipId = {clipId} AND o.Removed = 0
+            """).ToListAsync(cancellationToken);
+        return rows.Count == 0 ? null : Clip(rows[0]);
+    }
+
+    public async Task<IReadOnlyList<ClipGame>> GamesAsync(ulong guildId, ClipFilter filter, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var (guild, channels, author, favoriteOf) = Where(guildId, filter);
         // The newest clip's spelling of the game's name wins.
         return (await db.Database.SqlQuery<GameRow>($"""
-                SELECT Game, (SELECT c.GameName FROM OutplayedClips c WHERE c.GuildId = o.GuildId AND c.Game = o.Game ORDER BY c.PostedUtc DESC LIMIT 1) AS Name,
+                SELECT o.Game, (SELECT c.GameName FROM OutplayedClips c WHERE c.GuildId = o.GuildId AND c.Game = o.Game ORDER BY c.PostedUtc DESC LIMIT 1) AS Name,
                     COUNT(*) AS Count
-                FROM OutplayedClips o WHERE GuildId = {guild} GROUP BY Game
+                FROM OutplayedClips o
+                WHERE o.GuildId = {guild} AND o.Removed = 0
+                    AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
+                    AND ({author} IS NULL OR o.AuthorId = {author})
+                    AND ({favoriteOf} IS NULL OR EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {favoriteOf}))
+                GROUP BY o.Game
                 """).ToListAsync(cancellationToken))
             .Select(row => new ClipGame(row.Game, row.Name, (int)row.Count))
             .OrderByDescending(game => game.Count).ThenBy(game => game.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToArray();
     }
 
-    public async Task<(IReadOnlyList<OutplayedClip> Clips, int Total)> ListAsync(ulong guildId, string? game, int skip, int take,
+    public async Task<(IReadOnlyList<ClipEntry> Clips, int Total)> ListAsync(ulong guildId, ClipFilter filter, string? game, int skip, int take,
         CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var (guild, channels, author, favoriteOf) = Where(guildId, filter);
+        string viewer = Id(filter.ViewerId);
+        var rows = await db.Database.SqlQuery<ClipRow>($"""
+            SELECT o.*,
+                EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {Server}) AS Favorite,
+                EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {viewer}) AS MyFavorite
+            FROM OutplayedClips o
+            WHERE o.GuildId = {guild} AND o.Removed = 0 AND ({game} IS NULL OR o.Game = {game})
+                AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
+                AND ({author} IS NULL OR o.AuthorId = {author})
+                AND ({favoriteOf} IS NULL OR EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {favoriteOf}))
+            ORDER BY o.PostedUtc DESC LIMIT {take} OFFSET {skip}
+            """).ToListAsync(cancellationToken);
+        var total = await db.Database.SqlQuery<long>($"""
+            SELECT COUNT(*) AS Value FROM OutplayedClips o
+            WHERE o.GuildId = {guild} AND o.Removed = 0 AND ({game} IS NULL OR o.Game = {game})
+                AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
+                AND ({author} IS NULL OR o.AuthorId = {author})
+                AND ({favoriteOf} IS NULL OR EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {favoriteOf}))
+            """).ToListAsync(cancellationToken);
+        return (rows.Select(row => new ClipEntry(Clip(row), row.Favorite == 1, row.MyFavorite == 1)).ToArray(), (int)total.FirstOrDefault());
+    }
+
+    public async Task SetFavoriteAsync(ulong guildId, string clipId, ulong userId, bool favorite, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId), user = Id(userId);
+        if (favorite)
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"INSERT OR IGNORE INTO ClipFavorites (GuildId, ClipId, UserId) VALUES ({guild}, {clipId}, {user})", cancellationToken);
+        else
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"DELETE FROM ClipFavorites WHERE GuildId = {guild} AND ClipId = {clipId} AND UserId = {user}", cancellationToken);
+    }
+
+    public async Task<bool> RemoveAsync(ulong guildId, string clipId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string guild = Id(guildId);
-        var rows = game is null
-            ? await db.Database.SqlQuery<ClipRow>($"SELECT * FROM OutplayedClips WHERE GuildId = {guild} ORDER BY PostedUtc DESC LIMIT {take} OFFSET {skip}")
-                .ToListAsync(cancellationToken)
-            : await db.Database.SqlQuery<ClipRow>($"SELECT * FROM OutplayedClips WHERE GuildId = {guild} AND Game = {game} ORDER BY PostedUtc DESC LIMIT {take} OFFSET {skip}")
-                .ToListAsync(cancellationToken);
-        var total = game is null
-            ? await db.Database.SqlQuery<long>($"SELECT COUNT(*) AS Value FROM OutplayedClips WHERE GuildId = {guild}").ToListAsync(cancellationToken)
-            : await db.Database.SqlQuery<long>($"SELECT COUNT(*) AS Value FROM OutplayedClips WHERE GuildId = {guild} AND Game = {game}").ToListAsync(cancellationToken);
-        return (rows.Select(row => new OutplayedClip(Parse(row.GuildId), row.ClipId, row.Game, row.GameName, row.Url, Parse(row.ChannelId), Parse(row.MessageId),
-            Parse(row.AuthorId), DateTimeOffset.FromUnixTimeSeconds(row.PostedUtc), row.VideoUrl, row.ImageUrl)).ToArray(), (int)total.FirstOrDefault());
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM ClipFavorites WHERE GuildId = {guild} AND ClipId = {clipId}", cancellationToken);
+        return await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE OutplayedClips SET Removed = 1 WHERE GuildId = {guild} AND ClipId = {clipId} AND Removed = 0", cancellationToken) > 0;
     }
 
     public async Task<int> RemoveMessageAsync(ulong guildId, ulong messageId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId), message = Id(messageId);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            DELETE FROM ClipFavorites WHERE GuildId = {guild} AND ClipId IN (SELECT ClipId FROM OutplayedClips WHERE GuildId = {guild} AND MessageId = {message})
+            """, cancellationToken);
         return await db.Database.ExecuteSqlInterpolatedAsync(
-            $"DELETE FROM OutplayedClips WHERE GuildId = {Id(guildId)} AND MessageId = {Id(messageId)}", cancellationToken);
+            $"DELETE FROM OutplayedClips WHERE GuildId = {guild} AND MessageId = {message} AND Removed = 0", cancellationToken);
     }
+
+    /// <summary>The filter's parameters: null ones don't narrow the list.</summary>
+    private static (string Guild, string? Channels, string? Author, string? FavoriteOf) Where(ulong guildId, ClipFilter filter) =>
+        (Id(guildId),
+         filter.Channels is null ? null : JsonSerializer.Serialize(filter.Channels.Select(Id).Distinct()),
+         filter.View == ClipView.Mine ? Id(filter.ViewerId) : null,
+         filter.View switch { ClipView.Favorites => Server, ClipView.MyFavorites => Id(filter.ViewerId), _ => null });
+
+    private static OutplayedClip Clip(ClipRow row) => new(Parse(row.GuildId), row.ClipId, row.Game, row.GameName, row.Url, Parse(row.ChannelId),
+        Parse(row.ViewChannelId), Parse(row.MessageId), Parse(row.AuthorId), DateTimeOffset.FromUnixTimeSeconds(row.PostedUtc), row.VideoUrl, row.ImageUrl);
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
 
     private sealed record GameRow(string Game, string Name, long Count);
-    private sealed record ClipRow(string GuildId, string ClipId, string Game, string GameName, string Url, string ChannelId, string MessageId,
-        string AuthorId, long PostedUtc, string? VideoUrl, string? ImageUrl);
+    private sealed record ClipRow(string GuildId, string ClipId, string Game, string GameName, string Url, string ChannelId, string ViewChannelId,
+        string MessageId, string AuthorId, long PostedUtc, string? VideoUrl, string? ImageUrl, long Removed, long Favorite, long MyFavorite);
 }

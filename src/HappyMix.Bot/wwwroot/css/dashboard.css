@@ -2817,6 +2817,8 @@ a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
 .hm-group-pic { width: 3.5rem; height: 3.5rem; flex: none; border-radius: var(--hm-radius, .5rem); object-fit: cover; background: var(--hm-surface-2); }
 .hm-group-pic--lg { width: 5rem; height: 5rem; }
 .hm-group-pic--sm { width: 2.75rem; height: 2.75rem; }
+.hm-clips__views { margin-bottom: var(--hm-space-4); }
+.hm-clip__links form { display: contents; }
 .hm-clips { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .hm-clip { display: flex; flex-direction: column; gap: var(--hm-space-3); padding: var(--hm-space-3); }
 .hm-clip__video { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--hm-radius, .5rem); background: #000; color: var(--hm-text-subtle); overflow: hidden; }

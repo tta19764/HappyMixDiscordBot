@@ -79,22 +79,43 @@ public sealed class ClipsAndGamesTogetherTests
     }
 
     [Fact]
-    public async Task TheClipLibraryListsByGameAndForgetsDeletedMessages()
+    public async Task TheClipLibraryListsByViewGameAndChannelAndForgetsRemovedClips()
     {
         using var database = await SqliteTestDatabase.CreateAsync();
         var store = database.Services.GetRequiredService<IClipStore>();
-        OutplayedClip Clip(string id, string game, ulong message, int hour) =>
-            new(1, id, game, game == "phasmophobia" ? "Phasmophobia" : "Dota 2", $"https://outplayed.tv/{game}/{id}", 10, message, 20, Start.AddHours(hour), null, null);
-        Assert.True(await store.AddAsync(Clip("a", "phasmophobia", 100, 1)));
-        Assert.False(await store.AddAsync(Clip("a", "phasmophobia", 100, 1)));
-        await store.AddAsync(Clip("b", "phasmophobia", 101, 2));
-        await store.AddAsync(Clip("c", "dota-2", 102, 3));
+        OutplayedClip Clip(string id, string game, ulong channel, ulong message, ulong author, int hour) =>
+            new(1, id, game, game == "phasmophobia" ? "Phasmophobia" : "Dota 2", $"https://outplayed.tv/{game}/{id}", channel, channel, message, author,
+                Start.AddHours(hour), null, null);
+        Assert.True(await store.AddAsync(Clip("a", "phasmophobia", 10, 100, 20, 1)));
+        Assert.False(await store.AddAsync(Clip("a", "phasmophobia", 10, 100, 20, 1)));
+        await store.AddAsync(Clip("b", "phasmophobia", 10, 101, 21, 2));
+        await store.AddAsync(Clip("c", "dota-2", 11, 102, 20, 3));
+        var everything = new ClipFilter(20, ClipView.All, null);
 
-        Assert.Equal([("phasmophobia", "Phasmophobia", 2), ("dota-2", "Dota 2", 1)], (await store.GamesAsync(1)).Select(game => (game.Game, game.Name, game.Count)));
-        var (clips, total) = await store.ListAsync(1, "phasmophobia", 0, 1);
-        Assert.Equal(("b", 2), (Assert.Single(clips).ClipId, total));
-        Assert.True(await store.ExistsAsync(1, "c"));
+        Assert.Equal([("phasmophobia", "Phasmophobia", 2), ("dota-2", "Dota 2", 1)],
+            (await store.GamesAsync(1, everything)).Select(game => (game.Game, game.Name, game.Count)));
+        var (clips, total) = await store.ListAsync(1, everything, "phasmophobia", 0, 1);
+        Assert.Equal(("b", 2), (Assert.Single(clips).Clip.ClipId, total));
+        // Only clips from channels the viewer can open; My clips are the viewer's own.
+        Assert.Equal(["b", "a"], (await store.ListAsync(1, everything with { Channels = [10] }, null, 0, 10)).Clips.Select(entry => entry.Clip.ClipId));
+        Assert.Equal(["c", "a"], (await store.ListAsync(1, everything with { View = ClipView.Mine }, null, 0, 10)).Clips.Select(entry => entry.Clip.ClipId));
+
+        // Personal and server favourites are kept apart.
+        await store.SetFavoriteAsync(1, "a", 20, true);
+        await store.SetFavoriteAsync(1, "b", 0, true);
+        var mine = Assert.Single((await store.ListAsync(1, everything with { View = ClipView.MyFavorites }, null, 0, 10)).Clips);
+        Assert.Equal(("a", true, false), (mine.Clip.ClipId, mine.MyFavorite, mine.Favorite));
+        var server = Assert.Single((await store.ListAsync(1, everything with { View = ClipView.Favorites }, null, 0, 10)).Clips);
+        Assert.Equal(("b", false, true), (server.Clip.ClipId, server.MyFavorite, server.Favorite));
+        Assert.Empty((await store.ListAsync(1, new ClipFilter(21, ClipView.MyFavorites, null), null, 0, 10)).Clips);
+
+        // A removed clip leaves every list and isn't saved again; a deleted message takes its clips away.
+        Assert.True(await store.RemoveAsync(1, "a"));
+        Assert.Null(await store.GetAsync(1, "a"));
+        Assert.True(await store.ExistsAsync(1, "a"));
+        Assert.False(await store.AddAsync(Clip("a", "phasmophobia", 10, 100, 20, 1)));
+        Assert.Empty((await store.ListAsync(1, everything with { View = ClipView.MyFavorites }, null, 0, 10)).Clips);
         Assert.Equal(1, await store.RemoveMessageAsync(1, 102));
-        Assert.Equal(2, (await store.ListAsync(1, null, 0, 10)).Total);
+        Assert.Equal(1, (await store.ListAsync(1, everything, null, 0, 10)).Total);
     }
 }

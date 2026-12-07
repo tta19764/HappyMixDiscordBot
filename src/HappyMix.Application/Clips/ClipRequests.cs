@@ -44,23 +44,39 @@ public static partial class OutplayedLinks
 }
 
 /// <summary>Saves the Outplayed clips of one Discord message. Returns how many were new.</summary>
-public sealed record SaveOutplayedClipsCommand(ulong GuildId, ulong ChannelId, ulong MessageId, ulong AuthorId, DateTimeOffset PostedAt, string Text)
-    : ICommand<int>;
+/// <param name="ViewChannelId">The channel whose members may see the clips (a public thread's parent).</param>
+public sealed record SaveOutplayedClipsCommand(ulong GuildId, ulong ChannelId, ulong ViewChannelId, ulong MessageId, ulong AuthorId,
+    DateTimeOffset PostedAt, string Text) : ICommand<int>;
 
 /// <summary>Removes the clips of a deleted Discord message. Returns how many.</summary>
 public sealed record RemoveMessageClipsCommand(ulong GuildId, ulong MessageId) : ICommand<int>;
 
-/// <summary>The server's clip library, one page of one game or all.</summary>
-public sealed record GetClipLibraryQuery(ulong GuildId, string? Game, int Page) : IQuery<ClipLibrary>;
+/// <summary>Marks or unmarks a clip as the person's favourite, or the server's when <paramref name="Server"/> is set.</summary>
+public sealed record SetClipFavoriteCommand(ulong GuildId, string ClipId, ulong UserId, bool Server, bool Favorite) : ICommand<bool>;
+
+/// <summary>An administrator takes a clip out of the library. Returns the removed clip, so its Discord message can go too.</summary>
+public sealed record RemoveClipCommand(ulong GuildId, string ClipId) : ICommand<OutplayedClip?>;
+
+/// <summary>A clip the viewer may see, or null.</summary>
+public sealed record GetClipQuery(ulong GuildId, string ClipId, IReadOnlyCollection<ulong>? Channels) : IQuery<OutplayedClip?>;
+
+/// <summary>The server's clip library: one view, one page of one game or all.</summary>
+/// <param name="Channels">The channels the viewer can see; null for every channel.</param>
+public sealed record GetClipLibraryQuery(ulong GuildId, ulong ViewerId, ClipView View, string? Game, int Page, IReadOnlyCollection<ulong>? Channels)
+    : IQuery<ClipLibrary>;
 
 /// <param name="Game">The chosen game, or null for all games.</param>
-public sealed record ClipLibrary(IReadOnlyList<ClipGame> Games, string? Game, IReadOnlyList<OutplayedClip> Clips, int Total, int Page, int PageCount)
+/// <param name="MineCount">How many clips the viewer posted, so My clips shows only for those who have any.</param>
+public sealed record ClipLibrary(ClipView View, IReadOnlyList<ClipGame> Games, string? Game, IReadOnlyList<ClipEntry> Clips, int Total, int Page,
+    int PageCount, int MineCount)
 {
     public const int PageSize = 24;
 }
 
 internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
-    ICommandHandler<SaveOutplayedClipsCommand, int>, ICommandHandler<RemoveMessageClipsCommand, int>, IQueryHandler<GetClipLibraryQuery, ClipLibrary>
+    ICommandHandler<SaveOutplayedClipsCommand, int>, ICommandHandler<RemoveMessageClipsCommand, int>,
+    ICommandHandler<SetClipFavoriteCommand, bool>, ICommandHandler<RemoveClipCommand, OutplayedClip?>,
+    IQueryHandler<GetClipQuery, OutplayedClip?>, IQueryHandler<GetClipLibraryQuery, ClipLibrary>
 {
     public async Task<Result<int>> Handle(SaveOutplayedClipsCommand command, CancellationToken cancellationToken)
     {
@@ -72,7 +88,8 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
             // Without the page's video the clip is still kept, with links to Outplayed and the message.
             var found = await media.GetAsync(link.Url, cancellationToken);
             if (await store.AddAsync(new OutplayedClip(command.GuildId, link.ClipId, link.Game, OutplayedLinks.GameName(link.Game, command.Text), link.Url,
-                    command.ChannelId, command.MessageId, command.AuthorId, command.PostedAt, found?.VideoUrl, found?.ImageUrl), cancellationToken))
+                    command.ChannelId, command.ViewChannelId, command.MessageId, command.AuthorId, command.PostedAt, found?.VideoUrl, found?.ImageUrl),
+                    cancellationToken))
                 added++;
         }
         return added;
@@ -81,14 +98,37 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media) :
     public async Task<Result<int>> Handle(RemoveMessageClipsCommand command, CancellationToken cancellationToken) =>
         await store.RemoveMessageAsync(command.GuildId, command.MessageId, cancellationToken);
 
+    public async Task<Result<bool>> Handle(SetClipFavoriteCommand command, CancellationToken cancellationToken)
+    {
+        if (await store.GetAsync(command.GuildId, command.ClipId, cancellationToken) is null)
+            return false;
+        await store.SetFavoriteAsync(command.GuildId, command.ClipId, command.Server ? 0 : command.UserId, command.Favorite, cancellationToken);
+        return true;
+    }
+
+    public async Task<Result<OutplayedClip?>> Handle(RemoveClipCommand command, CancellationToken cancellationToken)
+    {
+        var clip = await store.GetAsync(command.GuildId, command.ClipId, cancellationToken);
+        if (clip is not null)
+            await store.RemoveAsync(command.GuildId, command.ClipId, cancellationToken);
+        return clip;
+    }
+
+    public async Task<Result<OutplayedClip?>> Handle(GetClipQuery query, CancellationToken cancellationToken) =>
+        await store.GetAsync(query.GuildId, query.ClipId, cancellationToken) is { } clip
+            && (query.Channels is null || query.Channels.Contains(clip.ViewChannelId)) ? clip : null;
+
     public async Task<Result<ClipLibrary>> Handle(GetClipLibraryQuery query, CancellationToken cancellationToken)
     {
-        var games = await store.GamesAsync(query.GuildId, cancellationToken);
+        var filter = new ClipFilter(query.ViewerId, query.View, query.Channels);
+        var games = await store.GamesAsync(query.GuildId, filter, cancellationToken);
+        int mine = query.View == ClipView.Mine ? games.Sum(game => game.Count)
+            : (await store.GamesAsync(query.GuildId, filter with { View = ClipView.Mine }, cancellationToken)).Sum(game => game.Count);
         string? game = games.FirstOrDefault(item => item.Game == query.Game)?.Game;
         int total = game is null ? games.Sum(item => item.Count) : games.First(item => item.Game == game).Count;
         int pages = Math.Max(1, (total + ClipLibrary.PageSize - 1) / ClipLibrary.PageSize);
         int page = Math.Clamp(query.Page, 1, pages);
-        var (clips, _) = await store.ListAsync(query.GuildId, game, (page - 1) * ClipLibrary.PageSize, ClipLibrary.PageSize, cancellationToken);
-        return new ClipLibrary(games, game, clips, total, page, pages);
+        var (clips, _) = await store.ListAsync(query.GuildId, filter, game, (page - 1) * ClipLibrary.PageSize, ClipLibrary.PageSize, cancellationToken);
+        return new ClipLibrary(query.View, games, game, clips, total, page, pages, mine);
     }
 }

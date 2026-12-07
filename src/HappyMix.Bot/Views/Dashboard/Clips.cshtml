@@ -1,13 +1,25 @@
 @using System.Globalization
+@using HappyMix.Application.Abstractions.Clips
 @model ClipsPage
 @{
     Layout = "_DashboardLayout";
     var library = Model.Library;
+    var current = ClipsPage.Views.First(item => item.View == library.View);
     var chosen = library.Games.FirstOrDefault(game => game.Game == library.Game);
-    ViewData["Title"] = chosen is null ? T["Clips_Title"].Value : chosen.Name + " · " + T["Clips_Title"].Value;
+    ViewData["Title"] = (chosen is null ? "" : chosen.Name + " · ") + T[current.Label].Value + " · " + T["Clips_Title"].Value;
     var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "clips", Model.IsAdmin, "Clips_Title", T["Clips_Lead"]);
     var culture = CultureInfo.CurrentCulture;
     string Localize(string key) => T.Message(key);
+    string here = Model.Here;
+    // My clips shows only for members who posted any.
+    var views = ClipsPage.Views.Where(item => item.View != ClipView.Mine || library.MineCount > 0 || library.View == ClipView.Mine);
+    string empty = library.View switch
+    {
+        ClipView.Favorites => "Clips_EmptyFavorites",
+        ClipView.Mine => "Clips_EmptyMine",
+        ClipView.MyFavorites => "Clips_EmptyMyFavorites",
+        _ => "Clips_EmptyText"
+    };
 }
 
 <partial name="_ServerNav" model="nav" />
@@ -17,15 +29,22 @@
     <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
 }
 
+<nav class="hm-gtabs hm-clips__views" aria-label="@T["Clips_Title"]">
+    @foreach (var view in views)
+    {
+        <a href="@Model.Url(view.View)" aria-current="@(view.View == library.View ? "page" : null)">@DashboardIcons.Render(view.Icon)@T[view.Label]</a>
+    }
+</nav>
+
 <div class="hm-toolbar">
     <nav class="hm-filters" aria-label="@T["Clips_Games"]">
-        <a class="hm-chip" href="@Model.Url(null)" aria-current="@(library.Game is null ? "page" : null)">@T["Clips_All"] <span class="hm-count">@library.Games.Sum(game => game.Count)</span></a>
+        <a class="hm-chip" href="@Model.Url(library.View)" aria-current="@(library.Game is null ? "page" : null)">@T["Clips_AllGames"] <span class="hm-count">@library.Games.Sum(game => game.Count)</span></a>
         @foreach (var game in library.Games)
         {
-            <a class="hm-chip" href="@Model.Url(game.Game)" aria-current="@(library.Game == game.Game ? "page" : null)">@game.Name <span class="hm-count">@game.Count</span></a>
+            <a class="hm-chip" href="@Model.Url(library.View, game.Game)" aria-current="@(library.Game == game.Game ? "page" : null)">@game.Name <span class="hm-count">@game.Count</span></a>
         }
     </nav>
-    @if (Model.IsAdmin)
+    @if (Model.IsAdmin && library.View == ClipView.All)
     {
         <form method="post" action="/clips/@Model.GuildId/scan" asp-antiforgery="false">
             @Html.AntiForgeryToken()
@@ -40,17 +59,19 @@
         <div class="hm-empty">
             <span class="hm-empty__icon">@DashboardIcons.Render("films", "width: 1.5rem; height: 1.5rem")</span>
             <h2>@T["Clips_Empty"]</h2>
-            <p>@T["Clips_EmptyText"]</p>
+            <p>@T[empty]</p>
         </div>
     </section>
 }
 else
 {
     <div class="hm-clips">
-        @foreach (var clip in library.Clips)
+        @foreach (var entry in library.Clips)
         {
+            var clip = entry.Clip;
             string message = $"https://discord.com/channels/{clip.GuildId}/{clip.ChannelId}/{clip.MessageId}";
-            <article class="hm-card hm-clip">
+            string action = $"/clips/{Model.GuildId}/{Uri.EscapeDataString(clip.ClipId)}";
+            <article class="hm-card hm-clip" id="clip-@clip.ClipId">
                 @if (clip.VideoUrl is { } video)
                 {
                     <video class="hm-clip__video" controls preload="none" playsinline poster="@clip.ImageUrl" src="@video"></video>
@@ -69,13 +90,41 @@ else
                     </a>
                 }
                 <div class="hm-clip__meta">
-                    <a class="hm-game-tag" href="@Model.Url(clip.Game)">@clip.GameName</a>
+                    <a class="hm-game-tag" href="@Model.Url(library.View, clip.Game)">@clip.GameName</a>
                     <span><partial name="_MemberAvatars" model="MemberStacks.For(Model.Names, clip.AuthorId, [], Localize, true)" />@Model.Names.Name(clip.AuthorId, Localize)</span>
                     <time datetime="@clip.PostedAt.ToString("O", CultureInfo.InvariantCulture)">@clip.PostedAt.ToString("d MMM yyyy", culture)</time>
+                    @if (entry.Favorite)
+                    {
+                        <span class="hm-badge hm-badge--open">@DashboardIcons.Render("sparkle")@T["Clips_ServerFavorite"]</span>
+                    }
+                </div>
+                <div class="hm-clip__links">
+                    <form method="post" action="@action/favorite" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="back" value="@here" />
+                        <input type="hidden" name="server" value="false" />
+                        <button class="hm-btn @(entry.MyFavorite ? "hm-btn--primary" : "hm-btn--ghost")" name="favorite" value="@(entry.MyFavorite ? "false" : "true")" aria-pressed="@(entry.MyFavorite ? "true" : "false")">
+                            @DashboardIcons.Render("sparkle")@T[entry.MyFavorite ? "Clips_UnfavoriteMine" : "Clips_FavoriteMine"]
+                        </button>
+                    </form>
+                    <form method="post" action="@action/favorite" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="back" value="@here" />
+                        <input type="hidden" name="server" value="true" />
+                        <button class="hm-btn @(entry.Favorite ? "hm-btn--primary" : "hm-btn--ghost")" name="favorite" value="@(entry.Favorite ? "false" : "true")" aria-pressed="@(entry.Favorite ? "true" : "false")">
+                            @DashboardIcons.Render("trophy")@T[entry.Favorite ? "Clips_UnfavoriteServer" : "Clips_FavoriteServer"]
+                        </button>
+                    </form>
                 </div>
                 <div class="hm-clip__links">
                     <a class="hm-btn hm-btn--ghost" href="@clip.Url" target="_blank" rel="noopener noreferrer">@T["Clips_OpenOutplayed"]</a>
                     <a class="hm-btn hm-btn--ghost" href="@message" target="_blank" rel="noopener noreferrer">@T["Clips_OpenMessage"]</a>
+                    @if (Model.IsAdmin)
+                    {
+                        var remove = new ConfirmModel(T["Clips_Delete"], T["Clips_DeleteQuestion"], $"{action}/delete", T["Clips_Delete"],
+                            Fields: new Dictionary<string, string> { ["back"] = here });
+                        <partial name="_Confirm" model="remove" />
+                    }
                 </div>
             </article>
         }
@@ -86,12 +135,12 @@ else
         <nav class="hm-pager" aria-label="@T["Pages"]">
             @if (library.Page > 1)
             {
-                <a class="hm-btn" href="@Model.Url(library.Game, library.Page - 1)" rel="prev">@T["Previous"]</a>
+                <a class="hm-btn" href="@Model.Url(library.View, library.Game, library.Page - 1)" rel="prev">@T["Previous"]</a>
             }
             <span class="hm-pager__status">@T["Page_Arg0_of_Arg1", library.Page, library.PageCount]</span>
             @if (library.Page < library.PageCount)
             {
-                <a class="hm-btn" href="@Model.Url(library.Game, library.Page + 1)" rel="next">@T["Next"]</a>
+                <a class="hm-btn" href="@Model.Url(library.View, library.Game, library.Page + 1)" rel="next">@T["Next"]</a>
             }
         </nav>
     }
