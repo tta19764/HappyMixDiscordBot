@@ -3463,4 +3463,24 @@
 <data name="Clips_Posted" xml:space="preserve"><value>Опубліковано</value></data>
 <data name="Clips_Length" xml:space="preserve"><value>Тривалість</value></data>
 <data name="Clips_EmptyFiltered" xml:space="preserve"><value>Немає кліпів за цими фільтрами. Змініть їх або натисніть «Очистити».</value></data>
+<data name="Clips_More" xml:space="preserve"><value>Ще</value></data>
+<data name="Profile_AlertsNow" xml:space="preserve"><value>Ваші нагадування</value></data>
+<data name="Profile_AlertsDaysUnit" xml:space="preserve"><value>днів до</value></data>
+<data name="Clips_Repost" xml:space="preserve"><value>Опублікувати в каналі</value></data>
+<data name="Clips_RepostPost" xml:space="preserve"><value>Надіслати</value></data>
+<data name="Clips_Reposted" xml:space="preserve"><value>Кліп опубліковано в {0}.</value></data>
+<data name="Clips_RepostDenied" xml:space="preserve"><value>Ви або бот не можете писати в цьому каналі.</value></data>
+<data name="Clips_RepostTooSoon" xml:space="preserve"><value>Цей кліп уже опублікували в цьому каналі кілька хвилин тому.</value></data>
+<data name="Clips_RepostFailed" xml:space="preserve"><value>Discord не прийняв повідомлення. Спробуйте пізніше.</value></data>
+<data name="Clips_RepostText" xml:space="preserve"><value>🎬 Кліп **{0}** від {1} · ділиться {2}
+{3}</value></data>
+<data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 Кліп **{0}** від {1}
+{2}</value></data>
+<data name="Esports_WeekLeadTeam" xml:space="preserve"><value>Матчі {0}, {1}–{2}.</value></data>
+<data name="Esports_WeekNoneTeam" xml:space="preserve"><value>Цього тижня в {0} немає матчів.</value></data>
+<data name="Activity_Unmuted" xml:space="preserve"><value>З мікрофоном</value></data>
+<data name="Activity_ByMembers" xml:space="preserve"><value>Від учасників</value></data>
+<data name="Activity_ByBots" xml:space="preserve"><value>Від ботів</value></data>
+<data name="Activity_ChartSum" xml:space="preserve"><value>Разом</value></data>
+<data name="Activity_ChartPeriod" xml:space="preserve"><value>За весь період · {0} на день</value></data>
 </root>

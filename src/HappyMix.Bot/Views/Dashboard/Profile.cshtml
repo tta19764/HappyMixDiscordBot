@@ -66,7 +66,7 @@
         {
             <div class="hm-charts">
                 <partial name="_ActivityChart" model='new ActivityChart("chart-voice", T["Activity_VoiceTime"].Value, true, Model.Days)' />
-                <partial name="_ActivityChart" model='new ActivityChart("chart-msg", T["Activity_Messages"].Value, false, Model.Days)' />
+                <partial name="_ActivityChart" model='new ActivityChart("chart-msg", T["Activity_Messages"].Value, false, Model.Days, Split: false)' />
             </div>
         }
         @if (Model.Channels.Count > 0)
@@ -184,8 +184,30 @@
             }
         </div>
 
-        <div class="hm-profile__setting">
+        <div class="hm-profile__setting hm-profile__setting--linked">
             <h3>@T["Linked_accounts"]</h3>
+            @if (Model.Linked.Count > 0 && Model.Names is { } names)
+            {
+                <div class="hm-linked">
+                    @for (int index = 0; index < Model.Linked.Count; index++)
+                    {
+                        ulong id = Model.Linked[index];
+                        string linkedName = names.Name(id, key => T.Message(key));
+                        <span class="hm-linked__acc @(index == 0 ? "hm-linked__acc--main" : "")">
+                            <partial name="_Avatar" model="new AvatarModel(names.Get(id), linkedName)" />
+                            <span class="hm-linked__name">@linkedName</span>
+                            @if (index == 0)
+                            {
+                                <small>@T["Primary"]</small>
+                            }
+                            @if (id == Model.Me.Id)
+                            {
+                                <small>@T["You"]</small>
+                            }
+                        </span>
+                    }
+                </div>
+            }
             <a href="@baseUrl/links">@T["My_linked_accounts"]</a>
         </div>
     </section>
@@ -216,9 +238,19 @@
         <a href="/members/@Model.GuildId?tab=birthdays">@T["Profile_SeeBirthdays"]</a>
         <form method="post" action="@baseUrl/birthday-alerts" class="hm-profile__alerts">
             @Html.AntiForgeryToken()
-            <fieldset class="hm-field">
+            @if (Model.BirthdayAlerts.Count > 0)
+            {
+                <p class="hm-remind__now">
+                    <span class="hm-label">@T["Profile_AlertsNow"]</span>
+                    @foreach (int days in Model.BirthdayAlerts)
+                    {
+                        <span class="hm-badge hm-badge--open">@DashboardIcons.Render("bell")@(days switch { 0 => T["Profile_AlertsOnDay"].Value, 7 => T["Profile_AlertsWeek"].Value, 14 => T["Profile_AlertsTwoWeeks"].Value, 30 => T["Profile_AlertsMonth"].Value, _ => T["Profile_AlertsDaysBefore", days].Value })</span>
+                    }
+                </p>
+            }
+            <fieldset class="hm-field hm-remind__set">
                 <legend class="hm-label">@T["Profile_Alerts"]</legend>
-                <div class="hm-checks">
+                <div class="hm-remind">
                     @foreach (int days in BirthdayAlert.Choices)
                     {
                         string label = days switch
@@ -229,14 +261,24 @@
                             30 => T["Profile_AlertsMonth"].Value,
                             _ => T["Profile_AlertsDaysBefore", days].Value
                         };
-                        <label class="hm-check"><input type="checkbox" name="daysBefore" value="@days" checked="@Model.BirthdayAlerts.Contains(days)"> @label</label>
+                        <label class="hm-remind__pick">
+                            <input class="hm-sr-only" type="checkbox" name="daysBefore" value="@days" checked="@Model.BirthdayAlerts.Contains(days)">
+                            <span class="hm-remind__num" aria-hidden="true">@(days == 0 ? "!" : days.ToString(System.Globalization.CultureInfo.InvariantCulture))</span>
+                            <span class="hm-remind__text">@label</span>
+                            @DashboardIcons.Render("check")
+                        </label>
                     }
                 </div>
             </fieldset>
-            <label class="hm-field"><span class="hm-label">@T["Profile_AlertsCustom"]</span>
-                <input class="hm-input" name="customDays" inputmode="numeric" pattern="[0-9 ,;]*" maxlength="60" placeholder="@T["Profile_AlertsCustomHint"]"
-                       value="@string.Join(", ", Model.BirthdayAlerts.Where(days => !BirthdayAlert.Choices.Contains(days)))"></label>
-            <button type="submit" class="hm-btn">@T["Util_Save"]</button>
+            <div class="hm-row hm-remind__foot">
+                <label class="hm-field"><span class="hm-label">@T["Profile_AlertsCustom"]</span>
+                    <span class="hm-affix">
+                        <input class="hm-input" name="customDays" inputmode="numeric" pattern="[0-9 ,;]*" maxlength="60" placeholder="@T["Profile_AlertsCustomHint"]"
+                               value="@string.Join(", ", Model.BirthdayAlerts.Where(days => !BirthdayAlert.Choices.Contains(days)))">
+                        <span class="hm-affix__text">@T["Profile_AlertsDaysUnit"]</span>
+                    </span></label>
+                <button type="submit" class="hm-btn hm-btn--primary">@T["Util_Save"]</button>
+            </div>
         </form>
         <p class="hm-help">@T["Profile_AlertsHelp"]</p>
     </section>

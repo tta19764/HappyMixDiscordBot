@@ -185,7 +185,7 @@ public static class DashboardIcons
         ["availability"] = ["M4 6h16v14H4z", "M4 10h16", "M8 3v4", "M16 3v4", "M8 14h3", "M13 14h3", "M8 17h3"],
         ["events"] = ["M6 21V3", "M6 4h12l-3 4 3 4H6"],
         ["news"] = ["M4 5h12v14H4z", "M16 9h4v10h-4", "M7 9h6", "M7 12h6", "M7 15h4"],
-        ["groups"] = ["M6 5h4v4H6z", "M4 19v-6h8v6", "M15 7h4v4h-4z", "M14 19v-5h7v5"],
+        ["groups"] = ["M10 3h4v4h-4z", "M3 7h4v4H3z", "M17 7h4v4h-4z", "M8 14v-4h8v4", "M2 20v-6h20v6"],
         ["votes"] = ["M4 20h16", "M6 20v-8h3v8", "M11 20V6h3v14", "M16 20v-5h3v5"],
         ["links"] = ["M10 7H5v10h5", "M14 7h5v10h-5", "M8 12h8"],
         ["user"] = ["M12 4a4 4 0 1 1 0 8a4 4 0 0 1 0-8z", "M4 21c1-4 4-6 8-6s7 2 8 6"],
@@ -253,6 +253,8 @@ public static class DashboardIcons
         ["phasmo-writing"] = ["M4 4h11v16H4z", "M7 8h5", "M7 11h5", "M7 14h2", "M13 18l7-7-2-2-7 7v2z"],
         ["phasmo-spiritbox"] = ["M4 9h16v11H4z", "M7 9l9-5", "M7 13h5", "M7 16h5", "M15 13h2v3h-2z"],
         ["cross"] = ["M6 6l12 12", "M18 6 6 18"],
+        ["more"] = ["M5 12h1", "M11.5 12h1", "M18 12h1"],
+        ["external"] = ["M14 4h6v6", "M20 4l-9 9", "M17 14v6H4V7h6"],
         // Small marks used inside controls and lists
         ["check"] = ["M5 12l5 5 9-10"],
         ["plus"] = ["M12 5v14", "M5 12h14"],

@@ -121,7 +121,8 @@ public sealed partial class DashboardController
                 ? channel with { LastSeen = at } : channel).ToList();
         }
 
-        var days = await activity.DaysAsync(guildId, since ?? now.AddDays(-90), cancel);
+        var bots = guild.Users.Where(user => user.IsBot).Select(user => user.Id).ToArray();
+        var days = await activity.DaysAsync(guildId, since ?? now.AddDays(-90), bots, cancel);
         var banner = TempData["ActivityMessage"] is string message
             ? new BannerModel(TempData["ActivityKind"] as string ?? "success", message)
             : null;
@@ -263,13 +264,20 @@ public sealed partial class DashboardController
 
 /// <summary>
 /// One bar chart by day (voice time or messages) with grid lines: the axis top is rounded up to a tidy step, voice in
-/// hours (or minutes when every day is under an hour).
+/// hours (or minutes when every day is under an hour). With <paramref name="Split"/> each bar is two parts: unmuted time
+/// under muted time, or members' messages under bots' messages.
 /// </summary>
-public sealed record ActivityChart(string Id, string Title, bool Voice, IReadOnlyList<ActivityDay> Days, bool ShowPeople = false)
+public sealed record ActivityChart(string Id, string Title, bool Voice, IReadOnlyList<ActivityDay> Days, bool ShowPeople = false, bool Split = true)
 {
     public const int Lines = 4;
 
     public long Value(ActivityDay day) => Voice ? day.VoiceSeconds : day.Messages;
+
+    /// <summary>The upper part of a bar: muted time or bots' messages (0 without <see cref="Split"/>).</summary>
+    public long Upper(ActivityDay day) => !Split ? 0 : Math.Min(Value(day), Voice ? day.MutedSeconds : day.BotMessages);
+
+    /// <summary>The lower part of a bar: unmuted time or members' messages.</summary>
+    public long Lower(ActivityDay day) => Value(day) - Upper(day);
 
     /// <summary>Seconds per axis unit: 3600 (hours), 60 (minutes) or 1 (messages).</summary>
     public int Unit => !Voice ? 1 : Days.Count > 0 && Days.Max(day => day.VoiceSeconds) >= 3600 ? 3600 : 60;
@@ -280,7 +288,10 @@ public sealed record ActivityChart(string Id, string Title, bool Voice, IReadOnl
     public double Top => Step * Lines;
 
     /// <summary>Bar height in percent of the axis top.</summary>
-    public double Height(ActivityDay day) => Math.Min(100, Value(day) / (double)Unit * 100 / Top);
+    public double Height(ActivityDay day) => Height(Value(day));
+
+    /// <summary>The height of <paramref name="value"/> (seconds or messages) in percent of the axis top.</summary>
+    public double Height(long value) => Math.Min(100, value / (double)Unit * 100 / Top);
 
     /// <summary>Show a date under every n-th bar so labels don't crowd: about seven labels in all.</summary>
     public int LabelEvery => Math.Max(1, (int)Math.Ceiling(Days.Count / 7.0));

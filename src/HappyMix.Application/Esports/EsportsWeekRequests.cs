@@ -16,6 +16,10 @@ public sealed record EsportsWeek(DateOnly Start, string TimeZone, IReadOnlyList<
 {
     public DateOnly End => Start.AddDays(6);
     public IEnumerable<EsportsMatch> For(Esport game) => Matches.Where(match => match.Game == game);
+
+    /// <summary>One game's matches, only those <paramref name="teamId"/> plays when it is given.</summary>
+    public IEnumerable<EsportsMatch> For(Esport game, long? teamId) =>
+        For(game).Where(match => teamId is not { } id || match.Opponents.Any(opponent => opponent.Id == id));
 }
 
 public sealed record GetEsportsWeekQuery(ulong GuildId, string DefaultTimeZone) : IQuery<EsportsWeek>;

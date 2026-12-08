@@ -31,6 +31,43 @@ internal sealed partial class OutplayedMediaReader(IHttpClientFactory clients, I
         }
     }
 
+    public async Task<ClipCheck> CheckAsync(string url, bool withLength, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            using var client = clients.CreateClient(HttpClientName);
+            using var page = await client.GetAsync(url, cancellationToken);
+            if (Missing(page.StatusCode))
+                return new(ClipReach.Missing);
+            if (!page.IsSuccessStatusCode)
+                return new(ClipReach.Unknown);
+            var media = Parse(await page.Content.ReadAsStringAsync(cancellationToken));
+            if (media.VideoUrl is { } video)
+            {
+                // One byte of the video: its file is checked without downloading it.
+                using var request = new HttpRequestMessage(HttpMethod.Get, video);
+                request.Headers.Range = new RangeHeaderValue(0, 0);
+                using var file = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+                // Outplayed's file storage answers 403 for a file that isn't there.
+                if (Missing(file.StatusCode) || file.StatusCode == HttpStatusCode.Forbidden)
+                    return new(ClipReach.Missing);
+                if (!file.IsSuccessStatusCode)
+                    return new(ClipReach.Unknown);
+                if (withLength)
+                    media = media with { LengthSeconds = await LengthAsync(client, video, cancellationToken) };
+            }
+            return new(ClipReach.Reachable, media);
+        }
+        catch (Exception error) when (error is HttpRequestException or TaskCanceledException && !cancellationToken.IsCancellationRequested)
+        {
+            LogFailed(logger, url, error.Message);
+            return new(ClipReach.Unknown);
+        }
+    }
+
+    /// <summary>Outplayed's answer for a clip page or file that was deleted.</summary>
+    internal static bool Missing(HttpStatusCode status) => status is HttpStatusCode.NotFound or HttpStatusCode.Gone;
+
     /// <summary>The clip's MP4 and picture from the page's meta tags; each null when missing or not on outplayed.tv.</summary>
     internal static OutplayedMedia Parse(string html)
     {

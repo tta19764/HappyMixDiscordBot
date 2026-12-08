@@ -6,12 +6,12 @@
     var esport = Model.Game;
     var culture = CultureInfo.CurrentCulture;
     var weekZone = HappyMix.Application.Guilds.LocalTimes.FindZone(week.TimeZone) ?? TimeZoneInfo.Utc;
-    var byDay = week.For(esport).GroupBy(match => match.BeginAt is { } at ? DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, weekZone).DateTime) : week.Start).ToArray();
+    var byDay = week.For(esport, Model.TeamId).GroupBy(match => match.BeginAt is { } at ? DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, weekZone).DateTime) : week.Start).ToArray();
 }
     <section class="hm-card hm-stack hm-esweek" id="week" aria-labelledby="week-title" >
         <div>
             <h2 id="week-title">@DashboardIcons.Render("calendar", cssClass: "hm-heading-icon")@T["Esports_WeekTitle"]</h2>
-            <p class="hm-help">@T["Esports_WeekLead", week.Start.ToString("d MMM", culture), week.End.ToString("d MMM", culture)]</p>
+            <p class="hm-help">@(Model.TeamName is { } team ? T["Esports_WeekLeadTeam", team, week.Start.ToString("d MMM", culture), week.End.ToString("d MMM", culture)] : T["Esports_WeekLead", week.Start.ToString("d MMM", culture), week.End.ToString("d MMM", culture)])</p>
         </div>
         @if (week.Problem is not null)
         {
@@ -19,7 +19,7 @@
         }
         else if (byDay.Length == 0)
         {
-            <p class="hm-empty-note">@T["Esports_WeekNone"]</p>
+            <p class="hm-empty-note">@(Model.TeamName is { } none ? T["Esports_WeekNoneTeam", none] : T["Esports_WeekNone"])</p>
         }
         @foreach (var day in byDay)
         {

@@ -134,19 +134,19 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         rows.Select(row => new ActivityTotal(ulong.Parse(row.Id, CultureInfo.InvariantCulture), row.VoiceSeconds, (int)row.Messages,
             row.LastUtc > 0 ? DateTimeOffset.FromUnixTimeSeconds(row.LastUtc) : null, row.MutedSeconds)).ToArray();
 
-    public async Task<IReadOnlyList<ActivityDay>> DaysAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<ActivityDay>> DaysAsync(ulong guildId, DateTimeOffset since, IReadOnlyCollection<ulong>? bots = null,
+        CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string from = Day(since);
+        string botIds = System.Text.Json.JsonSerializer.Serialize((bots ?? []).Select(Id));
         var rows = await db.Database.SqlQuery<DayRow>($"""
-            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, SUM(People) AS People FROM (
-                SELECT Day, VoiceSeconds, 0 AS Messages, 0 AS People FROM ActivityChannelDaily WHERE GuildId = {Id(guildId)} AND Day >= {from}
-                UNION ALL
-                SELECT Day, 0, SUM(Messages), COUNT(DISTINCT UserId) FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND Day >= {from} GROUP BY Day)
-            GROUP BY Day ORDER BY Day
+            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, COUNT(DISTINCT UserId) AS People,
+                   SUM(MutedSeconds) AS MutedSeconds,
+                   SUM(CASE WHEN UserId IN (SELECT value FROM json_each({botIds})) THEN Messages ELSE 0 END) AS BotMessages
+            FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND Day >= {from} GROUP BY Day ORDER BY Day
             """).ToListAsync(cancellationToken);
-        return rows.Select(row => new ActivityDay(DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds,
-            (int)row.Messages, (int)row.People)).ToArray();
+        return Days(rows);
     }
 
     public async Task<IReadOnlyList<ActivityTotal>> MemberChannelsAsync(ulong guildId, ulong userId, DateTimeOffset? since,
@@ -168,12 +168,15 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string from = Day(since);
         var rows = await db.Database.SqlQuery<DayRow>($"""
-            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, 1 AS People
+            SELECT Day, SUM(VoiceSeconds) AS VoiceSeconds, SUM(Messages) AS Messages, 1 AS People, SUM(MutedSeconds) AS MutedSeconds, 0 AS BotMessages
             FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND UserId = {Id(userId)} AND Day >= {from} GROUP BY Day ORDER BY Day
             """).ToListAsync(cancellationToken);
-        return rows.Select(row => new ActivityDay(DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds,
-            (int)row.Messages, (int)row.People)).ToArray();
+        return Days(rows);
     }
+
+    private static ActivityDay[] Days(IEnumerable<DayRow> rows) => rows.Select(row => new ActivityDay(
+        DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds, (int)row.Messages, (int)row.People,
+        Math.Min(row.MutedSeconds, row.VoiceSeconds), (int)Math.Min(row.BotMessages, row.Messages))).ToArray();
 
     public async Task ForgetChannelsAsync(ulong guildId, IReadOnlyCollection<ulong> channelIds, CancellationToken cancellationToken = default)
     {
@@ -194,5 +197,5 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
 
     private sealed record TotalRow(string Id, long VoiceSeconds, long Messages, long LastUtc, long MutedSeconds);
 
-    private sealed record DayRow(string Day, long VoiceSeconds, long Messages, long People);
+    private sealed record DayRow(string Day, long VoiceSeconds, long Messages, long People, long MutedSeconds, long BotMessages);
 }

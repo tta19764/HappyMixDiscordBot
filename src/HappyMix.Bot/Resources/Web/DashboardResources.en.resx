@@ -3465,4 +3465,24 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Clips_Posted" xml:space="preserve"><value>Posted</value></data>
 <data name="Clips_Length" xml:space="preserve"><value>Length</value></data>
 <data name="Clips_EmptyFiltered" xml:space="preserve"><value>No clips match these filters. Change them or press Clear.</value></data>
+<data name="Clips_More" xml:space="preserve"><value>More</value></data>
+<data name="Profile_AlertsNow" xml:space="preserve"><value>You get reminders</value></data>
+<data name="Profile_AlertsDaysUnit" xml:space="preserve"><value>days before</value></data>
+<data name="Clips_Repost" xml:space="preserve"><value>Post in a channel</value></data>
+<data name="Clips_RepostPost" xml:space="preserve"><value>Post</value></data>
+<data name="Clips_Reposted" xml:space="preserve"><value>Clip posted in {0}.</value></data>
+<data name="Clips_RepostDenied" xml:space="preserve"><value>You or the bot can’t post in that channel.</value></data>
+<data name="Clips_RepostTooSoon" xml:space="preserve"><value>This clip was posted in that channel a few minutes ago.</value></data>
+<data name="Clips_RepostFailed" xml:space="preserve"><value>Discord didn’t take the message. Try again later.</value></data>
+<data name="Clips_RepostText" xml:space="preserve"><value>🎬 **{0}** clip by {1} · shared by {2}
+{3}</value></data>
+<data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 **{0}** clip by {1}
+{2}</value></data>
+<data name="Esports_WeekLeadTeam" xml:space="preserve"><value>{0} matches, {1}–{2}.</value></data>
+<data name="Esports_WeekNoneTeam" xml:space="preserve"><value>No {0} matches this week.</value></data>
+<data name="Activity_Unmuted" xml:space="preserve"><value>Unmuted</value></data>
+<data name="Activity_ByMembers" xml:space="preserve"><value>By members</value></data>
+<data name="Activity_ByBots" xml:space="preserve"><value>By bots</value></data>
+<data name="Activity_ChartSum" xml:space="preserve"><value>Total</value></data>
+<data name="Activity_ChartPeriod" xml:space="preserve"><value>Whole period · {0} a day</value></data>
 </root>

@@ -4,8 +4,11 @@ namespace HappyMix.Application.Abstractions.Activity;
 /// <param name="MutedSeconds">Members: the part of their voice time spent muted. Channels: 0.</param>
 public sealed record ActivityTotal(ulong Id, long VoiceSeconds, int Messages, DateTimeOffset? LastSeen, long MutedSeconds = 0);
 
-/// <summary>A server's activity on one UTC day.</summary>
-public sealed record ActivityDay(DateOnly Day, long VoiceSeconds, int Messages, int People);
+/// <summary>A server's or a member's activity on one UTC day.</summary>
+/// <param name="VoiceSeconds">Time members spent in voice, added up per member.</param>
+/// <param name="MutedSeconds">The part of <paramref name="VoiceSeconds"/> spent muted.</param>
+/// <param name="BotMessages">The part of <paramref name="Messages"/> sent by bots.</param>
+public sealed record ActivityDay(DateOnly Day, long VoiceSeconds, int Messages, int People, long MutedSeconds = 0, int BotMessages = 0);
 
 /// <summary>Per-day voice time and message counts by server, member and channel. Only counts are kept, never message text.</summary>
 public interface IActivityStore
@@ -32,7 +35,9 @@ public interface IActivityStore
     /// <summary>Totals per channel since <paramref name="since"/> (all time when null); voice time is time with anyone in the channel.</summary>
     Task<IReadOnlyList<ActivityTotal>> ChannelsAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<ActivityDay>> DaysAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default);
+    /// <summary>The server's activity per UTC day since <paramref name="since"/>; messages of <paramref name="bots"/> are counted apart too.</summary>
+    Task<IReadOnlyList<ActivityDay>> DaysAsync(ulong guildId, DateTimeOffset since, IReadOnlyCollection<ulong>? bots = null,
+        CancellationToken cancellationToken = default);
 
     /// <summary>One member's totals per channel since <paramref name="since"/> (all time when null).</summary>
     Task<IReadOnlyList<ActivityTotal>> MemberChannelsAsync(ulong guildId, ulong userId, DateTimeOffset? since, CancellationToken cancellationToken = default);

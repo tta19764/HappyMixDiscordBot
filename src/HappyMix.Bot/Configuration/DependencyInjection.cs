@@ -179,6 +179,11 @@ public static class DependencyInjection
             scheduler.AddTrigger(trigger => trigger.ForJob(matchesKey).StartAt(DateBuilder.FutureDate(4, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
 
+            JobKey clipsKey = new("check-clips");
+            scheduler.AddJob<CheckClipsJob>(job => job.WithIdentity(clipsKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(clipsKey).StartAt(DateBuilder.FutureDate(12, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
+
             JobKey heldKey = new("release-held-messages");
             scheduler.AddJob<ReleaseHeldMessagesJob>(job => job.WithIdentity(heldKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(heldKey).StartNow()

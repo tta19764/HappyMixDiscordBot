@@ -76,7 +76,33 @@ public interface IClipStore
     Task<bool> HasGameArtAsync(string game, CancellationToken cancellationToken = default);
 
     Task SetGameArtAsync(string game, string? imageUrl, DateTimeOffset checkedAt, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Clips of every server not checked since <paramref name="checkedBefore"/>, never-checked ones first, then the longest
+    /// unchecked. Hidden (missing) clips are included, so they come back when Outplayed has them again.
+    /// </summary>
+    Task<IReadOnlyList<OutplayedClip>> DueForCheckAsync(DateTimeOffset checkedBefore, int take, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Records a check: a found clip is shown again with its refreshed video and thumbnail; a missing one is hidden once it
+    /// was missing <paramref name="hideAfter"/> checks in a row; an unknown answer changes only the check time.
+    /// </summary>
+    Task RecordCheckAsync(ulong guildId, string clipId, ClipCheck check, DateTimeOffset checkedAt, int hideAfter,
+        CancellationToken cancellationToken = default);
 }
+
+/// <summary>What a check of an Outplayed clip found.</summary>
+public enum ClipReach
+{
+    /// <summary>Outplayed didn't answer clearly (down, slow, an error): nothing changes.</summary>
+    Unknown,
+    Reachable,
+    /// <summary>The clip's page or video is gone.</summary>
+    Missing
+}
+
+/// <summary>A clip check's answer, with the page's current video and thumbnail when the clip was found.</summary>
+public sealed record ClipCheck(ClipReach Reach, OutplayedMedia? Media = null);
 
 /// <summary>The video, thumbnail and length of an Outplayed clip.</summary>
 public sealed record OutplayedMedia(string? VideoUrl, string? ImageUrl, int? LengthSeconds = null);
@@ -86,6 +112,9 @@ public interface IOutplayedMedia
 {
     /// <summary>Null when the page couldn't be read.</summary>
     Task<OutplayedMedia?> GetAsync(string url, CancellationToken cancellationToken = default);
+
+    /// <summary>Whether the clip's page and video are still on Outplayed; the length is read too when <paramref name="withLength"/>.</summary>
+    Task<ClipCheck> CheckAsync(string url, bool withLength, CancellationToken cancellationToken = default);
 }
 
 /// <summary>Finds a game's picture by its name (on Steam).</summary>

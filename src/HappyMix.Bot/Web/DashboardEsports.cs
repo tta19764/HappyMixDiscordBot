@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace HappyMix.Bot.Web;
 
 /// <summary>The week's matches of one game, for the esports page and its partial.</summary>
-public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, EsportsWeek Week);
+public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, EsportsWeek Week, long? TeamId = null, string? TeamName = null);
 
 /// <summary>
 /// The esports page of one game: the server's week of followed matches, and for one followed team its last series

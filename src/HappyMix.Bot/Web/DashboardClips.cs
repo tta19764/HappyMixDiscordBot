@@ -38,8 +38,9 @@ public sealed record ClipFilters(ulong? Author, DateOnly? From, DateOnly? To, bo
 }
 
 /// <summary>The server's Outplayed clip library: all clips, the server's favourites, the viewer's own clips or favourites.</summary>
+/// <param name="Channels">Text channels where the viewer and the bot may post a clip.</param>
 public sealed record ClipsPage(ulong GuildId, string GuildName, bool IsAdmin, ClipLibrary Library, ClipFilters Filters, TimeZoneInfo Zone, MemberNames Names,
-    bool Scanning, BannerModel? Banner)
+    bool Scanning, BannerModel? Banner, IReadOnlyList<ClipChannel> Channels)
 {
     /// <summary>Each view's address part and label.</summary>
     public static readonly (ClipView View, string Path, string Label, string Icon)[] Views =
@@ -112,7 +113,7 @@ public sealed partial class DashboardController
         var (members, available) = await memberDirectory.GetMembersAsync(guildId, cancel);
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("Clips", new ClipsPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, library, filters, zone,
-            new MemberNames(members, available), watcher.Scanning(guildId), TakeBanner()));
+            new MemberNames(members, available), watcher.Scanning(guildId), TakeBanner(), watcher.PostableChannels(guildId, member)));
     }
 
     /// <summary>Administrators see clips from every channel; everyone else only from channels they can open.</summary>
@@ -130,6 +131,26 @@ public sealed partial class DashboardController
         if ((await sender.Send(new GetClipQuery(guildId, clipId, ClipChannels(guildId, member, watcher)), cancel)).Value is null)
             return NotFound();
         await sender.Send(new SetClipFavoriteCommand(guildId, clipId, member.Id, server, favorite), cancel);
+        return Redirect(ClipBack(guildId, back) + "#clip-" + Uri.EscapeDataString(clipId));
+    }
+
+    /// <summary>Posts a clip the member can see in a text channel where they and the bot may post.</summary>
+    [HttpPost("/clips/{guildId}/{clipId}/repost")]
+    public async Task<IActionResult> RepostClip(ulong guildId, string clipId, ulong channelId, string? back, [FromServices] OutplayedClipWatcher watcher)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        if ((await sender.Send(new GetClipQuery(guildId, clipId, ClipChannels(guildId, member, watcher)), HttpContext.RequestAborted)).Value is not { } clip)
+            return NotFound();
+        var result = await watcher.RepostAsync(clip, channelId, member);
+        TempData["MessageTitle"] = result switch
+        {
+            ClipRepost.Posted => text["Clips_Reposted", "#" + watcher.ChannelName(guildId, channelId)].Value,
+            ClipRepost.NotAllowed => text["Clips_RepostDenied"].Value,
+            ClipRepost.TooSoon => text["Clips_RepostTooSoon"].Value,
+            _ => text["Clips_RepostFailed"].Value
+        };
+        TempData["MessageKind"] = result == ClipRepost.Posted ? "success" : "error";
         return Redirect(ClipBack(guildId, back) + "#clip-" + Uri.EscapeDataString(clipId));
     }
 

@@ -264,6 +264,7 @@
 
     @if (Model.Week is { } week)
     {
-        <partial name="_EsportsWeek" model="new EsportsWeekModel(Model.GuildId, Model.IsAdmin, Model.Game, week)" />
+        <partial name="_EsportsWeek" model="new EsportsWeekModel(Model.GuildId, Model.IsAdmin, Model.Game, week, Model.Data.Selected,
+            Model.Data.Followed.FirstOrDefault(team => team.Id == Model.Data.Selected)?.Name)" />
     }
 </div>
