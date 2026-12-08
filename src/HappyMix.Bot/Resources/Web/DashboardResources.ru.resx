@@ -3463,4 +3463,24 @@
 <data name="Clips_Posted" xml:space="preserve"><value>Опубликовано</value></data>
 <data name="Clips_Length" xml:space="preserve"><value>Длительность</value></data>
 <data name="Clips_EmptyFiltered" xml:space="preserve"><value>Нет клипов по этим фильтрам. Измените их или нажмите «Очистить».</value></data>
+<data name="Clips_More" xml:space="preserve"><value>Ещё</value></data>
+<data name="Profile_AlertsNow" xml:space="preserve"><value>Ваши напоминания</value></data>
+<data name="Profile_AlertsDaysUnit" xml:space="preserve"><value>дней до</value></data>
+<data name="Clips_Repost" xml:space="preserve"><value>Опубликовать в канале</value></data>
+<data name="Clips_RepostPost" xml:space="preserve"><value>Отправить</value></data>
+<data name="Clips_Reposted" xml:space="preserve"><value>Клип опубликован в {0}.</value></data>
+<data name="Clips_RepostDenied" xml:space="preserve"><value>Вы или бот не можете писать в этом канале.</value></data>
+<data name="Clips_RepostTooSoon" xml:space="preserve"><value>Этот клип уже опубликовали в этом канале несколько минут назад.</value></data>
+<data name="Clips_RepostFailed" xml:space="preserve"><value>Discord не принял сообщение. Попробуйте позже.</value></data>
+<data name="Clips_RepostText" xml:space="preserve"><value>🎬 Клип **{0}** от {1} · делится {2}
+{3}</value></data>
+<data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 Клип **{0}** от {1}
+{2}</value></data>
+<data name="Esports_WeekLeadTeam" xml:space="preserve"><value>Матчи {0}, {1}–{2}.</value></data>
+<data name="Esports_WeekNoneTeam" xml:space="preserve"><value>На этой неделе у {0} нет матчей.</value></data>
+<data name="Activity_Unmuted" xml:space="preserve"><value>С микрофоном</value></data>
+<data name="Activity_ByMembers" xml:space="preserve"><value>От участников</value></data>
+<data name="Activity_ByBots" xml:space="preserve"><value>От ботов</value></data>
+<data name="Activity_ChartSum" xml:space="preserve"><value>Всего</value></data>
+<data name="Activity_ChartPeriod" xml:space="preserve"><value>За весь период · {0} в день</value></data>
 </root>

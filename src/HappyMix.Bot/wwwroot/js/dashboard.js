@@ -2047,3 +2047,26 @@ document.addEventListener("click", async event => {
         });
     }
 })();
+
+// Clips: hide the length and favourite tags while a clip plays, and play one clip at a time.
+for (const video of document.querySelectorAll("[data-clip-media] video")) {
+    const media = video.closest("[data-clip-media]");
+    video.addEventListener("play", () => {
+        media.dataset.playing = "";
+        for (const other of document.querySelectorAll("[data-clip-media] video")) if (other !== video) other.pause();
+    });
+    video.addEventListener("pause", () => delete media.dataset.playing);
+    video.addEventListener("ended", () => delete media.dataset.playing);
+}
+
+// Activity charts: pointing at a day's bar shows its numbers in the line under the chart; leaving shows the whole period again.
+for (const chart of document.querySelectorAll("[data-chart]")) {
+    const read = chart.querySelector("[data-chart-read]");
+    const bars = chart.querySelector(".hm-chart__bars");
+    if (!read || !bars) continue;
+    const show = (source) => {
+        for (const part of read.querySelectorAll("[data-part]")) part.textContent = source.dataset[part.dataset.part] ?? "";
+    };
+    for (const bar of bars.querySelectorAll(".hm-chart__bar")) bar.addEventListener("mouseenter", () => show(bar));
+    bars.addEventListener("mouseleave", () => show(read));
+}

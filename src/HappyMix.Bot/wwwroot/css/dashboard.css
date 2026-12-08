@@ -2821,27 +2821,9 @@ a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
 .hm-clipfilter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hm-space-3); margin: var(--hm-space-3) 0 var(--hm-space-4); padding: var(--hm-space-3); }
 .hm-clipfilter .hm-field { min-width: 9rem; }
 .hm-clipfilter__actions { display: flex; gap: var(--hm-space-2); }
-.hm-clip__media { position: relative; }
-.hm-clip__length { position: absolute; right: var(--hm-space-2); bottom: var(--hm-space-2); padding: .1rem .4rem; border-radius: .3rem; background: rgb(0 0 0 / .75); color: #fff; font-size: var(--hm-fs-sm); font-variant-numeric: tabular-nums; pointer-events: none; }
-.hm-clip__media video:not([poster]) + .hm-clip__length, .hm-clip__media video[data-playing] + .hm-clip__length { display: none; }
-.hm-clip__game { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hm-space-2); }
-.hm-clip__game > a { display: inline-flex; align-items: center; gap: var(--hm-space-2); color: inherit; text-decoration: none; min-width: 0; }
-.hm-clip__gameart { height: 1.75rem; width: auto; aspect-ratio: 231 / 87; flex: none; border-radius: .25rem; object-fit: cover; background: var(--hm-surface-2); }
-.hm-clip__gameart--empty { display: grid; place-items: center; width: 1.75rem; aspect-ratio: 1; color: var(--hm-text-subtle); }
 .hm-clip__gameart--chip { height: 1.1rem; margin-right: .25rem; vertical-align: middle; }
-.hm-clip__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hm-space-2); margin: 0; font-size: var(--hm-fs-sm); }
-.hm-clip__facts dt { color: var(--hm-text-subtle); }
-.hm-clip__facts dd { margin: 0; display: flex; align-items: center; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
 .hm-profile__alerts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hm-space-3); }
 .hm-profile__alerts fieldset { border: 0; padding: 0; margin: 0; }
-.hm-clip__links form { display: contents; }
-.hm-clips { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
-.hm-clip { display: flex; flex-direction: column; gap: var(--hm-space-3); padding: var(--hm-space-3); }
-.hm-clip__video { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--hm-radius, .5rem); background: #000; color: var(--hm-text-subtle); overflow: hidden; }
-.hm-clip__video--link img { width: 100%; height: 100%; object-fit: cover; }
-.hm-clip__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2) var(--hm-space-3); color: var(--hm-text-subtle); font-size: var(--hm-fs-sm); }
-.hm-clip__meta > span { display: inline-flex; align-items: center; gap: var(--hm-space-2); }
-.hm-clip__links { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); margin-top: auto; }
 .hm-group-card__title { display: flex; align-items: center; gap: var(--hm-space-3); min-width: 0; }
 .hm-group-card__title .hm-server__name { min-width: 0; overflow-wrap: anywhere; }
 .hm-group-pic--empty { display: grid; place-items: center; color: var(--hm-text-subtle); }
@@ -2942,3 +2924,89 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 
 .hm-tab-c-games { --hm-tab-c: var(--hm-c-violet); }
 .hm-dotagames__filter { margin-top: 0; }
+
+/* ---------- Clip cards: video on top, the game with a menu for links, the sender, favourite toggles ---------- */
+.hm-clips { display: grid; gap: var(--hm-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.hm-card.hm-clip { display: flex; flex-direction: column; padding: 0; transition: border-color var(--hm-ease); }
+.hm-clip:hover { border-color: var(--hm-border-strong); }
+.hm-clip__media { position: relative; border-radius: var(--hm-radius-lg) var(--hm-radius-lg) 0 0; overflow: hidden; background: #000; }
+.hm-clip__video { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; background: #000; color: var(--hm-text-subtle); }
+.hm-clip__video--link img { width: 100%; height: 100%; object-fit: cover; }
+.hm-clip__tag { position: absolute; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .45rem; border-radius: var(--hm-radius-sm); background: rgb(0 0 0 / .72); color: #fff; font-size: var(--hm-fs-xs); font-weight: 700; pointer-events: none; transition: opacity var(--hm-ease); }
+.hm-clip__tag .hm-icon { width: .9rem; height: .9rem; }
+.hm-clip__tag--length { right: var(--hm-space-2); bottom: var(--hm-space-2); font-variant-numeric: tabular-nums; }
+.hm-clip__tag--fav { left: var(--hm-space-2); top: var(--hm-space-2); background: rgb(214 168 54 / .94); color: #1b1404; }
+.hm-clip__media[data-playing] .hm-clip__tag { opacity: 0; }
+.hm-clip__body { display: flex; flex-direction: column; gap: var(--hm-space-3); flex: 1; padding: var(--hm-space-3) var(--hm-space-4) var(--hm-space-4); }
+.hm-clip__head { display: flex; align-items: center; justify-content: space-between; gap: var(--hm-space-2); }
+.hm-clip__game { display: inline-flex; align-items: center; gap: var(--hm-space-2); min-width: 0; color: var(--hm-text); text-decoration: none; }
+.hm-clip__game strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-clip__game:hover strong { text-decoration: underline; }
+.hm-clip__gameart { height: 1.6rem; width: auto; aspect-ratio: 231 / 87; flex: none; border-radius: var(--hm-radius-sm); object-fit: cover; background: var(--hm-surface-2); }
+.hm-clip__gameart--empty { display: grid; place-items: center; width: 1.6rem; aspect-ratio: 1; color: var(--hm-text-subtle); }
+.hm-clip__more { margin-right: calc(-1 * var(--hm-space-2)); }
+.hm-clip__more .hm-menu__panel { min-width: 18rem; }
+.hm-clip__repost { display: grid; gap: var(--hm-space-1); margin-top: var(--hm-space-1); padding-top: var(--hm-space-2); border-top: 1px solid var(--hm-border); }
+.hm-clip__repostrow { display: flex; gap: var(--hm-space-2); padding: 0 var(--hm-space-1) var(--hm-space-1); }
+.hm-clip__repostrow .hm-select { flex: 1; min-width: 0; }
+.hm-clip__more .hm-menu__item { text-decoration: none; }
+.hm-clip__danger { margin-top: var(--hm-space-1); padding-top: var(--hm-space-1); border-top: 1px solid var(--hm-border); }
+.hm-clip__danger .hm-confirm { display: block; }
+.hm-clip__danger .hm-confirm > summary { width: 100%; justify-content: flex-start; padding: 0 var(--hm-space-3); border: 0; background: none; color: var(--hm-danger); font-size: var(--hm-fs-sm); }
+.hm-clip__danger .hm-confirm > summary:hover, .hm-clip__danger .hm-confirm[open] > summary { background: var(--hm-danger-tint); }
+.hm-clip__danger .hm-confirm__panel { margin-top: var(--hm-space-2); padding: var(--hm-space-3); }
+.hm-clip__by { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; margin: 0; color: var(--hm-text-subtle); font-size: var(--hm-fs-sm); }
+.hm-clip__who { color: var(--hm-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-clip__by time { margin-left: auto; flex: none; font-variant-numeric: tabular-nums; }
+.hm-clip__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hm-space-2); margin-top: auto; }
+.hm-clip__actions form { display: contents; }
+.hm-clip__toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--hm-space-2); min-width: 0; min-height: 2.5rem; padding: 0 var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface-2); color: var(--hm-text-muted); font: inherit; font-size: var(--hm-fs-sm); font-weight: 600; cursor: pointer; transition: background var(--hm-ease), border-color var(--hm-ease), color var(--hm-ease); }
+.hm-clip__toggle:hover { border-color: var(--hm-border-strong); color: var(--hm-text); }
+.hm-clip__toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-clip__toggle .hm-icon { flex: none; }
+.hm-clip__toggle[aria-pressed="true"] .hm-icon { fill: currentColor; fill-opacity: .25; }
+.hm-clip__toggle[aria-pressed="true"] { border-color: var(--hm-brand); background: var(--hm-brand-tint); color: var(--hm-brand); }
+.hm-remind__set { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+/* ---------- Birthday reminder picks: tiles with the number of days ---------- */
+.hm-remind { display: grid; gap: var(--hm-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.hm-remind__pick { display: flex; align-items: center; gap: var(--hm-space-3); min-height: 3.25rem; padding: var(--hm-space-2) var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface-2); cursor: pointer; font-size: var(--hm-fs-sm); font-weight: 600; transition: border-color var(--hm-ease), background var(--hm-ease); }
+.hm-remind__pick:hover { border-color: var(--hm-border-strong); }
+.hm-remind__pick:has(input:focus-visible) { outline: 3px solid var(--hm-focus); outline-offset: 2px; }
+.hm-remind__num { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-sm); background: var(--hm-surface); color: var(--hm-text-muted); font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hm-remind__text { flex: 1; min-width: 0; }
+.hm-remind__pick > .hm-icon { visibility: hidden; flex: none; color: var(--hm-brand); }
+.hm-remind__pick:has(input:checked) { border-color: var(--hm-brand); background: var(--hm-brand-tint); color: var(--hm-brand); }
+.hm-remind__pick:has(input:checked) .hm-remind__num { border-color: var(--hm-brand); background: var(--hm-brand); color: var(--hm-brand-ink); }
+.hm-remind__pick:has(input:checked) > .hm-icon { visibility: visible; }
+.hm-remind__now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); margin: 0 0 var(--hm-space-3); }
+.hm-remind__now .hm-label { margin: 0 var(--hm-space-1) 0 0; }
+.hm-remind__foot { align-items: flex-end; margin-top: var(--hm-space-3); }
+.hm-remind__foot .hm-affix .hm-input { min-width: 11rem; }
+.hm-remind__foot .hm-affix__text { white-space: nowrap; }
+
+/* ---------- Activity charts: two-part bars and the readout under the chart ---------- */
+.hm-chart__bar { flex-direction: column; justify-content: flex-end; border-radius: 3px; }
+.hm-chart__bar span { border-radius: 0; transition: opacity var(--hm-ease); }
+.hm-chart__bar span:first-child { border-radius: 2px 2px 0 0; }
+.hm-chart--voice .hm-chart__bar .hm-chart__upper, .hm-chart--voice .hm-chart__swatch--upper { background: color-mix(in srgb, var(--hm-brand) 40%, transparent); }
+.hm-chart--msg .hm-chart__bar .hm-chart__upper, .hm-chart--msg .hm-chart__swatch--upper { background: color-mix(in srgb, var(--hm-c-mint) 40%, transparent); }
+.hm-chart__plot:hover .hm-chart__bar:not(:hover) span { opacity: .45; }
+.hm-chart__read { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2) var(--hm-space-4); min-height: 2.25rem; padding: var(--hm-space-2) var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface-2); font-size: var(--hm-fs-sm); }
+.hm-chart__day { margin-right: auto; font-weight: 700; }
+.hm-chart__key { display: inline-flex; align-items: center; gap: .4rem; color: var(--hm-text-muted); white-space: nowrap; }
+.hm-chart__key b { color: var(--hm-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hm-chart__key:empty { display: none; }
+.hm-chart__swatch { width: .7rem; height: .7rem; border-radius: 2px; }
+.hm-chart--voice .hm-chart__swatch { background: var(--hm-brand); }
+.hm-chart--msg .hm-chart__swatch { background: var(--hm-c-mint); }
+
+/* ---------- Profile: linked accounts with their pictures ---------- */
+.hm-profile__setting--linked { grid-template-columns: 1fr auto; align-items: center; }
+.hm-profile__setting--linked h3 { grid-column: 1 / -1; }
+.hm-linked { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); }
+.hm-linked__acc { display: inline-flex; align-items: center; gap: var(--hm-space-2); min-width: 0; padding: .3rem .75rem .3rem .3rem; border: 1px solid var(--hm-border); border-radius: 999px; background: var(--hm-surface-2); font-size: var(--hm-fs-sm); font-weight: 600; }
+.hm-linked__acc .hm-avatar { width: 1.75rem; height: 1.75rem; border-radius: 50%; }
+.hm-linked__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-linked__acc small { color: var(--hm-text-subtle); font-weight: 500; }
+.hm-linked__acc--main { border-color: var(--hm-brand); }

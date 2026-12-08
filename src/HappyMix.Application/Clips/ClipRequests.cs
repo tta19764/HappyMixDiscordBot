@@ -58,6 +58,30 @@ public sealed record SetClipFavoriteCommand(ulong GuildId, string ClipId, ulong 
 /// <summary>An administrator takes a clip out of the library. Returns the removed clip, so its Discord message can go too.</summary>
 public sealed record RemoveClipCommand(ulong GuildId, string ClipId) : ICommand<OutplayedClip?>;
 
+/// <summary>
+/// Checks up to <paramref name="Take"/> clips not checked for about a day on Outplayed, waiting <paramref name="Pause"/>
+/// between pages. Clips missing twice in a row are hidden from the library until they are found again.
+/// </summary>
+public sealed record CheckClipsCommand(int Take, TimeSpan Pause = default) : ICommand<ClipCheckRun>;
+
+/// <summary>How many clips a check run read, how many were missing, and whether it looked like an Outplayed outage (nothing hidden).</summary>
+public sealed record ClipCheckRun(int Checked, int Missing, bool Outage);
+
+public static class ClipChecks
+{
+    /// <summary>A clip is checked again this long after its last check: about once a day.</summary>
+    public static readonly TimeSpan CheckEvery = TimeSpan.FromHours(23);
+
+    /// <summary>Checks in a row a clip must be missing before it is hidden.</summary>
+    public const int HideAfter = 2;
+
+    /// <summary>
+    /// When nearly every clip of a run looks gone, Outplayed is more likely down or changed than the clips deleted: at
+    /// least 5 checks with 80 % or more missing count as an outage.
+    /// </summary>
+    public static bool LooksLikeOutage(int checkedCount, int missing) => checkedCount >= 5 && missing * 5 >= checkedCount * 4;
+}
+
 /// <summary>A clip the viewer may see, or null.</summary>
 public sealed record GetClipQuery(ulong GuildId, string ClipId, IReadOnlyCollection<ulong>? Channels) : IQuery<OutplayedClip?>;
 
@@ -75,7 +99,7 @@ public sealed record ClipLibrary(ClipView View, IReadOnlyList<ClipGame> Games, s
 
 internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGameArtLookup art, IClock clock) :
     ICommandHandler<SaveOutplayedClipsCommand, int>, ICommandHandler<RemoveMessageClipsCommand, int>,
-    ICommandHandler<SetClipFavoriteCommand, bool>, ICommandHandler<RemoveClipCommand, OutplayedClip?>,
+    ICommandHandler<SetClipFavoriteCommand, bool>, ICommandHandler<RemoveClipCommand, OutplayedClip?>, ICommandHandler<CheckClipsCommand, ClipCheckRun>,
     IQueryHandler<GetClipQuery, OutplayedClip?>, IQueryHandler<GetClipLibraryQuery, ClipLibrary>
 {
     public async Task<Result<int>> Handle(SaveOutplayedClipsCommand command, CancellationToken cancellationToken)
@@ -116,6 +140,31 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGam
         if (clip is not null)
             await store.RemoveAsync(command.GuildId, command.ClipId, cancellationToken);
         return clip;
+    }
+
+    public async Task<Result<ClipCheckRun>> Handle(CheckClipsCommand command, CancellationToken cancellationToken)
+    {
+        var now = clock.UtcNow;
+        var due = await store.DueForCheckAsync(now - ClipChecks.CheckEvery, command.Take, cancellationToken);
+        // The same link posted in several servers is read once.
+        var checks = new Dictionary<string, ClipCheck>(StringComparer.Ordinal);
+        var results = new List<(OutplayedClip Clip, ClipCheck Check)>(due.Count);
+        foreach (var clip in due)
+        {
+            if (!checks.TryGetValue(clip.Url, out var check))
+            {
+                if (checks.Count > 0 && command.Pause > TimeSpan.Zero)
+                    await Task.Delay(command.Pause, cancellationToken);
+                check = checks[clip.Url] = await media.CheckAsync(clip.Url, clip.LengthSeconds is null, cancellationToken);
+            }
+            results.Add((clip, check));
+        }
+        int missing = results.Count(result => result.Check.Reach == ClipReach.Missing);
+        bool outage = ClipChecks.LooksLikeOutage(results.Count, missing);
+        foreach (var (clip, check) in results)
+            await store.RecordCheckAsync(clip.GuildId, clip.ClipId, outage && check.Reach == ClipReach.Missing ? new ClipCheck(ClipReach.Unknown) : check,
+                now, ClipChecks.HideAfter, cancellationToken);
+        return new ClipCheckRun(results.Count, missing, outage);
     }
 
     public async Task<Result<OutplayedClip?>> Handle(GetClipQuery query, CancellationToken cancellationToken) =>

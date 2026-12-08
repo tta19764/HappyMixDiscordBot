@@ -51,4 +51,16 @@ public sealed class EsportsWeekTests
             """{"WeeklyPost":true,"WeekStart":1}""")!;
         Assert.Equal((10, true, true, (ulong?)null), (old.WeeklyHour, old.WeeklyCounterStrike, old.WeeklyDota2, old.WeeklyChannelId));
     }
+
+    [Fact]
+    public void ATeamsWeekHasOnlyItsOwnMatchesNotItsAcademyTeams()
+    {
+        static EsportsMatch Match(long id, long team, long other) => new(id, "m", null, "not_started", "L", "T",
+            [new EsportsOpponent(team, "t" + team), new EsportsOpponent(other, "t" + other)], [], [], null);
+        var week = new EsportsWeek(new DateOnly(2026, 12, 7), "UTC", [Match(1, 10, 99), Match(2, 11, 98), Match(3, 10, 11)]);
+        Assert.Equal([1L, 3L], week.For(Esport.CounterStrike2, 10).Select(match => match.Id));
+        Assert.Equal([2L, 3L], week.For(Esport.CounterStrike2, 11).Select(match => match.Id));
+        Assert.Equal(3, week.For(Esport.CounterStrike2, null).Count());
+        Assert.Empty(week.For(Esport.Dota2, 10));
+    }
 }

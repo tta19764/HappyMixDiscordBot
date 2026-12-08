@@ -8,7 +8,7 @@ namespace HappyMix.Infrastructure.Persistence;
 /// <summary>
 /// Outplayed clips posted in each server (OutplayedClips), their favourites (ClipFavorites; user "0" is the server's)
 /// and each game's picture (ClipGameArt). A clip an administrator removed stays as a row with Removed = 1, so a later
-/// scan doesn't bring it back.
+/// scan doesn't bring it back. A clip Outplayed no longer has is hidden (Gone = 1) until a later check finds it again.
 /// </summary>
 internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> factory) : IClipStore
 {
@@ -39,7 +39,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
         string guild = Id(guildId);
         var rows = await db.Database.SqlQuery<ClipRow>($"""
             SELECT o.*, 0 AS Favorite, 0 AS MyFavorite, NULL AS GameImageUrl FROM OutplayedClips o
-            WHERE o.GuildId = {guild} AND o.ClipId = {clipId} AND o.Removed = 0
+            WHERE o.GuildId = {guild} AND o.ClipId = {clipId} AND o.Removed = 0 AND o.Gone = 0
             """).ToListAsync(cancellationToken);
         return rows.Count == 0 ? null : Clip(rows[0]);
     }
@@ -53,7 +53,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
                 SELECT o.Game, (SELECT c.GameName FROM OutplayedClips c WHERE c.GuildId = o.GuildId AND c.Game = o.Game ORDER BY c.PostedUtc DESC LIMIT 1) AS Name,
                     COUNT(*) AS Count, (SELECT a.ImageUrl FROM ClipGameArt a WHERE a.Game = o.Game) AS ImageUrl
                 FROM OutplayedClips o
-                WHERE o.GuildId = {guild} AND o.Removed = 0
+                WHERE o.GuildId = {guild} AND o.Removed = 0 AND o.Gone = 0
                 AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
                 AND ({author} IS NULL OR o.AuthorId = {author})
                 AND ({since} IS NULL OR o.PostedUtc >= {since}) AND ({until} IS NULL OR o.PostedUtc < {until})
@@ -70,7 +70,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         var (guild, channels, author, favoriteOf, since, until) = Where(guildId, filter with { Author = null });
         return (await db.Database.SqlQuery<AuthorRow>($"""
-                SELECT o.AuthorId, COUNT(*) AS Count FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.Removed = 0
+                SELECT o.AuthorId, COUNT(*) AS Count FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.Removed = 0 AND o.Gone = 0
                 AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
                 AND ({author} IS NULL OR o.AuthorId = {author})
                 AND ({since} IS NULL OR o.PostedUtc >= {since}) AND ({until} IS NULL OR o.PostedUtc < {until})
@@ -94,7 +94,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
                 EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {viewer}) AS MyFavorite,
                 (SELECT a.ImageUrl FROM ClipGameArt a WHERE a.Game = o.Game) AS GameImageUrl
             FROM OutplayedClips o
-            WHERE o.GuildId = {guild} AND o.Removed = 0
+            WHERE o.GuildId = {guild} AND o.Removed = 0 AND o.Gone = 0
                 AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
                 AND ({author} IS NULL OR o.AuthorId = {author})
                 AND ({since} IS NULL OR o.PostedUtc >= {since}) AND ({until} IS NULL OR o.PostedUtc < {until})
@@ -103,7 +103,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
             LIMIT {take} OFFSET {skip}
             """).ToListAsync(cancellationToken);
         var total = await db.Database.SqlQuery<long>($"""
-            SELECT COUNT(*) AS Value FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.Removed = 0
+            SELECT COUNT(*) AS Value FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.Removed = 0 AND o.Gone = 0
                 AND ({channels} IS NULL OR o.ViewChannelId IN (SELECT value FROM json_each({channels})))
                 AND ({author} IS NULL OR o.AuthorId = {author})
                 AND ({since} IS NULL OR o.PostedUtc >= {since}) AND ({until} IS NULL OR o.PostedUtc < {until})
@@ -160,6 +160,45 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
             """, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<OutplayedClip>> DueForCheckAsync(DateTimeOffset checkedBefore, int take, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        long before = checkedBefore.ToUnixTimeSeconds();
+        return (await db.Database.SqlQuery<ClipRow>($"""
+                SELECT o.*, 0 AS Favorite, 0 AS MyFavorite, NULL AS GameImageUrl FROM OutplayedClips o
+                WHERE o.Removed = 0 AND (o.CheckedUtc IS NULL OR o.CheckedUtc < {before})
+                ORDER BY o.CheckedUtc IS NOT NULL, o.CheckedUtc, o.PostedUtc DESC
+                LIMIT {take}
+                """).ToListAsync(cancellationToken))
+            .Select(Clip).ToArray();
+    }
+
+    public async Task RecordCheckAsync(ulong guildId, string clipId, ClipCheck check, DateTimeOffset checkedAt, int hideAfter,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        long at = checkedAt.ToUnixTimeSeconds();
+        if (check.Reach == ClipReach.Reachable)
+        {
+            string? video = check.Media?.VideoUrl, image = check.Media?.ImageUrl;
+            int? length = check.Media?.LengthSeconds;
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE OutplayedClips SET CheckedUtc = {at}, Misses = 0, Gone = 0, VideoUrl = COALESCE({video}, VideoUrl),
+                    ImageUrl = COALESCE({image}, ImageUrl), LengthSeconds = COALESCE(LengthSeconds, {length})
+                WHERE GuildId = {guild} AND ClipId = {clipId}
+                """, cancellationToken);
+        }
+        else if (check.Reach == ClipReach.Missing)
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE OutplayedClips SET CheckedUtc = {at}, Misses = Misses + 1, Gone = CASE WHEN Misses + 1 >= {hideAfter} THEN 1 ELSE Gone END
+                WHERE GuildId = {guild} AND ClipId = {clipId}
+                """, cancellationToken);
+        else
+            await db.Database.ExecuteSqlInterpolatedAsync(
+                $"UPDATE OutplayedClips SET CheckedUtc = {at} WHERE GuildId = {guild} AND ClipId = {clipId}", cancellationToken);
+    }
+
     /// <summary>The filter's parameters: null ones don't narrow the list.</summary>
     private static (string Guild, string? Channels, string? Author, string? FavoriteOf, long? Since, long? Until) Where(ulong guildId, ClipFilter filter) =>
         (Id(guildId),
@@ -178,6 +217,6 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
     private sealed record GameRow(string Game, string Name, long Count, string? ImageUrl);
     private sealed record AuthorRow(string AuthorId, long Count);
     private sealed record ClipRow(string GuildId, string ClipId, string Game, string GameName, string Url, string ChannelId, string ViewChannelId,
-        string MessageId, string AuthorId, long PostedUtc, string? VideoUrl, string? ImageUrl, long? LengthSeconds, long Removed, long Favorite,
-        long MyFavorite, string? GameImageUrl);
+        string MessageId, string AuthorId, long PostedUtc, string? VideoUrl, string? ImageUrl, long? LengthSeconds, long Removed, long? CheckedUtc,
+        long Misses, long Gone, long Favorite, long MyFavorite, string? GameImageUrl);
 }

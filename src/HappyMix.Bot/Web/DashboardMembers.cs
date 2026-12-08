@@ -38,6 +38,12 @@ public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, 
     /// <summary>The part of <see cref="VoiceSeconds"/> spent muted.</summary>
     public long MutedSeconds { get; init; }
 
+    /// <summary>The linked accounts, the primary one first; empty when the member has no alternate.</summary>
+    public IReadOnlyList<ulong> Linked { get; init; } = [];
+
+    /// <summary>Names and pictures of the server's members, for <see cref="Linked"/>.</summary>
+    public MemberNames? Names { get; init; }
+
     /// <summary>Steam profile names and pictures, by SteamID64 (empty when Steam can't be asked).</summary>
     public IReadOnlyDictionary<string, SteamPersona> Personas { get; init; } = new Dictionary<string, SteamPersona>();
 
@@ -142,7 +148,8 @@ public sealed partial class DashboardController
         range = ActivityPage.Ranges.Contains(range) ? range! : "30d";
         var since = ActivityPage.Since(range, clock.UtcNow);
         var (profiles, available) = await memberDirectory.GetMembersAsync(guildId, cancel);
-        var me = new MemberNames(profiles, available).Get(member.Id) is { InServer: true } known ? known
+        var names = new MemberNames(profiles, available);
+        var me = names.Get(member.Id) is { InServer: true } known ? known
             : new MemberProfile(member.Id, member.DisplayName, member.Username, member.GetDisplayAvatarUrl(), true, false);
 
         var everyone = await activity.MembersAsync(guildId, since, cancel);
@@ -164,6 +171,10 @@ public sealed partial class DashboardController
             : (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancel)).Value;
         var stamps = groups.Length == 0 ? new Dictionary<Guid, DateTimeOffset>() : await groupImages.StampsAsync(guildId, cancel);
         var steamAccounts = await games.ListSteamAsync(member.Id);
+        var links = await sender.Send(new GetLinkedAccountsQuery(guildId, member.Id), cancel) is { IsSuccess: true, Value: var linkView }
+            && linkView.Alternates.Length > 0
+            ? linkView.Alternates.Select(link => link.AlternateId).Prepend(linkView.PrimaryId).ToArray()
+            : [];
 
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("Profile", new ProfilePage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, me,
@@ -181,6 +192,8 @@ public sealed partial class DashboardController
             Personas = await steam.GetPersonasAsync(steamAccounts.Select(account => account.SteamId).ToArray(), cancel),
             BirthdayAlerts = await birthdays.GetAlertsAsync(guildId, member.Id, cancel),
             MutedSeconds = mine?.MutedSeconds ?? 0,
+            Linked = links,
+            Names = names,
         });
     }
 

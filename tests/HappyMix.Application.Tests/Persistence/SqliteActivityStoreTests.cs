@@ -50,6 +50,28 @@ public sealed class SqliteActivityStoreTests
     }
 
     [Fact]
+    public async Task DaysSplitMutedTimeAndBotMessages()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        await store.AddVoiceAsync(1, 10, 100, Noon, Noon.AddHours(2));
+        await store.AddMutedAsync(1, 10, 100, Noon, Noon.AddMinutes(30));
+        await store.AddMessageAsync(1, 10, 200, Noon);
+        await store.AddMessageAsync(1, 99, 200, Noon);
+        await store.AddMessageAsync(1, 99, 200, Noon);
+
+        var day = Assert.Single(await store.DaysAsync(1, Noon.AddDays(-1), [99]));
+        Assert.Equal((7200L, 1800L, 3, 2), (day.VoiceSeconds, day.MutedSeconds, day.Messages, day.BotMessages));
+        Assert.Equal(0, Assert.Single(await store.DaysAsync(1, Noon.AddDays(-1))).BotMessages);
+        Assert.Equal(1800, Assert.Single(await store.MemberDaysAsync(1, 10, Noon.AddDays(-1))).MutedSeconds);
+
+        var voice = new ActivityChart("v", "Voice", true, [day]);
+        Assert.Equal((5400L, 1800L), (voice.Lower(day), voice.Upper(day)));
+        var messages = new ActivityChart("m", "Messages", false, [day], Split: false);
+        Assert.Equal((3L, 0L), (messages.Lower(day), messages.Upper(day)));
+    }
+
+    [Fact]
     public async Task TrackingStartIsKeptFromTheFirstCall()
     {
         using var database = await SqliteTestDatabase.CreateAsync();
@@ -75,7 +97,8 @@ public sealed class SqliteActivityStoreTests
         Assert.Equal(3600, channel.VoiceSeconds);
         Assert.Equal(1, channel.Messages);
         var day = Assert.Single(await store.DaysAsync(1, Noon.AddDays(-1)));
-        Assert.Equal((3600L, 1, 2), (day.VoiceSeconds, day.Messages, day.People));
+        // The daily chart adds up each member's time: two people for an hour make two hours.
+        Assert.Equal((7200L, 1, 2), (day.VoiceSeconds, day.Messages, day.People));
         Assert.Equal(3600, Assert.Single(await store.MemberChannelsAsync(1, 11, null)).VoiceSeconds);
         Assert.Equal(3600, Assert.Single(await store.MemberDaysAsync(1, 10, Noon.AddDays(-1))).VoiceSeconds);
         Assert.Equal(2, ProfilePage.Rank([3600, 7200, 0], 3600));

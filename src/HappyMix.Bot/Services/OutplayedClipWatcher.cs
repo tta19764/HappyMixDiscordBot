@@ -1,10 +1,19 @@
 using System.Collections.Concurrent;
 using Discord;
 using Discord.WebSocket;
+using HappyMix.Application.Abstractions.Clips;
+using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Clips;
 using MediatR;
+using Microsoft.Extensions.Options;
 
 namespace HappyMix.Bot.Services;
+
+/// <summary>A text channel a clip can be posted in.</summary>
+public sealed record ClipChannel(ulong Id, string Name);
+
+/// <summary>How posting a clip in a channel went.</summary>
+public enum ClipRepost { Posted, NotAllowed, TooSoon, Failed }
 
 /// <summary>
 /// Puts Outplayed clip links posted in any text channel or thread into the clip library, takes them out when the
@@ -12,11 +21,16 @@ namespace HappyMix.Bot.Services;
 /// through channel history for older clips. Each clip remembers which channel's members may see it.
 /// </summary>
 public sealed partial class OutplayedClipWatcher(DiscordSocketClient discord, IServiceScopeFactory scopes, IConfiguration configuration,
-    ILogger<OutplayedClipWatcher> logger) : IHostedService
+    IOptions<CommunityDefaults> community, ILogger<OutplayedClipWatcher> logger) : IHostedService
 {
     /// <summary>Messages read back per channel by a scan.</summary>
     public const int ScanDepth = 1000;
+
+    /// <summary>The same clip goes to the same channel at most once in this time.</summary>
+    public static readonly TimeSpan RepostGap = TimeSpan.FromMinutes(10);
+
     private readonly ConcurrentDictionary<ulong, bool> scanning = new();
+    private readonly ConcurrentDictionary<(ulong Guild, string Clip, ulong Channel), DateTimeOffset> reposts = new();
 
     public static bool Enabled(IConfiguration configuration) => configuration.GetValue("Clips:WatchChannels", true);
 
@@ -159,6 +173,58 @@ public sealed partial class OutplayedClipWatcher(DiscordSocketClient discord, IS
         discord.GetGuild(guildId) is not { } guild ? []
             : guild.TextChannels.Where(channel => channel is not SocketThreadChannel && member.GetPermissions(channel).ViewChannel)
                 .Select(channel => channel.Id).ToArray();
+
+    /// <summary>Text channels where both the member and the bot may post (with link previews), in Discord's order.</summary>
+    public IReadOnlyList<ClipChannel> PostableChannels(ulong guildId, IGuildUser member) =>
+        discord.GetGuild(guildId) is not { } guild ? []
+            : guild.TextChannels.Where(channel => channel is not SocketThreadChannel && CanPost(guild, channel, member))
+                .OrderBy(channel => channel.Category?.Position ?? -1).ThenBy(channel => channel.Position)
+                .Select(channel => new ClipChannel(channel.Id, channel.Name)).ToArray();
+
+    /// <summary>The channel's name, for the page's message after posting.</summary>
+    public string? ChannelName(ulong guildId, ulong channelId) => discord.GetGuild(guildId)?.GetTextChannel(channelId)?.Name;
+
+    /// <summary>
+    /// Posts the clip's link in a text channel, naming who posted it first and who shared it (mentions that don't ping).
+    /// Both the member and the bot must be allowed to post there.
+    /// </summary>
+    public async Task<ClipRepost> RepostAsync(OutplayedClip clip, ulong channelId, IGuildUser member)
+    {
+        if (discord.GetGuild(clip.GuildId) is not { } guild || guild.GetTextChannel(channelId) is not { } channel
+            || channel is SocketThreadChannel || !CanPost(guild, channel, member))
+            return ClipRepost.NotAllowed;
+        var now = DateTimeOffset.UtcNow;
+        foreach (var (old, at) in reposts)
+            if (now - at >= RepostGap)
+                reposts.TryRemove(old, out _);
+        var key = (clip.GuildId, clip.ClipId, channelId);
+        if (!reposts.TryAdd(key, now))
+            return ClipRepost.TooSoon;
+        try
+        {
+            await channel.SendMessageAsync(RepostText(clip, member.Id, community.Value.LanguageCode), allowedMentions: AllowedMentions.None);
+            return ClipRepost.Posted;
+        }
+        catch (Exception error) when (error is Discord.Net.HttpException or HttpRequestException or TaskCanceledException)
+        {
+            reposts.TryRemove(key, out _);
+            LogRepostFailed(logger, channelId, error.Message);
+            return ClipRepost.Failed;
+        }
+    }
+
+    /// <summary>"🎬 Phasmophobia clip by @Anton · shared by @Marta" and the link, in the community language.</summary>
+    internal static string RepostText(OutplayedClip clip, ulong sharerId, string language) =>
+        sharerId == clip.AuthorId
+            ? NotificationText.Get(language, "Clips_RepostOwn", Format.Sanitize(clip.GameName), $"<@{clip.AuthorId}>", clip.Url)
+            : NotificationText.Get(language, "Clips_RepostText", Format.Sanitize(clip.GameName), $"<@{clip.AuthorId}>", $"<@{sharerId}>", clip.Url);
+
+    private static bool CanPost(SocketGuild guild, SocketTextChannel channel, IGuildUser member) =>
+        member.GetPermissions(channel) is { ViewChannel: true, SendMessages: true }
+        && guild.CurrentUser.GetPermissions(channel) is { ViewChannel: true, SendMessages: true, EmbedLinks: true };
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't post a clip in channel {ChannelId}: {Reason}")]
+    private static partial void LogRepostFailed(ILogger logger, ulong channelId, string reason);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't read Outplayed clips from channel {ChannelId}: {Reason}")]
     private static partial void LogFailed(ILogger logger, ulong channelId, string reason);
