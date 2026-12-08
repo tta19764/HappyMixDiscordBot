@@ -1,0 +1,23 @@
+{
+  "en": [
+    "**v0.1.27 · Clip cards, posting clips in a channel, clip checks and split activity charts**\nClip cards got a new look: the game on top, the sender and date under it, and two clear **My favourite** and **Server favourite** buttons. The Outplayed and Discord links moved into the **⋯** menu, since clips play right on the page.",
+    "**Post a clip in a channel**\nThe clip's **⋯** menu has **Post in a channel**: pick a text channel where you and the bot can write, and the bot posts the clip with who sent it and who shared it, without pinging anyone. The same clip goes to the same channel at most once every 10 minutes.",
+    "**Clips that are gone**\nEvery clip is checked on Outplayed about once a day. A clip missing twice in a row is hidden from the library, and comes back if Outplayed has it again. When nearly every clip looks missing at once, nothing is hidden: that's more likely Outplayed being down.",
+    "**Activity charts**\nVoice bars show unmuted time at the bottom and muted time on top; server message bars show members' messages at the bottom and bots' on top. Point at a day to see its numbers under the chart. The server voice chart now adds up every member's time.",
+    "**Profile and esports**\nYour profile shows your linked accounts with their pictures, and birthday reminders are now tiles with the number of days. On the esports page, **Matches this week** only shows the open team's matches, so a team and its academy team no longer mix. Groups and members have different icons."
+  ],
+  "uk": [
+    "**v0.1.27 · Картки кліпів, публікація кліпів у канал, перевірка кліпів і поділені графіки активності**\nКартки кліпів оновилися: гра зверху, автор і дата під нею та дві чіткі кнопки **«Моє улюблене»** і **«Улюблене сервера»**. Посилання на Outplayed і Discord переїхали в меню **⋯**, адже кліпи відтворюються просто на сторінці.",
+    "**Опублікувати кліп у каналі**\nУ меню **⋯** кліпу є **«Опублікувати в каналі»**: оберіть текстовий канал, де можете писати ви й бот, і бот опублікує кліп із тим, хто його надіслав і хто поділився, нікого не згадуючи. Той самий кліп потрапляє в той самий канал щонайбільше раз на 10 хвилин.",
+    "**Кліпи, яких більше немає**\nКожен кліп перевіряється на Outplayed приблизно раз на день. Кліп, якого немає двічі поспіль, ховається з бібліотеки й повертається, якщо Outplayed знову його має. Якщо майже всі кліпи зникли одночасно, нічого не ховається: найімовірніше, це збій Outplayed.",
+    "**Графіки активності**\nСтовпці голосу показують час з мікрофоном знизу і без мікрофона зверху; стовпці повідомлень сервера — повідомлення учасників знизу і ботів зверху. Наведіть на день, щоб побачити його числа під графіком. Графік голосу сервера тепер додає час кожного учасника.",
+    "**Профіль і кіберспорт**\nПрофіль показує пов'язані облікові записи з їхніми зображеннями, а нагадування про дні народження тепер плитки з кількістю днів. На сторінці кіберспорту **«Матчі цього тижня»** показують лише матчі відкритої команди, тож команда та її академія більше не змішуються. Групи й учасники мають різні значки."
+  ],
+  "ru": [
+    "**v0.1.27 · Карточки клипов, публикация клипов в канал, проверка клипов и разделённые графики активности**\nКарточки клипов обновились: игра сверху, автор и дата под ней и две понятные кнопки **«В моё избранное»** и **«Избранное сервера»**. Ссылки на Outplayed и Discord переехали в меню **⋯**, ведь клипы воспроизводятся прямо на странице.",
+    "**Опубликовать клип в канале**\nВ меню **⋯** клипа есть **«Опубликовать в канале»**: выберите текстовый канал, где можете писать вы и бот, и бот опубликует клип с тем, кто его отправил и кто поделился, никого не упоминая. Один и тот же клип попадает в один и тот же канал не чаще раза в 10 минут.",
+    "**Клипы, которых больше нет**\nКаждый клип проверяется на Outplayed примерно раз в день. Клип, которого нет дважды подряд, скрывается из библиотеки и возвращается, если Outplayed снова его отдаёт. Если почти все клипы пропали одновременно, ничего не скрывается: скорее всего, это сбой Outplayed.",
+    "**Графики активности**\nСтолбцы голоса показывают время с микрофоном снизу и без микрофона сверху; столбцы сообщений сервера — сообщения участников снизу и ботов сверху. Наведите на день, чтобы увидеть его числа под графиком. График голоса сервера теперь складывает время каждого участника.",
+    "**Профиль и киберспорт**\nПрофиль показывает связанные аккаунты с их изображениями, а напоминания о днях рождения теперь плитки с числом дней. На странице киберспорта **«Матчи на этой неделе»** показывают только матчи открытой команды, так что команда и её академия больше не смешиваются. У групп и участников разные значки."
+  ]
+}

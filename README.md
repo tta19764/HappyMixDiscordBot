@@ -400,6 +400,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.27 clip cards, clip reposts and checks, split activity charts
+
+- Clip cards: video with length and server-favourite tags, the game and a `⋯` menu (Outplayed, Discord message, **Post in a channel**, admin delete), sender and two `aria-pressed` favourite toggles. Birthday reminders are tiles; groups and members have different icons.
+- `POST /clips/{guild}/{clip}/repost` posts the clip through `OutplayedClipWatcher.RepostAsync` in a text channel both the member and the bot can write in (`AllowedMentions.None`, once per clip and channel per 10 minutes).
+- `CheckClipsJob` (hourly, 100 clips a run) sends `CheckClipsCommand`: each clip is checked about every 23 hours with `OutplayedMediaReader.CheckAsync` (page 404/410, video 404/410/403 mean missing). Two misses in a row set `Gone`, a later hit clears it and refreshes the video, picture and length; when at least 5 checks and 80% look missing, the run counts as an outage and hides nothing. Migration `AddClipChecks` adds `CheckedUtc`, `Misses`, `Gone`.
+- Activity: `ActivityDay` carries `MutedSeconds` and `BotMessages`; the server's daily voice adds up members' time (`ActivityDaily`) and bots' messages are those of the server's bot users. `_ActivityChart` stacks the two parts and shows the pointed day's numbers under the chart.
+- Profile lists linked accounts with pictures; the esports week list only shows the open team's matches (`EsportsWeek.For(game, teamId)`).
+
 ### v0.1.26 clip library, games together by month, group pictures and birthday times
 
 - `OutplayedClipWatcher` saves Outplayed links (`OutplayedLinks`) from every text channel and thread into `OutplayedClips`, with the channel whose members may see them (`ViewChannelId`, a public thread's parent); deleted messages remove their clips, and administrators can scan the last 1,000 messages per channel.
