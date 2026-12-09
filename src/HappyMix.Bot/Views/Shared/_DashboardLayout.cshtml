@@ -1,4 +1,6 @@
 @using System.Security.Claims
+@inject HappyMix.Application.Abstractions.Activity.INewcomerStore NewcomerQueue
+@inject HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore NoticeStore
 @{
     bool signedIn = User.Identity?.IsAuthenticated == true;
     string userName = DiscordProfileClaims.Name(User) ?? T["Signed_in"].Value;
@@ -36,7 +38,7 @@
     <script>try { if (localStorage.getItem("hm-side") === "collapsed") document.documentElement.classList.add("hm-collapsed"); } catch (e) { }</script>
     <script src="~/js/dashboard.js" asp-append-version="true" defer></script>
 </head>
-<body class="@(section.Length > 0 ? "hm-sec-" + section : "")">
+<body class="@(section.Length > 0 ? "hm-sec-" + section : "")" data-version="@HappyMix.Bot.Services.LiveHub.Version" data-live-guild="@(side?.GuildId.ToString(System.Globalization.CultureInfo.InvariantCulture))" data-live-updated-text="@T["Live_Updated"]" data-live-reload-text="@T["Live_Reload"]">
 <div class="hm-app">
     @if (signedIn)
     {
@@ -94,11 +96,16 @@
                             <div class="hm-side__group" style="margin-top: var(--hm-space-3)">
                                 <span class="hm-side__label">@T["Side_Admin"]</span>
                                 <div class="hm-side__nav" data-nav-group="admin">
+                                    @{ int queued = await NewcomerQueue.PendingCountAsync(side.GuildId); }
                                     @foreach (var link in adminLinks)
                                     {
                                         <div class="hm-side__item" data-nav-key="@link.Key">
                                         <a class="hm-side__link hm-side__c-@link.Key" href="/@link.Path/@side.GuildId@link.Suffix" title="@T[link.Label]" aria-current="@(section == link.Key ? "page" : null)">
                                             @DashboardIcons.Render(link.Icon)<span class="hm-side__text">@T[link.Label]</span>
+                                            @if (link.Key == "newcomers" && queued > 0)
+                                            {
+                                                <span class="hm-side__count" title="@T["Newcomers_Waiting", queued]">@queued</span>
+                                            }
                                         </a>
                                         <span class="hm-side__move">
                                             <button class="hm-side__step" form="hm-nav-form" name="move" value="@link.Key:up" aria-label="@T["Nav_MoveUp", T[link.Label]]" title="@T["Nav_MoveUp", T[link.Label]]">@DashboardIcons.Render("chevron", cssClass: "hm-side__up")</button>
@@ -122,6 +129,11 @@
                     @DashboardIcons.Render("guide")<span class="hm-side__text">@T["Info"]</span>
                 </a>
                 <div class="hm-side__prefs">
+                    @if (side is not null && ulong.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out ulong bellUser))
+                    {
+                        var bellInbox = await NoticeStore.InboxAsync(side.GuildId, bellUser, side.CanConfigure, BellModel.Shown);
+                        <partial name="_Bell" model="new BellModel(side.GuildId, bellInbox)" />
+                    }
                     <details class="hm-menu" data-menu>
                         <summary class="hm-side__btn hm-menu__button" title="@T["Theme"]" aria-label="@T["Theme"]: @currentThemeLabel" data-theme-summary>
                             @foreach (var (value, icon, label) in themes)

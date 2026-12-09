@@ -2822,7 +2822,7 @@ a.hm-act__tile:hover { border-color: var(--hm-border-strong); }
 .hm-clipfilter .hm-field { min-width: 9rem; }
 .hm-clipfilter__actions { display: flex; gap: var(--hm-space-2); }
 .hm-clip__gameart--chip { height: 1.1rem; margin-right: .25rem; vertical-align: middle; }
-.hm-profile__alerts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hm-space-3); }
+.hm-profile__alerts { display: grid; gap: var(--hm-space-3); margin-top: var(--hm-space-2); padding-top: var(--hm-space-4); border-top: 1px solid var(--hm-border); }
 .hm-profile__alerts fieldset { border: 0; padding: 0; margin: 0; }
 .hm-group-card__title { display: flex; align-items: center; gap: var(--hm-space-3); min-width: 0; }
 .hm-group-card__title .hm-server__name { min-width: 0; overflow-wrap: anywhere; }
@@ -3010,3 +3010,42 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-linked__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-linked__acc small { color: var(--hm-text-subtle); font-weight: 500; }
 .hm-linked__acc--main { border-color: var(--hm-brand); }
+
+/* ---------- Birthday reminders: one block of wrapping chips, then own days and Save ---------- */
+.hm-remind__set { display: grid; gap: var(--hm-space-3); min-width: 0; }
+.hm-remind__title { display: flex; align-items: center; gap: var(--hm-space-2); padding: 0; font-size: var(--hm-fs-md); font-weight: 700; }
+.hm-remind__title .hm-icon { color: var(--hm-text-subtle); }
+.hm-remind { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); }
+.hm-remind__pick { display: inline-flex; min-height: 2.5rem; gap: var(--hm-space-2); padding: .3rem .85rem .3rem .3rem; border-radius: 999px; }
+.hm-remind__num { width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: .9rem; }
+.hm-remind__text { flex: none; white-space: nowrap; }
+.hm-remind__pick > .hm-icon { display: none; width: 1rem; height: 1rem; }
+.hm-remind__pick:has(input:checked) > .hm-icon { display: inline-block; }
+.hm-remind__foot { margin-top: 0; }
+
+/* ---------- Newcomers: the waiting count in the side panel and on the tabs ---------- */
+.hm-side__count { margin-left: auto; min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; border-radius: 999px; display: inline-grid; place-items: center;
+    background: var(--hm-brand); color: var(--hm-brand-ink); font-size: .7rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hm-side__link:has(.hm-side__count) { position: relative; }
+.hm-collapsed .hm-side__count { position: absolute; top: .1rem; right: .1rem; min-width: 1rem; height: 1rem; padding: 0 .2rem; font-size: .6rem; }
+.hm-gtabs__count { margin-left: .35rem; color: var(--hm-text-subtle); font-variant-numeric: tabular-nums; }
+.hm-newcomers .hm-roster__actions form { margin: 0; }
+
+/* ---------- Bell: notices in the side panel, and the note after a release ---------- */
+.hm-bell > summary { position: relative; }
+.hm-bell__count { position: absolute; top: .1rem; right: .05rem; min-width: 1.05rem; height: 1.05rem; padding: 0 .25rem; border-radius: 999px; display: inline-grid; place-items: center;
+    background: var(--hm-danger); color: #fff; font-size: .62rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.hm-bell__count[hidden] { display: none; }
+.hm-bell__panel { width: min(24rem, calc(100vw - 2rem)); max-height: min(30rem, 70vh); overflow-y: auto; }
+.hm-bell__empty { margin: 0; padding: var(--hm-space-3); color: var(--hm-text-subtle); font-size: var(--hm-fs-sm); }
+.hm-bell__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hm-bell__item { display: flex; align-items: flex-start; gap: var(--hm-space-3); padding: var(--hm-space-2) var(--hm-space-3); border-radius: var(--hm-radius-md); color: var(--hm-text); text-decoration: none; font-size: var(--hm-fs-sm); }
+.hm-bell__item:hover { background: var(--hm-surface-2); }
+.hm-bell__item.is-new { background: var(--hm-brand-tint); }
+.hm-bell__icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--hm-surface-2); color: var(--hm-text-muted); }
+.hm-bell__item.is-new .hm-bell__icon { background: var(--hm-brand); color: var(--hm-brand-ink); }
+.hm-bell__icon .hm-icon { width: 1rem; height: 1rem; }
+.hm-bell__text { display: grid; gap: .15rem; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.hm-bell__text time { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-live-note { position: fixed; z-index: 60; right: var(--hm-space-4); bottom: var(--hm-space-4); display: flex; align-items: center; gap: var(--hm-space-3);
+    padding: var(--hm-space-3) var(--hm-space-4); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-lg); background: var(--hm-surface); box-shadow: var(--hm-shadow-lg, 0 8px 24px rgb(0 0 0 / .35)); }

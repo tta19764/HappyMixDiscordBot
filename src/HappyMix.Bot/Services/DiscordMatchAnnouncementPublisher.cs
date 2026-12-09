@@ -17,7 +17,8 @@ internal sealed class DiscordMatchAnnouncementPublisher(
     IOptions<DiscordOptions> options,
     TwitchLiveStreams twitch,
     IOptions<CommunityDefaults> community,
-    GuildSettings? settings = null) : IMatchAnnouncementPublisher, IGuildAnnouncementPublisher
+    GuildSettings? settings = null,
+    DashboardNotices? notices = null) : IMatchAnnouncementPublisher, IGuildAnnouncementPublisher
 {
     private readonly DiscordOptions _options = options.Value;
     private GuildEsportsPreferences Preferences => settings?.Preferences ?? GuildEsportsPreferences.Default;
@@ -33,7 +34,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
           ?? [Esport.CounterStrike2, Esport.Dota2];
 
     internal DiscordMatchAnnouncementPublisher ForGuild(GuildSettings destination) =>
-        new(client, options, twitch, community, destination);
+        new(client, options, twitch, community, destination, notices);
 
     IMatchAnnouncementPublisher IGuildAnnouncementPublisher.ForGuild(GuildSettings destination) => ForGuild(destination);
 
@@ -158,6 +159,13 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithCurrentTimestamp()
             .Build();
         await SendAsync(embed, cancellationToken);
+        if (settings is { } server && notices is not null)
+        {
+            string teams = match.Opponents.Count == 2 ? string.Join(" vs ", match.Opponents.Select(team => team.Name)) : match.Name;
+            string slug = match.Game == Esport.Dota2 ? "dota-2" : "cs2";
+            await notices.AddAsync(server.GuildId, NoticeAudience.Everyone, "MatchStarted", [teams, match.LeagueName], $"/esports/{server.GuildId}/{slug}",
+                $"match:{match.Game}:{match.Id}", cancellationToken);
+        }
     }
 
     /// <inheritdoc />

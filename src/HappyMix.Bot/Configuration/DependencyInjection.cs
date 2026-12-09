@@ -73,7 +73,9 @@ public static class DependencyInjection
                 // The same two let Outplayed clip links posted in public channels go into the clip library.
                 | (OutplayedClipWatcher.Enabled(configuration) ? GatewayIntents.GuildMessages | GatewayIntents.MessageContent : GatewayIntents.None)
                 // GuildMessages (not privileged) lets Activity count messages per member and channel; the text isn't read.
-                | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None),
+                | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None)
+                // GuildMembers (privileged: "Server Members Intent" in the Developer Portal) tells the join queue who joins and leaves.
+                | (NewcomerWatcher.Enabled(configuration) ? GatewayIntents.GuildMembers : GatewayIntents.None),
             LogGatewayIntentWarnings = true
         });
 
@@ -83,7 +85,11 @@ public static class DependencyInjection
         services.AddSingleton<IGroupRoleGateway, DiscordGroupRoleGateway>();
         services.AddSingleton<IMemberDirectory, DiscordMemberDirectory>();
         services.AddSingleton<IGuildMemberGateway, DiscordGuildMemberGateway>();
-        services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, DiscordEventNotifier>();
+        services.AddSingleton<LiveHub>();
+        services.AddSingleton<DashboardNotices>();
+        services.AddTransient(typeof(MediatR.IPipelineBehavior<,>), typeof(LiveNoticeBehavior<,>));
+        services.AddSingleton<DiscordEventNotifier>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, NoticingEventNotifier>();
         services.AddSingleton(static provider =>
             new InteractionService(provider.GetRequiredService<DiscordSocketClient>().Rest));
         services.AddHttpClient("Twitch", client => client.Timeout = TimeSpan.FromSeconds(5));
@@ -107,7 +113,10 @@ public static class DependencyInjection
         services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
-        services.AddHostedService<ActivityTracker>();
+        services.AddSingleton<ActivityTracker>();
+        services.AddHostedService(provider => provider.GetRequiredService<ActivityTracker>());
+        services.AddSingleton<NewcomerWatcher>();
+        services.AddHostedService(provider => provider.GetRequiredService<NewcomerWatcher>());
         services.AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway, DiscordGameNewsGateway>();
         services.AddSingleton<DiscordLiveNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
@@ -118,7 +127,7 @@ public static class DependencyInjection
         services.AddSingleton<EventNotificationSettings>();
         services.AddSingleton<PollMessages>();
         services.AddSingleton<DiscordGroupNotifier>();
-        services.AddSingleton<IGroupNotifier>(provider => provider.GetRequiredService<DiscordGroupNotifier>());
+        services.AddSingleton<IGroupNotifier, NoticingGroupNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IRecapPublisher, DiscordRecapPublisher>();
         services.AddSingleton<HappyMix.Application.Esports.IEsportsWeekPublisher, DiscordEsportsWeekPublisher>();
         services.AddHttpClient(HeroEmojis.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(8));

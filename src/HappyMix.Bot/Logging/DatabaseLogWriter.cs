@@ -7,7 +7,8 @@ namespace HappyMix.Bot.Logging;
 /// (default 14) or beyond <c>Logs:MaxEntries</c> (default 50,000) once an hour. A failed write drops that batch rather
 /// than retrying forever, so logging can never block the bot.
 /// </summary>
-public sealed class DatabaseLogWriter(DatabaseLoggerProvider provider, ILogStore store, IConfiguration configuration) : BackgroundService
+public sealed class DatabaseLogWriter(DatabaseLoggerProvider provider, ILogStore store, IConfiguration configuration,
+    HappyMix.Bot.Services.DashboardNotices notices, HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore noticeStore) : BackgroundService
 {
     private const int BatchSize = 200;
 
@@ -43,6 +44,8 @@ public sealed class DatabaseLogWriter(DatabaseLoggerProvider provider, ILogStore
                 int max = Math.Clamp(configuration.GetValue("Logs:MaxEntries", 50_000), 1_000, 1_000_000);
                 try { await store.PruneAsync(DateTimeOffset.UtcNow.AddDays(-days), max, stoppingToken); }
                 catch (Exception) when (!stoppingToken.IsCancellationRequested) { /* try again next hour */ }
+                try { await noticeStore.PruneAsync(DateTimeOffset.UtcNow.AddDays(-60), stoppingToken); }
+                catch (Exception) when (!stoppingToken.IsCancellationRequested) { /* try again next hour */ }
             }
         }
         // Keep what was logged during shutdown.
@@ -58,6 +61,7 @@ public sealed class DatabaseLogWriter(DatabaseLoggerProvider provider, ILogStore
         try
         {
             await store.WriteAsync(batch, cancellationToken);
+            await NoticePostFailuresAsync(batch, cancellationToken);
         }
         catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
@@ -65,4 +69,24 @@ public sealed class DatabaseLogWriter(DatabaseLoggerProvider provider, ILogStore
         }
         batch.Clear();
     }
+
+    /// <summary>
+    /// A server's administrators get a bell notice when the bot was refused for missing permissions (Discord error 50013 or
+    /// 50001), at most once an hour for each kind of failure.
+    /// </summary>
+    private async Task NoticePostFailuresAsync(List<LogEntry> batch, CancellationToken cancellationToken)
+    {
+        foreach (var entry in batch.Where(IsPermissionFailure).DistinctBy(entry => (entry.GuildId, entry.Category)))
+        {
+            string area = entry.Category[(entry.Category.LastIndexOf('.') + 1)..];
+            await notices.AddAsync(entry.GuildId!.Value, HappyMix.Application.Abstractions.Notifications.NoticeAudience.Admins, "PostFailed", [area],
+                $"/logs/{entry.GuildId}", $"postfail:{entry.Category}:{entry.At:yyyyMMddHH}", cancellationToken);
+        }
+    }
+
+    internal static bool IsPermissionFailure(LogEntry entry) =>
+        entry.GuildId is not null && entry.Level >= LogSeverity.Warning
+        && $"{entry.Message} {entry.Exception}" is var text
+        && (text.Contains("50013", StringComparison.Ordinal) || text.Contains("50001", StringComparison.Ordinal)
+            || text.Contains("Missing Permissions", StringComparison.OrdinalIgnoreCase) || text.Contains("Missing Access", StringComparison.OrdinalIgnoreCase));
 }

@@ -3483,4 +3483,67 @@
 <data name="Activity_ByBots" xml:space="preserve"><value>От ботов</value></data>
 <data name="Activity_ChartSum" xml:space="preserve"><value>Всего</value></data>
 <data name="Activity_ChartPeriod" xml:space="preserve"><value>За весь период · {0} в день</value></data>
+<data name="Newcomers_Title" xml:space="preserve"><value>Новички</value></data>
+<data name="Newcomers_Lead" xml:space="preserve"><value>Решайте, остаются ли присоединившиеся обычными участниками или это временные гости.</value></data>
+<data name="Newcomers_View_queue" xml:space="preserve"><value>Очередь</value></data>
+<data name="Newcomers_View_temporary" xml:space="preserve"><value>Временные</value></data>
+<data name="Newcomers_Off" xml:space="preserve"><value>Очередь присоединений выключена у этого бота (Newcomers__Queue=false), поэтому новые участники не добавляются.</value></data>
+<data name="Newcomers_NoKick" xml:space="preserve"><value>У бота нет права «Выгонять участников», поэтому он не может убирать временных участников.</value></data>
+<data name="Newcomers_NoKickShort" xml:space="preserve"><value>бот не может выгнать этого участника</value></data>
+<data name="Newcomers_QueueTitle" xml:space="preserve"><value>Ждут решения</value></data>
+<data name="Newcomers_QueueHelp" xml:space="preserve"><value>Каждый, кто присоединяется, попадает сюда. Обычные участники остаются. Временных сразу убирают с сервера или когда они выйдут из голосового канала, если они в нём, и они никогда не учитываются в статистике активности.</value></data>
+<data name="Newcomers_QueueEmpty" xml:space="preserve"><value>Никто не ждёт.</value></data>
+<data name="Newcomers_InVoice" xml:space="preserve"><value>В голосовом</value></data>
+<data name="Newcomers_WasTemporary" xml:space="preserve"><value>Раньше был временным</value></data>
+<data name="Newcomers_Joined" xml:space="preserve"><value>присоединился {0}</value></data>
+<data name="Newcomers_Regular" xml:space="preserve"><value>Обычный</value></data>
+<data name="Newcomers_Temporary" xml:space="preserve"><value>Временный</value></data>
+<data name="Newcomers_TemporaryQuestion" xml:space="preserve"><value>Отметить {0} как временного? Его сразу уберут с сервера, а его активность будет удалена.</value></data>
+<data name="Newcomers_TemporaryVoiceQuestion" xml:space="preserve"><value>Отметить {0} как временного? Он в голосовом канале: его уберут с сервера, как только он выйдет. Его активность будет удалена.</value></data>
+<data name="Newcomers_TemporaryTitle" xml:space="preserve"><value>Временные участники</value></data>
+<data name="Newcomers_TemporaryHelp" xml:space="preserve"><value>Все, кого отметили временными: ещё ждут выхода из голосового канала, убраны или ушли сами. Никто из них не учитывается в статистике активности.</value></data>
+<data name="Newcomers_TemporaryEmpty" xml:space="preserve"><value>Временных участников пока нет.</value></data>
+<data name="Newcomers_LeftThemself" xml:space="preserve"><value>Ушёл сам</value></data>
+<data name="Newcomers_RemovedBadge" xml:space="preserve"><value>Убран</value></data>
+<data name="Newcomers_Failed" xml:space="preserve"><value>Не удалось убрать</value></data>
+<data name="Newcomers_WaitingBadge" xml:space="preserve"><value>Ждёт выхода из голосового</value></data>
+<data name="Newcomers_GoneAt" xml:space="preserve"><value>ушёл {0}</value></data>
+<data name="Newcomers_MarkedAt" xml:space="preserve"><value>отмечен {0}</value></data>
+<data name="Newcomers_Keep" xml:space="preserve"><value>Оставить обычным</value></data>
+<data name="Newcomers_RemoveNow" xml:space="preserve"><value>Убрать сейчас</value></data>
+<data name="Newcomers_RemoveNowQuestion" xml:space="preserve"><value>Убрать {0} с сервера сейчас, даже если он в голосовом канале?</value></data>
+<data name="Newcomers_WaitingHelp" xml:space="preserve"><value>Тех, кто ждёт выхода из голосового канала, уберут, как только они выйдут. До этого ничего из их действий не учитывается.</value></data>
+<data name="Newcomers_KeptRegular" xml:space="preserve"><value>{0} остаётся обычным участником.</value></data>
+<data name="Newcomers_Removed" xml:space="preserve"><value>{0} убран с сервера.</value></data>
+<data name="Newcomers_WaitingVoice" xml:space="preserve"><value>{0} временный, его уберут, когда он выйдет из голосового канала.</value></data>
+<data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Не удалось убрать {0}. Проверьте, что у бота есть право «Выгонять участников» и его роль выше их роли.</value></data>
+<data name="Newcomers_Stale" xml:space="preserve"><value>По этому участнику уже принято решение, или его уже нет на сервере.</value></data>
+<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} ждут решения</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix обновлён. Перезагрузите страницу, чтобы получить новую версию (сначала сохраните введённое).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Перезагрузить</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Уведомления</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Уведомления: новых {0}</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Пока ничего.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>только что</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} мин назад</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} ч назад</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. назад</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} присоединился к серверу и ждёт в очереди</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Временный участник {0} убран с сервера</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не удалось убрать временного участника {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>Боту отказано из-за нехватки прав ({0}). Смотрите журналы.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>Вас пригласили на {0}, {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0}, {1} — подтверждено</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0}, {1} — отменено</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} просит вступить в {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>Теперь вы в группе {0}</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Ваш запрос в группу {0} отклонён</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} предлагает {2} для {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} добавлена в {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>Новое голосование: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Голосование завершено: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сегодня день рождения у {0} 🎂</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Ваш клип {0} теперь в избранном сервера</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опубликовал ваш клип {0} в {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} начался ({1})</value></data>
 </root>

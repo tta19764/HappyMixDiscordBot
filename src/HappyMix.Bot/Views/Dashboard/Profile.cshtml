@@ -238,18 +238,8 @@
         <a href="/members/@Model.GuildId?tab=birthdays">@T["Profile_SeeBirthdays"]</a>
         <form method="post" action="@baseUrl/birthday-alerts" class="hm-profile__alerts">
             @Html.AntiForgeryToken()
-            @if (Model.BirthdayAlerts.Count > 0)
-            {
-                <p class="hm-remind__now">
-                    <span class="hm-label">@T["Profile_AlertsNow"]</span>
-                    @foreach (int days in Model.BirthdayAlerts)
-                    {
-                        <span class="hm-badge hm-badge--open">@DashboardIcons.Render("bell")@(days switch { 0 => T["Profile_AlertsOnDay"].Value, 7 => T["Profile_AlertsWeek"].Value, 14 => T["Profile_AlertsTwoWeeks"].Value, 30 => T["Profile_AlertsMonth"].Value, _ => T["Profile_AlertsDaysBefore", days].Value })</span>
-                    }
-                </p>
-            }
-            <fieldset class="hm-field hm-remind__set">
-                <legend class="hm-label">@T["Profile_Alerts"]</legend>
+            <fieldset class="hm-remind__set">
+                <legend class="hm-remind__title">@DashboardIcons.Render("bell")@T["Profile_Alerts"]</legend>
                 <div class="hm-remind">
                     @foreach (int days in BirthdayAlert.Choices)
                     {
@@ -279,7 +269,7 @@
                     </span></label>
                 <button type="submit" class="hm-btn hm-btn--primary">@T["Util_Save"]</button>
             </div>
+            <p class="hm-help">@T["Profile_AlertsHelp"]</p>
         </form>
-        <p class="hm-help">@T["Profile_AlertsHelp"]</p>
     </section>
 </div>

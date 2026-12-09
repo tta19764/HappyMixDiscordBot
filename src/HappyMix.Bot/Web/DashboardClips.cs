@@ -136,13 +136,17 @@ public sealed partial class DashboardController
 
     /// <summary>Posts a clip the member can see in a text channel where they and the bot may post.</summary>
     [HttpPost("/clips/{guildId}/{clipId}/repost")]
-    public async Task<IActionResult> RepostClip(ulong guildId, string clipId, ulong channelId, string? back, [FromServices] OutplayedClipWatcher watcher)
+    public async Task<IActionResult> RepostClip(ulong guildId, string clipId, ulong channelId, string? back, [FromServices] OutplayedClipWatcher watcher,
+        [FromServices] DashboardNotices notices)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         if ((await sender.Send(new GetClipQuery(guildId, clipId, ClipChannels(guildId, member, watcher)), HttpContext.RequestAborted)).Value is not { } clip)
             return NotFound();
         var result = await watcher.RepostAsync(clip, channelId, member);
+        if (result == ClipRepost.Posted && clip.AuthorId != member.Id)
+            await notices.AddAsync(guildId, clip.AuthorId, "ClipReposted", [clip.GameName, "#" + watcher.ChannelName(guildId, channelId), member.DisplayName],
+                $"/clips/{guildId}#clip-{Uri.EscapeDataString(clipId)}", null, HttpContext.RequestAborted);
         TempData["MessageTitle"] = result switch
         {
             ClipRepost.Posted => text["Clips_Reposted", "#" + watcher.ChannelName(guildId, channelId)].Value,

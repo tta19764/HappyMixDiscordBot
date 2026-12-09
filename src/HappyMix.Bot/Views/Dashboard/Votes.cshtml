@@ -10,4 +10,4 @@
 {
     <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="@(new BannerModel("success", saved, null))" /></div>
 }
-<partial name="_Polls" model="Model.Polls" />
+<div id="polls-live" data-live="polls"><partial name="_Polls" model="Model.Polls" /></div>

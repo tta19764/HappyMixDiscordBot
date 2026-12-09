@@ -1,0 +1,46 @@
+@using System.Globalization
+@model BellModel
+@* The bell: new notices are counted on the button; opening it marks them seen. dashboard.js reloads it on a live "notify". *@
+@{
+    var inbox = Model.Inbox;
+    var now = DateTimeOffset.UtcNow;
+    string Ago(DateTimeOffset at) => (now - at) switch
+    {
+        { TotalMinutes: < 1 } => T["Notice_JustNow"].Value,
+        { TotalHours: < 1 } span => T["Notice_MinutesAgo", (int)span.TotalMinutes].Value,
+        { TotalDays: < 1 } span => T["Notice_HoursAgo", (int)span.TotalHours].Value,
+        var span => T["Notice_DaysAgo", (int)span.TotalDays].Value
+    };
+    string label = inbox.Unread > 0 ? T["Notice_TitleNew", inbox.Unread].Value : T["Notice_Title"].Value;
+}
+<details class="hm-menu hm-bell" data-menu data-bell data-url="/notices/@Model.GuildId">
+    <summary class="hm-side__btn hm-menu__button" title="@label" aria-label="@label">
+        @DashboardIcons.Render("bell")<span class="hm-bell__count" data-bell-count hidden="@(inbox.Unread == 0)">@(inbox.Unread > 99 ? "99+" : inbox.Unread.ToString(CultureInfo.InvariantCulture))</span>
+    </summary>
+    <div class="hm-menu__panel hm-bell__panel" data-bell-panel>
+        <form method="post" action="/notices/@Model.GuildId/read" asp-antiforgery="false" data-bell-read hidden>@Html.AntiForgeryToken()</form>
+        <p class="hm-menu__title">@T["Notice_Title"]</p>
+        @if (inbox.Notices.Count == 0)
+        {
+            <p class="hm-bell__empty">@T["Notice_None"]</p>
+        }
+        else
+        {
+            <ul class="hm-bell__list">
+                @foreach (var notice in inbox.Notices)
+                {
+                    // Dates are kept as yyyy-MM-dd and shown in the reader's language.
+                    object[] args = notice.Args.Select(arg => DateOnly.TryParseExact(arg, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day)
+                        ? day.ToString("d MMMM", CultureInfo.CurrentCulture) : (object)arg).ToArray();
+                    string text = T["Notice_" + notice.Kind, args].Value;
+                    <li>
+                        <a class="hm-bell__item @(notice.Id > inbox.ReadUpTo ? "is-new" : "")" href="@(notice.Url ?? "#")">
+                            <span class="hm-bell__icon">@DashboardIcons.Render(BellModel.Icon(notice.Kind))</span>
+                            <span class="hm-bell__text">@text<time datetime="@notice.At.ToString("O", CultureInfo.InvariantCulture)">@Ago(notice.At)</time></span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</details>

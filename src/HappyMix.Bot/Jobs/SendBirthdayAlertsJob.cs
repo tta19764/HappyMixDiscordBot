@@ -1,4 +1,5 @@
 using Discord;
+using HappyMix.Application.Abstractions.Notifications;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Guilds;
@@ -19,7 +20,7 @@ namespace HappyMix.Bot.Jobs;
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord, IBirthdayStore birthdays, ISender sender, IClock clock,
-    IOptions<CommunityDefaults> community, ILogger<SendBirthdayAlertsJob> logger) : IJob
+    IOptions<CommunityDefaults> community, DashboardNotices notices, ILogger<SendBirthdayAlertsJob> logger) : IJob
 {
     private const int FromHour = 9;
 
@@ -30,6 +31,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
             return;
         var now = clock.UtcNow;
         string language = community.Value.LanguageCode;
+        await NoticeTodayAsync(now, cancel);
         foreach (var server in (await birthdays.AlertsAsync(cancel)).GroupBy(alert => alert.GuildId))
         {
             if (discord.GetGuild(server.Key) is not { } guild)
@@ -58,6 +60,25 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
                 if (lines.Count > 0)
                     await SendAsync(guild, alert.UserId, Text(language, guild.Name, lines, alert.DaysBefore, due[0].Next(today)), cancel);
             }
+        }
+    }
+
+    /// <summary>From 9:00 in each server's time zone, everyone's bell shows whose birthday it is today (once per birthday and year).</summary>
+    private async Task NoticeTodayAsync(DateTimeOffset now, CancellationToken cancel)
+    {
+        foreach (var guild in discord.Guilds)
+        {
+            var settings = (await sender.Send(new GetGuildSettingsQuery(guild.Id), cancel)).Value;
+            var zone = settings is not null && TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZoneId, out var found) ? found : TimeZoneInfo.Utc;
+            var local = TimeZoneInfo.ConvertTime(now, zone);
+            if (local.Hour < FromHour)
+                continue;
+            var today = DateOnly.FromDateTime(local.DateTime);
+            var people = guild.Users.Where(user => !user.IsBot).ToDictionary(user => user.Id);
+            foreach (var birthday in await birthdays.ListForAsync(people.Keys.ToArray(), cancel))
+                if (birthday.Next(today) == today)
+                    await notices.AddAsync(guild.Id, NoticeAudience.Everyone, "BirthdayToday", [people[birthday.UserId].DisplayName],
+                        $"/members/{guild.Id}?tab=birthdays", $"birthday:{birthday.UserId}:{today.Year}", cancel);
         }
     }
 

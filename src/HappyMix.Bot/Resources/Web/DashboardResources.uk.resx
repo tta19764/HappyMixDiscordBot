@@ -3483,4 +3483,67 @@
 <data name="Activity_ByBots" xml:space="preserve"><value>Від ботів</value></data>
 <data name="Activity_ChartSum" xml:space="preserve"><value>Разом</value></data>
 <data name="Activity_ChartPeriod" xml:space="preserve"><value>За весь період · {0} на день</value></data>
+<data name="Newcomers_Title" xml:space="preserve"><value>Новачки</value></data>
+<data name="Newcomers_Lead" xml:space="preserve"><value>Вирішуйте, чи залишаються ті, хто приєднався, звичайними учасниками, чи це тимчасові гості.</value></data>
+<data name="Newcomers_View_queue" xml:space="preserve"><value>Черга</value></data>
+<data name="Newcomers_View_temporary" xml:space="preserve"><value>Тимчасові</value></data>
+<data name="Newcomers_Off" xml:space="preserve"><value>Черга приєднань вимкнена в цього бота (Newcomers__Queue=false), тож нові учасники не додаються.</value></data>
+<data name="Newcomers_NoKick" xml:space="preserve"><value>Бот не має дозволу «Виганяти учасників», тож не може прибирати тимчасових учасників.</value></data>
+<data name="Newcomers_NoKickShort" xml:space="preserve"><value>бот не може вигнати цього учасника</value></data>
+<data name="Newcomers_QueueTitle" xml:space="preserve"><value>Чекають на рішення</value></data>
+<data name="Newcomers_QueueHelp" xml:space="preserve"><value>Кожен, хто приєднується, потрапляє сюди. Звичайні учасники залишаються. Тимчасових одразу прибирають із сервера, або коли вони вийдуть із голосового каналу, якщо вони в ньому, і вони ніколи не враховуються в статистиці активності.</value></data>
+<data name="Newcomers_QueueEmpty" xml:space="preserve"><value>Ніхто не чекає.</value></data>
+<data name="Newcomers_InVoice" xml:space="preserve"><value>У голосовому</value></data>
+<data name="Newcomers_WasTemporary" xml:space="preserve"><value>Раніше був тимчасовим</value></data>
+<data name="Newcomers_Joined" xml:space="preserve"><value>приєднався {0}</value></data>
+<data name="Newcomers_Regular" xml:space="preserve"><value>Звичайний</value></data>
+<data name="Newcomers_Temporary" xml:space="preserve"><value>Тимчасовий</value></data>
+<data name="Newcomers_TemporaryQuestion" xml:space="preserve"><value>Позначити {0} як тимчасового? Його одразу приберуть із сервера, а його активність буде видалено.</value></data>
+<data name="Newcomers_TemporaryVoiceQuestion" xml:space="preserve"><value>Позначити {0} як тимчасового? Він у голосовому каналі: його приберуть із сервера, щойно він вийде. Його активність буде видалено.</value></data>
+<data name="Newcomers_TemporaryTitle" xml:space="preserve"><value>Тимчасові учасники</value></data>
+<data name="Newcomers_TemporaryHelp" xml:space="preserve"><value>Усі, кого позначили тимчасовими: ще чекають виходу з голосового каналу, прибрані або пішли самі. Жоден із них не враховується в статистиці активності.</value></data>
+<data name="Newcomers_TemporaryEmpty" xml:space="preserve"><value>Тимчасових учасників ще немає.</value></data>
+<data name="Newcomers_LeftThemself" xml:space="preserve"><value>Пішов сам</value></data>
+<data name="Newcomers_RemovedBadge" xml:space="preserve"><value>Прибрано</value></data>
+<data name="Newcomers_Failed" xml:space="preserve"><value>Не вдалося прибрати</value></data>
+<data name="Newcomers_WaitingBadge" xml:space="preserve"><value>Чекає виходу з голосового</value></data>
+<data name="Newcomers_GoneAt" xml:space="preserve"><value>пішов {0}</value></data>
+<data name="Newcomers_MarkedAt" xml:space="preserve"><value>позначено {0}</value></data>
+<data name="Newcomers_Keep" xml:space="preserve"><value>Залишити звичайним</value></data>
+<data name="Newcomers_RemoveNow" xml:space="preserve"><value>Прибрати зараз</value></data>
+<data name="Newcomers_RemoveNowQuestion" xml:space="preserve"><value>Прибрати {0} із сервера зараз, навіть якщо він у голосовому каналі?</value></data>
+<data name="Newcomers_WaitingHelp" xml:space="preserve"><value>Тих, хто чекає виходу з голосового каналу, приберуть, щойно вони вийдуть. До того нічого з їхніх дій не враховується.</value></data>
+<data name="Newcomers_KeptRegular" xml:space="preserve"><value>{0} залишається звичайним учасником.</value></data>
+<data name="Newcomers_Removed" xml:space="preserve"><value>{0} прибрано із сервера.</value></data>
+<data name="Newcomers_WaitingVoice" xml:space="preserve"><value>{0} тимчасовий, його приберуть, коли він вийде з голосового каналу.</value></data>
+<data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Не вдалося прибрати {0}. Перевірте, що бот має дозвіл «Виганяти учасників» і його роль вища за їхню.</value></data>
+<data name="Newcomers_Stale" xml:space="preserve"><value>Щодо цього учасника вже ухвалено рішення або його вже немає на сервері.</value></data>
+<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} чекають на рішення</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix оновлено. Перезавантажте сторінку, щоб отримати нову версію (спершу збережіть введене).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Перезавантажити</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Сповіщення</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Сповіщення: нових {0}</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Поки нічого.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>щойно</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} хв тому</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} приєднався до сервера й чекає в черзі</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Тимчасового учасника {0} прибрано із сервера</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не вдалося прибрати тимчасового учасника {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>Боту відмовлено через брак дозволів ({0}). Дивіться журнали.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>Вас запрошено на {0}, {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0}, {1} — підтверджено</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0}, {1} — скасовано</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} просить приєднатися до {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>Тепер ви в групі {0}</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Ваш запит до групи {0} відхилено</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} пропонує {2} для {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} додано до {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>Нове голосування: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Голосування завершено: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сьогодні день народження в {0} 🎂</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Ваш кліп {0} тепер серед улюблених сервера</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опублікував ваш кліп {0} у {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} почався ({1})</value></data>
 </root>

@@ -215,9 +215,11 @@ public sealed partial class OutplayedClipWatcher(DiscordSocketClient discord, IS
 
     /// <summary>"🎬 Phasmophobia clip by @Anton · shared by @Marta" and the link, in the community language.</summary>
     internal static string RepostText(OutplayedClip clip, ulong sharerId, string language) =>
-        sharerId == clip.AuthorId
+        (sharerId == clip.AuthorId
             ? NotificationText.Get(language, "Clips_RepostOwn", Format.Sanitize(clip.GameName), $"<@{clip.AuthorId}>", clip.Url)
-            : NotificationText.Get(language, "Clips_RepostText", Format.Sanitize(clip.GameName), $"<@{clip.AuthorId}>", $"<@{sharerId}>", clip.Url);
+            : NotificationText.Get(language, "Clips_RepostText", Format.Sanitize(clip.GameName), $"<@{clip.AuthorId}>", $"<@{sharerId}>", clip.Url))
+        // A checkout on Windows can turn the resource's line break into CRLF; Discord wants a plain one.
+        .ReplaceLineEndings("\n");
 
     private static bool CanPost(SocketGuild guild, SocketTextChannel channel, IGuildUser member) =>
         member.GetPermissions(channel) is { ViewChannel: true, SendMessages: true }
