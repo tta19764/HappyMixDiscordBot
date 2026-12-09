@@ -400,6 +400,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.28 join queue, temporary members, bell and live updates
+
+- `NewcomerWatcher` (GuildMembers intent, `Newcomers:Queue`, on by default) puts every non-bot join into `Newcomers` (pending, regular, temporary, left). `/newcomers/{guild}` (Queue, Temporary) decides; temporary members are kicked at once or on leaving voice, their `ActivityDaily` rows are deleted and `ActivityTracker.Skip` ignores them. Rejoining after being temporary sets `WasTemporary`; joins from the last 3 days are caught up when a server comes online.
+- `DashboardNotices` writes bell notices (`DashboardNotices`, audience a user, `0` everyone or `1` admins, optional repeat key) and `DashboardNoticeReads` keeps each member's read position. Sources: newcomers, `NoticingEventNotifier`, `NoticingGroupNotifier`, `LiveNoticeBehavior` (votes, clip favourites), clip reposts, birthdays today, `PublishMatchStartedAsync`, and permission refusals (50013/50001) seen by `DatabaseLogWriter`.
+- `GET /live/{guild}` streams server-sent events from `LiveHub`: `hello` with the build id (tabs reload after a release, or ask if a form was typed in), `notify` (reload the bell) and `refresh` topics that reload `[data-live]` parts (newcomers, voice, events, polls, clips). Tabs close the stream while hidden.
+- Birthday reminder picks are compact chips; the old "You get reminders" line is gone.
+
 ### v0.1.27 clip cards, clip reposts and checks, split activity charts
 
 - Clip cards: video with length and server-favourite tags, the game and a `⋯` menu (Outplayed, Discord message, **Post in a channel**, admin delete), sender and two `aria-pressed` favourite toggles. Birthday reminders are tiles; groups and members have different icons.
