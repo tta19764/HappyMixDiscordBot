@@ -3519,4 +3519,31 @@
 <data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Не вдалося прибрати {0}. Перевірте, що бот має дозвіл «Виганяти учасників» і його роль вища за їхню.</value></data>
 <data name="Newcomers_Stale" xml:space="preserve"><value>Щодо цього учасника вже ухвалено рішення або його вже немає на сервері.</value></data>
 <data name="Newcomers_Waiting" xml:space="preserve"><value>{0} чекають на рішення</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix оновлено. Перезавантажте сторінку, щоб отримати нову версію (спершу збережіть введене).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Перезавантажити</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Сповіщення</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Сповіщення: нових {0}</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Поки нічого.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>щойно</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} хв тому</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} приєднався до сервера й чекає в черзі</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Тимчасового учасника {0} прибрано із сервера</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не вдалося прибрати тимчасового учасника {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>Боту відмовлено через брак дозволів ({0}). Дивіться журнали.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>Вас запрошено на {0}, {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0}, {1} — підтверджено</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0}, {1} — скасовано</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} просить приєднатися до {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>Тепер ви в групі {0}</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Ваш запит до групи {0} відхилено</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} пропонує {2} для {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} додано до {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>Нове голосування: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Голосування завершено: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сьогодні день народження в {0} 🎂</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Ваш кліп {0} тепер серед улюблених сервера</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опублікував ваш кліп {0} у {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} почався ({1})</value></data>
 </root>

@@ -3521,4 +3521,31 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Couldn’t remove {0}. Check that the bot has Kick Members and its role is above theirs.</value></data>
 <data name="Newcomers_Stale" xml:space="preserve"><value>That member was already decided or isn’t in the server any more.</value></data>
 <data name="Newcomers_Waiting" xml:space="preserve"><value>{0} waiting for a decision</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix was updated. Reload to get the new version (save what you typed first).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Reload</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Notifications</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Notifications: {0} new</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Nothing yet.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>just now</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} min ago</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} joined the server and waits in the queue</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Temporary member {0} was removed from the server</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Couldn’t remove temporary member {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>The bot was refused for missing permissions ({0}). See the logs.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>You’re invited to {0} on {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0} on {1} is confirmed</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0} on {1} was cancelled</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} asked to join {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>You’re in {0} now</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Your request to join {0} was declined</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} suggested {2} for {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} was added to {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>New vote: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Voting ended: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>It’s {0}’s birthday today 🎂</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Your {0} clip is now a server favourite</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} posted your {0} clip in {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} has started ({1})</value></data>
 </root>

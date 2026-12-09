@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
+using HappyMix.Application.Abstractions.Notifications;
 
 namespace HappyMix.Bot.Services;
 
@@ -21,7 +22,7 @@ public enum TemporaryOutcome
 /// temporary goes into the queue again, marked. Needs the Server Members Intent; turn off with <c>Newcomers:Queue</c> = false.
 /// </summary>
 public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcomerStore store, IActivityStore activity, ActivityTracker tracker,
-    TimeProvider clock, IConfiguration configuration, ILogger<NewcomerWatcher> logger) : IHostedService
+    DashboardNotices notices, LiveHub hub, TimeProvider clock, IConfiguration configuration, ILogger<NewcomerWatcher> logger) : IHostedService
 {
     /// <summary>Joins this recent that happened while the bot was offline are put in the queue when the server comes back.</summary>
     private static readonly TimeSpan CatchUp = TimeSpan.FromDays(3);
@@ -66,6 +67,7 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
         if (!await store.DecideAsync(guild.Id, userId, NewcomerStatus.Temporary, admin.Id, clock.GetUtcNow(), cancellationToken))
             return TemporaryOutcome.NotPending;
         waiting[(guild.Id, userId)] = 0;
+        hub.Refresh(guild.Id, "newcomers");
         tracker.Forget(guild.Id, userId);
         await activity.ForgetMemberAsync(guild.Id, userId, cancellationToken);
         if (guild.GetUser(userId) is { VoiceChannel: not null })
@@ -80,6 +82,7 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
         if (!await store.DecideAsync(guildId, userId, NewcomerStatus.Regular, adminId, clock.GetUtcNow(), cancellationToken))
             return false;
         waiting.TryRemove((guildId, userId), out _);
+        hub.Refresh(guildId, "newcomers");
         return true;
     }
 
@@ -96,6 +99,9 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
             return;
         await RunAsync(() => store.JoinedAsync(user.Guild.Id, user.Id, user.DisplayName, user.Username, user.GetDisplayAvatarUrl(size: 64),
             user.JoinedAt ?? clock.GetUtcNow()), user.Guild.Id);
+        await notices.AddAsync(user.Guild.Id, NoticeAudience.Admins, "NewcomerJoined", [user.DisplayName], $"/newcomers/{user.Guild.Id}",
+            $"joined:{user.Id}:{(user.JoinedAt ?? clock.GetUtcNow()).ToUnixTimeSeconds()}");
+        hub.Refresh(user.Guild.Id, "newcomers");
     }
 
     private async Task OnLeftAsync(SocketGuild guild, SocketUser user)
@@ -104,6 +110,7 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
             return;
         waiting.TryRemove((guild.Id, user.Id), out _);
         await RunAsync(() => store.LeftAsync(guild.Id, user.Id, clock.GetUtcNow()), guild.Id);
+        hub.Refresh(guild.Id, "newcomers");
     }
 
     /// <summary>A temporary member who leaves voice (not just moves) is removed from the server.</summary>
@@ -161,6 +168,9 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
             waiting.TryRemove((guild.Id, userId), out _);
             await store.RemovedAsync(guild.Id, userId, clock.GetUtcNow());
             LogRemoved(logger, guild.Id, userId);
+            await notices.AddAsync(guild.Id, NoticeAudience.Admins, "NewcomerRemoved", [user.DisplayName ?? user.Username],
+                $"/newcomers/{guild.Id}?view=temporary", $"removed:{userId}:{clock.GetUtcNow().ToUnixTimeSeconds()}");
+            hub.Refresh(guild.Id, "newcomers");
             return true;
         }
         catch (Discord.Net.HttpException error)
@@ -169,6 +179,9 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
                 ? "missing-permissions" : error.Reason ?? error.Message;
             await RunAsync(() => store.FailedAsync(guild.Id, userId, reason), guild.Id);
             LogRemoveFailed(logger, guild.Id, userId, reason);
+            await notices.AddAsync(guild.Id, NoticeAudience.Admins, "NewcomerRemoveFailed", [user?.DisplayName ?? userId.ToString(System.Globalization.CultureInfo.InvariantCulture)],
+                $"/newcomers/{guild.Id}?view=temporary", $"removefail:{userId}:{clock.GetUtcNow():yyyyMMddHH}");
+            hub.Refresh(guild.Id, "newcomers");
             return false;
         }
     }

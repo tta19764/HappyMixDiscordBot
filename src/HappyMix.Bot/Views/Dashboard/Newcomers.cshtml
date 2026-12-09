@@ -15,7 +15,7 @@
     <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
 }
 
-<div class="hm-stack hm-stack--lg">
+<div class="hm-stack hm-stack--lg" id="newcomers-live" data-live="newcomers">
     <nav class="hm-gtabs" aria-label="@T["Newcomers_Title"]">
         <a href="@Model.Url("queue")" aria-current="@(Model.View == "queue" ? "page" : "false")">@T["Newcomers_View_queue"] <span class="hm-gtabs__count">@Model.Queue.Count</span></a>
         <a href="@Model.Url("temporary")" aria-current="@(Model.View == "temporary" ? "page" : "false")">@T["Newcomers_View_temporary"] <span class="hm-gtabs__count">@Model.Temporary.Count</span></a>

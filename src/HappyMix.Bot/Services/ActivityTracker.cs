@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Services;
 /// spends muted (by themself or by a moderator, deafened included) is counted apart, as part of their voice time. Voice in the AFK channel and bots in voice aren't counted; messages from bots and webhooks are. Turn off with <c>Activity:Track</c> = false.
 /// </summary>
 public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivityStore store, TimeProvider clock, IConfiguration configuration,
-    ILogger<ActivityTracker> logger) : IHostedService, IDisposable
+    LiveHub hub, ILogger<ActivityTracker> logger) : IHostedService, IDisposable
 {
     private static readonly TimeSpan FlushEvery = TimeSpan.FromMinutes(5);
     private readonly ConcurrentDictionary<(ulong Guild, ulong User), (ulong Channel, DateTimeOffset Since)> sessions = new();
@@ -111,6 +111,8 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         }
         var now = clock.GetUtcNow();
         var key = (guild.Id, user.Id);
+        if (before.VoiceChannel?.Id != after.VoiceChannel?.Id)
+            hub.Refresh(guild.Id, "voice", TimeSpan.FromSeconds(10));
         var writes = new List<Task>();
         lock (gate)
         {

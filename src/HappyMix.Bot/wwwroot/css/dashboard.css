@@ -3030,3 +3030,22 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-collapsed .hm-side__count { position: absolute; top: .1rem; right: .1rem; min-width: 1rem; height: 1rem; padding: 0 .2rem; font-size: .6rem; }
 .hm-gtabs__count { margin-left: .35rem; color: var(--hm-text-subtle); font-variant-numeric: tabular-nums; }
 .hm-newcomers .hm-roster__actions form { margin: 0; }
+
+/* ---------- Bell: notices in the side panel, and the note after a release ---------- */
+.hm-bell > summary { position: relative; }
+.hm-bell__count { position: absolute; top: .1rem; right: .05rem; min-width: 1.05rem; height: 1.05rem; padding: 0 .25rem; border-radius: 999px; display: inline-grid; place-items: center;
+    background: var(--hm-danger); color: #fff; font-size: .62rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.hm-bell__count[hidden] { display: none; }
+.hm-bell__panel { width: min(24rem, calc(100vw - 2rem)); max-height: min(30rem, 70vh); overflow-y: auto; }
+.hm-bell__empty { margin: 0; padding: var(--hm-space-3); color: var(--hm-text-subtle); font-size: var(--hm-fs-sm); }
+.hm-bell__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hm-bell__item { display: flex; align-items: flex-start; gap: var(--hm-space-3); padding: var(--hm-space-2) var(--hm-space-3); border-radius: var(--hm-radius-md); color: var(--hm-text); text-decoration: none; font-size: var(--hm-fs-sm); }
+.hm-bell__item:hover { background: var(--hm-surface-2); }
+.hm-bell__item.is-new { background: var(--hm-brand-tint); }
+.hm-bell__icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--hm-surface-2); color: var(--hm-text-muted); }
+.hm-bell__item.is-new .hm-bell__icon { background: var(--hm-brand); color: var(--hm-brand-ink); }
+.hm-bell__icon .hm-icon { width: 1rem; height: 1rem; }
+.hm-bell__text { display: grid; gap: .15rem; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.hm-bell__text time { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-live-note { position: fixed; z-index: 60; right: var(--hm-space-4); bottom: var(--hm-space-4); display: flex; align-items: center; gap: var(--hm-space-3);
+    padding: var(--hm-space-3) var(--hm-space-4); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-lg); background: var(--hm-surface); box-shadow: var(--hm-shadow-lg, 0 8px 24px rgb(0 0 0 / .35)); }

@@ -1,5 +1,6 @@
 @using System.Security.Claims
 @inject HappyMix.Application.Abstractions.Activity.INewcomerStore NewcomerQueue
+@inject HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore NoticeStore
 @{
     bool signedIn = User.Identity?.IsAuthenticated == true;
     string userName = DiscordProfileClaims.Name(User) ?? T["Signed_in"].Value;
@@ -37,7 +38,7 @@
     <script>try { if (localStorage.getItem("hm-side") === "collapsed") document.documentElement.classList.add("hm-collapsed"); } catch (e) { }</script>
     <script src="~/js/dashboard.js" asp-append-version="true" defer></script>
 </head>
-<body class="@(section.Length > 0 ? "hm-sec-" + section : "")">
+<body class="@(section.Length > 0 ? "hm-sec-" + section : "")" data-version="@HappyMix.Bot.Services.LiveHub.Version" data-live-guild="@(side?.GuildId.ToString(System.Globalization.CultureInfo.InvariantCulture))" data-live-updated-text="@T["Live_Updated"]" data-live-reload-text="@T["Live_Reload"]">
 <div class="hm-app">
     @if (signedIn)
     {
@@ -128,6 +129,11 @@
                     @DashboardIcons.Render("guide")<span class="hm-side__text">@T["Info"]</span>
                 </a>
                 <div class="hm-side__prefs">
+                    @if (side is not null && ulong.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out ulong bellUser))
+                    {
+                        var bellInbox = await NoticeStore.InboxAsync(side.GuildId, bellUser, side.CanConfigure, BellModel.Shown);
+                        <partial name="_Bell" model="new BellModel(side.GuildId, bellInbox)" />
+                    }
                     <details class="hm-menu" data-menu>
                         <summary class="hm-side__btn hm-menu__button" title="@T["Theme"]" aria-label="@T["Theme"]: @currentThemeLabel" data-theme-summary>
                             @foreach (var (value, icon, label) in themes)

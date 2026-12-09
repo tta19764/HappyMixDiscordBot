@@ -2070,3 +2070,105 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     for (const bar of bars.querySelectorAll(".hm-chart__bar")) bar.addEventListener("mouseenter", () => show(bar));
     bars.addEventListener("mouseleave", () => show(read));
 }
+
+// Live updates: one event stream per visible tab (closed while the tab is hidden, so open tabs don't use up the browser's
+// connections). "hello" carries the running version: after a release the tab reloads, or asks first if a form has unsaved
+// typing. "notify" reloads the bell; "refresh" reloads the parts of the page marked data-live with that topic.
+(() => {
+    const body = document.body;
+    const guild = body.dataset.liveGuild;
+    if (!guild || !window.EventSource) return;
+    let dirty = false;
+    document.addEventListener("input", event => { if (event.target.closest("form")) dirty = true; });
+    document.addEventListener("submit", () => { dirty = false; });
+
+    const updated = () => {
+        if (!dirty) { location.reload(); return; }
+        if (document.querySelector("[data-live-updated]")) return;
+        const note = document.createElement("div");
+        note.className = "hm-live-note";
+        note.setAttribute("role", "status");
+        note.dataset.liveUpdated = "";
+        note.innerHTML = `<span></span><button class="hm-btn hm-btn--primary" type="button"></button>`;
+        note.querySelector("span").textContent = body.dataset.liveUpdatedText || "HappyMix was updated.";
+        note.querySelector("button").textContent = body.dataset.liveReloadText || "Reload";
+        note.querySelector("button").addEventListener("click", () => location.reload());
+        document.body.append(note);
+    };
+
+    // The bell: opening it marks everything seen; a "notify" loads its count and list again.
+    const bell = () => document.querySelector("[data-bell]");
+    const markRead = () => {
+        const current = bell();
+        const count = current?.querySelector("[data-bell-count]");
+        const form = current?.querySelector("[data-bell-read]");
+        if (!count || count.hidden || !form) return;
+        count.hidden = true;
+        fetch(form.action, { method: "POST", body: new FormData(form), credentials: "same-origin" }).catch(() => {});
+    };
+    document.addEventListener("toggle", event => { if (event.target.matches?.("[data-bell]") && event.target.open) markRead(); }, true);
+    const reloadBell = async () => {
+        const current = bell();
+        if (!current) return;
+        try {
+            const answer = await fetch(current.dataset.url, { credentials: "same-origin" });
+            if (!answer.ok) return;
+            const fresh = new DOMParser().parseFromString(await answer.text(), "text/html").querySelector("[data-bell]");
+            if (!fresh) return;
+            for (const part of ["[data-bell-count]", "[data-bell-panel]"]) {
+                const target = current.querySelector(part), source = fresh.querySelector(part);
+                if (!target || !source) continue;
+                target.innerHTML = source.innerHTML;
+                target.hidden = source.hidden;
+            }
+            current.querySelector("summary")?.setAttribute("aria-label", fresh.querySelector("summary")?.getAttribute("aria-label") ?? "");
+            if (current.open) markRead();
+        } catch { /* try again on the next notice */ }
+    };
+
+    // A live part is left alone while someone is using it (typing, a menu open, a video playing) and tried again later.
+    const busy = element => element.contains(document.activeElement) && document.activeElement !== document.body
+        || element.querySelector("details[open]")
+        || [...element.querySelectorAll("video, audio")].some(media => !media.paused);
+    const pending = new Set();
+    let refreshing = null;
+    const refresh = async () => {
+        const topics = [...pending];
+        const parts = [...document.querySelectorAll("[data-live][id]")]
+            .filter(part => part.dataset.live.split(" ").some(topic => topics.includes(topic)));
+        if (parts.length === 0) { pending.clear(); return; }
+        const free = parts.filter(part => !busy(part));
+        if (free.length === 0) { refreshing = setTimeout(() => { refreshing = null; refresh(); }, 5000); return; }
+        pending.clear();
+        try {
+            const answer = await fetch(location.href, { credentials: "same-origin", headers: { "X-Live": "1" } });
+            if (!answer.ok || answer.redirected) return;
+            const page = new DOMParser().parseFromString(await answer.text(), "text/html");
+            for (const part of free) {
+                const fresh = page.getElementById(part.id);
+                if (fresh) part.innerHTML = fresh.innerHTML;
+            }
+            document.dispatchEvent(new CustomEvent("hm:live-updated"));
+        } catch { /* the next event tries again */ }
+        if (free.length < parts.length) for (const topic of topics) pending.add(topic);
+        if (pending.size > 0 && !refreshing) refreshing = setTimeout(() => { refreshing = null; refresh(); }, 5000);
+    };
+
+    let source = null;
+    const open = () => {
+        if (source) return;
+        source = new EventSource(`/live/${guild}`);
+        source.addEventListener("hello", event => { if (event.data && event.data !== body.dataset.version) updated(); });
+        source.addEventListener("notify", reloadBell);
+        source.addEventListener("refresh", event => {
+            pending.add(event.data);
+            if (!refreshing) refreshing = setTimeout(() => { refreshing = null; refresh(); }, 300);
+        });
+    };
+    const close = () => { source?.close(); source = null; };
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) close();
+        else { open(); reloadBell(); }
+    });
+    if (!document.hidden) open();
+})();

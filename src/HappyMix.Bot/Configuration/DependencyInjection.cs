@@ -85,7 +85,11 @@ public static class DependencyInjection
         services.AddSingleton<IGroupRoleGateway, DiscordGroupRoleGateway>();
         services.AddSingleton<IMemberDirectory, DiscordMemberDirectory>();
         services.AddSingleton<IGuildMemberGateway, DiscordGuildMemberGateway>();
-        services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, DiscordEventNotifier>();
+        services.AddSingleton<LiveHub>();
+        services.AddSingleton<DashboardNotices>();
+        services.AddTransient(typeof(MediatR.IPipelineBehavior<,>), typeof(LiveNoticeBehavior<,>));
+        services.AddSingleton<DiscordEventNotifier>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, NoticingEventNotifier>();
         services.AddSingleton(static provider =>
             new InteractionService(provider.GetRequiredService<DiscordSocketClient>().Rest));
         services.AddHttpClient("Twitch", client => client.Timeout = TimeSpan.FromSeconds(5));
@@ -123,7 +127,7 @@ public static class DependencyInjection
         services.AddSingleton<EventNotificationSettings>();
         services.AddSingleton<PollMessages>();
         services.AddSingleton<DiscordGroupNotifier>();
-        services.AddSingleton<IGroupNotifier>(provider => provider.GetRequiredService<DiscordGroupNotifier>());
+        services.AddSingleton<IGroupNotifier, NoticingGroupNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IRecapPublisher, DiscordRecapPublisher>();
         services.AddSingleton<HappyMix.Application.Esports.IEsportsWeekPublisher, DiscordEsportsWeekPublisher>();
         services.AddHttpClient(HeroEmojis.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(8));
