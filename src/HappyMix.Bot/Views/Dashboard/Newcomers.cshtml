@@ -1,0 +1,139 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Activity
+@model NewcomersPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Newcomers_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "newcomers", true, "Newcomers_Title", T["Newcomers_Lead"]);
+    var zone = TimeZoneInfo.TryFindSystemTimeZoneById(Model.TimeZone, out var found) ? found : TimeZoneInfo.Utc;
+    string Time(DateTimeOffset value) => TimeZoneInfo.ConvertTime(value, zone).ToString("d MMM yyyy, HH:mm", CultureInfo.CurrentCulture);
+    int waiting = Model.Temporary.Count(newcomer => newcomer.Waiting);
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg">
+    <nav class="hm-gtabs" aria-label="@T["Newcomers_Title"]">
+        <a href="@Model.Url("queue")" aria-current="@(Model.View == "queue" ? "page" : "false")">@T["Newcomers_View_queue"] <span class="hm-gtabs__count">@Model.Queue.Count</span></a>
+        <a href="@Model.Url("temporary")" aria-current="@(Model.View == "temporary" ? "page" : "false")">@T["Newcomers_View_temporary"] <span class="hm-gtabs__count">@Model.Temporary.Count</span></a>
+    </nav>
+
+    @if (!Model.QueueOn)
+    {
+        <p class="hm-callout">@T["Newcomers_Off"]</p>
+    }
+    @if (!Model.CanKick)
+    {
+        <p class="hm-callout">@T["Newcomers_NoKick"]</p>
+    }
+
+    @if (Model.View == "queue")
+    {
+        <section class="hm-card hm-stack" aria-labelledby="queue-title">
+            <div>
+                <h2 id="queue-title">@T["Newcomers_QueueTitle"]</h2>
+                <p class="hm-help">@T["Newcomers_QueueHelp"]</p>
+            </div>
+            @if (Model.Queue.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Newcomers_QueueEmpty"]</p>
+            }
+            else
+            {
+                <ul class="hm-roster hm-newcomers">
+                    @foreach (var newcomer in Model.Queue)
+                    {
+                        bool voice = Model.InVoice.Contains(newcomer.UserId);
+                        <li class="hm-roster__item">
+                            <partial name="_NewcomerWho" model="newcomer" />
+                            <div class="hm-roster__who">
+                                <span class="hm-roster__name">@newcomer.Name
+                                    @if (voice) { <span class="hm-badge hm-badge--mint">@T["Newcomers_InVoice"]</span> }
+                                    @if (newcomer.WasTemporary) { <span class="hm-badge hm-badge--warn">@T["Newcomers_WasTemporary"]</span> }
+                                </span>
+                                <span class="hm-roster__sub">@(newcomer.Username is { } username ? "@" + username + " · " : "")@T["Newcomers_Joined", Time(newcomer.JoinedAt)]</span>
+                            </div>
+                            <div class="hm-roster__actions">
+                                <form method="post" action="/newcomers/@Model.GuildId/@newcomer.UserId/regular" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <button class="hm-btn">@DashboardIcons.Render("check")<span class="hm-btn__label">@T["Newcomers_Regular"]</span></button>
+                                </form>
+                                @{
+                                    var temporary = new ConfirmModel(T["Newcomers_Temporary"], voice ? T["Newcomers_TemporaryVoiceQuestion", newcomer.Name] : T["Newcomers_TemporaryQuestion", newcomer.Name],
+                                        $"/newcomers/{Model.GuildId}/{newcomer.UserId}/temporary", T["Newcomers_Temporary"], Icon: null, Inline: true);
+                                }
+                                <partial name="_Confirm" model="temporary" />
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="hm-card hm-stack" aria-labelledby="temp-title">
+            <div>
+                <h2 id="temp-title">@T["Newcomers_TemporaryTitle"]</h2>
+                <p class="hm-help">@T["Newcomers_TemporaryHelp"]</p>
+            </div>
+            @if (Model.Temporary.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Newcomers_TemporaryEmpty"]</p>
+            }
+            else
+            {
+                <ul class="hm-roster hm-newcomers">
+                    @foreach (var newcomer in Model.Temporary)
+                    {
+                        bool voice = Model.InVoice.Contains(newcomer.UserId);
+                        <li class="hm-roster__item">
+                            <partial name="_NewcomerWho" model="newcomer" />
+                            <div class="hm-roster__who">
+                                <span class="hm-roster__name">@newcomer.Name
+                                    @if (newcomer.RemovedAt is not null)
+                                    {
+                                        <span class="hm-badge">@(newcomer.LeftThemself ? T["Newcomers_LeftThemself"] : T["Newcomers_RemovedBadge"])</span>
+                                    }
+                                    else if (newcomer.Error is not null)
+                                    {
+                                        <span class="hm-badge hm-badge--danger">@T["Newcomers_Failed"]</span>
+                                    }
+                                    else if (voice)
+                                    {
+                                        <span class="hm-badge hm-badge--mint">@T["Newcomers_WaitingBadge"]</span>
+                                    }
+                                </span>
+                                <span class="hm-roster__sub">@(newcomer.Username is { } username ? "@" + username + " · " : "")@(newcomer.RemovedAt is { } removed
+                                    ? T["Newcomers_GoneAt", Time(removed)] : newcomer.DecidedAt is { } decided ? T["Newcomers_MarkedAt", Time(decided)] : "")@(newcomer.Error == "missing-permissions" ? " · " + T["Newcomers_NoKickShort"] : newcomer.Error is { } error ? " · " + error : "")</span>
+                            </div>
+                            @if (newcomer.Waiting)
+                            {
+                                <div class="hm-roster__actions">
+                                    <form method="post" action="/newcomers/@Model.GuildId/@newcomer.UserId/regular" asp-antiforgery="false">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="back" value="temporary">
+                                        <button class="hm-btn hm-btn--ghost">@T["Newcomers_Keep"]</button>
+                                    </form>
+                                    @{
+                                        var remove = new ConfirmModel(T["Newcomers_RemoveNow"], T["Newcomers_RemoveNowQuestion", newcomer.Name],
+                                            $"/newcomers/{Model.GuildId}/{newcomer.UserId}/remove", T["Newcomers_RemoveNow"], Inline: true,
+                                            Fields: new Dictionary<string, string> { ["back"] = "temporary" });
+                                    }
+                                    <partial name="_Confirm" model="remove" />
+                                </div>
+                            }
+                        </li>
+                    }
+                </ul>
+                @if (waiting > 0)
+                {
+                    <p class="hm-help">@T["Newcomers_WaitingHelp"]</p>
+                }
+            }
+        </section>
+    }
+</div>

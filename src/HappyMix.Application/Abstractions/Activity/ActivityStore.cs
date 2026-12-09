@@ -45,6 +45,9 @@ public interface IActivityStore
     /// <summary>One member's activity per UTC day since <paramref name="since"/>.</summary>
     Task<IReadOnlyList<ActivityDay>> MemberDaysAsync(ulong guildId, ulong userId, DateTimeOffset since, CancellationToken cancellationToken = default);
 
+    /// <summary>Deletes everything counted for one member in a server (a temporary member never shows in the stats).</summary>
+    Task ForgetMemberAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
+
     /// <summary>Drops the rows of channels that were deleted, so they leave the lists.</summary>
     Task ForgetChannelsAsync(ulong guildId, IReadOnlyCollection<ulong> channelIds, CancellationToken cancellationToken = default);
 }

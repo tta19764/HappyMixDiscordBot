@@ -73,7 +73,9 @@ public static class DependencyInjection
                 // The same two let Outplayed clip links posted in public channels go into the clip library.
                 | (OutplayedClipWatcher.Enabled(configuration) ? GatewayIntents.GuildMessages | GatewayIntents.MessageContent : GatewayIntents.None)
                 // GuildMessages (not privileged) lets Activity count messages per member and channel; the text isn't read.
-                | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None),
+                | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None)
+                // GuildMembers (privileged: "Server Members Intent" in the Developer Portal) tells the join queue who joins and leaves.
+                | (NewcomerWatcher.Enabled(configuration) ? GatewayIntents.GuildMembers : GatewayIntents.None),
             LogGatewayIntentWarnings = true
         });
 
@@ -107,7 +109,10 @@ public static class DependencyInjection
         services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
-        services.AddHostedService<ActivityTracker>();
+        services.AddSingleton<ActivityTracker>();
+        services.AddHostedService(provider => provider.GetRequiredService<ActivityTracker>());
+        services.AddSingleton<NewcomerWatcher>();
+        services.AddHostedService(provider => provider.GetRequiredService<NewcomerWatcher>());
         services.AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway, DiscordGameNewsGateway>();
         services.AddSingleton<DiscordLiveNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());

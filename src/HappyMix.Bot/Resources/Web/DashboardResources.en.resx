@@ -3485,4 +3485,40 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Activity_ByBots" xml:space="preserve"><value>By bots</value></data>
 <data name="Activity_ChartSum" xml:space="preserve"><value>Total</value></data>
 <data name="Activity_ChartPeriod" xml:space="preserve"><value>Whole period · {0} a day</value></data>
+<data name="Newcomers_Title" xml:space="preserve"><value>Newcomers</value></data>
+<data name="Newcomers_Lead" xml:space="preserve"><value>Decide whether people who join stay as regular members or are temporary guests.</value></data>
+<data name="Newcomers_View_queue" xml:space="preserve"><value>Queue</value></data>
+<data name="Newcomers_View_temporary" xml:space="preserve"><value>Temporary</value></data>
+<data name="Newcomers_Off" xml:space="preserve"><value>The join queue is off on this bot (Newcomers__Queue=false), so new joins aren’t added.</value></data>
+<data name="Newcomers_NoKick" xml:space="preserve"><value>The bot doesn’t have the Kick Members permission, so it can’t remove temporary members.</value></data>
+<data name="Newcomers_NoKickShort" xml:space="preserve"><value>the bot can’t kick this member</value></data>
+<data name="Newcomers_QueueTitle" xml:space="preserve"><value>Waiting for a decision</value></data>
+<data name="Newcomers_QueueHelp" xml:space="preserve"><value>Everyone who joins lands here. Regular members stay. Temporary ones are removed from the server right away, or when they leave voice if they’re in it, and never count in the activity stats.</value></data>
+<data name="Newcomers_QueueEmpty" xml:space="preserve"><value>Nobody is waiting.</value></data>
+<data name="Newcomers_InVoice" xml:space="preserve"><value>In voice</value></data>
+<data name="Newcomers_WasTemporary" xml:space="preserve"><value>Was temporary before</value></data>
+<data name="Newcomers_Joined" xml:space="preserve"><value>joined {0}</value></data>
+<data name="Newcomers_Regular" xml:space="preserve"><value>Regular</value></data>
+<data name="Newcomers_Temporary" xml:space="preserve"><value>Temporary</value></data>
+<data name="Newcomers_TemporaryQuestion" xml:space="preserve"><value>Mark {0} as temporary? They’ll be removed from the server now, and their activity is deleted.</value></data>
+<data name="Newcomers_TemporaryVoiceQuestion" xml:space="preserve"><value>Mark {0} as temporary? They’re in voice: they’ll be removed from the server as soon as they leave it. Their activity is deleted.</value></data>
+<data name="Newcomers_TemporaryTitle" xml:space="preserve"><value>Temporary members</value></data>
+<data name="Newcomers_TemporaryHelp" xml:space="preserve"><value>Everyone marked temporary: still waiting to leave voice, removed, or gone on their own. None of them count in the activity stats.</value></data>
+<data name="Newcomers_TemporaryEmpty" xml:space="preserve"><value>No temporary members yet.</value></data>
+<data name="Newcomers_LeftThemself" xml:space="preserve"><value>Left on their own</value></data>
+<data name="Newcomers_RemovedBadge" xml:space="preserve"><value>Removed</value></data>
+<data name="Newcomers_Failed" xml:space="preserve"><value>Couldn’t remove</value></data>
+<data name="Newcomers_WaitingBadge" xml:space="preserve"><value>Waiting to leave voice</value></data>
+<data name="Newcomers_GoneAt" xml:space="preserve"><value>gone {0}</value></data>
+<data name="Newcomers_MarkedAt" xml:space="preserve"><value>marked {0}</value></data>
+<data name="Newcomers_Keep" xml:space="preserve"><value>Keep as regular</value></data>
+<data name="Newcomers_RemoveNow" xml:space="preserve"><value>Remove now</value></data>
+<data name="Newcomers_RemoveNowQuestion" xml:space="preserve"><value>Remove {0} from the server now, even if they’re in voice?</value></data>
+<data name="Newcomers_WaitingHelp" xml:space="preserve"><value>Members waiting to leave voice are removed as soon as they leave. Until then nothing they do is counted.</value></data>
+<data name="Newcomers_KeptRegular" xml:space="preserve"><value>{0} stays as a regular member.</value></data>
+<data name="Newcomers_Removed" xml:space="preserve"><value>{0} was removed from the server.</value></data>
+<data name="Newcomers_WaitingVoice" xml:space="preserve"><value>{0} is temporary and will be removed when they leave voice.</value></data>
+<data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Couldn’t remove {0}. Check that the bot has Kick Members and its role is above theirs.</value></data>
+<data name="Newcomers_Stale" xml:space="preserve"><value>That member was already decided or isn’t in the server any more.</value></data>
+<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} waiting for a decision</value></data>
 </root>

@@ -254,6 +254,7 @@ public static class DashboardIcons
         ["phasmo-spiritbox"] = ["M4 9h16v11H4z", "M7 9l9-5", "M7 13h5", "M7 16h5", "M15 13h2v3h-2z"],
         ["cross"] = ["M6 6l12 12", "M18 6 6 18"],
         ["more"] = ["M5 12h1", "M11.5 12h1", "M18 12h1"],
+        ["user-plus"] = ["M3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1", "M10 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8", "M19 7v6", "M16 10h6"],
         ["external"] = ["M14 4h6v6", "M20 4l-9 9", "M17 14v6H4V7h6"],
         // Small marks used inside controls and lists
         ["check"] = ["M5 12l5 5 9-10"],
@@ -389,6 +390,7 @@ public static class SideNavOrder
     [
         new("settings", "settings", "Settings", "settings"),
         new("activity", "activity", "Activity_Title", "stats"),
+        new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
         new("links", "links", "Linked_accounts", "links", "/admin"),
         new("logs", "logs", "Logs_Title", "logs")
     ];

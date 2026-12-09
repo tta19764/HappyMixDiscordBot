@@ -64,7 +64,7 @@ public sealed partial class DashboardController
 
     [HttpGet("/activity/{guildId}")]
     public async Task<IActionResult> Activity(ulong guildId, string? view, string? range, int? idle, [FromServices] IActivityStore activity,
-        [FromServices] TimeProvider time)
+        [FromServices] TimeProvider time, [FromServices] HappyMix.Bot.Services.NewcomerWatcher newcomers)
     {
         if (await GetAdministratorAsync(guildId) is not { } guild)
             return await ActivityForbiddenAsync(guildId);
@@ -78,7 +78,9 @@ public sealed partial class DashboardController
         var cancel = HttpContext.RequestAborted;
         var memberTotals = (await activity.MembersAsync(guildId, since, cancel)).ToDictionary(total => total.Id);
         var channelTotals = (await activity.ChannelsAsync(guildId, since, cancel)).ToDictionary(total => total.Id);
-        var (users, available) = await GuildUsersAsync(guild, cancel);
+        var (allUsers, available) = await GuildUsersAsync(guild, cancel);
+        // Temporary members still waiting to leave voice don't count anywhere in the stats.
+        var users = allUsers.Where(user => !newcomers.IsTemporary(guildId, user.Id)).ToArray();
 
         var members = users.Select(user =>
         {

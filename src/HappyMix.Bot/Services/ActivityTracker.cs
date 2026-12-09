@@ -25,6 +25,24 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
 
     public static bool Enabled(IConfiguration configuration) => configuration.GetValue("Activity:Track", true);
 
+    /// <summary>Members whose activity isn't counted (temporary members), by server and member; set by the join queue.</summary>
+    public Func<ulong, ulong, bool> Skip { get; set; } = (_, _) => false;
+
+    /// <summary>
+    /// Drops a member's open voice stretches without saving them, and the channel's own stretch when nobody else is there,
+    /// so a member marked temporary leaves no trace.
+    /// </summary>
+    public void Forget(ulong guildId, ulong userId)
+    {
+        lock (gate)
+        {
+            muted.TryRemove((guildId, userId), out _);
+            if (sessions.TryRemove((guildId, userId), out var open)
+                && !sessions.Any(item => item.Key.Guild == guildId && item.Value.Channel == open.Channel))
+                occupied.TryRemove((guildId, open.Channel), out _);
+        }
+    }
+
     public Task StartAsync(CancellationToken cancellationToken)
     {
         if (!Enabled(configuration))
@@ -59,7 +77,7 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         var now = clock.GetUtcNow();
         lock (gate)
             foreach (var channel in guild.VoiceChannels.Where(channel => channel.Id != guild.AFKChannel?.Id))
-                foreach (var user in channel.ConnectedUsers.Where(user => !user.IsBot))
+                foreach (var user in channel.ConnectedUsers.Where(user => !user.IsBot && !Skip(guild.Id, user.Id)))
                 {
                     sessions.TryAdd((guild.Id, user.Id), (channel.Id, now));
                     occupied.TryAdd((guild.Id, channel.Id), now);
@@ -86,6 +104,11 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         var guild = after.VoiceChannel?.Guild ?? before.VoiceChannel?.Guild;
         if (guild is null)
             return Task.CompletedTask;
+        if (Skip(guild.Id, user.Id))
+        {
+            Forget(guild.Id, user.Id);
+            return Task.CompletedTask;
+        }
         var now = clock.GetUtcNow();
         var key = (guild.Id, user.Id);
         var writes = new List<Task>();
@@ -127,6 +150,8 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
         if (message is not SocketUserMessage { Channel: SocketGuildChannel channel })
             return Task.CompletedTask;
         // Threads count for their parent channel, so a busy forum or channel shows its threads' messages.
+        if (Skip(channel.Guild.Id, message.Author.Id))
+            return Task.CompletedTask;
         ulong channelId = channel is SocketThreadChannel { ParentChannel: { } parent } ? parent.Id : channel.Id;
         _ = RunAsync(() => store.AddMessageAsync(channel.Guild.Id, message.Author.Id, channelId, message.Timestamp), channel.Guild.Id);
         return Task.CompletedTask;

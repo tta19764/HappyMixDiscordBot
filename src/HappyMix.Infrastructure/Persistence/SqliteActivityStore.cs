@@ -178,6 +178,13 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.VoiceSeconds, (int)row.Messages, (int)row.People,
         Math.Min(row.MutedSeconds, row.VoiceSeconds), (int)Math.Min(row.BotMessages, row.Messages))).ToArray();
 
+    public async Task ForgetMemberAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"DELETE FROM ActivityDaily WHERE GuildId = {Id(guildId)} AND UserId = {Id(userId)}", cancellationToken);
+    }
+
     public async Task ForgetChannelsAsync(ulong guildId, IReadOnlyCollection<ulong> channelIds, CancellationToken cancellationToken = default)
     {
         if (channelIds.Count == 0)
