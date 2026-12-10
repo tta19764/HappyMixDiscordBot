@@ -31,7 +31,7 @@
                 {
                     // Dates are kept as yyyy-MM-dd and shown in the reader's language.
                     object[] args = notice.Args.Select(arg => DateOnly.TryParseExact(arg, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day)
-                        ? day.ToString("d MMMM", CultureInfo.CurrentCulture) : (object)arg).ToArray();
+                        ? day.ToString("d MMMM", CultureInfo.CurrentCulture) : arg.StartsWith("Title_", StringComparison.Ordinal) ? T[arg].Value : (object)arg).ToArray();
                     string text = T["Notice_" + notice.Kind, args].Value;
                     <li>
                         <a class="hm-bell__item @(notice.Id > inbox.ReadUpTo ? "is-new" : "")" href="@(notice.Url ?? "#")">

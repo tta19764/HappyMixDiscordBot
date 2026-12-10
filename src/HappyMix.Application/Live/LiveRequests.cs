@@ -46,6 +46,8 @@ public static class LiveRules
     public static readonly TimeSpan Cooldown = TimeSpan.FromHours(2);
     /// <summary>How long ended sessions are kept for the Live tab.</summary>
     public static readonly TimeSpan Retention = TimeSpan.FromDays(14);
+    /// <summary>The longest part of one play session counted as game time on the leaderboard.</summary>
+    public static readonly TimeSpan MaxCountedSession = TimeSpan.FromHours(12);
     public const int MaxGameLength = 120;
     /// <summary>
     /// Someone with hours set this close to now is free only inside them. Without hours this close, nothing is known,
@@ -56,7 +58,7 @@ public static class LiveRules
 
 internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IAccountLinkStore accountLinks, IPlayerGameStore players,
     ISteamDirectory steam, IEnumerable<ILiveNotifier> notifiers, IClock clock, ISender sender, IEnumerable<IAvailabilityStore> availability,
-    IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet) :
+    IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet, IEnumerable<HappyMix.Application.Abstractions.Activity.ILeaderboardStore> leaderboard) :
     IQueryHandler<GetGroupLiveQuery, GroupLive>, ICommandHandler<SetLiveSharingCommand, GroupLive>, ICommandHandler<SetLiveChannelCommand, GroupLive>,
     ICommandHandler<ReportPlayingCommand, int>, IQueryHandler<GetLiveSharersQuery, IReadOnlyList<ulong>>, ICommandHandler<SyncSteamPlayingCommand, int>
 {
@@ -98,7 +100,13 @@ internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IA
         if (open is not null && game is not null && GameKeys.Normalize(open.Game) == GameKeys.Normalize(game))
             return 0;
         if (open is not null)
+        {
             await store.EndAsync(open.Id, now);
+            // A missed "stopped playing" can leave a session open for days; at most 12 hours of it count.
+            var counted = open.StartedAt > now - LiveRules.MaxCountedSession ? open.StartedAt : now - LiveRules.MaxCountedSession;
+            foreach (var times in leaderboard) // optional: tests without a database leave it out
+                await times.AddGameTimeAsync(open.UserId, open.Game, counted, now, cancellationToken);
+        }
         if (game is null)
             return 0;
         await store.StartAsync(command.UserId, game, command.Source, now);

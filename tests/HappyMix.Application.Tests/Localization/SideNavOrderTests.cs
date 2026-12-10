@@ -21,7 +21,7 @@ public sealed class SideNavOrderTests
         var order = SideNavOrder.Parse("votes. groups.hacker.votes..logs");
         Assert.Equal(["votes", "groups", "logs"], order);
         // Links not in the saved order keep their default slots; the saved ones fill the rest in their saved order.
-        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "clips", "votes", "my-games", "groups", "profile"],
+        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "clips", "votes", "my-games", "leaderboard", "groups", "profile"],
             Keys(SideNavOrder.Apply(SideNavOrder.Server, order)));
         Assert.Equal(["settings", "activity", "newcomers", "links", "logs"], Keys(SideNavOrder.Apply(SideNavOrder.Admin, order))); // only one of two saved: no change
     }
@@ -30,7 +30,7 @@ public sealed class SideNavOrderTests
     public void MovesStayWithinTheirPartOfThePanel()
     {
         var moved = SideNavOrder.Move([], "groups", -1);
-        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "groups", "clips", "my-games", "votes", "profile", "settings", "activity", "newcomers", "links", "logs"], moved);
+        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "groups", "clips", "my-games", "leaderboard", "votes", "profile", "settings", "activity", "newcomers", "links", "logs"], moved);
         // The first server link can't go up, the last can't go into the admin part.
         Assert.Equal(moved, SideNavOrder.Move(moved, "availability", -1));
         Assert.Equal(moved, SideNavOrder.Move(moved, "profile", 1));

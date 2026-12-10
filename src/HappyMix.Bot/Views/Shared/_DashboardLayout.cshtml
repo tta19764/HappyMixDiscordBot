@@ -93,10 +93,18 @@
                         </div>
                         @if (side.CanConfigure)
                         {
-                            <div class="hm-side__group" style="margin-top: var(--hm-space-3)">
-                                <span class="hm-side__label">@T["Side_Admin"]</span>
+                            int queued = await NewcomerQueue.PendingCountAsync(side.GuildId);
+                            bool inAdmin = adminLinks.Any(link => link.Key == section);
+                            <details class="hm-side__group hm-side__fold-group" style="margin-top: var(--hm-space-3)" open data-side-group="admin" data-side-here="@(inAdmin ? "true" : null)">
+                                <summary class="hm-side__labelrow hm-side__group-head">
+                                    <span class="hm-side__label">@T["Side_Admin"]</span>
+                                    @if (queued > 0)
+                                    {
+                                        <span class="hm-side__count hm-side__group-count" title="@T["Newcomers_Waiting", queued]">@queued</span>
+                                    }
+                                    @DashboardIcons.Render("chevron", cssClass: "hm-side__group-chev")
+                                </summary>
                                 <div class="hm-side__nav" data-nav-group="admin">
-                                    @{ int queued = await NewcomerQueue.PendingCountAsync(side.GuildId); }
                                     @foreach (var link in adminLinks)
                                     {
                                         <div class="hm-side__item" data-nav-key="@link.Key">
@@ -114,7 +122,7 @@
                                     </div>
                                     }
                                 </div>
-                            </div>
+                            </details>
                         }
                         <div class="hm-side__reorder">
                             <p class="hm-side__reorder-help">@T["Nav_Reorder_Help"]</p>
@@ -123,7 +131,6 @@
                     </nav>
                 }
             </div>
-            <div class="hm-side__spacer"></div>
             <div class="hm-side__collapsible hm-side__foot">
                 <a class="hm-side__link" href="/info@(side is null ? "" : "?guildId=" + side.GuildId)" title="@T["Info"]" aria-current="@(Context.Request.Path == "/info" ? "page" : null)">
                     @DashboardIcons.Render("guide")<span class="hm-side__text">@T["Info"]</span>
@@ -170,8 +177,17 @@
                             }
                         </form>
                     </details>
+                    <button class="hm-side__btn hm-side__fold" type="button" data-side-toggle aria-expanded="true" title="@T["Side_Collapse"]" aria-label="@T["Side_Collapse"]">
+                        <span class="hm-side__collapse">@DashboardIcons.Render("collapse")</span><span class="hm-side__expand">@DashboardIcons.Render("expand")</span>
+                        <span class="hm-side__text" data-side-label data-collapse="@T["Side_Collapse"]" data-expand="@T["Side_Expand"]">@T["Side_Collapse"]</span>
+                    </button>
                 </div>
                 <div class="hm-side__user">
+                    @{ bool cardable = side is not null && ulong.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out ulong cardUser); }
+                    @if (cardable)
+                    {
+                        @:<button type="button" class="hm-who" data-member-card="/members/@side!.GuildId/@User.FindFirstValue(ClaimTypes.NameIdentifier)/card" aria-haspopup="dialog" title="@userName">
+                    }
                     <span class="hm-side__avatar" aria-hidden="true">
                         @if (avatarUrl is not null)
                         {
@@ -182,7 +198,15 @@
                             @DashboardIcons.Initials(userName)[..1]
                         }
                     </span>
-                    <span class="hm-side__name">@userName</span>
+                    @if (cardable)
+                    {
+                        <span class="hm-side__name">@userName<span class="hm-side__role">@(side!.CanConfigure ? T["Card_Admin"] : T["Card_Member"])</span></span>
+                        @:</button>
+                    }
+                    else
+                    {
+                        <span class="hm-side__name">@userName</span>
+                    }
                     <form action="/account/sync" method="post" asp-antiforgery="false">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="returnUrl" value="@returnUrl">
@@ -193,10 +217,6 @@
                         <button class="hm-side__btn" title="@T["Sign_out"]" aria-label="@T["Sign_out"]">@DashboardIcons.Render("logout")</button>
                     </form>
                 </div>
-                <button class="hm-side__btn hm-side__fold" type="button" data-side-toggle aria-expanded="true">
-                    <span class="hm-side__collapse">@DashboardIcons.Render("collapse")</span><span class="hm-side__expand">@DashboardIcons.Render("expand")</span>
-                    <span class="hm-side__text" data-side-label data-collapse="@T["Side_Collapse"]" data-expand="@T["Side_Expand"]">@T["Side_Collapse"]</span>
-                </button>
             </div>
         </aside>
     }

@@ -1,0 +1,23 @@
+namespace HappyMix.Application.Abstractions.Activity;
+
+/// <summary>Time a member spent in games from <c>from</c> on, and the game they played most in that time.</summary>
+public sealed record GameTime(ulong UserId, long Seconds, string? TopGame);
+
+/// <summary>A weekly title: the week's leader in one leaderboard category (<see cref="Kind"/>), with the winning value as text.</summary>
+public sealed record MemberTitle(ulong GuildId, ulong UserId, string Kind, DateOnly WeekStart, string Value, DateTimeOffset At);
+
+/// <summary>Game time per member and day (kept for good, unlike play sessions) and the weekly titles each server awarded.</summary>
+public interface ILeaderboardStore
+{
+    /// <summary>Adds a finished play session, split over the UTC days it covered.</summary>
+    Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, CancellationToken cancellationToken = default);
+
+    /// <summary>Total game time of these members from the UTC day <paramref name="from"/> on (all of it when null).</summary>
+    Task<IReadOnlyList<GameTime>> GameTimeAsync(IReadOnlyCollection<ulong> userIds, DateOnly? from, CancellationToken cancellationToken = default);
+
+    /// <summary>Saves a title; false when the server already gave this kind of title for that week.</summary>
+    Task<bool> AwardAsync(MemberTitle title, CancellationToken cancellationToken = default);
+
+    /// <summary>A server's titles, newest first; only one member's when <paramref name="userId"/> is set.</summary>
+    Task<IReadOnlyList<MemberTitle>> TitlesAsync(ulong guildId, ulong? userId = null, CancellationToken cancellationToken = default);
+}

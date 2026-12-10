@@ -178,6 +178,11 @@ public static class DependencyInjection
             scheduler.AddTrigger(trigger => trigger.ForJob(esportsWeekKey).StartAt(DateBuilder.FutureDate(7, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
 
+            JobKey titlesKey = new("award-weekly-titles");
+            scheduler.AddJob<AwardWeeklyTitlesJob>(job => job.WithIdentity(titlesKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(titlesKey).StartAt(DateBuilder.FutureDate(8, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(20).RepeatForever()));
+
             JobKey digestKey = new("post-weekly-digests");
             scheduler.AddJob<PostWeeklyDigestsJob>(job => job.WithIdentity(digestKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(digestKey).StartAt(DateBuilder.FutureDate(6, IntervalUnit.Minute))

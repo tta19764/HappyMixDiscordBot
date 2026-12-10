@@ -233,6 +233,7 @@ public static class DashboardIcons
         ["pencil"] = ["M4 20h4L19 9l-4-4L4 16z", "M13 7l4 4"],
         ["alert"] = ["M12 4l9 16H3z", "M12 10v4", "M12 17v1"],
         ["trophy"] = ["M7 4h10v6a5 5 0 0 1-10 0z", "M7 6H4v3h3", "M17 6h3v3h-3", "M12 15v4", "M8 20h8"],
+        ["podium"] = ["M9 20V8h6v12", "M3 20v-7h6", "M15 20v-4h6v4", "M2 20h20", "M12 4v1"],
         ["shield"] = ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
         ["map"] = ["M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z", "M9 4v14", "M15 6v14"],
         ["bolt"] = ["M13 2 4 14h7l-1 8 9-12h-7z"],
@@ -382,6 +383,7 @@ public static class SideNavOrder
         new("clips", "clips", "Clips_Title", "films"),
         new("groups", "groups", "Groups", "groups"),
         new("my-games", "games", "Games_Title", "games"),
+        new("leaderboard", "leaderboard", "Lb_Title", "podium"),
         new("votes", "votes", "Polls_Title", "votes"),
         new("profile", "profile", "Profile_Title", "user")
     ];

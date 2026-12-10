@@ -400,6 +400,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.29 leaderboard, weekly titles, member card, compact side panel
+
+- `/leaderboard/{guild}` (`GetLeaderboardQuery`): week (Monday in the server zone) and all-time rankings for voice with the mic on and messages (`ActivityDaily`), game time (`GameDaily`, filled when a play session ends, at most 12 hours per session) and Dota 2 winrate (stats sharers; 5 matches a week from `PlayerMatches`, 10 overall from the cached profile). Bots and temporary members are left out.
+- `AwardWeeklyTitlesJob` (every 20 minutes) gives each week's leader a title on Sunday from 23:00 (`MemberTitles`, one per server, kind and week) and a `TitleWon` bell notice. All-time #1s hold a title live. `_Titles` shows them on the profile and on `/members/{guild}/{user}`.
+- `[data-member-card]` opens `/members/{guild}/{user}/card`: role, free now/later (availability board ranges), Discord "Playing" status, voice channel, profile link.
+- Side panel: the footer stays at the bottom (links scroll), bell/theme/language/collapse are one row of icon buttons, and the Admin group is a `<details>` remembered in localStorage.
+
 ### v0.1.28 join queue, temporary members, bell and live updates
 
 - `NewcomerWatcher` (GuildMembers intent, `Newcomers:Queue`, on by default) puts every non-bot join into `Newcomers` (pending, regular, temporary, left). `/newcomers/{guild}` (Queue, Temporary) decides; temporary members are kicked at once or on leaving voice, their `ActivityDaily` rows are deleted and `ActivityTracker.Skip` ignores them. Rejoining after being temporary sets `WasTemporary`; joins from the last 3 days are caught up when a server comes online.

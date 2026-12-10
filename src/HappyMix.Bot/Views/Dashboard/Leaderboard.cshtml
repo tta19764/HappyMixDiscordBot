@@ -1,0 +1,98 @@
+@model LeaderboardPage
+@using HappyMix.Application.Activity
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Lb_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "leaderboard", Model.CanConfigure, "Lb_Title",
+        T["Lb_Lead", LeaderboardRules.WeekMatches, LeaderboardRules.AllTimeMatches]);
+    string Text(string key, object[] args) => T[key, args].Value;
+    string baseUrl = $"/leaderboard/{Model.GuildId}";
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    string week = T["Lb_WeekRange", Model.Data.WeekStart.ToString("d MMM", culture), Model.Data.WeekStart.AddDays(6).ToString("d MMM", culture)].Value;
+    var ranking = Model.Data.Board(Model.Board) is var shown && Model.Week ? shown.Week : shown.AllTime;
+    long top = ranking.Count > 0 ? Math.Max(1, (long)ranking[0].Score) : 1;
+}
+<partial name="_ServerNav" model="nav" />
+
+<div class="hm-stack hm-stack--lg">
+    @foreach (bool isWeek in new[] { true, false })
+    {
+        <section aria-labelledby="lb-@(isWeek ? "week" : "all")">
+            <div class="hm-lb__head">
+                <h2 id="lb-@(isWeek ? "week" : "all")">@(isWeek ? T["Lb_Week"] : T["Lb_AllTime"])</h2>
+                <span>@(isWeek ? week : T["Lb_AllTimeHelp"].Value)</span>
+            </div>
+            <div class="hm-lb__leaders">
+                @foreach (var board in Model.Data.Boards)
+                {
+                    var list = isWeek ? board.Week : board.AllTime;
+                    var leader = board.Leader(isWeek);
+                    int mine = LeaderboardPage.Place(list, Model.Me);
+                    <a class="hm-lb__leader" href="@baseUrl?board=@LeaderboardPage.Slug(board.Kind)&period=@(isWeek ? "week" : "all")#lb-ranking">
+                        <span class="hm-lb__kind">@DashboardIcons.Render(LeaderboardPage.Icon(board.Kind))@T[$"Title_{board.Kind}_{(isWeek ? "week" : "all")}"]</span>
+                        @if (leader is not null)
+                        {
+                            var who = Model.Names.Get(leader.UserId);
+                            <span class="hm-lb__who">
+                                <partial name="_Avatar" model="new AvatarModel(who, who.DisplayName)" />
+                                <span><b>@who.DisplayName</b><small>@LeaderboardPage.Value(board.Kind, leader, Text)@(board.Kind == LeaderboardKind.Games && leader.Detail is { } game ? " · " + game : "")</small></span>
+                                <span class="hm-lb__cup">@DashboardIcons.Render("trophy")</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="hm-lb__nobody">@T["Lb_Nobody"]</span>
+                        }
+                        <span class="hm-lb__mine">
+                            <span>@T["Lb_You"] <b>@(mine > 0 ? "#" + mine : "—")</b></span>
+                            @if (mine > 1)
+                            {
+                                <span>@LeaderboardPage.Value(board.Kind, list[mine - 1], Text)</span>
+                            }
+                        </span>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="hm-card" id="lb-ranking" aria-label="@T["Lb_Ranking"]">
+        <div class="hm-lb__bar">
+            <nav class="hm-pills" aria-label="@T["Lb_Ranking"]">
+                @foreach (var kind in Enum.GetValues<LeaderboardKind>())
+                {
+                    <a class="hm-pill" href="@baseUrl?board=@LeaderboardPage.Slug(kind)&period=@(Model.Week ? "week" : "all")#lb-ranking" aria-current="@(kind == Model.Board ? "page" : "false")">@DashboardIcons.Render(LeaderboardPage.Icon(kind))@T[$"Lb_Kind_{kind}"]</a>
+                }
+            </nav>
+            <nav class="hm-pills" aria-label="@T["Lb_Period"]">
+                <a class="hm-pill" href="@baseUrl?board=@LeaderboardPage.Slug(Model.Board)&period=week#lb-ranking" aria-current="@(Model.Week ? "page" : "false")">@T["Lb_Week"]</a>
+                <a class="hm-pill" href="@baseUrl?board=@LeaderboardPage.Slug(Model.Board)&period=all#lb-ranking" aria-current="@(!Model.Week ? "page" : "false")">@T["Lb_AllTime"]</a>
+            </nav>
+        </div>
+        @if (ranking.Count == 0)
+        {
+            <p class="hm-help">@T["Lb_Empty"]</p>
+        }
+        else
+        {
+            <ol class="hm-lb__list">
+                @foreach (var (entry, index) in ranking.Take(50).Select((entry, index) => (entry, index)))
+                {
+                    var who = Model.Names.Get(entry.UserId);
+                    <li class="@(entry.UserId == Model.Me ? "is-me" : "")">
+                        <span class="hm-lb__place @(index < 3 ? "hm-lb__place--" + (index + 1) : "")">@(index + 1)</span>
+                        <button type="button" class="hm-who" data-member-card="/members/@Model.GuildId/@entry.UserId/card">
+                            <partial name="_Avatar" model="new AvatarModel(who, who.DisplayName, Small: true)" /><span>@who.DisplayName</span>
+                        </button>
+                        <span class="hm-lb__value">@LeaderboardPage.Value(Model.Board, entry, Text)@(Model.Board == LeaderboardKind.Games && entry.Detail is { } game ? " · " + game : "")</span>
+                        <span class="hm-lb__meter" aria-hidden="true"><i style="width: @(Math.Max(2, (int)(100 * entry.Score / top)))%"></i></span>
+                    </li>
+                }
+            </ol>
+        }
+        @if (Model.Board == LeaderboardKind.Games)
+        {
+            <p class="hm-help">@T["Lb_GamesNote"]</p>
+        }
+    </section>
+</div>

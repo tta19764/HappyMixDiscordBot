@@ -1,0 +1,47 @@
+@model MemberPage
+@using HappyMix.Application.Activity
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = Model.Now.Profile.DisplayName;
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "members", Model.CanConfigure, "Member_Title", T["Member_Lead", Model.Now.Profile.DisplayName]);
+    string Text(string key, object[] args) => T[key, args].Value;
+    ulong id = Model.Now.Profile.Id;
+}
+<partial name="_ServerNav" model="nav" />
+
+<div class="hm-split">
+    <div class="hm-stack">
+        <section class="hm-card hm-member" aria-label="@Model.Now.Profile.DisplayName">
+            <partial name="_MemberCard" model="Model.Now" />
+        </section>
+        <partial name="_Titles" model="(Model.GuildId, Model.Now.Titles)" />
+    </div>
+    <section class="hm-card" aria-labelledby="member-places">
+        <div class="hm-card__head"><h2 id="member-places">@DashboardIcons.Render("podium")@T["Member_Places"]</h2></div>
+        <table class="hm-member__places">
+            <thead><tr><th scope="col"></th><th scope="col">@T["Lb_Week"]</th><th scope="col">@T["Lb_AllTime"]</th></tr></thead>
+            <tbody>
+                @foreach (var board in Model.Board.Boards)
+                {
+                    <tr>
+                        <th scope="row">@DashboardIcons.Render(LeaderboardPage.Icon(board.Kind))@T[$"Lb_Kind_{board.Kind}"]</th>
+                        @foreach (var list in new[] { board.Week, board.AllTime })
+                        {
+                            int place = LeaderboardPage.Place(list, id);
+                            <td>
+                                @if (place > 0)
+                                {
+                                    <b>#@place</b> <span class="hm-muted">@LeaderboardPage.Value(board.Kind, list[place - 1], Text)</span>
+                                }
+                                else
+                                {
+                                    <span class="hm-muted">—</span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</div>

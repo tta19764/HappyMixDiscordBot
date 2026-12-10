@@ -3542,8 +3542,58 @@
 <data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} додано до {0}</value></data>
 <data name="Notice_PollStarted" xml:space="preserve"><value>Нове голосування: {0}</value></data>
 <data name="Notice_PollEnded" xml:space="preserve"><value>Голосування завершено: {0}</value></data>
-<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сьогодні день народження в {0} 🎂</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сьогодні день народження в {0}</value></data>
 <data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Ваш кліп {0} тепер серед улюблених сервера</value></data>
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опублікував ваш кліп {0} у {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} почався ({1})</value></data>
+<data name="Lb_Title" xml:space="preserve"><value>Рейтинг</value></data>
+<data name="Lb_Lead" xml:space="preserve"><value>Хто найактивніший на сервері. Боти й тимчасові учасники не враховуються. Вінрейт Dota 2 рахується лише для тих, хто ділиться статистикою, від {0} матчів за тиждень або {1} загалом.</value></data>
+<data name="Lb_Week" xml:space="preserve"><value>Цей тиждень</value></data>
+<data name="Lb_WeekRange" xml:space="preserve"><value>{0} – {1} · лідери тижня отримують титули в неділю з 23:00</value></data>
+<data name="Lb_AllTime" xml:space="preserve"><value>Увесь час</value></data>
+<data name="Lb_AllTimeHelp" xml:space="preserve"><value>Титул тримається, поки ви №1</value></data>
+<data name="Lb_Kind_Voice" xml:space="preserve"><value>Голосовий, мікрофон увімкнено</value></data>
+<data name="Lb_Kind_Messages" xml:space="preserve"><value>Повідомлення</value></data>
+<data name="Lb_Kind_Games" xml:space="preserve"><value>Час в іграх</value></data>
+<data name="Lb_Kind_DotaWinrate" xml:space="preserve"><value>Вінрейт Dota 2</value></data>
+<data name="Lb_Nobody" xml:space="preserve"><value>Поки нікого</value></data>
+<data name="Lb_You" xml:space="preserve"><value>Ви:</value></data>
+<data name="Lb_Ranking" xml:space="preserve"><value>Рейтинг</value></data>
+<data name="Lb_Period" xml:space="preserve"><value>Період</value></data>
+<data name="Lb_Empty" xml:space="preserve"><value>Тут ще ні в кого немає результату.</value></data>
+<data name="Lb_Winrate" xml:space="preserve"><value>{0}% · {1} матчів</value></data>
+<data name="Lb_GamesNote" xml:space="preserve"><value>Час в іграх рахується лише для тих, хто ділиться тим, у що грає (Live у групі), і лише від цього оновлення.</value></data>
+<data name="Title_Voice_week" xml:space="preserve"><value>Голос тижня</value></data>
+<data name="Title_Messages_week" xml:space="preserve"><value>Балакун тижня</value></data>
+<data name="Title_Games_week" xml:space="preserve"><value>Гравець тижня</value></data>
+<data name="Title_DotaWinrate_week" xml:space="preserve"><value>Вінрейт Dota 2 тижня</value></data>
+<data name="Title_Voice_all" xml:space="preserve"><value>Голос сервера</value></data>
+<data name="Title_Messages_all" xml:space="preserve"><value>Балакун сервера</value></data>
+<data name="Title_Games_all" xml:space="preserve"><value>Гравець сервера</value></data>
+<data name="Title_DotaWinrate_all" xml:space="preserve"><value>Найкращий вінрейт Dota 2</value></data>
+<data name="Titles_Heading" xml:space="preserve"><value>Титули</value></data>
+<data name="Titles_None" xml:space="preserve"><value>Титулів поки немає. Очольте категорію рейтингу на тиждень, щоб отримати титул.</value></data>
+<data name="Titles_HeldNow" xml:space="preserve"><value>Тримається зараз · №1 за весь час</value></data>
+<data name="Titles_LastWeek" xml:space="preserve"><value>Останній: {0} – {1} · {2}</value></data>
+<data name="Card_Member" xml:space="preserve"><value>Учасник</value></data>
+<data name="Card_Admin" xml:space="preserve"><value>Адміністратор</value></data>
+<data name="Card_FreeNow" xml:space="preserve"><value>Вільний зараз</value></data>
+<data name="Card_Until" xml:space="preserve"><value>до {0}</value></data>
+<data name="Card_RestOfDay" xml:space="preserve"><value>до кінця дня</value></data>
+<data name="Card_FreeLater" xml:space="preserve"><value>Буде вільний</value></data>
+<data name="Card_FromToday" xml:space="preserve"><value>сьогодні з {0}</value></data>
+<data name="Card_FromTomorrow" xml:space="preserve"><value>завтра з {0}</value></data>
+<data name="Card_NotToday" xml:space="preserve"><value>Сьогодні й завтра більше не вільний</value></data>
+<data name="Card_NoFree" xml:space="preserve"><value>Вільний час не вказано</value></data>
+<data name="Card_Playing" xml:space="preserve"><value>Грає в {0}</value></data>
+<data name="Card_NotPlaying" xml:space="preserve"><value>Не грає</value></data>
+<data name="Card_NotShowing" xml:space="preserve"><value>або не показує</value></data>
+<data name="Card_InVoice" xml:space="preserve"><value>У голосовому:</value></data>
+<data name="Card_NotInVoice" xml:space="preserve"><value>Не в голосовому</value></data>
+<data name="Card_Profile" xml:space="preserve"><value>Профіль</value></data>
+<data name="Card_MyProfile" xml:space="preserve"><value>Мій профіль</value></data>
+<data name="Member_Title" xml:space="preserve"><value>Учасник</value></data>
+<data name="Member_Lead" xml:space="preserve"><value>Чим зайнятий {0}, його титули й місця в рейтингу.</value></data>
+<data name="Member_Places" xml:space="preserve"><value>У рейтингу</value></data>
+<data name="Notice_TitleWon" xml:space="preserve"><value>Ви отримали титул «{0}»</value></data>
 </root>

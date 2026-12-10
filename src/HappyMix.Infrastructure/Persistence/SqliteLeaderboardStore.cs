@@ -1,0 +1,74 @@
+using System.Globalization;
+using HappyMix.Application.Abstractions.Activity;
+using Microsoft.EntityFrameworkCore;
+
+namespace HappyMix.Infrastructure.Persistence;
+
+/// <summary>Game time per day (GameDaily) and weekly titles (MemberTitles).</summary>
+internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext> factory) : ILeaderboardStore
+{
+    public async Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, CancellationToken cancellationToken = default)
+    {
+        if (ended <= started)
+            return;
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string user = Id(userId);
+        for (var from = started.ToUniversalTime(); from < ended;)
+        {
+            var nextDay = new DateTimeOffset(from.UtcDateTime.Date.AddDays(1), TimeSpan.Zero);
+            var to = nextDay < ended ? nextDay : ended;
+            long seconds = (long)(to - from).TotalSeconds;
+            string day = Day(DateOnly.FromDateTime(from.UtcDateTime));
+            if (seconds > 0)
+                await db.Database.ExecuteSqlInterpolatedAsync($"""
+                    INSERT INTO GameDaily (UserId, Day, Game, Seconds) VALUES ({user}, {day}, {game}, {seconds})
+                    ON CONFLICT (UserId, Day, Game) DO UPDATE SET Seconds = Seconds + excluded.Seconds
+                    """, cancellationToken);
+            from = to;
+        }
+    }
+
+    public async Task<IReadOnlyList<GameTime>> GameTimeAsync(IReadOnlyCollection<ulong> userIds, DateOnly? from, CancellationToken cancellationToken = default)
+    {
+        if (userIds.Count == 0)
+            return [];
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var users = userIds.Select(Id).ToHashSet(StringComparer.Ordinal);
+        string since = from is { } day ? Day(day) : "";
+        var rows = await db.Database.SqlQuery<Row>($"""
+            SELECT UserId, Game, SUM(Seconds) AS Seconds FROM GameDaily WHERE Day >= {since} GROUP BY UserId, Game
+            """).ToListAsync(cancellationToken);
+        return rows.Where(row => users.Contains(row.UserId)).GroupBy(row => row.UserId)
+            .Select(member => new GameTime(ulong.Parse(member.Key, CultureInfo.InvariantCulture), member.Sum(row => row.Seconds),
+                member.MaxBy(row => row.Seconds)?.Game))
+            .ToArray();
+    }
+
+    public async Task<bool> AwardAsync(MemberTitle title, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT OR IGNORE INTO MemberTitles (GuildId, Kind, WeekStart, UserId, Value, AwardedUtc)
+            VALUES ({Id(title.GuildId)}, {title.Kind}, {Day(title.WeekStart)}, {Id(title.UserId)}, {title.Value}, {title.At.ToUnixTimeSeconds()})
+            """, cancellationToken) > 0;
+    }
+
+    public async Task<IReadOnlyList<MemberTitle>> TitlesAsync(ulong guildId, ulong? userId = null, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId), user = userId is { } id ? Id(id) : "";
+        var rows = await db.Database.SqlQuery<TitleRow>($"""
+            SELECT GuildId, Kind, WeekStart, UserId, Value, AwardedUtc FROM MemberTitles
+            WHERE GuildId = {guild} AND ({user} = '' OR UserId = {user}) ORDER BY WeekStart DESC, Kind
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => new MemberTitle(guildId, ulong.Parse(row.UserId, CultureInfo.InvariantCulture), row.Kind,
+            DateOnly.ParseExact(row.WeekStart, "yyyy-MM-dd", CultureInfo.InvariantCulture), row.Value,
+            DateTimeOffset.FromUnixTimeSeconds(row.AwardedUtc))).ToArray();
+    }
+
+    private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
+    private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    private sealed record Row(string UserId, string Game, long Seconds);
+    private sealed record TitleRow(string GuildId, string Kind, string WeekStart, string UserId, string Value, long AwardedUtc);
+}

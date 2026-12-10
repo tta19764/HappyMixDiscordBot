@@ -35,6 +35,9 @@ public sealed record ProfilePage(ulong GuildId, string GuildName, bool IsAdmin, 
     IReadOnlyList<ProfileChannelRow> Channels, DateTimeOffset? TrackingSince, IReadOnlyList<SteamAccount> Steam, bool SharesStats, int WantGames,
     int AllGames, int WeeklyQuiet, int DateQuiet, DateTimeOffset? QuietUntil, IReadOnlyList<ProfileGroup> Groups, BannerModel? Banner)
 {
+    /// <summary>The member's weekly titles and all-time leads.</summary>
+    public IReadOnlyList<TitleBadge> Titles { get; init; } = [];
+
     /// <summary>The part of <see cref="VoiceSeconds"/> spent muted.</summary>
     public long MutedSeconds { get; init; }
 
@@ -138,7 +141,7 @@ public sealed partial class DashboardController
 
     [HttpGet("/profile/{guildId}")]
     public async Task<IActionResult> Profile(ulong guildId, string? range, [FromServices] IBirthdayStore birthdays, [FromServices] IPlayerGameStore games, [FromServices] ISteamDirectory steam,
-        [FromServices] IActivityStore activity)
+        [FromServices] IActivityStore activity, [FromServices] NewcomerWatcher newcomers)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
@@ -192,6 +195,7 @@ public sealed partial class DashboardController
             Personas = await steam.GetPersonasAsync(steamAccounts.Select(account => account.SteamId).ToArray(), cancel),
             BirthdayAlerts = await birthdays.GetAlertsAsync(guildId, member.Id, cancel),
             MutedSeconds = mine?.MutedSeconds ?? 0,
+            Titles = await MemberTitlesAsync(guildId, member.Id, newcomers, cancel),
             Linked = links,
             Names = names,
         });
