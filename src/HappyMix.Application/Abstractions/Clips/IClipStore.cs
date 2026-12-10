@@ -77,6 +77,10 @@ public interface IClipStore
 
     Task SetGameArtAsync(string game, string? imageUrl, DateTimeOffset checkedAt, CancellationToken cancellationToken = default);
 
+    /// <summary>The pictures already looked up for these games (null: the game has none), and when.</summary>
+    Task<IReadOnlyDictionary<string, (string? Url, DateTimeOffset CheckedAt)>> GameArtAsync(IReadOnlyCollection<string> games,
+        CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Clips of every server not checked since <paramref name="checkedBefore"/>, never-checked ones first, then the longest
     /// unchecked. Hidden (missing) clips are included, so they come back when Outplayed has them again.

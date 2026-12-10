@@ -15,7 +15,7 @@
     @if (settings.Share && playing.Now is { } now)
     {
         <p class="hm-play__now">
-            <span class="hm-play__dot" aria-hidden="true"></span>
+            <partial name="_GameThumb" model="playing.Picture(now.Game)" />
             <span>@T["MyPlay_NowPlaying", now.Game] <small>@LeaderboardPage.Duration((long)(DateTimeOffset.UtcNow - now.Started).TotalSeconds, Text) · @Marks((int)now.Sources)</small></span>
         </p>
     }
@@ -62,6 +62,7 @@
                     @foreach (var game in list.Take(8))
                     {
                         <li>
+                            <partial name="_GameThumb" model="playing.Picture(game.Game)" />
                             <span class="hm-play__name">@game.Game<small>@Marks(game.Sources)</small></span>
                             <span class="hm-play__time">@LeaderboardPage.Duration(game.Seconds, Text)</span>
                             <span class="hm-lb__meter" aria-hidden="true"><i style="width: @(Math.Max(2, (int)(100 * game.Seconds / top)))%"></i></span>

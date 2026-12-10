@@ -161,6 +161,12 @@ public sealed class LiveTests
         var played = await totals.PlayedAsync(Kai, null);
         Assert.Equal(("Dota 2", 22 * 60L, 3), (played[0].Game, played[0].Seconds, played[0].Sources));
 
+        // Pictures: looked up once by name, misses remembered too.
+        var mine = (await sender.Send(new GetMyPlayingQuery(Kai, DateOnly.FromDateTime(start.UtcDateTime)))).Value;
+        Assert.Equal(("https://shared.steamstatic.com/dota.jpg", null), (mine.Picture("dota 2"), mine.Picture("Helldivers 2")));
+        await sender.Send(new GetMyPlayingQuery(Kai, DateOnly.FromDateTime(start.UtcDateTime)));
+        Assert.Equal(2, fixture.Art.Asked);
+
         // Apps aren't games; a hidden game isn't counted and loses its time.
         await sender.Send(new ReportPlayingCommand(Mira, "Spotify", "discord"));
         Assert.Null(await timeline.GetNowAsync(Mira));
@@ -217,6 +223,7 @@ public sealed class LiveTests
 
     private sealed class Fixture : IDisposable
     {
+        public FakeArt Art { get; } = new();
         private SqliteTestDatabase database = null!;
         private ServiceProvider application = null!;
         public PlayerGameTests.FakeSteam Steam { get; } = new();
@@ -241,6 +248,8 @@ public sealed class LiveTests
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Quiet.IQuietStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(fixture.Steam)
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Clips.IClipStore>())
+                .AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup>(fixture.Art)
                 .AddSingleton<ILiveNotifier>(new Recorder(fixture.Notices))
                 .AddApplication().BuildServiceProvider();
             return fixture;
@@ -269,6 +278,18 @@ public sealed class LiveTests
         {
             notices.Add(notice);
             return Task.CompletedTask;
+        }
+    }
+
+    /// <summary>Steam pictures by name: Dota 2 has one, other games none; counts the lookups.</summary>
+    internal sealed class FakeArt : HappyMix.Application.Abstractions.Clips.IGameArtLookup
+    {
+        public int Asked { get; private set; }
+
+        public Task<(bool Found, string? Url)> FindAsync(string gameName, CancellationToken cancellationToken = default)
+        {
+            Asked++;
+            return Task.FromResult((true, gameName.Equals("Dota 2", StringComparison.OrdinalIgnoreCase) ? "https://shared.steamstatic.com/dota.jpg" : (string?)null));
         }
     }
 

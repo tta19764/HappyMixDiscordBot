@@ -25,6 +25,7 @@ public static class DependencyInjection
             configuration.AddOpenBehavior(typeof(Logging.CommandLoggingBehavior<,>));
         });
         services.AddSingleton<GroupRoles>();
+        services.AddSingleton<HappyMix.Application.Live.GameArtwork>();
 
         return services;
     }

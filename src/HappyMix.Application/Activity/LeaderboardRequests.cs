@@ -33,6 +33,11 @@ public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt
     public IReadOnlyList<ServerGame> TopGamesWeek { get; init; } = [];
     public IReadOnlyList<ServerGame> TopGamesAllTime { get; init; } = [];
 
+    /// <summary>Small game pictures by <see cref="HappyMix.Application.Live.GameArtwork.Key"/>.</summary>
+    public IReadOnlyDictionary<string, string> Pictures { get; init; } = new Dictionary<string, string>();
+
+    public string? Picture(string game) => Pictures.GetValueOrDefault(HappyMix.Application.Live.GameArtwork.Key(game));
+
     public LeaderboardBoard Board(LeaderboardKind kind) => Boards.First(board => board.Kind == kind);
 
     /// <summary>The categories a member leads for all time.</summary>
@@ -65,7 +70,7 @@ public static class LeaderboardRules
 }
 
 internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock,
-    IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline)
+    IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline, IEnumerable<HappyMix.Application.Live.GameArtwork>? artwork = null)
     : IQueryHandler<GetLeaderboardQuery, Leaderboard>, ICommandHandler<AwardWeeklyTitlesCommand, IReadOnlyList<MemberTitle>>,
       IQueryHandler<GetMemberTitlesQuery, IReadOnlyList<MemberTitle>>
 {
@@ -169,7 +174,13 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
             new(LeaderboardKind.Messages, Messages(voiceWeek), Messages(voiceAll)),
             new(LeaderboardKind.Games, Games(gamesWeek), Games(gamesAll)),
             new(LeaderboardKind.DotaWinrate, Rank(dotaWeek), Rank(dotaAll.DistinctBy(entry => entry.UserId)))
-        ]) { TopGamesWeek = topWeek, TopGamesAllTime = topAll };
+        ])
+        {
+            TopGamesWeek = topWeek, TopGamesAllTime = topAll,
+            Pictures = artwork?.FirstOrDefault() is { } art
+                ? await art.PicturesAsync(topWeek.Concat(topAll).Select(game => game.Game), cancellationToken)
+                : new Dictionary<string, string>()
+        };
     }
 
     /// <summary>Best first; a tie goes to more matches, then stays in member order. Nothing scored is left out.</summary>

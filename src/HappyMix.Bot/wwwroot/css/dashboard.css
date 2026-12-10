@@ -3176,7 +3176,7 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-play__sources { display: grid; gap: var(--hm-space-2); margin: 0; padding: 0 0 0 var(--hm-space-6); border: 0; }
 .hm-play__sources[disabled] { opacity: .55; }
 .hm-play__list { list-style: none; margin: 0; padding: 0; display: grid; }
-.hm-play__list li { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(5rem, 1fr) auto; align-items: center; gap: var(--hm-space-3);
+.hm-play__list li { display: grid; grid-template-columns: auto minmax(0, 1.4fr) auto minmax(5rem, 1fr) auto; align-items: center; gap: var(--hm-space-3);
     padding: var(--hm-space-2) 0; border-bottom: 1px solid var(--hm-border); }
 .hm-play__list li:last-child { border-bottom: 0; }
 .hm-play__name { display: grid; min-width: 0; }
@@ -3184,14 +3184,21 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-play__time { color: var(--hm-text-muted); font-size: var(--hm-fs-sm); white-space: nowrap; }
 .hm-play__hidden summary { cursor: pointer; color: var(--hm-text-muted); font-size: var(--hm-fs-sm); }
 .hm-play__hidden .hm-play__list li { grid-template-columns: minmax(0, 1fr) auto; }
-@media (max-width: 40rem) { .hm-play__list li { grid-template-columns: minmax(0, 1fr) auto auto; } .hm-play__list .hm-lb__meter { display: none; } }
+@media (max-width: 40rem) { .hm-play__list li { grid-template-columns: auto minmax(0, 1fr) auto auto; } .hm-play__list .hm-lb__meter { display: none; } }
 
 /* The server's most played games, this week and all time side by side. */
 .hm-lb__games { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--hm-space-3); }
 .hm-lb__games .hm-card { display: grid; gap: var(--hm-space-2); align-content: start; }
 .hm-lb__games h3 { margin: 0; }
-.hm-lb__list--games li { grid-template-columns: 1.75rem minmax(0, 1.5fr) auto minmax(4rem, 1fr); }
+.hm-lb__list--games li { grid-template-columns: 1.75rem auto minmax(0, 1.5fr) auto minmax(4rem, 1fr); }
 .hm-lb__game { display: grid; min-width: 0; }
 .hm-lb__game b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-lb__game small { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
-@media (max-width: 40rem) { .hm-lb__list--games li { grid-template-columns: 1.75rem minmax(0, 1fr) auto; } }
+@media (max-width: 40rem) { .hm-lb__list--games li { grid-template-columns: 1.75rem auto minmax(0, 1fr) auto; } }
+
+/* A game's small Steam picture (231×87), or a plain tile with the games icon. */
+.hm-gthumb { position: relative; display: inline-grid; place-items: center; flex: none; width: 3.75rem; aspect-ratio: 231 / 87; overflow: hidden;
+    border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm); background: var(--hm-surface-2); color: var(--hm-text-subtle); }
+.hm-gthumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.hm-gthumb .hm-icon { width: .95rem; height: .95rem; }
+.hm-play__now .hm-gthumb { width: 4.5rem; border-color: var(--hm-success, #57ab5a); }

@@ -10,7 +10,13 @@ namespace HappyMix.Application.Live;
 
 /// <summary>What a member's own "What I play" section shows.</summary>
 /// <param name="SteamLinked">They have a verified Steam account (Steam can see their games).</param>
-public sealed record MyPlaying(PlaySettings Settings, PlayingNow? Now, IReadOnlyList<GamePlayed> Week, IReadOnlyList<GamePlayed> AllTime, bool SteamLinked);
+public sealed record MyPlaying(PlaySettings Settings, PlayingNow? Now, IReadOnlyList<GamePlayed> Week, IReadOnlyList<GamePlayed> AllTime, bool SteamLinked)
+{
+    /// <summary>Small game pictures by <see cref="GameArtwork.Key"/>.</summary>
+    public IReadOnlyDictionary<string, string> Pictures { get; init; } = new Dictionary<string, string>();
+
+    public string? Picture(string game) => Pictures.GetValueOrDefault(GameArtwork.Key(game));
+}
 
 public sealed record GetMyPlayingQuery(ulong UserId, DateOnly WeekStart) : IQuery<MyPlaying>;
 
@@ -115,7 +121,8 @@ internal static class PlayTimeline
     }
 }
 
-internal sealed class PlayHandlers(ILiveStore live, IPlayTimelineStore timeline, IEnumerable<ILeaderboardStore> totals, IPlayerGameStore players, IClock clock)
+internal sealed class PlayHandlers(ILiveStore live, IPlayTimelineStore timeline, IEnumerable<ILeaderboardStore> totals, IPlayerGameStore players, IClock clock,
+    IEnumerable<GameArtwork> artwork)
     : IQueryHandler<GetMyPlayingQuery, MyPlaying>, ICommandHandler<SetPlaySettingsCommand, PlaySettings>,
       ICommandHandler<HidePlayedGameCommand, PlaySettings>, ICommandHandler<CloseStalePlayingCommand, int>
 {
@@ -126,7 +133,11 @@ internal sealed class PlayHandlers(ILiveStore live, IPlayTimelineStore timeline,
         var week = store is null ? [] : await store.PlayedAsync(query.UserId, query.WeekStart, cancellationToken);
         var all = store is null ? [] : await store.PlayedAsync(query.UserId, null, cancellationToken);
         bool steam = (await players.ListSteamAsync(query.UserId)).Any(account => account.Verified);
-        return Result.Success(new MyPlaying(settings, await timeline.GetNowAsync(query.UserId), week, all, steam));
+        var now = await timeline.GetNowAsync(query.UserId);
+        var pictures = artwork.FirstOrDefault() is { } art
+            ? await art.PicturesAsync(week.Take(8).Concat(all.Take(8)).Select(game => game.Game).Concat(now is null ? [] : [now.Game]), cancellationToken)
+            : new Dictionary<string, string>();
+        return Result.Success(new MyPlaying(settings, now, week, all, steam) { Pictures = pictures });
     }
 
     public async Task<Result<PlaySettings>> Handle(SetPlaySettingsCommand command, CancellationToken cancellationToken)

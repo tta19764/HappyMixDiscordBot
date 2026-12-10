@@ -151,6 +151,20 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
             .FirstOrDefault() > 0;
     }
 
+    public async Task<IReadOnlyDictionary<string, (string? Url, DateTimeOffset CheckedAt)>> GameArtAsync(IReadOnlyCollection<string> games,
+        CancellationToken cancellationToken = default)
+    {
+        if (games.Count == 0)
+            return new Dictionary<string, (string?, DateTimeOffset)>();
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var wanted = games.ToHashSet(StringComparer.Ordinal);
+        var rows = await db.Database.SqlQuery<ArtRow>($"SELECT Game, ImageUrl, CheckedUtc FROM ClipGameArt").ToListAsync(cancellationToken);
+        return rows.Where(row => wanted.Contains(row.Game))
+            .ToDictionary(row => row.Game, row => (row.ImageUrl, DateTimeOffset.FromUnixTimeSeconds(row.CheckedUtc)), StringComparer.Ordinal);
+    }
+
+    private sealed record ArtRow(string Game, string? ImageUrl, long CheckedUtc);
+
     public async Task SetGameArtAsync(string game, string? imageUrl, DateTimeOffset checkedAt, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);

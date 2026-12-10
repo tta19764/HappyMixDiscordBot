@@ -1,0 +1,9 @@
+@model string?
+@* A game's small Steam picture, or a plain tile with the games icon when it has none. *@
+<span class="hm-gthumb" aria-hidden="true">
+    @if (Model is { } url)
+    {
+        <img src="@url" alt="" width="231" height="87" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    }
+    @DashboardIcons.Render("games")
+</span>

@@ -78,6 +78,7 @@
                             {
                                 <li>
                                     <span class="hm-lb__place @(index < 3 ? "hm-lb__place--" + (index + 1) : "")">@(index + 1)</span>
+                                    <partial name="_GameThumb" model="Model.Data.Picture(game.Game)" />
                                     <span class="hm-lb__game"><b>@game.Game</b><small>@T["Lb_Players", game.Players]</small></span>
                                     <span class="hm-lb__value">@LeaderboardPage.Duration(game.Seconds, Text)</span>
                                     <span class="hm-lb__meter" aria-hidden="true"><i style="width: @(Math.Max(2, (int)(100 * game.Seconds / most)))%"></i></span>
