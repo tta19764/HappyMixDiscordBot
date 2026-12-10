@@ -2524,16 +2524,16 @@
 <data name="Guide_my-games_Body" xml:space="preserve"><value>Ведіть список своїх ігор і позначайте кожну: «Хочу грати», «Можу грати» або «Не гратиму». Додавайте ігри з будь-якої платформи через пошук або прив’яжіть Steam: використайте акаунт Steam, підключений до профілю Discord, вставте посилання на профіль або увійдіть через Steam, щоб підтвердити його. Із прив’язаним Steam можна імпортувати бібліотеку; Steam показує її, лише поки «Відомості про ігри» публічні, а імпортований список залишається й після того, як ви їх приховаєте. Групи показують, як учасники позначили кожну гру, і пропонують ігри, які хочуть кілька учасників. Якщо від’єднати Steam, імпортовані ігри зникнуть; додані вручну залишаться.</value></data>
 <data name="Availability_Lead" xml:space="preserve"><value>Скажіть групі, коли можете грати. HappyMix враховує це, плануючи сесії.</value></data>
 <data name="Live_Title" xml:space="preserve"><value>Наживо</value></data>
-<data name="Live_Lead" xml:space="preserve"><value>Дивіться, хто з групи зараз грає. Тут з'являються лише учасники, які ввімкнули показ, і лише поки грають.</value></data>
+<data name="Live_Lead" xml:space="preserve"><value>Дивіться, хто з групи зараз грає. Кожен показує, у що грає, якщо не вимкнув це на сторінці «Мої ігри».</value></data>
 <data name="Live_PlayingNow" xml:space="preserve"><value>Зараз грають</value></data>
-<data name="Live_NobodyShares" xml:space="preserve"><value>Ще ніхто не показує цій групі, у що грає. Увімкніть це нижче, щоб бути першим.</value></data>
-<data name="Live_NobodyPlaying" xml:space="preserve"><value>Зараз ніхто не грає. Учасників, які показують гру цій групі: {0}.</value></data>
+<data name="Live_NobodyShares" xml:space="preserve"><value>Зараз ніхто з групи не грає.</value></data>
+<data name="Live_NobodyPlaying" xml:space="preserve"><value>Зараз ніхто з групи не грає. Учасників, які повідомляють групу про початок гри: {0}.</value></data>
 <data name="Live_Since" xml:space="preserve"><value>з {0}</value></data>
 <data name="Live_Recent" xml:space="preserve"><value>Нещодавні сесії</value></data>
 <data name="Live_Minutes" xml:space="preserve"><value>{0} хв</value></data>
 <data name="Live_YourChoices" xml:space="preserve"><value>Ваш вибір</value></data>
-<data name="Live_Share" xml:space="preserve"><value>Показувати цій групі, у що я граю</value></data>
-<data name="Live_Share_Help" xml:space="preserve"><value>Використовує ваш статус у Discord і, якщо акаунт Steam підтверджено, Steam. Іншим групам нічого не показується.</value></data>
+<data name="Live_Share" xml:space="preserve"><value>Повідомляти групу, коли я починаю гру</value></data>
+<data name="Live_Share_Help" xml:space="preserve"><value>Учасники, які попросили повідомлення, отримають його, коли ви почнете гру групи. Вимкнено, доки ви не ввімкнете; що ви граєте, налаштовується на сторінці «Мої ігри».</value></data>
 <data name="Live_Notify" xml:space="preserve"><value>Писати мені, коли учасники починають гру</value></data>
 <data name="Live_Notify_Help" xml:space="preserve"><value>Особисте повідомлення в Discord, коли хтось запускає гру групи або гру, яку хочуть інші учасники. Не частіше ніж раз на дві години для гравця й гри.</value></data>
 <data name="Live_SteamHint" xml:space="preserve"><value>Щоб додати Steam, увійдіть через Steam на сторінці</value></data>
@@ -3596,4 +3596,25 @@
 <data name="Member_Lead" xml:space="preserve"><value>Чим зайнятий {0}, його титули й місця в рейтингу.</value></data>
 <data name="Member_Places" xml:space="preserve"><value>У рейтингу</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>Ви отримали титул «{0}»</value></data>
+<data name="MyPlay_Title" xml:space="preserve"><value>У що я граю</value></data>
+<data name="MyPlay_Lead" xml:space="preserve"><value>HappyMix записує, у яку гру ви граєте і скільки, зі Steam і вашого статусу в Discord. Це потрапляє в рейтинг, вашу картку учасника й вкладку Live у групах.</value></data>
+<data name="MyPlay_NowPlaying" xml:space="preserve"><value>Граєте в {0}</value></data>
+<data name="MyPlay_Share" xml:space="preserve"><value>Показувати серверу, у що я граю</value></data>
+<data name="MyPlay_Share_Help" xml:space="preserve"><value>Увімкнено за замовчуванням. Вимкнено: нічого не записується і ніхто не бачить, у що ви граєте.</value></data>
+<data name="MyPlay_Sources" xml:space="preserve"><value>Звідки це береться</value></data>
+<data name="MyPlay_Steam_Help" xml:space="preserve"><value>Ваш підтверджений акаунт Steam, перевіряється кожні дві хвилини. Коли гру бачать обидва, перевага за Steam.</value></data>
+<data name="MyPlay_Steam_NotLinked" xml:space="preserve"><value>Підтвердженого акаунта Steam ще немає: увійдіть через Steam нижче. Відомості про ігри в Steam мають бути відкритими.</value></data>
+<data name="MyPlay_Discord" xml:space="preserve"><value>Статус у Discord</value></data>
+<data name="MyPlay_Discord_Help" xml:space="preserve"><value>Ваш статус «Грає»: доповнює ігри поза Steam і коли Steam вас не бачить.</value></data>
+<data name="MyPlay_Discord_Off" xml:space="preserve"><value>Бот цього сервера поки не читає статуси Discord, тому використовується лише Steam.</value></data>
+<data name="MyPlay_Notify_Help" xml:space="preserve"><value>Повідомляти групу, коли ви починаєте гру, і отримувати повідомлення, коли починають інші, ви вирішуєте окремо на вкладці Live кожної групи.</value></data>
+<data name="MyPlay_NothingYet" xml:space="preserve"><value>Поки нічого.</value></data>
+<data name="MyPlay_Hide" xml:space="preserve"><value>Не рахувати</value></data>
+<data name="MyPlay_Hide_Help" xml:space="preserve"><value>Не гра або приватне: видалити час і більше ніколи не рахувати</value></data>
+<data name="MyPlay_HiddenList" xml:space="preserve"><value>Не рахуються ({0})</value></data>
+<data name="MyPlay_Unhide" xml:space="preserve"><value>Рахувати знову</value></data>
+<data name="MyPlay_Saved" xml:space="preserve"><value>Збережено: сервер бачить, у що ви граєте</value></data>
+<data name="MyPlay_SavedOff" xml:space="preserve"><value>Збережено: ваші ігри не записуються</value></data>
+<data name="MyPlay_Hidden" xml:space="preserve"><value>{0} більше не рахується</value></data>
+<data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} знову рахується</value></data>
 </root>

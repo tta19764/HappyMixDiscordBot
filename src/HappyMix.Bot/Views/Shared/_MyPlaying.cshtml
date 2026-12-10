@@ -1,0 +1,101 @@
+@model MyGamesPage
+@using HappyMix.Application.Abstractions.Live
+@{
+    var playing = Model.Playing!;
+    var settings = playing.Settings;
+    string Text(string key, object[] args) => T[key, args].Value;
+    string Marks(int sources) => string.Join(" · ", new[] { (sources & 1) != 0 ? "Steam" : null, (sources & 2) != 0 ? "Discord" : null }.Where(name => name is not null));
+}
+<section class="hm-card hm-stack" id="playing" aria-labelledby="playing-title">
+    <div>
+        <h2 id="playing-title">@DashboardIcons.Render("games", cssClass: "hm-heading-icon")@T["MyPlay_Title"]</h2>
+        <p class="hm-help">@T["MyPlay_Lead"]</p>
+    </div>
+
+    @if (settings.Share && playing.Now is { } now)
+    {
+        <p class="hm-play__now">
+            <span class="hm-play__dot" aria-hidden="true"></span>
+            <span>@T["MyPlay_NowPlaying", now.Game] <small>@LeaderboardPage.Duration((long)(DateTimeOffset.UtcNow - now.Started).TotalSeconds, Text) · @Marks((int)now.Sources)</small></span>
+        </p>
+    }
+
+    <form class="hm-stack" method="post" action="@Model.Url/playing" asp-antiforgery="false">
+        @Html.AntiForgeryToken()
+        <label class="hm-check">
+            <input type="checkbox" name="share" value="true" checked="@settings.Share" />
+            <span>@T["MyPlay_Share"]<small>@T["MyPlay_Share_Help"]</small></span>
+        </label>
+        <fieldset class="hm-play__sources" disabled="@(!settings.Share)">
+            <legend class="hm-label">@T["MyPlay_Sources"]</legend>
+            <label class="hm-check">
+                <input type="checkbox" name="steam" value="true" checked="@settings.UseSteam" />
+                <span>Steam<small>@(playing.SteamLinked ? T["MyPlay_Steam_Help"] : T["MyPlay_Steam_NotLinked"])</small></span>
+            </label>
+            <label class="hm-check">
+                <input type="checkbox" name="discordStatus" value="true" checked="@settings.UseDiscord" />
+                <span>@T["MyPlay_Discord"]<small>@(Model.DiscordStatuses ? T["MyPlay_Discord_Help"] : T["MyPlay_Discord_Off"])</small></span>
+            </label>
+        </fieldset>
+        @if (!settings.Share)
+        {
+            @* Disabled boxes aren't sent: keep the sources as they were while sharing is off. *@
+            <input type="hidden" name="steam" value="@(settings.UseSteam ? "true" : "false")" />
+            <input type="hidden" name="discordStatus" value="@(settings.UseDiscord ? "true" : "false")" />
+        }
+        <p class="hm-help">@T["MyPlay_Notify_Help"]</p>
+        <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
+    </form>
+
+    @foreach (var (title, list) in new[] { (T["Lb_Week"].Value, playing.Week), (T["Lb_AllTime"].Value, playing.AllTime) })
+    {
+        <div class="hm-stack">
+            <h3 class="hm-label">@title</h3>
+            @if (list.Count == 0)
+            {
+                <p class="hm-help">@T["MyPlay_NothingYet"]</p>
+            }
+            else
+            {
+                long top = Math.Max(1, list[0].Seconds);
+                <ul class="hm-play__list">
+                    @foreach (var game in list.Take(8))
+                    {
+                        <li>
+                            <span class="hm-play__name">@game.Game<small>@Marks(game.Sources)</small></span>
+                            <span class="hm-play__time">@LeaderboardPage.Duration(game.Seconds, Text)</span>
+                            <span class="hm-lb__meter" aria-hidden="true"><i style="width: @(Math.Max(2, (int)(100 * game.Seconds / top)))%"></i></span>
+                            <form method="post" action="@Model.Url/playing/hide" asp-antiforgery="false">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="game" value="@game.Game" />
+                                <input type="hidden" name="hide" value="true" />
+                                <button class="hm-btn hm-btn--sm hm-btn--ghost" title="@T["MyPlay_Hide_Help"]">@T["MyPlay_Hide"]</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    }
+
+    @if (settings.HiddenGames.Count > 0)
+    {
+        <details class="hm-play__hidden">
+            <summary>@T["MyPlay_HiddenList", settings.HiddenGames.Count]</summary>
+            <ul class="hm-play__list">
+                @foreach (string game in settings.HiddenGames)
+                {
+                    <li>
+                        <span class="hm-play__name">@game</span>
+                        <form method="post" action="@Model.Url/playing/hide" asp-antiforgery="false">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="game" value="@game" />
+                            <input type="hidden" name="hide" value="false" />
+                            <button class="hm-btn hm-btn--sm">@T["MyPlay_Unhide"]</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        </details>
+    }
+</section>

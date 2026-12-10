@@ -60,6 +60,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.INewcomerStore, SqliteNewcomerStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();

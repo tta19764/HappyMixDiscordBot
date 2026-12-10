@@ -7,7 +7,7 @@ namespace HappyMix.Infrastructure.Persistence;
 /// <summary>Game time per day (GameDaily) and weekly titles (MemberTitles).</summary>
 internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext> factory) : ILeaderboardStore
 {
-    public async Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, CancellationToken cancellationToken = default)
+    public async Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, int sources = 0, CancellationToken cancellationToken = default)
     {
         if (ended <= started)
             return;
@@ -21,8 +21,8 @@ internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext
             string day = Day(DateOnly.FromDateTime(from.UtcDateTime));
             if (seconds > 0)
                 await db.Database.ExecuteSqlInterpolatedAsync($"""
-                    INSERT INTO GameDaily (UserId, Day, Game, Seconds) VALUES ({user}, {day}, {game}, {seconds})
-                    ON CONFLICT (UserId, Day, Game) DO UPDATE SET Seconds = Seconds + excluded.Seconds
+                    INSERT INTO GameDaily (UserId, Day, Game, Seconds, Sources) VALUES ({user}, {day}, {game}, {seconds}, {sources})
+                    ON CONFLICT (UserId, Day, Game) DO UPDATE SET Seconds = Seconds + excluded.Seconds, Sources = Sources | excluded.Sources
                     """, cancellationToken);
             from = to;
         }
@@ -43,6 +43,32 @@ internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext
                 member.MaxBy(row => row.Seconds)?.Game))
             .ToArray();
     }
+
+    public async Task<IReadOnlyList<GamePlayed>> PlayedAsync(ulong userId, DateOnly? from, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string user = Id(userId), since = from is { } day ? Day(day) : "";
+        var rows = await db.Database.SqlQuery<PlayedRow>($"""
+            SELECT Game, SUM(Seconds) AS Seconds, MAX(Sources) AS Sources, MAX(Day) AS LastDay, GROUP_CONCAT(Sources) AS AllSources
+            FROM GameDaily WHERE UserId = {user} AND Day >= {since} GROUP BY Game ORDER BY Seconds DESC
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => new GamePlayed(row.Game, row.Seconds,
+            (row.AllSources ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Aggregate(0, (all, item) => all | int.Parse(item, CultureInfo.InvariantCulture)),
+            DateOnly.ParseExact(row.LastDay, "yyyy-MM-dd", CultureInfo.InvariantCulture))).ToArray();
+    }
+
+    public async Task ForgetGameAsync(ulong userId, string game, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string user = Id(userId);
+        var games = await db.Database.SqlQuery<string>($"SELECT DISTINCT Game AS Value FROM GameDaily WHERE UserId = {user}").ToListAsync(cancellationToken);
+        foreach (string name in games.Where(name => Same(name, game)))
+            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM GameDaily WHERE UserId = {user} AND Game = {name}", cancellationToken);
+    }
+
+    private static bool Same(string left, string right) =>
+        string.Join(' ', left.Trim().ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        == string.Join(' ', right.Trim().ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries));
 
     public async Task<bool> AwardAsync(MemberTitle title, CancellationToken cancellationToken = default)
     {
@@ -70,5 +96,6 @@ internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     private sealed record Row(string UserId, string Game, long Seconds);
+    private sealed record PlayedRow(string Game, long Seconds, long Sources, string LastDay, string? AllSources);
     private sealed record TitleRow(string GuildId, string Kind, string WeekStart, string UserId, string Value, long AwardedUtc);
 }

@@ -58,7 +58,7 @@ public sealed class LeaderboardTests
             JsonSerializer.Serialize(new DotaProfile(1, "Bob", null, null, 30, 10, []), GameStats.Json), Saturday));
 
         var clock = new Clock(SundayNight);
-        var handlers = new LeaderboardHandlers(activity, store, stats, services.GetRequiredService<IGuildSettingsStore>(), clock);
+        var handlers = new LeaderboardHandlers(activity, store, stats, services.GetRequiredService<IGuildSettingsStore>(), clock, []);
         var board = (await handlers.Handle(new GetLeaderboardQuery(Guild, [Anna, Bob], "UTC"), default)).Value;
         Assert.Equal(new DateOnly(2026, 12, 7), board.WeekStart);
         Assert.Equal([Bob, Anna], board.Board(LeaderboardKind.Voice).Week.Select(entry => entry.UserId)); // 90 min against 60 with the mic on

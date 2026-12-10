@@ -1,5 +1,5 @@
 @model HappyMix.Application.Abstractions.Activity.Newcomer
-<span class="hm-avatar" aria-hidden="true">
+<span class="hm-avatar" aria-hidden="true" data-member="@(Model.Status is HappyMix.Application.Abstractions.Activity.NewcomerStatus.Pending or HappyMix.Application.Abstractions.Activity.NewcomerStatus.Regular ? $"/members/{Model.GuildId}/{Model.UserId}/card" : null)">
     @if (Model.AvatarUrl is { } url)
     {
         <img src="@url" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">

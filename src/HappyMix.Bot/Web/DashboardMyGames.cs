@@ -15,6 +15,12 @@ public sealed record MyGamesPage(ulong GuildId, string GuildName, bool CanConfig
     /// <summary>Whether the viewer shares Dota 2 / CS2 stats with their groups.</summary>
     public bool SharesStats { get; init; }
 
+    /// <summary>What the viewer plays: settings, the game now, and time per game this week and overall.</summary>
+    public HappyMix.Application.Live.MyPlaying? Playing { get; init; }
+
+    /// <summary>Whether this bot reads Discord "Playing" statuses at all.</summary>
+    public bool DiscordStatuses { get; init; }
+
     /// <summary>List orders: by mark (the default), hours played, A–Z or recently played.</summary>
     public static readonly string[] Sorts = ["mark", "hours", "name", "recent"];
 
@@ -99,9 +105,25 @@ public sealed partial class DashboardController
             DiscordConnections.Checked(User), filter, search, Math.Max(1, page), TakeGamesBanner(),
             MyGamesPage.Sorts.Contains(sort) ? sort! : "mark", DiscordProfileClaims.SyncedAt(User))
         {
-            SharesStats = (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(actor.UserId), HttpContext.RequestAborted)).Value.Shares
+            SharesStats = (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(actor.UserId), HttpContext.RequestAborted)).Value.Shares,
+            Playing = (await sender.Send(new HappyMix.Application.Live.GetMyPlayingQuery(actor.UserId,
+                HappyMix.Application.Stats.WeeklyDigests.WeekStart(TimeZoneInfo.ConvertTime(clock.UtcNow, await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).DateTime)),
+                HttpContext.RequestAborted)).Value,
+            DiscordStatuses = HappyMix.Bot.Services.LivePresenceWatcher.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>())
         });
     }
+
+    /// <summary>Showing what the viewer plays, and from which sources.</summary>
+    [HttpPost("/games/{guildId}/playing")]
+    public Task<IActionResult> SetPlaying(ulong guildId, bool share, bool steam, bool discordStatus) =>
+        GamesActionAsync(guildId, userId => sender.Send(new HappyMix.Application.Live.SetPlaySettingsCommand(userId, share, steam, discordStatus), HttpContext.RequestAborted),
+            settings => text[settings.Share ? "MyPlay_Saved" : "MyPlay_SavedOff"].Value, $"/games/{guildId}#playing");
+
+    /// <summary>"Don't count this" for one game, or counting it again.</summary>
+    [HttpPost("/games/{guildId}/playing/hide")]
+    public Task<IActionResult> HidePlayed(ulong guildId, string? game, bool hide = true) =>
+        GamesActionAsync(guildId, userId => sender.Send(new HappyMix.Application.Live.HidePlayedGameCommand(userId, game ?? "", hide), HttpContext.RequestAborted),
+            _ => text[hide ? "MyPlay_Hidden" : "MyPlay_Unhidden", game ?? ""].Value, $"/games/{guildId}#playing");
 
     [HttpPost("/games/{guildId}/steam")]
     public Task<IActionResult> LinkSteam(ulong guildId, string? steam, bool twink) =>

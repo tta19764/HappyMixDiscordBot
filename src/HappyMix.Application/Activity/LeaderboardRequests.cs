@@ -58,7 +58,8 @@ public static class LeaderboardRules
     public const int AwardHour = 23;
 }
 
-internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock)
+internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock,
+    IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline)
     : IQueryHandler<GetLeaderboardQuery, Leaderboard>, ICommandHandler<AwardWeeklyTitlesCommand, IReadOnlyList<MemberTitle>>,
       IQueryHandler<GetMemberTitlesQuery, IReadOnlyList<MemberTitle>>
 {
@@ -106,8 +107,25 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         LeaderboardEntry[] Messages(IEnumerable<ActivityTotal> totals) => Rank(totals.Where(total => people.Contains(total.Id))
             .Select(total => new LeaderboardEntry(total.Id, total.Messages)));
 
-        var gamesWeek = await store.GameTimeAsync(people, weekStart, cancellationToken);
-        var gamesAll = await store.GameTimeAsync(people, null, cancellationToken);
+        // The game being played now counts at once, not only when it ends.
+        var playingNow = timeline.FirstOrDefault() is { } live ? await live.ListNowAsync(people) : [];
+        var now = clock.UtcNow;
+        IEnumerable<GameTime> WithNow(IReadOnlyList<GameTime> saved, DateTimeOffset from)
+        {
+            var totals = saved.ToDictionary(time => time.UserId);
+            foreach (var playing in playingNow)
+            {
+                long seconds = (long)(now - (playing.Started > from ? playing.Started : from)).TotalSeconds;
+                if (seconds <= 0)
+                    continue;
+                totals[playing.UserId] = totals.TryGetValue(playing.UserId, out var time)
+                    ? time with { Seconds = time.Seconds + seconds }
+                    : new GameTime(playing.UserId, seconds, playing.Game);
+            }
+            return totals.Values;
+        }
+        var gamesWeek = WithNow(await store.GameTimeAsync(people, weekStart, cancellationToken), weekStartsAt);
+        var gamesAll = WithNow(await store.GameTimeAsync(people, null, cancellationToken), DateTimeOffset.MinValue);
         static LeaderboardEntry[] Games(IEnumerable<GameTime> times) =>
             Rank(times.Select(time => new LeaderboardEntry(time.UserId, time.Seconds, Detail: time.TopGame)));
 

@@ -3,6 +3,9 @@ namespace HappyMix.Application.Abstractions.Activity;
 /// <summary>Time a member spent in games from <c>from</c> on, and the game they played most in that time.</summary>
 public sealed record GameTime(ulong UserId, long Seconds, string? TopGame);
 
+/// <summary>One game a member played from a day on: time, which sources saw it (1 Steam, 2 Discord) and the last day.</summary>
+public sealed record GamePlayed(string Game, long Seconds, int Sources, DateOnly LastDay);
+
 /// <summary>A weekly title: the week's leader in one leaderboard category (<see cref="Kind"/>), with the winning value as text.</summary>
 public sealed record MemberTitle(ulong GuildId, ulong UserId, string Kind, DateOnly WeekStart, string Value, DateTimeOffset At);
 
@@ -10,7 +13,13 @@ public sealed record MemberTitle(ulong GuildId, ulong UserId, string Kind, DateO
 public interface ILeaderboardStore
 {
     /// <summary>Adds a finished play session, split over the UTC days it covered.</summary>
-    Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, CancellationToken cancellationToken = default);
+    Task AddGameTimeAsync(ulong userId, string game, DateTimeOffset started, DateTimeOffset ended, int sources = 0, CancellationToken cancellationToken = default);
+
+    /// <summary>A member's games from the UTC day <paramref name="from"/> on (all when null), most played first.</summary>
+    Task<IReadOnlyList<GamePlayed>> PlayedAsync(ulong userId, DateOnly? from, CancellationToken cancellationToken = default);
+
+    /// <summary>Deletes a member's time in one game (compared by normalized name).</summary>
+    Task ForgetGameAsync(ulong userId, string game, CancellationToken cancellationToken = default);
 
     /// <summary>Total game time of these members from the UTC day <paramref name="from"/> on (all of it when null).</summary>
     Task<IReadOnlyList<GameTime>> GameTimeAsync(IReadOnlyCollection<ulong> userIds, DateOnly? from, CancellationToken cancellationToken = default);

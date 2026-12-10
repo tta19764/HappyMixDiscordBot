@@ -2524,16 +2524,16 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Guide_my-games_Body" xml:space="preserve"><value>Keep a list of your games and mark each one Want to play, Can play or Won’t play. Add games from any platform with the search, or link Steam: use the Steam account connected to your Discord profile, paste your profile link, or sign in with Steam to verify it. With a Steam link you can import your library; Steam only shares it while Game details are public, and the imported list stays after you switch them back. Groups show how their members marked each game and list games several members want. Unlinking Steam removes imported games; games you added yourself stay.</value></data>
 <data name="Availability_Lead" xml:space="preserve"><value>Tell the group when you can play. HappyMix uses this to plan sessions.</value></data>
 <data name="Live_Title" xml:space="preserve"><value>Live</value></data>
-<data name="Live_Lead" xml:space="preserve"><value>See who in the group is playing right now. Only members who turn on sharing appear here, and only while they play.</value></data>
+<data name="Live_Lead" xml:space="preserve"><value>See who in the group is playing right now. Everyone shows what they play unless they turned it off on My Games.</value></data>
 <data name="Live_PlayingNow" xml:space="preserve"><value>Playing now</value></data>
-<data name="Live_NobodyShares" xml:space="preserve"><value>Nobody shares what they play with this group yet. Turn it on below to be the first.</value></data>
-<data name="Live_NobodyPlaying" xml:space="preserve"><value>Nobody is playing right now. {0} member(s) share with this group.</value></data>
+<data name="Live_NobodyShares" xml:space="preserve"><value>Nobody in the group is playing right now.</value></data>
+<data name="Live_NobodyPlaying" xml:space="preserve"><value>Nobody in the group is playing right now. {0} member(s) tell the group when they start a game.</value></data>
 <data name="Live_Since" xml:space="preserve"><value>since {0}</value></data>
 <data name="Live_Recent" xml:space="preserve"><value>Recent sessions</value></data>
 <data name="Live_Minutes" xml:space="preserve"><value>{0} min</value></data>
 <data name="Live_YourChoices" xml:space="preserve"><value>Your choices</value></data>
-<data name="Live_Share" xml:space="preserve"><value>Share what I play with this group</value></data>
-<data name="Live_Share_Help" xml:space="preserve"><value>Uses your Discord status and, if your Steam account is verified, Steam. Nothing is shared with other groups.</value></data>
+<data name="Live_Share" xml:space="preserve"><value>Tell the group when I start a game</value></data>
+<data name="Live_Share_Help" xml:space="preserve"><value>Members who asked for messages get one when you start one of the group's games. Off until you turn it on; what you play is set on My Games.</value></data>
 <data name="Live_Notify" xml:space="preserve"><value>Message me when members start a game</value></data>
 <data name="Live_Notify_Help" xml:space="preserve"><value>A Discord DM when someone starts one of the group's games or a game other members want to play. At most once every two hours per player and game.</value></data>
 <data name="Live_SteamHint" xml:space="preserve"><value>To include Steam, sign in with Steam on</value></data>
@@ -3598,4 +3598,25 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Member_Lead" xml:space="preserve"><value>What {0} is up to, their titles and places on the leaderboard.</value></data>
 <data name="Member_Places" xml:space="preserve"><value>On the leaderboard</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>You got the title “{0}”</value></data>
+<data name="MyPlay_Title" xml:space="preserve"><value>What I play</value></data>
+<data name="MyPlay_Lead" xml:space="preserve"><value>HappyMix notes which game you play and for how long, from Steam and your Discord status. It feeds the leaderboard, your member card and the groups’ Live tab.</value></data>
+<data name="MyPlay_NowPlaying" xml:space="preserve"><value>Playing {0}</value></data>
+<data name="MyPlay_Share" xml:space="preserve"><value>Show what I play to the server</value></data>
+<data name="MyPlay_Share_Help" xml:space="preserve"><value>On by default. Off: nothing is recorded and nobody sees what you play.</value></data>
+<data name="MyPlay_Sources" xml:space="preserve"><value>Where it comes from</value></data>
+<data name="MyPlay_Steam_Help" xml:space="preserve"><value>Your verified Steam account, checked every two minutes. Steam wins when both see a game.</value></data>
+<data name="MyPlay_Steam_NotLinked" xml:space="preserve"><value>No verified Steam account yet: sign in with Steam below. Game details on Steam must be public.</value></data>
+<data name="MyPlay_Discord" xml:space="preserve"><value>Discord status</value></data>
+<data name="MyPlay_Discord_Help" xml:space="preserve"><value>Your “Playing” status: fills in for games outside Steam and when Steam can’t see you.</value></data>
+<data name="MyPlay_Discord_Off" xml:space="preserve"><value>This server’s bot doesn’t read Discord statuses yet, so only Steam is used.</value></data>
+<data name="MyPlay_Notify_Help" xml:space="preserve"><value>Telling a group when you start a game, and getting messages when others do, stays your choice on each group’s Live tab.</value></data>
+<data name="MyPlay_NothingYet" xml:space="preserve"><value>Nothing yet.</value></data>
+<data name="MyPlay_Hide" xml:space="preserve"><value>Don’t count</value></data>
+<data name="MyPlay_Hide_Help" xml:space="preserve"><value>Not a game, or private: delete its time and never count it again</value></data>
+<data name="MyPlay_HiddenList" xml:space="preserve"><value>Not counted ({0})</value></data>
+<data name="MyPlay_Unhide" xml:space="preserve"><value>Count again</value></data>
+<data name="MyPlay_Saved" xml:space="preserve"><value>Saved: the server sees what you play</value></data>
+<data name="MyPlay_SavedOff" xml:space="preserve"><value>Saved: nothing you play is recorded</value></data>
+<data name="MyPlay_Hidden" xml:space="preserve"><value>{0} isn’t counted any more</value></data>
+<data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} is counted again</value></data>
 </root>

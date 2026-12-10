@@ -2239,6 +2239,35 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && pop && !pop.hidden) { const back = opener; close(); back?.focus(); }
     });
+    // Every member's picture outside a link or button becomes a button, together with the name right after it.
+    const enhance = (root) => {
+        for (const avatar of root.querySelectorAll(".hm-avatar[data-member]")) {
+            if (!avatar.dataset.member || avatar.closest("a, button, label, summary, .hm-who, [data-no-card]")) continue;
+            const unit = avatar.parentElement?.classList.contains("hm-avstack") ? avatar.parentElement : avatar;
+            const name = unit.nextElementSibling;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "hm-who";
+            button.dataset.memberCard = avatar.dataset.member;
+            button.setAttribute("aria-haspopup", "dialog");
+            unit.before(button);
+            button.append(unit);
+            if (name && /^(SPAN|STRONG|B)$/.test(name.tagName) && name.textContent.trim()
+                && !name.querySelector("a, button, input, select, textarea, details")) {
+                button.append(name);
+            } else {
+                button.title = avatar.closest("[title]")?.title || "";
+                button.classList.add("hm-who--pic");
+            }
+        }
+    };
+    enhance(document);
+    new MutationObserver((changes) => {
+        for (const change of changes)
+            for (const node of change.addedNodes)
+                if (node.nodeType === 1 && (node.matches?.(".hm-avatar[data-member]") || node.querySelector?.(".hm-avatar[data-member]")))
+                    enhance(node.parentElement ?? document);
+    }).observe(document.body, { childList: true, subtree: true });
     addEventListener("resize", close);
     addEventListener("scroll", close, { passive: true, capture: true });
 })();
