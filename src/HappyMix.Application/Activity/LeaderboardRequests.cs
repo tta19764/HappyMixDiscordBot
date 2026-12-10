@@ -6,6 +6,7 @@ using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Players;
 using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
 
@@ -26,9 +27,12 @@ public sealed record LeaderboardBoard(LeaderboardKind Kind, IReadOnlyList<Leader
     public LeaderboardEntry? Leader(bool week) => (week ? Week : AllTime) is { Count: > 0 } list ? list[0] : null;
 }
 
-/// <summary>The week (Monday to Sunday in the server's zone) and every category.</summary>
+/// <summary>The week (Monday to Sunday in the server's zone), every category, and the server's most played games.</summary>
 public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt, string TimeZone, IReadOnlyList<LeaderboardBoard> Boards)
 {
+    public IReadOnlyList<ServerGame> TopGamesWeek { get; init; } = [];
+    public IReadOnlyList<ServerGame> TopGamesAllTime { get; init; } = [];
+
     public LeaderboardBoard Board(LeaderboardKind kind) => Boards.First(board => board.Kind == kind);
 
     /// <summary>The categories a member leads for all time.</summary>
@@ -54,6 +58,8 @@ public static class LeaderboardRules
 {
     /// <summary>Fewest Dota 2 matches that put a member on the weekly and on the all-time winrate list.</summary>
     public const int WeekMatches = 5, AllTimeMatches = 10;
+    /// <summary>How many of the server's games the leaderboard lists.</summary>
+    public const int TopGames = 10;
     /// <summary>The hour on Sunday from which the week's titles are given.</summary>
     public const int AwardHour = 23;
 }
@@ -124,6 +130,23 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
             }
             return totals.Values;
         }
+        IReadOnlyList<ServerGame> TopWithNow(IReadOnlyList<ServerGame> saved, DateTimeOffset from)
+        {
+            var games = saved.ToDictionary(game => GameKeys.Normalize(game.Game));
+            foreach (var playing in playingNow)
+            {
+                long seconds = (long)(now - (playing.Started > from ? playing.Started : from)).TotalSeconds;
+                if (seconds <= 0)
+                    continue;
+                string key = GameKeys.Normalize(playing.Game);
+                games[key] = games.TryGetValue(key, out var game)
+                    ? game with { Seconds = game.Seconds + seconds, PlayerIds = game.PlayerIds.Append(playing.UserId).Distinct().ToArray() }
+                    : new ServerGame(playing.Game, seconds, [playing.UserId]);
+            }
+            return games.Values.OrderByDescending(game => game.Seconds).Take(LeaderboardRules.TopGames).ToArray();
+        }
+        var topWeek = TopWithNow(await store.ServerGamesAsync(people, weekStart, LeaderboardRules.TopGames * 2, cancellationToken), weekStartsAt);
+        var topAll = TopWithNow(await store.ServerGamesAsync(people, null, LeaderboardRules.TopGames * 2, cancellationToken), DateTimeOffset.MinValue);
         var gamesWeek = WithNow(await store.GameTimeAsync(people, weekStart, cancellationToken), weekStartsAt);
         var gamesAll = WithNow(await store.GameTimeAsync(people, null, cancellationToken), DateTimeOffset.MinValue);
         static LeaderboardEntry[] Games(IEnumerable<GameTime> times) =>
@@ -146,7 +169,7 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
             new(LeaderboardKind.Messages, Messages(voiceWeek), Messages(voiceAll)),
             new(LeaderboardKind.Games, Games(gamesWeek), Games(gamesAll)),
             new(LeaderboardKind.DotaWinrate, Rank(dotaWeek), Rank(dotaAll.DistinctBy(entry => entry.UserId)))
-        ]);
+        ]) { TopGamesWeek = topWeek, TopGamesAllTime = topAll };
     }
 
     /// <summary>Best first; a tie goes to more matches, then stays in member order. Nothing scored is left out.</summary>

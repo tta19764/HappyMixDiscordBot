@@ -3619,4 +3619,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="MyPlay_SavedOff" xml:space="preserve"><value>Saved: nothing you play is recorded</value></data>
 <data name="MyPlay_Hidden" xml:space="preserve"><value>{0} isn’t counted any more</value></data>
 <data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} is counted again</value></data>
+<data name="Lb_TopGames" xml:space="preserve"><value>Top {0} games on the server</value></data>
+<data name="Lb_TopGamesHelp" xml:space="preserve"><value>Time everyone spent in each game, from Steam and Discord statuses. Members who don’t show what they play aren’t counted.</value></data>
+<data name="Lb_Players" xml:space="preserve"><value>{0} player(s)</value></data>
 </root>

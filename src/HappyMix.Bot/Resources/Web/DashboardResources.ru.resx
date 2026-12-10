@@ -3617,4 +3617,7 @@
 <data name="MyPlay_SavedOff" xml:space="preserve"><value>Сохранено: ваши игры не записываются</value></data>
 <data name="MyPlay_Hidden" xml:space="preserve"><value>{0} больше не считается</value></data>
 <data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} снова считается</value></data>
+<data name="Lb_TopGames" xml:space="preserve"><value>Топ-{0} игр сервера</value></data>
+<data name="Lb_TopGamesHelp" xml:space="preserve"><value>Сколько времени все провели в каждой игре, по Steam и статусам Discord. Участники, которые не показывают, во что играют, не учитываются.</value></data>
+<data name="Lb_Players" xml:space="preserve"><value>игроков: {0}</value></data>
 </root>
