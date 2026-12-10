@@ -87,8 +87,18 @@
             string name = Model.Names.Name(row.UserId, Localize);
             <div class="hm-tgrid__row @(row.HasData ? "" : "hm-tgrid__row--empty")" role="row">
                 <span class="hm-tgrid__name" role="rowheader">
-                    <partial name="_Avatar" model="new AvatarModel(Model.Names.Get(row.UserId), name, Small: true)" />
-                    <span class="hm-tgrid__who">@name</span>
+                    @if (SideNav.Get(ViewData, Context) is { } cardSide && Model.Names.Get(row.UserId).InServer)
+                    {
+                        <button type="button" class="hm-who" data-member-card="/members/@cardSide.GuildId/@row.UserId/card" aria-haspopup="dialog">
+                            <partial name="_Avatar" model="new AvatarModel(Model.Names.Get(row.UserId), name, Small: true)" />
+                            <span class="hm-tgrid__who">@name</span>
+                        </button>
+                    }
+                    else
+                    {
+                        <partial name="_Avatar" model="new AvatarModel(Model.Names.Get(row.UserId), name, Small: true)" />
+                        <span class="hm-tgrid__who">@name</span>
+                    }
                     @if (row.UserId == Model.Viewer)
                     {
                         <span class="hm-badge hm-tgrid__org">@T["You"]</span>

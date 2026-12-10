@@ -1,0 +1,76 @@
+@model MemberNow
+@{
+    string Text(string key, object[] args) => T[key, args].Value;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    string Clock(TimeOnly time) => time.ToString("HH:mm", culture);
+    var current = Model.Titles.Where(title => title.AllTime || title.LastWeek >= DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-14))).ToArray();
+}
+<div class="hm-mcard" data-member-card-body>
+    <div class="hm-mcard__top">
+        <partial name="_Avatar" model="new AvatarModel(Model.Profile, Model.Profile.DisplayName)" />
+        <div class="hm-mcard__name">
+            <b>@Model.Profile.DisplayName</b>
+            @if (Model.Profile.Username is { } username)
+            {
+                <small>@@@username</small>
+            }
+            <span class="hm-mcard__tags">
+                <span class="hm-tagline @(Model.Admin ? "hm-tagline--admin" : "")">@(Model.Admin ? T["Card_Admin"] : T["Card_Member"])</span>
+                @foreach (var title in current)
+                {
+                    <span class="hm-tagline hm-tagline--title">@DashboardIcons.Render("trophy")@T[LeaderboardPage.TitleKey(title)]</span>
+                }
+            </span>
+        </div>
+    </div>
+    <ul class="hm-mcard__rows">
+        <li class="@(Model.Free is FreeState.NoData or FreeState.NotToday ? "is-off" : "")">
+            @DashboardIcons.Render("availability")
+            @switch (Model.Free)
+            {
+                case FreeState.FreeNow:
+                    <span>@T["Card_FreeNow"]</span><em class="is-good">@(Model.FreeAt is { } until ? T["Card_Until", Clock(until)].Value : T["Card_RestOfDay"].Value)</em>
+                    break;
+                case FreeState.Later:
+                    <span>@T["Card_FreeLater"]</span><em>@(Model.FreeTomorrow ? T["Card_FromTomorrow", Clock(Model.FreeAt ?? TimeOnly.MinValue)] : T["Card_FromToday", Clock(Model.FreeAt ?? TimeOnly.MinValue)])</em>
+                    break;
+                case FreeState.NotToday:
+                    <span>@T["Card_NotToday"]</span>
+                    break;
+                default:
+                    <span>@T["Card_NoFree"]</span>
+                    break;
+            }
+        </li>
+        <li class="@(Model.Game is null ? "is-off" : "")">
+            @DashboardIcons.Render("games")
+            @if (Model.Game is { } game)
+            {
+                <span>@T["Card_Playing", game]</span>
+                @if (Model.GameSince is { } since && DateTimeOffset.UtcNow - since is { TotalSeconds: > 0 } played)
+                {
+                    <em>@LeaderboardPage.Duration((long)played.TotalSeconds, Text)</em>
+                }
+            }
+            else
+            {
+                <span>@T["Card_NotPlaying"]</span><em>@T["Card_NotShowing"]</em>
+            }
+        </li>
+        <li class="@(Model.VoiceChannel is null ? "is-off" : "")">
+            @DashboardIcons.Render("voice")
+            @if (Model.VoiceChannel is { } channel)
+            {
+                <span>@T["Card_InVoice"] <b>@channel</b></span>
+            }
+            else
+            {
+                <span>@T["Card_NotInVoice"]</span>
+            }
+        </li>
+    </ul>
+    <div class="hm-mcard__actions">
+        <a class="hm-btn hm-btn--primary hm-btn--sm" href="@Model.ProfileUrl">@DashboardIcons.Render("user")@(Model.IsMe ? T["Card_MyProfile"] : T["Card_Profile"])</a>
+        <a class="hm-btn hm-btn--sm" href="/leaderboard/@Model.GuildId" title="@T["Lb_Title"]" aria-label="@T["Lb_Title"]">@DashboardIcons.Render("podium")</a>
+    </div>
+</div>

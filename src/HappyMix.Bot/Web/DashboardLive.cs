@@ -20,6 +20,7 @@ public sealed record BellModel(ulong GuildId, NoticeInbox Inbox)
         _ when kind.StartsWith("Poll", StringComparison.Ordinal) => "votes",
         _ when kind.StartsWith("Clip", StringComparison.Ordinal) => "films",
         "BirthdayToday" => "cake",
+        "TitleWon" => "trophy",
         "MatchStarted" => "shield",
         "PostFailed" => "logs",
         _ => "bell"

@@ -184,6 +184,14 @@ document.querySelector("[data-theme-form]")?.addEventListener("submit", event =>
         sync();
     });
     sync();
+    // Folded link groups stay folded on the next page, unless the page is one of theirs.
+    for (const group of document.querySelectorAll("[data-side-group]")) {
+        const key = "hm-side-" + group.dataset.sideGroup;
+        try { if (localStorage.getItem(key) === "closed" && !group.dataset.sideHere) group.open = false; } catch { /* not remembered */ }
+        group.addEventListener("toggle", () => {
+            try { localStorage.setItem(key, group.open ? "open" : "closed"); } catch { /* not remembered */ }
+        });
+    }
     const menu = document.querySelector("[data-side-menu]");
     menu?.addEventListener("click", () => {
         const open = root.classList.toggle("hm-side-open");
@@ -2171,4 +2179,66 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
         else { open(); reloadBell(); }
     });
     if (!document.hidden) open();
+})();
+
+
+// Member card: a member's picture or name with data-member-card opens a small window with their status.
+(() => {
+    let pop = null, opener = null, loading = null;
+    const close = () => {
+        if (!pop || pop.hidden) return;
+        pop.hidden = true;
+        loading?.abort();
+        opener?.setAttribute("aria-expanded", "false");
+        opener = null;
+    };
+    const place = (button) => {
+        const box = button.getBoundingClientRect(), width = pop.offsetWidth, height = pop.offsetHeight;
+        let left = box.right + 8 + width > innerWidth ? box.left : box.right + 8;
+        let top = box.right + 8 + width > innerWidth ? box.bottom + 6 : box.top;
+        left = Math.max(8, Math.min(left, innerWidth - width - 8));
+        top = Math.max(8, Math.min(top, innerHeight - height - 8));
+        pop.style.left = left + "px";
+        pop.style.top = top + "px";
+    };
+    const open = async (button) => {
+        if (opener === button && !pop.hidden) { close(); return; }
+        close();
+        opener = button;
+        button.setAttribute("aria-expanded", "true");
+        pop.innerHTML = `<p class="hm-mcard-pop__wait">…</p>`;
+        pop.hidden = false;
+        place(button);
+        loading = new AbortController();
+        try {
+            const response = await fetch(button.dataset.memberCard, { signal: loading.signal, headers: { "X-Requested-With": "fetch" } });
+            if (!response.ok) throw new Error(String(response.status));
+            pop.innerHTML = await response.text();
+            place(button);
+            pop.querySelector("a")?.focus({ preventScroll: true });
+        } catch (error) {
+            if (error.name !== "AbortError") close();
+        }
+    };
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-member-card]");
+        if (button) {
+            if (!pop) {
+                pop = document.createElement("div");
+                pop.className = "hm-mcard-pop";
+                pop.setAttribute("role", "dialog");
+                pop.hidden = true;
+                document.body.append(pop);
+            }
+            event.preventDefault();
+            open(button);
+        } else if (pop && !pop.hidden && !pop.contains(event.target)) {
+            close();
+        }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && pop && !pop.hidden) { const back = opener; close(); back?.focus(); }
+    });
+    addEventListener("resize", close);
+    addEventListener("scroll", close, { passive: true, capture: true });
 })();

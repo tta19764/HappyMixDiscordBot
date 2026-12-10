@@ -1,0 +1,32 @@
+@model (ulong GuildId, IReadOnlyList<TitleBadge> Titles)
+@{
+    string Text(string key, object[] args) => T[key, args].Value;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+}
+<section class="hm-card hm-titles" aria-labelledby="titles-head">
+    <div class="hm-card__head">
+        <h2 id="titles-head">@DashboardIcons.Render("trophy")@T["Titles_Heading"]</h2>
+        <a class="hm-btn hm-btn--sm" href="/leaderboard/@Model.GuildId">@DashboardIcons.Render("podium")@T["Lb_Title"]</a>
+    </div>
+    @if (Model.Titles.Count == 0)
+    {
+        <p class="hm-help">@T["Titles_None"]</p>
+    }
+    else
+    {
+        <ul class="hm-titles__list">
+            @foreach (var title in Model.Titles)
+            {
+                <li class="@(title.AllTime ? "is-held" : "")">
+                    <span class="hm-titles__icon">@DashboardIcons.Render(LeaderboardPage.Icon(title.Kind))</span>
+                    <span>
+                        <b>@T[LeaderboardPage.TitleKey(title)]@(title.Times > 1 ? " ×" + title.Times : "")</b>
+                        <small>@(title.AllTime ? T["Titles_HeldNow"].Value
+                            : T["Titles_LastWeek", title.LastWeek!.Value.ToString("d MMM", culture), title.LastWeek.Value.AddDays(6).ToString("d MMM", culture),
+                                title.Value is { } value ? LeaderboardPage.Value(title.Kind, value, Text) : ""].Value)</small>
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+</section>
