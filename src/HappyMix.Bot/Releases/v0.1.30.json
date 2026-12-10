@@ -1,0 +1,23 @@
+{
+  "en": [
+    "**v0.1.30 · What you play, from Steam and Discord**\nHappyMix now joins Steam and your Discord “Playing” status into one record of what you play and for how long. Steam comes first; Discord fills in for games outside Steam, a private Steam account or Steam being offline. The same game seen by both counts once.",
+    "**On by default, your choice**\nThe new **What I play** section on **My Games** shows your current game and your time per game this week and overall. You can turn showing what you play off, choose Steam and Discord separately, and mark a game **Don't count** to delete its time. Apps like Spotify or OBS never count.",
+    "**Telling the group stays opt-in**\nThe group's **Live** tab now shows everyone who is playing. Messages to the group when you start a game, and messages to you when others do, are still off until you turn them on there.",
+    "**Top 10 games**\nThe **Leaderboard** now lists the server's 10 most played games this week and all time, with pictures from Steam and how many members played each. The game you're in counts right away.",
+    "**Member cards everywhere**\nClick any member's picture or name across the dashboard to open their card. Hovering now highlights the whole name."
+  ],
+  "uk": [
+    "**v0.1.30 · У що ви граєте, зі Steam і Discord**\nHappyMix тепер поєднує Steam і ваш статус «Грає» в Discord в один запис того, у що й скільки ви граєте. Спершу Steam; Discord доповнює ігри поза Steam, закритий акаунт Steam або коли Steam офлайн. Та сама гра з обох джерел рахується один раз.",
+    "**Увімкнено за замовчуванням, вирішуєте ви**\nНовий розділ **«У що я граю»** на сторінці **«Мої ігри»** показує поточну гру й час у кожній грі за тиждень і загалом. Можна вимкнути показ, окремо вибрати Steam і Discord і позначити гру **«Не рахувати»**, щоб видалити її час. Програми на кшталт Spotify чи OBS не рахуються.",
+    "**Повідомлення групі — за вашим вибором**\nВкладка **Live** групи тепер показує всіх, хто грає. Повідомлення групі, коли ви починаєте гру, і повідомлення вам, коли починають інші, вимкнені, доки ви не ввімкнете їх там.",
+    "**Топ-10 ігор**\n**Рейтинг** тепер показує 10 найпопулярніших ігор сервера за тиждень і за весь час, з картинками зі Steam і кількістю гравців. Гра, у яку ви граєте зараз, рахується одразу.",
+    "**Картки учасників усюди**\nНатисніть на фото або ім’я будь-якого учасника в панелі, щоб відкрити його картку. При наведенні тепер підсвічується все ім’я."
+  ],
+  "ru": [
+    "**v0.1.30 · Во что вы играете, из Steam и Discord**\nHappyMix теперь объединяет Steam и ваш статус «Играет» в Discord в одну запись того, во что и сколько вы играете. Сначала Steam; Discord дополняет игры вне Steam, закрытый аккаунт Steam или когда Steam офлайн. Одна и та же игра из обоих источников считается один раз.",
+    "**Включено по умолчанию, решаете вы**\nНовый раздел **«Во что я играю»** на странице **«Мои игры»** показывает текущую игру и время в каждой игре за неделю и всего. Можно выключить показ, отдельно выбрать Steam и Discord и отметить игру **«Не считать»**, чтобы удалить её время. Программы вроде Spotify или OBS не считаются.",
+    "**Сообщения группе — по вашему выбору**\nВкладка **Live** группы теперь показывает всех, кто играет. Сообщения группе, когда вы начинаете игру, и сообщения вам, когда начинают другие, выключены, пока вы не включите их там.",
+    "**Топ-10 игр**\n**Рейтинг** теперь показывает 10 самых популярных игр сервера за неделю и за всё время, с картинками из Steam и числом игроков. Игра, в которую вы играете сейчас, считается сразу.",
+    "**Карточки участников везде**\nНажмите на фото или имя любого участника в панели, чтобы открыть его карточку. При наведении теперь подсвечивается всё имя."
+  ]
+}

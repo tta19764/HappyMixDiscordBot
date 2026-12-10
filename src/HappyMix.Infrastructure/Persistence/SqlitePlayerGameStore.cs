@@ -16,6 +16,13 @@ internal sealed class SqlitePlayerGameStore(IDbContextFactory<HappyMixDbContext>
         return row is null ? null : ToAccount(row);
     }
 
+    public async Task<IReadOnlyList<SteamAccount>> ListVerifiedSteamAsync()
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        return (await db.Database.SqlQuery<SteamRow>($"SELECT * FROM SteamAccounts WHERE Verified = 1 ORDER BY UserId, IsMain DESC, LinkedUtc, SteamId")
+            .ToListAsync()).Select(ToAccount).ToArray();
+    }
+
     public async Task<IReadOnlyList<SteamAccount>> ListSteamAsync(ulong userId)
     {
         await using var db = await factory.CreateDbContextAsync();

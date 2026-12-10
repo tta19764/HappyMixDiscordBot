@@ -400,6 +400,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.1.30 play timeline from Steam and Discord, top games, member cards everywhere
+
+- `PlayingNow` holds one game per member, merged by `PlayTimeline.UpdateAsync` from the raw `LiveSessions` of each source: Steam wins, Discord fills in; the same game from both is one stretch from the earliest start. A Steam-only game survives one missed poll (`PlayRules.SteamGrace`, 5 minutes); `SweepPlayingJob` (5 minutes) re-reads Discord statuses and `CloseStalePlayingCommand` ends games nobody confirmed for 20 minutes at the last sighting. Ended stretches go to `GameDaily` with the sources that saw them.
+- `PlaySettings` (no row: everything on): share, Steam, Discord and hidden games. `PlayRules.NotGames` skips apps (Spotify, OBS, browsers…). My Games → What I play (`_MyPlaying`, POST `/games/{guild}/playing` and `/playing/hide`). Group Live lists every member who plays; `LiveMembership.Share` now only means "tell the group".
+- Leaderboard: game totals and the top 10 games (`ServerGamesAsync`, week and all time) include the game being played. `GameArtwork` finds small Steam pictures by name (`IGameArtLookup`, cached in `ClipGameArt` as `play:<name>`, 6 lookups per page in 3 seconds).
+- Member pictures from `_Avatar`/`_NewcomerWho` carry `data-member`; `dashboard.js` wraps them and the name after them in a `.hm-who` button that opens the member card.
+- Discord statuses need the Presence intent in the Developer Portal and `Live__DiscordPresence=true`.
+
 ### v0.1.29 leaderboard, weekly titles, member card, compact side panel
 
 - `/leaderboard/{guild}` (`GetLeaderboardQuery`): week (Monday in the server zone) and all-time rankings for voice with the mic on and messages (`ActivityDaily`), game time (`GameDaily`, filled when a play session ends, at most 12 hours per session) and Dota 2 winrate (stats sharers; 5 matches a week from `PlayerMatches`, 10 overall from the cached profile). Bots and temporary members are left out.

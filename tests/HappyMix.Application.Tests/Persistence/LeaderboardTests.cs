@@ -49,6 +49,7 @@ public sealed class LeaderboardTests
             await activity.AddMessageAsync(Guild, Anna, 6, Saturday.AddMinutes(i));
         await activity.AddMessageAsync(Guild, Bob, 6, Saturday);
         await store.AddGameTimeAsync(Anna, "Dota 2", Saturday, Saturday.AddHours(2));
+        await store.AddGameTimeAsync(Bot, "dota 2", Saturday, Saturday.AddHours(9)); // not a member here
         await stats.SetSharingAsync(Anna, true, Saturday);
         await stats.SetSharingAsync(Bob, true, Saturday);
         await stats.SaveMatchesAsync(Enumerable.Range(0, 6).Select(i => new PlayerMatch(Anna, StatsGame.Dota2, "a" + i, Saturday.AddHours(-i), 1800,
@@ -58,7 +59,7 @@ public sealed class LeaderboardTests
             JsonSerializer.Serialize(new DotaProfile(1, "Bob", null, null, 30, 10, []), GameStats.Json), Saturday));
 
         var clock = new Clock(SundayNight);
-        var handlers = new LeaderboardHandlers(activity, store, stats, services.GetRequiredService<IGuildSettingsStore>(), clock);
+        var handlers = new LeaderboardHandlers(activity, store, stats, services.GetRequiredService<IGuildSettingsStore>(), clock, []);
         var board = (await handlers.Handle(new GetLeaderboardQuery(Guild, [Anna, Bob], "UTC"), default)).Value;
         Assert.Equal(new DateOnly(2026, 12, 7), board.WeekStart);
         Assert.Equal([Bob, Anna], board.Board(LeaderboardKind.Voice).Week.Select(entry => entry.UserId)); // 90 min against 60 with the mic on
@@ -68,6 +69,8 @@ public sealed class LeaderboardTests
         Assert.Equal((Anna, 6), (dotaWeek.UserId, dotaWeek.Matches));
         Assert.Equal(Bob, Assert.Single(board.Board(LeaderboardKind.DotaWinrate).AllTime).UserId); // Anna has no card
         Assert.Equal([LeaderboardKind.Voice, LeaderboardKind.DotaWinrate], board.AllTimeLeads(Bob));
+        var top = Assert.Single(board.TopGamesWeek);
+        Assert.Equal(("Dota 2", 7200L, 1), (top.Game, top.Seconds, top.Players));
 
         var given = (await handlers.Handle(new AwardWeeklyTitlesCommand(Guild, [Anna, Bob], "UTC"), default)).Value;
         Assert.Equal(["Voice:11", "Messages:10", "Games:10", "DotaWinrate:10"], given.Select(title => $"{title.Kind}:{title.UserId}"));

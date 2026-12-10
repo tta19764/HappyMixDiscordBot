@@ -122,7 +122,8 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender, HeldGroupInviteSender>();
-        services.AddHostedService<LivePresenceWatcher>();
+        services.AddSingleton<LivePresenceWatcher>();
+        services.AddHostedService(provider => provider.GetRequiredService<LivePresenceWatcher>());
         services.AddSingleton<NotificationChannels>();
         services.AddSingleton<EventNotificationSettings>();
         services.AddSingleton<PollMessages>();
@@ -177,6 +178,11 @@ public static class DependencyInjection
             scheduler.AddJob<PostEsportsWeeksJob>(job => job.WithIdentity(esportsWeekKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(esportsWeekKey).StartAt(DateBuilder.FutureDate(7, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
+
+            JobKey sweepKey = new("sweep-playing");
+            scheduler.AddJob<SweepPlayingJob>(job => job.WithIdentity(sweepKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(sweepKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
 
             JobKey titlesKey = new("award-weekly-titles");
             scheduler.AddJob<AwardWeeklyTitlesJob>(job => job.WithIdentity(titlesKey));

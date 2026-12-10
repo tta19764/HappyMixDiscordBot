@@ -166,10 +166,10 @@ public sealed partial class DashboardController
                 free = FreeState.NotToday;
         }
 
-        var playing = user?.Activities?.FirstOrDefault(activity => activity.Type == ActivityType.Playing);
-        var since = (playing as RichGame)?.Timestamps?.Start;
+        // The merged Steam + Discord game; nothing for someone who chose not to show what they play.
+        var playing = await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Live.IPlayTimelineStore>().GetNowAsync(userId);
         var now = new MemberNow(guildId, profile, user?.GuildPermissions.Administrator == true, userId == viewerId, free, freeAt, tomorrow,
-            playing?.Name, since, user?.VoiceChannel?.Name, Titles(board, titles, userId));
+            playing?.Game, playing?.Started, user?.VoiceChannel?.Name, Titles(board, titles, userId));
         return (now, board);
     }
 

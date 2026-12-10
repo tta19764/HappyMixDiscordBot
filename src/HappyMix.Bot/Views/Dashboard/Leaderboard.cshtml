@@ -56,6 +56,41 @@
         </section>
     }
 
+    <section aria-labelledby="lb-games">
+        <div class="hm-lb__head">
+            <h2 id="lb-games">@T["Lb_TopGames", LeaderboardRules.TopGames]</h2>
+            <span>@T["Lb_TopGamesHelp"]</span>
+        </div>
+        <div class="hm-lb__games">
+            @foreach (var (isWeek, games) in new[] { (true, Model.Data.TopGamesWeek), (false, Model.Data.TopGamesAllTime) })
+            {
+                <div class="hm-card">
+                    <h3 class="hm-label">@(isWeek ? T["Lb_Week"] : T["Lb_AllTime"])</h3>
+                    @if (games.Count == 0)
+                    {
+                        <p class="hm-help">@T["Lb_Empty"]</p>
+                    }
+                    else
+                    {
+                        long most = Math.Max(1, games[0].Seconds);
+                        <ol class="hm-lb__list hm-lb__list--games">
+                            @foreach (var (game, index) in games.Select((game, index) => (game, index)))
+                            {
+                                <li>
+                                    <span class="hm-lb__place @(index < 3 ? "hm-lb__place--" + (index + 1) : "")">@(index + 1)</span>
+                                    <partial name="_GameThumb" model="Model.Data.Picture(game.Game)" />
+                                    <span class="hm-lb__game"><b>@game.Game</b><small>@T["Lb_Players", game.Players]</small></span>
+                                    <span class="hm-lb__value">@LeaderboardPage.Duration(game.Seconds, Text)</span>
+                                    <span class="hm-lb__meter" aria-hidden="true"><i style="width: @(Math.Max(2, (int)(100 * game.Seconds / most)))%"></i></span>
+                                </li>
+                            }
+                        </ol>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+
     <section class="hm-card" id="lb-ranking" aria-label="@T["Lb_Ranking"]">
         <div class="hm-lb__bar">
             <nav class="hm-pills" aria-label="@T["Lb_Ranking"]">

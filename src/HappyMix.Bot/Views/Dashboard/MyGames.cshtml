@@ -37,6 +37,10 @@
 }
 
 <div class="hm-stack hm-stack--lg">
+    @if (Model.Playing is not null)
+    {
+        <partial name="_MyPlaying" model="Model" />
+    }
     <section class="hm-card hm-stack" id="steam" aria-labelledby="steam-title">
         <div class="hm-card__head" style="margin: 0">
             <div>

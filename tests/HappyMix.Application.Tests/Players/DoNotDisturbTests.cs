@@ -164,6 +164,7 @@ public sealed class DoNotDisturbTests
                 .AddSingleton(storage.GetRequiredService<IAvailabilityStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>())
                 .AddSingleton(storage.GetRequiredService<ILiveStore>())
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Live.IPlayTimelineStore>())
                 .AddSingleton(storage.GetRequiredService<IQuietStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<HappyMix.Application.Abstractions.Players.ISteamDirectory>(new PlayerGameTests.FakeSteam())

@@ -3109,11 +3109,15 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 @media (max-width: 40rem) { .hm-lb__list li { grid-template-columns: 1.75rem minmax(0, 1fr) auto; } .hm-lb__meter { display: none; } }
 
 /* A member's picture and name that open their card. */
-.hm-who { display: inline-flex; align-items: center; gap: var(--hm-space-2); min-width: 0; padding: 2px; margin: -2px; border: 0; border-radius: var(--hm-radius-sm);
-    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.hm-who > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hm-who:hover > span:last-child { text-decoration: underline; }
+.hm-who { display: inline-flex; align-items: center; gap: var(--hm-space-2); min-width: 0; max-width: 100%; padding: 3px var(--hm-space-2) 3px 3px; margin: -3px 0 -3px -3px;
+    border: 1px solid transparent; border-radius: var(--hm-radius-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+    transition: background-color .12s, border-color .12s; }
+.hm-who > :not(.hm-avatar):not(.hm-avstack) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-who:hover, .hm-who[aria-expanded="true"] { background: var(--hm-hover); border-color: var(--hm-border); }
+.hm-who:hover .hm-avatar, .hm-who[aria-expanded="true"] .hm-avatar { box-shadow: 0 0 0 2px var(--hm-brand); }
 .hm-who:focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 1px; }
+.hm-who--pic { padding: 2px; margin: -2px; }
+.hm-side .hm-who:hover, .hm-side .hm-who[aria-expanded="true"] { background: var(--hm-side-hover); border-color: var(--hm-side-line); }
 
 /* The member card: a small window next to what was clicked. */
 .hm-mcard-pop { position: fixed; z-index: 60; width: min(19rem, calc(100vw - 1rem)); border: 1px solid var(--hm-border-strong); border-radius: var(--hm-radius-lg);
@@ -3160,6 +3164,41 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 /* The side panel's own name opens the card too. */
 .hm-side__user .hm-who { flex: 1; color: var(--hm-side-ink); }
 .hm-side__user .hm-who > span:last-child { display: grid; }
+.hm-side__user .hm-who { margin: 0; padding: 2px var(--hm-space-2) 2px 2px; }
 .hm-side__role { font-size: var(--hm-fs-xs); font-weight: 400; color: var(--hm-side-muted); }
 .hm-collapsed .hm-side__user .hm-who > span:last-child { display: none; }
 .hm-side__prefs .hm-bell__count { right: auto; left: calc(50% + .25rem); }
+
+/* My Games → What I play. */
+.hm-play__now { display: flex; align-items: center; gap: var(--hm-space-3); margin: 0; padding: var(--hm-space-3); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface-2); }
+.hm-play__now small { color: var(--hm-text-muted); margin-left: var(--hm-space-2); }
+.hm-play__dot { width: .5rem; height: .5rem; flex: none; border-radius: 1px; background: var(--hm-success, #57ab5a); box-shadow: 0 0 0 3px #57ab5a33; }
+.hm-play__sources { display: grid; gap: var(--hm-space-2); margin: 0; padding: 0 0 0 var(--hm-space-6); border: 0; }
+.hm-play__sources[disabled] { opacity: .55; }
+.hm-play__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hm-play__list li { display: grid; grid-template-columns: auto minmax(0, 1.4fr) auto minmax(5rem, 1fr) auto; align-items: center; gap: var(--hm-space-3);
+    padding: var(--hm-space-2) 0; border-bottom: 1px solid var(--hm-border); }
+.hm-play__list li:last-child { border-bottom: 0; }
+.hm-play__name { display: grid; min-width: 0; }
+.hm-play__name small { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-play__time { color: var(--hm-text-muted); font-size: var(--hm-fs-sm); white-space: nowrap; }
+.hm-play__hidden summary { cursor: pointer; color: var(--hm-text-muted); font-size: var(--hm-fs-sm); }
+.hm-play__hidden .hm-play__list li { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 40rem) { .hm-play__list li { grid-template-columns: auto minmax(0, 1fr) auto auto; } .hm-play__list .hm-lb__meter { display: none; } }
+
+/* The server's most played games, this week and all time side by side. */
+.hm-lb__games { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--hm-space-3); }
+.hm-lb__games .hm-card { display: grid; gap: var(--hm-space-2); align-content: start; }
+.hm-lb__games h3 { margin: 0; }
+.hm-lb__list--games li { grid-template-columns: 1.75rem auto minmax(0, 1.5fr) auto minmax(4rem, 1fr); }
+.hm-lb__game { display: grid; min-width: 0; }
+.hm-lb__game b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-lb__game small { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+@media (max-width: 40rem) { .hm-lb__list--games li { grid-template-columns: 1.75rem auto minmax(0, 1fr) auto; } }
+
+/* A game's small Steam picture (231×87), or a plain tile with the games icon. */
+.hm-gthumb { position: relative; display: inline-grid; place-items: center; flex: none; width: 3.75rem; aspect-ratio: 231 / 87; overflow: hidden;
+    border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm); background: var(--hm-surface-2); color: var(--hm-text-subtle); }
+.hm-gthumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.hm-gthumb .hm-icon { width: .95rem; height: .95rem; }
+.hm-play__now .hm-gthumb { width: 4.5rem; border-color: var(--hm-success, #57ab5a); }

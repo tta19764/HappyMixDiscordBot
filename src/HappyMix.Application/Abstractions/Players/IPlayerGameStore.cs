@@ -34,6 +34,9 @@ public interface IPlayerGameStore
     Task<SteamAccount?> GetSteamAsync(ulong userId);
     /// <summary>All the person's Steam accounts, main first, then in the order they were linked.</summary>
     Task<IReadOnlyList<SteamAccount>> ListSteamAsync(ulong userId);
+
+    /// <summary>Every member's proven Steam accounts, main accounts first.</summary>
+    Task<IReadOnlyList<SteamAccount>> ListVerifiedSteamAsync();
     Task<SteamAccount?> FindSteamOwnerAsync(string steamId);
     Task SaveSteamAsync(SteamAccount account);
 

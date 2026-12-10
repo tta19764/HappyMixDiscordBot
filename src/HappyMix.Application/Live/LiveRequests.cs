@@ -32,7 +32,8 @@ public sealed record SetLiveChannelCommand(GroupActor Actor, Guid GroupId, bool 
 /// notifies the groups they share with, when the game matters to the group and the cooldown has passed. Returns the
 /// number of groups notified.
 /// </summary>
-public sealed record ReportPlayingCommand(ulong UserId, string? Game, string Source) : ICommand<int>;
+/// <param name="StartedAt">When the source says the game started (Discord's own start time), if it says.</param>
+public sealed record ReportPlayingCommand(ulong UserId, string? Game, string Source, DateTimeOffset? StartedAt = null) : ICommand<int>;
 
 /// <summary>Everyone who shares with a group, so the presence watcher can ignore everyone else.</summary>
 public sealed record GetLiveSharersQuery : IQuery<IReadOnlyList<ulong>>;
@@ -58,7 +59,8 @@ public static class LiveRules
 
 internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IAccountLinkStore accountLinks, IPlayerGameStore players,
     ISteamDirectory steam, IEnumerable<ILiveNotifier> notifiers, IClock clock, ISender sender, IEnumerable<IAvailabilityStore> availability,
-    IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet, IEnumerable<HappyMix.Application.Abstractions.Activity.ILeaderboardStore> leaderboard) :
+    IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet, IEnumerable<HappyMix.Application.Abstractions.Activity.ILeaderboardStore> leaderboard,
+    IPlayTimelineStore timeline) :
     IQueryHandler<GetGroupLiveQuery, GroupLive>, ICommandHandler<SetLiveSharingCommand, GroupLive>, ICommandHandler<SetLiveChannelCommand, GroupLive>,
     ICommandHandler<ReportPlayingCommand, int>, IQueryHandler<GetLiveSharersQuery, IReadOnlyList<ulong>>, ICommandHandler<SyncSteamPlayingCommand, int>
 {
@@ -96,23 +98,30 @@ internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IA
     {
         string? game = command.Game?.Trim() is { Length: > 0 } name ? name[..Math.Min(name.Length, LiveRules.MaxGameLength)] : null;
         var now = clock.UtcNow;
+        // Nothing is kept for someone who turned it off, from a source they turned off, or for apps and hidden games.
+        var settings = await timeline.GetSettingsAsync(command.UserId);
+        if (game is not null && (!settings.Share || !settings.Uses(command.Source) || !PlayRules.IsGame(game) || PlayRules.Hidden(settings, game)))
+            game = null;
         var open = await store.GetOpenAsync(command.UserId, command.Source);
-        if (open is not null && game is not null && GameKeys.Normalize(open.Game) == GameKeys.Normalize(game))
-            return 0;
-        if (open is not null)
+        bool started = false;
+        if (open is null || game is null || GameKeys.Normalize(open.Game) != GameKeys.Normalize(game))
         {
-            await store.EndAsync(open.Id, now);
-            // A missed "stopped playing" can leave a session open for days; at most 12 hours of it count.
-            var counted = open.StartedAt > now - LiveRules.MaxCountedSession ? open.StartedAt : now - LiveRules.MaxCountedSession;
-            foreach (var times in leaderboard) // optional: tests without a database leave it out
-                await times.AddGameTimeAsync(open.UserId, open.Game, counted, now, cancellationToken);
+            if (open is not null)
+                await store.EndAsync(open.Id, now);
+            if (game is not null)
+            {
+                var since = command.StartedAt is { } at && at <= now && at >= now - PlayRules.MaxStartBack ? at : now;
+                await store.StartAsync(command.UserId, game, command.Source, since);
+                started = true;
+            }
         }
-        if (game is null)
+        // Every answer, a repeat too, moves the merged line on and confirms the game is still being played.
+        await PlayTimeline.UpdateAsync(store, timeline, leaderboard, command.UserId, now, cancellationToken);
+        if (!started || game is null)
             return 0;
-        await store.StartAsync(command.UserId, game, command.Source, now);
 
         int notified = 0;
-        foreach (var sharing in await store.ListSharingAsync(command.UserId))
+        foreach (var sharing in await store.ListSharingAsync(command.UserId)) // telling a group is the member's own choice there
         {
             try
             {
@@ -137,16 +146,17 @@ internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IA
     public async Task<Result<int>> Handle(SyncSteamPlayingCommand command, CancellationToken cancellationToken)
     {
         await store.PruneAsync(clock.UtcNow - LiveRules.Retention);
-        var accounts = new Dictionary<string, ulong>(StringComparer.Ordinal);
-        foreach (ulong user in await store.ListSharersAsync())
-            if (await players.GetSteamAsync(user) is { Verified: true } account)
-                accounts[account.SteamId] = user; // only accounts proven to be the member's
+        // Everyone with a proven Steam account counts, unless they turned it off (the command checks their settings).
+        var accounts = (await players.ListVerifiedSteamAsync()).ToLookup(account => account.UserId);
         if (accounts.Count == 0)
             return 0;
-        var playing = await steam.GetPlayingAsync(accounts.Keys, cancellationToken);
+        var playing = await steam.GetPlayingAsync(accounts.SelectMany(member => member).Select(account => account.SteamId).Distinct().ToArray(), cancellationToken);
         int notified = 0;
-        foreach (var (steamId, user) in accounts)
-            notified += (await Handle(new ReportPlayingCommand(user, playing.GetValueOrDefault(steamId), "steam"), cancellationToken)).Value;
+        foreach (var member in accounts)
+        {
+            string? game = member.Select(account => playing.GetValueOrDefault(account.SteamId)).FirstOrDefault(name => name is not null);
+            notified += (await Handle(new ReportPlayingCommand(member.Key, game, "steam"), cancellationToken)).Value;
+        }
         return notified;
     }
 
@@ -211,12 +221,11 @@ internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IA
         var memberships = await store.ListMembershipsAsync(actor.GuildId, detail.Summary.Id);
         var mine = memberships.FirstOrDefault(item => links.Same(item.UserId, actor.UserId));
         var sharers = memberships.Where(item => item.Share).Select(item => item.UserId).Distinct().ToArray();
-        var sessions = await store.ListSessionsAsync(sharers, clock.UtcNow.AddDays(-1));
-        // One line per person and game: Discord and Steam may both see the same session.
-        var playing = sessions.Where(session => session.EndedAt is null)
-            .GroupBy(session => (session.UserId, Game: GameKeys.Normalize(session.Game)))
-            .Select(group => group.OrderBy(session => session.StartedAt).First())
-            .Select(session => new LivePlayer(session.UserId, session.Game, session.StartedAt))
+        // Everyone in the group who shows what they play (on unless they turned it off); telling the group stays opt-in.
+        var people = detail.Members.Append(detail.Summary.OrganizerId).SelectMany(links.Accounts).Distinct().ToArray();
+        var sessions = await store.ListSessionsAsync(people, clock.UtcNow.AddDays(-1));
+        var playing = (await timeline.ListNowAsync(people))
+            .Select(now => new LivePlayer(now.UserId, now.Game, now.Started))
             .OrderBy(player => player.Since).ToArray();
         var recent = sessions.Where(session => session.EndedAt is not null).OrderByDescending(session => session.EndedAt).Take(20).ToArray();
         return new GroupLive(mine?.Share == true, mine?.Notify == true, await store.GetChannelPostsAsync(actor.GuildId, detail.Summary.Id),

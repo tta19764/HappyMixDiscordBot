@@ -121,9 +121,87 @@ public sealed class LiveTests
         Assert.Equal(1, (await sender.Send(new SyncSteamPlayingCommand())).Value);
         Assert.Equal("Dota 2", Assert.Single((await sender.Send(new GetGroupLiveQuery(Actor(Mira), groupId))).Value.Playing).Game);
 
+        // Steam often drops a game for one answer: it stays for the grace, then ends.
         fixture.Steam.Playing.Clear();
         await sender.Send(new SyncSteamPlayingCommand());
+        Assert.Single((await sender.Send(new GetGroupLiveQuery(Actor(Mira), groupId))).Value.Playing);
+        fixture.Clock.Advance(PlayRules.SteamGrace + TimeSpan.FromMinutes(1));
+        await sender.Send(new SyncSteamPlayingCommand());
         Assert.Empty((await sender.Send(new GetGroupLiveQuery(Actor(Mira), groupId))).Value.Playing);
+    }
+
+    [Fact]
+    public async Task SteamAndDiscordMakeOnePlayLineAndDiscordFillsIn()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var sender = fixture.Sender;
+        var timeline = fixture.Storage.GetRequiredService<IPlayTimelineStore>();
+        var totals = fixture.Storage.GetRequiredService<HappyMix.Application.Abstractions.Activity.ILeaderboardStore>();
+        var start = fixture.Clock.UtcNow;
+
+        // Discord saw Dota 2 ten minutes before the bot heard of it; Steam then sees the same game: one line, both sources.
+        await sender.Send(new ReportPlayingCommand(Kai, "Dota 2", "discord", start.AddMinutes(-10)));
+        await sender.Send(new LinkDiscordSteamCommand(Kai, KaiSteam, DiscordVerified: true));
+        fixture.Steam.Playing[KaiSteam] = "Dota 2";
+        fixture.Clock.Advance(TimeSpan.FromMinutes(2));
+        await sender.Send(new SyncSteamPlayingCommand());
+        var now = await timeline.GetNowAsync(Kai);
+        Assert.Equal(("Dota 2", PlaySources.Steam | PlaySources.Discord, start.AddMinutes(-10)), (now!.Game, now.Sources, now.Started));
+
+        // Steam drops out (offline), Discord still shows it: the same stretch goes on.
+        fixture.Steam.Playing.Clear();
+        fixture.Clock.Advance(TimeSpan.FromMinutes(10));
+        await sender.Send(new SyncSteamPlayingCommand());
+        Assert.Equal(start.AddMinutes(-10), (await timeline.GetNowAsync(Kai))!.Started);
+
+        // Steam shows another game: Steam wins; the first game is counted up to now.
+        fixture.Steam.Playing[KaiSteam] = "Helldivers 2";
+        await sender.Send(new SyncSteamPlayingCommand());
+        Assert.Equal("Helldivers 2", (await timeline.GetNowAsync(Kai))!.Game);
+        var played = await totals.PlayedAsync(Kai, null);
+        Assert.Equal(("Dota 2", 22 * 60L, 3), (played[0].Game, played[0].Seconds, played[0].Sources));
+
+        // Pictures: looked up once by name, misses remembered too.
+        var mine = (await sender.Send(new GetMyPlayingQuery(Kai, DateOnly.FromDateTime(start.UtcDateTime)))).Value;
+        Assert.Equal(("https://shared.steamstatic.com/dota.jpg", null), (mine.Picture("dota 2"), mine.Picture("Helldivers 2")));
+        await sender.Send(new GetMyPlayingQuery(Kai, DateOnly.FromDateTime(start.UtcDateTime)));
+        Assert.Equal(2, fixture.Art.Asked);
+
+        // Apps aren't games; a hidden game isn't counted and loses its time.
+        await sender.Send(new ReportPlayingCommand(Mira, "Spotify", "discord"));
+        Assert.Null(await timeline.GetNowAsync(Mira));
+        await sender.Send(new HidePlayedGameCommand(Kai, "dota 2", Hide: true));
+        Assert.DoesNotContain(await totals.PlayedAsync(Kai, null), game => game.Game == "Dota 2");
+
+        // Turning sharing off ends the game at once and keeps nothing new.
+        for (int check = 0; check < 15; check++) // Steam is asked every two minutes
+        {
+            fixture.Clock.Advance(TimeSpan.FromMinutes(2));
+            await sender.Send(new SyncSteamPlayingCommand());
+        }
+        await sender.Send(new SetPlaySettingsCommand(Kai, Share: false, UseSteam: true, UseDiscord: true));
+        Assert.Null(await timeline.GetNowAsync(Kai));
+        Assert.Equal(30 * 60L, Assert.Single(await totals.PlayedAsync(Kai, null)).Seconds);
+        await sender.Send(new SyncSteamPlayingCommand());
+        Assert.Null(await timeline.GetNowAsync(Kai));
+    }
+
+    [Fact]
+    public async Task GamesNobodyConfirmsEndAtTheLastSighting()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var sender = fixture.Sender;
+        var timeline = fixture.Storage.GetRequiredService<IPlayTimelineStore>();
+        await sender.Send(new ReportPlayingCommand(Taro, "Minecraft", "discord"));
+        fixture.Clock.Advance(TimeSpan.FromMinutes(5));
+        await sender.Send(new ReportPlayingCommand(Taro, "Minecraft", "discord")); // the sweep confirms it
+        fixture.Clock.Advance(PlayRules.StaleAfter - TimeSpan.FromMinutes(1));
+        Assert.Equal(0, (await sender.Send(new CloseStalePlayingCommand())).Value);
+        fixture.Clock.Advance(TimeSpan.FromMinutes(2));
+        Assert.Equal(1, (await sender.Send(new CloseStalePlayingCommand())).Value);
+        Assert.Null(await timeline.GetNowAsync(Taro));
+        var played = Assert.Single(await fixture.Storage.GetRequiredService<HappyMix.Application.Abstractions.Activity.ILeaderboardStore>().PlayedAsync(Taro, null));
+        Assert.Equal(5 * 60L, played.Seconds);
     }
 
     [Fact]
@@ -145,6 +223,7 @@ public sealed class LiveTests
 
     private sealed class Fixture : IDisposable
     {
+        public FakeArt Art { get; } = new();
         private SqliteTestDatabase database = null!;
         private ServiceProvider application = null!;
         public PlayerGameTests.FakeSteam Steam { get; } = new();
@@ -163,10 +242,14 @@ public sealed class LiveTests
                 .AddSingleton(storage.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton(storage.GetRequiredService<IPlayerGameStore>())
                 .AddSingleton(storage.GetRequiredService<ILiveStore>())
+                .AddSingleton(storage.GetRequiredService<IPlayTimelineStore>())
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Activity.ILeaderboardStore>())
                 .AddSingleton(storage.GetRequiredService<IAvailabilityStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Quiet.IQuietStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(fixture.Steam)
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Clips.IClipStore>())
+                .AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup>(fixture.Art)
                 .AddSingleton<ILiveNotifier>(new Recorder(fixture.Notices))
                 .AddApplication().BuildServiceProvider();
             return fixture;
@@ -195,6 +278,18 @@ public sealed class LiveTests
         {
             notices.Add(notice);
             return Task.CompletedTask;
+        }
+    }
+
+    /// <summary>Steam pictures by name: Dota 2 has one, other games none; counts the lookups.</summary>
+    internal sealed class FakeArt : HappyMix.Application.Abstractions.Clips.IGameArtLookup
+    {
+        public int Asked { get; private set; }
+
+        public Task<(bool Found, string? Url)> FindAsync(string gameName, CancellationToken cancellationToken = default)
+        {
+            Asked++;
+            return Task.FromResult((true, gameName.Equals("Dota 2", StringComparison.OrdinalIgnoreCase) ? "https://shared.steamstatic.com/dota.jpg" : (string?)null));
         }
     }
 
