@@ -393,6 +393,7 @@ public static class SideNavOrder
         new("settings", "settings", "Settings", "settings"),
         new("activity", "activity", "Activity_Title", "stats"),
         new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
+        new("member-settings", "member-settings", "MemberSettings_Title", "sliders"),
         new("links", "links", "Linked_accounts", "links", "/admin"),
         new("logs", "logs", "Logs_Title", "logs")
     ];

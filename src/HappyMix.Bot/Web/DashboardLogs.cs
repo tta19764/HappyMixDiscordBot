@@ -103,9 +103,7 @@ public sealed partial class DashboardController
         new(guildId, query.BotWide && owner, query.Minimum, query.Area, query.Search, query.Since(clock.UtcNow), before, after, limit);
 
     /// <summary>Bot owners (<c>Logs:OwnerIds</c>) also see bot-wide entries that belong to no server.</summary>
-    private bool IsLogOwner() =>
-        ulong.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, NumberStyles.None, CultureInfo.InvariantCulture, out ulong id)
-        && (HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetSection("Logs:OwnerIds").Get<ulong[]>() ?? []).Contains(id);
+    private bool IsLogOwner() => BotOwners.Is(User, HttpContext.RequestServices.GetRequiredService<IConfiguration>());
 
     private async Task<MemberNames> NamesAsync(ulong guildId)
     {

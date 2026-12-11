@@ -3622,4 +3622,43 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Lb_TopGames" xml:space="preserve"><value>Top {0} games on the server</value></data>
 <data name="Lb_TopGamesHelp" xml:space="preserve"><value>Time everyone spent in each game, from Steam and Discord statuses. Members who don’t show what they play aren’t counted.</value></data>
 <data name="Lb_Players" xml:space="preserve"><value>{0} player(s)</value></data>
+<data name="MemberSettings_Title" xml:space="preserve"><value>Member settings</value></data>
+<data name="MemberSettings_Lead" xml:space="preserve"><value>Every member’s own choices, and what Discord and the bot see of their games right now.</value></data>
+<data name="MemberSettings_ViewNote" xml:space="preserve"><value>You can see these settings. Only the bot’s owner can change them for a member.</value></data>
+<data name="MemberSettings_OwnerNote" xml:space="preserve"><value>You’re the bot’s owner: you can change these for a member. Each change is written to the logs.</value></data>
+<data name="MemberSettings_NoStatuses" xml:space="preserve"><value>The bot doesn’t read Discord statuses (Live__DiscordPresence isn’t on), so “Discord shows” stays empty.</value></data>
+<data name="MemberSettings_Filter_all" xml:space="preserve"><value>All</value></data>
+<data name="MemberSettings_Filter_playing" xml:space="preserve"><value>Playing</value></data>
+<data name="MemberSettings_Filter_hidden" xml:space="preserve"><value>Not recorded</value></data>
+<data name="MemberSettings_Filter_off" xml:space="preserve"><value>Something off</value></data>
+<data name="MemberSettings_Search" xml:space="preserve"><value>Find a member</value></data>
+<data name="MemberSettings_On" xml:space="preserve"><value>On</value></data>
+<data name="MemberSettings_Off" xml:space="preserve"><value>Off</value></data>
+<data name="MemberSettings_Play" xml:space="preserve"><value>Shows what they play</value></data>
+<data name="MemberSettings_HiddenGames" xml:space="preserve"><value>{0} not counted</value></data>
+<data name="MemberSettings_Stats" xml:space="preserve"><value>Shares game stats</value></data>
+<data name="MemberSettings_NoSteam" xml:space="preserve"><value>No Steam account</value></data>
+<data name="MemberSettings_SteamVerified" xml:space="preserve"><value>Steam: {0}, verified</value></data>
+<data name="MemberSettings_SteamUnverified" xml:space="preserve"><value>Steam: {0}, not verified</value></data>
+<data name="MemberSettings_Live" xml:space="preserve"><value>Group Live</value></data>
+<data name="MemberSettings_LiveCounts" xml:space="preserve"><value>tells {0} · messages from {1}</value></data>
+<data name="MemberSettings_Quiet" xml:space="preserve"><value>Quiet time</value></data>
+<data name="MemberSettings_QuietUntil" xml:space="preserve"><value>quiet until {0}</value></data>
+<data name="MemberSettings_NotQuiet" xml:space="preserve"><value>not now</value></data>
+<data name="MemberSettings_DiscordShows" xml:space="preserve"><value>Discord shows</value></data>
+<data name="MemberSettings_BotRecords" xml:space="preserve"><value>Bot records</value></data>
+<data name="MemberSettings_Nothing" xml:space="preserve"><value>nothing</value></data>
+<data name="MemberSettings_Since" xml:space="preserve"><value>since {0}</value></data>
+<data name="MemberSettings_SeenAt" xml:space="preserve"><value>last seen {0}</value></data>
+<data name="MemberSettings_Why_Off" xml:space="preserve"><value>Not recorded: they turned off showing what they play.</value></data>
+<data name="MemberSettings_Why_Discord" xml:space="preserve"><value>Not recorded: they turned off the Discord status source.</value></data>
+<data name="MemberSettings_Why_Hidden" xml:space="preserve"><value>Not recorded: they marked this game “Don’t count”.</value></data>
+<data name="MemberSettings_Why_Unknown" xml:space="preserve"><value>Discord shows a game the bot hasn’t recorded. If this stays after 5 minutes, check the logs.</value></data>
+<data name="MemberSettings_Change" xml:space="preserve"><value>Change for this member</value></data>
+<data name="MemberSettings_StatsOn" xml:space="preserve"><value>Turn on stats sharing</value></data>
+<data name="MemberSettings_StatsOff" xml:space="preserve"><value>Turn off stats sharing</value></data>
+<data name="MemberSettings_StatsOffHelp" xml:space="preserve"><value>Also deletes their saved stats and matches, as when they turn it off themselves</value></data>
+<data name="MemberSettings_Saved" xml:space="preserve"><value>Saved for {0}</value></data>
+<data name="MemberSettings_Failed" xml:space="preserve"><value>Couldn’t save for {0}</value></data>
+<data name="MemberSettings_None" xml:space="preserve"><value>No members match.</value></data>
 </root>

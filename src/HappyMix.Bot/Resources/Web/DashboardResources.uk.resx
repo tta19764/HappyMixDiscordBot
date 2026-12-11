@@ -3620,4 +3620,43 @@
 <data name="Lb_TopGames" xml:space="preserve"><value>Топ-{0} ігор сервера</value></data>
 <data name="Lb_TopGamesHelp" xml:space="preserve"><value>Скільки часу всі провели в кожній грі, за Steam і статусами Discord. Учасники, які не показують, у що грають, не враховуються.</value></data>
 <data name="Lb_Players" xml:space="preserve"><value>гравців: {0}</value></data>
+<data name="MemberSettings_Title" xml:space="preserve"><value>Налаштування учасників</value></data>
+<data name="MemberSettings_Lead" xml:space="preserve"><value>Особисті вибори кожного учасника і що Discord та бот зараз бачать про їхні ігри.</value></data>
+<data name="MemberSettings_ViewNote" xml:space="preserve"><value>Ви бачите ці налаштування. Змінювати їх за учасника може лише власник бота.</value></data>
+<data name="MemberSettings_OwnerNote" xml:space="preserve"><value>Ви власник бота: можете змінювати їх за учасника. Кожна зміна записується в журнал.</value></data>
+<data name="MemberSettings_NoStatuses" xml:space="preserve"><value>Бот не читає статуси Discord (Live__DiscordPresence не ввімкнено), тому «Discord показує» порожнє.</value></data>
+<data name="MemberSettings_Filter_all" xml:space="preserve"><value>Усі</value></data>
+<data name="MemberSettings_Filter_playing" xml:space="preserve"><value>Грають</value></data>
+<data name="MemberSettings_Filter_hidden" xml:space="preserve"><value>Не записано</value></data>
+<data name="MemberSettings_Filter_off" xml:space="preserve"><value>Щось вимкнено</value></data>
+<data name="MemberSettings_Search" xml:space="preserve"><value>Знайти учасника</value></data>
+<data name="MemberSettings_On" xml:space="preserve"><value>Увімкнено</value></data>
+<data name="MemberSettings_Off" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="MemberSettings_Play" xml:space="preserve"><value>Показує, у що грає</value></data>
+<data name="MemberSettings_HiddenGames" xml:space="preserve"><value>не рахуються: {0}</value></data>
+<data name="MemberSettings_Stats" xml:space="preserve"><value>Ділиться статистикою</value></data>
+<data name="MemberSettings_NoSteam" xml:space="preserve"><value>Немає акаунта Steam</value></data>
+<data name="MemberSettings_SteamVerified" xml:space="preserve"><value>Steam: {0}, підтверджено</value></data>
+<data name="MemberSettings_SteamUnverified" xml:space="preserve"><value>Steam: {0}, не підтверджено</value></data>
+<data name="MemberSettings_Live" xml:space="preserve"><value>Live у групах</value></data>
+<data name="MemberSettings_LiveCounts" xml:space="preserve"><value>повідомляє {0} · отримує з {1}</value></data>
+<data name="MemberSettings_Quiet" xml:space="preserve"><value>Тихий час</value></data>
+<data name="MemberSettings_QuietUntil" xml:space="preserve"><value>тиша до {0}</value></data>
+<data name="MemberSettings_NotQuiet" xml:space="preserve"><value>не зараз</value></data>
+<data name="MemberSettings_DiscordShows" xml:space="preserve"><value>Discord показує</value></data>
+<data name="MemberSettings_BotRecords" xml:space="preserve"><value>Бот записує</value></data>
+<data name="MemberSettings_Nothing" xml:space="preserve"><value>нічого</value></data>
+<data name="MemberSettings_Since" xml:space="preserve"><value>з {0}</value></data>
+<data name="MemberSettings_SeenAt" xml:space="preserve"><value>востаннє {0}</value></data>
+<data name="MemberSettings_Why_Off" xml:space="preserve"><value>Не записується: учасник вимкнув показ ігор.</value></data>
+<data name="MemberSettings_Why_Discord" xml:space="preserve"><value>Не записується: учасник вимкнув джерело «Статус у Discord».</value></data>
+<data name="MemberSettings_Why_Hidden" xml:space="preserve"><value>Не записується: учасник позначив цю гру «Не рахувати».</value></data>
+<data name="MemberSettings_Why_Unknown" xml:space="preserve"><value>Discord показує гру, якої бот не записав. Якщо так буде й через 5 хвилин, перевірте журнал.</value></data>
+<data name="MemberSettings_Change" xml:space="preserve"><value>Змінити за учасника</value></data>
+<data name="MemberSettings_StatsOn" xml:space="preserve"><value>Увімкнути статистику</value></data>
+<data name="MemberSettings_StatsOff" xml:space="preserve"><value>Вимкнути статистику</value></data>
+<data name="MemberSettings_StatsOffHelp" xml:space="preserve"><value>Також видаляє збережену статистику й матчі, як коли учасник вимикає сам</value></data>
+<data name="MemberSettings_Saved" xml:space="preserve"><value>Збережено для {0}</value></data>
+<data name="MemberSettings_Failed" xml:space="preserve"><value>Не вдалося зберегти для {0}</value></data>
+<data name="MemberSettings_None" xml:space="preserve"><value>Немає таких учасників.</value></data>
 </root>
