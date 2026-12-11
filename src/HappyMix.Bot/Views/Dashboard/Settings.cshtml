@@ -26,9 +26,12 @@
 
     var fieldErrors = state.Where(entry => entry.Key.Length > 0 && entry.Value?.Errors.Count > 0).Select(entry => entry.Key).ToArray();
     var generalErrors = state.TryGetValue("", out var general) ? general.Errors.Select(error => error.ErrorMessage).ToArray() : Array.Empty<string>();
-    int csErrors = fieldErrors.Count(key => key.StartsWith("Cs.", StringComparison.Ordinal));
-    int dotaErrors = fieldErrors.Count(key => key.StartsWith("Dota.", StringComparison.Ordinal));
-    int defaultErrors = fieldErrors.Length - csErrors - dotaErrors;
+    string[] generalKeys = ["ChannelId", "TimeZone", "OrganizerRoles"];
+    int generalErrorCount = fieldErrors.Count(key => generalKeys.Contains(key));
+    int esportsErrorCount = fieldErrors.Length - generalErrorCount;
+    // The tab asked for, or the first one with something to fix.
+    string tab = generalErrorCount > 0 ? "general" : esportsErrorCount > 0 ? "esports"
+        : Context.Request.Query["tab"].ToString() is "esports" ? "esports" : "general";
     bool failed = fieldErrors.Length > 0 || generalErrors.Length > 0;
 
     BannerModel? banner = settingsPage.Banner;
@@ -49,32 +52,12 @@
 }
 
 <partial name="_ServerNav" model="nav" />
+<partial name="_SettingsTabs" model="new SettingsTabsModel(settingsPage.GuildId, tab, generalErrorCount, esportsErrorCount)" />
 
 <form method="post" action="/settings/@settingsPage.GuildId" asp-antiforgery="false" data-track-changes data-dirty="@(failed ? "true" : "false")">
     @Html.AntiForgeryToken()
-    <div class="hm-split hm-split--nav">
-        <nav class="hm-sidenav" aria-label="@T["Settings_sections"]">
-            <a href="#defaults">@T["Server_defaults"]
-                @if (defaultErrors > 0)
-                {
-                    <span class="hm-badge hm-badge--danger" aria-label="@T["Arg0_to_fix", defaultErrors]">@defaultErrors</span>
-                }
-            </a>
-            <a href="#cs2">Counter-Strike 2
-                @if (csErrors > 0)
-                {
-                    <span class="hm-badge hm-badge--danger" aria-label="@T["Arg0_to_fix", csErrors]">@csErrors</span>
-                }
-            </a>
-            <a href="#dota2">Dota 2
-                @if (dotaErrors > 0)
-                {
-                    <span class="hm-badge hm-badge--danger" aria-label="@T["Arg0_to_fix", dotaErrors]">@dotaErrors</span>
-                }
-            </a>
-            <p class="hm-help" style="padding: var(--hm-space-3) var(--hm-space-3) 0; font-size: var(--hm-fs-xs)">@T["Game_sections_inherit_from_Server_defaults_unless_you_override_a_value"]</p>
-        </nav>
-
+    <input type="hidden" name="tab" value="@tab" data-settings-tab-input>
+    <div>
         <div class="hm-stack" style="gap: var(--hm-space-6); min-width: 0">
             @if (banner is not null)
             {
@@ -91,6 +74,7 @@
                 </div>
             }
 
+            <div class="hm-stack" style="gap: var(--hm-space-6)" data-settings-panel="general" hidden="@(tab != "general")">
             @if (settingsPage.Routes.Length > 0)
             {
                 <section class="hm-card hm-routes" id="routes" aria-labelledby="routes-title">
@@ -131,7 +115,7 @@
             <section class="hm-card hm-section" id="defaults" aria-labelledby="defaults-title">
                 <div class="hm-section__head">
                     <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sliders")</span>
-                    <div><h2 id="defaults-title">@T["Server_defaults"]</h2><p>@T["Used_by_every_game_unless_the_game_overrides_it"]</p></div>
+                    <div><h2 id="defaults-title">@T["Settings_General"]</h2><p>@T["Settings_GeneralLead"]</p></div>
                 </div>
                 <div class="hm-fields">
                     <div class="hm-field">
@@ -150,16 +134,6 @@
                                aria-invalid="@FormErrors.Invalid(state, "TimeZone")" aria-describedby="@FormErrors.DescribedBy(state, "TimeZone", "TimeZone-help")">
                         <p class="hm-help" id="TimeZone-help">@T["Used_for_schedules_and_availability_Start_typing_a_city_like_Kyiv_or"]</p>
                         @FormErrors.Render(state, "TimeZone")
-                    </div>
-                    <div class="hm-field">
-                        <label class="hm-label" asp-for="ReminderMinutes">@T["Reminder_lead_time"]</label>
-                        <div class="hm-affix" style="max-width: 14rem">
-                            <input class="hm-input hm-tnum" asp-for="ReminderMinutes" min="1" max="1440" inputmode="numeric"
-                                   aria-invalid="@FormErrors.Invalid(state, "ReminderMinutes")" aria-describedby="@FormErrors.DescribedBy(state, "ReminderMinutes", "ReminderMinutes-help")">
-                            <span class="hm-affix__text">@T["Minutes"]</span>
-                        </div>
-                        <p class="hm-help" id="ReminderMinutes-help">@T["Before_a_followed_match_1_1440"]</p>
-                        @FormErrors.Render(state, "ReminderMinutes")
                     </div>
                     <fieldset class="hm-field" id="OrganizerRoles" style="border: 0; padding: 0; margin: 0"
                               aria-describedby="@FormErrors.DescribedBy(state, "OrganizerRoles", "OrganizerRoles-help")">
@@ -180,6 +154,26 @@
                         <p class="hm-help" id="OrganizerRoles-help" style="margin-top: var(--hm-space-2)">@T["With_none_selected_any_member_can_organize_a_group"]</p>
                         @FormErrors.Render(state, "OrganizerRoles")
                     </fieldset>
+                </div>
+            </section>
+            </div>
+            <div class="hm-stack" style="gap: var(--hm-space-6)" data-settings-panel="esports" hidden="@(tab != "esports")">
+            <section class="hm-card hm-section" id="esports-defaults" aria-labelledby="esports-title">
+                <div class="hm-section__head">
+                    <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("shield")</span>
+                    <div><h2 id="esports-title">@T["Settings_Esports"]</h2><p>@T["Used_by_every_game_unless_the_game_overrides_it"]</p></div>
+                </div>
+                <div class="hm-fields">
+                    <div class="hm-field">
+                        <label class="hm-label" asp-for="ReminderMinutes">@T["Reminder_lead_time"]</label>
+                        <div class="hm-affix" style="max-width: 14rem">
+                            <input class="hm-input hm-tnum" asp-for="ReminderMinutes" min="1" max="1440" inputmode="numeric"
+                                   aria-invalid="@FormErrors.Invalid(state, "ReminderMinutes")" aria-describedby="@FormErrors.DescribedBy(state, "ReminderMinutes", "ReminderMinutes-help")">
+                            <span class="hm-affix__text">@T["Minutes"]</span>
+                        </div>
+                        <p class="hm-help" id="ReminderMinutes-help">@T["Before_a_followed_match_1_1440"]</p>
+                        @FormErrors.Render(state, "ReminderMinutes")
+                    </div>
                     <fieldset class="hm-field hm-field--wide" style="border: 0; padding: 0; margin: 0">
                         <legend class="hm-label" style="margin-bottom: var(--hm-space-2)">@T["Post_to_the_channel"]</legend>
                         <div class="hm-checks">
@@ -237,9 +231,9 @@
                     </fieldset>
                 </div>
             </section>
-
             <partial name="_GameSettings" for="Cs" view-data="csData" />
             <partial name="_GameSettings" for="Dota" view-data="dotaData" />
+            </div>
         </div>
     </div>
 
@@ -256,34 +250,10 @@
                     <span class="hm-savebar__dirty"><b aria-hidden="true">●</b>@T["Unsaved_changes"]</span>
                 }
             </span>
-            <a class="hm-btn hm-btn--ghost hm-savebar__dirty" href="/settings/@settingsPage.GuildId">@T["Discard"]</a>
+            <a class="hm-btn hm-btn--ghost hm-savebar__dirty" href="/settings/@settingsPage.GuildId?tab=@tab">@T["Discard"]</a>
             <button class="hm-btn hm-btn--primary">@T["Save_settings"]</button>
         </div>
     </div>
-</form>
-
-@{
-    var membershipSettings = HappyMix.Bot.Web.Memberships.Of(Context)?.Settings ?? new HappyMix.Application.Abstractions.Activity.MembershipSettings(settingsPage.GuildId);
-}
-<form method="post" action="/settings/@settingsPage.GuildId/membership" asp-antiforgery="false" style="margin-top: var(--hm-space-6)">
-    @Html.AntiForgeryToken()
-    <section class="hm-card hm-section" id="membership" aria-labelledby="membership-title">
-        <div class="hm-section__head">
-            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sparkle")</span>
-            <div><h2 id="membership-title">@T["Membership_SettingsTitle"]</h2><p>@T["Membership_SettingsLead"] <a href="/newcomers/@settingsPage.GuildId?view=regulars">@T["Membership_ManageLink"]</a></p></div>
-        </div>
-        <div class="hm-stack">
-            <label class="hm-check">
-                <input type="checkbox" name="regularsFirst" value="true" checked="@membershipSettings.RegularsFirst" />
-                <span>@T["Membership_RegularsFirst"]<small>@T["Membership_RegularsFirst_Help"]</small></span>
-            </label>
-            <label class="hm-check">
-                <input type="checkbox" name="leaderboardRegularsOnly" value="true" checked="@membershipSettings.LeaderboardRegularsOnly" />
-                <span>@T["Membership_LeaderboardRegulars"]<small>@T["Membership_LeaderboardRegulars_Help"]</small></span>
-            </label>
-            <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
-        </div>
-    </section>
 </form>
 
 <datalist id="time-zones">

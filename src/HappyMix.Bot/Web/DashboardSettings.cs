@@ -214,7 +214,7 @@ public sealed partial class DashboardController
             return await SettingsViewAsync(guild, form, null);
         }
         TempData["SettingsMessage"] = text["Server_settings_saved"].Value;
-        return RedirectToAction(nameof(Settings), new { guildId });
+        return Redirect($"/settings/{guildId}?tab={(Request.Form["tab"] == "esports" ? "esports" : "general")}");
     }
 
     /// <summary>Admins: posts this week's matches now with the saved weekly post settings.</summary>
@@ -227,7 +227,7 @@ public sealed partial class DashboardController
             HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Options.IOptions<CommunityDefaults>>().Value.LanguageCode), HttpContext.RequestAborted);
         TempData["SettingsMessage"] = result.IsFailure ? text["Esports_WeekProblem"].Value
             : result.Value == 0 ? text["Esports_WeekPostedNone"].Value : text["Esports_WeekPosted", result.Value].Value;
-        return Redirect($"/settings/{guildId}#esports-week");
+        return Redirect($"/settings/{guildId}?tab=esports#esports-week");
     }
 
     private void ApplyDiscovery(GameSettingsForm form, string? language, StreamDiscoveryPreferences? discovery)

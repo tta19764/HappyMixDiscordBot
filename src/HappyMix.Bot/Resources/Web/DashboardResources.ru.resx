@@ -3697,4 +3697,11 @@
 <data name="Members_Status_DoNotDisturb" xml:space="preserve"><value>Не беспокоить</value></data>
 <data name="Members_Status_Invisible" xml:space="preserve"><value>Не в сети</value></data>
 <data name="Members_Status_Offline" xml:space="preserve"><value>Не в сети</value></data>
+<data name="Side_Community" xml:space="preserve"><value>Сообщество</value></data>
+<data name="Side_Games" xml:space="preserve"><value>Игры</value></data>
+<data name="Side_Me" xml:space="preserve"><value>Я</value></data>
+<data name="Settings_General" xml:space="preserve"><value>Общие</value></data>
+<data name="Settings_GeneralLead" xml:space="preserve"><value>Куда HappyMix пишет, часовой пояс сервера и кто может организовывать группы.</value></data>
+<data name="Settings_Esports" xml:space="preserve"><value>Киберспорт</value></data>
+<data name="Settings_Members" xml:space="preserve"><value>Участники</value></data>
 </root>

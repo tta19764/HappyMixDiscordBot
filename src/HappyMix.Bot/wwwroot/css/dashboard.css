@@ -3251,3 +3251,9 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-roll__now li.is-off { color: var(--hm-text-subtle); }
 .hm-roll__now .hm-icon { width: .95rem; height: .95rem; flex: none; }
 .hm-mcard__sub { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+
+/* Side panel groups: Community, Games, Me, Admin; the reorder switch sits above them. */
+.hm-side__nav[data-nav-order] { gap: var(--hm-space-2); }
+.hm-side__reorder-row { justify-content: flex-end; margin-bottom: calc(-1 * var(--hm-space-1)); }
+.hm-collapsed .hm-side__reorder-row { display: none; }
+.hm-settings-tabs { margin-bottom: var(--hm-space-5); }

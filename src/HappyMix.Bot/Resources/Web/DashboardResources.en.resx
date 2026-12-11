@@ -3699,4 +3699,11 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Members_Status_DoNotDisturb" xml:space="preserve"><value>Do not disturb</value></data>
 <data name="Members_Status_Invisible" xml:space="preserve"><value>Offline</value></data>
 <data name="Members_Status_Offline" xml:space="preserve"><value>Offline</value></data>
+<data name="Side_Community" xml:space="preserve"><value>Community</value></data>
+<data name="Side_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Side_Me" xml:space="preserve"><value>Me</value></data>
+<data name="Settings_General" xml:space="preserve"><value>General</value></data>
+<data name="Settings_GeneralLead" xml:space="preserve"><value>Where HappyMix posts, the server’s time zone and who can organize groups.</value></data>
+<data name="Settings_Esports" xml:space="preserve"><value>Esports</value></data>
+<data name="Settings_Members" xml:space="preserve"><value>Members</value></data>
 </root>

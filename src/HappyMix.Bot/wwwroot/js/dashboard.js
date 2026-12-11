@@ -2271,3 +2271,42 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     addEventListener("resize", close);
     addEventListener("scroll", close, { passive: true, capture: true });
 })();
+
+// Settings: General and Esports are two parts of one form. Their tabs switch in place, so nothing typed is lost, and
+// the address and the form's "tab" field follow, so saving comes back to the same tab. Without scripts the links reload.
+(() => {
+    const panels = [...document.querySelectorAll("[data-settings-panel]")];
+    if (panels.length === 0) return;
+    const input = document.querySelector("[data-settings-tab-input]");
+    const tabs = [...document.querySelectorAll("[data-settings-tab]")];
+    const show = (key) => {
+        for (const panel of panels) panel.hidden = panel.dataset.settingsPanel !== key;
+        for (const tab of tabs) tab.setAttribute("aria-current", tab.dataset.settingsTab === key ? "page" : "false");
+        if (input) input.value = key;
+        const url = new URL(location.href);
+        url.searchParams.set("tab", key);
+        url.hash = "";
+        history.replaceState(null, "", url);
+    };
+    for (const tab of tabs)
+        tab.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+            event.preventDefault();
+            show(tab.dataset.settingsTab);
+        });
+    // A link to a field in the other part (the error list, #cs2) opens that part first.
+    const open = () => {
+        const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        const panel = target?.closest("[data-settings-panel]");
+        if (panel?.hidden) { show(panel.dataset.settingsPanel); target.scrollIntoView(); }
+    };
+    addEventListener("hashchange", open);
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest?.('a[href^="#"]');
+        if (!link) return;
+        const target = document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1)));
+        const panel = target?.closest("[data-settings-panel]");
+        if (panel?.hidden) show(panel.dataset.settingsPanel);
+    });
+    open();
+})();

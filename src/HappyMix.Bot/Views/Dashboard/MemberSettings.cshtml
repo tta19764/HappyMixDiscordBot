@@ -2,19 +2,47 @@
 @model MemberSettingsPage
 @{
     Layout = "_DashboardLayout";
-    ViewData["Title"] = T["MemberSettings_Title"];
-    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "member-settings", true, "MemberSettings_Title", T["MemberSettings_Lead"]);
+    ViewData["Title"] = T["Server_settings"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "settings", true, "Server settings",
+        T["Where_and_when_HappyMix_posts_esports_announcements_Only_server_administrators_see_this"]);
+    var membershipSettings = HappyMix.Bot.Web.Memberships.Of(Context)?.Settings ?? new HappyMix.Application.Abstractions.Activity.MembershipSettings(Model.GuildId);
     string Since(DateTimeOffset at) => at.ToLocalTime().ToString("d MMM, HH:mm", CultureInfo.CurrentCulture);
     string Mark(bool on) => on ? T["MemberSettings_On"].Value : T["MemberSettings_Off"].Value;
     string back = Context.Request.Path + Context.Request.QueryString;
 }
 <partial name="_ServerNav" model="nav" />
+<partial name="_SettingsTabs" model='new SettingsTabsModel(Model.GuildId, "members")' />
 @if (Model.Banner is { } banner)
 {
     <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
 }
 
 <div class="hm-stack hm-stack--lg">
+    <form method="post" action="/settings/@Model.GuildId/membership" asp-antiforgery="false">
+        @Html.AntiForgeryToken()
+        <section class="hm-card hm-section" id="membership" aria-labelledby="membership-title">
+            <div class="hm-section__head">
+                <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sparkle")</span>
+                <div><h2 id="membership-title">@T["Membership_SettingsTitle"]</h2><p>@T["Membership_SettingsLead"] <a href="/newcomers/@Model.GuildId?view=regulars">@T["Membership_ManageLink"]</a></p></div>
+            </div>
+            <div class="hm-stack">
+                <label class="hm-check">
+                    <input type="checkbox" name="regularsFirst" value="true" checked="@membershipSettings.RegularsFirst" />
+                    <span>@T["Membership_RegularsFirst"]<small>@T["Membership_RegularsFirst_Help"]</small></span>
+                </label>
+                <label class="hm-check">
+                    <input type="checkbox" name="leaderboardRegularsOnly" value="true" checked="@membershipSettings.LeaderboardRegularsOnly" />
+                    <span>@T["Membership_LeaderboardRegulars"]<small>@T["Membership_LeaderboardRegulars_Help"]</small></span>
+                </label>
+                <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
+            </div>
+        </section>
+    </form>
+
+    <div>
+        <h2>@DashboardIcons.Render("users", cssClass: "hm-heading-icon")@T["MemberSettings_Title"]</h2>
+        <p class="hm-help">@T["MemberSettings_Lead"]</p>
+    </div>
     <p class="hm-callout">@(Model.CanChange ? T["MemberSettings_OwnerNote"] : T["MemberSettings_ViewNote"])</p>
     @if (!Model.DiscordStatuses)
     {
@@ -28,7 +56,7 @@
                 <a href="@Model.Url(filter)" aria-current="@(Model.Filter == filter ? "page" : "false")">@T["MemberSettings_Filter_" + filter] <span class="hm-gtabs__count">@Model.Count(filter)</span></a>
             }
         </nav>
-        <form method="get" action="/member-settings/@Model.GuildId" class="hm-mset__search" role="search">
+        <form method="get" action="/settings/@Model.GuildId/members" class="hm-mset__search" role="search">
             <input type="hidden" name="filter" value="@Model.Filter" />
             <input class="hm-input" type="search" name="q" value="@Model.Search" placeholder="@T["MemberSettings_Search"]" aria-label="@T["MemberSettings_Search"]" />
         </form>
