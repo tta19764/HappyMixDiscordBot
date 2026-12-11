@@ -329,7 +329,8 @@ public sealed partial class DashboardController
             taken.UnionWith(accounts);
         var candidates = group.Summary.CanManage
             ? members.Values.Where(profile => profile.InServer && !profile.IsBot && !taken.Contains(profile.Id))
-                .OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).Take(500).ToArray()
+                .OrderBy(profile => Memberships.Of(HttpContext)?.Rank(profile.Id) ?? 1)
+                .ThenBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).Take(500).ToArray()
             : [];
         string backUrl = back is not null && back.StartsWith($"/groups/{guildId}", StringComparison.Ordinal) && Url.IsLocalUrl(back)
             ? back : $"/groups/{guildId}";

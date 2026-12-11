@@ -3,8 +3,9 @@
     // dashboard.js turns a member's picture (and the name next to it) into a button that opens their card.
     string? card = SideNav.Get(ViewData, Context) is { } side && Model.Profile is { InServer: true, IsBot: false, Id: > 0 }
         ? $"/members/{side.GuildId}/{Model.Profile.Id}/card" : null;
+    bool regular = HappyMix.Bot.Web.Memberships.Of(Context)?.IsRegular(Model.Profile.Id) == true;
 }
-<span class="hm-avatar @(Model.Small ? "hm-avatar--sm" : "") @(Model.Profile.InServer ? "" : "hm-avatar--gone")" aria-hidden="true" data-member="@card">
+<span class="hm-avatar @(Model.Small ? "hm-avatar--sm" : "") @(Model.Profile.InServer ? "" : "hm-avatar--gone") @(regular ? "hm-avatar--regular" : "")" aria-hidden="true" data-member="@card">
     @if (Model.Profile.AvatarUrl is { } url)
     {
         <img src="@url" alt="" width="32" height="32" loading="lazy" referrerpolicy="no-referrer">

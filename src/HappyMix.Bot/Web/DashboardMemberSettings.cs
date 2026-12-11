@@ -55,7 +55,8 @@ public sealed partial class DashboardController
                     ? null : $"{activity.Type}: {activity.Name}").OfType<string>().ToArray() ?? [];
                 return new MemberSettingsRow(member, settings[member.Id], shows, LivePresenceWatcher.Playing(user)?.Name);
             })
-            .OrderBy(row => row.Profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray();
+            .OrderBy(row => Memberships.Of(HttpContext)?.Rank(row.Profile.Id) ?? 1)
+            .ThenBy(row => row.Profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray();
         var banner = TempData["MemberSettingsMessage"] is string message ? new BannerModel(TempData["MemberSettingsKind"] as string ?? "success", message) : null;
         return View("MemberSettings", new MemberSettingsPage(guildId, guild.Name, rows, BotOwners.Is(User, configuration),
             LivePresenceWatcher.Enabled(configuration), MemberSettingsPage.Filters.Contains(filter) ? filter! : "all", q?.Trim(), banner));

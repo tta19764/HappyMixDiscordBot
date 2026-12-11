@@ -12,8 +12,9 @@
     string Kind(BoardRange range) => T.Message(range.Tentative ? "Tentative" : "Definite") + " · " + T.Message(range.Source == AvailabilitySource.Weekly ? "Weekly" : "One-off");
     int total = data.Rows.Length;
     int Level(int count) => count == 0 || total == 0 ? 0 : Math.Clamp((int)Math.Ceiling(count * 4.0 / total), 1, 4);
+    var membership = HappyMix.Bot.Web.Memberships.Of(Context);
     var rows = data.Rows.OrderByDescending(row => row.HasData).ThenBy(row => row.UserId == Model.Viewer ? 0 : 1)
-        .ThenBy(row => Model.Names.Name(row.UserId, Localize), StringComparer.CurrentCultureIgnoreCase).ToArray();
+        .ThenBy(row => membership?.Rank(row.UserId) ?? 1).ThenBy(row => Model.Names.Name(row.UserId, Localize), StringComparer.CurrentCultureIgnoreCase).ToArray();
     int withData = rows.Count(row => row.HasData);
 }
 <div class="hm-mboard" @(Model.Selectable ? "data-event-slider" : "")>

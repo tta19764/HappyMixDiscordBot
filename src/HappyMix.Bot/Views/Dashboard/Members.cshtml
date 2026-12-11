@@ -10,12 +10,57 @@
 <partial name="_ServerNav" model="nav" />
 
 <nav class="hm-gtabs" aria-label="@T["Members_Title"]">
+    <a href="@baseUrl?tab=overview" aria-current="@(Model.Tab == "overview" ? "page" : "false")">@DashboardIcons.Render("users")@T["Members_Tab_overview"]</a>
     <a href="@baseUrl" aria-current="@(Model.Tab == "availability" ? "page" : "false")">@DashboardIcons.Render("availability")@T["Members_Tab_availability"]</a>
     <a href="@baseUrl?tab=games" aria-current="@(Model.Tab == "games" ? "page" : "false")">@DashboardIcons.Render("games")@T["Members_Tab_games"]</a>
     <a href="@baseUrl?tab=birthdays" aria-current="@(Model.Tab == "birthdays" ? "page" : "false")">@DashboardIcons.Render("cake")@T["Members_Tab_birthdays"]</a>
 </nav>
 
-@if (Model.Board is { } board)
+@if (Model.Tab == "overview")
+{
+    string Text(string key, object[] args) => T[key, args].Value;
+    var shown = Model.Overview.Where(row => row.Matches(Model.Show)).ToArray();
+    <div class="hm-stack hm-stack--lg">
+        <nav class="hm-pills" aria-label="@T["Members_Tab_overview"]">
+            @foreach (string show in MembersPage.Shows)
+            {
+                <a class="hm-pill" href="@baseUrl?tab=overview&show=@show" aria-current="@(show == Model.Show ? "page" : "false")">@T["Members_Show_" + show] · @Model.Count(show)</a>
+            }
+        </nav>
+        @if (shown.Length == 0)
+        {
+            <p class="hm-help">@T["MemberSettings_None"]</p>
+        }
+        <ul class="hm-people">
+            @foreach (var row in shown)
+            {
+                <li class="hm-card hm-people__card @(row.Online ? "" : "is-off")">
+                    <div class="hm-people__top">
+                        <partial name="_Avatar" model="new AvatarModel(row.Profile, row.Profile.DisplayName)" />
+                        <span class="hm-people__name"><b>@row.Profile.DisplayName</b>
+                            <small><i class="hm-people__dot hm-people__dot--@row.Status.ToString().ToLowerInvariant()" aria-hidden="true"></i>@T["Members_Status_" + row.Status]</small></span>
+                    </div>
+                    <span class="hm-mcard__tags">
+                        @if (row.Admin) { <span class="hm-tagline hm-tagline--admin">@T["Card_Admin"]</span> }
+                        @if (row.Tier == HappyMix.Application.Activity.MemberTier.Regular) { <span class="hm-tagline hm-tagline--regular">@DashboardIcons.Render("sparkle")@T["Card_Regular"]</span> }
+                        else if (row.Tier == HappyMix.Application.Activity.MemberTier.Temporary) { <span class="hm-tagline">@T["Card_Temporary"]</span> }
+                        @foreach (var title in row.Titles.Where(title => title.AllTime || title.LastWeek >= DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-14))))
+                        {
+                            <span class="hm-tagline hm-tagline--title">@DashboardIcons.Render("trophy")@T[LeaderboardPage.TitleKey(title)]</span>
+                        }
+                    </span>
+                    <ul class="hm-people__now">
+                        <li class="@(row.Game is null ? "is-off" : "")">@DashboardIcons.Render("games")@(row.Game is { } game
+                            ? T["Card_Playing", game].Value + (row.GameSince is { } since ? " · " + LeaderboardPage.Duration((long)Math.Max(0, (DateTimeOffset.UtcNow - since).TotalSeconds), Text) : "")
+                            : T["Card_NotPlaying"].Value)</li>
+                        <li class="@(row.Voice is null ? "is-off" : "")">@DashboardIcons.Render("voice")@(row.Voice is { } voice ? T["Card_InVoice"].Value + " " + voice : T["Card_NotInVoice"].Value)</li>
+                    </ul>
+                </li>
+            }
+        </ul>
+    </div>
+}
+else if (Model.Board is { } board)
 {
     <section class="hm-card hm-members-view" aria-label="@T["Members_availability"]">
         <partial name="_MembersBoard" model="board" />

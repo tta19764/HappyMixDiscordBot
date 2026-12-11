@@ -15,6 +15,10 @@
 <partial name="_ServerNav" model="nav" />
 
 <div class="hm-stack hm-stack--lg">
+    @if (Model.Data.RegularsOnly)
+    {
+        <p class="hm-callout">@DashboardIcons.Render("sparkle")@T["Lb_RegularsOnly"]</p>
+    }
     @foreach (bool isWeek in new[] { true, false })
     {
         <section aria-labelledby="lb-@(isWeek ? "week" : "all")">

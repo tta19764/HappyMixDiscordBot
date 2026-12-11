@@ -262,6 +262,30 @@
     </div>
 </form>
 
+@{
+    var membershipSettings = HappyMix.Bot.Web.Memberships.Of(Context)?.Settings ?? new HappyMix.Application.Abstractions.Activity.MembershipSettings(settingsPage.GuildId);
+}
+<form method="post" action="/settings/@settingsPage.GuildId/membership" asp-antiforgery="false" style="margin-top: var(--hm-space-6)">
+    @Html.AntiForgeryToken()
+    <section class="hm-card hm-section" id="membership" aria-labelledby="membership-title">
+        <div class="hm-section__head">
+            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sparkle")</span>
+            <div><h2 id="membership-title">@T["Membership_SettingsTitle"]</h2><p>@T["Membership_SettingsLead"] <a href="/newcomers/@settingsPage.GuildId?view=regulars">@T["Membership_ManageLink"]</a></p></div>
+        </div>
+        <div class="hm-stack">
+            <label class="hm-check">
+                <input type="checkbox" name="regularsFirst" value="true" checked="@membershipSettings.RegularsFirst" />
+                <span>@T["Membership_RegularsFirst"]<small>@T["Membership_RegularsFirst_Help"]</small></span>
+            </label>
+            <label class="hm-check">
+                <input type="checkbox" name="leaderboardRegularsOnly" value="true" checked="@membershipSettings.LeaderboardRegularsOnly" />
+                <span>@T["Membership_LeaderboardRegulars"]<small>@T["Membership_LeaderboardRegulars_Help"]</small></span>
+            </label>
+            <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
+        </div>
+    </section>
+</form>
+
 <datalist id="time-zones">
     @foreach (var zone in HappyMix.Bot.Interactions.AvailabilityTimeZoneAutocomplete.Names)
     {

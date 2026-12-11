@@ -3227,3 +3227,27 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-mset__edit summary .hm-icon { width: .9rem; height: .9rem; }
 .hm-mset__form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-3); margin-top: var(--hm-space-2); }
 @media (max-width: 60rem) { .hm-mset__row { grid-template-columns: 1fr; } }
+
+/* Regulars: a gold ring on their picture, a tag on their card. */
+.hm-avatar--regular { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
+.hm-tagline--regular { color: var(--hm-gold, #d4a72c); }
+.hm-mcard__actions form { display: contents; }
+.hm-mcard__actions .is-on { color: var(--hm-gold, #d4a72c); border-color: var(--hm-gold, #d4a72c); }
+
+/* Members → Overview: one card per member. */
+.hm-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--hm-space-3); }
+.hm-people__card { display: grid; gap: var(--hm-space-2); align-content: start; padding: var(--hm-space-3) var(--hm-space-4); }
+.hm-people__card.is-off { opacity: .72; }
+.hm-people__top { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; }
+.hm-people__name { display: grid; min-width: 0; }
+.hm-people__name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-people__name small { display: inline-flex; align-items: center; gap: var(--hm-space-1); color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-people__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--hm-text-subtle); }
+.hm-people__dot--online { background: #57ab5a; }
+.hm-people__dot--idle, .hm-people__dot--afk { background: #c69026; }
+.hm-people__dot--donotdisturb { background: #e5534b; }
+.hm-people__now { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-1); font-size: var(--hm-fs-sm); }
+.hm-people__now li { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-people__now li.is-off { color: var(--hm-text-subtle); }
+.hm-people__now .hm-icon { width: .95rem; height: .95rem; flex: none; }
+.hm-mcard__sub { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
