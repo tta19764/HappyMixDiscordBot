@@ -401,6 +401,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.2 side panel groups, Settings tabs, texts per area
+
+- `SideNavOrder.Groups`: Community, Games, Me and Admin (admins only), each a `<details data-side-group>` remembered in localStorage and opened when it holds the page shown. `SideNavOrder.Move` swaps only within a group; the `hm_nav` cookie keeps working.
+- Settings tabs (`_SettingsTabs`): General and Esports are panels of one form (`?tab=`, a hidden `tab` field; `dashboard.js` switches in place and opens the panel holding a linked field); Members is `/settings/{guild}/members` with the regulars switches and the member settings list. `/member-settings/{guild}` redirects there.
+- Dashboard texts are one resource file per area and language (`DashboardText.Areas`); `DashboardStringLocalizer` reads them all. Tests check every area has three files, each key sits in one area and every `T["…"]` in a view exists.
+
 ### v0.2.1 regulars, membership page, members overview, member settings
 
 - `Regulars` (guild, user, who marked, when) and `MembershipSettings` (`LeaderboardRegularsOnly`, `RegularsFirst`). `GetMembershipQuery` gives `Membership` with `Tier` (regular, member, temporary from `Newcomers`), `Rank` and `Order`; `DashboardController.OnActionExecutionAsync` loads it once per server page (`Memberships.Of`), so `_Avatar` rings regulars and lists sorted by name put them first.
