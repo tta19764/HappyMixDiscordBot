@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Activity_Lead" xml:space="preserve"><value>Time in voice and messages for members and channels, and a panel to remove the inactive ones. Only administrators see this.</value></data>
+<data name="Activity_AdminsOnlyText" xml:space="preserve"><value>Activity stats and cleanup are for server administrators.</value></data>
+<data name="Activity_View_overview" xml:space="preserve"><value>Overview</value></data>
+<data name="Activity_View_members" xml:space="preserve"><value>Members</value></data>
+<data name="Activity_View_channels" xml:space="preserve"><value>Channels</value></data>
+<data name="Activity_View_cleanup" xml:space="preserve"><value>Cleanup</value></data>
+<data name="Activity_Range_7d" xml:space="preserve"><value>7 days</value></data>
+<data name="Activity_Range_30d" xml:space="preserve"><value>30 days</value></data>
+<data name="Activity_Range_90d" xml:space="preserve"><value>90 days</value></data>
+<data name="Activity_Range_all" xml:space="preserve"><value>All time</value></data>
+<data name="Activity_IdleFor" xml:space="preserve"><value>Inactive for</value></data>
+<data name="Activity_Days" xml:space="preserve"><value>{0} days</value></data>
+<data name="Activity_NotStarted" xml:space="preserve"><value>Counting starts when the bot is online in this server.</value></data>
+<data name="Activity_NoMemberList" xml:space="preserve"><value>Discord didn’t return the member list (turn on the Server Members Intent in the Developer Portal). Only members seen in voice or chat are shown, and members can’t be removed.</value></data>
+<data name="Activity_ActiveMembers" xml:space="preserve"><value>Active members</value></data>
+<data name="Activity_ActiveChannels" xml:space="preserve"><value>Active channels</value></data>
+<data name="Activity_ByDay" xml:space="preserve"><value>By day (UTC)</value></data>
+<data name="Activity_TopMembers" xml:space="preserve"><value>Most active members</value></data>
+<data name="Activity_TopChannels" xml:space="preserve"><value>Busiest channels</value></data>
+<data name="Activity_SeeAll" xml:space="preserve"><value>See all</value></data>
+<data name="Activity_Member" xml:space="preserve"><value>Member</value></data>
+<data name="Activity_Channel" xml:space="preserve"><value>Channel</value></data>
+<data name="Activity_LastActive" xml:space="preserve"><value>Last active</value></data>
+<data name="Activity_Joined" xml:space="preserve"><value>Joined</value></data>
+<data name="Activity_Created" xml:space="preserve"><value>Created</value></data>
+<data name="Activity_Bot" xml:space="preserve"><value>Bot</value></data>
+<data name="Activity_PeopleCount" xml:space="preserve"><value>{0} people</value></data>
+<data name="Activity_InVoiceNow" xml:space="preserve"><value>{0} in voice</value></data>
+<data name="Activity_TooShort" xml:space="preserve"><value>Counting started less than {0} days ago, so “no activity” may only mean “not seen yet”. Check the lists carefully before removing anything.</value></data>
+<data name="Activity_InactiveMembers" xml:space="preserve"><value>Inactive members</value></data>
+<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>No voice time or messages in the last {0} days, and joined earlier. Bots, the owner and administrators are never listed. Removed members are kicked, not banned: they can join again with an invite.</value></data>
+<data name="Activity_InactiveChannels" xml:space="preserve"><value>Inactive channels</value></data>
+<data name="Activity_InactiveChannelsHelp" xml:space="preserve"><value>No voice time or messages in the last {0} days, and made earlier. Rules, system, AFK and community update channels are never listed. Deleting a channel can’t be undone.</value></data>
+<data name="Activity_NoneInactive" xml:space="preserve"><value>Nothing inactive for this period.</value></data>
+<data name="Activity_SelectAll" xml:space="preserve"><value>Select all</value></data>
+<data name="Activity_LastSeenShort" xml:space="preserve"><value>last seen: {0}</value></data>
+<data name="Activity_KickSelected" xml:space="preserve"><value>Remove selected members</value></data>
+<data name="Activity_DeleteSelected" xml:space="preserve"><value>Delete selected channels</value></data>
+<data name="Activity_ConfirmKick" xml:space="preserve"><value>Remove {0} members from the server? They can join again with an invite.</value></data>
+<data name="Activity_ConfirmDelete" xml:space="preserve"><value>Delete {0} channels with all their messages? This can’t be undone.</value></data>
+<data name="Activity_Kicked" xml:space="preserve"><value>Removed {0} members.</value></data>
+<data name="Activity_Deleted" xml:space="preserve"><value>Deleted {0} channels.</value></data>
+<data name="Activity_Skipped" xml:space="preserve"><value>{0} were skipped: they became active, are protected, or the bot lacks permission (Kick Members / Manage Channels, and a role above theirs).</value></data>
+<data name="Activity_AxisHours" xml:space="preserve"><value>{0} h</value></data>
+<data name="Activity_ChartTotal" xml:space="preserve"><value>Total {0} · {1} a day on average</value></data>
+<data name="Activity_Unmuted" xml:space="preserve"><value>Unmuted</value></data>
+<data name="Activity_ByMembers" xml:space="preserve"><value>By members</value></data>
+<data name="Activity_ByBots" xml:space="preserve"><value>By bots</value></data>
+<data name="Activity_ChartSum" xml:space="preserve"><value>Total</value></data>
+<data name="Activity_ChartPeriod" xml:space="preserve"><value>Whole period · {0} a day</value></data>
+</root>

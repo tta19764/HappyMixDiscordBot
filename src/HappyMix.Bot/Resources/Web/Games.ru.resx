@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Games_Lead" xml:space="preserve"><value>Отметьте игры, в которые хотите играть, можете играть или не будете. Ваши группы учитывают отметки, когда выбирают игру.</value></data>
+<data name="Games_All" xml:space="preserve"><value>Все</value></data>
+<data name="Games_Mark" xml:space="preserve"><value>Ваша отметка</value></data>
+<data name="Games_SteamHelp" xml:space="preserve"><value>Привяжите аккаунт Steam, чтобы импортировать библиотеку. HappyMix хранит только ваш SteamID, никогда не пароль.</value></data>
+<data name="Games_NotVerified" xml:space="preserve"><value>Не подтверждён</value></data>
+<data name="Games_DiscordSteam" xml:space="preserve"><value>К вашему профилю Discord подключён Steam: {0}.</value></data>
+<data name="Games_UseDiscordSteam" xml:space="preserve"><value>Использовать этот аккаунт Steam</value></data>
+<data name="Games_SignInAgain" xml:space="preserve"><value>Подключили Steam в Discord? Синхронизируйте с Discord, чтобы HappyMix его увидел, или подключите ниже.</value></data>
+<data name="Games_SteamInput" xml:space="preserve"><value>Ссылка на профиль Steam или SteamID64</value></data>
+<data name="Games_SteamInputHelp" xml:space="preserve"><value>Вставленного профиля достаточно для импорта публичного списка игр. Он помечен как неподтверждённый, пока вы не войдёте через Steam.</value></data>
+<data name="Games_LinkSteam" xml:space="preserve"><value>Привязать</value></data>
+<data name="Games_SignInWithSteam" xml:space="preserve"><value>Войти через Steam</value></data>
+<data name="Games_SignInWithSteamHelp" xml:space="preserve"><value>Подтверждает, что аккаунт ваш. Steam передаёт только ваш SteamID.</value></data>
+<data name="Games_Verify" xml:space="preserve"><value>Подтвердить через Steam</value></data>
+<data name="Games_Profile" xml:space="preserve"><value>Профиль</value></data>
+<data name="Games_LinkedOn" xml:space="preserve"><value>Привязан</value></data>
+<data name="Games_LastImport" xml:space="preserve"><value>Последний импорт</value></data>
+<data name="Games_NeverImported" xml:space="preserve"><value>Ещё не было</value></data>
+<data name="Games_Import" xml:space="preserve"><value>Импортировать библиотеку</value></data>
+<data name="Games_Resync" xml:space="preserve"><value>Синхронизировать снова</value></data>
+<data name="Games_Unlink" xml:space="preserve"><value>Отвязать Steam</value></data>
+<data name="Games_UnlinkQuestion" xml:space="preserve"><value>Отвязать Steam? Игры, импортированные из Steam, будут удалены; добавленные вручную останутся.</value></data>
+<data name="Games_PrivateHelp" xml:space="preserve"><value>Для импорта нужно, чтобы «Сведения об играх» были публичными. Можно сделать их публичными, импортировать и вернуть как было: список останется здесь.</value></data>
+<data name="Games_PrivacySettings" xml:space="preserve"><value>Настройки приватности Steam</value></data>
+<data name="Games_ImportOff" xml:space="preserve"><value>Импорт библиотеки на этом боте ещё не настроен. Добавьте игры вручную ниже.</value></data>
+<data name="Games_Add" xml:space="preserve"><value>Добавить игру</value></data>
+<data name="Games_AddButton" xml:space="preserve"><value>Добавить в мои игры</value></data>
+<data name="Games_MarksHelp" xml:space="preserve"><value>Поиск находит игры на любой платформе. Если игра уже есть в списке, изменится только отметка.</value></data>
+<data name="Games_List" xml:space="preserve"><value>Ваши игры</value></data>
+<data name="Games_Search" xml:space="preserve"><value>Искать в ваших играх</value></data>
+<data name="Games_Empty" xml:space="preserve"><value>Игр пока нет. Импортируйте библиотеку Steam или добавьте игры выше.</value></data>
+<data name="Games_NoMatch" xml:space="preserve"><value>Нет подходящих игр.</value></data>
+<data name="Games_AddedByHand" xml:space="preserve"><value>Добавлено вручную</value></data>
+<data name="Games_Hours" xml:space="preserve"><value>{0} ч</value></data>
+<data name="Games_PlayedRecently" xml:space="preserve"><value>играли недавно</value></data>
+<data name="Games_RemoveGame" xml:space="preserve"><value>Удалить {0}</value></data>
+<data name="Games_SteamLinked" xml:space="preserve"><value>Аккаунт Steam привязан</value></data>
+<data name="Games_SteamVerified" xml:space="preserve"><value>Аккаунт Steam подтверждён</value></data>
+<data name="Games_SteamUnlinked" xml:space="preserve"><value>Steam отвязан</value></data>
+<data name="Games_Imported" xml:space="preserve"><value>Библиотека импортирована: новых {0}, обновлено {1}</value></data>
+<data name="Games_Added" xml:space="preserve"><value>{0} в вашем списке</value></data>
+<data name="Games_Marked" xml:space="preserve"><value>Отметка для {0} сохранена</value></data>
+<data name="Games_Removed" xml:space="preserve"><value>Игра удалена</value></data>
+<data name="Players_Err_SteamInput" xml:space="preserve"><value>Вставьте свой SteamID64 или ссылку на профиль Steam.</value></data>
+<data name="Players_Err_SteamNotFound" xml:space="preserve"><value>Такой профиль Steam не найден. Вставьте свой SteamID64 или ссылку на профиль.</value></data>
+<data name="Players_Err_SteamTaken" xml:space="preserve"><value>Этот аккаунт Steam уже привязал кто-то другой. Если он ваш, подтвердите его входом через Steam.</value></data>
+<data name="Players_Err_SteamSignIn" xml:space="preserve"><value>Steam не подтвердил вход. Попробуйте ещё раз.</value></data>
+<data name="Players_Err_VerifiedElsewhere" xml:space="preserve"><value>Этот аккаунт Steam уже подтверждён другим аккаунтом Discord.</value></data>
+<data name="Players_Err_NotLinked" xml:space="preserve"><value>Сначала привяжите аккаунт Steam.</value></data>
+<data name="Players_Err_ImportOff" xml:space="preserve"><value>Импорт библиотеки Steam на этом боте ещё не настроен. Пока добавляйте игры вручную.</value></data>
+<data name="Players_Err_Private" xml:space="preserve"><value>Steam не показал ваши игры: сделайте «Сведения об играх» публичными в настройках приватности Steam, импортируйте и верните как было.</value></data>
+<data name="Players_Err_Unavailable" xml:space="preserve"><value>Steam не ответил. Попробуйте через минуту.</value></data>
+<data name="Players_Err_GameName" xml:space="preserve"><value>Введите название игры от 1 до 80 символов.</value></data>
+<data name="Players_Err_Preference" xml:space="preserve"><value>Выберите «Хочу играть», «Могу играть» или «Не буду играть».</value></data>
+<data name="Players_Err_TooMany" xml:space="preserve"><value>Ваш список заполнен. Сначала удалите игры, в которые больше не играете.</value></data>
+<data name="Players_Err_GameMissing" xml:space="preserve"><value>Этой игры уже нет в вашем списке.</value></data>
+<data name="Players_Err_NoDiscordSteam" xml:space="preserve"><value>К вашему профилю Discord не подключён Steam.</value></data>
+<data name="Players_Err_GroupMissing" xml:space="preserve"><value>Такой группы нет.</value></data>
+<data name="Sync_Last" xml:space="preserve"><value>Последняя синхронизация: {0}.</value></data>
+<data name="Games_SyncHint" xml:space="preserve"><value>Недавно подключили Steam в Discord? Синхронизируйте, чтобы HappyMix его увидел, без выхода из аккаунта.</value></data>
+<data name="Games_SortBy" xml:space="preserve"><value>Сортировать</value></data>
+<data name="Games_SortMark" xml:space="preserve"><value>По отметке</value></data>
+<data name="Games_SortHours" xml:space="preserve"><value>Сыгранные часы</value></data>
+<data name="Games_SortName" xml:space="preserve"><value>А–Я</value></data>
+<data name="Games_SortRecent" xml:space="preserve"><value>Недавно играли</value></data>
+<data name="Games_SaveMarks" xml:space="preserve"><value>Сохранить изменения</value></data>
+<data name="Games_SaveHelp" xml:space="preserve"><value>Отметьте игры как «Хочу играть», «Могу играть» или «Не буду играть», а затем сохраните.</value></data>
+<data name="Games_Unsaved" xml:space="preserve"><value>Несохранённые изменения: {0}</value></data>
+<data name="Games_LeaveUnsaved" xml:space="preserve"><value>Отметки ещё не сохранены. Всё равно уйти?</value></data>
+<data name="Games_Undo" xml:space="preserve"><value>Отменить</value></data>
+<data name="Games_MarksSaved" xml:space="preserve"><value>Отметки сохранены ({0})</value></data>
+<data name="Games_NothingChanged" xml:space="preserve"><value>Нет изменений</value></data>
+<data name="Guide_stats_Body" xml:space="preserve"><value>Группы, играющие в Dota 2 или CS2, имеют вкладку «Статистика» с карточкой для каждого участника. Показ выключен, пока вы не включите «Показывать мою игровую статистику моим группам»; тогда он действует для всех ваших групп, а выключение удаляет сохранённую статистику и матчи. Карточки Dota 2 берутся из OpenDota и требуют включённого «Expose Public Match Data» в Dota 2: медаль, последние 30 дней, частые герои, самая частая роль (позиции из STRATZ, если у бота есть ключ, иначе линии), изменение медали с тех пор, как бот начал сохранять её ежедневно, оценка MMR по рейтинговым победам и поражениям (настоящий MMR не публичный), последние 20 матчей со средними показателями и с кем вы играете чаще всего. Карточки CS2 берутся из FACEIT (уровень, Elo, K/D, хедшоты, карты), если у бота есть ключ FACEIT. «Дуэты» показывают участников, которые больше всего играли в одной команде. Когда двое или больше участников, делящихся статистикой, играют один матч, он появляется в «Недавних совместных играх», а организатор может также публиковать эти итоги в канале группы. Бот обновляет карточки каждый час, а матчи — примерно каждые полчаса; «Обновить мою статистику» сразу перезагружает ваши. Если на странице «Мои игры» привязаны твинк-аккаунты, выберите, какие из них видят ваши группы: карточка для каждого аккаунта, все или ни одного. Карточки Dota 2 учитывают только рейтинговые матчи; «Недавние совместные игры» — все режимы. Каждая совместная игра также показывает весь матч: счёт, режим и всех игроков обеих команд с У/С/П, ценностью, GPM/XPM, добиваниями и уроном (Dota 2, из STRATZ или OpenDota) или ADR, хедшотами и MVP (CS2, из FACEIT); участники группы выделены. Игроки, скрывающие данные матчей, показаны без имени.</value></data>
+<data name="Games_Showing" xml:space="preserve"><value>Показано {0} из {1}</value></data>
+<data name="Games_LoadMore" xml:space="preserve"><value>Загрузить ещё {0}</value></data>
+<data name="Games_UseSearch" xml:space="preserve"><value>Воспользуйтесь поиском или фильтрами, чтобы найти остальные.</value></data>
+<data name="Games_TwinkLinked" xml:space="preserve"><value>Дополнительный аккаунт добавлен</value></data>
+<data name="Games_MainChanged" xml:space="preserve"><value>Основной аккаунт изменён</value></data>
+<data name="Games_AccountRenamed" xml:space="preserve"><value>Название аккаунта сохранено</value></data>
+<data name="Games_AccountRemoved" xml:space="preserve"><value>Аккаунт Steam удалён</value></data>
+<data name="Games_Accounts" xml:space="preserve"><value>Аккаунты Steam</value></data>
+<data name="Games_AccountLabel" xml:space="preserve"><value>Название аккаунта</value></data>
+<data name="Games_AccountLabelPlaceholder" xml:space="preserve"><value>Название, напр. Смурф</value></data>
+<data name="Games_MakeMain" xml:space="preserve"><value>Сделать основным</value></data>
+<data name="Games_RemoveAccount" xml:space="preserve"><value>Удалить</value></data>
+<data name="Games_AddTwink" xml:space="preserve"><value>Добавить твинк-аккаунт</value></data>
+<data name="Games_AddTwinkButton" xml:space="preserve"><value>Добавить аккаунт</value></data>
+<data name="Games_TwinkHelp" xml:space="preserve"><value>Вход через Steam подтверждает, что аккаунт ваш. Импорт добавляет библиотеки всех ваших аккаунтов вместе.</value></data>
+<data name="Games_SteamTooMany" xml:space="preserve"><value>Можно привязать до 5 аккаунтов Steam. Сначала удалите один.</value></data>
+<data name="Games_SteamLabelError" xml:space="preserve"><value>Название аккаунта — до 32 символов.</value></data>
+<data name="MyPlay_Title" xml:space="preserve"><value>Во что я играю</value></data>
+<data name="MyPlay_Lead" xml:space="preserve"><value>HappyMix записывает, в какую игру вы играете и сколько, из Steam и вашего статуса в Discord. Это попадает в рейтинг, вашу карточку участника и вкладку Live в группах.</value></data>
+<data name="MyPlay_NowPlaying" xml:space="preserve"><value>Играете в {0}</value></data>
+<data name="MyPlay_Share_Help" xml:space="preserve"><value>Включено по умолчанию. Выключено: ничего не записывается и никто не видит, во что вы играете.</value></data>
+<data name="MyPlay_Sources" xml:space="preserve"><value>Откуда это берётся</value></data>
+<data name="MyPlay_Steam_Help" xml:space="preserve"><value>Ваш подтверждённый аккаунт Steam, проверяется каждые две минуты. Когда игру видят оба, приоритет у Steam.</value></data>
+<data name="MyPlay_Steam_NotLinked" xml:space="preserve"><value>Подтверждённого аккаунта Steam ещё нет: войдите через Steam ниже. Сведения об играх в Steam должны быть открытыми.</value></data>
+<data name="MyPlay_Discord_Help" xml:space="preserve"><value>Ваш статус «Играет»: дополняет игры вне Steam и когда Steam вас не видит.</value></data>
+<data name="MyPlay_Discord_Off" xml:space="preserve"><value>Бот этого сервера пока не читает статусы Discord, поэтому используется только Steam.</value></data>
+<data name="MyPlay_Notify_Help" xml:space="preserve"><value>Сообщать группе, когда вы начинаете игру, и получать сообщения, когда начинают другие, вы решаете отдельно на вкладке Live каждой группы.</value></data>
+<data name="MyPlay_NothingYet" xml:space="preserve"><value>Пока ничего.</value></data>
+<data name="MyPlay_Hide" xml:space="preserve"><value>Не считать</value></data>
+<data name="MyPlay_Hide_Help" xml:space="preserve"><value>Не игра или личное: удалить время и больше никогда не считать</value></data>
+<data name="MyPlay_HiddenList" xml:space="preserve"><value>Не считаются ({0})</value></data>
+<data name="MyPlay_Unhide" xml:space="preserve"><value>Считать снова</value></data>
+<data name="MyPlay_Saved" xml:space="preserve"><value>Сохранено: сервер видит, во что вы играете</value></data>
+<data name="MyPlay_SavedOff" xml:space="preserve"><value>Сохранено: ваши игры не записываются</value></data>
+<data name="MyPlay_Hidden" xml:space="preserve"><value>{0} больше не считается</value></data>
+<data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} снова считается</value></data>
+</root>

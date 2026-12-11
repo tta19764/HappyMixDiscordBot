@@ -1,0 +1,811 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Pick_a_server" xml:space="preserve">
+    <value>Pick a server</value>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="Availability" xml:space="preserve">
+    <value>Availability</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Sign_out" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="No_servers_yet" xml:space="preserve">
+    <value>No servers yet</value>
+  </data>
+  <data name="Last_used" xml:space="preserve">
+    <value>Last used</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="Availability_today" xml:space="preserve">
+    <value>Availability today</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Until" xml:space="preserve">
+    <value>Until</value>
+  </data>
+  <data name="Time_zone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="No_weekly_hours_yet" xml:space="preserve">
+    <value>No weekly hours yet</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Add_hours" xml:space="preserve">
+    <value>Add hours</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Announcement_channel" xml:space="preserve">
+    <value>Announcement channel</value>
+  </data>
+  <data name="Team_catalog" xml:space="preserve">
+    <value>Team catalog</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Save_today" xml:space="preserve">
+    <value>Save today</value>
+  </data>
+  <data name="Save_day" xml:space="preserve">
+    <value>Save day</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Servers_you_share_with_HappyMix_Set_when_you_can_play_or_manage" xml:space="preserve">
+    <value>Servers you share with HappyMix. Set when you can play, or manage announcements where you're an admin.</value>
+  </data>
+  <data name="HappyMix_shows_servers_where_you_and_the_bot_are_both_members_Ask" xml:space="preserve">
+    <value>HappyMix shows servers where you and the bot are both members. Ask a server admin to add HappyMix, then refresh.</value>
+  </data>
+  <data name="Repeats_every_week_until_you_clear_a_day" xml:space="preserve">
+    <value>Repeats every week until you clear a day.</value>
+  </data>
+  <data name="Time_zone_for_this_window" xml:space="preserve">
+    <value>Time zone for this window</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Organizer" xml:space="preserve">
+    <value>Organizer</value>
+  </data>
+  <data name="Arg0_members" xml:space="preserve">
+    <value>{0} members</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="Decline" xml:space="preserve">
+    <value>Decline</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Page_Arg0_of_Arg1" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Remove_Arg0" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Revoke</value>
+  </data>
+  <data name="No_Steam_link" xml:space="preserve">
+    <value>No Steam link</value>
+  </data>
+  <data name="Game_name" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="Steam_App_ID_or_link" xml:space="preserve">
+    <value>Steam App ID or link</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Paste_a_number_like_730_or_a_store_link_like_store_steampowered" xml:space="preserve">
+    <value>Paste a number like 730 or a store link like store.steampowered.com/app/730. Leave it empty for games that aren't on Steam.</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Former_member" xml:space="preserve">
+    <value>Former member</value>
+  </data>
+  <data name="You_joined_the_group" xml:space="preserve">
+    <value>You joined the group</value>
+  </data>
+  <data name="Invitation_declined" xml:space="preserve">
+    <value>Invitation declined</value>
+  </data>
+  <data name="You_left_the_group" xml:space="preserve">
+    <value>You left the group</value>
+  </data>
+  <data name="Description_saved" xml:space="preserve">
+    <value>Description saved</value>
+  </data>
+  <data name="Invitation_revoked" xml:space="preserve">
+    <value>Invitation revoked</value>
+  </data>
+  <data name="Member_removed" xml:space="preserve">
+    <value>Member removed</value>
+  </data>
+  <data name="Roles_repaired_for_this_member" xml:space="preserve">
+    <value>Roles repaired for this member</value>
+  </data>
+  <data name="Game_updated" xml:space="preserve">
+    <value>Game updated</value>
+  </data>
+  <data name="Game_removed" xml:space="preserve">
+    <value>Game removed</value>
+  </data>
+  <data name="You_need_a_configured_organizer_role_to_create_a_group" xml:space="preserve">
+    <value>You need a configured organizer role to create a group.</value>
+  </data>
+  <data name="A_group_with_that_name_already_exists" xml:space="preserve">
+    <value>A group with that name already exists.</value>
+  </data>
+  <data name="That_member_already_belongs_to_the_group" xml:space="preserve">
+    <value>That member already belongs to the group.</value>
+  </data>
+  <data name="This_invitation_is_no_longer_pending" xml:space="preserve">
+    <value>This invitation is no longer pending.</value>
+  </data>
+  <data name="You_have_no_pending_invitation_to_this_group" xml:space="preserve">
+    <value>You have no pending invitation to this group.</value>
+  </data>
+  <data name="You_organize_this_group_Use_group_delete_to_close_it" xml:space="preserve">
+    <value>You organize this group. Use /group delete to close it.</value>
+  </data>
+  <data name="You_are_not_a_member_of_this_group" xml:space="preserve">
+    <value>You are not a member of this group.</value>
+  </data>
+  <data name="The_organizer_owns_this_group_Use_group_delete_to_close_it" xml:space="preserve">
+    <value>The organizer owns this group. Use /group delete to close it.</value>
+  </data>
+  <data name="Only_server_moderators_can_repair_group_roles" xml:space="preserve">
+    <value>Only server moderators can repair group roles.</value>
+  </data>
+  <data name="That_group_does_not_exist_in_this_server" xml:space="preserve">
+    <value>That group does not exist in this server.</value>
+  </data>
+  <data name="Only_the_group_s_organizer_or_a_server_moderator_can_manage_it" xml:space="preserve">
+    <value>Only the group's organizer or a server moderator can manage it.</value>
+  </data>
+  <data name="Use_a_group_name_of_1_to_40_letters_digits_spaces_hyphens" xml:space="preserve">
+    <value>Use a group name of 1 to 40 letters, digits, spaces, hyphens or underscores.</value>
+  </data>
+  <data name="Use_a_description_of_up_to_200_characters" xml:space="preserve">
+    <value>Use a description of up to 200 characters.</value>
+  </data>
+  <data name="A_group_can_have_up_to_20_games" xml:space="preserve">
+    <value>A group can have up to 20 games.</value>
+  </data>
+  <data name="This_group_already_has_that_Steam_game" xml:space="preserve">
+    <value>This group already has that Steam game.</value>
+  </data>
+  <data name="That_game_is_no_longer_attached_to_this_group" xml:space="preserve">
+    <value>That game is no longer attached to this group.</value>
+  </data>
+  <data name="Enter_a_game_name_of_1_to_60_characters" xml:space="preserve">
+    <value>Enter a game name of 1 to 60 characters.</value>
+  </data>
+  <data name="Enter_a_Steam_App_ID_like_730_or_a_Steam_store_link" xml:space="preserve">
+    <value>Enter a Steam App ID like 730 or a Steam store link like https://store.steampowered.com/app/730/.</value>
+  </data>
+  <data name="Manage_members" xml:space="preserve">
+    <value>Manage members</value>
+  </data>
+  <data name="All_day" xml:space="preserve">
+    <value>All day</value>
+  </data>
+  <data name="From_the_previous_day" xml:space="preserve">
+    <value>from the previous day</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="Continues_the_next_day" xml:space="preserve">
+    <value>continues the next day</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Saved_for_this_date" xml:space="preserve">
+    <value>saved for this date</value>
+  </data>
+  <data name="Usual_hours_not_confirmed_for_this_date" xml:space="preserve">
+    <value>usual hours, not confirmed for this date</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>hour</value>
+  </data>
+  <data name="Couldn_t_save_today" xml:space="preserve">
+    <value>Couldn't save today</value>
+  </data>
+  <data name="Pick_a_start_and_end_time_or_choose_Free_all_day" xml:space="preserve">
+    <value>Pick a start and end time, or choose Free all day.</value>
+  </data>
+  <data name="Couldn_t_save_Arg0" xml:space="preserve">
+    <value>Couldn't save {0}</value>
+  </data>
+  <data name="You_re_available_all_day_today" xml:space="preserve">
+    <value>You're available all day today.</value>
+  </data>
+  <data name="All_day_every_Arg0" xml:space="preserve">
+    <value>All day, every {0}.</value>
+  </data>
+  <data name="Today_all_day" xml:space="preserve">
+    <value>Today · all day</value>
+  </data>
+  <data name="Roster_invites" xml:space="preserve">
+    <value>Roster &amp; invites</value>
+  </data>
+  <data name="Usual_weekly_hours_not_confirmed" xml:space="preserve">
+    <value>usual weekly hours, not confirmed</value>
+  </data>
+  <data name="One_off_for_this_date" xml:space="preserve">
+    <value>one-off for this date</value>
+  </data>
+  <data name="Arg0_of_Arg1_free_at_Arg2_00" xml:space="preserve">
+    <value>{0} of {1} free at {2}:00</value>
+  </data>
+  <data name="Free_usual_weekly_hours_not_confirmed" xml:space="preserve">
+    <value>Free · usual weekly hours, not confirmed</value>
+  </data>
+  <data name="Linked_accounts" xml:space="preserve">
+    <value>Linked accounts</value>
+  </data>
+  <data name="Primary" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="Use_this_account_s" xml:space="preserve">
+    <value>Use this account's</value>
+  </data>
+  <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
+    <value>An account can have up to 5 linked alternates.</value>
+  </data>
+  <data name="Both_accounts_must_be_members_of_this_server" xml:space="preserve">
+    <value>Both accounts must be members of this server.</value>
+  </data>
+  <data name="Choose_which_schedule_to_keep_for_each_conflict" xml:space="preserve">
+    <value>Choose which schedule to keep for each conflict.</value>
+  </data>
+  <data name="Confirm_that_organizer_rights_will_be_shared" xml:space="preserve">
+    <value>Confirm that organizer rights will be shared.</value>
+  </data>
+  <data name="One_of_these_accounts_was_linked_elsewhere_meanwhile_Unlink_it_first" xml:space="preserve">
+    <value>One of these accounts was linked elsewhere meanwhile. Unlink it first.</value>
+  </data>
+  <data name="Only_the_primary_account_or_that_alternate_can_unlink_it" xml:space="preserve">
+    <value>Only the primary account or that alternate can unlink it.</value>
+  </data>
+  <data name="That_account_isn_t_linked" xml:space="preserve">
+    <value>That account isn't linked.</value>
+  </data>
+  <data name="That_request_is_no_longer_open" xml:space="preserve">
+    <value>That request is no longer open.</value>
+  </data>
+  <data name="The_account_that_created_this_request_is_now_linked_as_an_alternate" xml:space="preserve">
+    <value>The account that created this request is now linked as an alternate itself.</value>
+  </data>
+  <data name="These_accounts_are_already_linked" xml:space="preserve">
+    <value>These accounts are already linked.</value>
+  </data>
+  <data name="This_account_is_already_part_of_another_linked_family_Unlink_it_first" xml:space="preserve">
+    <value>This account is already part of another linked family. Unlink it first.</value>
+  </data>
+  <data name="This_account_is_linked_as_an_alternate_Create_requests_from_your_primary" xml:space="preserve">
+    <value>This account is linked as an alternate. Create requests from your primary account.</value>
+  </data>
+  <data name="This_link_request_has_expired_was_revoked_or_was_already_used_Ask" xml:space="preserve">
+    <value>This link request has expired, was revoked or was already used. Ask for a new one.</value>
+  </data>
+  <data name="You_already_have_3_open_requests_Revoke_one_or_wait_for_it" xml:space="preserve">
+    <value>You already have 3 open requests. Revoke one or wait for it to expire.</value>
+  </data>
+  <data name="You_can_link_up_to_5_alternate_accounts" xml:space="preserve">
+    <value>You can link up to 5 alternate accounts.</value>
+  </data>
+  <data name="You_need_to_be_a_member_of_this_server" xml:space="preserve">
+    <value>You need to be a member of this server.</value>
+  </data>
+  <data name="You_re_signed_in_with_the_account_that_created_this_request_Sign" xml:space="preserve">
+    <value>You're signed in with the account that created this request. Sign in with your alternate account (twink) to approve it.</value>
+  </data>
+  <data name="Only_server_administrators_can_link_other_accounts" xml:space="preserve">
+    <value>Only server administrators can link other accounts.</value>
+  </data>
+  <data name="Choose_two_different_accounts" xml:space="preserve">
+    <value>Choose two different accounts.</value>
+  </data>
+  <data name="Definite" xml:space="preserve">
+    <value>Definite</value>
+  </data>
+  <data name="Tentative" xml:space="preserve">
+    <value>Tentative</value>
+  </data>
+  <data name="The_same_start_time_and_time_zone_updates_an_existing_weekly_range" xml:space="preserve">
+    <value>The same start time and time zone updates an existing weekly range.</value>
+  </data>
+  <data name="Save_range" xml:space="preserve">
+    <value>Save range</value>
+  </data>
+  <data name="Clear_day" xml:space="preserve">
+    <value>Clear day</value>
+  </data>
+  <data name="Clear_existing_ranges_before_saving_a_full_day" xml:space="preserve">
+    <value>Clear existing ranges before saving a full day.</value>
+  </data>
+  <data name="Arg0_cleared" xml:space="preserve">
+    <value>{0} cleared</value>
+  </data>
+  <data name="Arg0_saved" xml:space="preserve">
+    <value>{0} saved</value>
+  </data>
+  <data name="Arg0_ranges" xml:space="preserve">
+    <value>{0} ranges</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Add_time_range" xml:space="preserve">
+    <value>Add time range</value>
+  </data>
+  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00" xml:space="preserve">
+    <value>Add a range: pick From and Until. 00:00 to 00:00 means all day. Clear both to remove a range.</value>
+  </data>
+  <data name="Choose_a_valid_day_of_the_week" xml:space="preserve">
+    <value>Choose a valid day of the week.</value>
+  </data>
+  <data name="Use_up_to_8_ranges_per_day" xml:space="preserve">
+    <value>Use up to 8 ranges per day.</value>
+  </data>
+  <data name="A_full_day_can_t_be_combined_with_other_ranges_on_the" xml:space="preserve">
+    <value>A full day can't be combined with other ranges on the same day.</value>
+  </data>
+  <data name="These_ranges_overlap_Adjust_them_so_each_one_starts_after_the_previous" xml:space="preserve">
+    <value>These ranges overlap. Adjust them so each one starts after the previous one ends.</value>
+  </data>
+  <data name="This_overlaps_a_range_on_another_day" xml:space="preserve">
+    <value>This overlaps a range on another day.</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+<data name="Light" xml:space="preserve"><value>Sand (light)</value></data>
+<data name="Dark" xml:space="preserve"><value>Night (dark)</value></data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Command_guide" xml:space="preserve">
+    <value>Command guide</value>
+  </data>
+  <data name="Game_sections_inherit_from_Server_defaults_unless_you_override_a_value" xml:space="preserve">
+    <value>Game sections inherit from Server defaults unless you override a value.</value>
+  </data>
+  <data name="Find_a_channel" xml:space="preserve">
+    <value>Find a channel</value>
+  </data>
+  <data name="No_channels_match" xml:space="preserve">
+    <value>No channels match.</value>
+  </data>
+  <data name="One_Twitch_handle_or_twitch_tv_link_per_line_up_to_five" xml:space="preserve">
+    <value>One Twitch handle or twitch.tv link per line, up to five.</value>
+  </data>
+  <data name="Edit_as_text" xml:space="preserve">
+    <value>Edit as text</value>
+  </data>
+  <data name="Show_as_list" xml:space="preserve">
+    <value>Show as list</value>
+  </data>
+  <data name="No_matches_Press_Enter_to_add_it_as_typed_it_s_checked" xml:space="preserve">
+    <value>No matches. Press Enter to add it as typed; it's checked when you save.</value>
+  </data>
+  <data name="Search_isn_t_available_right_now_Press_Enter_to_add_it_as" xml:space="preserve">
+    <value>Search isn't available right now. Press Enter to add it as typed.</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="That_isn_t_a_Twitch_handle_or_twitch_tv_link" xml:space="preserve">
+    <value>That isn't a Twitch handle or twitch.tv link.</value>
+  </data>
+  <data name="Already_in_the_list" xml:space="preserve">
+    <value>Already in the list.</value>
+  </data>
+  <data name="The_list_is_full" xml:space="preserve">
+    <value>The list is full.</value>
+  </data>
+  <data name="Checked_when_you_save" xml:space="preserve">
+    <value>Checked when you save</value>
+  </data>
+  <data name="Removed_Arg0" xml:space="preserve">
+    <value>Removed {0}</value>
+  </data>
+  <data name="Arg0_of_Arg1" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Arg0_more" xml:space="preserve">
+    <value>+{0} more</value>
+  </data>
+  <data name="Add_one_to_five_Twitch_channels_or_choose_None" xml:space="preserve">
+    <value>Add one to five Twitch channels, or choose None.</value>
+  </data>
+  <data name="Add_1_to_20_teams_or_choose_None" xml:space="preserve">
+    <value>Add 1 to 20 teams, or choose None.</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Inherited</value>
+  </data>
+  <data name="Team_search_isn_t_available_right_now_Add_the_team_s_number" xml:space="preserve">
+    <value>Team search isn't available right now. Add the team's number like "Team name #123", or try again later.</value>
+  </data>
+  <data name="Find_a_member" xml:space="preserve">
+    <value>Find a member</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="My_events" xml:space="preserve">
+    <value>My events</value>
+  </data>
+  <data name="Dates_you_accepted_Pending_plans_may_still_change_confirmed_ones_are_on" xml:space="preserve">
+    <value>Dates you accepted. Pending plans may still change; confirmed ones are on.</value>
+  </data>
+  <data name="All_events" xml:space="preserve">
+    <value>All events</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>Withdraw</value>
+  </data>
+  <data name="That_didn_t_work" xml:space="preserve">
+    <value>That didn't work</value>
+  </data>
+  <data name="A_repeating_event_can_run_for_up_to_26_weeks" xml:space="preserve">
+    <value>A repeating event can run for up to 26 weeks.</value>
+  </data>
+  <data name="Choose_a_time_zone_like_Europe_Kyiv" xml:space="preserve">
+    <value>Choose a time zone like Europe/Kyiv.</value>
+  </data>
+  <data name="Choose_an_end_date_on_or_after_the_first_date" xml:space="preserve">
+    <value>Choose an end date on or after the first date.</value>
+  </data>
+  <data name="Give_the_event_a_title_of_up_to_80_characters" xml:space="preserve">
+    <value>Give the event a title of up to 80 characters.</value>
+  </data>
+  <data name="Keep_the_description_under_1000_characters" xml:space="preserve">
+    <value>Keep the description under 1000 characters.</value>
+  </data>
+  <data name="Only_members_of_the_group_can_plan_an_event_for_it" xml:space="preserve">
+    <value>Only members of the group can plan an event for it.</value>
+  </data>
+  <data name="Only_the_organizer_can_do_that" xml:space="preserve">
+    <value>Only the organizer can do that.</value>
+  </data>
+  <data name="Pick_at_least_one_weekday_for_a_weekly_event" xml:space="preserve">
+    <value>Pick at least one weekday for a weekly event.</value>
+  </data>
+  <data name="That_date_isn_t_part_of_this_event" xml:space="preserve">
+    <value>That date isn't part of this event.</value>
+  </data>
+  <data name="That_event_doesn_t_exist" xml:space="preserve">
+    <value>That event doesn't exist.</value>
+  </data>
+  <data name="That_group_no_longer_exists" xml:space="preserve">
+    <value>That group no longer exists.</value>
+  </data>
+  <data name="That_schedule_has_too_many_dates_Use_fewer_weekdays_or_an_earlier" xml:space="preserve">
+    <value>That schedule has too many dates. Use fewer weekdays or an earlier end date.</value>
+  </data>
+  <data name="The_end_time_must_differ_from_the_start_time" xml:space="preserve">
+    <value>The end time must differ from the start time.</value>
+  </data>
+  <data name="This_date_has_already_started" xml:space="preserve">
+    <value>This date has already started.</value>
+  </data>
+  <data name="This_date_is_over" xml:space="preserve">
+    <value>This date is over.</value>
+  </data>
+  <data name="This_date_was_canceled" xml:space="preserve">
+    <value>This date was canceled.</value>
+  </data>
+  <data name="This_event_isn_t_available_to_you" xml:space="preserve">
+    <value>This event isn't available to you.</value>
+  </data>
+  <data name="Use_times_like_19_30" xml:space="preserve">
+    <value>Use times like 19:30.</value>
+  </data>
+  <data name="You_aren_t_invited_to_this_event" xml:space="preserve">
+    <value>You aren't invited to this event.</value>
+  </data>
+  <data name="The_group_has_no_other_members_to_invite_yet" xml:space="preserve">
+    <value>The group has no other members to invite yet.</value>
+  </data>
+  <data name="That_time_has_already_passed_Pick_a_time_in_the_future" xml:space="preserve">
+    <value>That time has already passed. Pick a time in the future.</value>
+  </data>
+  <data name="No_date_of_this_schedule_is_in_the_future_Check_the_days" xml:space="preserve">
+    <value>No date of this schedule is in the future. Check the days and dates.</value>
+  </data>
+  <data name="GameNews_Title" xml:space="preserve">
+    <value>Game news</value>
+  </data>
+<data name="Week_CopyLabel" xml:space="preserve"><value>Copy a day’s ranges and time zone. Paste the text into another day’s editor.</value></data>
+<data name="Week_Copy" xml:space="preserve"><value>Copy day</value></data>
+<data name="Week_Paste" xml:space="preserve"><value>Apply pasted day</value></data>
+<data name="Week_Invalid" xml:space="preserve"><value>Paste a valid copied schedule.</value></data>
+<data name="Week_Ready" xml:space="preserve"><value>Applied. Save the day to keep these changes.</value></data>
+<data name="Calendar_Date" xml:space="preserve"><value>First date</value></data>
+<data name="Calendar_Through" xml:space="preserve"><value>Repeat through (optional)</value></data>
+<data name="Couldn_t_copy_Arg0" xml:space="preserve"><value>Couldn't copy {0}</value></data>
+<data name="Copied_Arg0" xml:space="preserve"><value>Copied {0}</value></data>
+<data name="Now_also_on_Arg0" xml:space="preserve"><value>The same hours are now set on {0}.</value></data>
+<data name="Weekdays" xml:space="preserve"><value>Weekdays</value></data>
+<data name="Repeat_on_the_following_days" xml:space="preserve"><value>Repeat on the following days</value></data>
+<data name="Repeat_through" xml:space="preserve"><value>Repeat through</value></data>
+<data name="Members_availability" xml:space="preserve"><value>Members' availability</value></data>
+<data name="Pick_someone_who_is_invited_to_this_event" xml:space="preserve"><value>Pick someone who is invited to this event.</value></data>
+<data name="The_organizer_changed_in_the_meantime_Reload_and_try_again" xml:space="preserve"><value>The organizer changed in the meantime. Reload and try again.</value></data>
+<data name="Guide_PageHelp" xml:space="preserve"><value>Help for this page</value></data>
+<data name="Notifications_ChannelError" xml:space="preserve"><value>Could not create the channel. Check the bot’s Manage Channels permission.</value></data>
+<data name="Notifications_Language" xml:space="preserve"><value>Notification language</value></data>
+<data name="Notifications_Settings" xml:space="preserve"><value>Channel notifications</value></data>
+<data name="Notifications_ChooseChannel" xml:space="preserve"><value>Choose a text channel</value></data>
+<data name="Notifications_On" xml:space="preserve"><value>On</value></data>
+<data name="Notifications_Off" xml:space="preserve"><value>Off</value></data>
+<data name="Notifications_Saved" xml:space="preserve"><value>Notification settings saved.</value></data>
+<data name="Notifications_LeadTime" xml:space="preserve"><value>Reminder lead time</value></data>
+<data name="Notifications_Updates" xml:space="preserve"><value>Event updates</value></data>
+<data name="Notify_EventReminderTitle" xml:space="preserve"><value>{0} starts soon</value></data>
+<data name="Notify_EventGoing" xml:space="preserve"><value>Going</value></data>
+<data name="Notify_EventFooter" xml:space="preserve"><value>HappyMix event reminder</value></data>
+<data name="Polls_Title" xml:space="preserve"><value>Votes</value></data>
+<data name="Polls_ClearVote" xml:space="preserve"><value>Take back my vote</value></data>
+<data name="Polls_Start" xml:space="preserve"><value>Start a vote</value></data>
+<data name="Polls_NoVotes" xml:space="preserve"><value>Nobody voted</value></data>
+<data name="Polls_Started" xml:space="preserve"><value>Vote started</value></data>
+<data name="Polls_VoteRemoved" xml:space="preserve"><value>Your vote was taken back</value></data>
+<data name="Polls_Ended" xml:space="preserve"><value>Voting ended</value></data>
+<data name="Tag_games" xml:space="preserve"><value>Games</value></data>
+<data name="Tag_series" xml:space="preserve"><value>Series</value></data>
+<data name="Tag_films" xml:space="preserve"><value>Films</value></data>
+<data name="Tag_anime" xml:space="preserve"><value>Anime</value></data>
+<data name="Media_NoResults" xml:space="preserve"><value>Nothing found. Try another spelling or paste a link.</value></data>
+<data name="Media_SearchFailed" xml:space="preserve"><value>Search isn’t available right now. Paste a link instead.</value></data>
+<data name="Media_FindTitle" xml:space="preserve"><value>Find a title</value></data>
+<data name="Media_Kind" xml:space="preserve"><value>Kind</value></data>
+<data name="Media_SearchPlaceholder" xml:space="preserve"><value>Start typing a name…</value></data>
+<data name="Watch_Title" xml:space="preserve"><value>Watchlist</value></data>
+<data name="Watch_StoppedAt" xml:space="preserve"><value>stopped at {0}</value></data>
+<data name="Logs_Title" xml:space="preserve"><value>Logs</value></data>
+<data name="Logs_AdminsOnly" xml:space="preserve"><value>Admins only</value></data>
+<data name="Logs_BackToAvailability" xml:space="preserve"><value>Go to availability</value></data>
+<data name="Groups_Approve" xml:space="preserve"><value>Let in</value></data>
+<data name="Groups_AddSuggested" xml:space="preserve"><value>Add to the group</value></data>
+<data name="Groups_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+<data name="Groups_PickGame" xml:space="preserve"><value>Pick</value></data>
+<data name="Groups_FindGame" xml:space="preserve"><value>Find a game on any platform</value></data>
+<data name="Signed_in" xml:space="preserve"><value>Signed in</value></data>
+<data name="HappyMix_home" xml:space="preserve"><value>HappyMix home</value></data>
+<data name="Side_Menu" xml:space="preserve"><value>Menu</value></data>
+<data name="Side_SwitchServer" xml:space="preserve"><value>Switch server</value></data>
+<data name="Side_Server" xml:space="preserve"><value>Server</value></data>
+<data name="Side_Admin" xml:space="preserve"><value>Admin</value></data>
+<data name="Side_Collapse" xml:space="preserve"><value>Collapse menu</value></data>
+<data name="Side_Expand" xml:space="preserve"><value>Expand menu</value></data>
+<data name="Refresh_list" xml:space="preserve"><value>Refresh list</value></data>
+<data name="Set_availability" xml:space="preserve"><value>Set availability</value></data>
+<data name="No_hours_set_for_today" xml:space="preserve"><value>No hours set for today</value></data>
+<data name="This_series_was_canceled" xml:space="preserve"><value>This series was canceled.</value></data>
+<data name="Games_Title" xml:space="preserve"><value>My games</value></data>
+<data name="Games_Want" xml:space="preserve"><value>Want to play</value></data>
+<data name="Games_Can" xml:space="preserve"><value>Can play</value></data>
+<data name="Games_Wont" xml:space="preserve"><value>Won’t play</value></data>
+<data name="Games_Verified" xml:space="preserve"><value>Verified</value></data>
+<data name="Games_GroupWant" xml:space="preserve"><value>Want: {0}</value></data>
+<data name="Live_Minutes" xml:space="preserve"><value>{0} min</value></data>
+<data name="Login_Title" xml:space="preserve"><value>Sign in to HappyMix</value></data>
+<data name="Login_Lead" xml:space="preserve"><value>HappyMix uses your Discord account, so there's no separate password. Discord sends you straight back once you've allowed HappyMix.</value></data>
+<data name="Login_Remember" xml:space="preserve"><value>Keep me signed in</value></data>
+<data name="Login_Remember_Help" xml:space="preserve"><value>Stay signed in on this device for 30 days after your last visit. Untick on a shared computer.</value></data>
+<data name="Login_Discord" xml:space="preserve"><value>Sign in with Discord</value></data>
+<data name="Login_Privacy" xml:space="preserve"><value>HappyMix reads your Discord name, avatar and connected accounts (to find your Steam). It never posts as you.</value></data>
+<data name="Login_SignedOut" xml:space="preserve"><value>You're signed out.</value></data>
+<data name="Sync_Discord" xml:space="preserve"><value>Sync with Discord</value></data>
+<data name="Dnd_Title" xml:space="preserve"><value>Do not disturb</value></data>
+<data name="Dnd_Saved" xml:space="preserve"><value>Do-not-disturb saved</value></data>
+<data name="Dnd_Removed" xml:space="preserve"><value>Do-not-disturb removed</value></data>
+<data name="Stats_Title" xml:space="preserve"><value>Stats</value></data>
+<data name="Stats_Share" xml:space="preserve"><value>Show my game stats to my groups</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Uses public data from OpenDota and FACEIT for the Steam account on My games. Applies to all your groups; turning it off deletes the saved stats.</value></data>
+<data name="Stats_LinkSteam" xml:space="preserve"><value>Link your Steam account first, on</value></data>
+<data name="Stats_Cs2Off" xml:space="preserve"><value>CS2 stats aren't set up on this bot yet (it needs a FACEIT key). Cards show profile links only.</value></data>
+<data name="Stats_NoSteam" xml:space="preserve"><value>No Steam account linked yet.</value></data>
+<data name="Stats_NoPublicData" xml:space="preserve"><value>No public match data.</value></data>
+<data name="Stats_NoPublicDataMine" xml:space="preserve"><value>No public match data. In Dota 2, open Settings → Options → Social and turn on “Expose Public Match Data”; stats appear after your next match. If it's already on, the card counts ranked matches only, so it fills in after a ranked game.</value></data>
+<data name="Stats_NoFaceit" xml:space="preserve"><value>No FACEIT account.</value></data>
+<data name="Stats_NoFaceitMine" xml:space="preserve"><value>No FACEIT account for this Steam account. Connect Steam on faceit.com to show your level here.</value></data>
+<data name="Stats_ErrorDota" xml:space="preserve"><value>Couldn't reach OpenDota. Trying again soon.</value></data>
+<data name="Stats_ErrorCs2" xml:space="preserve"><value>Couldn't reach FACEIT. Trying again soon.</value></data>
+<data name="Stats_UpdatedMinutes" xml:space="preserve"><value>updated {0} min ago</value></data>
+<data name="Stats_UpdatedHours" xml:space="preserve"><value>updated {0} h ago</value></data>
+<data name="Stats_UpdatedDays" xml:space="preserve"><value>updated {0} d ago</value></data>
+<data name="Stats_Unranked" xml:space="preserve"><value>Unranked</value></data>
+<data name="Stats_FaceitLevel" xml:space="preserve"><value>Level {0}</value></data>
+<data name="Stats_Last30" xml:space="preserve"><value>30 days</value></data>
+<data name="Stats_WinsLosses" xml:space="preserve"><value>{0}W {1}L</value></data>
+<data name="Stats_WinRateShort" xml:space="preserve"><value>Wins</value></data>
+<data name="Stats_TopHeroes" xml:space="preserve"><value>Most played heroes</value></data>
+<data name="Stats_GamesRate" xml:space="preserve"><value>{0} games · {1}</value></data>
+<data name="Stats_Matches" xml:space="preserve"><value>Matches</value></data>
+<data name="Stats_Headshots" xml:space="preserve"><value>Headshots</value></data>
+<data name="Stats_Shared" xml:space="preserve"><value>Your stats are shared with your groups</value></data>
+<data name="Stats_Unshared" xml:space="preserve"><value>Your stats are no longer shared</value></data>
+<data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
+<data name="Digest_Games" xml:space="preserve"><value>{0} games together · {1}W {2}L</value></data>
+<data name="Features_Title" xml:space="preserve"><value>Game features</value></data>
+<data name="Stats_Refreshed" xml:space="preserve"><value>Stats refreshed</value></data>
+<data name="Stats_Why" xml:space="preserve"><value>Why?</value></data>
+<data name="Meta_Title" xml:space="preserve"><value>Dota 2 · Meta heroes by lane</value></data>
+<data name="Meta_Patch" xml:space="preserve"><value>Patch {0}</value></data>
+<data name="Meta_Patch_LastWeek" xml:space="preserve"><value>Last 7 days</value></data>
+<data name="Nav_Reorder" xml:space="preserve"><value>Reorder</value></data>
+<data name="Nav_Done" xml:space="preserve"><value>Done</value></data>
+<data name="Nav_Reorder_Help" xml:space="preserve"><value>Drag items or use the arrows to change the menu order. It is saved in this browser.</value></data>
+<data name="Nav_MoveUp" xml:space="preserve"><value>Move {0} up</value></data>
+<data name="Nav_MoveDown" xml:space="preserve"><value>Move {0} down</value></data>
+<data name="Nav_Reset" xml:space="preserve"><value>Default order</value></data>
+<data name="Buy_Question" xml:space="preserve"><value>Will you buy {0}?</value></data>
+<data name="Buy_SteamNote" xml:space="preserve"><value>Steam owners are counted automatically</value></data>
+<data name="Games_MainAccount" xml:space="preserve"><value>Main</value></data>
+<data name="Games_Twink" xml:space="preserve"><value>Twink</value></data>
+<data name="Recap_Ranked" xml:space="preserve"><value>Ranked</value></data>
+<data name="Play_Question" xml:space="preserve"><value>Will you play {0}?</value></data>
+<data name="Play_Option_0" xml:space="preserve"><value>Playing</value></data>
+<data name="Play_Option_1" xml:space="preserve"><value>Maybe</value></data>
+<data name="Play_Option_2" xml:space="preserve"><value>Not playing</value></data>
+<data name="Play_Lead" xml:space="preserve"><value>Find out who is going to play a game, so you know if there are enough people.</value></data>
+<data name="Esports_WeekTbd" xml:space="preserve"><value>Time to be decided</value></data>
+<data name="Esports_WeekLive" xml:space="preserve"><value>Live</value></data>
+<data name="Esports_WeekProblem" xml:space="preserve"><value>The match schedule couldn’t be loaded right now. Try again later.</value></data>
+<data name="Util_Optional" xml:space="preserve"><value>Optional</value></data>
+<data name="Util_Save" xml:space="preserve"><value>Save</value></data>
+<data name="Util_Remove" xml:space="preserve"><value>Remove</value></data>
+<data name="Activity_Title" xml:space="preserve"><value>Activity</value></data>
+<data name="Activity_Period" xml:space="preserve"><value>Period</value></data>
+<data name="Activity_TrackingSince" xml:space="preserve"><value>Counting since {0}.</value></data>
+<data name="Activity_VoiceTime" xml:space="preserve"><value>Voice time</value></data>
+<data name="Activity_Messages" xml:space="preserve"><value>Messages</value></data>
+<data name="Activity_NoData" xml:space="preserve"><value>No activity yet in this period.</value></data>
+<data name="Activity_Search" xml:space="preserve"><value>Search</value></data>
+<data name="Activity_LastSeen" xml:space="preserve"><value>Last seen</value></data>
+<data name="Activity_Never" xml:space="preserve"><value>Never</value></data>
+<data name="Activity_Minutes" xml:space="preserve"><value>{0} min</value></data>
+<data name="Activity_Hours" xml:space="preserve"><value>{0} h {1} min</value></data>
+<data name="Activity_MessagesCount" xml:space="preserve"><value>{0} msg</value></data>
+<data name="Members_Title" xml:space="preserve"><value>Members</value></data>
+<data name="Profile_Title" xml:space="preserve"><value>Profile</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Your own activity on the server and your settings: Steam, stats sharing, do-not-disturb, groups, linked accounts, birthday and your watch list.</value></data>
+<data name="Profile_NoGroups" xml:space="preserve"><value>You’re not in any group yet.</value></data>
+<data name="Profile_WatchTab" xml:space="preserve"><value>My watch list</value></data>
+<data name="Activity_Muted" xml:space="preserve"><value>Muted</value></data>
+<data name="Activity_MutedHelp" xml:space="preserve"><value>Time in voice with the microphone off (muted by themself or a moderator, or deafened). Counted since this update.</value></data>
+<data name="Dota_GamesFilter" xml:space="preserve"><value>Game type</value></data>
+<data name="Esports_Title" xml:space="preserve"><value>Esports</value></data>
+<data name="Clips_Title" xml:space="preserve"><value>Clips</value></data>
+<data name="Newcomers_Title" xml:space="preserve"><value>Membership</value></data>
+<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} waiting for a decision</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix was updated. Reload to get the new version (save what you typed first).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Reload</value></data>
+<data name="Lb_Title" xml:space="preserve"><value>Leaderboard</value></data>
+<data name="Lb_Week" xml:space="preserve"><value>This week</value></data>
+<data name="Lb_AllTime" xml:space="preserve"><value>All time</value></data>
+<data name="Card_Member" xml:space="preserve"><value>Member</value></data>
+<data name="Card_Admin" xml:space="preserve"><value>Administrator</value></data>
+<data name="MyPlay_Share" xml:space="preserve"><value>Show what I play to the server</value></data>
+<data name="MyPlay_Discord" xml:space="preserve"><value>Discord status</value></data>
+<data name="MemberSettings_Search" xml:space="preserve"><value>Find a member</value></data>
+<data name="MemberSettings_None" xml:space="preserve"><value>No members match.</value></data>
+<data name="Side_Community" xml:space="preserve"><value>Community</value></data>
+<data name="Side_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Side_Me" xml:space="preserve"><value>Me</value></data>
+</root>

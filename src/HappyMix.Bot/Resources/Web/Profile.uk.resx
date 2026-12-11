@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="My_linked_accounts" xml:space="preserve">
+    <value>Мої пов’язані облікові записи</value>
+  </data>
+<data name="Dnd_Lead" xml:space="preserve"><value>У цей час HappyMix не надсилає вам особистих повідомлень. Вони надійдуть після його завершення, якщо ще будуть актуальні. Ваші групи й сервер бачать цей час на дошках доступності.</value></data>
+<data name="Dnd_OnUntil" xml:space="preserve"><value>Увімкнено до {0}</value></data>
+<data name="Dnd_Waiting" xml:space="preserve"><value>Повідомлень в очікуванні: {0}. Вони надійдуть, коли режим «Не турбувати» закінчиться.</value></data>
+<data name="Dnd_NoneWeekly" xml:space="preserve"><value>Щотижневих годин «Не турбувати» ще немає. Наприклад, додайте будні з 23:00 до 08:00.</value></data>
+<data name="Dnd_NoneDates" xml:space="preserve"><value>Найближчим часом дат «Не турбувати» немає. Додайте дату, кілька днів поспіль або відпустку.</value></data>
+<data name="Dnd_Days" xml:space="preserve"><value>Дні</value></data>
+<data name="Dnd_From" xml:space="preserve"><value>З</value></data>
+<data name="Dnd_Until" xml:space="preserve"><value>До</value></data>
+<data name="Dnd_FormHelp" xml:space="preserve"><value>Час за {0}. Якщо кінець раніше за початок, проміжок триває після опівночі.</value></data>
+<data name="Dnd_Add" xml:space="preserve"><value>Додати «Не турбувати»</value></data>
+<data name="Dnd_Remove" xml:space="preserve"><value>Видалити «Не турбувати» {0}</value></data>
+<data name="Dnd_Overnight" xml:space="preserve"><value>Після опівночі</value></data>
+<data name="Quiet_Err_Day" xml:space="preserve"><value>Виберіть хоча б один день.</value></data>
+<data name="Quiet_Err_Date" xml:space="preserve"><value>Виберіть дату.</value></data>
+<data name="Quiet_Err_Range" xml:space="preserve"><value>Виберіть дату завершення не раніше за дату початку й не пізніше ніж через 62 дні.</value></data>
+<data name="Quiet_Err_Passed" xml:space="preserve"><value>Цей час уже минув.</value></data>
+<data name="Quiet_Err_TooMany" xml:space="preserve"><value>У вас уже максимальна кількість проміжків «Не турбувати». Спершу видаліть один.</value></data>
+<data name="Quiet_Err_Missing" xml:space="preserve"><value>Цього проміжку «Не турбувати» вже немає.</value></data>
+<data name="Quiet_Err_Zone" xml:space="preserve"><value>Виберіть часовий пояс, наприклад Europe/Kyiv, або введіть зсув UTC, наприклад +02:00.</value></data>
+<data name="Quiet_Err_Times" xml:space="preserve"><value>Введіть час у 24-годинному форматі, наприклад 17 або 00:30.</value></data>
+<data name="Dnd_SummaryTitle" xml:space="preserve"><value>Режим «Не турбувати» буде ввімкнено:</value></data>
+<data name="Dnd_SummaryMore" xml:space="preserve"><value>…і ще {0} дн.</value></data>
+<data name="Dnd_SummaryInvalid" xml:space="preserve"><value>Виберіть дату та різний час «З» і «До» (або «Увесь день»).</value></data>
+<data name="Profile_MyGames" xml:space="preserve"><value>Мої ігри ({0} хочу · {1})</value></data>
+<data name="Profile_Birthday" xml:space="preserve"><value>День народження</value></data>
+<data name="Profile_BirthdayHelp" xml:space="preserve"><value>Учасники бачать день і місяць на сторінці «Учасники». Рік необов’язковий, і бачите його лише ви.</value></data>
+<data name="Profile_Day" xml:space="preserve"><value>День</value></data>
+<data name="Profile_Month" xml:space="preserve"><value>Місяць</value></data>
+<data name="Profile_Year" xml:space="preserve"><value>Рік</value></data>
+<data name="Profile_SeeBirthdays" xml:space="preserve"><value>Дні народження учасників</value></data>
+<data name="Profile_MyActivity" xml:space="preserve"><value>Моя активність</value></data>
+<data name="Profile_Rank" xml:space="preserve"><value>№{0} з {1}</value></data>
+<data name="Profile_MyChannels" xml:space="preserve"><value>Де я найактивніший</value></data>
+<data name="Profile_MySettings" xml:space="preserve"><value>Мої налаштування</value></data>
+<data name="Profile_NoSteam" xml:space="preserve"><value>Акаунт Steam не під’єднано.</value></data>
+<data name="Profile_ManageSteam" xml:space="preserve"><value>Під’єднати чи змінити акаунти Steam</value></data>
+<data name="Profile_StatsNeedSteam" xml:space="preserve"><value>Під’єднайте Steam, щоб показувати статистику Dota 2 і CS2 своїм групам.</value></data>
+<data name="Profile_Dnd" xml:space="preserve"><value>Не турбувати</value></data>
+<data name="Profile_DndNone" xml:space="preserve"><value>Години «Не турбувати» не задано.</value></data>
+<data name="Profile_DndSummary" xml:space="preserve"><value>Щотижневих проміжків: {0}, майбутніх дат: {1}.</value></data>
+<data name="Profile_ManageDnd" xml:space="preserve"><value>Змінити «Не турбувати»</value></data>
+<data name="Profile_Alerts" xml:space="preserve"><value>Повідомляти про дні народження інших учасників</value></data>
+<data name="Profile_AlertsNever" xml:space="preserve"><value>Не повідомляти</value></data>
+<data name="Profile_AlertsOnDay" xml:space="preserve"><value>У сам день</value></data>
+<data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>За {0} дн.</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Позначте готові варіанти та/або введіть власну кількість днів до дня народження (0 — у сам день, до 365). Кожен варіант — окреме особисте повідомлення, яке надходить із 9:00 за часом сервера, після ваших годин «Не турбувати». Залиште все порожнім, щоб не отримувати жодного.</value></data>
+<data name="Activity_MutedShare" xml:space="preserve"><value>{0}% часу в голосі</value></data>
+<data name="Profile_AlertsWeek" xml:space="preserve"><value>За тиждень</value></data>
+<data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>За два тижні</value></data>
+<data name="Profile_AlertsMonth" xml:space="preserve"><value>За місяць</value></data>
+<data name="Profile_AlertsCustom" xml:space="preserve"><value>Власна кількість днів до</value></data>
+<data name="Profile_AlertsCustomHint" xml:space="preserve"><value>напр. 10, 45, 60</value></data>
+<data name="Profile_AlertsNow" xml:space="preserve"><value>Ваші нагадування</value></data>
+<data name="Profile_AlertsDaysUnit" xml:space="preserve"><value>днів до</value></data>
+</root>

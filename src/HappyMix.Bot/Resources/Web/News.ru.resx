@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="GameNews_Lead" xml:space="preserve">
+    <value>Следите за новостями Steam и получайте уведомления в Discord.</value>
+  </data>
+  <data name="GameNews_Create" xml:space="preserve">
+    <value>Создать подписку</value>
+  </data>
+  <data name="GameNews_App" xml:space="preserve">
+    <value>ID игры в Steam или ссылка на её страницу</value>
+  </data>
+  <data name="GameNews_Error" xml:space="preserve">
+    <value>Не удалось изменить подписку</value>
+  </data>
+  <data name="GameNews_ManageAll" xml:space="preserve">
+    <value>Управление подписками сервера</value>
+  </data>
+  <data name="GameNews_Subscriptions" xml:space="preserve">
+    <value>Подписки сервера</value>
+  </data>
+  <data name="GameNews_Empty" xml:space="preserve">
+    <value>Подписок пока нет.</value>
+  </data>
+  <data name="GameNews_Subscribe" xml:space="preserve">
+    <value>Подписаться</value>
+  </data>
+  <data name="GameNews_Unsubscribe" xml:space="preserve">
+    <value>Отписаться</value>
+  </data>
+  <data name="GameNews_Delete" xml:space="preserve">
+    <value>Удалить канал и роль</value>
+  </data>
+  <data name="GameNews_Deleting" xml:space="preserve">
+    <value>Удаление не завершено. Попробуйте ещё раз.</value>
+  </data>
+<data name="News_Subscribers" xml:space="preserve"><value>Подписчиков: {0}</value></data>
+<data name="News_More" xml:space="preserve"><value>Ещё {0}</value></data>
+<data name="News_MembersUnavailable" xml:space="preserve"><value>Список участников недоступен</value></data>
+<data name="News_Following_Arg0_of_Arg1" xml:space="preserve"><value>Вы следите за {0} из {1} игр. Подписка даёт роль игры и доступ к её каналу новостей.</value></data>
+<data name="News_Find_a_game" xml:space="preserve"><value>Найти игру</value></data>
+<data name="News_Subscribed" xml:space="preserve"><value>Подписка</value></data>
+<data name="News_Delete_question_Arg0" xml:space="preserve"><value>Удалить {0} для всех? Канал новостей и роль будут удалены.</value></data>
+<data name="News_No_match" xml:space="preserve"><value>Нет игры с таким названием.</value></data>
+<data name="News_Add_help" xml:space="preserve"><value>Вставьте ссылку на Steam или ID приложения. HappyMix создаст канал новостей и роль, на которую можно подписаться.</value></data>
+<data name="News_Sources" xml:space="preserve"><value>Какие новости публиковать</value></data>
+<data name="News_Sources_Change" xml:space="preserve"><value>Изменить</value></data>
+<data name="News_Sources_Save" xml:space="preserve"><value>Сохранить</value></data>
+<data name="News_Source_PatchNotes" xml:space="preserve"><value>Патчноуты</value></data>
+<data name="News_Source_PatchNotes_Help" xml:space="preserve"><value>Обновления и исправления от разработчиков</value></data>
+<data name="News_Source_Announcements" xml:space="preserve"><value>Объявления</value></data>
+<data name="News_Source_Announcements_Help" xml:space="preserve"><value>События, скидки и планы со страницы игры в Steam</value></data>
+<data name="News_Source_Press" xml:space="preserve"><value>Статьи прессы</value></data>
+<data name="News_Source_Press_Help" xml:space="preserve"><value>Игровые сайты, например PC Gamer или PCGamesN</value></data>
+<data name="News_Err_PickOne" xml:space="preserve"><value>Выберите хотя бы один тип новостей.</value></data>
+<data name="News_Err_OnlyOwnerSources" xml:space="preserve"><value>Выбирать новости подписки могут только её автор или администратор сервера.</value></data>
+<data name="News_Err_SteamDown" xml:space="preserve"><value>Steam не ответил. Попробуйте через минуту.</value></data>
+</root>

@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Features_Lead" xml:space="preserve"><value>Features for specific games on this server. Pick a game to see your stats and its tools.</value></data>
+<data name="Features_MyStats" xml:space="preserve"><value>Your game stats</value></data>
+<data name="Features_MyStatsLead" xml:space="preserve"><value>The same cards your groups see on their Stats tab. Changing the switch here changes it everywhere.</value></data>
+<data name="Features_Cs2Soon" xml:space="preserve"><value>More CS2 features are coming. Your CS2 stats are above and on the Stats tab of groups that play CS2.</value></data>
+<data name="Meta_Lead" xml:space="preserve"><value>The heroes with the best win rate in each lane in recent public matches, from OpenDota. Each lane counts everyone who played there, cores and supports.</value></data>
+<data name="Meta_Updated" xml:space="preserve"><value>Updated {0}</value></data>
+<data name="Meta_Games" xml:space="preserve"><value>{0} games</value></data>
+<data name="Meta_Source" xml:space="preserve"><value>Only heroes with at least 0.5% of a lane's games are ranked, so rare picks with lucky numbers stay out. Data refreshes every few hours.</value></data>
+<data name="Meta_Failed" xml:space="preserve"><value>Couldn't load the meta from OpenDota.</value></data>
+<data name="Meta_Stale" xml:space="preserve"><value>OpenDota didn't answer; showing older data.</value></data>
+<data name="Meta_Posting" xml:space="preserve"><value>Posting in Discord</value></data>
+<data name="Meta_ChannelIs" xml:space="preserve"><value>Posts go to {0}.</value></data>
+<data name="Meta_NoChannel" xml:space="preserve"><value>No channel chosen yet.</value></data>
+<data name="Meta_LastPosted" xml:space="preserve"><value>last posted {0}</value></data>
+<data name="Meta_Channel" xml:space="preserve"><value>Channel</value></data>
+<data name="Meta_ChooseChannel" xml:space="preserve"><value>Choose a channel</value></data>
+<data name="Meta_Schedule" xml:space="preserve"><value>Post automatically</value></data>
+<data name="Meta_Schedule_Off" xml:space="preserve"><value>Off (only Post now)</value></data>
+<data name="Meta_Schedule_Daily" xml:space="preserve"><value>Every day</value></data>
+<data name="Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Every two days</value></data>
+<data name="Meta_Schedule_Weekly" xml:space="preserve"><value>Once a week</value></data>
+<data name="Meta_Day" xml:space="preserve"><value>Day</value></data>
+<data name="Meta_Hour" xml:space="preserve"><value>From</value></data>
+<data name="Meta_ScheduleHelp" xml:space="preserve"><value>Times in {0}. A due post goes out within an hour after the chosen time.</value></data>
+<data name="Meta_CreateChannel" xml:space="preserve"><value>Create #dota-meta</value></data>
+<data name="Meta_PostNow" xml:space="preserve"><value>Post now</value></data>
+<data name="Meta_Saved" xml:space="preserve"><value>Meta settings saved</value></data>
+<data name="Meta_Posted" xml:space="preserve"><value>Meta posted</value></data>
+<data name="Meta_ChannelCreated" xml:space="preserve"><value>{0} created and chosen for the meta</value></data>
+<data name="Meta_ChannelFailed" xml:space="preserve"><value>Discord didn't create the channel ({0}). HappyMix needs the Manage Channels permission.</value></data>
+<data name="Meta_NoGuild" xml:space="preserve"><value>HappyMix can't see this server right now.</value></data>
+<data name="Meta_ChannelTopic" xml:space="preserve"><value>Dota 2 meta heroes by lane, posted by HappyMix</value></data>
+<data name="Meta_Err_Schedule" xml:space="preserve"><value>Choose a valid schedule, day and hour.</value></data>
+<data name="Meta_Err_Channel" xml:space="preserve"><value>Choose or create a channel first.</value></data>
+<data name="Meta_Count" xml:space="preserve"><value>Heroes per lane</value></data>
+<data name="Meta_TopN" xml:space="preserve"><value>Top {0}</value></data>
+<data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Meta heroes</value></data>
+<data name="Meta_SearchLead" xml:space="preserve"><value>Hero win and pick rates in ranked All Pick games from STRATZ. Pick the patch, role and rank you care about.</value></data>
+<data name="Meta_Search" xml:space="preserve"><value>Meta search</value></data>
+<data name="Meta_PatchLabel" xml:space="preserve"><value>Games</value></data>
+<data name="Meta_Patch_Current" xml:space="preserve"><value>Current patch</value></data>
+<data name="Meta_Role" xml:space="preserve"><value>Role</value></data>
+<data name="Meta_Position_0" xml:space="preserve"><value>Any role</value></data>
+<data name="Meta_Position_1" xml:space="preserve"><value>Pos 1 · Carry</value></data>
+<data name="Meta_Position_2" xml:space="preserve"><value>Pos 2 · Mid</value></data>
+<data name="Meta_Position_3" xml:space="preserve"><value>Pos 3 · Offlane</value></data>
+<data name="Meta_Position_4" xml:space="preserve"><value>Pos 4 · Soft support</value></data>
+<data name="Meta_Position_5" xml:space="preserve"><value>Pos 5 · Hard support</value></data>
+<data name="Meta_RankLabel" xml:space="preserve"><value>Rank</value></data>
+<data name="Meta_Rank_All" xml:space="preserve"><value>All ranks</value></data>
+<data name="Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Herald – Guardian</value></data>
+<data name="Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Crusader – Archon</value></data>
+<data name="Meta_Rank_LegendAncient" xml:space="preserve"><value>Legend – Ancient</value></data>
+<data name="Meta_Rank_DivineImmortal" xml:space="preserve"><value>Divine – Immortal</value></data>
+<data name="Meta_SortLabel" xml:space="preserve"><value>Order</value></data>
+<data name="Meta_Sort_Score" xml:space="preserve"><value>Meta score</value></data>
+<data name="Meta_Sort_WinRate" xml:space="preserve"><value>Win rate</value></data>
+<data name="Meta_Sort_PickRate" xml:space="preserve"><value>Pick rate</value></data>
+<data name="Meta_SortWinRateHelp" xml:space="preserve"><value>Share of these games the hero won</value></data>
+<data name="Meta_SortPickRateHelp" xml:space="preserve"><value>Share of matches the hero was picked in this role</value></data>
+<data name="Meta_Wins" xml:space="preserve"><value>wins</value></data>
+<data name="Meta_Picks" xml:space="preserve"><value>picks</value></data>
+<data name="Meta_Scope" xml:space="preserve"><value>{0} matches since {1} · updated {2}</value></data>
+<data name="Meta_SearchHelp" xml:space="preserve"><value>Meta score is the win rate adjusted for how many games it rests on (the lower bound of its 95% range), so strong heroes that are played a lot lead and lucky rare picks don't. Heroes with fewer than 0.25% of the games are left out. Results refresh every hour.</value></data>
+<data name="Meta_SearchFailed" xml:space="preserve"><value>Couldn't load the meta from STRATZ; the meta by lane from OpenDota is below.</value></data>
+<data name="Meta_PostByRole" xml:space="preserve"><value>Posts list positions 1–5 with the games, rank and order above.</value></data>
+<data name="Meta_PostByLane" xml:space="preserve"><value>Posts list the safe, mid and off lanes from OpenDota.</value></data>
+<data name="Features_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Features_SearchGames" xml:space="preserve"><value>Find a game</value></data>
+<data name="Features_View" xml:space="preserve"><value>Show as</value></data>
+<data name="Features_ViewCards" xml:space="preserve"><value>Cards</value></data>
+<data name="Features_ViewTable" xml:space="preserve"><value>Table</value></data>
+<data name="Features_ViewList" xml:space="preserve"><value>List</value></data>
+<data name="Features_NoGames" xml:space="preserve"><value>No games match your search.</value></data>
+<data name="Features_Game" xml:space="preserve"><value>Game</value></data>
+<data name="Features_Available" xml:space="preserve"><value>Features</value></data>
+<data name="Features_Status" xml:space="preserve"><value>Status</value></data>
+<data name="Features_ListHelp" xml:space="preserve"><value>More games will appear here as they get features.</value></data>
+<data name="Features_AllGames" xml:space="preserve"><value>All games</value></data>
+<data name="Features_MoreSoon" xml:space="preserve"><value>More features coming</value></data>
+<data name="Features_StatusSharing" xml:space="preserve"><value>You share your stats</value></data>
+<data name="Features_StatusNotSharing" xml:space="preserve"><value>Your stats are hidden</value></data>
+<data name="Features_StatusMeta" xml:space="preserve"><value>Meta posts: {0}</value></data>
+<data name="Features_StatusMetaOff" xml:space="preserve"><value>Meta posts are off</value></data>
+<data name="Features_StatusCs2Off" xml:space="preserve"><value>CS2 stats need a FACEIT key</value></data>
+<data name="Feature_stats" xml:space="preserve"><value>Your stats</value></data>
+<data name="Feature_meta" xml:space="preserve"><value>Meta heroes</value></data>
+<data name="Feature_recaps" xml:space="preserve"><value>Games together</value></data>
+<data name="Feature_digest" xml:space="preserve"><value>Weekly summary</value></data>
+<data name="Meta_Tab" xml:space="preserve"><value>Meta heroes</value></data>
+<data name="Meta_MinPick" xml:space="preserve"><value>Picked in at least</value></data>
+<data name="Meta_MinPick_Any" xml:space="preserve"><value>Any pick rate</value></data>
+<data name="Meta_MinPick_N" xml:space="preserve"><value>{0}% of matches</value></data>
+<data name="Meta_ExplainTitle" xml:space="preserve"><value>How the meta score works</value></data>
+<data name="Meta_Explain1" xml:space="preserve"><value>Win rate alone misleads: a hero that won 60 of 100 games looks better than one that won 5,400 of 10,000 (54%), but 100 games can be luck. The meta score asks how high the win rate is at least, given the number of games.</value></data>
+<data name="Meta_Explain2" xml:space="preserve"><value>Technically it is the lower bound of the 95% Wilson interval: 60 of 100 scores about 50.2, while 5,400 of 10,000 scores about 53.0, so the proven hero ranks higher. The more games, the closer the score gets to the real win rate.</value></data>
+<data name="Meta_Explain3" xml:space="preserve"><value>Pick rate is the share of matches where the hero was played in the chosen role. “Picked in at least” hides situational heroes, for example offlaners picked in under 1% of games, even when their numbers look good. The default is 1%.</value></data>
+<data name="Meta_Explain4" xml:space="preserve"><value>Data: STRATZ, ranked All Pick games only. “Current patch” counts from the first full day after the patch came out. Results are kept for an hour, so changing the order or the pick rate doesn't ask STRATZ again.</value></data>
+<data name="Phasmo_Distinctive" xml:space="preserve"><value>Distinctive</value></data>
+<data name="Meta_BuildsFor" xml:space="preserve"><value>Builds for {0}</value></data>
+<data name="Meta_BuildsStratz" xml:space="preserve"><value>Item, skill and talent builds on STRATZ</value></data>
+<data name="Meta_BuildsD2pt" xml:space="preserve"><value>Builds of high-MMR and pro players on Dota2ProTracker</value></data>
+<data name="Meta_BuildsHelp" xml:space="preserve"><value>STRATZ and D2PT next to each hero open its current builds.</value></data>
+<data name="Buy_Option_0" xml:space="preserve"><value>Ready to buy</value></data>
+<data name="Buy_Option_1" xml:space="preserve"><value>Willing to buy</value></data>
+<data name="Buy_Option_2" xml:space="preserve"><value>Already have</value></data>
+<data name="Buy_Option_3" xml:space="preserve"><value>Not going to buy</value></data>
+<data name="Buy_Badge" xml:space="preserve"><value>Buy vote</value></data>
+<data name="Buy_Start" xml:space="preserve"><value>Ask who will buy a game</value></data>
+<data name="Buy_Lead" xml:space="preserve"><value>Find out who is ready to get a game before you plan around it.</value></data>
+<data name="Buy_GameMissing" xml:space="preserve"><value>Type a game name or paste its Steam store link.</value></data>
+<data name="Buy_SteamHelp" xml:space="preserve"><value>members who own the game in their imported Steam library are marked “Already have” automatically, also after their next import.</value></data>
+<data name="Phasmo_GhostsTab" xml:space="preserve"><value>Ghost Database</value></data>
+<data name="Phasmo_FinderTab" xml:space="preserve"><value>Evidence Finder</value></data>
+<data name="Phasmo_Evidence" xml:space="preserve"><value>Evidence</value></data>
+<data name="Phasmo_Forced" xml:space="preserve"><value>Forced</value></data>
+<data name="Phasmo_Extra" xml:space="preserve"><value>Extra</value></data>
+<data name="Phasmo_GhostsTitle" xml:space="preserve"><value>Ghost Database</value></data>
+<data name="Phasmo_GhostsLead" xml:space="preserve"><value>Use the database to research ghost characteristics and identify them through their unique traits.</value></data>
+<data name="Phasmo_SearchGhosts" xml:space="preserve"><value>Search ghosts...</value></data>
+<data name="Phasmo_Details" xml:space="preserve"><value>Details</value></data>
+<data name="Phasmo_Hunts" xml:space="preserve"><value>Hunt Threshold</value></data>
+<data name="Phasmo_Speed" xml:space="preserve"><value>Base Speed</value></data>
+<data name="Phasmo_DistinctiveHelp" xml:space="preserve"><value>Ghost possesses a unique, identifying behavior.</value></data>
+<data name="Phasmo_FinderTitle" xml:space="preserve"><value>Evidence Finder</value></data>
+<data name="Phasmo_FinderLead" xml:space="preserve"><value>Use the interactive tool to narrow down the possible ghosts based on evidence and difficulty.</value></data>
+<data name="Phasmo_NeedsScript" xml:space="preserve"><value>JavaScript is required to use the Evidence Finder.</value></data>
+<data name="Phasmo_EvidenceHelp" xml:space="preserve"><value>Select the evidence you have found or ruled out.</value></data>
+<data name="Phasmo_State_Unknown" xml:space="preserve"><value>Unknown</value></data>
+<data name="Phasmo_State_Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+<data name="Phasmo_State_RuledOut" xml:space="preserve"><value>Ruled Out</value></data>
+<data name="Phasmo_StillToFind" xml:space="preserve"><value>Still to Find</value></data>
+<data name="Phasmo_AllFound" xml:space="preserve"><value>All Found</value></data>
+<data name="Phasmo_NoEvidenceToFind" xml:space="preserve"><value>No Evidence to Find</value></data>
+<data name="Phasmo_Out_Lacks" xml:space="preserve"><value>Lacks</value></data>
+<data name="Phasmo_Out_Forced" xml:space="preserve"><value>Forced</value></data>
+<data name="Phasmo_Out_Has" xml:space="preserve"><value>Has</value></data>
+<data name="Phasmo_Out_Count" xml:space="preserve"><value>{0}</value></data>
+<data name="Phasmo_Fits" xml:space="preserve"><value>Fits</value></data>
+<data name="Phasmo_Matches" xml:space="preserve"><value>Matches</value></data>
+<data name="Phasmo_MatchesHelp" xml:space="preserve"><value>Matches</value></data>
+<data name="Phasmo_Reset" xml:space="preserve"><value>Reset</value></data>
+<data name="Phasmo_ZeroTitle" xml:space="preserve"><value>No Possible Ghosts</value></data>
+<data name="Phasmo_ZeroHelp" xml:space="preserve"><value>No ghosts match the current evidence and difficulty settings.</value></data>
+<data name="Phasmo_NoGhostsFound" xml:space="preserve"><value>No ghosts found.</value></data>
+<data name="Phasmo_NoneLeft" xml:space="preserve"><value>No possible ghosts remain.</value></data>
+<data name="Phasmo_RuledOutGhosts" xml:space="preserve"><value>Ruled Out Ghosts</value></data>
+<data name="Phasmo_PossibleOf" xml:space="preserve"><value>possible ghosts</value></data>
+<data name="Phasmo_General" xml:space="preserve"><value>General Information</value></data>
+<data name="Phasmo_Strength" xml:space="preserve"><value>Strengths</value></data>
+<data name="Phasmo_Weakness" xml:space="preserve"><value>Weaknesses</value></data>
+<data name="Phasmo_Abilities" xml:space="preserve"><value>Unique Abilities</value></data>
+<data name="Phasmo_HuntBehaviour" xml:space="preserve"><value>Hunt Behaviour</value></data>
+<data name="Phasmo_Events" xml:space="preserve"><value>Ghost Events</value></data>
+<data name="Phasmo_Notes" xml:space="preserve"><value>Additional Notes</value></data>
+<data name="Phasmo_Detection" xml:space="preserve"><value>Detection</value></data>
+<data name="Phasmo_Unverified" xml:space="preserve"><value>Unverified Information</value></data>
+<data name="Phasmo_Verified" xml:space="preserve"><value>Verified: {0}</value></data>
+<data name="Phasmo_Close" xml:space="preserve"><value>Close</value></data>
+<data name="Phasmo_HuntThreshold" xml:space="preserve"><value>Hunt Threshold</value></data>
+<data name="Phasmo_BaseSpeed" xml:space="preserve"><value>Base Speed</value></data>
+<data name="Phasmo_ForcedNote" xml:space="preserve"><value>Forced evidence: {0}</value></data>
+<data name="Phasmo_Difficulty" xml:space="preserve"><value>Difficulty</value></data>
+<data name="Phasmo_EvidenceN" xml:space="preserve"><value>{0} Evidence</value></data>
+<data name="Phasmo_Diff_amateur" xml:space="preserve"><value>Amateur</value></data>
+<data name="Phasmo_Diff_intermediate" xml:space="preserve"><value>Intermediate</value></data>
+<data name="Phasmo_Diff_professional" xml:space="preserve"><value>Professional</value></data>
+<data name="Phasmo_Diff_nightmare" xml:space="preserve"><value>Nightmare</value></data>
+<data name="Phasmo_Diff_insanity" xml:space="preserve"><value>Insanity</value></data>
+<data name="Phasmo_Diff_custom" xml:space="preserve"><value>Custom</value></data>
+<data name="Phasmo_CustomCount" xml:space="preserve"><value>Custom Evidence Count</value></data>
+<data name="Phasmo_ForcedRule" xml:space="preserve"><value>Forced Evidence</value></data>
+<data name="Phasmo_ForcedHelp" xml:space="preserve"><value>Forced evidence is always shown on contracts with reduced evidence.</value></data>
+<data name="Phasmo_SearchPossible" xml:space="preserve"><value>Search Possible Ghosts</value></data>
+<data name="Phasmo_Sort" xml:space="preserve"><value>Sort</value></data>
+<data name="Phasmo_SortName" xml:space="preserve"><value>Sort by Name</value></data>
+<data name="Phasmo_SortMatches" xml:space="preserve"><value>Sort by Matches</value></data>
+<data name="Phasmo_KindsLegend" xml:space="preserve"><value>Mechanic Types</value></data>
+<data name="Phasmo_Kind_Guaranteed" xml:space="preserve"><value>Guaranteed</value></data>
+<data name="Phasmo_Kind_Conditional" xml:space="preserve"><value>Conditional</value></data>
+<data name="Phasmo_Kind_Random" xml:space="preserve"><value>Random</value></data>
+<data name="Phasmo_Kind_Statistical" xml:space="preserve"><value>Statistical</value></data>
+<data name="Phasmo_Kind_Other" xml:space="preserve"><value>Other</value></data>
+<data name="Phasmo_Kind_Guaranteed_Help" xml:space="preserve"><value>Always occurs under the specified conditions.</value></data>
+<data name="Phasmo_Kind_Conditional_Help" xml:space="preserve"><value>Occurs only when specific conditions are met.</value></data>
+<data name="Phasmo_Kind_Random_Help" xml:space="preserve"><value>Can occur randomly and is not guaranteed.</value></data>
+<data name="Phasmo_Kind_Statistical_Help" xml:space="preserve"><value>Based on statistical observations rather than a guaranteed outcome.</value></data>
+<data name="Phasmo_Kind_Other_Help" xml:space="preserve"><value>Other documented ghost mechanics.</value></data>
+<data name="Phasmo_Ev_emf" xml:space="preserve"><value>EMF Level 5</value></data>
+<data name="Phasmo_Ev_dots" xml:space="preserve"><value>D.O.T.S. Projector</value></data>
+<data name="Phasmo_Ev_uv" xml:space="preserve"><value>Ultraviolet</value></data>
+<data name="Phasmo_Ev_freezing" xml:space="preserve"><value>Freezing Temperatures</value></data>
+<data name="Phasmo_Ev_orb" xml:space="preserve"><value>Ghost Orb</value></data>
+<data name="Phasmo_Ev_writing" xml:space="preserve"><value>Ghost Writing</value></data>
+<data name="Phasmo_Ev_spiritbox" xml:space="preserve"><value>Spirit Box</value></data>
+<data name="Feature_soon" xml:space="preserve"><value>Coming soon</value></data>
+<data name="Features_StatusSoon" xml:space="preserve"><value>Features are on the way</value></data>
+<data name="Features_SoonTitle" xml:space="preserve"><value>Coming soon</value></data>
+<data name="Features_SoonLead" xml:space="preserve"><value>Features for {0} are on the way. This page is ready for them.</value></data>
+<data name="Features_SoonHelp" xml:space="preserve"><value>Have an idea that would help your group play it? Tell the server admins.</value></data>
+<data name="Phasmo_CrossOut" xml:space="preserve"><value>Cross out {0}</value></data>
+<data name="Phasmo_CrossOutHelp" xml:space="preserve"><value>Cross out a ghost you ruled out by its behaviour; click again to bring it back.</value></data>
+<data name="Phasmo_MapsTab" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_MapsTitle" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_MapsLead" xml:space="preserve"><value>Pick a map to see its official hiding spots, where each cursed possession spawns, the fuse box and tips. The Restricted versions use part of a map and can differ.</value></data>
+<data name="Phasmo_MapSize_small" xml:space="preserve"><value>Small</value></data>
+<data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Medium</value></data>
+<data name="Phasmo_MapSize_large" xml:space="preserve"><value>Large</value></data>
+<data name="Phasmo_HidingSpots" xml:space="preserve"><value>Hiding spots ({0})</value></data>
+<data name="Phasmo_HidingOpen" xml:space="preserve"><value>Open hiding spots by difficulty</value></data>
+<data name="Phasmo_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
+<data name="Phasmo_CursedTitle" xml:space="preserve"><value>Cursed possessions</value></data>
+<data name="Phasmo_Cursed_mirror" xml:space="preserve"><value>Haunted Mirror</value></data>
+<data name="Phasmo_Cursed_musicbox" xml:space="preserve"><value>Music Box</value></data>
+<data name="Phasmo_Cursed_ouija" xml:space="preserve"><value>Ouija Board</value></data>
+<data name="Phasmo_Cursed_circle" xml:space="preserve"><value>Summoning Circle</value></data>
+<data name="Phasmo_Cursed_tarot" xml:space="preserve"><value>Tarot Cards</value></data>
+<data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
+<data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
+<data name="Phasmo_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Its places aren’t added as text yet: see the room plan. The site map in the truck shows it, except on Nightmare and Insanity.</value></data>
+<data name="Phasmo_MapTips" xml:space="preserve"><value>Tips</value></data>
+<data name="Phasmo_MapSource" xml:space="preserve"><value>Source: Phasmophobia Wiki</value></data>
+<data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Game data may be out of date: check the wiki</value></data>
+<data name="Phasmo_DataCheckOk" xml:space="preserve"><value>Game data is up to date with the latest patch</value></data>
+<data name="Phasmo_DataLatestPatch" xml:space="preserve"><value>Latest patch on Steam:</value></data>
+<data name="Phasmo_DataPatchUnknown" xml:space="preserve"><value>The latest patch couldn’t be read from Steam right now.</value></data>
+<data name="Phasmo_DataStatusCheck" xml:space="preserve"><value>Check</value></data>
+<data name="Phasmo_DataStatusOk" xml:space="preserve"><value>Up to date</value></data>
+<data name="Phasmo_Data_ghosts" xml:space="preserve"><value>Ghosts</value></data>
+<data name="Phasmo_Data_maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>checked {0}, game version {1}</value></data>
+<data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>not recorded</value></data>
+<data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Only admins see this. The data is built into the bot: after a patch, compare it with the wiki and ask for an update if something changed.</value></data>
+<data name="Phasmo_MapPlan" xml:space="preserve"><value>Room plan</value></data>
+<data name="Util_Title" xml:space="preserve"><value>Utility</value></data>
+<data name="Util_Lead" xml:space="preserve"><value>Lineup videos from the server, sorted by map, side, grenade and where it lands.</value></data>
+<data name="Util_Map" xml:space="preserve"><value>Map</value></data>
+<data name="Util_AllMaps" xml:space="preserve"><value>All maps</value></data>
+<data name="Util_Side" xml:space="preserve"><value>Side</value></data>
+<data name="Util_AnySide" xml:space="preserve"><value>Any side</value></data>
+<data name="Util_Kind" xml:space="preserve"><value>Grenade</value></data>
+<data name="Util_AnyKind" xml:space="preserve"><value>Any grenade</value></data>
+<data name="Util_Kind_Smoke" xml:space="preserve"><value>Smoke</value></data>
+<data name="Util_Kind_Flash" xml:space="preserve"><value>Flash</value></data>
+<data name="Util_Kind_Molotov" xml:space="preserve"><value>Molotov</value></data>
+<data name="Util_Kind_Grenade" xml:space="preserve"><value>HE</value></data>
+<data name="Util_Kind_Decoy" xml:space="preserve"><value>Decoy</value></data>
+<data name="Util_Landing" xml:space="preserve"><value>Lands at</value></data>
+<data name="Util_From" xml:space="preserve"><value>Thrown from</value></data>
+<data name="Util_FromValue" xml:space="preserve"><value>From {0}</value></data>
+<data name="Util_PositionHint" xml:space="preserve"><value>Pick from the list or type a new name</value></data>
+<data name="Util_Search" xml:space="preserve"><value>Search positions</value></data>
+<data name="Util_Filter" xml:space="preserve"><value>Filter</value></data>
+<data name="Util_None" xml:space="preserve"><value>No lineups here yet.</value></data>
+<data name="Util_Watch" xml:space="preserve"><value>Watch</value></data>
+<data name="Util_Open" xml:space="preserve"><value>Open link</value></data>
+<data name="Util_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Util_Unsorted" xml:space="preserve"><value>To sort</value></data>
+<data name="Util_UnsortedHelp" xml:space="preserve"><value>Videos found in the map channels. Watch one, then set its side, grenade and landing spot. Anyone can help.</value></data>
+<data name="Util_Message" xml:space="preserve"><value>Message</value></data>
+<data name="Util_MoreUnsorted" xml:space="preserve"><value>{0} more after these.</value></data>
+<data name="Util_AddTitle" xml:space="preserve"><value>Add a lineup</value></data>
+<data name="Util_AddHelp" xml:space="preserve"><value>Paste a TikTok or Instagram link. New position names are saved for the map, so others can pick them. In Discord: /utility add.</value></data>
+<data name="Util_Link" xml:space="preserve"><value>Video link</value></data>
+<data name="Util_AddButton" xml:space="preserve"><value>Add</value></data>
+<data name="Util_Add_Added" xml:space="preserve"><value>Lineup added</value></data>
+<data name="Util_Add_Duplicate" xml:space="preserve"><value>This video is already in the library</value></data>
+<data name="Util_Add_Dead" xml:space="preserve"><value>That video isn’t available anymore</value></data>
+<data name="Util_Add_NotAVideo" xml:space="preserve"><value>That isn’t a TikTok or Instagram video link</value></data>
+<data name="Util_Add_MissingDetails" xml:space="preserve"><value>Fill in the map, side, grenade and landing spot</value></data>
+<data name="Util_Saved" xml:space="preserve"><value>Lineup saved</value></data>
+<data name="Util_Removed" xml:space="preserve"><value>Lineup removed</value></data>
+<data name="Util_ScanTitle" xml:space="preserve"><value>Scan map channels</value></data>
+<data name="Util_ScanHelp" xml:space="preserve"><value>Only admins see this. Reads the map channels set above, checks each TikTok and Instagram link and keeps the working ones under To sort, with the channel’s map. Links already in the library are skipped.</value></data>
+<data name="Util_ScanCategory" xml:space="preserve"><value>Category</value></data>
+<data name="Util_ScanButton" xml:space="preserve"><value>Scan</value></data>
+<data name="Util_ScanRunning" xml:space="preserve"><value>Scanning…</value></data>
+<data name="Util_ScanDone" xml:space="preserve"><value>Last scan</value></data>
+<data name="Util_ScanCounts" xml:space="preserve"><value>{0} channels, {1} links: {2} added, {3} dead, {4} already known, {5} unchecked</value></data>
+<data name="Util_ScanStarted" xml:space="preserve"><value>Scan started</value></data>
+<data name="Util_ScanStartedHelp" xml:space="preserve"><value>Reload this page to see how far it got. Found videos appear under To sort.</value></data>
+<data name="Util_ScanNotStarted" xml:space="preserve"><value>No map channels are set, or a scan is already running</value></data>
+<data name="Util_Close" xml:space="preserve"><value>Close</value></data>
+<data name="Util_Video" xml:space="preserve"><value>Lineup video</value></data>
+<data name="Util_ChannelsTitle" xml:space="preserve"><value>Map channels</value></data>
+<data name="Util_ChannelsHelp" xml:space="preserve"><value>Only admins see this. Pick the channel that holds each map’s lineups, or create one. Links posted there are added for that map by themselves (the bot reacts ✅), and the scan reads these channels.</value></data>
+<data name="Util_ChannelsGuessed" xml:space="preserve"><value>Nothing is saved yet: channels below are guessed from their names. Check them and press Save.</value></data>
+<data name="Util_NoChannel" xml:space="preserve"><value>No channel</value></data>
+<data name="Util_CreateChannel" xml:space="preserve"><value>Create</value></data>
+<data name="Util_CreateIn" xml:space="preserve"><value>Create new channels in</value></data>
+<data name="Util_NoCategory" xml:space="preserve"><value>No category</value></data>
+<data name="Util_OtherMap" xml:space="preserve"><value>Other map name</value></data>
+<data name="Util_OtherMapChannel" xml:space="preserve"><value>Channel for the other map</value></data>
+<data name="Util_SaveChannels" xml:space="preserve"><value>Save</value></data>
+<data name="Util_ChannelsSaved" xml:space="preserve"><value>Map channels saved: {0}</value></data>
+<data name="Util_ChannelCreated" xml:space="preserve"><value>Created {0} and set it as the map channel</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Save the map channels above first; the scan reads those channels.</value></data>
+<data name="Feature_ghosts" xml:space="preserve"><value>Ghost database</value></data>
+<data name="Feature_finder" xml:space="preserve"><value>Evidence finder</value></data>
+<data name="Feature_maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Feature_week" xml:space="preserve"><value>This week in esports</value></data>
+<data name="Feature_utility" xml:space="preserve"><value>Utility lineups</value></data>
+<data name="Phasmo_DataDismiss" xml:space="preserve"><value>Dismiss until the next patch</value></data>
+<data name="Phasmo_Status" xml:space="preserve"><value>{0} ghosts, the evidence finder and {1} maps</value></data>
+<data name="Phasmo_FactSize" xml:space="preserve"><value>Size</value></data>
+<data name="Phasmo_FactFloors" xml:space="preserve"><value>Floors</value></data>
+<data name="Phasmo_FactRooms" xml:space="preserve"><value>Rooms</value></data>
+<data name="Phasmo_FactHiding" xml:space="preserve"><value>Hiding spots</value></data>
+<data name="Phasmo_ZoomHint" xml:space="preserve"><value>Click a picture to see it large</value></data>
+<data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Previous picture</value></data>
+<data name="Phasmo_ZoomNext" xml:space="preserve"><value>Next picture</value></data>
+<data name="Phasmo_ZoomClose" xml:space="preserve"><value>Close</value></data>
+<data name="Util_LineupsTab" xml:space="preserve"><value>Lineups</value></data>
+<data name="Util_PositionsTab" xml:space="preserve"><value>Positions</value></data>
+<data name="Util_PositionsLead" xml:space="preserve"><value>Landing and throwing spots for each map: their names in three languages and where they are on the map.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Open a position (or New position), then tap the map to place dots around it or drag for a rectangle, and press Save. With nothing open, tap a shape to open its position. Anyone can add and edit positions; admins can remove them.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Tap to add dots around the spot (at least 3), or drag for a rectangle; Undo dot removes the last one.</value></data>
+<data name="Util_NewPosition" xml:space="preserve"><value>New position</value></data>
+<data name="Util_OnMap" xml:space="preserve"><value>On the map</value></data>
+<data name="Util_UsedBy" xml:space="preserve"><value>{0} lineups</value></data>
+<data name="Util_AreaSet" xml:space="preserve"><value>Area on the map is set.</value></data>
+<data name="Util_AreaNone" xml:space="preserve"><value>No area on the map yet.</value></data>
+<data name="Util_ClearArea" xml:space="preserve"><value>Clear area</value></data>
+<data name="Util_HidePosition" xml:space="preserve"><value>Hide</value></data>
+<data name="Util_PositionNeedsName" xml:space="preserve"><value>Enter the English name</value></data>
+<data name="Util_PositionExists" xml:space="preserve"><value>{0} already exists on this map</value></data>
+<data name="Util_PositionSaved" xml:space="preserve"><value>{0} saved</value></data>
+<data name="Util_PositionRemoved" xml:space="preserve"><value>{0} removed</value></data>
+<data name="Util_MapImageTitle" xml:space="preserve"><value>{0} map picture</value></data>
+<data name="Util_MapImageHelp" xml:space="preserve"><value>Only admins see this. Upload a top-down picture of the map (a radar picture works well): PNG, JPEG or WebP up to 4 MB. Areas are kept as parts of the picture, so use the same layout when you replace it.</value></data>
+<data name="Util_MapImageUpload" xml:space="preserve"><value>Upload</value></data>
+<data name="Util_MapImageSaved" xml:space="preserve"><value>Map picture saved</value></data>
+<data name="Util_MapImageRemoved" xml:space="preserve"><value>Map picture removed</value></data>
+<data name="Util_MapImageInvalid" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture up to 4 MB</value></data>
+<data name="Util_NoMapImage" xml:space="preserve"><value>This map has no picture yet.</value></data>
+<data name="Util_NoMapImageAdmin" xml:space="preserve"><value>This map has no picture yet: upload one below.</value></data>
+<data name="Util_NotOnMap" xml:space="preserve"><value>Not on the map yet:</value></data>
+<data name="Util_MapHelp" xml:space="preserve"><value>Tap a spot to see its lineups; tap it again to see all.</value></data>
+<data name="Util_ShowAll" xml:space="preserve"><value>Show all</value></data>
+<data name="Util_ShowOnMap" xml:space="preserve"><value>On the map</value></data>
+<data name="Util_UndoDot" xml:space="preserve"><value>Undo dot</value></data>
+<data name="Util_AreaFew" xml:space="preserve"><value>Add at least 3 dots for a shape.</value></data>
+<data name="Util_PickOnMap" xml:space="preserve"><value>Choose on the map</value></data>
+<data name="Util_PickLanding" xml:space="preserve"><value>Where it lands</value></data>
+<data name="Util_PickFrom" xml:space="preserve"><value>Where it’s thrown from</value></data>
+<data name="Util_PinLanding" xml:space="preserve"><value>Lands</value></data>
+<data name="Util_PinFrom" xml:space="preserve"><value>From</value></data>
+<data name="Util_PickHint" xml:space="preserve"><value>Tap the map where the grenade lands, then where it’s thrown from: the position there is chosen.</value></data>
+<data name="Util_PickMiss" xml:space="preserve"><value>No position covers that point. Draw one on the Positions tab, or type a name.</value></data>
+<data name="Dota_GamesTab" xml:space="preserve"><value>Last games</value></data>
+<data name="Dota_GamesTitle" xml:space="preserve"><value>My last 20 games</value></data>
+<data name="Dota_GamesLead" xml:space="preserve"><value>Your last Dota 2 games of every kind. Use the chips to show only ranked, unranked, Turbo or other games. Updated with your stats card.</value></data>
+<data name="Dota_GamesEmpty" xml:space="preserve"><value>No games yet. Share your stats on the Your game stats tab, or press Refresh me there.</value></data>
+</root>

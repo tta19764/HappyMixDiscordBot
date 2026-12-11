@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Stats_StaleDota" xml:space="preserve"><value>OpenDota didn't answer, older data</value></data>
+<data name="Stats_StaleCs2" xml:space="preserve"><value>FACEIT didn't answer, older data</value></data>
+<data name="Dota_Medal_1" xml:space="preserve"><value>Herald</value></data>
+<data name="Dota_Medal_2" xml:space="preserve"><value>Guardian</value></data>
+<data name="Dota_Medal_3" xml:space="preserve"><value>Crusader</value></data>
+<data name="Dota_Medal_4" xml:space="preserve"><value>Archon</value></data>
+<data name="Dota_Medal_5" xml:space="preserve"><value>Legend</value></data>
+<data name="Dota_Medal_6" xml:space="preserve"><value>Ancient</value></data>
+<data name="Dota_Medal_7" xml:space="preserve"><value>Divine</value></data>
+<data name="Dota_Medal_8" xml:space="preserve"><value>Immortal</value></data>
+<data name="Recap_Result_lost" xml:space="preserve"><value>Lost</value></data>
+<data name="Recap_Result_split" xml:space="preserve"><value>Opposite sides</value></data>
+<data name="Stats_RefreshMine" xml:space="preserve"><value>Refresh me</value></data>
+<data name="Meta_Lane_Safe" xml:space="preserve"><value>Safe lane</value></data>
+<data name="Meta_Lane_Mid" xml:space="preserve"><value>Mid lane</value></data>
+<data name="Meta_Lane_Off" xml:space="preserve"><value>Off lane</value></data>
+<data name="Dota_Lane_Jungle" xml:space="preserve"><value>Jungle</value></data>
+<data name="Dota_Lane_Roam" xml:space="preserve"><value>Roaming</value></data>
+<data name="Dota_MostPlayed" xml:space="preserve"><value>Mostly plays</value></data>
+<data name="Dota_RoleTitle" xml:space="preserve"><value>{0}: {1} games · {2} won</value></data>
+<data name="Dota_RolesStratz" xml:space="preserve"><value>Positions over the last {0} ranked matches, from STRATZ.</value></data>
+<data name="Dota_RolesOpenDota" xml:space="preserve"><value>Lanes over the last {0} ranked matches, from OpenDota (it can't tell position 4 from 5).</value></data>
+<data name="Dota_RankChange" xml:space="preserve"><value>{0} ★ since {1}</value></data>
+<data name="Dota_RankChangeHelp" xml:space="preserve"><value>Medal change: the bot saves the medal once a day, because OpenDota only shows the current one. Each medal has 5 stars.</value></data>
+<data name="Dota_Mmr" xml:space="preserve"><value>≈ {0} MMR · {1} ranked</value></data>
+<data name="Dota_MmrHelp" xml:space="preserve"><value>An estimate: about {0} MMR per ranked win or loss in the last matches. Dota 2 doesn't make the real MMR public.</value></data>
+<data name="Dota_LastN" xml:space="preserve"><value>Last {0} ranked</value></data>
+<data name="Dota_WinStreak" xml:space="preserve"><value>{0} wins in a row</value></data>
+<data name="Dota_LossStreak" xml:space="preserve"><value>{0} losses in a row</value></data>
+<data name="Dota_FormLabel" xml:space="preserve"><value>Last {0} ranked matches, oldest first: {1} won, {2} lost</value></data>
+<data name="Dota_MoreStats" xml:space="preserve"><value>More stats</value></data>
+<data name="Dota_Kda" xml:space="preserve"><value>Avg. K / D / A</value></data>
+<data name="Dota_GpmXpm" xml:space="preserve"><value>GPM / XPM</value></data>
+<data name="Dota_Solo" xml:space="preserve"><value>Solo</value></data>
+<data name="Dota_Party" xml:space="preserve"><value>In a party</value></data>
+<data name="Dota_BestWith" xml:space="preserve"><value>Most games with</value></data>
+<data name="Stats_ShowAccounts" xml:space="preserve"><value>Show stats for</value></data>
+<data name="Stats_ShowAccountsHelp" xml:space="preserve"><value>Your groups see a card for each checked account. Uncheck all to stop sharing; the saved stats are deleted.</value></data>
+<data name="Recap_Side_Radiant" xml:space="preserve"><value>Radiant</value></data>
+<data name="Recap_Side_Dire" xml:space="preserve"><value>Dire</value></data>
+<data name="Recap_Mode_all_pick" xml:space="preserve"><value>All Pick</value></data>
+<data name="Recap_Mode_turbo" xml:space="preserve"><value>Turbo</value></data>
+<data name="Recap_Mode_captains_mode" xml:space="preserve"><value>Captains Mode</value></data>
+<data name="Recap_Mode_captains_draft" xml:space="preserve"><value>Captains Draft</value></data>
+<data name="Recap_Mode_single_draft" xml:space="preserve"><value>Single Draft</value></data>
+<data name="Recap_Mode_random_draft" xml:space="preserve"><value>Random Draft</value></data>
+<data name="Recap_Mode_all_random" xml:space="preserve"><value>All Random</value></data>
+<data name="Recap_Mode_ability_draft" xml:space="preserve"><value>Ability Draft</value></data>
+<data name="Stats_LastRefreshFailed" xml:space="preserve"><value>The last refresh didn’t work; these are the earlier numbers.</value></data>
+<data name="Dota_Games" xml:space="preserve"><value>Last {0} games</value></data>
+<data name="Dota_Games_all" xml:space="preserve"><value>All</value></data>
+<data name="Dota_Games_ranked" xml:space="preserve"><value>Ranked</value></data>
+<data name="Dota_Games_normal" xml:space="preserve"><value>Unranked</value></data>
+<data name="Dota_Games_turbo" xml:space="preserve"><value>Turbo</value></data>
+<data name="Dota_Games_other" xml:space="preserve"><value>Other</value></data>
+<data name="Dota_GameWon" xml:space="preserve"><value>Won</value></data>
+<data name="Dota_GameLost" xml:space="preserve"><value>Lost</value></data>
+<data name="Dota_GameOpen" xml:space="preserve"><value>Open the match on OpenDota</value></data>
+</root>

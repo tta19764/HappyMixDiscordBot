@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Streams_Criterion_language" xml:space="preserve"><value>Язык</value></data>
+<data name="Streams_Criterion_country" xml:space="preserve"><value>Теги стран</value></data>
+<data name="Streams_Criterion_tags" xml:space="preserve"><value>Другие теги</value></data>
+<data name="Streams_Criterion_viewers" xml:space="preserve"><value>Зрители</value></data>
+<data name="Streams_CriterionHelp_language" xml:space="preserve"><value>Языки из начала списка выше</value></data>
+<data name="Streams_CriterionHelp_country" xml:space="preserve"><value>Совпадение с тегами стран</value></data>
+<data name="Streams_CriterionHelp_tags" xml:space="preserve"><value>Совпадение с другими тегами</value></data>
+<data name="Streams_CriterionHelp_viewers" xml:space="preserve"><value>Сначала большая аудитория</value></data>
+<data name="Esports_WeekTab" xml:space="preserve"><value>Эта неделя</value></data>
+<data name="Esports_WeekTitle" xml:space="preserve"><value>Матчи на этой неделе</value></data>
+<data name="Esports_WeekLead" xml:space="preserve"><value>Матчи команд, за которыми следит этот сервер, {0}–{1}.</value></data>
+<data name="Esports_WeekNone" xml:space="preserve"><value>На этой неделе у команд, за которыми следит сервер, матчей нет.</value></data>
+<data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Команды, первый день недели и публикация на неделю — в настройках сервера.</value></data>
+<data name="Esports_WeekSettings" xml:space="preserve"><value>Открыть настройки</value></data>
+<data name="Esports_Lead" xml:space="preserve"><value>Отслеживаемые команды: результаты с картами, следующие матчи, турниры и расписание недели.</value></data>
+<data name="Esports_Teams" xml:space="preserve"><value>Отслеживаемые команды {0}</value></data>
+<data name="Esports_NoTeams" xml:space="preserve"><value>Этот сервер не отслеживает команд в этой игре.</value></data>
+<data name="Esports_TeamsAdminHelp" xml:space="preserve"><value>Отслеживаемые команды выбирают в</value></data>
+<data name="Esports_TeamProblem" xml:space="preserve"><value>Не удалось загрузить матчи команды. Попробуйте позже.</value></data>
+<data name="Esports_FormLead" xml:space="preserve"><value>За последние {0} завершённых матчей.</value></data>
+<data name="Esports_Series" xml:space="preserve"><value>Матчи</value></data>
+<data name="Esports_Maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Esports_Games" xml:space="preserve"><value>Игры</value></data>
+<data name="Esports_Form" xml:space="preserve"><value>Форма</value></data>
+<data name="Esports_FormLabel" xml:space="preserve"><value>{0} побед, {1} поражений, от старых к новым</value></data>
+<data name="Esports_MapPool" xml:space="preserve"><value>Сыгранные карты</value></data>
+<data name="Esports_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Esports_Played" xml:space="preserve"><value>Сыграно</value></data>
+<data name="Esports_WinRate" xml:space="preserve"><value>Процент побед</value></data>
+<data name="Esports_Rounds" xml:space="preserve"><value>Раунды</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Названия карт и раунды для этих матчей PandaScore не отдаёт: они требуют его исторического тарифа, поэтому показаны только счета, победители и длительность карт. Администраторы видят ответ PandaScore на странице журналов.</value></data>
+<data name="Esports_Next" xml:space="preserve"><value>Следующие матчи</value></data>
+<data name="Esports_NoNext" xml:space="preserve"><value>Матчей пока не запланировано.</value></data>
+<data name="Esports_Tbd" xml:space="preserve"><value>Будет определено</value></data>
+<data name="Esports_BestOf" xml:space="preserve"><value>Bo{0}</value></data>
+<data name="Esports_Tournaments" xml:space="preserve"><value>Турниры</value></data>
+<data name="Esports_TournamentsLead" xml:space="preserve"><value>Текущие и будущие турниры, в которых играет {0}.</value></data>
+<data name="Esports_NoTournaments" xml:space="preserve"><value>Текущих или будущих турниров не найдено.</value></data>
+<data name="Esports_Tier" xml:space="preserve"><value>Уровень {0}</value></data>
+<data name="Esports_TeamCount" xml:space="preserve"><value>команд: {0}</value></data>
+<data name="Esports_Running" xml:space="preserve"><value>Идёт</value></data>
+<data name="Esports_Upcoming" xml:space="preserve"><value>Скоро</value></data>
+<data name="Esports_Recent" xml:space="preserve"><value>Последние результаты</value></data>
+<data name="Esports_NoRecent" xml:space="preserve"><value>Завершённых матчей ещё нет.</value></data>
+<data name="Esports_Won" xml:space="preserve"><value>Победа</value></data>
+<data name="Esports_Lost" xml:space="preserve"><value>Поражение</value></data>
+<data name="Esports_NoGames" xml:space="preserve"><value>Нет результатов карт для этого матча.</value></data>
+<data name="Esports_Winner" xml:space="preserve"><value>Победитель</value></data>
+<data name="Esports_Length" xml:space="preserve"><value>Длительность</value></data>
+<data name="Esports_Minutes" xml:space="preserve"><value>{0} мин</value></data>
+<data name="Esports_WeekLeadTeam" xml:space="preserve"><value>Матчи {0}, {1}–{2}.</value></data>
+<data name="Esports_WeekNoneTeam" xml:space="preserve"><value>На этой неделе у {0} нет матчей.</value></data>
+</root>

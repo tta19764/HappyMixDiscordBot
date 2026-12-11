@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Connect_an_alternate_account_twink_so_HappyMix_treats_both_as_one_member" xml:space="preserve">
+    <value>Під’єднайте альтернативний акаунт (твінк), щоб HappyMix вважав обидва одним учасником на цьому сервері.</value>
+  </data>
+  <data name="Your_accounts" xml:space="preserve">
+    <value>Ваші акаунти</value>
+  </data>
+  <data name="All_accounts_below_act_as_one_member_the_same_groups_invitations_and" xml:space="preserve">
+    <value>Усі акаунти нижче діють як один учасник: ті самі групи, запрошення й розклад.</value>
+  </data>
+  <data name="Alternate_twink" xml:space="preserve">
+    <value>Альтернативний (твінк)</value>
+  </data>
+  <data name="Linked_Arg0" xml:space="preserve">
+    <value>Пов’язано {0}</value>
+  </data>
+  <data name="Unlink_Arg0" xml:space="preserve">
+    <value>Від’єднати {0}</value>
+  </data>
+  <data name="Unlink" xml:space="preserve">
+    <value>Від’єднати</value>
+  </data>
+  <data name="No_alternate_accounts_are_linked_yet" xml:space="preserve">
+    <value>Альтернативних акаунтів ще не пов’язано.</value>
+  </data>
+  <data name="Link_an_alternate_account" xml:space="preserve">
+    <value>Пов’язати альтернативний акаунт</value>
+  </data>
+  <data name="Link_created" xml:space="preserve">
+    <value>Посилання створено</value>
+  </data>
+  <data name="Open_it_while_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Відкрийте його, увійшовши в Discord як альтернативний акаунт (твінк), наприклад у приватному вікні. Воно спрацює один раз і діє до {0}.</value>
+  </data>
+  <data name="Link_for_your_alternate_account" xml:space="preserve">
+    <value>Посилання для альтернативного акаунта</value>
+  </data>
+  <data name="This_page_shows_the_link_only_once_Don_t_share_it_with" xml:space="preserve">
+    <value>Посилання показується лише раз. Не передавайте його іншим: той, хто підтвердить його своїм акаунтом Discord, стане вашим альтернативним акаунтом.</value>
+  </data>
+  <data name="Create_a_link_here_signed_in_as_your_main_account" xml:space="preserve">
+    <value>Створіть посилання тут, увійшовши як основний акаунт.</value>
+  </data>
+  <data name="Open_the_link_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Відкрийте посилання, увійшовши в Discord як альтернативний акаунт (твінк). Найкраще — у приватному вікні або іншому браузері.</value>
+  </data>
+  <data name="Review_what_will_be_shared_and_approve_it_from_the_alternate_account" xml:space="preserve">
+    <value>Перегляньте, що стане спільним, і підтвердьте з альтернативного акаунта.</value>
+  </data>
+  <data name="Create_link" xml:space="preserve">
+    <value>Створити посилання</value>
+  </data>
+  <data name="Open_link_requests" xml:space="preserve">
+    <value>Відкриті запити на зв’язок</value>
+  </data>
+  <data name="Created_Arg0" xml:space="preserve">
+    <value>Створено {0}</value>
+  </data>
+  <data name="Expires_Arg0_works_once" xml:space="preserve">
+    <value>Діє до {0} · одноразово</value>
+  </data>
+  <data name="This_account_is_the_alternate_twink_of_Arg0_New_links_are_created" xml:space="preserve">
+    <value>Цей акаунт — альтернативний (твінк) для {0}. Нові зв’язки створюються з основного акаунта.</value>
+  </data>
+  <data name="What_linking_does" xml:space="preserve">
+    <value>Що дає зв’язок</value>
+  </data>
+  <data name="Groups_invitations_and_organizer_rights_are_shared_and_counted_once" xml:space="preserve">
+    <value>Групи, запрошення й права організатора спільні та рахуються один раз.</value>
+  </data>
+  <data name="Today_weekly_and_all_day_availability_is_one_schedule_Editing_from_either" xml:space="preserve">
+    <value>Сьогоднішня, щотижнева й цілоденна доступність — один розклад. Зміни з будь-якого акаунта змінюють його.</value>
+  </data>
+  <data name="Group_roles_in_Discord_are_given_to_every_linked_account" xml:space="preserve">
+    <value>Ролі груп у Discord отримують усі пов’язані акаунти.</value>
+  </data>
+  <data name="Discord_permissions_are_never_shared" xml:space="preserve">
+    <value>Дозволи Discord ніколи не стають спільними.</value>
+  </data>
+  <data name="Admin_and_moderator_access_still_depends_on_the_account_you_sign_in" xml:space="preserve">
+    <value>Доступ адміністратора й модератора залежить від акаунта, яким ви входите.</value>
+  </data>
+  <data name="Links_only_apply_in_this_server" xml:space="preserve">
+    <value>Зв’язки діють лише на цьому сервері.</value>
+  </data>
+  <data name="Approve_linked_account" xml:space="preserve">
+    <value>Підтвердження пов’язаного акаунта</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Підтвердити</value>
+  </data>
+  <data name="Switch_to_your_alternate_account" xml:space="preserve">
+    <value>Перейдіть на альтернативний акаунт</value>
+  </data>
+  <data name="Copy_this_page_s_address_sign_out_sign_in_to_Discord_as" xml:space="preserve">
+    <value>Скопіюйте адресу сторінки, вийдіть, увійдіть у Discord як альтернативний акаунт (твінк) і відкрийте адресу знову. У приватному вікні це простіше.</value>
+  </data>
+  <data name="Can_t_use_this_link" xml:space="preserve">
+    <value>Це посилання не можна використати</value>
+  </data>
+  <data name="Back_to_linked_accounts" xml:space="preserve">
+    <value>До пов’язаних акаунтів</value>
+  </data>
+  <data name="Link_Arg0_to_Arg1" xml:space="preserve">
+    <value>Пов’язати {0} з {1}?</value>
+  </data>
+  <data name="You_re_signed_in_as_Arg0_Approving_makes_this_account_an_alternate" xml:space="preserve">
+    <value>Ви увійшли як {0}. Після підтвердження цей акаунт стане альтернативним (твінком) для {1} на {2}.</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Акаунти</value>
+  </data>
+  <data name="Shared_from_now_on" xml:space="preserve">
+    <value>Відтепер спільні</value>
+  </data>
+  <data name="Already_in_with_both_accounts_counted_once" xml:space="preserve">
+    <value>Обидва акаунти вже там (рахується один раз)</value>
+  </data>
+  <data name="Duplicate_invitations_merged" xml:space="preserve">
+    <value>Об’єднані повторні запрошення</value>
+  </data>
+  <data name="I_understand_Arg0_will_share_organizer_rights_for_Arg1" xml:space="preserve">
+    <value>Я розумію, що {0} отримає спільні права організатора для: {1}.</value>
+  </data>
+  <data name="The_groups_stay_saved_under_this_account_and_remain_yours_if_you" xml:space="preserve">
+    <value>Групи залишаються збереженими за цим акаунтом і лишаться вашими після від’єднання.</value>
+  </data>
+  <data name="Both_accounts_will_use_one_schedule_Moving_Arg0_one_off_windows_and" xml:space="preserve">
+    <value>Обидва акаунти матимуть один розклад. Буде перенесено разових вікон: {0}, тижневих днів: {1}; однакових записів об’єднано: {2}.</value>
+  </data>
+  <data name="These_entries_overlap_Choose_which_to_keep_for_each_one" xml:space="preserve">
+    <value>Ці записи перетинаються. Виберіть, що залишити для кожного:</value>
+  </data>
+  <data name="Every_Arg0" xml:space="preserve">
+    <value>Щотижня: {0}</value>
+  </data>
+  <data name="Keep_Arg0_s" xml:space="preserve">
+    <value>Залишити час {0}</value>
+  </data>
+  <data name="Nothing_is_thrown_away_this_account_s_current_schedule_is_saved_and" xml:space="preserve">
+    <value>Нічого не втрачається: поточний розклад цього акаунта збережено, і він повернеться після від’єднання.</value>
+  </data>
+  <data name="Approve_link" xml:space="preserve">
+    <value>Підтвердити зв’язок</value>
+  </data>
+  <data name="Unlink_account" xml:space="preserve">
+    <value>Від’єднання акаунта</value>
+  </data>
+  <data name="Unlink_Arg0_from_Arg1" xml:space="preserve">
+    <value>Від’єднати {0} від {1}?</value>
+  </data>
+  <data name="Here_s_what_changes_Nothing_happens_until_you_confirm" xml:space="preserve">
+    <value>Ось що зміниться. Нічого не станеться, доки ви не підтвердите.</value>
+  </data>
+  <data name="Arg0_keeps_these_groups_its_own_memberships" xml:space="preserve">
+    <value>{0} залишається в цих групах (власне членство)</value>
+  </data>
+  <data name="Arg0_loses_access_to_these_groups_and_their_Discord_roles" xml:space="preserve">
+    <value>{0} втрачає доступ до цих груп і їхніх ролей Discord</value>
+  </data>
+  <data name="Arg0_still_organizes" xml:space="preserve">
+    <value>{0} і надалі організовує</value>
+  </data>
+  <data name="Arg0_keeps_the_shared_schedule_Arg1_gets_back_its_pre_link_schedule" xml:space="preserve">
+    <value>{0} зберігає спільний розклад. {1} повертає свій розклад до зв’язку: найближчих вікон {2}, тижневих днів {3}.</value>
+  </data>
+  <data name="Memberships_and_invitations_accepted_while_linked_stay_with_Arg0_Unrelated_Discord_roles" xml:space="preserve">
+    <value>Членство й запрошення, прийняті під час зв’язку, лишаються за {0}. Інші ролі Discord не змінюються.</value>
+  </data>
+  <data name="Link_request_not_created" xml:space="preserve">
+    <value>Запит на зв’язок не створено</value>
+  </data>
+  <data name="Link_request_revoked" xml:space="preserve">
+    <value>Запит на зв’язок відкликано</value>
+  </data>
+  <data name="These_accounts_were_already_linked" xml:space="preserve">
+    <value>Ці акаунти вже були пов’язані</value>
+  </data>
+  <data name="Accounts_linked" xml:space="preserve">
+    <value>Акаунти пов’язано</value>
+  </data>
+  <data name="HappyMix_now_treats_both_accounts_as_one_member_in_this_server" xml:space="preserve">
+    <value>Тепер HappyMix вважає обидва акаунти одним учасником на цьому сервері.</value>
+  </data>
+  <data name="The_link_is_saved_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>Зв’язок збережено, але ролі груп у Discord не оновилися. Модератор сервера може виправити їх у «Групи» → «Відновлення ролей» або командою /group repair-roles.</value>
+  </data>
+  <data name="Accounts_unlinked" xml:space="preserve">
+    <value>Акаунти від’єднано</value>
+  </data>
+  <data name="The_alternate_keeps_its_own_memberships_and_gets_its_saved_schedule_back" xml:space="preserve">
+    <value>Альтернативний акаунт зберігає власне членство й повертає збережений розклад.</value>
+  </data>
+  <data name="The_accounts_are_unlinked_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>Акаунти від’єднано, але ролі груп у Discord не оновилися. Модератор сервера може виправити їх у «Групи» → «Відновлення ролей».</value>
+  </data>
+  <data name="Manage_links" xml:space="preserve">
+    <value>Керування зв’язками</value>
+  </data>
+  <data name="Link_server_accounts" xml:space="preserve">
+    <value>Пов’язати облікові записи сервера</value>
+  </data>
+  <data name="Select_a_primary_account_and_an_alternate_then_review_the_changes_before" xml:space="preserve">
+    <value>Виберіть основний і додатковий облікові записи та перегляньте зміни перед підтвердженням.</value>
+  </data>
+  <data name="Choose_an_account" xml:space="preserve">
+    <value>Виберіть обліковий запис</value>
+  </data>
+  <data name="Review_link" xml:space="preserve">
+    <value>Переглянути зміни</value>
+  </data>
+  <data name="This_links_both_accounts_in_the_selected_server" xml:space="preserve">
+    <value>Обидва облікові записи буде пов’язано на вибраному сервері.</value>
+  </data>
+  <data name="All_linked_accounts" xml:space="preserve">
+    <value>Усі пов’язані акаунти</value>
+  </data>
+  <data name="Each_card_is_one_member_a_primary_account_and_its_linked_alternates" xml:space="preserve">
+    <value>Кожна картка — один учасник: основний акаунт і пов’язані додаткові.</value>
+  </data>
+  <data name="Arg0_linked_members_Arg1_accounts" xml:space="preserve">
+    <value>{0} пов’язаних учасників · {1} акаунтів</value>
+  </data>
+  <data name="No_linked_accounts_yet" xml:space="preserve">
+    <value>Пов’язаних акаунтів ще немає</value>
+  </data>
+  <data name="Link_accounts_above_or_let_members_link_their_own_accounts" xml:space="preserve">
+    <value>Пов’яжіть акаунти вище або дозвольте учасникам пов’язати їх самостійно.</value>
+  </data>
+  <data name="No_members_match" xml:space="preserve">
+    <value>Немає відповідних учасників.</value>
+  </data>
+</root>

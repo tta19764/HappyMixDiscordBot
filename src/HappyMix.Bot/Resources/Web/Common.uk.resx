@@ -1,0 +1,811 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Pick_a_server" xml:space="preserve">
+    <value>Виберіть сервер</value>
+  </data>
+  <data name="Servers" xml:space="preserve">
+    <value>Сервери</value>
+  </data>
+  <data name="Availability" xml:space="preserve">
+    <value>Коли можу грати</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Налаштування</value>
+  </data>
+  <data name="Sign_out" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
+  <data name="No_servers_yet" xml:space="preserve">
+    <value>Поки немає серверів</value>
+  </data>
+  <data name="Last_used" xml:space="preserve">
+    <value>Останній сервер</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Адміністратор</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>Завтра</value>
+  </data>
+  <data name="Availability_today" xml:space="preserve">
+    <value>Коли можу грати сьогодні</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>З</value>
+  </data>
+  <data name="Until" xml:space="preserve">
+    <value>До</value>
+  </data>
+  <data name="Time_zone" xml:space="preserve">
+    <value>Часовий пояс</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>необов’язково</value>
+  </data>
+  <data name="No_weekly_hours_yet" xml:space="preserve">
+    <value>Тижневий розклад ще порожній</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Add_hours" xml:space="preserve">
+    <value>Вказати час</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Доступний час</value>
+  </data>
+  <data name="Announcement_channel" xml:space="preserve">
+    <value>Канал оголошень</value>
+  </data>
+  <data name="Team_catalog" xml:space="preserve">
+    <value>Каталог команд</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>хвилин</value>
+  </data>
+  <data name="Save_today" xml:space="preserve">
+    <value>Зберегти на сьогодні</value>
+  </data>
+  <data name="Save_day" xml:space="preserve">
+    <value>Зберегти день</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Власні налаштування</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="Servers_you_share_with_HappyMix_Set_when_you_can_play_or_manage" xml:space="preserve">
+    <value>Ваші спільні сервери з HappyMix. Вкажіть, коли можете грати, або налаштуйте оголошення на серверах, де ви адміністратор.</value>
+  </data>
+  <data name="HappyMix_shows_servers_where_you_and_the_bot_are_both_members_Ask" xml:space="preserve">
+    <value>Тут показано сервери, де є ви й бот. Попросіть адміністратора додати HappyMix і оновіть сторінку.</value>
+  </data>
+  <data name="Repeats_every_week_until_you_clear_a_day" xml:space="preserve">
+    <value>Повторюється щотижня, доки ви не очистите день.</value>
+  </data>
+  <data name="Time_zone_for_this_window" xml:space="preserve">
+    <value>Часовий пояс цього проміжку</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Групи</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Шукати</value>
+  </data>
+  <data name="Organizer" xml:space="preserve">
+    <value>Організатор</value>
+  </data>
+  <data name="Arg0_members" xml:space="preserve">
+    <value>Учасників: {0}</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Прийняти</value>
+  </data>
+  <data name="Decline" xml:space="preserve">
+    <value>Відхилити</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Сторінки</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Page_Arg0_of_Arg1" xml:space="preserve">
+    <value>Сторінка {0} з {1}</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Навігація</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Учасники</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="Remove_Arg0" xml:space="preserve">
+    <value>Видалити {0}</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Ви</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Відкликати</value>
+  </data>
+  <data name="No_Steam_link" xml:space="preserve">
+    <value>Без посилання на Steam</value>
+  </data>
+  <data name="Game_name" xml:space="preserve">
+    <value>Назва гри</value>
+  </data>
+  <data name="Steam_App_ID_or_link" xml:space="preserve">
+    <value>Steam App ID або посилання</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="Paste_a_number_like_730_or_a_store_link_like_store_steampowered" xml:space="preserve">
+    <value>Вставте число, наприклад 730, або посилання на магазин, як-от store.steampowered.com/app/730. Для ігор не зі Steam залиште поле порожнім.</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Учасник</value>
+  </data>
+  <data name="Former_member" xml:space="preserve">
+    <value>Колишній учасник</value>
+  </data>
+  <data name="You_joined_the_group" xml:space="preserve">
+    <value>Ви приєдналися до групи</value>
+  </data>
+  <data name="Invitation_declined" xml:space="preserve">
+    <value>Запрошення відхилено</value>
+  </data>
+  <data name="You_left_the_group" xml:space="preserve">
+    <value>Ви вийшли з групи</value>
+  </data>
+  <data name="Description_saved" xml:space="preserve">
+    <value>Опис збережено</value>
+  </data>
+  <data name="Invitation_revoked" xml:space="preserve">
+    <value>Запрошення відкликано</value>
+  </data>
+  <data name="Member_removed" xml:space="preserve">
+    <value>Учасника видалено</value>
+  </data>
+  <data name="Roles_repaired_for_this_member" xml:space="preserve">
+    <value>Ролі цього учасника відновлено</value>
+  </data>
+  <data name="Game_updated" xml:space="preserve">
+    <value>Гру оновлено</value>
+  </data>
+  <data name="Game_removed" xml:space="preserve">
+    <value>Гру видалено</value>
+  </data>
+  <data name="You_need_a_configured_organizer_role_to_create_a_group" xml:space="preserve">
+    <value>Щоб створити групу, потрібна роль організатора.</value>
+  </data>
+  <data name="A_group_with_that_name_already_exists" xml:space="preserve">
+    <value>Група з такою назвою вже існує.</value>
+  </data>
+  <data name="That_member_already_belongs_to_the_group" xml:space="preserve">
+    <value>Ця людина вже в групі.</value>
+  </data>
+  <data name="This_invitation_is_no_longer_pending" xml:space="preserve">
+    <value>Це запрошення вже неактивне.</value>
+  </data>
+  <data name="You_have_no_pending_invitation_to_this_group" xml:space="preserve">
+    <value>У вас немає запрошення до цієї групи.</value>
+  </data>
+  <data name="You_organize_this_group_Use_group_delete_to_close_it" xml:space="preserve">
+    <value>Ви організатор цієї групи. Щоб вийти, закрийте її.</value>
+  </data>
+  <data name="You_are_not_a_member_of_this_group" xml:space="preserve">
+    <value>Ви не учасник цієї групи.</value>
+  </data>
+  <data name="The_organizer_owns_this_group_Use_group_delete_to_close_it" xml:space="preserve">
+    <value>Організатора не можна видалити. Щоб завершити групу, закрийте її.</value>
+  </data>
+  <data name="Only_server_moderators_can_repair_group_roles" xml:space="preserve">
+    <value>Відновлювати ролі груп можуть лише модератори сервера.</value>
+  </data>
+  <data name="That_group_does_not_exist_in_this_server" xml:space="preserve">
+    <value>Такої групи на цьому сервері немає.</value>
+  </data>
+  <data name="Only_the_group_s_organizer_or_a_server_moderator_can_manage_it" xml:space="preserve">
+    <value>Керувати групою можуть лише її організатор або модератор сервера.</value>
+  </data>
+  <data name="Use_a_group_name_of_1_to_40_letters_digits_spaces_hyphens" xml:space="preserve">
+    <value>Назва групи: 1–40 літер, цифр, пробілів, дефісів або підкреслень.</value>
+  </data>
+  <data name="Use_a_description_of_up_to_200_characters" xml:space="preserve">
+    <value>Опис має бути до 200 символів.</value>
+  </data>
+  <data name="A_group_can_have_up_to_20_games" xml:space="preserve">
+    <value>У групі може бути до 20 ігор.</value>
+  </data>
+  <data name="This_group_already_has_that_Steam_game" xml:space="preserve">
+    <value>Ця гра зі Steam уже є в групі.</value>
+  </data>
+  <data name="That_game_is_no_longer_attached_to_this_group" xml:space="preserve">
+    <value>Цієї гри вже немає в групі.</value>
+  </data>
+  <data name="Enter_a_game_name_of_1_to_60_characters" xml:space="preserve">
+    <value>Назва гри має бути від 1 до 60 символів.</value>
+  </data>
+  <data name="Enter_a_Steam_App_ID_like_730_or_a_Steam_store_link" xml:space="preserve">
+    <value>Введіть Steam App ID, наприклад 730, або посилання на магазин Steam, як-от https://store.steampowered.com/app/730/.</value>
+  </data>
+  <data name="Manage_members" xml:space="preserve">
+    <value>Керувати учасниками</value>
+  </data>
+  <data name="All_day" xml:space="preserve">
+    <value>Увесь день</value>
+  </data>
+  <data name="From_the_previous_day" xml:space="preserve">
+    <value>з попереднього дня</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>до</value>
+  </data>
+  <data name="Continues_the_next_day" xml:space="preserve">
+    <value>триває наступного дня</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Щотижня</value>
+  </data>
+  <data name="Saved_for_this_date" xml:space="preserve">
+    <value>збережено на цю дату</value>
+  </data>
+  <data name="Usual_hours_not_confirmed_for_this_date" xml:space="preserve">
+    <value>звичні години, не підтверджено на цю дату</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>година</value>
+  </data>
+  <data name="Couldn_t_save_today" xml:space="preserve">
+    <value>Не вдалося зберегти сьогоднішній час</value>
+  </data>
+  <data name="Pick_a_start_and_end_time_or_choose_Free_all_day" xml:space="preserve">
+    <value>Виберіть час початку й завершення або «Вільний увесь день».</value>
+  </data>
+  <data name="Couldn_t_save_Arg0" xml:space="preserve">
+    <value>Не вдалося зберегти: {0}</value>
+  </data>
+  <data name="You_re_available_all_day_today" xml:space="preserve">
+    <value>Сьогодні ви вільні увесь день.</value>
+  </data>
+  <data name="All_day_every_Arg0" xml:space="preserve">
+    <value>Увесь день, щотижня: {0}.</value>
+  </data>
+  <data name="Today_all_day" xml:space="preserve">
+    <value>Сьогодні · увесь день</value>
+  </data>
+  <data name="Roster_invites" xml:space="preserve">
+    <value>Склад і запрошення</value>
+  </data>
+  <data name="Usual_weekly_hours_not_confirmed" xml:space="preserve">
+    <value>звичні щотижневі години, не підтверджено</value>
+  </data>
+  <data name="One_off_for_this_date" xml:space="preserve">
+    <value>разово на цю дату</value>
+  </data>
+  <data name="Arg0_of_Arg1_free_at_Arg2_00" xml:space="preserve">
+    <value>О {2}:00 вільні {0} з {1}</value>
+  </data>
+  <data name="Free_usual_weekly_hours_not_confirmed" xml:space="preserve">
+    <value>Вільний · звичні щотижневі години, не підтверджено</value>
+  </data>
+  <data name="Linked_accounts" xml:space="preserve">
+    <value>Пов’язані акаунти</value>
+  </data>
+  <data name="Primary" xml:space="preserve">
+    <value>Основний</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Немає</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Розклад</value>
+  </data>
+  <data name="Use_this_account_s" xml:space="preserve">
+    <value>Взяти час цього акаунта</value>
+  </data>
+  <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
+    <value>В акаунта може бути до 5 пов’язаних альтернативних акаунтів.</value>
+  </data>
+  <data name="Both_accounts_must_be_members_of_this_server" xml:space="preserve">
+    <value>Обидва акаунти мають бути учасниками цього сервера.</value>
+  </data>
+  <data name="Choose_which_schedule_to_keep_for_each_conflict" xml:space="preserve">
+    <value>Виберіть, який розклад залишити для кожного конфлікту.</value>
+  </data>
+  <data name="Confirm_that_organizer_rights_will_be_shared" xml:space="preserve">
+    <value>Підтвердьте, що права організатора стануть спільними.</value>
+  </data>
+  <data name="One_of_these_accounts_was_linked_elsewhere_meanwhile_Unlink_it_first" xml:space="preserve">
+    <value>Тим часом один із цих акаунтів пов’язали з іншим. Спершу від’єднайте його.</value>
+  </data>
+  <data name="Only_the_primary_account_or_that_alternate_can_unlink_it" xml:space="preserve">
+    <value>Від’єднати може лише основний акаунт або сам альтернативний.</value>
+  </data>
+  <data name="That_account_isn_t_linked" xml:space="preserve">
+    <value>Цей акаунт не пов’язаний.</value>
+  </data>
+  <data name="That_request_is_no_longer_open" xml:space="preserve">
+    <value>Цей запит уже неактивний.</value>
+  </data>
+  <data name="The_account_that_created_this_request_is_now_linked_as_an_alternate" xml:space="preserve">
+    <value>Акаунт, що створив запит, тепер сам пов’язаний як альтернативний.</value>
+  </data>
+  <data name="These_accounts_are_already_linked" xml:space="preserve">
+    <value>Ці акаунти вже пов’язані.</value>
+  </data>
+  <data name="This_account_is_already_part_of_another_linked_family_Unlink_it_first" xml:space="preserve">
+    <value>Цей акаунт уже пов’язаний з іншим. Спершу від’єднайте його.</value>
+  </data>
+  <data name="This_account_is_linked_as_an_alternate_Create_requests_from_your_primary" xml:space="preserve">
+    <value>Цей акаунт пов’язаний як альтернативний. Створюйте запити з основного акаунта.</value>
+  </data>
+  <data name="This_link_request_has_expired_was_revoked_or_was_already_used_Ask" xml:space="preserve">
+    <value>Цей запит прострочений, відкликаний або вже використаний. Попросіть новий.</value>
+  </data>
+  <data name="You_already_have_3_open_requests_Revoke_one_or_wait_for_it" xml:space="preserve">
+    <value>У вас уже 3 відкриті запити. Відкличте один або зачекайте, доки він спливе.</value>
+  </data>
+  <data name="You_can_link_up_to_5_alternate_accounts" xml:space="preserve">
+    <value>Можна пов’язати до 5 альтернативних акаунтів.</value>
+  </data>
+  <data name="You_need_to_be_a_member_of_this_server" xml:space="preserve">
+    <value>Ви маєте бути учасником цього сервера.</value>
+  </data>
+  <data name="You_re_signed_in_with_the_account_that_created_this_request_Sign" xml:space="preserve">
+    <value>Ви увійшли акаунтом, що створив цей запит. Увійдіть альтернативним акаунтом (твінком), щоб підтвердити його.</value>
+  </data>
+  <data name="Only_server_administrators_can_link_other_accounts" xml:space="preserve">
+    <value>Лише адміністратори сервера можуть пов’язувати чужі облікові записи.</value>
+  </data>
+  <data name="Choose_two_different_accounts" xml:space="preserve">
+    <value>Виберіть два різні облікові записи.</value>
+  </data>
+  <data name="Definite" xml:space="preserve">
+    <value>Точно</value>
+  </data>
+  <data name="Tentative" xml:space="preserve">
+    <value>Можливо</value>
+  </data>
+  <data name="The_same_start_time_and_time_zone_updates_an_existing_weekly_range" xml:space="preserve">
+    <value>Якщо час початку й часовий пояс збігаються зі збереженим проміжком, його буде оновлено.</value>
+  </data>
+  <data name="Save_range" xml:space="preserve">
+    <value>Зберегти проміжок</value>
+  </data>
+  <data name="Clear_day" xml:space="preserve">
+    <value>Очистити день</value>
+  </data>
+  <data name="Clear_existing_ranges_before_saving_a_full_day" xml:space="preserve">
+    <value>Очистіть наявні проміжки, перш ніж зберегти цілий день.</value>
+  </data>
+  <data name="Arg0_cleared" xml:space="preserve">
+    <value>{0}: очищено</value>
+  </data>
+  <data name="Arg0_saved" xml:space="preserve">
+    <value>{0}: збережено</value>
+  </data>
+  <data name="Arg0_ranges" xml:space="preserve">
+    <value>Проміжків: {0}</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Початок</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Кінець</value>
+  </data>
+  <data name="Add_time_range" xml:space="preserve">
+    <value>Додати проміжок часу</value>
+  </data>
+  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00" xml:space="preserve">
+    <value>Додайте проміжок: виберіть «З» і «До». 00:00–00:00 означає весь день. Очистьте обидва поля, щоб видалити проміжок.</value>
+  </data>
+  <data name="Choose_a_valid_day_of_the_week" xml:space="preserve">
+    <value>Виберіть правильний день тижня.</value>
+  </data>
+  <data name="Use_up_to_8_ranges_per_day" xml:space="preserve">
+    <value>Можна до 8 проміжків на день.</value>
+  </data>
+  <data name="A_full_day_can_t_be_combined_with_other_ranges_on_the" xml:space="preserve">
+    <value>Весь день не можна поєднувати з іншими проміжками того ж дня.</value>
+  </data>
+  <data name="These_ranges_overlap_Adjust_them_so_each_one_starts_after_the_previous" xml:space="preserve">
+    <value>Ці проміжки перетинаються. Змініть їх так, щоб кожен починався після кінця попереднього.</value>
+  </data>
+  <data name="This_overlaps_a_range_on_another_day" xml:space="preserve">
+    <value>Це перетинається з проміжком іншого дня.</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Як у системі</value>
+  </data>
+<data name="Light" xml:space="preserve"><value>Пісок (світла)</value></data>
+<data name="Dark" xml:space="preserve"><value>Ніч (темна)</value></data>
+  <data name="Info" xml:space="preserve">
+    <value>Довідка</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="Command_guide" xml:space="preserve">
+    <value>Довідник команд</value>
+  </data>
+  <data name="Game_sections_inherit_from_Server_defaults_unless_you_override_a_value" xml:space="preserve">
+    <value>Розділи ігор успадковують значення сервера, доки ви їх не зміните.</value>
+  </data>
+  <data name="Find_a_channel" xml:space="preserve">
+    <value>Знайти канал</value>
+  </data>
+  <data name="No_channels_match" xml:space="preserve">
+    <value>Немає відповідних каналів.</value>
+  </data>
+  <data name="One_Twitch_handle_or_twitch_tv_link_per_line_up_to_five" xml:space="preserve">
+    <value>Один нік Twitch або посилання twitch.tv на рядок, до п’яти.</value>
+  </data>
+  <data name="Edit_as_text" xml:space="preserve">
+    <value>Редагувати як текст</value>
+  </data>
+  <data name="Show_as_list" xml:space="preserve">
+    <value>Показати списком</value>
+  </data>
+  <data name="No_matches_Press_Enter_to_add_it_as_typed_it_s_checked" xml:space="preserve">
+    <value>Нічого не знайдено. Натисніть Enter, щоб додати як є; перевірка буде під час збереження.</value>
+  </data>
+  <data name="Search_isn_t_available_right_now_Press_Enter_to_add_it_as" xml:space="preserve">
+    <value>Пошук зараз недоступний. Натисніть Enter, щоб додати як є.</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>Пошук…</value>
+  </data>
+  <data name="That_isn_t_a_Twitch_handle_or_twitch_tv_link" xml:space="preserve">
+    <value>Це не нік Twitch і не посилання twitch.tv.</value>
+  </data>
+  <data name="Already_in_the_list" xml:space="preserve">
+    <value>Уже є в списку.</value>
+  </data>
+  <data name="The_list_is_full" xml:space="preserve">
+    <value>Список заповнено.</value>
+  </data>
+  <data name="Checked_when_you_save" xml:space="preserve">
+    <value>Перевіриться під час збереження</value>
+  </data>
+  <data name="Removed_Arg0" xml:space="preserve">
+    <value>Видалено: {0}</value>
+  </data>
+  <data name="Arg0_of_Arg1" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Додати</value>
+  </data>
+  <data name="Arg0_more" xml:space="preserve">
+    <value>і ще {0}</value>
+  </data>
+  <data name="Add_one_to_five_Twitch_channels_or_choose_None" xml:space="preserve">
+    <value>Додайте від одного до п’яти каналів Twitch або виберіть «Немає».</value>
+  </data>
+  <data name="Add_1_to_20_teams_or_choose_None" xml:space="preserve">
+    <value>Додайте від 1 до 20 команд або виберіть «Немає».</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>За замовчуванням</value>
+  </data>
+  <data name="Team_search_isn_t_available_right_now_Add_the_team_s_number" xml:space="preserve">
+    <value>Пошук команд зараз недоступний. Додайте номер команди, наприклад «Назва #123», або спробуйте пізніше.</value>
+  </data>
+  <data name="Find_a_member" xml:space="preserve">
+    <value>Знайти учасника</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Події</value>
+  </data>
+  <data name="My_events" xml:space="preserve">
+    <value>Мої події</value>
+  </data>
+  <data name="Dates_you_accepted_Pending_plans_may_still_change_confirmed_ones_are_on" xml:space="preserve">
+    <value>Події, у яких ви погодилися взяти участь. Організатор ще може змінити попередні плани або підтвердити, що подія відбудеться.</value>
+  </data>
+  <data name="All_events" xml:space="preserve">
+    <value>Усі події</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Група</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Підтверджено</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Очікує підтвердження</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>Відмовитися</value>
+  </data>
+  <data name="That_didn_t_work" xml:space="preserve">
+    <value>Не вдалося</value>
+  </data>
+  <data name="A_repeating_event_can_run_for_up_to_26_weeks" xml:space="preserve">
+    <value>Повторювана подія може тривати до 26 тижнів.</value>
+  </data>
+  <data name="Choose_a_time_zone_like_Europe_Kyiv" xml:space="preserve">
+    <value>Виберіть часовий пояс, наприклад Europe/Kyiv.</value>
+  </data>
+  <data name="Choose_an_end_date_on_or_after_the_first_date" xml:space="preserve">
+    <value>Виберіть кінцеву дату, не ранішу за першу.</value>
+  </data>
+  <data name="Give_the_event_a_title_of_up_to_80_characters" xml:space="preserve">
+    <value>Дайте події назву до 80 символів.</value>
+  </data>
+  <data name="Keep_the_description_under_1000_characters" xml:space="preserve">
+    <value>Опис має бути коротшим за 1000 символів.</value>
+  </data>
+  <data name="Only_members_of_the_group_can_plan_an_event_for_it" xml:space="preserve">
+    <value>Планувати події групи можуть лише її учасники.</value>
+  </data>
+  <data name="Only_the_organizer_can_do_that" xml:space="preserve">
+    <value>Це може зробити лише організатор.</value>
+  </data>
+  <data name="Pick_at_least_one_weekday_for_a_weekly_event" xml:space="preserve">
+    <value>Для щотижневої події виберіть хоча б один день.</value>
+  </data>
+  <data name="That_date_isn_t_part_of_this_event" xml:space="preserve">
+    <value>Ця дата не належить до події.</value>
+  </data>
+  <data name="That_event_doesn_t_exist" xml:space="preserve">
+    <value>Такої події немає.</value>
+  </data>
+  <data name="That_group_no_longer_exists" xml:space="preserve">
+    <value>Цієї групи вже немає.</value>
+  </data>
+  <data name="That_schedule_has_too_many_dates_Use_fewer_weekdays_or_an_earlier" xml:space="preserve">
+    <value>У розкладі забагато дат. Виберіть менше днів або ранішу кінцеву дату.</value>
+  </data>
+  <data name="The_end_time_must_differ_from_the_start_time" xml:space="preserve">
+    <value>Час закінчення має відрізнятися від часу початку.</value>
+  </data>
+  <data name="This_date_has_already_started" xml:space="preserve">
+    <value>Подія на цю дату вже почалася.</value>
+  </data>
+  <data name="This_date_is_over" xml:space="preserve">
+    <value>Подія на цю дату вже завершилася.</value>
+  </data>
+  <data name="This_date_was_canceled" xml:space="preserve">
+    <value>Подію на цю дату скасовано.</value>
+  </data>
+  <data name="This_event_isn_t_available_to_you" xml:space="preserve">
+    <value>Ця подія вам недоступна.</value>
+  </data>
+  <data name="Use_times_like_19_30" xml:space="preserve">
+    <value>Вказуйте час у форматі 19:30.</value>
+  </data>
+  <data name="You_aren_t_invited_to_this_event" xml:space="preserve">
+    <value>Вас не запрошено на цю подію.</value>
+  </data>
+  <data name="The_group_has_no_other_members_to_invite_yet" xml:space="preserve">
+    <value>У групі ще немає інших учасників для запрошення.</value>
+  </data>
+  <data name="That_time_has_already_passed_Pick_a_time_in_the_future" xml:space="preserve">
+    <value>Цей час уже минув. Виберіть час у майбутньому.</value>
+  </data>
+  <data name="No_date_of_this_schedule_is_in_the_future_Check_the_days" xml:space="preserve">
+    <value>Жодна дата цього розкладу не в майбутньому. Перевірте дні та дати.</value>
+  </data>
+  <data name="GameNews_Title" xml:space="preserve">
+    <value>Новини ігор</value>
+  </data>
+<data name="Week_CopyLabel" xml:space="preserve"><value>Скопіюйте години й часовий пояс дня та вставте текст у редактор іншого дня.</value></data>
+<data name="Week_Copy" xml:space="preserve"><value>Копіювати день</value></data>
+<data name="Week_Paste" xml:space="preserve"><value>Застосувати вставлений розклад</value></data>
+<data name="Week_Invalid" xml:space="preserve"><value>Вставте скопійований розклад.</value></data>
+<data name="Week_Ready" xml:space="preserve"><value>Застосовано. Збережіть день.</value></data>
+<data name="Calendar_Date" xml:space="preserve"><value>Початкова дата</value></data>
+<data name="Calendar_Through" xml:space="preserve"><value>Повторювати до (необов’язково)</value></data>
+<data name="Couldn_t_copy_Arg0" xml:space="preserve"><value>Не вдалося скопіювати: {0}</value></data>
+<data name="Copied_Arg0" xml:space="preserve"><value>Скопійовано: {0}</value></data>
+<data name="Now_also_on_Arg0" xml:space="preserve"><value>Ті самі години тепер також: {0}.</value></data>
+<data name="Weekdays" xml:space="preserve"><value>Будні</value></data>
+<data name="Repeat_on_the_following_days" xml:space="preserve"><value>Повторювати в наступні дні</value></data>
+<data name="Repeat_through" xml:space="preserve"><value>Повторювати до</value></data>
+<data name="Members_availability" xml:space="preserve"><value>Доступність учасників</value></data>
+<data name="Pick_someone_who_is_invited_to_this_event" xml:space="preserve"><value>Виберіть когось із запрошених на цю подію.</value></data>
+<data name="The_organizer_changed_in_the_meantime_Reload_and_try_again" xml:space="preserve"><value>Тим часом організатора змінили. Оновіть сторінку й спробуйте ще раз.</value></data>
+<data name="Guide_PageHelp" xml:space="preserve"><value>Довідка для цієї сторінки</value></data>
+<data name="Notifications_ChannelError" xml:space="preserve"><value>Не вдалося створити канал. Перевірте дозвіл бота на керування каналами.</value></data>
+<data name="Notifications_Language" xml:space="preserve"><value>Мова сповіщень</value></data>
+<data name="Notifications_Settings" xml:space="preserve"><value>Сповіщення в каналі</value></data>
+<data name="Notifications_ChooseChannel" xml:space="preserve"><value>Оберіть текстовий канал</value></data>
+<data name="Notifications_On" xml:space="preserve"><value>Увімкнено</value></data>
+<data name="Notifications_Off" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Notifications_Saved" xml:space="preserve"><value>Налаштування сповіщень збережено.</value></data>
+<data name="Notifications_LeadTime" xml:space="preserve"><value>Нагадувати за</value></data>
+<data name="Notifications_Updates" xml:space="preserve"><value>Оновлення подій</value></data>
+<data name="Notify_EventReminderTitle" xml:space="preserve"><value>{0} скоро почнеться</value></data>
+<data name="Notify_EventGoing" xml:space="preserve"><value>Ідуть</value></data>
+<data name="Notify_EventFooter" xml:space="preserve"><value>Нагадування HappyMix</value></data>
+<data name="Polls_Title" xml:space="preserve"><value>Голосування</value></data>
+<data name="Polls_ClearVote" xml:space="preserve"><value>Відкликати голос</value></data>
+<data name="Polls_Start" xml:space="preserve"><value>Нове голосування</value></data>
+<data name="Polls_NoVotes" xml:space="preserve"><value>Ніхто не проголосував</value></data>
+<data name="Polls_Started" xml:space="preserve"><value>Голосування розпочато</value></data>
+<data name="Polls_VoteRemoved" xml:space="preserve"><value>Ваш голос відкликано</value></data>
+<data name="Polls_Ended" xml:space="preserve"><value>Голосування завершено</value></data>
+<data name="Tag_games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Tag_series" xml:space="preserve"><value>Серіали</value></data>
+<data name="Tag_films" xml:space="preserve"><value>Фільми</value></data>
+<data name="Tag_anime" xml:space="preserve"><value>Аніме</value></data>
+<data name="Media_NoResults" xml:space="preserve"><value>Нічого не знайдено. Спробуйте інше написання або вставте посилання.</value></data>
+<data name="Media_SearchFailed" xml:space="preserve"><value>Пошук зараз недоступний. Вставте посилання.</value></data>
+<data name="Media_FindTitle" xml:space="preserve"><value>Знайти назву</value></data>
+<data name="Media_Kind" xml:space="preserve"><value>Тип</value></data>
+<data name="Media_SearchPlaceholder" xml:space="preserve"><value>Почніть вводити назву…</value></data>
+<data name="Watch_Title" xml:space="preserve"><value>Список перегляду</value></data>
+<data name="Watch_StoppedAt" xml:space="preserve"><value>зупинилися на {0}</value></data>
+<data name="Logs_Title" xml:space="preserve"><value>Журнал</value></data>
+<data name="Logs_AdminsOnly" xml:space="preserve"><value>Лише для адміністраторів</value></data>
+<data name="Logs_BackToAvailability" xml:space="preserve"><value>До доступності</value></data>
+<data name="Groups_Approve" xml:space="preserve"><value>Прийняти</value></data>
+<data name="Groups_AddSuggested" xml:space="preserve"><value>Додати до групи</value></data>
+<data name="Groups_Dismiss" xml:space="preserve"><value>Відхилити</value></data>
+<data name="Groups_PickGame" xml:space="preserve"><value>Обрати</value></data>
+<data name="Groups_FindGame" xml:space="preserve"><value>Знайдіть гру на будь-якій платформі</value></data>
+<data name="Signed_in" xml:space="preserve"><value>Ви увійшли</value></data>
+<data name="HappyMix_home" xml:space="preserve"><value>Головна HappyMix</value></data>
+<data name="Side_Menu" xml:space="preserve"><value>Меню</value></data>
+<data name="Side_SwitchServer" xml:space="preserve"><value>Змінити сервер</value></data>
+<data name="Side_Server" xml:space="preserve"><value>Сервер</value></data>
+<data name="Side_Admin" xml:space="preserve"><value>Адміністрування</value></data>
+<data name="Side_Collapse" xml:space="preserve"><value>Згорнути меню</value></data>
+<data name="Side_Expand" xml:space="preserve"><value>Розгорнути меню</value></data>
+<data name="Refresh_list" xml:space="preserve"><value>Оновити список</value></data>
+<data name="Set_availability" xml:space="preserve"><value>Вказати свій час</value></data>
+<data name="No_hours_set_for_today" xml:space="preserve"><value>На сьогодні час не вказано</value></data>
+<data name="This_series_was_canceled" xml:space="preserve"><value>Цю серію скасовано.</value></data>
+<data name="Games_Title" xml:space="preserve"><value>Мої ігри</value></data>
+<data name="Games_Want" xml:space="preserve"><value>Хочу грати</value></data>
+<data name="Games_Can" xml:space="preserve"><value>Можу грати</value></data>
+<data name="Games_Wont" xml:space="preserve"><value>Не гратиму</value></data>
+<data name="Games_Verified" xml:space="preserve"><value>Підтверджено</value></data>
+<data name="Games_GroupWant" xml:space="preserve"><value>Хочуть: {0}</value></data>
+<data name="Live_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Login_Title" xml:space="preserve"><value>Вхід до HappyMix</value></data>
+<data name="Login_Lead" xml:space="preserve"><value>HappyMix використовує ваш акаунт Discord, тож окремий пароль не потрібен. Після того як ви дозволите доступ HappyMix, Discord одразу поверне вас сюди.</value></data>
+<data name="Login_Remember" xml:space="preserve"><value>Не виходити з акаунта</value></data>
+<data name="Login_Remember_Help" xml:space="preserve"><value>Залишатися в акаунті на цьому пристрої 30 днів після останнього візиту. Зніміть позначку на спільному комп'ютері.</value></data>
+<data name="Login_Discord" xml:space="preserve"><value>Увійти через Discord</value></data>
+<data name="Login_Privacy" xml:space="preserve"><value>HappyMix бачить ваше ім'я в Discord, аватар і під'єднані акаунти (щоб знайти ваш Steam). Він ніколи не пише від вашого імені.</value></data>
+<data name="Login_SignedOut" xml:space="preserve"><value>Ви вийшли з акаунта.</value></data>
+<data name="Sync_Discord" xml:space="preserve"><value>Синхронізувати з Discord</value></data>
+<data name="Dnd_Title" xml:space="preserve"><value>Не турбувати</value></data>
+<data name="Dnd_Saved" xml:space="preserve"><value>Режим «Не турбувати» збережено</value></data>
+<data name="Dnd_Removed" xml:space="preserve"><value>Режим «Не турбувати» видалено</value></data>
+<data name="Stats_Title" xml:space="preserve"><value>Статистика</value></data>
+<data name="Stats_Share" xml:space="preserve"><value>Показувати мою ігрову статистику моїм групам</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Використовує відкриті дані OpenDota і FACEIT для акаунта Steam зі сторінки «Мої ігри». Діє для всіх ваших груп; якщо вимкнути, збережену статистику буде видалено.</value></data>
+<data name="Stats_LinkSteam" xml:space="preserve"><value>Спершу під'єднайте акаунт Steam на сторінці</value></data>
+<data name="Stats_Cs2Off" xml:space="preserve"><value>Статистику CS2 у цього бота ще не налаштовано (потрібен ключ FACEIT). Картки показують лише посилання на профілі.</value></data>
+<data name="Stats_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не під'єднано.</value></data>
+<data name="Stats_NoPublicData" xml:space="preserve"><value>Немає відкритих даних про матчі.</value></data>
+<data name="Stats_NoPublicDataMine" xml:space="preserve"><value>Немає відкритих даних про матчі. У Dota 2 відкрийте «Налаштування» → «Параметри» → «Соціальне» й увімкніть «Відкривати дані про матчі»; статистика з'явиться після наступного матчу. Якщо це вже ввімкнено: картка враховує лише рейтингові матчі, тож вона заповниться після рейтингової гри.</value></data>
+<data name="Stats_NoFaceit" xml:space="preserve"><value>Немає акаунта FACEIT.</value></data>
+<data name="Stats_NoFaceitMine" xml:space="preserve"><value>Для цього акаунта Steam немає акаунта FACEIT. Під'єднайте Steam на faceit.com, щоб тут з'явився ваш рівень.</value></data>
+<data name="Stats_ErrorDota" xml:space="preserve"><value>Не вдалося зв'язатися з OpenDota. Спробуємо знову незабаром.</value></data>
+<data name="Stats_ErrorCs2" xml:space="preserve"><value>Не вдалося зв'язатися з FACEIT. Спробуємо знову незабаром.</value></data>
+<data name="Stats_UpdatedMinutes" xml:space="preserve"><value>оновлено {0} хв тому</value></data>
+<data name="Stats_UpdatedHours" xml:space="preserve"><value>оновлено {0} год тому</value></data>
+<data name="Stats_UpdatedDays" xml:space="preserve"><value>оновлено {0} дн. тому</value></data>
+<data name="Stats_Unranked" xml:space="preserve"><value>Без рангу</value></data>
+<data name="Stats_FaceitLevel" xml:space="preserve"><value>Рівень {0}</value></data>
+<data name="Stats_Last30" xml:space="preserve"><value>30 днів</value></data>
+<data name="Stats_WinsLosses" xml:space="preserve"><value>{0} перемог, {1} поразок</value></data>
+<data name="Stats_WinRateShort" xml:space="preserve"><value>Перемоги</value></data>
+<data name="Stats_TopHeroes" xml:space="preserve"><value>Найчастіші герої</value></data>
+<data name="Stats_GamesRate" xml:space="preserve"><value>{0} ігор · {1}</value></data>
+<data name="Stats_Matches" xml:space="preserve"><value>Матчі</value></data>
+<data name="Stats_Headshots" xml:space="preserve"><value>Хедшоти</value></data>
+<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика тепер видна вашим групам</value></data>
+<data name="Stats_Unshared" xml:space="preserve"><value>Ваша статистика більше не показується</value></data>
+<data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
+<data name="Digest_Games" xml:space="preserve"><value>спільних ігор: {0} · перемог {1}, поразок {2}</value></data>
+<data name="Features_Title" xml:space="preserve"><value>Ігрові функції</value></data>
+<data name="Stats_Refreshed" xml:space="preserve"><value>Статистику оновлено</value></data>
+<data name="Stats_Why" xml:space="preserve"><value>Чому?</value></data>
+<data name="Meta_Title" xml:space="preserve"><value>Dota 2 · Мета-герої за лініями</value></data>
+<data name="Meta_Patch" xml:space="preserve"><value>Патч {0}</value></data>
+<data name="Meta_Patch_LastWeek" xml:space="preserve"><value>Останні 7 днів</value></data>
+<data name="Nav_Reorder" xml:space="preserve"><value>Порядок</value></data>
+<data name="Nav_Done" xml:space="preserve"><value>Готово</value></data>
+<data name="Nav_Reorder_Help" xml:space="preserve"><value>Перетягуйте пункти або використовуйте стрілки, щоб змінити порядок меню. Його збережено в цьому браузері.</value></data>
+<data name="Nav_MoveUp" xml:space="preserve"><value>Перемістити «{0}» вище</value></data>
+<data name="Nav_MoveDown" xml:space="preserve"><value>Перемістити «{0}» нижче</value></data>
+<data name="Nav_Reset" xml:space="preserve"><value>Порядок за замовчуванням</value></data>
+<data name="Buy_Question" xml:space="preserve"><value>Купуватимете {0}?</value></data>
+<data name="Buy_SteamNote" xml:space="preserve"><value>Власників у Steam враховано автоматично</value></data>
+<data name="Games_MainAccount" xml:space="preserve"><value>Основний</value></data>
+<data name="Games_Twink" xml:space="preserve"><value>Твінк</value></data>
+<data name="Recap_Ranked" xml:space="preserve"><value>Рейтингова</value></data>
+<data name="Play_Question" xml:space="preserve"><value>Чи гратимете в {0}?</value></data>
+<data name="Play_Option_0" xml:space="preserve"><value>Гратиму</value></data>
+<data name="Play_Option_1" xml:space="preserve"><value>Можливо</value></data>
+<data name="Play_Option_2" xml:space="preserve"><value>Не гратиму</value></data>
+<data name="Play_Lead" xml:space="preserve"><value>Дізнайтеся, хто гратиме в гру, щоб знати, чи вистачить людей.</value></data>
+<data name="Esports_WeekTbd" xml:space="preserve"><value>Час уточнюється</value></data>
+<data name="Esports_WeekLive" xml:space="preserve"><value>Наживо</value></data>
+<data name="Esports_WeekProblem" xml:space="preserve"><value>Розклад матчів зараз не вдалося завантажити. Спробуйте пізніше.</value></data>
+<data name="Util_Optional" xml:space="preserve"><value>Необов’язково</value></data>
+<data name="Util_Save" xml:space="preserve"><value>Зберегти</value></data>
+<data name="Util_Remove" xml:space="preserve"><value>Прибрати</value></data>
+<data name="Activity_Title" xml:space="preserve"><value>Активність</value></data>
+<data name="Activity_Period" xml:space="preserve"><value>Період</value></data>
+<data name="Activity_TrackingSince" xml:space="preserve"><value>Рахуємо з {0}.</value></data>
+<data name="Activity_VoiceTime" xml:space="preserve"><value>Час у голосі</value></data>
+<data name="Activity_Messages" xml:space="preserve"><value>Повідомлення</value></data>
+<data name="Activity_NoData" xml:space="preserve"><value>Поки що немає активності за цей період.</value></data>
+<data name="Activity_Search" xml:space="preserve"><value>Пошук</value></data>
+<data name="Activity_LastSeen" xml:space="preserve"><value>Останній раз</value></data>
+<data name="Activity_Never" xml:space="preserve"><value>Ніколи</value></data>
+<data name="Activity_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Activity_Hours" xml:space="preserve"><value>{0} год {1} хв</value></data>
+<data name="Activity_MessagesCount" xml:space="preserve"><value>{0} пов.</value></data>
+<data name="Members_Title" xml:space="preserve"><value>Учасники</value></data>
+<data name="Profile_Title" xml:space="preserve"><value>Профіль</value></data>
+<data name="Profile_Lead" xml:space="preserve"><value>Ваша активність на сервері та ваші налаштування: Steam, показ статистики, «Не турбувати», групи, пов’язані акаунти, день народження й список перегляду.</value></data>
+<data name="Profile_NoGroups" xml:space="preserve"><value>Ви ще не в жодній групі.</value></data>
+<data name="Profile_WatchTab" xml:space="preserve"><value>Мій список перегляду</value></data>
+<data name="Activity_Muted" xml:space="preserve"><value>Без мікрофона</value></data>
+<data name="Activity_MutedHelp" xml:space="preserve"><value>Час у голосі з вимкненим мікрофоном (вимкнув сам, модератор або вимкнено звук). Рахується з цього оновлення.</value></data>
+<data name="Dota_GamesFilter" xml:space="preserve"><value>Тип гри</value></data>
+<data name="Esports_Title" xml:space="preserve"><value>Кіберспорт</value></data>
+<data name="Clips_Title" xml:space="preserve"><value>Кліпи</value></data>
+<data name="Newcomers_Title" xml:space="preserve"><value>Склад сервера</value></data>
+<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} чекають на рішення</value></data>
+<data name="Live_Updated" xml:space="preserve"><value>HappyMix оновлено. Перезавантажте сторінку, щоб отримати нову версію (спершу збережіть введене).</value></data>
+<data name="Live_Reload" xml:space="preserve"><value>Перезавантажити</value></data>
+<data name="Lb_Title" xml:space="preserve"><value>Рейтинг</value></data>
+<data name="Lb_Week" xml:space="preserve"><value>Цей тиждень</value></data>
+<data name="Lb_AllTime" xml:space="preserve"><value>Увесь час</value></data>
+<data name="Card_Member" xml:space="preserve"><value>Учасник</value></data>
+<data name="Card_Admin" xml:space="preserve"><value>Адміністратор</value></data>
+<data name="MyPlay_Share" xml:space="preserve"><value>Показувати серверу, у що я граю</value></data>
+<data name="MyPlay_Discord" xml:space="preserve"><value>Статус у Discord</value></data>
+<data name="MemberSettings_Search" xml:space="preserve"><value>Знайти учасника</value></data>
+<data name="MemberSettings_None" xml:space="preserve"><value>Немає таких учасників.</value></data>
+<data name="Side_Community" xml:space="preserve"><value>Спільнота</value></data>
+<data name="Side_Games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Side_Me" xml:space="preserve"><value>Я</value></data>
+</root>

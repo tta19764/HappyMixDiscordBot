@@ -1,9 +1,7 @@
-using System.Collections;
 using System.Globalization;
-using System.Resources;
 using Microsoft.Extensions.Localization;
 
-[assembly: NeutralResourcesLanguage("en", UltimateResourceFallbackLocation.Satellite)]
+[assembly: System.Resources.NeutralResourcesLanguage("en", System.Resources.UltimateResourceFallbackLocation.Satellite)]
 
 namespace HappyMix.Bot.Web;
 
@@ -23,12 +21,12 @@ public static class DashboardLocalization
 
     private static Dictionary<string, string> LoadMessageKeys()
     {
-        var manager = new ResourceManager("HappyMix.Bot.Resources.Web.DashboardResources", typeof(DashboardResources).Assembly);
-        var resources = manager.GetResourceSet(CultureInfo.GetCultureInfo("en"), true, true)
-            ?? throw new InvalidOperationException("The English dashboard resource catalog is missing.");
-        return resources.Cast<DictionaryEntry>()
-            .OrderBy(entry => (string)entry.Key, StringComparer.Ordinal)
-            .GroupBy(entry => (string)entry.Value!, StringComparer.Ordinal)
-            .ToDictionary(group => group.Key, group => (string)group.First().Key, StringComparer.Ordinal);
+        var english = DashboardText.For(CultureInfo.GetCultureInfo("en"));
+        if (english.Count == 0)
+            throw new InvalidOperationException("The English dashboard resource catalog is missing.");
+        return english
+            .OrderBy(entry => entry.Key, StringComparer.Ordinal)
+            .GroupBy(entry => entry.Value, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Key, StringComparer.Ordinal);
     }
 }

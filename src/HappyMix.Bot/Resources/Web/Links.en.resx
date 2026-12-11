@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Connect_an_alternate_account_twink_so_HappyMix_treats_both_as_one_member" xml:space="preserve">
+    <value>Connect an alternate account (twink) so HappyMix treats both as one member in this server.</value>
+  </data>
+  <data name="Your_accounts" xml:space="preserve">
+    <value>Your accounts</value>
+  </data>
+  <data name="All_accounts_below_act_as_one_member_the_same_groups_invitations_and" xml:space="preserve">
+    <value>All accounts below act as one member: the same groups, invitations and schedule.</value>
+  </data>
+  <data name="Alternate_twink" xml:space="preserve">
+    <value>Alternate (twink)</value>
+  </data>
+  <data name="Linked_Arg0" xml:space="preserve">
+    <value>Linked {0}</value>
+  </data>
+  <data name="Unlink_Arg0" xml:space="preserve">
+    <value>Unlink {0}</value>
+  </data>
+  <data name="Unlink" xml:space="preserve">
+    <value>Unlink</value>
+  </data>
+  <data name="No_alternate_accounts_are_linked_yet" xml:space="preserve">
+    <value>No alternate accounts are linked yet.</value>
+  </data>
+  <data name="Link_an_alternate_account" xml:space="preserve">
+    <value>Link an alternate account</value>
+  </data>
+  <data name="Link_created" xml:space="preserve">
+    <value>Link created</value>
+  </data>
+  <data name="Open_it_while_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Open it while signed in to Discord as your alternate account (twink), for example in a private window. It works once and expires at {0}.</value>
+  </data>
+  <data name="Link_for_your_alternate_account" xml:space="preserve">
+    <value>Link for your alternate account</value>
+  </data>
+  <data name="This_page_shows_the_link_only_once_Don_t_share_it_with" xml:space="preserve">
+    <value>This page shows the link only once. Don't share it with anyone else: whoever approves it with their own Discord account becomes your alternate.</value>
+  </data>
+  <data name="Create_a_link_here_signed_in_as_your_main_account" xml:space="preserve">
+    <value>Create a link here, signed in as your main account.</value>
+  </data>
+  <data name="Open_the_link_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Open the link signed in to Discord as your alternate account (twink). A private window or another browser works best.</value>
+  </data>
+  <data name="Review_what_will_be_shared_and_approve_it_from_the_alternate_account" xml:space="preserve">
+    <value>Review what will be shared and approve it from the alternate account.</value>
+  </data>
+  <data name="Create_link" xml:space="preserve">
+    <value>Create link</value>
+  </data>
+  <data name="Open_link_requests" xml:space="preserve">
+    <value>Open link requests</value>
+  </data>
+  <data name="Created_Arg0" xml:space="preserve">
+    <value>Created {0}</value>
+  </data>
+  <data name="Expires_Arg0_works_once" xml:space="preserve">
+    <value>Expires {0} · works once</value>
+  </data>
+  <data name="This_account_is_the_alternate_twink_of_Arg0_New_links_are_created" xml:space="preserve">
+    <value>This account is the alternate (twink) of {0}. New links are created from the primary account.</value>
+  </data>
+  <data name="What_linking_does" xml:space="preserve">
+    <value>What linking does</value>
+  </data>
+  <data name="Groups_invitations_and_organizer_rights_are_shared_and_counted_once" xml:space="preserve">
+    <value>Groups, invitations and organizer rights are shared and counted once.</value>
+  </data>
+  <data name="Today_weekly_and_all_day_availability_is_one_schedule_Editing_from_either" xml:space="preserve">
+    <value>Today, weekly and all-day availability is one schedule. Editing from either account changes it.</value>
+  </data>
+  <data name="Group_roles_in_Discord_are_given_to_every_linked_account" xml:space="preserve">
+    <value>Group roles in Discord are given to every linked account.</value>
+  </data>
+  <data name="Discord_permissions_are_never_shared" xml:space="preserve">
+    <value>Discord permissions are never shared.</value>
+  </data>
+  <data name="Admin_and_moderator_access_still_depends_on_the_account_you_sign_in" xml:space="preserve">
+    <value>Admin and moderator access still depends on the account you sign in with.</value>
+  </data>
+  <data name="Links_only_apply_in_this_server" xml:space="preserve">
+    <value>Links only apply in this server.</value>
+  </data>
+  <data name="Approve_linked_account" xml:space="preserve">
+    <value>Approve linked account</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Switch_to_your_alternate_account" xml:space="preserve">
+    <value>Switch to your alternate account</value>
+  </data>
+  <data name="Copy_this_page_s_address_sign_out_sign_in_to_Discord_as" xml:space="preserve">
+    <value>Copy this page's address, sign out, sign in to Discord as your alternate account (twink), and open the address again. A private window makes this easier.</value>
+  </data>
+  <data name="Can_t_use_this_link" xml:space="preserve">
+    <value>Can't use this link</value>
+  </data>
+  <data name="Back_to_linked_accounts" xml:space="preserve">
+    <value>Back to linked accounts</value>
+  </data>
+  <data name="Link_Arg0_to_Arg1" xml:space="preserve">
+    <value>Link {0} to {1}?</value>
+  </data>
+  <data name="You_re_signed_in_as_Arg0_Approving_makes_this_account_an_alternate" xml:space="preserve">
+    <value>You're signed in as {0}. Approving makes this account an alternate (twink) of {1} in {2}.</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Shared_from_now_on" xml:space="preserve">
+    <value>Shared from now on</value>
+  </data>
+  <data name="Already_in_with_both_accounts_counted_once" xml:space="preserve">
+    <value>Already in with both accounts (counted once)</value>
+  </data>
+  <data name="Duplicate_invitations_merged" xml:space="preserve">
+    <value>Duplicate invitations merged</value>
+  </data>
+  <data name="I_understand_Arg0_will_share_organizer_rights_for_Arg1" xml:space="preserve">
+    <value>I understand {0} will share organizer rights for: {1}.</value>
+  </data>
+  <data name="The_groups_stay_saved_under_this_account_and_remain_yours_if_you" xml:space="preserve">
+    <value>The groups stay saved under this account and remain yours if you unlink.</value>
+  </data>
+  <data name="Both_accounts_will_use_one_schedule_Moving_Arg0_one_off_windows_and" xml:space="preserve">
+    <value>Both accounts will use one schedule. Moving {0} one-off windows and {1} weekly days from this account; {2} identical entries merged.</value>
+  </data>
+  <data name="These_entries_overlap_Choose_which_to_keep_for_each_one" xml:space="preserve">
+    <value>These entries overlap. Choose which to keep for each one:</value>
+  </data>
+  <data name="Every_Arg0" xml:space="preserve">
+    <value>Every {0}</value>
+  </data>
+  <data name="Keep_Arg0_s" xml:space="preserve">
+    <value>Keep {0}'s</value>
+  </data>
+  <data name="Nothing_is_thrown_away_this_account_s_current_schedule_is_saved_and" xml:space="preserve">
+    <value>Nothing is thrown away: this account's current schedule is saved and comes back if you unlink.</value>
+  </data>
+  <data name="Approve_link" xml:space="preserve">
+    <value>Approve link</value>
+  </data>
+  <data name="Unlink_account" xml:space="preserve">
+    <value>Unlink account</value>
+  </data>
+  <data name="Unlink_Arg0_from_Arg1" xml:space="preserve">
+    <value>Unlink {0} from {1}?</value>
+  </data>
+  <data name="Here_s_what_changes_Nothing_happens_until_you_confirm" xml:space="preserve">
+    <value>Here's what changes. Nothing happens until you confirm.</value>
+  </data>
+  <data name="Arg0_keeps_these_groups_its_own_memberships" xml:space="preserve">
+    <value>{0} keeps these groups (its own memberships)</value>
+  </data>
+  <data name="Arg0_loses_access_to_these_groups_and_their_Discord_roles" xml:space="preserve">
+    <value>{0} loses access to these groups and their Discord roles</value>
+  </data>
+  <data name="Arg0_still_organizes" xml:space="preserve">
+    <value>{0} still organizes</value>
+  </data>
+  <data name="Arg0_keeps_the_shared_schedule_Arg1_gets_back_its_pre_link_schedule" xml:space="preserve">
+    <value>{0} keeps the shared schedule. {1} gets back its pre-link schedule: {2} upcoming windows and {3} weekly days.</value>
+  </data>
+  <data name="Memberships_and_invitations_accepted_while_linked_stay_with_Arg0_Unrelated_Discord_roles" xml:space="preserve">
+    <value>Memberships and invitations accepted while linked stay with {0}. Unrelated Discord roles are not touched.</value>
+  </data>
+  <data name="Link_request_not_created" xml:space="preserve">
+    <value>Link request not created</value>
+  </data>
+  <data name="Link_request_revoked" xml:space="preserve">
+    <value>Link request revoked</value>
+  </data>
+  <data name="These_accounts_were_already_linked" xml:space="preserve">
+    <value>These accounts were already linked</value>
+  </data>
+  <data name="Accounts_linked" xml:space="preserve">
+    <value>Accounts linked</value>
+  </data>
+  <data name="HappyMix_now_treats_both_accounts_as_one_member_in_this_server" xml:space="preserve">
+    <value>HappyMix now treats both accounts as one member in this server.</value>
+  </data>
+  <data name="The_link_is_saved_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>The link is saved, but Discord group roles didn't update. A server moderator can fix them from Groups → Repair roles, or with /group repair-roles.</value>
+  </data>
+  <data name="Accounts_unlinked" xml:space="preserve">
+    <value>Accounts unlinked</value>
+  </data>
+  <data name="The_alternate_keeps_its_own_memberships_and_gets_its_saved_schedule_back" xml:space="preserve">
+    <value>The alternate keeps its own memberships and gets its saved schedule back.</value>
+  </data>
+  <data name="The_accounts_are_unlinked_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>The accounts are unlinked, but Discord group roles didn't update. A server moderator can fix them from Groups → Repair roles.</value>
+  </data>
+  <data name="Manage_links" xml:space="preserve">
+    <value>Manage links</value>
+  </data>
+  <data name="Link_server_accounts" xml:space="preserve">
+    <value>Link server accounts</value>
+  </data>
+  <data name="Select_a_primary_account_and_an_alternate_then_review_the_changes_before" xml:space="preserve">
+    <value>Select a primary account and an alternate, then review the changes before linking.</value>
+  </data>
+  <data name="Choose_an_account" xml:space="preserve">
+    <value>Choose an account</value>
+  </data>
+  <data name="Review_link" xml:space="preserve">
+    <value>Review link</value>
+  </data>
+  <data name="This_links_both_accounts_in_the_selected_server" xml:space="preserve">
+    <value>This links both accounts in the selected server.</value>
+  </data>
+  <data name="All_linked_accounts" xml:space="preserve">
+    <value>All linked accounts</value>
+  </data>
+  <data name="Each_card_is_one_member_a_primary_account_and_its_linked_alternates" xml:space="preserve">
+    <value>Each card is one member: a primary account and its linked alternates.</value>
+  </data>
+  <data name="Arg0_linked_members_Arg1_accounts" xml:space="preserve">
+    <value>{0} linked members · {1} accounts</value>
+  </data>
+  <data name="No_linked_accounts_yet" xml:space="preserve">
+    <value>No linked accounts yet</value>
+  </data>
+  <data name="Link_accounts_above_or_let_members_link_their_own_accounts" xml:space="preserve">
+    <value>Link accounts above, or let members link their own accounts.</value>
+  </data>
+  <data name="No_members_match" xml:space="preserve">
+    <value>No members match.</value>
+  </data>
+</root>

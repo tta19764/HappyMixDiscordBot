@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Lb_Lead" xml:space="preserve"><value>Who is most active on the server. Bots and temporary members don’t count. The Dota 2 winrate only counts members who share their game stats, from {0} matches in a week or {1} overall.</value></data>
+<data name="Lb_WeekRange" xml:space="preserve"><value>{0} – {1} · the week’s leaders get their titles on Sunday from 23:00</value></data>
+<data name="Lb_AllTimeHelp" xml:space="preserve"><value>A title held while you’re #1</value></data>
+<data name="Lb_Kind_Voice" xml:space="preserve"><value>Voice, mic on</value></data>
+<data name="Lb_Kind_Messages" xml:space="preserve"><value>Messages</value></data>
+<data name="Lb_Kind_Games" xml:space="preserve"><value>Time in games</value></data>
+<data name="Lb_Kind_DotaWinrate" xml:space="preserve"><value>Dota 2 winrate</value></data>
+<data name="Lb_Nobody" xml:space="preserve"><value>Nobody yet</value></data>
+<data name="Lb_You" xml:space="preserve"><value>You:</value></data>
+<data name="Lb_Ranking" xml:space="preserve"><value>Ranking</value></data>
+<data name="Lb_Period" xml:space="preserve"><value>Period</value></data>
+<data name="Lb_Empty" xml:space="preserve"><value>No one has a score here yet.</value></data>
+<data name="Lb_Winrate" xml:space="preserve"><value>{0}% · {1} matches</value></data>
+<data name="Lb_GamesNote" xml:space="preserve"><value>Game time only counts for members who share what they play (group Live), and only from this update on.</value></data>
+<data name="Title_Voice_week" xml:space="preserve"><value>Voice of the week</value></data>
+<data name="Title_Messages_week" xml:space="preserve"><value>Chatterbox of the week</value></data>
+<data name="Title_Games_week" xml:space="preserve"><value>Gamer of the week</value></data>
+<data name="Title_DotaWinrate_week" xml:space="preserve"><value>Dota 2 winrate of the week</value></data>
+<data name="Title_Voice_all" xml:space="preserve"><value>Voice of the server</value></data>
+<data name="Title_Messages_all" xml:space="preserve"><value>Chatterbox of the server</value></data>
+<data name="Title_Games_all" xml:space="preserve"><value>Gamer of the server</value></data>
+<data name="Title_DotaWinrate_all" xml:space="preserve"><value>Best Dota 2 winrate</value></data>
+<data name="Titles_Heading" xml:space="preserve"><value>Titles</value></data>
+<data name="Titles_None" xml:space="preserve"><value>No titles yet. Lead a category on the leaderboard for a week to get one.</value></data>
+<data name="Titles_HeldNow" xml:space="preserve"><value>Held now · #1 for all time</value></data>
+<data name="Titles_LastWeek" xml:space="preserve"><value>Last: {0} – {1} · {2}</value></data>
+<data name="Member_Title" xml:space="preserve"><value>Member</value></data>
+<data name="Member_Lead" xml:space="preserve"><value>What {0} is up to, their titles and places on the leaderboard.</value></data>
+<data name="Member_Places" xml:space="preserve"><value>On the leaderboard</value></data>
+<data name="Lb_TopGames" xml:space="preserve"><value>Top {0} games on the server</value></data>
+<data name="Lb_TopGamesHelp" xml:space="preserve"><value>Time everyone spent in each game, from Steam and Discord statuses. Members who don’t show what they play aren’t counted.</value></data>
+<data name="Lb_Players" xml:space="preserve"><value>{0} player(s)</value></data>
+<data name="Lb_RegularsOnly" xml:space="preserve"><value>Only the server’s regulars are ranked here.</value></data>
+</root>

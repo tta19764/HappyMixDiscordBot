@@ -269,9 +269,10 @@ Bot credentials and deployment defaults remain in the host configuration.
 
 ### Dashboard localization
 
-The dashboard uses matching stable resource keys in `DashboardResources.en.resx`,
-`DashboardResources.uk.resx`, and `DashboardResources.ru.resx` under
-`src/HappyMix.Bot/Resources/Web`. English is the neutral fallback language, stored
+The dashboard's texts live under `src/HappyMix.Bot/Resources/Web`, one file per area
+and language: `Common.en.resx` for words used on many pages, then `Settings`, `Members`,
+`Games`, `Events` and so on (the list is `DashboardText.Areas`). A key is unique across
+all the files, so pages look texts up by key alone. English is the neutral fallback language, stored
 in its satellite resource assembly. Keep keys stable when editing visible wording,
 and preserve format placeholders such as `{0}` across languages.
 

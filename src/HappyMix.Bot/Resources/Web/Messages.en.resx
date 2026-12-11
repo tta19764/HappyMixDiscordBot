@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Game_added" xml:space="preserve">
+    <value>Game added</value>
+  </data>
+<data name="Notify_NoMatches" xml:space="preserve"><value>No followed main-team CS2 or Dota 2 matches are scheduled today.</value></data>
+<data name="Notify_ScheduleFooter" xml:space="preserve"><value>{0} • Main teams • Page {1}/{2}</value></data>
+<data name="Notify_Soon" xml:space="preserve"><value>Match starts within {0} minutes</value></data>
+<data name="Notify_Started" xml:space="preserve"><value>Match started</value></data>
+<data name="Notify_Finished" xml:space="preserve"><value>Match finished</value></data>
+<data name="Notify_UnknownWinner" xml:space="preserve"><value>Unknown winner</value></data>
+<data name="Notify_MapFinished" xml:space="preserve"><value>Map {0} finished</value></data>
+<data name="Notify_GameFinished" xml:space="preserve"><value>Game {0} finished</value></data>
+<data name="Notify_MapWinner" xml:space="preserve"><value>**{0}** won the map.</value></data>
+<data name="Notify_GameWinner" xml:space="preserve"><value>**{0}** won the game.</value></data>
+<data name="Notify_Winner" xml:space="preserve"><value>**{0}** won the match.</value></data>
+<data name="Notify_SelectedStreams" xml:space="preserve"><value>Live on Twitch</value></data>
+<data name="Notify_DiscoveredStreams" xml:space="preserve"><value>More live broadcasts</value></data>
+<data name="Notify_Tbd" xml:space="preserve"><value>Start time TBD</value></data>
+<data name="Notifications_Forbidden" xml:space="preserve"><value>Only the organizer or a server administrator can manage these notifications.</value></data>
+<data name="Notify_NoMatchesGame" xml:space="preserve"><value>No matches of your followed {0} teams are scheduled today.</value></data>
+<data name="Notify_ScheduleTitle" xml:space="preserve"><value>Followed teams · {0}</value></data>
+<data name="Notify_Watch" xml:space="preserve"><value>Watch</value></data>
+<data name="Notify_TwitchChannels" xml:space="preserve"><value>Twitch channels</value></data>
+<data name="Notifications_ChannelTopic" xml:space="preserve"><value>HappyMix notifications for {0}</value></data>
+<data name="Notifications_LanguageError" xml:space="preserve"><value>Choose English, Ukrainian or Russian.</value></data>
+<data name="Notifications_LeadTimeError" xml:space="preserve"><value>Enter a lead time between 1 and 1440 minutes.</value></data>
+<data name="Notifications_Summary" xml:space="preserve"><value>**{0}** · {1}
+Notifications: {2} · Channel: {3} · Language: {4}
+Reminder: {5} min before · Updates: {6}</value></data>
+<data name="Notify_EventStarts" xml:space="preserve"><value>Starts {0} · {1} – {2}</value></data>
+<data name="Notify_EventVoiceHint" xml:space="preserve"><value>Join a server voice channel when you’re ready.</value></data>
+<data name="Notify_EventInvited" xml:space="preserve"><value>Invited</value></data>
+<data name="Notify_EventUpdateFooter" xml:space="preserve"><value>HappyMix event update</value></data>
+<data name="Notify_EventScheduledTitle" xml:space="preserve"><value>New event: {0}</value></data>
+<data name="Notify_EventScheduled" xml:space="preserve"><value>{1} scheduled it for {0}. Invitations are in your DMs.</value></data>
+<data name="Notify_EventScheduledSeries" xml:space="preserve"><value>{1} scheduled a repeating event, first on {0}. Accept once in your DMs to join every date.</value></data>
+<data name="Notify_EventConfirmedTitle" xml:space="preserve"><value>{0} is confirmed</value></data>
+<data name="Notify_EventConfirmed" xml:space="preserve"><value>See you on {0}.</value></data>
+<data name="Notify_EventCanceledTitle" xml:space="preserve"><value>{0} was canceled</value></data>
+<data name="Notify_EventCanceled" xml:space="preserve"><value>{1} canceled the date {0}.</value></data>
+<data name="Notify_EventSeriesCanceled" xml:space="preserve"><value>{1} canceled every remaining date.</value></data>
+<data name="Polls_VoteCount" xml:space="preserve"><value>{0} votes</value></data>
+<data name="Polls_WinnerLine" xml:space="preserve"><value>🏆 **{0}** won with {1} of {2} votes.</value></data>
+<data name="Polls_EndsAt" xml:space="preserve"><value>Voting ends {0}</value></data>
+<data name="Polls_PickOne" xml:space="preserve"><value>Pick one option</value></data>
+<data name="Polls_PickSeveral" xml:space="preserve"><value>Pick one or more options</value></data>
+<data name="Polls_Voters" xml:space="preserve"><value>{0} voted</value></data>
+<data name="Polls_OpenDashboard" xml:space="preserve"><value>Open on the dashboard</value></data>
+<data name="Polls_NoneOpen" xml:space="preserve"><value>No open votes for you right now. Start one with /vote create.</value></data>
+<data name="Polls_PickFromList" xml:space="preserve"><value>Pick a vote from the list.</value></data>
+<data name="Polls_YouPicked" xml:space="preserve"><value>You voted for {0}.</value></data>
+<data name="Media_SeasonsEpisodes" xml:space="preserve"><value>{0} seasons, {1} episodes</value></data>
+<data name="Media_Episodes" xml:space="preserve"><value>{0} episodes</value></data>
+<data name="Media_Minutes" xml:space="preserve"><value>{0} min</value></data>
+<data name="Watch_Watched" xml:space="preserve"><value>watched</value></data>
+<data name="Watch_NextEpisode" xml:space="preserve"><value>next: S{0} E{1}</value></data>
+<data name="Watch_InProgress" xml:space="preserve"><value>in progress</value></data>
+<data name="Polls_VoteBelow" xml:space="preserve"><value>Vote in the poll below</value></data>
+<data name="Groups_Dm_JoinRequested" xml:space="preserve"><value>🙋 {0} asked to join **{1}** in **{2}**. Let them in or decline on the group page.</value></data>
+<data name="Groups_Dm_JoinApproved" xml:space="preserve"><value>✅ You’re in **{0}** on **{1}**. Welcome!</value></data>
+<data name="Groups_Dm_JoinDeclined" xml:space="preserve"><value>Your request to join **{0}** on **{1}** was declined.</value></data>
+<data name="Groups_Dm_GameSuggested" xml:space="preserve"><value>💡 {0} suggested **{1}** for **{2}**. Add it or dismiss it on the group page.</value></data>
+<data name="Groups_Dm_SuggestionAccepted" xml:space="preserve"><value>🎮 **{0}**, which you suggested, is now one of **{1}**’s games.</value></data>
+<data name="Groups_Msg_Approved" xml:space="preserve"><value>Request approved: they're in the group</value></data>
+<data name="Groups_Msg_Declined" xml:space="preserve"><value>Request declined</value></data>
+<data name="Groups_Msg_Dismissed" xml:space="preserve"><value>Suggestion dismissed</value></data>
+<data name="Live_Started" xml:space="preserve"><value>🎮 {0} started **{1}** · {2}</value></data>
+<data name="Live_AlsoWant" xml:space="preserve"><value>Also want to play it: {0}</value></data>
+<data name="Recap_Won" xml:space="preserve"><value>🏆 **{0}** won a {1} match together</value></data>
+<data name="Recap_Lost" xml:space="preserve"><value>💀 **{0}** lost a {1} match together</value></data>
+<data name="Recap_Split" xml:space="preserve"><value>⚔️ **{0}** played a {1} match on opposite sides</value></data>
+<data name="Digest_Title" xml:space="preserve"><value>📅 **{0}** · week of {1}</value></data>
+<data name="Digest_MostPlayed" xml:space="preserve"><value>most played {0} ×{1}</value></data>
+<data name="Digest_Best" xml:space="preserve"><value>best: {0} won {1} of {2}</value></data>
+<data name="Meta_PostLead" xml:space="preserve"><value>The best win rates per lane in recent public matches.</value></data>
+<data name="Meta_RolesTitle" xml:space="preserve"><value>Dota 2 meta by role</value></data>
+<data name="Meta_RolesLegend" xml:space="preserve"><value>Win rate · pick rate, ranked All Pick</value></data>
+<data name="Meta_BuildsLegend" xml:space="preserve"><value>Builds: STRATZ guides · D2PT (Dota2ProTracker, high-MMR and pro players)</value></data>
+<data name="Buy_CardLead" xml:space="preserve"><value>🎮 {0}</value></data>
+<data name="Buy_Summary" xml:space="preserve"><value>{0} ready · {1} willing · {2} have it · {3} not buying</value></data>
+<data name="Recap_NetWorthShort" xml:space="preserve"><value>{0}k NW</value></data>
+<data name="Play_Summary" xml:space="preserve"><value>{0} playing · {1} maybe · {2} not playing</value></data>
+<data name="Esports_WeekPostTitle" xml:space="preserve"><value>{0} matches this week · {1}–{2}</value></data>
+<data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Today is the birthday of {0} in {1}.</value></data>
+<data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 {0} in {1} will have a birthday on {2} (in {3} day(s)).</value></data>
+<data name="Clips_RepostText" xml:space="preserve"><value>🎬 **{0}** clip by {1} · shared by {2}
+{3}</value></data>
+<data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 **{0}** clip by {1}
+{2}</value></data>
+</root>

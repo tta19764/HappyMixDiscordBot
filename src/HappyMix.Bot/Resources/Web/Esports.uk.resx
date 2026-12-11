@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Streams_Criterion_language" xml:space="preserve"><value>Мова</value></data>
+<data name="Streams_Criterion_country" xml:space="preserve"><value>Теги країн</value></data>
+<data name="Streams_Criterion_tags" xml:space="preserve"><value>Інші теги</value></data>
+<data name="Streams_Criterion_viewers" xml:space="preserve"><value>Глядачі</value></data>
+<data name="Streams_CriterionHelp_language" xml:space="preserve"><value>Мови з початку списку мають перевагу</value></data>
+<data name="Streams_CriterionHelp_country" xml:space="preserve"><value>Збіг із тегами країн</value></data>
+<data name="Streams_CriterionHelp_tags" xml:space="preserve"><value>Збіг з іншими тегами</value></data>
+<data name="Streams_CriterionHelp_viewers" xml:space="preserve"><value>Спершу більша аудиторія</value></data>
+<data name="Esports_WeekTab" xml:space="preserve"><value>Цей тиждень</value></data>
+<data name="Esports_WeekTitle" xml:space="preserve"><value>Матчі цього тижня</value></data>
+<data name="Esports_WeekLead" xml:space="preserve"><value>Матчі команд, за якими стежить цей сервер, {0}–{1}.</value></data>
+<data name="Esports_WeekNone" xml:space="preserve"><value>Цього тижня у команд, за якими стежить сервер, матчів немає.</value></data>
+<data name="Esports_WeekAdminHelp" xml:space="preserve"><value>Команди, перший день тижня й допис на тиждень — у налаштуваннях сервера.</value></data>
+<data name="Esports_WeekSettings" xml:space="preserve"><value>Відкрити налаштування</value></data>
+<data name="Esports_Lead" xml:space="preserve"><value>Відстежувані команди: результати з картами, наступні матчі, турніри й розклад тижня.</value></data>
+<data name="Esports_Teams" xml:space="preserve"><value>Відстежувані команди {0}</value></data>
+<data name="Esports_NoTeams" xml:space="preserve"><value>Цей сервер не відстежує команд у цій грі.</value></data>
+<data name="Esports_TeamsAdminHelp" xml:space="preserve"><value>Відстежувані команди вибирають у</value></data>
+<data name="Esports_TeamProblem" xml:space="preserve"><value>Не вдалося завантажити матчі команди. Спробуйте пізніше.</value></data>
+<data name="Esports_FormLead" xml:space="preserve"><value>За останні {0} завершених матчів.</value></data>
+<data name="Esports_Series" xml:space="preserve"><value>Матчі</value></data>
+<data name="Esports_Maps" xml:space="preserve"><value>Карти</value></data>
+<data name="Esports_Games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Esports_Form" xml:space="preserve"><value>Форма</value></data>
+<data name="Esports_FormLabel" xml:space="preserve"><value>{0} перемог, {1} поразок, від найстаріших</value></data>
+<data name="Esports_MapPool" xml:space="preserve"><value>Зіграні карти</value></data>
+<data name="Esports_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Esports_Played" xml:space="preserve"><value>Зіграно</value></data>
+<data name="Esports_WinRate" xml:space="preserve"><value>Відсоток перемог</value></data>
+<data name="Esports_Rounds" xml:space="preserve"><value>Раунди</value></data>
+<data name="Esports_NoMapDetails" xml:space="preserve"><value>Назви карт і раунди для цих матчів PandaScore не надає: вони потребують його історичного тарифу, тому показано лише рахунки, переможців і тривалість карт. Адміністратори бачать відповідь PandaScore на сторінці журналів.</value></data>
+<data name="Esports_Next" xml:space="preserve"><value>Наступні матчі</value></data>
+<data name="Esports_NoNext" xml:space="preserve"><value>Матчів поки не заплановано.</value></data>
+<data name="Esports_Tbd" xml:space="preserve"><value>Буде визначено</value></data>
+<data name="Esports_BestOf" xml:space="preserve"><value>Bo{0}</value></data>
+<data name="Esports_Tournaments" xml:space="preserve"><value>Турніри</value></data>
+<data name="Esports_TournamentsLead" xml:space="preserve"><value>Поточні й майбутні турніри, у яких грає {0}.</value></data>
+<data name="Esports_NoTournaments" xml:space="preserve"><value>Поточних чи майбутніх турнірів не знайдено.</value></data>
+<data name="Esports_Tier" xml:space="preserve"><value>Рівень {0}</value></data>
+<data name="Esports_TeamCount" xml:space="preserve"><value>команд: {0}</value></data>
+<data name="Esports_Running" xml:space="preserve"><value>Триває</value></data>
+<data name="Esports_Upcoming" xml:space="preserve"><value>Незабаром</value></data>
+<data name="Esports_Recent" xml:space="preserve"><value>Останні результати</value></data>
+<data name="Esports_NoRecent" xml:space="preserve"><value>Завершених матчів ще немає.</value></data>
+<data name="Esports_Won" xml:space="preserve"><value>Перемога</value></data>
+<data name="Esports_Lost" xml:space="preserve"><value>Поразка</value></data>
+<data name="Esports_NoGames" xml:space="preserve"><value>Немає результатів карт для цього матчу.</value></data>
+<data name="Esports_Winner" xml:space="preserve"><value>Переможець</value></data>
+<data name="Esports_Length" xml:space="preserve"><value>Тривалість</value></data>
+<data name="Esports_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Esports_WeekLeadTeam" xml:space="preserve"><value>Матчі {0}, {1}–{2}.</value></data>
+<data name="Esports_WeekNoneTeam" xml:space="preserve"><value>Цього тижня в {0} немає матчів.</value></data>
+</root>

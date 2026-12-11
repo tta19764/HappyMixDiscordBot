@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Features_Lead" xml:space="preserve"><value>Функции для отдельных игр на этом сервере. Выберите игру, чтобы увидеть свою статистику и её инструменты.</value></data>
+<data name="Features_MyStats" xml:space="preserve"><value>Ваша игровая статистика</value></data>
+<data name="Features_MyStatsLead" xml:space="preserve"><value>Те же карточки, которые ваши группы видят на вкладке «Статистика». Переключатель здесь меняет выбор везде.</value></data>
+<data name="Features_Cs2Soon" xml:space="preserve"><value>Больше функций для CS2 появится позже. Ваша статистика CS2 — выше и на вкладке «Статистика» групп, которые играют в CS2.</value></data>
+<data name="Meta_Lead" xml:space="preserve"><value>Герои с лучшим процентом побед на каждой линии в недавних публичных матчах, по данным OpenDota. На каждой линии учтены все, кто там играл, и керри, и поддержка.</value></data>
+<data name="Meta_Updated" xml:space="preserve"><value>Обновлено {0}</value></data>
+<data name="Meta_Games" xml:space="preserve"><value>{0} игр</value></data>
+<data name="Meta_Source" xml:space="preserve"><value>В рейтинг попадают только герои, сыгранные хотя бы в 0,5% игр линии, поэтому редкие случайные пики не мешают. Данные обновляются каждые несколько часов.</value></data>
+<data name="Meta_Failed" xml:space="preserve"><value>Не удалось загрузить мету из OpenDota.</value></data>
+<data name="Meta_Stale" xml:space="preserve"><value>OpenDota не ответил; показаны более старые данные.</value></data>
+<data name="Meta_Posting" xml:space="preserve"><value>Публикация в Discord</value></data>
+<data name="Meta_ChannelIs" xml:space="preserve"><value>Публикации приходят в {0}.</value></data>
+<data name="Meta_NoChannel" xml:space="preserve"><value>Канал ещё не выбран.</value></data>
+<data name="Meta_LastPosted" xml:space="preserve"><value>последняя публикация {0}</value></data>
+<data name="Meta_Channel" xml:space="preserve"><value>Канал</value></data>
+<data name="Meta_ChooseChannel" xml:space="preserve"><value>Выберите канал</value></data>
+<data name="Meta_Schedule" xml:space="preserve"><value>Публиковать автоматически</value></data>
+<data name="Meta_Schedule_Off" xml:space="preserve"><value>Выключено (только «Опубликовать сейчас»)</value></data>
+<data name="Meta_Schedule_Daily" xml:space="preserve"><value>Каждый день</value></data>
+<data name="Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Каждые два дня</value></data>
+<data name="Meta_Schedule_Weekly" xml:space="preserve"><value>Раз в неделю</value></data>
+<data name="Meta_Day" xml:space="preserve"><value>День</value></data>
+<data name="Meta_Hour" xml:space="preserve"><value>С</value></data>
+<data name="Meta_ScheduleHelp" xml:space="preserve"><value>Время по {0}. Запланированная публикация выходит в течение часа после выбранного времени.</value></data>
+<data name="Meta_CreateChannel" xml:space="preserve"><value>Создать #dota-meta</value></data>
+<data name="Meta_PostNow" xml:space="preserve"><value>Опубликовать сейчас</value></data>
+<data name="Meta_Saved" xml:space="preserve"><value>Настройки меты сохранены</value></data>
+<data name="Meta_Posted" xml:space="preserve"><value>Мета опубликована</value></data>
+<data name="Meta_ChannelCreated" xml:space="preserve"><value>Канал {0} создан и выбран для меты</value></data>
+<data name="Meta_ChannelFailed" xml:space="preserve"><value>Discord не создал канал ({0}). HappyMix нужно разрешение «Управлять каналами».</value></data>
+<data name="Meta_NoGuild" xml:space="preserve"><value>HappyMix сейчас не видит этот сервер.</value></data>
+<data name="Meta_ChannelTopic" xml:space="preserve"><value>Мета-герои Dota 2 по линиям от HappyMix</value></data>
+<data name="Meta_Err_Schedule" xml:space="preserve"><value>Выберите правильное расписание, день и час.</value></data>
+<data name="Meta_Err_Channel" xml:space="preserve"><value>Сначала выберите или создайте канал.</value></data>
+<data name="Meta_Count" xml:space="preserve"><value>Героев на линию</value></data>
+<data name="Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
+<data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Мета-герои</value></data>
+<data name="Meta_SearchLead" xml:space="preserve"><value>Процент побед и выборов героев в рейтинговых играх All Pick по данным STRATZ. Выберите патч, роль и ранг, которые вас интересуют.</value></data>
+<data name="Meta_Search" xml:space="preserve"><value>Поиск меты</value></data>
+<data name="Meta_PatchLabel" xml:space="preserve"><value>Игры</value></data>
+<data name="Meta_Patch_Current" xml:space="preserve"><value>Текущий патч</value></data>
+<data name="Meta_Role" xml:space="preserve"><value>Роль</value></data>
+<data name="Meta_Position_0" xml:space="preserve"><value>Любая роль</value></data>
+<data name="Meta_Position_1" xml:space="preserve"><value>Поз. 1 · Керри</value></data>
+<data name="Meta_Position_2" xml:space="preserve"><value>Поз. 2 · Мидер</value></data>
+<data name="Meta_Position_3" xml:space="preserve"><value>Поз. 3 · Оффлейн</value></data>
+<data name="Meta_Position_4" xml:space="preserve"><value>Поз. 4 · Роумер</value></data>
+<data name="Meta_Position_5" xml:space="preserve"><value>Поз. 5 · Полная поддержка</value></data>
+<data name="Meta_RankLabel" xml:space="preserve"><value>Ранг</value></data>
+<data name="Meta_Rank_All" xml:space="preserve"><value>Все ранги</value></data>
+<data name="Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Рекрут – Страж</value></data>
+<data name="Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Рыцарь – Герой</value></data>
+<data name="Meta_Rank_LegendAncient" xml:space="preserve"><value>Легенда – Властелин</value></data>
+<data name="Meta_Rank_DivineImmortal" xml:space="preserve"><value>Божество – Титан</value></data>
+<data name="Meta_SortLabel" xml:space="preserve"><value>Порядок</value></data>
+<data name="Meta_Sort_Score" xml:space="preserve"><value>Мета-оценка</value></data>
+<data name="Meta_Sort_WinRate" xml:space="preserve"><value>Процент побед</value></data>
+<data name="Meta_Sort_PickRate" xml:space="preserve"><value>Частота выбора</value></data>
+<data name="Meta_SortWinRateHelp" xml:space="preserve"><value>Доля этих игр, которые герой выиграл</value></data>
+<data name="Meta_SortPickRateHelp" xml:space="preserve"><value>Доля матчей, в которых героя выбрали на эту роль</value></data>
+<data name="Meta_Wins" xml:space="preserve"><value>побед</value></data>
+<data name="Meta_Picks" xml:space="preserve"><value>выборов</value></data>
+<data name="Meta_Scope" xml:space="preserve"><value>{0} матчей с {1} · обновлено {2}</value></data>
+<data name="Meta_SearchHelp" xml:space="preserve"><value>Мета-оценка — это процент побед с учётом количества игр (нижняя граница 95% интервала), поэтому сильные и популярные герои идут первыми, а случайные редкие пики — нет. Героев, сыгранных меньше чем в 0,25% игр, не учитываем. Результаты обновляются каждый час.</value></data>
+<data name="Meta_SearchFailed" xml:space="preserve"><value>Не удалось загрузить мету из STRATZ; ниже — мета по линиям из OpenDota.</value></data>
+<data name="Meta_PostByRole" xml:space="preserve"><value>Публикация показывает позиции 1–5 с выбранными выше играми, рангом и порядком.</value></data>
+<data name="Meta_PostByLane" xml:space="preserve"><value>Публикация показывает лёгкую, центральную и сложную линии из OpenDota.</value></data>
+<data name="Features_Games" xml:space="preserve"><value>Игры</value></data>
+<data name="Features_SearchGames" xml:space="preserve"><value>Найти игру</value></data>
+<data name="Features_View" xml:space="preserve"><value>Показать как</value></data>
+<data name="Features_ViewCards" xml:space="preserve"><value>Карточки</value></data>
+<data name="Features_ViewTable" xml:space="preserve"><value>Таблица</value></data>
+<data name="Features_ViewList" xml:space="preserve"><value>Список</value></data>
+<data name="Features_NoGames" xml:space="preserve"><value>Нет игр по вашему запросу.</value></data>
+<data name="Features_Game" xml:space="preserve"><value>Игра</value></data>
+<data name="Features_Available" xml:space="preserve"><value>Функции</value></data>
+<data name="Features_Status" xml:space="preserve"><value>Состояние</value></data>
+<data name="Features_ListHelp" xml:space="preserve"><value>Новые игры будут появляться здесь, когда получат функции.</value></data>
+<data name="Features_AllGames" xml:space="preserve"><value>Все игры</value></data>
+<data name="Features_MoreSoon" xml:space="preserve"><value>Больше функций позже</value></data>
+<data name="Features_StatusSharing" xml:space="preserve"><value>Вы делитесь статистикой</value></data>
+<data name="Features_StatusNotSharing" xml:space="preserve"><value>Ваша статистика скрыта</value></data>
+<data name="Features_StatusMeta" xml:space="preserve"><value>Публикации меты: {0}</value></data>
+<data name="Features_StatusMetaOff" xml:space="preserve"><value>Публикации меты выключены</value></data>
+<data name="Features_StatusCs2Off" xml:space="preserve"><value>Статистике CS2 нужен ключ FACEIT</value></data>
+<data name="Feature_stats" xml:space="preserve"><value>Ваша статистика</value></data>
+<data name="Feature_meta" xml:space="preserve"><value>Мета-герои</value></data>
+<data name="Feature_recaps" xml:space="preserve"><value>Совместные игры</value></data>
+<data name="Feature_digest" xml:space="preserve"><value>Итог недели</value></data>
+<data name="Meta_Tab" xml:space="preserve"><value>Мета-герои</value></data>
+<data name="Meta_MinPick" xml:space="preserve"><value>Выбирают хотя бы</value></data>
+<data name="Meta_MinPick_Any" xml:space="preserve"><value>Любая частота</value></data>
+<data name="Meta_MinPick_N" xml:space="preserve"><value>{0}% матчей</value></data>
+<data name="Meta_ExplainTitle" xml:space="preserve"><value>Как работает мета-оценка</value></data>
+<data name="Meta_Explain1" xml:space="preserve"><value>Сам процент побед вводит в заблуждение: герой, выигравший 60 из 100 игр, выглядит лучше того, кто выиграл 5 400 из 10 000 (54%), но 100 игр могут быть случайностью. Мета-оценка показывает, каким как минимум является процент побед с учётом количества игр.</value></data>
+<data name="Meta_Explain2" xml:space="preserve"><value>Технически это нижняя граница 95% интервала Уилсона: 60 из 100 даёт около 50,2, а 5 400 из 10 000 — около 53,0, поэтому проверенный герой стоит выше. Чем больше игр, тем ближе оценка к настоящему проценту побед.</value></data>
+<data name="Meta_Explain3" xml:space="preserve"><value>Частота выбора — доля матчей, где героя играли на выбранной роли. «Выбирают хотя бы» скрывает ситуативных героев, например оффлейнеров, которых берут меньше чем в 1% игр, даже если их показатели хорошие. По умолчанию — 1%.</value></data>
+<data name="Meta_Explain4" xml:space="preserve"><value>Данные: STRATZ, только рейтинговые игры All Pick. «Текущий патч» считается с первого полного дня после выхода патча. Результаты хранятся час, поэтому смена порядка или частоты выбора не делает нового запроса к STRATZ.</value></data>
+<data name="Phasmo_Distinctive" xml:space="preserve"><value>Отличительная черта</value></data>
+<data name="Meta_BuildsFor" xml:space="preserve"><value>Сборки для {0}</value></data>
+<data name="Meta_BuildsStratz" xml:space="preserve"><value>Сборки предметов, умений и талантов на STRATZ</value></data>
+<data name="Meta_BuildsD2pt" xml:space="preserve"><value>Сборки игроков с высоким MMR и профессионалов на Dota2ProTracker</value></data>
+<data name="Meta_BuildsHelp" xml:space="preserve"><value>STRATZ и D2PT рядом с каждым героем открывают его актуальные сборки.</value></data>
+<data name="Buy_Option_0" xml:space="preserve"><value>Готов купить</value></data>
+<data name="Buy_Option_1" xml:space="preserve"><value>Возможно, куплю</value></data>
+<data name="Buy_Option_2" xml:space="preserve"><value>Уже есть</value></data>
+<data name="Buy_Option_3" xml:space="preserve"><value>Не буду покупать</value></data>
+<data name="Buy_Badge" xml:space="preserve"><value>Покупка</value></data>
+<data name="Buy_Start" xml:space="preserve"><value>Спросить, кто купит игру</value></data>
+<data name="Buy_Lead" xml:space="preserve"><value>Узнайте, кто готов купить игру, прежде чем строить планы вокруг неё.</value></data>
+<data name="Buy_GameMissing" xml:space="preserve"><value>Введите название игры или вставьте ссылку на неё в Steam.</value></data>
+<data name="Buy_SteamHelp" xml:space="preserve"><value>участники, у которых игра есть в импортированной библиотеке Steam, автоматически получают «Уже есть», также после следующего импорта.</value></data>
+<data name="Phasmo_GhostsTab" xml:space="preserve"><value>База призраков</value></data>
+<data name="Phasmo_FinderTab" xml:space="preserve"><value>Поиск призраков</value></data>
+<data name="Phasmo_Evidence" xml:space="preserve"><value>Улики</value></data>
+<data name="Phasmo_Forced" xml:space="preserve"><value>Обязательная</value></data>
+<data name="Phasmo_Extra" xml:space="preserve"><value>Дополнительная</value></data>
+<data name="Phasmo_GhostsTitle" xml:space="preserve"><value>База призраков</value></data>
+<data name="Phasmo_GhostsLead" xml:space="preserve"><value>Изучайте характеристики призраков и определяйте их по уникальным особенностям.</value></data>
+<data name="Phasmo_SearchGhosts" xml:space="preserve"><value>Поиск призраков...</value></data>
+<data name="Phasmo_Details" xml:space="preserve"><value>Подробнее</value></data>
+<data name="Phasmo_Hunts" xml:space="preserve"><value>Порог начала охоты</value></data>
+<data name="Phasmo_Speed" xml:space="preserve"><value>Базовая скорость</value></data>
+<data name="Phasmo_DistinctiveHelp" xml:space="preserve"><value>У призрака есть уникальное поведение, позволяющее его распознать.</value></data>
+<data name="Phasmo_FinderTitle" xml:space="preserve"><value>Поиск призраков</value></data>
+<data name="Phasmo_FinderLead" xml:space="preserve"><value>Используйте интерактивный инструмент, чтобы сузить круг возможных призраков на основе улик и уровня сложности.</value></data>
+<data name="Phasmo_NeedsScript" xml:space="preserve"><value>Для использования поиска призраков требуется JavaScript.</value></data>
+<data name="Phasmo_EvidenceHelp" xml:space="preserve"><value>Выберите обнаруженные или исключённые улики.</value></data>
+<data name="Phasmo_State_Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+<data name="Phasmo_State_Confirmed" xml:space="preserve"><value>Подтверждено</value></data>
+<data name="Phasmo_State_RuledOut" xml:space="preserve"><value>Исключено</value></data>
+<data name="Phasmo_StillToFind" xml:space="preserve"><value>Осталось найти</value></data>
+<data name="Phasmo_AllFound" xml:space="preserve"><value>Все найдены</value></data>
+<data name="Phasmo_NoEvidenceToFind" xml:space="preserve"><value>Улик для поиска нет</value></data>
+<data name="Phasmo_Out_Lacks" xml:space="preserve"><value>Отсутствует</value></data>
+<data name="Phasmo_Out_Forced" xml:space="preserve"><value>Обязательная улика</value></data>
+<data name="Phasmo_Out_Has" xml:space="preserve"><value>Присутствует</value></data>
+<data name="Phasmo_Out_Count" xml:space="preserve"><value>{0}</value></data>
+<data name="Phasmo_Fits" xml:space="preserve"><value>Подходит</value></data>
+<data name="Phasmo_Matches" xml:space="preserve"><value>Совпадения</value></data>
+<data name="Phasmo_MatchesHelp" xml:space="preserve"><value>Совпадения</value></data>
+<data name="Phasmo_Reset" xml:space="preserve"><value>Сбросить</value></data>
+<data name="Phasmo_ZeroTitle" xml:space="preserve"><value>Нет подходящих призраков</value></data>
+<data name="Phasmo_ZeroHelp" xml:space="preserve"><value>Ни один призрак не соответствует выбранным уликам и настройкам сложности.</value></data>
+<data name="Phasmo_NoGhostsFound" xml:space="preserve"><value>Призраки не найдены.</value></data>
+<data name="Phasmo_NoneLeft" xml:space="preserve"><value>Подходящих призраков не осталось.</value></data>
+<data name="Phasmo_RuledOutGhosts" xml:space="preserve"><value>Исключённые призраки</value></data>
+<data name="Phasmo_PossibleOf" xml:space="preserve"><value>возможных призраков</value></data>
+<data name="Phasmo_General" xml:space="preserve"><value>Общая информация</value></data>
+<data name="Phasmo_Strength" xml:space="preserve"><value>Сильные стороны</value></data>
+<data name="Phasmo_Weakness" xml:space="preserve"><value>Слабости</value></data>
+<data name="Phasmo_Abilities" xml:space="preserve"><value>Уникальные способности</value></data>
+<data name="Phasmo_HuntBehaviour" xml:space="preserve"><value>Поведение во время охоты</value></data>
+<data name="Phasmo_Events" xml:space="preserve"><value>События призрака</value></data>
+<data name="Phasmo_Notes" xml:space="preserve"><value>Дополнительные заметки</value></data>
+<data name="Phasmo_Detection" xml:space="preserve"><value>Обнаружение</value></data>
+<data name="Phasmo_Unverified" xml:space="preserve"><value>Непроверенная информация</value></data>
+<data name="Phasmo_Verified" xml:space="preserve"><value>Проверено: {0}</value></data>
+<data name="Phasmo_Close" xml:space="preserve"><value>Закрыть</value></data>
+<data name="Phasmo_HuntThreshold" xml:space="preserve"><value>Порог начала охоты</value></data>
+<data name="Phasmo_BaseSpeed" xml:space="preserve"><value>Базовая скорость</value></data>
+<data name="Phasmo_ForcedNote" xml:space="preserve"><value>Обязательные улики: {0}</value></data>
+<data name="Phasmo_Difficulty" xml:space="preserve"><value>Сложность</value></data>
+<data name="Phasmo_EvidenceN" xml:space="preserve"><value>Улик: {0}</value></data>
+<data name="Phasmo_Diff_amateur" xml:space="preserve"><value>Любитель</value></data>
+<data name="Phasmo_Diff_intermediate" xml:space="preserve"><value>Средний уровень</value></data>
+<data name="Phasmo_Diff_professional" xml:space="preserve"><value>Профессионал</value></data>
+<data name="Phasmo_Diff_nightmare" xml:space="preserve"><value>Кошмар</value></data>
+<data name="Phasmo_Diff_insanity" xml:space="preserve"><value>Безумие</value></data>
+<data name="Phasmo_Diff_custom" xml:space="preserve"><value>Своя сложность</value></data>
+<data name="Phasmo_CustomCount" xml:space="preserve"><value>Количество улик для своей сложности</value></data>
+<data name="Phasmo_ForcedRule" xml:space="preserve"><value>Учитывать обязательные улики</value></data>
+<data name="Phasmo_ForcedHelp" xml:space="preserve"><value>Обязательные улики всегда присутствуют на контрактах с уменьшенным количеством улик.</value></data>
+<data name="Phasmo_SearchPossible" xml:space="preserve"><value>Поиск возможных призраков</value></data>
+<data name="Phasmo_Sort" xml:space="preserve"><value>Сортировка</value></data>
+<data name="Phasmo_SortName" xml:space="preserve"><value>По имени</value></data>
+<data name="Phasmo_SortMatches" xml:space="preserve"><value>По совпадениям</value></data>
+<data name="Phasmo_KindsLegend" xml:space="preserve"><value>Типы механик</value></data>
+<data name="Phasmo_Kind_Guaranteed" xml:space="preserve"><value>Гарантированная</value></data>
+<data name="Phasmo_Kind_Conditional" xml:space="preserve"><value>Условная</value></data>
+<data name="Phasmo_Kind_Random" xml:space="preserve"><value>Случайная</value></data>
+<data name="Phasmo_Kind_Statistical" xml:space="preserve"><value>Статистическая</value></data>
+<data name="Phasmo_Kind_Other" xml:space="preserve"><value>Другая</value></data>
+<data name="Phasmo_Kind_Guaranteed_Help" xml:space="preserve"><value>Всегда происходит при указанных условиях.</value></data>
+<data name="Phasmo_Kind_Conditional_Help" xml:space="preserve"><value>Происходит только при выполнении определённых условий.</value></data>
+<data name="Phasmo_Kind_Random_Help" xml:space="preserve"><value>Может произойти случайным образом и не является гарантированным.</value></data>
+<data name="Phasmo_Kind_Statistical_Help" xml:space="preserve"><value>Основано на статистических наблюдениях, а не на гарантированном результате.</value></data>
+<data name="Phasmo_Kind_Other_Help" xml:space="preserve"><value>Другие задокументированные механики призраков.</value></data>
+<data name="Phasmo_Ev_emf" xml:space="preserve"><value>Уровень ЭМП 5</value></data>
+<data name="Phasmo_Ev_dots" xml:space="preserve"><value>Проектор D.O.T.S.</value></data>
+<data name="Phasmo_Ev_uv" xml:space="preserve"><value>Ультрафиолет</value></data>
+<data name="Phasmo_Ev_freezing" xml:space="preserve"><value>Низкая температура</value></data>
+<data name="Phasmo_Ev_orb" xml:space="preserve"><value>Призрачный огонёк</value></data>
+<data name="Phasmo_Ev_writing" xml:space="preserve"><value>Записи в книге</value></data>
+<data name="Phasmo_Ev_spiritbox" xml:space="preserve"><value>Радиоприёмник</value></data>
+<data name="Feature_soon" xml:space="preserve"><value>Скоро</value></data>
+<data name="Features_StatusSoon" xml:space="preserve"><value>Функции готовятся</value></data>
+<data name="Features_SoonTitle" xml:space="preserve"><value>Скоро</value></data>
+<data name="Features_SoonLead" xml:space="preserve"><value>Функции для {0} готовятся. Эта страница уже ждёт их.</value></data>
+<data name="Features_SoonHelp" xml:space="preserve"><value>Есть идея, которая помогла бы вашей группе играть в неё? Расскажите администраторам сервера.</value></data>
+<data name="Phasmo_CrossOut" xml:space="preserve"><value>Вычеркнуть {0}</value></data>
+<data name="Phasmo_CrossOutHelp" xml:space="preserve"><value>Вычеркните призрака, которого вы исключили по поведению; нажмите ещё раз, чтобы вернуть.</value></data>
+<data name="Phasmo_MapsTab" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_MapsTitle" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_MapsLead" xml:space="preserve"><value>Выберите карту: официальные укрытия, где появляется каждый проклятый предмет, щиток и советы. Ограниченные версии используют часть карты и могут отличаться.</value></data>
+<data name="Phasmo_MapSize_small" xml:space="preserve"><value>Маленькая</value></data>
+<data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Средняя</value></data>
+<data name="Phasmo_MapSize_large" xml:space="preserve"><value>Большая</value></data>
+<data name="Phasmo_HidingSpots" xml:space="preserve"><value>Укрытия ({0})</value></data>
+<data name="Phasmo_HidingOpen" xml:space="preserve"><value>Открытые укрытия по сложности</value></data>
+<data name="Phasmo_HidingPlayers" xml:space="preserve"><value>На средней сложности и выше 3 или 4 игрока могут открыть ещё одно-два.</value></data>
+<data name="Phasmo_CursedTitle" xml:space="preserve"><value>Проклятые предметы</value></data>
+<data name="Phasmo_Cursed_mirror" xml:space="preserve"><value>Проклятое зеркало</value></data>
+<data name="Phasmo_Cursed_musicbox" xml:space="preserve"><value>Музыкальная шкатулка</value></data>
+<data name="Phasmo_Cursed_ouija" xml:space="preserve"><value>Доска Уиджи</value></data>
+<data name="Phasmo_Cursed_circle" xml:space="preserve"><value>Круг призыва</value></data>
+<data name="Phasmo_Cursed_tarot" xml:space="preserve"><value>Карты Таро</value></data>
+<data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Кукла вуду</value></data>
+<data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Обезьянья лапа</value></data>
+<data name="Phasmo_FuseBox" xml:space="preserve"><value>Щиток</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Его места ещё не добавлены текстом: смотрите план комнат. Схема в фургоне показывает его, кроме сложности «Кошмар» и «Безумие».</value></data>
+<data name="Phasmo_MapTips" xml:space="preserve"><value>Советы</value></data>
+<data name="Phasmo_MapSource" xml:space="preserve"><value>Источник: Phasmophobia Wiki</value></data>
+<data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Данные игры могут быть устаревшими: проверьте вики</value></data>
+<data name="Phasmo_DataCheckOk" xml:space="preserve"><value>Данные игры соответствуют последнему патчу</value></data>
+<data name="Phasmo_DataLatestPatch" xml:space="preserve"><value>Последний патч в Steam:</value></data>
+<data name="Phasmo_DataPatchUnknown" xml:space="preserve"><value>Последний патч сейчас не удалось прочитать из Steam.</value></data>
+<data name="Phasmo_DataStatusCheck" xml:space="preserve"><value>Проверить</value></data>
+<data name="Phasmo_DataStatusOk" xml:space="preserve"><value>Актуально</value></data>
+<data name="Phasmo_Data_ghosts" xml:space="preserve"><value>Призраки</value></data>
+<data name="Phasmo_Data_maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>проверено {0}, версия игры {1}</value></data>
+<data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>не указана</value></data>
+<data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Это видят только администраторы. Данные встроены в бота: после патча сравните их с вики и попросите обновление, если что-то изменилось.</value></data>
+<data name="Phasmo_MapPlan" xml:space="preserve"><value>План комнат</value></data>
+<data name="Util_Title" xml:space="preserve"><value>Гранаты</value></data>
+<data name="Util_Lead" xml:space="preserve"><value>Видео с лайнапами с сервера по карте, стороне, гранате и месту падения.</value></data>
+<data name="Util_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Util_AllMaps" xml:space="preserve"><value>Все карты</value></data>
+<data name="Util_Side" xml:space="preserve"><value>Сторона</value></data>
+<data name="Util_AnySide" xml:space="preserve"><value>Любая сторона</value></data>
+<data name="Util_Kind" xml:space="preserve"><value>Граната</value></data>
+<data name="Util_AnyKind" xml:space="preserve"><value>Любая граната</value></data>
+<data name="Util_Kind_Smoke" xml:space="preserve"><value>Дым</value></data>
+<data name="Util_Kind_Flash" xml:space="preserve"><value>Флешка</value></data>
+<data name="Util_Kind_Molotov" xml:space="preserve"><value>Молотов</value></data>
+<data name="Util_Kind_Grenade" xml:space="preserve"><value>Осколочная</value></data>
+<data name="Util_Kind_Decoy" xml:space="preserve"><value>Обманка</value></data>
+<data name="Util_Landing" xml:space="preserve"><value>Куда падает</value></data>
+<data name="Util_From" xml:space="preserve"><value>Откуда кидать</value></data>
+<data name="Util_FromValue" xml:space="preserve"><value>Откуда: {0}</value></data>
+<data name="Util_PositionHint" xml:space="preserve"><value>Выберите из списка или введите новое название</value></data>
+<data name="Util_Search" xml:space="preserve"><value>Поиск позиций</value></data>
+<data name="Util_Filter" xml:space="preserve"><value>Фильтр</value></data>
+<data name="Util_None" xml:space="preserve"><value>Здесь пока нет лайнапов.</value></data>
+<data name="Util_Watch" xml:space="preserve"><value>Смотреть</value></data>
+<data name="Util_Open" xml:space="preserve"><value>Открыть ссылку</value></data>
+<data name="Util_Edit" xml:space="preserve"><value>Изменить</value></data>
+<data name="Util_Unsorted" xml:space="preserve"><value>Разобрать</value></data>
+<data name="Util_UnsortedHelp" xml:space="preserve"><value>Видео, найденные в каналах карт. Посмотрите и укажите сторону, гранату и место падения. Помочь может любой.</value></data>
+<data name="Util_Message" xml:space="preserve"><value>Сообщение</value></data>
+<data name="Util_MoreUnsorted" xml:space="preserve"><value>Ещё {0} после этих.</value></data>
+<data name="Util_AddTitle" xml:space="preserve"><value>Добавить лайнап</value></data>
+<data name="Util_AddHelp" xml:space="preserve"><value>Вставьте ссылку TikTok или Instagram. Новые названия позиций сохраняются для карты, чтобы другие могли их выбрать. В Discord: /utility add.</value></data>
+<data name="Util_Link" xml:space="preserve"><value>Ссылка на видео</value></data>
+<data name="Util_AddButton" xml:space="preserve"><value>Добавить</value></data>
+<data name="Util_Add_Added" xml:space="preserve"><value>Лайнап добавлен</value></data>
+<data name="Util_Add_Duplicate" xml:space="preserve"><value>Это видео уже есть в библиотеке</value></data>
+<data name="Util_Add_Dead" xml:space="preserve"><value>Это видео больше недоступно</value></data>
+<data name="Util_Add_NotAVideo" xml:space="preserve"><value>Это не ссылка на видео TikTok или Instagram</value></data>
+<data name="Util_Add_MissingDetails" xml:space="preserve"><value>Укажите карту, сторону, гранату и место падения</value></data>
+<data name="Util_Saved" xml:space="preserve"><value>Лайнап сохранён</value></data>
+<data name="Util_Removed" xml:space="preserve"><value>Лайнап убран</value></data>
+<data name="Util_ScanTitle" xml:space="preserve"><value>Сканировать каналы карт</value></data>
+<data name="Util_ScanHelp" xml:space="preserve"><value>Это видят только администраторы. Читает каналы карт, выбранные выше, проверяет каждую ссылку TikTok и Instagram и сохраняет рабочие в «Разобрать» с картой канала. Ссылки, которые уже есть в библиотеке, пропускаются.</value></data>
+<data name="Util_ScanCategory" xml:space="preserve"><value>Категория</value></data>
+<data name="Util_ScanButton" xml:space="preserve"><value>Сканировать</value></data>
+<data name="Util_ScanRunning" xml:space="preserve"><value>Сканирование…</value></data>
+<data name="Util_ScanDone" xml:space="preserve"><value>Последнее сканирование</value></data>
+<data name="Util_ScanCounts" xml:space="preserve"><value>{0} каналов, {1} ссылок: добавлено {2}, мёртвых {3}, уже известных {4}, непроверенных {5}</value></data>
+<data name="Util_ScanStarted" xml:space="preserve"><value>Сканирование началось</value></data>
+<data name="Util_ScanStartedHelp" xml:space="preserve"><value>Обновите страницу, чтобы увидеть прогресс. Найденные видео появятся в «Разобрать».</value></data>
+<data name="Util_ScanNotStarted" xml:space="preserve"><value>Каналы карт не выбраны, или сканирование уже идёт</value></data>
+<data name="Util_Close" xml:space="preserve"><value>Закрыть</value></data>
+<data name="Util_Video" xml:space="preserve"><value>Видео с лайнапом</value></data>
+<data name="Util_ChannelsTitle" xml:space="preserve"><value>Каналы карт</value></data>
+<data name="Util_ChannelsHelp" xml:space="preserve"><value>Это видят только администраторы. Выберите канал с лайнапами каждой карты или создайте его. Ссылки, отправленные туда, добавляются для этой карты сами (бот ставит ✅), а сканирование читает эти каналы.</value></data>
+<data name="Util_ChannelsGuessed" xml:space="preserve"><value>Пока ничего не сохранено: каналы ниже угаданы по названиям. Проверьте и нажмите «Сохранить».</value></data>
+<data name="Util_NoChannel" xml:space="preserve"><value>Без канала</value></data>
+<data name="Util_CreateChannel" xml:space="preserve"><value>Создать</value></data>
+<data name="Util_CreateIn" xml:space="preserve"><value>Создавать новые каналы в</value></data>
+<data name="Util_NoCategory" xml:space="preserve"><value>Без категории</value></data>
+<data name="Util_OtherMap" xml:space="preserve"><value>Название другой карты</value></data>
+<data name="Util_OtherMapChannel" xml:space="preserve"><value>Канал для другой карты</value></data>
+<data name="Util_SaveChannels" xml:space="preserve"><value>Сохранить</value></data>
+<data name="Util_ChannelsSaved" xml:space="preserve"><value>Каналы карт сохранены: {0}</value></data>
+<data name="Util_ChannelCreated" xml:space="preserve"><value>Создан {0} и выбран каналом карты</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Сначала сохраните каналы карт выше: сканирование читает именно их.</value></data>
+<data name="Feature_ghosts" xml:space="preserve"><value>База призраков</value></data>
+<data name="Feature_finder" xml:space="preserve"><value>Поиск улик</value></data>
+<data name="Feature_maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Feature_week" xml:space="preserve"><value>Киберспорт этой недели</value></data>
+<data name="Feature_utility" xml:space="preserve"><value>Лайнапы гранат</value></data>
+<data name="Phasmo_DataDismiss" xml:space="preserve"><value>Скрыть до следующего патча</value></data>
+<data name="Phasmo_Status" xml:space="preserve"><value>{0} призраков, поиск улик и {1} карт</value></data>
+<data name="Phasmo_FactSize" xml:space="preserve"><value>Размер</value></data>
+<data name="Phasmo_FactFloors" xml:space="preserve"><value>Этажи</value></data>
+<data name="Phasmo_FactRooms" xml:space="preserve"><value>Комнаты</value></data>
+<data name="Phasmo_FactHiding" xml:space="preserve"><value>Укрытия</value></data>
+<data name="Phasmo_ZoomHint" xml:space="preserve"><value>Нажмите на изображение, чтобы увеличить</value></data>
+<data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Предыдущее изображение</value></data>
+<data name="Phasmo_ZoomNext" xml:space="preserve"><value>Следующее изображение</value></data>
+<data name="Phasmo_ZoomClose" xml:space="preserve"><value>Закрыть</value></data>
+<data name="Util_LineupsTab" xml:space="preserve"><value>Лайнапы</value></data>
+<data name="Util_PositionsTab" xml:space="preserve"><value>Позиции</value></data>
+<data name="Util_PositionsLead" xml:space="preserve"><value>Места падения и броска для каждой карты: названия на трёх языках и где они на карте.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Откройте позицию (или «Новая позиция»), затем нажимайте на карте, чтобы поставить точки вокруг неё, или проведите для прямоугольника, и нажмите «Сохранить». Когда ничего не открыто, нажмите на форму, чтобы открыть её позицию. Добавлять и менять позиции может любой, убирать — администраторы.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Нажимайте, чтобы ставить точки вокруг места (минимум 3), или проведите для прямоугольника; «Отменить точку» убирает последнюю.</value></data>
+<data name="Util_NewPosition" xml:space="preserve"><value>Новая позиция</value></data>
+<data name="Util_OnMap" xml:space="preserve"><value>На карте</value></data>
+<data name="Util_UsedBy" xml:space="preserve"><value>Лайнапов: {0}</value></data>
+<data name="Util_AreaSet" xml:space="preserve"><value>Область на карте задана.</value></data>
+<data name="Util_AreaNone" xml:space="preserve"><value>Области на карте пока нет.</value></data>
+<data name="Util_ClearArea" xml:space="preserve"><value>Убрать область</value></data>
+<data name="Util_HidePosition" xml:space="preserve"><value>Скрыть</value></data>
+<data name="Util_PositionNeedsName" xml:space="preserve"><value>Введите английское название</value></data>
+<data name="Util_PositionExists" xml:space="preserve"><value>{0} уже есть на этой карте</value></data>
+<data name="Util_PositionSaved" xml:space="preserve"><value>{0} сохранено</value></data>
+<data name="Util_PositionRemoved" xml:space="preserve"><value>{0} убрано</value></data>
+<data name="Util_MapImageTitle" xml:space="preserve"><value>Изображение карты {0}</value></data>
+<data name="Util_MapImageHelp" xml:space="preserve"><value>Это видят только администраторы. Загрузите вид карты сверху (хорошо подходит радар): PNG, JPEG или WebP до 4 МБ. Области хранятся как части изображения, поэтому при замене используйте тот же вид.</value></data>
+<data name="Util_MapImageUpload" xml:space="preserve"><value>Загрузить</value></data>
+<data name="Util_MapImageSaved" xml:space="preserve"><value>Изображение карты сохранено</value></data>
+<data name="Util_MapImageRemoved" xml:space="preserve"><value>Изображение карты убрано</value></data>
+<data name="Util_MapImageInvalid" xml:space="preserve"><value>Выберите изображение PNG, JPEG или WebP до 4 МБ</value></data>
+<data name="Util_NoMapImage" xml:space="preserve"><value>Для этой карты пока нет изображения.</value></data>
+<data name="Util_NoMapImageAdmin" xml:space="preserve"><value>Для этой карты пока нет изображения — загрузите его ниже.</value></data>
+<data name="Util_NotOnMap" xml:space="preserve"><value>Пока не на карте:</value></data>
+<data name="Util_MapHelp" xml:space="preserve"><value>Нажмите на место, чтобы увидеть его лайнапы; ещё раз — чтобы увидеть все.</value></data>
+<data name="Util_ShowAll" xml:space="preserve"><value>Показать все</value></data>
+<data name="Util_ShowOnMap" xml:space="preserve"><value>На карте</value></data>
+<data name="Util_UndoDot" xml:space="preserve"><value>Отменить точку</value></data>
+<data name="Util_AreaFew" xml:space="preserve"><value>Для формы нужно минимум 3 точки.</value></data>
+<data name="Util_PickOnMap" xml:space="preserve"><value>Выбор на карте</value></data>
+<data name="Util_PickLanding" xml:space="preserve"><value>Куда падает</value></data>
+<data name="Util_PickFrom" xml:space="preserve"><value>Откуда кидать</value></data>
+<data name="Util_PinLanding" xml:space="preserve"><value>Падает</value></data>
+<data name="Util_PinFrom" xml:space="preserve"><value>Откуда</value></data>
+<data name="Util_PickHint" xml:space="preserve"><value>Нажмите на карте, куда падает граната, затем откуда её бросают — будет выбрана позиция в этом месте.</value></data>
+<data name="Util_PickMiss" xml:space="preserve"><value>В этом месте нет позиции. Нарисуйте её на вкладке «Позиции» или введите название.</value></data>
+<data name="Dota_GamesTab" xml:space="preserve"><value>Последние игры</value></data>
+<data name="Dota_GamesTitle" xml:space="preserve"><value>Мои последние 20 игр</value></data>
+<data name="Dota_GamesLead" xml:space="preserve"><value>Ваши последние игры Dota 2 всех типов. Фильтр показывает только рейтинговые, обычные, турбо или другие игры. Обновляется вместе с карточкой статистики.</value></data>
+<data name="Dota_GamesEmpty" xml:space="preserve"><value>Игр пока нет. Включите показ статистики на вкладке «Ваша игровая статистика» или нажмите там «Обновить мою статистику».</value></data>
+</root>

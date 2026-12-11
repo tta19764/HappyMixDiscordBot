@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Logs_Lead" xml:space="preserve"><value>What HappyMix did in this server: commands, Discord activity, scheduled posts and problems. Only administrators see this.</value></data>
+<data name="Logs_AdminsOnlyText" xml:space="preserve"><value>Only Discord administrators of this server can read its logs.</value></data>
+<data name="Logs_Level" xml:space="preserve"><value>Level</value></data>
+<data name="Logs_Filter_info" xml:space="preserve"><value>Everything</value></data>
+<data name="Logs_Filter_warning" xml:space="preserve"><value>Warnings and errors</value></data>
+<data name="Logs_Filter_error" xml:space="preserve"><value>Errors only</value></data>
+<data name="Logs_Filter_debug" xml:space="preserve"><value>Everything, with routine runs</value></data>
+<data name="Logs_AreaLabel" xml:space="preserve"><value>Area</value></data>
+<data name="Logs_AllAreas" xml:space="preserve"><value>All areas</value></data>
+<data name="Logs_Area_commands" xml:space="preserve"><value>Actions</value></data>
+<data name="Logs_Area_discord" xml:space="preserve"><value>Discord</value></data>
+<data name="Logs_Area_jobs" xml:space="preserve"><value>Scheduled</value></data>
+<data name="Logs_Area_dashboard" xml:space="preserve"><value>Dashboard</value></data>
+<data name="Logs_Area_integrations" xml:space="preserve"><value>Integrations</value></data>
+<data name="Logs_Area_system" xml:space="preserve"><value>System</value></data>
+<data name="Logs_Range" xml:space="preserve"><value>Period</value></data>
+<data name="Logs_Range_1h" xml:space="preserve"><value>Last hour</value></data>
+<data name="Logs_Range_24h" xml:space="preserve"><value>Last 24 hours</value></data>
+<data name="Logs_Range_7d" xml:space="preserve"><value>Last 7 days</value></data>
+<data name="Logs_Range_all" xml:space="preserve"><value>Everything kept</value></data>
+<data name="Logs_Search" xml:space="preserve"><value>Search</value></data>
+<data name="Logs_SearchPlaceholder" xml:space="preserve"><value>Command, error, user id…</value></data>
+<data name="Logs_IncludeBotWide" xml:space="preserve"><value>Include bot-wide entries (owners only)</value></data>
+<data name="Logs_Apply" xml:space="preserve"><value>Show</value></data>
+<data name="Logs_Export" xml:space="preserve"><value>Download CSV</value></data>
+<data name="Logs_Live" xml:space="preserve"><value>Live</value></data>
+<data name="Logs_LiveHelp" xml:space="preserve"><value>New entries appear every 10 seconds</value></data>
+<data name="Logs_Retention" xml:space="preserve"><value>Logs are kept for 14 days.</value></data>
+<data name="Logs_Empty" xml:space="preserve"><value>Nothing logged for these filters yet.</value></data>
+<data name="Logs_ShowOlder" xml:space="preserve"><value>Show older</value></data>
+<data name="Logs_Level_info" xml:space="preserve"><value>Info</value></data>
+<data name="Logs_Level_warning" xml:space="preserve"><value>Warning</value></data>
+<data name="Logs_Level_error" xml:space="preserve"><value>Error</value></data>
+<data name="Logs_Level_debug" xml:space="preserve"><value>Routine</value></data>
+<data name="Logs_Time" xml:space="preserve"><value>Time</value></data>
+<data name="Logs_Source" xml:space="preserve"><value>Source</value></data>
+<data name="Logs_User" xml:space="preserve"><value>User</value></data>
+<data name="Logs_Scope" xml:space="preserve"><value>Scope</value></data>
+<data name="Logs_BotWide" xml:space="preserve"><value>Bot-wide, not tied to a server</value></data>
+<data name="Logs_Details" xml:space="preserve"><value>Details</value></data>
+<data name="Logs_Error" xml:space="preserve"><value>Error</value></data>
+</root>

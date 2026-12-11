@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Features_Lead" xml:space="preserve"><value>Функції для окремих ігор на цьому сервері. Виберіть гру, щоб побачити свою статистику та її інструменти.</value></data>
+<data name="Features_MyStats" xml:space="preserve"><value>Ваша ігрова статистика</value></data>
+<data name="Features_MyStatsLead" xml:space="preserve"><value>Ті самі картки, які ваші групи бачать на вкладці «Статистика». Перемикач тут змінює вибір усюди.</value></data>
+<data name="Features_Cs2Soon" xml:space="preserve"><value>Більше функцій для CS2 з'явиться згодом. Ваша статистика CS2 — вище й на вкладці «Статистика» груп, які грають у CS2.</value></data>
+<data name="Meta_Lead" xml:space="preserve"><value>Герої з найкращим відсотком перемог на кожній лінії в нещодавніх публічних матчах, за даними OpenDota. На кожній лінії враховано всіх, хто там грав, і керрі, і підтримку.</value></data>
+<data name="Meta_Updated" xml:space="preserve"><value>Оновлено {0}</value></data>
+<data name="Meta_Games" xml:space="preserve"><value>{0} ігор</value></data>
+<data name="Meta_Source" xml:space="preserve"><value>У рейтинг потрапляють лише герої, яких грали щонайменше в 0,5% ігор лінії, тож рідкісні випадкові піки не заважають. Дані оновлюються кожні кілька годин.</value></data>
+<data name="Meta_Failed" xml:space="preserve"><value>Не вдалося завантажити мету з OpenDota.</value></data>
+<data name="Meta_Stale" xml:space="preserve"><value>OpenDota не відповів; показано старіші дані.</value></data>
+<data name="Meta_Posting" xml:space="preserve"><value>Публікація в Discord</value></data>
+<data name="Meta_ChannelIs" xml:space="preserve"><value>Публікації надходять у {0}.</value></data>
+<data name="Meta_NoChannel" xml:space="preserve"><value>Канал ще не вибрано.</value></data>
+<data name="Meta_LastPosted" xml:space="preserve"><value>востаннє опубліковано {0}</value></data>
+<data name="Meta_Channel" xml:space="preserve"><value>Канал</value></data>
+<data name="Meta_ChooseChannel" xml:space="preserve"><value>Виберіть канал</value></data>
+<data name="Meta_Schedule" xml:space="preserve"><value>Публікувати автоматично</value></data>
+<data name="Meta_Schedule_Off" xml:space="preserve"><value>Вимкнено (лише «Опублікувати зараз»)</value></data>
+<data name="Meta_Schedule_Daily" xml:space="preserve"><value>Щодня</value></data>
+<data name="Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Кожні два дні</value></data>
+<data name="Meta_Schedule_Weekly" xml:space="preserve"><value>Раз на тиждень</value></data>
+<data name="Meta_Day" xml:space="preserve"><value>День</value></data>
+<data name="Meta_Hour" xml:space="preserve"><value>З</value></data>
+<data name="Meta_ScheduleHelp" xml:space="preserve"><value>Час за {0}. Запланована публікація виходить протягом години після вибраного часу.</value></data>
+<data name="Meta_CreateChannel" xml:space="preserve"><value>Створити #dota-meta</value></data>
+<data name="Meta_PostNow" xml:space="preserve"><value>Опублікувати зараз</value></data>
+<data name="Meta_Saved" xml:space="preserve"><value>Налаштування мети збережено</value></data>
+<data name="Meta_Posted" xml:space="preserve"><value>Мету опубліковано</value></data>
+<data name="Meta_ChannelCreated" xml:space="preserve"><value>Канал {0} створено й вибрано для мети</value></data>
+<data name="Meta_ChannelFailed" xml:space="preserve"><value>Discord не створив канал ({0}). HappyMix потрібен дозвіл «Керувати каналами».</value></data>
+<data name="Meta_NoGuild" xml:space="preserve"><value>HappyMix зараз не бачить цей сервер.</value></data>
+<data name="Meta_ChannelTopic" xml:space="preserve"><value>Мета-герої Dota 2 за лініями від HappyMix</value></data>
+<data name="Meta_Err_Schedule" xml:space="preserve"><value>Виберіть правильний розклад, день і годину.</value></data>
+<data name="Meta_Err_Channel" xml:space="preserve"><value>Спершу виберіть або створіть канал.</value></data>
+<data name="Meta_Count" xml:space="preserve"><value>Героїв на лінію</value></data>
+<data name="Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
+<data name="Meta_SearchTitle" xml:space="preserve"><value>Dota 2 · Мета-герої</value></data>
+<data name="Meta_SearchLead" xml:space="preserve"><value>Відсоток перемог і виборів героїв у рейтингових іграх All Pick за даними STRATZ. Виберіть патч, роль і ранг, які вас цікавлять.</value></data>
+<data name="Meta_Search" xml:space="preserve"><value>Пошук мети</value></data>
+<data name="Meta_PatchLabel" xml:space="preserve"><value>Ігри</value></data>
+<data name="Meta_Patch_Current" xml:space="preserve"><value>Поточний патч</value></data>
+<data name="Meta_Role" xml:space="preserve"><value>Роль</value></data>
+<data name="Meta_Position_0" xml:space="preserve"><value>Будь-яка роль</value></data>
+<data name="Meta_Position_1" xml:space="preserve"><value>Поз. 1 · Керрі</value></data>
+<data name="Meta_Position_2" xml:space="preserve"><value>Поз. 2 · Мідер</value></data>
+<data name="Meta_Position_3" xml:space="preserve"><value>Поз. 3 · Офлейн</value></data>
+<data name="Meta_Position_4" xml:space="preserve"><value>Поз. 4 · Роумер</value></data>
+<data name="Meta_Position_5" xml:space="preserve"><value>Поз. 5 · Повна підтримка</value></data>
+<data name="Meta_RankLabel" xml:space="preserve"><value>Ранг</value></data>
+<data name="Meta_Rank_All" xml:space="preserve"><value>Усі ранги</value></data>
+<data name="Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Вісник – Вартовий</value></data>
+<data name="Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Лицар – Герой</value></data>
+<data name="Meta_Rank_LegendAncient" xml:space="preserve"><value>Легенда – Володар</value></data>
+<data name="Meta_Rank_DivineImmortal" xml:space="preserve"><value>Божество – Титан</value></data>
+<data name="Meta_SortLabel" xml:space="preserve"><value>Порядок</value></data>
+<data name="Meta_Sort_Score" xml:space="preserve"><value>Мета-оцінка</value></data>
+<data name="Meta_Sort_WinRate" xml:space="preserve"><value>Відсоток перемог</value></data>
+<data name="Meta_Sort_PickRate" xml:space="preserve"><value>Частота вибору</value></data>
+<data name="Meta_SortWinRateHelp" xml:space="preserve"><value>Частка цих ігор, які герой виграв</value></data>
+<data name="Meta_SortPickRateHelp" xml:space="preserve"><value>Частка матчів, у яких героя вибрали на цю роль</value></data>
+<data name="Meta_Wins" xml:space="preserve"><value>перемог</value></data>
+<data name="Meta_Picks" xml:space="preserve"><value>виборів</value></data>
+<data name="Meta_Scope" xml:space="preserve"><value>{0} матчів із {1} · оновлено {2}</value></data>
+<data name="Meta_SearchHelp" xml:space="preserve"><value>Мета-оцінка — це відсоток перемог з урахуванням кількості ігор (нижня межа 95% інтервалу), тож сильні й популярні герої йдуть першими, а випадкові рідкісні піки — ні. Героїв, яких грали менше ніж у 0,25% ігор, не враховано. Результати оновлюються щогодини.</value></data>
+<data name="Meta_SearchFailed" xml:space="preserve"><value>Не вдалося завантажити мету зі STRATZ; нижче — мета за лініями з OpenDota.</value></data>
+<data name="Meta_PostByRole" xml:space="preserve"><value>Публікація показує позиції 1–5 з вибраними вище іграми, рангом і порядком.</value></data>
+<data name="Meta_PostByLane" xml:space="preserve"><value>Публікація показує безпечну, середню й складну лінії з OpenDota.</value></data>
+<data name="Features_Games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Features_SearchGames" xml:space="preserve"><value>Знайти гру</value></data>
+<data name="Features_View" xml:space="preserve"><value>Показати як</value></data>
+<data name="Features_ViewCards" xml:space="preserve"><value>Картки</value></data>
+<data name="Features_ViewTable" xml:space="preserve"><value>Таблиця</value></data>
+<data name="Features_ViewList" xml:space="preserve"><value>Список</value></data>
+<data name="Features_NoGames" xml:space="preserve"><value>Немає ігор за вашим запитом.</value></data>
+<data name="Features_Game" xml:space="preserve"><value>Гра</value></data>
+<data name="Features_Available" xml:space="preserve"><value>Функції</value></data>
+<data name="Features_Status" xml:space="preserve"><value>Стан</value></data>
+<data name="Features_ListHelp" xml:space="preserve"><value>Нові ігри з'являтимуться тут, коли отримають функції.</value></data>
+<data name="Features_AllGames" xml:space="preserve"><value>Усі ігри</value></data>
+<data name="Features_MoreSoon" xml:space="preserve"><value>Більше функцій згодом</value></data>
+<data name="Features_StatusSharing" xml:space="preserve"><value>Ви ділитеся статистикою</value></data>
+<data name="Features_StatusNotSharing" xml:space="preserve"><value>Вашу статистику приховано</value></data>
+<data name="Features_StatusMeta" xml:space="preserve"><value>Публікації мети: {0}</value></data>
+<data name="Features_StatusMetaOff" xml:space="preserve"><value>Публікації мети вимкнено</value></data>
+<data name="Features_StatusCs2Off" xml:space="preserve"><value>Статистиці CS2 потрібен ключ FACEIT</value></data>
+<data name="Feature_stats" xml:space="preserve"><value>Ваша статистика</value></data>
+<data name="Feature_meta" xml:space="preserve"><value>Мета-герої</value></data>
+<data name="Feature_recaps" xml:space="preserve"><value>Спільні ігри</value></data>
+<data name="Feature_digest" xml:space="preserve"><value>Підсумок тижня</value></data>
+<data name="Meta_Tab" xml:space="preserve"><value>Мета-герої</value></data>
+<data name="Meta_MinPick" xml:space="preserve"><value>Вибирають щонайменше</value></data>
+<data name="Meta_MinPick_Any" xml:space="preserve"><value>Будь-яка частота</value></data>
+<data name="Meta_MinPick_N" xml:space="preserve"><value>{0}% матчів</value></data>
+<data name="Meta_ExplainTitle" xml:space="preserve"><value>Як працює мета-оцінка</value></data>
+<data name="Meta_Explain1" xml:space="preserve"><value>Сам відсоток перемог вводить в оману: герой, що виграв 60 зі 100 ігор, виглядає кращим за того, хто виграв 5 400 з 10 000 (54%), але 100 ігор можуть бути випадковістю. Мета-оцінка показує, яким щонайменше є відсоток перемог з урахуванням кількості ігор.</value></data>
+<data name="Meta_Explain2" xml:space="preserve"><value>Технічно це нижня межа 95% інтервалу Вілсона: 60 зі 100 дає близько 50,2, а 5 400 з 10 000 — близько 53,0, тож перевірений герой стоїть вище. Чим більше ігор, тим ближче оцінка до справжнього відсотка перемог.</value></data>
+<data name="Meta_Explain3" xml:space="preserve"><value>Частота вибору — частка матчів, де героя грали на вибраній ролі. «Вибирають щонайменше» приховує ситуативних героїв, наприклад офлейнерів, яких беруть менше ніж в 1% ігор, навіть якщо їхні показники гарні. За замовчуванням — 1%.</value></data>
+<data name="Meta_Explain4" xml:space="preserve"><value>Дані: STRATZ, лише рейтингові ігри All Pick. «Поточний патч» рахується з першого повного дня після виходу патча. Результати зберігаються на годину, тож зміна порядку чи частоти вибору не робить нового запиту до STRATZ.</value></data>
+<data name="Phasmo_Distinctive" xml:space="preserve"><value>Характерна риса</value></data>
+<data name="Meta_BuildsFor" xml:space="preserve"><value>Збірки для {0}</value></data>
+<data name="Meta_BuildsStratz" xml:space="preserve"><value>Збірки предметів, умінь і талантів на STRATZ</value></data>
+<data name="Meta_BuildsD2pt" xml:space="preserve"><value>Збірки гравців з високим MMR і професіоналів на Dota2ProTracker</value></data>
+<data name="Meta_BuildsHelp" xml:space="preserve"><value>STRATZ і D2PT біля кожного героя відкривають його актуальні збірки.</value></data>
+<data name="Buy_Option_0" xml:space="preserve"><value>Готовий купити</value></data>
+<data name="Buy_Option_1" xml:space="preserve"><value>Можливо, куплю</value></data>
+<data name="Buy_Option_2" xml:space="preserve"><value>Уже маю</value></data>
+<data name="Buy_Option_3" xml:space="preserve"><value>Не купуватиму</value></data>
+<data name="Buy_Badge" xml:space="preserve"><value>Купівля</value></data>
+<data name="Buy_Start" xml:space="preserve"><value>Запитати, хто купить гру</value></data>
+<data name="Buy_Lead" xml:space="preserve"><value>Дізнайтеся, хто готовий придбати гру, перш ніж планувати навколо неї.</value></data>
+<data name="Buy_GameMissing" xml:space="preserve"><value>Введіть назву гри або вставте посилання на неї в Steam.</value></data>
+<data name="Buy_SteamHelp" xml:space="preserve"><value>учасники, які мають гру в імпортованій бібліотеці Steam, автоматично отримують «Уже маю», також після наступного імпорту.</value></data>
+<data name="Phasmo_GhostsTab" xml:space="preserve"><value>База привидів</value></data>
+<data name="Phasmo_FinderTab" xml:space="preserve"><value>Пошук привидів</value></data>
+<data name="Phasmo_Evidence" xml:space="preserve"><value>Докази</value></data>
+<data name="Phasmo_Forced" xml:space="preserve"><value>Обов'язковий</value></data>
+<data name="Phasmo_Extra" xml:space="preserve"><value>Додатковий</value></data>
+<data name="Phasmo_GhostsTitle" xml:space="preserve"><value>База привидів</value></data>
+<data name="Phasmo_GhostsLead" xml:space="preserve"><value>Досліджуйте характеристики привидів та визначайте їх за унікальними особливостями.</value></data>
+<data name="Phasmo_SearchGhosts" xml:space="preserve"><value>Пошук привидів...</value></data>
+<data name="Phasmo_Details" xml:space="preserve"><value>Детальніше</value></data>
+<data name="Phasmo_Hunts" xml:space="preserve"><value>Поріг початку полювання</value></data>
+<data name="Phasmo_Speed" xml:space="preserve"><value>Базова швидкість</value></data>
+<data name="Phasmo_DistinctiveHelp" xml:space="preserve"><value>Привид має унікальну поведінку, за якою його можна розпізнати.</value></data>
+<data name="Phasmo_FinderTitle" xml:space="preserve"><value>Пошук привидів</value></data>
+<data name="Phasmo_FinderLead" xml:space="preserve"><value>Використовуйте інтерактивний інструмент, щоб звузити коло можливих привидів на основі доказів і рівня складності.</value></data>
+<data name="Phasmo_NeedsScript" xml:space="preserve"><value>Для використання пошуку привидів потрібен JavaScript.</value></data>
+<data name="Phasmo_EvidenceHelp" xml:space="preserve"><value>Виберіть знайдені або виключені докази.</value></data>
+<data name="Phasmo_State_Unknown" xml:space="preserve"><value>Невідомо</value></data>
+<data name="Phasmo_State_Confirmed" xml:space="preserve"><value>Підтверджено</value></data>
+<data name="Phasmo_State_RuledOut" xml:space="preserve"><value>Виключено</value></data>
+<data name="Phasmo_StillToFind" xml:space="preserve"><value>Залишилося знайти</value></data>
+<data name="Phasmo_AllFound" xml:space="preserve"><value>Усі знайдено</value></data>
+<data name="Phasmo_NoEvidenceToFind" xml:space="preserve"><value>Доказів для пошуку немає</value></data>
+<data name="Phasmo_Out_Lacks" xml:space="preserve"><value>Відсутній</value></data>
+<data name="Phasmo_Out_Forced" xml:space="preserve"><value>Обов'язковий доказ</value></data>
+<data name="Phasmo_Out_Has" xml:space="preserve"><value>Присутній</value></data>
+<data name="Phasmo_Out_Count" xml:space="preserve"><value>{0}</value></data>
+<data name="Phasmo_Fits" xml:space="preserve"><value>Підходить</value></data>
+<data name="Phasmo_Matches" xml:space="preserve"><value>Збіги</value></data>
+<data name="Phasmo_MatchesHelp" xml:space="preserve"><value>Збіги</value></data>
+<data name="Phasmo_Reset" xml:space="preserve"><value>Скинути</value></data>
+<data name="Phasmo_ZeroTitle" xml:space="preserve"><value>Немає можливих привидів</value></data>
+<data name="Phasmo_ZeroHelp" xml:space="preserve"><value>Жоден привид не відповідає поточним доказам і налаштуванням складності.</value></data>
+<data name="Phasmo_NoGhostsFound" xml:space="preserve"><value>Привидів не знайдено.</value></data>
+<data name="Phasmo_NoneLeft" xml:space="preserve"><value>Не залишилося відповідних привидів.</value></data>
+<data name="Phasmo_RuledOutGhosts" xml:space="preserve"><value>Виключені привиди</value></data>
+<data name="Phasmo_PossibleOf" xml:space="preserve"><value>можливих привидів</value></data>
+<data name="Phasmo_General" xml:space="preserve"><value>Загальна інформація</value></data>
+<data name="Phasmo_Strength" xml:space="preserve"><value>Сильні сторони</value></data>
+<data name="Phasmo_Weakness" xml:space="preserve"><value>Слабкі сторони</value></data>
+<data name="Phasmo_Abilities" xml:space="preserve"><value>Унікальні здібності</value></data>
+<data name="Phasmo_HuntBehaviour" xml:space="preserve"><value>Поведінка під час полювання</value></data>
+<data name="Phasmo_Events" xml:space="preserve"><value>Події привида</value></data>
+<data name="Phasmo_Notes" xml:space="preserve"><value>Додаткові примітки</value></data>
+<data name="Phasmo_Detection" xml:space="preserve"><value>Виявлення</value></data>
+<data name="Phasmo_Unverified" xml:space="preserve"><value>Неперевірена інформація</value></data>
+<data name="Phasmo_Verified" xml:space="preserve"><value>Перевірено: {0}</value></data>
+<data name="Phasmo_Close" xml:space="preserve"><value>Закрити</value></data>
+<data name="Phasmo_HuntThreshold" xml:space="preserve"><value>Поріг початку полювання</value></data>
+<data name="Phasmo_BaseSpeed" xml:space="preserve"><value>Базова швидкість</value></data>
+<data name="Phasmo_ForcedNote" xml:space="preserve"><value>Обов'язкові докази: {0}</value></data>
+<data name="Phasmo_Difficulty" xml:space="preserve"><value>Складність</value></data>
+<data name="Phasmo_EvidenceN" xml:space="preserve"><value>Доказів: {0}</value></data>
+<data name="Phasmo_Diff_amateur" xml:space="preserve"><value>Аматор</value></data>
+<data name="Phasmo_Diff_intermediate" xml:space="preserve"><value>Середній рівень</value></data>
+<data name="Phasmo_Diff_professional" xml:space="preserve"><value>Професіонал</value></data>
+<data name="Phasmo_Diff_nightmare" xml:space="preserve"><value>Кошмар</value></data>
+<data name="Phasmo_Diff_insanity" xml:space="preserve"><value>Божевілля</value></data>
+<data name="Phasmo_Diff_custom" xml:space="preserve"><value>Власна складність</value></data>
+<data name="Phasmo_CustomCount" xml:space="preserve"><value>Кількість доказів для власної складності</value></data>
+<data name="Phasmo_ForcedRule" xml:space="preserve"><value>Враховувати обов'язкові докази</value></data>
+<data name="Phasmo_ForcedHelp" xml:space="preserve"><value>Обов'язкові докази завжди присутні в контрактах зі зменшеною кількістю доказів.</value></data>
+<data name="Phasmo_SearchPossible" xml:space="preserve"><value>Пошук можливих привидів</value></data>
+<data name="Phasmo_Sort" xml:space="preserve"><value>Сортування</value></data>
+<data name="Phasmo_SortName" xml:space="preserve"><value>За ім'ям</value></data>
+<data name="Phasmo_SortMatches" xml:space="preserve"><value>За кількістю збігів</value></data>
+<data name="Phasmo_KindsLegend" xml:space="preserve"><value>Типи механік</value></data>
+<data name="Phasmo_Kind_Guaranteed" xml:space="preserve"><value>Гарантована</value></data>
+<data name="Phasmo_Kind_Conditional" xml:space="preserve"><value>Умовна</value></data>
+<data name="Phasmo_Kind_Random" xml:space="preserve"><value>Випадкова</value></data>
+<data name="Phasmo_Kind_Statistical" xml:space="preserve"><value>Статистична</value></data>
+<data name="Phasmo_Kind_Other" xml:space="preserve"><value>Інша</value></data>
+<data name="Phasmo_Kind_Guaranteed_Help" xml:space="preserve"><value>Завжди відбувається за вказаних умов.</value></data>
+<data name="Phasmo_Kind_Conditional_Help" xml:space="preserve"><value>Відбувається лише за виконання певних умов.</value></data>
+<data name="Phasmo_Kind_Random_Help" xml:space="preserve"><value>Може відбуватися випадково та не є гарантованою.</value></data>
+<data name="Phasmo_Kind_Statistical_Help" xml:space="preserve"><value>Ґрунтується на статистичних спостереженнях, а не на гарантованому результаті.</value></data>
+<data name="Phasmo_Kind_Other_Help" xml:space="preserve"><value>Інші задокументовані механіки привидів.</value></data>
+<data name="Phasmo_Ev_emf" xml:space="preserve"><value>Рівень ЕМП 5</value></data>
+<data name="Phasmo_Ev_dots" xml:space="preserve"><value>Проєктор D.O.T.S.</value></data>
+<data name="Phasmo_Ev_uv" xml:space="preserve"><value>Ультрафіолет</value></data>
+<data name="Phasmo_Ev_freezing" xml:space="preserve"><value>Низька температура</value></data>
+<data name="Phasmo_Ev_orb" xml:space="preserve"><value>Примарна сфера</value></data>
+<data name="Phasmo_Ev_writing" xml:space="preserve"><value>Записи в книзі</value></data>
+<data name="Phasmo_Ev_spiritbox" xml:space="preserve"><value>Радіоприймач</value></data>
+<data name="Feature_soon" xml:space="preserve"><value>Незабаром</value></data>
+<data name="Features_StatusSoon" xml:space="preserve"><value>Функції готуються</value></data>
+<data name="Features_SoonTitle" xml:space="preserve"><value>Незабаром</value></data>
+<data name="Features_SoonLead" xml:space="preserve"><value>Функції для {0} готуються. Ця сторінка вже чекає на них.</value></data>
+<data name="Features_SoonHelp" xml:space="preserve"><value>Маєте ідею, яка допомогла б вашій групі грати в неї? Розкажіть адміністраторам сервера.</value></data>
+<data name="Phasmo_CrossOut" xml:space="preserve"><value>Викреслити {0}</value></data>
+<data name="Phasmo_CrossOutHelp" xml:space="preserve"><value>Викресліть привида, якого ви виключили за поведінкою; натисніть ще раз, щоб повернути.</value></data>
+<data name="Phasmo_MapsTab" xml:space="preserve"><value>Карти</value></data>
+<data name="Phasmo_MapsTitle" xml:space="preserve"><value>Карти</value></data>
+<data name="Phasmo_MapsLead" xml:space="preserve"><value>Виберіть карту: офіційні схованки, де з’являється кожен проклятий предмет, щиток і поради. Обмежені версії використовують частину карти й можуть відрізнятися.</value></data>
+<data name="Phasmo_MapSize_small" xml:space="preserve"><value>Мала</value></data>
+<data name="Phasmo_MapSize_medium" xml:space="preserve"><value>Середня</value></data>
+<data name="Phasmo_MapSize_large" xml:space="preserve"><value>Велика</value></data>
+<data name="Phasmo_HidingSpots" xml:space="preserve"><value>Схованки ({0})</value></data>
+<data name="Phasmo_HidingOpen" xml:space="preserve"><value>Відкриті схованки за складністю</value></data>
+<data name="Phasmo_HidingPlayers" xml:space="preserve"><value>На середній складності й вище 3 чи 4 гравці можуть відкрити ще одну-дві.</value></data>
+<data name="Phasmo_CursedTitle" xml:space="preserve"><value>Прокляті предмети</value></data>
+<data name="Phasmo_Cursed_mirror" xml:space="preserve"><value>Дзеркало з привидом</value></data>
+<data name="Phasmo_Cursed_musicbox" xml:space="preserve"><value>Музична скринька</value></data>
+<data name="Phasmo_Cursed_ouija" xml:space="preserve"><value>Дошка Віджа</value></data>
+<data name="Phasmo_Cursed_circle" xml:space="preserve"><value>Коло призову</value></data>
+<data name="Phasmo_Cursed_tarot" xml:space="preserve"><value>Карти Таро</value></data>
+<data name="Phasmo_Cursed_voodoo" xml:space="preserve"><value>Лялька вуду</value></data>
+<data name="Phasmo_Cursed_monkeypaw" xml:space="preserve"><value>Мавпяча лапа</value></data>
+<data name="Phasmo_FuseBox" xml:space="preserve"><value>Щиток</value></data>
+<data name="Phasmo_FuseBoxUnknown" xml:space="preserve"><value>Його місця ще не додано текстом: дивіться план кімнат. Схема в фургоні показує його, крім складності «Кошмар» і «Божевілля».</value></data>
+<data name="Phasmo_MapTips" xml:space="preserve"><value>Поради</value></data>
+<data name="Phasmo_MapSource" xml:space="preserve"><value>Джерело: Phasmophobia Wiki</value></data>
+<data name="Phasmo_DataCheckNeeded" xml:space="preserve"><value>Дані гри можуть бути застарілими: перевірте вікі</value></data>
+<data name="Phasmo_DataCheckOk" xml:space="preserve"><value>Дані гри відповідають останньому патчу</value></data>
+<data name="Phasmo_DataLatestPatch" xml:space="preserve"><value>Останній патч у Steam:</value></data>
+<data name="Phasmo_DataPatchUnknown" xml:space="preserve"><value>Останній патч зараз не вдалося прочитати зі Steam.</value></data>
+<data name="Phasmo_DataStatusCheck" xml:space="preserve"><value>Перевірити</value></data>
+<data name="Phasmo_DataStatusOk" xml:space="preserve"><value>Актуально</value></data>
+<data name="Phasmo_Data_ghosts" xml:space="preserve"><value>Привиди</value></data>
+<data name="Phasmo_Data_maps" xml:space="preserve"><value>Карти</value></data>
+<data name="Phasmo_DataCheckedOn" xml:space="preserve"><value>перевірено {0}, версія гри {1}</value></data>
+<data name="Phasmo_DataVersionUnknown" xml:space="preserve"><value>не вказано</value></data>
+<data name="Phasmo_DataCheckHelp" xml:space="preserve"><value>Це бачать лише адміністратори. Дані вбудовані в бота: після патча порівняйте їх із вікі й попросіть оновлення, якщо щось змінилося.</value></data>
+<data name="Phasmo_MapPlan" xml:space="preserve"><value>План кімнат</value></data>
+<data name="Util_Title" xml:space="preserve"><value>Гранати</value></data>
+<data name="Util_Lead" xml:space="preserve"><value>Відео з лайнапами з сервера за картою, стороною, гранатою й місцем падіння.</value></data>
+<data name="Util_Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Util_AllMaps" xml:space="preserve"><value>Усі карти</value></data>
+<data name="Util_Side" xml:space="preserve"><value>Сторона</value></data>
+<data name="Util_AnySide" xml:space="preserve"><value>Будь-яка сторона</value></data>
+<data name="Util_Kind" xml:space="preserve"><value>Граната</value></data>
+<data name="Util_AnyKind" xml:space="preserve"><value>Будь-яка граната</value></data>
+<data name="Util_Kind_Smoke" xml:space="preserve"><value>Дим</value></data>
+<data name="Util_Kind_Flash" xml:space="preserve"><value>Флешка</value></data>
+<data name="Util_Kind_Molotov" xml:space="preserve"><value>Молотов</value></data>
+<data name="Util_Kind_Grenade" xml:space="preserve"><value>Осколкова</value></data>
+<data name="Util_Kind_Decoy" xml:space="preserve"><value>Обманка</value></data>
+<data name="Util_Landing" xml:space="preserve"><value>Куди падає</value></data>
+<data name="Util_From" xml:space="preserve"><value>Звідки кидати</value></data>
+<data name="Util_FromValue" xml:space="preserve"><value>Звідки: {0}</value></data>
+<data name="Util_PositionHint" xml:space="preserve"><value>Виберіть зі списку або введіть нову назву</value></data>
+<data name="Util_Search" xml:space="preserve"><value>Пошук позицій</value></data>
+<data name="Util_Filter" xml:space="preserve"><value>Фільтр</value></data>
+<data name="Util_None" xml:space="preserve"><value>Тут ще немає лайнапів.</value></data>
+<data name="Util_Watch" xml:space="preserve"><value>Дивитися</value></data>
+<data name="Util_Open" xml:space="preserve"><value>Відкрити посилання</value></data>
+<data name="Util_Edit" xml:space="preserve"><value>Змінити</value></data>
+<data name="Util_Unsorted" xml:space="preserve"><value>Розібрати</value></data>
+<data name="Util_UnsortedHelp" xml:space="preserve"><value>Відео, знайдені в каналах карт. Перегляньте й укажіть сторону, гранату й місце падіння. Допомогти може будь-хто.</value></data>
+<data name="Util_Message" xml:space="preserve"><value>Повідомлення</value></data>
+<data name="Util_MoreUnsorted" xml:space="preserve"><value>Ще {0} після цих.</value></data>
+<data name="Util_AddTitle" xml:space="preserve"><value>Додати лайнап</value></data>
+<data name="Util_AddHelp" xml:space="preserve"><value>Вставте посилання TikTok чи Instagram. Нові назви позицій зберігаються для карти, щоб інші могли їх вибрати. У Discord: /utility add.</value></data>
+<data name="Util_Link" xml:space="preserve"><value>Посилання на відео</value></data>
+<data name="Util_AddButton" xml:space="preserve"><value>Додати</value></data>
+<data name="Util_Add_Added" xml:space="preserve"><value>Лайнап додано</value></data>
+<data name="Util_Add_Duplicate" xml:space="preserve"><value>Це відео вже є в бібліотеці</value></data>
+<data name="Util_Add_Dead" xml:space="preserve"><value>Це відео більше недоступне</value></data>
+<data name="Util_Add_NotAVideo" xml:space="preserve"><value>Це не посилання на відео TikTok чи Instagram</value></data>
+<data name="Util_Add_MissingDetails" xml:space="preserve"><value>Укажіть карту, сторону, гранату й місце падіння</value></data>
+<data name="Util_Saved" xml:space="preserve"><value>Лайнап збережено</value></data>
+<data name="Util_Removed" xml:space="preserve"><value>Лайнап прибрано</value></data>
+<data name="Util_ScanTitle" xml:space="preserve"><value>Сканувати канали карт</value></data>
+<data name="Util_ScanHelp" xml:space="preserve"><value>Це бачать лише адміністратори. Читає канали карт, вибрані вище, перевіряє кожне посилання TikTok та Instagram і зберігає робочі в «Розібрати» з картою каналу. Посилання, які вже є в бібліотеці, пропускаються.</value></data>
+<data name="Util_ScanCategory" xml:space="preserve"><value>Категорія</value></data>
+<data name="Util_ScanButton" xml:space="preserve"><value>Сканувати</value></data>
+<data name="Util_ScanRunning" xml:space="preserve"><value>Сканування…</value></data>
+<data name="Util_ScanDone" xml:space="preserve"><value>Останнє сканування</value></data>
+<data name="Util_ScanCounts" xml:space="preserve"><value>{0} каналів, {1} посилань: додано {2}, мертвих {3}, вже відомих {4}, неперевірених {5}</value></data>
+<data name="Util_ScanStarted" xml:space="preserve"><value>Сканування почалося</value></data>
+<data name="Util_ScanStartedHelp" xml:space="preserve"><value>Оновіть сторінку, щоб побачити прогрес. Знайдені відео з’являться в «Розібрати».</value></data>
+<data name="Util_ScanNotStarted" xml:space="preserve"><value>Канали карт не вибрано, або сканування вже триває</value></data>
+<data name="Util_Close" xml:space="preserve"><value>Закрити</value></data>
+<data name="Util_Video" xml:space="preserve"><value>Відео з лайнапом</value></data>
+<data name="Util_ChannelsTitle" xml:space="preserve"><value>Канали карт</value></data>
+<data name="Util_ChannelsHelp" xml:space="preserve"><value>Це бачать лише адміністратори. Виберіть канал із лайнапами кожної карти або створіть його. Посилання, надіслані туди, додаються для цієї карти самі (бот ставить ✅), а сканування читає ці канали.</value></data>
+<data name="Util_ChannelsGuessed" xml:space="preserve"><value>Ще нічого не збережено: канали нижче вгадано за назвами. Перевірте й натисніть «Зберегти».</value></data>
+<data name="Util_NoChannel" xml:space="preserve"><value>Без каналу</value></data>
+<data name="Util_CreateChannel" xml:space="preserve"><value>Створити</value></data>
+<data name="Util_CreateIn" xml:space="preserve"><value>Створювати нові канали в</value></data>
+<data name="Util_NoCategory" xml:space="preserve"><value>Без категорії</value></data>
+<data name="Util_OtherMap" xml:space="preserve"><value>Назва іншої карти</value></data>
+<data name="Util_OtherMapChannel" xml:space="preserve"><value>Канал для іншої карти</value></data>
+<data name="Util_SaveChannels" xml:space="preserve"><value>Зберегти</value></data>
+<data name="Util_ChannelsSaved" xml:space="preserve"><value>Канали карт збережено: {0}</value></data>
+<data name="Util_ChannelCreated" xml:space="preserve"><value>Створено {0} і вибрано як канал карти</value></data>
+<data name="Util_ScanNeedsChannels" xml:space="preserve"><value>Спершу збережіть канали карт вище: сканування читає саме їх.</value></data>
+<data name="Feature_ghosts" xml:space="preserve"><value>База привидів</value></data>
+<data name="Feature_finder" xml:space="preserve"><value>Пошук доказів</value></data>
+<data name="Feature_maps" xml:space="preserve"><value>Карти</value></data>
+<data name="Feature_week" xml:space="preserve"><value>Кіберспорт цього тижня</value></data>
+<data name="Feature_utility" xml:space="preserve"><value>Лайнапи гранат</value></data>
+<data name="Phasmo_DataDismiss" xml:space="preserve"><value>Приховати до наступного патча</value></data>
+<data name="Phasmo_Status" xml:space="preserve"><value>{0} привидів, пошук доказів і {1} карт</value></data>
+<data name="Phasmo_FactSize" xml:space="preserve"><value>Розмір</value></data>
+<data name="Phasmo_FactFloors" xml:space="preserve"><value>Поверхи</value></data>
+<data name="Phasmo_FactRooms" xml:space="preserve"><value>Кімнати</value></data>
+<data name="Phasmo_FactHiding" xml:space="preserve"><value>Схованки</value></data>
+<data name="Phasmo_ZoomHint" xml:space="preserve"><value>Натисніть на зображення, щоб збільшити</value></data>
+<data name="Phasmo_ZoomPrev" xml:space="preserve"><value>Попереднє зображення</value></data>
+<data name="Phasmo_ZoomNext" xml:space="preserve"><value>Наступне зображення</value></data>
+<data name="Phasmo_ZoomClose" xml:space="preserve"><value>Закрити</value></data>
+<data name="Util_LineupsTab" xml:space="preserve"><value>Лайнапи</value></data>
+<data name="Util_PositionsTab" xml:space="preserve"><value>Позиції</value></data>
+<data name="Util_PositionsLead" xml:space="preserve"><value>Місця падіння й кидка для кожної карти: назви трьома мовами й де вони на карті.</value></data>
+<data name="Util_PositionsHelp" xml:space="preserve"><value>Відкрийте позицію (або «Нова позиція»), потім натискайте на карті, щоб поставити крапки навколо неї, або проведіть для прямокутника, і натисніть «Зберегти». Коли нічого не відкрито, натисніть на форму, щоб відкрити її позицію. Додавати й змінювати позиції може будь-хто, прибирати — адміністратори.</value></data>
+<data name="Util_DrawHint" xml:space="preserve"><value>Натискайте, щоб ставити крапки навколо місця (щонайменше 3), або проведіть для прямокутника; «Скасувати крапку» прибирає останню.</value></data>
+<data name="Util_NewPosition" xml:space="preserve"><value>Нова позиція</value></data>
+<data name="Util_OnMap" xml:space="preserve"><value>На карті</value></data>
+<data name="Util_UsedBy" xml:space="preserve"><value>Лайнапів: {0}</value></data>
+<data name="Util_AreaSet" xml:space="preserve"><value>Область на карті задано.</value></data>
+<data name="Util_AreaNone" xml:space="preserve"><value>Області на карті ще немає.</value></data>
+<data name="Util_ClearArea" xml:space="preserve"><value>Прибрати область</value></data>
+<data name="Util_HidePosition" xml:space="preserve"><value>Приховати</value></data>
+<data name="Util_PositionNeedsName" xml:space="preserve"><value>Введіть англійську назву</value></data>
+<data name="Util_PositionExists" xml:space="preserve"><value>{0} вже є на цій карті</value></data>
+<data name="Util_PositionSaved" xml:space="preserve"><value>{0} збережено</value></data>
+<data name="Util_PositionRemoved" xml:space="preserve"><value>{0} прибрано</value></data>
+<data name="Util_MapImageTitle" xml:space="preserve"><value>Зображення карти {0}</value></data>
+<data name="Util_MapImageHelp" xml:space="preserve"><value>Це бачать лише адміністратори. Завантажте вигляд карти згори (добре підходить радар): PNG, JPEG або WebP до 4 МБ. Області зберігаються як частини зображення, тож при заміні використовуйте той самий вигляд.</value></data>
+<data name="Util_MapImageUpload" xml:space="preserve"><value>Завантажити</value></data>
+<data name="Util_MapImageSaved" xml:space="preserve"><value>Зображення карти збережено</value></data>
+<data name="Util_MapImageRemoved" xml:space="preserve"><value>Зображення карти прибрано</value></data>
+<data name="Util_MapImageInvalid" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 4 МБ</value></data>
+<data name="Util_NoMapImage" xml:space="preserve"><value>Для цієї карти ще немає зображення.</value></data>
+<data name="Util_NoMapImageAdmin" xml:space="preserve"><value>Для цієї карти ще немає зображення — завантажте його нижче.</value></data>
+<data name="Util_NotOnMap" xml:space="preserve"><value>Ще не на карті:</value></data>
+<data name="Util_MapHelp" xml:space="preserve"><value>Натисніть на місце, щоб побачити його лайнапи; ще раз — щоб побачити всі.</value></data>
+<data name="Util_ShowAll" xml:space="preserve"><value>Показати всі</value></data>
+<data name="Util_ShowOnMap" xml:space="preserve"><value>На карті</value></data>
+<data name="Util_UndoDot" xml:space="preserve"><value>Скасувати крапку</value></data>
+<data name="Util_AreaFew" xml:space="preserve"><value>Для форми потрібно щонайменше 3 крапки.</value></data>
+<data name="Util_PickOnMap" xml:space="preserve"><value>Вибір на карті</value></data>
+<data name="Util_PickLanding" xml:space="preserve"><value>Куди падає</value></data>
+<data name="Util_PickFrom" xml:space="preserve"><value>Звідки кидати</value></data>
+<data name="Util_PinLanding" xml:space="preserve"><value>Падає</value></data>
+<data name="Util_PinFrom" xml:space="preserve"><value>Звідки</value></data>
+<data name="Util_PickHint" xml:space="preserve"><value>Натисніть на карті, куди падає граната, потім звідки її кидають — буде вибрано позицію в цьому місці.</value></data>
+<data name="Util_PickMiss" xml:space="preserve"><value>У цьому місці немає позиції. Намалюйте її на вкладці «Позиції» або введіть назву.</value></data>
+<data name="Dota_GamesTab" xml:space="preserve"><value>Останні ігри</value></data>
+<data name="Dota_GamesTitle" xml:space="preserve"><value>Мої останні 20 ігор</value></data>
+<data name="Dota_GamesLead" xml:space="preserve"><value>Ваші останні ігри Dota 2 усіх типів. Фільтр показує лише рейтингові, звичайні, турбо або інші ігри. Оновлюється разом із карткою статистики.</value></data>
+<data name="Dota_GamesEmpty" xml:space="preserve"><value>Ігор поки немає. Увімкніть поширення статистики на вкладці «Ваша ігрова статистика» або натисніть там «Оновити мою статистику».</value></data>
+</root>

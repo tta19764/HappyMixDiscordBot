@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="My_linked_accounts" xml:space="preserve">
+    <value>My linked accounts</value>
+  </data>
+<data name="Dnd_Lead" xml:space="preserve"><value>HappyMix sends you no personal messages during these times. They arrive when the time ends, if they still matter then. Your groups and server see these times on availability boards.</value></data>
+<data name="Dnd_OnUntil" xml:space="preserve"><value>On until {0}</value></data>
+<data name="Dnd_Waiting" xml:space="preserve"><value>Messages waiting: {0}. They arrive when do-not-disturb ends.</value></data>
+<data name="Dnd_NoneWeekly" xml:space="preserve"><value>No weekly do-not-disturb hours yet. For example, add weeknights 23:00–08:00.</value></data>
+<data name="Dnd_NoneDates" xml:space="preserve"><value>No do-not-disturb dates coming up. Add a date, a run of dates or a holiday.</value></data>
+<data name="Dnd_Days" xml:space="preserve"><value>Days</value></data>
+<data name="Dnd_From" xml:space="preserve"><value>From</value></data>
+<data name="Dnd_Until" xml:space="preserve"><value>Until</value></data>
+<data name="Dnd_FormHelp" xml:space="preserve"><value>Times in {0}. An end before the start runs past midnight.</value></data>
+<data name="Dnd_Add" xml:space="preserve"><value>Add do-not-disturb</value></data>
+<data name="Dnd_Remove" xml:space="preserve"><value>Remove do-not-disturb {0}</value></data>
+<data name="Dnd_Overnight" xml:space="preserve"><value>Past midnight</value></data>
+<data name="Quiet_Err_Day" xml:space="preserve"><value>Choose at least one day.</value></data>
+<data name="Quiet_Err_Date" xml:space="preserve"><value>Choose a date.</value></data>
+<data name="Quiet_Err_Range" xml:space="preserve"><value>Choose an end date on or after the start date, at most 62 days later.</value></data>
+<data name="Quiet_Err_Passed" xml:space="preserve"><value>That time has already passed.</value></data>
+<data name="Quiet_Err_TooMany" xml:space="preserve"><value>You already have the most do-not-disturb times allowed. Remove one first.</value></data>
+<data name="Quiet_Err_Missing" xml:space="preserve"><value>That do-not-disturb time no longer exists.</value></data>
+<data name="Quiet_Err_Zone" xml:space="preserve"><value>Choose a time zone like Europe/Kyiv or enter a UTC offset like +02:00.</value></data>
+<data name="Quiet_Err_Times" xml:space="preserve"><value>Enter 24-hour times like 17 or 00:30.</value></data>
+<data name="Dnd_SummaryTitle" xml:space="preserve"><value>Do not disturb will be on:</value></data>
+<data name="Dnd_SummaryMore" xml:space="preserve"><value>…and {0} more days</value></data>
+<data name="Dnd_SummaryInvalid" xml:space="preserve"><value>Pick a date, and a From and Until time that differ (or All day).</value></data>
+<data name="Profile_MyGames" xml:space="preserve"><value>My games ({0} want · {1})</value></data>
+<data name="Profile_Birthday" xml:space="preserve"><value>Birthday</value></data>
+<data name="Profile_BirthdayHelp" xml:space="preserve"><value>Members see the day and month on the Members page. The year is optional and only you see it.</value></data>
+<data name="Profile_Day" xml:space="preserve"><value>Day</value></data>
+<data name="Profile_Month" xml:space="preserve"><value>Month</value></data>
+<data name="Profile_Year" xml:space="preserve"><value>Year</value></data>
+<data name="Profile_SeeBirthdays" xml:space="preserve"><value>See members’ birthdays</value></data>
+<data name="Profile_MyActivity" xml:space="preserve"><value>My activity</value></data>
+<data name="Profile_Rank" xml:space="preserve"><value>#{0} of {1}</value></data>
+<data name="Profile_MyChannels" xml:space="preserve"><value>Where I’m most active</value></data>
+<data name="Profile_MySettings" xml:space="preserve"><value>My settings</value></data>
+<data name="Profile_NoSteam" xml:space="preserve"><value>No Steam account linked.</value></data>
+<data name="Profile_ManageSteam" xml:space="preserve"><value>Link or change Steam accounts</value></data>
+<data name="Profile_StatsNeedSteam" xml:space="preserve"><value>Link a Steam account to share your Dota 2 and CS2 stats with your groups.</value></data>
+<data name="Profile_Dnd" xml:space="preserve"><value>Do not disturb</value></data>
+<data name="Profile_DndNone" xml:space="preserve"><value>No do-not-disturb hours set.</value></data>
+<data name="Profile_DndSummary" xml:space="preserve"><value>{0} weekly ranges, {1} upcoming dates.</value></data>
+<data name="Profile_ManageDnd" xml:space="preserve"><value>Change do-not-disturb</value></data>
+<data name="Profile_Alerts" xml:space="preserve"><value>Tell me about other members’ birthdays</value></data>
+<data name="Profile_AlertsNever" xml:space="preserve"><value>Don’t tell me</value></data>
+<data name="Profile_AlertsOnDay" xml:space="preserve"><value>On the day</value></data>
+<data name="Profile_AlertsDaysBefore" xml:space="preserve"><value>{0} day(s) before</value></data>
+<data name="Profile_AlertsHelp" xml:space="preserve"><value>Tick quick picks and/or type your own numbers of days before (0 = on the day, up to 365). Each time is its own direct message, sent from 9:00 server time, after your do-not-disturb hours. Leave everything empty to get none.</value></data>
+<data name="Activity_MutedShare" xml:space="preserve"><value>{0}% of voice time</value></data>
+<data name="Profile_AlertsWeek" xml:space="preserve"><value>A week before</value></data>
+<data name="Profile_AlertsTwoWeeks" xml:space="preserve"><value>Two weeks before</value></data>
+<data name="Profile_AlertsMonth" xml:space="preserve"><value>A month before</value></data>
+<data name="Profile_AlertsCustom" xml:space="preserve"><value>Your own days before</value></data>
+<data name="Profile_AlertsCustomHint" xml:space="preserve"><value>e.g. 10, 45, 60</value></data>
+<data name="Profile_AlertsNow" xml:space="preserve"><value>You get reminders</value></data>
+<data name="Profile_AlertsDaysUnit" xml:space="preserve"><value>days before</value></data>
+</root>

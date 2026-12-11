@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Lb_Lead" xml:space="preserve"><value>Хто найактивніший на сервері. Боти й тимчасові учасники не враховуються. Вінрейт Dota 2 рахується лише для тих, хто ділиться статистикою, від {0} матчів за тиждень або {1} загалом.</value></data>
+<data name="Lb_WeekRange" xml:space="preserve"><value>{0} – {1} · лідери тижня отримують титули в неділю з 23:00</value></data>
+<data name="Lb_AllTimeHelp" xml:space="preserve"><value>Титул тримається, поки ви №1</value></data>
+<data name="Lb_Kind_Voice" xml:space="preserve"><value>Голосовий, мікрофон увімкнено</value></data>
+<data name="Lb_Kind_Messages" xml:space="preserve"><value>Повідомлення</value></data>
+<data name="Lb_Kind_Games" xml:space="preserve"><value>Час в іграх</value></data>
+<data name="Lb_Kind_DotaWinrate" xml:space="preserve"><value>Вінрейт Dota 2</value></data>
+<data name="Lb_Nobody" xml:space="preserve"><value>Поки нікого</value></data>
+<data name="Lb_You" xml:space="preserve"><value>Ви:</value></data>
+<data name="Lb_Ranking" xml:space="preserve"><value>Рейтинг</value></data>
+<data name="Lb_Period" xml:space="preserve"><value>Період</value></data>
+<data name="Lb_Empty" xml:space="preserve"><value>Тут ще ні в кого немає результату.</value></data>
+<data name="Lb_Winrate" xml:space="preserve"><value>{0}% · {1} матчів</value></data>
+<data name="Lb_GamesNote" xml:space="preserve"><value>Час в іграх рахується лише для тих, хто ділиться тим, у що грає (Live у групі), і лише від цього оновлення.</value></data>
+<data name="Title_Voice_week" xml:space="preserve"><value>Голос тижня</value></data>
+<data name="Title_Messages_week" xml:space="preserve"><value>Балакун тижня</value></data>
+<data name="Title_Games_week" xml:space="preserve"><value>Гравець тижня</value></data>
+<data name="Title_DotaWinrate_week" xml:space="preserve"><value>Вінрейт Dota 2 тижня</value></data>
+<data name="Title_Voice_all" xml:space="preserve"><value>Голос сервера</value></data>
+<data name="Title_Messages_all" xml:space="preserve"><value>Балакун сервера</value></data>
+<data name="Title_Games_all" xml:space="preserve"><value>Гравець сервера</value></data>
+<data name="Title_DotaWinrate_all" xml:space="preserve"><value>Найкращий вінрейт Dota 2</value></data>
+<data name="Titles_Heading" xml:space="preserve"><value>Титули</value></data>
+<data name="Titles_None" xml:space="preserve"><value>Титулів поки немає. Очольте категорію рейтингу на тиждень, щоб отримати титул.</value></data>
+<data name="Titles_HeldNow" xml:space="preserve"><value>Тримається зараз · №1 за весь час</value></data>
+<data name="Titles_LastWeek" xml:space="preserve"><value>Останній: {0} – {1} · {2}</value></data>
+<data name="Member_Title" xml:space="preserve"><value>Учасник</value></data>
+<data name="Member_Lead" xml:space="preserve"><value>Чим зайнятий {0}, його титули й місця в рейтингу.</value></data>
+<data name="Member_Places" xml:space="preserve"><value>У рейтингу</value></data>
+<data name="Lb_TopGames" xml:space="preserve"><value>Топ-{0} ігор сервера</value></data>
+<data name="Lb_TopGamesHelp" xml:space="preserve"><value>Скільки часу всі провели в кожній грі, за Steam і статусами Discord. Учасники, які не показують, у що грають, не враховуються.</value></data>
+<data name="Lb_Players" xml:space="preserve"><value>гравців: {0}</value></data>
+<data name="Lb_RegularsOnly" xml:space="preserve"><value>Тут рейтинг лише серед постійних учасників сервера.</value></data>
+</root>

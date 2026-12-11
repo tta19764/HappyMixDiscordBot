@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="GameNews_Lead" xml:space="preserve">
+    <value>Follow Steam announcements and get pinged in Discord.</value>
+  </data>
+  <data name="GameNews_Create" xml:space="preserve">
+    <value>Create subscription</value>
+  </data>
+  <data name="GameNews_App" xml:space="preserve">
+    <value>Steam App ID or store link</value>
+  </data>
+  <data name="GameNews_Error" xml:space="preserve">
+    <value>Could not update subscription</value>
+  </data>
+  <data name="GameNews_ManageAll" xml:space="preserve">
+    <value>Manage server subscriptions</value>
+  </data>
+  <data name="GameNews_Subscriptions" xml:space="preserve">
+    <value>Server subscriptions</value>
+  </data>
+  <data name="GameNews_Empty" xml:space="preserve">
+    <value>There are no subscriptions yet.</value>
+  </data>
+  <data name="GameNews_Subscribe" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="GameNews_Unsubscribe" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="GameNews_Delete" xml:space="preserve">
+    <value>Delete channel and role</value>
+  </data>
+  <data name="GameNews_Deleting" xml:space="preserve">
+    <value>Deletion pending. Retry to finish.</value>
+  </data>
+<data name="News_Subscribers" xml:space="preserve"><value>{0} subscribers</value></data>
+<data name="News_More" xml:space="preserve"><value>+{0} more</value></data>
+<data name="News_MembersUnavailable" xml:space="preserve"><value>Member list unavailable</value></data>
+<data name="News_Following_Arg0_of_Arg1" xml:space="preserve"><value>You follow {0} of {1} games. Subscribing gives you the game's role and its news channel.</value></data>
+<data name="News_Find_a_game" xml:space="preserve"><value>Find a game</value></data>
+<data name="News_Subscribed" xml:space="preserve"><value>Subscribed</value></data>
+<data name="News_Delete_question_Arg0" xml:space="preserve"><value>Delete {0} for everyone? Its news channel and role are removed.</value></data>
+<data name="News_No_match" xml:space="preserve"><value>No game matches that name.</value></data>
+<data name="News_Add_help" xml:space="preserve"><value>Paste a Steam store link or app ID. HappyMix creates a news channel and a role people can subscribe to.</value></data>
+<data name="News_Sources" xml:space="preserve"><value>News to post</value></data>
+<data name="News_Sources_Change" xml:space="preserve"><value>Change</value></data>
+<data name="News_Sources_Save" xml:space="preserve"><value>Save</value></data>
+<data name="News_Source_PatchNotes" xml:space="preserve"><value>Patch notes</value></data>
+<data name="News_Source_PatchNotes_Help" xml:space="preserve"><value>Updates and fixes from the developers</value></data>
+<data name="News_Source_Announcements" xml:space="preserve"><value>Announcements</value></data>
+<data name="News_Source_Announcements_Help" xml:space="preserve"><value>Events, sales and plans from the game's Steam page</value></data>
+<data name="News_Source_Press" xml:space="preserve"><value>Press articles</value></data>
+<data name="News_Source_Press_Help" xml:space="preserve"><value>Gaming sites such as PC Gamer or PCGamesN</value></data>
+<data name="News_Err_PickOne" xml:space="preserve"><value>Pick at least one kind of news.</value></data>
+<data name="News_Err_OnlyOwnerSources" xml:space="preserve"><value>Only the subscription creator or a server administrator can choose its news.</value></data>
+<data name="News_Err_SteamDown" xml:space="preserve"><value>Steam didn't answer. Try again in a minute.</value></data>
+</root>

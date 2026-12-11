@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Stats_StaleDota" xml:space="preserve"><value>OpenDota не відповів, старіші дані</value></data>
+<data name="Stats_StaleCs2" xml:space="preserve"><value>FACEIT не відповів, старіші дані</value></data>
+<data name="Dota_Medal_1" xml:space="preserve"><value>Вісник</value></data>
+<data name="Dota_Medal_2" xml:space="preserve"><value>Вартовий</value></data>
+<data name="Dota_Medal_3" xml:space="preserve"><value>Лицар</value></data>
+<data name="Dota_Medal_4" xml:space="preserve"><value>Герой</value></data>
+<data name="Dota_Medal_5" xml:space="preserve"><value>Легенда</value></data>
+<data name="Dota_Medal_6" xml:space="preserve"><value>Володар</value></data>
+<data name="Dota_Medal_7" xml:space="preserve"><value>Божество</value></data>
+<data name="Dota_Medal_8" xml:space="preserve"><value>Титан</value></data>
+<data name="Recap_Result_lost" xml:space="preserve"><value>Поразка</value></data>
+<data name="Recap_Result_split" xml:space="preserve"><value>По різні боки</value></data>
+<data name="Stats_RefreshMine" xml:space="preserve"><value>Оновити мою статистику</value></data>
+<data name="Meta_Lane_Safe" xml:space="preserve"><value>Безпечна лінія</value></data>
+<data name="Meta_Lane_Mid" xml:space="preserve"><value>Середня лінія</value></data>
+<data name="Meta_Lane_Off" xml:space="preserve"><value>Складна лінія</value></data>
+<data name="Dota_Lane_Jungle" xml:space="preserve"><value>Ліс</value></data>
+<data name="Dota_Lane_Roam" xml:space="preserve"><value>Роумінг</value></data>
+<data name="Dota_MostPlayed" xml:space="preserve"><value>Найчастіше грає</value></data>
+<data name="Dota_RoleTitle" xml:space="preserve"><value>{0}: {1} ігор · {2} перемог</value></data>
+<data name="Dota_RolesStratz" xml:space="preserve"><value>Позиції за останні {0} рейтингових матчів, дані STRATZ.</value></data>
+<data name="Dota_RolesOpenDota" xml:space="preserve"><value>Лінії за останні {0} рейтингових матчів, дані OpenDota (вона не розрізняє позиції 4 і 5).</value></data>
+<data name="Dota_RankChange" xml:space="preserve"><value>{0} ★ з {1}</value></data>
+<data name="Dota_RankChangeHelp" xml:space="preserve"><value>Зміна медалі: бот зберігає медаль раз на день, бо OpenDota показує лише поточну. У кожній медалі 5 зірок.</value></data>
+<data name="Dota_Mmr" xml:space="preserve"><value>≈ {0} MMR · {1} рейтингових</value></data>
+<data name="Dota_MmrHelp" xml:space="preserve"><value>Оцінка: близько {0} MMR за кожну рейтингову перемогу чи поразку в останніх матчах. Dota 2 не робить справжній MMR публічним.</value></data>
+<data name="Dota_LastN" xml:space="preserve"><value>Останні {0} рейтингових</value></data>
+<data name="Dota_WinStreak" xml:space="preserve"><value>{0} перемог поспіль</value></data>
+<data name="Dota_LossStreak" xml:space="preserve"><value>{0} поразок поспіль</value></data>
+<data name="Dota_FormLabel" xml:space="preserve"><value>Останні {0} рейтингових матчів, від найстарішого: {1} виграно, {2} програно</value></data>
+<data name="Dota_MoreStats" xml:space="preserve"><value>Більше статистики</value></data>
+<data name="Dota_Kda" xml:space="preserve"><value>Сер. K / D / A</value></data>
+<data name="Dota_GpmXpm" xml:space="preserve"><value>GPM / XPM</value></data>
+<data name="Dota_Solo" xml:space="preserve"><value>Соло</value></data>
+<data name="Dota_Party" xml:space="preserve"><value>У паті</value></data>
+<data name="Dota_BestWith" xml:space="preserve"><value>Найбільше ігор разом з</value></data>
+<data name="Stats_ShowAccounts" xml:space="preserve"><value>Показувати статистику для</value></data>
+<data name="Stats_ShowAccountsHelp" xml:space="preserve"><value>Ваші групи бачать картку для кожного позначеного акаунта. Зніміть усі позначки, щоб припинити поширення; збережену статистику буде видалено.</value></data>
+<data name="Recap_Side_Radiant" xml:space="preserve"><value>Сили Світла</value></data>
+<data name="Recap_Side_Dire" xml:space="preserve"><value>Сили Темряви</value></data>
+<data name="Recap_Mode_all_pick" xml:space="preserve"><value>All Pick</value></data>
+<data name="Recap_Mode_turbo" xml:space="preserve"><value>Turbo</value></data>
+<data name="Recap_Mode_captains_mode" xml:space="preserve"><value>Captains Mode</value></data>
+<data name="Recap_Mode_captains_draft" xml:space="preserve"><value>Captains Draft</value></data>
+<data name="Recap_Mode_single_draft" xml:space="preserve"><value>Single Draft</value></data>
+<data name="Recap_Mode_random_draft" xml:space="preserve"><value>Random Draft</value></data>
+<data name="Recap_Mode_all_random" xml:space="preserve"><value>All Random</value></data>
+<data name="Recap_Mode_ability_draft" xml:space="preserve"><value>Ability Draft</value></data>
+<data name="Stats_LastRefreshFailed" xml:space="preserve"><value>Останнє оновлення не вдалося; це попередні дані.</value></data>
+<data name="Dota_Games" xml:space="preserve"><value>Останні {0} ігор</value></data>
+<data name="Dota_Games_all" xml:space="preserve"><value>Усі</value></data>
+<data name="Dota_Games_ranked" xml:space="preserve"><value>Рейтингові</value></data>
+<data name="Dota_Games_normal" xml:space="preserve"><value>Звичайні</value></data>
+<data name="Dota_Games_turbo" xml:space="preserve"><value>Турбо</value></data>
+<data name="Dota_Games_other" xml:space="preserve"><value>Інші</value></data>
+<data name="Dota_GameWon" xml:space="preserve"><value>Перемога</value></data>
+<data name="Dota_GameLost" xml:space="preserve"><value>Поразка</value></data>
+<data name="Dota_GameOpen" xml:space="preserve"><value>Відкрити матч на OpenDota</value></data>
+</root>

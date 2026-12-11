@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Activity_Lead" xml:space="preserve"><value>Час у голосових каналах і повідомлення учасників та каналів, а також панель для видалення неактивних. Бачать лише адміністратори.</value></data>
+<data name="Activity_AdminsOnlyText" xml:space="preserve"><value>Статистика активності й очищення доступні адміністраторам сервера.</value></data>
+<data name="Activity_View_overview" xml:space="preserve"><value>Огляд</value></data>
+<data name="Activity_View_members" xml:space="preserve"><value>Учасники</value></data>
+<data name="Activity_View_channels" xml:space="preserve"><value>Канали</value></data>
+<data name="Activity_View_cleanup" xml:space="preserve"><value>Очищення</value></data>
+<data name="Activity_Range_7d" xml:space="preserve"><value>7 днів</value></data>
+<data name="Activity_Range_30d" xml:space="preserve"><value>30 днів</value></data>
+<data name="Activity_Range_90d" xml:space="preserve"><value>90 днів</value></data>
+<data name="Activity_Range_all" xml:space="preserve"><value>Увесь час</value></data>
+<data name="Activity_IdleFor" xml:space="preserve"><value>Неактивні</value></data>
+<data name="Activity_Days" xml:space="preserve"><value>{0} дн.</value></data>
+<data name="Activity_NotStarted" xml:space="preserve"><value>Підрахунок почнеться, коли бот буде в мережі на цьому сервері.</value></data>
+<data name="Activity_NoMemberList" xml:space="preserve"><value>Discord не повернув список учасників (увімкніть Server Members Intent у Developer Portal). Показано лише тих, кого бачили в голосі чи чаті, і видаляти учасників не можна.</value></data>
+<data name="Activity_ActiveMembers" xml:space="preserve"><value>Активні учасники</value></data>
+<data name="Activity_ActiveChannels" xml:space="preserve"><value>Активні канали</value></data>
+<data name="Activity_ByDay" xml:space="preserve"><value>За днями (UTC)</value></data>
+<data name="Activity_TopMembers" xml:space="preserve"><value>Найактивніші учасники</value></data>
+<data name="Activity_TopChannels" xml:space="preserve"><value>Найжвавіші канали</value></data>
+<data name="Activity_SeeAll" xml:space="preserve"><value>Показати всі</value></data>
+<data name="Activity_Member" xml:space="preserve"><value>Учасник</value></data>
+<data name="Activity_Channel" xml:space="preserve"><value>Канал</value></data>
+<data name="Activity_LastActive" xml:space="preserve"><value>Остання активність</value></data>
+<data name="Activity_Joined" xml:space="preserve"><value>Приєднався</value></data>
+<data name="Activity_Created" xml:space="preserve"><value>Створено</value></data>
+<data name="Activity_Bot" xml:space="preserve"><value>Бот</value></data>
+<data name="Activity_PeopleCount" xml:space="preserve"><value>{0} осіб</value></data>
+<data name="Activity_InVoiceNow" xml:space="preserve"><value>{0} у голосі</value></data>
+<data name="Activity_TooShort" xml:space="preserve"><value>Підрахунок почався менше ніж {0} днів тому, тож «немає активності» може означати лише «ще не бачили». Уважно перевірте списки перед видаленням.</value></data>
+<data name="Activity_InactiveMembers" xml:space="preserve"><value>Неактивні учасники</value></data>
+<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>Жодного часу в голосі чи повідомлень за останні {0} днів і приєдналися раніше. Боти, власник і адміністратори сюди не потрапляють. Учасників виганяють, а не банять: вони можуть повернутися за запрошенням.</value></data>
+<data name="Activity_InactiveChannels" xml:space="preserve"><value>Неактивні канали</value></data>
+<data name="Activity_InactiveChannelsHelp" xml:space="preserve"><value>Жодного часу в голосі чи повідомлень за останні {0} днів і створені раніше. Канали правил, системні, AFK і оновлень спільноти сюди не потрапляють. Видалення каналу не можна скасувати.</value></data>
+<data name="Activity_NoneInactive" xml:space="preserve"><value>Немає неактивних за цей період.</value></data>
+<data name="Activity_SelectAll" xml:space="preserve"><value>Вибрати всі</value></data>
+<data name="Activity_LastSeenShort" xml:space="preserve"><value>востаннє: {0}</value></data>
+<data name="Activity_KickSelected" xml:space="preserve"><value>Вигнати вибраних учасників</value></data>
+<data name="Activity_DeleteSelected" xml:space="preserve"><value>Видалити вибрані канали</value></data>
+<data name="Activity_ConfirmKick" xml:space="preserve"><value>Вигнати {0} учасників із сервера? Вони зможуть повернутися за запрошенням.</value></data>
+<data name="Activity_ConfirmDelete" xml:space="preserve"><value>Видалити {0} каналів з усіма повідомленнями? Це не можна скасувати.</value></data>
+<data name="Activity_Kicked" xml:space="preserve"><value>Вигнано учасників: {0}.</value></data>
+<data name="Activity_Deleted" xml:space="preserve"><value>Видалено каналів: {0}.</value></data>
+<data name="Activity_Skipped" xml:space="preserve"><value>Пропущено {0}: вони стали активними, захищені або бот не має дозволу (Kick Members / Manage Channels і роль вище за їхню).</value></data>
+<data name="Activity_AxisHours" xml:space="preserve"><value>{0} год</value></data>
+<data name="Activity_ChartTotal" xml:space="preserve"><value>Разом {0} · у середньому {1} на день</value></data>
+<data name="Activity_Unmuted" xml:space="preserve"><value>З мікрофоном</value></data>
+<data name="Activity_ByMembers" xml:space="preserve"><value>Від учасників</value></data>
+<data name="Activity_ByBots" xml:space="preserve"><value>Від ботів</value></data>
+<data name="Activity_ChartSum" xml:space="preserve"><value>Разом</value></data>
+<data name="Activity_ChartPeriod" xml:space="preserve"><value>За весь період · {0} на день</value></data>
+</root>

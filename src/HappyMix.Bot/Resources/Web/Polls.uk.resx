@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Polls_PageLead" xml:space="preserve"><value>Запитайте сервер або кількох людей, у що грати чи що дивитися далі.</value></data>
+<data name="Polls_HelpGroup" xml:space="preserve"><value>Учасники голосують, у що грати чи що дивитися. Підказки беруться з тегів групи, її ігор і попередніх голосувань.</value></data>
+<data name="Polls_HelpServer" xml:space="preserve"><value>Створіть голосування для обраних учасників або всього сервера — без групи й тегів. Його бачать лише ті, для кого воно.</value></data>
+<data name="Polls_AddTags" xml:space="preserve"><value>Додати теги</value></data>
+<data name="Polls_EditTags" xml:space="preserve"><value>Змінити теги</value></data>
+<data name="Polls_By" xml:space="preserve"><value>від {0}</value></data>
+<data name="Polls_ClosesIn" xml:space="preserve"><value>завершиться через {0}</value></data>
+<data name="Polls_Span_dh" xml:space="preserve"><value>{0} д {1} год</value></data>
+<data name="Polls_Span_hm" xml:space="preserve"><value>{0} год {1} хв</value></data>
+<data name="Polls_Span_m" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Polls_Today" xml:space="preserve"><value>сьогодні</value></data>
+<data name="Polls_VotedOf" xml:space="preserve"><value>проголосували {0} з {1}</value></data>
+<data name="Polls_Voted_Count" xml:space="preserve"><value>проголосували: {0}</value></data>
+<data name="Polls_Multiple" xml:space="preserve"><value>кілька варіантів</value></data>
+<data name="Polls_OpenLink" xml:space="preserve"><value>Відкрити посилання для {0}</value></data>
+<data name="Polls_Vote" xml:space="preserve"><value>Проголосувати</value></data>
+<data name="Polls_ChangeVote" xml:space="preserve"><value>Змінити голос</value></data>
+<data name="Polls_EndNow" xml:space="preserve"><value>Завершити зараз</value></data>
+<data name="Polls_StartButton" xml:space="preserve"><value>Почати голосування</value></data>
+<data name="Polls_Question" xml:space="preserve"><value>Питання</value></data>
+<data name="Polls_Question_games" xml:space="preserve"><value>У що граємо?</value></data>
+<data name="Polls_Question_series" xml:space="preserve"><value>Який серіал дивимося?</value></data>
+<data name="Polls_Question_films" xml:space="preserve"><value>Який фільм дивимося?</value></data>
+<data name="Polls_Question_anime" xml:space="preserve"><value>Яке аніме дивимося?</value></data>
+<data name="Polls_Question_watch" xml:space="preserve"><value>Що дивимося?</value></data>
+<data name="Polls_Question_mixed" xml:space="preserve"><value>Чим займемося далі?</value></data>
+<data name="Polls_Question_default" xml:space="preserve"><value>Що оберемо?</value></data>
+<data name="Polls_Suggestions" xml:space="preserve"><value>Підказки</value></data>
+<data name="Polls_SuggestionsHelp" xml:space="preserve"><value>Натисніть, щоб додати чи прибрати. Спершу те, що давно не обирали.</value></data>
+<data name="Polls_LastPicked" xml:space="preserve"><value>обрано {0}</value></data>
+<data name="Polls_FromGroup" xml:space="preserve"><value>гра групи</value></data>
+<data name="Polls_OfferedBefore" xml:space="preserve"><value>пропонували {0}×</value></data>
+<data name="Polls_Options" xml:space="preserve"><value>Варіанти</value></data>
+<data name="Polls_OptionN" xml:space="preserve"><value>Варіант {0}</value></data>
+<data name="Polls_OptionPlaceholder" xml:space="preserve"><value>Назва або посилання на Steam / IMDb / MyAnimeList</value></data>
+<data name="Polls_AddOption" xml:space="preserve"><value>Додати варіант</value></data>
+<data name="Polls_OptionsHelp" xml:space="preserve"><value>Від 2 до 10 варіантів. Посилання Steam і MyAnimeList підставляють назву; перед посиланням IMDb додайте назву, наприклад «Arcane https://www.imdb.com/title/tt11126994».</value></data>
+<data name="Polls_Closes" xml:space="preserve"><value>Голосування завершиться</value></data>
+<data name="Polls_In_1h" xml:space="preserve"><value>через 1 годину</value></data>
+<data name="Polls_In_3h" xml:space="preserve"><value>через 3 години</value></data>
+<data name="Polls_In_12h" xml:space="preserve"><value>через 12 годин</value></data>
+<data name="Polls_In_1d" xml:space="preserve"><value>через 1 день</value></data>
+<data name="Polls_In_3d" xml:space="preserve"><value>через 3 дні</value></data>
+<data name="Polls_In_1w" xml:space="preserve"><value>через тиждень</value></data>
+<data name="Polls_AllowMultiple" xml:space="preserve"><value>Дозволити кілька варіантів</value></data>
+<data name="Polls_AllowMultipleHelp" xml:space="preserve"><value>Кожен може позначити більше одного</value></data>
+<data name="Polls_Who" xml:space="preserve"><value>Хто голосує</value></data>
+<data name="Polls_WhoChosen" xml:space="preserve"><value>Обрані мною люди</value></data>
+<data name="Polls_WhoEveryone" xml:space="preserve"><value>Усі на сервері</value></data>
+<data name="Polls_FindMember" xml:space="preserve"><value>Знайти учасника</value></data>
+<data name="Polls_WhoHelp" xml:space="preserve"><value>Вас додано автоматично. Оберіть щонайменше ще одну людину, до 100.</value></data>
+<data name="Polls_Earlier" xml:space="preserve"><value>Попередні голосування ({0})</value></data>
+<data name="Polls_VotesOf" xml:space="preserve"><value>{0} з {1} голосів</value></data>
+<data name="Polls_Voted" xml:space="preserve"><value>Ваш голос враховано</value></data>
+<data name="Polls_QuestionError" xml:space="preserve"><value>Напишіть питання до 120 символів.</value></data>
+<data name="Polls_EmptyOption" xml:space="preserve"><value>Один із варіантів порожній.</value></data>
+<data name="Polls_LinkNeedsTitle" xml:space="preserve"><value>Додайте назву перед посиланням, наприклад «Arcane https://…».</value></data>
+<data name="Polls_BadLink" xml:space="preserve"><value>Це посилання не є веб-адресою.</value></data>
+<data name="Polls_OptionCount" xml:space="preserve"><value>Вкажіть від 2 до 10 різних варіантів.</value></data>
+<data name="Polls_Duration" xml:space="preserve"><value>Оберіть, коли завершиться голосування.</value></data>
+<data name="Polls_Audience" xml:space="preserve"><value>Оберіть щонайменше ще одну людину (до 100) або всіх на сервері.</value></data>
+<data name="Polls_Err_NotFound" xml:space="preserve"><value>Цього голосування не існує або воно не для вас.</value></data>
+<data name="Polls_Err_Tags" xml:space="preserve"><value>Змінювати теги може лише організатор або модератор.</value></data>
+<data name="Polls_Err_TagLimit" xml:space="preserve"><value>До 8 тегів, кожен до 24 символів.</value></data>
+<data name="Polls_Err_Closed" xml:space="preserve"><value>Голосування завершено.</value></data>
+<data name="Polls_Err_Choices" xml:space="preserve"><value>Оберіть варіанти з цього голосування.</value></data>
+<data name="Polls_Err_One" xml:space="preserve"><value>Оберіть один варіант.</value></data>
+<data name="Polls_Err_Close" xml:space="preserve"><value>Достроково завершити може лише той, хто почав голосування.</value></data>
+<data name="Group_tags_saved" xml:space="preserve"><value>Теги збережено</value></data>
+<data name="Polls_FromWatchlist" xml:space="preserve"><value>у списку перегляду</value></data>
+<data name="Polls_AddThis" xml:space="preserve"><value>Додати варіантом</value></data>
+<data name="Polls_PostedIn" xml:space="preserve"><value>Також з’явиться в {0} як опитування Discord; над голосуваннями за ігри, серіали, фільми чи аніме буде картка з постерами й посиланнями.</value></data>
+<data name="Polls_GroupNoChannel" xml:space="preserve"><value>Увімкніть сповіщення групи в налаштуваннях, щоб голосування з’являлися й у Discord.</value></data>
+<data name="Polls_PostIn" xml:space="preserve"><value>Опублікувати в Discord</value></data>
+<data name="Polls_DashboardOnly" xml:space="preserve"><value>Лише на панелі</value></data>
+<data name="Polls_PostInHelp" xml:space="preserve"><value>Публікується як опитування Discord. Голосування для обраних людей потрапляє в приватну гілку лише з ними, тож більше ніхто його не бачить. Над опитуванням з’являється картка з постерами й посиланнями на назви з каталогів.</value></data>
+<data name="Watch_AddToList" xml:space="preserve"><value>До списку перегляду</value></data>
+<data name="Polls_VoteInDiscord" xml:space="preserve"><value>Голосувати в Discord</value></data>
+<data name="Polls_VoteInDiscordHelp" xml:space="preserve"><value>Голосують в опитуванні Discord; результати й учасники тут оновлюються за ним.</value></data>
+<data name="Polls_Err_Discord" xml:space="preserve"><value>Це голосування — опитування Discord. Голосуйте в Discord.</value></data>
+<data name="Polls_Results_today" xml:space="preserve"><value>Результати за сьогодні</value></data>
+<data name="Polls_Results_week" xml:space="preserve"><value>Цього тижня</value></data>
+<data name="Polls_EndedAt" xml:space="preserve"><value>завершено {0}</value></data>
+<data name="Polls_TabActive" xml:space="preserve"><value>Активні</value></data>
+<data name="Polls_TabResults" xml:space="preserve"><value>Результати</value></data>
+<data name="Polls_NoneRunning" xml:space="preserve"><value>Зараз немає активних голосувань.</value></data>
+<data name="Polls_NoResults" xml:space="preserve"><value>Завершених голосувань ще немає. Результати з’являться тут, щойно голосування закінчиться.</value></data>
+<data name="Buy_Game" xml:space="preserve"><value>Гра</value></data>
+<data name="Buy_GamePlaceholder" xml:space="preserve"><value>Назва або посилання на Steam</value></data>
+<data name="Buy_StartButton" xml:space="preserve"><value>Запитати групу</value></data>
+<data name="Polls_Type" xml:space="preserve"><value>Тип голосування</value></data>
+<data name="Polls_Type_all" xml:space="preserve"><value>Усі</value></data>
+<data name="Polls_Type_choice" xml:space="preserve"><value>Вибір варіанта</value></data>
+<data name="Polls_Type_choiceHelp" xml:space="preserve"><value>Учасники обирають із варіантів, які ви вкажете: ігри, тайтли чи будь-що інше.</value></data>
+<data name="Polls_Type_buy" xml:space="preserve"><value>Чи купите?</value></data>
+<data name="Polls_Type_buyHelp" xml:space="preserve"><value>Дізнайтеся, хто купить гру: готовий, можливо, уже має чи не купуватиме.</value></data>
+<data name="Polls_FilterType" xml:space="preserve"><value>Показати голосування одного типу</value></data>
+<data name="Buy_Answers" xml:space="preserve"><value>Відповіді</value></data>
+<data name="Buy_SteamHelpAll" xml:space="preserve"><value>Тих, хто має гру в імпортованій бібліотеці Steam, автоматично позначено як «Уже маю», зокрема після наступного імпорту.</value></data>
+<data name="Buy_StartButtonServer" xml:space="preserve"><value>Почати голосування</value></data>
+<data name="Polls_Type_play" xml:space="preserve"><value>Чи гратимете?</value></data>
+<data name="Polls_Type_playHelp" xml:space="preserve"><value>Дізнайтеся, хто гратиме в гру: гратиму, можливо чи не гратиму.</value></data>
+</root>
