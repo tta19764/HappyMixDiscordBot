@@ -400,6 +400,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.1 regulars, membership page, members overview, member settings
+
+- `Regulars` (guild, user, who marked, when) and `MembershipSettings` (`LeaderboardRegularsOnly`, `RegularsFirst`). `GetMembershipQuery` gives `Membership` with `Tier` (regular, member, temporary from `Newcomers`), `Rank` and `Order`; `DashboardController.OnActionExecutionAsync` loads it once per server page (`Memberships.Of`), so `_Avatar` rings regulars and lists sorted by name put them first.
+- `/newcomers/{guild}` is Membership: Queue, Regulars, Members, Temporary. `POST /members/{guild}/{user}/regular` (admins; also from the member card). Settings → Regulars posts to `/settings/{guild}/membership`. With regulars only, `LeaderboardHandlers` ranks, titles and counts top games for regulars alone.
+- Members → Overview (`?tab=overview&show=`): Discord status, role, tier, titles, game now (`PlayingNow`), voice channel.
+- Admin → Member settings (`/member-settings/{guild}`, `GetMemberSettingsQuery`): play settings, stats sharing, Steam, group Live choices, quiet time, what Discord shows and what the bot recorded. Changes only for ids in `Dashboard:OwnerIds` (or `Logs:OwnerIds`), each logged.
+
 ### v0.1.30 play timeline from Steam and Discord, top games, member cards everywhere
 
 - `PlayingNow` holds one game per member, merged by `PlayTimeline.UpdateAsync` from the raw `LiveSessions` of each source: Steam wins, Discord fills in; the same game from both is one stretch from the earliest start. A Steam-only game survives one missed poll (`PlayRules.SteamGrace`, 5 minutes); `SweepPlayingJob` (5 minutes) re-reads Discord statuses and `CloseStalePlayingCommand` ends games nobody confirmed for 20 minutes at the last sighting. Ended stretches go to `GameDaily` with the sources that saw them.
