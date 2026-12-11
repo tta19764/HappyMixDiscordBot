@@ -19,8 +19,32 @@ public sealed record BirthdayRow(MemberProfile Member, Birthday Birthday, DateOn
 public sealed record MembersPage(ulong GuildId, string GuildName, bool CanConfigure, string Tab, int MemberCount, MembersBoardModel? Board,
     IReadOnlyList<MemberGameRow> Games, string Filter, string? Search, IReadOnlyList<BirthdayRow> Birthdays, DateOnly Today)
 {
-    public static readonly string[] Tabs = ["availability", "games", "birthdays"];
+    public static readonly string[] Tabs = ["overview", "availability", "games", "birthdays"];
     public static readonly string[] Filters = ["want", "all"];
+    public static readonly string[] Shows = ["all", "regulars", "online", "playing", "voice"];
+
+    /// <summary>The Overview tab: everyone with their tier, titles and what they're doing now.</summary>
+    public IReadOnlyList<MemberOverviewRow> Overview { get; init; } = [];
+
+    public string Show { get; init; } = "all";
+
+    public int Count(string show) => Overview.Count(row => row.Matches(show));
+}
+
+/// <summary>One member on the Members → Overview tab.</summary>
+public sealed record MemberOverviewRow(MemberProfile Profile, bool Admin, HappyMix.Application.Activity.MemberTier Tier, IReadOnlyList<TitleBadge> Titles,
+    string? Game, DateTimeOffset? GameSince, string? Voice, Discord.UserStatus Status)
+{
+    public bool Online => Status is not (Discord.UserStatus.Offline or Discord.UserStatus.Invisible);
+
+    public bool Matches(string show) => show switch
+    {
+        "regulars" => Tier == HappyMix.Application.Activity.MemberTier.Regular,
+        "online" => Online,
+        "playing" => Game is not null,
+        "voice" => Voice is not null,
+        _ => true
+    };
 }
 
 /// <summary>A channel you were active in, for your Profile.</summary>
@@ -86,6 +110,7 @@ public sealed partial class DashboardController
         RememberServer(guildId);
         var cancel = HttpContext.RequestAborted;
         tab = MembersPage.Tabs.Contains(tab) ? tab! : "availability";
+        var membership = Memberships.Of(HttpContext) ?? HappyMix.Application.Activity.Membership.Empty(guildId);
         filter = MembersPage.Filters.Contains(filter) ? filter! : "want";
         var zone = await GetGuildZoneAsync(guildId, cancel);
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.UtcNow, zone).DateTime);
@@ -97,6 +122,7 @@ public sealed partial class DashboardController
         MembersBoardModel? board = null;
         IReadOnlyList<MemberGameRow> gameRows = [];
         IReadOnlyList<BirthdayRow> birthdayRows = [];
+        IReadOnlyList<MemberOverviewRow> overview = [];
         if (tab == "availability")
         {
             var data = (await sender.Send(new GetMembersAvailabilityQuery(guildId, ids, SelectedAvailabilityDate(zone), options.Value.TimeZoneId,
@@ -105,7 +131,9 @@ public sealed partial class DashboardController
                 Events: await LoadBoardEventsAsync(guildId, member.Id, data.Rows.Select(row => row.UserId), data.Date, data.TimeZone));
         }
         else if (tab == "games")
-            gameRows = MemberGames(await games.ListForAsync(ids), names, filter, q);
+            gameRows = MemberGames(await games.ListForAsync(ids), names, filter, q, membership);
+        else if (tab == "overview")
+            overview = await OverviewAsync(guildId, people, membership, cancel);
         else
             birthdayRows = (await birthdays.ListForAsync(ids, cancel))
                 .Select(birthday => (birthday, next: birthday.Next(today)))
@@ -114,7 +142,34 @@ public sealed partial class DashboardController
 
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("Members", new MembersPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, tab, people.Length, board,
-            gameRows, filter, q, birthdayRows, today));
+            gameRows, filter, q, birthdayRows, today)
+        {
+            Overview = overview,
+            Show = MembersPage.Shows.Contains(Request.Query["show"].ToString()) ? Request.Query["show"].ToString() : "all"
+        });
+    }
+
+    /// <summary>
+    /// Everyone on the server for the Overview tab: regulars first when the server wants that, then whoever is online, then by name.
+    /// </summary>
+    private async Task<IReadOnlyList<MemberOverviewRow>> OverviewAsync(ulong guildId, MemberProfile[] people,
+        HappyMix.Application.Activity.Membership membership, CancellationToken cancel)
+    {
+        var guild = discord.GetGuild(guildId);
+        var playing = (await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Live.IPlayTimelineStore>()
+            .ListNowAsync(people.Select(profile => profile.Id).ToArray())).ToDictionary(item => item.UserId);
+        var ranked = people.Where(profile => !membership.Temporary.Contains(profile.Id)).Select(profile => profile.Id).ToArray();
+        var board = (await sender.Send(new HappyMix.Application.Activity.GetLeaderboardQuery(guildId, ranked, options.Value.TimeZoneId), cancel)).Value;
+        var titles = (await sender.Send(new HappyMix.Application.Activity.GetMemberTitlesQuery(guildId, null), cancel)).Value;
+        var rows = people.Select(profile =>
+        {
+            var user = guild?.GetUser(profile.Id);
+            var game = playing.GetValueOrDefault(profile.Id);
+            return new MemberOverviewRow(profile, user?.GuildPermissions.Administrator == true || guild?.OwnerId == profile.Id, membership.Tier(profile.Id),
+                Titles(board, titles, profile.Id), game?.Game, game?.Started, user?.VoiceChannel?.Name, user?.Status ?? Discord.UserStatus.Offline);
+        });
+        return membership.Order(rows.OrderBy(row => row.Online ? 0 : 1).ThenBy(row => row.Profile.DisplayName, StringComparer.CurrentCultureIgnoreCase),
+            row => row.Profile.Id).ToArray();
     }
 
     /// <summary>The availability board's old address on the Availability page.</summary>
@@ -122,12 +177,13 @@ public sealed partial class DashboardController
         $"/members/{guildId}" + (DateOnly.TryParseExact(date, "yyyy-MM-dd", out _) ? "?date=" + date : "");
 
     /// <summary>Games on members' lists, one row per game, most wanted first. Won't-play-only games show with "all".</summary>
-    public static IReadOnlyList<MemberGameRow> MemberGames(IEnumerable<PlayerGame> games, MemberNames names, string filter, string? search)
+    public static IReadOnlyList<MemberGameRow> MemberGames(IEnumerable<PlayerGame> games, MemberNames names, string filter, string? search,
+        HappyMix.Application.Activity.Membership? membership = null)
     {
         var rows = games.GroupBy(game => game.Key, StringComparer.OrdinalIgnoreCase).Select(group =>
         {
             MemberProfile[] Who(GamePreference preference) => group.Where(game => game.Preference == preference).Select(game => game.UserId).Distinct()
-                .Select(names.Get).OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray();
+                .Select(names.Get).OrderBy(profile => membership?.Rank(profile.Id) ?? 1).ThenBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray();
             var sample = group.OrderByDescending(game => game.Provider is not null).First();
             return new MemberGameRow(group.Key, sample.Name, sample, Who(GamePreference.Want), Who(GamePreference.Can), Who(GamePreference.Wont));
         });

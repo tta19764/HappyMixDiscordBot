@@ -3202,3 +3202,52 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-gthumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .hm-gthumb .hm-icon { width: .95rem; height: .95rem; }
 .hm-play__now .hm-gthumb { width: 4.5rem; border-color: var(--hm-success, #57ab5a); }
+
+/* Admin → Member settings. */
+.hm-mset__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hm-space-3); }
+.hm-mset__search .hm-input { min-width: 14rem; }
+.hm-mset { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-mset__row { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--hm-space-4); align-items: start; padding: var(--hm-space-3) var(--hm-space-4); }
+.hm-mset__row--gap { border-left: 3px solid var(--hm-warning, #c69026); }
+.hm-mset__who { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; }
+.hm-mset__who > span:last-child { display: grid; min-width: 0; }
+.hm-mset__who b, .hm-mset__who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-mset__who small { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-mset__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hm-space-2) var(--hm-space-4); margin: 0; }
+.hm-mset__facts dt { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-mset__facts dd { margin: 0; font-size: var(--hm-fs-sm); }
+.hm-mset__facts dd small { display: block; color: var(--hm-text-muted); font-size: var(--hm-fs-xs); }
+.hm-mset__off { color: var(--hm-text-muted); }
+.hm-mset__seen { display: grid; gap: var(--hm-space-2); font-size: var(--hm-fs-sm); min-width: 0; }
+.hm-mset__seen > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--hm-space-1) var(--hm-space-2); }
+.hm-mset__seen code { font-size: var(--hm-fs-xs); padding: 1px var(--hm-space-1); border-radius: var(--hm-radius-sm); background: var(--hm-surface-2); }
+.hm-mset__why { margin: 0; color: var(--hm-warning, #c69026); font-size: var(--hm-fs-xs); }
+.hm-mset__edit { grid-column: 1 / -1; border-top: 1px solid var(--hm-border); padding-top: var(--hm-space-2); }
+.hm-mset__edit summary { display: inline-flex; align-items: center; gap: var(--hm-space-1); cursor: pointer; color: var(--hm-text-muted); font-size: var(--hm-fs-sm); }
+.hm-mset__edit summary .hm-icon { width: .9rem; height: .9rem; }
+.hm-mset__form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-3); margin-top: var(--hm-space-2); }
+@media (max-width: 60rem) { .hm-mset__row { grid-template-columns: 1fr; } }
+
+/* Regulars: a gold ring on their picture, a tag on their card. */
+.hm-avatar--regular { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
+.hm-tagline--regular { color: var(--hm-gold, #d4a72c); }
+.hm-mcard__actions form { display: contents; }
+.hm-mcard__actions .is-on { color: var(--hm-gold, #d4a72c); border-color: var(--hm-gold, #d4a72c); }
+
+/* Members → Overview: one card per member. */
+.hm-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--hm-space-3); }
+.hm-people__card { display: grid; gap: var(--hm-space-2); align-content: start; padding: var(--hm-space-3) var(--hm-space-4); }
+.hm-people__card.is-off { opacity: .72; }
+.hm-people__top { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; }
+.hm-people__name { display: grid; min-width: 0; }
+.hm-people__name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-people__name small { display: inline-flex; align-items: center; gap: var(--hm-space-1); color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-people__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--hm-text-subtle); }
+.hm-people__dot--online { background: #57ab5a; }
+.hm-people__dot--idle, .hm-people__dot--afk { background: #c69026; }
+.hm-people__dot--donotdisturb { background: #e5534b; }
+.hm-people__now { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-1); font-size: var(--hm-fs-sm); }
+.hm-people__now li { display: flex; align-items: center; gap: var(--hm-space-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-people__now li.is-off { color: var(--hm-text-subtle); }
+.hm-people__now .hm-icon { width: .95rem; height: .95rem; flex: none; }
+.hm-mcard__sub { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }

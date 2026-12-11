@@ -33,6 +33,9 @@ public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt
     public IReadOnlyList<ServerGame> TopGamesWeek { get; init; } = [];
     public IReadOnlyList<ServerGame> TopGamesAllTime { get; init; } = [];
 
+    /// <summary>Whether only the server's regulars are ranked.</summary>
+    public bool RegularsOnly { get; init; }
+
     /// <summary>Small game pictures by <see cref="HappyMix.Application.Live.GameArtwork.Key"/>.</summary>
     public IReadOnlyDictionary<string, string> Pictures { get; init; } = new Dictionary<string, string>();
 
@@ -70,7 +73,8 @@ public static class LeaderboardRules
 }
 
 internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock,
-    IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline, IEnumerable<HappyMix.Application.Live.GameArtwork>? artwork = null)
+    IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline, IEnumerable<HappyMix.Application.Live.GameArtwork>? artwork = null,
+    IEnumerable<IMembershipStore>? membership = null)
     : IQueryHandler<GetLeaderboardQuery, Leaderboard>, ICommandHandler<AwardWeeklyTitlesCommand, IReadOnlyList<MemberTitle>>,
       IQueryHandler<GetMemberTitlesQuery, IReadOnlyList<MemberTitle>>
 {
@@ -110,6 +114,13 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         var weekStart = WeeklyDigests.WeekStart(local.DateTime);
         var weekStartsAt = LocalTimes.StartOfDay(weekStart, zone);
         var people = members.ToHashSet();
+        // A server can keep the leaderboard (and its titles) to its regulars.
+        bool regularsOnly = false;
+        if (membership?.FirstOrDefault() is { } regulars && (await regulars.GetSettingsAsync(guildId, cancellationToken)).LeaderboardRegularsOnly)
+        {
+            regularsOnly = true;
+            people.IntersectWith((await regulars.ListRegularsAsync(guildId, cancellationToken)).Select(mark => mark.UserId));
+        }
 
         var voiceWeek = await activity.MembersAsync(guildId, weekStartsAt, cancellationToken);
         var voiceAll = await activity.MembersAsync(guildId, null, cancellationToken);
@@ -176,7 +187,7 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
             new(LeaderboardKind.DotaWinrate, Rank(dotaWeek), Rank(dotaAll.DistinctBy(entry => entry.UserId)))
         ])
         {
-            TopGamesWeek = topWeek, TopGamesAllTime = topAll,
+            TopGamesWeek = topWeek, TopGamesAllTime = topAll, RegularsOnly = regularsOnly,
             Pictures = artwork?.FirstOrDefault() is { } art
                 ? await art.PicturesAsync(topWeek.Concat(topAll).Select(game => game.Game), cancellationToken)
                 : new Dictionary<string, string>()

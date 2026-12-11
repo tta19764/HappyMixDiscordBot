@@ -1,0 +1,108 @@
+@using System.Globalization
+@model MemberSettingsPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["MemberSettings_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "member-settings", true, "MemberSettings_Title", T["MemberSettings_Lead"]);
+    string Since(DateTimeOffset at) => at.ToLocalTime().ToString("d MMM, HH:mm", CultureInfo.CurrentCulture);
+    string Mark(bool on) => on ? T["MemberSettings_On"].Value : T["MemberSettings_Off"].Value;
+    string back = Context.Request.Path + Context.Request.QueryString;
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg">
+    <p class="hm-callout">@(Model.CanChange ? T["MemberSettings_OwnerNote"] : T["MemberSettings_ViewNote"])</p>
+    @if (!Model.DiscordStatuses)
+    {
+        <p class="hm-callout">@T["MemberSettings_NoStatuses"]</p>
+    }
+
+    <div class="hm-mset__bar">
+        <nav class="hm-gtabs" aria-label="@T["MemberSettings_Title"]">
+            @foreach (string filter in MemberSettingsPage.Filters)
+            {
+                <a href="@Model.Url(filter)" aria-current="@(Model.Filter == filter ? "page" : "false")">@T["MemberSettings_Filter_" + filter] <span class="hm-gtabs__count">@Model.Count(filter)</span></a>
+            }
+        </nav>
+        <form method="get" action="/member-settings/@Model.GuildId" class="hm-mset__search" role="search">
+            <input type="hidden" name="filter" value="@Model.Filter" />
+            <input class="hm-input" type="search" name="q" value="@Model.Search" placeholder="@T["MemberSettings_Search"]" aria-label="@T["MemberSettings_Search"]" />
+        </form>
+    </div>
+
+    <ul class="hm-mset">
+        @foreach (var row in Model.Shown)
+        {
+            var s = row.Settings;
+            bool gap = row.DiscordGame is not null && s.Now is null;
+            <li class="hm-card hm-mset__row @(gap ? "hm-mset__row--gap" : "")">
+                <div class="hm-mset__who">
+                    <partial name="_Avatar" model="new AvatarModel(row.Profile, row.Profile.DisplayName)" />
+                    <span><b>@row.Profile.DisplayName</b>@if (row.Profile.Username is { } username) {<small>@@@username</small>}</span>
+                </div>
+
+                <dl class="hm-mset__facts">
+                    <div><dt>@T["MemberSettings_Play"]</dt><dd class="@(s.Play.Share ? "" : "hm-mset__off")">@Mark(s.Play.Share)
+                        <small>Steam @Mark(s.Play.UseSteam).ToLowerInvariant() · Discord @Mark(s.Play.UseDiscord).ToLowerInvariant()@(s.Play.HiddenGames.Count > 0 ? " · " + T["MemberSettings_HiddenGames", s.Play.HiddenGames.Count] : "")</small></dd></div>
+                    <div><dt>@T["MemberSettings_Stats"]</dt><dd class="@(s.SharesStats ? "" : "hm-mset__off")">@Mark(s.SharesStats)
+                        <small>@(s.SteamAccounts == 0 ? T["MemberSettings_NoSteam"] : T[s.SteamVerified ? "MemberSettings_SteamVerified" : "MemberSettings_SteamUnverified", s.SteamAccounts])</small></dd></div>
+                    <div><dt>@T["MemberSettings_Live"]</dt><dd>@T["MemberSettings_LiveCounts", s.TellsGroups, s.NotifiedGroups]</dd></div>
+                    <div><dt>@T["MemberSettings_Quiet"]</dt><dd>@(s.QuietUntil is { } until ? T["MemberSettings_QuietUntil", Since(until)] : T["MemberSettings_NotQuiet"])</dd></div>
+                </dl>
+
+                <div class="hm-mset__seen">
+                    <div><span class="hm-label">@T["MemberSettings_DiscordShows"]</span>
+                        @if (row.DiscordShows.Count == 0) { <span class="hm-help">@T["MemberSettings_Nothing"]</span> }
+                        else { foreach (string shown in row.DiscordShows) { <code>@shown</code> } }</div>
+                    <div><span class="hm-label">@T["MemberSettings_BotRecords"]</span>
+                        @if (s.Now is { } now)
+                        {
+                            <span><b>@now.Game</b> · @now.Sources · @T["MemberSettings_Since", Since(now.Started)] · @T["MemberSettings_SeenAt", Since(now.Seen)]</span>
+                        }
+                        else
+                        {
+                            <span class="hm-help">@T["MemberSettings_Nothing"]</span>
+                        }
+                        @foreach (var open in new[] { s.SteamOpen, s.DiscordOpen }.OfType<HappyMix.Application.Abstractions.Live.PlaySession>())
+                        {
+                            <code>@open.Source: @open.Game · @Since(open.StartedAt)</code>
+                        }</div>
+                    @if (gap)
+                    {
+                        <p class="hm-mset__why">@(!s.Play.Share ? T["MemberSettings_Why_Off"] : !s.Play.UseDiscord ? T["MemberSettings_Why_Discord"]
+                            : s.Play.HiddenGames.Contains(HappyMix.Application.Players.GameKeys.Normalize(row.DiscordGame!)) ? T["MemberSettings_Why_Hidden"] : T["MemberSettings_Why_Unknown"])</p>
+                    }
+                </div>
+
+                @if (Model.CanChange)
+                {
+                    <details class="hm-mset__edit">
+                        <summary>@DashboardIcons.Render("pencil")@T["MemberSettings_Change"]</summary>
+                        <form method="post" action="/member-settings/@Model.GuildId/@row.Profile.Id/play" asp-antiforgery="false" class="hm-mset__form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="back" value="@back" />
+                            <label class="hm-check"><input type="checkbox" name="share" value="true" checked="@s.Play.Share" /><span>@T["MyPlay_Share"]</span></label>
+                            <label class="hm-check"><input type="checkbox" name="steam" value="true" checked="@s.Play.UseSteam" /><span>Steam</span></label>
+                            <label class="hm-check"><input type="checkbox" name="discordStatus" value="true" checked="@s.Play.UseDiscord" /><span>@T["MyPlay_Discord"]</span></label>
+                            <button class="hm-btn hm-btn--sm">@T["Save"]</button>
+                        </form>
+                        <form method="post" action="/member-settings/@Model.GuildId/@row.Profile.Id/stats" asp-antiforgery="false" class="hm-mset__form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="back" value="@back" />
+                            <input type="hidden" name="share" value="@(s.SharesStats ? "false" : "true")" />
+                            <button class="hm-btn hm-btn--sm" title="@(s.SharesStats ? T["MemberSettings_StatsOffHelp"] : "")">@(s.SharesStats ? T["MemberSettings_StatsOff"] : T["MemberSettings_StatsOn"])</button>
+                        </form>
+                    </details>
+                }
+            </li>
+        }
+    </ul>
+    @if (!Model.Shown.Any())
+    {
+        <p class="hm-help">@T["MemberSettings_None"]</p>
+    }
+</div>

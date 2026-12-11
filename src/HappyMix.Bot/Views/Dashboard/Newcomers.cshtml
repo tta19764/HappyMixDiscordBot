@@ -18,6 +18,8 @@
 <div class="hm-stack hm-stack--lg" id="newcomers-live" data-live="newcomers">
     <nav class="hm-gtabs" aria-label="@T["Newcomers_Title"]">
         <a href="@Model.Url("queue")" aria-current="@(Model.View == "queue" ? "page" : "false")">@T["Newcomers_View_queue"] <span class="hm-gtabs__count">@Model.Queue.Count</span></a>
+        <a href="@Model.Url("regulars")" aria-current="@(Model.View == "regulars" ? "page" : "false")">@T["Newcomers_View_regulars"] <span class="hm-gtabs__count">@Model.Regulars.Count</span></a>
+        <a href="@Model.Url("members")" aria-current="@(Model.View == "members" ? "page" : "false")">@T["Newcomers_View_members"] <span class="hm-gtabs__count">@Model.MemberCount</span></a>
         <a href="@Model.Url("temporary")" aria-current="@(Model.View == "temporary" ? "page" : "false")">@T["Newcomers_View_temporary"] <span class="hm-gtabs__count">@Model.Temporary.Count</span></a>
     </nav>
 
@@ -66,6 +68,84 @@
                                         $"/newcomers/{Model.GuildId}/{newcomer.UserId}/temporary", T["Newcomers_Temporary"], Icon: null, Inline: true);
                                 }
                                 <partial name="_Confirm" model="temporary" />
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+    else if (Model.View == "regulars")
+    {
+        <section class="hm-card hm-stack" aria-labelledby="regulars-title">
+            <div>
+                <h2 id="regulars-title">@T["Membership_RegularsTitle"]</h2>
+                <p class="hm-help">@T["Membership_RegularsHelp"] <a href="/settings/@Model.GuildId#membership">@T["Membership_SettingsLink"]</a></p>
+            </div>
+            @if (Model.Regulars.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Membership_NoRegulars"]</p>
+            }
+            else
+            {
+                <ul class="hm-roster hm-newcomers">
+                    @foreach (var (profile, mark, by) in Model.Regulars)
+                    {
+                        <li class="hm-roster__item">
+                            <partial name="_Avatar" model="new AvatarModel(profile, profile.DisplayName)" />
+                            <div class="hm-roster__who">
+                                <span class="hm-roster__name">@profile.DisplayName</span>
+                                <span class="hm-roster__sub">@(profile.Username is { } username ? "@" + username + " · " : "")@T["Membership_MarkedBy", by, Time(mark.MarkedAt)]</span>
+                            </div>
+                            <div class="hm-roster__actions">
+                                <form method="post" action="/members/@Model.GuildId/@profile.Id/regular" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="regular" value="false">
+                                    <input type="hidden" name="back" value="@Model.Url("regulars")">
+                                    <button class="hm-btn hm-btn--ghost">@T["Membership_Unmark"]</button>
+                                </form>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+    else if (Model.View == "members")
+    {
+        <section class="hm-card hm-stack" aria-labelledby="members-title">
+            <div class="hm-row hm-row--between" style="flex-wrap: wrap; gap: var(--hm-space-3)">
+                <div>
+                    <h2 id="members-title">@T["Membership_MembersTitle"]</h2>
+                    <p class="hm-help">@T["Membership_MembersHelp"]</p>
+                </div>
+                <form method="get" action="/newcomers/@Model.GuildId" role="search">
+                    <input type="hidden" name="view" value="members">
+                    <input class="hm-input" type="search" name="q" value="@Model.Search" placeholder="@T["MemberSettings_Search"]" aria-label="@T["MemberSettings_Search"]">
+                </form>
+            </div>
+            @if (Model.Members.Count == 0)
+            {
+                <p class="hm-empty-note">@T["MemberSettings_None"]</p>
+            }
+            else
+            {
+                <ul class="hm-roster hm-newcomers">
+                    @foreach (var profile in Model.Members)
+                    {
+                        <li class="hm-roster__item">
+                            <partial name="_Avatar" model="new AvatarModel(profile, profile.DisplayName)" />
+                            <div class="hm-roster__who">
+                                <span class="hm-roster__name">@profile.DisplayName</span>
+                                @if (profile.Username is { } username) { <span class="hm-roster__sub">@@@username</span> }
+                            </div>
+                            <div class="hm-roster__actions">
+                                <form method="post" action="/members/@Model.GuildId/@profile.Id/regular" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="regular" value="true">
+                                    <input type="hidden" name="back" value="@(Model.Url("members") + (Model.Search is { } q ? "&q=" + Uri.EscapeDataString(q) : ""))">
+                                    <button class="hm-btn">@DashboardIcons.Render("sparkle")<span class="hm-btn__label">@T["Membership_Mark"]</span></button>
+                                </form>
                             </div>
                         </li>
                     }

@@ -12,7 +12,17 @@ namespace HappyMix.Bot.Web;
 public sealed record NewcomersPage(ulong GuildId, string GuildName, string View, IReadOnlyList<Newcomer> Queue, IReadOnlyList<Newcomer> Temporary,
     IReadOnlySet<ulong> InVoice, bool CanKick, bool QueueOn, string TimeZone, BannerModel? Banner)
 {
-    public static readonly string[] Views = ["queue", "temporary"];
+    public static readonly string[] Views = ["queue", "regulars", "members", "temporary"];
+
+    /// <summary>The server's regulars, with who marked them and when.</summary>
+    public IReadOnlyList<(MemberProfile Profile, HappyMix.Application.Abstractions.Activity.RegularMark Mark, string MarkedBy)> Regulars { get; init; } = [];
+
+    /// <summary>Everyone else who stays (not regular, not temporary), filtered by <see cref="Search"/> on that tab.</summary>
+    public IReadOnlyList<MemberProfile> Members { get; init; } = [];
+
+    public int MemberCount { get; init; }
+
+    public string? Search { get; init; }
 
     public string Url(string? view = null) => $"/newcomers/{GuildId}?view={view ?? View}";
 }
@@ -30,12 +40,29 @@ public sealed partial class DashboardController
         var all = await newcomers.ListAsync(guildId, cancel);
         var inVoice = guild.Users.Where(user => user.VoiceChannel is not null).Select(user => user.Id).ToHashSet();
         var banner = TempData["NewcomerMessage"] is string message ? new BannerModel(TempData["NewcomerKind"] as string ?? "success", message) : null;
+        var membership = Memberships.Of(HttpContext) ?? HappyMix.Application.Activity.Membership.Empty(guildId);
+        var (profiles, _) = await memberDirectory.GetMembersAsync(guildId, cancel);
+        var staying = profiles.Values.Where(profile => profile.InServer && !profile.IsBot && !membership.Temporary.Contains(profile.Id)
+            && all.All(newcomer => newcomer.UserId != profile.Id || newcomer.Status != NewcomerStatus.Pending)).ToArray();
+        var others = staying.Where(profile => !membership.IsRegular(profile.Id)).ToArray();
+        string? search = Request.Query["q"].ToString().Trim() is { Length: > 0 } typed ? typed : null;
+        string Named(ulong id) => profiles.TryGetValue(id, out var profile) ? profile.DisplayName : id.ToString(System.Globalization.CultureInfo.InvariantCulture);
         return View("Newcomers", new NewcomersPage(guildId, guild.Name, NewcomersPage.Views.Contains(view) ? view! : "queue",
             all.Where(newcomer => newcomer.Status == NewcomerStatus.Pending).OrderBy(newcomer => newcomer.JoinedAt).ToArray(),
             all.Where(newcomer => newcomer.Status == NewcomerStatus.Temporary)
                 .OrderBy(newcomer => newcomer.RemovedAt is null ? 0 : 1).ThenByDescending(newcomer => newcomer.DecidedAt).ToArray(),
             inVoice, guild.CurrentUser.GuildPermissions.KickMembers, NewcomerWatcher.Enabled(configuration),
-            (await GetGuildZoneAsync(guildId, cancel)).Id, banner));
+            (await GetGuildZoneAsync(guildId, cancel)).Id, banner)
+        {
+            Regulars = membership.Regulars.Values.Where(mark => profiles.TryGetValue(mark.UserId, out var profile) && profile.InServer)
+                .Select(mark => (profiles[mark.UserId], mark, Named(mark.MarkedBy)))
+                .OrderBy(item => item.Item1.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray(),
+            Members = others.Where(profile => search is null || profile.DisplayName.Contains(search, StringComparison.CurrentCultureIgnoreCase)
+                    || (profile.Username?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false))
+                .OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray(),
+            MemberCount = others.Length,
+            Search = search
+        });
     }
 
     /// <summary>An administrator's decision on a member in the queue (or "keep" for a temporary member still in the server).</summary>

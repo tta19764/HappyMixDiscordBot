@@ -205,6 +205,24 @@ public sealed class LiveTests
     }
 
     [Fact]
+    public async Task AdminsSeeMembersChoicesAndWhatTheBotRecorded()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var sender = fixture.Sender;
+        var groupId = await fixture.CreateGroupAsync();
+        await sender.Send(new SetLiveSharingCommand(Actor(Mira), groupId, Share: true, Notify: true));
+        await sender.Send(new SetPlaySettingsCommand(Taro, Share: true, UseSteam: false, UseDiscord: true));
+        await sender.Send(new ReportPlayingCommand(Taro, "Vintage Story", "discord"));
+
+        var settings = (await sender.Send(new GetMemberSettingsQuery(Guild, [Mira, Taro, Kai]))).Value.ToDictionary(item => item.UserId);
+        Assert.Equal((1, 1), (settings[Mira].TellsGroups, settings[Mira].NotifiedGroups));
+        Assert.True(settings[Kai].Play.Share); // on until they turn it off
+        Assert.False(settings[Taro].Play.UseSteam);
+        Assert.Equal(("Vintage Story", "Vintage Story"), (settings[Taro].Now?.Game, settings[Taro].DiscordOpen?.Game));
+        Assert.Equal(0, (await sender.Send(new GetMemberSettingsQuery(Guild + 1, [Mira]))).Value[0].TellsGroups); // another server's groups
+    }
+
+    [Fact]
     public void SteamStatusesAndNoticeTextAreRead()
     {
         using var summaries = JsonDocument.Parse($$$"""
@@ -246,6 +264,7 @@ public sealed class LiveTests
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Activity.ILeaderboardStore>())
                 .AddSingleton(storage.GetRequiredService<IAvailabilityStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Quiet.IQuietStore>())
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Stats.IGameStatsStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(fixture.Steam)
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Clips.IClipStore>())

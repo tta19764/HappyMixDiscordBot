@@ -16,6 +16,9 @@ public interface ILiveStore
     /// <summary>Every group, in any server, where the person shares what they play.</summary>
     Task<IReadOnlyList<LiveMembership>> ListSharingAsync(ulong userId);
 
+    /// <summary>Every group Live choice of these members (telling the group, getting messages, or both).</summary>
+    Task<IReadOnlyList<LiveMembership>> ListChoicesAsync(IReadOnlyCollection<ulong> userIds);
+
     /// <summary>Everyone who shares with at least one group.</summary>
     Task<IReadOnlyList<ulong>> ListSharersAsync();
 

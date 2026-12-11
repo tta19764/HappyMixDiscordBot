@@ -3,6 +3,9 @@
     string Text(string key, object[] args) => T[key, args].Value;
     var culture = System.Globalization.CultureInfo.CurrentCulture;
     string Clock(TimeOnly time) => time.ToString("HH:mm", culture);
+    var membership = HappyMix.Bot.Web.Memberships.Of(Context);
+    var tier = membership?.Tier(Model.Profile.Id) ?? HappyMix.Application.Activity.MemberTier.Member;
+    bool canMark = ViewData["CanMarkRegular"] is true && !Model.Profile.IsBot && tier != HappyMix.Application.Activity.MemberTier.Temporary;
     var current = Model.Titles.Where(title => title.AllTime || title.LastWeek >= DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-14))).ToArray();
 }
 <div class="hm-mcard" data-member-card-body>
@@ -16,6 +19,14 @@
             }
             <span class="hm-mcard__tags">
                 <span class="hm-tagline @(Model.Admin ? "hm-tagline--admin" : "")">@(Model.Admin ? T["Card_Admin"] : T["Card_Member"])</span>
+                @if (tier == HappyMix.Application.Activity.MemberTier.Regular)
+                {
+                    <span class="hm-tagline hm-tagline--regular">@DashboardIcons.Render("sparkle")@T["Card_Regular"]</span>
+                }
+                else if (tier == HappyMix.Application.Activity.MemberTier.Temporary)
+                {
+                    <span class="hm-tagline">@T["Card_Temporary"]</span>
+                }
                 @foreach (var title in current)
                 {
                     <span class="hm-tagline hm-tagline--title">@DashboardIcons.Render("trophy")@T[LeaderboardPage.TitleKey(title)]</span>
@@ -54,7 +65,7 @@
             }
             else
             {
-                <span>@T["Card_NotPlaying"]</span><em>@T["Card_NotShowing"]</em>
+                <span>@T["Card_NotPlaying"] <small class="hm-mcard__sub">@T["Card_NotShowing"]</small></span>
             }
         </li>
         <li class="@(Model.VoiceChannel is null ? "is-off" : "")">
@@ -72,5 +83,15 @@
     <div class="hm-mcard__actions">
         <a class="hm-btn hm-btn--primary hm-btn--sm" href="@Model.ProfileUrl">@DashboardIcons.Render("user")@(Model.IsMe ? T["Card_MyProfile"] : T["Card_Profile"])</a>
         <a class="hm-btn hm-btn--sm" href="/leaderboard/@Model.GuildId" title="@T["Lb_Title"]" aria-label="@T["Lb_Title"]">@DashboardIcons.Render("podium")</a>
+        @if (canMark)
+        {
+            bool isRegular = tier == HappyMix.Application.Activity.MemberTier.Regular;
+            <form method="post" action="/members/@Model.GuildId/@Model.Profile.Id/regular" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="regular" value="@(isRegular ? "false" : "true")">
+                <button class="hm-btn hm-btn--sm @(isRegular ? "is-on" : "")" title="@(isRegular ? T["Membership_Unmark"] : T["Membership_Mark"])"
+                        aria-label="@(isRegular ? T["Membership_Unmark"] : T["Membership_Mark"])" aria-pressed="@(isRegular ? "true" : "false")">@DashboardIcons.Render("sparkle")</button>
+            </form>
+        }
     </div>
 </div>

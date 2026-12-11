@@ -82,6 +82,36 @@ public sealed class LeaderboardTests
         Assert.Empty((await handlers.Handle(new AwardWeeklyTitlesCommand(Guild, [Anna, Bob], "UTC"), default)).Value);
     }
 
+    [Fact]
+    public async Task RegularsCanBeTheOnlyOnesRankedAndComeFirst()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var services = database.Services;
+        var activity = services.GetRequiredService<IActivityStore>();
+        var membership = services.GetRequiredService<IMembershipStore>();
+        await activity.AddVoiceAsync(Guild, Anna, 5, Saturday, Saturday.AddHours(2));
+        await activity.AddVoiceAsync(Guild, Bob, 5, Saturday, Saturday.AddHours(1));
+        var clock = new Clock(SundayNight);
+        var memberships = new MembershipHandlers(membership, services.GetRequiredService<INewcomerStore>(), clock);
+        Assert.True((await memberships.Handle(new SetRegularCommand(Guild, Bob, true, Anna), default)).Value);
+        Assert.False((await memberships.Handle(new SetRegularCommand(Guild, Bob, true, Anna), default)).Value); // already one
+
+        var handlers = new LeaderboardHandlers(activity, services.GetRequiredService<ILeaderboardStore>(), services.GetRequiredService<IGameStatsStore>(),
+            services.GetRequiredService<IGuildSettingsStore>(), clock, [], null, [membership]);
+        Assert.Equal([Anna, Bob], (await handlers.Handle(new GetLeaderboardQuery(Guild, [Anna, Bob], "UTC"), default)).Value
+            .Board(LeaderboardKind.Voice).Week.Select(entry => entry.UserId));
+        await memberships.Handle(new SaveMembershipSettingsCommand(Guild, LeaderboardRegularsOnly: true, RegularsFirst: true), default);
+        var board = (await handlers.Handle(new GetLeaderboardQuery(Guild, [Anna, Bob], "UTC"), default)).Value;
+        Assert.True(board.RegularsOnly);
+        Assert.Equal([Bob], board.Board(LeaderboardKind.Voice).Week.Select(entry => entry.UserId));
+
+        var now = (await memberships.Handle(new GetMembershipQuery(Guild), default)).Value;
+        Assert.Equal((MemberTier.Regular, MemberTier.Member), (now.Tier(Bob), now.Tier(Anna)));
+        Assert.Equal([Bob, Anna], now.Order(new[] { Anna, Bob }, id => id)); // regulars first, the rest keep their order
+        Assert.True((await memberships.Handle(new SetRegularCommand(Guild, Bob, false, Anna), default)).Value);
+        Assert.Empty((await memberships.Handle(new GetMembershipQuery(Guild), default)).Value.Regulars);
+    }
+
     private sealed class Clock(DateTimeOffset now) : IClock
     {
         public DateTimeOffset Now { get; set; } = now;

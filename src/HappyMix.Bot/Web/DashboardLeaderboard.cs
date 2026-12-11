@@ -103,6 +103,7 @@ public sealed partial class DashboardController
         if (await MemberNowAsync(guildId, userId, member.Id, newcomers, HttpContext.RequestAborted) is not ({ } now, _))
             return NotFound();
         Response.Headers.CacheControl = "no-store";
+        ViewData["CanMarkRegular"] = member.GuildPermissions.Administrator;
         return PartialView("_MemberCard", now);
     }
 

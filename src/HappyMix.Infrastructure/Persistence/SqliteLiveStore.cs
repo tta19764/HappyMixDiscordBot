@@ -23,6 +23,16 @@ internal sealed class SqliteLiveStore(IDbContextFactory<HappyMixDbContext> facto
             .Select(ToMembership).ToArray();
     }
 
+    public async Task<IReadOnlyList<LiveMembership>> ListChoicesAsync(IReadOnlyCollection<ulong> userIds)
+    {
+        if (userIds.Count == 0)
+            return [];
+        await using var db = await factory.CreateDbContextAsync();
+        var users = userIds.Select(Id).ToHashSet(StringComparer.Ordinal);
+        return (await db.Database.SqlQuery<MemberRow>($"SELECT * FROM LiveMembers WHERE Share = 1 OR Notify = 1").ToListAsync())
+            .Where(row => users.Contains(row.UserId)).Select(ToMembership).ToArray();
+    }
+
     public async Task<IReadOnlyList<ulong>> ListSharersAsync()
     {
         await using var db = await factory.CreateDbContextAsync();
