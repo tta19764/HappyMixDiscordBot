@@ -31,14 +31,14 @@
         {
             <p class="hm-help">@T["MemberSettings_None"]</p>
         }
-        <ul class="hm-people">
+        <ul class="hm-roll">
             @foreach (var row in shown)
             {
-                <li class="hm-card hm-people__card @(row.Online ? "" : "is-off")">
-                    <div class="hm-people__top">
+                <li class="hm-card hm-roll__card @(row.Online ? "" : "is-off")">
+                    <div class="hm-roll__top">
                         <partial name="_Avatar" model="new AvatarModel(row.Profile, row.Profile.DisplayName)" />
-                        <span class="hm-people__name"><b>@row.Profile.DisplayName</b>
-                            <small><i class="hm-people__dot hm-people__dot--@row.Status.ToString().ToLowerInvariant()" aria-hidden="true"></i>@T["Members_Status_" + row.Status]</small></span>
+                        <span class="hm-roll__name"><b>@row.Profile.DisplayName</b>
+                            <small><i class="hm-roll__dot hm-roll__dot--@row.Status.ToString().ToLowerInvariant()" aria-hidden="true"></i>@T["Members_Status_" + row.Status]</small></span>
                     </div>
                     <span class="hm-mcard__tags">
                         @if (row.Admin) { <span class="hm-tagline hm-tagline--admin">@T["Card_Admin"]</span> }
@@ -49,7 +49,7 @@
                             <span class="hm-tagline hm-tagline--title">@DashboardIcons.Render("trophy")@T[LeaderboardPage.TitleKey(title)]</span>
                         }
                     </span>
-                    <ul class="hm-people__now">
+                    <ul class="hm-roll__now">
                         <li class="@(row.Game is null ? "is-off" : "")">@DashboardIcons.Render("games")@(row.Game is { } game
                             ? T["Card_Playing", game].Value + (row.GameSince is { } since ? " · " + LeaderboardPage.Duration((long)Math.Max(0, (DateTimeOffset.UtcNow - since).TotalSeconds), Text) : "")
                             : T["Card_NotPlaying"].Value)</li>
