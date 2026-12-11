@@ -108,6 +108,11 @@
                                 </div>
                             </details>
                         }
+                        @* Fold the groups the member folded before the panel is drawn, so they don't open and then close. *@
+                        <script>
+                            for (const group of document.querySelectorAll("[data-side-group]"))
+                                try { if (localStorage.getItem("hm-side-" + group.dataset.sideGroup) === "closed" && !group.dataset.sideHere) group.open = false; } catch (e) { }
+                        </script>
                         <div class="hm-side__reorder">
                             <p class="hm-side__reorder-help">@T["Nav_Reorder_Help"]</p>
                             <button class="hm-side__btn" form="hm-nav-form" name="reset" value="true" data-nav-reset>@DashboardIcons.Render("refresh")<span class="hm-side__text">@T["Nav_Reset"]</span></button>

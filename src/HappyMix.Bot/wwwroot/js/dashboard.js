@@ -184,11 +184,16 @@ document.querySelector("[data-theme-form]")?.addEventListener("submit", event =>
         sync();
     });
     sync();
-    // Folded link groups stay folded on the next page, unless the page is one of theirs.
+    // Folded link groups stay folded on the next page (the layout folds them before the panel shows), unless the page
+    // is one of theirs. Only a click on the group's heading is saved: browsers also fire "toggle" when a page loads
+    // with a group open, and saving that would undo the member's choice.
     for (const group of document.querySelectorAll("[data-side-group]")) {
         const key = "hm-side-" + group.dataset.sideGroup;
-        try { if (localStorage.getItem(key) === "closed" && !group.dataset.sideHere) group.open = false; } catch { /* not remembered */ }
+        let clicked = false;
+        group.querySelector(":scope > summary")?.addEventListener("click", () => { clicked = true; });
         group.addEventListener("toggle", () => {
+            if (!clicked) return;
+            clicked = false;
             try { localStorage.setItem(key, group.open ? "open" : "closed"); } catch { /* not remembered */ }
         });
     }
