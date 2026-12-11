@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Members_view" xml:space="preserve">
+    <value>Вигляд учасників</value>
+  </data>
+  <data name="Linked_Arg0_2" xml:space="preserve">
+    <value>Пов’язані: {0}</value>
+  </data>
+  <data name="Linked_accounts_Arg0" xml:space="preserve">
+    <value>Пов’язані акаунти: {0}</value>
+  </data>
+<data name="Members_Lead" xml:space="preserve"><value>Усі на сервері ({0}): хто вільний, у що хочуть грати й у кого скоро день народження.</value></data>
+<data name="Members_Tab_availability" xml:space="preserve"><value>Доступність</value></data>
+<data name="Members_Tab_games" xml:space="preserve"><value>Ігри</value></data>
+<data name="Members_Tab_birthdays" xml:space="preserve"><value>Дні народження</value></data>
+<data name="Members_Games_want" xml:space="preserve"><value>Хтось хоче грати</value></data>
+<data name="Members_Games_all" xml:space="preserve"><value>Усі ігри</value></data>
+<data name="Members_GamesHelp" xml:space="preserve"><value>Ігри зі списків учасників: хто хоче грати, хто може, а хто не буде.</value></data>
+<data name="Members_EditMyGames" xml:space="preserve"><value>Змінити мої ігри</value></data>
+<data name="Members_NoGames" xml:space="preserve"><value>Немає ігор. Учасники додають ігри на сторінці «Мої ігри».</value></data>
+<data name="Members_BirthdaysHelp" xml:space="preserve"><value>Найближчі дні народження. Показано лише день і місяць.</value></data>
+<data name="Members_SetMyBirthday" xml:space="preserve"><value>Вказати мій день народження</value></data>
+<data name="Members_NoBirthdays" xml:space="preserve"><value>Ще ніхто не вказав день народження.</value></data>
+<data name="Members_Today" xml:space="preserve"><value>Сьогодні</value></data>
+<data name="Members_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
+<data name="Members_InDays" xml:space="preserve"><value>Через {0} дн.</value></data>
+<data name="Profile_BirthdaySaved" xml:space="preserve"><value>День народження збережено.</value></data>
+<data name="Profile_BirthdayRemoved" xml:space="preserve"><value>День народження видалено.</value></data>
+<data name="Profile_BirthdayInvalid" xml:space="preserve"><value>Такої дати немає. Перевірте день, місяць і рік.</value></data>
+<data name="Profile_AlertsOn" xml:space="preserve"><value>Повідомлення про дні народження ввімкнено.</value></data>
+<data name="Profile_AlertsOff" xml:space="preserve"><value>Повідомлення про дні народження вимкнено.</value></data>
+<data name="Profile_AlertsInvalid" xml:space="preserve"><value>Введіть цілі числа днів від 0 до {0} через кому та виберіть не більше {1} варіантів загалом.</value></data>
+<data name="Newcomers_Lead" xml:space="preserve"><value>Вирішуйте щодо тих, хто приєднується, і хто на сервері постійний, звичайний учасник чи тимчасовий гість.</value></data>
+<data name="Newcomers_View_queue" xml:space="preserve"><value>Черга</value></data>
+<data name="Newcomers_View_temporary" xml:space="preserve"><value>Тимчасові</value></data>
+<data name="Newcomers_Off" xml:space="preserve"><value>Черга приєднань вимкнена в цього бота (Newcomers__Queue=false), тож нові учасники не додаються.</value></data>
+<data name="Newcomers_NoKick" xml:space="preserve"><value>Бот не має дозволу «Виганяти учасників», тож не може прибирати тимчасових учасників.</value></data>
+<data name="Newcomers_NoKickShort" xml:space="preserve"><value>бот не може вигнати цього учасника</value></data>
+<data name="Newcomers_QueueTitle" xml:space="preserve"><value>Чекають на рішення</value></data>
+<data name="Newcomers_QueueHelp" xml:space="preserve"><value>Кожен, хто приєднується, потрапляє сюди. Звичайні учасники залишаються. Тимчасових одразу прибирають із сервера, або коли вони вийдуть із голосового каналу, якщо вони в ньому, і вони ніколи не враховуються в статистиці активності.</value></data>
+<data name="Newcomers_QueueEmpty" xml:space="preserve"><value>Ніхто не чекає.</value></data>
+<data name="Newcomers_InVoice" xml:space="preserve"><value>У голосовому</value></data>
+<data name="Newcomers_WasTemporary" xml:space="preserve"><value>Раніше був тимчасовим</value></data>
+<data name="Newcomers_Joined" xml:space="preserve"><value>приєднався {0}</value></data>
+<data name="Newcomers_Regular" xml:space="preserve"><value>Учасник</value></data>
+<data name="Newcomers_Temporary" xml:space="preserve"><value>Тимчасовий</value></data>
+<data name="Newcomers_TemporaryQuestion" xml:space="preserve"><value>Позначити {0} як тимчасового? Його одразу приберуть із сервера, а його активність буде видалено.</value></data>
+<data name="Newcomers_TemporaryVoiceQuestion" xml:space="preserve"><value>Позначити {0} як тимчасового? Він у голосовому каналі: його приберуть із сервера, щойно він вийде. Його активність буде видалено.</value></data>
+<data name="Newcomers_TemporaryTitle" xml:space="preserve"><value>Тимчасові учасники</value></data>
+<data name="Newcomers_TemporaryHelp" xml:space="preserve"><value>Усі, кого позначили тимчасовими: ще чекають виходу з голосового каналу, прибрані або пішли самі. Жоден із них не враховується в статистиці активності.</value></data>
+<data name="Newcomers_TemporaryEmpty" xml:space="preserve"><value>Тимчасових учасників ще немає.</value></data>
+<data name="Newcomers_LeftThemself" xml:space="preserve"><value>Пішов сам</value></data>
+<data name="Newcomers_RemovedBadge" xml:space="preserve"><value>Прибрано</value></data>
+<data name="Newcomers_Failed" xml:space="preserve"><value>Не вдалося прибрати</value></data>
+<data name="Newcomers_WaitingBadge" xml:space="preserve"><value>Чекає виходу з голосового</value></data>
+<data name="Newcomers_GoneAt" xml:space="preserve"><value>пішов {0}</value></data>
+<data name="Newcomers_MarkedAt" xml:space="preserve"><value>позначено {0}</value></data>
+<data name="Newcomers_Keep" xml:space="preserve"><value>Залишити учасником</value></data>
+<data name="Newcomers_RemoveNow" xml:space="preserve"><value>Прибрати зараз</value></data>
+<data name="Newcomers_RemoveNowQuestion" xml:space="preserve"><value>Прибрати {0} із сервера зараз, навіть якщо він у голосовому каналі?</value></data>
+<data name="Newcomers_WaitingHelp" xml:space="preserve"><value>Тих, хто чекає виходу з голосового каналу, приберуть, щойно вони вийдуть. До того нічого з їхніх дій не враховується.</value></data>
+<data name="Newcomers_KeptRegular" xml:space="preserve"><value>{0} лишається учасником.</value></data>
+<data name="Newcomers_Removed" xml:space="preserve"><value>{0} прибрано із сервера.</value></data>
+<data name="Newcomers_WaitingVoice" xml:space="preserve"><value>{0} тимчасовий, його приберуть, коли він вийде з голосового каналу.</value></data>
+<data name="Newcomers_RemoveFailed" xml:space="preserve"><value>Не вдалося прибрати {0}. Перевірте, що бот має дозвіл «Виганяти учасників» і його роль вища за їхню.</value></data>
+<data name="Newcomers_Stale" xml:space="preserve"><value>Щодо цього учасника вже ухвалено рішення або його вже немає на сервері.</value></data>
+<data name="Card_FreeNow" xml:space="preserve"><value>Вільний зараз</value></data>
+<data name="Card_Until" xml:space="preserve"><value>до {0}</value></data>
+<data name="Card_RestOfDay" xml:space="preserve"><value>до кінця дня</value></data>
+<data name="Card_FreeLater" xml:space="preserve"><value>Буде вільний</value></data>
+<data name="Card_FromToday" xml:space="preserve"><value>сьогодні з {0}</value></data>
+<data name="Card_FromTomorrow" xml:space="preserve"><value>завтра з {0}</value></data>
+<data name="Card_NotToday" xml:space="preserve"><value>Сьогодні й завтра більше не вільний</value></data>
+<data name="Card_NoFree" xml:space="preserve"><value>Вільний час не вказано</value></data>
+<data name="Card_Playing" xml:space="preserve"><value>Грає в {0}</value></data>
+<data name="Card_NotPlaying" xml:space="preserve"><value>Не грає</value></data>
+<data name="Card_NotShowing" xml:space="preserve"><value>або не показує</value></data>
+<data name="Card_InVoice" xml:space="preserve"><value>У голосовому:</value></data>
+<data name="Card_NotInVoice" xml:space="preserve"><value>Не в голосовому</value></data>
+<data name="Card_Profile" xml:space="preserve"><value>Профіль</value></data>
+<data name="Card_MyProfile" xml:space="preserve"><value>Мій профіль</value></data>
+<data name="Newcomers_View_regulars" xml:space="preserve"><value>Постійні</value></data>
+<data name="Newcomers_View_members" xml:space="preserve"><value>Учасники</value></data>
+<data name="Membership_RegularsTitle" xml:space="preserve"><value>Постійні учасники</value></data>
+<data name="Membership_RegularsHelp" xml:space="preserve"><value>Основні учасники сервера, позначені адміністратором. Вони мають золоту рамку на фото, можуть бути першими в списках або єдиними в рейтингу.</value></data>
+<data name="Membership_SettingsLink" xml:space="preserve"><value>Налаштування для постійних</value></data>
+<data name="Membership_NoRegulars" xml:space="preserve"><value>Постійних ще немає. Позначте їх на вкладці «Учасники» або з картки учасника.</value></data>
+<data name="Membership_MarkedBy" xml:space="preserve"><value>позначив {0}, {1}</value></data>
+<data name="Membership_Unmark" xml:space="preserve"><value>Зняти з постійних</value></data>
+<data name="Membership_Mark" xml:space="preserve"><value>Зробити постійним</value></data>
+<data name="Membership_MembersTitle" xml:space="preserve"><value>Учасники</value></data>
+<data name="Membership_MembersHelp" xml:space="preserve"><value>Усі, хто лишається на сервері й не є постійним.</value></data>
+<data name="Membership_MadeRegular" xml:space="preserve"><value>{0} тепер постійний учасник.</value></data>
+<data name="Membership_NoLongerRegular" xml:space="preserve"><value>{0} більше не постійний учасник.</value></data>
+<data name="Membership_CantRegular" xml:space="preserve"><value>{0} не може бути постійним (вже є або тимчасовий).</value></data>
+<data name="Membership_NotRegular" xml:space="preserve"><value>{0} не був постійним.</value></data>
+<data name="Membership_Saved" xml:space="preserve"><value>Налаштування для постійних збережено.</value></data>
+<data name="Card_Regular" xml:space="preserve"><value>Постійний</value></data>
+<data name="Card_Temporary" xml:space="preserve"><value>Тимчасовий</value></data>
+<data name="Members_Tab_overview" xml:space="preserve"><value>Огляд</value></data>
+<data name="Members_Show_all" xml:space="preserve"><value>Усі</value></data>
+<data name="Members_Show_regulars" xml:space="preserve"><value>Постійні</value></data>
+<data name="Members_Show_online" xml:space="preserve"><value>У мережі</value></data>
+<data name="Members_Show_playing" xml:space="preserve"><value>Грають</value></data>
+<data name="Members_Show_voice" xml:space="preserve"><value>У голосовому</value></data>
+<data name="Members_Status_Online" xml:space="preserve"><value>У мережі</value></data>
+<data name="Members_Status_Idle" xml:space="preserve"><value>Неактивний</value></data>
+<data name="Members_Status_AFK" xml:space="preserve"><value>Неактивний</value></data>
+<data name="Members_Status_DoNotDisturb" xml:space="preserve"><value>Не турбувати</value></data>
+<data name="Members_Status_Invisible" xml:space="preserve"><value>Не в мережі</value></data>
+<data name="Members_Status_Offline" xml:space="preserve"><value>Не в мережі</value></data>
+</root>

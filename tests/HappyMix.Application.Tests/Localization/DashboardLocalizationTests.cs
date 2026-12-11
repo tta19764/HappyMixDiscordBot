@@ -20,7 +20,7 @@ public sealed class DashboardLocalizationTests
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
             var services = new ServiceCollection();
             services.AddLogging();
-            services.AddLocalization(options => options.ResourcesPath = "Resources");
+            services.AddDashboardText();
             using var provider = services.BuildServiceProvider();
             var text = provider.GetRequiredService<IStringLocalizer<DashboardResources>>();
 

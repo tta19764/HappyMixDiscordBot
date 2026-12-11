@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Weekly_timetable" xml:space="preserve">
+    <value>Тижневий розклад</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Змінити</value>
+  </data>
+  <data name="Quick_fill" xml:space="preserve">
+    <value>Швидке заповнення</value>
+  </data>
+  <data name="Coming_up" xml:space="preserve">
+    <value>Найближчі години</value>
+  </data>
+  <data name="One_off" xml:space="preserve">
+    <value>Одноразово</value>
+  </data>
+  <data name="Your_usual_week" xml:space="preserve">
+    <value>Ваш розклад на тиждень</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Збережено</value>
+  </data>
+  <data name="No_hours" xml:space="preserve">
+    <value>Час не вказано</value>
+  </data>
+  <data name="Nothing_is_shared_until_you_save" xml:space="preserve">
+    <value>Зміни набудуть чинності після збереження.</value>
+  </data>
+  <data name="Leave_empty_for_the_server_default_A_UTC_offset_like_02_00" xml:space="preserve">
+    <value>Залиште порожнім для часового поясу сервера або введіть зсув UTC, наприклад +02:00.</value>
+  </data>
+  <data name="Pick_both_times_An_Until_time_earlier_than_From_means_the_next" xml:space="preserve">
+    <value>Укажіть обидва значення. Якщо час завершення раніший, проміжок триває до наступного дня.</value>
+  </data>
+  <data name="Carried_over_from_the_night_before" xml:space="preserve">
+    <value>Продовження з попередньої ночі</value>
+  </data>
+  <data name="Times_in_Arg0" xml:space="preserve">
+    <value>Час за {0}</value>
+  </data>
+  <data name="Choose_a_day" xml:space="preserve">
+    <value>Виберіть день</value>
+  </data>
+  <data name="Availability_on_Arg0_in_Arg1" xml:space="preserve">
+    <value>Доступність на {0}, час за {1}</value>
+  </data>
+  <data name="No_data" xml:space="preserve">
+    <value>Немає даних</value>
+  </data>
+  <data name="Continues_from_or_into_the_next_day" xml:space="preserve">
+    <value>продовження з попереднього або на наступний день</value>
+  </data>
+  <data name="Free_all_day" xml:space="preserve">
+    <value>Вільний увесь день</value>
+  </data>
+  <data name="Hours_shown" xml:space="preserve">
+    <value>Показані години</value>
+  </data>
+  <data name="Free_time_from_Arg0_00_to_Arg1_00" xml:space="preserve">
+    <value>Вільний час з {0}:00 до {1}:00</value>
+  </data>
+  <data name="Now_Arg0" xml:space="preserve">
+    <value>Зараз {0}</value>
+  </data>
+  <data name="Free_together" xml:space="preserve">
+    <value>Вільні разом</value>
+  </data>
+  <data name="Best_Arg0_00_Arg1_00_Arg2_of_Arg3_free" xml:space="preserve">
+    <value>Найкраще: {0}:00–{1}:00 · вільні {2} з {3}</value>
+  </data>
+  <data name="No_hour_with_two_or_more_members_free" xml:space="preserve">
+    <value>Немає години, коли вільні двоє чи більше</value>
+  </data>
+  <data name="Free_Arg0" xml:space="preserve">
+    <value>Вільний: {0}</value>
+  </data>
+  <data name="Free_one_off_for_this_date" xml:space="preserve">
+    <value>Вільний · разово на цю дату</value>
+  </data>
+  <data name="Busy_has_times_that_day_not_this_hour" xml:space="preserve">
+    <value>Зайнятий · має час цього дня, але не цієї години</value>
+  </data>
+  <data name="Certainty" xml:space="preserve">
+    <value>Впевненість</value>
+  </data>
+  <data name="Definite_I_can_play_Tentative_I_might_be_able_to_play" xml:space="preserve">
+    <value>Точно: я можу грати. Можливо: ще не впевнений, чи зможу.</value>
+  </data>
+  <data name="Save_a_range_then_add_another_Each_range_has_its_own_certainty" xml:space="preserve">
+    <value>Збережіть проміжок, потім додайте наступний. Для кожного вкажіть, наскільки ви впевнені.</value>
+  </data>
+  <data name="Add_range" xml:space="preserve">
+    <value>Додати проміжок</value>
+  </data>
+  <data name="Remove_range" xml:space="preserve">
+    <value>Видалити проміжок</value>
+  </data>
+  <data name="Free_together_counts_definite_availability_only" xml:space="preserve">
+    <value>«Вільні разом» враховує лише позначені як «Точно» проміжки.</value>
+  </data>
+  <data name="Arg0_definite_Arg1_tentative_at_Arg2_00" xml:space="preserve">
+    <value>{0} точно, {1} можливо о {2}:00</value>
+  </data>
+  <data name="Repeats_every_week_A_day_can_have_several_ranges_each_definite_or" xml:space="preserve">
+    <value>Розклад повторюється щотижня. На день можна додати кілька проміжків і для кожного вказати «Точно» або «Можливо».</value>
+  </data>
+  <data name="Arg0_of_7_days" xml:space="preserve">
+    <value>{0} із 7 днів</value>
+  </data>
+  <data name="Editing" xml:space="preserve">
+    <value>Редагування</value>
+  </data>
+  <data name="Edit_Arg0" xml:space="preserve">
+    <value>Редагувати: {0}</value>
+  </data>
+  <data name="Remove_every_weekly_range_on_Arg0" xml:space="preserve">
+    <value>Видалити всі щотижневі проміжки на {0}?</value>
+  </data>
+  <data name="Clear_Arg0" xml:space="preserve">
+    <value>Очистити: {0}</value>
+  </data>
+  <data name="Ranges_on_Arg0" xml:space="preserve">
+    <value>Проміжки: {0}</value>
+  </data>
+  <data name="No_ranges_yet" xml:space="preserve">
+    <value>Проміжків ще немає.</value>
+  </data>
+  <data name="Click_a_range_to_select_it_Drag_its_ends_or_the_whole" xml:space="preserve">
+    <value>Клацніть проміжок, щоб вибрати його. Тягніть його краї чи весь проміжок або введіть точний час нижче.</value>
+  </data>
+  <data name="Time_zone_for_this_day" xml:space="preserve">
+    <value>Часовий пояс для цього дня</value>
+  </data>
+  <data name="Ranges_saved_in_another_time_zone_stay_as_they_are_Arg0" xml:space="preserve">
+    <value>Проміжки, збережені в іншому часовому поясі, залишаться без змін: {0}</value>
+  </data>
+  <data name="Save_Arg0" xml:space="preserve">
+    <value>Зберегти: {0}</value>
+  </data>
+  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00_2" xml:space="preserve">
+    <value>Додайте проміжок: виберіть «З» і «До». 00:00–00:00 означає весь день. Щоб видалити проміжок, поставте годину --.</value>
+  </data>
+  <data name="Arg0_invitations_waiting" xml:space="preserve">
+    <value>Запрошення без відповіді: {0}</value>
+  </data>
+  <data name="Nothing_accepted_yet" xml:space="preserve">
+    <value>Ви ще не погодилися взяти участь у жодній події.</value>
+  </data>
+<data name="Calendar_Availability" xml:space="preserve"><value>За датою</value></data>
+<data name="Calendar_RangeHelp" xml:space="preserve"><value>Ті самі години буде додано на кожну дату від першої до цієї включно, разом із вихідними.</value></data>
+<data name="Calendar_Configured" xml:space="preserve"><value>Окремо налаштована доступність</value></data>
+<data name="Drag_onto_another_day_to_copy" xml:space="preserve"><value>Перетягніть на інший день, щоб скопіювати</value></data>
+<data name="Copy_Arg0_to_other_days" xml:space="preserve"><value>Копіювати «{0}» на інші дні</value></data>
+<data name="Copy_to" xml:space="preserve"><value>Копіювати на…</value></data>
+<data name="Weekend" xml:space="preserve"><value>Вихідні</value></data>
+<data name="Every_day" xml:space="preserve"><value>Усі дні</value></data>
+<data name="Replace" xml:space="preserve"><value>Замінити</value></data>
+<data name="Copy_hours" xml:space="preserve"><value>Копіювати години</value></data>
+<data name="Replaces_the_hours_on_the_days_you_pick" xml:space="preserve"><value>Вибрані дні отримають саме ці години; те, що там було, буде замінено.</value></data>
+<data name="Tip_drag_a_day_onto_another_to_copy_its_hours_The_day_you_drop_on_is_replaced" xml:space="preserve"><value>Порада: перетягніть день за назву на інший день, щоб скопіювати години. День, на який ви його кинете, буде замінено.</value></data>
+<data name="Drag_a_marked_date_onto_another_to_copy_its_hours_there" xml:space="preserve"><value>Перетягніть позначену дату на іншу, щоб скопіювати туди години</value></data>
+<data name="Replace_the_hours_on_Arg1_with_the_hours_from_Arg0" xml:space="preserve"><value>Замінити години «{1}» годинами з «{0}»? Поточні години «{1}» буде видалено.</value></data>
+<data name="Copy_the_hours_from_Arg0_to_Arg1" xml:space="preserve"><value>Скопіювати години з «{0}» у «{1}»?</value></data>
+<data name="Arg0_members_with_time" xml:space="preserve"><value>Учасників із часом: {0}</value></data>
+<data name="Each_day_shows_how_many_members_have_saved_time_Pick_a_day_to_see_who_and_when" xml:space="preserve"><value>Біля кожного дня — скільки учасників вказали час. Виберіть день, щоб побачити, хто й коли.</value></data>
+<data name="Arg0_of_Arg1_have_time" xml:space="preserve"><value>час є у {0} з {1}</value></data>
+<data name="Drag_the_highlighted_band_to_pick_the_time_or_click_an_hour" xml:space="preserve"><value>Перетягніть виділену смугу (або її краї), щоб вибрати час, чи клацніть годину.</value></data>
+<data name="Event_time" xml:space="preserve"><value>Час події</value></data>
+<data name="Event_you_accepted_this_week" xml:space="preserve"><value>Подія, яку ви прийняли (цей тиждень)</value></data>
+<data name="Event_you_accepted" xml:space="preserve"><value>Прийнята подія</value></data>
+<data name="Confirmed_event" xml:space="preserve"><value>Підтверджена подія</value></data>
+<data name="Availability_Lead" xml:space="preserve"><value>Скажіть групі, коли можете грати. HappyMix враховує це, плануючи сесії.</value></data>
+<data name="Dnd_Arg0" xml:space="preserve"><value>Не турбувати: {0}</value></data>
+<data name="Dnd_WeekHelp" xml:space="preserve"><value>Щоб додати години «Не турбувати», відредагуйте день і виберіть для проміжку тип «Не турбувати». Вони діють на всіх серверах: HappyMix притримує ваші особисті повідомлення до їх завершення.</value></data>
+<data name="Your_day_Arg0" xml:space="preserve"><value>Ваш день: {0}</value></data>
+<data name="Your_day_Empty" xml:space="preserve"><value>На цей день ще немає вільних годин, режиму «Не турбувати» чи подій.</value></data>
+<data name="Range_Type" xml:space="preserve"><value>Тип</value></data>
+<data name="Range_Free" xml:space="preserve"><value>Вільний час</value></data>
+<data name="Range_AddFree" xml:space="preserve"><value>Додати вільний час</value></data>
+<data name="Range_AddDnd" xml:space="preserve"><value>Додати «Не турбувати»</value></data>
+</root>

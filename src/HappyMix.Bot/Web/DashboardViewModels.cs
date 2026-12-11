@@ -364,6 +364,12 @@ public static class DashboardTheme
 /// <summary>A side panel link to /{Path}/{guild}{Suffix}.</summary>
 public sealed record SideNavLink(string Key, string Path, string Label, string Icon, string Suffix = "");
 
+/// <summary>The Settings page's tabs: General and Esports (one form) and Members (its own page).</summary>
+public sealed record SettingsTabsModel(ulong GuildId, string Active, int GeneralErrors = 0, int EsportsErrors = 0);
+
+/// <summary>A foldable group of side panel links; links can be reordered only within their group.</summary>
+public sealed record SideNavGroup(string Key, string Label, SideNavLink[] Links, bool AdminOnly = false);
+
 /// <summary>
 /// The side panel's links and the order each person put them in. The order is kept per browser in a cookie, like the
 /// theme: keys joined by dots (a comma would split the cookie). Links missing from it (new ones, or never moved) keep their default place.
@@ -372,31 +378,43 @@ public static class SideNavOrder
 {
     public const string Cookie = "hm_nav";
 
-    public static readonly SideNavLink[] Server =
+    public static readonly SideNavGroup[] Groups =
     [
-        new("availability", "availability", "Availability", "availability"),
-        new("members", "members", "Members_Title", "users"),
-        new("events", "events", "Events", "events"),
-        new("game-news", "game-news", "GameNews_Title", "news"),
-        new("game-features", "game-features", "Features_Title", "trophy"),
-        new("esports", "esports", "Esports_Title", "shield"),
-        new("clips", "clips", "Clips_Title", "films"),
-        new("groups", "groups", "Groups", "groups"),
-        new("my-games", "games", "Games_Title", "games"),
-        new("leaderboard", "leaderboard", "Lb_Title", "podium"),
-        new("votes", "votes", "Polls_Title", "votes"),
-        new("profile", "profile", "Profile_Title", "user")
+        new("community", "Side_Community",
+        [
+            new("members", "members", "Members_Title", "users"),
+            new("availability", "availability", "Availability", "availability"),
+            new("events", "events", "Events", "events"),
+            new("groups", "groups", "Groups", "groups"),
+            new("votes", "votes", "Polls_Title", "votes"),
+            new("leaderboard", "leaderboard", "Lb_Title", "podium")
+        ]),
+        new("games", "Side_Games",
+        [
+            new("game-news", "game-news", "GameNews_Title", "news"),
+            new("game-features", "game-features", "Features_Title", "trophy"),
+            new("esports", "esports", "Esports_Title", "shield"),
+            new("clips", "clips", "Clips_Title", "films")
+        ]),
+        new("me", "Side_Me",
+        [
+            new("profile", "profile", "Profile_Title", "user"),
+            new("my-games", "games", "Games_Title", "games")
+        ]),
+        new("admin", "Side_Admin",
+        [
+            new("settings", "settings", "Settings", "settings"),
+            new("activity", "activity", "Activity_Title", "stats"),
+            new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
+            new("links", "links", "Linked_accounts", "links", "/admin"),
+            new("logs", "logs", "Logs_Title", "logs")
+        ], AdminOnly: true)
     ];
 
-    public static readonly SideNavLink[] Admin =
-    [
-        new("settings", "settings", "Settings", "settings"),
-        new("activity", "activity", "Activity_Title", "stats"),
-        new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
-        new("member-settings", "member-settings", "MemberSettings_Title", "sliders"),
-        new("links", "links", "Linked_accounts", "links", "/admin"),
-        new("logs", "logs", "Logs_Title", "logs")
-    ];
+    /// <summary>Every link everyone sees, group by group.</summary>
+    public static readonly SideNavLink[] Server = Groups.Where(group => !group.AdminOnly).SelectMany(group => group.Links).ToArray();
+
+    public static readonly SideNavLink[] Admin = Groups.Where(group => group.AdminOnly).SelectMany(group => group.Links).ToArray();
 
     /// <summary>The saved keys; unknown and repeated keys are dropped.</summary>
     public static IReadOnlyList<string> Read(HttpRequest request) => Parse(request.Cookies[Cookie]);
@@ -427,12 +445,11 @@ public static class SideNavOrder
     /// </summary>
     public static string[] Move(IReadOnlyList<string> order, string key, int delta)
     {
-        var server = Apply(Server, order).Select(link => link.Key).ToList();
-        var admin = Apply(Admin, order).Select(link => link.Key).ToList();
-        var list = server.Contains(key) ? server : admin.Contains(key) ? admin : null;
+        var groups = Groups.Select(group => Apply(group.Links, order).Select(link => link.Key).ToList()).ToArray();
+        var list = groups.FirstOrDefault(group => group.Contains(key));
         if (list is not null && list.IndexOf(key) is var from && from + delta >= 0 && from + delta < list.Count)
             (list[from], list[from + delta]) = (list[from + delta], list[from]);
-        return [.. server, .. admin];
+        return groups.SelectMany(group => group).ToArray();
     }
 
     private static int IndexOf(this IReadOnlyList<string> list, string key)

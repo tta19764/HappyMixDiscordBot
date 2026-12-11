@@ -18,23 +18,24 @@ public sealed class SideNavOrderTests
     [Fact]
     public void TheSavedOrderWinsAndUnknownOrMissingLinksAreHandled()
     {
-        var order = SideNavOrder.Parse("votes. groups.hacker.votes..logs");
-        Assert.Equal(["votes", "groups", "logs"], order);
+        var order = SideNavOrder.Parse("votes. groups.hacker.votes..logs.member-settings");
+        Assert.Equal(["votes", "groups", "logs"], order); // unknown and removed links are dropped
         // Links not in the saved order keep their default slots; the saved ones fill the rest in their saved order.
-        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "clips", "votes", "my-games", "leaderboard", "groups", "profile"],
-            Keys(SideNavOrder.Apply(SideNavOrder.Server, order)));
-        Assert.Equal(["settings", "activity", "newcomers", "member-settings", "links", "logs"], Keys(SideNavOrder.Apply(SideNavOrder.Admin, order))); // only one of two saved: no change
+        Assert.Equal(["members", "availability", "events", "votes", "groups", "leaderboard"], Keys(SideNavOrder.Apply(SideNavOrder.Groups[0].Links, order)));
+        Assert.Equal(["settings", "activity", "newcomers", "links", "logs"], Keys(SideNavOrder.Apply(SideNavOrder.Admin, order))); // only one of two saved: no change
     }
 
     [Fact]
-    public void MovesStayWithinTheirPartOfThePanel()
+    public void MovesStayWithinTheirGroup()
     {
         var moved = SideNavOrder.Move([], "groups", -1);
-        Assert.Equal(["availability", "members", "events", "game-news", "game-features", "esports", "groups", "clips", "my-games", "leaderboard", "votes", "profile", "settings", "activity", "newcomers", "member-settings", "links", "logs"], moved);
-        // The first server link can't go up, the last can't go into the admin part.
-        Assert.Equal(moved, SideNavOrder.Move(moved, "availability", -1));
-        Assert.Equal(moved, SideNavOrder.Move(moved, "profile", 1));
-        Assert.Equal(["activity", "settings", "newcomers", "member-settings", "links", "logs"], SideNavOrder.Move(moved, "settings", 1)[^6..]);
+        Assert.Equal(["members", "availability", "groups", "events", "votes", "leaderboard", "game-news", "game-features", "esports", "clips", "profile", "my-games",
+            "settings", "activity", "newcomers", "links", "logs"], moved);
+        // The first link of a group can't go up, the last can't go into the next group.
+        Assert.Equal(moved, SideNavOrder.Move(moved, "members", -1));
+        Assert.Equal(moved, SideNavOrder.Move(moved, "leaderboard", 1));
+        Assert.Equal(moved, SideNavOrder.Move(moved, "my-games", 1));
+        Assert.Equal(["activity", "settings", "newcomers", "links", "logs"], SideNavOrder.Move(moved, "settings", 1)[^5..]);
         Assert.Equal(moved, SideNavOrder.Move(moved, "nothing", 1));
     }
 }

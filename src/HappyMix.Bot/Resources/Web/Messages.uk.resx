@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Game_added" xml:space="preserve">
+    <value>Гру додано</value>
+  </data>
+<data name="Notify_NoMatches" xml:space="preserve"><value>Сьогодні немає запланованих матчів обраних основних команд CS2 чи Dota 2.</value></data>
+<data name="Notify_ScheduleFooter" xml:space="preserve"><value>{0} • Основні команди • Сторінка {1}/{2}</value></data>
+<data name="Notify_Soon" xml:space="preserve"><value>Матч почнеться протягом {0} хвилин</value></data>
+<data name="Notify_Started" xml:space="preserve"><value>Матч розпочався</value></data>
+<data name="Notify_Finished" xml:space="preserve"><value>Матч завершився</value></data>
+<data name="Notify_UnknownWinner" xml:space="preserve"><value>Переможець невідомий</value></data>
+<data name="Notify_MapFinished" xml:space="preserve"><value>Мапа {0} завершилася</value></data>
+<data name="Notify_GameFinished" xml:space="preserve"><value>Гра {0} завершилася</value></data>
+<data name="Notify_MapWinner" xml:space="preserve"><value>**{0}** перемогли на мапі.</value></data>
+<data name="Notify_GameWinner" xml:space="preserve"><value>**{0}** виграли гру.</value></data>
+<data name="Notify_Winner" xml:space="preserve"><value>**{0}** виграли матч.</value></data>
+<data name="Notify_SelectedStreams" xml:space="preserve"><value>Наживо на Twitch</value></data>
+<data name="Notify_DiscoveredStreams" xml:space="preserve"><value>Інші прямі трансляції</value></data>
+<data name="Notify_Tbd" xml:space="preserve"><value>Час початку уточнюється</value></data>
+<data name="Notifications_Forbidden" xml:space="preserve"><value>Лише організатор або адміністратор сервера може керувати цими сповіщеннями.</value></data>
+<data name="Notify_NoMatchesGame" xml:space="preserve"><value>Сьогодні немає запланованих матчів відстежуваних команд {0}.</value></data>
+<data name="Notify_ScheduleTitle" xml:space="preserve"><value>Відстежувані команди · {0}</value></data>
+<data name="Notify_Watch" xml:space="preserve"><value>Дивитися</value></data>
+<data name="Notify_TwitchChannels" xml:space="preserve"><value>Канали Twitch</value></data>
+<data name="Notifications_ChannelTopic" xml:space="preserve"><value>Сповіщення HappyMix для {0}</value></data>
+<data name="Notifications_LanguageError" xml:space="preserve"><value>Оберіть англійську, українську або російську.</value></data>
+<data name="Notifications_LeadTimeError" xml:space="preserve"><value>Укажіть час від 1 до 1440 хвилин.</value></data>
+<data name="Notifications_Summary" xml:space="preserve"><value>**{0}** · {1}
+Сповіщення: {2} · Канал: {3} · Мова: {4}
+Нагадування: за {5} хв · Оновлення: {6}</value></data>
+<data name="Notify_EventStarts" xml:space="preserve"><value>Початок {0} · {1} – {2}</value></data>
+<data name="Notify_EventVoiceHint" xml:space="preserve"><value>Приєднуйтеся до голосового каналу сервера, коли будете готові.</value></data>
+<data name="Notify_EventInvited" xml:space="preserve"><value>Запрошено</value></data>
+<data name="Notify_EventUpdateFooter" xml:space="preserve"><value>Оновлення події HappyMix</value></data>
+<data name="Notify_EventScheduledTitle" xml:space="preserve"><value>Нова подія: {0}</value></data>
+<data name="Notify_EventScheduled" xml:space="preserve"><value>{1} запланував(-ла) її на {0}. Запрошення надіслано в особисті повідомлення.</value></data>
+<data name="Notify_EventScheduledSeries" xml:space="preserve"><value>{1} запланував(-ла) повторювану подію, перша дата — {0}. Погодьтеся один раз в особистих повідомленнях, щоб брати участь у всіх датах.</value></data>
+<data name="Notify_EventConfirmedTitle" xml:space="preserve"><value>{0} підтверджено</value></data>
+<data name="Notify_EventConfirmed" xml:space="preserve"><value>Зустрічаємося {0}.</value></data>
+<data name="Notify_EventCanceledTitle" xml:space="preserve"><value>{0} скасовано</value></data>
+<data name="Notify_EventCanceled" xml:space="preserve"><value>{1} скасував(-ла) дату {0}.</value></data>
+<data name="Notify_EventSeriesCanceled" xml:space="preserve"><value>{1} скасував(-ла) всі наступні дати.</value></data>
+<data name="Polls_VoteCount" xml:space="preserve"><value>голосів: {0}</value></data>
+<data name="Polls_WinnerLine" xml:space="preserve"><value>🏆 Перемога: **{0}** — {1} з {2} голосів.</value></data>
+<data name="Polls_EndsAt" xml:space="preserve"><value>Голосування завершиться {0}</value></data>
+<data name="Polls_PickOne" xml:space="preserve"><value>Оберіть один варіант</value></data>
+<data name="Polls_PickSeveral" xml:space="preserve"><value>Оберіть один чи кілька варіантів</value></data>
+<data name="Polls_Voters" xml:space="preserve"><value>Проголосували: {0}</value></data>
+<data name="Polls_OpenDashboard" xml:space="preserve"><value>Відкрити на панелі</value></data>
+<data name="Polls_NoneOpen" xml:space="preserve"><value>Зараз для вас немає відкритих голосувань. Почніть нове командою /vote create.</value></data>
+<data name="Polls_PickFromList" xml:space="preserve"><value>Оберіть голосування зі списку.</value></data>
+<data name="Polls_YouPicked" xml:space="preserve"><value>Ваш голос: {0}.</value></data>
+<data name="Media_SeasonsEpisodes" xml:space="preserve"><value>сезонів: {0}, епізодів: {1}</value></data>
+<data name="Media_Episodes" xml:space="preserve"><value>епізодів: {0}</value></data>
+<data name="Media_Minutes" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Watch_Watched" xml:space="preserve"><value>переглянуто</value></data>
+<data name="Watch_NextEpisode" xml:space="preserve"><value>далі: С{0} Е{1}</value></data>
+<data name="Watch_InProgress" xml:space="preserve"><value>у процесі</value></data>
+<data name="Polls_VoteBelow" xml:space="preserve"><value>Голосуйте в опитуванні нижче</value></data>
+<data name="Groups_Dm_JoinRequested" xml:space="preserve"><value>🙋 {0} проситься до **{1}** на сервері **{2}**. Прийміть або відхиліть запит на сторінці групи.</value></data>
+<data name="Groups_Dm_JoinApproved" xml:space="preserve"><value>✅ Вас прийнято до **{0}** на сервері **{1}**. Ласкаво просимо!</value></data>
+<data name="Groups_Dm_JoinDeclined" xml:space="preserve"><value>Ваш запит до **{0}** на сервері **{1}** відхилено.</value></data>
+<data name="Groups_Dm_GameSuggested" xml:space="preserve"><value>💡 {0} пропонує **{1}** для **{2}**. Додайте або відхиліть на сторінці групи.</value></data>
+<data name="Groups_Dm_SuggestionAccepted" xml:space="preserve"><value>🎮 Запропоновану вами гру **{0}** додано до **{1}**.</value></data>
+<data name="Groups_Msg_Approved" xml:space="preserve"><value>Запит прийнято: людину додано до групи</value></data>
+<data name="Groups_Msg_Declined" xml:space="preserve"><value>Запит відхилено</value></data>
+<data name="Groups_Msg_Dismissed" xml:space="preserve"><value>Пропозицію відхилено</value></data>
+<data name="Live_Started" xml:space="preserve"><value>🎮 {0} запускає **{1}** · {2}</value></data>
+<data name="Live_AlsoWant" xml:space="preserve"><value>Також хочуть пограти: {0}</value></data>
+<data name="Recap_Won" xml:space="preserve"><value>🏆 **{0}** разом виграли матч у {1}</value></data>
+<data name="Recap_Lost" xml:space="preserve"><value>💀 **{0}** разом програли матч у {1}</value></data>
+<data name="Recap_Split" xml:space="preserve"><value>⚔️ **{0}** зіграли матч у {1} по різні боки</value></data>
+<data name="Digest_Title" xml:space="preserve"><value>📅 **{0}** · тиждень від {1}</value></data>
+<data name="Digest_MostPlayed" xml:space="preserve"><value>найчастіше {0} ×{1}</value></data>
+<data name="Digest_Best" xml:space="preserve"><value>найкраще: {0} виграв(-ла) {1} з {2}</value></data>
+<data name="Meta_PostLead" xml:space="preserve"><value>Найкращий відсоток перемог на кожній лінії в нещодавніх публічних матчах.</value></data>
+<data name="Meta_RolesTitle" xml:space="preserve"><value>Мета Dota 2 за ролями</value></data>
+<data name="Meta_RolesLegend" xml:space="preserve"><value>Відсоток перемог · частота вибору, рейтинговий All Pick</value></data>
+<data name="Meta_BuildsLegend" xml:space="preserve"><value>Збірки: посібники STRATZ · D2PT (Dota2ProTracker, гравці з високим MMR і професіонали)</value></data>
+<data name="Buy_CardLead" xml:space="preserve"><value>🎮 {0}</value></data>
+<data name="Buy_Summary" xml:space="preserve"><value>{0} готові · {1} можливо · {2} мають · {3} не купуватимуть</value></data>
+<data name="Recap_NetWorthShort" xml:space="preserve"><value>{0}k цінності</value></data>
+<data name="Play_Summary" xml:space="preserve"><value>{0} гратимуть · {1} можливо · {2} не гратимуть</value></data>
+<data name="Esports_WeekPostTitle" xml:space="preserve"><value>Матчі {0} цього тижня · {1}–{2}</value></data>
+<data name="Birthday_AlertToday" xml:space="preserve"><value>🎂 Сьогодні день народження у {0} на сервері {1}.</value></data>
+<data name="Birthday_AlertSoon" xml:space="preserve"><value>🎂 У {0} на сервері {1} день народження {2} (через {3} дн.).</value></data>
+<data name="Clips_RepostText" xml:space="preserve"><value>🎬 Кліп **{0}** від {1} · ділиться {2}
+{3}</value></data>
+<data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 Кліп **{0}** від {1}
+{2}</value></data>
+</root>

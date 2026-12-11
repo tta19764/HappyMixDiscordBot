@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Weekly_timetable" xml:space="preserve">
+    <value>Недельное расписание</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Quick_fill" xml:space="preserve">
+    <value>Быстрое заполнение</value>
+  </data>
+  <data name="Coming_up" xml:space="preserve">
+    <value>Ближайшие часы</value>
+  </data>
+  <data name="One_off" xml:space="preserve">
+    <value>Однократно</value>
+  </data>
+  <data name="Your_usual_week" xml:space="preserve">
+    <value>Ваше расписание на неделю</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Сохранено</value>
+  </data>
+  <data name="No_hours" xml:space="preserve">
+    <value>Время не указано</value>
+  </data>
+  <data name="Nothing_is_shared_until_you_save" xml:space="preserve">
+    <value>Изменения вступят в силу после сохранения.</value>
+  </data>
+  <data name="Leave_empty_for_the_server_default_A_UTC_offset_like_02_00" xml:space="preserve">
+    <value>Оставьте пустым для часового пояса сервера или введите смещение UTC, например +02:00.</value>
+  </data>
+  <data name="Pick_both_times_An_Until_time_earlier_than_From_means_the_next" xml:space="preserve">
+    <value>Укажите оба значения. Если время окончания раньше, интервал продолжается до следующего дня.</value>
+  </data>
+  <data name="Carried_over_from_the_night_before" xml:space="preserve">
+    <value>Продолжение с предыдущей ночи</value>
+  </data>
+  <data name="Times_in_Arg0" xml:space="preserve">
+    <value>Время по {0}</value>
+  </data>
+  <data name="Choose_a_day" xml:space="preserve">
+    <value>Выберите день</value>
+  </data>
+  <data name="Availability_on_Arg0_in_Arg1" xml:space="preserve">
+    <value>Доступность на {0}, время по {1}</value>
+  </data>
+  <data name="No_data" xml:space="preserve">
+    <value>Нет данных</value>
+  </data>
+  <data name="Continues_from_or_into_the_next_day" xml:space="preserve">
+    <value>продолжение с предыдущего или на следующий день</value>
+  </data>
+  <data name="Free_all_day" xml:space="preserve">
+    <value>Свободен весь день</value>
+  </data>
+  <data name="Hours_shown" xml:space="preserve">
+    <value>Показанные часы</value>
+  </data>
+  <data name="Free_time_from_Arg0_00_to_Arg1_00" xml:space="preserve">
+    <value>Свободное время с {0}:00 до {1}:00</value>
+  </data>
+  <data name="Now_Arg0" xml:space="preserve">
+    <value>Сейчас {0}</value>
+  </data>
+  <data name="Free_together" xml:space="preserve">
+    <value>Свободны вместе</value>
+  </data>
+  <data name="Best_Arg0_00_Arg1_00_Arg2_of_Arg3_free" xml:space="preserve">
+    <value>Лучше всего: {0}:00–{1}:00 · свободны {2} из {3}</value>
+  </data>
+  <data name="No_hour_with_two_or_more_members_free" xml:space="preserve">
+    <value>Нет часа, когда свободны двое или больше</value>
+  </data>
+  <data name="Free_Arg0" xml:space="preserve">
+    <value>Свободен: {0}</value>
+  </data>
+  <data name="Free_one_off_for_this_date" xml:space="preserve">
+    <value>Свободен · разово на эту дату</value>
+  </data>
+  <data name="Busy_has_times_that_day_not_this_hour" xml:space="preserve">
+    <value>Занят · есть время в этот день, но не в этот час</value>
+  </data>
+  <data name="Certainty" xml:space="preserve">
+    <value>Уверенность</value>
+  </data>
+  <data name="Definite_I_can_play_Tentative_I_might_be_able_to_play" xml:space="preserve">
+    <value>Точно: я могу играть. Возможно: пока не уверен, смогу ли.</value>
+  </data>
+  <data name="Save_a_range_then_add_another_Each_range_has_its_own_certainty" xml:space="preserve">
+    <value>Сохраните интервал, затем добавьте следующий. Для каждого укажите, насколько вы уверены.</value>
+  </data>
+  <data name="Add_range" xml:space="preserve">
+    <value>Добавить интервал</value>
+  </data>
+  <data name="Remove_range" xml:space="preserve">
+    <value>Удалить интервал</value>
+  </data>
+  <data name="Free_together_counts_definite_availability_only" xml:space="preserve">
+    <value>«Свободны вместе» учитывает только интервалы с отметкой «Точно».</value>
+  </data>
+  <data name="Arg0_definite_Arg1_tentative_at_Arg2_00" xml:space="preserve">
+    <value>{0} точно, {1} возможно в {2}:00</value>
+  </data>
+  <data name="Repeats_every_week_A_day_can_have_several_ranges_each_definite_or" xml:space="preserve">
+    <value>Расписание повторяется каждую неделю. На день можно добавить несколько промежутков и для каждого выбрать «Точно» или «Возможно».</value>
+  </data>
+  <data name="Arg0_of_7_days" xml:space="preserve">
+    <value>{0} из 7 дней</value>
+  </data>
+  <data name="Editing" xml:space="preserve">
+    <value>Редактирование</value>
+  </data>
+  <data name="Edit_Arg0" xml:space="preserve">
+    <value>Редактировать: {0}</value>
+  </data>
+  <data name="Remove_every_weekly_range_on_Arg0" xml:space="preserve">
+    <value>Удалить все еженедельные промежутки на {0}?</value>
+  </data>
+  <data name="Clear_Arg0" xml:space="preserve">
+    <value>Очистить: {0}</value>
+  </data>
+  <data name="Ranges_on_Arg0" xml:space="preserve">
+    <value>Промежутки: {0}</value>
+  </data>
+  <data name="No_ranges_yet" xml:space="preserve">
+    <value>Промежутков пока нет.</value>
+  </data>
+  <data name="Click_a_range_to_select_it_Drag_its_ends_or_the_whole" xml:space="preserve">
+    <value>Нажмите на промежуток, чтобы выбрать его. Тяните его края или весь промежуток либо введите точное время ниже.</value>
+  </data>
+  <data name="Time_zone_for_this_day" xml:space="preserve">
+    <value>Часовой пояс для этого дня</value>
+  </data>
+  <data name="Ranges_saved_in_another_time_zone_stay_as_they_are_Arg0" xml:space="preserve">
+    <value>Промежутки, сохранённые в другом часовом поясе, останутся без изменений: {0}</value>
+  </data>
+  <data name="Save_Arg0" xml:space="preserve">
+    <value>Сохранить: {0}</value>
+  </data>
+  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00_2" xml:space="preserve">
+    <value>Добавьте промежуток: выберите «С» и «До». 00:00–00:00 означает весь день. Чтобы удалить промежуток, поставьте час --.</value>
+  </data>
+  <data name="Arg0_invitations_waiting" xml:space="preserve">
+    <value>Приглашения без ответа: {0}</value>
+  </data>
+  <data name="Nothing_accepted_yet" xml:space="preserve">
+    <value>Вы ещё не согласились участвовать ни в одном событии.</value>
+  </data>
+<data name="Calendar_Availability" xml:space="preserve"><value>По дате</value></data>
+<data name="Calendar_RangeHelp" xml:space="preserve"><value>Те же часы будут добавлены на каждую дату от первой до этой включительно, вместе с выходными.</value></data>
+<data name="Calendar_Configured" xml:space="preserve"><value>Отдельно настроенная доступность</value></data>
+<data name="Drag_onto_another_day_to_copy" xml:space="preserve"><value>Перетащите на другой день, чтобы скопировать</value></data>
+<data name="Copy_Arg0_to_other_days" xml:space="preserve"><value>Копировать «{0}» на другие дни</value></data>
+<data name="Copy_to" xml:space="preserve"><value>Копировать на…</value></data>
+<data name="Weekend" xml:space="preserve"><value>Выходные</value></data>
+<data name="Every_day" xml:space="preserve"><value>Все дни</value></data>
+<data name="Replace" xml:space="preserve"><value>Заменить</value></data>
+<data name="Copy_hours" xml:space="preserve"><value>Копировать часы</value></data>
+<data name="Replaces_the_hours_on_the_days_you_pick" xml:space="preserve"><value>Выбранные дни получат именно эти часы; то, что там было, будет заменено.</value></data>
+<data name="Tip_drag_a_day_onto_another_to_copy_its_hours_The_day_you_drop_on_is_replaced" xml:space="preserve"><value>Совет: перетащите день за название на другой день, чтобы скопировать часы. День, на который вы его бросите, будет заменён.</value></data>
+<data name="Drag_a_marked_date_onto_another_to_copy_its_hours_there" xml:space="preserve"><value>Перетащите отмеченную дату на другую, чтобы скопировать туда часы</value></data>
+<data name="Replace_the_hours_on_Arg1_with_the_hours_from_Arg0" xml:space="preserve"><value>Заменить часы «{1}» часами из «{0}»? Текущие часы «{1}» будут удалены.</value></data>
+<data name="Copy_the_hours_from_Arg0_to_Arg1" xml:space="preserve"><value>Скопировать часы из «{0}» в «{1}»?</value></data>
+<data name="Arg0_members_with_time" xml:space="preserve"><value>Участников со временем: {0}</value></data>
+<data name="Each_day_shows_how_many_members_have_saved_time_Pick_a_day_to_see_who_and_when" xml:space="preserve"><value>У каждого дня — сколько участников указали время. Выберите день, чтобы увидеть, кто и когда.</value></data>
+<data name="Arg0_of_Arg1_have_time" xml:space="preserve"><value>время есть у {0} из {1}</value></data>
+<data name="Drag_the_highlighted_band_to_pick_the_time_or_click_an_hour" xml:space="preserve"><value>Перетащите выделенную полосу (или её края), чтобы выбрать время, или нажмите на час.</value></data>
+<data name="Event_time" xml:space="preserve"><value>Время события</value></data>
+<data name="Event_you_accepted_this_week" xml:space="preserve"><value>Событие, которое вы приняли (эта неделя)</value></data>
+<data name="Event_you_accepted" xml:space="preserve"><value>Принятое событие</value></data>
+<data name="Confirmed_event" xml:space="preserve"><value>Подтверждённое событие</value></data>
+<data name="Availability_Lead" xml:space="preserve"><value>Скажите группе, когда можете играть. HappyMix учитывает это при планировании сессий.</value></data>
+<data name="Dnd_Arg0" xml:space="preserve"><value>Не беспокоить: {0}</value></data>
+<data name="Dnd_WeekHelp" xml:space="preserve"><value>Чтобы добавить часы «Не беспокоить», отредактируйте день и выберите для промежутка тип «Не беспокоить». Они действуют на всех серверах: HappyMix придерживает ваши личные сообщения до их окончания.</value></data>
+<data name="Your_day_Arg0" xml:space="preserve"><value>Ваш день: {0}</value></data>
+<data name="Your_day_Empty" xml:space="preserve"><value>На этот день пока нет свободных часов, режима «Не беспокоить» или событий.</value></data>
+<data name="Range_Type" xml:space="preserve"><value>Тип</value></data>
+<data name="Range_Free" xml:space="preserve"><value>Свободное время</value></data>
+<data name="Range_AddFree" xml:space="preserve"><value>Добавить свободное время</value></data>
+<data name="Range_AddDnd" xml:space="preserve"><value>Добавить «Не беспокоить»</value></data>
+</root>

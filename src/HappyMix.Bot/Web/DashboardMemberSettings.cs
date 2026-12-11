@@ -16,7 +16,7 @@ public sealed record MemberSettingsPage(ulong GuildId, string GuildName, IReadOn
 {
     public static readonly string[] Filters = ["all", "playing", "hidden", "off"];
 
-    public string Url(string? filter = null) => $"/member-settings/{GuildId}?filter={filter ?? Filter}" + (Search is { Length: > 0 } search ? "&q=" + Uri.EscapeDataString(search) : "");
+    public string Url(string? filter = null) => $"/settings/{GuildId}/members?filter={filter ?? Filter}" + (Search is { Length: > 0 } search ? "&q=" + Uri.EscapeDataString(search) : "");
 
     public int Count(string filter) => Rows.Count(row => Matches(row, filter));
 
@@ -36,7 +36,11 @@ public sealed record MemberSettingsPage(ulong GuildId, string GuildName, IReadOn
 
 public sealed partial class DashboardController
 {
+    /// <summary>The page's old address, from before it became a Settings tab.</summary>
     [HttpGet("/member-settings/{guildId}")]
+    public IActionResult OldMemberSettings(ulong guildId) => RedirectPermanent($"/settings/{guildId}/members{Request.QueryString}");
+
+    [HttpGet("/settings/{guildId}/members")]
     public async Task<IActionResult> MemberSettings(ulong guildId, string? filter, string? q, [FromServices] IConfiguration configuration)
     {
         if (await GetAdministratorAsync(guildId) is not { } guild)
@@ -102,7 +106,8 @@ public sealed partial class DashboardController
     {
         TempData["MemberSettingsMessage"] = ok ? text["MemberSettings_Saved", name].Value : text["MemberSettings_Failed", name].Value;
         TempData["MemberSettingsKind"] = ok ? "success" : "error";
-        return Redirect(back is { Length: > 0 } url && url.StartsWith($"/member-settings/{guildId}", StringComparison.Ordinal) ? url : $"/member-settings/{guildId}");
+        return Redirect(back is { Length: > 0 } url && url.StartsWith($"/settings/{guildId}/members", StringComparison.Ordinal) && Url.IsLocalUrl(url)
+            ? url : $"/settings/{guildId}/members");
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Bot owner {OwnerId} changed member {UserId}'s settings on server {GuildId}: {Change}")]

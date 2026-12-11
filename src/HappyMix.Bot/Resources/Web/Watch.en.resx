@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Watch_HelpEdit" xml:space="preserve"><value>Track what the group watches: next episode, where you stopped, and what’s done. Vote winners can be added in one click.</value></data>
+<data name="Watch_HelpView" xml:space="preserve"><value>What the group is watching and where it stopped. The organizer keeps it up to date.</value></data>
+<data name="Watch_Add" xml:space="preserve"><value>Add a title</value></data>
+<data name="Watch_AddThis" xml:space="preserve"><value>Add</value></data>
+<data name="Watch_OrLink" xml:space="preserve"><value>Or paste a link</value></data>
+<data name="Watch_Link" xml:space="preserve"><value>Link</value></data>
+<data name="Watch_TitlePlaceholder" xml:space="preserve"><value>Title (needed without a known link)</value></data>
+<data name="Watch_TitleLabel" xml:space="preserve"><value>Title</value></data>
+<data name="Watch_AddButton" xml:space="preserve"><value>Add</value></data>
+<data name="Watch_LinkHelp" xml:space="preserve"><value>IMDb, TVmaze, MyAnimeList, AniList and TMDB links fill in the details. Any other title can be added by name.</value></data>
+<data name="Watch_LinkHelpNoFilms" xml:space="preserve"><value>IMDb series, TVmaze, MyAnimeList and AniList links fill in the details. Films are added by name (film lookups need a TMDB key on the bot).</value></data>
+<data name="Watch_Empty" xml:space="preserve"><value>Nothing on the watchlist yet.</value></data>
+<data name="Watch_Status_Watching" xml:space="preserve"><value>Watching</value></data>
+<data name="Watch_Status_Planned" xml:space="preserve"><value>Planned</value></data>
+<data name="Watch_Status_Watched" xml:space="preserve"><value>Watched</value></data>
+<data name="Watch_Status_Dropped" xml:space="preserve"><value>Dropped</value></data>
+<data name="Watch_Next" xml:space="preserve"><value>Next: S{0} E{1}</value></data>
+<data name="Watch_OfSeason" xml:space="preserve"><value>{0} episodes this season</value></data>
+<data name="Watch_EpisodesSeen" xml:space="preserve"><value>{0} of {1} episodes watched</value></data>
+<data name="Watch_FinishedOn" xml:space="preserve"><value>Finished on {0}</value></data>
+<data name="Watch_MarkEpisode" xml:space="preserve"><value>Watched S{0} E{1}</value></data>
+<data name="Watch_MarkWatched" xml:space="preserve"><value>Mark as watched</value></data>
+<data name="Watch_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Watch_Season" xml:space="preserve"><value>Season</value></data>
+<data name="Watch_Episode" xml:space="preserve"><value>Episode</value></data>
+<data name="Watch_StoppedAtLabel" xml:space="preserve"><value>Stopped at</value></data>
+<data name="Watch_StatusLabel" xml:space="preserve"><value>Status</value></data>
+<data name="Watch_SetStatus" xml:space="preserve"><value>Set status</value></data>
+<data name="Watch_Remove" xml:space="preserve"><value>Remove</value></data>
+<data name="Watch_Added" xml:space="preserve"><value>{0} is on the watchlist</value></data>
+<data name="Watch_Removed" xml:space="preserve"><value>Removed from the watchlist</value></data>
+<data name="Watch_Saved" xml:space="preserve"><value>Watchlist updated</value></data>
+<data name="Watch_Err_NotFound" xml:space="preserve"><value>That group or title doesn't exist.</value></data>
+<data name="Watch_Err_Forbidden" xml:space="preserve"><value>Only the organizer or a moderator can change the watchlist.</value></data>
+<data name="Watch_Err_Kind" xml:space="preserve"><value>Choose a series, film or anime.</value></data>
+<data name="Watch_Err_Link" xml:space="preserve"><value>That link wasn't recognised. Add the title too.</value></data>
+<data name="Watch_Err_Title" xml:space="preserve"><value>Search for a title, paste a link, or type a title.</value></data>
+<data name="Watch_Err_Position" xml:space="preserve"><value>Write where you stopped like 12:30 or 1:05:00.</value></data>
+<data name="Watch_Finish" xml:space="preserve"><value>Finish series</value></data>
+<data name="Watch_FinishConfirm" xml:space="preserve"><value>Mark all of “{0}” as watched?</value></data>
+<data name="Watch_SeasonOption" xml:space="preserve"><value>Season {0} · {1} episodes</value></data>
+<data name="Watch_Err_Season" xml:space="preserve"><value>Pick a season this series has.</value></data>
+<data name="Watch_Err_Episode" xml:space="preserve"><value>Pick an episode this season has.</value></data>
+<data name="Profile_WatchMine" xml:space="preserve"><value>My watch list</value></data>
+<data name="Profile_WatchMineHelp" xml:space="preserve"><value>Your own list of series, anime and films: next episode, where you stopped and what you’ve finished. Only you see it, in every server.</value></data>
+<data name="Profile_WatchAlsoIn" xml:space="preserve"><value>Also in: {0}</value></data>
+<data name="Profile_WatchFromGroups" xml:space="preserve"><value>From my groups</value></data>
+<data name="Profile_WatchFromGroupsHelp" xml:space="preserve"><value>What your groups watch, with how far each group is. Add any title to your own list.</value></data>
+<data name="Profile_WatchAllGroups" xml:space="preserve"><value>All groups</value></data>
+<data name="Profile_WatchAllKinds" xml:space="preserve"><value>Everything</value></data>
+<data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Nothing here yet.</value></data>
+<data name="Profile_WatchOnMyList" xml:space="preserve"><value>On my list</value></data>
+<data name="Profile_WatchAddMine" xml:space="preserve"><value>Add to my list</value></data>
+</root>

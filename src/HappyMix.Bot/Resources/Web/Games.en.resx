@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Games_Lead" xml:space="preserve"><value>Mark the games you want to play, can play or won’t play. Your groups use the marks when choosing what to play.</value></data>
+<data name="Games_All" xml:space="preserve"><value>All</value></data>
+<data name="Games_Mark" xml:space="preserve"><value>Your mark</value></data>
+<data name="Games_SteamHelp" xml:space="preserve"><value>Link your Steam account to import your library. HappyMix only stores your SteamID, never your password.</value></data>
+<data name="Games_NotVerified" xml:space="preserve"><value>Not verified</value></data>
+<data name="Games_DiscordSteam" xml:space="preserve"><value>Your Discord profile has Steam connected: {0}.</value></data>
+<data name="Games_UseDiscordSteam" xml:space="preserve"><value>Use this Steam account</value></data>
+<data name="Games_SignInAgain" xml:space="preserve"><value>Connected Steam on Discord? Sync with Discord so HappyMix can see it, or link it below.</value></data>
+<data name="Games_SteamInput" xml:space="preserve"><value>Steam profile link or SteamID64</value></data>
+<data name="Games_SteamInputHelp" xml:space="preserve"><value>A pasted profile is enough to import public game lists. It shows as not verified until you sign in with Steam.</value></data>
+<data name="Games_LinkSteam" xml:space="preserve"><value>Link</value></data>
+<data name="Games_SignInWithSteam" xml:space="preserve"><value>Sign in with Steam</value></data>
+<data name="Games_SignInWithSteamHelp" xml:space="preserve"><value>Proves the account is yours. Steam only shares your SteamID.</value></data>
+<data name="Games_Verify" xml:space="preserve"><value>Verify with Steam</value></data>
+<data name="Games_Profile" xml:space="preserve"><value>Profile</value></data>
+<data name="Games_LinkedOn" xml:space="preserve"><value>Linked</value></data>
+<data name="Games_LastImport" xml:space="preserve"><value>Last import</value></data>
+<data name="Games_NeverImported" xml:space="preserve"><value>Not yet</value></data>
+<data name="Games_Import" xml:space="preserve"><value>Import library</value></data>
+<data name="Games_Resync" xml:space="preserve"><value>Sync library again</value></data>
+<data name="Games_Unlink" xml:space="preserve"><value>Unlink Steam</value></data>
+<data name="Games_UnlinkQuestion" xml:space="preserve"><value>Unlink Steam? Games imported from Steam are removed; games you added by hand stay.</value></data>
+<data name="Games_PrivateHelp" xml:space="preserve"><value>Import needs Game details set to Public. You can switch it to Public, import, then switch it back: the list stays here.</value></data>
+<data name="Games_PrivacySettings" xml:space="preserve"><value>Steam privacy settings</value></data>
+<data name="Games_ImportOff" xml:space="preserve"><value>Library import isn’t set up on this bot yet. Add games by hand below.</value></data>
+<data name="Games_Add" xml:space="preserve"><value>Add a game</value></data>
+<data name="Games_AddButton" xml:space="preserve"><value>Add to my games</value></data>
+<data name="Games_MarksHelp" xml:space="preserve"><value>Search finds games on any platform. Adding a game that’s already on your list just changes its mark.</value></data>
+<data name="Games_List" xml:space="preserve"><value>Your games</value></data>
+<data name="Games_Search" xml:space="preserve"><value>Find in your games</value></data>
+<data name="Games_Empty" xml:space="preserve"><value>No games yet. Import your Steam library or add games above.</value></data>
+<data name="Games_NoMatch" xml:space="preserve"><value>No games match.</value></data>
+<data name="Games_AddedByHand" xml:space="preserve"><value>Added by hand</value></data>
+<data name="Games_Hours" xml:space="preserve"><value>{0} h</value></data>
+<data name="Games_PlayedRecently" xml:space="preserve"><value>played recently</value></data>
+<data name="Games_RemoveGame" xml:space="preserve"><value>Remove {0}</value></data>
+<data name="Games_SteamLinked" xml:space="preserve"><value>Steam account linked</value></data>
+<data name="Games_SteamVerified" xml:space="preserve"><value>Steam account verified</value></data>
+<data name="Games_SteamUnlinked" xml:space="preserve"><value>Steam unlinked</value></data>
+<data name="Games_Imported" xml:space="preserve"><value>Library imported: {0} new, {1} updated</value></data>
+<data name="Games_Added" xml:space="preserve"><value>{0} is on your list</value></data>
+<data name="Games_Marked" xml:space="preserve"><value>Mark saved for {0}</value></data>
+<data name="Games_Removed" xml:space="preserve"><value>Game removed</value></data>
+<data name="Players_Err_SteamInput" xml:space="preserve"><value>Paste your SteamID64 or Steam profile link.</value></data>
+<data name="Players_Err_SteamNotFound" xml:space="preserve"><value>That Steam profile wasn’t found. Paste your SteamID64 or the link to your profile.</value></data>
+<data name="Players_Err_SteamTaken" xml:space="preserve"><value>Someone else has linked that Steam account. If it’s yours, verify it with Steam sign-in.</value></data>
+<data name="Players_Err_SteamSignIn" xml:space="preserve"><value>Steam didn’t confirm the sign-in. Try again.</value></data>
+<data name="Players_Err_VerifiedElsewhere" xml:space="preserve"><value>That Steam account is already verified by another Discord account.</value></data>
+<data name="Players_Err_NotLinked" xml:space="preserve"><value>Link your Steam account first.</value></data>
+<data name="Players_Err_ImportOff" xml:space="preserve"><value>Steam library import isn’t set up on this bot yet. Add games by hand for now.</value></data>
+<data name="Players_Err_Private" xml:space="preserve"><value>Steam didn’t share your games: set Game details to Public in your Steam privacy settings, import, then switch it back.</value></data>
+<data name="Players_Err_Unavailable" xml:space="preserve"><value>Steam didn’t answer. Try again in a minute.</value></data>
+<data name="Players_Err_GameName" xml:space="preserve"><value>Enter a game name of 1 to 80 characters.</value></data>
+<data name="Players_Err_Preference" xml:space="preserve"><value>Choose Want to play, Can play or Won’t play.</value></data>
+<data name="Players_Err_TooMany" xml:space="preserve"><value>Your list is full. Remove games you no longer play first.</value></data>
+<data name="Players_Err_GameMissing" xml:space="preserve"><value>That game isn’t on your list anymore.</value></data>
+<data name="Players_Err_NoDiscordSteam" xml:space="preserve"><value>Your Discord profile has no Steam connection.</value></data>
+<data name="Players_Err_GroupMissing" xml:space="preserve"><value>That group doesn’t exist.</value></data>
+<data name="Sync_Last" xml:space="preserve"><value>Last synced {0}.</value></data>
+<data name="Games_SyncHint" xml:space="preserve"><value>Connected Steam on Discord recently? Sync to pick it up without signing out.</value></data>
+<data name="Games_SortBy" xml:space="preserve"><value>Sort by</value></data>
+<data name="Games_SortMark" xml:space="preserve"><value>By mark</value></data>
+<data name="Games_SortHours" xml:space="preserve"><value>Hours played</value></data>
+<data name="Games_SortName" xml:space="preserve"><value>A–Z</value></data>
+<data name="Games_SortRecent" xml:space="preserve"><value>Recently played</value></data>
+<data name="Games_SaveMarks" xml:space="preserve"><value>Save changes</value></data>
+<data name="Games_SaveHelp" xml:space="preserve"><value>Pick Want, Can or Won't for any games, then save.</value></data>
+<data name="Games_Unsaved" xml:space="preserve"><value>Unsaved changes: {0}</value></data>
+<data name="Games_LeaveUnsaved" xml:space="preserve"><value>Your marks aren't saved yet. Leave anyway?</value></data>
+<data name="Games_Undo" xml:space="preserve"><value>Undo</value></data>
+<data name="Games_MarksSaved" xml:space="preserve"><value>Marks saved ({0})</value></data>
+<data name="Games_NothingChanged" xml:space="preserve"><value>Nothing to save</value></data>
+<data name="Guide_stats_Body" xml:space="preserve"><value>Groups that play Dota 2 or CS2 have a Stats tab with a card for each member. Sharing is off until you turn on “Show my game stats to my groups”; it then applies to all your groups, and turning it off deletes the saved stats and matches. Dota 2 cards come from OpenDota and need “Expose Public Match Data” on in Dota 2: medal, the last 30 days, most played heroes, most played role (positions from STRATZ when the bot has a key, otherwise lanes), medal change since the bot started saving it daily, an MMR estimate from ranked wins and losses (the real MMR isn't public), the last 20 matches with averages, and who you play with most. CS2 cards come from FACEIT (level, Elo, K/D, headshots, maps) when the bot has a FACEIT key. Duos lists the members who played on the same team the most. When two or more sharing members play the same match, it appears under Recent games together, and the organizer can also have these recaps posted in the group's channel. The bot refreshes cards every hour and matches about every half hour; Refresh me reloads your own right away. With twink accounts linked on My games, choose which accounts your groups see: one card per account, all of them or none. Dota 2 cards count ranked matchmaking games only; Recent games together count every mode. Each game together also shows the whole match: the score, the mode and every player of both teams with K/D/A, net worth, GPM/XPM, last hits and damage (Dota 2, from STRATZ or OpenDota) or ADR, headshots and MVPs (CS2, from FACEIT), with group members highlighted. Players who keep their match data private are shown without a name.</value></data>
+<data name="Games_Showing" xml:space="preserve"><value>Showing {0} of {1}</value></data>
+<data name="Games_LoadMore" xml:space="preserve"><value>Load {0} more</value></data>
+<data name="Games_UseSearch" xml:space="preserve"><value>Use search or the filters to find the rest.</value></data>
+<data name="Games_TwinkLinked" xml:space="preserve"><value>Twink account added</value></data>
+<data name="Games_MainChanged" xml:space="preserve"><value>Main account changed</value></data>
+<data name="Games_AccountRenamed" xml:space="preserve"><value>Account name saved</value></data>
+<data name="Games_AccountRemoved" xml:space="preserve"><value>Steam account removed</value></data>
+<data name="Games_Accounts" xml:space="preserve"><value>Steam accounts</value></data>
+<data name="Games_AccountLabel" xml:space="preserve"><value>Account name</value></data>
+<data name="Games_AccountLabelPlaceholder" xml:space="preserve"><value>Name, e.g. Smurf</value></data>
+<data name="Games_MakeMain" xml:space="preserve"><value>Make main</value></data>
+<data name="Games_RemoveAccount" xml:space="preserve"><value>Remove</value></data>
+<data name="Games_AddTwink" xml:space="preserve"><value>Add a twink account</value></data>
+<data name="Games_AddTwinkButton" xml:space="preserve"><value>Add account</value></data>
+<data name="Games_TwinkHelp" xml:space="preserve"><value>Signing in with Steam proves the account is yours. Import brings in the libraries of all your accounts together.</value></data>
+<data name="Games_SteamTooMany" xml:space="preserve"><value>You can link up to 5 Steam accounts. Remove one first.</value></data>
+<data name="Games_SteamLabelError" xml:space="preserve"><value>Use up to 32 characters for the account name.</value></data>
+<data name="MyPlay_Title" xml:space="preserve"><value>What I play</value></data>
+<data name="MyPlay_Lead" xml:space="preserve"><value>HappyMix notes which game you play and for how long, from Steam and your Discord status. It feeds the leaderboard, your member card and the groups’ Live tab.</value></data>
+<data name="MyPlay_NowPlaying" xml:space="preserve"><value>Playing {0}</value></data>
+<data name="MyPlay_Share_Help" xml:space="preserve"><value>On by default. Off: nothing is recorded and nobody sees what you play.</value></data>
+<data name="MyPlay_Sources" xml:space="preserve"><value>Where it comes from</value></data>
+<data name="MyPlay_Steam_Help" xml:space="preserve"><value>Your verified Steam account, checked every two minutes. Steam wins when both see a game.</value></data>
+<data name="MyPlay_Steam_NotLinked" xml:space="preserve"><value>No verified Steam account yet: sign in with Steam below. Game details on Steam must be public.</value></data>
+<data name="MyPlay_Discord_Help" xml:space="preserve"><value>Your “Playing” status: fills in for games outside Steam and when Steam can’t see you.</value></data>
+<data name="MyPlay_Discord_Off" xml:space="preserve"><value>This server’s bot doesn’t read Discord statuses yet, so only Steam is used.</value></data>
+<data name="MyPlay_Notify_Help" xml:space="preserve"><value>Telling a group when you start a game, and getting messages when others do, stays your choice on each group’s Live tab.</value></data>
+<data name="MyPlay_NothingYet" xml:space="preserve"><value>Nothing yet.</value></data>
+<data name="MyPlay_Hide" xml:space="preserve"><value>Don’t count</value></data>
+<data name="MyPlay_Hide_Help" xml:space="preserve"><value>Not a game, or private: delete its time and never count it again</value></data>
+<data name="MyPlay_HiddenList" xml:space="preserve"><value>Not counted ({0})</value></data>
+<data name="MyPlay_Unhide" xml:space="preserve"><value>Count again</value></data>
+<data name="MyPlay_Saved" xml:space="preserve"><value>Saved: the server sees what you play</value></data>
+<data name="MyPlay_SavedOff" xml:space="preserve"><value>Saved: nothing you play is recorded</value></data>
+<data name="MyPlay_Hidden" xml:space="preserve"><value>{0} isn’t counted any more</value></data>
+<data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} is counted again</value></data>
+</root>

@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using HappyMix.Application;
 using HappyMix.Bot.Configuration;
+using HappyMix.Bot.Web;
 using HappyMix.Infrastructure;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -13,7 +14,7 @@ var web = builder.Configuration.GetSection("Dashboard");
 bool enabled = web.GetValue<bool>("Enabled");
 if (enabled)
 {
-    builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+    builder.Services.AddDashboardText();
     if (web["KeyDirectory"] is { Length: > 0 } keyDirectory)
         builder.Services.AddDataProtection()
             .SetApplicationName("HappyMix.Dashboard")

@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Weekly_timetable" xml:space="preserve">
+    <value>Weekly timetable</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Quick_fill" xml:space="preserve">
+    <value>Quick fill</value>
+  </data>
+  <data name="Coming_up" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="One_off" xml:space="preserve">
+    <value>One-off</value>
+  </data>
+  <data name="Your_usual_week" xml:space="preserve">
+    <value>Your usual week</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Saved</value>
+  </data>
+  <data name="No_hours" xml:space="preserve">
+    <value>No hours</value>
+  </data>
+  <data name="Nothing_is_shared_until_you_save" xml:space="preserve">
+    <value>Nothing is shared until you save.</value>
+  </data>
+  <data name="Leave_empty_for_the_server_default_A_UTC_offset_like_02_00" xml:space="preserve">
+    <value>Leave empty for the server default. A UTC offset like +02:00 also works.</value>
+  </data>
+  <data name="Pick_both_times_An_Until_time_earlier_than_From_means_the_next" xml:space="preserve">
+    <value>Pick both times. An Until time earlier than From means the next day.</value>
+  </data>
+  <data name="Carried_over_from_the_night_before" xml:space="preserve">
+    <value>Carried over from the night before</value>
+  </data>
+  <data name="Times_in_Arg0" xml:space="preserve">
+    <value>Times in {0}</value>
+  </data>
+  <data name="Choose_a_day" xml:space="preserve">
+    <value>Choose a day</value>
+  </data>
+  <data name="Availability_on_Arg0_in_Arg1" xml:space="preserve">
+    <value>Availability on {0} in {1}</value>
+  </data>
+  <data name="No_data" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="Continues_from_or_into_the_next_day" xml:space="preserve">
+    <value>continues from or into the next day</value>
+  </data>
+  <data name="Free_all_day" xml:space="preserve">
+    <value>Free all day</value>
+  </data>
+  <data name="Hours_shown" xml:space="preserve">
+    <value>Hours shown</value>
+  </data>
+  <data name="Free_time_from_Arg0_00_to_Arg1_00" xml:space="preserve">
+    <value>Free time from {0}:00 to {1}:00</value>
+  </data>
+  <data name="Now_Arg0" xml:space="preserve">
+    <value>Now {0}</value>
+  </data>
+  <data name="Free_together" xml:space="preserve">
+    <value>Free together</value>
+  </data>
+  <data name="Best_Arg0_00_Arg1_00_Arg2_of_Arg3_free" xml:space="preserve">
+    <value>Best: {0}:00–{1}:00 · {2} of {3} free</value>
+  </data>
+  <data name="No_hour_with_two_or_more_members_free" xml:space="preserve">
+    <value>No hour with two or more members free</value>
+  </data>
+  <data name="Free_Arg0" xml:space="preserve">
+    <value>Free: {0}</value>
+  </data>
+  <data name="Free_one_off_for_this_date" xml:space="preserve">
+    <value>Free · one-off for this date</value>
+  </data>
+  <data name="Busy_has_times_that_day_not_this_hour" xml:space="preserve">
+    <value>Busy · has times that day, not this hour</value>
+  </data>
+  <data name="Certainty" xml:space="preserve">
+    <value>Certainty</value>
+  </data>
+  <data name="Definite_I_can_play_Tentative_I_might_be_able_to_play" xml:space="preserve">
+    <value>Definite: I can play. Tentative: I might be able to play.</value>
+  </data>
+  <data name="Save_a_range_then_add_another_Each_range_has_its_own_certainty" xml:space="preserve">
+    <value>Save a range, then add another. Each range has its own certainty.</value>
+  </data>
+  <data name="Add_range" xml:space="preserve">
+    <value>Add range</value>
+  </data>
+  <data name="Remove_range" xml:space="preserve">
+    <value>Remove range</value>
+  </data>
+  <data name="Free_together_counts_definite_availability_only" xml:space="preserve">
+    <value>Free together counts definite availability only.</value>
+  </data>
+  <data name="Arg0_definite_Arg1_tentative_at_Arg2_00" xml:space="preserve">
+    <value>{0} definite, {1} tentative at {2}:00</value>
+  </data>
+  <data name="Repeats_every_week_A_day_can_have_several_ranges_each_definite_or" xml:space="preserve">
+    <value>Repeats every week. A day can have several ranges, each definite or tentative.</value>
+  </data>
+  <data name="Arg0_of_7_days" xml:space="preserve">
+    <value>{0} of 7 days</value>
+  </data>
+  <data name="Editing" xml:space="preserve">
+    <value>Editing</value>
+  </data>
+  <data name="Edit_Arg0" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="Remove_every_weekly_range_on_Arg0" xml:space="preserve">
+    <value>Remove every weekly range on {0}?</value>
+  </data>
+  <data name="Clear_Arg0" xml:space="preserve">
+    <value>Clear {0}</value>
+  </data>
+  <data name="Ranges_on_Arg0" xml:space="preserve">
+    <value>Ranges on {0}</value>
+  </data>
+  <data name="No_ranges_yet" xml:space="preserve">
+    <value>No ranges yet.</value>
+  </data>
+  <data name="Click_a_range_to_select_it_Drag_its_ends_or_the_whole" xml:space="preserve">
+    <value>Click a range to select it. Drag its ends or the whole range, or type exact times below.</value>
+  </data>
+  <data name="Time_zone_for_this_day" xml:space="preserve">
+    <value>Time zone for this day</value>
+  </data>
+  <data name="Ranges_saved_in_another_time_zone_stay_as_they_are_Arg0" xml:space="preserve">
+    <value>Ranges saved in another time zone stay as they are: {0}</value>
+  </data>
+  <data name="Save_Arg0" xml:space="preserve">
+    <value>Save {0}</value>
+  </data>
+  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00_2" xml:space="preserve">
+    <value>Add a range: pick From and Until. 00:00 to 00:00 means all day. Set the hour to -- to remove a range.</value>
+  </data>
+  <data name="Arg0_invitations_waiting" xml:space="preserve">
+    <value>{0} invitations waiting</value>
+  </data>
+  <data name="Nothing_accepted_yet" xml:space="preserve">
+    <value>Nothing accepted yet.</value>
+  </data>
+<data name="Calendar_Availability" xml:space="preserve"><value>By date</value></data>
+<data name="Calendar_RangeHelp" xml:space="preserve"><value>Use the same hours on every date from the first date through this one, weekends included.</value></data>
+<data name="Calendar_Configured" xml:space="preserve"><value>Separately configured availability</value></data>
+<data name="Drag_onto_another_day_to_copy" xml:space="preserve"><value>Drag onto another day to copy</value></data>
+<data name="Copy_Arg0_to_other_days" xml:space="preserve"><value>Copy {0} to other days</value></data>
+<data name="Copy_to" xml:space="preserve"><value>Copy to…</value></data>
+<data name="Weekend" xml:space="preserve"><value>Weekend</value></data>
+<data name="Every_day" xml:space="preserve"><value>Every day</value></data>
+<data name="Replace" xml:space="preserve"><value>Replace</value></data>
+<data name="Copy_hours" xml:space="preserve"><value>Copy hours</value></data>
+<data name="Replaces_the_hours_on_the_days_you_pick" xml:space="preserve"><value>The days you pick get exactly these hours; what they had before is replaced.</value></data>
+<data name="Tip_drag_a_day_onto_another_to_copy_its_hours_The_day_you_drop_on_is_replaced" xml:space="preserve"><value>Tip: drag a day by its name onto another day to copy its hours. The day you drop it on is replaced.</value></data>
+<data name="Drag_a_marked_date_onto_another_to_copy_its_hours_there" xml:space="preserve"><value>Drag a marked date onto another date to copy its hours there</value></data>
+<data name="Replace_the_hours_on_Arg1_with_the_hours_from_Arg0" xml:space="preserve"><value>Replace the hours on {1} with the hours from {0}? What {1} has now will be removed.</value></data>
+<data name="Copy_the_hours_from_Arg0_to_Arg1" xml:space="preserve"><value>Copy the hours from {0} to {1}?</value></data>
+<data name="Arg0_members_with_time" xml:space="preserve"><value>{0} members with time</value></data>
+<data name="Each_day_shows_how_many_members_have_saved_time_Pick_a_day_to_see_who_and_when" xml:space="preserve"><value>Each day shows how many members have saved time. Pick a day to see who and when.</value></data>
+<data name="Arg0_of_Arg1_have_time" xml:space="preserve"><value>{0} of {1} have time</value></data>
+<data name="Drag_the_highlighted_band_to_pick_the_time_or_click_an_hour" xml:space="preserve"><value>Drag the highlighted band (or its edges) to pick the time, or click an hour.</value></data>
+<data name="Event_time" xml:space="preserve"><value>Event time</value></data>
+<data name="Event_you_accepted_this_week" xml:space="preserve"><value>Event you accepted (this week)</value></data>
+<data name="Event_you_accepted" xml:space="preserve"><value>Event you accepted</value></data>
+<data name="Confirmed_event" xml:space="preserve"><value>Confirmed event</value></data>
+<data name="Availability_Lead" xml:space="preserve"><value>Tell the group when you can play. HappyMix uses this to plan sessions.</value></data>
+<data name="Dnd_Arg0" xml:space="preserve"><value>Do not disturb: {0}</value></data>
+<data name="Dnd_WeekHelp" xml:space="preserve"><value>For do-not-disturb hours, edit a day and choose “Do not disturb” as the kind of a range. They cover every server: HappyMix holds your personal messages until they end.</value></data>
+<data name="Your_day_Arg0" xml:space="preserve"><value>Your day: {0}</value></data>
+<data name="Your_day_Empty" xml:space="preserve"><value>No free hours, do-not-disturb or events on this day yet.</value></data>
+<data name="Range_Type" xml:space="preserve"><value>Type</value></data>
+<data name="Range_Free" xml:space="preserve"><value>Free time</value></data>
+<data name="Range_AddFree" xml:space="preserve"><value>Add free time</value></data>
+<data name="Range_AddDnd" xml:space="preserve"><value>Add do not disturb</value></data>
+</root>

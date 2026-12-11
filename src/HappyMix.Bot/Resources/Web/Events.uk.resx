@@ -1,0 +1,338 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Plan_a_session_invite_people_then_confirm_when_enough_say_yes" xml:space="preserve">
+    <value>Заплануйте зустріч і запросіть учасників. Коли збереться достатньо охочих, підтвердьте її.</value>
+  </data>
+  <data name="New_event" xml:space="preserve">
+    <value>Нова подія</value>
+  </data>
+  <data name="Invitations" xml:space="preserve">
+    <value>Запрошення</value>
+  </data>
+  <data name="Dates_waiting_for_your_answer_Each_date_of_a_repeating_event_is" xml:space="preserve">
+    <value>Запрошення, на які ви ще не відповіли. Для повторюваних подій підтверджуйте участь на кожну дату окремо.</value>
+  </data>
+  <data name="Arg0_waiting" xml:space="preserve">
+    <value>Чекає: {0}</value>
+  </data>
+  <data name="No_invitations_right_now" xml:space="preserve">
+    <value>Зараз запрошень немає.</value>
+  </data>
+  <data name="Nothing_planned_yet_Accept_an_invitation_and_it_shows_up_here_and" xml:space="preserve">
+    <value>Поки що планів немає. Прийміть запрошення, і подія з’явиться тут та у вашому розкладі.</value>
+  </data>
+  <data name="Organized_by_you" xml:space="preserve">
+    <value>Ви організовуєте</value>
+  </data>
+  <data name="The_next_date_of_each_event_you_organize_with_who_s_coming" xml:space="preserve">
+    <value>Найближча дата кожної вашої події та хто прийде.</value>
+  </data>
+  <data name="You_haven_t_planned_any_events_Start_one_for_a_group_or" xml:space="preserve">
+    <value>Ви ще не планували подій. Створіть подію для групи або виберіть людей самі.</value>
+  </data>
+  <data name="Once" xml:space="preserve">
+    <value>Один раз</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>Щодня</value>
+  </data>
+  <data name="Nothing_is_sent_until_you_create_it_Invited_people_can_accept_or" xml:space="preserve">
+    <value>Нічого не надсилається, доки ви не створите подію. Запрошені можуть прийняти чи відхилити в Discord або тут.</value>
+  </data>
+  <data name="Event_not_created" xml:space="preserve">
+    <value>Подію не створено</value>
+  </data>
+  <data name="Once_Arg0_Arg1" xml:space="preserve">
+    <value>Один раз, {0}, {1}</value>
+  </data>
+  <data name="Every_day_Arg0_until_Arg1" xml:space="preserve">
+    <value>Щодня, {0}, до {1}</value>
+  </data>
+  <data name="Every_Arg0_Arg1_until_Arg2" xml:space="preserve">
+    <value>Щотижня: {0}, {1}, до {2}</value>
+  </data>
+  <data name="Arg0_and_Arg1" xml:space="preserve">
+    <value>{0} і {1}</value>
+  </data>
+  <data name="Arg0_dates_each_date_is_answered_and_confirmed_on_its_own" xml:space="preserve">
+    <value>Дат: {0} · на кожну відповідають і підтверджують окремо</value>
+  </data>
+  <data name="Pick_at_least_one_weekday" xml:space="preserve">
+    <value>Виберіть хоча б один день тижня.</value>
+  </data>
+  <data name="Pick_the_last_date_of_the_series" xml:space="preserve">
+    <value>Виберіть останню дату серії.</value>
+  </data>
+  <data name="Ends_the_next_day" xml:space="preserve">
+    <value>закінчується наступного дня</value>
+  </data>
+  <data name="Create_and_invite_Arg0" xml:space="preserve">
+    <value>Створити й запросити ({0})</value>
+  </data>
+  <data name="Create_event" xml:space="preserve">
+    <value>Створити подію</value>
+  </data>
+  <data name="Who_is_invited" xml:space="preserve">
+    <value>Кого запросити</value>
+  </data>
+  <data name="A_group" xml:space="preserve">
+    <value>Групу</value>
+  </data>
+  <data name="People_I_pick" xml:space="preserve">
+    <value>Вибраних людей</value>
+  </data>
+  <data name="You_aren_t_in_any_group_yet_Pick_people_instead" xml:space="preserve">
+    <value>Ви ще не в жодній групі. Виберіть людей.</value>
+  </data>
+  <data name="Find_a_group" xml:space="preserve">
+    <value>Знайти групу</value>
+  </data>
+  <data name="No_groups_match" xml:space="preserve">
+    <value>Немає відповідних груп.</value>
+  </data>
+  <data name="Every_other_member_of_the_group_is_invited_People_who_join_later" xml:space="preserve">
+    <value>Запрошуються всі інші учасники групи. Ті, хто приєднається пізніше, не додаються.</value>
+  </data>
+  <data name="People" xml:space="preserve">
+    <value>Люди</value>
+  </data>
+  <data name="Discord_didn_t_return_the_member_list_Try_again_in_a_moment" xml:space="preserve">
+    <value>Discord не повернув список учасників. Спробуйте трохи згодом.</value>
+  </data>
+  <data name="Invite_exactly_who_you_want_up_to_50_people" xml:space="preserve">
+    <value>Запросіть саме тих, кого хочете, до 50 людей.</value>
+  </data>
+  <data name="Thursday_scrims" xml:space="preserve">
+    <value>Четвергові скріми</value>
+  </data>
+  <data name="Leave_empty_for_the_server_time_zone_The_start_time_stays_the" xml:space="preserve">
+    <value>Залиште порожнім для часового поясу сервера. Під час переведення годинника місцевий час початку не змінюється.</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Повторення</value>
+  </data>
+  <data name="On_these_days" xml:space="preserve">
+    <value>У ці дні</value>
+  </data>
+  <data name="Last_date" xml:space="preserve">
+    <value>Остання дата</value>
+  </data>
+  <data name="Up_to_26_weeks_after_the_first_date" xml:space="preserve">
+    <value>До 26 тижнів після першої дати.</value>
+  </data>
+  <data name="Canceled" xml:space="preserve">
+    <value>Скасовано</value>
+  </data>
+  <data name="Cancel_this_date" xml:space="preserve">
+    <value>Скасувати на цю дату</value>
+  </data>
+  <data name="Cancel_event" xml:space="preserve">
+    <value>Скасувати подію</value>
+  </data>
+  <data name="Cancel_Arg0_on_Arg1_only_The_other_dates_stay_as_they_are" xml:space="preserve">
+    <value>Скасувати «{0}» лише {1}? Інші дати залишаться. Ті, хто чекав, отримають повідомлення в Discord.</value>
+  </data>
+  <data name="Cancel_Arg0_People_who_were_expecting_it_get_a_Discord_message" xml:space="preserve">
+    <value>Скасувати «{0}»? Ті, хто чекав, отримають повідомлення в Discord.</value>
+  </data>
+  <data name="Keep_it" xml:space="preserve">
+    <value>Залишити</value>
+  </data>
+  <data name="Cancel_the_whole_series" xml:space="preserve">
+    <value>Скасувати всю серію</value>
+  </data>
+<data name="Cancel_every_remaining_date_of_Arg0_Past_dates_stay_in_history_Invitees" xml:space="preserve"><value>Скасувати всі наступні дати {0}? Після цього подію буде видалено разом із минулими датами. Запрошені, які чекали на дату, отримають одне повідомлення в Discord.</value></data>
+  <data name="Cancel_series" xml:space="preserve">
+    <value>Скасувати серію</value>
+  </data>
+  <data name="Arg0_withdrew_after_you_confirmed" xml:space="preserve">
+    <value>{0}: відмова після вашого підтвердження</value>
+  </data>
+  <data name="The_date_is_still_confirmed_You_decide_whether_it_goes_ahead_or" xml:space="preserve">
+    <value>Подія на цю дату залишається підтвердженою. Ви вирішуєте, чи проводити її, чи скасувати.</value>
+  </data>
+  <data name="Invitations_not_delivered_Arg0" xml:space="preserve">
+    <value>Не доставлено запрошень: {0}</value>
+  </data>
+  <data name="Their_Discord_direct_messages_are_closed_They_can_still_answer_here_on" xml:space="preserve">
+    <value>У них закриті особисті повідомлення в Discord. Вони все одно можуть відповісти тут, на панелі.</value>
+  </data>
+  <data name="Arg0_organized_by_Arg1" xml:space="preserve">
+    <value>{0} · організатор: {1}</value>
+  </data>
+  <data name="Organized_by_Arg0" xml:space="preserve">
+    <value>Організатор: {0}</value>
+  </data>
+  <data name="Your_answer" xml:space="preserve">
+    <value>Ваша відповідь</value>
+  </data>
+  <data name="You_re_going_This_date_is_confirmed" xml:space="preserve">
+    <value>Ви берете участь. Організатор підтвердив подію на цю дату.</value>
+  </data>
+  <data name="You_accepted_The_organizer_hasn_t_confirmed_this_date_yet" xml:space="preserve">
+    <value>Ви погодилися взяти участь. Очікуємо підтвердження організатора на цю дату.</value>
+  </data>
+  <data name="You_withdrew_The_organizer_can_see_that_you_can_t_make_it" xml:space="preserve">
+    <value>Ви відмовилися. Організатор бачить, що ви не зможете.</value>
+  </data>
+  <data name="You_declined_this_date" xml:space="preserve">
+    <value>Ви відмовилися від участі на цю дату.</value>
+  </data>
+  <data name="You_haven_t_answered_yet" xml:space="preserve">
+    <value>Ви ще не відповіли.</value>
+  </data>
+  <data name="Responses" xml:space="preserve">
+    <value>Відповіді</value>
+  </data>
+  <data name="Arg0_invited" xml:space="preserve">
+    <value>Запрошено: {0}</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>Прийняли</value>
+  </data>
+  <data name="Declined" xml:space="preserve">
+    <value>Відхилили</value>
+  </data>
+  <data name="No_reply_yet" xml:space="preserve">
+    <value>Ще не відповіли</value>
+  </data>
+  <data name="Withdrew_after_accepting" xml:space="preserve">
+    <value>Відмовився після згоди</value>
+  </data>
+  <data name="Discord_message_couldn_t_be_sent_can_answer_here" xml:space="preserve">
+    <value>Повідомлення в Discord не надіслано; може відповісти тут</value>
+  </data>
+  <data name="No_reply" xml:space="preserve">
+    <value>Немає відповіді</value>
+  </data>
+  <data name="Confirm_when_enough_people_have_accepted_Everyone_who_accepted_gets_a_Discord" xml:space="preserve">
+    <value>Підтвердьте подію, коли збереться достатньо учасників. Усі, хто погодився, отримають повідомлення в Discord, а подія з’явиться в їхньому розкладі.</value>
+  </data>
+  <data name="Confirm_with_Arg0_of_Arg1_going" xml:space="preserve">
+    <value>Підтвердити подію · учасників: {0} із {1}</value>
+  </data>
+  <data name="Confirmed_Arg0_of_Arg1_going_right_now" xml:space="preserve">
+    <value>Подію підтверджено. Наразі беруть участь {0} із {1}.</value>
+  </data>
+  <data name="Dates_in_this_series" xml:space="preserve">
+    <value>Дати цієї серії</value>
+  </data>
+  <data name="Answers_and_confirmation_are_per_date" xml:space="preserve">
+    <value>Відповіді й підтвердження — для кожної дати окремо.</value>
+  </data>
+  <data name="Arg0_going" xml:space="preserve">
+    <value>Учасників: {0}</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>Повторюється</value>
+  </data>
+  <data name="By_Arg0" xml:space="preserve">
+    <value>від {0}</value>
+  </data>
+  <data name="Arg0_declined" xml:space="preserve">
+    <value>Відхилили: {0}</value>
+  </data>
+  <data name="Arg0_no_reply" xml:space="preserve">
+    <value>Без відповіді: {0}</value>
+  </data>
+  <data name="You_had_accepted" xml:space="preserve">
+    <value>Ви погодилися взяти участь</value>
+  </data>
+  <data name="You_re_going" xml:space="preserve">
+    <value>Ви берете участь</value>
+  </data>
+  <data name="You_withdrew" xml:space="preserve">
+    <value>Ви відмовилися</value>
+  </data>
+  <data name="Withdraw_from_Arg0_on_Arg1" xml:space="preserve">
+    <value>Відмовитися від «{0}», {1}</value>
+  </data>
+  <data name="Accept_Arg0_on_Arg1" xml:space="preserve">
+    <value>Прийняти «{0}», {1}</value>
+  </data>
+  <data name="Decline_Arg0_on_Arg1" xml:space="preserve">
+    <value>Відхилити «{0}», {1}</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>Керувати</value>
+  </data>
+  <data name="Pick_the_date_of_the_first_event" xml:space="preserve">
+    <value>Виберіть дату першої події.</value>
+  </data>
+  <data name="Choose_a_group_or_pick_people_instead" xml:space="preserve">
+    <value>Виберіть групу або людей.</value>
+  </data>
+  <data name="Event_created" xml:space="preserve">
+    <value>Подію створено</value>
+  </data>
+  <data name="Arg0_invited_Invitations_go_out_by_Discord_message_a_few_days_before" xml:space="preserve">
+    <value>Запрошено: {0}. Запрошення надходять у Discord за кілька днів до кожної дати, а на панелі — одразу.</value>
+  </data>
+  <data name="You_declined" xml:space="preserve">
+    <value>Ви відхилили</value>
+  </data>
+  <data name="The_organizer_can_see_that_you_can_t_make_it" xml:space="preserve">
+    <value>Організатор бачить, що ви не зможете.</value>
+  </data>
+  <data name="Date_confirmed" xml:space="preserve">
+    <value>Подію на цю дату підтверджено</value>
+  </data>
+  <data name="Arg0_going_Everyone_who_accepted_gets_a_Discord_message" xml:space="preserve">
+    <value>Ідуть: {0}. Усі, хто прийняв, отримають повідомлення в Discord.</value>
+  </data>
+  <data name="Series_canceled" xml:space="preserve">
+    <value>Серію скасовано</value>
+  </data>
+  <data name="Date_canceled" xml:space="preserve">
+    <value>Подію на цю дату скасовано</value>
+  </data>
+  <data name="Arg0_dates_canceled_People_who_were_expecting_them_get_a_Discord_message" xml:space="preserve">
+    <value>Скасовано дат: {0}. Ті, хто їх чекав, отримають повідомлення в Discord.</value>
+  </data>
+  <data name="A_group_2" xml:space="preserve">
+    <value>група</value>
+  </data>
+  <data name="Event_not_available" xml:space="preserve">
+    <value>Подія недоступна</value>
+  </data>
+  <data name="That_event_doesn_t_exist_or_you_aren_t_invited_to_it" xml:space="preserve">
+    <value>Ця подія не існує або вас на неї не запрошено.</value>
+  </data>
+  <data name="Back_to_events" xml:space="preserve">
+    <value>До подій</value>
+  </data>
+<data name="Events_on_Arg0" xml:space="preserve"><value>Ваші події: {0}</value></data>
+<data name="Loading_availability" xml:space="preserve"><value>Завантаження доступності…</value></data>
+<data name="Couldn_t_load_availability" xml:space="preserve"><value>Не вдалося завантажити доступність. Виберіть дату ще раз.</value></data>
+<data name="Who_s_free_that_day" xml:space="preserve"><value>Хто вільний цього дня</value></data>
+<data name="Hand_over_organizer" xml:space="preserve"><value>Передати організатора</value></data>
+<data name="New_organizer" xml:space="preserve"><value>Новий організатор</value></data>
+<data name="They_can_confirm_and_cancel_dates_from_now_on_You_stay_invited_as_going_and_can_withdraw" xml:space="preserve"><value>Відтепер дати підтверджує й скасовує новий організатор. Ви залишаєтеся запрошеним як учасник і можете відмовитися, як усі.</value></data>
+<data name="Hand_over" xml:space="preserve"><value>Передати</value></data>
+<data name="Organizer_changed" xml:space="preserve"><value>Організатора змінено</value></data>
+<data name="You_re_now_an_invitee_who_accepted_every_remaining_date_You_can_withdraw_any_time" xml:space="preserve"><value>Тепер ви запрошений учасник на всі наступні дати. Відмовитися можна будь-коли.</value></data>
+<data name="Busy_event" xml:space="preserve"><value>Зайнятий · подія</value></data>
+<data name="Events_SeriesHelp" xml:space="preserve"><value>Прийнявши, ви долучаєтеся до всіх дат цієї повторюваної події; окремі дати можна пропустити.</value></data>
+<data name="Events_JoinedAll" xml:space="preserve"><value>Ви долучилися до всіх дат</value></data>
+<data name="Events_LeftAll" xml:space="preserve"><value>Ви відмовилися від усіх наступних дат</value></data>
+<data name="Events_DeclinedAll" xml:space="preserve"><value>Ви відхилили всі дати</value></data>
+<data name="Events_AcceptAll" xml:space="preserve"><value>Прийняти всі дати</value></data>
+<data name="Events_DeclineAll" xml:space="preserve"><value>Відхилити всі дати</value></data>
+<data name="Events_SkipThisDate" xml:space="preserve"><value>Пропустити цю дату</value></data>
+<data name="Events_DeclineThisDate" xml:space="preserve"><value>Відхилити цю дату</value></data>
+<data name="Events_AllDatesHelp" xml:space="preserve"><value>Або дайте відповідь для всієї серії:</value></data>
+<data name="Events_CanceledErased" xml:space="preserve"><value>Скасовані події та дати видаляються за кілька хвилин після скасування.</value></data>
+<data name="Events_NoDatesLeft" xml:space="preserve"><value>У цієї події не залишилося дат.</value></data>
+<data name="Events_WasCanceled" xml:space="preserve"><value>Цю подію скасовано.</value></data>
+<data name="Events_ConfirmAll" xml:space="preserve"><value>Підтвердити всі дати, що очікують ({0})</value></data>
+<data name="Events_ConfirmAllHelp" xml:space="preserve"><value>Підтверджує всі майбутні дати, що ще очікують. Кожен, хто прийняв запрошення, отримає одне повідомлення в Discord, а не по одному на дату.</value></data>
+<data name="Events_SeriesConfirmed" xml:space="preserve"><value>Дати підтверджено</value></data>
+<data name="Events_SeriesConfirmedDetail" xml:space="preserve"><value>Підтверджено дат: {0}. Кожен, хто прийняв запрошення, отримає одне повідомлення в Discord.</value></data>
+<data name="Events_NothingToConfirm" xml:space="preserve"><value>Усі майбутні дати вже підтверджено</value></data>
+</root>

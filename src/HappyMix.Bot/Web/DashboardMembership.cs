@@ -39,8 +39,9 @@ public sealed partial class DashboardController
         if (await GetAdministratorAsync(guildId) is null)
             return StatusCode(StatusCodes.Status403Forbidden);
         await sender.Send(new SaveMembershipSettingsCommand(guildId, leaderboardRegularsOnly, regularsFirst), HttpContext.RequestAborted);
-        TempData["SettingsMessage"] = text["Membership_Saved"].Value;
-        return Redirect($"/settings/{guildId}#membership");
+        TempData["MemberSettingsMessage"] = text["Membership_Saved"].Value;
+        TempData["MemberSettingsKind"] = "success";
+        return Redirect($"/settings/{guildId}/members");
     }
 
     /// <summary>An administrator marks a member as a regular, or not; back to the page they came from.</summary>

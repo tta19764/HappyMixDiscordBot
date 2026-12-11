@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Notifications_CreateChannel" xml:space="preserve"><value>Створити канал у Bot Notifications (наявний канал гри буде використано повторно)</value></data>
+<data name="Notifications_Back" xml:space="preserve"><value>Назад до деталей</value></data>
+<data name="Notifications_Enable" xml:space="preserve"><value>Публікувати сповіщення в каналі</value></data>
+<data name="Notifications_Inherit" xml:space="preserve"><value>Використовувати налаштування сповіщень групи (параметри нижче ігноруються)</value></data>
+<data name="Notifications_CreateDedicated" xml:space="preserve"><value>Створити окремий канал у Bot Notifications</value></data>
+<data name="Notifications_Help" xml:space="preserve"><value>Перед початком підтвердженої події бот надішле нагадування. Згадуються лише організатор та учасники, які погодилися й не перебувають у жодному голосовому каналі сервера. Налаштування події мають перевагу над налаштуваннями групи; у групах сповіщення початково вимкнені.</value></data>
+<data name="Notifications_HelpLink" xml:space="preserve"><value>Як працюють сповіщення про події</value></data>
+<data name="Notify_EventReminder" xml:space="preserve"><value>**{0}** починається {1}. Приєднайтеся до голосового каналу сервера, коли будете готові.</value></data>
+<data name="Notifications_HelpEvent" xml:space="preserve"><value>Публікуйте нагадування про «{0}» у каналі сервера, а за бажання — новини про підтвердження чи скасування дат.</value></data>
+<data name="Notifications_HelpGroup" xml:space="preserve"><value>Усі події групи «{0}» використовують ці сповіщення, якщо подія не має власних.</value></data>
+<data name="Notifications_Source_Own" xml:space="preserve"><value>власні налаштування</value></data>
+<data name="Notifications_Source_Group" xml:space="preserve"><value>від групи</value></data>
+<data name="Notifications_Source_Default" xml:space="preserve"><value>ще не налаштовано</value></data>
+<data name="Notifications_NotSaved" xml:space="preserve"><value>Налаштування сповіщень не збережено</value></data>
+<data name="Notifications_SettingsFrom" xml:space="preserve"><value>Налаштування цієї події</value></data>
+<data name="Notifications_UseGroup" xml:space="preserve"><value>Як у групі</value></data>
+<data name="Notifications_OwnSettings" xml:space="preserve"><value>Власні налаштування</value></data>
+<data name="Notifications_InheritHelp" xml:space="preserve"><value>Якщо діють налаштування групи, їхні зміни застосовуються й до цієї події.</value></data>
+<data name="Notifications_NoGroup" xml:space="preserve"><value>Ця подія не належить до групи, тож успадковувати нічого: увімкніть власні налаштування.</value></data>
+<data name="Notifications_EnableHelp" xml:space="preserve"><value>Вимкніть, щоб призупинити, не втрачаючи канал і параметри.</value></data>
+<data name="Notifications_CreateNamed" xml:space="preserve"><value>Створити #{0} у Bot Notifications</value></data>
+<data name="Notifications_CreateHelp" xml:space="preserve"><value>Наявний канал буде використано повторно.</value></data>
+<data name="Notifications_LeadTimeHelp" xml:space="preserve"><value>Залиште порожнім для типового значення ({0} хв).</value></data>
+<data name="Notifications_WhatToPost" xml:space="preserve"><value>Що публікувати</value></data>
+<data name="Notifications_Reminders" xml:space="preserve"><value>Нагадування</value></data>
+<data name="Notifications_RemindersHelp" xml:space="preserve"><value>Перед кожною підтвердженою датою</value></data>
+<data name="Notifications_UpdatesHelpEvent" xml:space="preserve"><value>Коли дату підтверджено або скасовано</value></data>
+<data name="Notifications_UpdatesHelpGroup" xml:space="preserve"><value>Коли подію заплановано, а її дати підтверджено чи скасовано</value></data>
+<data name="Notifications_Preview" xml:space="preserve"><value>Попередній перегляд</value></data>
+<data name="Notifications_PreviewIn" xml:space="preserve"><value>Нагадування в {0}:</value></data>
+<data name="Notifications_PreviewNoChannel" xml:space="preserve"><value>Оберіть канал, щоб бачити, куди надходять нагадування.</value></data>
+<data name="Notifications_MentionHelp" xml:space="preserve"><value>Згадуються лише учасники, яких немає в голосових каналах сервера.</value></data>
+<data name="Notify_EventStartsIn" xml:space="preserve"><value>Початок за {0} хв</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Сповіщення</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Сповіщення: нових {0}</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Поки нічого.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>щойно</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} хв тому</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} приєднався до сервера й чекає в черзі</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Тимчасового учасника {0} прибрано із сервера</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не вдалося прибрати тимчасового учасника {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>Боту відмовлено через брак дозволів ({0}). Дивіться журнали.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>Вас запрошено на {0}, {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0}, {1} — підтверджено</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0}, {1} — скасовано</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} просить приєднатися до {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>Тепер ви в групі {0}</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Ваш запит до групи {0} відхилено</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} пропонує {2} для {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} додано до {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>Нове голосування: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Голосування завершено: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>Сьогодні день народження в {0}</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Ваш кліп {0} тепер серед улюблених сервера</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опублікував ваш кліп {0} у {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} почався ({1})</value></data>
+<data name="Notice_TitleWon" xml:space="preserve"><value>Ви отримали титул «{0}»</value></data>
+</root>

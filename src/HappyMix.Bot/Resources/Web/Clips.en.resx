@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Clips_Lead" xml:space="preserve"><value>Outplayed clips posted in the server’s text channels, sorted by game. You see clips from the channels you can open.</value></data>
+<data name="Clips_Games" xml:space="preserve"><value>Games</value></data>
+<data name="Clips_All" xml:space="preserve"><value>All clips</value></data>
+<data name="Clips_Empty" xml:space="preserve"><value>No clips yet</value></data>
+<data name="Clips_EmptyText" xml:space="preserve"><value>Post an Outplayed link (outplayed.tv/…) in any text channel and it shows up here. Administrators can also scan older messages.</value></data>
+<data name="Clips_OpenOutplayed" xml:space="preserve"><value>Open on Outplayed</value></data>
+<data name="Clips_OpenMessage" xml:space="preserve"><value>Discord message</value></data>
+<data name="Clips_Scan" xml:space="preserve"><value>Find older clips</value></data>
+<data name="Clips_Scanning" xml:space="preserve"><value>Looking for clips…</value></data>
+<data name="Clips_ScanHelp" xml:space="preserve"><value>Reads the last 1,000 messages of each text channel for Outplayed links. Takes a few minutes.</value></data>
+<data name="Clips_ScanStarted" xml:space="preserve"><value>Looking for older clips. Reload the page in a few minutes.</value></data>
+<data name="Clips_ScanBusy" xml:space="preserve"><value>A search for clips is already running.</value></data>
+<data name="Clips_AllGames" xml:space="preserve"><value>All games</value></data>
+<data name="Clips_Favorites" xml:space="preserve"><value>Favourites</value></data>
+<data name="Clips_Mine" xml:space="preserve"><value>My clips</value></data>
+<data name="Clips_MyFavorites" xml:space="preserve"><value>My favourites</value></data>
+<data name="Clips_EmptyFavorites" xml:space="preserve"><value>No server favourites yet. Press Server favourite on a clip to add it here.</value></data>
+<data name="Clips_EmptyMine" xml:space="preserve"><value>You haven’t posted any Outplayed clips yet.</value></data>
+<data name="Clips_EmptyMyFavorites" xml:space="preserve"><value>No favourites of your own yet. Press My favourite on a clip to add it here.</value></data>
+<data name="Clips_FavoriteMine" xml:space="preserve"><value>My favourite</value></data>
+<data name="Clips_UnfavoriteMine" xml:space="preserve"><value>In my favourites</value></data>
+<data name="Clips_FavoriteServer" xml:space="preserve"><value>Server favourite</value></data>
+<data name="Clips_UnfavoriteServer" xml:space="preserve"><value>Server favourite ✓</value></data>
+<data name="Clips_ServerFavorite" xml:space="preserve"><value>Server favourite</value></data>
+<data name="Clips_Delete" xml:space="preserve"><value>Delete clip</value></data>
+<data name="Clips_DeleteQuestion" xml:space="preserve"><value>Delete this clip from the library and delete its Discord message? Other links in that message go too.</value></data>
+<data name="Clips_Deleted" xml:space="preserve"><value>Clip deleted from the library and Discord.</value></data>
+<data name="Clips_DeletedHere" xml:space="preserve"><value>Clip deleted from the library only</value></data>
+<data name="Clips_DeletedHereText" xml:space="preserve"><value>The Discord message couldn’t be deleted: the bot needs the Manage Messages permission in that channel. Delete it in Discord yourself.</value></data>
+<data name="Clips_DeleteMissing" xml:space="preserve"><value>That clip was already deleted.</value></data>
+<data name="Clips_Filters" xml:space="preserve"><value>Filters</value></data>
+<data name="Clips_Sender" xml:space="preserve"><value>Sender</value></data>
+<data name="Clips_AnySender" xml:space="preserve"><value>Anyone</value></data>
+<data name="Clips_From" xml:space="preserve"><value>From</value></data>
+<data name="Clips_To" xml:space="preserve"><value>To</value></data>
+<data name="Clips_Order" xml:space="preserve"><value>Order</value></data>
+<data name="Clips_Newest" xml:space="preserve"><value>Newest first</value></data>
+<data name="Clips_Oldest" xml:space="preserve"><value>Oldest first</value></data>
+<data name="Clips_Apply" xml:space="preserve"><value>Apply</value></data>
+<data name="Clips_Count" xml:space="preserve"><value>{0} clip(s)</value></data>
+<data name="Clips_Posted" xml:space="preserve"><value>Posted</value></data>
+<data name="Clips_Length" xml:space="preserve"><value>Length</value></data>
+<data name="Clips_EmptyFiltered" xml:space="preserve"><value>No clips match these filters. Change them or press Clear.</value></data>
+<data name="Clips_More" xml:space="preserve"><value>More</value></data>
+<data name="Clips_Repost" xml:space="preserve"><value>Post in a channel</value></data>
+<data name="Clips_RepostPost" xml:space="preserve"><value>Post</value></data>
+<data name="Clips_Reposted" xml:space="preserve"><value>Clip posted in {0}.</value></data>
+<data name="Clips_RepostDenied" xml:space="preserve"><value>You or the bot can’t post in that channel.</value></data>
+<data name="Clips_RepostTooSoon" xml:space="preserve"><value>This clip was posted in that channel a few minutes ago.</value></data>
+<data name="Clips_RepostFailed" xml:space="preserve"><value>Discord didn’t take the message. Try again later.</value></data>
+</root>

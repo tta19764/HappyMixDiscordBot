@@ -269,9 +269,10 @@ Bot credentials and deployment defaults remain in the host configuration.
 
 ### Dashboard localization
 
-The dashboard uses matching stable resource keys in `DashboardResources.en.resx`,
-`DashboardResources.uk.resx`, and `DashboardResources.ru.resx` under
-`src/HappyMix.Bot/Resources/Web`. English is the neutral fallback language, stored
+The dashboard's texts live under `src/HappyMix.Bot/Resources/Web`, one file per area
+and language: `Common.en.resx` for words used on many pages, then `Settings`, `Members`,
+`Games`, `Events` and so on (the list is `DashboardText.Areas`). A key is unique across
+all the files, so pages look texts up by key alone. English is the neutral fallback language, stored
 in its satellite resource assembly. Keep keys stable when editing visible wording,
 and preserve format placeholders such as `{0}` across languages.
 
@@ -399,6 +400,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `_Polls` splits into Active, Start a vote and Results panels (`data-tabs` sub-tabs, ids `votes-<group|server>-<tab>`); `PollRedirect` sends people back to `#votes-…-active`, or `-new` after a failed start. Without scripts all three panels show with their headings.
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
+
+### v0.2.2 side panel groups, Settings tabs, texts per area
+
+- `SideNavOrder.Groups`: Community, Games, Me and Admin (admins only), each a `<details data-side-group>` remembered in localStorage and opened when it holds the page shown. `SideNavOrder.Move` swaps only within a group; the `hm_nav` cookie keeps working.
+- Settings tabs (`_SettingsTabs`): General and Esports are panels of one form (`?tab=`, a hidden `tab` field; `dashboard.js` switches in place and opens the panel holding a linked field); Members is `/settings/{guild}/members` with the regulars switches and the member settings list. `/member-settings/{guild}` redirects there.
+- Dashboard texts are one resource file per area and language (`DashboardText.Areas`); `DashboardStringLocalizer` reads them all. Tests check every area has three files, each key sits in one area and every `T["…"]` in a view exists.
 
 ### v0.2.1 regulars, membership page, members overview, member settings
 

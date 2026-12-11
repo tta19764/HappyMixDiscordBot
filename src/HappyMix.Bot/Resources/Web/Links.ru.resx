@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Connect_an_alternate_account_twink_so_HappyMix_treats_both_as_one_member" xml:space="preserve">
+    <value>Подключите альтернативный аккаунт (твинк), чтобы HappyMix считал оба одним участником на этом сервере.</value>
+  </data>
+  <data name="Your_accounts" xml:space="preserve">
+    <value>Ваши аккаунты</value>
+  </data>
+  <data name="All_accounts_below_act_as_one_member_the_same_groups_invitations_and" xml:space="preserve">
+    <value>Все аккаунты ниже действуют как один участник: те же группы, приглашения и расписание.</value>
+  </data>
+  <data name="Alternate_twink" xml:space="preserve">
+    <value>Альтернативный (твинк)</value>
+  </data>
+  <data name="Linked_Arg0" xml:space="preserve">
+    <value>Связан {0}</value>
+  </data>
+  <data name="Unlink_Arg0" xml:space="preserve">
+    <value>Отвязать {0}</value>
+  </data>
+  <data name="Unlink" xml:space="preserve">
+    <value>Отвязать</value>
+  </data>
+  <data name="No_alternate_accounts_are_linked_yet" xml:space="preserve">
+    <value>Альтернативные аккаунты пока не связаны.</value>
+  </data>
+  <data name="Link_an_alternate_account" xml:space="preserve">
+    <value>Связать альтернативный аккаунт</value>
+  </data>
+  <data name="Link_created" xml:space="preserve">
+    <value>Ссылка создана</value>
+  </data>
+  <data name="Open_it_while_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Откройте её, войдя в Discord как альтернативный аккаунт (твинк), например в приватном окне. Она сработает один раз и действует до {0}.</value>
+  </data>
+  <data name="Link_for_your_alternate_account" xml:space="preserve">
+    <value>Ссылка для альтернативного аккаунта</value>
+  </data>
+  <data name="This_page_shows_the_link_only_once_Don_t_share_it_with" xml:space="preserve">
+    <value>Ссылка показывается только один раз. Не передавайте её другим: тот, кто подтвердит её своим аккаунтом Discord, станет вашим альтернативным аккаунтом.</value>
+  </data>
+  <data name="Create_a_link_here_signed_in_as_your_main_account" xml:space="preserve">
+    <value>Создайте ссылку здесь, войдя как основной аккаунт.</value>
+  </data>
+  <data name="Open_the_link_signed_in_to_Discord_as_your_alternate_account_twink" xml:space="preserve">
+    <value>Откройте ссылку, войдя в Discord как альтернативный аккаунт (твинк). Лучше всего — в приватном окне или другом браузере.</value>
+  </data>
+  <data name="Review_what_will_be_shared_and_approve_it_from_the_alternate_account" xml:space="preserve">
+    <value>Проверьте, что станет общим, и подтвердите с альтернативного аккаунта.</value>
+  </data>
+  <data name="Create_link" xml:space="preserve">
+    <value>Создать ссылку</value>
+  </data>
+  <data name="Open_link_requests" xml:space="preserve">
+    <value>Открытые запросы на связь</value>
+  </data>
+  <data name="Created_Arg0" xml:space="preserve">
+    <value>Создан {0}</value>
+  </data>
+  <data name="Expires_Arg0_works_once" xml:space="preserve">
+    <value>Действует до {0} · одноразово</value>
+  </data>
+  <data name="This_account_is_the_alternate_twink_of_Arg0_New_links_are_created" xml:space="preserve">
+    <value>Этот аккаунт — альтернативный (твинк) для {0}. Новые связи создаются с основного аккаунта.</value>
+  </data>
+  <data name="What_linking_does" xml:space="preserve">
+    <value>Что даёт связь</value>
+  </data>
+  <data name="Groups_invitations_and_organizer_rights_are_shared_and_counted_once" xml:space="preserve">
+    <value>Группы, приглашения и права организатора общие и считаются один раз.</value>
+  </data>
+  <data name="Today_weekly_and_all_day_availability_is_one_schedule_Editing_from_either" xml:space="preserve">
+    <value>Сегодняшняя, еженедельная и круглосуточная доступность — одно расписание. Изменения с любого аккаунта меняют его.</value>
+  </data>
+  <data name="Group_roles_in_Discord_are_given_to_every_linked_account" xml:space="preserve">
+    <value>Роли групп в Discord получают все связанные аккаунты.</value>
+  </data>
+  <data name="Discord_permissions_are_never_shared" xml:space="preserve">
+    <value>Разрешения Discord никогда не становятся общими.</value>
+  </data>
+  <data name="Admin_and_moderator_access_still_depends_on_the_account_you_sign_in" xml:space="preserve">
+    <value>Доступ администратора и модератора зависит от аккаунта, которым вы входите.</value>
+  </data>
+  <data name="Links_only_apply_in_this_server" xml:space="preserve">
+    <value>Связи действуют только на этом сервере.</value>
+  </data>
+  <data name="Approve_linked_account" xml:space="preserve">
+    <value>Подтверждение связанного аккаунта</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Подтвердить</value>
+  </data>
+  <data name="Switch_to_your_alternate_account" xml:space="preserve">
+    <value>Переключитесь на альтернативный аккаунт</value>
+  </data>
+  <data name="Copy_this_page_s_address_sign_out_sign_in_to_Discord_as" xml:space="preserve">
+    <value>Скопируйте адрес страницы, выйдите, войдите в Discord как альтернативный аккаунт (твинк) и откройте адрес снова. В приватном окне это проще.</value>
+  </data>
+  <data name="Can_t_use_this_link" xml:space="preserve">
+    <value>Эту ссылку нельзя использовать</value>
+  </data>
+  <data name="Back_to_linked_accounts" xml:space="preserve">
+    <value>К связанным аккаунтам</value>
+  </data>
+  <data name="Link_Arg0_to_Arg1" xml:space="preserve">
+    <value>Связать {0} с {1}?</value>
+  </data>
+  <data name="You_re_signed_in_as_Arg0_Approving_makes_this_account_an_alternate" xml:space="preserve">
+    <value>Вы вошли как {0}. После подтверждения этот аккаунт станет альтернативным (твинком) для {1} на {2}.</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Аккаунты</value>
+  </data>
+  <data name="Shared_from_now_on" xml:space="preserve">
+    <value>Теперь общие</value>
+  </data>
+  <data name="Already_in_with_both_accounts_counted_once" xml:space="preserve">
+    <value>Оба аккаунта уже там (считается один раз)</value>
+  </data>
+  <data name="Duplicate_invitations_merged" xml:space="preserve">
+    <value>Объединённые повторные приглашения</value>
+  </data>
+  <data name="I_understand_Arg0_will_share_organizer_rights_for_Arg1" xml:space="preserve">
+    <value>Я понимаю, что {0} получит общие права организатора для: {1}.</value>
+  </data>
+  <data name="The_groups_stay_saved_under_this_account_and_remain_yours_if_you" xml:space="preserve">
+    <value>Группы остаются сохранёнными за этим аккаунтом и останутся вашими после отвязки.</value>
+  </data>
+  <data name="Both_accounts_will_use_one_schedule_Moving_Arg0_one_off_windows_and" xml:space="preserve">
+    <value>Оба аккаунта получат одно расписание. Будет перенесено разовых окон: {0}, недельных дней: {1}; одинаковых записей объединено: {2}.</value>
+  </data>
+  <data name="These_entries_overlap_Choose_which_to_keep_for_each_one" xml:space="preserve">
+    <value>Эти записи пересекаются. Выберите, что оставить для каждой:</value>
+  </data>
+  <data name="Every_Arg0" xml:space="preserve">
+    <value>Каждую неделю: {0}</value>
+  </data>
+  <data name="Keep_Arg0_s" xml:space="preserve">
+    <value>Оставить время {0}</value>
+  </data>
+  <data name="Nothing_is_thrown_away_this_account_s_current_schedule_is_saved_and" xml:space="preserve">
+    <value>Ничего не теряется: текущее расписание этого аккаунта сохранено и вернётся после отвязки.</value>
+  </data>
+  <data name="Approve_link" xml:space="preserve">
+    <value>Подтвердить связь</value>
+  </data>
+  <data name="Unlink_account" xml:space="preserve">
+    <value>Отвязка аккаунта</value>
+  </data>
+  <data name="Unlink_Arg0_from_Arg1" xml:space="preserve">
+    <value>Отвязать {0} от {1}?</value>
+  </data>
+  <data name="Here_s_what_changes_Nothing_happens_until_you_confirm" xml:space="preserve">
+    <value>Вот что изменится. Ничего не произойдёт, пока вы не подтвердите.</value>
+  </data>
+  <data name="Arg0_keeps_these_groups_its_own_memberships" xml:space="preserve">
+    <value>{0} остаётся в этих группах (собственное членство)</value>
+  </data>
+  <data name="Arg0_loses_access_to_these_groups_and_their_Discord_roles" xml:space="preserve">
+    <value>{0} теряет доступ к этим группам и их ролям Discord</value>
+  </data>
+  <data name="Arg0_still_organizes" xml:space="preserve">
+    <value>{0} по-прежнему организует</value>
+  </data>
+  <data name="Arg0_keeps_the_shared_schedule_Arg1_gets_back_its_pre_link_schedule" xml:space="preserve">
+    <value>{0} сохраняет общее расписание. {1} возвращает своё расписание до связи: ближайших окон {2}, недельных дней {3}.</value>
+  </data>
+  <data name="Memberships_and_invitations_accepted_while_linked_stay_with_Arg0_Unrelated_Discord_roles" xml:space="preserve">
+    <value>Членство и приглашения, принятые во время связи, остаются за {0}. Другие роли Discord не меняются.</value>
+  </data>
+  <data name="Link_request_not_created" xml:space="preserve">
+    <value>Запрос на связь не создан</value>
+  </data>
+  <data name="Link_request_revoked" xml:space="preserve">
+    <value>Запрос на связь отозван</value>
+  </data>
+  <data name="These_accounts_were_already_linked" xml:space="preserve">
+    <value>Эти аккаунты уже были связаны</value>
+  </data>
+  <data name="Accounts_linked" xml:space="preserve">
+    <value>Аккаунты связаны</value>
+  </data>
+  <data name="HappyMix_now_treats_both_accounts_as_one_member_in_this_server" xml:space="preserve">
+    <value>Теперь HappyMix считает оба аккаунта одним участником на этом сервере.</value>
+  </data>
+  <data name="The_link_is_saved_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>Связь сохранена, но роли групп в Discord не обновились. Модератор сервера может исправить их в «Группы» → «Восстановление ролей» или командой /group repair-roles.</value>
+  </data>
+  <data name="Accounts_unlinked" xml:space="preserve">
+    <value>Аккаунты отвязаны</value>
+  </data>
+  <data name="The_alternate_keeps_its_own_memberships_and_gets_its_saved_schedule_back" xml:space="preserve">
+    <value>Альтернативный аккаунт сохраняет собственное членство и возвращает сохранённое расписание.</value>
+  </data>
+  <data name="The_accounts_are_unlinked_but_Discord_group_roles_didn_t_update_A" xml:space="preserve">
+    <value>Аккаунты отвязаны, но роли групп в Discord не обновились. Модератор сервера может исправить их в «Группы» → «Восстановление ролей».</value>
+  </data>
+  <data name="Manage_links" xml:space="preserve">
+    <value>Управление связями</value>
+  </data>
+  <data name="Link_server_accounts" xml:space="preserve">
+    <value>Связать аккаунты сервера</value>
+  </data>
+  <data name="Select_a_primary_account_and_an_alternate_then_review_the_changes_before" xml:space="preserve">
+    <value>Выберите основной и дополнительный аккаунты и проверьте изменения перед подтверждением.</value>
+  </data>
+  <data name="Choose_an_account" xml:space="preserve">
+    <value>Выберите аккаунт</value>
+  </data>
+  <data name="Review_link" xml:space="preserve">
+    <value>Проверить изменения</value>
+  </data>
+  <data name="This_links_both_accounts_in_the_selected_server" xml:space="preserve">
+    <value>Оба аккаунта будут связаны на выбранном сервере.</value>
+  </data>
+  <data name="All_linked_accounts" xml:space="preserve">
+    <value>Все связанные аккаунты</value>
+  </data>
+  <data name="Each_card_is_one_member_a_primary_account_and_its_linked_alternates" xml:space="preserve">
+    <value>Каждая карточка — один участник: основной аккаунт и связанные дополнительные.</value>
+  </data>
+  <data name="Arg0_linked_members_Arg1_accounts" xml:space="preserve">
+    <value>{0} связанных участников · {1} аккаунтов</value>
+  </data>
+  <data name="No_linked_accounts_yet" xml:space="preserve">
+    <value>Связанных аккаунтов пока нет</value>
+  </data>
+  <data name="Link_accounts_above_or_let_members_link_their_own_accounts" xml:space="preserve">
+    <value>Свяжите аккаунты выше или позвольте участникам связать их самостоятельно.</value>
+  </data>
+  <data name="No_members_match" xml:space="preserve">
+    <value>Нет подходящих участников.</value>
+  </data>
+</root>

@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Server_settings" xml:space="preserve">
+    <value>Server settings</value>
+  </data>
+  <data name="Server_defaults" xml:space="preserve">
+    <value>Server defaults</value>
+  </data>
+  <data name="Reminder_ping_role" xml:space="preserve">
+    <value>Reminder ping role</value>
+  </data>
+  <data name="No_ping" xml:space="preserve">
+    <value>No ping</value>
+  </data>
+  <data name="Followed_teams" xml:space="preserve">
+    <value>Followed teams</value>
+  </data>
+  <data name="Twitch_channels" xml:space="preserve">
+    <value>Twitch channels</value>
+  </data>
+  <data name="Reminder_lead_time" xml:space="preserve">
+    <value>Reminder lead time</value>
+  </data>
+  <data name="Organizer_roles" xml:space="preserve">
+    <value>Organizer roles</value>
+  </data>
+  <data name="Post_to_the_channel" xml:space="preserve">
+    <value>Post to the channel</value>
+  </data>
+  <data name="Daily_schedule" xml:space="preserve">
+    <value>Daily schedule</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Match_starts" xml:space="preserve">
+    <value>Match starts</value>
+  </data>
+  <data name="Map_results" xml:space="preserve">
+    <value>Map results</value>
+  </data>
+  <data name="Match_results" xml:space="preserve">
+    <value>Match results</value>
+  </data>
+  <data name="Unsaved_changes" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Save_settings" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default ·</value>
+  </data>
+  <data name="Inherit" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="Where_and_when_HappyMix_posts_esports_announcements_Only_server_administrators_see_this" xml:space="preserve">
+    <value>Where and when HappyMix posts esports announcements. Only server administrators see this page.</value>
+  </data>
+  <data name="Team_aliases" xml:space="preserve">
+    <value>Team aliases</value>
+  </data>
+  <data name="Settings_not_saved" xml:space="preserve">
+    <value>Settings not saved</value>
+  </data>
+  <data name="Settings_not_saved_1_field_needs_attention" xml:space="preserve">
+    <value>Settings not saved: 1 field needs attention</value>
+  </data>
+  <data name="Settings_not_saved_Arg0_fields_need_attention" xml:space="preserve">
+    <value>Settings not saved: {0} fields need attention</value>
+  </data>
+  <data name="Settings_sections" xml:space="preserve">
+    <value>Settings sections</value>
+  </data>
+  <data name="Arg0_to_fix" xml:space="preserve">
+    <value>{0} to fix</value>
+  </data>
+  <data name="HappyMix_can_t_post_in_any_text_channel_yet" xml:space="preserve">
+    <value>HappyMix can't post in any text channel yet</value>
+  </data>
+  <data name="In_Discord_give_the_HappyMix_role_View_Channel_Send_Messages_and_Embed" xml:space="preserve">
+    <value>In Discord, give the HappyMix role View Channel, Send Messages and Embed Links in at least one standard text channel, then reload this page.</value>
+  </data>
+  <data name="Used_by_every_game_unless_the_game_overrides_it" xml:space="preserve">
+    <value>Used by every game unless the game overrides it.</value>
+  </data>
+  <data name="Bot_default_Arg0" xml:space="preserve">
+    <value>Bot default · {0}</value>
+  </data>
+  <data name="Text_channels_where_HappyMix_can_view_send_messages_and_embed_links" xml:space="preserve">
+    <value>Text channels where HappyMix can view, send messages and embed links.</value>
+  </data>
+  <data name="Used_for_schedules_and_availability_Start_typing_a_city_like_Kyiv_or" xml:space="preserve">
+    <value>Used for schedules and availability. Start typing a city, like Kyiv, or enter UTC.</value>
+  </data>
+  <data name="Before_a_followed_match_1_1440" xml:space="preserve">
+    <value>Before a followed match. 1–1440.</value>
+  </data>
+  <data name="This_server_has_no_roles_yet" xml:space="preserve">
+    <value>This server has no roles yet.</value>
+  </data>
+  <data name="With_none_selected_any_member_can_organize_a_group" xml:space="preserve">
+    <value>With none selected, any member can organize a group.</value>
+  </data>
+  <data name="Today_s_matches_for_followed_teams" xml:space="preserve">
+    <value>Today's matches for followed teams</value>
+  </data>
+  <data name="Before_a_match_using_the_lead_time" xml:space="preserve">
+    <value>Before a match, using the lead time</value>
+  </data>
+  <data name="When_a_followed_match_goes_live" xml:space="preserve">
+    <value>When a followed match goes live</value>
+  </data>
+  <data name="After_each_map" xml:space="preserve">
+    <value>After each map</value>
+  </data>
+  <data name="Final_score" xml:space="preserve">
+    <value>Final score</value>
+  </data>
+  <data name="Not_saved" xml:space="preserve">
+    <value>Not saved</value>
+  </data>
+  <data name="No_unsaved_changes" xml:space="preserve">
+    <value>No unsaved changes</value>
+  </data>
+  <data name="Arg0_followed_teams" xml:space="preserve">
+    <value>{0} followed teams</value>
+  </data>
+  <data name="No_teams_yet_Search_for_a_team_by_name_to_add_it" xml:space="preserve">
+    <value>No teams yet. Search for a team by name to add it.</value>
+  </data>
+  <data name="Search_for_a_team_by_name" xml:space="preserve">
+    <value>Search for a team by name</value>
+  </data>
+  <data name="One_team_per_line_A_name_is_enough_if_several_teams_share" xml:space="preserve">
+    <value>One team per line. A name is enough; if several teams share it, add the number shown in search, like "Vitality #3455".</value>
+  </data>
+  <data name="Arg0_Twitch_channels" xml:space="preserve">
+    <value>{0} Twitch channels</value>
+  </data>
+  <data name="No_channels_yet" xml:space="preserve">
+    <value>No channels yet.</value>
+  </data>
+  <data name="Twitch_handle_or_twitch_tv_link" xml:space="preserve">
+    <value>Twitch handle or twitch.tv link</value>
+  </data>
+  <data name="Leave_a_value_on_Inherit_to_follow_Server_defaults" xml:space="preserve">
+    <value>Leave a value on Inherit to follow Server defaults.</value>
+  </data>
+  <data name="Server_default_Arg0" xml:space="preserve">
+    <value>Server default · {0}</value>
+  </data>
+  <data name="Find_a_role" xml:space="preserve">
+    <value>Find a role</value>
+  </data>
+  <data name="No_roles_match" xml:space="preserve">
+    <value>No roles match.</value>
+  </data>
+  <data name="No_Arg0_teams_followed_so_match_posts_for_this_game_stop" xml:space="preserve">
+    <value>No {0} teams followed, so match posts for this game stop.</value>
+  </data>
+  <data name="No_Twitch_links_in_Arg0_announcements" xml:space="preserve">
+    <value>No Twitch links in {0} announcements.</value>
+  </data>
+  <data name="Optional_short_names_for_teams_checked_before_team_search" xml:space="preserve">
+    <value>Optional short names for teams, checked before team search</value>
+  </data>
+  <data name="Team_aliases_source" xml:space="preserve">
+    <value>Team aliases source</value>
+  </data>
+  <data name="Arg0_team_aliases" xml:space="preserve">
+    <value>{0} team aliases</value>
+  </data>
+  <data name="One_alias_team_number_per_line_for_example_NAVI_3216_Usually_not" xml:space="preserve">
+    <value>One alias=team number per line, for example NAVI=3216. Usually not needed: team names are found automatically.</value>
+  </data>
+  <data name="New_announcements_use_these_settings_right_away" xml:space="preserve">
+    <value>New announcements use these settings right away.</value>
+  </data>
+  <data name="Enter_an_IANA_time_zone_such_as_Europe_Kyiv_or_UTC" xml:space="preserve">
+    <value>Enter an IANA time zone such as Europe/Kyiv or UTC.</value>
+  </data>
+  <data name="HappyMix_can_t_post_there_Choose_a_text_channel_where_it_can" xml:space="preserve">
+    <value>HappyMix can't post there. Choose a text channel where it can view, send messages and embed links.</value>
+  </data>
+  <data name="Choose_roles_from_this_server_other_than_everyone" xml:space="preserve">
+    <value>Choose roles from this server other than @everyone.</value>
+  </data>
+  <data name="Choose_a_role_from_this_server_other_than_everyone" xml:space="preserve">
+    <value>Choose a role from this server other than @everyone.</value>
+  </data>
+  <data name="Server_settings_saved" xml:space="preserve">
+    <value>Server settings saved</value>
+  </data>
+  <data name="Bot_default_channel" xml:space="preserve">
+    <value>Bot default channel</value>
+  </data>
+  <data name="A_channel_HappyMix_can_t_post_in" xml:space="preserve">
+    <value>a channel HappyMix can't post in</value>
+  </data>
+  <data name="No_teams" xml:space="preserve">
+    <value>No teams</value>
+  </data>
+  <data name="No_channels" xml:space="preserve">
+    <value>No channels</value>
+  </data>
+  <data name="Built_in_team_list" xml:space="preserve">
+    <value>Built-in team list</value>
+  </data>
+  <data name="Arg0_teams" xml:space="preserve">
+    <value>{0} teams</value>
+  </data>
+  <data name="Arg0_isn_t_a_Twitch_channel_Use_a_handle_like_shroud_or" xml:space="preserve">
+    <value>"{0}" isn't a Twitch channel. Use a handle like shroud or a twitch.tv link.</value>
+  </data>
+  <data name="Check_Arg0_Use_one_unique_alias_123_entry_per_line" xml:space="preserve">
+    <value>Check "{0}". Use one unique alias=123 entry per line.</value>
+  </data>
+  <data name="No_Arg0_team_called_Arg1_was_found_Check_the_spelling_or_add" xml:space="preserve">
+    <value>No {0} team called "{1}" was found. Check the spelling, or add the team's number like "{1} #123".</value>
+  </data>
+  <data name="Several_Arg0_teams_match_Arg1_Arg2_Pick_one_from_the_search_or" xml:space="preserve">
+    <value>Several {0} teams match "{1}": {2}. Pick one from the search, or add its number like "{1} #123".</value>
+  </data>
+<data name="Settings_TwitchLimit" xml:space="preserve"><value>Add 1 to {0} Twitch channels, or choose None.</value></data>
+<data name="Settings_TeamLimit" xml:space="preserve"><value>Add 1 to {0} teams, or choose None.</value></data>
+<data name="Settings_TwitchHelp" xml:space="preserve"><value>One Twitch handle or link per line, up to {0}.</value></data>
+<data name="Streams_Enable" xml:space="preserve"><value>Find other live broadcasts of this match</value></data>
+<data name="Streams_Help" xml:space="preserve"><value>Only live streams whose titles name both teams are linked. Country tags are chosen by streamers, not verified locations.</value></data>
+<data name="Streams_Languages" xml:space="preserve"><value>Stream languages</value></data>
+<data name="Streams_Countries" xml:space="preserve"><value>Country tags</value></data>
+<data name="Streams_Tags" xml:space="preserve"><value>Other tags</value></data>
+<data name="Streams_Priority" xml:space="preserve"><value>Ranking, highest priority first</value></data>
+<data name="Streams_PriorityHelp" xml:space="preserve"><value>Tick the criteria to use and move them into order. Without JavaScript, type language,country,tags,viewers in your order and leave out unused ones.</value></data>
+<data name="Language_CommunityDefault" xml:space="preserve"><value>Community default ({0})</value></data>
+<data name="Language_GameHelp" xml:space="preserve"><value>Every {0} post uses this language, even in a channel it shares with another game.</value></data>
+<data name="Streams_Title" xml:space="preserve"><value>Live broadcasts</value></data>
+<data name="Streams_ListsSource" xml:space="preserve"><value>Preferred languages and tags</value></data>
+<data name="Streams_ListsCommunity" xml:space="preserve"><value>Community preferences</value></data>
+<data name="Streams_LanguagesHelp" xml:space="preserve"><value>Twitch language codes, most preferred first: uk, en, pl…</value></data>
+<data name="Streams_CountriesHelp" xml:space="preserve"><value>Broadcaster tags such as Ukraine or UA, separated by commas.</value></data>
+<data name="Streams_ListHelp" xml:space="preserve"><value>Use up to {0} comma-separated values per list, each up to 25 characters; language codes use letters only.</value></data>
+<data name="Streams_FillCommunity" xml:space="preserve"><value>Start from the community preferences</value></data>
+<data name="Move_up" xml:space="preserve"><value>Move up</value></data>
+<data name="Move_down" xml:space="preserve"><value>Move down</value></data>
+<data name="Notifications_CreateChannelNamed" xml:space="preserve"><value>Create #{0} in Bot Notifications (reused if it already exists)</value></data>
+<data name="Routes_Title" xml:space="preserve"><value>Where match posts go</value></data>
+<data name="Routes_Help" xml:space="preserve"><value>As currently saved. Changes apply after you save.</value></data>
+<data name="Routes_MixedLanguages" xml:space="preserve"><value>Posts in this channel arrive in more than one language. Use one language for both games or give one game its own channel.</value></data>
+<data name="Routes_NamedForOtherGame" xml:space="preserve"><value>{0} is named for {1}, but {2} posts arrive here too.</value></data>
+<data name="Routes_OwnChannel" xml:space="preserve"><value>Give {0} its own channel</value></data>
+<data name="Esports_WeeklyPost" xml:space="preserve"><value>Weekly schedule</value></data>
+<data name="Esports_WeeklyPostHelp" xml:space="preserve"><value>On the first day of the week, at the time below, the week’s matches of the followed teams</value></data>
+<data name="Esports_WeekStart" xml:space="preserve"><value>Week starts on</value></data>
+<data name="Esports_WeekStartHelp" xml:space="preserve"><value>Used for the weekly schedule post and the This week tab on the Dota 2 and CS2 pages.</value></data>
+<data name="Esports_WeeklyGames" xml:space="preserve"><value>Games in the weekly post</value></data>
+<data name="Esports_WeeklyChannel" xml:space="preserve"><value>Weekly post channel</value></data>
+<data name="Esports_WeeklyChannelEach" xml:space="preserve"><value>Each game’s channel</value></data>
+<data name="Esports_WeeklyHour" xml:space="preserve"><value>Post at</value></data>
+<data name="Esports_WeeklyWhereHelp" xml:space="preserve"><value>“Each game’s channel” uses the channel set for CS2 or Dota 2 below, or the announcement channel when a game has none. The time is in the server’s time zone.</value></data>
+<data name="Esports_WeeklyPostNow" xml:space="preserve"><value>Post this week now</value></data>
+<data name="Esports_WeeklyPostNowHelp" xml:space="preserve"><value>Uses the saved settings; save changes first.</value></data>
+<data name="Esports_WeekPosted" xml:space="preserve"><value>This week’s matches were posted ({0})</value></data>
+<data name="Esports_WeekPostedNone" xml:space="preserve"><value>Nothing was posted: no matches this week for the chosen games, or no channel is set</value></data>
+<data name="MemberSettings_Title" xml:space="preserve"><value>Member settings</value></data>
+<data name="MemberSettings_Lead" xml:space="preserve"><value>Every member’s own choices, and what Discord and the bot see of their games right now.</value></data>
+<data name="MemberSettings_ViewNote" xml:space="preserve"><value>You can see these settings. Only the bot’s owner can change them for a member.</value></data>
+<data name="MemberSettings_OwnerNote" xml:space="preserve"><value>You’re the bot’s owner: you can change these for a member. Each change is written to the logs.</value></data>
+<data name="MemberSettings_NoStatuses" xml:space="preserve"><value>The bot doesn’t read Discord statuses (Live__DiscordPresence isn’t on), so “Discord shows” stays empty.</value></data>
+<data name="MemberSettings_Filter_all" xml:space="preserve"><value>All</value></data>
+<data name="MemberSettings_Filter_playing" xml:space="preserve"><value>Playing</value></data>
+<data name="MemberSettings_Filter_hidden" xml:space="preserve"><value>Not recorded</value></data>
+<data name="MemberSettings_Filter_off" xml:space="preserve"><value>Something off</value></data>
+<data name="MemberSettings_On" xml:space="preserve"><value>On</value></data>
+<data name="MemberSettings_Off" xml:space="preserve"><value>Off</value></data>
+<data name="MemberSettings_Play" xml:space="preserve"><value>Shows what they play</value></data>
+<data name="MemberSettings_HiddenGames" xml:space="preserve"><value>{0} not counted</value></data>
+<data name="MemberSettings_Stats" xml:space="preserve"><value>Shares game stats</value></data>
+<data name="MemberSettings_NoSteam" xml:space="preserve"><value>No Steam account</value></data>
+<data name="MemberSettings_SteamVerified" xml:space="preserve"><value>Steam: {0}, verified</value></data>
+<data name="MemberSettings_SteamUnverified" xml:space="preserve"><value>Steam: {0}, not verified</value></data>
+<data name="MemberSettings_Live" xml:space="preserve"><value>Group Live</value></data>
+<data name="MemberSettings_LiveCounts" xml:space="preserve"><value>tells {0} · messages from {1}</value></data>
+<data name="MemberSettings_Quiet" xml:space="preserve"><value>Quiet time</value></data>
+<data name="MemberSettings_QuietUntil" xml:space="preserve"><value>quiet until {0}</value></data>
+<data name="MemberSettings_NotQuiet" xml:space="preserve"><value>not now</value></data>
+<data name="MemberSettings_DiscordShows" xml:space="preserve"><value>Discord shows</value></data>
+<data name="MemberSettings_BotRecords" xml:space="preserve"><value>Bot records</value></data>
+<data name="MemberSettings_Nothing" xml:space="preserve"><value>nothing</value></data>
+<data name="MemberSettings_Since" xml:space="preserve"><value>since {0}</value></data>
+<data name="MemberSettings_SeenAt" xml:space="preserve"><value>last seen {0}</value></data>
+<data name="MemberSettings_Why_Off" xml:space="preserve"><value>Not recorded: they turned off showing what they play.</value></data>
+<data name="MemberSettings_Why_Discord" xml:space="preserve"><value>Not recorded: they turned off the Discord status source.</value></data>
+<data name="MemberSettings_Why_Hidden" xml:space="preserve"><value>Not recorded: they marked this game “Don’t count”.</value></data>
+<data name="MemberSettings_Why_Unknown" xml:space="preserve"><value>Discord shows a game the bot hasn’t recorded. If this stays after 5 minutes, check the logs.</value></data>
+<data name="MemberSettings_Change" xml:space="preserve"><value>Change for this member</value></data>
+<data name="MemberSettings_StatsOn" xml:space="preserve"><value>Turn on stats sharing</value></data>
+<data name="MemberSettings_StatsOff" xml:space="preserve"><value>Turn off stats sharing</value></data>
+<data name="MemberSettings_StatsOffHelp" xml:space="preserve"><value>Also deletes their saved stats and matches, as when they turn it off themselves</value></data>
+<data name="MemberSettings_Saved" xml:space="preserve"><value>Saved for {0}</value></data>
+<data name="MemberSettings_Failed" xml:space="preserve"><value>Couldn’t save for {0}</value></data>
+<data name="Membership_SettingsTitle" xml:space="preserve"><value>Regulars</value></data>
+<data name="Membership_SettingsLead" xml:space="preserve"><value>How the server treats the members an administrator marked as regulars.</value></data>
+<data name="Membership_ManageLink" xml:space="preserve"><value>Manage regulars</value></data>
+<data name="Membership_RegularsFirst" xml:space="preserve"><value>Regulars first in lists</value></data>
+<data name="Membership_RegularsFirst_Help" xml:space="preserve"><value>Members, availability, groups and other lists sorted by name show regulars on top. Rankings by stats keep their order.</value></data>
+<data name="Membership_LeaderboardRegulars" xml:space="preserve"><value>Leaderboard for regulars only</value></data>
+<data name="Membership_LeaderboardRegulars_Help" xml:space="preserve"><value>Only regulars are ranked and win weekly titles; top games count only their play time.</value></data>
+<data name="Settings_General" xml:space="preserve"><value>General</value></data>
+<data name="Settings_GeneralLead" xml:space="preserve"><value>Where HappyMix posts, the server’s time zone and who can organize groups.</value></data>
+<data name="Settings_Esports" xml:space="preserve"><value>Esports</value></data>
+<data name="Settings_Members" xml:space="preserve"><value>Members</value></data>
+</root>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Notifications_CreateChannel" xml:space="preserve"><value>Create a channel in Bot Notifications (reuses the game channel if it exists)</value></data>
+<data name="Notifications_Back" xml:space="preserve"><value>Back to details</value></data>
+<data name="Notifications_Enable" xml:space="preserve"><value>Post channel notifications</value></data>
+<data name="Notifications_Inherit" xml:space="preserve"><value>Use the group’s notification settings (overrides the controls below)</value></data>
+<data name="Notifications_CreateDedicated" xml:space="preserve"><value>Create a dedicated channel in Bot Notifications</value></data>
+<data name="Notifications_Help" xml:space="preserve"><value>Confirmed events get a reminder before they start. Only accepted participants and the organizer who are absent from all server voice channels are mentioned. Event settings override group settings; groups default to disabled.</value></data>
+<data name="Notifications_HelpLink" xml:space="preserve"><value>How event notifications work</value></data>
+<data name="Notify_EventReminder" xml:space="preserve"><value>**{0}** starts {1}. Join your server voice channel when ready.</value></data>
+<data name="Notifications_HelpEvent" xml:space="preserve"><value>Post reminders for “{0}” in a server channel, and optionally news when dates are confirmed or canceled.</value></data>
+<data name="Notifications_HelpGroup" xml:space="preserve"><value>Every event of “{0}” uses these channel notifications unless the event chooses its own.</value></data>
+<data name="Notifications_Source_Own" xml:space="preserve"><value>own settings</value></data>
+<data name="Notifications_Source_Group" xml:space="preserve"><value>from the group</value></data>
+<data name="Notifications_Source_Default" xml:space="preserve"><value>not set up yet</value></data>
+<data name="Notifications_NotSaved" xml:space="preserve"><value>Notification settings not saved</value></data>
+<data name="Notifications_SettingsFrom" xml:space="preserve"><value>Settings for this event</value></data>
+<data name="Notifications_UseGroup" xml:space="preserve"><value>Use the group’s settings</value></data>
+<data name="Notifications_OwnSettings" xml:space="preserve"><value>Own settings</value></data>
+<data name="Notifications_InheritHelp" xml:space="preserve"><value>With the group’s settings, changes to the group apply to this event too.</value></data>
+<data name="Notifications_NoGroup" xml:space="preserve"><value>This event has no group, so it has nothing to inherit: use own settings to turn notifications on.</value></data>
+<data name="Notifications_EnableHelp" xml:space="preserve"><value>Turn off to pause them without losing the channel and options.</value></data>
+<data name="Notifications_CreateNamed" xml:space="preserve"><value>Create #{0} in Bot Notifications</value></data>
+<data name="Notifications_CreateHelp" xml:space="preserve"><value>Reused if it already exists.</value></data>
+<data name="Notifications_LeadTimeHelp" xml:space="preserve"><value>Leave empty for the server default ({0} minutes).</value></data>
+<data name="Notifications_WhatToPost" xml:space="preserve"><value>What to post</value></data>
+<data name="Notifications_Reminders" xml:space="preserve"><value>Reminders</value></data>
+<data name="Notifications_RemindersHelp" xml:space="preserve"><value>Before every confirmed date</value></data>
+<data name="Notifications_UpdatesHelpEvent" xml:space="preserve"><value>When a date is confirmed or canceled</value></data>
+<data name="Notifications_UpdatesHelpGroup" xml:space="preserve"><value>When an event is scheduled, and when its dates are confirmed or canceled</value></data>
+<data name="Notifications_Preview" xml:space="preserve"><value>Preview</value></data>
+<data name="Notifications_PreviewIn" xml:space="preserve"><value>A reminder in {0}:</value></data>
+<data name="Notifications_PreviewNoChannel" xml:space="preserve"><value>Choose a channel to see where reminders go.</value></data>
+<data name="Notifications_MentionHelp" xml:space="preserve"><value>Only people going who aren’t in a server voice channel are mentioned.</value></data>
+<data name="Notify_EventStartsIn" xml:space="preserve"><value>Starts in {0} minutes</value></data>
+<data name="Notice_Title" xml:space="preserve"><value>Notifications</value></data>
+<data name="Notice_TitleNew" xml:space="preserve"><value>Notifications: {0} new</value></data>
+<data name="Notice_None" xml:space="preserve"><value>Nothing yet.</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>just now</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} min ago</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
+<data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} joined the server and waits in the queue</value></data>
+<data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Temporary member {0} was removed from the server</value></data>
+<data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Couldn’t remove temporary member {0}</value></data>
+<data name="Notice_PostFailed" xml:space="preserve"><value>The bot was refused for missing permissions ({0}). See the logs.</value></data>
+<data name="Notice_EventInvite" xml:space="preserve"><value>You’re invited to {0} on {1}</value></data>
+<data name="Notice_EventConfirmed" xml:space="preserve"><value>{0} on {1} is confirmed</value></data>
+<data name="Notice_EventCanceled" xml:space="preserve"><value>{0} on {1} was cancelled</value></data>
+<data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} asked to join {0}</value></data>
+<data name="Notice_GroupJoinApproved" xml:space="preserve"><value>You’re in {0} now</value></data>
+<data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Your request to join {0} was declined</value></data>
+<data name="Notice_GroupGameSuggested" xml:space="preserve"><value>{1} suggested {2} for {0}</value></data>
+<data name="Notice_GroupSuggestionAccepted" xml:space="preserve"><value>{2} was added to {0}</value></data>
+<data name="Notice_PollStarted" xml:space="preserve"><value>New vote: {0}</value></data>
+<data name="Notice_PollEnded" xml:space="preserve"><value>Voting ended: {0}</value></data>
+<data name="Notice_BirthdayToday" xml:space="preserve"><value>It’s {0}’s birthday today</value></data>
+<data name="Notice_ClipServerFavorite" xml:space="preserve"><value>Your {0} clip is now a server favourite</value></data>
+<data name="Notice_ClipReposted" xml:space="preserve"><value>{2} posted your {0} clip in {1}</value></data>
+<data name="Notice_MatchStarted" xml:space="preserve"><value>{0} has started ({1})</value></data>
+<data name="Notice_TitleWon" xml:space="preserve"><value>You got the title “{0}”</value></data>
+</root>

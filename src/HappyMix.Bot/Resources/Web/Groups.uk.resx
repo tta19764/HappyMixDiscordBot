@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Invite_only_gaming_groups_in_this_server_Members_get_a_matching_Discord" xml:space="preserve">
+    <value>Ігрові групи цього сервера. Вступайте за запрошенням або попросіться до відкритої групи. Учасники отримують відповідну роль у Discord.</value>
+  </data>
+  <data name="My_groups" xml:space="preserve">
+    <value>Мої групи</value>
+  </data>
+  <data name="Pending_invitations" xml:space="preserve">
+    <value>Запрошення</value>
+  </data>
+  <data name="All_groups_in_this_server" xml:space="preserve">
+    <value>Усі групи сервера</value>
+  </data>
+  <data name="All_groups_I_can_access" xml:space="preserve">
+    <value>Усі доступні мені групи</value>
+  </data>
+  <data name="Repair_roles_for_everyone" xml:space="preserve">
+    <value>Відновити ролі для всіх</value>
+  </data>
+  <data name="Reapply_group_roles_for_every_member_of_Arg0_This_lists_the_whole" xml:space="preserve">
+    <value>Повторно призначити ролі груп усім учасникам {0}? Це перевіряє весь сервер і може тривати певний час.</value>
+  </data>
+  <data name="Repair_all_members" xml:space="preserve">
+    <value>Відновити для всіх учасників</value>
+  </data>
+  <data name="Filter_groups" xml:space="preserve">
+    <value>Фільтр груп</value>
+  </data>
+  <data name="New_group" xml:space="preserve">
+    <value>Нова група</value>
+  </data>
+  <data name="Search_groups" xml:space="preserve">
+    <value>Пошук груп</value>
+  </data>
+  <data name="Search_by_name_description_or_game" xml:space="preserve">
+    <value>Пошук за назвою, описом або грою</value>
+  </data>
+  <data name="No_groups_match_Arg0" xml:space="preserve">
+    <value>Немає груп за запитом «{0}»</value>
+  </data>
+  <data name="Try_another_name_or_game_or_clear_the_search" xml:space="preserve">
+    <value>Спробуйте іншу назву чи гру або очистьте пошук.</value>
+  </data>
+  <data name="No_pending_invitations" xml:space="preserve">
+    <value>Немає запрошень</value>
+  </data>
+  <data name="When_an_organizer_invites_you_the_invitation_shows_up_here_and_in" xml:space="preserve">
+    <value>Коли організатор вас запросить, запрошення з’явиться тут і в повідомленнях Discord.</value>
+  </data>
+  <data name="You_re_not_in_any_groups_yet" xml:space="preserve">
+    <value>Ви ще не в жодній групі</value>
+  </data>
+  <data name="Groups_are_invite_only_Ask_an_organizer_to_invite_you_or_start" xml:space="preserve">
+    <value>Попросіть організатора запросити вас, попросіться до відкритої групи або створіть власну.</value>
+  </data>
+  <data name="Arg0_groups" xml:space="preserve">
+    <value>Груп: {0}</value>
+  </data>
+  <data name="No_description" xml:space="preserve">
+    <value>Без опису</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>Ігри</value>
+  </data>
+  <data name="Roster" xml:space="preserve">
+    <value>Склад</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Відкрити</value>
+  </data>
+  <data name="Discord_role_repair" xml:space="preserve">
+    <value>Відновлення ролей Discord</value>
+  </data>
+  <data name="Moderators" xml:space="preserve">
+    <value>Модератори</value>
+  </data>
+  <data name="Saved_group_membership_is_the_source_of_truth_Repair_reapplies_the_matching" xml:space="preserve">
+    <value>Основою є збережений склад груп. Відновлення повторно призначає відповідні ролі Discord.</value>
+  </data>
+  <data name="To_repair_one_person_open_a_group_and_use_Repair_roles_next" xml:space="preserve">
+    <value>Щоб відновити ролі однієї людини, відкрийте групу й натисніть «Відновити ролі» біля її імені.</value>
+  </data>
+  <data name="Leave_group" xml:space="preserve">
+    <value>Вийти з групи</value>
+  </data>
+  <data name="Leave_Arg0_You_ll_lose_its_Discord_role_until_someone_invites_you" xml:space="preserve">
+    <value>Вийти з {0}? Ви втратите роль Discord, доки вас не запросять знову.</value>
+  </data>
+  <data name="Leave_Arg0" xml:space="preserve">
+    <value>Вийти з {0}</value>
+  </data>
+  <data name="Close_group" xml:space="preserve">
+    <value>Закрити групу</value>
+  </data>
+  <data name="Close_Arg0_for_everyone_Its_saved_record_games_and_Discord_role_are" xml:space="preserve">
+    <value>Закрити {0} для всіх? Запис групи, ігри та роль Discord буде видалено. Скасувати це неможливо.</value>
+  </data>
+  <data name="Close_Arg0" xml:space="preserve">
+    <value>Закрити {0}</value>
+  </data>
+  <data name="Arg0_games" xml:space="preserve">
+    <value>Ігор: {0}</value>
+  </data>
+  <data name="All_groups" xml:space="preserve">
+    <value>Усі групи</value>
+  </data>
+  <data name="You_re_invited" xml:space="preserve">
+    <value>Вас запрошено</value>
+  </data>
+  <data name="Arg0_invited_you_to_Arg1_Accept_to_see_the_roster_and_games" xml:space="preserve">
+    <value>{0} запрошує вас до {1}. Прийміть запрошення, щоб побачити склад та ігри й отримати роль групи в Discord.</value>
+  </data>
+  <data name="Accept_invitation" xml:space="preserve">
+    <value>Прийняти запрошення</value>
+  </data>
+  <data name="Group_sections" xml:space="preserve">
+    <value>Розділи групи</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Огляд</value>
+  </data>
+  <data name="Up_to_200_characters_Shown_in_the_directory_and_to_invited_members" xml:space="preserve">
+    <value>До 200 символів. Видно в каталозі та запрошеним учасникам.</value>
+  </data>
+  <data name="Save_description" xml:space="preserve">
+    <value>Зберегти опис</value>
+  </data>
+  <data name="You_can_leave_at_any_time_The_organizer_can_invite_you_back" xml:space="preserve">
+    <value>Ви можете вийти будь-коли. Організатор може запросити вас знову.</value>
+  </data>
+  <data name="You_organize_this_group_To_leave_it_close_the_group" xml:space="preserve">
+    <value>Ви організатор цієї групи. Щоб вийти, закрийте групу.</value>
+  </data>
+  <data name="Accept_the_invitation_to_see_who_s_in_this_group" xml:space="preserve">
+    <value>Прийміть запрошення, щоб побачити учасників групи.</value>
+  </data>
+  <data name="Discord_didn_t_return_the_member_list_so_names_are_shown_as" xml:space="preserve">
+    <value>Discord не повернув список учасників, тому замість імен показано ID. Адміністратор може ввімкнути для бота Server Members Intent.</value>
+  </data>
+  <data name="Remove_Arg0_from_Arg1_Their_group_role_is_removed_too" xml:space="preserve">
+    <value>Видалити {0} з {1}? Роль групи теж буде знято.</value>
+  </data>
+  <data name="Repair_roles" xml:space="preserve">
+    <value>Відновити ролі</value>
+  </data>
+  <data name="Reapply_group_roles_for_Arg0_only_Nobody_else_is_changed" xml:space="preserve">
+    <value>Повторно призначити ролі груп лише для {0}? Інших це не торкнеться.</value>
+  </data>
+  <data name="Repair_Arg0_s_roles" xml:space="preserve">
+    <value>Відновити ролі: {0}</value>
+  </data>
+  <data name="Repair_roles_for_Arg0" xml:space="preserve">
+    <value>Відновити ролі для {0}</value>
+  </data>
+  <data name="No_longer_in_this_server" xml:space="preserve">
+    <value>Більше не на сервері</value>
+  </data>
+  <data name="Invite_someone" xml:space="preserve">
+    <value>Запросити учасника</value>
+  </data>
+  <data name="Discord_username" xml:space="preserve">
+    <value>Ім’я користувача Discord</value>
+  </data>
+  <data name="Start_typing_a_name" xml:space="preserve">
+    <value>Почніть вводити ім’я</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>Запросити</value>
+  </data>
+  <data name="They_get_a_Discord_message_with_Accept_and_Decline_buttons_Nobody_joins" xml:space="preserve">
+    <value>Людина отримає повідомлення в Discord із кнопками «Прийняти» та «Відхилити». Ніхто не приєднується без згоди.</value>
+  </data>
+  <data name="No_pending_invitations_2" xml:space="preserve">
+    <value>Немає запрошень.</value>
+  </data>
+  <data name="Revoke_Arg0_s_invitation_to_Arg1_Their_Accept_button_will_stop_working" xml:space="preserve">
+    <value>Відкликати запрошення {0} до {1}? Кнопка «Прийняти» перестане працювати.</value>
+  </data>
+  <data name="Revoke_invitation" xml:space="preserve">
+    <value>Відкликати запрошення</value>
+  </data>
+  <data name="Revoke_Arg0_s_invitation" xml:space="preserve">
+    <value>Відкликати запрошення: {0}</value>
+  </data>
+  <data name="Invited" xml:space="preserve">
+    <value>Запрошено</value>
+  </data>
+  <data name="Accept_the_invitation_to_see_the_group_s_games" xml:space="preserve">
+    <value>Прийміть запрошення, щоб побачити ігри групи.</value>
+  </data>
+  <data name="No_games_yet_Add_what_the_group_plays_below" xml:space="preserve">
+    <value>Ігор ще немає. Додайте, у що грає група.</value>
+  </data>
+  <data name="No_games_attached_yet" xml:space="preserve">
+    <value>Ігор ще не додано.</value>
+  </data>
+  <data name="Attached_games" xml:space="preserve">
+    <value>Ігри групи</value>
+  </data>
+  <data name="Remove_Arg0_from_Arg1" xml:space="preserve">
+    <value>Видалити {0} з {1}?</value>
+  </data>
+  <data name="View_on_Steam" xml:space="preserve">
+    <value>Відкрити в Steam</value>
+  </data>
+  <data name="Opens_in_a_new_tab" xml:space="preserve">
+    <value>відкриється в новій вкладці</value>
+  </data>
+  <data name="Edit_or_link_Steam" xml:space="preserve">
+    <value>Змінити або прив’язати Steam</value>
+  </data>
+  <data name="Add_a_game" xml:space="preserve">
+    <value>Додати гру</value>
+  </data>
+  <data name="Add_game" xml:space="preserve">
+    <value>Додати гру</value>
+  </data>
+  <data name="Deletes_the_group_for_everyone_including_its_Discord_role_Members_invitations_and" xml:space="preserve">
+    <value>Видаляє групу для всіх, разом із роллю Discord. Учасників, запрошення та ігри не можна буде відновити.</value>
+  </data>
+  <data name="Group_not_created" xml:space="preserve">
+    <value>Групу не створено</value>
+  </data>
+  <data name="You_ll_be_the_organizer_The_group_is_invite_only_and_HappyMix" xml:space="preserve">
+    <value>Ви станете організатором. Спочатку група доступна лише за запрошенням (відкрити її можна в налаштуваннях), а HappyMix створить відповідну роль у Discord.</value>
+  </data>
+  <data name="You_can_t_create_groups_here" xml:space="preserve">
+    <value>Ви не можете створювати групи на цьому сервері</value>
+  </data>
+  <data name="This_server_lets_only_members_with_an_organizer_role_create_groups_Ask" xml:space="preserve">
+    <value>На цьому сервері групи створюють лише учасники з роллю організатора. Попросіть цю роль в адміністратора.</value>
+  </data>
+  <data name="Back_to_groups" xml:space="preserve">
+    <value>До груп</value>
+  </data>
+  <data name="Group_name" xml:space="preserve">
+    <value>Назва групи</value>
+  </data>
+  <data name="Text_1_40_letters_digits_spaces_hyphens_or_underscores_It_becomes_the_Discord" xml:space="preserve">
+    <value>1–40 літер, цифр, пробілів, дефісів або підкреслень. Стане назвою ролі в Discord.</value>
+  </data>
+  <data name="Steam_is_optional_paste_a_number_like_730_or_a_store_link" xml:space="preserve">
+    <value>Steam необов’язковий: вставте число, наприклад 730, або посилання на магазин. Інші ігри та Steam можна додати пізніше.</value>
+  </data>
+  <data name="Create_group" xml:space="preserve">
+    <value>Створити групу</value>
+  </data>
+  <data name="Moderator" xml:space="preserve">
+    <value>Модератор</value>
+  </data>
+  <data name="Group_created" xml:space="preserve">
+    <value>Групу створено</value>
+  </data>
+  <data name="You_organize_this_group_Invite_members_when_you_re_ready" xml:space="preserve">
+    <value>Ви організатор цієї групи. Запрошуйте учасників, коли будете готові.</value>
+  </data>
+  <data name="Choose_a_person_from_this_server_by_their_Discord_username" xml:space="preserve">
+    <value>Виберіть людину з цього сервера за ім’ям користувача Discord.</value>
+  </data>
+  <data name="Invitation_sent_to_Arg0" xml:space="preserve">
+    <value>Запрошення надіслано: {0}</value>
+  </data>
+  <data name="They_got_a_Discord_message_with_Accept_and_Decline_buttons_and_can" xml:space="preserve">
+    <value>Людина отримала повідомлення в Discord із кнопками «Прийняти» та «Відхилити» і може відповісти також тут.</value>
+  </data>
+  <data name="Discord_couldn_t_deliver_the_message_They_can_still_accept_from_Groups" xml:space="preserve">
+    <value>Discord не зміг доставити повідомлення. Людина все одно може прийняти запрошення в розділі «Групи» або командою /group join.</value>
+  </data>
+  <data name="Arg0_was_closed" xml:space="preserve">
+    <value>Групу {0} закрито</value>
+  </data>
+  <data name="Its_saved_record_and_Discord_role_were_deleted" xml:space="preserve">
+    <value>Запис групи та роль Discord видалено.</value>
+  </data>
+  <data name="Role_repair_failed" xml:space="preserve">
+    <value>Не вдалося відновити ролі</value>
+  </data>
+  <data name="Group_roles_repaired" xml:space="preserve">
+    <value>Ролі груп відновлено</value>
+  </data>
+  <data name="Every_member_s_group_roles_now_match_the_saved_groups" xml:space="preserve">
+    <value>Ролі всіх учасників тепер відповідають збереженим групам.</value>
+  </data>
+  <data name="Saved_but_the_Discord_role_didn_t_update" xml:space="preserve">
+    <value>Збережено, але роль Discord не оновилася</value>
+  </data>
+  <data name="The_group_record_is_saved_A_server_moderator_can_fix_the_role" xml:space="preserve">
+    <value>Запис групи збережено. Модератор сервера може виправити роль у розділі «Групи» → «Відновлення ролей» або командою /group repair-roles.</value>
+  </data>
+  <data name="Group_not_available" xml:space="preserve">
+    <value>Група недоступна</value>
+  </data>
+  <data name="That_group_doesn_t_exist_or_you_don_t_have_access_to" xml:space="preserve">
+    <value>Такої групи немає або у вас немає до неї доступу.</value>
+  </data>
+  <data name="Arg0_linked" xml:space="preserve">
+    <value>пов’язано: {0}</value>
+  </data>
+  <data name="Sessions_planned_for_this_group_pending_until_the_organizer_confirms" xml:space="preserve">
+    <value>Заплановані зустрічі групи. Щоб зустріч відбулася, організатор має її підтвердити.</value>
+  </data>
+  <data name="Plan_an_event" xml:space="preserve">
+    <value>Запланувати подію</value>
+  </data>
+  <data name="No_events_planned_for_this_group_yet" xml:space="preserve">
+    <value>Для цієї групи ще немає подій.</value>
+  </data>
+  <data name="Invite_up_to_50_people" xml:space="preserve">
+    <value>Запросіть до 50 людей.</value>
+  </data>
+  <data name="Invite_at_least_one_person" xml:space="preserve">
+    <value>Запросіть хоча б одну людину.</value>
+  </data>
+<data name="Group_settings" xml:space="preserve"><value>Налаштування</value></data>
+<data name="Group_settings_help" xml:space="preserve"><value>Цей розділ бачать лише організатор, модератори й адміністратори.</value></data>
+<data name="Group_notifications_off_help" xml:space="preserve"><value>Нагадування й оновлення подій цієї групи поки не публікуються в каналі. Події можуть мати власні налаштування.</value></data>
+<data name="Group_notifications_manage" xml:space="preserve"><value>Змінити сповіщення в каналі</value></data>
+<data name="Arg0_min" xml:space="preserve"><value>{0} хв</value></data>
+<data name="Group_tags" xml:space="preserve"><value>Теги</value></data>
+<data name="Group_tags_help" xml:space="preserve"><value>Теги показують, для чого група. Кожен вбудований тег додає власні підказки під час створення голосування; ваші теги — просто мітки.</value></data>
+<data name="Group_tags_custom" xml:space="preserve"><value>Власні теги через кому</value></data>
+<data name="Group_tags_save" xml:space="preserve"><value>Зберегти теги</value></data>
+<data name="Tag_games_help" xml:space="preserve"><value>Підказує ігри групи та з попередніх голосувань</value></data>
+<data name="Tag_series_help" xml:space="preserve"><value>Пам’ятає серіали з попередніх голосувань; посилання IMDb</value></data>
+<data name="Tag_films_help" xml:space="preserve"><value>Пам’ятає фільми з попередніх голосувань; посилання IMDb</value></data>
+<data name="Tag_anime_help" xml:space="preserve"><value>Пам’ятає аніме з попередніх голосувань; посилання MyAnimeList</value></data>
+<data name="Groups_Requested" xml:space="preserve"><value>Запит надіслано</value></data>
+<data name="Groups_OpenToJoin" xml:space="preserve"><value>Відкриті для вступу</value></data>
+<data name="Groups_Open" xml:space="preserve"><value>Відкрита</value></data>
+<data name="Groups_InviteOnly" xml:space="preserve"><value>Лише за запрошенням</value></data>
+<data name="Groups_RequestToJoin" xml:space="preserve"><value>Попроситися в групу</value></data>
+<data name="Groups_CancelRequest" xml:space="preserve"><value>Відкликати запит</value></data>
+<data name="Groups_RequestPending" xml:space="preserve"><value>Ваш запит чекає на рішення організатора.</value></data>
+<data name="Groups_OpenHelp" xml:space="preserve"><value>Ця група відкрита: попросіться, і організатор вас додасть.</value></data>
+<data name="Groups_JoinRequests" xml:space="preserve"><value>Запити на вступ</value></data>
+<data name="Groups_GamePage" xml:space="preserve"><value>Сторінка гри</value></data>
+<data name="Groups_NoStoreLink" xml:space="preserve"><value>Без посилання на магазин</value></data>
+<data name="Groups_Suggestions" xml:space="preserve"><value>Запропоновані ігри</value></data>
+<data name="Groups_SuggestedBy" xml:space="preserve"><value>пропонує {0}</value></data>
+<data name="Groups_SuggestGame" xml:space="preserve"><value>Запропонувати гру</value></data>
+<data name="Groups_SuggestHelp" xml:space="preserve"><value>Організатор отримає повідомлення й зможе додати її до групи.</value></data>
+<data name="Groups_SendSuggestion" xml:space="preserve"><value>Надіслати пропозицію</value></data>
+<data name="Groups_GameHelp" xml:space="preserve"><value>Пошук знаходить ігри на ПК, консолях і мобільних (Steam, Epic, Riot, Battle.net…). Steam App ID чи посилання необов’язкові й додають новини та посилання Steam.</value></data>
+<data name="Groups_WhoCanJoin" xml:space="preserve"><value>Хто може приєднатися</value></data>
+<data name="Groups_WhoCanJoinHelp" xml:space="preserve"><value>Відкриту групу бачать усі в розділі «Відкриті для вступу»; люди просяться, а ви їх приймаєте. Склад групи бачать лише учасники.</value></data>
+<data name="Groups_Msg_Open" xml:space="preserve"><value>Група відкрита: будь-хто може попроситися</value></data>
+<data name="Groups_Msg_Closed" xml:space="preserve"><value>Група лише за запрошенням</value></data>
+<data name="Groups_Msg_Requested" xml:space="preserve"><value>Запит надіслано. Організатор отримає повідомлення</value></data>
+<data name="Groups_Msg_Withdrawn" xml:space="preserve"><value>Запит відкликано</value></data>
+<data name="Groups_Msg_Suggested" xml:space="preserve"><value>Пропозицію надіслано організатору</value></data>
+<data name="Groups_Err_Member" xml:space="preserve"><value>Ви вже в цій групі.</value></data>
+<data name="Groups_Err_Closed" xml:space="preserve"><value>Ця група лише за запрошенням. Попросіть організатора запросити вас.</value></data>
+<data name="Groups_Err_TooManyRequests" xml:space="preserve"><value>У цієї групи забагато відкритих запитів. Спробуйте пізніше.</value></data>
+<data name="Groups_Err_RequestGone" xml:space="preserve"><value>Цей запит уже не очікує на рішення.</value></data>
+<data name="Groups_Err_MembersSuggest" xml:space="preserve"><value>Пропонувати ігри для цієї групи можуть лише учасники.</value></data>
+<data name="Groups_Err_HasGame" xml:space="preserve"><value>Ця гра вже є в групі.</value></data>
+<data name="Groups_Err_Suggested" xml:space="preserve"><value>Цю гру вже запропонували.</value></data>
+<data name="Groups_Err_TooManySuggestions" xml:space="preserve"><value>У групи забагато пропозицій, що чекають. Спробуйте, коли організатор їх перегляне.</value></data>
+<data name="Groups_Err_SuggestionGone" xml:space="preserve"><value>Ця пропозиція вже не чекає на рішення.</value></data>
+<data name="Games_GroupCan" xml:space="preserve"><value>Можуть: {0}</value></data>
+<data name="Games_GroupWont" xml:space="preserve"><value>Не гратимуть: {0}</value></data>
+<data name="Games_NoMarks" xml:space="preserve"><value>Цю гру ще ніхто не позначив.</value></data>
+<data name="Games_Popular" xml:space="preserve"><value>Популярні серед учасників</value></data>
+<data name="Games_PopularHelp" xml:space="preserve"><value>Ігри, у які хочуть грати щонайменше двоє учасників і яких ще немає в групі.</value></data>
+<data name="Games_MarkYours" xml:space="preserve"><value>Позначити свої ігри</value></data>
+<data name="Live_Title" xml:space="preserve"><value>Наживо</value></data>
+<data name="Live_Lead" xml:space="preserve"><value>Дивіться, хто з групи зараз грає. Кожен показує, у що грає, якщо не вимкнув це на сторінці «Мої ігри».</value></data>
+<data name="Live_PlayingNow" xml:space="preserve"><value>Зараз грають</value></data>
+<data name="Live_NobodyShares" xml:space="preserve"><value>Зараз ніхто з групи не грає.</value></data>
+<data name="Live_NobodyPlaying" xml:space="preserve"><value>Зараз ніхто з групи не грає. Учасників, які повідомляють групу про початок гри: {0}.</value></data>
+<data name="Live_Since" xml:space="preserve"><value>з {0}</value></data>
+<data name="Live_Recent" xml:space="preserve"><value>Нещодавні сесії</value></data>
+<data name="Live_YourChoices" xml:space="preserve"><value>Ваш вибір</value></data>
+<data name="Live_Share" xml:space="preserve"><value>Повідомляти групу, коли я починаю гру</value></data>
+<data name="Live_Share_Help" xml:space="preserve"><value>Учасники, які попросили повідомлення, отримають його, коли ви почнете гру групи. Вимкнено, доки ви не ввімкнете; що ви граєте, налаштовується на сторінці «Мої ігри».</value></data>
+<data name="Live_Notify" xml:space="preserve"><value>Писати мені, коли учасники починають гру</value></data>
+<data name="Live_Notify_Help" xml:space="preserve"><value>Особисте повідомлення в Discord, коли хтось запускає гру групи або гру, яку хочуть інші учасники. Не частіше ніж раз на дві години для гравця й гри.</value></data>
+<data name="Live_SteamHint" xml:space="preserve"><value>Щоб додати Steam, увійдіть через Steam на сторінці</value></data>
+<data name="Live_MembersOnly" xml:space="preserve"><value>Лише учасники групи можуть показувати, у що грають, або отримувати повідомлення.</value></data>
+<data name="Live_Channel" xml:space="preserve"><value>Канал групи</value></data>
+<data name="Live_Channel_Post" xml:space="preserve"><value>Також публікувати повідомлення в каналі сповіщень групи</value></data>
+<data name="Live_Channel_Help" xml:space="preserve"><value>Використовується канал із налаштувань сповіщень групи. Учасники все одно самі вирішують, чи їх показувати.</value></data>
+<data name="Live_Saved" xml:space="preserve"><value>Налаштування збережено</value></data>
+<data name="Live_Err_NotMember" xml:space="preserve"><value>Лише учасники групи можуть показувати гру або отримувати повідомлення.</value></data>
+<data name="Live_Err_Forbidden" xml:space="preserve"><value>Змінити це може лише організатор або модератор.</value></data>
+<data name="Stats_Lead" xml:space="preserve"><value>Ранги та останні результати учасників, які діляться статистикою Dota 2 і CS2. Її бачать лише учасники групи.</value></data>
+<data name="Stats_Sharing" xml:space="preserve"><value>Діляться: {0} з {1}</value></data>
+<data name="Stats_MembersOnly" xml:space="preserve"><value>Ділитися статистикою тут можуть лише учасники групи.</value></data>
+<data name="Stats_Dota" xml:space="preserve"><value>Dota 2</value></data>
+<data name="Stats_Cs2" xml:space="preserve"><value>CS2</value></data>
+<data name="Stats_SourceDota" xml:space="preserve"><value>З OpenDota, лише рейтингові матчі: медаль, останні 30 днів і найчастіші герої за 90 днів.</value></data>
+<data name="Stats_SourceCs2" xml:space="preserve"><value>З FACEIT: рівень, Elo, загальні результати й найчастіші карти.</value></data>
+<data name="Stats_NotShared" xml:space="preserve"><value>Не ділиться</value></data>
+<data name="Stats_LinksOnly" xml:space="preserve"><value>Лише посилання на профілі.</value></data>
+<data name="Stats_Updating" xml:space="preserve"><value>Отримуємо статистику…</value></data>
+<data name="Stats_WinRate" xml:space="preserve"><value>Відсоток перемог {0}</value></data>
+<data name="Stats_BestMaps" xml:space="preserve"><value>Найчастіші карти</value></data>
+<data name="Recap_Title" xml:space="preserve"><value>Нещодавні спільні ігри</value></data>
+<data name="Recap_None" xml:space="preserve"><value>За останній місяць спільних ігор немає. Коли двоє чи більше учасників, які діляться статистикою, грають в одному матчі, він з'явиться тут.</value></data>
+<data name="Recap_Result_won" xml:space="preserve"><value>Перемога</value></data>
+<data name="Recap_Kda" xml:space="preserve"><value>Вбивства / смерті / допомоги</value></data>
+<data name="Recap_Channel_Post" xml:space="preserve"><value>Також публікувати спільні ігри в каналі сповіщень групи</value></data>
+<data name="Recap_Channel_Help" xml:space="preserve"><value>Короткий підсумок після кожного матчу, у якому грали двоє чи більше учасників, що діляться статистикою: результат, герой чи рахунок кожного й посилання на матч. Публікуються лише нові матчі.</value></data>
+<data name="Digest_Last7" xml:space="preserve"><value>Останні 7 днів</value></data>
+<data name="Digest_GamesTogether" xml:space="preserve"><value>Спільні ігри</value></data>
+<data name="Digest_Record" xml:space="preserve"><value>Результат групи</value></data>
+<data name="Digest_TopHero" xml:space="preserve"><value>Найчастіший герой</value></data>
+<data name="Digest_TopMap" xml:space="preserve"><value>Найчастіша карта</value></data>
+<data name="Digest_BestPlayer" xml:space="preserve"><value>Найкращий гравець</value></data>
+<data name="Digest_WonOf" xml:space="preserve"><value>виграно {0} з {1}</value></data>
+<data name="Digest_Channel_Post" xml:space="preserve"><value>Публікувати підсумок тижня щопонеділка</value></data>
+<data name="Digest_Channel_Help" xml:space="preserve"><value>У понеділок із 10:00 — підсумок спільних ігор за минулий тиждень: ігри, перемоги й поразки, найчастіший герой чи карта й найкращий гравець. Тижні без спільних ігор пропускаються.</value></data>
+<data name="Stats_Refresh" xml:space="preserve"><value>Оновити мою статистику</value></data>
+<data name="Stats_RefreshHelp" xml:space="preserve"><value>Перезавантажити ваші картки й нещодавні матчі зараз. Бот сам оновлює всіх, хто ділиться статистикою, щогодини.</value></data>
+<data name="Stats_WithGroup" xml:space="preserve"><value>З групою, 30 днів</value></data>
+<data name="Stats_Duos" xml:space="preserve"><value>Дуети</value></data>
+<data name="Stats_DuosHelp" xml:space="preserve"><value>Учасники, які найбільше грали в одній команді в рейтингових матчах, за весь час, дані OpenDota.</value></data>
+<data name="Ov_NextEvent" xml:space="preserve"><value>Наступна подія</value></data>
+<data name="Ov_AllEvents" xml:space="preserve"><value>Усі події</value></data>
+<data name="Ov_Going" xml:space="preserve"><value>Ідуть</value></data>
+<data name="Ov_Today" xml:space="preserve"><value>Сьогодні</value></data>
+<data name="Ov_TodayOther" xml:space="preserve"><value>Відкрийте доступність на сьогодні, щоб побачити, хто вільний.</value></data>
+<data name="Ov_NobodyFree" xml:space="preserve"><value>Ніхто ще не позначив вільний час на сьогодні.</value></data>
+<data name="Ov_FreeToday" xml:space="preserve"><value>Вільні сьогодні: {0}</value></data>
+<data name="Ov_FreeNow" xml:space="preserve"><value>Вільний зараз</value></data>
+<data name="Ov_Maybe" xml:space="preserve"><value>можливо</value></data>
+<data name="Ov_AndMore" xml:space="preserve"><value>і ще {0}</value></data>
+<data name="Ov_Latest" xml:space="preserve"><value>Остання</value></data>
+<data name="Ov_Week" xml:space="preserve"><value>{0}, 7 днів</value></data>
+<data name="Ov_TogetherShare" xml:space="preserve"><value>Спільні ігри з’являться, коли щонайменше двоє учасників поділяться статистикою.</value></data>
+<data name="Ov_TogetherNone" xml:space="preserve"><value>Немає спільних ігор за останній місяць.</value></data>
+<data name="Ov_TopGames" xml:space="preserve"><value>Топ ігор</value></data>
+<data name="Ov_NoGames" xml:space="preserve"><value>Ігор ще не додано.</value></data>
+<data name="Ov_OpenVotes" xml:space="preserve"><value>Відкриті голосування: {0}</value></data>
+<data name="Ov_Voters" xml:space="preserve"><value>проголосували: {0}</value></data>
+<data name="Ov_Closes" xml:space="preserve"><value>закінчується {0}</value></data>
+<data name="Ov_YouVoted" xml:space="preserve"><value>ви проголосували</value></data>
+<data name="Recap_Score" xml:space="preserve"><value>Рахунок</value></data>
+<data name="Recap_AllPlayers" xml:space="preserve"><value>Усі гравці ({0})</value></data>
+<data name="Recap_MembersMarked" xml:space="preserve"><value>учасників групи виділено</value></data>
+<data name="Recap_MatchPending" xml:space="preserve"><value>Усі гравці цього матчу з цінністю, GPM і шкодою з’являться тут за кілька хвилин.</value></data>
+<data name="Recap_Player" xml:space="preserve"><value>Гравець</value></data>
+<data name="Recap_KdaShort" xml:space="preserve"><value>В/С/Д</value></data>
+<data name="Recap_NetWorth" xml:space="preserve"><value>Цінність</value></data>
+<data name="Recap_GpmXpm" xml:space="preserve"><value>GPM / XPM</value></data>
+<data name="Recap_LhDn" xml:space="preserve"><value>LH / DN</value></data>
+<data name="Recap_Damage" xml:space="preserve"><value>Шкода героям</value></data>
+<data name="Recap_Adr" xml:space="preserve"><value>ADR</value></data>
+<data name="Recap_Hs" xml:space="preserve"><value>HS</value></data>
+<data name="Recap_Mvps" xml:space="preserve"><value>MVP</value></data>
+<data name="Recap_Hidden" xml:space="preserve"><value>Приватний профіль</value></data>
+<data name="Recap_Member" xml:space="preserve"><value>У групі</value></data>
+<data name="Recap_Position" xml:space="preserve"><value>Поз. {0}</value></data>
+<data name="Recap_Level" xml:space="preserve"><value>Рів. {0}</value></data>
+<data name="Group_Image" xml:space="preserve"><value>Зображення групи</value></data>
+<data name="Group_ImageHelp" xml:space="preserve"><value>PNG, JPEG або WebP до 2 МБ. Показується на сторінці групи та в профілях учасників.</value></data>
+<data name="Group_ImageSave" xml:space="preserve"><value>Завантажити зображення</value></data>
+<data name="Group_ImageSaved" xml:space="preserve"><value>Зображення групи збережено.</value></data>
+<data name="Group_ImageRemoved" xml:space="preserve"><value>Зображення групи прибрано.</value></data>
+<data name="Group_ImageInvalid" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 2 МБ.</value></data>
+<data name="Image_Choose" xml:space="preserve"><value>Вибрати зображення</value></data>
+<data name="Image_DropHint" xml:space="preserve"><value>або перетягніть зображення на попередній перегляд</value></data>
+<data name="Image_DropTitle" xml:space="preserve"><value>Перетягніть зображення сюди</value></data>
+<data name="Image_Types" xml:space="preserve"><value>PNG, JPEG або WebP</value></data>
+<data name="Image_Browse" xml:space="preserve"><value>Вибрати файл</value></data>
+<data name="Image_CropHelp" xml:space="preserve"><value>Перетягуйте зображення, щоб вибрати потрібну ділянку; масштабуйте повзунком, коліщатком миші або + і −.</value></data>
+<data name="Image_Zoom" xml:space="preserve"><value>Масштаб</value></data>
+<data name="Image_Another" xml:space="preserve"><value>Вибрати інше</value></data>
+<data name="Image_Use" xml:space="preserve"><value>Використати цю ділянку</value></data>
+<data name="Image_ErrorType" xml:space="preserve"><value>Можна використати лише зображення PNG, JPEG або WebP (.png, .jpg, .jpeg, .webp).</value></data>
+<data name="Image_ErrorRead" xml:space="preserve"><value>Цей файл не вдалося прочитати як зображення. Спробуйте інший.</value></data>
+<data name="Image_ErrorBig" xml:space="preserve"><value>Зображення завелике (понад 20 МБ).</value></data>
+</root>

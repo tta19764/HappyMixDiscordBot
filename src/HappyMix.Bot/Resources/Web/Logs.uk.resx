@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Logs_Lead" xml:space="preserve"><value>Що HappyMix робив на цьому сервері: команди, активність у Discord, заплановані дописи й проблеми. Бачать лише адміністратори.</value></data>
+<data name="Logs_AdminsOnlyText" xml:space="preserve"><value>Журнал сервера можуть читати лише його адміністратори Discord.</value></data>
+<data name="Logs_Level" xml:space="preserve"><value>Рівень</value></data>
+<data name="Logs_Filter_info" xml:space="preserve"><value>Усе</value></data>
+<data name="Logs_Filter_warning" xml:space="preserve"><value>Попередження й помилки</value></data>
+<data name="Logs_Filter_error" xml:space="preserve"><value>Лише помилки</value></data>
+<data name="Logs_Filter_debug" xml:space="preserve"><value>Усе, разом зі службовими запусками</value></data>
+<data name="Logs_AreaLabel" xml:space="preserve"><value>Розділ</value></data>
+<data name="Logs_AllAreas" xml:space="preserve"><value>Усі розділи</value></data>
+<data name="Logs_Area_commands" xml:space="preserve"><value>Дії</value></data>
+<data name="Logs_Area_discord" xml:space="preserve"><value>Discord</value></data>
+<data name="Logs_Area_jobs" xml:space="preserve"><value>За розкладом</value></data>
+<data name="Logs_Area_dashboard" xml:space="preserve"><value>Панель</value></data>
+<data name="Logs_Area_integrations" xml:space="preserve"><value>Інтеграції</value></data>
+<data name="Logs_Area_system" xml:space="preserve"><value>Система</value></data>
+<data name="Logs_Range" xml:space="preserve"><value>Період</value></data>
+<data name="Logs_Range_1h" xml:space="preserve"><value>Остання година</value></data>
+<data name="Logs_Range_24h" xml:space="preserve"><value>Останні 24 години</value></data>
+<data name="Logs_Range_7d" xml:space="preserve"><value>Останні 7 днів</value></data>
+<data name="Logs_Range_all" xml:space="preserve"><value>Усе збережене</value></data>
+<data name="Logs_Search" xml:space="preserve"><value>Пошук</value></data>
+<data name="Logs_SearchPlaceholder" xml:space="preserve"><value>Команда, помилка, ID користувача…</value></data>
+<data name="Logs_IncludeBotWide" xml:space="preserve"><value>Показувати загальні записи бота (лише для власників)</value></data>
+<data name="Logs_Apply" xml:space="preserve"><value>Показати</value></data>
+<data name="Logs_Export" xml:space="preserve"><value>Завантажити CSV</value></data>
+<data name="Logs_Live" xml:space="preserve"><value>Наживо</value></data>
+<data name="Logs_LiveHelp" xml:space="preserve"><value>Нові записи з’являються кожні 10 секунд</value></data>
+<data name="Logs_Retention" xml:space="preserve"><value>Журнал зберігається 14 днів.</value></data>
+<data name="Logs_Empty" xml:space="preserve"><value>Для цих фільтрів записів поки немає.</value></data>
+<data name="Logs_ShowOlder" xml:space="preserve"><value>Показати старіші</value></data>
+<data name="Logs_Level_info" xml:space="preserve"><value>Інфо</value></data>
+<data name="Logs_Level_warning" xml:space="preserve"><value>Увага</value></data>
+<data name="Logs_Level_error" xml:space="preserve"><value>Помилка</value></data>
+<data name="Logs_Level_debug" xml:space="preserve"><value>Службове</value></data>
+<data name="Logs_Time" xml:space="preserve"><value>Час</value></data>
+<data name="Logs_Source" xml:space="preserve"><value>Джерело</value></data>
+<data name="Logs_User" xml:space="preserve"><value>Користувач</value></data>
+<data name="Logs_Scope" xml:space="preserve"><value>Охоплення</value></data>
+<data name="Logs_BotWide" xml:space="preserve"><value>Загальне для бота, без прив’язки до сервера</value></data>
+<data name="Logs_Details" xml:space="preserve"><value>Подробиці</value></data>
+<data name="Logs_Error" xml:space="preserve"><value>Помилка</value></data>
+</root>
