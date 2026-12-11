@@ -1705,7 +1705,7 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 /* On wide screens the links scroll between the server switch and the footer, which stays at the bottom. */
 @media (min-width: 48rem) {
     .hm-side { overflow: hidden; }
-    .hm-side > #hm-side-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-inline: calc(-1 * var(--hm-space-3)); padding-inline: var(--hm-space-3); scrollbar-width: thin; }
+    .hm-side > #hm-side-panel { flex: 1 1 auto; min-height: 0; align-content: start; overflow-y: auto; overflow-x: hidden; margin-inline: calc(-1 * var(--hm-space-3)); padding-inline: var(--hm-space-3); scrollbar-width: thin; }
     .hm-side__foot { flex: none; padding-top: var(--hm-space-2); border-top: 1px solid var(--hm-side-line); }
 }
 .hm-side__code { font-family: var(--hm-font-mono); font-size: var(--hm-fs-xs); font-weight: 600; }
