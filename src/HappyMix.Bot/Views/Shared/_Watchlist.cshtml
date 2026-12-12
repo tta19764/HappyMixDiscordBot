@@ -13,21 +13,32 @@
         <h2 id="watchlist-title">@DashboardIcons.Render("watch", cssClass: "hm-heading-icon")@T[Model.Personal ? "Profile_WatchMine" : "Watch_Title"]</h2>
         <p class="hm-help">@T[Model.Personal ? "Profile_WatchMineHelp" : board.CanEdit ? "Watch_HelpEdit" : "Watch_HelpView"]</p>
     </div>
-    @* Each person's own choice, the same on every list they follow. *@
+    @* The viewer's own choice: one for all their groups' lists, one for their personal list. *@
     <form method="post" action="/profile/@Model.GuildId/episode-notices" class="hm-row hm-watch__delivery">
         @Html.AntiForgeryToken()
         <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString + "#watchlist")">
+        <input type="hidden" name="personal" value="@(Model.Personal ? "true" : "false")">
         <label class="hm-field">
             <span class="hm-label">@DashboardIcons.Render("bell")@T["Watch_DeliveryLabel"]</span>
             <select class="hm-select" name="mode">
-                @foreach (var mode in new[] { EpisodeDeliveryMode.GroupChannel, EpisodeDeliveryMode.Dm, EpisodeDeliveryMode.Off })
+                @if (Model.Personal)
                 {
-                    <option value="@mode" selected="@(mode == Model.Delivery)">@T["Watch_Delivery_" + mode]</option>
+                    foreach (var mode in new[] { PersonalEpisodeMode.Bell, PersonalEpisodeMode.DmAndBell, PersonalEpisodeMode.Off })
+                    {
+                        <option value="@mode" selected="@(mode == Model.Delivery.Personal)">@T["Watch_PersonalDelivery_" + mode]</option>
+                    }
+                }
+                else
+                {
+                    foreach (var mode in new[] { EpisodeDeliveryMode.GroupChannel, EpisodeDeliveryMode.Dm, EpisodeDeliveryMode.Off })
+                    {
+                        <option value="@mode" selected="@(mode == Model.Delivery.Mode)">@T["Watch_Delivery_" + mode]</option>
+                    }
                 }
             </select>
         </label>
         <button type="submit" class="hm-btn hm-btn--ghost">@T["Util_Save"]</button>
-        <p class="hm-help">@T["Watch_DeliveryHelp"]</p>
+        <p class="hm-help">@T[Model.Personal ? "Watch_PersonalDeliveryHelp" : "Watch_DeliveryHelp"]</p>
     </form>
     @if (Model.Error is not null)
     {

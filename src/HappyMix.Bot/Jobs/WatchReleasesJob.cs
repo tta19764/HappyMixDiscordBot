@@ -14,8 +14,9 @@ namespace HappyMix.Bot.Jobs;
 /// <summary>
 /// Every 30 minutes, tells people about new episodes of the series and anime on their watchlists: each member of a group
 /// whose list has the title, and the owner of a personal list that no group of theirs already covers. Each person chooses
-/// how (<see cref="EpisodeDeliveryMode"/>): mentioned in one post in the group's channel (the default), a Discord DM, or
-/// nothing; everyone not off also gets a dashboard bell notice.
+/// how, separately for group lists (<see cref="EpisodeDeliveryMode"/>: mentioned in one post in the group's channel, the
+/// default; a Discord DM; or nothing) and for their personal list (<see cref="PersonalEpisodeMode"/>: the dashboard bell,
+/// the default; the bell and a DM; or nothing). Everyone not off also gets a dashboard bell notice.
 /// Each list chooses how long after the release it hears (for a later dub, say).
 /// </summary>
 [DisallowConcurrentExecution]
@@ -50,11 +51,12 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                 if (!told.Add((user, item.Source, item.ExternalId, release.Episode.Season, release.Episode.Number)))
                     continue;
                 var delivery = deliveries.GetValueOrDefault(user) ?? new EpisodeDelivery(user);
-                if (delivery.Mode == EpisodeDeliveryMode.Off)
+                bool personal = item.GuildId == 0;
+                if (personal ? delivery.Personal == PersonalEpisodeMode.Off : delivery.Mode == EpisodeDeliveryMode.Off)
                     continue;
-                if (delivery.Mode == EpisodeDeliveryMode.Dm)
+                if (personal ? delivery.Personal == PersonalEpisodeMode.DmAndBell : delivery.Mode == EpisodeDeliveryMode.Dm)
                     await SendAsync(user, text, cancel);
-                else if (item.GuildId != 0)
+                else if (!personal)
                     mention.Add(user);
                 // A personal list has no server: its bell is the one where the person chose, or else the first they share with the bot.
                 ulong guild = item.GuildId != 0 ? item.GuildId

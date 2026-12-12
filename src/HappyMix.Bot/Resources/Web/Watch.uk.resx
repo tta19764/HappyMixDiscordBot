@@ -80,9 +80,16 @@
 <data name="Watch_Delivery_GroupChannel" xml:space="preserve"><value>У каналі групи</value></data>
 <data name="Watch_Delivery_Dm" xml:space="preserve"><value>Особисте повідомлення в Discord</value></data>
 <data name="Watch_Delivery_Off" xml:space="preserve"><value>Вимкнено</value></data>
-<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Цей вибір бачите лише ви, і він діє для всіх списків, які ви відстежуєте. У каналі групи бот згадає вас в одному дописі на серію; назви лише з вашого списку й групи без каналу з’являються в дзвіночку на панелі.</value></data>
 <data name="Watch_DeliverySaved_GroupChannel" xml:space="preserve"><value>Нові серії тепер надходитимуть вам у канал групи.</value></data>
 <data name="Watch_DeliverySaved_Dm" xml:space="preserve"><value>Нові серії тепер надходитимуть вам в особисті повідомлення Discord.</value></data>
 <data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>Сповіщення про нові серії для вас вимкнено.</value></data>
 <data name="Watch_ReleaseChannel" xml:space="preserve"><value>📺 **{0}**: вийшла {1} для **{2}**. {3}</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Цей вибір бачите лише ви, і він діє для списків усіх ваших груп. У каналі групи бот згадає вас в одному дописі на серію; якщо в групи немає каналу, серія з’явиться в дзвіночку на панелі.</value></data>
+<data name="Watch_PersonalDeliveryHelp" xml:space="preserve"><value>Лише для назв із вашого списку, які не відстежує жодна з ваших груп.</value></data>
+<data name="Watch_PersonalDelivery_Bell" xml:space="preserve"><value>Дзвіночок на панелі</value></data>
+<data name="Watch_PersonalDelivery_DmAndBell" xml:space="preserve"><value>Дзвіночок і особисте повідомлення в Discord</value></data>
+<data name="Watch_PersonalDelivery_Off" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Watch_PersonalDeliverySaved_Bell" xml:space="preserve"><value>Нові серії з вашого списку тепер з’являтимуться лише в дзвіночку на панелі.</value></data>
+<data name="Watch_PersonalDeliverySaved_DmAndBell" xml:space="preserve"><value>Нові серії з вашого списку тепер з’являтимуться в дзвіночку на панелі й в особистих повідомленнях Discord.</value></data>
+<data name="Watch_PersonalDeliverySaved_Off" xml:space="preserve"><value>Сповіщення для вашого списку вимкнено.</value></data>
 </root>

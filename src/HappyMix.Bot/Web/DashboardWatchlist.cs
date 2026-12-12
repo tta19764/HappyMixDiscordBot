@@ -14,8 +14,8 @@ public sealed record WatchModel(ulong GuildId, Guid GroupId, WatchBoard Board, s
     public string ItemUrl(WatchItem item) => $"{Url}/{item.Id}";
     public bool Personal => BaseUrl is not null;
 
-    /// <summary>How the person viewing hears about new episodes.</summary>
-    public EpisodeDeliveryMode Delivery { get; init; }
+    /// <summary>How the person viewing hears about new episodes, on group lists and on their own.</summary>
+    public EpisodeDelivery Delivery { get; init; } = new(0);
 
     /// <summary>For a personal list: which of the person's groups also track each title, and how far they are.</summary>
     public IReadOnlyDictionary<Guid, IReadOnlyList<string>> Trackers { get; init; } = new Dictionary<Guid, IReadOnlyList<string>>();
@@ -193,20 +193,32 @@ public sealed partial class DashboardController
             { Delivery = await EpisodeDeliveryOfAsync(actor.UserId) };
     }
 
-    private async Task<EpisodeDeliveryMode> EpisodeDeliveryOfAsync(ulong userId) =>
+    private async Task<EpisodeDelivery> EpisodeDeliveryOfAsync(ulong userId) =>
         (await HttpContext.RequestServices.GetRequiredService<IWatchStore>().DeliveriesAsync([userId], HttpContext.RequestAborted))
-            .GetValueOrDefault(userId)?.Mode ?? EpisodeDeliveryMode.GroupChannel;
+            .GetValueOrDefault(userId) ?? new EpisodeDelivery(userId);
 
     /// <summary>The viewer's own choice of how new-episode notices reach them; it covers every list they follow.</summary>
     [HttpPost("/profile/{guildId}/episode-notices")]
-    public async Task<IActionResult> SaveEpisodeDelivery(ulong guildId, EpisodeDeliveryMode mode, string? returnUrl, [FromServices] IWatchStore store)
+    public async Task<IActionResult> SaveEpisodeDelivery(ulong guildId, string? mode, bool personal, string? returnUrl, [FromServices] IWatchStore store)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
-        if (!Enum.IsDefined(mode))
-            mode = EpisodeDeliveryMode.GroupChannel;
-        await store.SaveDeliveryAsync(new EpisodeDelivery(member.Id, mode, guildId), HttpContext.RequestAborted);
-        string saved = text["Watch_DeliverySaved_" + mode].Value;
+        var current = await EpisodeDeliveryOfAsync(member.Id);
+        EpisodeDelivery changed;
+        string saved;
+        if (personal)
+        {
+            var choice = Enum.TryParse<PersonalEpisodeMode>(mode, out var parsed) && Enum.IsDefined(parsed) ? parsed : PersonalEpisodeMode.Bell;
+            changed = current with { Personal = choice, GuildId = guildId };
+            saved = text["Watch_PersonalDeliverySaved_" + choice].Value;
+        }
+        else
+        {
+            var choice = Enum.TryParse<EpisodeDeliveryMode>(mode, out var parsed) && Enum.IsDefined(parsed) ? parsed : EpisodeDeliveryMode.GroupChannel;
+            changed = current with { Mode = choice };
+            saved = text["Watch_DeliverySaved_" + choice].Value;
+        }
+        await store.SaveDeliveryAsync(changed, HttpContext.RequestAborted);
         if (returnUrl is { Length: > 0 } && Url.IsLocalUrl(returnUrl) && returnUrl.StartsWith($"/groups/{guildId}/", StringComparison.Ordinal))
         {
             TempData["GroupBannerTitle"] = saved;

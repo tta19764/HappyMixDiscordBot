@@ -39,9 +39,9 @@ public sealed record WatchNotify(bool Off = false, int DelayDays = 0, int? AtMin
 }
 
 /// <summary>
-/// How a person hears about new episodes: a mention in the group's channel (the default; titles of their personal list
-/// and groups without a channel give only the dashboard bell), a Discord DM, or not at all. Everything but Off also
-/// leaves a bell notice on the dashboard.
+/// How a person hears about new episodes on their groups' lists: a mention in the group's channel (the default; a group
+/// without a channel gives only the dashboard bell), a Discord DM, or not at all. Everything but Off also leaves a bell
+/// notice on the dashboard.
 /// </summary>
 public enum EpisodeDeliveryMode
 {
@@ -50,8 +50,20 @@ public enum EpisodeDeliveryMode
     Off = 2
 }
 
-/// <summary>A person's choice; <paramref name="GuildId"/> is the server whose bell gets notices of their personal list.</summary>
-public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.GroupChannel, ulong? GuildId = null);
+/// <summary>How a person hears about new episodes on their personal list: the dashboard bell (the default), a DM as well, or not at all.</summary>
+public enum PersonalEpisodeMode
+{
+    Bell = 0,
+    DmAndBell = 1,
+    Off = 2
+}
+
+/// <summary>
+/// A person's choices for group lists and for their personal list; <paramref name="GuildId"/> is the server whose bell
+/// gets notices of their personal list.
+/// </summary>
+public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.GroupChannel, ulong? GuildId = null,
+    PersonalEpisodeMode Personal = PersonalEpisodeMode.Bell);
 
 public interface IWatchStore
 {

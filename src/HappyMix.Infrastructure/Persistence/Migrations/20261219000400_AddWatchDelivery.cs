@@ -4,7 +4,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace HappyMix.Infrastructure.Persistence.Migrations;
 
-/// <summary>How each person hears about new episodes (WatchDelivery; no row means a dashboard bell notice only).</summary>
+/// <summary>
+/// How each person hears about new episodes (WatchDelivery): Mode for their groups' lists (no row: the group's channel),
+/// PersonalMode for their own list (no row: the dashboard bell).
+/// </summary>
 [DbContext(typeof(HappyMixDbContext))]
 [Migration("20261219000400_AddWatchDelivery")]
 internal sealed class AddWatchDelivery : Migration
@@ -15,7 +18,8 @@ internal sealed class AddWatchDelivery : Migration
         CREATE TABLE WatchDelivery (
             UserId TEXT PRIMARY KEY NOT NULL,
             Mode INTEGER NOT NULL DEFAULT 0,
-            GuildId TEXT NULL
+            GuildId TEXT NULL,
+            PersonalMode INTEGER NOT NULL DEFAULT 0
         );
         """);
 
