@@ -76,4 +76,20 @@
 <data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: вышла {1}. {2}</value></data>
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Ваша группа **{0}** на сервере **{1}** смотрит этот тайтл.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>Он в вашем списке просмотра.</value></data>
+<data name="Watch_DeliveryLabel" xml:space="preserve"><value>Мои уведомления о новых сериях</value></data>
+<data name="Watch_Delivery_GroupChannel" xml:space="preserve"><value>В канале группы</value></data>
+<data name="Watch_Delivery_Dm" xml:space="preserve"><value>Личное сообщение в Discord</value></data>
+<data name="Watch_Delivery_Off" xml:space="preserve"><value>Выключено</value></data>
+<data name="Watch_DeliverySaved_GroupChannel" xml:space="preserve"><value>Новые серии теперь будут приходить вам в канал группы.</value></data>
+<data name="Watch_DeliverySaved_Dm" xml:space="preserve"><value>Новые серии теперь будут приходить вам в личные сообщения Discord.</value></data>
+<data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>Уведомления о новых сериях для вас выключены.</value></data>
+<data name="Watch_ReleaseChannel" xml:space="preserve"><value>📺 **{0}**: вышла {1} для **{2}**. {3}</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Этот выбор видите только вы, и он действует для списков всех ваших групп. В канале группы бот упомянет вас в одной публикации на серию; если у группы нет канала, серия появится в колокольчике на панели.</value></data>
+<data name="Watch_PersonalDeliveryHelp" xml:space="preserve"><value>Только для названий из вашего списка, которые не отслеживает ни одна из ваших групп.</value></data>
+<data name="Watch_PersonalDelivery_Bell" xml:space="preserve"><value>Колокольчик на панели</value></data>
+<data name="Watch_PersonalDelivery_DmAndBell" xml:space="preserve"><value>Колокольчик и личное сообщение в Discord</value></data>
+<data name="Watch_PersonalDelivery_Off" xml:space="preserve"><value>Выключено</value></data>
+<data name="Watch_PersonalDeliverySaved_Bell" xml:space="preserve"><value>Новые серии из вашего списка теперь будут появляться только в колокольчике на панели.</value></data>
+<data name="Watch_PersonalDeliverySaved_DmAndBell" xml:space="preserve"><value>Новые серии из вашего списка теперь будут появляться в колокольчике на панели и в личных сообщениях Discord.</value></data>
+<data name="Watch_PersonalDeliverySaved_Off" xml:space="preserve"><value>Уведомления для вашего списка выключены.</value></data>
 </root>

@@ -2318,3 +2318,69 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     });
     open();
 })();
+
+// Brackets: lines from each series to the one its winner plays next, drawn over the bracket and redrawn when it changes size.
+(() => {
+    const brackets = document.querySelectorAll("[data-bracket]");
+    if (!brackets.length) return;
+    const svgNs = "http://www.w3.org/2000/svg";
+    function closeBets() { for (const open of document.querySelectorAll("details.hm-bk__bet[open]")) open.open = false; }
+    const draw = (bracket) => {
+        bracket.querySelector(":scope > .hm-bk__lines")?.remove();
+        const svg = document.createElementNS(svgNs, "svg");
+        svg.classList.add("hm-bk__lines");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("width", bracket.scrollWidth);
+        svg.setAttribute("height", bracket.scrollHeight);
+        const box = bracket.getBoundingClientRect();
+        const at = (element) => {
+            const rect = element.getBoundingClientRect();
+            return { left: rect.left - box.left + bracket.scrollLeft, right: rect.right - box.left + bracket.scrollLeft,
+                top: rect.top - box.top + bracket.scrollTop, bottom: rect.bottom - box.top + bracket.scrollTop };
+        };
+        // The middle of the two team rows, so the meta line under them doesn't pull the line down.
+        const middle = (match) => {
+            const teams = match.querySelectorAll(".hm-bk__team");
+            return teams.length ? (at(teams[0]).top + at(teams[teams.length - 1]).bottom) / 2 : (at(match).top + at(match).bottom) / 2;
+        };
+        for (const match of bracket.querySelectorAll("[data-prev]")) {
+            const to = at(match);
+            const y2 = middle(match);
+            for (const id of match.dataset.prev.split(" ").filter(Boolean)) {
+                const before = bracket.querySelector(`[data-match="${CSS.escape(id)}"]`);
+                if (!before) continue;
+                const from = at(before);
+                if (from.right > to.left) continue;
+                const y1 = middle(before);
+                const x = from.right + (to.left - from.right) / 2;
+                const path = document.createElementNS(svgNs, "path");
+                path.setAttribute("d", `M${from.right} ${y1}H${x}V${y2}H${to.left}`);
+                svg.append(path);
+            }
+        }
+        bracket.prepend(svg);
+    };
+    const observer = new ResizeObserver((entries) => { for (const entry of entries) draw(entry.target); });
+    for (const bracket of brackets) {
+        observer.observe(bracket);
+        draw(bracket);
+        // Logos arrive later and can change row heights.
+        bracket.addEventListener("load", () => draw(bracket), true);
+        // One bet form open at a time, under its button (it stays on screen); a click elsewhere or scrolling closes it.
+        bracket.addEventListener("toggle", (event) => {
+            const details = event.target;
+            if (!details.matches?.("details.hm-bk__bet") || !details.open) return;
+            for (const other of document.querySelectorAll("details.hm-bk__bet[open]")) if (other !== details) other.open = false;
+            const form = details.querySelector(".hm-bk__betform");
+            const button = details.querySelector("summary").getBoundingClientRect();
+            const width = form.offsetWidth, height = form.offsetHeight;
+            form.style.left = `${Math.max(8, Math.min(button.right - width, innerWidth - width - 8))}px`;
+            form.style.top = `${button.bottom + 6 + height > innerHeight - 8 ? Math.max(8, button.top - height - 6) : button.bottom + 6}px`;
+            form.querySelector("input[name=amount]")?.focus({ preventScroll: true });
+        }, true);
+        bracket.addEventListener("scroll", closeBets, { passive: true });
+    }
+    document.addEventListener("click", (event) => { if (!event.target.closest?.(".hm-bk__bet")) closeBets(); });
+    addEventListener("scroll", closeBets, { passive: true });
+    addEventListener("keydown", (event) => { if (event.key === "Escape") closeBets(); });
+})();

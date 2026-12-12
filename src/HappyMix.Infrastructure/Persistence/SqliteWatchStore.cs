@@ -71,6 +71,31 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
                 """).ToListAsync(cancellationToken)).Select(ToItem).ToArray();
     }
 
+    public async Task<IReadOnlyDictionary<ulong, EpisodeDelivery>> DeliveriesAsync(IEnumerable<ulong> userIds, CancellationToken cancellationToken = default)
+    {
+        var wanted = userIds.ToHashSet();
+        if (wanted.Count == 0)
+            return new Dictionary<ulong, EpisodeDelivery>();
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<DeliveryRow>($"SELECT UserId, Mode, GuildId, PersonalMode FROM WatchDelivery").ToListAsync(cancellationToken))
+            .Select(row => new EpisodeDelivery(ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
+                Enum.IsDefined((EpisodeDeliveryMode)row.Mode) ? (EpisodeDeliveryMode)row.Mode : EpisodeDeliveryMode.GroupChannel,
+                row.GuildId is { } guild ? ulong.Parse(guild, CultureInfo.InvariantCulture) : null,
+                Enum.IsDefined((PersonalEpisodeMode)row.PersonalMode) ? (PersonalEpisodeMode)row.PersonalMode : PersonalEpisodeMode.Bell))
+            .Where(delivery => wanted.Contains(delivery.UserId)).ToDictionary(delivery => delivery.UserId);
+    }
+
+    public async Task SaveDeliveryAsync(EpisodeDelivery delivery, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO WatchDelivery (UserId, Mode, GuildId, PersonalMode) VALUES ({delivery.UserId.ToString(CultureInfo.InvariantCulture)}, {(int)delivery.Mode},
+                {delivery.GuildId?.ToString(CultureInfo.InvariantCulture)}, {(int)delivery.Personal})
+            ON CONFLICT(UserId) DO UPDATE SET Mode = excluded.Mode, GuildId = COALESCE(excluded.GuildId, WatchDelivery.GuildId),
+                PersonalMode = excluded.PersonalMode
+            """, cancellationToken);
+    }
+
     public async Task<IReadOnlyDictionary<Guid, WatchNotify>> NotifyAsync(IEnumerable<Guid> itemIds, CancellationToken cancellationToken = default)
     {
         var wanted = itemIds.ToHashSet();
@@ -106,6 +131,8 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
+
+    private sealed record DeliveryRow(string UserId, int Mode, string? GuildId, int PersonalMode);
 
     private sealed record NotifyRow(string ItemId, int Off, int DelayDays, int? AtMinute);
 

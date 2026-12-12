@@ -38,8 +38,40 @@ public sealed record WatchNotify(bool Off = false, int DelayDays = 0, int? AtMin
     public const int MaxDelayDays = 14;
 }
 
+/// <summary>
+/// How a person hears about new episodes on their groups' lists: a mention in the group's channel (the default; a group
+/// without a channel gives only the dashboard bell), a Discord DM, or not at all. Everything but Off also leaves a bell
+/// notice on the dashboard.
+/// </summary>
+public enum EpisodeDeliveryMode
+{
+    GroupChannel = 0,
+    Dm = 1,
+    Off = 2
+}
+
+/// <summary>How a person hears about new episodes on their personal list: the dashboard bell (the default), a DM as well, or not at all.</summary>
+public enum PersonalEpisodeMode
+{
+    Bell = 0,
+    DmAndBell = 1,
+    Off = 2
+}
+
+/// <summary>
+/// A person's choices for group lists and for their personal list; <paramref name="GuildId"/> is the server whose bell
+/// gets notices of their personal list.
+/// </summary>
+public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.GroupChannel, ulong? GuildId = null,
+    PersonalEpisodeMode Personal = PersonalEpisodeMode.Bell);
+
 public interface IWatchStore
 {
+    /// <summary>The saved choices of these people; anyone missing keeps the default.</summary>
+    Task<IReadOnlyDictionary<ulong, EpisodeDelivery>> DeliveriesAsync(IEnumerable<ulong> userIds, CancellationToken cancellationToken = default);
+
+    Task SaveDeliveryAsync(EpisodeDelivery delivery, CancellationToken cancellationToken = default);
+
     /// <summary>Series and anime with a catalog entry, planned or being watched, on every list (groups' and personal).</summary>
     Task<IReadOnlyList<WatchItem>> ListFollowedAsync(CancellationToken cancellationToken = default);
 

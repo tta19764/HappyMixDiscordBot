@@ -100,26 +100,33 @@ public sealed partial class DashboardController
         return CoinsBack(guildId, "penalties", "success", text[posted ? "Coins_PenaltyPosted" : "Coins_PenaltyNotPosted", target.DisplayName, amount].Value);
     }
 
-    /// <summary>A bet on a series of the server's esports week that hasn't started.</summary>
+    /// <summary>
+    /// A bet on a series that hasn't started: one of the server's esports week, or one of a bracket (read from the
+    /// provider, so the teams and start time are its own). Goes back to where the form was (the week or the bracket).
+    /// </summary>
     [HttpPost("/esports/{guildId}/bet")]
-    public async Task<IActionResult> Bet(ulong guildId, string game, long matchId, long teamId, long amount)
+    public async Task<IActionResult> Bet(ulong guildId, string game, long matchId, long teamId, long amount, string? returnUrl,
+        [FromServices] HappyMix.Application.Abstractions.Esports.IEsportsTeamHistory history)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
-        string back = $"/esports/{guildId}/{(EsportsPage.Games.Any(item => item.Slug == game) ? game : EsportsPage.Games[0].Slug)}";
+        var chosen = EsportsPage.Games.FirstOrDefault(item => item.Slug == game) is { Slug: not null } known ? known : EsportsPage.Games[0];
+        string back = $"/esports/{guildId}/{chosen.Slug}";
+        string to = returnUrl is { Length: > 0 } && Url.IsLocalUrl(returnUrl) && returnUrl.StartsWith(back, StringComparison.Ordinal) ? returnUrl : back + "#week";
         var week = (await sender.Send(new GetEsportsWeekQuery(guildId, options.Value.TimeZoneId), HttpContext.RequestAborted)).Value;
-        if (week.Matches.FirstOrDefault(match => match.Id == matchId) is not { } series)
+        if ((week.Matches.FirstOrDefault(match => match.Id == matchId && match.Game == chosen.Game)
+             ?? await history.GetMatchAsync(chosen.Game, matchId, HttpContext.RequestAborted)) is not { } series)
         {
             TempData["EsportsBetMessage"] = text["Coins_BetsClosed"].Value;
             TempData["EsportsBetKind"] = "error";
-            return Redirect(back + "#week");
+            return Redirect(to);
         }
         var placed = await sender.Send(new PlaceBetCommand(guildId, member.Id, series, teamId, amount), HttpContext.RequestAborted);
         TempData["EsportsBetMessage"] = placed.IsSuccess
             ? text["Coins_BetPlaced", amount, series.Opponents.First(team => team.Id == teamId).Name].Value
             : text.Message(placed.Error.Description).Value;
         TempData["EsportsBetKind"] = placed.IsSuccess ? "success" : "error";
-        return Redirect(back + "#week");
+        return Redirect(to);
     }
 
     [HttpGet("/settings/{guildId}/coins")]

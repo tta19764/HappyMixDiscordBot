@@ -1,6 +1,7 @@
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Watch;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
@@ -11,12 +12,15 @@ using Quartz;
 namespace HappyMix.Bot.Jobs;
 
 /// <summary>
-/// Every 30 minutes, tells people about new episodes of the series and anime on their watchlists: a DM to each member of
-/// a group whose list has the title (and a bell notice in that server), and a DM to the owner of a personal list that no
-/// group of theirs already covers. Each list chooses how long after the release it hears (for a later dub, say).
+/// Every 30 minutes, tells people about new episodes of the series and anime on their watchlists: each member of a group
+/// whose list has the title, and the owner of a personal list that no group of theirs already covers. Each person chooses
+/// how, separately for group lists (<see cref="EpisodeDeliveryMode"/>: mentioned in one post in the group's channel, the
+/// default; a Discord DM; or nothing) and for their personal list (<see cref="PersonalEpisodeMode"/>: the dashboard bell,
+/// the default; the bell and a DM; or nothing). Everyone not off also gets a dashboard bell notice.
+/// Each list chooses how long after the release it hears (for a later dub, say).
 /// </summary>
 [DisallowConcurrentExecution]
-internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IOptions<CommunityDefaults> community,
+internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IWatchStore store, PollMessages groupChannels, IOptions<CommunityDefaults> community,
     IOptions<PandaScoreOptions> zones, DashboardNotices notices, ILogger<WatchReleasesJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
@@ -28,6 +32,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
         if (releases.IsFailure)
             return;
         string language = community.Value.LanguageCode;
+        var deliveries = await store.DeliveriesAsync(releases.Value.SelectMany(release => release.Audience).Distinct(), cancel);
         var told = new HashSet<(ulong User, string? Source, string? Id, int Season, int Episode)>();
         foreach (var release in releases.Value)
         {
@@ -40,15 +45,48 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                 : NotificationText.Get(language, "Watch_ReleaseMine");
             string text = NotificationText.Get(language, "Watch_ReleaseDm", Format.Sanitize(item.Title), episode, where)
                 + (item.Url is { } url ? $"\n<{url}>" : "");
+            var mention = new List<ulong>();
             foreach (ulong user in release.Audience)
             {
                 if (!told.Add((user, item.Source, item.ExternalId, release.Episode.Season, release.Episode.Number)))
                     continue;
-                await SendAsync(user, text, cancel);
-                if (item.GuildId != 0)
-                    await notices.AddAsync(item.GuildId, user, "EpisodeOut", [item.Title, episode], $"/groups/{item.GuildId}/{item.GroupId}#watchlist",
+                var delivery = deliveries.GetValueOrDefault(user) ?? new EpisodeDelivery(user);
+                bool personal = item.GuildId == 0;
+                if (personal ? delivery.Personal == PersonalEpisodeMode.Off : delivery.Mode == EpisodeDeliveryMode.Off)
+                    continue;
+                if (personal ? delivery.Personal == PersonalEpisodeMode.DmAndBell : delivery.Mode == EpisodeDeliveryMode.Dm)
+                    await SendAsync(user, text, cancel);
+                else if (!personal)
+                    mention.Add(user);
+                // A personal list has no server: its bell is the one where the person chose, or else the first they share with the bot.
+                ulong guild = item.GuildId != 0 ? item.GuildId
+                    : delivery.GuildId is { } chosen && discord.GetGuild(chosen)?.GetUser(user) is not null ? chosen
+                    : discord.Guilds.OrderBy(server => server.Id).FirstOrDefault(server => server.GetUser(user) is not null)?.Id ?? 0;
+                if (guild != 0)
+                    await notices.AddAsync(guild, user, "EpisodeOut", [item.Title, episode],
+                        item.GuildId != 0 ? $"/groups/{item.GuildId}/{item.GroupId}#watchlist" : $"/profile/{guild}/watch#watchlist",
                         $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", cancel);
             }
+            if (mention.Count > 0 && release.GroupName is { } groupName)
+                await PostToGroupAsync(item, NotificationText.Get(language, "Watch_ReleaseChannel", Format.Sanitize(item.Title), episode,
+                    Format.Sanitize(groupName), string.Join(' ', mention.Select(user => MentionUtils.MentionUser(user))))
+                    + (item.Url is { } link ? $"\n<{link}>" : ""), mention, cancel);
+        }
+    }
+
+    /// <summary>One post in the group's notification channel, pinging only the people who chose it; no channel, no post.</summary>
+    private async Task PostToGroupAsync(WatchItem item, string text, List<ulong> people, CancellationToken cancellationToken)
+    {
+        if (await groupChannels.GroupChannelAsync(item.GuildId, item.GroupId) is not { } channelId || discord.GetChannel(channelId) is not IMessageChannel channel)
+            return;
+        try
+        {
+            await channel.SendMessageAsync(text, allowedMentions: new AllowedMentions { UserIds = people },
+                options: new RequestOptions { CancelToken = cancellationToken });
+        }
+        catch (Discord.Net.HttpException error)
+        {
+            LogChannelNotSent(logger, channelId, error);
         }
     }
 
@@ -67,6 +105,9 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             LogNotSent(logger, recipient, error);
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Episode notice couldn't be posted in channel {ChannelId}")]
+    private static partial void LogChannelNotSent(ILogger logger, ulong channelId, Exception error);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Episode notice couldn't reach user {UserId}; their DMs may be closed")]
     private static partial void LogNotSent(ILogger logger, ulong userId, Exception error);

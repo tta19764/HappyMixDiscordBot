@@ -65,4 +65,7 @@
 <data name="Bracket_Playoffs" xml:space="preserve"><value>Плей-офф</value></data>
 <data name="Bracket_Round" xml:space="preserve"><value>Раунд {0}</value></data>
 <data name="Bracket_Tbd" xml:space="preserve"><value>Ещё неизвестно</value></data>
+<data name="Bracket_ThirdPlace" xml:space="preserve"><value>Матч за третье место</value></data>
+<data name="Bracket_Bet" xml:space="preserve"><value>Ставка</value></data>
+<data name="Bracket_Balance" xml:space="preserve"><value>У вас {0} монет.</value></data>
 </root>

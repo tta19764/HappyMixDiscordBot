@@ -65,4 +65,7 @@
 <data name="Bracket_Playoffs" xml:space="preserve"><value>Playoffs</value></data>
 <data name="Bracket_Round" xml:space="preserve"><value>Round {0}</value></data>
 <data name="Bracket_Tbd" xml:space="preserve"><value>To be decided</value></data>
+<data name="Bracket_ThirdPlace" xml:space="preserve"><value>Third place match</value></data>
+<data name="Bracket_Bet" xml:space="preserve"><value>Bet</value></data>
+<data name="Bracket_Balance" xml:space="preserve"><value>You have {0} coins.</value></data>
 </root>

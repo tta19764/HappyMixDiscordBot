@@ -22,15 +22,19 @@ internal sealed class PreviewPandaScore : DelegatingHandler
         (1699, "Natus Vincere", "NAVI"), (129904, "Tundra Esports", "Tundra"), (1657, "Team Liquid", "Liquid"), (132557, "Monte", "Monte")
     ];
 
-    /// <summary>The sample series: id, game path, name, status, start offset in hours, teams, winner, score, tournament, earlier series.</summary>
+    /// <summary>
+    /// The sample series: id, game path, name, status, start offset in hours, teams, winner, score, tournament, and the
+    /// series it follows (a negative id: its loser). The quarterfinals start in another order than the bracket pairs them.
+    /// </summary>
     private static readonly (long Id, string Game, string Name, string Status, double Hours, long[] Teams, long? Winner, int[] Score, long Tournament, long[] Previous)[] Series =
     [
         (910_001, "csgo", "Quarterfinal 1", "finished", -50, [3216, 3212], 3216, [2, 1], Major, []),
-        (910_002, "csgo", "Quarterfinal 2", "finished", -47, [124530, 3240], 124530, [2, 0], Major, []),
-        (910_003, "csgo", "Quarterfinal 3", "finished", -26, [3455, 3210], 3455, [2, 1], Major, []),
+        (910_002, "csgo", "Quarterfinal 2", "finished", -47, [3455, 3210], 3455, [2, 1], Major, []),
+        (910_003, "csgo", "Quarterfinal 3", "finished", -26, [124530, 3240], 124530, [2, 0], Major, []),
         (910_004, "csgo", "Quarterfinal 4", "finished", -23, [136955, 131441], 136955, [2, 1], Major, []),
-        (910_005, "csgo", "Semifinal 1", "running", -0.5, [3216, 124530], null, [1, 0], Major, [910_001, 910_002]),
-        (910_006, "csgo", "Semifinal 2", "not_started", 5, [3455, 136955], null, [], Major, [910_003, 910_004]),
+        (910_005, "csgo", "Semifinal 1", "running", -0.5, [3216, 124530], null, [1, 0], Major, [910_001, 910_003]),
+        (910_006, "csgo", "Semifinal 2", "not_started", 5, [3455, 136955], null, [], Major, [910_002, 910_004]),
+        (910_008, "csgo", "3rd place decider", "not_started", 26, [], null, [], Major, [-910_005, -910_006]),
         (910_007, "csgo", "Grand final", "not_started", 30, [], null, [], Major, [910_005, 910_006]),
         (920_001, "dota2", "Group stage", "finished", -20, [1699, 1657], 1657, [0, 2], DreamLeague, []),
         (920_002, "dota2", "Group stage", "not_started", 22, [1699, 129904], null, [], DreamLeague, [])
@@ -101,7 +105,8 @@ internal sealed class PreviewPandaScore : DelegatingHandler
             ["results"] = new JsonArray(series.Teams.Select((team, index) => (JsonNode)new JsonObject
                 { ["team_id"] = team, ["score"] = series.Score.Length > index ? series.Score[index] : 0 }).ToArray()),
             ["winner_id"] = series.Winner, ["games"] = new JsonArray(), ["streams_list"] = new JsonArray(),
-            ["previous_matches"] = new JsonArray(series.Previous.Select(previous => (JsonNode)new JsonObject { ["match_id"] = previous, ["type"] = "winner" }).ToArray())
+            ["previous_matches"] = new JsonArray(series.Previous.Select(previous => (JsonNode)new JsonObject
+                { ["match_id"] = Math.Abs(previous), ["type"] = previous < 0 ? "loser" : "winner" }).ToArray())
         };
     }
 }

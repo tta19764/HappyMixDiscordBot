@@ -14,6 +14,9 @@ public sealed record WatchModel(ulong GuildId, Guid GroupId, WatchBoard Board, s
     public string ItemUrl(WatchItem item) => $"{Url}/{item.Id}";
     public bool Personal => BaseUrl is not null;
 
+    /// <summary>How the person viewing hears about new episodes, on group lists and on their own.</summary>
+    public EpisodeDelivery Delivery { get; init; } = new(0);
+
     /// <summary>For a personal list: which of the person's groups also track each title, and how far they are.</summary>
     public IReadOnlyDictionary<Guid, IReadOnlyList<string>> Trackers { get; init; } = new Dictionary<Guid, IReadOnlyList<string>>();
 }
@@ -102,7 +105,7 @@ public sealed partial class DashboardController
             .ThenBy(item => item.Entry.Item.Title, StringComparer.CurrentCultureIgnoreCase).ToArray();
 
         var mine = new WatchModel(guildId, personal, board, System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            TempData["WatchError"] as string, $"/profile/{guildId}/watch") { Trackers = trackers };
+            TempData["WatchError"] as string, $"/profile/{guildId}/watch") { Trackers = trackers, Delivery = await EpisodeDeliveryOfAsync(actor.UserId) };
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("ProfileWatch", new ProfileWatchPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, mine, groups, shown,
             chosenGroup, chosenKind));
@@ -186,7 +189,42 @@ public sealed partial class DashboardController
     {
         var board = await sender.Send(new GetWatchlistQuery(actor, groupId), HttpContext.RequestAborted);
         return board.IsFailure ? null : new WatchModel(guildId, groupId, board.Value,
-            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, TempData["WatchError"] as string);
+            System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, TempData["WatchError"] as string)
+            { Delivery = await EpisodeDeliveryOfAsync(actor.UserId) };
+    }
+
+    private async Task<EpisodeDelivery> EpisodeDeliveryOfAsync(ulong userId) =>
+        (await HttpContext.RequestServices.GetRequiredService<IWatchStore>().DeliveriesAsync([userId], HttpContext.RequestAborted))
+            .GetValueOrDefault(userId) ?? new EpisodeDelivery(userId);
+
+    /// <summary>The viewer's own choice of how new-episode notices reach them; it covers every list they follow.</summary>
+    [HttpPost("/profile/{guildId}/episode-notices")]
+    public async Task<IActionResult> SaveEpisodeDelivery(ulong guildId, string? mode, bool personal, string? returnUrl, [FromServices] IWatchStore store)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        var current = await EpisodeDeliveryOfAsync(member.Id);
+        EpisodeDelivery changed;
+        string saved;
+        if (personal)
+        {
+            var choice = Enum.TryParse<PersonalEpisodeMode>(mode, out var parsed) && Enum.IsDefined(parsed) ? parsed : PersonalEpisodeMode.Bell;
+            changed = current with { Personal = choice, GuildId = guildId };
+            saved = text["Watch_PersonalDeliverySaved_" + choice].Value;
+        }
+        else
+        {
+            var choice = Enum.TryParse<EpisodeDeliveryMode>(mode, out var parsed) && Enum.IsDefined(parsed) ? parsed : EpisodeDeliveryMode.GroupChannel;
+            changed = current with { Mode = choice };
+            saved = text["Watch_DeliverySaved_" + choice].Value;
+        }
+        await store.SaveDeliveryAsync(changed, HttpContext.RequestAborted);
+        if (returnUrl is { Length: > 0 } && Url.IsLocalUrl(returnUrl) && returnUrl.StartsWith($"/groups/{guildId}/", StringComparison.Ordinal))
+        {
+            TempData["GroupBannerTitle"] = saved;
+            return Redirect(returnUrl);
+        }
+        return MyWatchRedirect(guildId, saved, null, returnUrl);
     }
 
     private RedirectResult WatchRedirect(ulong guildId, Guid groupId, string? success, string? error)
