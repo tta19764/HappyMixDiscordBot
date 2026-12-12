@@ -416,6 +416,12 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.4 episode notice choices, Liquipedia-style bracket, bets in the bracket
+
+- `WatchDelivery` (one row per person; no row: defaults): `EpisodeDeliveryMode` for group lists (`GroupChannel`: one post in the group's notification channel from `PollMessages.GroupChannelAsync`, mentioning only those who chose it; `Dm`; `Off`) and `PersonalEpisodeMode` for the personal list (`Bell`, `DmAndBell`, `Off`). Everyone not off also gets the bell notice; a personal list's bell goes to the server the choice was saved in. `POST /profile/{guild}/episode-notices` (`personal=true` for the personal list).
+- `BracketLayout` places each series at the middle of the winners that feed it (walking back from the grand final) and gives third place matches their own part. `_Bracket` draws columns with header bars; `dashboard.js` draws the lines (`data-match`, `data-prev`) and opens the bet form (`position: fixed`). `POST /esports/{guild}/bet` takes series outside the week from `IEsportsTeamHistory.GetMatchAsync` and a local `returnUrl`.
+- `PreviewSeeder` fills each part (groups, events, watchlists, coins, activity) only when missing.
+
 ### v0.2.3 Home, coins, episode notices, bracket, local preview
 
 - `/home/{guild}` (`DashboardHome`): the member's groups first (voice, next event, watchlist, `HomePage.GroupTabs` links), then esports this week, then server-wide pages. First in the Community side group; the server picker links there.
