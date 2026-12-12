@@ -141,6 +141,7 @@ public sealed partial class ActivityTracker(DiscordSocketClient discord, IActivi
             {
                 sessions[key] = (joined.Id, now);
                 occupied.TryAdd((guild.Id, joined.Id), now);
+                writes.Add(RunAsync(() => store.VoiceJoinedAsync(guild.Id, user.Id, now), guild.Id));
             }
         }
         return Task.WhenAll(writes);

@@ -42,10 +42,6 @@
 <data name="Notice_Title" xml:space="preserve"><value>Уведомления</value></data>
 <data name="Notice_TitleNew" xml:space="preserve"><value>Уведомления: новых {0}</value></data>
 <data name="Notice_None" xml:space="preserve"><value>Пока ничего.</value></data>
-<data name="Notice_JustNow" xml:space="preserve"><value>только что</value></data>
-<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} мин назад</value></data>
-<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} ч назад</value></data>
-<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. назад</value></data>
 <data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} присоединился к серверу и ждёт в очереди</value></data>
 <data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Временный участник {0} убран с сервера</value></data>
 <data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не удалось убрать временного участника {0}</value></data>

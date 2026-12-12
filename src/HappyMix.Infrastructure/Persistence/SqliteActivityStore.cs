@@ -28,6 +28,10 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         if (until <= from)
             return;
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO VoiceLast (GuildId, UserId, JoinedUtc, SeenUtc) VALUES ({Id(guildId)}, {Id(userId)}, NULL, {until.ToUnixTimeSeconds()})
+            ON CONFLICT (GuildId, UserId) DO UPDATE SET SeenUtc = MAX(COALESCE(SeenUtc, 0), excluded.SeenUtc)
+            """, cancellationToken);
         var at = from.ToUniversalTime();
         while (at < until)
         {
@@ -111,6 +115,26 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
             FROM ActivityDaily WHERE GuildId = {Id(guildId)} GROUP BY UserId
             """).ToListAsync(cancellationToken);
         return Totals(rows);
+    }
+
+    public async Task VoiceJoinedAsync(ulong guildId, ulong userId, DateTimeOffset at, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        long seconds = at.ToUnixTimeSeconds();
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO VoiceLast (GuildId, UserId, JoinedUtc, SeenUtc) VALUES ({Id(guildId)}, {Id(userId)}, {seconds}, {seconds})
+            ON CONFLICT (GuildId, UserId) DO UPDATE SET JoinedUtc = excluded.JoinedUtc, SeenUtc = MAX(COALESCE(SeenUtc, 0), excluded.SeenUtc)
+            """, cancellationToken);
+    }
+
+    public async Task<IReadOnlyDictionary<ulong, LastVoice>> LastVoiceAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<VoiceLastRow>($"SELECT UserId, JoinedUtc, SeenUtc FROM VoiceLast WHERE GuildId = {Id(guildId)}")
+            .ToListAsync(cancellationToken);
+        return rows.ToDictionary(row => ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
+            row => new LastVoice(row.JoinedUtc is { } joined ? DateTimeOffset.FromUnixTimeSeconds(joined) : null,
+                row.SeenUtc is { } seen ? DateTimeOffset.FromUnixTimeSeconds(seen) : null));
     }
 
     public async Task<IReadOnlyList<ActivityTotal>> ChannelsAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default)
@@ -201,6 +225,8 @@ internal sealed class SqliteActivityStore(IDbContextFactory<HappyMixDbContext> f
         at is { } value ? value.UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "0000-00-00";
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
+
+    private sealed record VoiceLastRow(string UserId, long? JoinedUtc, long? SeenUtc);
 
     private sealed record TotalRow(string Id, long VoiceSeconds, long Messages, long LastUtc, long MutedSeconds);
 

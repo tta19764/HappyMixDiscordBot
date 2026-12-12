@@ -808,4 +808,8 @@
 <data name="Side_Community" xml:space="preserve"><value>Community</value></data>
 <data name="Side_Games" xml:space="preserve"><value>Games</value></data>
 <data name="Side_Me" xml:space="preserve"><value>Me</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>just now</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} min ago</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
 </root>

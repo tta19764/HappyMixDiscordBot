@@ -42,10 +42,6 @@
 <data name="Notice_Title" xml:space="preserve"><value>Notifications</value></data>
 <data name="Notice_TitleNew" xml:space="preserve"><value>Notifications: {0} new</value></data>
 <data name="Notice_None" xml:space="preserve"><value>Nothing yet.</value></data>
-<data name="Notice_JustNow" xml:space="preserve"><value>just now</value></data>
-<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} min ago</value></data>
-<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
-<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
 <data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} joined the server and waits in the queue</value></data>
 <data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Temporary member {0} was removed from the server</value></data>
 <data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Couldn’t remove temporary member {0}</value></data>

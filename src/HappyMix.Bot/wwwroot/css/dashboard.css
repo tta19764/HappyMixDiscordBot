@@ -3257,3 +3257,7 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-side__reorder-row { justify-content: flex-end; margin-bottom: calc(-1 * var(--hm-space-1)); }
 .hm-collapsed .hm-side__reorder-row { display: none; }
 .hm-settings-tabs { margin-bottom: var(--hm-space-5); }
+
+/* Discord's square game icon in the wide game picture box: the icon in the middle over a blurred copy of itself. */
+.hm-gthumb img.hm-gthumb__blur { filter: blur(6px) saturate(1.2); transform: scale(1.3); opacity: .7; }
+.hm-gthumb img.hm-gthumb__icon { inset: 12% auto; left: 50%; width: auto; height: 76%; aspect-ratio: 1; transform: translateX(-50%); object-fit: contain; border-radius: 4px; z-index: 2; }

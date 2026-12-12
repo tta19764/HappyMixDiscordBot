@@ -76,7 +76,7 @@
             }
             else
             {
-                <span>@T["Card_NotInVoice"]</span>
+                <span>@(TimeAgo.Voice(Model.LastVoice, T) ?? T["Card_NeverInVoice"].Value)</span>
             }
         </li>
     </ul>

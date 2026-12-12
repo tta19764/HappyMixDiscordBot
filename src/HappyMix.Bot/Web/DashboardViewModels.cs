@@ -374,6 +374,27 @@ public sealed record SideNavGroup(string Key, string Label, SideNavLink[] Links,
 /// The side panel's links and the order each person put them in. The order is kept per browser in a cookie, like the
 /// theme: keys joined by dots (a comma would split the cookie). Links missing from it (new ones, or never moved) keep their default place.
 /// </summary>
+/// <summary>"just now", "5 min ago", "3 h ago", "2 d ago".</summary>
+public static class TimeAgo
+{
+    public static string Format(DateTimeOffset at, Microsoft.Extensions.Localization.IStringLocalizer text, DateTimeOffset? now = null) =>
+        ((now ?? DateTimeOffset.UtcNow) - at) switch
+        {
+            { TotalMinutes: < 1 } => text["Notice_JustNow"].Value,
+            { TotalHours: < 1 } span => text["Notice_MinutesAgo", (int)span.TotalMinutes].Value,
+            { TotalDays: < 1 } span => text["Notice_HoursAgo", (int)span.TotalHours].Value,
+            var span => text["Notice_DaysAgo", (int)span.TotalDays].Value
+        };
+
+    /// <summary>"Joined voice 2 d ago", or "Last in voice …" when only the time seen is known; null when never seen there.</summary>
+    public static string? Voice(HappyMix.Application.Abstractions.Activity.LastVoice? last, Microsoft.Extensions.Localization.IStringLocalizer text) => last switch
+    {
+        { Joined: { } joined } => text["Card_JoinedVoice", Format(joined, text)].Value,
+        { Seen: { } seen } => text["Card_LastInVoice", Format(seen, text)].Value,
+        _ => null
+    };
+}
+
 public static class SideNavOrder
 {
     public const string Cookie = "hm_nav";

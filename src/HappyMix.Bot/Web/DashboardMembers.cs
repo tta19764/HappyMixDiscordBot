@@ -33,7 +33,7 @@ public sealed record MembersPage(ulong GuildId, string GuildName, bool CanConfig
 
 /// <summary>One member on the Members → Overview tab.</summary>
 public sealed record MemberOverviewRow(MemberProfile Profile, bool Admin, HappyMix.Application.Activity.MemberTier Tier, IReadOnlyList<TitleBadge> Titles,
-    string? Game, DateTimeOffset? GameSince, string? Voice, Discord.UserStatus Status)
+    string? Game, DateTimeOffset? GameSince, string? Voice, Discord.UserStatus Status, HappyMix.Application.Abstractions.Activity.LastVoice? LastVoice = null)
 {
     public bool Online => Status is not (Discord.UserStatus.Offline or Discord.UserStatus.Invisible);
 
@@ -161,12 +161,14 @@ public sealed partial class DashboardController
         var ranked = people.Where(profile => !membership.Temporary.Contains(profile.Id)).Select(profile => profile.Id).ToArray();
         var board = (await sender.Send(new HappyMix.Application.Activity.GetLeaderboardQuery(guildId, ranked, options.Value.TimeZoneId), cancel)).Value;
         var titles = (await sender.Send(new HappyMix.Application.Activity.GetMemberTitlesQuery(guildId, null), cancel)).Value;
+        var lastVoice = await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Activity.IActivityStore>().LastVoiceAsync(guildId, cancel);
         var rows = people.Select(profile =>
         {
             var user = guild?.GetUser(profile.Id);
             var game = playing.GetValueOrDefault(profile.Id);
             return new MemberOverviewRow(profile, user?.GuildPermissions.Administrator == true || guild?.OwnerId == profile.Id, membership.Tier(profile.Id),
-                Titles(board, titles, profile.Id), game?.Game, game?.Started, user?.VoiceChannel?.Name, user?.Status ?? Discord.UserStatus.Offline);
+                Titles(board, titles, profile.Id), game?.Game, game?.Started, user?.VoiceChannel?.Name, user?.Status ?? Discord.UserStatus.Offline,
+                lastVoice.GetValueOrDefault(profile.Id));
         });
         return membership.Order(rows.OrderBy(row => row.Online ? 0 : 1).ThenBy(row => row.Profile.DisplayName, StringComparer.CurrentCultureIgnoreCase),
             row => row.Profile.Id).ToArray();

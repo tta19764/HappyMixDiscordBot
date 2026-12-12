@@ -70,7 +70,8 @@ public enum FreeState { NoData, FreeNow, Later, NotToday }
 
 /// <summary>What the member card and a member's page show about someone right now.</summary>
 public sealed record MemberNow(ulong GuildId, MemberProfile Profile, bool Admin, bool IsMe, FreeState Free, TimeOnly? FreeAt, bool FreeTomorrow,
-    string? Game, DateTimeOffset? GameSince, string? VoiceChannel, IReadOnlyList<TitleBadge> Titles)
+    string? Game, DateTimeOffset? GameSince, string? VoiceChannel, IReadOnlyList<TitleBadge> Titles,
+    HappyMix.Application.Abstractions.Activity.LastVoice? LastVoice = null)
 {
     public string ProfileUrl => IsMe ? $"/profile/{GuildId}" : $"/members/{GuildId}/{Profile.Id}";
 }
@@ -170,7 +171,9 @@ public sealed partial class DashboardController
         // The merged Steam + Discord game; nothing for someone who chose not to show what they play.
         var playing = await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Live.IPlayTimelineStore>().GetNowAsync(userId);
         var now = new MemberNow(guildId, profile, user?.GuildPermissions.Administrator == true, userId == viewerId, free, freeAt, tomorrow,
-            playing?.Game, playing?.Started, user?.VoiceChannel?.Name, Titles(board, titles, userId));
+            playing?.Game, playing?.Started, user?.VoiceChannel?.Name, Titles(board, titles, userId),
+            user?.VoiceChannel is null ? (await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Activity.IActivityStore>()
+                .LastVoiceAsync(guildId, cancel)).GetValueOrDefault(userId) : null);
         return (now, board);
     }
 
