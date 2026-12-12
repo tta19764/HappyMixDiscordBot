@@ -163,7 +163,7 @@
 
         @if (history.Bracket is { } bracket)
         {
-            <partial name="_Bracket" model="new BracketModel(bracket, teamId, Model.TimeZone)" />
+            <partial name="_Bracket" model="new BracketModel(bracket, teamId, Model.TimeZone, Model.GuildId, Model.Bets)" />
         }
 
         <section class="hm-card hm-stack" aria-labelledby="tournaments-title">

@@ -3266,22 +3266,53 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-gthumb img.hm-gthumb__icon { inset: 12% auto; left: 50%; width: auto; height: 76%; aspect-ratio: 1; transform: translateX(-50%); object-fit: contain; border-radius: 4px; z-index: 2; }
 
 /* Esports → tournament bracket: parts (upper, lower, final) of rounds side by side, scrolled sideways on small screens. */
-.hm-bracket { display: grid; gap: var(--hm-space-5); overflow-x: auto; padding-bottom: var(--hm-space-2); }
-.hm-bracket__part h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--hm-text-muted); }
-.hm-bracket__rounds { display: flex; gap: var(--hm-space-4); align-items: stretch; }
-.hm-bracket__round { display: flex; flex-direction: column; justify-content: space-around; gap: var(--hm-space-3); min-width: 12.5rem; }
-.hm-bracket__round-title { font-size: var(--hm-fs-xs); color: var(--hm-text-muted); }
-.hm-bracket__match { display: grid; gap: 2px; padding: var(--hm-space-2); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm, 6px); background: var(--hm-surface-2); }
-.hm-bracket__match.is-ours { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
-.hm-bracket__match.is-live { border-color: var(--hm-danger); }
-.hm-bracket__team { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.hm-bracket__team img { width: 18px; height: 18px; object-fit: contain; flex: none; }
-.hm-bracket__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hm-bracket__team.is-won .hm-bracket__name { font-weight: 700; }
-.hm-bracket__team.is-lost { opacity: .55; }
-.hm-bracket__team.is-us .hm-bracket__name { color: var(--hm-gold, #d4a72c); font-weight: 700; }
-.hm-bracket__score { font-variant-numeric: tabular-nums; }
-.hm-bracket__when { color: var(--hm-text-muted); font-size: var(--hm-fs-xs); }
+/* Bracket: a column per round under a header bar; series are two team rows with a score cell, lines drawn by dashboard.js. */
+.hm-bk { position: relative; display: grid; gap: var(--hm-space-3); overflow-x: auto; padding-bottom: var(--hm-space-2); }
+.hm-bk__lines { position: absolute; inset: 0 auto auto 0; pointer-events: none; overflow: visible; }
+.hm-bk__lines path { fill: none; stroke: var(--hm-text-muted); stroke-opacity: .55; stroke-width: 1.5; }
+.hm-bk__part { margin: var(--hm-space-2) 0 0; font-size: var(--hm-fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--hm-text-muted); }
+.hm-bk__row { display: flex; align-items: stretch; gap: var(--hm-space-6, 2.5rem); width: max-content; }
+.hm-bk__col { display: flex; flex-direction: column; gap: var(--hm-space-3); width: 15.5rem; flex: none; }
+.hm-bk__head { padding: .45rem var(--hm-space-3); border-radius: var(--hm-radius-sm, 6px); background: var(--hm-surface-2); border: 1px solid var(--hm-border);
+    text-align: center; font-weight: 600; font-size: var(--hm-fs-sm); }
+.hm-bk__col--end { position: relative; }
+.hm-bk__third { position: absolute; left: 0; right: 0; top: calc(50% + 6rem); display: grid; gap: var(--hm-space-3); }
+.hm-bk__row:has(.hm-bk__third) { min-height: 24rem; }
+.hm-bk__slots { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: var(--hm-space-3); }
+.hm-bk__col--end .hm-bk__slots { justify-content: space-around; }
+.hm-bk__match { position: relative; z-index: 1; display: grid; border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm, 6px);
+    background: var(--hm-surface-2); }
+.hm-bk__match.is-ours { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
+.hm-bk__match.is-live { border-color: var(--hm-danger); }
+.hm-bk__team { display: grid; grid-template-columns: 1.75rem 1fr 2.25rem; align-items: center; min-height: 2.4rem; }
+.hm-bk__team + .hm-bk__team { border-top: 1px solid var(--hm-border); }
+.hm-bk__logo { display: grid; place-items: center; padding-left: var(--hm-space-2); }
+.hm-bk__logo img { width: 22px; height: 22px; object-fit: contain; }
+.hm-bk__name { min-width: 0; padding: 0 var(--hm-space-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-bk__score { align-self: stretch; display: grid; place-items: center; background: color-mix(in srgb, var(--hm-text) 6%, transparent);
+    font-variant-numeric: tabular-nums; }
+.hm-bk__team:first-child .hm-bk__score { border-top-right-radius: inherit; }
+.hm-bk__team.is-won .hm-bk__name, .hm-bk__team.is-won .hm-bk__score { font-weight: 700; }
+.hm-bk__team.is-lost .hm-bk__name, .hm-bk__team.is-lost .hm-bk__score, .hm-bk__team.is-lost .hm-bk__logo { opacity: .55; }
+.hm-bk__team.is-tbd .hm-bk__name { color: var(--hm-text-muted); font-style: italic; }
+.hm-bk__team.is-us .hm-bk__name { color: var(--hm-gold, #d4a72c); }
+.hm-bk__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; padding: .3rem var(--hm-space-2); border-top: 1px solid var(--hm-border);
+    color: var(--hm-text-muted); font-size: var(--hm-fs-xs); }
+.hm-bk__meta:has(> :only-child:empty), .hm-bk__meta:empty { display: none; }
+.hm-bk__mybet { display: inline-flex; align-items: center; gap: .25rem; color: var(--hm-gold, #d4a72c); }
+.hm-bk__mybet .hm-icon { width: 1em; height: 1em; }
+.hm-bk__bet { margin-left: auto; position: relative; }
+.hm-bk__bet > summary { list-style: none; padding: .1rem .5rem; min-height: 0; font-size: var(--hm-fs-xs); }
+.hm-bk__bet > summary::-webkit-details-marker { display: none; }
+.hm-bk__bet[open] > summary { color: var(--hm-gold, #d4a72c); }
+/* Fixed, placed by dashboard.js under its button, so the bracket's scroll box doesn't cut it off. */
+.hm-bk__betform { position: fixed; z-index: 50; width: 16rem; padding: var(--hm-space-3); border: 1px solid var(--hm-border);
+    border-radius: var(--hm-radius-sm, 6px); background: var(--hm-surface); box-shadow: 0 8px 24px rgb(0 0 0 / .35); color: var(--hm-text); font-size: var(--hm-fs-sm);
+    gap: var(--hm-space-2); }
+.hm-bk__betform .hm-help { margin: 0; }
+.hm-bk__betform .hm-row { flex-wrap: nowrap; gap: var(--hm-space-2); }
+.hm-bk__betform .hm-input { min-width: 0; flex: 1; }
+.hm-bk__pick { display: grid; gap: .25rem; margin: 0; padding: 0; border: 0; }
 
 /* Coins: the balance, lists of changes, the shop, the leaderboard; bets under a series of the esports week. */
 .hm-coins__hero { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--hm-space-2) var(--hm-space-4); }
