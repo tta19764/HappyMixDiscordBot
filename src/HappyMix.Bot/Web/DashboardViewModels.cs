@@ -404,6 +404,7 @@ public static class SideNavOrder
     [
         new("community", "Side_Community",
         [
+            new("home", "home", "Home_Title", "overview"),
             new("members", "members", "Members_Title", "users"),
             new("availability", "availability", "Availability", "availability"),
             new("events", "events", "Events", "events"),

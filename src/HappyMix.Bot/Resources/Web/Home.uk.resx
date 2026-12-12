@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Home_Title" xml:space="preserve"><value>Головна</value></data>
+<data name="Home_Lead" xml:space="preserve"><value>Ваші групи, найближчі матчі та все інше на цьому сервері — в одному місці.</value></data>
+<data name="Home_Groups" xml:space="preserve"><value>Мої групи</value></data>
+<data name="Home_AllGroups" xml:space="preserve"><value>Усі групи</value></data>
+<data name="Home_NoGroups" xml:space="preserve"><value>Ви ще не в жодній групі.</value></data>
+<data name="Home_FindGroup" xml:space="preserve"><value>Знайдіть або створіть</value></data>
+<data name="Home_Members" xml:space="preserve"><value>Учасників: {0}</value></data>
+<data name="Home_InVoiceCount" xml:space="preserve"><value>{0} у голосовому</value></data>
+<data name="Home_NobodyInVoice" xml:space="preserve"><value>Нікого в голосовому</value></data>
+<data name="Home_NoEvent" xml:space="preserve"><value>Подій не заплановано</value></data>
+<data name="Home_NothingWatched" xml:space="preserve"><value>Список перегляду порожній</value></data>
+<data name="Home_GroupOverview" xml:space="preserve"><value>Огляд</value></data>
+<data name="Home_GroupLive" xml:space="preserve"><value>Наживо</value></data>
+<data name="Home_GroupStats" xml:space="preserve"><value>Статистика</value></data>
+<data name="Home_GroupEvents" xml:space="preserve"><value>Події</value></data>
+<data name="Home_GroupVotes" xml:space="preserve"><value>Голосування</value></data>
+<data name="Home_GroupWatch" xml:space="preserve"><value>Перегляд</value></data>
+<data name="Home_GroupGames" xml:space="preserve"><value>Ігри</value></data>
+<data name="Home_GroupAvailability" xml:space="preserve"><value>Доступність</value></data>
+<data name="Home_Esports" xml:space="preserve"><value>Кіберспорт</value></data>
+<data name="Home_NoMatches" xml:space="preserve"><value>Цього тижня матчів відстежуваних команд немає.</value></data>
+<data name="Home_Live" xml:space="preserve"><value>Наживо</value></data>
+<data name="Home_Today" xml:space="preserve"><value>Сьогодні</value></data>
+<data name="Home_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
+<data name="Home_InVoice" xml:space="preserve"><value>Зараз у голосовому</value></data>
+<data name="Home_More" xml:space="preserve"><value>і ще {0}</value></data>
+<data name="Home_MyEvents" xml:space="preserve"><value>Мої найближчі події</value></data>
+<data name="Home_NoMyEvents" xml:space="preserve"><value>Найближчих подій немає.</value></data>
+<data name="Home_PlanEvent" xml:space="preserve"><value>Запланувати</value></data>
+<data name="Home_Pages" xml:space="preserve"><value>Усі сторінки</value></data>
+</root>

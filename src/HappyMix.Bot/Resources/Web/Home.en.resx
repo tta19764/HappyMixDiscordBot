@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+    <data name="Home_Title" xml:space="preserve"><value>Home</value></data>
+<data name="Home_Lead" xml:space="preserve"><value>Your groups, the matches coming up and everything else on this server, in one place.</value></data>
+<data name="Home_Groups" xml:space="preserve"><value>My groups</value></data>
+<data name="Home_AllGroups" xml:space="preserve"><value>All groups</value></data>
+<data name="Home_NoGroups" xml:space="preserve"><value>You aren't in any group yet.</value></data>
+<data name="Home_FindGroup" xml:space="preserve"><value>Find or start one</value></data>
+<data name="Home_Members" xml:space="preserve"><value>{0} members</value></data>
+<data name="Home_InVoiceCount" xml:space="preserve"><value>{0} in voice</value></data>
+<data name="Home_NobodyInVoice" xml:space="preserve"><value>Nobody in voice</value></data>
+<data name="Home_NoEvent" xml:space="preserve"><value>No event planned</value></data>
+<data name="Home_NothingWatched" xml:space="preserve"><value>Nothing on the watchlist</value></data>
+<data name="Home_GroupOverview" xml:space="preserve"><value>Overview</value></data>
+<data name="Home_GroupLive" xml:space="preserve"><value>Live</value></data>
+<data name="Home_GroupStats" xml:space="preserve"><value>Stats</value></data>
+<data name="Home_GroupEvents" xml:space="preserve"><value>Events</value></data>
+<data name="Home_GroupVotes" xml:space="preserve"><value>Votes</value></data>
+<data name="Home_GroupWatch" xml:space="preserve"><value>Watchlist</value></data>
+<data name="Home_GroupGames" xml:space="preserve"><value>Games</value></data>
+<data name="Home_GroupAvailability" xml:space="preserve"><value>Availability</value></data>
+<data name="Home_Esports" xml:space="preserve"><value>Esports</value></data>
+<data name="Home_NoMatches" xml:space="preserve"><value>No matches of followed teams this week.</value></data>
+<data name="Home_Live" xml:space="preserve"><value>Live now</value></data>
+<data name="Home_Today" xml:space="preserve"><value>Today</value></data>
+<data name="Home_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+<data name="Home_InVoice" xml:space="preserve"><value>In voice now</value></data>
+<data name="Home_More" xml:space="preserve"><value>and {0} more</value></data>
+<data name="Home_MyEvents" xml:space="preserve"><value>My next events</value></data>
+<data name="Home_NoMyEvents" xml:space="preserve"><value>No events coming up.</value></data>
+<data name="Home_PlanEvent" xml:space="preserve"><value>Plan one</value></data>
+<data name="Home_Pages" xml:space="preserve"><value>All pages</value></data>
+</root>
