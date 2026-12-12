@@ -23,6 +23,9 @@ internal sealed class FakeCatalog : IMediaCatalog
     private static readonly MediaInfo[] All = [Series, Film, Game];
 
     public bool SupportsFilms => true;
+    public List<MediaEpisode> Episodes { get; } = [];
+    public Task<IReadOnlyList<MediaEpisode>> EpisodesAsync(MediaRef reference, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<MediaEpisode>>(reference == Series.Ref ? Episodes.Where(episode => episode.AirsAt >= from && episode.AirsAt <= to).ToArray() : []);
     public Task<IReadOnlyList<MediaInfo>> SearchAsync(string kind, string query, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<MediaInfo>>(All.Where(item => item.Kind == kind && item.Title.Contains(query, StringComparison.OrdinalIgnoreCase)).ToArray());
     public Task<MediaInfo?> LookupAsync(string url, CancellationToken cancellationToken) => Task.FromResult(url switch
@@ -56,6 +59,38 @@ public sealed class VotesAndWatchlistTests
         var board = (await fixture.Sender.Send(new GetPollBoardQuery(Actor(Kai), group))).Value;
         Assert.Equal("Arcane", board.Media[FakeCatalog.Series.Ref].Title);
         Assert.Equal([id], (await fixture.Database.GetRequiredService<IPollStore>().ListDiscordWorkAsync(fixture.Clock.UtcNow)).Select(item => item.Id));
+    }
+
+    [Fact]
+    public async Task NewEpisodesReachTheGroupAndPersonalListsNotCoveredByAGroupOnceAtTheChosenTime()
+    {
+        const ulong Lee = 99;
+        using var fixture = await PollTests.Fixture.CreateAsync();
+        var group = await fixture.GroupAsync(Organizer, [Kai]);
+        var shared = (await fixture.Sender.Send(new AddWatchItemCommand(Actor(Organizer), group, "series", FakeCatalog.Series.Ref, null, null))).Value;
+        await fixture.Sender.Send(new AddWatchItemCommand(Actor(Kai), PersonalWatchlist.IdFor(Kai), "series", FakeCatalog.Series.Ref, null, null));
+        await fixture.Sender.Send(new AddWatchItemCommand(Actor(Lee), PersonalWatchlist.IdFor(Lee), "series", FakeCatalog.Series.Ref, null, null));
+        fixture.Clock.Advance(TimeSpan.FromHours(3));
+        fixture.Catalog.Episodes.Add(new MediaEpisode(2, 1, fixture.Clock.UtcNow.AddHours(-1)));
+
+        var releases = (await fixture.Sender.Send(new CollectEpisodeReleasesCommand("UTC"))).Value;
+        Assert.Equal(2, releases.Count);
+        Assert.Equal([Organizer, Kai], releases.Single(release => release.GroupName is not null).Audience);
+        Assert.Equal([Lee], releases.Single(release => release.GroupName is null).Audience); // Kai hears through the group
+        Assert.Empty((await fixture.Sender.Send(new CollectEpisodeReleasesCommand("UTC"))).Value);
+
+        // The group waits for the dub: a day later at 18:00.
+        Assert.True((await fixture.Sender.Send(new SetWatchNotifyCommand(Actor(Kai), group, shared.Id, false, 1, "18:00"))).IsFailure);
+        Assert.True((await fixture.Sender.Send(new SetWatchNotifyCommand(Actor(Organizer), group, shared.Id, false, 1, "6pm"))).IsFailure);
+        Assert.True((await fixture.Sender.Send(new SetWatchNotifyCommand(Actor(Organizer), group, shared.Id, false, 1, "18:00"))).IsSuccess);
+        var airs = fixture.Clock.UtcNow.AddMinutes(-5);
+        fixture.Catalog.Episodes.Add(new MediaEpisode(2, 2, airs));
+        Assert.Equal([Lee], (await fixture.Sender.Send(new CollectEpisodeReleasesCommand("UTC"))).Value.Single().Audience);
+        var dub = new DateTimeOffset(airs.UtcDateTime.Date.AddDays(1).AddHours(18), TimeSpan.Zero);
+        Assert.Equal(dub, EpisodeNotices.NoticeAt(airs, new WatchNotify(false, 1, 18 * 60), TimeZoneInfo.Utc));
+        fixture.Clock.Advance(dub - fixture.Clock.UtcNow + TimeSpan.FromMinutes(1));
+        Assert.Equal([Organizer, Kai], (await fixture.Sender.Send(new CollectEpisodeReleasesCommand("UTC"))).Value.Single().Audience);
+        Assert.Equal(new WatchNotify(false, 1, 18 * 60), (await fixture.Sender.Send(new GetWatchlistQuery(Actor(Kai), group))).Value.NotifyOf(shared.Id));
     }
 
     [Fact]

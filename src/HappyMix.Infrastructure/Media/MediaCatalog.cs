@@ -119,6 +119,49 @@ internal sealed partial class MediaCatalog(IHttpClientFactory clients, IDbContex
         }
     }
 
+    public async Task<IReadOnlyList<MediaEpisode>> EpisodesAsync(MediaRef reference, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken)
+    {
+        try
+        {
+            switch (reference.Source)
+            {
+                case "tvmaze":
+                {
+                    using var document = await GetJsonAsync($"https://api.tvmaze.com/shows/{Uri.EscapeDataString(reference.ExternalId)}/episodes", cancellationToken);
+                    return ParseTvMazeEpisodes(document.RootElement, from, to);
+                }
+                case "anilist" when int.TryParse(reference.ExternalId, NumberStyles.None, CultureInfo.InvariantCulture, out int id):
+                {
+                    using var document = await AniListAsync(
+                        "query ($id: Int, $from: Int, $to: Int) { Page(perPage: 25) { airingSchedules(mediaId: $id, airingAt_greater: $from, airingAt_lesser: $to, sort: TIME) { episode airingAt } } }",
+                        new { id, from = from.ToUnixTimeSeconds(), to = to.ToUnixTimeSeconds() }, cancellationToken);
+                    return ParseAniListEpisodes(document.RootElement);
+                }
+                default:
+                    return [];
+            }
+        }
+        catch (Exception error) when (IsLookupFailure(error, cancellationToken))
+        {
+            LogLookupFailed(logger, reference.Source, error.GetType().Name);
+            return [];
+        }
+    }
+
+    internal static MediaEpisode[] ParseTvMazeEpisodes(JsonElement episodes, DateTimeOffset from, DateTimeOffset to) =>
+        episodes.ValueKind != JsonValueKind.Array ? [] : episodes.EnumerateArray()
+            .Select(item => (Season: Int(item, "season"), Number: Int(item, "number"), Airs: DateTimeOffset.TryParse(Text(item, "airstamp"), CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal, out var airs) ? airs : (DateTimeOffset?)null, Name: Text(item, "name")))
+            .Where(item => item is { Season: > 0, Number: > 0, Airs: { } at } && at >= from && at <= to)
+            .Select(item => new MediaEpisode(item.Season!.Value, item.Number!.Value, item.Airs!.Value, item.Name)).ToArray();
+
+    internal static MediaEpisode[] ParseAniListEpisodes(JsonElement root) =>
+        root.TryGetProperty("data", out var data) && data.TryGetProperty("Page", out var page)
+            ? Items(page, "airingSchedules").Select(item => (Number: Int(item, "episode"), At: Int(item, "airingAt")))
+                .Where(item => item is { Number: > 0, At: not null })
+                .Select(item => new MediaEpisode(1, item.Number!.Value, DateTimeOffset.FromUnixTimeSeconds(item.At!.Value))).ToArray()
+            : [];
+
     // ---------- Steam ----------
 
     private async Task<IReadOnlyList<MediaInfo>> SearchSteamAsync(string query, CancellationToken cancellationToken)

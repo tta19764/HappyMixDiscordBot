@@ -27,7 +27,13 @@ public sealed record WatchEntry(WatchItem Item, MediaInfo? Media)
 }
 
 /// <param name="CanEdit">The organizer and moderators change the watchlist; members follow it.</param>
-public sealed record WatchBoard(Guid GroupId, bool CanEdit, IReadOnlyList<WatchEntry> Entries, bool SupportsFilms);
+public sealed record WatchBoard(Guid GroupId, bool CanEdit, IReadOnlyList<WatchEntry> Entries, bool SupportsFilms)
+{
+    /// <summary>Episode notice settings of the titles that changed them.</summary>
+    public IReadOnlyDictionary<Guid, WatchNotify> Notify { get; init; } = new Dictionary<Guid, WatchNotify>();
+
+    public WatchNotify NotifyOf(Guid itemId) => Notify.GetValueOrDefault(itemId) ?? WatchNotify.Default;
+}
 
 public sealed record GetWatchlistQuery(GroupActor Actor, Guid GroupId) : IQuery<WatchBoard>;
 
@@ -87,8 +93,22 @@ public static class WatchKinds
 
 internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IClock clock, ISender sender, IAccountLinkStore accountLinks)
     : IQueryHandler<GetWatchlistQuery, WatchBoard>, ICommandHandler<AddWatchItemCommand, WatchItem>,
-      ICommandHandler<UpdateWatchItemCommand, WatchItem>, ICommandHandler<RemoveWatchItemCommand, bool>
+      ICommandHandler<UpdateWatchItemCommand, WatchItem>, ICommandHandler<RemoveWatchItemCommand, bool>, ICommandHandler<SetWatchNotifyCommand, WatchNotify>
 {
+    public async Task<Result<WatchNotify>> Handle(SetWatchNotifyCommand command, CancellationToken cancellationToken)
+    {
+        // Who may change a title's notices is who may change the title.
+        var (item, error) = await EditableAsync(command.Actor, command.GroupId, command.ItemId);
+        if (item is null)
+            return Result.Failure<WatchNotify>(error!);
+        int? at = null;
+        if (command.At is { Length: > 0 } text && (at = EpisodeNotices.ParseAt(text)) is null)
+            return Result.Failure<WatchNotify>(new ErrorDescriptor("Watch.NotifyAt", "Write the time like 18:00."));
+        var notify = new WatchNotify(command.Off, Math.Clamp(command.DelayDays, 0, WatchNotify.MaxDelayDays), at);
+        await store.SaveNotifyAsync(command.ItemId, notify, cancellationToken);
+        return Result.Success(notify);
+    }
+
     private static readonly ErrorDescriptor NotFound = new("Watch.NotFound", "That group or title doesn't exist.");
     private static readonly ErrorDescriptor Forbidden = new("Watch.Forbidden", "Only the organizer or a moderator can change the watchlist.");
 
@@ -103,7 +123,10 @@ internal sealed class WatchHandlers(IWatchStore store, IMediaCatalog catalog, IC
                 ? await catalog.GetAsync(new MediaRef(source, id), cancellationToken) : null));
         var ordered = entries.OrderBy(entry => entry.Item.Status switch { WatchStatus.Watching => 0, WatchStatus.Planned => 1, WatchStatus.Watched => 2, _ => 3 })
             .ThenByDescending(entry => entry.Item.Status == WatchStatus.Watched ? entry.Item.FinishedAt : entry.Item.UpdatedAt).ToArray();
-        return new WatchBoard(query.GroupId, access.CanManage, ordered, catalog.SupportsFilms);
+        return new WatchBoard(query.GroupId, access.CanManage, ordered, catalog.SupportsFilms)
+        {
+            Notify = await store.NotifyAsync(ordered.Select(entry => entry.Item.Id), cancellationToken)
+        };
     }
 
     public async Task<Result<WatchItem>> Handle(AddWatchItemCommand command, CancellationToken cancellationToken)

@@ -185,6 +185,11 @@ public static class DependencyInjection
             scheduler.AddTrigger(trigger => trigger.ForJob(sweepKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
 
+            JobKey episodesKey = new("watch-releases");
+            scheduler.AddJob<WatchReleasesJob>(job => job.WithIdentity(episodesKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(episodesKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(30).RepeatForever()));
+
             JobKey coinsKey = new("coins");
             scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(coinsKey).StartAt(DateBuilder.FutureDate(5, IntervalUnit.Minute))

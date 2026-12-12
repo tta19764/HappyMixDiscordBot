@@ -59,4 +59,21 @@
 <data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Nothing here yet.</value></data>
 <data name="Profile_WatchOnMyList" xml:space="preserve"><value>On my list</value></data>
 <data name="Profile_WatchAddMine" xml:space="preserve"><value>Add to my list</value></data>
+<data name="Watch_NotifyOffNote" xml:space="preserve"><value>No episode notices</value></data>
+<data name="Watch_NotifyOnRelease" xml:space="preserve"><value>New episodes are announced when they come out</value></data>
+<data name="Watch_NotifyLater" xml:space="preserve"><value>New episodes are announced {0} d after they come out</value></data>
+<data name="Watch_NotifyLaterAt" xml:space="preserve"><value>New episodes are announced {0} d after they come out, at {1}</value></data>
+<data name="Watch_NotifyOff" xml:space="preserve"><value>Don't announce new episodes</value></data>
+<data name="Watch_NotifyDelay" xml:space="preserve"><value>Announce</value></data>
+<data name="Watch_NotifySameDay" xml:space="preserve"><value>When it comes out</value></data>
+<data name="Watch_NotifyDays" xml:space="preserve"><value>{0} d later</value></data>
+<data name="Watch_NotifyAt" xml:space="preserve"><value>At (optional)</value></data>
+<data name="Watch_NotifyHelp" xml:space="preserve"><value>Waiting for a dub that comes out a day later? Pick 1 d later and the time it usually appears. Times are in the server's time zone.</value></data>
+<data name="Watch_NotifySaved" xml:space="preserve"><value>Episode notices saved.</value></data>
+<data name="Watch_Err_NotifyAt" xml:space="preserve"><value>Write the time like 18:00.</value></data>
+<data name="Watch_EpisodeSeries" xml:space="preserve"><value>S{0} E{1}</value></data>
+<data name="Watch_EpisodeAnime" xml:space="preserve"><value>episode {0}</value></data>
+<data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: {1} is out. {2}</value></data>
+<data name="Watch_ReleaseGroup" xml:space="preserve"><value>Your group **{0}** on **{1}** follows it.</value></data>
+<data name="Watch_ReleaseMine" xml:space="preserve"><value>It's on your watch list.</value></data>
 </root>

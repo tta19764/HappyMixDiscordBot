@@ -27,8 +27,30 @@ public sealed record WatchItem(
     DateTimeOffset UpdatedAt,
     DateTimeOffset? FinishedAt);
 
+/// <summary>
+/// When a list hears about a new episode: never (<see cref="Off"/>), or <see cref="DelayDays"/> after it comes out,
+/// at <see cref="AtMinute"/> (minutes after midnight, in the server's time zone) when set, else at the same time of day.
+/// A dub that comes out the day after the original is a delay of one day.
+/// </summary>
+public sealed record WatchNotify(bool Off = false, int DelayDays = 0, int? AtMinute = null)
+{
+    public static readonly WatchNotify Default = new();
+    public const int MaxDelayDays = 14;
+}
+
 public interface IWatchStore
 {
+    /// <summary>Series and anime with a catalog entry, planned or being watched, on every list (groups' and personal).</summary>
+    Task<IReadOnlyList<WatchItem>> ListFollowedAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>The episode notice settings of the given items; items without saved settings are left out.</summary>
+    Task<IReadOnlyDictionary<Guid, WatchNotify>> NotifyAsync(IEnumerable<Guid> itemIds, CancellationToken cancellationToken = default);
+
+    Task SaveNotifyAsync(Guid itemId, WatchNotify notify, CancellationToken cancellationToken = default);
+
+    /// <summary>Records that the item's list heard about the episode; false when it already had.</summary>
+    Task<bool> MarkSentAsync(Guid itemId, int season, int episode, DateTimeOffset at, CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<WatchItem>> ListAsync(ulong guildId, Guid groupId);
     Task<WatchItem?> GetAsync(ulong guildId, Guid itemId);
 

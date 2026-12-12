@@ -118,6 +118,13 @@
                             {
                                 <p class="hm-help">@DashboardIcons.Render("done")@T["Watch_FinishedOn", finished.ToLocalTime().ToString("d MMM yyyy", System.Globalization.CultureInfo.CurrentCulture)]</p>
                             }
+                            @{ var notify = board.NotifyOf(item.Id); bool follows = episodes && item.Source is "tvmaze" or "anilist" && item.Status is WatchStatus.Planned or WatchStatus.Watching; }
+                            @if (follows)
+                            {
+                                <p class="hm-help hm-watch-item__notify">@DashboardIcons.Render("bell")@(notify.Off ? T["Watch_NotifyOffNote"]
+                                    : notify.DelayDays == 0 && notify.AtMinute is null ? T["Watch_NotifyOnRelease"]
+                                    : notify.AtMinute is { } atMinute ? T["Watch_NotifyLaterAt", notify.DelayDays, EpisodeNotices.FormatAt(atMinute)!] : T["Watch_NotifyLater", notify.DelayDays])</p>
+                            }
                             @if (Model.Trackers.TryGetValue(item.Id, out var trackers) && trackers.Count > 0)
                             {
                                 <p class="hm-help">@DashboardIcons.Render("users")@T["Profile_WatchAlsoIn", string.Join(", ", trackers)]</p>
@@ -181,6 +188,25 @@
                                             <button class="hm-btn hm-btn--sm" name="action" value="status">@T["Watch_SetStatus"]</button>
                                             <button class="hm-btn hm-btn--ghost hm-btn--sm hm-btn--danger" name="action" value="remove">@T["Watch_Remove"]</button>
                                         </form>
+                                        @if (follows)
+                                        {
+                                            <form class="hm-watch-item__form" method="post" action="@Model.ItemUrl(item)" asp-antiforgery="false">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="action" value="notify">
+                                                <label class="hm-check"><input type="checkbox" name="notifyOff" value="true" checked="@notify.Off"><span>@T["Watch_NotifyOff"]</span></label>
+                                                <label class="hm-field"><span class="hm-label">@T["Watch_NotifyDelay"]</span>
+                                                    <select class="hm-select" name="notifyDelay">
+                                                        @for (int days = 0; days <= WatchNotify.MaxDelayDays; days++)
+                                                        {
+                                                            <option value="@days" selected="@(days == notify.DelayDays)">@(days == 0 ? T["Watch_NotifySameDay"] : T["Watch_NotifyDays", days])</option>
+                                                        }
+                                                    </select></label>
+                                                <label class="hm-field"><span class="hm-label">@T["Watch_NotifyAt"]</span>
+                                                    <input class="hm-input hm-tnum" type="time" name="notifyAt" value="@EpisodeNotices.FormatAt(notify.AtMinute)"></label>
+                                                <p class="hm-help">@T["Watch_NotifyHelp"]</p>
+                                                <button class="hm-btn hm-btn--sm">@T["Save"]</button>
+                                            </form>
+                                        }
                                     </details>
                                 </div>
                             }

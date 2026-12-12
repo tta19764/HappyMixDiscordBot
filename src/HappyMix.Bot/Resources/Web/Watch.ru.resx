@@ -59,4 +59,21 @@
 <data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Здесь пока ничего нет.</value></data>
 <data name="Profile_WatchOnMyList" xml:space="preserve"><value>В моём списке</value></data>
 <data name="Profile_WatchAddMine" xml:space="preserve"><value>Добавить в мой список</value></data>
+<data name="Watch_NotifyOffNote" xml:space="preserve"><value>Уведомления о сериях выключены</value></data>
+<data name="Watch_NotifyOnRelease" xml:space="preserve"><value>О новых сериях сообщаем в день выхода</value></data>
+<data name="Watch_NotifyLater" xml:space="preserve"><value>О новых сериях сообщаем через {0} дн. после выхода</value></data>
+<data name="Watch_NotifyLaterAt" xml:space="preserve"><value>О новых сериях сообщаем через {0} дн. после выхода, в {1}</value></data>
+<data name="Watch_NotifyOff" xml:space="preserve"><value>Не сообщать о новых сериях</value></data>
+<data name="Watch_NotifyDelay" xml:space="preserve"><value>Сообщать</value></data>
+<data name="Watch_NotifySameDay" xml:space="preserve"><value>В день выхода</value></data>
+<data name="Watch_NotifyDays" xml:space="preserve"><value>Через {0} дн.</value></data>
+<data name="Watch_NotifyAt" xml:space="preserve"><value>Во сколько (необязательно)</value></data>
+<data name="Watch_NotifyHelp" xml:space="preserve"><value>Ждёте озвучку, которая выходит на день позже? Выберите «Через 1 дн.» и время, когда она обычно появляется. Время — в часовом поясе сервера.</value></data>
+<data name="Watch_NotifySaved" xml:space="preserve"><value>Уведомления о сериях сохранены.</value></data>
+<data name="Watch_Err_NotifyAt" xml:space="preserve"><value>Укажите время в формате 18:00.</value></data>
+<data name="Watch_EpisodeSeries" xml:space="preserve"><value>С{0} Е{1}</value></data>
+<data name="Watch_EpisodeAnime" xml:space="preserve"><value>серия {0}</value></data>
+<data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: вышла {1}. {2}</value></data>
+<data name="Watch_ReleaseGroup" xml:space="preserve"><value>Ваша группа **{0}** на сервере **{1}** смотрит этот тайтл.</value></data>
+<data name="Watch_ReleaseMine" xml:space="preserve"><value>Он в вашем списке просмотра.</value></data>
 </root>

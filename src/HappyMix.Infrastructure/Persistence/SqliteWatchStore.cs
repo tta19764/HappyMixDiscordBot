@@ -56,7 +56,47 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
     {
         await using var db = await factory.CreateDbContextAsync();
         string guild = Id(guildId), id = itemId.ToString();
-        return await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM WatchItems WHERE GuildId = {guild} AND Id = {id}") == 1;
+        bool removed = await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM WatchItems WHERE GuildId = {guild} AND Id = {id}") == 1;
+        if (removed)
+            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM WatchNotify WHERE ItemId = {id}; DELETE FROM WatchSent WHERE ItemId = {id};");
+        return removed;
+    }
+
+    public async Task<IReadOnlyList<WatchItem>> ListFollowedAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<Row>($"""
+                SELECT * FROM WatchItems WHERE Kind IN ('series', 'anime') AND Source IN ('tvmaze', 'anilist') AND ExternalId IS NOT NULL
+                    AND Status IN ({(int)WatchStatus.Planned}, {(int)WatchStatus.Watching})
+                """).ToListAsync(cancellationToken)).Select(ToItem).ToArray();
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, WatchNotify>> NotifyAsync(IEnumerable<Guid> itemIds, CancellationToken cancellationToken = default)
+    {
+        var wanted = itemIds.ToHashSet();
+        if (wanted.Count == 0)
+            return new Dictionary<Guid, WatchNotify>();
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<NotifyRow>($"SELECT ItemId, Off, DelayDays, AtMinute FROM WatchNotify").ToListAsync(cancellationToken))
+            .Select(row => (Id: Guid.Parse(row.ItemId), Notify: new WatchNotify(row.Off != 0, row.DelayDays, row.AtMinute)))
+            .Where(row => wanted.Contains(row.Id)).ToDictionary(row => row.Id, row => row.Notify);
+    }
+
+    public async Task SaveNotifyAsync(Guid itemId, WatchNotify notify, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO WatchNotify (ItemId, Off, DelayDays, AtMinute) VALUES ({itemId.ToString()}, {(notify.Off ? 1 : 0)}, {notify.DelayDays}, {notify.AtMinute})
+            ON CONFLICT (ItemId) DO UPDATE SET Off = excluded.Off, DelayDays = excluded.DelayDays, AtMinute = excluded.AtMinute
+            """, cancellationToken);
+    }
+
+    public async Task<bool> MarkSentAsync(Guid itemId, int season, int episode, DateTimeOffset at, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT OR IGNORE INTO WatchSent (ItemId, Season, Episode, SentUtc) VALUES ({itemId.ToString()}, {season}, {episode}, {at.ToUnixTimeSeconds()})
+            """, cancellationToken) == 1;
     }
 
     private static WatchItem ToItem(Row row) => new(Guid.Parse(row.Id), Parse(row.GuildId), Guid.Parse(row.GroupId), row.Kind, row.Title,
@@ -66,6 +106,8 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
+
+    private sealed record NotifyRow(string ItemId, int Off, int DelayDays, int? AtMinute);
 
     private sealed record Row(string Id, string GuildId, string GroupId, string Kind, string Title, string? Url, string? ImageUrl,
         string? Source, string? ExternalId, int Status, int Season, int Episode, int? PositionSeconds, string AddedBy,
