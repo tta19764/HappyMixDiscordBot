@@ -3282,6 +3282,8 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-bk__col--end .hm-bk__slots { justify-content: space-around; }
 .hm-bk__match { position: relative; z-index: 1; display: grid; border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm, 6px);
     background: var(--hm-surface-2); }
+/* Each series is its own layer, so the one with an open bet form goes above the rest (the third place match included). */
+.hm-bk__match:has(.hm-bk__bet[open]), .hm-bk__third:has(.hm-bk__bet[open]) { z-index: 60; }
 .hm-bk__match.is-ours { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
 .hm-bk__match.is-live { border-color: var(--hm-danger); }
 .hm-bk__team { display: grid; grid-template-columns: 1.75rem 1fr 2.25rem; align-items: center; min-height: 2.4rem; }
