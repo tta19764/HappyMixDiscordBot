@@ -61,4 +61,8 @@
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опубликовал ваш клип {0} в {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} начался ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>Вы получили титул «{0}»</value></data>
+<data name="Notice_RentEnded" xml:space="preserve"><value>Аренда {0} закончилась: не хватило монет на следующий час.</value></data>
+<data name="Notice_BetWon" xml:space="preserve"><value>Ваша ставка на {0} сыграла: {1} монет.</value></data>
+<data name="Notice_BetLost" xml:space="preserve"><value>Ваша ставка на {0} проиграла.</value></data>
+<data name="Notice_BetRefunded" xml:space="preserve"><value>Ставка на {0} возвращена: {1} монет.</value></data>
 </root>

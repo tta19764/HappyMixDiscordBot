@@ -232,6 +232,7 @@ public static class DashboardIcons
         ["bell"] = ["M6 17v-7a6 6 0 0 1 12 0v7", "M4 17h16", "M10 20h4"],
         ["pencil"] = ["M4 20h4L19 9l-4-4L4 16z", "M13 7l4 4"],
         ["alert"] = ["M12 4l9 16H3z", "M12 10v4", "M12 17v1"],
+        ["coin"] = ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.8.8-2.8 1.9s1.1 1.6 2.8 1.9 2.8.9 2.8 2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4", "M12 6.5v1.5", "M12 16v1.5"],
         ["trophy"] = ["M7 4h10v6a5 5 0 0 1-10 0z", "M7 6H4v3h3", "M17 6h3v3h-3", "M12 15v4", "M8 20h8"],
         ["podium"] = ["M9 20V8h6v12", "M3 20v-7h6", "M15 20v-4h6v4", "M2 20h20", "M12 4v1"],
         ["shield"] = ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
@@ -408,7 +409,8 @@ public static class SideNavOrder
             new("events", "events", "Events", "events"),
             new("groups", "groups", "Groups", "groups"),
             new("votes", "votes", "Polls_Title", "votes"),
-            new("leaderboard", "leaderboard", "Lb_Title", "podium")
+            new("leaderboard", "leaderboard", "Lb_Title", "podium"),
+            new("coins", "coins", "Coins_Title", "coin")
         ]),
         new("games", "Side_Games",
         [

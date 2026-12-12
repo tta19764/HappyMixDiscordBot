@@ -3279,3 +3279,37 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-bracket__team.is-us .hm-bracket__name { color: var(--hm-gold, #d4a72c); font-weight: 700; }
 .hm-bracket__score { font-variant-numeric: tabular-nums; }
 .hm-bracket__when { color: var(--hm-text-muted); font-size: var(--hm-fs-xs); }
+
+/* Coins: the balance, lists of changes, the shop, the leaderboard; bets under a series of the esports week. */
+.hm-coins__hero { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--hm-space-2) var(--hm-space-4); }
+.hm-coins__hero .hm-help { grid-column: 1 / -1; margin: 0; }
+.hm-coins__mark .hm-icon { width: 2.5rem; height: 2.5rem; color: var(--hm-gold, #d4a72c); }
+.hm-coins__balance { display: block; font-size: 2.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hm-coins__balance.is-negative, .hm-coins__amount.is-negative { color: var(--hm-danger); }
+.hm-coins__amount.is-positive { color: var(--hm-mint); }
+.hm-coins__list, .hm-coins__shop, .hm-coins__board { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-coins__row { display: flex; align-items: center; gap: var(--hm-space-3); padding: var(--hm-space-3); }
+.hm-coins__row.is-won { border-color: var(--hm-mint); }
+.hm-coins__what { flex: 1; min-width: 0; display: grid; }
+.hm-coins__what small { color: var(--hm-text-muted); }
+.hm-coins__amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hm-coins__shop { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.hm-coins__item { display: grid; gap: var(--hm-space-2); padding: var(--hm-space-4); border-top: 3px solid var(--role, var(--hm-border)); }
+.hm-coins__role { display: inline-flex; align-items: center; gap: var(--hm-space-2); font-weight: 600; }
+.hm-coins__price { color: var(--hm-text-muted); }
+.hm-coins__price-form { display: flex; align-items: center; gap: var(--hm-space-2); margin-left: auto; }
+.hm-coins__price-form .hm-input { width: 6rem; }
+.hm-coins__board { counter-reset: place; }
+.hm-coins__board li { display: flex; align-items: center; gap: var(--hm-space-3); padding: var(--hm-space-2) var(--hm-space-3); border-radius: var(--hm-radius-sm, 6px); counter-increment: place; }
+.hm-coins__board li::before { content: counter(place); width: 1.5rem; text-align: right; color: var(--hm-text-muted); font-variant-numeric: tabular-nums; }
+.hm-coins__board li.is-me { background: var(--hm-surface-2); }
+.hm-coins__who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-coins__seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--hm-border); border-radius: 999px; }
+.hm-coins__seg a { padding: 2px 10px; border-radius: 999px; color: var(--hm-text-muted); text-decoration: none; }
+.hm-coins__seg a[aria-current="page"] { background: var(--hm-surface-2); color: var(--hm-text); }
+.hm-esweek__bet { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); font-size: var(--hm-fs-sm); color: var(--hm-text-muted); }
+.hm-esweek__pools { display: inline-flex; align-items: center; gap: 4px; }
+.hm-esweek__pools .hm-icon { color: var(--hm-gold, #d4a72c); }
+.hm-esweek__betform { display: flex; flex-wrap: wrap; gap: var(--hm-space-2); align-items: center; margin-left: auto; }
+.hm-esweek__betform .hm-input { width: 6rem; }
+.hm-esweek__betform .hm-select { width: auto; }

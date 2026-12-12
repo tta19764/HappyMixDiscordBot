@@ -87,6 +87,7 @@ public static class DependencyInjection
         services.AddSingleton<IGuildMemberGateway, DiscordGuildMemberGateway>();
         services.AddSingleton<LiveHub>();
         services.AddSingleton<DashboardNotices>();
+        services.AddSingleton<CoinRoles>();
         services.AddTransient(typeof(MediatR.IPipelineBehavior<,>), typeof(LiveNoticeBehavior<,>));
         services.AddSingleton<DiscordEventNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, NoticingEventNotifier>();
@@ -182,6 +183,11 @@ public static class DependencyInjection
             JobKey sweepKey = new("sweep-playing");
             scheduler.AddJob<SweepPlayingJob>(job => job.WithIdentity(sweepKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(sweepKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
+
+            JobKey coinsKey = new("coins");
+            scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(coinsKey).StartAt(DateBuilder.FutureDate(5, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
 
             JobKey titlesKey = new("award-weekly-titles");

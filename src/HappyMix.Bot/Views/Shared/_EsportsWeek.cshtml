@@ -51,6 +51,33 @@
                                 <span class="hm-badge hm-badge--danger">@T["Esports_WeekLive"]</span>
                             }
                             <span class="hm-esweek__league">@match.LeagueName</span>
+                            @if (Model.Bets is { } bets && opponents.Length == 2 && (bets.On(match).Any() || (match.IsScheduled && match.BeginAt > DateTimeOffset.UtcNow)))
+                            {
+                                var mine = bets.Mine(match);
+                                bool open = match.IsScheduled && match.BeginAt > DateTimeOffset.UtcNow;
+                                <div class="hm-esweek__bet">
+                                    <span class="hm-esweek__pools">@DashboardIcons.Render("coin")
+                                        @T["Coins_Pools", opponents[0].Name, bets.Pool(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id)]</span>
+                                    @if (mine is not null)
+                                    {
+                                        <span class="hm-badge">@T["Coins_BetOn", mine.Amount, mine.TeamName]</span>
+                                    }
+                                    else if (open)
+                                    {
+                                        <form method="post" action="/esports/@Model.GuildId/bet" asp-antiforgery="false" class="hm-esweek__betform">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="game" value="@bets.Slug" />
+                                            <input type="hidden" name="matchId" value="@match.Id" />
+                                            <select class="hm-select" name="teamId" aria-label="@T["Coins_BetTeam"]">
+                                                <option value="@opponents[0].Id">@opponents[0].Name</option>
+                                                <option value="@opponents[1].Id">@opponents[1].Name</option>
+                                            </select>
+                                            <input class="hm-input" name="amount" type="number" min="1" max="@Math.Max(1, bets.Balance)" placeholder="@T["Coins_BetAmount"]" aria-label="@T["Coins_BetAmount"]" required />
+                                            <button class="hm-btn hm-btn--sm" disabled="@(bets.Balance <= 0)">@T["Coins_BetPlace"]</button>
+                                        </form>
+                                    }
+                                </div>
+                            }
                         </li>
                     }
                 </ul>

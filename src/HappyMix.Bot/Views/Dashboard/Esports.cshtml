@@ -32,6 +32,10 @@
         .OrderByDescending(item => item.Played).ThenByDescending(item => item.Won).ToArray();
 }
 <partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } betBanner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="betBanner" /></div>
+}
 
 <nav class="hm-pills hm-esports__games" aria-label="@T["Esports_Title"]">
     @foreach (var (slug, game) in EsportsPage.Games)
@@ -270,6 +274,6 @@
     @if (Model.Week is { } week)
     {
         <partial name="_EsportsWeek" model="new EsportsWeekModel(Model.GuildId, Model.IsAdmin, Model.Game, week, Model.Data.Selected,
-            Model.Data.Followed.FirstOrDefault(team => team.Id == Model.Data.Selected)?.Name)" />
+            Model.Data.Followed.FirstOrDefault(team => team.Id == Model.Data.Selected)?.Name, Model.Bets)" />
     }
 </div>

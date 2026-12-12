@@ -8,7 +8,19 @@ namespace HappyMix.Bot.Web;
 /// <summary>A tournament's bracket on the Esports page, with the followed team picked out.</summary>
 public sealed record BracketModel(HappyMix.Application.Abstractions.Esports.EsportsBracket Bracket, long? TeamId, string TimeZone);
 
-public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, EsportsWeek Week, long? TeamId = null, string? TeamName = null);
+public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, EsportsWeek Week, long? TeamId = null, string? TeamName = null,
+    EsportsBets? Bets = null);
+
+/// <summary>Coin bets on the week's series: the server's bets (pools by team), the member's balance and where the form goes.</summary>
+public sealed record EsportsBets(ulong Me, long Balance, IReadOnlyList<HappyMix.Application.Abstractions.Coins.CoinBet> All, string Slug)
+{
+    public IEnumerable<HappyMix.Application.Abstractions.Coins.CoinBet> On(EsportsMatch match) =>
+        All.Where(bet => bet.MatchId == match.Id && bet.Game == (int)match.Game);
+
+    public long Pool(EsportsMatch match, long teamId) => On(match).Where(bet => bet.TeamId == teamId).Sum(bet => bet.Amount);
+
+    public HappyMix.Application.Abstractions.Coins.CoinBet? Mine(EsportsMatch match) => On(match).FirstOrDefault(bet => bet.UserId == Me);
+}
 
 /// <summary>
 /// The esports page of one game: the server's week of followed matches, and for one followed team its last series
@@ -16,6 +28,11 @@ public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, 
 /// </summary>
 public sealed record EsportsPage(ulong GuildId, string GuildName, bool IsAdmin, string Slug, EsportsTeamPage Data, EsportsWeek? Week, string TimeZone)
 {
+    /// <summary>Coin bets, when the server has coins on.</summary>
+    public EsportsBets? Bets { get; init; }
+
+    public BannerModel? Banner { get; init; }
+
     public Esport Game => Data.Game;
     public string Url => $"/esports/{GuildId}/{Slug}";
 
@@ -40,7 +57,15 @@ public sealed partial class DashboardController
         var data = (await sender.Send(new GetEsportsTeamPageQuery(guildId, chosen.Game, team), cancel)).Value;
         var week = (await sender.Send(new GetEsportsWeekQuery(guildId, options.Value.TimeZoneId), cancel)).Value;
         ViewData["NavGuildName"] = GuildName(guildId);
+        EsportsBets? bets = null;
+        if ((await coinStore.GetSettingsAsync(guildId, cancel)).Enabled)
+            bets = new EsportsBets(member.Id, await coinStore.BalanceAsync(guildId, member.Id, cancel),
+                (await sender.Send(new HappyMix.Application.Coins.GetBetsQuery(guildId), cancel)).Value, chosen.Slug);
         return View("Esports", new EsportsPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, chosen.Slug, data, week,
-            (await GetGuildZoneAsync(guildId, cancel)).Id));
+            (await GetGuildZoneAsync(guildId, cancel)).Id)
+        {
+            Bets = bets,
+            Banner = TempData["EsportsBetMessage"] is string message ? new BannerModel(TempData["EsportsBetKind"] as string ?? "success", message) : null
+        });
     }
 }

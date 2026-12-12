@@ -1,0 +1,286 @@
+using HappyMix.Application.Abstractions;
+using HappyMix.Application.Abstractions.Coins;
+using HappyMix.Application.Abstractions.Esports;
+using HappyMix.Application.Abstractions.Messaging;
+using HappyMix.Domain.Abstractions;
+using HappyMix.Domain.Esports;
+
+namespace HappyMix.Application.Coins;
+
+public static class CoinRules
+{
+    public const int MaxRate = 1000, MaxMessagesPerDay = 500, MaxPrice = 100_000, MaxPenalty = 1_000_000, MaxReason = 300, MaxBet = 1_000_000;
+    public static readonly TimeSpan RentHour = TimeSpan.FromHours(1);
+
+    /// <summary>Bets close this long before a series starts.</summary>
+    public static readonly TimeSpan BetsClose = TimeSpan.Zero;
+
+    /// <summary>Coins for a day's activity: whole hours' worth of voice (by the minute) plus messages up to the daily number.</summary>
+    public static long Earned(CoinSettings settings, CoinActivity activity) =>
+        activity.VoiceSeconds * settings.VoicePerHour / 3600 + (long)Math.Min(activity.Messages, settings.MessagesPerDay) * settings.PerMessage;
+
+    /// <summary>
+    /// What each bet on a finished series pays: everything staked is shared by those who backed the winner, in proportion to
+    /// their stakes (rounded down). With no winner, nobody on the winning side or nobody on the losing side, every stake comes back.
+    /// </summary>
+    public static IReadOnlyDictionary<long, long> Payouts(IReadOnlyCollection<CoinBet> bets, long? winnerId)
+    {
+        long pool = bets.Sum(bet => bet.Amount);
+        var winners = bets.Where(bet => winnerId is { } winner && bet.TeamId == winner).ToArray();
+        long backed = winners.Sum(bet => bet.Amount);
+        if (backed == 0 || backed == pool)
+            return bets.ToDictionary(bet => bet.Id, bet => bet.Amount);
+        return bets.ToDictionary(bet => bet.Id, bet => bet.TeamId == winnerId ? (long)((decimal)bet.Amount * pool / backed) : 0L);
+    }
+}
+
+/// <summary>What the Coins page shows a member.</summary>
+public sealed record CoinsOverview(CoinSettings Settings, long Balance, IReadOnlyList<CoinEntry> History, IReadOnlyList<ShopRole> Shop,
+    IReadOnlyList<RoleRental> Rentals, IReadOnlyList<CoinBet> Bets);
+
+public sealed record GetCoinsQuery(ulong GuildId, ulong UserId) : IQuery<CoinsOverview>;
+
+/// <summary>Balances and what everyone earned since <paramref name="Since"/>, for the leaderboard.</summary>
+public sealed record GetCoinTotalsQuery(ulong GuildId, DateTimeOffset Since) : IQuery<IReadOnlyList<CoinTotal>>;
+
+public sealed record GetCoinHistoryQuery(ulong GuildId, ulong? UserId, string? Kind, int Limit = 50) : IQuery<IReadOnlyList<CoinEntry>>;
+
+public sealed record SaveCoinSettingsCommand(CoinSettings Settings) : ICommand<CoinSettings>;
+
+public sealed record SetShopRoleCommand(ulong GuildId, ulong RoleId, int PricePerHour) : ICommand;
+
+/// <summary>An administrator takes coins from a member for a reason; the balance may go below zero. Returns the new balance.</summary>
+public sealed record PenalizeCommand(ulong GuildId, ulong UserId, long Amount, string Reason, ulong By) : ICommand<long>;
+
+/// <summary>Rents a shop role: the first hour is paid now. Returns the rental, for the caller to give the role.</summary>
+public sealed record RentRoleCommand(ulong GuildId, ulong UserId, ulong RoleId) : ICommand<RoleRental>;
+
+/// <summary>Ends a member's own rental; the hour already paid isn't given back. Returns it, for the caller to take the role.</summary>
+public sealed record StopRentalCommand(ulong GuildId, ulong UserId, long RentalId) : ICommand<RoleRental>;
+
+/// <summary>Charges every rental whose paid hour is over; returns the ones that ended (out of coins or role left the shop).</summary>
+public sealed record ChargeRentalsCommand : ICommand<IReadOnlyList<RoleRental>>;
+
+/// <summary>Pays today's activity (UTC day) to the given members of every server with coins on.</summary>
+public sealed record PayActivityCommand(ulong GuildId, IReadOnlyCollection<ulong> People) : ICommand<int>;
+
+/// <summary>A bet on a series that hasn't started; the caller has checked the series is one the server can bet on.</summary>
+public sealed record PlaceBetCommand(ulong GuildId, ulong UserId, EsportsMatch Match, long TeamId, long Amount) : ICommand<long>;
+
+/// <summary>Pays out bets on series that finished, at most <paramref name="MaxSeries"/> series per run. Returns the settled bets.</summary>
+public sealed record SettleBetsCommand(int MaxSeries = 10) : ICommand<IReadOnlyList<CoinBet>>;
+
+/// <summary>A server's bets on some series, for the Esports page: pools by team and the member's own bets.</summary>
+public sealed record GetBetsQuery(ulong GuildId) : IQuery<IReadOnlyList<CoinBet>>;
+
+internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports, IClock clock) :
+    IQueryHandler<GetCoinsQuery, CoinsOverview>, IQueryHandler<GetCoinTotalsQuery, IReadOnlyList<CoinTotal>>,
+    IQueryHandler<GetCoinHistoryQuery, IReadOnlyList<CoinEntry>>, ICommandHandler<SaveCoinSettingsCommand, CoinSettings>,
+    ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, long>, ICommandHandler<RentRoleCommand, RoleRental>,
+    ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
+    ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
+    IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>
+{
+    private static readonly ErrorDescriptor Off = new("Coins.Off", "Coins are off on this server.");
+    private static readonly ErrorDescriptor TooPoor = new("Coins.TooPoor", "You don't have enough coins.");
+    private static readonly ErrorDescriptor NotInShop = new("Coins.NotInShop", "That role isn't in the shop.");
+    private static readonly ErrorDescriptor AlreadyRented = new("Coins.AlreadyRented", "You already rent that role.");
+    private static readonly ErrorDescriptor NoRental = new("Coins.NoRental", "That rental has already ended.");
+    private static readonly ErrorDescriptor BadAmount = new("Coins.BadAmount", "Enter a number of coins above zero.");
+    private static readonly ErrorDescriptor NoReason = new("Coins.NoReason", "Write a reason for the penalty.");
+    private static readonly ErrorDescriptor BetsClosed = new("Coins.BetsClosed", "Bets on this series are closed.");
+    private static readonly ErrorDescriptor AlreadyBet = new("Coins.AlreadyBet", "You already bet on this series.");
+
+    public async Task<Result<CoinsOverview>> Handle(GetCoinsQuery query, CancellationToken cancellationToken)
+    {
+        var settings = await store.GetSettingsAsync(query.GuildId, cancellationToken);
+        var rentals = (await store.RentalsAsync(query.GuildId, true, cancellationToken)).Where(rental => rental.UserId == query.UserId).ToArray();
+        var bets = (await store.BetsAsync(query.GuildId, false, cancellationToken)).Where(bet => bet.UserId == query.UserId).Take(20).ToArray();
+        return Result.Success(new CoinsOverview(settings, await store.BalanceAsync(query.GuildId, query.UserId, cancellationToken),
+            await store.HistoryAsync(query.GuildId, query.UserId, null, 30, cancellationToken), await store.ShopAsync(query.GuildId, cancellationToken),
+            rentals, bets));
+    }
+
+    public async Task<Result<IReadOnlyList<CoinTotal>>> Handle(GetCoinTotalsQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.TotalsAsync(query.GuildId, query.Since, cancellationToken));
+
+    public async Task<Result<IReadOnlyList<CoinEntry>>> Handle(GetCoinHistoryQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.HistoryAsync(query.GuildId, query.UserId, query.Kind, Math.Clamp(query.Limit, 1, 200), cancellationToken));
+
+    public async Task<Result<CoinSettings>> Handle(SaveCoinSettingsCommand command, CancellationToken cancellationToken)
+    {
+        var settings = command.Settings with
+        {
+            VoicePerHour = Math.Clamp(command.Settings.VoicePerHour, 0, CoinRules.MaxRate),
+            PerMessage = Math.Clamp(command.Settings.PerMessage, 0, CoinRules.MaxRate),
+            MessagesPerDay = Math.Clamp(command.Settings.MessagesPerDay, 0, CoinRules.MaxMessagesPerDay)
+        };
+        await store.SaveSettingsAsync(settings, cancellationToken);
+        return Result.Success(settings);
+    }
+
+    public async Task<Result> Handle(SetShopRoleCommand command, CancellationToken cancellationToken)
+    {
+        await store.SetShopRoleAsync(command.GuildId, command.RoleId, Math.Clamp(command.PricePerHour, 0, CoinRules.MaxPrice), cancellationToken);
+        return Result.Success();
+    }
+
+    public async Task<Result<long>> Handle(PenalizeCommand command, CancellationToken cancellationToken)
+    {
+        string reason = command.Reason.Trim();
+        if (command.Amount is <= 0 or > CoinRules.MaxPenalty)
+            return Result.Failure<long>(BadAmount);
+        if (reason.Length == 0)
+            return Result.Failure<long>(NoReason);
+        if (reason.Length > CoinRules.MaxReason)
+            reason = reason[..CoinRules.MaxReason];
+        var balance = await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "penalty", reason, command.By, clock.UtcNow, true, cancellationToken);
+        return Result.Success(balance ?? 0);
+    }
+
+    public async Task<Result<RoleRental>> Handle(RentRoleCommand command, CancellationToken cancellationToken)
+    {
+        if (!(await store.GetSettingsAsync(command.GuildId, cancellationToken)).Enabled)
+            return Result.Failure<RoleRental>(Off);
+        if ((await store.ShopAsync(command.GuildId, cancellationToken)).FirstOrDefault(role => role.RoleId == command.RoleId) is not { } item)
+            return Result.Failure<RoleRental>(NotInShop);
+        if ((await store.RentalsAsync(command.GuildId, true, cancellationToken)).Any(rental => rental.UserId == command.UserId && rental.RoleId == command.RoleId))
+            return Result.Failure<RoleRental>(AlreadyRented);
+        var now = clock.UtcNow;
+        if (await store.AddAsync(command.GuildId, command.UserId, -item.PricePerHour, "rent", command.RoleId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                null, now, false, cancellationToken) is null)
+            return Result.Failure<RoleRental>(TooPoor);
+        var rental = new RoleRental(0, command.GuildId, command.UserId, command.RoleId, item.PricePerHour, now, now + CoinRules.RentHour);
+        return Result.Success(rental with { Id = await store.StartRentalAsync(rental, cancellationToken) });
+    }
+
+    public async Task<Result<RoleRental>> Handle(StopRentalCommand command, CancellationToken cancellationToken)
+    {
+        if ((await store.RentalsAsync(command.GuildId, true, cancellationToken)).FirstOrDefault(rental => rental.Id == command.RentalId && rental.UserId == command.UserId)
+            is not { } rental)
+            return Result.Failure<RoleRental>(NoRental);
+        await store.EndRentalAsync(rental.Id, clock.UtcNow, cancellationToken);
+        return Result.Success(rental with { Ended = clock.UtcNow });
+    }
+
+    public async Task<Result<IReadOnlyList<RoleRental>>> Handle(ChargeRentalsCommand command, CancellationToken cancellationToken)
+    {
+        var now = clock.UtcNow;
+        var ended = new List<RoleRental>();
+        var shops = new Dictionary<ulong, IReadOnlyList<ShopRole>>();
+        foreach (var rental in await store.RentalsAsync(null, true, cancellationToken))
+        {
+            if (rental.PaidUntil > now)
+                continue;
+            if (!shops.TryGetValue(rental.GuildId, out var shop))
+                shops[rental.GuildId] = shop = (await store.GetSettingsAsync(rental.GuildId, cancellationToken)).Enabled
+                    ? await store.ShopAsync(rental.GuildId, cancellationToken) : [];
+            // The shop's price now; a role taken out of the shop (or coins turned off) ends the rental.
+            bool paid = shop.FirstOrDefault(role => role.RoleId == rental.RoleId) is { } item
+                && await store.AddAsync(rental.GuildId, rental.UserId, -item.PricePerHour, "rent",
+                    rental.RoleId.ToString(System.Globalization.CultureInfo.InvariantCulture), null, now, false, cancellationToken) is not null;
+            if (paid)
+                await store.SetPaidUntilAsync(rental.Id, rental.PaidUntil + CoinRules.RentHour > now ? rental.PaidUntil + CoinRules.RentHour : now + CoinRules.RentHour,
+                    cancellationToken);
+            else
+            {
+                await store.EndRentalAsync(rental.Id, now, cancellationToken);
+                ended.Add(rental with { Ended = now });
+            }
+        }
+        return Result.Success<IReadOnlyList<RoleRental>>(ended);
+    }
+
+    public async Task<Result<int>> Handle(PayActivityCommand command, CancellationToken cancellationToken)
+    {
+        var settings = await store.GetSettingsAsync(command.GuildId, cancellationToken);
+        if (!settings.Enabled)
+            return Result.Success(0);
+        var now = clock.UtcNow;
+        var people = command.People.ToHashSet();
+        int paidCount = 0;
+        // Yesterday too, so the last minutes before midnight are paid.
+        foreach (var day in new[] { DateOnly.FromDateTime(now.UtcDateTime.AddDays(-1)), DateOnly.FromDateTime(now.UtcDateTime) })
+        {
+            var paid = await store.PaidAsync(command.GuildId, day, cancellationToken);
+            foreach (var activity in await store.ActivityAsync(command.GuildId, day, cancellationToken))
+            {
+                if (!people.Contains(activity.UserId))
+                    continue;
+                var before = paid.GetValueOrDefault(activity.UserId) ?? new CoinActivity(activity.UserId, 0, 0);
+                if (before == activity)
+                    continue;
+                long coins = CoinRules.Earned(settings, activity) - CoinRules.Earned(settings, before);
+                await store.PayActivityAsync(command.GuildId, day, activity, Math.Max(0, coins), now, cancellationToken);
+                if (coins > 0)
+                    paidCount++;
+            }
+        }
+        return Result.Success(paidCount);
+    }
+
+    public async Task<Result<long>> Handle(PlaceBetCommand command, CancellationToken cancellationToken)
+    {
+        if (!(await store.GetSettingsAsync(command.GuildId, cancellationToken)).Enabled)
+            return Result.Failure<long>(Off);
+        if (command.Amount is <= 0 or > CoinRules.MaxBet)
+            return Result.Failure<long>(BadAmount);
+        var match = command.Match;
+        if (!match.IsScheduled || match.BeginAt is not { } begin || begin - CoinRules.BetsClose <= clock.UtcNow
+            || match.Opponents.Count != 2 || match.Opponents.FirstOrDefault(team => team.Id == command.TeamId) is not { } team)
+            return Result.Failure<long>(BetsClosed);
+        if ((await store.BetsAsync(command.GuildId, true, cancellationToken)).Any(bet => bet.UserId == command.UserId && bet.MatchId == match.Id && bet.Game == (int)match.Game))
+            return Result.Failure<long>(AlreadyBet);
+        string name = string.Join(" vs ", match.Opponents.Select(item => item.Name));
+        if (await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "bet", name, null, clock.UtcNow, false, cancellationToken) is null)
+            return Result.Failure<long>(TooPoor);
+        return Result.Success(await store.PlaceBetAsync(new CoinBet(0, command.GuildId, command.UserId, (int)match.Game, match.Id, team.Id, team.Name,
+            command.Amount, clock.UtcNow, name, begin), cancellationToken));
+    }
+
+    public async Task<Result<IReadOnlyList<CoinBet>>> Handle(SettleBetsCommand command, CancellationToken cancellationToken)
+    {
+        var now = clock.UtcNow;
+        var settled = new List<CoinBet>();
+        var series = (await store.BetsAsync(null, true, cancellationToken))
+            .Where(bet => bet.BeginAt is not { } begin || begin < now)
+            .GroupBy(bet => (bet.Game, bet.MatchId)).OrderBy(group => group.Min(bet => bet.BeginAt ?? DateTimeOffset.MinValue)).Take(command.MaxSeries);
+        foreach (var group in series)
+        {
+            EsportsMatch? match;
+            try
+            {
+                match = await esports.GetMatchAsync((Esport)group.Key.Game, group.Key.MatchId, cancellationToken);
+            }
+            catch (Exception error) when (error is HttpRequestException or InvalidOperationException or TaskCanceledException or System.Text.Json.JsonException
+                                          && !cancellationToken.IsCancellationRequested)
+            {
+                continue;
+            }
+            // Canceled (or unknown to the provider) at once; postponed after three days without a new start.
+            bool canceled = match is null || match.Status == "canceled"
+                || (match.Status == "postponed" && group.All(bet => bet.BeginAt is { } begin && now - begin > TimeSpan.FromDays(3)));
+            if (match is not null && !match.IsFinished && !canceled)
+                continue;
+            // Every server's bets on the series are separate pools.
+            foreach (var pool in group.GroupBy(bet => bet.GuildId))
+            {
+                var bets = pool.ToArray();
+                var payouts = CoinRules.Payouts(bets, canceled ? null : match?.WinnerId);
+                foreach (var bet in bets)
+                {
+                    long payout = payouts[bet.Id];
+                    if (payout > 0)
+                        await store.AddAsync(bet.GuildId, bet.UserId, payout, canceled || payout == bet.Amount && bet.TeamId != match?.WinnerId ? "bet-refund" : "bet-win",
+                            bet.MatchName, null, now, true, cancellationToken);
+                    await store.SettleBetAsync(bet.Id, payout, now, cancellationToken);
+                    settled.Add(bet with { Payout = payout, Settled = now });
+                }
+            }
+        }
+        return Result.Success<IReadOnlyList<CoinBet>>(settled);
+    }
+
+    public async Task<Result<IReadOnlyList<CoinBet>>> Handle(GetBetsQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.BetsAsync(query.GuildId, false, cancellationToken));
+}
