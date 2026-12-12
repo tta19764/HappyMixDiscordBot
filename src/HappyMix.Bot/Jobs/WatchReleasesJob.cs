@@ -1,6 +1,7 @@
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Watch;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
@@ -11,12 +12,13 @@ using Quartz;
 namespace HappyMix.Bot.Jobs;
 
 /// <summary>
-/// Every 30 minutes, tells people about new episodes of the series and anime on their watchlists: a DM to each member of
-/// a group whose list has the title (and a bell notice in that server), and a DM to the owner of a personal list that no
-/// group of theirs already covers. Each list chooses how long after the release it hears (for a later dub, say).
+/// Every 30 minutes, tells people about new episodes of the series and anime on their watchlists: each member of a group
+/// whose list has the title, and the owner of a personal list that no group of theirs already covers. Each person chooses
+/// how (<see cref="EpisodeDeliveryMode"/>): a bell notice on the dashboard (the default), a Discord DM as well, or nothing.
+/// Each list chooses how long after the release it hears (for a later dub, say).
 /// </summary>
 [DisallowConcurrentExecution]
-internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IOptions<CommunityDefaults> community,
+internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IWatchStore store, IOptions<CommunityDefaults> community,
     IOptions<PandaScoreOptions> zones, DashboardNotices notices, ILogger<WatchReleasesJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
@@ -28,6 +30,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
         if (releases.IsFailure)
             return;
         string language = community.Value.LanguageCode;
+        var deliveries = await store.DeliveriesAsync(releases.Value.SelectMany(release => release.Audience).Distinct(), cancel);
         var told = new HashSet<(ulong User, string? Source, string? Id, int Season, int Episode)>();
         foreach (var release in releases.Value)
         {
@@ -44,9 +47,18 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             {
                 if (!told.Add((user, item.Source, item.ExternalId, release.Episode.Season, release.Episode.Number)))
                     continue;
-                await SendAsync(user, text, cancel);
-                if (item.GuildId != 0)
-                    await notices.AddAsync(item.GuildId, user, "EpisodeOut", [item.Title, episode], $"/groups/{item.GuildId}/{item.GroupId}#watchlist",
+                var delivery = deliveries.GetValueOrDefault(user) ?? new EpisodeDelivery(user);
+                if (delivery.Mode == EpisodeDeliveryMode.Off)
+                    continue;
+                if (delivery.Mode == EpisodeDeliveryMode.DmAndBell)
+                    await SendAsync(user, text, cancel);
+                // A personal list has no server: its bell is the one where the person chose, or else the first they share with the bot.
+                ulong guild = item.GuildId != 0 ? item.GuildId
+                    : delivery.GuildId is { } chosen && discord.GetGuild(chosen)?.GetUser(user) is not null ? chosen
+                    : discord.Guilds.OrderBy(server => server.Id).FirstOrDefault(server => server.GetUser(user) is not null)?.Id ?? 0;
+                if (guild != 0)
+                    await notices.AddAsync(guild, user, "EpisodeOut", [item.Title, episode],
+                        item.GuildId != 0 ? $"/groups/{item.GuildId}/{item.GroupId}#watchlist" : $"/profile/{guild}/watch#watchlist",
                         $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", cancel);
             }
         }

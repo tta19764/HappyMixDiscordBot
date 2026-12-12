@@ -76,4 +76,12 @@
 <data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: вышла {1}. {2}</value></data>
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Ваша группа **{0}** на сервере **{1}** смотрит этот тайтл.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>Он в вашем списке просмотра.</value></data>
+<data name="Watch_DeliveryLabel" xml:space="preserve"><value>Мои уведомления о новых сериях</value></data>
+<data name="Watch_Delivery_Bell" xml:space="preserve"><value>Колокольчик на панели</value></data>
+<data name="Watch_Delivery_DmAndBell" xml:space="preserve"><value>Колокольчик и личное сообщение в Discord</value></data>
+<data name="Watch_Delivery_Off" xml:space="preserve"><value>Выключено</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Этот выбор видите только вы, и он действует для всех списков, которые вы отслеживаете.</value></data>
+<data name="Watch_DeliverySaved_Bell" xml:space="preserve"><value>Новые серии теперь будут появляться только в колокольчике на панели.</value></data>
+<data name="Watch_DeliverySaved_DmAndBell" xml:space="preserve"><value>Новые серии теперь будут появляться в колокольчике на панели и в личных сообщениях Discord.</value></data>
+<data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>Уведомления о новых сериях для вас выключены.</value></data>
 </root>

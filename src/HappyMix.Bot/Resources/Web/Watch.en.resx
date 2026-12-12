@@ -76,4 +76,12 @@
 <data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: {1} is out. {2}</value></data>
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Your group **{0}** on **{1}** follows it.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>It's on your watch list.</value></data>
+<data name="Watch_DeliveryLabel" xml:space="preserve"><value>My new-episode notices</value></data>
+<data name="Watch_Delivery_Bell" xml:space="preserve"><value>Bell on the dashboard</value></data>
+<data name="Watch_Delivery_DmAndBell" xml:space="preserve"><value>Bell and a Discord DM</value></data>
+<data name="Watch_Delivery_Off" xml:space="preserve"><value>Off</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Only you see this choice, and it covers every watchlist you follow.</value></data>
+<data name="Watch_DeliverySaved_Bell" xml:space="preserve"><value>New episodes now show up only in your dashboard bell.</value></data>
+<data name="Watch_DeliverySaved_DmAndBell" xml:space="preserve"><value>New episodes now show up in your dashboard bell and as a Discord DM.</value></data>
+<data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>New-episode notices are off for you.</value></data>
 </root>

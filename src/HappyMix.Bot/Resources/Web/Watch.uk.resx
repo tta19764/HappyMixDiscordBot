@@ -76,4 +76,12 @@
 <data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: вийшла {1}. {2}</value></data>
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Ваша група **{0}** на сервері **{1}** дивиться цей тайтл.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>Він у вашому списку перегляду.</value></data>
+<data name="Watch_DeliveryLabel" xml:space="preserve"><value>Мої сповіщення про нові серії</value></data>
+<data name="Watch_Delivery_Bell" xml:space="preserve"><value>Дзвіночок на панелі</value></data>
+<data name="Watch_Delivery_DmAndBell" xml:space="preserve"><value>Дзвіночок і особисте повідомлення в Discord</value></data>
+<data name="Watch_Delivery_Off" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Цей вибір бачите лише ви, і він діє для всіх списків, які ви відстежуєте.</value></data>
+<data name="Watch_DeliverySaved_Bell" xml:space="preserve"><value>Нові серії тепер з’являтимуться лише в дзвіночку на панелі.</value></data>
+<data name="Watch_DeliverySaved_DmAndBell" xml:space="preserve"><value>Нові серії тепер з’являтимуться в дзвіночку на панелі й в особистих повідомленнях Discord.</value></data>
+<data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>Сповіщення про нові серії для вас вимкнено.</value></data>
 </root>

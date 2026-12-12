@@ -38,8 +38,24 @@ public sealed record WatchNotify(bool Off = false, int DelayDays = 0, int? AtMin
     public const int MaxDelayDays = 14;
 }
 
+/// <summary>How a person hears about new episodes: a dashboard bell notice (the default), a Discord DM as well, or not at all.</summary>
+public enum EpisodeDeliveryMode
+{
+    Bell = 0,
+    DmAndBell = 1,
+    Off = 2
+}
+
+/// <summary>A person's choice; <paramref name="GuildId"/> is the server whose bell gets notices of their personal list.</summary>
+public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.Bell, ulong? GuildId = null);
+
 public interface IWatchStore
 {
+    /// <summary>The saved choices of these people; anyone missing keeps the default.</summary>
+    Task<IReadOnlyDictionary<ulong, EpisodeDelivery>> DeliveriesAsync(IEnumerable<ulong> userIds, CancellationToken cancellationToken = default);
+
+    Task SaveDeliveryAsync(EpisodeDelivery delivery, CancellationToken cancellationToken = default);
+
     /// <summary>Series and anime with a catalog entry, planned or being watched, on every list (groups' and personal).</summary>
     Task<IReadOnlyList<WatchItem>> ListFollowedAsync(CancellationToken cancellationToken = default);
 
