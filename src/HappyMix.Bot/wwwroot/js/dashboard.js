@@ -2283,8 +2283,11 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     const panels = [...document.querySelectorAll("[data-settings-panel]")];
     if (panels.length === 0) return;
     const input = document.querySelector("[data-settings-tab-input]");
-    const tabs = [...document.querySelectorAll("[data-settings-tab]")];
+    // Only tabs with a panel on this page switch in place; any other tab (Members) is an ordinary link.
+    const keys = new Set(panels.map(panel => panel.dataset.settingsPanel));
+    const tabs = [...document.querySelectorAll("[data-settings-tab]")].filter(tab => keys.has(tab.dataset.settingsTab));
     const show = (key) => {
+        if (!keys.has(key)) return;
         for (const panel of panels) panel.hidden = panel.dataset.settingsPanel !== key;
         for (const tab of tabs) tab.setAttribute("aria-current", tab.dataset.settingsTab === key ? "page" : "false");
         if (input) input.value = key;
