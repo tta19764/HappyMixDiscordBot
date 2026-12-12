@@ -416,6 +416,10 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.5 bracket bet form on top
+
+- Each `.hm-bk__match` is its own stacking layer (`z-index: 1`), so a later series (the third place match under the grand final) covered an open bet form; the series or third place block holding an open `details.hm-bk__bet` now gets `z-index: 60`.
+
 ### v0.2.4 episode notice choices, Liquipedia-style bracket, bets in the bracket
 
 - `WatchDelivery` (one row per person; no row: defaults): `EpisodeDeliveryMode` for group lists (`GroupChannel`: one post in the group's notification channel from `PollMessages.GroupChannelAsync`, mentioning only those who chose it; `Dm`; `Off`) and `PersonalEpisodeMode` for the personal list (`Bell`, `DmAndBell`, `Off`). Everyone not off also gets the bell notice; a personal list's bell goes to the server the choice was saved in. `POST /profile/{guild}/episode-notices` (`personal=true` for the personal list).
