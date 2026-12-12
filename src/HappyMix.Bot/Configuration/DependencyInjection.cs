@@ -61,7 +61,7 @@ public static class DependencyInjection
 
         // Guilds is the minimum gateway intent required by the current slash-command-only bot.
         // Add privileged intents here only when a feature actually needs them.
-        services.AddSingleton(new DiscordSocketConfig
+        var socketConfig = new DiscordSocketConfig
         {
             // GuildMessagePolls delivers poll votes so Discord polls stay in step with the dashboard; it isn't privileged.
             // GuildPresences (privileged) only when Live should read Discord "Playing" statuses: it must also be switched on
@@ -77,7 +77,11 @@ public static class DependencyInjection
                 // GuildMembers (privileged: "Server Members Intent" in the Developer Portal) tells the join queue who joins and leaves.
                 | (NewcomerWatcher.Enabled(configuration) ? GatewayIntents.GuildMembers : GatewayIntents.None),
             LogGatewayIntentWarnings = true
-        });
+        };
+        // Local preview: a pretend Discord inside the process instead of the real one.
+        if (HappyMix.Bot.Preview.PreviewMode.Enabled(configuration))
+            HappyMix.Bot.Preview.PreviewMode.AddPreview(services, socketConfig);
+        services.AddSingleton(socketConfig);
 
         // DiscordSocketClient and InteractionService hold connection and command state,
         // so one shared instance of each must be used for the entire process lifetime.
@@ -87,6 +91,7 @@ public static class DependencyInjection
         services.AddSingleton<IGuildMemberGateway, DiscordGuildMemberGateway>();
         services.AddSingleton<LiveHub>();
         services.AddSingleton<DashboardNotices>();
+        services.AddSingleton<CoinRoles>();
         services.AddTransient(typeof(MediatR.IPipelineBehavior<,>), typeof(LiveNoticeBehavior<,>));
         services.AddSingleton<DiscordEventNotifier>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventNotifier, NoticingEventNotifier>();
@@ -182,6 +187,16 @@ public static class DependencyInjection
             JobKey sweepKey = new("sweep-playing");
             scheduler.AddJob<SweepPlayingJob>(job => job.WithIdentity(sweepKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(sweepKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
+
+            JobKey episodesKey = new("watch-releases");
+            scheduler.AddJob<WatchReleasesJob>(job => job.WithIdentity(episodesKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(episodesKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(30).RepeatForever()));
+
+            JobKey coinsKey = new("coins");
+            scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(coinsKey).StartAt(DateBuilder.FutureDate(5, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
 
             JobKey titlesKey = new("award-weekly-titles");

@@ -9,6 +9,10 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
+if (HappyMix.Bot.Preview.PreviewMode.Enabled(builder.Configuration) && !builder.Environment.IsEnvironment(HappyMix.Bot.Preview.PreviewMode.EnvironmentName))
+    throw new InvalidOperationException("Preview:Enabled is only allowed in the Preview environment.");
+if (HappyMix.Bot.Preview.PreviewMode.Enabled(builder.Configuration))
+    builder.Configuration["Discord:Token"] = HappyMix.Bot.Preview.PreviewMode.Token;
 builder.Services.AddApplication().AddInfrastructure(builder.Configuration).AddBot(builder.Configuration);
 var web = builder.Configuration.GetSection("Dashboard");
 bool enabled = web.GetValue<bool>("Enabled");

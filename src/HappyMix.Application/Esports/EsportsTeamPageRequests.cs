@@ -45,11 +45,26 @@ internal sealed class EsportsTeamPageHandler(IGuildSettingsStore settings, IEspo
         try
         {
             var data = await history.GetAsync(query.Game, selected, EsportsTeamPage.RecentCount, cancellationToken);
-            return Result.Success(new EsportsTeamPage(query.Game, named, selected, data));
+            return Result.Success(new EsportsTeamPage(query.Game, named, selected, data with { Bracket = await BracketAsync(query.Game, data, cancellationToken) }));
         }
         catch (Exception error) when (Unavailable(error, cancellationToken))
         {
             return Result.Success(new EsportsTeamPage(query.Game, named, selected, null, error.Message));
+        }
+    }
+
+    /// <summary>The bracket of the team's running (else next) tournament that has one; a bracket that can't be read is left out.</summary>
+    private async Task<EsportsBracket?> BracketAsync(Esport game, EsportsTeamHistory data, CancellationToken cancellationToken)
+    {
+        if (data.Tournaments.FirstOrDefault(tournament => tournament.HasBracket) is not { } tournament)
+            return null;
+        try
+        {
+            return await history.GetBracketAsync(tournament, game, cancellationToken);
+        }
+        catch (Exception error) when (Unavailable(error, cancellationToken))
+        {
+            return null;
         }
     }
 

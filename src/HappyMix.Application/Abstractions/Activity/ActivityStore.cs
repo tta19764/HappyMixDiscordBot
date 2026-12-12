@@ -8,6 +8,12 @@ public sealed record ActivityTotal(ulong Id, long VoiceSeconds, int Messages, Da
 /// <param name="VoiceSeconds">Time members spent in voice, added up per member.</param>
 /// <param name="MutedSeconds">The part of <paramref name="VoiceSeconds"/> spent muted.</param>
 /// <param name="BotMessages">The part of <paramref name="Messages"/> sent by bots.</param>
+/// <summary>When a member last joined voice (unknown for time before it was recorded) and when they were last seen there.</summary>
+public sealed record LastVoice(DateTimeOffset? Joined, DateTimeOffset? Seen)
+{
+    public DateTimeOffset? When => Joined ?? Seen;
+}
+
 public sealed record ActivityDay(DateOnly Day, long VoiceSeconds, int Messages, int People, long MutedSeconds = 0, int BotMessages = 0);
 
 /// <summary>Per-day voice time and message counts by server, member and channel. Only counts are kept, never message text.</summary>
@@ -31,6 +37,12 @@ public interface IActivityStore
 
     /// <summary>Totals per member since <paramref name="since"/> (all time when null).</summary>
     Task<IReadOnlyList<ActivityTotal>> MembersAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default);
+
+    /// <summary>Notes that a member joined a voice channel (not the AFK one).</summary>
+    Task VoiceJoinedAsync(ulong guildId, ulong userId, DateTimeOffset at, CancellationToken cancellationToken = default);
+
+    /// <summary>Each member's last voice join and the last time they were seen in voice.</summary>
+    Task<IReadOnlyDictionary<ulong, LastVoice>> LastVoiceAsync(ulong guildId, CancellationToken cancellationToken = default);
 
     /// <summary>Totals per channel since <paramref name="since"/> (all time when null); voice time is time with anyone in the channel.</summary>
     Task<IReadOnlyList<ActivityTotal>> ChannelsAsync(ulong guildId, DateTimeOffset? since, CancellationToken cancellationToken = default);

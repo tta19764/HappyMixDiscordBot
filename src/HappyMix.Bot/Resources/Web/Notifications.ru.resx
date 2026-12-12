@@ -42,10 +42,6 @@
 <data name="Notice_Title" xml:space="preserve"><value>Уведомления</value></data>
 <data name="Notice_TitleNew" xml:space="preserve"><value>Уведомления: новых {0}</value></data>
 <data name="Notice_None" xml:space="preserve"><value>Пока ничего.</value></data>
-<data name="Notice_JustNow" xml:space="preserve"><value>только что</value></data>
-<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} мин назад</value></data>
-<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} ч назад</value></data>
-<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. назад</value></data>
 <data name="Notice_NewcomerJoined" xml:space="preserve"><value>{0} присоединился к серверу и ждёт в очереди</value></data>
 <data name="Notice_NewcomerRemoved" xml:space="preserve"><value>Временный участник {0} убран с сервера</value></data>
 <data name="Notice_NewcomerRemoveFailed" xml:space="preserve"><value>Не удалось убрать временного участника {0}</value></data>
@@ -65,4 +61,9 @@
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опубликовал ваш клип {0} в {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} начался ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>Вы получили титул «{0}»</value></data>
+<data name="Notice_RentEnded" xml:space="preserve"><value>Аренда {0} закончилась: не хватило монет на следующий час.</value></data>
+<data name="Notice_BetWon" xml:space="preserve"><value>Ваша ставка на {0} сыграла: {1} монет.</value></data>
+<data name="Notice_BetLost" xml:space="preserve"><value>Ваша ставка на {0} проиграла.</value></data>
+<data name="Notice_BetRefunded" xml:space="preserve"><value>Ставка на {0} возвращена: {1} монет.</value></data>
+<data name="Notice_EpisodeOut" xml:space="preserve"><value>Новая серия {0}: {1}</value></data>
 </root>

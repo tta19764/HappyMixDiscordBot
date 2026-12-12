@@ -61,11 +61,12 @@ public sealed partial class DashboardController
 
     [HttpPost("/groups/{guildId}/{groupId:guid}/watch/{itemId:guid}")]
     public async Task<IActionResult> UpdateWatchItem(ulong guildId, Guid groupId, Guid itemId, string? action, WatchStatus? status,
-        int? season, int? episode, string? position)
+        int? season, int? episode, string? position, bool notifyOff, int notifyDelay, string? notifyAt)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
             return NotMember();
-        var (success, error) = await UpdateWatchAsync(actor, groupId, itemId, action, status, season, episode, position);
+        var (success, error) = action == "notify" ? await NotifyAsync(actor, groupId, itemId, notifyOff, notifyDelay, notifyAt)
+            : await UpdateWatchAsync(actor, groupId, itemId, action, status, season, episode, position);
         return WatchRedirect(guildId, groupId, success, error);
     }
 
@@ -117,11 +118,14 @@ public sealed partial class DashboardController
     }
 
     [HttpPost("/profile/{guildId}/watch/{itemId:guid}")]
-    public async Task<IActionResult> UpdateMyWatchItem(ulong guildId, Guid itemId, string? action, WatchStatus? status, int? season, int? episode, string? position)
+    public async Task<IActionResult> UpdateMyWatchItem(ulong guildId, Guid itemId, string? action, WatchStatus? status, int? season, int? episode, string? position,
+        bool notifyOff, int notifyDelay, string? notifyAt)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
             return NotMember();
-        var (success, error) = await UpdateWatchAsync(actor, PersonalWatchlist.IdFor(actor.UserId), itemId, action, status, season, episode, position);
+        Guid list = PersonalWatchlist.IdFor(actor.UserId);
+        var (success, error) = action == "notify" ? await NotifyAsync(actor, list, itemId, notifyOff, notifyDelay, notifyAt)
+            : await UpdateWatchAsync(actor, list, itemId, action, status, season, episode, position);
         return MyWatchRedirect(guildId, success, error, null);
     }
 
@@ -160,6 +164,12 @@ public sealed partial class DashboardController
         }
         var result = await sender.Send(command, HttpContext.RequestAborted);
         return (result.IsSuccess ? text["Watch_Saved"].Value : null, result.IsFailure ? text.Message(result.Error.Description).Value : null);
+    }
+
+    private async Task<(string? Success, string? Error)> NotifyAsync(GroupActor actor, Guid groupId, Guid itemId, bool off, int delay, string? at)
+    {
+        var result = await sender.Send(new SetWatchNotifyCommand(actor, groupId, itemId, off, delay, at), HttpContext.RequestAborted);
+        return (result.IsSuccess ? text["Watch_NotifySaved"].Value : null, result.IsFailure ? text.Message(result.Error.Description).Value : null);
     }
 
     private RedirectResult MyWatchRedirect(ulong guildId, string? success, string? error, string? returnUrl)

@@ -15,6 +15,7 @@
   <ItemGroup>
     <Content Update="Releases/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+    <Content Update="appsettings.Preview.json" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
   <ItemGroup>

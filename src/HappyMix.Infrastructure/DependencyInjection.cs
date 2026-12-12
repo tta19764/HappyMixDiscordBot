@@ -62,12 +62,15 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IMembershipStore, SqliteMembershipStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Coins.ICoinStore, SqliteCoinStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup, HappyMix.Infrastructure.Clips.SteamGameArtLookup>();
         services.AddHttpClient(HappyMix.Infrastructure.Clips.SteamGameArtLookup.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddSingleton<HappyMix.Infrastructure.Clips.DiscordGameIcons>();
+        services.AddHttpClient(HappyMix.Infrastructure.Clips.DiscordGameIcons.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(90));
         services.AddHttpClient(HappyMix.Infrastructure.Clips.OutplayedMediaReader.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(10);

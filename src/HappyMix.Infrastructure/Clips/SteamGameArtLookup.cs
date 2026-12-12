@@ -7,9 +7,10 @@ namespace HappyMix.Infrastructure.Clips;
 
 /// <summary>
 /// A game's small Steam picture, found with Steam's store search by the game's name. Only a result with the same name
-/// (letters and digits compared) counts, so a game that isn't on Steam gets no picture rather than a wrong one.
+/// (letters and digits compared) counts, so a game that isn't on Steam gets no picture rather than a wrong one; such a
+/// game gets its icon from Discord's list of games instead, when Discord knows it.
 /// </summary>
-internal sealed partial class SteamGameArtLookup(IHttpClientFactory clients, ILogger<SteamGameArtLookup> logger) : IGameArtLookup
+internal sealed partial class SteamGameArtLookup(IHttpClientFactory clients, DiscordGameIcons discordIcons, ILogger<SteamGameArtLookup> logger) : IGameArtLookup
 {
     public const string HttpClientName = "SteamStoreSearch";
 
@@ -23,7 +24,7 @@ internal sealed partial class SteamGameArtLookup(IHttpClientFactory clients, ILo
             if (!answer.IsSuccessStatusCode)
                 return (false, null);
             using var document = JsonDocument.Parse(await answer.Content.ReadAsStringAsync(cancellationToken));
-            return (true, Pick(document.RootElement, gameName));
+            return Pick(document.RootElement, gameName) is { } steam ? (true, steam) : await discordIcons.FindAsync(gameName, cancellationToken);
         }
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException)
         {

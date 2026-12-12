@@ -36,6 +36,25 @@ public sealed class SqliteActivityStoreTests
     }
 
     [Fact]
+    public async Task LastVoiceKeepsTheLatestJoinAndTheLastTimeSeenThere()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IActivityStore>();
+        await store.AddVoiceAsync(1, 10, 100, Noon.AddHours(-3), Noon.AddHours(-2)); // seen before joins were recorded
+        await store.VoiceJoinedAsync(1, 11, Noon);
+        await store.AddVoiceAsync(1, 11, 100, Noon, Noon.AddMinutes(30));
+        await store.VoiceJoinedAsync(1, 11, Noon.AddHours(1));
+        await store.AddVoiceAsync(1, 11, 100, Noon, Noon.AddMinutes(10)); // a late write doesn't move "seen" back
+        await store.VoiceJoinedAsync(2, 12, Noon);
+
+        var last = await store.LastVoiceAsync(1);
+        Assert.Equal(2, last.Count);
+        Assert.Equal(new LastVoice(null, Noon.AddHours(-2)), last[10]);
+        Assert.Equal(Noon.AddHours(-2), last[10].When);
+        Assert.Equal(new LastVoice(Noon.AddHours(1), Noon.AddHours(1)), last[11]);
+    }
+
+    [Fact]
     public async Task PeriodLimitsTotalsButLastSeenIsAllTime()
     {
         using var database = await SqliteTestDatabase.CreateAsync();

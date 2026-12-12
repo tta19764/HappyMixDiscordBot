@@ -4,13 +4,7 @@
 @{
     var inbox = Model.Inbox;
     var now = DateTimeOffset.UtcNow;
-    string Ago(DateTimeOffset at) => (now - at) switch
-    {
-        { TotalMinutes: < 1 } => T["Notice_JustNow"].Value,
-        { TotalHours: < 1 } span => T["Notice_MinutesAgo", (int)span.TotalMinutes].Value,
-        { TotalDays: < 1 } span => T["Notice_HoursAgo", (int)span.TotalHours].Value,
-        var span => T["Notice_DaysAgo", (int)span.TotalDays].Value
-    };
+    string Ago(DateTimeOffset at) => TimeAgo.Format(at, T, now);
     string label = inbox.Unread > 0 ? T["Notice_TitleNew", inbox.Unread].Value : T["Notice_Title"].Value;
 }
 <details class="hm-menu hm-bell" data-menu data-bell data-url="/notices/@Model.GuildId">

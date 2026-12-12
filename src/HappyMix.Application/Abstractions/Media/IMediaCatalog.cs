@@ -38,8 +38,14 @@ public sealed record MediaRef(string Source, string ExternalId);
 /// when an API key is configured, TMDB for films. Results are cached. Every call is best effort: a catalog that is
 /// unreachable or doesn't know the item returns nothing rather than failing.
 /// </summary>
+/// <summary>An episode and when it comes out (the original release).</summary>
+public sealed record MediaEpisode(int Season, int Number, DateTimeOffset AirsAt, string? Name = null);
+
 public interface IMediaCatalog
 {
+    /// <summary>Episodes of a TVmaze series or AniList anime that come out between <paramref name="since"/> and <paramref name="until"/>.</summary>
+    Task<IReadOnlyList<MediaEpisode>> EpisodesAsync(MediaRef reference, DateTimeOffset since, DateTimeOffset until, CancellationToken cancellationToken);
+
     /// <summary>Up to ten matches for <paramref name="query"/> among items of <paramref name="kind"/> (game, series, film, anime).</summary>
     Task<IReadOnlyList<MediaInfo>> SearchAsync(string kind, string query, CancellationToken cancellationToken);
 

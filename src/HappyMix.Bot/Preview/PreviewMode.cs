@@ -1,0 +1,39 @@
+using Discord.WebSocket;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace HappyMix.Bot.Preview;
+
+/// <summary>
+/// Local preview: HappyMix runs against a pretend Discord (<see cref="PreviewWorld"/>) with its own database and sample
+/// data, so new pages can be tried without a bot token, without Discord sign-in, and without touching production.
+/// Only the "Preview" environment turns it on (<c>dotnet run --launch-profile Preview</c>).
+/// </summary>
+public static class PreviewMode
+{
+    public const string EnvironmentName = "Preview";
+
+    public static bool Enabled(IConfiguration configuration) => configuration.GetValue<bool>("Preview:Enabled");
+
+    /// <summary>
+    /// A made-up bot token in the shape Discord.Net checks (the bot id, then filler). Built here rather than kept in a
+    /// settings file, so no token-like text is committed and a real token from the environment is never used.
+    /// </summary>
+    public static string Token =>
+        Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(PreviewWorld.Id(PreviewWorld.BotId))).TrimEnd('=') + ".preview." + new string('x', 50);
+
+    /// <summary>Points Discord.Net at the in-process fake gateway and REST API, and adds the sample-data seeder.</summary>
+    public static void AddPreview(this IServiceCollection services, DiscordSocketConfig config)
+    {
+        var world = new PreviewWorld();
+        var outbox = new PreviewOutbox();
+        services.TryAddSingleton(world);
+        services.TryAddSingleton(outbox);
+        config.RestClientProvider = _ => new FakeDiscordRest(world, outbox);
+        config.WebSocketProvider = () => new FakeDiscordGateway(world);
+        config.GatewayHost = "wss://preview.invalid";
+        services.AddHostedService<PreviewSeeder>();
+        // Every HttpClient gets the PandaScore stand-in; it answers only requests to api.pandascore.co.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewPandaScore())));
+    }
+}

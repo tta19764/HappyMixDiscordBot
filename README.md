@@ -130,6 +130,21 @@ The bot registers a global `/ping` slash command after connecting. Global comman
 
 Never commit the bot token. For local development, environment variables or .NET user secrets are recommended.
 
+### Preview without Discord
+
+To try dashboard changes without a bot token or touching any real server, run the offline preview:
+
+```powershell
+.\tools\preview.ps1 -Reset
+```
+
+It starts the bot in the `Preview` environment (`appsettings.Preview.json`, also the `Preview` launch profile) at
+http://localhost:5190/preview. A pretend Discord server with 12 sample members and a pretend PandaScore run inside
+the process, data goes to `data/preview.db` (filled with sample groups, events, watchlists, activity and coins on
+first start), and `/preview` lets you sign in as any sample member and shows every message and DM the bot sent.
+`-Reset` starts from fresh sample data, `-NoBuild` skips the build. `Development` settings and real tokens are not
+loaded, and `Preview:Enabled` is refused in any other environment.
+
 ## Server settings
 
 Discord server administrators can manage these SQLite-backed settings with `/settings`.
@@ -400,6 +415,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `_Polls` splits into Active, Start a vote and Results panels (`data-tabs` sub-tabs, ids `votes-<group|server>-<tab>`); `PollRedirect` sends people back to `#votes-…-active`, or `-new` after a failed start. Without scripts all three panels show with their headings.
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
+
+### v0.2.3 Home, coins, episode notices, bracket, local preview
+
+- `/home/{guild}` (`DashboardHome`): the member's groups first (voice, next event, watchlist, `HomePage.GroupTabs` links), then esports this week, then server-wide pages. First in the Community side group; the server picker links there.
+- Coins (`ICoinStore`, `CoinRules`, `CoinsJob` every 5 minutes): pay for mic-on voice time and messages, hourly role rentals (`CoinRoles`), pari-mutuel esports bets settled from PandaScore results, admin penalties posted to the penalty channel. Pages `/coins/{guild}?tab=` and Settings → Coins.
+- Episode notices (`WatchNotify`, `WatchSent`, `WatchReleasesJob` every 30 minutes): TVmaze and AniList airing dates; DMs for personal lists and a bell notice for group lists, after the list's delay and at its time.
+- Esports bracket from PandaScore `tournaments/{id}/brackets`; member cards show last time in voice; games outside Steam use Discord's application icon. Members opens on Overview (`?tab=availability` for availability).
+- Local preview (`tools/preview.ps1`, see Run locally): `PreviewMode` swaps Discord.Net's REST and gateway for in-process fakes (`FakeDiscordRest`, `FakeDiscordGateway`, `PreviewWorld`), PandaScore for `PreviewPandaScore`, and `PreviewSeeder` fills `data/preview.db`. `PreviewDiscordTests` keeps the fakes working with Discord.Net updates.
 
 ### v0.2.2 side panel groups, Settings tabs, texts per area
 

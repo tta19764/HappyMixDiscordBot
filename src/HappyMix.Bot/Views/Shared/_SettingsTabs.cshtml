@@ -1,10 +1,12 @@
 @model SettingsTabsModel
 @* General and Esports are parts of one form: dashboard.js switches them in place so nothing typed is lost. Members is its own page. *@
 <nav class="hm-gtabs hm-settings-tabs" aria-label="@T["Settings_sections"]">
-    @foreach (var (key, icon, label, errors) in new[] { ("general", "sliders", "Settings_General", Model.GeneralErrors), ("esports", "shield", "Settings_Esports", Model.EsportsErrors), ("members", "users", "Settings_Members", 0) })
+    @foreach (var (key, icon, label, errors) in new[] { ("general", "sliders", "Settings_General", Model.GeneralErrors), ("esports", "shield", "Settings_Esports", Model.EsportsErrors), ("members", "users", "Settings_Members", 0), ("coins", "coin", "Coins_Title", 0) })
     {
-        <a href="@(key == "members" ? $"/settings/{Model.GuildId}/members" : $"/settings/{Model.GuildId}?tab={key}")" aria-current="@(Model.Active == key ? "page" : "false")"
-           data-settings-tab="@(key == "members" ? null : key)">@DashboardIcons.Render(icon)@T[label]
+        @* Only General and Esports switch in place; Members and Coins are links to their own pages. *@
+        string? inPage = key is "members" or "coins" ? null : key;
+        <a href="@(inPage is null ? $"/settings/{Model.GuildId}/{key}" : $"/settings/{Model.GuildId}?tab={key}")" aria-current="@(Model.Active == key ? "page" : "false")"
+           data-settings-tab="@inPage">@DashboardIcons.Render(icon)@T[label]
             @if (errors > 0)
             {
                 <span class="hm-badge hm-badge--danger" aria-label="@T["Arg0_to_fix", errors]">@errors</span>

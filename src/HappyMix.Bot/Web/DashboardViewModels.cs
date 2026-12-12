@@ -232,6 +232,7 @@ public static class DashboardIcons
         ["bell"] = ["M6 17v-7a6 6 0 0 1 12 0v7", "M4 17h16", "M10 20h4"],
         ["pencil"] = ["M4 20h4L19 9l-4-4L4 16z", "M13 7l4 4"],
         ["alert"] = ["M12 4l9 16H3z", "M12 10v4", "M12 17v1"],
+        ["coin"] = ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.8.8-2.8 1.9s1.1 1.6 2.8 1.9 2.8.9 2.8 2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4", "M12 6.5v1.5", "M12 16v1.5"],
         ["trophy"] = ["M7 4h10v6a5 5 0 0 1-10 0z", "M7 6H4v3h3", "M17 6h3v3h-3", "M12 15v4", "M8 20h8"],
         ["podium"] = ["M9 20V8h6v12", "M3 20v-7h6", "M15 20v-4h6v4", "M2 20h20", "M12 4v1"],
         ["shield"] = ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
@@ -374,6 +375,27 @@ public sealed record SideNavGroup(string Key, string Label, SideNavLink[] Links,
 /// The side panel's links and the order each person put them in. The order is kept per browser in a cookie, like the
 /// theme: keys joined by dots (a comma would split the cookie). Links missing from it (new ones, or never moved) keep their default place.
 /// </summary>
+/// <summary>"just now", "5 min ago", "3 h ago", "2 d ago".</summary>
+public static class TimeAgo
+{
+    public static string Format(DateTimeOffset at, Microsoft.Extensions.Localization.IStringLocalizer text, DateTimeOffset? now = null) =>
+        ((now ?? DateTimeOffset.UtcNow) - at) switch
+        {
+            { TotalMinutes: < 1 } => text["Notice_JustNow"].Value,
+            { TotalHours: < 1 } span => text["Notice_MinutesAgo", (int)span.TotalMinutes].Value,
+            { TotalDays: < 1 } span => text["Notice_HoursAgo", (int)span.TotalHours].Value,
+            var span => text["Notice_DaysAgo", (int)span.TotalDays].Value
+        };
+
+    /// <summary>"Joined voice 2 d ago", or "Last in voice …" when only the time seen is known; null when never seen there.</summary>
+    public static string? Voice(HappyMix.Application.Abstractions.Activity.LastVoice? last, Microsoft.Extensions.Localization.IStringLocalizer text) => last switch
+    {
+        { Joined: { } joined } => text["Card_JoinedVoice", Format(joined, text)].Value,
+        { Seen: { } seen } => text["Card_LastInVoice", Format(seen, text)].Value,
+        _ => null
+    };
+}
+
 public static class SideNavOrder
 {
     public const string Cookie = "hm_nav";
@@ -382,12 +404,14 @@ public static class SideNavOrder
     [
         new("community", "Side_Community",
         [
+            new("home", "home", "Home_Title", "overview"),
             new("members", "members", "Members_Title", "users"),
             new("availability", "availability", "Availability", "availability"),
             new("events", "events", "Events", "events"),
             new("groups", "groups", "Groups", "groups"),
             new("votes", "votes", "Polls_Title", "votes"),
-            new("leaderboard", "leaderboard", "Lb_Title", "podium")
+            new("leaderboard", "leaderboard", "Lb_Title", "podium"),
+            new("coins", "coins", "Coins_Title", "coin")
         ]),
         new("games", "Side_Games",
         [

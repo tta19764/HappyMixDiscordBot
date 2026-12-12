@@ -808,4 +808,8 @@
 <data name="Side_Community" xml:space="preserve"><value>Спільнота</value></data>
 <data name="Side_Games" xml:space="preserve"><value>Ігри</value></data>
 <data name="Side_Me" xml:space="preserve"><value>Я</value></data>
+<data name="Notice_JustNow" xml:space="preserve"><value>щойно</value></data>
+<data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} хв тому</value></data>
+<data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
+<data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
 </root>

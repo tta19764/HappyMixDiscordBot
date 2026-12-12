@@ -6,6 +6,16 @@
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"
       }
+    },
+    "Preview": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "preview",
+      "applicationUrl": "http://localhost:5190",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Preview",
+        "ASPNETCORE_ENVIRONMENT": "Preview"
+      }
     }
   }
 }

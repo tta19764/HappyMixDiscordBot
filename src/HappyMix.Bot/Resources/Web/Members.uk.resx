@@ -82,7 +82,6 @@
 <data name="Card_NotPlaying" xml:space="preserve"><value>Не грає</value></data>
 <data name="Card_NotShowing" xml:space="preserve"><value>або не показує</value></data>
 <data name="Card_InVoice" xml:space="preserve"><value>У голосовому:</value></data>
-<data name="Card_NotInVoice" xml:space="preserve"><value>Не в голосовому</value></data>
 <data name="Card_Profile" xml:space="preserve"><value>Профіль</value></data>
 <data name="Card_MyProfile" xml:space="preserve"><value>Мій профіль</value></data>
 <data name="Newcomers_View_regulars" xml:space="preserve"><value>Постійні</value></data>
@@ -115,4 +114,7 @@
 <data name="Members_Status_DoNotDisturb" xml:space="preserve"><value>Не турбувати</value></data>
 <data name="Members_Status_Invisible" xml:space="preserve"><value>Не в мережі</value></data>
 <data name="Members_Status_Offline" xml:space="preserve"><value>Не в мережі</value></data>
+<data name="Card_JoinedVoice" xml:space="preserve"><value>Заходив у голосовий {0}</value></data>
+<data name="Card_LastInVoice" xml:space="preserve"><value>Востаннє в голосовому {0}</value></data>
+<data name="Card_NeverInVoice" xml:space="preserve"><value>Ще не був у голосовому</value></data>
 </root>

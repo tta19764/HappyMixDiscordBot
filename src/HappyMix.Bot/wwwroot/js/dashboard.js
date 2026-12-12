@@ -184,11 +184,16 @@ document.querySelector("[data-theme-form]")?.addEventListener("submit", event =>
         sync();
     });
     sync();
-    // Folded link groups stay folded on the next page, unless the page is one of theirs.
+    // Folded link groups stay folded on the next page (the layout folds them before the panel shows), unless the page
+    // is one of theirs. Only a click on the group's heading is saved: browsers also fire "toggle" when a page loads
+    // with a group open, and saving that would undo the member's choice.
     for (const group of document.querySelectorAll("[data-side-group]")) {
         const key = "hm-side-" + group.dataset.sideGroup;
-        try { if (localStorage.getItem(key) === "closed" && !group.dataset.sideHere) group.open = false; } catch { /* not remembered */ }
+        let clicked = false;
+        group.querySelector(":scope > summary")?.addEventListener("click", () => { clicked = true; });
         group.addEventListener("toggle", () => {
+            if (!clicked) return;
+            clicked = false;
             try { localStorage.setItem(key, group.open ? "open" : "closed"); } catch { /* not remembered */ }
         });
     }
@@ -2278,8 +2283,11 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     const panels = [...document.querySelectorAll("[data-settings-panel]")];
     if (panels.length === 0) return;
     const input = document.querySelector("[data-settings-tab-input]");
-    const tabs = [...document.querySelectorAll("[data-settings-tab]")];
+    // Only tabs with a panel on this page switch in place; any other tab (Members) is an ordinary link.
+    const keys = new Set(panels.map(panel => panel.dataset.settingsPanel));
+    const tabs = [...document.querySelectorAll("[data-settings-tab]")].filter(tab => keys.has(tab.dataset.settingsTab));
     const show = (key) => {
+        if (!keys.has(key)) return;
         for (const panel of panels) panel.hidden = panel.dataset.settingsPanel !== key;
         for (const tab of tabs) tab.setAttribute("aria-current", tab.dataset.settingsTab === key ? "page" : "false");
         if (input) input.value = key;

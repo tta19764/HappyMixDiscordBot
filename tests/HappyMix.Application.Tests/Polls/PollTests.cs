@@ -250,6 +250,7 @@ public sealed class PollTests
         private SqliteTestDatabase database = null!;
         private ServiceProvider application = null!;
         public MutableClock Clock { get; } = new();
+        public FakeCatalog Catalog { get; } = new();
         /// <summary>Who Discord says is in the server.</summary>
         public HashSet<ulong> ServerMembers { get; } = [];
         public ISender Sender => application.GetRequiredService<ISender>();
@@ -265,7 +266,7 @@ public sealed class PollTests
                 .AddSingleton(storage.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton(storage.GetRequiredService<IPollStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Watch.IWatchStore>())
-                .AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog>(new FakeCatalog())
+                .AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog>(fixture.Catalog)
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Events.IEventStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>())

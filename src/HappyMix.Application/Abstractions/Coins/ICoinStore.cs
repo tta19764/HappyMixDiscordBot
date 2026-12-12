@@ -1,0 +1,84 @@
+namespace HappyMix.Application.Abstractions.Coins;
+
+/// <summary>
+/// A server's coins: off until an administrator turns them on. Members earn them for time in voice with the mic on and
+/// for messages (up to a daily number), per the server's rates. <see cref="PenaltyChannelId"/> is where penalties are posted (0: nowhere).
+/// </summary>
+public sealed record CoinSettings(ulong GuildId, bool Enabled = false, int VoicePerHour = 10, int PerMessage = 1, int MessagesPerDay = 30,
+    ulong PenaltyChannelId = 0);
+
+/// <summary>One change to a member's coins. Kinds: activity, rent, penalty, bet, bet-win, bet-refund.</summary>
+public sealed record CoinEntry(long Id, ulong UserId, long Amount, string Kind, string? Note, ulong? By, DateTimeOffset At);
+
+/// <summary>A member's balance, and what they earned since a moment (activity and won bets).</summary>
+public sealed record CoinTotal(ulong UserId, long Balance, long Earned);
+
+/// <summary>A role members can rent in the shop, for <see cref="PricePerHour"/> coins an hour.</summary>
+public sealed record ShopRole(ulong RoleId, int PricePerHour);
+
+/// <summary>A rented role: paid hour by hour until <see cref="PaidUntil"/>; ended when stopped or when the coins ran out.</summary>
+public sealed record RoleRental(long Id, ulong GuildId, ulong UserId, ulong RoleId, int PricePerHour, DateTimeOffset Started, DateTimeOffset PaidUntil,
+    DateTimeOffset? Ended = null);
+
+/// <summary>
+/// A bet on an esports series: <see cref="Amount"/> coins on <see cref="TeamId"/>. Settled with <see cref="Payout"/>
+/// (0 when lost, the stake back when refunded).
+/// </summary>
+public sealed record CoinBet(long Id, ulong GuildId, ulong UserId, int Game, long MatchId, long TeamId, string TeamName, long Amount, DateTimeOffset At,
+    string MatchName, DateTimeOffset? BeginAt, long? Payout = null, DateTimeOffset? Settled = null);
+
+/// <summary>Time in voice with the mic on and messages of one member on one day.</summary>
+public sealed record CoinActivity(ulong UserId, long VoiceSeconds, int Messages);
+
+public interface ICoinStore
+{
+    Task<CoinSettings> GetSettingsAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<CoinSettings>> ListEnabledAsync(CancellationToken cancellationToken = default);
+
+    Task SaveSettingsAsync(CoinSettings settings, CancellationToken cancellationToken = default);
+
+    Task<long> BalanceAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Adds <paramref name="amount"/> (negative to take). Without <paramref name="allowNegative"/> nothing changes and null
+    /// comes back when the balance would drop below zero. Returns the new balance.
+    /// </summary>
+    Task<long?> AddAsync(ulong guildId, ulong userId, long amount, string kind, string? note, ulong? by, DateTimeOffset at, bool allowNegative,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<CoinTotal>> TotalsAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default);
+
+    /// <summary>The newest entries first: one member's, or everyone's; only one kind when <paramref name="kind"/> is given.</summary>
+    Task<IReadOnlyList<CoinEntry>> HistoryAsync(ulong guildId, ulong? userId, string? kind, int limit, CancellationToken cancellationToken = default);
+
+    /// <summary>Each member's voice time with the mic on and messages on <paramref name="day"/> (UTC), from the activity counts.</summary>
+    Task<IReadOnlyList<CoinActivity>> ActivityAsync(ulong guildId, DateOnly day, CancellationToken cancellationToken = default);
+
+    /// <summary>What was already paid for on <paramref name="day"/>.</summary>
+    Task<IReadOnlyDictionary<ulong, CoinActivity>> PaidAsync(ulong guildId, DateOnly day, CancellationToken cancellationToken = default);
+
+    /// <summary>Records <paramref name="paid"/> as paid for and adds <paramref name="coins"/> to the day's single "activity" entry.</summary>
+    Task PayActivityAsync(ulong guildId, DateOnly day, CoinActivity paid, long coins, DateTimeOffset at, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ShopRole>> ShopAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>Puts a role in the shop at a price, or takes it out with a price of 0.</summary>
+    Task SetShopRoleAsync(ulong guildId, ulong roleId, int pricePerHour, CancellationToken cancellationToken = default);
+
+    /// <summary>Rentals of one server, or of all when <paramref name="guildId"/> is null; only running ones with <paramref name="activeOnly"/>.</summary>
+    Task<IReadOnlyList<RoleRental>> RentalsAsync(ulong? guildId, bool activeOnly, CancellationToken cancellationToken = default);
+
+    Task<long> StartRentalAsync(RoleRental rental, CancellationToken cancellationToken = default);
+
+    Task SetPaidUntilAsync(long rentalId, DateTimeOffset paidUntil, CancellationToken cancellationToken = default);
+
+    Task EndRentalAsync(long rentalId, DateTimeOffset at, CancellationToken cancellationToken = default);
+
+    Task<long> PlaceBetAsync(CoinBet bet, CancellationToken cancellationToken = default);
+
+    /// <summary>Bets of one server, or of all; only unsettled ones with <paramref name="openOnly"/>.</summary>
+    Task<IReadOnlyList<CoinBet>> BetsAsync(ulong? guildId, bool openOnly, CancellationToken cancellationToken = default);
+
+    Task SettleBetAsync(long betId, long payout, DateTimeOffset at, CancellationToken cancellationToken = default);
+}
