@@ -58,4 +58,11 @@
 <data name="Esports_Minutes" xml:space="preserve"><value>{0} min</value></data>
 <data name="Esports_WeekLeadTeam" xml:space="preserve"><value>{0} matches, {1}–{2}.</value></data>
 <data name="Esports_WeekNoneTeam" xml:space="preserve"><value>No {0} matches this week.</value></data>
+<data name="Bracket_Title" xml:space="preserve"><value>Bracket</value></data>
+<data name="Bracket_Upper" xml:space="preserve"><value>Upper bracket</value></data>
+<data name="Bracket_Lower" xml:space="preserve"><value>Lower bracket</value></data>
+<data name="Bracket_Final" xml:space="preserve"><value>Grand final</value></data>
+<data name="Bracket_Playoffs" xml:space="preserve"><value>Playoffs</value></data>
+<data name="Bracket_Round" xml:space="preserve"><value>Round {0}</value></data>
+<data name="Bracket_Tbd" xml:space="preserve"><value>To be decided</value></data>
 </root>

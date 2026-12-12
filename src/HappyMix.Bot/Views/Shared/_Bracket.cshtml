@@ -1,0 +1,61 @@
+@using System.Globalization
+@using HappyMix.Application.Esports
+@using HappyMix.Domain.Esports
+@model BracketModel
+@* A tournament's playoff bracket, round by round; the followed team's series and its name stand out. *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var zone = HappyMix.Application.Guilds.LocalTimes.FindZone(Model.TimeZone) ?? TimeZoneInfo.Utc;
+    var sections = BracketLayout.Build(Model.Bracket);
+    var tournament = Model.Bracket.Tournament;
+    string Section(string kind) => kind switch { "lower" => T["Bracket_Lower"].Value, "final" => T["Bracket_Final"].Value, _ => sections.Count > 1 ? T["Bracket_Upper"].Value : T["Bracket_Playoffs"].Value };
+}
+<section class="hm-card hm-stack" id="bracket" aria-labelledby="bracket-title">
+    <div>
+        <h2 id="bracket-title">@DashboardIcons.Render("series", cssClass: "hm-heading-icon")@T["Bracket_Title"]</h2>
+        <p class="hm-help">@tournament.LeagueName@(tournament.SerieName is { } serie ? " · " + serie : "") · @tournament.Name</p>
+    </div>
+    <div class="hm-bracket" tabindex="0" aria-label="@T["Bracket_Title"]">
+        @foreach (var part in sections)
+        {
+            <div class="hm-bracket__part hm-bracket__part--@part.Kind">
+                <h3>@Section(part.Kind)</h3>
+                <div class="hm-bracket__rounds">
+                    @foreach (var column in part.Columns)
+                    {
+                        <div class="hm-bracket__round">
+                            <span class="hm-bracket__round-title">@(column.Title ?? T["Bracket_Round", column.Round + 1].Value)</span>
+                            @foreach (var match in column.Matches)
+                            {
+                                bool ours = Model.TeamId is { } us && match.Opponents.Any(team => team.Id == us);
+                                var opponents = match.Opponents.ToArray();
+                                <div class="hm-bracket__match @(ours ? "is-ours" : "") @(match.IsRunning ? "is-live" : match.IsFinished ? "is-done" : "")">
+                                    @for (int slot = 0; slot < 2; slot++)
+                                    {
+                                        var team = slot < opponents.Length ? opponents[slot] : null;
+                                        int? score = team is null ? null : match.Results.FirstOrDefault(result => result.TeamId == team.Id)?.Score;
+                                        bool won = team is not null && match.WinnerId == team.Id;
+                                        bool lost = team is not null && match.WinnerId is { } winner && winner != team.Id;
+                                        <div class="hm-bracket__team @(won ? "is-won" : "") @(lost ? "is-lost" : "") @(team is not null && team.Id == Model.TeamId ? "is-us" : "")">
+                                            @if (team?.ImageUrl is { } logo)
+                                            {
+                                                <img src="@logo" alt="" width="18" height="18" loading="lazy" referrerpolicy="no-referrer" />
+                                            }
+                                            <span class="hm-bracket__name">@(team?.Name ?? T["Bracket_Tbd"].Value)</span>
+                                            <b class="hm-bracket__score">@(match.IsFinished || match.IsRunning ? score?.ToString(culture) ?? "" : "")</b>
+                                        </div>
+                                    }
+                                    <small class="hm-bracket__when">
+                                        @if (match.IsRunning) { <span class="hm-badge hm-badge--danger">@T["Esports_WeekLive"]</span> }
+                                        else if (!match.IsFinished && match.BeginAt is { } at) { @TimeZoneInfo.ConvertTime(at, zone).ToString("d MMM, HH:mm", culture) }
+                                        @if (match.BestOf is { } bo) { <text> · BO@(bo)</text> }
+                                    </small>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

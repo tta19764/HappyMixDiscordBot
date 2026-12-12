@@ -58,4 +58,11 @@
 <data name="Esports_Minutes" xml:space="preserve"><value>{0} мин</value></data>
 <data name="Esports_WeekLeadTeam" xml:space="preserve"><value>Матчи {0}, {1}–{2}.</value></data>
 <data name="Esports_WeekNoneTeam" xml:space="preserve"><value>На этой неделе у {0} нет матчей.</value></data>
+<data name="Bracket_Title" xml:space="preserve"><value>Сетка турнира</value></data>
+<data name="Bracket_Upper" xml:space="preserve"><value>Верхняя сетка</value></data>
+<data name="Bracket_Lower" xml:space="preserve"><value>Нижняя сетка</value></data>
+<data name="Bracket_Final" xml:space="preserve"><value>Гранд-финал</value></data>
+<data name="Bracket_Playoffs" xml:space="preserve"><value>Плей-офф</value></data>
+<data name="Bracket_Round" xml:space="preserve"><value>Раунд {0}</value></data>
+<data name="Bracket_Tbd" xml:space="preserve"><value>Ещё неизвестно</value></data>
 </root>

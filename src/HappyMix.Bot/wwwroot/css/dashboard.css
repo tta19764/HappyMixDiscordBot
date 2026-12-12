@@ -3261,3 +3261,21 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 /* Discord's square game icon in the wide game picture box: the icon in the middle over a blurred copy of itself. */
 .hm-gthumb img.hm-gthumb__blur { filter: blur(6px) saturate(1.2); transform: scale(1.3); opacity: .7; }
 .hm-gthumb img.hm-gthumb__icon { inset: 12% auto; left: 50%; width: auto; height: 76%; aspect-ratio: 1; transform: translateX(-50%); object-fit: contain; border-radius: 4px; z-index: 2; }
+
+/* Esports → tournament bracket: parts (upper, lower, final) of rounds side by side, scrolled sideways on small screens. */
+.hm-bracket { display: grid; gap: var(--hm-space-5); overflow-x: auto; padding-bottom: var(--hm-space-2); }
+.hm-bracket__part h3 { margin: 0 0 var(--hm-space-2); font-size: var(--hm-fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--hm-text-muted); }
+.hm-bracket__rounds { display: flex; gap: var(--hm-space-4); align-items: stretch; }
+.hm-bracket__round { display: flex; flex-direction: column; justify-content: space-around; gap: var(--hm-space-3); min-width: 12.5rem; }
+.hm-bracket__round-title { font-size: var(--hm-fs-xs); color: var(--hm-text-muted); }
+.hm-bracket__match { display: grid; gap: 2px; padding: var(--hm-space-2); border: 1px solid var(--hm-border); border-radius: var(--hm-radius-sm, 6px); background: var(--hm-surface-2); }
+.hm-bracket__match.is-ours { border-color: var(--hm-gold, #d4a72c); box-shadow: 0 0 0 1px var(--hm-gold, #d4a72c); }
+.hm-bracket__match.is-live { border-color: var(--hm-danger); }
+.hm-bracket__team { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hm-bracket__team img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.hm-bracket__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-bracket__team.is-won .hm-bracket__name { font-weight: 700; }
+.hm-bracket__team.is-lost { opacity: .55; }
+.hm-bracket__team.is-us .hm-bracket__name { color: var(--hm-gold, #d4a72c); font-weight: 700; }
+.hm-bracket__score { font-variant-numeric: tabular-nums; }
+.hm-bracket__when { color: var(--hm-text-muted); font-size: var(--hm-fs-xs); }

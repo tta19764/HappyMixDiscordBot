@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace HappyMix.Bot.Web;
 
 /// <summary>The week's matches of one game, for the esports page and its partial.</summary>
+/// <summary>A tournament's bracket on the Esports page, with the followed team picked out.</summary>
+public sealed record BracketModel(HappyMix.Application.Abstractions.Esports.EsportsBracket Bracket, long? TeamId, string TimeZone);
+
 public sealed record EsportsWeekModel(ulong GuildId, bool IsAdmin, Esport Game, EsportsWeek Week, long? TeamId = null, string? TeamName = null);
 
 /// <summary>

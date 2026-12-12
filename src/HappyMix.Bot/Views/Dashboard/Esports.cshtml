@@ -157,6 +157,11 @@
             }
         </section>
 
+        @if (history.Bracket is { } bracket)
+        {
+            <partial name="_Bracket" model="new BracketModel(bracket, teamId, Model.TimeZone)" />
+        }
+
         <section class="hm-card hm-stack" aria-labelledby="tournaments-title">
             <h2 id="tournaments-title">@DashboardIcons.Render("trophy", cssClass: "hm-heading-icon")@T["Esports_Tournaments"]</h2>
             <p class="hm-help">@T["Esports_TournamentsLead", name]</p>

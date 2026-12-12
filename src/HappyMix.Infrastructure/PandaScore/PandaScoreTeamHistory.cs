@@ -23,6 +23,8 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
     private static readonly TimeSpan TeamFor = TimeSpan.FromMinutes(15);
     private static readonly TimeSpan TournamentsFor = TimeSpan.FromHours(1);
     private static readonly TimeSpan LockedFor = TimeSpan.FromHours(6);
+    private static readonly TimeSpan BracketFor = TimeSpan.FromMinutes(10);
+    private readonly ConcurrentDictionary<long, (DateTimeOffset Expires, EsportsBracket? Bracket)> brackets = new();
     private readonly ConcurrentDictionary<(Esport, long, int), (DateTimeOffset Expires, EsportsTeamHistory History)> teams = new();
     private readonly ConcurrentDictionary<Esport, (DateTimeOffset Expires, IReadOnlyList<(EsportsTournament Tournament, long[] Teams)> List)> tournaments = new();
     /// <summary>Finished CS2 maps by series id: they don't change.</summary>
@@ -71,7 +73,8 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
         var all = listed.Concat(fromMatches).GroupBy(tournament => tournament.Id)
             .Select(group => group.OrderByDescending(tournament => tournament.Teams).First() with
             {
-                Status = group.Any(tournament => tournament.Status == "running") ? "running" : "upcoming"
+                Status = group.Any(tournament => tournament.Status == "running") ? "running" : "upcoming",
+                HasBracket = group.Any(tournament => tournament.HasBracket)
             })
             .OrderBy(tournament => tournament.Status == "running" ? 0 : 1).ThenBy(tournament => tournament.BeginAt ?? DateTimeOffset.MaxValue)
             .ToArray();
@@ -215,7 +218,52 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
         return new EsportsTournament(id, name, league.ValueKind == JsonValueKind.Object ? Text(league, "name") ?? "" : "",
             serie.ValueKind == JsonValueKind.Object ? Text(serie, "full_name") ?? Text(serie, "name") : null,
             Time(tournament, "begin_at"), Time(tournament, "end_at"), status, Text(tournament, "tier"), Text(tournament, "prizepool"),
-            league.ValueKind == JsonValueKind.Object ? Text(league, "image_url") : null, teamCount);
+            league.ValueKind == JsonValueKind.Object ? Text(league, "image_url") : null, teamCount)
+        {
+            HasBracket = tournament.TryGetProperty("has_bracket", out var bracket) && bracket.ValueKind == JsonValueKind.True
+        };
+    }
+
+    public async Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken)
+    {
+        var now = time.GetUtcNow();
+        if (brackets.TryGetValue(tournament.Id, out var saved) && saved.Expires > now)
+            return saved.Bracket;
+        using var document = await GetAsync($"tournaments/{tournament.Id}/brackets?per_page=100", cancellationToken);
+        var bracket = Bracket(document.RootElement, tournament, game);
+        brackets[tournament.Id] = (now + BracketFor, bracket);
+        return bracket;
+    }
+
+    /// <summary>The bracket's series with the series each follows; null when the answer has none.</summary>
+    internal static EsportsBracket? Bracket(JsonElement list, EsportsTournament tournament, Esport game)
+    {
+        if (list.ValueKind != JsonValueKind.Array)
+            return null;
+        var matches = new List<EsportsBracketMatch>();
+        foreach (var item in list.EnumerateArray())
+            if (Match(item, game) is { } match)
+            {
+                var previous = item.TryGetProperty("previous_matches", out var links) && links.ValueKind == JsonValueKind.Array
+                    ? links.EnumerateArray().Where(link => Long(link, "match_id") is not null)
+                        .Select(link => (Long(link, "match_id")!.Value, Text(link, "type") == "loser")).ToArray()
+                    : [];
+                matches.Add(new EsportsBracketMatch(match with { TournamentId = tournament.Id }, previous));
+            }
+        return matches.Count == 0 ? null : new EsportsBracket(tournament, matches);
+    }
+
+    public async Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var document = await GetAsync($"matches/{matchId}", cancellationToken);
+            return Match(document.RootElement, game);
+        }
+        catch (HttpRequestException error) when (error.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
     }
 
     /// <summary>Series that were played to a result: finished with a winner. Canceled, postponed and unscored ones are left out.</summary>
