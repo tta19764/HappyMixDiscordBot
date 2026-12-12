@@ -79,7 +79,7 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         return (await db.Database.SqlQuery<DeliveryRow>($"SELECT UserId, Mode, GuildId FROM WatchDelivery").ToListAsync(cancellationToken))
             .Select(row => new EpisodeDelivery(ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
-                Enum.IsDefined((EpisodeDeliveryMode)row.Mode) ? (EpisodeDeliveryMode)row.Mode : EpisodeDeliveryMode.Bell,
+                Enum.IsDefined((EpisodeDeliveryMode)row.Mode) ? (EpisodeDeliveryMode)row.Mode : EpisodeDeliveryMode.GroupChannel,
                 row.GuildId is { } guild ? ulong.Parse(guild, CultureInfo.InvariantCulture) : null))
             .Where(delivery => wanted.Contains(delivery.UserId)).ToDictionary(delivery => delivery.UserId);
     }

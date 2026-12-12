@@ -77,11 +77,12 @@
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Your group **{0}** on **{1}** follows it.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>It's on your watch list.</value></data>
 <data name="Watch_DeliveryLabel" xml:space="preserve"><value>My new-episode notices</value></data>
-<data name="Watch_Delivery_Bell" xml:space="preserve"><value>Bell on the dashboard</value></data>
-<data name="Watch_Delivery_DmAndBell" xml:space="preserve"><value>Bell and a Discord DM</value></data>
+<data name="Watch_Delivery_GroupChannel" xml:space="preserve"><value>In the group’s channel</value></data>
+<data name="Watch_Delivery_Dm" xml:space="preserve"><value>Discord DM</value></data>
 <data name="Watch_Delivery_Off" xml:space="preserve"><value>Off</value></data>
-<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Only you see this choice, and it covers every watchlist you follow.</value></data>
-<data name="Watch_DeliverySaved_Bell" xml:space="preserve"><value>New episodes now show up only in your dashboard bell.</value></data>
-<data name="Watch_DeliverySaved_DmAndBell" xml:space="preserve"><value>New episodes now show up in your dashboard bell and as a Discord DM.</value></data>
+<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Only you see this choice, and it covers every watchlist you follow. In the group’s channel, the bot mentions you in one post per episode; titles only on your own list, and groups without a channel, show up in the dashboard bell.</value></data>
+<data name="Watch_DeliverySaved_GroupChannel" xml:space="preserve"><value>New episodes now come to you in the group’s channel.</value></data>
+<data name="Watch_DeliverySaved_Dm" xml:space="preserve"><value>New episodes now come to you as a Discord DM.</value></data>
 <data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>New-episode notices are off for you.</value></data>
+<data name="Watch_ReleaseChannel" xml:space="preserve"><value>📺 **{0}**: {1} is out for **{2}**. {3}</value></data>
 </root>

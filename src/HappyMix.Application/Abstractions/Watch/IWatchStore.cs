@@ -38,16 +38,20 @@ public sealed record WatchNotify(bool Off = false, int DelayDays = 0, int? AtMin
     public const int MaxDelayDays = 14;
 }
 
-/// <summary>How a person hears about new episodes: a dashboard bell notice (the default), a Discord DM as well, or not at all.</summary>
+/// <summary>
+/// How a person hears about new episodes: a mention in the group's channel (the default; titles of their personal list
+/// and groups without a channel give only the dashboard bell), a Discord DM, or not at all. Everything but Off also
+/// leaves a bell notice on the dashboard.
+/// </summary>
 public enum EpisodeDeliveryMode
 {
-    Bell = 0,
-    DmAndBell = 1,
+    GroupChannel = 0,
+    Dm = 1,
     Off = 2
 }
 
 /// <summary>A person's choice; <paramref name="GuildId"/> is the server whose bell gets notices of their personal list.</summary>
-public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.Bell, ulong? GuildId = null);
+public sealed record EpisodeDelivery(ulong UserId, EpisodeDeliveryMode Mode = EpisodeDeliveryMode.GroupChannel, ulong? GuildId = null);
 
 public interface IWatchStore
 {

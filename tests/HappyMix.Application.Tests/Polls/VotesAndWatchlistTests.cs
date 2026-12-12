@@ -68,13 +68,13 @@ public sealed class VotesAndWatchlistTests
         var store = fixture.Database.GetRequiredService<IWatchStore>();
         Assert.Empty(await store.DeliveriesAsync([Kai, Organizer]));
 
-        await store.SaveDeliveryAsync(new(Kai, EpisodeDeliveryMode.DmAndBell, 5));
+        await store.SaveDeliveryAsync(new(Kai, EpisodeDeliveryMode.Dm, 5));
         await store.SaveDeliveryAsync(new(Organizer, EpisodeDeliveryMode.Off));
         // Saving from somewhere without a server keeps the server chosen before.
-        await store.SaveDeliveryAsync(new(Kai, EpisodeDeliveryMode.Bell));
+        await store.SaveDeliveryAsync(new(Kai, EpisodeDeliveryMode.GroupChannel));
 
         var saved = await store.DeliveriesAsync([Kai, Organizer, 12345]);
-        Assert.Equal(new(Kai, EpisodeDeliveryMode.Bell, 5), saved[Kai]);
+        Assert.Equal(new(Kai, EpisodeDeliveryMode.GroupChannel, 5), saved[Kai]);
         Assert.Equal(EpisodeDeliveryMode.Off, saved[Organizer].Mode);
         Assert.Equal(2, saved.Count);
     }

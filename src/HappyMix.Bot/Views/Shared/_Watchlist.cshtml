@@ -20,7 +20,7 @@
         <label class="hm-field">
             <span class="hm-label">@DashboardIcons.Render("bell")@T["Watch_DeliveryLabel"]</span>
             <select class="hm-select" name="mode">
-                @foreach (var mode in new[] { EpisodeDeliveryMode.Bell, EpisodeDeliveryMode.DmAndBell, EpisodeDeliveryMode.Off })
+                @foreach (var mode in new[] { EpisodeDeliveryMode.GroupChannel, EpisodeDeliveryMode.Dm, EpisodeDeliveryMode.Off })
                 {
                     <option value="@mode" selected="@(mode == Model.Delivery)">@T["Watch_Delivery_" + mode]</option>
                 }

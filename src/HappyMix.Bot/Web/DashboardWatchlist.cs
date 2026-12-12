@@ -195,7 +195,7 @@ public sealed partial class DashboardController
 
     private async Task<EpisodeDeliveryMode> EpisodeDeliveryOfAsync(ulong userId) =>
         (await HttpContext.RequestServices.GetRequiredService<IWatchStore>().DeliveriesAsync([userId], HttpContext.RequestAborted))
-            .GetValueOrDefault(userId)?.Mode ?? EpisodeDeliveryMode.Bell;
+            .GetValueOrDefault(userId)?.Mode ?? EpisodeDeliveryMode.GroupChannel;
 
     /// <summary>The viewer's own choice of how new-episode notices reach them; it covers every list they follow.</summary>
     [HttpPost("/profile/{guildId}/episode-notices")]
@@ -204,7 +204,7 @@ public sealed partial class DashboardController
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         if (!Enum.IsDefined(mode))
-            mode = EpisodeDeliveryMode.Bell;
+            mode = EpisodeDeliveryMode.GroupChannel;
         await store.SaveDeliveryAsync(new EpisodeDelivery(member.Id, mode, guildId), HttpContext.RequestAborted);
         string saved = text["Watch_DeliverySaved_" + mode].Value;
         if (returnUrl is { Length: > 0 } && Url.IsLocalUrl(returnUrl) && returnUrl.StartsWith($"/groups/{guildId}/", StringComparison.Ordinal))
