@@ -10,8 +10,8 @@
 <partial name="_ServerNav" model="nav" />
 
 <nav class="hm-gtabs" aria-label="@T["Members_Title"]">
-    <a href="@baseUrl?tab=overview" aria-current="@(Model.Tab == "overview" ? "page" : "false")">@DashboardIcons.Render("users")@T["Members_Tab_overview"]</a>
-    <a href="@baseUrl" aria-current="@(Model.Tab == "availability" ? "page" : "false")">@DashboardIcons.Render("availability")@T["Members_Tab_availability"]</a>
+    <a href="@baseUrl" aria-current="@(Model.Tab == "overview" ? "page" : "false")">@DashboardIcons.Render("users")@T["Members_Tab_overview"]</a>
+    <a href="@baseUrl?tab=availability" aria-current="@(Model.Tab == "availability" ? "page" : "false")">@DashboardIcons.Render("availability")@T["Members_Tab_availability"]</a>
     <a href="@baseUrl?tab=games" aria-current="@(Model.Tab == "games" ? "page" : "false")">@DashboardIcons.Render("games")@T["Members_Tab_games"]</a>
     <a href="@baseUrl?tab=birthdays" aria-current="@(Model.Tab == "birthdays" ? "page" : "false")">@DashboardIcons.Render("cake")@T["Members_Tab_birthdays"]</a>
 </nav>

@@ -109,7 +109,7 @@ public sealed partial class DashboardController
             return NotMember();
         RememberServer(guildId);
         var cancel = HttpContext.RequestAborted;
-        tab = MembersPage.Tabs.Contains(tab) ? tab! : "availability";
+        tab = MembersPage.Tabs.Contains(tab) ? tab! : "overview";
         var membership = Memberships.Of(HttpContext) ?? HappyMix.Application.Activity.Membership.Empty(guildId);
         filter = MembersPage.Filters.Contains(filter) ? filter! : "want";
         var zone = await GetGuildZoneAsync(guildId, cancel);
@@ -127,7 +127,7 @@ public sealed partial class DashboardController
         {
             var data = (await sender.Send(new GetMembersAvailabilityQuery(guildId, ids, SelectedAvailabilityDate(zone), options.Value.TimeZoneId,
                 IncludeMonth: true), cancel)).Value;
-            board = new MembersBoardModel(data, names, member.Id, DayUrl: day => $"/members/{guildId}?date={day:yyyy-MM-dd}",
+            board = new MembersBoardModel(data, names, member.Id, DayUrl: day => $"/members/{guildId}?tab=availability&date={day:yyyy-MM-dd}",
                 Events: await LoadBoardEventsAsync(guildId, member.Id, data.Rows.Select(row => row.UserId), data.Date, data.TimeZone));
         }
         else if (tab == "games")
@@ -176,7 +176,7 @@ public sealed partial class DashboardController
 
     /// <summary>The availability board's old address on the Availability page.</summary>
     internal static string MembersAvailabilityUrl(ulong guildId, string? date) =>
-        $"/members/{guildId}" + (DateOnly.TryParseExact(date, "yyyy-MM-dd", out _) ? "?date=" + date : "");
+        $"/members/{guildId}?tab=availability" + (DateOnly.TryParseExact(date, "yyyy-MM-dd", out _) ? "&date=" + date : "");
 
     /// <summary>Games on members' lists, one row per game, most wanted first. Won't-play-only games show with "all".</summary>
     public static IReadOnlyList<MemberGameRow> MemberGames(IEnumerable<PlayerGame> games, MemberNames names, string filter, string? search,
