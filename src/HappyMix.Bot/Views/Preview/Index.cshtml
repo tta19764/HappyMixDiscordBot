@@ -1,0 +1,63 @@
+@using HappyMix.Bot.Preview
+@model IReadOnlyList<PreviewOutbox.Message>
+@{
+    Layout = null;
+    string? me = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HappyMix preview</title>
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true">
+</head>
+<body>
+<main class="hm-shell hm-main" style="max-width: 60rem; margin: auto">
+    <div class="hm-page-head"><div>
+        <h1>Local preview</h1>
+        <p>A pretend Discord server with sample data. Nothing here reaches Discord or production. <a href="/home/@PreviewWorld.GuildId">Open the dashboard</a></p>
+    </div></div>
+    <div class="hm-stack hm-stack--lg">
+        <section class="hm-card hm-stack">
+            <h2>Sign in as</h2>
+            <p class="hm-help">Administrators see the admin pages; pick a regular member to check what everyone else sees.</p>
+            <div class="hm-home__pages">
+                @foreach (var person in PreviewWorld.People)
+                {
+                    <form method="post" action="/preview/signin">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="userId" value="@person.Id">
+                        <button class="hm-btn @(PreviewWorld.Id(person.Id) == me ? "hm-btn--primary" : "")" style="width: 100%; justify-content: flex-start">
+                            @person.Name@(person.Admin ? " · admin" : "")@(person.Voice is not null ? " · in voice" : "")</button>
+                    </form>
+                }
+            </div>
+        </section>
+        <section class="hm-card hm-stack">
+            <h2>What HappyMix posted (@Model.Count)</h2>
+            <p class="hm-help">Channel posts and DMs since the preview started, newest first. Reload to see new ones.</p>
+            @if (Model.Count == 0)
+            {
+                <p class="hm-empty-note">Nothing yet.</p>
+            }
+            <ul class="hm-coins__list">
+                @foreach (var message in Model)
+                {
+                    <li class="hm-card hm-coins__row" style="align-items: flex-start">
+                        <span class="hm-coins__what">
+                            <b>@message.Where@(message.Edited ? " (edited)" : "") <small>@message.At.ToLocalTime().ToString("HH:mm:ss")</small></b>
+                            @if (message.Content is { Length: > 0 } content) { <span style="white-space: pre-wrap">@PreviewOutbox.Readable(content)</span> }
+                            @foreach (var (title, description) in message.Embeds)
+                            {
+                                <span style="border-left: 3px solid var(--hm-border); padding-left: .5rem; white-space: pre-wrap"><b>@title</b>@(description is null ? "" : "\n" + PreviewOutbox.Readable(description))</span>
+                            }
+                        </span>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+</main>
+</body>
+</html>

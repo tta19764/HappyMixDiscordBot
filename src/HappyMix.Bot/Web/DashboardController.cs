@@ -43,7 +43,7 @@ public sealed partial class DashboardController(ISender sender, DiscordSocketCli
     [AllowAnonymous]
     [HttpPost("/login")]
     public IActionResult LoginWithDiscord(string? returnUrl, bool remember = false) =>
-        Challenge(new AuthenticationProperties { RedirectUri = Url.IsLocalUrl(returnUrl) ? returnUrl : "/", IsPersistent = remember }, "Discord");
+        HappyMix.Bot.Preview.PreviewMode.Enabled(HttpContext.RequestServices.GetRequiredService<IConfiguration>()) ? Redirect("/preview") : Challenge(new AuthenticationProperties { RedirectUri = Url.IsLocalUrl(returnUrl) ? returnUrl : "/", IsPersistent = remember }, "Discord");
 
     /// <summary>
     /// "Sync with Discord": a quick trip through Discord (no prompt for people who already allowed HappyMix) that saves
