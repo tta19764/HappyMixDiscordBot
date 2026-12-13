@@ -47,6 +47,13 @@ public interface ICoinStore
     Task<long?> AddAsync(ulong guildId, ulong userId, long amount, string kind, string? note, ulong? by, DateTimeOffset at, bool allowNegative,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Takes up to <paramref name="amount"/>, never more than the member has, so the balance stops at 0; the entry is
+    /// written even when nothing could be taken. Returns what was taken and the new balance.
+    /// </summary>
+    Task<(long Taken, long Balance)> TakeUpToAsync(ulong guildId, ulong userId, long amount, string kind, string? note, ulong? by, DateTimeOffset at,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<CoinTotal>> TotalsAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default);
 
     /// <summary>The newest entries first: one member's, or everyone's; only one kind when <paramref name="kind"/> is given.</summary>

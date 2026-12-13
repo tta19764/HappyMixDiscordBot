@@ -50,7 +50,11 @@ public sealed record SaveCoinSettingsCommand(CoinSettings Settings) : ICommand<C
 public sealed record SetShopRoleCommand(ulong GuildId, ulong RoleId, int PricePerHour) : ICommand;
 
 /// <summary>An administrator takes coins from a member for a reason; the balance may go below zero. Returns the new balance.</summary>
-public sealed record PenalizeCommand(ulong GuildId, ulong UserId, long Amount, string Reason, ulong By) : ICommand<long>;
+/// <summary>A penalty never takes the balance below 0: it takes what the member has, up to the amount.</summary>
+public sealed record PenalizeCommand(ulong GuildId, ulong UserId, long Amount, string Reason, ulong By) : ICommand<CoinPenalty>;
+
+/// <summary>What a penalty actually took (at most the balance) and the balance after it.</summary>
+public sealed record CoinPenalty(long Taken, long Balance);
 
 /// <summary>Rents a shop role: the first hour is paid now. Returns the rental, for the caller to give the role.</summary>
 public sealed record RentRoleCommand(ulong GuildId, ulong UserId, ulong RoleId) : ICommand<RoleRental>;
@@ -76,7 +80,7 @@ public sealed record GetBetsQuery(ulong GuildId) : IQuery<IReadOnlyList<CoinBet>
 internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports, IClock clock) :
     IQueryHandler<GetCoinsQuery, CoinsOverview>, IQueryHandler<GetCoinTotalsQuery, IReadOnlyList<CoinTotal>>,
     IQueryHandler<GetCoinHistoryQuery, IReadOnlyList<CoinEntry>>, ICommandHandler<SaveCoinSettingsCommand, CoinSettings>,
-    ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, long>, ICommandHandler<RentRoleCommand, RoleRental>,
+    ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, CoinPenalty>, ICommandHandler<RentRoleCommand, RoleRental>,
     ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
     ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
     IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>
@@ -125,17 +129,18 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         return Result.Success();
     }
 
-    public async Task<Result<long>> Handle(PenalizeCommand command, CancellationToken cancellationToken)
+    public async Task<Result<CoinPenalty>> Handle(PenalizeCommand command, CancellationToken cancellationToken)
     {
         string reason = command.Reason.Trim();
         if (command.Amount is <= 0 or > CoinRules.MaxPenalty)
-            return Result.Failure<long>(BadAmount);
+            return Result.Failure<CoinPenalty>(BadAmount);
         if (reason.Length == 0)
-            return Result.Failure<long>(NoReason);
+            return Result.Failure<CoinPenalty>(NoReason);
         if (reason.Length > CoinRules.MaxReason)
             reason = reason[..CoinRules.MaxReason];
-        var balance = await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "penalty", reason, command.By, clock.UtcNow, true, cancellationToken);
-        return Result.Success(balance ?? 0);
+        var (taken, balance) = await store.TakeUpToAsync(command.GuildId, command.UserId, command.Amount, "penalty", reason, command.By, clock.UtcNow,
+            cancellationToken);
+        return Result.Success(new CoinPenalty(taken, balance));
     }
 
     public async Task<Result<RoleRental>> Handle(RentRoleCommand command, CancellationToken cancellationToken)

@@ -53,6 +53,23 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
         return added == 0 ? null : await BalanceAsync(db, guild, user, cancellationToken);
     }
 
+    public async Task<(long Taken, long Balance)> TakeUpToAsync(ulong guildId, ulong userId, long amount, string kind, string? note, ulong? by,
+        DateTimeOffset at, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.OpenConnectionAsync(cancellationToken);
+        string guild = Id(guildId), user = Id(userId);
+        string? byId = by is { } actor ? Id(actor) : null;
+        // One statement: what's taken is worked out from the balance at that moment, so it can't go below zero.
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO CoinLedger (GuildId, UserId, Amount, Kind, Note, ByUserId, AtUtc)
+            SELECT {guild}, {user}, -MIN({Math.Max(0, amount)}, MAX(COALESCE(SUM(Amount), 0), 0)), {kind}, {note}, {byId}, {at.ToUnixTimeSeconds()}
+            FROM CoinLedger WHERE GuildId = {guild} AND UserId = {user}
+            """, cancellationToken);
+        long taken = -(await db.Database.SqlQuery<long>($"SELECT Amount AS Value FROM CoinLedger WHERE Id = last_insert_rowid()").ToListAsync(cancellationToken)).Single();
+        return (taken, await BalanceAsync(db, guild, user, cancellationToken));
+    }
+
     public async Task<IReadOnlyList<CoinTotal>> TotalsAsync(ulong guildId, DateTimeOffset since, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);

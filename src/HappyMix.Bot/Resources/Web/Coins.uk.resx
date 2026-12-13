@@ -105,4 +105,6 @@
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Введіть кількість монет, більшу за нуль.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Напишіть причину штрафу.</value></data>
 <data name="Coins_Err_AlreadyBet" xml:space="preserve"><value>Ви вже поставили на цей матч.</value></data>
+<data name="Coins_PenaltyCapped" xml:space="preserve"><value>У них було менше за {0}, тож знято {1}, і тепер їхній баланс 0.</value></data>
+<data name="Coins_Kind_adjust" xml:space="preserve"><value>Баланс встановлено на 0</value></data>
 </root>

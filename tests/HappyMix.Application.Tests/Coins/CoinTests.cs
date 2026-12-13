@@ -76,14 +76,21 @@ public sealed class CoinTests
     }
 
     [Fact]
-    public async Task PenaltiesCanTakeTheBalanceBelowZero()
+    public async Task PenaltiesTakeAtMostTheBalanceSoItNeverGoesBelowZero()
     {
         using var fixture = await Fixture.CreateAsync();
         Assert.True((await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "  ", Bob))).IsFailure);
-        var balance = await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, " Spam ", Bob));
-        Assert.Equal(-50, balance.Value);
-        var entry = Assert.Single(await fixture.Store.HistoryAsync(Guild, null, "penalty", 10));
-        Assert.Equal(("Spam", (ulong?)Bob), (entry.Note, entry.By));
+        await fixture.Store.AddAsync(Guild, Ann, 30, "activity", null, null, fixture.Clock.UtcNow, false);
+
+        Assert.Equal(new CoinPenalty(20, 10), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 20, " Spam ", Bob))).Value);
+        Assert.Equal(new CoinPenalty(10, 0), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "Spam again", Bob))).Value);
+        // With nothing left, the penalty is still on record but takes nothing.
+        Assert.Equal(new CoinPenalty(0, 0), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "And again", Bob))).Value);
+
+        var entries = await fixture.Store.HistoryAsync(Guild, null, "penalty", 10);
+        Assert.Equal([-20L, -10L, 0L], entries.OrderBy(entry => entry.Id).Select(entry => entry.Amount));
+        Assert.Contains(entries, entry => (entry.Note, entry.By) == ("Spam", (ulong?)Bob));
+        Assert.Equal(0, await fixture.Store.BalanceAsync(Guild, Ann));
     }
 
     [Fact]

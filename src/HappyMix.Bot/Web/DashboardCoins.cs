@@ -96,8 +96,13 @@ public sealed partial class DashboardController
         if (result.IsFailure)
             return CoinsBack(guildId, "penalties", "error", text.Message(result.Error.Description).Value);
         var settings = await coinStore.GetSettingsAsync(guildId, HttpContext.RequestAborted);
-        bool posted = await roles.PostPenaltyAsync(settings, userId, amount, reason!.Trim(), member.Id, result.Value);
-        return CoinsBack(guildId, "penalties", "success", text[posted ? "Coins_PenaltyPosted" : "Coins_PenaltyNotPosted", target.DisplayName, amount].Value);
+        // What was really taken: never more than the member had.
+        long taken = result.Value.Taken;
+        bool posted = await roles.PostPenaltyAsync(settings, userId, taken, reason!.Trim(), member.Id, result.Value.Balance);
+        string message = text[posted ? "Coins_PenaltyPosted" : "Coins_PenaltyNotPosted", target.DisplayName, taken].Value;
+        if (taken < amount)
+            message += " " + text["Coins_PenaltyCapped", amount, taken].Value;
+        return CoinsBack(guildId, "penalties", "success", message);
     }
 
     /// <summary>
