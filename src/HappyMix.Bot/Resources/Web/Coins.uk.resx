@@ -125,7 +125,7 @@
 <data name="Coins_AppealFair" xml:space="preserve"><value>Справедливий</value></data>
 <data name="Coins_AppealWrong" xml:space="preserve"><value>Несправедливий</value></data>
 <data name="Coins_AppealPostTitle" xml:space="preserve"><value>Штраф оскаржено</value></data>
-<data name="Coins_AppealPost" xml:space="preserve"><value>{0} оскаржує штраф на {1} монет від {2} ({3}). Адміністратори, голосуйте на панелі: {4}</value></data>
+<data name="Coins_AppealPost" xml:space="preserve"><value>{0} оскаржує штраф на {1} монет від {2} ({3}). Адміністратори, голосуйте в картці нижче або на панелі: {4}</value></data>
 <data name="Coins_AppealResultTitle" xml:space="preserve"><value>Скаргу вирішено</value></data>
 <data name="Coins_AppealOverturnedPost" xml:space="preserve"><value>Штраф на {1} монет для {0} визнано несправедливим: {0} отримує монети назад, а {2} втрачає {3}.</value></data>
 <data name="Coins_AppealUpheldPost" xml:space="preserve"><value>Штраф на {1} монет для {0} визнано справедливим: за скаргу {0} втрачає ще {2}.</value></data>

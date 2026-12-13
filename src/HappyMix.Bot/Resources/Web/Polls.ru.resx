@@ -120,4 +120,8 @@
 <data name="Polls_BoostInvalid" xml:space="preserve"><value>Выберите больше голосов, чем у вас сейчас, в пределах лимита.</value></data>
 <data name="Polls_BoostTooPoor" xml:space="preserve"><value>Вам не хватает монет.</value></data>
 <data name="Polls_AppealNoVote" xml:space="preserve"><value>Голосовать могут только администраторы, решающие жалобу.</value></data>
+<data name="Polls_BoostMenu" xml:space="preserve"><value>Купить дополнительные голоса (первый — {0} монет)</value></data>
+<data name="Polls_BoostMenuOption" xml:space="preserve"><value>Мой выбор считается как {0}</value></data>
+<data name="Polls_BoostMenuCost" xml:space="preserve"><value>{0} монет (меньше, если уже что-то купили)</value></data>
+<data name="Polls_BoostPickToo" xml:space="preserve"><value>Выберите вариант в меню выше, чтобы голоса засчитались.</value></data>
 </root>

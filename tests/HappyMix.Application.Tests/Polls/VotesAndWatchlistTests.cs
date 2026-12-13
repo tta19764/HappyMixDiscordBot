@@ -329,6 +329,29 @@ public sealed class VotesAndWatchlistTests
     }
 
     [Fact]
+    public void CoinVoteCardsSellExtraVotesAndAppealsStayInTheChannel()
+    {
+        var poll = Sample() with { CoinVotes = true };
+        var media = new Dictionary<MediaRef, MediaInfo>();
+        var menus = Flatten(PollMessages.BuildCards(poll, media, new Dictionary<MediaRef, WatchItem>(), "en", Now, null, votePrice: 50).Components)
+            .OfType<SelectMenuComponent>().ToArray();
+        Assert.Equal(2, menus.Length);
+        var boost = menus[1];
+        Assert.Equal($"poll:boost:{Guild}:{poll.Id:N}", boost.CustomId);
+        Assert.Equal(["1", "2", "3", "4", "5"], boost.Options.Select(option => option.Value));
+        Assert.StartsWith("1250 coins", boost.Options.Last().Description, StringComparison.Ordinal);
+        // No price (coins off) or an ended vote: nothing to buy.
+        Assert.Single(Flatten(PollMessages.BuildCards(poll, media, new Dictionary<MediaRef, WatchItem>(), "en", Now, null).Components).OfType<SelectMenuComponent>());
+        Assert.Empty(Flatten(PollMessages.BuildCards(poll with { ClosedAt = Now }, media, new Dictionary<MediaRef, WatchItem>(), "en", Now, null, votePrice: 50)
+            .Components).OfType<SelectMenuComponent>());
+
+        // An appeal is for chosen administrators, but it's shown in the penalty channel itself, not a private thread.
+        var appeal = Sample(everyone: false, audience: [Organizer]) with { Purpose = PollPurpose.Appeal };
+        Assert.False(PollMessages.IsPrivate(appeal));
+        Assert.True(PollMessages.IsPrivate(appeal with { Purpose = PollPurpose.Choice }));
+    }
+
+    [Fact]
     public void TenPostersStillFitDiscordsComponentLimit()
     {
         var options = Enumerable.Range(0, 10).Select(index => new PollOption(index, $"Show {index}", "series", null, new MediaRef("tvmaze", index.ToString(System.Globalization.CultureInfo.InvariantCulture)))).ToArray();

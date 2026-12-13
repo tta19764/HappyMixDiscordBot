@@ -125,7 +125,7 @@ Reason: {2}</value></data>
 <data name="Coins_AppealFair" xml:space="preserve"><value>Fair</value></data>
 <data name="Coins_AppealWrong" xml:space="preserve"><value>Wrong</value></data>
 <data name="Coins_AppealPostTitle" xml:space="preserve"><value>Penalty appealed</value></data>
-<data name="Coins_AppealPost" xml:space="preserve"><value>{0} appealed the penalty of {1} coins from {2} ({3}). Administrators, vote on the dashboard: {4}</value></data>
+<data name="Coins_AppealPost" xml:space="preserve"><value>{0} appealed the penalty of {1} coins from {2} ({3}). Administrators, vote in the card below or on the dashboard: {4}</value></data>
 <data name="Coins_AppealResultTitle" xml:space="preserve"><value>Appeal decided</value></data>
 <data name="Coins_AppealOverturnedPost" xml:space="preserve"><value>The penalty of {1} coins for {0} was wrong: {0} gets the coins back and {2} loses {3}.</value></data>
 <data name="Coins_AppealUpheldPost" xml:space="preserve"><value>The penalty of {1} coins for {0} was fair: for the appeal {0} loses {2} more.</value></data>

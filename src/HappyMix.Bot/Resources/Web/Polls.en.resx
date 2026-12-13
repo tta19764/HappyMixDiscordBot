@@ -120,4 +120,8 @@
 <data name="Polls_BoostInvalid" xml:space="preserve"><value>Pick more votes than you have now, up to the limit.</value></data>
 <data name="Polls_BoostTooPoor" xml:space="preserve"><value>You don't have enough coins for that.</value></data>
 <data name="Polls_AppealNoVote" xml:space="preserve"><value>Only the administrators deciding the appeal can vote.</value></data>
+<data name="Polls_BoostMenu" xml:space="preserve"><value>Buy extra votes (first one {0} coins)</value></data>
+<data name="Polls_BoostMenuOption" xml:space="preserve"><value>Count my choice as {0}</value></data>
+<data name="Polls_BoostMenuCost" xml:space="preserve"><value>{0} coins (less if you already bought some)</value></data>
+<data name="Polls_BoostPickToo" xml:space="preserve"><value>Pick an option in the menu above so they count.</value></data>
 </root>

@@ -38,7 +38,7 @@ public static class AppealRules
 /// question and answers come in the server's language.
 /// </summary>
 public sealed record AppealPenaltyCommand(ulong GuildId, ulong UserId, long EntryId, IReadOnlyList<ulong> Admins, string Question,
-    string FairLabel, string WrongLabel) : ICommand<CoinAppeal>;
+    string FairLabel, string WrongLabel, ulong? ChannelId = null) : ICommand<CoinAppeal>;
 
 /// <summary>What deciding an appeal did: who lost coins (if anyone) and how many.</summary>
 public sealed record AppealResult(CoinAppeal Appeal, AppealOutcome Outcome, int Fair, int Wrong, ulong? Penalized, long Taken);
@@ -74,7 +74,8 @@ internal sealed class AppealHandlers(ICoinStore store, IPollStore polls, IAccoun
             [new PollOption(AppealRules.Fair, command.FairLabel, "custom", null), new PollOption(AppealRules.Wrong, command.WrongLabel, "custom", null)],
             voters, [])
         {
-            Purpose = PollPurpose.Appeal
+            Purpose = PollPurpose.Appeal,
+            ChannelId = command.ChannelId
         };
         var appeal = new CoinAppeal(0, command.GuildId, entry.Id, command.UserId, entry.By.Value, -entry.Amount, entry.Note ?? "", poll.Id, now);
         if (await store.AddAppealAsync(appeal, cancellationToken) is not { } id)
