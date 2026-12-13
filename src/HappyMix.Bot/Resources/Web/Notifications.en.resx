@@ -70,4 +70,5 @@
 <data name="Notice_AppealOverturned" xml:space="preserve"><value>The appeal over a penalty of {0} coins found it wrong</value></data>
 <data name="Notice_AppealUpheld" xml:space="preserve"><value>The appeal over a penalty of {0} coins found it fair</value></data>
 <data name="Notice_AppealSplit" xml:space="preserve"><value>The administrators were split on the appeal over a penalty of {0} coins</value></data>
+<data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} joined with a guest invite: temporary until they leave voice</value></data>
 </root>

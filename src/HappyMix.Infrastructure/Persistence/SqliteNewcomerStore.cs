@@ -20,7 +20,7 @@ internal sealed class SqliteNewcomerStore(IDbContextFactory<HappyMixDbContext> f
             ON CONFLICT (GuildId, UserId) DO UPDATE SET
                 WasTemporary = CASE WHEN Status = {Temporary} THEN 1 ELSE WasTemporary END,
                 Name = excluded.Name, Username = excluded.Username, AvatarUrl = excluded.AvatarUrl, JoinedUtc = excluded.JoinedUtc,
-                Status = {Pending}, DecidedBy = NULL, DecidedUtc = NULL, RemovedUtc = NULL, LeftThemself = 0, Error = NULL
+                Status = {Pending}, DecidedBy = NULL, DecidedUtc = NULL, RemovedUtc = NULL, LeftThemself = 0, Error = NULL, WaitForVoice = 0
             """, cancellationToken);
     }
 
@@ -99,14 +99,56 @@ internal sealed class SqliteNewcomerStore(IDbContextFactory<HappyMixDbContext> f
             $"SELECT COUNT(*) AS Value FROM Newcomers WHERE GuildId = {Id(guildId)} AND Status = {Pending}").ToListAsync(cancellationToken)).FirstOrDefault();
     }
 
+    public async Task SetWaitForVoiceAsync(ulong guildId, ulong userId, bool wait, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE Newcomers SET WaitForVoice = {(wait ? 1 : 0)} WHERE GuildId = {Id(guildId)} AND UserId = {Id(userId)}", cancellationToken);
+    }
+
+    public async Task AddInviteAsync(TemporaryInvite invite, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT OR REPLACE INTO TemporaryInvites (GuildId, Code, ChannelId, CreatedBy, CreatedUtc, ExpiresUtc, MaxUses, Uses)
+            VALUES ({Id(invite.GuildId)}, {invite.Code}, {Id(invite.ChannelId)}, {Id(invite.CreatedBy)}, {invite.CreatedAt.ToUnixTimeSeconds()},
+                    {invite.ExpiresAt?.ToUnixTimeSeconds()}, {invite.MaxUses}, {invite.Uses})
+            """, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<TemporaryInvite>> InvitesAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<InviteRow>($"SELECT * FROM TemporaryInvites WHERE GuildId = {Id(guildId)} ORDER BY CreatedUtc DESC")
+                .ToListAsync(cancellationToken))
+            .Select(row => new TemporaryInvite(ulong.Parse(row.GuildId, CultureInfo.InvariantCulture), row.Code, ulong.Parse(row.ChannelId, CultureInfo.InvariantCulture),
+                ulong.Parse(row.CreatedBy, CultureInfo.InvariantCulture), DateTimeOffset.FromUnixTimeSeconds(row.CreatedUtc),
+                row.ExpiresUtc is { } expires ? DateTimeOffset.FromUnixTimeSeconds(expires) : null, (int)row.MaxUses, (int)row.Uses)).ToArray();
+    }
+
+    public async Task SetInviteUsesAsync(ulong guildId, string code, int uses, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE TemporaryInvites SET Uses = {uses} WHERE GuildId = {Id(guildId)} AND Code = {code}", cancellationToken);
+    }
+
+    public async Task RemoveInviteAsync(ulong guildId, string code, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM TemporaryInvites WHERE GuildId = {Id(guildId)} AND Code = {code}", cancellationToken);
+    }
+
     private static Newcomer Map(Row row) => new(ulong.Parse(row.GuildId, CultureInfo.InvariantCulture), ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
         row.Name, row.Username, row.AvatarUrl, DateTimeOffset.FromUnixTimeSeconds(row.JoinedUtc), (NewcomerStatus)row.Status, row.WasTemporary != 0,
         row.DecidedBy is { } by ? ulong.Parse(by, CultureInfo.InvariantCulture) : null,
         row.DecidedUtc is { } decided ? DateTimeOffset.FromUnixTimeSeconds(decided) : null,
-        row.RemovedUtc is { } removed ? DateTimeOffset.FromUnixTimeSeconds(removed) : null, row.LeftThemself != 0, row.Error);
+        row.RemovedUtc is { } removed ? DateTimeOffset.FromUnixTimeSeconds(removed) : null, row.LeftThemself != 0, row.Error, row.WaitForVoice != 0);
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
 
     private sealed record Row(string GuildId, string UserId, string Name, string? Username, string? AvatarUrl, long JoinedUtc, long Status,
-        long WasTemporary, string? DecidedBy, long? DecidedUtc, long? RemovedUtc, long LeftThemself, string? Error);
+        long WasTemporary, string? DecidedBy, long? DecidedUtc, long? RemovedUtc, long LeftThemself, string? Error, long WaitForVoice);
+
+    private sealed record InviteRow(string GuildId, string Code, string ChannelId, string CreatedBy, long CreatedUtc, long? ExpiresUtc, long MaxUses, long Uses);
 }

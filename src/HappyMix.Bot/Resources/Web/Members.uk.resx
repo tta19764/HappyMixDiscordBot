@@ -117,4 +117,23 @@
 <data name="Card_JoinedVoice" xml:space="preserve"><value>Заходив у голосовий {0}</value></data>
 <data name="Card_LastInVoice" xml:space="preserve"><value>Востаннє в голосовому {0}</value></data>
 <data name="Card_NeverInVoice" xml:space="preserve"><value>Ще не був у голосовому</value></data>
+<data name="Newcomers_InviteTitle" xml:space="preserve"><value>Гостьове запрошення</value></data>
+<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Хто приєднається за цим посиланням, одразу стає тимчасовим і минає чергу. Його не вилучать, доки він не зайде в голосовий канал і не вийде з нього.</value></data>
+<data name="Newcomers_InviteChannel" xml:space="preserve"><value>Канал</value></data>
+<data name="Newcomers_InviteUses" xml:space="preserve"><value>Використань</value></data>
+<data name="Newcomers_InviteNoLimit" xml:space="preserve"><value>Без обмеження</value></data>
+<data name="Newcomers_InviteExpires" xml:space="preserve"><value>Діє</value></data>
+<data name="Newcomers_InviteMake" xml:space="preserve"><value>Створити посилання</value></data>
+<data name="Newcomers_InviteOpen" xml:space="preserve"><value>Відкрити</value></data>
+<data name="Newcomers_InviteMade" xml:space="preserve"><value>Гостьове посилання створено: скопіюйте його нижче.</value></data>
+<data name="Newcomers_InviteLine" xml:space="preserve"><value>Використано {0} з {1} · до {2}</value></data>
+<data name="Newcomers_InviteNeedsManage" xml:space="preserve"><value>HappyMix потрібен дозвіл «Керувати сервером», щоб бачити, яким запрошенням скористалися.</value></data>
+<data name="Newcomers_InviteNeedsCreate" xml:space="preserve"><value>HappyMix потрібен дозвіл «Створювати запрошення» в каналі.</value></data>
+<data name="Newcomers_InviteFailed" xml:space="preserve"><value>Discord не створив запрошення. Спробуйте ще раз або перевірте дозволи HappyMix.</value></data>
+<data name="Newcomers_GuestBadge" xml:space="preserve"><value>Гість · ще не в голосовому</value></data>
+<data name="Newcomers_GuestHelp" xml:space="preserve"><value>Приєднався за гостьовим запрошенням: буде вилучений після того, як зайде в голосовий і вийде.</value></data>
+<data name="Newcomers_InviteVoice" xml:space="preserve"><value>{0} (голосовий)</value></data>
+<data name="Newcomers_InviteFor_1" xml:space="preserve"><value>1 годину</value></data>
+<data name="Newcomers_InviteFor_24" xml:space="preserve"><value>1 день</value></data>
+<data name="Newcomers_InviteFor_168" xml:space="preserve"><value>1 тиждень</value></data>
 </root>

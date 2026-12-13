@@ -17,10 +17,38 @@ public enum NewcomerStatus
 /// </summary>
 public sealed record Newcomer(ulong GuildId, ulong UserId, string Name, string? Username, string? AvatarUrl, DateTimeOffset JoinedAt,
     NewcomerStatus Status, bool WasTemporary, ulong? DecidedBy, DateTimeOffset? DecidedAt, DateTimeOffset? RemovedAt, bool LeftThemself,
-    string? Error)
+    string? Error, bool WaitForVoice = false)
 {
     /// <summary>Temporary and still in the server: waiting to leave voice, or the removal failed.</summary>
     public bool Waiting => Status == NewcomerStatus.Temporary && RemovedAt is null;
+}
+
+/// <summary>
+/// An invite link an administrator made for guests: whoever joins with it is temporary at once, and is removed only after
+/// they have been in voice and left it. <see cref="MaxUses"/> 0 means no limit; <see cref="Uses"/> is the last count seen.
+/// </summary>
+public sealed record TemporaryInvite(ulong GuildId, string Code, ulong ChannelId, ulong CreatedBy, DateTimeOffset CreatedAt, DateTimeOffset? ExpiresAt,
+    int MaxUses, int Uses)
+{
+    public string Url => "https://discord.gg/" + Code;
+    public bool Expired(DateTimeOffset now) => ExpiresAt is { } expires && expires <= now;
+}
+
+public static class TemporaryInvites
+{
+    /// <summary>Links offered: (uses, lifetime in hours, 0 for none).</summary>
+    public static readonly int[] UseChoices = [1, 5, 10, 0];
+    public static readonly int[] HourChoices = [1, 24, 168];
+
+    /// <summary>
+    /// The invite a member who just joined used: a tracked one whose use count went up, or one that is gone right after
+    /// what would be its last use (Discord deletes an invite when it is used up). <paramref name="current"/> is code → uses
+    /// of the server's invites now.
+    /// </summary>
+    public static TemporaryInvite? Used(IEnumerable<TemporaryInvite> tracked, IReadOnlyDictionary<string, int> current, DateTimeOffset now) =>
+        tracked.FirstOrDefault(invite => current.TryGetValue(invite.Code, out int uses)
+            ? uses > invite.Uses
+            : invite.MaxUses > 0 && invite.Uses == invite.MaxUses - 1 && !invite.Expired(now));
 }
 
 /// <summary>The join queue and the temporary members of each server (Newcomers).</summary>
@@ -58,4 +86,17 @@ public interface INewcomerStore
     Task<IReadOnlyList<Newcomer>> WaitingAsync(CancellationToken cancellationToken = default);
 
     Task<int> PendingCountAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>Whether a temporary member is still kept until they have been in voice (and left it).</summary>
+    Task SetWaitForVoiceAsync(ulong guildId, ulong userId, bool wait, CancellationToken cancellationToken = default);
+
+    Task AddInviteAsync(TemporaryInvite invite, CancellationToken cancellationToken = default);
+
+    /// <summary>A server's tracked temporary invites, newest first.</summary>
+    Task<IReadOnlyList<TemporaryInvite>> InvitesAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    Task SetInviteUsesAsync(ulong guildId, string code, int uses, CancellationToken cancellationToken = default);
+
+    /// <summary>Stops tracking an invite that is used up, expired or deleted.</summary>
+    Task RemoveInviteAsync(ulong guildId, string code, CancellationToken cancellationToken = default);
 }

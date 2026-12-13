@@ -117,4 +117,23 @@
 <data name="Card_JoinedVoice" xml:space="preserve"><value>Заходил в голосовой {0}</value></data>
 <data name="Card_LastInVoice" xml:space="preserve"><value>Последний раз в голосовом {0}</value></data>
 <data name="Card_NeverInVoice" xml:space="preserve"><value>Ещё не был в голосовом</value></data>
+<data name="Newcomers_InviteTitle" xml:space="preserve"><value>Гостевое приглашение</value></data>
+<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Кто присоединится по этой ссылке, сразу становится временным и минует очередь. Его не удалят, пока он не зайдёт в голосовой канал и не выйдет из него.</value></data>
+<data name="Newcomers_InviteChannel" xml:space="preserve"><value>Канал</value></data>
+<data name="Newcomers_InviteUses" xml:space="preserve"><value>Использований</value></data>
+<data name="Newcomers_InviteNoLimit" xml:space="preserve"><value>Без ограничения</value></data>
+<data name="Newcomers_InviteExpires" xml:space="preserve"><value>Действует</value></data>
+<data name="Newcomers_InviteMake" xml:space="preserve"><value>Создать ссылку</value></data>
+<data name="Newcomers_InviteOpen" xml:space="preserve"><value>Открыть</value></data>
+<data name="Newcomers_InviteMade" xml:space="preserve"><value>Гостевая ссылка создана: скопируйте её ниже.</value></data>
+<data name="Newcomers_InviteLine" xml:space="preserve"><value>Использовано {0} из {1} · до {2}</value></data>
+<data name="Newcomers_InviteNeedsManage" xml:space="preserve"><value>HappyMix нужно разрешение «Управлять сервером», чтобы видеть, каким приглашением воспользовались.</value></data>
+<data name="Newcomers_InviteNeedsCreate" xml:space="preserve"><value>HappyMix нужно разрешение «Создавать приглашения» в канале.</value></data>
+<data name="Newcomers_InviteFailed" xml:space="preserve"><value>Discord не создал приглашение. Попробуйте ещё раз или проверьте разрешения HappyMix.</value></data>
+<data name="Newcomers_GuestBadge" xml:space="preserve"><value>Гость · ещё не в голосовом</value></data>
+<data name="Newcomers_GuestHelp" xml:space="preserve"><value>Присоединился по гостевому приглашению: будет удалён после того, как зайдёт в голосовой и выйдет.</value></data>
+<data name="Newcomers_InviteVoice" xml:space="preserve"><value>{0} (голосовой)</value></data>
+<data name="Newcomers_InviteFor_1" xml:space="preserve"><value>1 час</value></data>
+<data name="Newcomers_InviteFor_24" xml:space="preserve"><value>1 день</value></data>
+<data name="Newcomers_InviteFor_168" xml:space="preserve"><value>1 неделю</value></data>
 </root>

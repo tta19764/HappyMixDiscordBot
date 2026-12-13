@@ -70,4 +70,5 @@
 <data name="Notice_AppealOverturned" xml:space="preserve"><value>Жалоба на штраф в {0} монет: его признали несправедливым</value></data>
 <data name="Notice_AppealUpheld" xml:space="preserve"><value>Жалоба на штраф в {0} монет: его признали справедливым</value></data>
 <data name="Notice_AppealSplit" xml:space="preserve"><value>Администраторы разделились по жалобе на штраф в {0} монет</value></data>
+<data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} присоединился по гостевому приглашению: временный, пока не выйдет из голосового</value></data>
 </root>
