@@ -105,14 +105,16 @@ public sealed class CoinTests
 
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, 30))).IsSuccess);
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Bob, match, 200, 60))).IsSuccess);
-        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 200, 10))).IsFailure); // one bet a series
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 200, 10))).IsSuccess); // the other team too
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, 20))).IsSuccess); // and again
+        Assert.Equal(40, await fixture.Store.BalanceAsync(Guild, Ann));
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 100, 500))).IsFailure); // too poor
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 300, 5))).IsFailure); // not a team of the series
 
-        // Coefficients: everything staked (90) over what's on the team; a dash for a team nobody backed.
+        // Coefficients: everything staked (120) over what's on the team; a dash for a team nobody backed.
         var placed = await fixture.Store.BetsOnAsync(Guild, (int)match.Game, match.Id);
-        Assert.Equal([Bob, Ann], placed.Select(bet => bet.UserId)); // biggest first
-        Assert.Equal(("×3.00", "×1.50"), (CoinRules.FormatOdds(CoinRules.Odds(placed, 100)), CoinRules.FormatOdds(CoinRules.Odds(placed, 200))));
+        Assert.Equal([Bob, Ann, Ann, Ann], placed.Select(bet => bet.UserId)); // biggest first
+        Assert.Equal(("×2.40", "×1.71"), (CoinRules.FormatOdds(CoinRules.Odds(placed, 100)), CoinRules.FormatOdds(CoinRules.Odds(placed, 200))));
         Assert.Equal("—", CoinRules.FormatOdds(CoinRules.Odds(placed, 300)));
         Assert.Empty(await fixture.Store.BetsOnAsync(Guild, (int)match.Game, 8));
 
@@ -122,8 +124,8 @@ public sealed class CoinTests
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 100, 5))).IsFailure); // started
 
         fixture.Esports.Result = match with { Status = "finished", WinnerId = 100 };
-        Assert.Equal(2, (await fixture.Sender.Send(new SettleBetsCommand())).Value.Count);
-        Assert.Equal(70 + 90, await fixture.Store.BalanceAsync(Guild, Ann));
+        Assert.Equal(4, (await fixture.Sender.Send(new SettleBetsCommand())).Value.Count);
+        Assert.Equal(40 + 72 + 48, await fixture.Store.BalanceAsync(Guild, Ann)); // both bets on A paid, the one on B lost
         Assert.Equal(40, await fixture.Store.BalanceAsync(Guild, Bob));
         Assert.Empty(await fixture.Store.BetsAsync(Guild, true));
     }

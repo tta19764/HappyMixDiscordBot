@@ -26,6 +26,21 @@ public sealed class BetPostsTests
     }
 
     [Fact]
+    public void SomeoneWhoBetSeveralTimesShowsOncePerTeam()
+    {
+        var bets = new[] { Bet(1, 11, 100, 30), Bet(2, 22, 200, 60), Bet(3, 11, 100, 20), Bet(4, 11, 200, 10) };
+        var started = new EmbedBuilder();
+        DiscordMatchAnnouncementPublisher.AddBets(started, bets, "en");
+        Assert.Equal("<@22>: 60 on B (×1.71)\n<@11>: 50 on A (×2.40)\n<@11>: 10 on B (×1.71)", Assert.Single(started.Fields).Value);
+
+        // 120 staked, 50 on A: the 30 and the 20 pay 72 and 48.
+        var result = new EmbedBuilder();
+        DiscordMatchAnnouncementPublisher.AddBetResults(result, Match, bets, "en");
+        Assert.Equal("<@11>: gets 120 (bet 50 on A)", result.Fields[0].Value);
+        Assert.Equal("<@22>: −60 on B\n<@11>: −10 on B", result.Fields[1].Value);
+    }
+
+    [Fact]
     public void NoBetsMeansNoField()
     {
         var embed = new EmbedBuilder();

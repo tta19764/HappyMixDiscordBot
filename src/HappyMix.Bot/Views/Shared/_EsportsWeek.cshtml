@@ -58,11 +58,11 @@
                                 <div class="hm-esweek__bet">
                                     <span class="hm-esweek__pools" title="@T["Coins_OddsHelp"]">@DashboardIcons.Render("coin")
                                         @T["Coins_PoolsOdds", opponents[0].Name, bets.Pool(match, opponents[0].Id), bets.Odds(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id), bets.Odds(match, opponents[1].Id)]</span>
-                                    @if (mine is not null)
+                                    @foreach (var stake in mine)
                                     {
-                                        <span class="hm-badge">@T["Coins_BetOnOdds", mine.Amount, mine.TeamName, bets.Odds(match, mine.TeamId)]</span>
+                                        <span class="hm-badge">@T["Coins_BetOnOdds", stake.Amount, stake.TeamName, bets.Odds(match, stake.TeamId)]</span>
                                     }
-                                    else if (open)
+                                    @if (open)
                                     {
                                         <form method="post" action="/esports/@Model.GuildId/bet" asp-antiforgery="false" class="hm-esweek__betform">
                                             @Html.AntiForgeryToken()

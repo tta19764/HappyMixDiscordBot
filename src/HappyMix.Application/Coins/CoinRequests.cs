@@ -108,7 +108,6 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     private static readonly ErrorDescriptor BadAmount = new("Coins.BadAmount", "Enter a number of coins above zero.");
     private static readonly ErrorDescriptor NoReason = new("Coins.NoReason", "Write a reason for the penalty.");
     private static readonly ErrorDescriptor BetsClosed = new("Coins.BetsClosed", "Bets on this series are closed.");
-    private static readonly ErrorDescriptor AlreadyBet = new("Coins.AlreadyBet", "You already bet on this series.");
 
     public async Task<Result<CoinsOverview>> Handle(GetCoinsQuery query, CancellationToken cancellationToken)
     {
@@ -249,8 +248,7 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         if (!match.IsScheduled || match.BeginAt is not { } begin || begin - CoinRules.BetsClose <= clock.UtcNow
             || match.Opponents.Count != 2 || match.Opponents.FirstOrDefault(team => team.Id == command.TeamId) is not { } team)
             return Result.Failure<long>(BetsClosed);
-        if ((await store.BetsAsync(command.GuildId, true, cancellationToken)).Any(bet => bet.UserId == command.UserId && bet.MatchId == match.Id && bet.Game == (int)match.Game))
-            return Result.Failure<long>(AlreadyBet);
+        // Any number of bets on a series, on either team: each one is paid on its own.
         string name = string.Join(" vs ", match.Opponents.Select(item => item.Name));
         if (await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "bet", name, null, clock.UtcNow, false, cancellationToken) is null)
             return Result.Failure<long>(TooPoor);

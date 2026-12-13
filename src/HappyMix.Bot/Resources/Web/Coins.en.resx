@@ -104,7 +104,6 @@ Reason: {2}</value></data>
 <data name="Coins_Err_NoRental" xml:space="preserve"><value>That rental has already ended.</value></data>
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Enter a number of coins above zero.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Write a reason for the penalty.</value></data>
-<data name="Coins_Err_AlreadyBet" xml:space="preserve"><value>You already bet on this series.</value></data>
 <data name="Coins_PenaltyCapped" xml:space="preserve"><value>They had less than {0}, so {1} was taken and their balance is now 0.</value></data>
 <data name="Coins_Kind_adjust" xml:space="preserve"><value>Balance set to 0</value></data>
 <data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>

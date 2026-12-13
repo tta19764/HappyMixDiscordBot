@@ -104,7 +104,6 @@
 <data name="Coins_Err_NoRental" xml:space="preserve"><value>Эта аренда уже закончилась.</value></data>
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Введите количество монет больше нуля.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Напишите причину штрафа.</value></data>
-<data name="Coins_Err_AlreadyBet" xml:space="preserve"><value>Вы уже поставили на этот матч.</value></data>
 <data name="Coins_PenaltyCapped" xml:space="preserve"><value>У них было меньше {0}, поэтому снято {1}, и теперь их баланс 0.</value></data>
 <data name="Coins_Kind_adjust" xml:space="preserve"><value>Баланс установлен на 0</value></data>
 <data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>

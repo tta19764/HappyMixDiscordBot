@@ -60,11 +60,12 @@
                 {
                     var mine = bets.Mine(match);
                     bool open = match.IsScheduled && match.BeginAt > DateTimeOffset.UtcNow;
-                    if (mine is not null)
+                    foreach (var stake in mine)
                     {
-                        <span class="hm-bk__mybet">@DashboardIcons.Render("coin")@T["Coins_BetOnOdds", mine.Amount, mine.TeamName, bets.Odds(match, mine.TeamId)]</span>
+                        <span class="hm-bk__mybet">@DashboardIcons.Render("coin")@T["Coins_BetOnOdds", stake.Amount, stake.TeamName, bets.Odds(match, stake.TeamId)]</span>
                     }
-                    else if (open)
+                    @* Bets stay open until the series starts: more on the same team or on the other one. *@
+                    if (open)
                     {
                         <details class="hm-bk__bet">
                             <summary class="hm-btn hm-btn--sm hm-btn--ghost">@DashboardIcons.Render("coin")@T["Bracket_Bet"]</summary>
