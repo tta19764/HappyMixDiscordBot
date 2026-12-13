@@ -14,7 +14,7 @@ namespace HappyMix.Bot.Jobs;
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed class CoinsJob(ISender sender, ICoinStore store, DiscordSocketClient discord, NewcomerWatcher newcomers, CoinRoles roles,
-    DashboardNotices notices) : IJob
+    DashboardNotices notices, PollMessages pollMessages) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
@@ -37,6 +37,19 @@ internal sealed class CoinsJob(ISender sender, ICoinStore store, DiscordSocketCl
                 $"rent-ended:{rental.Id}", cancel);
         }
         await roles.RepairAsync(await store.RentalsAsync(null, true, cancel));
+
+        string language = roles.Language;
+        var decided = await sender.Send(new ResolveAppealsCommand(NotificationText.Get(language, "Coins_AppealUpheldNote"),
+            NotificationText.Get(language, "Coins_AppealOverturnedNote")), cancel);
+        foreach (var result in decided.IsSuccess ? decided.Value : [])
+        {
+            var appeal = result.Appeal;
+            await roles.PostAppealResultAsync(await store.GetSettingsAsync(appeal.GuildId, cancel), result);
+            await pollMessages.SyncAsync(appeal.PollId, appeal.GuildId, cancel); // the card shows the vote has ended
+            foreach (ulong person in new[] { appeal.UserId, appeal.By })
+                await notices.AddAsync(appeal.GuildId, person, "Appeal" + result.Outcome, [appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)],
+                    $"/coins/{appeal.GuildId}", $"appeal:{appeal.Id}", cancel);
+        }
 
         var settled = await sender.Send(new SettleBetsCommand(), cancel);
         foreach (var bet in settled.IsSuccess ? settled.Value : [])

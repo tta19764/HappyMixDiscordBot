@@ -66,4 +66,9 @@
 <data name="Notice_BetLost" xml:space="preserve"><value>Your bet on {0} lost.</value></data>
 <data name="Notice_BetRefunded" xml:space="preserve"><value>Your bet on {0} came back: {1} coins.</value></data>
 <data name="Notice_EpisodeOut" xml:space="preserve"><value>New episode of {0}: {1}</value></data>
+<data name="Notice_AppealVote" xml:space="preserve"><value>{0} appealed a penalty of {1} coins: vote fair or wrong</value></data>
+<data name="Notice_AppealOverturned" xml:space="preserve"><value>The appeal over a penalty of {0} coins found it wrong</value></data>
+<data name="Notice_AppealUpheld" xml:space="preserve"><value>The appeal over a penalty of {0} coins found it fair</value></data>
+<data name="Notice_AppealSplit" xml:space="preserve"><value>The administrators were split on the appeal over a penalty of {0} coins</value></data>
+<data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} joined with a guest invite: temporary until they leave voice</value></data>
 </root>

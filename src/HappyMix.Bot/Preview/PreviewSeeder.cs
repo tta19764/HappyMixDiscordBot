@@ -100,7 +100,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             await coins.SetShopRoleAsync(Guild, PreviewWorld.ExtraRoles[1].Id, 60, stoppingToken);
             foreach (var person in people)
                 await coins.AddAsync(Guild, person, 100 + random.Next(1500), "activity", null, null, now.AddDays(-2), false, stoppingToken);
-            await coins.AddAsync(Guild, P(7), -150, "penalty", "Spamming #general", P(0), now.AddDays(-1), true, stoppingToken);
+            await coins.TakeUpToAsync(Guild, P(7), 150, "penalty", "Spamming #general", P(0), now.AddDays(-1), stoppingToken);
         }
 
         // Last, as it's the slow part.

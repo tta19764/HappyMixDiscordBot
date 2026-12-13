@@ -27,6 +27,11 @@ public sealed record PollsModel(ulong GuildId, PollBoard Board, MemberNames Name
     /// <summary>The server's time zone, for "today" and "this week" results.</summary>
     public TimeZoneInfo Zone { get; init; } = TimeZoneInfo.Utc;
 
+    /// <summary>Set when the server has coins on: the price of a first extra vote and the viewer's balance.</summary>
+    public PollCoins? Coins { get; init; }
+
+    public string BoostUrl(Poll poll) => $"/votes/{GuildId}/{poll.Id}/boost";
+
     public bool IsGroup => Board.GroupId is not null;
     public string NewUrl => $"/votes/{GuildId}/new";
     public string BuyUrl => $"/votes/{GuildId}/buy";
@@ -48,6 +53,13 @@ public sealed record PollsModel(ulong GuildId, PollBoard Board, MemberNames Name
 }
 
 public sealed record VotesPage(ulong GuildId, string GuildName, bool CanConfigure, PollsModel Polls);
+
+/// <summary>Coins for coin votes: what extra votes cost here and what the viewer has.</summary>
+public sealed record PollCoins(long Price, long Balance)
+{
+    /// <summary>What going from <paramref name="from"/> to <paramref name="to"/> extra votes costs.</summary>
+    public long Cost(int from, int to) => HappyMix.Application.Coins.CoinRules.ExtraVotesCost(Price, from, to);
+}
 
 /// <summary>Durations offered when starting a vote, in minutes.</summary>
 public static class PollDurations
@@ -72,7 +84,7 @@ public sealed partial class DashboardController
     [HttpPost("/votes/{guildId}/new")]
     public async Task<IActionResult> CreatePoll(ulong guildId, Guid? groupId, Guid requestId, string? question, string[]? options,
         bool multiple, int minutes, string? audience, ulong[]? members, ulong? channelId, string? returnUrl,
-        [FromServices] PollMessages messages)
+        [FromServices] PollMessages messages, bool coinVotes = false)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
             return NotMember();
@@ -80,8 +92,8 @@ public sealed partial class DashboardController
         ulong? channel = groupId is { } group ? await messages.GroupChannelAsync(guildId, group)
             : channelId is > 0 and var picked && PostableChannels(guildId, actor.UserId).Any(item => item.Id == picked) ? picked : null;
         var result = await sender.Send(new CreatePollCommand(actor, groupId, question ?? "", options ?? [], multiple,
-            TimeSpan.FromMinutes(minutes), members ?? [], audience == "everyone", requestId == Guid.Empty ? Guid.NewGuid() : requestId, channel),
-            HttpContext.RequestAborted);
+            TimeSpan.FromMinutes(minutes), members ?? [], audience == "everyone", requestId == Guid.Empty ? Guid.NewGuid() : requestId, channel,
+            coinVotes), HttpContext.RequestAborted);
         if (result.IsSuccess)
             await SyncPollAsync(messages, guildId, result.Value);
         return PollRedirect(guildId, groupId, returnUrl, result.IsSuccess ? text["Polls_Started"].Value : null,
@@ -123,6 +135,19 @@ public sealed partial class DashboardController
         return PollRedirect(guildId, result.IsSuccess ? result.Value.GroupId : null, returnUrl,
             result.IsSuccess ? text[clear || (choice ?? []).Length == 0 ? "Polls_VoteRemoved" : "Polls_Voted"].Value : null,
             result.IsFailure ? text.Message(result.Error.Description).Value : null);
+    }
+
+    /// <summary>Buys extra votes in a coin vote, up to <paramref name="extra"/> in all.</summary>
+    [HttpPost("/votes/{guildId}/{pollId:guid}/boost")]
+    public async Task<IActionResult> BoostPoll(ulong guildId, Guid pollId, int extra, string? returnUrl, [FromServices] PollMessages messages)
+    {
+        if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
+            return NotMember();
+        var result = await sender.Send(new BoostPollVoteCommand(actor, pollId, extra), HttpContext.RequestAborted);
+        if (result.IsSuccess)
+            await SyncPollAsync(messages, guildId, pollId);
+        return PollRedirect(guildId, result.IsSuccess ? result.Value.GroupId : null, returnUrl,
+            result.IsSuccess ? text["Polls_Boosted", 1 + extra].Value : null, result.IsFailure ? text.Message(result.Error.Description).Value : null);
     }
 
     [HttpPost("/votes/{guildId}/{pollId:guid}/close")]
@@ -171,8 +196,18 @@ public sealed partial class DashboardController
             Channels = includeMembers ? PostableChannels(guildId, actor.UserId) : [],
             GroupChannel = groupChannel,
             Language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            Zone = await ServerZoneAsync(guildId)
+            Zone = await ServerZoneAsync(guildId),
+            Coins = await CoinsForPollsAsync(guildId, actor.UserId)
         };
+    }
+
+    private async Task<PollCoins?> CoinsForPollsAsync(ulong guildId, ulong userId)
+    {
+        var coins = HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Coins.ICoinStore>();
+        var settings = await coins.GetSettingsAsync(guildId, HttpContext.RequestAborted);
+        return settings.Enabled
+            ? new PollCoins(HappyMix.Application.Coins.CoinRules.VotePrice(settings), await coins.BalanceAsync(guildId, userId, HttpContext.RequestAborted))
+            : null;
     }
 
     private async Task<TimeZoneInfo> ServerZoneAsync(ulong guildId)

@@ -122,6 +122,29 @@ public sealed class VoteModule(ISender sender, PollMessages messages, IOptions<C
     public Task BuyAsync(string guild, string poll, string position) =>
         int.TryParse(position, NumberStyles.None, CultureInfo.InvariantCulture, out int answer) ? AnswerAsync(guild, poll, [answer]) : AnswerAsync(guild, poll, []);
 
+    /// <summary>Buys extra votes on a coin vote from the card's menu: the choice is the total of extra votes wanted.</summary>
+    [ComponentInteraction("poll:boost:*:*", ignoreGroupNames: true)]
+    public async Task BoostAsync(string guild, string pollText, string[] choices)
+    {
+        await DeferAsync(ephemeral: true);
+        if (!ulong.TryParse(guild, out var guildId) || guildId != Context.Guild.Id || !Guid.TryParseExact(pollText, "N", out var pollId)
+            || choices.Length != 1 || !int.TryParse(choices[0], NumberStyles.None, CultureInfo.InvariantCulture, out int extra))
+        {
+            await FollowupAsync("Invalid vote.", ephemeral: true);
+            return;
+        }
+        var result = await sender.Send(new BoostPollVoteCommand(Actor(), pollId, extra));
+        if (result.IsFailure)
+        {
+            await FollowupAsync(Message(result.Error.Description), ephemeral: true);
+            return;
+        }
+        await FollowupAsync(NotificationText.Get(Language, "Polls_Boosted", extra + 1)
+            + (result.Value.Votes.Any(vote => vote.UserId == Context.User.Id) ? "" : " " + NotificationText.Get(Language, "Polls_BoostPickToo")),
+            ephemeral: true);
+        await messages.SyncAsync(result.Value);
+    }
+
     [ComponentInteraction("poll:clear:*:*", ignoreGroupNames: true)]
     public Task ClearAsync(string guild, string poll) => AnswerAsync(guild, poll, []);
 

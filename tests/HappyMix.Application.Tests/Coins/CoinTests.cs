@@ -14,7 +14,7 @@ namespace HappyMix.Application.Tests.Coins;
 
 public sealed class CoinTests
 {
-    private const ulong Guild = 1, Ann = 10, Bob = 11, Cat = 12, Role = 500;
+    private const ulong Guild = 1, Ann = 10, Bob = 11, Cat = 12, Dan = 13, Role = 500;
 
     [Fact]
     public void PayoutsShareThePoolByStakeAndGiveStakesBackWhenOneSideIsEmpty()
@@ -76,14 +76,72 @@ public sealed class CoinTests
     }
 
     [Fact]
-    public async Task PenaltiesCanTakeTheBalanceBelowZero()
+    public async Task PenaltiesTakeAtMostTheBalanceSoItNeverGoesBelowZero()
     {
         using var fixture = await Fixture.CreateAsync();
         Assert.True((await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "  ", Bob))).IsFailure);
-        var balance = await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, " Spam ", Bob));
-        Assert.Equal(-50, balance.Value);
-        var entry = Assert.Single(await fixture.Store.HistoryAsync(Guild, null, "penalty", 10));
-        Assert.Equal(("Spam", (ulong?)Bob), (entry.Note, entry.By));
+        await fixture.Store.AddAsync(Guild, Ann, 30, "activity", null, null, fixture.Clock.UtcNow, false);
+
+        Assert.Equal(new CoinPenalty(20, 10), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 20, " Spam ", Bob))).Value);
+        Assert.Equal(new CoinPenalty(10, 0), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "Spam again", Bob))).Value);
+        // With nothing left, the penalty is still on record but takes nothing.
+        Assert.Equal(new CoinPenalty(0, 0), (await fixture.Sender.Send(new PenalizeCommand(Guild, Ann, 50, "And again", Bob))).Value);
+
+        var entries = await fixture.Store.HistoryAsync(Guild, null, "penalty", 10);
+        Assert.Equal([-20L, -10L, 0L], entries.OrderBy(entry => entry.Id).Select(entry => entry.Amount));
+        Assert.Contains(entries, entry => (entry.Note, entry.By) == ("Spam", (ulong?)Bob));
+        Assert.Equal(0, await fixture.Store.BalanceAsync(Guild, Ann));
+    }
+
+    [Fact]
+    public async Task AppealedPenaltiesAreDecidedByTheOtherAdministrators()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true));
+        await fixture.Store.AddAsync(Guild, Ann, 100, "activity", null, null, fixture.Clock.UtcNow, false);
+        await fixture.Store.AddAsync(Guild, Bob, 30, "activity", null, null, fixture.Clock.UtcNow, false);
+        long Penalty(ulong user, long amount, string reason)
+        {
+            fixture.Sender.Send(new PenalizeCommand(Guild, user, amount, reason, Bob)).GetAwaiter().GetResult();
+            return fixture.Store.HistoryAsync(Guild, user, "penalty", 1).GetAwaiter().GetResult()[0].Id;
+        }
+        Task<HappyMix.Domain.Abstractions.Result<CoinAppeal>> Appeal(ulong user, long entry, params ulong[] admins) =>
+            fixture.Sender.Send(new AppealPenaltyCommand(Guild, user, entry, admins, "Fair?", "Fair", "Wrong"));
+        var polls = fixture.Database.Services.GetRequiredService<HappyMix.Application.Abstractions.Polls.IPollStore>();
+        Task Vote(ulong admin, Guid poll, int answer) => polls.VoteAsync(poll, admin, [answer]);
+        var notes = new ResolveAppealsCommand("Groundless appeal: {0}", "Wrong penalty: {0}");
+
+        // Wrong: Ann gets the 50 back and Bob, who gave it, loses as much as he has (30).
+        long spam = Penalty(Ann, 50, "Spam");
+        Assert.Equal("Coins_AppealNotAllowed", (await Appeal(Bob, spam, Bob, Cat)).Error.Description); // not his penalty
+        Assert.Equal("Coins_AppealNoAdmins", (await Appeal(Ann, spam, Ann, Bob)).Error.Description); // nobody else to decide
+        var appeal = (await Appeal(Ann, spam, Bob, Cat, Dan)).Value;
+        Assert.Equal("Coins_AppealTwice", (await Appeal(Ann, spam, Bob, Cat, Dan)).Error.Description);
+        var poll = (await polls.GetAsync(Guild, appeal.PollId))!;
+        Assert.Equal([Cat, Dan], poll.Audience.Order()); // neither Ann nor Bob votes
+        await Vote(Cat, appeal.PollId, AppealRules.Wrong);
+        Assert.Empty((await fixture.Sender.Send(notes)).Value); // Dan hasn't voted, and there's time left
+        await Vote(Dan, appeal.PollId, AppealRules.Wrong);
+        var result = Assert.Single((await fixture.Sender.Send(notes)).Value);
+        Assert.Equal((AppealOutcome.Overturned, 0, 2, (ulong?)Bob, 30L), (result.Outcome, result.Fair, result.Wrong, result.Penalized, result.Taken));
+        Assert.Equal((100L, 0L), (await fixture.Store.BalanceAsync(Guild, Ann), await fixture.Store.BalanceAsync(Guild, Bob)));
+        Assert.Equal("Wrong penalty: Spam", (await fixture.Store.HistoryAsync(Guild, Bob, "penalty", 1))[0].Note);
+
+        // Fair: when voting time is up, Ann loses the same amount again for the appeal.
+        long late = Penalty(Ann, 20, "Late");
+        appeal = (await Appeal(Ann, late, Bob, Cat, Dan)).Value;
+        await Vote(Cat, appeal.PollId, AppealRules.Fair);
+        fixture.Clock.Advance(AppealRules.VoteTime);
+        result = Assert.Single((await fixture.Sender.Send(notes)).Value);
+        Assert.Equal((AppealOutcome.Upheld, (ulong?)Ann, 20L), (result.Outcome, result.Penalized, result.Taken));
+        Assert.Equal(60, await fixture.Store.BalanceAsync(Guild, Ann));
+        Assert.Equal("Groundless appeal: Late", (await fixture.Store.HistoryAsync(Guild, Ann, "penalty", 1))[0].Note);
+        Assert.Empty((await fixture.Sender.Send(notes)).Value); // decided once
+
+        // Too late to appeal after a week.
+        long old = Penalty(Ann, 5, "Old");
+        fixture.Clock.Advance(AppealRules.Window + TimeSpan.FromMinutes(1));
+        Assert.Equal("Coins_AppealNotAllowed", (await Appeal(Ann, old, Bob, Cat)).Error.Description);
     }
 
     [Fact]
@@ -98,9 +156,18 @@ public sealed class CoinTests
 
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, 30))).IsSuccess);
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Bob, match, 200, 60))).IsSuccess);
-        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 200, 10))).IsFailure); // one bet a series
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 200, 10))).IsSuccess); // the other team too
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, 20))).IsSuccess); // and again
+        Assert.Equal(40, await fixture.Store.BalanceAsync(Guild, Ann));
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 100, 500))).IsFailure); // too poor
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 300, 5))).IsFailure); // not a team of the series
+
+        // Coefficients: everything staked (120) over what's on the team; a dash for a team nobody backed.
+        var placed = await fixture.Store.BetsOnAsync(Guild, (int)match.Game, match.Id);
+        Assert.Equal([Bob, Ann, Ann, Ann], placed.Select(bet => bet.UserId)); // biggest first
+        Assert.Equal(("×2.40", "×1.71"), (CoinRules.FormatOdds(CoinRules.Odds(placed, 100)), CoinRules.FormatOdds(CoinRules.Odds(placed, 200))));
+        Assert.Equal("—", CoinRules.FormatOdds(CoinRules.Odds(placed, 300)));
+        Assert.Empty(await fixture.Store.BetsOnAsync(Guild, (int)match.Game, 8));
 
         fixture.Clock.Advance(TimeSpan.FromHours(2));
         fixture.Esports.Result = match with { Status = "running" };
@@ -108,8 +175,8 @@ public sealed class CoinTests
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 100, 5))).IsFailure); // started
 
         fixture.Esports.Result = match with { Status = "finished", WinnerId = 100 };
-        Assert.Equal(2, (await fixture.Sender.Send(new SettleBetsCommand())).Value.Count);
-        Assert.Equal(70 + 90, await fixture.Store.BalanceAsync(Guild, Ann));
+        Assert.Equal(4, (await fixture.Sender.Send(new SettleBetsCommand())).Value.Count);
+        Assert.Equal(40 + 72 + 48, await fixture.Store.BalanceAsync(Guild, Ann)); // both bets on A paid, the one on B lost
         Assert.Equal(40, await fixture.Store.BalanceAsync(Guild, Bob));
         Assert.Empty(await fixture.Store.BetsAsync(Guild, true));
     }
@@ -128,6 +195,8 @@ public sealed class CoinTests
             var fixture = new Fixture { Database = await SqliteTestDatabase.CreateAsync() };
             fixture.application = new ServiceCollection().AddLogging()
                 .AddSingleton(fixture.Store)
+                .AddSingleton(fixture.Database.Services.GetRequiredService<HappyMix.Application.Abstractions.Polls.IPollStore>())
+                .AddSingleton(fixture.Database.Services.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<IEsportsTeamHistory>(fixture.Esports)
                 .AddApplication().BuildServiceProvider();

@@ -416,6 +416,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.6 no negative coins, many bets, coin votes, penalty appeals, guest invites
+
+- Migration `ZeroNegativeCoins` adds one `adjust` entry per negative balance; `ICoinStore.TakeUpToAsync` takes `MIN(amount, balance)` in one INSERT, so penalties never go below zero (`PenalizeCommand` returns what was taken).
+- `ManyBetsPerSeries` replaces the one-bet index; `CoinRules.Odds` (pool ÷ backed) shows on the Esports page and bracket. `DiscordMatchAnnouncementPublisher` lists bets in starting posts and winners/losers/returns in result posts (capped at 960 characters).
+- Coin votes (`Polls.CoinVotes`, `PollBoosts`): `BoostPollVoteCommand` sells up to `MaxExtraVotes` = 5 extra votes; price `VotePrice` = max(10, 5 × voice per hour), total cost price × n². Coin votes and appeals post as the bot's card (not a native poll); coin vote cards add a `poll:boost` menu.
+- Appeals (`CoinAppeals`, `AppealRequests.cs`): an `Appeal` poll for the admins minus both sides, posted in the penalty channel; `CoinsJob` resolves it once everyone voted or after 24 h (overturned: refund + same penalty for the giver; upheld: same penalty again; tie: nothing).
+- Guest invites (`TemporaryInvites`, `Newcomers.WaitForVoice`): `NewcomerWatcher.CreateInviteAsync`; on join, `TemporaryInvites.Used` compares invite use counts (needs Manage Server); the guest is temporary at once and kept until they have been in voice and left it.
+
 ### v0.2.5 bracket bet form on top
 
 - Each `.hm-bk__match` is its own stacking layer (`z-index: 1`), so a later series (the third place match under the grand final) covered an open bet form; the series or third place block holding an open `details.hm-bk__bet` now gets `z-index: 60`.

@@ -60,11 +60,12 @@
                 {
                     var mine = bets.Mine(match);
                     bool open = match.IsScheduled && match.BeginAt > DateTimeOffset.UtcNow;
-                    if (mine is not null)
+                    foreach (var stake in mine)
                     {
-                        <span class="hm-bk__mybet">@DashboardIcons.Render("coin")@T["Coins_BetOn", mine.Amount, mine.TeamName]</span>
+                        <span class="hm-bk__mybet">@DashboardIcons.Render("coin")@T["Coins_BetOnOdds", stake.Amount, stake.TeamName, bets.Odds(match, stake.TeamId)]</span>
                     }
-                    else if (open)
+                    @* Bets stay open until the series starts: more on the same team or on the other one. *@
+                    if (open)
                     {
                         <details class="hm-bk__bet">
                             <summary class="hm-btn hm-btn--sm hm-btn--ghost">@DashboardIcons.Render("coin")@T["Bracket_Bet"]</summary>
@@ -73,7 +74,7 @@
                                 <input type="hidden" name="game" value="@bets.Slug" />
                                 <input type="hidden" name="matchId" value="@match.Id" />
                                 <input type="hidden" name="returnUrl" value="@returnUrl" />
-                                <span class="hm-help">@T["Coins_Pools", opponents[0].Name, bets.Pool(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id)]</span>
+                                <span class="hm-help" title="@T["Coins_OddsHelp"]">@T["Coins_PoolsOdds", opponents[0].Name, bets.Pool(match, opponents[0].Id), bets.Odds(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id), bets.Odds(match, opponents[1].Id)]</span>
                                 <fieldset class="hm-bk__pick">
                                     <legend class="hm-sr-only">@T["Coins_BetTeam"]</legend>
                                     @for (int slot = 0; slot < 2; slot++)

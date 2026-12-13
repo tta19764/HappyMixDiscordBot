@@ -148,7 +148,13 @@ public sealed record SetGroupTagsCommand(GroupActor Actor, Guid GroupId, IReadOn
 /// </summary>
 /// <param name="ChannelId">Discord channel to post the vote in, or null to keep it on the dashboard.</param>
 public sealed record CreatePollCommand(GroupActor Actor, Guid? GroupId, string Question, IReadOnlyList<string> Options, bool Multiple,
-    TimeSpan Duration, IReadOnlyList<ulong> Audience, bool Everyone, Guid RequestId, ulong? ChannelId = null) : ICommand<Guid>;
+    TimeSpan Duration, IReadOnlyList<ulong> Audience, bool Everyone, Guid RequestId, ulong? ChannelId = null, bool CoinVotes = false) : ICommand<Guid>;
+
+/// <summary>
+/// In a coin vote: raises the voter's extra votes to <paramref name="Extra"/>, paying the difference (see
+/// <see cref="HappyMix.Application.Coins.CoinRules.ExtraVotesCost"/>). Extra votes can only go up, and are kept if the vote changes.
+/// </summary>
+public sealed record BoostPollVoteCommand(GroupActor Actor, Guid PollId, int Extra) : ICommand<Poll>;
 
 /// <summary>A vote by id, for whoever may vote in it.</summary>
 public sealed record GetPollQuery(GroupActor Actor, Guid PollId) : IQuery<Poll>;
@@ -169,10 +175,12 @@ public sealed record VotePollCommand(GroupActor Actor, Guid PollId, IReadOnlyLis
 public sealed record ClosePollCommand(GroupActor Actor, Guid PollId) : ICommand<Poll>;
 
 internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLinks, IClock clock, ISender sender, IMediaCatalog catalog,
-    IWatchStore watchlist, HappyMix.Application.Abstractions.Players.IPlayerGameStore players, IGuildGroupStore groupStore)
+    IWatchStore watchlist, HappyMix.Application.Abstractions.Players.IPlayerGameStore players, IGuildGroupStore groupStore,
+    HappyMix.Application.Abstractions.Coins.ICoinStore? coins = null)
     : IQueryHandler<GetPollBoardQuery, PollBoard>, IQueryHandler<GetPollQuery, Poll>, IQueryHandler<GetGroupTagsQuery, IReadOnlyDictionary<Guid, string[]>>, ICommandHandler<SetGroupTagsCommand, IReadOnlyList<string>>,
       ICommandHandler<CopyDiscordPollVoteCommand, bool>, ICommandHandler<SyncDiscordPollVotesCommand, bool>,
-      ICommandHandler<CreatePollCommand, Guid>, ICommandHandler<VotePollCommand, Poll>, ICommandHandler<ClosePollCommand, Poll>
+      ICommandHandler<CreatePollCommand, Guid>, ICommandHandler<VotePollCommand, Poll>, ICommandHandler<ClosePollCommand, Poll>,
+      ICommandHandler<BoostPollVoteCommand, Poll>
 {
     private static readonly ErrorDescriptor NotFound = new("Poll.NotFound", "That vote doesn't exist or isn't for you.");
 
@@ -301,6 +309,8 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
             return Fail("Polls_OptionCount");
         if (command.Duration < PollRules.MinDuration || command.Duration > PollRules.MaxDuration)
             return Fail("Polls_Duration");
+        if (command.CoinVotes && (coins is null || !(await coins.GetSettingsAsync(actor.GuildId, cancellationToken)).Enabled))
+            return Fail("Polls_CoinVotesOff");
         ulong[] audience = [];
         if (command.GroupId is null && !command.Everyone)
         {
@@ -313,9 +323,31 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
         await polls.CreateAsync(new Poll(command.RequestId, actor.GuildId, command.GroupId, creator, question, command.Multiple,
             command.GroupId is null && command.Everyone, now, now + command.Duration, null, options, audience, [])
         {
-            ChannelId = command.ChannelId
+            ChannelId = command.ChannelId,
+            CoinVotes = command.CoinVotes
         });
         return command.RequestId;
+    }
+
+    public async Task<Result<Poll>> Handle(BoostPollVoteCommand command, CancellationToken cancellationToken)
+    {
+        var (poll, voter, _) = await AccessAsync(command.Actor, command.PollId);
+        if (poll is null)
+            return Result.Failure<Poll>(NotFound);
+        if (coins is null || !poll.CoinVotes || await coins.GetSettingsAsync(command.Actor.GuildId, cancellationToken) is not { Enabled: true } settings)
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.NoCoins", "Polls_CoinVotesOff"));
+        if (poll.IsClosed(clock.UtcNow))
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.Closed", "Voting has ended."));
+        int current = poll.Weight(voter) - 1;
+        if (command.Extra <= current || command.Extra > HappyMix.Application.Coins.CoinRules.MaxExtraVotes)
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.Boost", "Polls_BoostInvalid"));
+        long price = HappyMix.Application.Coins.CoinRules.VotePrice(settings);
+        long cost = HappyMix.Application.Coins.CoinRules.ExtraVotesCost(price, current, command.Extra);
+        // The member's own account pays: coins belong to the account, extra votes to the member (linked accounts vote once).
+        if (await coins.AddAsync(command.Actor.GuildId, command.Actor.UserId, -cost, "vote", poll.Question, null, clock.UtcNow, false, cancellationToken) is null)
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.TooPoor", "Polls_BoostTooPoor"));
+        await polls.SetBoostAsync(poll.Id, voter, command.Extra, HappyMix.Application.Coins.CoinRules.ExtraVotesCost(price, 0, command.Extra));
+        return (await polls.GetAsync(command.Actor.GuildId, poll.Id))!;
     }
 
     public async Task<Result<Poll>> Handle(VotePollCommand command, CancellationToken cancellationToken)
@@ -327,6 +359,8 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Closed", "Voting has ended."));
         if (poll.Native && poll.MessageId is not null)
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Discord", "This vote is a Discord poll. Vote in Discord."));
+        if (poll.Purpose == PollPurpose.Appeal && !poll.Audience.Contains(voter))
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.Appeal", "Polls_AppealNoVote"));
         var positions = command.Positions.Distinct().ToArray();
         if (positions.Any(position => poll.Options.All(option => option.Position != position)) || (!poll.Multiple && positions.Length > 1))
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Choice", poll.Multiple ? "Pick options from this vote." : "Pick one option."));
@@ -339,7 +373,7 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
         var (poll, voter, manages) = await AccessAsync(command.Actor, command.PollId);
         if (poll is null)
             return Result.Failure<Poll>(NotFound);
-        if (poll.CreatorId != voter && !manages)
+        if (poll.CreatorId != voter && !manages || poll.Purpose == PollPurpose.Appeal)
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Forbidden", "Only whoever started the vote can end it early."));
         await polls.CloseAsync(poll.Id, clock.UtcNow);
         return (await polls.GetAsync(command.Actor.GuildId, poll.Id))!;

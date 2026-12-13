@@ -32,19 +32,35 @@ public sealed record Poll(Guid Id, ulong GuildId, Guid? GroupId, ulong CreatorId
     /// <summary>The resource prefix of a game vote's answers and texts: Buy or Play.</summary>
     public string AnswerPrefix => IsPlay ? "Play" : "Buy";
 
+    /// <summary>
+    /// A coin vote: each voter has one vote and may pay coins for up to <see cref="Coins.CoinRules.MaxExtraVotes"/> more,
+    /// which count on whatever they choose. Discord shows it as the bot's message with a menu, so the weights show there too.
+    /// </summary>
+    public bool CoinVotes { get; init; }
+
+    /// <summary>Extra votes bought in a coin vote, by member.</summary>
+    public IReadOnlyDictionary<ulong, int> Boosts { get; init; } = new Dictionary<ulong, int>();
+
+    /// <summary>What one member's choice counts: 1, plus what they bought in a coin vote.</summary>
+    public int Weight(ulong userId) => 1 + (Boosts.TryGetValue(userId, out int extra) ? extra : 0);
+
+    /// <summary>Every vote cast, weights included; the number of voters when nobody bought extra votes.</summary>
+    public int TotalWeight => Votes.Select(vote => vote.UserId).Distinct().Sum(Weight);
+
     public bool IsClosed(DateTimeOffset now) => ClosedAt is not null || now >= ClosesAt;
 
     /// <summary>When voting ended: closed early, or the planned closing time.</summary>
     public DateTimeOffset EndedAt => ClosedAt is { } closed && closed < ClosesAt ? closed : ClosesAt;
 
-    public int Count(int position) => Votes.Count(vote => vote.Position == position);
+    /// <summary>The votes for an option, each voter's weight included.</summary>
+    public int Count(int position) => Votes.Where(vote => vote.Position == position).Sum(vote => Weight(vote.UserId));
 
     /// <summary>The option with most votes; ties go to the option listed first. Null when nobody voted.</summary>
     public PollOption? Leader => Votes.Count == 0 ? null
         : Options.OrderByDescending(option => Count(option.Position)).ThenBy(option => option.Position).First();
 }
 
-public enum PollPurpose { Choice = 0, Buy = 1, Play = 2 }
+public enum PollPurpose { Choice = 0, Buy = 1, Play = 2, Appeal = 3 }
 
 /// <summary>The three answers of a "will you play this game" vote, in order.</summary>
 public static class PlayVote
@@ -126,6 +142,9 @@ public interface IPollStore
 
     /// <summary>Replaces every vote at once with <paramref name="votes"/> (member id → chosen positions).</summary>
     Task ReplaceVotesAsync(Guid pollId, IReadOnlyDictionary<ulong, int[]> votes);
+
+    /// <summary>Sets how many extra votes a member bought in a coin vote and what they paid in all.</summary>
+    Task SetBoostAsync(Guid pollId, ulong userId, int extra, long paid);
 
     /// <summary>Open buy votes of every server, to mark new owners after a Steam import.</summary>
     Task<IReadOnlyList<Poll>> ListOpenBuyAsync(DateTimeOffset now);

@@ -12,6 +12,22 @@ public static class CoinRules
     public const int MaxRate = 1000, MaxMessagesPerDay = 500, MaxPrice = 100_000, MaxPenalty = 1_000_000, MaxReason = 300, MaxBet = 1_000_000;
     public static readonly TimeSpan RentHour = TimeSpan.FromHours(1);
 
+    /// <summary>The most extra votes one member can buy in a coin vote, on top of their own.</summary>
+    public const int MaxExtraVotes = 5;
+
+    /// <summary>
+    /// What the first extra vote costs on a server: five hours in voice at its rate (50 coins by default), at least 10.
+    /// Tied to the server's own rate so it stays the same effort when an administrator changes what activity pays.
+    /// </summary>
+    public static long VotePrice(CoinSettings settings) => Math.Max(10, 5L * settings.VoicePerHour);
+
+    /// <summary>
+    /// Quadratic price: n extra votes cost price × n² in all (50, 200, 450, 800, 1250 by default), so each one costs more
+    /// than the last and a rich member can't simply buy a vote. Going from <paramref name="from"/> to <paramref name="to"/>
+    /// costs the difference. The coins are spent, not given to anyone, which also takes coins out of the economy.
+    /// </summary>
+    public static long ExtraVotesCost(long price, int from, int to) => price * ((long)to * to - (long)from * from);
+
     /// <summary>Bets close this long before a series starts.</summary>
     public static readonly TimeSpan BetsClose = TimeSpan.Zero;
 
@@ -32,6 +48,21 @@ public static class CoinRules
             return bets.ToDictionary(bet => bet.Id, bet => bet.Amount);
         return bets.ToDictionary(bet => bet.Id, bet => bet.TeamId == winnerId ? (long)((decimal)bet.Amount * pool / backed) : 0L);
     }
+
+    /// <summary>
+    /// A team's coefficient: what each coin staked on it pays back if it wins, everything staked on the series divided by
+    /// what is staked on that team. It changes as bets come in; null while nobody has backed the team.
+    /// </summary>
+    public static decimal? Odds(IEnumerable<CoinBet> bets, long teamId)
+    {
+        var all = bets as IReadOnlyCollection<CoinBet> ?? bets.ToArray();
+        long backed = all.Where(bet => bet.TeamId == teamId).Sum(bet => bet.Amount);
+        return backed == 0 ? null : (decimal)all.Sum(bet => bet.Amount) / backed;
+    }
+
+    /// <summary>A coefficient as people read it, "×1.85", or a dash while nobody has backed the team.</summary>
+    public static string FormatOdds(decimal? odds) =>
+        odds is { } value ? "×" + value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "—";
 }
 
 /// <summary>What the Coins page shows a member.</summary>
@@ -50,7 +81,11 @@ public sealed record SaveCoinSettingsCommand(CoinSettings Settings) : ICommand<C
 public sealed record SetShopRoleCommand(ulong GuildId, ulong RoleId, int PricePerHour) : ICommand;
 
 /// <summary>An administrator takes coins from a member for a reason; the balance may go below zero. Returns the new balance.</summary>
-public sealed record PenalizeCommand(ulong GuildId, ulong UserId, long Amount, string Reason, ulong By) : ICommand<long>;
+/// <summary>A penalty never takes the balance below 0: it takes what the member has, up to the amount.</summary>
+public sealed record PenalizeCommand(ulong GuildId, ulong UserId, long Amount, string Reason, ulong By) : ICommand<CoinPenalty>;
+
+/// <summary>What a penalty actually took (at most the balance) and the balance after it.</summary>
+public sealed record CoinPenalty(long Taken, long Balance);
 
 /// <summary>Rents a shop role: the first hour is paid now. Returns the rental, for the caller to give the role.</summary>
 public sealed record RentRoleCommand(ulong GuildId, ulong UserId, ulong RoleId) : ICommand<RoleRental>;
@@ -76,7 +111,7 @@ public sealed record GetBetsQuery(ulong GuildId) : IQuery<IReadOnlyList<CoinBet>
 internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports, IClock clock) :
     IQueryHandler<GetCoinsQuery, CoinsOverview>, IQueryHandler<GetCoinTotalsQuery, IReadOnlyList<CoinTotal>>,
     IQueryHandler<GetCoinHistoryQuery, IReadOnlyList<CoinEntry>>, ICommandHandler<SaveCoinSettingsCommand, CoinSettings>,
-    ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, long>, ICommandHandler<RentRoleCommand, RoleRental>,
+    ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, CoinPenalty>, ICommandHandler<RentRoleCommand, RoleRental>,
     ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
     ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
     IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>
@@ -89,7 +124,6 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     private static readonly ErrorDescriptor BadAmount = new("Coins.BadAmount", "Enter a number of coins above zero.");
     private static readonly ErrorDescriptor NoReason = new("Coins.NoReason", "Write a reason for the penalty.");
     private static readonly ErrorDescriptor BetsClosed = new("Coins.BetsClosed", "Bets on this series are closed.");
-    private static readonly ErrorDescriptor AlreadyBet = new("Coins.AlreadyBet", "You already bet on this series.");
 
     public async Task<Result<CoinsOverview>> Handle(GetCoinsQuery query, CancellationToken cancellationToken)
     {
@@ -125,17 +159,18 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         return Result.Success();
     }
 
-    public async Task<Result<long>> Handle(PenalizeCommand command, CancellationToken cancellationToken)
+    public async Task<Result<CoinPenalty>> Handle(PenalizeCommand command, CancellationToken cancellationToken)
     {
         string reason = command.Reason.Trim();
         if (command.Amount is <= 0 or > CoinRules.MaxPenalty)
-            return Result.Failure<long>(BadAmount);
+            return Result.Failure<CoinPenalty>(BadAmount);
         if (reason.Length == 0)
-            return Result.Failure<long>(NoReason);
+            return Result.Failure<CoinPenalty>(NoReason);
         if (reason.Length > CoinRules.MaxReason)
             reason = reason[..CoinRules.MaxReason];
-        var balance = await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "penalty", reason, command.By, clock.UtcNow, true, cancellationToken);
-        return Result.Success(balance ?? 0);
+        var (taken, balance) = await store.TakeUpToAsync(command.GuildId, command.UserId, command.Amount, "penalty", reason, command.By, clock.UtcNow,
+            cancellationToken);
+        return Result.Success(new CoinPenalty(taken, balance));
     }
 
     public async Task<Result<RoleRental>> Handle(RentRoleCommand command, CancellationToken cancellationToken)
@@ -229,8 +264,7 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         if (!match.IsScheduled || match.BeginAt is not { } begin || begin - CoinRules.BetsClose <= clock.UtcNow
             || match.Opponents.Count != 2 || match.Opponents.FirstOrDefault(team => team.Id == command.TeamId) is not { } team)
             return Result.Failure<long>(BetsClosed);
-        if ((await store.BetsAsync(command.GuildId, true, cancellationToken)).Any(bet => bet.UserId == command.UserId && bet.MatchId == match.Id && bet.Game == (int)match.Game))
-            return Result.Failure<long>(AlreadyBet);
+        // Any number of bets on a series, on either team: each one is paid on its own.
         string name = string.Join(" vs ", match.Opponents.Select(item => item.Name));
         if (await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "bet", name, null, clock.UtcNow, false, cancellationToken) is null)
             return Result.Failure<long>(TooPoor);

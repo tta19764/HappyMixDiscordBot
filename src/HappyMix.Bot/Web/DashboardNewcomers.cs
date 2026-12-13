@@ -1,3 +1,4 @@
+using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Bot.Services;
@@ -23,6 +24,14 @@ public sealed record NewcomersPage(ulong GuildId, string GuildName, string View,
     public int MemberCount { get; init; }
 
     public string? Search { get; init; }
+
+    /// <summary>Temporary invite links still tracked, and the channels one can be made for.</summary>
+    public IReadOnlyList<TemporaryInvite> Invites { get; init; } = [];
+    public IReadOnlyList<(ulong Id, string Name, bool Voice)> InviteChannels { get; init; } = [];
+    public bool CanTrackInvites { get; init; }
+
+    /// <summary>The link just made, shown once at the top of the page.</summary>
+    public string? NewInvite { get; init; }
 
     public string Url(string? view = null) => $"/newcomers/{GuildId}?view={view ?? View}";
 }
@@ -61,7 +70,14 @@ public sealed partial class DashboardController
                     || (profile.Username?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false))
                 .OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray(),
             MemberCount = others.Length,
-            Search = search
+            Search = search,
+            Invites = (await newcomers.InvitesAsync(guildId, cancel)).Where(invite => !invite.Expired(DateTimeOffset.UtcNow)).ToArray(),
+            InviteChannels = guild.Channels.Where(channel => channel is INestedChannel and not SocketCategoryChannel and not SocketThreadChannel
+                    && guild.CurrentUser.GetPermissions((IGuildChannel)channel).CreateInstantInvite)
+                .OrderBy(channel => channel is SocketVoiceChannel ? 0 : 1).ThenBy(channel => channel.Position)
+                .Select(channel => (channel.Id, channel.Name, channel is SocketVoiceChannel)).ToArray(),
+            CanTrackInvites = guild.CurrentUser.GuildPermissions.ManageGuild,
+            NewInvite = TempData["NewcomerInvite"] as string
         });
     }
 
@@ -97,6 +113,25 @@ public sealed partial class DashboardController
                 return NotFound();
         }
         return Redirect($"/newcomers/{guildId}?view={(back == "temporary" ? "temporary" : "queue")}");
+    }
+
+    /// <summary>A guest invite link: whoever joins with it is temporary at once and stays until they've been in voice and left it.</summary>
+    [HttpPost("/newcomers/{guildId}/invite")]
+    public async Task<IActionResult> TemporaryInvite(ulong guildId, ulong channelId, int uses, int hours, [FromServices] NewcomerWatcher watcher)
+    {
+        if (await GetAdministratorAsync(guildId) is not { } guild || await GetDiscordMemberAsync(guildId) is not { } admin)
+            return StatusCode(StatusCodes.Status403Forbidden);
+        var (invite, problem) = await watcher.CreateInviteAsync(guild, channelId,  admin.Id,
+            HappyMix.Application.Abstractions.Activity.TemporaryInvites.UseChoices.Contains(uses) ? uses : 1,
+            HappyMix.Application.Abstractions.Activity.TemporaryInvites.HourChoices.Contains(hours) ? hours : 24, HttpContext.RequestAborted);
+        if (invite is null)
+            NewcomerResult((text[problem!].Value, "error"));
+        else
+        {
+            TempData["NewcomerInvite"] = invite.Url;
+            NewcomerResult((text["Newcomers_InviteMade"].Value, "success"));
+        }
+        return Redirect($"/newcomers/{guildId}?view=temporary");
     }
 
     private void NewcomerResult((string Message, string Kind) result)

@@ -108,4 +108,20 @@
 <data name="Buy_StartButtonServer" xml:space="preserve"><value>Почати голосування</value></data>
 <data name="Polls_Type_play" xml:space="preserve"><value>Чи гратимете?</value></data>
 <data name="Polls_Type_playHelp" xml:space="preserve"><value>Дізнайтеся, хто гратиме в гру: гратиму, можливо чи не гратиму.</value></data>
+<data name="Polls_CoinVote" xml:space="preserve"><value>Голосування за монети</value></data>
+<data name="Polls_CoinVoteStartHelp" xml:space="preserve"><value>Кожен має один голос і може докупити ще за монети: перший додатковий коштує {0}, кожен наступний дорожче (до {2} голосів загалом за {1}). Монети витрачаються.</value></data>
+<data name="Polls_CoinVoteHelp" xml:space="preserve"><value>Учасники можуть докупити голоси за монети; вони зараховуються за те, що людина обере.</value></data>
+<data name="Polls_BoostNow" xml:space="preserve"><value>Ваш вибір рахується як {0}.</value></data>
+<data name="Polls_BoostPick" xml:space="preserve"><value>Скільки голосів</value></data>
+<data name="Polls_BoostOption" xml:space="preserve"><value>{0} голосів за {1} монет</value></data>
+<data name="Polls_BoostBuy" xml:space="preserve"><value>Купити голоси</value></data>
+<data name="Polls_Boosted" xml:space="preserve"><value>Тепер ваш вибір рахується як {0}.</value></data>
+<data name="Polls_CoinVotesOff" xml:space="preserve"><value>Для голосування за монети на сервері мають бути ввімкнені монети.</value></data>
+<data name="Polls_BoostInvalid" xml:space="preserve"><value>Оберіть більше голосів, ніж маєте зараз, у межах ліміту.</value></data>
+<data name="Polls_BoostTooPoor" xml:space="preserve"><value>Вам не вистачає монет.</value></data>
+<data name="Polls_AppealNoVote" xml:space="preserve"><value>Голосувати можуть лише адміністратори, які вирішують скаргу.</value></data>
+<data name="Polls_BoostMenu" xml:space="preserve"><value>Купити додаткові голоси (перший — {0} монет)</value></data>
+<data name="Polls_BoostMenuOption" xml:space="preserve"><value>Мій вибір рахується як {0}</value></data>
+<data name="Polls_BoostMenuCost" xml:space="preserve"><value>{0} монет (менше, якщо вже щось купили)</value></data>
+<data name="Polls_BoostPickToo" xml:space="preserve"><value>Оберіть варіант у меню вище, щоб голоси зарахувались.</value></data>
 </root>

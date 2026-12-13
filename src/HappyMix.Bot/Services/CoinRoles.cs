@@ -52,6 +52,53 @@ public sealed partial class CoinRoles(DiscordSocketClient discord, IOptions<Comm
         }
     }
 
+    /// <summary>The community's language, for texts the bot writes into the server's history and posts.</summary>
+    public string Language => community.Value.LanguageCode;
+
+    /// <summary>Tells the penalty channel that a penalty was appealed and the administrators are voting.</summary>
+    public Task<bool> PostAppealAsync(CoinSettings settings, CoinAppeal appeal, string dashboardUrl) => PostAsync(settings, new EmbedBuilder()
+        .WithColor(new Color(0xF0, 0xAD, 0x4E))
+        .WithTitle(NotificationText.Get(Language, "Coins_AppealPostTitle"))
+        .WithDescription(NotificationText.Get(Language, "Coins_AppealPost", MentionUtils.MentionUser(appeal.UserId), appeal.Amount,
+            MentionUtils.MentionUser(appeal.By), appeal.Reason, dashboardUrl))
+        .WithCurrentTimestamp().Build(), []);
+
+    /// <summary>Posts how an appeal ended, mentioning whoever lost coins over it.</summary>
+    public Task<bool> PostAppealResultAsync(CoinSettings settings, HappyMix.Application.Coins.AppealResult result)
+    {
+        var appeal = result.Appeal;
+        string member = MentionUtils.MentionUser(appeal.UserId), giver = MentionUtils.MentionUser(appeal.By);
+        string text = result.Outcome switch
+        {
+            AppealOutcome.Overturned => NotificationText.Get(Language, "Coins_AppealOverturnedPost", member, appeal.Amount, giver, result.Taken),
+            AppealOutcome.Upheld => NotificationText.Get(Language, "Coins_AppealUpheldPost", member, appeal.Amount, result.Taken),
+            _ => NotificationText.Get(Language, "Coins_AppealSplitPost", member, appeal.Amount)
+        };
+        return PostAsync(settings, new EmbedBuilder()
+            .WithColor(result.Outcome == AppealOutcome.Overturned ? new Color(0x5C, 0xB8, 0x5C) : new Color(0xD9, 0x53, 0x4F))
+            .WithTitle(NotificationText.Get(Language, "Coins_AppealResultTitle"))
+            .WithDescription(text)
+            .WithFooter(NotificationText.Get(Language, "Coins_AppealVotes", result.Fair, result.Wrong))
+            .WithCurrentTimestamp().Build(), result.Penalized is { } penalized ? [penalized] : []);
+    }
+
+    private async Task<bool> PostAsync(CoinSettings settings, Embed embed, ulong[] ping)
+    {
+        if (settings.PenaltyChannelId == 0 || discord.GetGuild(settings.GuildId)?.GetTextChannel(settings.PenaltyChannelId) is not { } channel)
+            return false;
+        try
+        {
+            await channel.SendMessageAsync(embed: embed, allowedMentions: new AllowedMentions { UserIds = [.. ping] });
+            return true;
+        }
+        catch (HttpException error)
+        {
+            string reasonText = error.Message;
+            LogPostFailed(logger, settings.GuildId, reasonText);
+            return false;
+        }
+    }
+
     private async Task<bool> ChangeAsync(RoleRental rental, bool give)
     {
         if (discord.GetGuild(rental.GuildId) is not { } guild || guild.GetRole(rental.RoleId) is not { } role || !CanGive(guild, role))

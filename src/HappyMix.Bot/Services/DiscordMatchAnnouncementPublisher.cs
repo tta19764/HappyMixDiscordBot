@@ -1,7 +1,9 @@
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Notifications;
+using HappyMix.Application.Coins;
 using HappyMix.Application.Matches.SynchronizeMatches;
 using HappyMix.Bot.Configuration;
 using HappyMix.Domain.Esports;
@@ -18,7 +20,8 @@ internal sealed class DiscordMatchAnnouncementPublisher(
     TwitchLiveStreams twitch,
     IOptions<CommunityDefaults> community,
     GuildSettings? settings = null,
-    DashboardNotices? notices = null) : IMatchAnnouncementPublisher, IGuildAnnouncementPublisher
+    DashboardNotices? notices = null,
+    ICoinStore? coins = null) : IMatchAnnouncementPublisher, IGuildAnnouncementPublisher
 {
     private readonly DiscordOptions _options = options.Value;
     private GuildEsportsPreferences Preferences => settings?.Preferences ?? GuildEsportsPreferences.Default;
@@ -34,7 +37,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
           ?? [Esport.CounterStrike2, Esport.Dota2];
 
     internal DiscordMatchAnnouncementPublisher ForGuild(GuildSettings destination) =>
-        new(client, options, twitch, community, destination, notices);
+        new(client, options, twitch, community, destination, notices, coins);
 
     IMatchAnnouncementPublisher IGuildAnnouncementPublisher.ForGuild(GuildSettings destination) => ForGuild(destination);
 
@@ -140,12 +143,12 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithTitle($"{match.Game.DisplayName()} • {Text(match.Game, "Notify_Soon", Preferences.ReminderMinutes)}")
             .WithDescription(FormatMatchDetails(match, Language(match.Game)) + await FormatLiveTwitchLinksAsync(match, cancellationToken))
             .WithColor(Color.Orange)
-            .WithCurrentTimestamp()
-            .Build();
+            .WithCurrentTimestamp();
+        AddBets(embed, await BetsOnAsync(match, cancellationToken), Language(match.Game));
 
         ulong? role = match.Game == Esport.CounterStrike2
             ? settings?.Preferences?.CounterStrikePingRoleId : settings?.Preferences?.Dota2PingRoleId;
-        await SendAsync(embed, cancellationToken, role);
+        await SendAsync(embed.Build(), cancellationToken, role);
     }
 
     /// <inheritdoc />
@@ -156,9 +159,9 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithTitle($"{match.Game.DisplayName()} • {Text(match.Game, "Notify_Started")}")
             .WithDescription(FormatMatchDetails(match, Language(match.Game)) + streams)
             .WithColor(Color.Green)
-            .WithCurrentTimestamp()
-            .Build();
-        await SendAsync(embed, cancellationToken);
+            .WithCurrentTimestamp();
+        AddBets(embed, await BetsOnAsync(match, cancellationToken), Language(match.Game));
+        await SendAsync(embed.Build(), cancellationToken);
         if (settings is { } server && notices is not null)
         {
             string teams = match.Opponents.Count == 2 ? string.Join(" vs ", match.Opponents.Select(team => team.Name)) : match.Name;
@@ -198,7 +201,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
     }
 
     /// <inheritdoc />
-    public Task PublishMatchResultAsync(
+    public async Task PublishMatchResultAsync(
         EsportsMatch match,
         CancellationToken cancellationToken)
     {
@@ -208,10 +211,77 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithDescription(Text(match.Game, "Notify_Winner", winner) + "\n" + FormatScore(match))
             .WithFooter($"{match.LeagueName} • {match.TournamentName}")
             .WithColor(Color.Green)
-            .WithCurrentTimestamp()
-            .Build();
+            .WithCurrentTimestamp();
+        AddBetResults(embed, match, await BetsOnAsync(match, cancellationToken), Language(match.Game));
 
-        return SendAsync(embed, cancellationToken);
+        await SendAsync(embed.Build(), cancellationToken);
+    }
+
+    /// <summary>This server's bets on the series; none for the old single-channel setup or when coins aren't wired in.</summary>
+    private async Task<IReadOnlyList<CoinBet>> BetsOnAsync(EsportsMatch match, CancellationToken cancellationToken) =>
+        settings is { } server && coins is not null
+            ? await coins.BetsOnAsync(server.GuildId, (int)match.Game, match.Id, cancellationToken)
+            : [];
+
+    /// <summary>Lists who bet how much on which team, with each team's coefficient right now.</summary>
+    internal static void AddBets(EmbedBuilder embed, IReadOnlyCollection<CoinBet> bets, string language)
+    {
+        if (bets.Count == 0)
+            return;
+        embed.AddField(NotificationText.Get(language, "Notify_BetsTitle", bets.Sum(bet => bet.Amount)),
+            Lines(PerPerson(bets, bet => bet.Amount).Select(stake => NotificationText.Get(language, "Notify_BetLine",
+                MentionUtils.MentionUser(stake.UserId), stake.Amount, stake.TeamName, CoinRules.FormatOdds(CoinRules.Odds(bets, stake.TeamId)))), language));
+    }
+
+    /// <summary>A member's bets on one team added up (they may bet several times, on either team), biggest first.</summary>
+    private static IEnumerable<(ulong UserId, long TeamId, string TeamName, long Amount, long Value)> PerPerson(IEnumerable<CoinBet> bets, Func<CoinBet, long> value) =>
+        bets.GroupBy(bet => (bet.UserId, bet.TeamId, bet.TeamName))
+            .Select(group => (group.Key.UserId, group.Key.TeamId, group.Key.TeamName, group.Sum(bet => bet.Amount), group.Sum(value)))
+            .OrderByDescending(stake => stake.Item5).ThenByDescending(stake => stake.Item4);
+
+    /// <summary>
+    /// Who won and who lost coins on the series, worked out the same way the bets are paid. With no winner, or everyone on
+    /// one side, the coins go back and the post says so.
+    /// </summary>
+    internal static void AddBetResults(EmbedBuilder embed, EsportsMatch match, IReadOnlyCollection<CoinBet> bets, string language)
+    {
+        if (bets.Count == 0)
+            return;
+        long pool = bets.Sum(bet => bet.Amount), backed = bets.Where(bet => bet.TeamId == match.WinnerId).Sum(bet => bet.Amount);
+        if (match.WinnerId is null || backed == 0 || backed == pool)
+        {
+            embed.AddField(NotificationText.Get(language, "Notify_BetsTitle", pool), NotificationText.Get(language, "Notify_BetsReturned") + "\n"
+                + Lines(bets.GroupBy(bet => bet.UserId).OrderByDescending(person => person.Sum(bet => bet.Amount)).Select(person =>
+                    NotificationText.Get(language, "Notify_BetReturnedLine", MentionUtils.MentionUser(person.Key), person.Sum(bet => bet.Amount))), language));
+            return;
+        }
+
+        var payouts = CoinRules.Payouts(bets, match.WinnerId);
+        string odds = CoinRules.FormatOdds(CoinRules.Odds(bets, match.WinnerId.Value));
+        embed.AddField(NotificationText.Get(language, "Notify_BetWinners", odds),
+            Lines(PerPerson(bets.Where(bet => bet.TeamId == match.WinnerId), bet => payouts[bet.Id]).Select(stake => NotificationText.Get(language,
+                "Notify_BetWinnerLine", MentionUtils.MentionUser(stake.UserId), stake.Value, stake.Amount, stake.TeamName)), language));
+        embed.AddField(NotificationText.Get(language, "Notify_BetLosers"),
+            Lines(PerPerson(bets.Where(bet => bet.TeamId != match.WinnerId), bet => bet.Amount).Select(stake => NotificationText.Get(language,
+                "Notify_BetLoserLine", MentionUtils.MentionUser(stake.UserId), stake.Amount, stake.TeamName)), language));
+    }
+
+    /// <summary>One line each, cut short with "and N more" so the field stays under Discord's 1024 characters.</summary>
+    private static string Lines(IEnumerable<string> lines, string language)
+    {
+        var all = lines.ToArray();
+        var shown = new List<string>();
+        int length = 0;
+        foreach (string line in all)
+        {
+            if (length + line.Length + 1 > 960)
+                break;
+            shown.Add(line);
+            length += line.Length + 1;
+        }
+        if (shown.Count < all.Length)
+            shown.Add(NotificationText.Get(language, "Notify_BetsMore", all.Length - shown.Count));
+        return string.Join("\n", shown);
     }
 
     internal async Task<ulong?> GetLegacyGuildIdAsync(CancellationToken cancellationToken) =>

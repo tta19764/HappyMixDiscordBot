@@ -104,5 +104,34 @@ Reason: {2}</value></data>
 <data name="Coins_Err_NoRental" xml:space="preserve"><value>That rental has already ended.</value></data>
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Enter a number of coins above zero.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Write a reason for the penalty.</value></data>
-<data name="Coins_Err_AlreadyBet" xml:space="preserve"><value>You already bet on this series.</value></data>
+<data name="Coins_PenaltyCapped" xml:space="preserve"><value>They had less than {0}, so {1} was taken and their balance is now 0.</value></data>
+<data name="Coins_Kind_adjust" xml:space="preserve"><value>Balance set to 0</value></data>
+<data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
+<data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} on {1} · {2}</value></data>
+<data name="Coins_OddsHelp" xml:space="preserve"><value>The coefficient (×) is what each coin pays back if that team wins: everything staked on the series divided by what is staked on the team. It changes as people bet.</value></data>
+<data name="Coins_Kind_vote" xml:space="preserve"><value>Extra votes</value></data>
+<data name="Coins_AppealButton" xml:space="preserve"><value>Appeal</value></data>
+<data name="Coins_AppealHelp" xml:space="preserve"><value>Administrators (not you, not who gave the penalty) vote within a day. Wrong: you get the coins back and who gave it loses as much. Fair: you lose as much again. A split vote changes nothing.</value></data>
+<data name="Coins_AppealConfirm" xml:space="preserve"><value>Appeal this penalty? If the administrators find it fair, you lose {0} more coins.</value></data>
+<data name="Coins_Appealed" xml:space="preserve"><value>Appeal sent: the administrators vote within a day on the penalty of {0} coins.</value></data>
+<data name="Coins_Appeal_Open" xml:space="preserve"><value>Appeal: voting</value></data>
+<data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Appeal: penalty wrong</value></data>
+<data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Appeal: penalty fair</value></data>
+<data name="Coins_Appeal_Split" xml:space="preserve"><value>Appeal: split vote</value></data>
+<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Only your own penalties from an administrator can be appealed, within 7 days.</value></data>
+<data name="Coins_AppealTwice" xml:space="preserve"><value>This penalty was already appealed.</value></data>
+<data name="Coins_AppealNoAdmins" xml:space="preserve"><value>There's no other administrator to decide the appeal.</value></data>
+<data name="Coins_AppealQuestion" xml:space="preserve"><value>Appeal: was the penalty of {1} coins {2} gave {0} fair? Reason: {3}</value></data>
+<data name="Coins_AppealFair" xml:space="preserve"><value>Fair</value></data>
+<data name="Coins_AppealWrong" xml:space="preserve"><value>Wrong</value></data>
+<data name="Coins_AppealPostTitle" xml:space="preserve"><value>Penalty appealed</value></data>
+<data name="Coins_AppealPost" xml:space="preserve"><value>{0} appealed the penalty of {1} coins from {2} ({3}). Administrators, vote in the card below or on the dashboard: {4}</value></data>
+<data name="Coins_AppealResultTitle" xml:space="preserve"><value>Appeal decided</value></data>
+<data name="Coins_AppealOverturnedPost" xml:space="preserve"><value>The penalty of {1} coins for {0} was wrong: {0} gets the coins back and {2} loses {3}.</value></data>
+<data name="Coins_AppealUpheldPost" xml:space="preserve"><value>The penalty of {1} coins for {0} was fair: for the appeal {0} loses {2} more.</value></data>
+<data name="Coins_AppealSplitPost" xml:space="preserve"><value>The administrators were split on the penalty of {1} coins for {0}: it stays, nothing else changes.</value></data>
+<data name="Coins_AppealVotes" xml:space="preserve"><value>Fair: {0} · Wrong: {1}</value></data>
+<data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Groundless appeal: {0}</value></data>
+<data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Wrong penalty, overturned on appeal: {0}</value></data>
+<data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Penalty returned</value></data>
 </root>

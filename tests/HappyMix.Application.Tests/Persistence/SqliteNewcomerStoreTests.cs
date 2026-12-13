@@ -31,6 +31,40 @@ public sealed class SqliteNewcomerStoreTests
     }
 
     [Fact]
+    public async Task GuestInvitesAreTrackedAndTheirGuestsWaitForVoice()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<INewcomerStore>();
+        await store.AddInviteAsync(new TemporaryInvite(1, "abc", 5, 99, Noon, Noon.AddDays(1), 1, 0));
+        await store.AddInviteAsync(new TemporaryInvite(1, "many", 5, 99, Noon.AddMinutes(1), null, 0, 3));
+        Assert.Equal(["many", "abc"], (await store.InvitesAsync(1)).Select(invite => invite.Code));
+        await store.SetInviteUsesAsync(1, "many", 4);
+        await store.RemoveInviteAsync(1, "abc");
+        Assert.Equal(4, Assert.Single(await store.InvitesAsync(1)).Uses);
+
+        await store.JoinedAsync(1, 10, "Guest", null, null, Noon);
+        await store.DecideAsync(1, 10, NewcomerStatus.Temporary, 99, Noon);
+        await store.SetWaitForVoiceAsync(1, 10, true);
+        Assert.True(Assert.Single(await store.WaitingAsync()).WaitForVoice);
+        await store.JoinedAsync(1, 10, "Guest", null, null, Noon.AddDays(1)); // a new join starts over
+        Assert.False((await store.GetAsync(1, 10))!.WaitForVoice);
+    }
+
+    [Fact]
+    public void AJoinIsMatchedToTheGuestInviteItUsed()
+    {
+        var single = new TemporaryInvite(1, "one", 5, 99, Noon, Noon.AddDays(1), 1, 0);
+        var open = new TemporaryInvite(1, "open", 5, 99, Noon, Noon.AddDays(1), 0, 2);
+        // A use counted on an invite that's still there.
+        Assert.Equal("open", TemporaryInvites.Used([single, open], new Dictionary<string, int> { ["one"] = 0, ["open"] = 3 }, Noon)!.Code);
+        // A one-use invite Discord deleted after its last use.
+        Assert.Equal("one", TemporaryInvites.Used([single, open], new Dictionary<string, int> { ["open"] = 2 }, Noon)!.Code);
+        // Nothing changed, or the invite expired: a normal join.
+        Assert.Null(TemporaryInvites.Used([single, open], new Dictionary<string, int> { ["one"] = 0, ["open"] = 2 }, Noon));
+        Assert.Null(TemporaryInvites.Used([single], new Dictionary<string, int>(), Noon.AddDays(2)));
+    }
+
+    [Fact]
     public async Task TemporaryMembersAreRemovedOrLeaveAndComeBackMarked()
     {
         using var database = await SqliteTestDatabase.CreateAsync();

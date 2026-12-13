@@ -117,4 +117,23 @@
 <data name="Card_JoinedVoice" xml:space="preserve"><value>Joined voice {0}</value></data>
 <data name="Card_LastInVoice" xml:space="preserve"><value>Last in voice {0}</value></data>
 <data name="Card_NeverInVoice" xml:space="preserve"><value>Not in voice yet</value></data>
+<data name="Newcomers_InviteTitle" xml:space="preserve"><value>Guest invite link</value></data>
+<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Whoever joins with this link is temporary right away and skips the queue. They aren't removed until they have joined voice and left it.</value></data>
+<data name="Newcomers_InviteChannel" xml:space="preserve"><value>Channel</value></data>
+<data name="Newcomers_InviteUses" xml:space="preserve"><value>Uses</value></data>
+<data name="Newcomers_InviteNoLimit" xml:space="preserve"><value>No limit</value></data>
+<data name="Newcomers_InviteExpires" xml:space="preserve"><value>Works for</value></data>
+<data name="Newcomers_InviteMake" xml:space="preserve"><value>Make link</value></data>
+<data name="Newcomers_InviteOpen" xml:space="preserve"><value>Open</value></data>
+<data name="Newcomers_InviteMade" xml:space="preserve"><value>Guest invite link made: copy it below.</value></data>
+<data name="Newcomers_InviteLine" xml:space="preserve"><value>Used {0} of {1} · until {2}</value></data>
+<data name="Newcomers_InviteNeedsManage" xml:space="preserve"><value>HappyMix needs the Manage Server permission to tell which invite someone used.</value></data>
+<data name="Newcomers_InviteNeedsCreate" xml:space="preserve"><value>HappyMix needs Create Invite in a channel to make a link there.</value></data>
+<data name="Newcomers_InviteFailed" xml:space="preserve"><value>Discord didn't make the invite. Try again or check HappyMix's permissions.</value></data>
+<data name="Newcomers_GuestBadge" xml:space="preserve"><value>Guest · not in voice yet</value></data>
+<data name="Newcomers_GuestHelp" xml:space="preserve"><value>Joined with a guest invite: removed after they join voice and leave it.</value></data>
+<data name="Newcomers_InviteVoice" xml:space="preserve"><value>{0} (voice)</value></data>
+<data name="Newcomers_InviteFor_1" xml:space="preserve"><value>1 hour</value></data>
+<data name="Newcomers_InviteFor_24" xml:space="preserve"><value>1 day</value></data>
+<data name="Newcomers_InviteFor_168" xml:space="preserve"><value>1 week</value></data>
 </root>

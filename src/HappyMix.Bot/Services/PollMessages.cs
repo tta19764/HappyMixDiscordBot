@@ -27,8 +27,15 @@ namespace HappyMix.Bot.Services;
 /// </summary>
 public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore polls, IMediaCatalog catalog, IWatchStore watchlist,
     ISender sender, EventNotificationSettings notifications, IOptions<CommunityDefaults> community, IConfiguration configuration,
-    IClock clock, ILogger<PollMessages> logger)
+    IClock clock, ILogger<PollMessages> logger, HappyMix.Application.Abstractions.Coins.ICoinStore? coins = null)
 {
+    public const string BoostPrefix = "poll:boost";
+
+    /// <summary>The price of the first extra vote on a coin vote, or null when votes can't be bought (not a coin vote, coins off).</summary>
+    private async Task<long?> VotePriceAsync(Poll poll) =>
+        poll.CoinVotes && coins is not null && await coins.GetSettingsAsync(poll.GuildId) is { Enabled: true } settings
+            ? HappyMix.Application.Coins.CoinRules.VotePrice(settings) : null;
+
     public const string PickPrefix = "poll:pick";
     public const string ClearPrefix = "poll:clear";
     /// <summary>The answer buttons of a buy vote: <c>poll:buy:&lt;guild&gt;:&lt;poll&gt;:&lt;position&gt;</c>.</summary>
@@ -40,7 +47,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
     internal const int ComponentLimit = 40;
 
     /// <summary>Whether a vote is for chosen members only, and so goes into a private thread.</summary>
-    public static bool IsPrivate(Poll poll) => !poll.Everyone && poll.GroupId is null;
+    public static bool IsPrivate(Poll poll) => !poll.Everyone && poll.GroupId is null && poll.Purpose != PollPurpose.Appeal;
 
     /// <summary>Posts the vote if it has a channel and no message yet, or brings the message up to date.</summary>
     public async Task SyncAsync(Guid pollId, ulong guildId, CancellationToken cancellationToken = default)
@@ -149,6 +156,19 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
             LogPosted(logger, poll.Id, poll.GuildId, target.Name, "buy vote card");
             return;
         }
+        if (poll.CoinVotes || poll.Purpose == PollPurpose.Appeal)
+        {
+            // Discord's own polls count one vote each and let anyone vote, so coin votes (weights) and appeals (only the deciding
+            // administrators) are the bot's card with a menu, which checks every pick.
+            string language = await LanguageAsync(poll);
+            var (cardMedia, cardProgress) = await DetailsAsync(poll, options.CancelToken);
+            var card = await target.SendMessageAsync(components: BuildCards(poll, cardMedia, cardProgress, language, now, DashboardUrl(poll),
+                    votePrice: await VotePriceAsync(poll)),
+                flags: MessageFlags.ComponentsV2, allowedMentions: AllowedMentions.None, options: options);
+            await polls.SetMessageAsync(poll.Id, target.Id, card.Id, false);
+            LogPosted(logger, poll.Id, poll.GuildId, target.Name, "coin vote card");
+            return;
+        }
         if (poll.Options.Any(option => option.Media is not null))
         {
             string language = await LanguageAsync(poll);
@@ -206,7 +226,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         string language = await LanguageAsync(poll);
         var (media, progress) = await DetailsAsync(poll, cancellationToken);
         var cards = poll.IsGameVote ? BuildBuyCard(poll, language, clock.UtcNow, DashboardUrl(poll))
-            : BuildCards(poll, media, progress, language, clock.UtcNow, DashboardUrl(poll));
+            : BuildCards(poll, media, progress, language, clock.UtcNow, DashboardUrl(poll), votePrice: await VotePriceAsync(poll));
         try
         {
             await channel.ModifyMessageAsync(messageId, message =>
@@ -293,7 +313,8 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
     /// False for the info card above a Discord poll: no vote bars, counts or menu, because people vote in the poll.
     /// </param>
     internal static MessageComponent BuildCards(Poll poll, IReadOnlyDictionary<MediaRef, MediaInfo> media,
-        IReadOnlyDictionary<MediaRef, WatchItem> progress, string language, DateTimeOffset now, string? dashboardUrl, bool interactive = true)
+        IReadOnlyDictionary<MediaRef, WatchItem> progress, string language, DateTimeOffset now, string? dashboardUrl, bool interactive = true,
+        long? votePrice = null)
     {
         string T(string key, params object[] values) => NotificationText.Get(language, key, values);
         bool closed = interactive && poll.IsClosed(now);
@@ -353,9 +374,9 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         string footer = !interactive
             ? T("Polls_VoteBelow") + " · " + T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>")
             : closed
-            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), voters)
+            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), poll.TotalWeight)
             : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>") + " · " + T(poll.Multiple ? "Polls_PickSeveral" : "Polls_PickOne")
-              + " · " + T("Polls_Voters", voters);
+              + " · " + T("Polls_Voters", voters) + (poll.CoinVotes ? " · " + T("Polls_CoinVoteNote") : "");
         container.AddComponent(new TextDisplayBuilder("-# " + footer));
 
         var message = new ComponentBuilderV2().AddComponent(container);
@@ -378,6 +399,16 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
                     string.IsNullOrEmpty(description) ? null : description, option.Kind == "custom" ? null : new Emoji(Icon(option.Kind)));
             }
             message.AddComponent(new ActionRowBuilder().WithSelectMenu(menu));
+            if (votePrice is { } price)
+            {
+                // Extra votes, bought here as on the dashboard: totals from 2 votes up, priced from one vote (less if some were bought).
+                var boost = new SelectMenuBuilder().WithCustomId($"{BoostPrefix}:{poll.GuildId}:{poll.Id:N}")
+                    .WithPlaceholder(T("Polls_BoostMenu", price)).WithMinValues(1).WithMaxValues(1);
+                for (int extra = 1; extra <= HappyMix.Application.Coins.CoinRules.MaxExtraVotes; extra++)
+                    boost.AddOption(T("Polls_BoostMenuOption", extra + 1), extra.ToString(CultureInfo.InvariantCulture),
+                        T("Polls_BoostMenuCost", HappyMix.Application.Coins.CoinRules.ExtraVotesCost(price, 0, extra)));
+                message.AddComponent(new ActionRowBuilder().WithSelectMenu(boost));
+            }
             var buttons = new ActionRowBuilder().WithButton(new ButtonBuilder(T("Polls_ClearVote"), $"{ClearPrefix}:{poll.GuildId}:{poll.Id:N}", ButtonStyle.Secondary));
             if (dashboardUrl is not null)
                 buttons.WithButton(new ButtonBuilder().WithLabel(T("Polls_OpenDashboard")).WithStyle(ButtonStyle.Link).WithUrl(dashboardUrl));
@@ -458,7 +489,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         }
         var leader = poll.Leader;
         string footer = closed
-            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), voters)
+            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), poll.TotalWeight)
             : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>");
         var embed = new EmbedBuilder().WithTitle(Trim((closed ? "🏁 " : "🗳️ ") + poll.Question, 256)).WithDescription(Trim(lines + "\n" + footer, 4096))
             .WithColor(closed ? new Color(0xF1C40F) : new Color(0x5865F2)).WithFooter(T("Polls_Voters", voters)).Build();

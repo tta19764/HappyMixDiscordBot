@@ -12,6 +12,8 @@ namespace HappyMix.Bot.Preview;
 /// </summary>
 internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox outbox) : IRestClient
 {
+    private readonly System.Collections.Concurrent.ConcurrentBag<JsonObject> invites = [];
+
     public void SetHeader(string key, string value) { }
     public void SetCancelToken(CancellationToken cancelToken) { }
     public void Dispose() { }
@@ -87,6 +89,23 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
                 return Ok(outbox.Edit(world, U(channel), U(message), Read(body)));
             case ("GET", ["channels", _, "messages", ..]):
                 return Ok(new JsonArray());
+            case ("POST", ["channels", var channel, "invites"]):
+            {
+                // Guest invites: a made-up code that no join ever uses, so the page can show and list the link.
+                var options = Read(body);
+                var invite = new JsonObject
+                {
+                    ["code"] = "preview" + Random.Shared.Next(1000, 9999).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    ["guild"] = new JsonObject { ["id"] = guild, ["name"] = "HappyMix Preview" },
+                    ["channel"] = new JsonObject { ["id"] = channel, ["name"] = "channel", ["type"] = 2 },
+                    ["uses"] = 0, ["max_uses"] = (int?)options?["max_uses"] ?? 0, ["max_age"] = (int?)options?["max_age"] ?? 0,
+                    ["temporary"] = false, ["created_at"] = DateTimeOffset.UtcNow.ToString("O", System.Globalization.CultureInfo.InvariantCulture)
+                };
+                invites.Add(invite);
+                return Ok(invite.DeepClone());
+            }
+            case ("GET", ["guilds", var id, "invites"]) when id == guild:
+                return Ok(new JsonArray([.. invites.Select(invite => invite.DeepClone())]));
             case (_, ["applications", ..]):
                 return method == "GET" || method == "PUT" ? Ok(new JsonArray()) : Ok(Read(body) ?? new JsonObject());
             case (_, ["interactions", ..]) or (_, ["webhooks", ..]):

@@ -41,12 +41,13 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
         await using var db = await factory.CreateDbContextAsync();
         await using var transaction = await db.Database.BeginTransactionAsync();
         string id = poll.Id.ToString(), group = poll.GroupId?.ToString() ?? "";
+        string? purpose = poll.Purpose switch { PollPurpose.Buy => "buy", PollPurpose.Play => "play", PollPurpose.Appeal => "appeal", _ => null };
         await db.Database.ExecuteSqlInterpolatedAsync($"""
             INSERT INTO Polls (Id, GuildId, GroupId, CreatorId, Question, Multiple, Everyone, CreatedUtc, ClosesUtc, ClosedUtc, ChannelId,
-                               Purpose, GameKey, GameName)
+                               Purpose, GameKey, GameName, CoinVotes)
             VALUES ({id}, {Id(poll.GuildId)}, {group}, {Id(poll.CreatorId)}, {poll.Question}, {poll.Multiple}, {poll.Everyone},
                     {poll.CreatedAt.ToUnixTimeSeconds()}, {poll.ClosesAt.ToUnixTimeSeconds()}, NULL, {(poll.ChannelId is { } channel ? Id(channel) : null)},
-                    {(poll.IsBuy ? "buy" : poll.IsPlay ? "play" : null)}, {poll.GameKey}, {poll.GameName})
+                    {purpose}, {poll.GameKey}, {poll.GameName}, {poll.CoinVotes})
             """);
         foreach (var option in poll.Options)
             await db.Database.ExecuteSqlInterpolatedAsync($"""
@@ -123,6 +124,15 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
             $"UPDATE Polls SET ChannelId = {channel}, MessageId = {message}, Finalized = {finalized}, Native = {native} WHERE Id = {id}");
     }
 
+    public async Task SetBoostAsync(Guid pollId, ulong userId, int extra, long paid)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO PollBoosts (PollId, UserId, Extra, Paid) VALUES ({pollId.ToString()}, {Id(userId)}, {extra}, {paid})
+            ON CONFLICT (PollId, UserId) DO UPDATE SET Extra = excluded.Extra, Paid = excluded.Paid
+            """);
+    }
+
     public async Task<Poll?> FindByMessageAsync(ulong messageId)
     {
         await using var db = await factory.CreateDbContextAsync();
@@ -171,6 +181,9 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
                 $"SELECT Position, Label, Kind, Url, Source, ExternalId FROM PollOptions WHERE PollId = {row.Id} ORDER BY Position").ToListAsync();
             var audience = await db.Database.SqlQuery<string>($"SELECT UserId AS Value FROM PollAudience WHERE PollId = {row.Id}").ToListAsync();
             var votes = await db.Database.SqlQuery<VoteRow>($"SELECT UserId, Position FROM PollVotes WHERE PollId = {row.Id}").ToListAsync();
+            var boosts = row.CoinVotes
+                ? await db.Database.SqlQuery<BoostRow>($"SELECT UserId, Extra FROM PollBoosts WHERE PollId = {row.Id}").ToListAsync()
+                : [];
             result.Add(new Poll(Guid.Parse(row.Id), Parse(row.GuildId), row.GroupId.Length == 0 ? null : Guid.Parse(row.GroupId), Parse(row.CreatorId),
                 row.Question, row.Multiple, row.Everyone, DateTimeOffset.FromUnixTimeSeconds(row.CreatedUtc), DateTimeOffset.FromUnixTimeSeconds(row.ClosesUtc),
                 row.ClosedUtc is { } closed ? DateTimeOffset.FromUnixTimeSeconds(closed) : null,
@@ -183,7 +196,9 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
                 MessageId = row.MessageId is { } message ? Parse(message) : null,
                 Finalized = row.Finalized,
                 Native = row.Native,
-                Purpose = row.Purpose switch { "buy" => PollPurpose.Buy, "play" => PollPurpose.Play, _ => PollPurpose.Choice },
+                Purpose = row.Purpose switch { "buy" => PollPurpose.Buy, "play" => PollPurpose.Play, "appeal" => PollPurpose.Appeal, _ => PollPurpose.Choice },
+                CoinVotes = row.CoinVotes,
+                Boosts = boosts.ToDictionary(boost => Parse(boost.UserId), boost => (int)boost.Extra),
                 GameKey = row.GameKey,
                 GameName = row.GameName
             });
@@ -196,7 +211,8 @@ internal sealed class SqlitePollStore(IDbContextFactory<HappyMixDbContext> facto
 
     private sealed record PollRow(string Id, string GuildId, string GroupId, string CreatorId, string Question, bool Multiple, bool Everyone,
         long CreatedUtc, long ClosesUtc, long? ClosedUtc, string? ChannelId, string? MessageId, bool Finalized, bool Native,
-        string? Purpose, string? GameKey, string? GameName);
+        string? Purpose, string? GameKey, string? GameName, bool CoinVotes);
+    private sealed record BoostRow(string UserId, long Extra);
     private sealed record OptionRow(int Position, string Label, string Kind, string? Url, string? Source, string? ExternalId);
     private sealed record VoteRow(string UserId, int Position);
     private sealed record TagRow(string GroupId, string Tag, int Position);
