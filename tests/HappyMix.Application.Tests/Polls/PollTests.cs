@@ -210,6 +210,36 @@ public sealed class PollTests
     }
 
     [Fact]
+    public async Task CoinVotesLetVotersBuyExtraVotesAtARisingPrice()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var coins = fixture.Database.GetRequiredService<HappyMix.Application.Abstractions.Coins.ICoinStore>();
+        var start = () => fixture.Sender.Send(new CreatePollCommand(Actor(Kai), null, "Next game?", ["A", "B"], false,
+            TimeSpan.FromHours(1), [], true, Guid.NewGuid(), CoinVotes: true));
+        Assert.Equal("Polls_CoinVotesOff", (await start()).Error.Description); // coins are off
+
+        await coins.SaveSettingsAsync(new HappyMix.Application.Abstractions.Coins.CoinSettings(Guild, true)); // 10 an hour: 50 a first extra vote
+        await coins.AddAsync(Guild, Mira, 300, "activity", null, null, fixture.Clock.UtcNow, false);
+        var id = (await start()).Value;
+        await fixture.Sender.Send(new VotePollCommand(Actor(Kai), id, [0]));
+        await fixture.Sender.Send(new VotePollCommand(Actor(Outsider), id, [0]));
+        await fixture.Sender.Send(new VotePollCommand(Actor(Mira), id, [1]));
+
+        var poll = (await fixture.Sender.Send(new BoostPollVoteCommand(Actor(Mira), id, 2))).Value; // 50 × 2² = 200
+        Assert.Equal((2, 3, 5), (poll.Count(0), poll.Count(1), poll.TotalWeight));
+        Assert.Equal("B", poll.Leader!.Label);
+        Assert.Equal(100, await coins.BalanceAsync(Guild, Mira));
+        Assert.Equal("Polls_BoostTooPoor", (await fixture.Sender.Send(new BoostPollVoteCommand(Actor(Mira), id, 3))).Error.Description); // 450 − 200
+        Assert.Equal("Polls_BoostInvalid", (await fixture.Sender.Send(new BoostPollVoteCommand(Actor(Mira), id, 2))).Error.Description);
+        Assert.Equal("Polls_BoostInvalid", (await fixture.Sender.Send(new BoostPollVoteCommand(Actor(Mira), id, 6))).Error.Description);
+
+        // Bought votes stay with the voter and follow a changed choice.
+        poll = (await fixture.Sender.Send(new VotePollCommand(Actor(Mira), id, [0]))).Value;
+        Assert.Equal((5, 0), (poll.Count(0), poll.Count(1)));
+        Assert.Equal([50L, 200, 450, 800, 1250], Enumerable.Range(1, 5).Select(n => HappyMix.Application.Coins.CoinRules.ExtraVotesCost(50, 0, n)));
+    }
+
+    [Fact]
     public async Task ServerVotesNeedNoGroupAndOnlyTheirAudienceSeesThem()
     {
         using var fixture = await Fixture.CreateAsync();
@@ -265,6 +295,7 @@ public sealed class PollTests
                 .AddSingleton(storage.GetRequiredService<IGuildSettingsStore>())
                 .AddSingleton(storage.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton(storage.GetRequiredService<IPollStore>())
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Coins.ICoinStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Watch.IWatchStore>())
                 .AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog>(fixture.Catalog)
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Events.IEventStore>())

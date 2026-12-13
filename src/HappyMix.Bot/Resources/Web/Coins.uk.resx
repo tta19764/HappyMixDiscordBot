@@ -109,4 +109,5 @@
 <data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
 <data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} на {1} · {2}</value></data>
 <data name="Coins_OddsHelp" xml:space="preserve"><value>Коефіцієнт (×) показує, скільки поверне кожна монета, якщо ця команда виграє: усе поставлене на серію, поділене на поставлене на команду. Він змінюється, коли люди роблять ставки.</value></data>
+<data name="Coins_Kind_vote" xml:space="preserve"><value>Додаткові голоси</value></data>
 </root>

@@ -103,4 +103,5 @@
 <data name="Notify_BetLoserLine" xml:space="preserve"><value>{0}: −{1} на {2}</value></data>
 <data name="Notify_BetsReturned" xml:space="preserve"><value>Ніхто не виграв і не програв: усім повертаються їхні монети.</value></data>
 <data name="Notify_BetReturnedLine" xml:space="preserve"><value>{0}: {1} повернуто</value></data>
+<data name="Polls_CoinVoteNote" xml:space="preserve"><value>Голосування за монети: додаткові голоси можна купити на панелі</value></data>
 </root>

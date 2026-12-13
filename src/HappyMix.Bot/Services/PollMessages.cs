@@ -149,6 +149,17 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
             LogPosted(logger, poll.Id, poll.GuildId, target.Name, "buy vote card");
             return;
         }
+        if (poll.CoinVotes)
+        {
+            // Discord's own polls count one vote each, so a coin vote is the bot's card with a menu: the weights show there.
+            string language = await LanguageAsync(poll);
+            var (cardMedia, cardProgress) = await DetailsAsync(poll, options.CancelToken);
+            var card = await target.SendMessageAsync(components: BuildCards(poll, cardMedia, cardProgress, language, now, DashboardUrl(poll)),
+                flags: MessageFlags.ComponentsV2, allowedMentions: AllowedMentions.None, options: options);
+            await polls.SetMessageAsync(poll.Id, target.Id, card.Id, false);
+            LogPosted(logger, poll.Id, poll.GuildId, target.Name, "coin vote card");
+            return;
+        }
         if (poll.Options.Any(option => option.Media is not null))
         {
             string language = await LanguageAsync(poll);
@@ -353,9 +364,9 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         string footer = !interactive
             ? T("Polls_VoteBelow") + " · " + T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>")
             : closed
-            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), voters)
+            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), poll.TotalWeight)
             : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>") + " · " + T(poll.Multiple ? "Polls_PickSeveral" : "Polls_PickOne")
-              + " · " + T("Polls_Voters", voters);
+              + " · " + T("Polls_Voters", voters) + (poll.CoinVotes ? " · " + T("Polls_CoinVoteNote") : "");
         container.AddComponent(new TextDisplayBuilder("-# " + footer));
 
         var message = new ComponentBuilderV2().AddComponent(container);
@@ -458,7 +469,7 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         }
         var leader = poll.Leader;
         string footer = closed
-            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), voters)
+            ? leader is null ? T("Polls_NoVotes") : T("Polls_WinnerLine", Format.Sanitize(leader.Label), poll.Count(leader.Position), poll.TotalWeight)
             : T("Polls_EndsAt", $"<t:{poll.ClosesAt.ToUnixTimeSeconds()}:R>");
         var embed = new EmbedBuilder().WithTitle(Trim((closed ? "🏁 " : "🗳️ ") + poll.Question, 256)).WithDescription(Trim(lines + "\n" + footer, 4096))
             .WithColor(closed ? new Color(0xF1C40F) : new Color(0x5865F2)).WithFooter(T("Polls_Voters", voters)).Build();

@@ -108,4 +108,15 @@
 <data name="Buy_StartButtonServer" xml:space="preserve"><value>Start the vote</value></data>
 <data name="Polls_Type_play" xml:space="preserve"><value>Will you play?</value></data>
 <data name="Polls_Type_playHelp" xml:space="preserve"><value>Ask who is going to play a game: playing, maybe or not playing.</value></data>
+<data name="Polls_CoinVote" xml:space="preserve"><value>Coin vote</value></data>
+<data name="Polls_CoinVoteStartHelp" xml:space="preserve"><value>Everyone gets one vote and may buy more with coins: the first extra one costs {0}, each next one more (up to {2} votes in all for {1}). The coins are spent.</value></data>
+<data name="Polls_CoinVoteHelp" xml:space="preserve"><value>Voters may buy extra votes with coins; they count on whatever the voter picks.</value></data>
+<data name="Polls_BoostNow" xml:space="preserve"><value>Your choice counts as {0}.</value></data>
+<data name="Polls_BoostPick" xml:space="preserve"><value>How many votes</value></data>
+<data name="Polls_BoostOption" xml:space="preserve"><value>{0} votes for {1} coins</value></data>
+<data name="Polls_BoostBuy" xml:space="preserve"><value>Buy votes</value></data>
+<data name="Polls_Boosted" xml:space="preserve"><value>Your choice now counts as {0}.</value></data>
+<data name="Polls_CoinVotesOff" xml:space="preserve"><value>Coin votes need coins turned on for this server.</value></data>
+<data name="Polls_BoostInvalid" xml:space="preserve"><value>Pick more votes than you have now, up to the limit.</value></data>
+<data name="Polls_BoostTooPoor" xml:space="preserve"><value>You don't have enough coins for that.</value></data>
 </root>

@@ -171,6 +171,7 @@
                     @(Model.Electorate(poll) is { } total ? T["Polls_VotedOf", voters, total] : T["Polls_Voted_Count", voters])
                     <span class="hm-badge @(poll.IsGameVote ? "hm-badge--custom" : "")">@T["Polls_Type_" + TypeOf(poll)]</span>
                     @if (poll.Multiple) { <span class="hm-badge">@T["Polls_Multiple"]</span> }
+                    @if (poll.CoinVotes) { <span class="hm-badge hm-badge--gold" title="@T["Polls_CoinVoteHelp"]">@DashboardIcons.Render("coin")@T["Polls_CoinVote"]</span> }
                     @if (poll.IsBuy) { <span class="hm-help">@T["Buy_SteamNote"]</span> }
                 </p>
             </header>
@@ -232,6 +233,27 @@
                     </div>
                 }
             </form>
+            @if (poll.CoinVotes && Model.Coins is { } coins)
+            {
+                int extra = poll.Weight(Model.Board.ViewerId) - 1;
+                <form method="post" action="@Model.BoostUrl(poll)" asp-antiforgery="false" class="hm-poll__boost hm-row">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+                    <span class="hm-help">@DashboardIcons.Render("coin")@T["Polls_BoostNow", 1 + extra]</span>
+                    @if (extra < HappyMix.Application.Coins.CoinRules.MaxExtraVotes)
+                    {
+                        <select class="hm-select" name="extra" aria-label="@T["Polls_BoostPick"]">
+                            @for (int more = extra + 1; more <= HappyMix.Application.Coins.CoinRules.MaxExtraVotes; more++)
+                            {
+                                long cost = coins.Cost(extra, more);
+                                <option value="@more" disabled="@(cost > coins.Balance)">@T["Polls_BoostOption", 1 + more, cost]</option>
+                            }
+                        </select>
+                        <button class="hm-btn hm-btn--sm" disabled="@(coins.Cost(extra, extra + 1) > coins.Balance)">@T["Polls_BoostBuy"]</button>
+                        <span class="hm-help">@T["Bracket_Balance", coins.Balance]</span>
+                    }
+                </form>
+            }
             @if (Model.CanClose(poll))
             {
                 <form method="post" action="@Model.CloseUrl(poll)" asp-antiforgery="false" class="hm-poll__close">
@@ -333,6 +355,10 @@
                     </select>
                 </div>
                 <label class="hm-check" style="align-self: end"><input type="checkbox" name="multiple" value="true"><span>@T["Polls_AllowMultiple"]<small>@T["Polls_AllowMultipleHelp"]</small></span></label>
+                @if (Model.Coins is { } priced)
+                {
+                    <label class="hm-check" style="align-self: end"><input type="checkbox" name="coinVotes" value="true"><span>@T["Polls_CoinVote"]<small>@T["Polls_CoinVoteStartHelp", priced.Cost(0, 1), priced.Cost(0, HappyMix.Application.Coins.CoinRules.MaxExtraVotes), 1 + HappyMix.Application.Coins.CoinRules.MaxExtraVotes]</small></span></label>
+                }
             </div>
 
             @{ await WhereAndWho(formId); }
@@ -469,7 +495,7 @@
                                 @if (leader is not null)
                                 {
                                     <span>@DashboardIcons.Render("trophy", cssClass: "hm-heading-icon")@OptionIcon(poll, leader) @Label(poll, leader)</span>
-                                    <small>@T["Polls_VotesOf", poll.Count(leader.Position), Model.VoterCount(poll)] · @Voters(poll, leader.Position)</small>
+                                    <small>@T["Polls_VotesOf", poll.Count(leader.Position), poll.TotalWeight] · @Voters(poll, leader.Position)</small>
                                     await AddToWatchlist(leader);
                                 }
                                 else

@@ -1485,6 +1485,12 @@ form:has([data-repeat-toggle]:not(:checked)) [data-repeat-through] { display: no
 .hm-poll__link { margin-left: var(--hm-space-1); text-decoration: none; }
 .hm-poll__count { font-variant-numeric: tabular-nums; }
 .hm-poll__close { justify-self: start; }
+/* Coin votes: the gold badge and the "buy extra votes" row under the vote. */
+.hm-badge--gold { color: var(--hm-gold, #d4a72c); border-color: color-mix(in srgb, var(--hm-gold, #d4a72c) 45%, transparent); display: inline-flex; align-items: center; gap: .25rem; }
+.hm-badge--gold .hm-icon, .hm-poll__boost .hm-icon { width: 1em; height: 1em; }
+.hm-poll__boost { align-items: center; flex-wrap: wrap; gap: var(--hm-space-2); }
+.hm-poll__boost .hm-help { display: inline-flex; align-items: center; gap: .25rem; }
+.hm-poll__boost .hm-select { width: auto; }
 .hm-poll-new > summary { list-style: none; width: max-content; }
 .hm-poll-new > summary::-webkit-details-marker { display: none; }
 .hm-poll-new[open] > summary { margin-bottom: var(--hm-space-4); }

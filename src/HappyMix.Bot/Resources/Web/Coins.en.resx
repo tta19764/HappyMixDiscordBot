@@ -109,4 +109,5 @@ Reason: {2}</value></data>
 <data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
 <data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} on {1} · {2}</value></data>
 <data name="Coins_OddsHelp" xml:space="preserve"><value>The coefficient (×) is what each coin pays back if that team wins: everything staked on the series divided by what is staked on the team. It changes as people bet.</value></data>
+<data name="Coins_Kind_vote" xml:space="preserve"><value>Extra votes</value></data>
 </root>

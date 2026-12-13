@@ -109,4 +109,5 @@
 <data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
 <data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} на {1} · {2}</value></data>
 <data name="Coins_OddsHelp" xml:space="preserve"><value>Коэффициент (×) показывает, сколько вернёт каждая монета, если эта команда выиграет: всё поставленное на серию, делённое на поставленное на команду. Он меняется, когда люди делают ставки.</value></data>
+<data name="Coins_Kind_vote" xml:space="preserve"><value>Дополнительные голоса</value></data>
 </root>

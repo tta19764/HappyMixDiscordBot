@@ -108,4 +108,15 @@
 <data name="Buy_StartButtonServer" xml:space="preserve"><value>Начать голосование</value></data>
 <data name="Polls_Type_play" xml:space="preserve"><value>Будете играть?</value></data>
 <data name="Polls_Type_playHelp" xml:space="preserve"><value>Узнайте, кто будет играть в игру: буду, возможно или не буду.</value></data>
+<data name="Polls_CoinVote" xml:space="preserve"><value>Голосование за монеты</value></data>
+<data name="Polls_CoinVoteStartHelp" xml:space="preserve"><value>У каждого один голос, и можно докупить ещё за монеты: первый дополнительный стоит {0}, каждый следующий дороже (до {2} голосов всего за {1}). Монеты тратятся.</value></data>
+<data name="Polls_CoinVoteHelp" xml:space="preserve"><value>Участники могут докупить голоса за монеты; они засчитываются за то, что человек выберет.</value></data>
+<data name="Polls_BoostNow" xml:space="preserve"><value>Ваш выбор считается как {0}.</value></data>
+<data name="Polls_BoostPick" xml:space="preserve"><value>Сколько голосов</value></data>
+<data name="Polls_BoostOption" xml:space="preserve"><value>{0} голосов за {1} монет</value></data>
+<data name="Polls_BoostBuy" xml:space="preserve"><value>Купить голоса</value></data>
+<data name="Polls_Boosted" xml:space="preserve"><value>Теперь ваш выбор считается как {0}.</value></data>
+<data name="Polls_CoinVotesOff" xml:space="preserve"><value>Для голосования за монеты на сервере должны быть включены монеты.</value></data>
+<data name="Polls_BoostInvalid" xml:space="preserve"><value>Выберите больше голосов, чем у вас сейчас, в пределах лимита.</value></data>
+<data name="Polls_BoostTooPoor" xml:space="preserve"><value>Вам не хватает монет.</value></data>
 </root>

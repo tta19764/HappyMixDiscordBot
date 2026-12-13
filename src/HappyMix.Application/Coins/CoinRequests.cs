@@ -12,6 +12,22 @@ public static class CoinRules
     public const int MaxRate = 1000, MaxMessagesPerDay = 500, MaxPrice = 100_000, MaxPenalty = 1_000_000, MaxReason = 300, MaxBet = 1_000_000;
     public static readonly TimeSpan RentHour = TimeSpan.FromHours(1);
 
+    /// <summary>The most extra votes one member can buy in a coin vote, on top of their own.</summary>
+    public const int MaxExtraVotes = 5;
+
+    /// <summary>
+    /// What the first extra vote costs on a server: five hours in voice at its rate (50 coins by default), at least 10.
+    /// Tied to the server's own rate so it stays the same effort when an administrator changes what activity pays.
+    /// </summary>
+    public static long VotePrice(CoinSettings settings) => Math.Max(10, 5L * settings.VoicePerHour);
+
+    /// <summary>
+    /// Quadratic price: n extra votes cost price × n² in all (50, 200, 450, 800, 1250 by default), so each one costs more
+    /// than the last and a rich member can't simply buy a vote. Going from <paramref name="from"/> to <paramref name="to"/>
+    /// costs the difference. The coins are spent, not given to anyone, which also takes coins out of the economy.
+    /// </summary>
+    public static long ExtraVotesCost(long price, int from, int to) => price * ((long)to * to - (long)from * from);
+
     /// <summary>Bets close this long before a series starts.</summary>
     public static readonly TimeSpan BetsClose = TimeSpan.Zero;
 
