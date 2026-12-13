@@ -113,7 +113,7 @@
 
         case "bets":
             <section class="hm-stack" aria-labelledby="bets-title">
-                <div><h2 id="bets-title">@T["Coins_BetsTitle"]</h2><p class="hm-help">@T["Coins_BetsLead"] <a href="/esports/@Model.GuildId">@T["Coins_BetsLink"]</a></p></div>
+                <div><h2 id="bets-title">@T["Coins_BetsTitle"]</h2><p class="hm-help">@T["Coins_BetsLead"] @T["Coins_OddsHelp"] <a href="/esports/@Model.GuildId">@T["Coins_BetsLink"]</a></p></div>
                 @if (mine.Bets.Count == 0)
                 {
                     <p class="hm-empty-note">@T["Coins_BetsNone"]</p>

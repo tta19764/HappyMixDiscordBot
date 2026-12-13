@@ -107,4 +107,7 @@ Reason: {2}</value></data>
 <data name="Coins_Err_AlreadyBet" xml:space="preserve"><value>You already bet on this series.</value></data>
 <data name="Coins_PenaltyCapped" xml:space="preserve"><value>They had less than {0}, so {1} was taken and their balance is now 0.</value></data>
 <data name="Coins_Kind_adjust" xml:space="preserve"><value>Balance set to 0</value></data>
+<data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
+<data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} on {1} · {2}</value></data>
+<data name="Coins_OddsHelp" xml:space="preserve"><value>The coefficient (×) is what each coin pays back if that team wins: everything staked on the series divided by what is staked on the team. It changes as people bet.</value></data>
 </root>

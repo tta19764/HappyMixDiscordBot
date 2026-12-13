@@ -109,6 +109,13 @@ public sealed class CoinTests
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 100, 500))).IsFailure); // too poor
         Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Cat, match, 300, 5))).IsFailure); // not a team of the series
 
+        // Coefficients: everything staked (90) over what's on the team; a dash for a team nobody backed.
+        var placed = await fixture.Store.BetsOnAsync(Guild, (int)match.Game, match.Id);
+        Assert.Equal([Bob, Ann], placed.Select(bet => bet.UserId)); // biggest first
+        Assert.Equal(("×3.00", "×1.50"), (CoinRules.FormatOdds(CoinRules.Odds(placed, 100)), CoinRules.FormatOdds(CoinRules.Odds(placed, 200))));
+        Assert.Equal("—", CoinRules.FormatOdds(CoinRules.Odds(placed, 300)));
+        Assert.Empty(await fixture.Store.BetsOnAsync(Guild, (int)match.Game, 8));
+
         fixture.Clock.Advance(TimeSpan.FromHours(2));
         fixture.Esports.Result = match with { Status = "running" };
         Assert.Empty((await fixture.Sender.Send(new SettleBetsCommand())).Value);

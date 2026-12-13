@@ -87,5 +87,8 @@ public interface ICoinStore
     /// <summary>Bets of one server, or of all; only unsettled ones with <paramref name="openOnly"/>.</summary>
     Task<IReadOnlyList<CoinBet>> BetsAsync(ulong? guildId, bool openOnly, CancellationToken cancellationToken = default);
 
+    /// <summary>Every bet a server's members placed on one series, settled or not.</summary>
+    Task<IReadOnlyList<CoinBet>> BetsOnAsync(ulong guildId, int game, long matchId, CancellationToken cancellationToken = default);
+
     Task SettleBetAsync(long betId, long payout, DateTimeOffset at, CancellationToken cancellationToken = default);
 }

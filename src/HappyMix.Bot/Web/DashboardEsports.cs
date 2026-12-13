@@ -22,6 +22,10 @@ public sealed record EsportsBets(ulong Me, long Balance, IReadOnlyList<HappyMix.
     public long Pool(EsportsMatch match, long teamId) => On(match).Where(bet => bet.TeamId == teamId).Sum(bet => bet.Amount);
 
     public HappyMix.Application.Abstractions.Coins.CoinBet? Mine(EsportsMatch match) => On(match).FirstOrDefault(bet => bet.UserId == Me);
+
+    /// <summary>The team's coefficient right now, like "×1.85" (a dash while nobody backed it).</summary>
+    public string Odds(EsportsMatch match, long teamId) =>
+        HappyMix.Application.Coins.CoinRules.FormatOdds(HappyMix.Application.Coins.CoinRules.Odds(On(match), teamId));
 }
 
 /// <summary>

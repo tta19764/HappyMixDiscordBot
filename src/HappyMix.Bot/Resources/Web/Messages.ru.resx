@@ -94,4 +94,13 @@
 {3}</value></data>
 <data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 Клип **{0}** от {1}
 {2}</value></data>
+<data name="Notify_BetsTitle" xml:space="preserve"><value>Ставки · {0} монет</value></data>
+<data name="Notify_BetLine" xml:space="preserve"><value>{0}: {1} на {2} ({3})</value></data>
+<data name="Notify_BetsMore" xml:space="preserve"><value>…и ещё {0}</value></data>
+<data name="Notify_BetWinners" xml:space="preserve"><value>Выиграли ставку ({0})</value></data>
+<data name="Notify_BetWinnerLine" xml:space="preserve"><value>{0}: получает {1} (ставка {2} на {3})</value></data>
+<data name="Notify_BetLosers" xml:space="preserve"><value>Проиграли ставку</value></data>
+<data name="Notify_BetLoserLine" xml:space="preserve"><value>{0}: −{1} на {2}</value></data>
+<data name="Notify_BetsReturned" xml:space="preserve"><value>Никто не выиграл и не проиграл: всем возвращаются их монеты.</value></data>
+<data name="Notify_BetReturnedLine" xml:space="preserve"><value>{0}: {1} возвращено</value></data>
 </root>

@@ -56,11 +56,11 @@
                                 var mine = bets.Mine(match);
                                 bool open = match.IsScheduled && match.BeginAt > DateTimeOffset.UtcNow;
                                 <div class="hm-esweek__bet">
-                                    <span class="hm-esweek__pools">@DashboardIcons.Render("coin")
-                                        @T["Coins_Pools", opponents[0].Name, bets.Pool(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id)]</span>
+                                    <span class="hm-esweek__pools" title="@T["Coins_OddsHelp"]">@DashboardIcons.Render("coin")
+                                        @T["Coins_PoolsOdds", opponents[0].Name, bets.Pool(match, opponents[0].Id), bets.Odds(match, opponents[0].Id), opponents[1].Name, bets.Pool(match, opponents[1].Id), bets.Odds(match, opponents[1].Id)]</span>
                                     @if (mine is not null)
                                     {
-                                        <span class="hm-badge">@T["Coins_BetOn", mine.Amount, mine.TeamName]</span>
+                                        <span class="hm-badge">@T["Coins_BetOnOdds", mine.Amount, mine.TeamName, bets.Odds(match, mine.TeamId)]</span>
                                     }
                                     else if (open)
                                     {

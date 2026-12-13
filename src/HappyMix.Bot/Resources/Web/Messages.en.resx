@@ -94,4 +94,13 @@ Reminder: {5} min before · Updates: {6}</value></data>
 {3}</value></data>
 <data name="Clips_RepostOwn" xml:space="preserve"><value>🎬 **{0}** clip by {1}
 {2}</value></data>
+<data name="Notify_BetsTitle" xml:space="preserve"><value>Bets · {0} coins</value></data>
+<data name="Notify_BetLine" xml:space="preserve"><value>{0}: {1} on {2} ({3})</value></data>
+<data name="Notify_BetsMore" xml:space="preserve"><value>…and {0} more</value></data>
+<data name="Notify_BetWinners" xml:space="preserve"><value>Won the bet ({0})</value></data>
+<data name="Notify_BetWinnerLine" xml:space="preserve"><value>{0}: gets {1} (bet {2} on {3})</value></data>
+<data name="Notify_BetLosers" xml:space="preserve"><value>Lost the bet</value></data>
+<data name="Notify_BetLoserLine" xml:space="preserve"><value>{0}: −{1} on {2}</value></data>
+<data name="Notify_BetsReturned" xml:space="preserve"><value>Nobody won or lost: everyone gets their coins back.</value></data>
+<data name="Notify_BetReturnedLine" xml:space="preserve"><value>{0}: {1} back</value></data>
 </root>

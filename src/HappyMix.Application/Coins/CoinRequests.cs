@@ -32,6 +32,21 @@ public static class CoinRules
             return bets.ToDictionary(bet => bet.Id, bet => bet.Amount);
         return bets.ToDictionary(bet => bet.Id, bet => bet.TeamId == winnerId ? (long)((decimal)bet.Amount * pool / backed) : 0L);
     }
+
+    /// <summary>
+    /// A team's coefficient: what each coin staked on it pays back if it wins, everything staked on the series divided by
+    /// what is staked on that team. It changes as bets come in; null while nobody has backed the team.
+    /// </summary>
+    public static decimal? Odds(IEnumerable<CoinBet> bets, long teamId)
+    {
+        var all = bets as IReadOnlyCollection<CoinBet> ?? bets.ToArray();
+        long backed = all.Where(bet => bet.TeamId == teamId).Sum(bet => bet.Amount);
+        return backed == 0 ? null : (decimal)all.Sum(bet => bet.Amount) / backed;
+    }
+
+    /// <summary>A coefficient as people read it, "×1.85", or a dash while nobody has backed the team.</summary>
+    public static string FormatOdds(decimal? odds) =>
+        odds is { } value ? "×" + value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "—";
 }
 
 /// <summary>What the Coins page shows a member.</summary>

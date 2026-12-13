@@ -213,9 +213,21 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
                 SELECT * FROM CoinBets WHERE ({guild} IS NULL OR GuildId = {guild}) AND ({(openOnly ? 1 : 0)} = 0 OR SettledUtc IS NULL)
                 ORDER BY AtUtc DESC LIMIT 1000
                 """).ToListAsync(cancellationToken))
-            .Select(row => new CoinBet(row.Id, Parse(row.GuildId), Parse(row.UserId), (int)row.Game, row.MatchId, row.TeamId, row.TeamName, row.Amount,
-                DateTimeOffset.FromUnixTimeSeconds(row.AtUtc), row.MatchName, row.BeginUtc is { } begin ? DateTimeOffset.FromUnixTimeSeconds(begin) : null,
-                row.Payout, row.SettledUtc is { } settled ? DateTimeOffset.FromUnixTimeSeconds(settled) : null)).ToArray();
+            .Select(Bet).ToArray();
+    }
+
+    private static CoinBet Bet(BetRow row) => new(row.Id, Parse(row.GuildId), Parse(row.UserId), (int)row.Game, row.MatchId, row.TeamId, row.TeamName,
+        row.Amount, DateTimeOffset.FromUnixTimeSeconds(row.AtUtc), row.MatchName, row.BeginUtc is { } begin ? DateTimeOffset.FromUnixTimeSeconds(begin) : null,
+        row.Payout, row.SettledUtc is { } settled ? DateTimeOffset.FromUnixTimeSeconds(settled) : null);
+
+    public async Task<IReadOnlyList<CoinBet>> BetsOnAsync(ulong guildId, int game, long matchId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId);
+        return (await db.Database.SqlQuery<BetRow>($"""
+                SELECT * FROM CoinBets WHERE GuildId = {guild} AND Game = {game} AND MatchId = {matchId} ORDER BY Amount DESC, AtUtc
+                """).ToListAsync(cancellationToken))
+            .Select(Bet).ToArray();
     }
 
     public async Task SettleBetAsync(long betId, long payout, DateTimeOffset at, CancellationToken cancellationToken = default)
