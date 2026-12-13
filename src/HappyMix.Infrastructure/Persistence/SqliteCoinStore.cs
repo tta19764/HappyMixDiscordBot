@@ -220,6 +220,49 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
         row.Amount, DateTimeOffset.FromUnixTimeSeconds(row.AtUtc), row.MatchName, row.BeginUtc is { } begin ? DateTimeOffset.FromUnixTimeSeconds(begin) : null,
         row.Payout, row.SettledUtc is { } settled ? DateTimeOffset.FromUnixTimeSeconds(settled) : null);
 
+    public async Task<CoinEntry?> EntryAsync(ulong guildId, long entryId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<EntryRow>($"""
+                SELECT Id, UserId, Amount, Kind, Note, ByUserId, AtUtc FROM CoinLedger WHERE GuildId = {Id(guildId)} AND Id = {entryId}
+                """).ToListAsync(cancellationToken))
+            .Select(row => new CoinEntry(row.Id, Parse(row.UserId), row.Amount, row.Kind, row.Note, row.ByUserId is { } by ? Parse(by) : null,
+                DateTimeOffset.FromUnixTimeSeconds(row.AtUtc))).SingleOrDefault();
+    }
+
+    public async Task<long?> AddAppealAsync(CoinAppeal appeal, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<long>($"""
+                INSERT INTO CoinAppeals (GuildId, EntryId, UserId, ByUserId, Amount, Reason, PollId, CreatedUtc)
+                VALUES ({Id(appeal.GuildId)}, {appeal.EntryId}, {Id(appeal.UserId)}, {Id(appeal.By)}, {appeal.Amount}, {appeal.Reason},
+                        {appeal.PollId.ToString()}, {appeal.At.ToUnixTimeSeconds()})
+                ON CONFLICT (EntryId) DO NOTHING
+                RETURNING Id AS Value
+                """).ToListAsync(cancellationToken)).Cast<long?>().SingleOrDefault();
+    }
+
+    public async Task<IReadOnlyList<CoinAppeal>> AppealsAsync(ulong? guildId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string? guild = guildId is { } id ? Id(id) : null;
+        return (await db.Database.SqlQuery<AppealRow>($"""
+                SELECT * FROM CoinAppeals WHERE ({guild} IS NULL AND ResolvedUtc IS NULL) OR GuildId = {guild}
+                ORDER BY CreatedUtc DESC, Id DESC LIMIT 200
+                """).ToListAsync(cancellationToken))
+            .Select(row => new CoinAppeal(row.Id, Parse(row.GuildId), row.EntryId, Parse(row.UserId), Parse(row.ByUserId), row.Amount, row.Reason,
+                Guid.Parse(row.PollId), DateTimeOffset.FromUnixTimeSeconds(row.CreatedUtc),
+                row.ResolvedUtc is { } resolved ? DateTimeOffset.FromUnixTimeSeconds(resolved) : null,
+                Enum.TryParse<AppealOutcome>(row.Outcome, out var outcome) ? outcome : null)).ToArray();
+    }
+
+    public async Task ResolveAppealAsync(long appealId, AppealOutcome outcome, DateTimeOffset at, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE CoinAppeals SET ResolvedUtc = {at.ToUnixTimeSeconds()}, Outcome = {outcome.ToString()} WHERE Id = {appealId}", cancellationToken);
+    }
+
     public async Task<IReadOnlyList<CoinBet>> BetsOnAsync(ulong guildId, int game, long matchId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
@@ -253,6 +296,9 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     private sealed record SettingsRow(string GuildId, long Enabled, long VoicePerHour, long PerMessage, long MessagesPerDay, string PenaltyChannelId);
 
     private sealed record TotalRow(string UserId, long Balance, long Earned);
+
+    private sealed record AppealRow(long Id, string GuildId, long EntryId, string UserId, string ByUserId, long Amount, string Reason, string PollId,
+        long CreatedUtc, long? ResolvedUtc, string? Outcome);
 
     private sealed record EntryRow(long Id, string UserId, long Amount, string Kind, string? Note, string? ByUserId, long AtUtc);
 

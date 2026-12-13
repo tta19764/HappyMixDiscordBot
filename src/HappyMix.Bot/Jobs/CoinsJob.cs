@@ -38,6 +38,18 @@ internal sealed class CoinsJob(ISender sender, ICoinStore store, DiscordSocketCl
         }
         await roles.RepairAsync(await store.RentalsAsync(null, true, cancel));
 
+        string language = roles.Language;
+        var decided = await sender.Send(new ResolveAppealsCommand(NotificationText.Get(language, "Coins_AppealUpheldNote"),
+            NotificationText.Get(language, "Coins_AppealOverturnedNote")), cancel);
+        foreach (var result in decided.IsSuccess ? decided.Value : [])
+        {
+            var appeal = result.Appeal;
+            await roles.PostAppealResultAsync(await store.GetSettingsAsync(appeal.GuildId, cancel), result);
+            foreach (ulong person in new[] { appeal.UserId, appeal.By })
+                await notices.AddAsync(appeal.GuildId, person, "Appeal" + result.Outcome, [appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)],
+                    $"/coins/{appeal.GuildId}", $"appeal:{appeal.Id}", cancel);
+        }
+
         var settled = await sender.Send(new SettleBetsCommand(), cancel);
         foreach (var bet in settled.IsSuccess ? settled.Value : [])
             await notices.AddAsync(bet.GuildId, bet.UserId, bet.Payout > bet.Amount ? "BetWon" : bet.Payout == bet.Amount ? "BetRefunded" : "BetLost",

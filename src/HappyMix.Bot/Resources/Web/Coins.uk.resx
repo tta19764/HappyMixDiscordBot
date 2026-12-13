@@ -110,4 +110,28 @@
 <data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} на {1} · {2}</value></data>
 <data name="Coins_OddsHelp" xml:space="preserve"><value>Коефіцієнт (×) показує, скільки поверне кожна монета, якщо ця команда виграє: усе поставлене на серію, поділене на поставлене на команду. Він змінюється, коли люди роблять ставки.</value></data>
 <data name="Coins_Kind_vote" xml:space="preserve"><value>Додаткові голоси</value></data>
+<data name="Coins_AppealButton" xml:space="preserve"><value>Оскаржити</value></data>
+<data name="Coins_AppealHelp" xml:space="preserve"><value>Адміністратори (не ви і не той, хто дав штраф) голосують протягом доби. Несправедливий: вам повертають монети, а той, хто дав штраф, втрачає стільки ж. Справедливий: ви втрачаєте стільки ж ще раз. Нічия нічого не змінює.</value></data>
+<data name="Coins_AppealConfirm" xml:space="preserve"><value>Оскаржити цей штраф? Якщо адміністратори вирішать, що він справедливий, ви втратите ще {0} монет.</value></data>
+<data name="Coins_Appealed" xml:space="preserve"><value>Скаргу надіслано: адміністратори проголосують щодо штрафу на {0} монет протягом доби.</value></data>
+<data name="Coins_Appeal_Open" xml:space="preserve"><value>Скарга: голосування</value></data>
+<data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Скарга: штраф несправедливий</value></data>
+<data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Скарга: штраф справедливий</value></data>
+<data name="Coins_Appeal_Split" xml:space="preserve"><value>Скарга: голоси розділилися</value></data>
+<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Оскаржити можна лише власні штрафи від адміністратора, протягом 7 днів.</value></data>
+<data name="Coins_AppealTwice" xml:space="preserve"><value>Цей штраф уже оскаржено.</value></data>
+<data name="Coins_AppealNoAdmins" xml:space="preserve"><value>Немає іншого адміністратора, який вирішив би скаргу.</value></data>
+<data name="Coins_AppealQuestion" xml:space="preserve"><value>Скарга: чи справедливий штраф на {1} монет, який {2} дав(ла) {0}? Причина: {3}</value></data>
+<data name="Coins_AppealFair" xml:space="preserve"><value>Справедливий</value></data>
+<data name="Coins_AppealWrong" xml:space="preserve"><value>Несправедливий</value></data>
+<data name="Coins_AppealPostTitle" xml:space="preserve"><value>Штраф оскаржено</value></data>
+<data name="Coins_AppealPost" xml:space="preserve"><value>{0} оскаржує штраф на {1} монет від {2} ({3}). Адміністратори, голосуйте на панелі: {4}</value></data>
+<data name="Coins_AppealResultTitle" xml:space="preserve"><value>Скаргу вирішено</value></data>
+<data name="Coins_AppealOverturnedPost" xml:space="preserve"><value>Штраф на {1} монет для {0} визнано несправедливим: {0} отримує монети назад, а {2} втрачає {3}.</value></data>
+<data name="Coins_AppealUpheldPost" xml:space="preserve"><value>Штраф на {1} монет для {0} визнано справедливим: за скаргу {0} втрачає ще {2}.</value></data>
+<data name="Coins_AppealSplitPost" xml:space="preserve"><value>Адміністратори розділилися щодо штрафу на {1} монет для {0}: він лишається, більше нічого не змінюється.</value></data>
+<data name="Coins_AppealVotes" xml:space="preserve"><value>Справедливий: {0} · Несправедливий: {1}</value></data>
+<data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Безпідставна скарга: {0}</value></data>
+<data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Несправедливий штраф, скасований за скаргою: {0}</value></data>
+<data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Штраф повернуто</value></data>
 </root>

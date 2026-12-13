@@ -240,6 +240,20 @@ public sealed class PollTests
     }
 
     [Fact]
+    public async Task OnlyTheDecidingAdministratorsVoteOnAnAppeal()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var now = fixture.Clock.UtcNow;
+        var appeal = new Poll(Guid.NewGuid(), Guild, null, Kai, "Fair?", false, false, now, now.AddDays(1), null,
+            [new PollOption(0, "Fair", "custom", null), new PollOption(1, "Wrong", "custom", null)], [Mira], []) { Purpose = PollPurpose.Appeal };
+        await fixture.Database.GetRequiredService<IPollStore>().CreateAsync(appeal);
+
+        Assert.Equal("Polls_AppealNoVote", (await fixture.Sender.Send(new VotePollCommand(Actor(Kai), appeal.Id, [1]))).Error.Description);
+        Assert.True((await fixture.Sender.Send(new ClosePollCommand(Actor(Kai, moderate: true), appeal.Id))).IsFailure);
+        Assert.Equal(PollPurpose.Appeal, (await fixture.Sender.Send(new VotePollCommand(Actor(Mira), appeal.Id, [0]))).Value.Purpose);
+    }
+
+    [Fact]
     public async Task ServerVotesNeedNoGroupAndOnlyTheirAudienceSeesThem()
     {
         using var fixture = await Fixture.CreateAsync();

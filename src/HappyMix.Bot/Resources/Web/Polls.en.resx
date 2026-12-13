@@ -119,4 +119,5 @@
 <data name="Polls_CoinVotesOff" xml:space="preserve"><value>Coin votes need coins turned on for this server.</value></data>
 <data name="Polls_BoostInvalid" xml:space="preserve"><value>Pick more votes than you have now, up to the limit.</value></data>
 <data name="Polls_BoostTooPoor" xml:space="preserve"><value>You don't have enough coins for that.</value></data>
+<data name="Polls_AppealNoVote" xml:space="preserve"><value>Only the administrators deciding the appeal can vote.</value></data>
 </root>

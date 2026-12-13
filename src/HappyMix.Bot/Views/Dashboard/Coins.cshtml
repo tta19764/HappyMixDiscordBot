@@ -170,6 +170,10 @@
                     {
                         <li class="hm-card hm-coins__row">
                             <span class="hm-coins__what"><b>@Model.Names.Get(entry.UserId).DisplayName</b><small>@entry.Note · @T["Coins_PenaltyBy", entry.By is { } by ? Model.Names.Get(by).DisplayName : "—", When(entry.At)]</small></span>
+                            @if (Model.AppealOf(entry.Id) is { } appeal)
+                            {
+                                <a class="hm-badge" href="/votes/@Model.GuildId#active" title="@T["Coins_AppealHelp"]">@T[appeal.Outcome is { } outcome ? "Coins_Appeal_" + outcome : "Coins_Appeal_Open"]</a>
+                            }
                             <b class="hm-coins__amount is-negative">@Amount(entry.Amount)</b>
                         </li>
                     }
@@ -190,6 +194,19 @@
                         string note = entry.Kind == "rent" && ulong.TryParse(entry.Note, CultureInfo.InvariantCulture, out ulong roleId) ? Model.RoleName(roleId) : entry.Note ?? "";
                         <li class="hm-card hm-coins__row">
                             <span class="hm-coins__what"><b>@T["Coins_Kind_" + entry.Kind]</b><small>@(note.Length > 0 ? note + " · " : "")@When(entry.At)</small></span>
+                            @if (Model.AppealOf(entry.Id) is { } appeal)
+                            {
+                                <span class="hm-badge" title="@T["Coins_AppealHelp"]">@T[appeal.Outcome is { } outcome ? "Coins_Appeal_" + outcome : "Coins_Appeal_Open"]</span>
+                            }
+                            else if (AppealRules.CanAppeal(entry, Model.Me, DateTimeOffset.UtcNow))
+                            {
+                                <form method="post" action="/coins/@Model.GuildId/appeal" asp-antiforgery="false"
+                                      data-confirm="@T["Coins_AppealConfirm", -entry.Amount]">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="entryId" value="@entry.Id" />
+                                    <button class="hm-btn hm-btn--sm hm-btn--ghost" title="@T["Coins_AppealHelp"]">@T["Coins_AppealButton"]</button>
+                                </form>
+                            }
                             <b class="hm-coins__amount @(entry.Amount < 0 ? "is-negative" : "is-positive")">@Amount(entry.Amount)</b>
                         </li>
                     }

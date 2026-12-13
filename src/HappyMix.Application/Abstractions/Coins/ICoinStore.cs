@@ -10,6 +10,16 @@ public sealed record CoinSettings(ulong GuildId, bool Enabled = false, int Voice
 /// <summary>One change to a member's coins. Kinds: activity, rent, penalty, bet, bet-win, bet-refund.</summary>
 public sealed record CoinEntry(long Id, ulong UserId, long Amount, string Kind, string? Note, ulong? By, DateTimeOffset At);
 
+/// <summary>How an appeal ended: the penalty was wrong (overturned), fair (upheld), or the administrators were split.</summary>
+public enum AppealOutcome { Overturned, Upheld, Split }
+
+/// <summary>
+/// A member's appeal against a penalty (<see cref="EntryId"/>, which took <see cref="Amount"/> coins), decided by the
+/// administrators' vote <see cref="PollId"/>: "fair" is answer 0, "wrong" answer 1.
+/// </summary>
+public sealed record CoinAppeal(long Id, ulong GuildId, long EntryId, ulong UserId, ulong By, long Amount, string Reason, Guid PollId,
+    DateTimeOffset At, DateTimeOffset? ResolvedAt = null, AppealOutcome? Outcome = null);
+
 /// <summary>A member's balance, and what they earned since a moment (activity and won bets).</summary>
 public sealed record CoinTotal(ulong UserId, long Balance, long Earned);
 
@@ -86,6 +96,17 @@ public interface ICoinStore
 
     /// <summary>Bets of one server, or of all; only unsettled ones with <paramref name="openOnly"/>.</summary>
     Task<IReadOnlyList<CoinBet>> BetsAsync(ulong? guildId, bool openOnly, CancellationToken cancellationToken = default);
+
+    /// <summary>One entry of a server's history.</summary>
+    Task<CoinEntry?> EntryAsync(ulong guildId, long entryId, CancellationToken cancellationToken = default);
+
+    /// <summary>Saves a new appeal; null when the penalty was already appealed.</summary>
+    Task<long?> AddAppealAsync(CoinAppeal appeal, CancellationToken cancellationToken = default);
+
+    /// <summary>A server's appeals, newest first, or the open ones of every server when <paramref name="guildId"/> is null.</summary>
+    Task<IReadOnlyList<CoinAppeal>> AppealsAsync(ulong? guildId, CancellationToken cancellationToken = default);
+
+    Task ResolveAppealAsync(long appealId, AppealOutcome outcome, DateTimeOffset at, CancellationToken cancellationToken = default);
 
     /// <summary>Every bet a server's members placed on one series, settled or not.</summary>
     Task<IReadOnlyList<CoinBet>> BetsOnAsync(ulong guildId, int game, long matchId, CancellationToken cancellationToken = default);

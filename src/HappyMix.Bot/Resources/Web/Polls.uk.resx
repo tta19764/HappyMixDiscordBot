@@ -119,4 +119,5 @@
 <data name="Polls_CoinVotesOff" xml:space="preserve"><value>Для голосування за монети на сервері мають бути ввімкнені монети.</value></data>
 <data name="Polls_BoostInvalid" xml:space="preserve"><value>Оберіть більше голосів, ніж маєте зараз, у межах ліміту.</value></data>
 <data name="Polls_BoostTooPoor" xml:space="preserve"><value>Вам не вистачає монет.</value></data>
+<data name="Polls_AppealNoVote" xml:space="preserve"><value>Голосувати можуть лише адміністратори, які вирішують скаргу.</value></data>
 </root>

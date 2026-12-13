@@ -15,6 +15,11 @@ public sealed record CoinsPage(ulong GuildId, string GuildName, bool IsAdmin, st
     IReadOnlyList<(MemberProfile Member, CoinTotal Total)> Board, bool BoardWeek, IReadOnlyList<CoinEntry> Penalties, MemberNames Names,
     IReadOnlyList<MemberProfile> People, BannerModel? Banner, ulong Me)
 {
+    /// <summary>The server's appeals: everyone sees their own, administrators all of them.</summary>
+    public IReadOnlyList<CoinAppeal> Appeals { get; init; } = [];
+
+    public CoinAppeal? AppealOf(long entryId) => Appeals.FirstOrDefault(appeal => appeal.EntryId == entryId);
+
     public static readonly string[] Tabs = ["overview", "shop", "board", "bets", "penalties"];
 
     public string RoleName(ulong roleId) => Shop.FirstOrDefault(item => item.Role.RoleId == roleId)?.Name ?? "@" + roleId;
@@ -48,8 +53,9 @@ public sealed partial class DashboardController
         var people = admin ? profiles.Values.Where(profile => profile.InServer && !profile.IsBot)
             .OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray() : [];
         ViewData["NavGuildName"] = GuildName(guildId);
+        var appeals = (await coinStore.AppealsAsync(guildId, cancel)).Where(appeal => admin || appeal.UserId == member.Id || appeal.By == member.Id).ToArray();
         return View("Coins", new CoinsPage(guildId, GuildName(guildId), admin, shown, mine, ShopItems(guildId, mine.Shop), ranked, week, penalties, names,
-            people, CoinsBanner(), member.Id));
+            people, CoinsBanner(), member.Id) { Appeals = appeals });
     }
 
     /// <summary>Rents a shop role: the first hour is paid now, the role is given at once.</summary>
@@ -81,6 +87,35 @@ public sealed partial class DashboardController
             return CoinsBack(guildId, "shop", "error", text.Message(stopped.Error.Description).Value);
         await roles.TakeAsync(stopped.Value);
         return CoinsBack(guildId, "shop", "success", text["Coins_Stopped"].Value);
+    }
+
+    /// <summary>
+    /// Appeals one of my penalties: the administrators (not me, not whoever gave it) get a "fair or wrong" vote, and the
+    /// penalty channel hears about it.
+    /// </summary>
+    [HttpPost("/coins/{guildId}/appeal")]
+    public async Task<IActionResult> Appeal(ulong guildId, long entryId, [FromServices] CoinRoles roles, [FromServices] DashboardNotices notices)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        var cancel = HttpContext.RequestAborted;
+        var admins = discord.GetGuild(guildId)?.Users.Where(user => !user.IsBot && user.GuildPermissions.Administrator).Select(user => user.Id).ToArray() ?? [];
+        var entry = await coinStore.EntryAsync(guildId, entryId, cancel);
+        var (profiles, _) = await memberDirectory.GetMembersAsync(guildId, cancel);
+        string Name(ulong id) => profiles.TryGetValue(id, out var profile) ? profile.DisplayName : id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string language = roles.Language;
+        string question = entry is null ? "" : NotificationText.Get(language, "Coins_AppealQuestion", Name(member.Id), -entry.Amount,
+            entry.By is { } by ? Name(by) : "—", entry.Note ?? "");
+        var result = await sender.Send(new AppealPenaltyCommand(guildId, member.Id, entryId, admins, question.Length > 300 ? question[..300] : question,
+            NotificationText.Get(language, "Coins_AppealFair"), NotificationText.Get(language, "Coins_AppealWrong")), cancel);
+        if (result.IsFailure)
+            return CoinsBack(guildId, "overview", "error", text.Message(result.Error.Description).Value);
+        var appeal = result.Value;
+        string votes = $"/votes/{guildId}#active";
+        await roles.PostAppealAsync(await coinStore.GetSettingsAsync(guildId, cancel), appeal, $"{Request.Scheme}://{Request.Host}{votes}");
+        var poll = await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Polls.IPollStore>().GetAsync(guildId, appeal.PollId);
+        await notices.AddAsync(guildId, poll?.Audience ?? [], "AppealVote", [Name(member.Id), appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)], votes, cancel);
+        return CoinsBack(guildId, "overview", "success", text["Coins_Appealed", appeal.Amount].Value);
     }
 
     /// <summary>An administrator's penalty: coins taken with a reason, posted to the server's penalty channel.</summary>

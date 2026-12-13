@@ -110,4 +110,28 @@
 <data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} на {1} · {2}</value></data>
 <data name="Coins_OddsHelp" xml:space="preserve"><value>Коэффициент (×) показывает, сколько вернёт каждая монета, если эта команда выиграет: всё поставленное на серию, делённое на поставленное на команду. Он меняется, когда люди делают ставки.</value></data>
 <data name="Coins_Kind_vote" xml:space="preserve"><value>Дополнительные голоса</value></data>
+<data name="Coins_AppealButton" xml:space="preserve"><value>Обжаловать</value></data>
+<data name="Coins_AppealHelp" xml:space="preserve"><value>Администраторы (не вы и не тот, кто дал штраф) голосуют в течение суток. Несправедливый: вам возвращают монеты, а тот, кто дал штраф, теряет столько же. Справедливый: вы теряете столько же ещё раз. Ничья ничего не меняет.</value></data>
+<data name="Coins_AppealConfirm" xml:space="preserve"><value>Обжаловать этот штраф? Если администраторы решат, что он справедливый, вы потеряете ещё {0} монет.</value></data>
+<data name="Coins_Appealed" xml:space="preserve"><value>Жалоба отправлена: администраторы проголосуют по штрафу на {0} монет в течение суток.</value></data>
+<data name="Coins_Appeal_Open" xml:space="preserve"><value>Жалоба: голосование</value></data>
+<data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Жалоба: штраф несправедливый</value></data>
+<data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Жалоба: штраф справедливый</value></data>
+<data name="Coins_Appeal_Split" xml:space="preserve"><value>Жалоба: голоса разделились</value></data>
+<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Обжаловать можно только свои штрафы от администратора, в течение 7 дней.</value></data>
+<data name="Coins_AppealTwice" xml:space="preserve"><value>Этот штраф уже обжалован.</value></data>
+<data name="Coins_AppealNoAdmins" xml:space="preserve"><value>Нет другого администратора, который решил бы жалобу.</value></data>
+<data name="Coins_AppealQuestion" xml:space="preserve"><value>Жалоба: справедлив ли штраф на {1} монет, который {2} дал(а) {0}? Причина: {3}</value></data>
+<data name="Coins_AppealFair" xml:space="preserve"><value>Справедливый</value></data>
+<data name="Coins_AppealWrong" xml:space="preserve"><value>Несправедливый</value></data>
+<data name="Coins_AppealPostTitle" xml:space="preserve"><value>Штраф обжалован</value></data>
+<data name="Coins_AppealPost" xml:space="preserve"><value>{0} обжалует штраф на {1} монет от {2} ({3}). Администраторы, голосуйте на панели: {4}</value></data>
+<data name="Coins_AppealResultTitle" xml:space="preserve"><value>Жалоба решена</value></data>
+<data name="Coins_AppealOverturnedPost" xml:space="preserve"><value>Штраф на {1} монет для {0} признан несправедливым: {0} получает монеты обратно, а {2} теряет {3}.</value></data>
+<data name="Coins_AppealUpheldPost" xml:space="preserve"><value>Штраф на {1} монет для {0} признан справедливым: за жалобу {0} теряет ещё {2}.</value></data>
+<data name="Coins_AppealSplitPost" xml:space="preserve"><value>Администраторы разделились по штрафу на {1} монет для {0}: он остаётся, больше ничего не меняется.</value></data>
+<data name="Coins_AppealVotes" xml:space="preserve"><value>Справедливый: {0} · Несправедливый: {1}</value></data>
+<data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Необоснованная жалоба: {0}</value></data>
+<data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Несправедливый штраф, отменённый по жалобе: {0}</value></data>
+<data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Штраф возвращён</value></data>
 </root>

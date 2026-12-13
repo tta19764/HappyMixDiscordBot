@@ -359,6 +359,8 @@ internal sealed class PollHandlers(IPollStore polls, IAccountLinkStore accountLi
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Closed", "Voting has ended."));
         if (poll.Native && poll.MessageId is not null)
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Discord", "This vote is a Discord poll. Vote in Discord."));
+        if (poll.Purpose == PollPurpose.Appeal && !poll.Audience.Contains(voter))
+            return Result.Failure<Poll>(new ErrorDescriptor("Poll.Appeal", "Polls_AppealNoVote"));
         var positions = command.Positions.Distinct().ToArray();
         if (positions.Any(position => poll.Options.All(option => option.Position != position)) || (!poll.Multiple && positions.Length > 1))
             return Result.Failure<Poll>(new ErrorDescriptor("Poll.Choice", poll.Multiple ? "Pick options from this vote." : "Pick one option."));
