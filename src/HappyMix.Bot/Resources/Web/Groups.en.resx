@@ -390,7 +390,7 @@
 <data name="Live_Saved" xml:space="preserve"><value>Live settings saved</value></data>
 <data name="Live_Err_NotMember" xml:space="preserve"><value>Only members of the group can share or get Live messages.</value></data>
 <data name="Live_Err_Forbidden" xml:space="preserve"><value>Only the organizer or a moderator can change this.</value></data>
-<data name="Stats_Lead" xml:space="preserve"><value>Ranks and recent results of members who share their Dota 2 and CS2 stats. Only members of the group see them.</value></data>
+<data name="Stats_Lead" xml:space="preserve"><value>Ranks and recent results of members who share their Dota 2, CS2 and League of Legends stats. Only members of the group see them.</value></data>
 <data name="Stats_Sharing" xml:space="preserve"><value>{0} of {1} share</value></data>
 <data name="Stats_MembersOnly" xml:space="preserve"><value>Only members of the group can share their stats here.</value></data>
 <data name="Stats_Dota" xml:space="preserve"><value>Dota 2</value></data>
@@ -477,4 +477,10 @@
 <data name="Image_ErrorType" xml:space="preserve"><value>Only PNG, JPEG or WebP pictures (.png, .jpg, .jpeg, .webp) can be used.</value></data>
 <data name="Image_ErrorRead" xml:space="preserve"><value>This file couldn’t be read as a picture. Try another one.</value></data>
 <data name="Image_ErrorBig" xml:space="preserve"><value>The picture is too large (over 20 MB).</value></data>
+<data name="Stats_Lol" xml:space="preserve"><value>League of Legends</value></data>
+<data name="Stats_SourceLol" xml:space="preserve"><value>From the Riot API: rank per queue, the last 20 matches and champion mastery. Games together are matches two or more members played in the last two weeks.</value></data>
+<data name="Stats_RiotOff" xml:space="preserve"><value>League of Legends stats are off: the bot has no Riot API key.</value></data>
+<data name="Stats_NoRiot" xml:space="preserve"><value>No Riot account linked yet.</value></data>
+<data name="Stats_NoLolProfile" xml:space="preserve"><value>No League of Legends profile on this server.</value></data>
+<data name="Stats_ErrorLol" xml:space="preserve"><value>Couldn’t reach Riot. Trying again soon.</value></data>
 </root>

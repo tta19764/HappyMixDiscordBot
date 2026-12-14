@@ -78,7 +78,7 @@
 <data name="Games_Undo" xml:space="preserve"><value>Undo</value></data>
 <data name="Games_MarksSaved" xml:space="preserve"><value>Marks saved ({0})</value></data>
 <data name="Games_NothingChanged" xml:space="preserve"><value>Nothing to save</value></data>
-<data name="Guide_stats_Body" xml:space="preserve"><value>Groups that play Dota 2 or CS2 have a Stats tab with a card for each member. Sharing is off until you turn on “Show my game stats to my groups”; it then applies to all your groups, and turning it off deletes the saved stats and matches. Dota 2 cards come from OpenDota and need “Expose Public Match Data” on in Dota 2: medal, the last 30 days, most played heroes, most played role (positions from STRATZ when the bot has a key, otherwise lanes), medal change since the bot started saving it daily, an MMR estimate from ranked wins and losses (the real MMR isn't public), the last 20 matches with averages, and who you play with most. CS2 cards come from FACEIT (level, Elo, K/D, headshots, maps) when the bot has a FACEIT key. Duos lists the members who played on the same team the most. When two or more sharing members play the same match, it appears under Recent games together, and the organizer can also have these recaps posted in the group's channel. The bot refreshes cards every hour and matches about every half hour; Refresh me reloads your own right away. With twink accounts linked on My games, choose which accounts your groups see: one card per account, all of them or none. Dota 2 cards count ranked matchmaking games only; Recent games together count every mode. Each game together also shows the whole match: the score, the mode and every player of both teams with K/D/A, net worth, GPM/XPM, last hits and damage (Dota 2, from STRATZ or OpenDota) or ADR, headshots and MVPs (CS2, from FACEIT), with group members highlighted. Players who keep their match data private are shown without a name.</value></data>
+<data name="Guide_stats_Body" xml:space="preserve"><value>Groups that play Dota 2 or CS2 have a Stats tab with a card for each member. Sharing is off until you turn on “Show my game stats to my groups”; it then applies to all your groups, and turning it off deletes the saved stats and matches. Dota 2 cards come from OpenDota and need “Expose Public Match Data” on in Dota 2: medal, the last 30 days, most played heroes, most played role (positions from STRATZ when the bot has a key, otherwise lanes), medal change since the bot started saving it daily, an MMR estimate from ranked wins and losses (the real MMR isn't public), the last 20 matches with averages, and who you play with most. CS2 cards come from FACEIT (level, Elo, K/D, headshots, maps) when the bot has a FACEIT key. Duos lists the members who played on the same team the most. When two or more sharing members play the same match, it appears under Recent games together, and the organizer can also have these recaps posted in the group's channel. The bot refreshes cards every hour and matches about every half hour; Refresh me reloads your own right away. With twink accounts linked on My games, choose which accounts your groups see: one card per account, all of them or none. Dota 2 cards count ranked matchmaking games only; Recent games together count every mode. Each game together also shows the whole match: the score, the mode and every player of both teams with K/D/A, net worth, GPM/XPM, last hits and damage (Dota 2, from STRATZ or OpenDota) or ADR, headshots and MVPs (CS2, from FACEIT), with group members highlighted. Players who keep their match data private are shown without a name. League of Legends cards come from the Riot API for each Riot account linked on My games (Riot ID and server): rank and LP per queue, the last 20 matches with champion, KDA, CS, vision and items, most played champions and mastery; matches two or more members played together are listed under Games together.</value></data>
 <data name="Games_Showing" xml:space="preserve"><value>Showing {0} of {1}</value></data>
 <data name="Games_LoadMore" xml:space="preserve"><value>Load {0} more</value></data>
 <data name="Games_UseSearch" xml:space="preserve"><value>Use search or the filters to find the rest.</value></data>
@@ -115,4 +115,33 @@
 <data name="MyPlay_SavedOff" xml:space="preserve"><value>Saved: nothing you play is recorded</value></data>
 <data name="MyPlay_Hidden" xml:space="preserve"><value>{0} isn’t counted any more</value></data>
 <data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} is counted again</value></data>
+<data name="Games_Accounts_Title" xml:space="preserve"><value>Linked accounts</value></data>
+<data name="Games_Accounts_Help" xml:space="preserve"><value>Your game accounts on each platform. Pick a platform to see, add or remove its accounts.</value></data>
+<data name="Games_Platform_Riot" xml:space="preserve"><value>Riot Games</value></data>
+<data name="Games_RiotHelp" xml:space="preserve"><value>Riot accounts give League of Legends stats: rank, matches and champion mastery. Add each account you play on, with its server.</value></data>
+<data name="Games_RiotOff" xml:space="preserve"><value>Linking Riot accounts needs a Riot API key in the bot’s settings. Ask the bot owner.</value></data>
+<data name="Games_RiotNone" xml:space="preserve"><value>No Riot accounts linked yet.</value></data>
+<data name="Games_AddRiot" xml:space="preserve"><value>Add a Riot account</value></data>
+<data name="Games_RiotId" xml:space="preserve"><value>Riot ID</value></data>
+<data name="Games_RiotIdHelp" xml:space="preserve"><value>Your name and tag, like Faker#KR1. You find it in the Riot Client under your profile name.</value></data>
+<data name="Games_Region" xml:space="preserve"><value>Server</value></data>
+<data name="Games_LinkRiot" xml:space="preserve"><value>Link account</value></data>
+<data name="Games_RiotLinked" xml:space="preserve"><value>{0} is linked.</value></data>
+<data name="Games_RiotShown" xml:space="preserve"><value>Your groups see this account’s stats.</value></data>
+<data name="Games_RiotHidden" xml:space="preserve"><value>This account’s stats are hidden from your groups.</value></data>
+<data name="Games_RiotStatsOn" xml:space="preserve"><value>Stats shown</value></data>
+<data name="Games_RiotStatsOff" xml:space="preserve"><value>Stats hidden</value></data>
+<data name="Games_RiotMax" xml:space="preserve"><value>You’ve linked 5 Riot accounts, the most there can be.</value></data>
+<data name="Games_RiotSeeStats" xml:space="preserve"><value>Open your League of Legends stats</value></data>
+<data name="Games_DiscordHelp" xml:space="preserve"><value>Accounts connected to your Discord profile. HappyMix reads them when you sign in or sync, and can link your Steam from them.</value></data>
+<data name="Games_DiscordNone" xml:space="preserve"><value>No Steam connection found on your Discord profile.</value></data>
+<data name="Players_Err_RiotIdInput" xml:space="preserve"><value>Type your Riot ID as name#tag, like Faker#KR1.</value></data>
+<data name="Players_Err_RiotRegion" xml:space="preserve"><value>Pick your League of Legends server.</value></data>
+<data name="Players_Err_RiotOff" xml:space="preserve"><value>Riot accounts can’t be linked yet: the bot has no Riot API key.</value></data>
+<data name="Players_Err_RiotTooMany" xml:space="preserve"><value>You can link up to 5 Riot accounts. Remove one first.</value></data>
+<data name="Players_Err_RiotUnavailable" xml:space="preserve"><value>Riot didn’t answer. Try again in a minute.</value></data>
+<data name="Players_Err_RiotNotFound" xml:space="preserve"><value>No Riot account has that Riot ID. Check the name and the tag after #.</value></data>
+<data name="Players_Err_RiotAlreadyYours" xml:space="preserve"><value>That Riot account is already linked.</value></data>
+<data name="Players_Err_RiotTaken" xml:space="preserve"><value>Someone else has linked that Riot account.</value></data>
+<data name="Players_Err_RiotNotLinked" xml:space="preserve"><value>That Riot account isn’t linked to you.</value></data>
 </root>

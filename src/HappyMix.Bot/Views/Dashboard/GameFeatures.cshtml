@@ -48,7 +48,7 @@
                             <td>
                                 <a class="hm-games-table__game" href="@url/@card.Game.Key">
                                     <img src="@card.Game.Art" alt="" width="92" height="43" loading="lazy" data-game-art
-                                         data-art-fallback="@HappyMix.Bot.Services.SteamArt.Fallback(card.Game.AppId)">
+                                         data-art-fallback="@card.Game.ArtFallback">
                                     <b>@card.Game.Name</b>
                                 </a>
                             </td>
@@ -69,7 +69,7 @@
                     <a class="hm-gamecard" href="@url/@card.Game.Key">
                         <span class="hm-gamecard__art">
                             <img src="@card.Game.Art" alt="" width="460" height="215" loading="lazy" data-game-art
-                                 data-art-fallback="@HappyMix.Bot.Services.SteamArt.Fallback(card.Game.AppId)">
+                                 data-art-fallback="@card.Game.ArtFallback">
                         </span>
                         <span class="hm-gamecard__body">
                             <b class="hm-gamecard__name">@card.Game.Name</b>

@@ -19,6 +19,14 @@
     };
     string Source(PlayerGame game) => game.Provider switch { "steam" => "Steam", "igdb" => "IGDB", _ => T["Games_AddedByHand"].Value };
     string When(DateTimeOffset at) => at.ToLocalTime().ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+    var riot = Model.Stats?.Riot ?? [];
+    bool riotEnabled = Model.Stats?.RiotEnabled ?? false;
+    var platforms = new (string Key, string Label, int Count)[]
+    {
+        ("steam", "Steam", Model.Data.Accounts.Count > 0 ? Model.Data.Accounts.Count : steam is null ? 0 : 1),
+        ("riot", T["Games_Platform_Riot"].Value, riot.Count),
+        ("discord", "Discord", Model.DiscordSteam is null ? 0 : 1)
+    };
     var unlink = new ConfirmModel(T["Games_Unlink"], T["Games_UnlinkQuestion"], $"{Model.Url}/steam/unlink", T["Games_Unlink"], Icon: null);
     var sorts = new (string Key, string Label)[]
     {
@@ -41,31 +49,242 @@
     {
         <partial name="_MyPlaying" model="Model" />
     }
-    <section class="hm-card hm-stack" id="steam" aria-labelledby="steam-title">
-        <div class="hm-card__head" style="margin: 0">
-            <div>
-                <h2 id="steam-title">Steam</h2>
-                <p>@T["Games_SteamHelp"]</p>
-            </div>
-            @if (steam is not null)
+    <section class="hm-card hm-stack hm-platforms" id="accounts" aria-labelledby="accounts-title">
+        <div>
+            <h2 id="accounts-title">@DashboardIcons.Render("platform", cssClass: "hm-heading-icon")@T["Games_Accounts_Title"]</h2>
+            <p class="hm-help">@T["Games_Accounts_Help"]</p>
+        </div>
+        @* One platform at a time (CSS only): the picker shows how many accounts each has. *@
+        <div class="hm-segment hm-stats__switch hm-platforms__switch" role="radiogroup" aria-label="@T["Games_Accounts_Title"]">
+            @foreach (var (key, label, count) in platforms)
             {
-                <span class="hm-badge @(steam.Verified ? "hm-badge--mint" : "")">@DashboardIcons.Render(steam.Verified ? "check" : "info")@T[steam.Verified ? "Games_Verified" : "Games_NotVerified"]</span>
+                <input type="radio" name="platform" id="platform-@key" value="@key" checked="@(Model.Platform == key)" class="hm-sr-only">
+                <label for="platform-@key">@label@if (count > 0) { <span class="hm-count">@count</span> }</label>
             }
         </div>
 
-        @if (steam is null)
-        {
-            @if (Model.DiscordSteam is { } connected)
+        <div class="hm-platform hm-platform--steam hm-stack" id="steam">
+            <div class="hm-card__head" style="margin: 0">
+                <p class="hm-help">@T["Games_SteamHelp"]</p>
+                @if (steam is not null)
+                {
+                    <span class="hm-badge @(steam.Verified ? "hm-badge--mint" : "")">@DashboardIcons.Render(steam.Verified ? "check" : "info")@T[steam.Verified ? "Games_Verified" : "Games_NotVerified"]</span>
+                }
+            </div>
+            @if (steam is null)
             {
-                <form class="hm-games-discord" method="post" action="@Model.Url/steam/discord" asp-antiforgery="false">
+                @if (Model.DiscordSteam is { } connected)
+                {
+                    <form class="hm-games-discord" method="post" action="@Model.Url/steam/discord" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <p>@T["Games_DiscordSteam", connected.Name.Length > 0 ? connected.Name : connected.Id]</p>
+                        <button class="hm-btn hm-btn--primary">@T["Games_UseDiscordSteam"]</button>
+                    </form>
+                }
+                <form class="hm-games-link" method="post" action="@Model.Url/steam" asp-antiforgery="false">
                     @Html.AntiForgeryToken()
-                    <p>@T["Games_DiscordSteam", connected.Name.Length > 0 ? connected.Name : connected.Id]</p>
-                    <button class="hm-btn hm-btn--primary">@T["Games_UseDiscordSteam"]</button>
+                    <div class="hm-field">
+                        <label class="hm-label" for="steam-input">@T["Games_SteamInput"]</label>
+                        <input class="hm-input" id="steam-input" name="steam" required maxlength="200" autocomplete="off" spellcheck="false"
+                               placeholder="steamcommunity.com/id/yourname" aria-describedby="steam-input-help">
+                    </div>
+                    <button class="hm-btn">@T["Games_LinkSteam"]</button>
                 </form>
+                <p class="hm-help" id="steam-input-help">@T["Games_SteamInputHelp"]</p>
+                <div class="hm-row"><a class="hm-btn" href="@Model.Url/steam/signin">@T["Games_SignInWithSteam"]</a><span class="hm-help">@T["Games_SignInWithSteamHelp"]</span></div>
+            }
+            else
+            {
+                var accounts = Model.Data.Accounts.Count > 0 ? Model.Data.Accounts : [steam];
+                <ul class="hm-steam-accounts" aria-label="@T["Games_Accounts"]">
+                    @foreach (var account in accounts)
+                    {
+                        string fieldId = "steam-label-" + account.SteamId;
+                        <li class="hm-steam-account @(account.IsMain ? "is-main" : "")">
+                            <div class="hm-steam-account__head">
+                                <a href="@account.ProfileUrl" target="_blank" rel="noopener noreferrer" class="hm-steam-account__name">@(account.Label ?? account.SteamId)</a>
+                                <span class="hm-badge @(account.IsMain ? "hm-badge--mint" : "")">@T[account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span>
+                                <span class="hm-badge @(account.Verified ? "hm-badge--mint" : "")">@DashboardIcons.Render(account.Verified ? "check" : "info")@T[account.Verified ? "Games_Verified" : "Games_NotVerified"]</span>
+                            </div>
+                            <p class="hm-help hm-steam-account__meta">
+                                <span class="hm-mono">@account.SteamId</span> · @T["Games_LinkedOn"] @When(account.LinkedAt) ·
+                                @T["Games_LastImport"] @(account.ImportedAt is { } imported ? When(imported) : T["Games_NeverImported"].Value)
+                            </p>
+                            <div class="hm-row hm-steam-account__actions">
+                                <form class="hm-row hm-steam-account__label" method="post" action="@Model.Url/steam/label" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="steamId" value="@account.SteamId">
+                                    <label class="hm-sr-only" for="@fieldId">@T["Games_AccountLabel"]</label>
+                                    <input class="hm-input hm-input--sm" id="@fieldId" name="label" maxlength="32" value="@account.Label" placeholder="@T["Games_AccountLabelPlaceholder"]">
+                                    <button class="hm-btn hm-btn--sm">@T["Save"]</button>
+                                </form>
+                                @if (!account.IsMain)
+                                {
+                                    <form method="post" action="@Model.Url/steam/main" asp-antiforgery="false">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="steamId" value="@account.SteamId">
+                                        <button class="hm-btn hm-btn--sm">@T["Games_MakeMain"]</button>
+                                    </form>
+                                }
+                                @if (!account.Verified)
+                                {
+                                    <a class="hm-btn hm-btn--sm" href="@Model.Url/steam/signin@(account.IsMain ? "" : "?twink=true")">@T["Games_Verify"]</a>
+                                }
+                                @if (accounts.Count > 1)
+                                {
+                                    <form method="post" action="@Model.Url/steam/remove" asp-antiforgery="false">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="steamId" value="@account.SteamId">
+                                        <button class="hm-btn hm-btn--ghost hm-btn--sm">@T["Games_RemoveAccount"]</button>
+                                    </form>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+                <div class="hm-row">
+                    @if (Model.Data.CanImport)
+                    {
+                        <form method="post" action="@Model.Url/import" asp-antiforgery="false">
+                            @Html.AntiForgeryToken()
+                            <button class="hm-btn hm-btn--primary">@T[accounts.All(account => account.ImportedAt is null) ? "Games_Import" : "Games_Resync"]</button>
+                        </form>
+                    }
+                    <partial name="_Confirm" model="unlink" />
+                </div>
+                @if (accounts.Count < HappyMix.Application.Players.SteamAccounts.Max)
+                {
+                    <details class="hm-steam-add">
+                        <summary class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("plus")@T["Games_AddTwink"]</summary>
+                        <form class="hm-games-link" method="post" action="@Model.Url/steam" asp-antiforgery="false">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="twink" value="true">
+                            <div class="hm-field">
+                                <label class="hm-label" for="twink-input">@T["Games_SteamInput"]</label>
+                                <input class="hm-input" id="twink-input" name="steam" required maxlength="200" autocomplete="off" spellcheck="false"
+                                       placeholder="steamcommunity.com/id/yourname">
+                            </div>
+                            <button class="hm-btn">@T["Games_AddTwinkButton"]</button>
+                        </form>
+                        <div class="hm-row"><a class="hm-btn hm-btn--sm" href="@Model.Url/steam/signin?twink=true">@T["Games_SignInWithSteam"]</a><span class="hm-help">@T["Games_TwinkHelp"]</span></div>
+                    </details>
+                }
+                <p class="hm-help">
+                    @if (Model.Data.CanImport)
+                    {
+                        @T["Games_PrivateHelp"] <a href="https://steamcommunity.com/my/edit/settings" target="_blank" rel="noopener noreferrer">@T["Games_PrivacySettings"]</a>
+                    }
+                    else
+                    {
+                        @T["Games_ImportOff"]
+                    }
+                </p>
+            }
+        </div>
+
+        <div class="hm-platform hm-platform--riot hm-stack" id="riot">
+            <p class="hm-help">@T["Games_RiotHelp"]</p>
+            @if (!riotEnabled)
+            {
+                <p class="hm-help hm-stats__hint">@DashboardIcons.Render("info")<span>@T["Games_RiotOff"]</span></p>
+            }
+            @if (riot.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Games_RiotNone"]</p>
+            }
+            else
+            {
+                <ul class="hm-steam-accounts" aria-label="@T["Games_Platform_Riot"]">
+                    @foreach (var item in riot)
+                    {
+                        var account = item.Account;
+                        var solo = item.Profile is { } profile ? HappyMix.Application.Stats.LolStats.Solo(profile) : null;
+                        <li class="hm-steam-account @(account.IsMain ? "is-main" : "")">
+                            <div class="hm-steam-account__head">
+                                <a href="@HappyMix.Application.Stats.LolStats.ProfileUrl(account)" target="_blank" rel="noopener noreferrer" class="hm-steam-account__name">@account.RiotId</a>
+                                <span class="hm-badge">@(HappyMix.Application.Stats.LolStats.Region(account.Region)?.Name ?? account.Region)</span>
+                                <span class="hm-badge @(account.IsMain ? "hm-badge--mint" : "")">@T[account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span>
+                                @if (solo is not null)
+                                {
+                                    <span class="hm-loltier hm-loltier--@HappyMix.Application.Stats.LolStats.TierKey(solo)">@T["Lol_Tier_" + solo.Tier.ToUpperInvariant()] @solo.Division</span>
+                                }
+                            </div>
+                            <p class="hm-help hm-steam-account__meta">@T["Games_LinkedOn"] @When(account.LinkedAt)</p>
+                            <div class="hm-row hm-steam-account__actions">
+                                <form method="post" action="@Model.Url/riot/stats" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="puuid" value="@account.Puuid">
+                                    <input type="hidden" name="show" value="@(account.ShowStats ? "false" : "true")">
+                                    <button class="hm-btn hm-btn--sm" aria-pressed="@(account.ShowStats ? "true" : "false")">@DashboardIcons.Render(account.ShowStats ? "check" : "minus")@T[account.ShowStats ? "Games_RiotStatsOn" : "Games_RiotStatsOff"]</button>
+                                </form>
+                                @if (!account.IsMain)
+                                {
+                                    <form method="post" action="@Model.Url/riot/main" asp-antiforgery="false">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="puuid" value="@account.Puuid">
+                                        <button class="hm-btn hm-btn--sm">@T["Games_MakeMain"]</button>
+                                    </form>
+                                }
+                                <form method="post" action="@Model.Url/riot/remove" asp-antiforgery="false">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="puuid" value="@account.Puuid">
+                                    <button class="hm-btn hm-btn--ghost hm-btn--sm">@T["Games_RemoveAccount"]</button>
+                                </form>
+                            </div>
+                        </li>
+                    }
+                </ul>
+                <p class="hm-help"><a href="/game-features/@Model.GuildId/league-of-legends">@T["Games_RiotSeeStats"]</a></p>
+            }
+            @if (riot.Count < HappyMix.Application.Stats.LolStats.MaxAccounts)
+            {
+                <details class="hm-steam-add" open="@(riot.Count == 0)">
+                    <summary class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("plus")@T["Games_AddRiot"]</summary>
+                    <form class="hm-games-link hm-riot-link" method="post" action="@Model.Url/riot" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <div class="hm-field">
+                            <label class="hm-label" for="riot-input">@T["Games_RiotId"]</label>
+                            <input class="hm-input" id="riot-input" name="riotId" required maxlength="40" autocomplete="off" spellcheck="false"
+                                   placeholder="Faker#KR1" aria-describedby="riot-input-help">
+                        </div>
+                        <div class="hm-field">
+                            <label class="hm-label" for="riot-region">@T["Games_Region"]</label>
+                            <select class="hm-select" id="riot-region" name="region">
+                                @foreach (var region in HappyMix.Application.Stats.LolStats.Regions)
+                                {
+                                    <option value="@region.Code" selected="@(region.Code == (riot.FirstOrDefault()?.Account.Region ?? "euw1"))">@region.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <button class="hm-btn hm-btn--primary" disabled="@(!riotEnabled)">@T["Games_LinkRiot"]</button>
+                    </form>
+                    <p class="hm-help" id="riot-input-help">@T["Games_RiotIdHelp"]</p>
+                </details>
+            }
+            else
+            {
+                <p class="hm-help">@T["Games_RiotMax"]</p>
+            }
+        </div>
+
+        <div class="hm-platform hm-platform--discord hm-stack" id="discord">
+            <p class="hm-help">@T["Games_DiscordHelp"]</p>
+            @if (Model.DiscordSteam is { } discordSteam)
+            {
+                <p class="hm-row"><span class="hm-badge">Steam</span> <span>@(discordSteam.Name.Length > 0 ? discordSteam.Name : discordSteam.Id)</span>
+                    @if (discordSteam.Verified)
+                    {
+                        <span class="hm-badge hm-badge--mint">@DashboardIcons.Render("check")@T["Games_Verified"]</span>
+                    }
+                </p>
+            }
+            else
+            {
+                <p class="hm-empty-note">@T["Games_DiscordNone"]</p>
             }
             <form class="hm-row" method="post" action="/account/sync" asp-antiforgery="false">
                 @Html.AntiForgeryToken()
-                <input type="hidden" name="returnUrl" value="@(Model.Url + "#steam")">
+                <input type="hidden" name="returnUrl" value="@(Model.Url + "?platform=discord#accounts")">
                 <span class="hm-help" style="flex: 1; min-width: 14rem">
                     @T[Model.ConnectionsChecked ? "Games_SyncHint" : "Games_SignInAgain"]
                     @if (Model.SyncedAt is { } synced)
@@ -75,114 +294,56 @@
                 </span>
                 <button class="hm-btn">@DashboardIcons.Render("refresh")@T["Sync_Discord"]</button>
             </form>
-            <form class="hm-games-link" method="post" action="@Model.Url/steam" asp-antiforgery="false">
-                @Html.AntiForgeryToken()
-                <div class="hm-field">
-                    <label class="hm-label" for="steam-input">@T["Games_SteamInput"]</label>
-                    <input class="hm-input" id="steam-input" name="steam" required maxlength="200" autocomplete="off" spellcheck="false"
-                           placeholder="steamcommunity.com/id/yourname" aria-describedby="steam-input-help">
-                </div>
-                <button class="hm-btn">@T["Games_LinkSteam"]</button>
-            </form>
-            <p class="hm-help" id="steam-input-help">@T["Games_SteamInputHelp"]</p>
-            <div class="hm-row"><a class="hm-btn" href="@Model.Url/steam/signin">@T["Games_SignInWithSteam"]</a><span class="hm-help">@T["Games_SignInWithSteamHelp"]</span></div>
-        }
-        else
-        {
-            var accounts = Model.Data.Accounts.Count > 0 ? Model.Data.Accounts : [steam];
-            <ul class="hm-steam-accounts" aria-label="@T["Games_Accounts"]">
-                @foreach (var account in accounts)
-                {
-                    string fieldId = "steam-label-" + account.SteamId;
-                    <li class="hm-steam-account @(account.IsMain ? "is-main" : "")">
-                        <div class="hm-steam-account__head">
-                            <a href="@account.ProfileUrl" target="_blank" rel="noopener noreferrer" class="hm-steam-account__name">@(account.Label ?? account.SteamId)</a>
-                            <span class="hm-badge @(account.IsMain ? "hm-badge--mint" : "")">@T[account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span>
-                            <span class="hm-badge @(account.Verified ? "hm-badge--mint" : "")">@DashboardIcons.Render(account.Verified ? "check" : "info")@T[account.Verified ? "Games_Verified" : "Games_NotVerified"]</span>
-                        </div>
-                        <p class="hm-help hm-steam-account__meta">
-                            <span class="hm-mono">@account.SteamId</span> · @T["Games_LinkedOn"] @When(account.LinkedAt) ·
-                            @T["Games_LastImport"] @(account.ImportedAt is { } imported ? When(imported) : T["Games_NeverImported"].Value)
-                        </p>
-                        <div class="hm-row hm-steam-account__actions">
-                            <form class="hm-row hm-steam-account__label" method="post" action="@Model.Url/steam/label" asp-antiforgery="false">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="steamId" value="@account.SteamId">
-                                <label class="hm-sr-only" for="@fieldId">@T["Games_AccountLabel"]</label>
-                                <input class="hm-input hm-input--sm" id="@fieldId" name="label" maxlength="32" value="@account.Label" placeholder="@T["Games_AccountLabelPlaceholder"]">
-                                <button class="hm-btn hm-btn--sm">@T["Save"]</button>
-                            </form>
-                            @if (!account.IsMain)
-                            {
-                                <form method="post" action="@Model.Url/steam/main" asp-antiforgery="false">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="steamId" value="@account.SteamId">
-                                    <button class="hm-btn hm-btn--sm">@T["Games_MakeMain"]</button>
-                                </form>
-                            }
-                            @if (!account.Verified)
-                            {
-                                <a class="hm-btn hm-btn--sm" href="@Model.Url/steam/signin@(account.IsMain ? "" : "?twink=true")">@T["Games_Verify"]</a>
-                            }
-                            @if (accounts.Count > 1)
-                            {
-                                <form method="post" action="@Model.Url/steam/remove" asp-antiforgery="false">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="steamId" value="@account.SteamId">
-                                    <button class="hm-btn hm-btn--ghost hm-btn--sm">@T["Games_RemoveAccount"]</button>
-                                </form>
-                            }
-                        </div>
-                    </li>
-                }
-            </ul>
-            <div class="hm-row">
-                @if (Model.Data.CanImport)
-                {
-                    <form method="post" action="@Model.Url/import" asp-antiforgery="false">
-                        @Html.AntiForgeryToken()
-                        <button class="hm-btn hm-btn--primary">@T[accounts.All(account => account.ImportedAt is null) ? "Games_Import" : "Games_Resync"]</button>
-                    </form>
-                }
-                <partial name="_Confirm" model="unlink" />
-            </div>
-            @if (accounts.Count < HappyMix.Application.Players.SteamAccounts.Max)
-            {
-                <details class="hm-steam-add">
-                    <summary class="hm-btn hm-btn--ghost hm-btn--sm">@DashboardIcons.Render("plus")@T["Games_AddTwink"]</summary>
-                    <form class="hm-games-link" method="post" action="@Model.Url/steam" asp-antiforgery="false">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="twink" value="true">
-                        <div class="hm-field">
-                            <label class="hm-label" for="twink-input">@T["Games_SteamInput"]</label>
-                            <input class="hm-input" id="twink-input" name="steam" required maxlength="200" autocomplete="off" spellcheck="false"
-                                   placeholder="steamcommunity.com/id/yourname">
-                        </div>
-                        <button class="hm-btn">@T["Games_AddTwinkButton"]</button>
-                    </form>
-                    <div class="hm-row"><a class="hm-btn hm-btn--sm" href="@Model.Url/steam/signin?twink=true">@T["Games_SignInWithSteam"]</a><span class="hm-help">@T["Games_TwinkHelp"]</span></div>
-                </details>
-            }
-            <p class="hm-help">
-                @if (Model.Data.CanImport)
-                {
-                    @T["Games_PrivateHelp"] <a href="https://steamcommunity.com/my/edit/settings" target="_blank" rel="noopener noreferrer">@T["Games_PrivacySettings"]</a>
-                }
-                else
-                {
-                    @T["Games_ImportOff"]
-                }
-            </p>
-        }
+        </div>
     </section>
 
-    <section class="hm-card hm-stack" id="stats" aria-labelledby="stats-title">
+    <section class="hm-card hm-stack hm-stats" id="stats" aria-labelledby="stats-title">
         <div>
             <h2 id="stats-title">@DashboardIcons.Render("stats", cssClass: "hm-heading-icon")@T["Stats_Title"]</h2>
             <p class="hm-help">@T["Guide_stats_Body"]</p>
         </div>
         @{ var statsShare = new StatsShareModel(Model.Url + "/stats", Model.SharesStats, Model.Data.Accounts); }
         <partial name="_StatsShare" model="statsShare" />
+        @if (Model.Stats is { Shares: true } mine)
+        {
+            @* One game at a time, so the page stays light: the same switch as a group's Stats tab. *@
+            var statsGames = new (string Key, string Label)[] { ("dota2", T["Stats_Dota"].Value), ("cs2", T["Stats_Cs2"].Value), ("lol", T["Stats_Lol"].Value) };
+            var now = DateTimeOffset.UtcNow;
+            string refresh = $"/game-features/{Model.GuildId}/{GameFeatureCatalog.Dota2.Key}/stats/refresh";
+            var shownRiot = mine.Riot.Where(item => item.Account.ShowStats).ToArray();
+            string shareUrl = Model.Url + "/stats";
+            var ownDota2 = new OwnStatsModel(Model.GuildId, mine, shareUrl, refresh, now, HappyMix.Application.Abstractions.Stats.StatsGame.Dota2, ShowShare: false);
+            var ownCs2 = new OwnStatsModel(Model.GuildId, mine, shareUrl, refresh, now, HappyMix.Application.Abstractions.Stats.StatsGame.Cs2, ShowShare: false);
+            <div class="hm-segment hm-stats__switch" role="radiogroup" aria-label="@T["Games"]">
+                @foreach (var (key, label) in statsGames)
+                {
+                    <input type="radio" name="stats-game" id="stats-game-@key" value="@key" checked="@(key == "dota2")" class="hm-sr-only">
+                    <label for="stats-game-@key">@label</label>
+                }
+            </div>
+            <div class="hm-stats__game hm-stats__game--dota2">
+                <partial name="_OwnStats" model="ownDota2" />
+            </div>
+            <div class="hm-stats__game hm-stats__game--cs2">
+                <partial name="_OwnStats" model="ownCs2" />
+            </div>
+            <div class="hm-stats__game hm-stats__game--lol hm-stack">
+                @if (shownRiot.Length == 0)
+                {
+                    <p class="hm-help hm-stats__hint">@DashboardIcons.Render("info")<span>@T["Stats_LinkRiot"] <a href="@(Model.Url)?platform=riot#accounts">@T["Games_Platform_Riot"]</a></span></p>
+                }
+                else
+                {
+                    <ul class="hm-stats__cards">
+                        @foreach (var item in shownRiot)
+                        {
+                            <li><partial name="_LolCard" model="new LolCardModel(item.Account.Label ?? item.Account.RiotId, item.Account, item.Lol, true, now)" /></li>
+                        }
+                    </ul>
+                    <p class="hm-help"><a href="/game-features/@Model.GuildId/league-of-legends">@T["Games_RiotSeeStats"]</a></p>
+                }
+            </div>
+        }
     </section>
 
     <section class="hm-card hm-stack" id="add" aria-labelledby="add-title">

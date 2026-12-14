@@ -716,7 +716,7 @@
 <data name="Dnd_Removed" xml:space="preserve"><value>Режим «Не турбувати» видалено</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Статистика</value></data>
 <data name="Stats_Share" xml:space="preserve"><value>Показувати мою ігрову статистику моїм групам</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Використовує відкриті дані OpenDota і FACEIT для акаунта Steam зі сторінки «Мої ігри». Діє для всіх ваших груп; якщо вимкнути, збережену статистику буде видалено.</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Використовує відкриті дані OpenDota і FACEIT для акаунтів Steam і Riot API для акаунтів Riot зі сторінки «Мої ігри». Діє для всіх ваших груп; якщо вимкнути, збережену статистику буде видалено.</value></data>
 <data name="Stats_LinkSteam" xml:space="preserve"><value>Спершу під'єднайте акаунт Steam на сторінці</value></data>
 <data name="Stats_Cs2Off" xml:space="preserve"><value>Статистику CS2 у цього бота ще не налаштовано (потрібен ключ FACEIT). Картки показують лише посилання на профілі.</value></data>
 <data name="Stats_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не під'єднано.</value></data>
@@ -812,4 +812,5 @@
 <data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} хв тому</value></data>
 <data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
 <data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
+<data name="Stats_LinkRiot" xml:space="preserve"><value>Прив'яжіть акаунт Riot для статистики League of Legends на сторінці</value></data>
 </root>

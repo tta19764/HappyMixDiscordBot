@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Phasmophobia;
 using HappyMix.Application.Stats;
@@ -10,9 +11,12 @@ namespace HappyMix.Bot.Web;
 /// A game with features on the Game features pages: its address key, Steam app and the features it has.
 /// A <paramref name="Placeholder"/> game has no features yet: its card and page say they are coming.
 /// </summary>
-public sealed record GameFeatureInfo(string Key, string Name, string AppId, string[] Features, bool Placeholder = false)
+/// <param name="ArtUrl">The picture for a game that isn't on Steam; Steam games use their store header.</param>
+public sealed record GameFeatureInfo(string Key, string Name, string AppId, string[] Features, bool Placeholder = false, string? ArtUrl = null)
 {
-    public string Art => SteamArt.Header(AppId);
+    public string Art => ArtUrl ?? SteamArt.Header(AppId);
+    /// <summary>Where the picture is asked for again when the first address fails (Steam's store lists newer headers elsewhere).</summary>
+    public string ArtFallback => ArtUrl ?? SteamArt.Fallback(AppId);
 }
 
 /// <summary>The games that have features. New games are added here and get a card and a page of their own.</summary>
@@ -21,7 +25,10 @@ public static class GameFeatureCatalog
     public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "meta", "recaps", "digest", "week"]);
     public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest", "week", "utility"]);
     public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder", "maps"]);
-    public static readonly IReadOnlyList<GameFeatureInfo> All = [Dota2, Cs2, Phasmophobia];
+    /// <summary>League of Legends isn't on Steam: its stats come from linked Riot accounts.</summary>
+    public static readonly GameFeatureInfo Lol = new("league-of-legends", LolStats.Name, "", ["stats", "matches", "mastery"],
+        ArtUrl: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg");
+    public static readonly IReadOnlyList<GameFeatureInfo> All = [Dota2, Cs2, Lol, Phasmophobia];
 
     public static GameFeatureInfo? Find(string? key) => All.FirstOrDefault(game => string.Equals(game.Key, key, StringComparison.OrdinalIgnoreCase));
 }
@@ -73,6 +80,22 @@ public sealed record PhasmophobiaPage(ulong GuildId, string GuildName, bool IsAd
     private static string[] Order(IEnumerable<string> set) => set.OrderBy(id => id, StringComparer.Ordinal).ToArray();
 }
 
+/// <summary>The League of Legends page: the viewer's Riot accounts with their cards, last matches and mastery.</summary>
+public sealed record LolPage(ulong GuildId, string GuildName, bool IsAdmin, GameFeatureInfo Game, MyStats Mine, DateTimeOffset Now, BannerModel? Banner)
+{
+    public string Url => $"/game-features/{GuildId}/{Game.Key}";
+}
+
+/// <summary>One League of Legends card: an account's rank, form, averages and champions.</summary>
+/// <param name="Mine">The viewer's own card (shows how to fix a missing card instead of a plain state).</param>
+/// <param name="Name">The heading: the member's name on a group, the Riot ID on the viewer's own pages.</param>
+/// <param name="Together">On a group: games with other members over the last two weeks.</param>
+public sealed record LolCardModel(string Name, RiotAccount? Account, CachedStats? Stats, bool Mine, DateTimeOffset Now, bool Shares = true,
+    WinRecord? Together = null)
+{
+    public LolProfile? Profile => GameStats.Read<LolProfile>(Stats);
+}
+
 /// <summary>The viewer's own stat cards with the sharing switch and Refresh, as on the Game features pages.</summary>
 /// <param name="Only">Show only this game's card (each game's page shows its own).</param>
 /// <summary>The extra Dota 2 lines on a stats card: role, medal change, form, averages and, on a group, best teammates.</summary>
@@ -84,7 +107,9 @@ public sealed record DotaMoreModel(DotaProfile Profile, DateTimeOffset Now, IRea
 public sealed record StatsShareModel(string Action, bool Shares, IReadOnlyList<HappyMix.Application.Abstractions.Players.SteamAccount> Accounts,
     string? ReturnAnchor = null);
 
-public sealed record OwnStatsModel(ulong GuildId, MyStats Mine, string ShareUrl, string RefreshUrl, DateTimeOffset Now, StatsGame? Only = null);
+/// <param name="ShowShare">Whether the sharing form is shown above the cards (My games shows it once for every game).</param>
+public sealed record OwnStatsModel(ulong GuildId, MyStats Mine, string ShareUrl, string RefreshUrl, DateTimeOffset Now, StatsGame? Only = null,
+    bool ShowShare = true);
 
 public sealed partial class DashboardController
 {
@@ -128,6 +153,9 @@ public sealed partial class DashboardController
         if (GameFeatureCatalog.Find(game) is not { } info)
             return NotFound();
         RememberServer(guildId);
+        if (info == GameFeatureCatalog.Lol)
+            return View("LeagueOfLegends", new LolPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info,
+                (await sender.Send(new GetMyStatsQuery(member.Id), HttpContext.RequestAborted)).Value, clock.UtcNow, TakeFeaturesBanner()));
         if (info == GameFeatureCatalog.Phasmophobia)
         {
             bool admin = member.GuildPermissions.Administrator;
@@ -252,6 +280,9 @@ public sealed partial class DashboardController
                 : text["Features_StatusMeta", text[$"Meta_Schedule_{meta.Schedule}"].Value].Value);
         if (game == GameFeatureCatalog.Cs2 && !mine.Cs2Enabled)
             lines.Add(text["Features_StatusCs2Off"].Value);
+        if (game == GameFeatureCatalog.Lol)
+            lines.Add(!mine.RiotEnabled ? text["Features_StatusRiotOff"].Value
+                : mine.Riot.Count == 0 ? text["Features_StatusNoRiot"].Value : text["Features_StatusRiot", mine.Riot.Count].Value);
         return lines;
     }
 

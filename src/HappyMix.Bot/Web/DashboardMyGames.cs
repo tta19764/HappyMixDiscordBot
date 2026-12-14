@@ -12,8 +12,16 @@ namespace HappyMix.Bot.Web;
 public sealed record MyGamesPage(ulong GuildId, string GuildName, bool CanConfigure, MyGames Data, (string Id, string Name, bool Verified)? DiscordSteam,
     bool ConnectionsChecked, string Mark, string? Search, int Page, BannerModel? Banner, string Sort = "mark", DateTimeOffset? SyncedAt = null)
 {
-    /// <summary>Whether the viewer shares Dota 2 / CS2 stats with their groups.</summary>
+    /// <summary>Whether the viewer shares Dota 2 / CS2 / League of Legends stats with their groups.</summary>
     public bool SharesStats { get; init; }
+
+    /// <summary>The viewer's stats and Riot accounts, for the Accounts and Stats sections.</summary>
+    public HappyMix.Application.Stats.MyStats? Stats { get; init; }
+
+    /// <summary>The platform shown first in Accounts: steam, riot or discord.</summary>
+    public string Platform { get; init; } = "steam";
+
+    public static readonly string[] Platforms = ["steam", "riot", "discord"];
 
     /// <summary>What the viewer plays: settings, the game now, and time per game this week and overall.</summary>
     public HappyMix.Application.Live.MyPlaying? Playing { get; init; }
@@ -93,7 +101,7 @@ public sealed partial class DashboardController
     }
 
     [HttpGet("/games/{guildId}")]
-    public async Task<IActionResult> MyGames(ulong guildId, string? mark, string? q, string? sort, int page = 1)
+    public async Task<IActionResult> MyGames(ulong guildId, string? mark, string? q, string? sort, string? platform, int page = 1)
     {
         if (await GetGroupActorAsync(guildId) is not ({ } actor, { } viewer, _))
             return NotMember();
@@ -101,11 +109,14 @@ public sealed partial class DashboardController
         var data = (await sender.Send(new GetMyGamesQuery(actor.UserId), HttpContext.RequestAborted)).Value;
         string filter = mark is "want" or "can" or "wont" ? mark : "all";
         string? search = string.IsNullOrWhiteSpace(q) ? null : q.Trim()[..Math.Min(60, q.Trim().Length)];
+        var stats = (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(actor.UserId), HttpContext.RequestAborted)).Value;
         return View("MyGames", new MyGamesPage(guildId, GuildName(guildId), viewer.CanConfigure, data, DiscordConnections.FromUser(User),
             DiscordConnections.Checked(User), filter, search, Math.Max(1, page), TakeGamesBanner(),
             MyGamesPage.Sorts.Contains(sort) ? sort! : "mark", DiscordProfileClaims.SyncedAt(User))
         {
-            SharesStats = (await sender.Send(new HappyMix.Application.Stats.GetMyStatsQuery(actor.UserId), HttpContext.RequestAborted)).Value.Shares,
+            SharesStats = stats.Shares,
+            Stats = stats,
+            Platform = MyGamesPage.Platforms.Contains(platform) ? platform! : "steam",
             Playing = (await sender.Send(new HappyMix.Application.Live.GetMyPlayingQuery(actor.UserId,
                 HappyMix.Application.Stats.WeeklyDigests.WeekStart(TimeZoneInfo.ConvertTime(clock.UtcNow, await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).DateTime)),
                 HttpContext.RequestAborted)).Value,
@@ -124,6 +135,33 @@ public sealed partial class DashboardController
     public Task<IActionResult> HidePlayed(ulong guildId, string? game, bool hide = true) =>
         GamesActionAsync(guildId, userId => sender.Send(new HappyMix.Application.Live.HidePlayedGameCommand(userId, game ?? "", hide), HttpContext.RequestAborted),
             _ => text[hide ? "MyPlay_Hidden" : "MyPlay_Unhidden", game ?? ""].Value, $"/games/{guildId}#playing");
+
+    /// <summary>Links a Riot account by Riot ID and League of Legends server.</summary>
+    [HttpPost("/games/{guildId}/riot")]
+    public Task<IActionResult> LinkRiot(ulong guildId, string? riotId, string? region) =>
+        GamesActionAsync(guildId, userId => sender.Send(new LinkRiotCommand(userId, riotId ?? "", region ?? "", guildId), HttpContext.RequestAborted),
+            account => text["Games_RiotLinked", account.RiotId].Value, RiotReturn(guildId));
+
+    [HttpPost("/games/{guildId}/riot/remove")]
+    public Task<IActionResult> RemoveRiot(ulong guildId, string? puuid) =>
+        GamesActionAsync(guildId, async userId => Done(await sender.Send(new UnlinkRiotCommand(userId, puuid ?? ""), HttpContext.RequestAborted)),
+            _ => text["Games_AccountRemoved"].Value, RiotReturn(guildId));
+
+    [HttpPost("/games/{guildId}/riot/main")]
+    public Task<IActionResult> SetMainRiot(ulong guildId, string? puuid) =>
+        GamesActionAsync(guildId, async userId => Done(await sender.Send(new SetMainRiotCommand(userId, puuid ?? ""), HttpContext.RequestAborted)),
+            _ => text["Games_MainChanged"].Value, RiotReturn(guildId));
+
+    /// <summary>Shows or hides one Riot account's League of Legends stats in the viewer's groups.</summary>
+    [HttpPost("/games/{guildId}/riot/stats")]
+    public Task<IActionResult> SetRiotStats(ulong guildId, string? puuid, bool show) =>
+        GamesActionAsync(guildId, async userId => Done(await sender.Send(new SetRiotStatsCommand(userId, puuid ?? "", show, guildId), HttpContext.RequestAborted)),
+            _ => text[show ? "Games_RiotShown" : "Games_RiotHidden"].Value, RiotReturn(guildId));
+
+    private static string RiotReturn(ulong guildId) => $"/games/{guildId}?platform=riot#accounts";
+
+    private static HappyMix.Domain.Abstractions.Result<bool> Done(HappyMix.Domain.Abstractions.Result result) =>
+        result.IsSuccess ? HappyMix.Domain.Abstractions.Result.Success(true) : HappyMix.Domain.Abstractions.Result.Failure<bool>(result.Error);
 
     [HttpPost("/games/{guildId}/steam")]
     public Task<IActionResult> LinkSteam(ulong guildId, string? steam, bool twink) =>

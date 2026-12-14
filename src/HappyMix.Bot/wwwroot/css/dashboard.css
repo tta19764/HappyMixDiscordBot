@@ -2021,8 +2021,45 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-stats__switch label:hover { color: var(--hm-text); background: var(--hm-surface); }
 .hm-stats__switch input:checked + label { background: var(--hm-segment-on); color: var(--hm-segment-on-ink); box-shadow: var(--hm-segment-on-shadow); font-weight: 600; }
 .hm-stats__switch input:focus-visible + label { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
-.hm-stats:has(#stats-game-dota2:checked) .hm-stats__game--cs2,
-.hm-stats:has(#stats-game-cs2:checked) .hm-stats__game--dota2 { display: none; }
+.hm-stats:has(#stats-game-dota2:checked) .hm-stats__game:not(.hm-stats__game--dota2),
+.hm-stats:has(#stats-game-cs2:checked) .hm-stats__game:not(.hm-stats__game--cs2),
+.hm-stats:has(#stats-game-lol:checked) .hm-stats__game:not(.hm-stats__game--lol) { display: none; }
+
+/* My games: one platform's accounts at a time (Steam, Riot Games, Discord) */
+.hm-platforms__switch .hm-count { margin-left: var(--hm-space-2); }
+.hm-platforms:has(#platform-steam:checked) .hm-platform:not(.hm-platform--steam),
+.hm-platforms:has(#platform-riot:checked) .hm-platform:not(.hm-platform--riot),
+.hm-platforms:has(#platform-discord:checked) .hm-platform:not(.hm-platform--discord) { display: none; }
+.hm-platform { padding-top: var(--hm-space-2); }
+.hm-riot-link { align-items: flex-end; }
+.hm-riot-link .hm-field:first-of-type { flex: 1; }
+
+/* League of Legends cards, matches and mastery */
+.hm-lolcard__icon { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.hm-lolcard__ranks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--hm-fs-sm); }
+.hm-lolcard__ranks li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--hm-space-2); }
+.hm-lolcard__queue { color: var(--hm-text-subtle); min-width: 4.5rem; }
+.hm-lolcard__champions img, .hm-lolcard__mastery img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; }
+.hm-lolcard__role { margin: 0; }
+.hm-loltier { font-weight: 700; white-space: nowrap; color: var(--hm-text-subtle); }
+.hm-loltier--iron { color: #8c8580; } .hm-loltier--bronze { color: #b87a4b; } .hm-loltier--silver { color: #a9b4be; }
+.hm-loltier--gold { color: #e0b04a; } .hm-loltier--platinum { color: #4fb7a8; } .hm-loltier--emerald { color: #3fbf73; }
+.hm-loltier--diamond { color: #6f9ef0; } .hm-loltier--master { color: #c47ae8; } .hm-loltier--grandmaster { color: #f0605a; }
+.hm-loltier--challenger { color: #f2c94c; }
+.hm-lolgames__row { grid-template-columns: auto 1fr auto auto auto; }
+.hm-lolgames__row img:first-child { width: 2.5rem; border-radius: 50%; }
+.hm-lolgames__row.is-remake { opacity: .65; }
+.hm-lolgames__items { display: grid; grid-template-columns: repeat(7, 22px); gap: 2px; }
+.hm-lolgames__row .hm-lolgames__items img, .hm-lolgames__slot { width: 22px; height: 22px; border-radius: 4px; background: var(--hm-surface-2); }
+.hm-dotagames:has([data-games-kind="aram"]:checked) .hm-dotagames__row:not([data-kind="aram"]),
+.hm-dotagames:has([data-games-kind="arena"]:checked) .hm-dotagames__row:not([data-kind="arena"]) { display: none; }
+.hm-lolmastery { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.hm-lolmastery__item { display: grid; justify-items: center; gap: 4px; padding: var(--hm-space-3); text-align: center;
+    border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); background: var(--hm-surface); }
+.hm-lolmastery__item img { width: 56px; height: 56px; border-radius: 50%; }
+.hm-stats__game--lol .hm-recap__players img { width: 22px; height: 22px; border-radius: 50%; }
+@media (max-width: 40rem) { .hm-lolgames__items { display: none; } .hm-lolgames__row { grid-template-columns: auto 1fr auto auto; } }
 .hm-stats__source { margin: 0 0 var(--hm-space-2); }
 .hm-stats__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-3);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }

@@ -716,7 +716,7 @@
 <data name="Dnd_Removed" xml:space="preserve"><value>Do-not-disturb removed</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Stats</value></data>
 <data name="Stats_Share" xml:space="preserve"><value>Show my game stats to my groups</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Uses public data from OpenDota and FACEIT for the Steam account on My games. Applies to all your groups; turning it off deletes the saved stats.</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Uses public data from OpenDota and FACEIT for your Steam accounts and the Riot API for your Riot accounts on My games. Applies to all your groups; turning it off deletes the saved stats.</value></data>
 <data name="Stats_LinkSteam" xml:space="preserve"><value>Link your Steam account first, on</value></data>
 <data name="Stats_Cs2Off" xml:space="preserve"><value>CS2 stats aren't set up on this bot yet (it needs a FACEIT key). Cards show profile links only.</value></data>
 <data name="Stats_NoSteam" xml:space="preserve"><value>No Steam account linked yet.</value></data>
@@ -812,4 +812,5 @@
 <data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} min ago</value></data>
 <data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
 <data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
+<data name="Stats_LinkRiot" xml:space="preserve"><value>Link a Riot account for League of Legends stats, on</value></data>
 </root>

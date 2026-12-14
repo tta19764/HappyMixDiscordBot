@@ -1,0 +1,155 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@using HappyMix.Application.Stats
+@model LolCardModel
+@* One League of Legends card: rank per queue, recent form and averages, most played champions and mastery. *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var profile = Model.Profile;
+    var solo = profile is null ? null : LolStats.Solo(profile);
+    string Percent(int part, int whole) => whole == 0 ? "–" : (part * 100.0 / whole).ToString("0", culture) + "%";
+    string Rank(LolRank rank) => T["Lol_Tier_" + rank.Tier.ToUpperInvariant()].Value + (rank.Division is { } division ? " " + division : "");
+    string Ago(DateTimeOffset at)
+    {
+        var age = Model.Now - at;
+        return age.TotalMinutes < 60 ? T["Stats_UpdatedMinutes", Math.Max(1, (int)age.TotalMinutes)].Value
+            : age.TotalHours < 48 ? T["Stats_UpdatedHours", (int)age.TotalHours].Value
+            : T["Stats_UpdatedDays", (int)age.TotalDays].Value;
+    }
+    string Points(int points) => points >= 1000 ? (points / 1000.0).ToString(points >= 100000 ? "0" : "0.#", culture) + "k" : points.ToString(culture);
+    var account = Model.Account;
+    string? region = account is null ? null : LolStats.Region(account.Region)?.Name;
+}
+<article class="hm-statcard hm-lolcard @(Model.Mine ? "hm-statcard--mine" : "") @(Model.Shares ? "" : "hm-statcard--off")" aria-label="@Model.Name">
+    <header class="hm-statcard__head">
+        @if (profile?.IconId is { } icon)
+        {
+            <img class="hm-lolcard__icon" src="@LolStats.IconImage(profile.DataVersion, icon)" alt="" width="32" height="32" loading="lazy">
+        }
+        <span class="hm-statcard__name">@Model.Name
+            @if (account is not null)
+            {
+                <small class="hm-statcard__account">@(Model.Name == account.RiotId ? region : account.RiotId + " · " + region)</small>
+            }
+        </span>
+        @if (profile is not null)
+        {
+            <span class="hm-loltier hm-loltier--@LolStats.TierKey(solo)">@(solo is null ? T["Lol_Unranked"].Value : Rank(solo) + " · " + T["Lol_LP", solo.Points].Value)</span>
+        }
+    </header>
+
+    @if (!Model.Shares)
+    {
+        <p class="hm-statcard__state">@T["Stats_NotShared"]</p>
+    }
+    else if (account is null)
+    {
+        <p class="hm-statcard__state">@T["Stats_NoRiot"]</p>
+    }
+    else if (Model.Stats is null)
+    {
+        <p class="hm-statcard__state hm-statcard__state--wait">@T["Stats_Updating"]</p>
+    }
+    else if (profile is not null)
+    {
+        @if (profile.Ranks.Count > 0)
+        {
+            <ul class="hm-lolcard__ranks" aria-label="@T["Lol_Ranked"]">
+                @foreach (var rank in profile.Ranks)
+                {
+                    int games = rank.Wins + rank.Losses;
+                    <li>
+                        <span class="hm-lolcard__queue">@T[rank.Queue == "RANKED_SOLO_5x5" ? "Lol_Queue_Solo" : "Lol_Queue_Flex"]</span>
+                        <b class="hm-loltier hm-loltier--@LolStats.TierKey(rank)">@Rank(rank)</b>
+                        <span class="hm-statcard__num">@T["Lol_LP", rank.Points] · @T["Stats_WinsLosses", rank.Wins, rank.Losses] · @Percent(rank.Wins, games)</span>
+                        @if (rank.HotStreak)
+                        {
+                            <span class="hm-trend hm-trend--up">@T["Lol_Hot"]</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        @if (LolStats.Recent(profile) is { } recent)
+        {
+            <div class="hm-statcard__record">
+                <span>@T["Lol_LastGames", recent.Matches]</span>
+                <b>@T["Stats_WinsLosses", recent.Wins, recent.Matches - recent.Wins]</b>
+                <span class="hm-statcard__rate">@Percent(recent.Wins, recent.Matches)</span>
+            </div>
+            <div class="hm-form" role="img" aria-label="@T["Dota_FormLabel", recent.Matches, recent.Wins, recent.Matches - recent.Wins]">
+                @foreach (char result in recent.Form.Reverse())
+                {
+                    <span class="hm-form__@(result == 'W' ? "w" : "l")"></span>
+                }
+            </div>
+            <dl class="hm-statcard__facts">
+                <div><dt>KDA</dt><dd title="@recent.Kills.ToString("0.#", culture) / @recent.Deaths.ToString("0.#", culture) / @recent.Assists.ToString("0.#", culture)">@recent.Kda.ToString("0.00", culture)</dd></div>
+                <div><dt>@T["Lol_CsMin"]</dt><dd>@recent.CsPerMinute.ToString("0.0", culture)</dd></div>
+                <div><dt>@T["Lol_VisionMin"]</dt><dd>@recent.VisionPerMinute.ToString("0.0", culture)</dd></div>
+                <div><dt>@T["Lol_DamageMin"]</dt><dd>@recent.DamagePerMinute.ToString(culture)</dd></div>
+            </dl>
+        }
+        @if (LolStats.Positions(profile) is { Count: > 0 } positions)
+        {
+            var main = positions[0];
+            <p class="hm-help hm-lolcard__role">@T["Lol_MainRole", T["Lol_Role_" + main.Position].Value, main.Games, positions.Sum(item => item.Games)]</p>
+        }
+        @if (LolStats.TopChampions(profile) is { Count: > 0 } champions)
+        {
+            <ul class="hm-statcard__list hm-lolcard__champions" aria-label="@T["Lol_TopChampions"]">
+                <li class="hm-dotamore__subhead">@T["Lol_TopChampions"]</li>
+                @foreach (var champion in champions)
+                {
+                    <li>
+                        <img src="@LolStats.ChampionImage(profile.DataVersion, champion.ChampionKey)" alt="" width="27" height="27" loading="lazy">
+                        <span class="hm-statcard__what">@champion.Champion</span>
+                        <span class="hm-statcard__num">@T["Stats_GamesRate", champion.Games, Percent(champion.Wins, champion.Games)] · @champion.Kda.ToString("0.0", culture) KDA</span>
+                    </li>
+                }
+            </ul>
+        }
+        @if (profile.Mastery.Count > 0)
+        {
+            <ul class="hm-statcard__list hm-lolcard__mastery" aria-label="@T["Lol_Mastery"]">
+                <li class="hm-dotamore__subhead">@T["Lol_Mastery"]</li>
+                @foreach (var mastery in profile.Mastery.Take(3))
+                {
+                    <li>
+                        @if (mastery.ChampionKey.Length > 0)
+                        {
+                            <img src="@LolStats.ChampionImage(profile.DataVersion, mastery.ChampionKey)" alt="" width="27" height="27" loading="lazy">
+                        }
+                        <span class="hm-statcard__what">@mastery.Champion</span>
+                        <span class="hm-statcard__num">@T["Lol_MasteryLine", mastery.Level, Points(mastery.Points)]</span>
+                    </li>
+                }
+            </ul>
+        }
+        @if (Model.Together is { Games: > 0 } together)
+        {
+            <div class="hm-statcard__record hm-statcard__record--group">
+                <span>@T["Lol_WithGroup"]</span>
+                <b>@T["Stats_WinsLosses", together.Wins, together.Games - together.Wins]</b>
+                <span class="hm-statcard__rate">@Percent(together.Wins, together.Games)</span>
+            </div>
+        }
+    }
+    <partial name="_StatsReason" model="(Model.Stats, Model.Mine)" />
+    @if (account is not null)
+    {
+        <footer class="hm-statcard__foot">
+            <span class="hm-statcard__links">
+                <a href="@LolStats.ProfileUrl(account)" target="_blank" rel="noopener noreferrer">OP.GG</a>
+                @if (profile?.Level is { } level)
+                {
+                    <span class="hm-subtle">@T["Lol_Level", level]</span>
+                }
+            </span>
+            @if (Model.Stats is { } fetched)
+            {
+                <span class="hm-statcard__when">@Ago(fetched.ShownAt)</span>
+            }
+        </footer>
+    }
+</article>

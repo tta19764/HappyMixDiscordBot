@@ -20,8 +20,13 @@ else if (Model.Stats is { Status: not StatsStatus.Ok } stats)
     string state = stats.Status switch
     {
         StatsStatus.NoPublicData => Model.Mine ? T["Stats_NoPublicDataMine"].Value : T["Stats_NoPublicData"].Value,
-        StatsStatus.NoAccount => stats.Game == StatsGame.Cs2 ? T[Model.Mine ? "Stats_NoFaceitMine" : "Stats_NoFaceit"].Value : T["Stats_NoSteam"].Value,
-        _ => T[stats.Game == StatsGame.Dota2 ? "Stats_ErrorDota" : "Stats_ErrorCs2"].Value
+        StatsStatus.NoAccount => stats.Game switch
+        {
+            StatsGame.Cs2 => T[Model.Mine ? "Stats_NoFaceitMine" : "Stats_NoFaceit"].Value,
+            StatsGame.Lol => T["Stats_NoLolProfile"].Value,
+            _ => T["Stats_NoSteam"].Value
+        },
+        _ => T[stats.Game switch { StatsGame.Dota2 => "Stats_ErrorDota", StatsGame.Lol => "Stats_ErrorLol", _ => "Stats_ErrorCs2" }].Value
     };
     <div class="hm-statcard__problem">
         <p class="hm-statcard__state">@state</p>

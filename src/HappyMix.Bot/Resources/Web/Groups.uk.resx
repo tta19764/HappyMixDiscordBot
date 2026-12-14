@@ -390,7 +390,7 @@
 <data name="Live_Saved" xml:space="preserve"><value>Налаштування збережено</value></data>
 <data name="Live_Err_NotMember" xml:space="preserve"><value>Лише учасники групи можуть показувати гру або отримувати повідомлення.</value></data>
 <data name="Live_Err_Forbidden" xml:space="preserve"><value>Змінити це може лише організатор або модератор.</value></data>
-<data name="Stats_Lead" xml:space="preserve"><value>Ранги та останні результати учасників, які діляться статистикою Dota 2 і CS2. Її бачать лише учасники групи.</value></data>
+<data name="Stats_Lead" xml:space="preserve"><value>Ранги та останні результати учасників, які діляться статистикою Dota 2, CS2 і League of Legends. Її бачать лише учасники групи.</value></data>
 <data name="Stats_Sharing" xml:space="preserve"><value>Діляться: {0} з {1}</value></data>
 <data name="Stats_MembersOnly" xml:space="preserve"><value>Ділитися статистикою тут можуть лише учасники групи.</value></data>
 <data name="Stats_Dota" xml:space="preserve"><value>Dota 2</value></data>
@@ -477,4 +477,10 @@
 <data name="Image_ErrorType" xml:space="preserve"><value>Можна використати лише зображення PNG, JPEG або WebP (.png, .jpg, .jpeg, .webp).</value></data>
 <data name="Image_ErrorRead" xml:space="preserve"><value>Цей файл не вдалося прочитати як зображення. Спробуйте інший.</value></data>
 <data name="Image_ErrorBig" xml:space="preserve"><value>Зображення завелике (понад 20 МБ).</value></data>
+<data name="Stats_Lol" xml:space="preserve"><value>League of Legends</value></data>
+<data name="Stats_SourceLol" xml:space="preserve"><value>З Riot API: ранг у кожній черзі, останні 20 матчів і майстерність чемпіонів. Спільні ігри — матчі, які зіграли двоє чи більше учасників за останні два тижні.</value></data>
+<data name="Stats_RiotOff" xml:space="preserve"><value>Статистику League of Legends вимкнено: у бота немає ключа Riot API.</value></data>
+<data name="Stats_NoRiot" xml:space="preserve"><value>Акаунт Riot ще не прив'язано.</value></data>
+<data name="Stats_NoLolProfile" xml:space="preserve"><value>На цьому сервері немає профілю League of Legends.</value></data>
+<data name="Stats_ErrorLol" xml:space="preserve"><value>Не вдалося зв'язатися з Riot. Спробуємо знову незабаром.</value></data>
 </root>

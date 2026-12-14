@@ -78,7 +78,7 @@
 <data name="Games_Undo" xml:space="preserve"><value>Отменить</value></data>
 <data name="Games_MarksSaved" xml:space="preserve"><value>Отметки сохранены ({0})</value></data>
 <data name="Games_NothingChanged" xml:space="preserve"><value>Нет изменений</value></data>
-<data name="Guide_stats_Body" xml:space="preserve"><value>Группы, играющие в Dota 2 или CS2, имеют вкладку «Статистика» с карточкой для каждого участника. Показ выключен, пока вы не включите «Показывать мою игровую статистику моим группам»; тогда он действует для всех ваших групп, а выключение удаляет сохранённую статистику и матчи. Карточки Dota 2 берутся из OpenDota и требуют включённого «Expose Public Match Data» в Dota 2: медаль, последние 30 дней, частые герои, самая частая роль (позиции из STRATZ, если у бота есть ключ, иначе линии), изменение медали с тех пор, как бот начал сохранять её ежедневно, оценка MMR по рейтинговым победам и поражениям (настоящий MMR не публичный), последние 20 матчей со средними показателями и с кем вы играете чаще всего. Карточки CS2 берутся из FACEIT (уровень, Elo, K/D, хедшоты, карты), если у бота есть ключ FACEIT. «Дуэты» показывают участников, которые больше всего играли в одной команде. Когда двое или больше участников, делящихся статистикой, играют один матч, он появляется в «Недавних совместных играх», а организатор может также публиковать эти итоги в канале группы. Бот обновляет карточки каждый час, а матчи — примерно каждые полчаса; «Обновить мою статистику» сразу перезагружает ваши. Если на странице «Мои игры» привязаны твинк-аккаунты, выберите, какие из них видят ваши группы: карточка для каждого аккаунта, все или ни одного. Карточки Dota 2 учитывают только рейтинговые матчи; «Недавние совместные игры» — все режимы. Каждая совместная игра также показывает весь матч: счёт, режим и всех игроков обеих команд с У/С/П, ценностью, GPM/XPM, добиваниями и уроном (Dota 2, из STRATZ или OpenDota) или ADR, хедшотами и MVP (CS2, из FACEIT); участники группы выделены. Игроки, скрывающие данные матчей, показаны без имени.</value></data>
+<data name="Guide_stats_Body" xml:space="preserve"><value>Группы, играющие в Dota 2 или CS2, имеют вкладку «Статистика» с карточкой для каждого участника. Показ выключен, пока вы не включите «Показывать мою игровую статистику моим группам»; тогда он действует для всех ваших групп, а выключение удаляет сохранённую статистику и матчи. Карточки Dota 2 берутся из OpenDota и требуют включённого «Expose Public Match Data» в Dota 2: медаль, последние 30 дней, частые герои, самая частая роль (позиции из STRATZ, если у бота есть ключ, иначе линии), изменение медали с тех пор, как бот начал сохранять её ежедневно, оценка MMR по рейтинговым победам и поражениям (настоящий MMR не публичный), последние 20 матчей со средними показателями и с кем вы играете чаще всего. Карточки CS2 берутся из FACEIT (уровень, Elo, K/D, хедшоты, карты), если у бота есть ключ FACEIT. «Дуэты» показывают участников, которые больше всего играли в одной команде. Когда двое или больше участников, делящихся статистикой, играют один матч, он появляется в «Недавних совместных играх», а организатор может также публиковать эти итоги в канале группы. Бот обновляет карточки каждый час, а матчи — примерно каждые полчаса; «Обновить мою статистику» сразу перезагружает ваши. Если на странице «Мои игры» привязаны твинк-аккаунты, выберите, какие из них видят ваши группы: карточка для каждого аккаунта, все или ни одного. Карточки Dota 2 учитывают только рейтинговые матчи; «Недавние совместные игры» — все режимы. Каждая совместная игра также показывает весь матч: счёт, режим и всех игроков обеих команд с У/С/П, ценностью, GPM/XPM, добиваниями и уроном (Dota 2, из STRATZ или OpenDota) или ADR, хедшотами и MVP (CS2, из FACEIT); участники группы выделены. Игроки, скрывающие данные матчей, показаны без имени. Карточки League of Legends берутся из Riot API для каждого аккаунта Riot, привязанного на странице «Мои игры» (Riot ID и сервер): ранг и LP в каждой очереди, последние 20 матчей с чемпионом, KDA, CS, обзором и предметами, самые частые чемпионы и мастерство; матчи, которые сыграли двое или больше участников, видны в «Совместных играх».</value></data>
 <data name="Games_Showing" xml:space="preserve"><value>Показано {0} из {1}</value></data>
 <data name="Games_LoadMore" xml:space="preserve"><value>Загрузить ещё {0}</value></data>
 <data name="Games_UseSearch" xml:space="preserve"><value>Воспользуйтесь поиском или фильтрами, чтобы найти остальные.</value></data>
@@ -115,4 +115,33 @@
 <data name="MyPlay_SavedOff" xml:space="preserve"><value>Сохранено: ваши игры не записываются</value></data>
 <data name="MyPlay_Hidden" xml:space="preserve"><value>{0} больше не считается</value></data>
 <data name="MyPlay_Unhidden" xml:space="preserve"><value>{0} снова считается</value></data>
+<data name="Games_Accounts_Title" xml:space="preserve"><value>Привязанные аккаунты</value></data>
+<data name="Games_Accounts_Help" xml:space="preserve"><value>Ваши игровые аккаунты на каждой платформе. Выберите платформу, чтобы посмотреть, добавить или убрать её аккаунты.</value></data>
+<data name="Games_Platform_Riot" xml:space="preserve"><value>Riot Games</value></data>
+<data name="Games_RiotHelp" xml:space="preserve"><value>Аккаунты Riot дают статистику League of Legends: ранг, матчи и мастерство чемпионов. Добавьте каждый аккаунт, на котором играете, с его сервером.</value></data>
+<data name="Games_RiotOff" xml:space="preserve"><value>Чтобы привязывать аккаунты Riot, в настройках бота нужен ключ Riot API. Обратитесь к владельцу бота.</value></data>
+<data name="Games_RiotNone" xml:space="preserve"><value>Аккаунты Riot ещё не привязаны.</value></data>
+<data name="Games_AddRiot" xml:space="preserve"><value>Добавить аккаунт Riot</value></data>
+<data name="Games_RiotId" xml:space="preserve"><value>Riot ID</value></data>
+<data name="Games_RiotIdHelp" xml:space="preserve"><value>Ваше имя и тег, например Faker#KR1. Его видно в Riot Client под именем профиля.</value></data>
+<data name="Games_Region" xml:space="preserve"><value>Сервер</value></data>
+<data name="Games_LinkRiot" xml:space="preserve"><value>Привязать аккаунт</value></data>
+<data name="Games_RiotLinked" xml:space="preserve"><value>{0} привязан.</value></data>
+<data name="Games_RiotShown" xml:space="preserve"><value>Ваши группы видят статистику этого аккаунта.</value></data>
+<data name="Games_RiotHidden" xml:space="preserve"><value>Статистика этого аккаунта скрыта от ваших групп.</value></data>
+<data name="Games_RiotStatsOn" xml:space="preserve"><value>Статистика показана</value></data>
+<data name="Games_RiotStatsOff" xml:space="preserve"><value>Статистика скрыта</value></data>
+<data name="Games_RiotMax" xml:space="preserve"><value>Вы привязали 5 аккаунтов Riot — это максимум.</value></data>
+<data name="Games_RiotSeeStats" xml:space="preserve"><value>Открыть вашу статистику League of Legends</value></data>
+<data name="Games_DiscordHelp" xml:space="preserve"><value>Аккаунты, подключённые к вашему профилю Discord. HappyMix читает их при входе или синхронизации и может привязать из них ваш Steam.</value></data>
+<data name="Games_DiscordNone" xml:space="preserve"><value>В вашем профиле Discord не найдено подключённого Steam.</value></data>
+<data name="Players_Err_RiotIdInput" xml:space="preserve"><value>Введите Riot ID в виде имя#тег, например Faker#KR1.</value></data>
+<data name="Players_Err_RiotRegion" xml:space="preserve"><value>Выберите свой сервер League of Legends.</value></data>
+<data name="Players_Err_RiotOff" xml:space="preserve"><value>Аккаунты Riot пока нельзя привязать: у бота нет ключа Riot API.</value></data>
+<data name="Players_Err_RiotTooMany" xml:space="preserve"><value>Можно привязать до 5 аккаунтов Riot. Сначала уберите один.</value></data>
+<data name="Players_Err_RiotUnavailable" xml:space="preserve"><value>Riot не ответил. Попробуйте через минуту.</value></data>
+<data name="Players_Err_RiotNotFound" xml:space="preserve"><value>Нет аккаунта Riot с таким Riot ID. Проверьте имя и тег после #.</value></data>
+<data name="Players_Err_RiotAlreadyYours" xml:space="preserve"><value>Этот аккаунт Riot уже привязан.</value></data>
+<data name="Players_Err_RiotTaken" xml:space="preserve"><value>Этот аккаунт Riot уже привязал кто-то другой.</value></data>
+<data name="Players_Err_RiotNotLinked" xml:space="preserve"><value>Этот аккаунт Riot не привязан к вам.</value></data>
 </root>
