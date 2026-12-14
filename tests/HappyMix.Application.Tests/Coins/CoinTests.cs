@@ -181,6 +181,37 @@ public sealed class CoinTests
         Assert.Empty(await fixture.Store.BetsAsync(Guild, true));
     }
 
+    [Fact]
+    public async Task SeriesThatCantBeSettledDontKeepNewerBetsWaiting()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true));
+        await fixture.Store.AddAsync(Guild, Ann, 1000, "activity", null, null, fixture.Clock.UtcNow, false);
+        EsportsMatch Series(long id, int hours) => new(id, $"Series {id}", fixture.Clock.UtcNow.AddHours(hours), "not_started", "Major", "Playoffs",
+            [new EsportsOpponent(100, "A"), new EsportsOpponent(200, "B")], [], [], null);
+        // Twelve older series the provider refuses, and a newer one that has finished.
+        for (long id = 1; id <= 12; id++)
+        {
+            Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, Series(id, 1), 100, 10))).IsSuccess);
+            fixture.Esports.Refused.Add(id);
+        }
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, Series(99, 2), 100, 50))).IsSuccess);
+        fixture.Clock.Advance(TimeSpan.FromHours(5));
+        fixture.Esports.Result = Series(99, 2) with { Status = "finished", WinnerId = 100 };
+
+        var paid = new List<CoinBet>();
+        for (int run = 0; run < 3 && paid.Count == 0; run++, fixture.Clock.Advance(TimeSpan.FromMinutes(5)))
+            paid.AddRange((await fixture.Sender.Send(new SettleBetsCommand())).Value);
+        Assert.Equal(99, Assert.Single(paid).MatchId);
+        Assert.Equal(12, (await fixture.Store.BetsAsync(Guild, true)).Count);
+
+        // Every due series gets its turn.
+        int[] due = Enumerable.Range(0, 13).ToArray();
+        var seen = Enumerable.Range(0, 13).SelectMany(step => CoinRules.InTurn(due, 10, fixture.Clock.UtcNow.AddMinutes(5 * step))).ToHashSet();
+        Assert.Equal(13, seen.Count);
+        Assert.Equal(due, CoinRules.InTurn(due, 20, fixture.Clock.UtcNow));
+    }
+
     private sealed class Fixture : IDisposable
     {
         public SqliteTestDatabase Database { get; private set; } = null!;
@@ -222,6 +253,10 @@ public sealed class CoinTests
         public IReadOnlyList<long> FollowedTeams(Esport game, GuildEsportsPreferences preferences) => [];
         public Task<EsportsTeamHistory> GetAsync(Esport game, long teamId, int count, CancellationToken cancellationToken) => throw new NotSupportedException();
         public Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) => Task.FromResult<EsportsBracket?>(null);
-        public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) => Task.FromResult(Result);
+        /// <summary>Series ids the provider refuses, as PandaScore does with an error status.</summary>
+        public HashSet<long> Refused { get; } = [];
+        public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) =>
+            Refused.Contains(matchId) ? throw new HttpRequestException("refused", null, System.Net.HttpStatusCode.Forbidden)
+                : Task.FromResult(Result is { } result ? result with { Id = matchId } : null);
     }
 }
