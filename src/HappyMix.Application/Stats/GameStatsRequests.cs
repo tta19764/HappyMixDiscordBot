@@ -381,9 +381,9 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
     {
         var accounts = await players.ListSteamAsync(command.UserId);
         var chosen = command.SteamIds.Where(id => accounts.Any(account => account.SteamId == id)).ToHashSet(StringComparer.Ordinal);
-        if (chosen.Count == 0)
+        if (chosen.Count == 0 && (await ShownRiotAsync(command.UserId)).Count == 0)
         {
-            // None: sharing off, like the switch.
+            // None and no Riot account shown: sharing off, like the switch.
             await store.SetSharingAsync(command.UserId, false, clock.UtcNow);
             await store.RemoveCachedAsync(command.UserId);
             await store.RemoveMatchesAsync(command.UserId);

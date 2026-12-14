@@ -259,6 +259,27 @@ public sealed class LolStatsTests
     }
 
     [Fact]
+    public async Task HidingEverySteamAccountKeepsLolShared()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        fixture.Riot.Add("Main", "EUW", "kai-main", Match("m1", 0, true, "Ahri", 5, 1, 5));
+        await fixture.Sender.Send(new LinkSteamCommand(Kai, "76561198000000001"));
+        await fixture.Sender.Send(new SetStatsSharingCommand(Kai, true));
+        await fixture.Sender.Send(new LinkRiotCommand(Kai, "Main#EUW", "euw1"));
+
+        // No Steam account picked, but a Riot account is shown: sharing stays on for League of Legends.
+        var mine = (await fixture.Sender.Send(new SetStatsAccountsCommand(Kai, []))).Value;
+        Assert.True(mine.Shares);
+        Assert.All(mine.Accounts, item => Assert.False(item.Show));
+        Assert.NotNull(Assert.Single(mine.Riot).Profile);
+
+        // With the Riot account hidden too, none means off.
+        await fixture.Sender.Send(new SetRiotStatsCommand(Kai, "kai-main", false));
+        mine = (await fixture.Sender.Send(new SetStatsAccountsCommand(Kai, []))).Value;
+        Assert.False(mine.Shares);
+    }
+
+    [Fact]
     public async Task GroupsWithBothGamesKeepTheirCardsApart()
     {
         using var fixture = await Fixture.CreateAsync();

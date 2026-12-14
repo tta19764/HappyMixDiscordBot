@@ -293,7 +293,7 @@ public sealed partial class DashboardController
             mine => text[mine.Shares ? "Stats_Shared" : "Stats_Unshared"].Value, $"/games/{guildId}#stats");
 
     /// <summary>
-    /// The sharing form: the plain switch, or (with several Steam accounts) the accounts to show, where none means off.
+    /// The sharing form: the plain switch, or (with several Steam accounts) the Steam accounts to show; none turns sharing off unless a Riot account is shown.
     /// </summary>
     private async Task<HappyMix.Application.Stats.MyStats> ShareStatsAsync(ulong userId, ulong guildId, bool share, bool pick, string[]? accounts) =>
         (pick
