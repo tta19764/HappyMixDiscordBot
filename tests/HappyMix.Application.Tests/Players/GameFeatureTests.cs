@@ -325,6 +325,8 @@ public sealed class GameFeatureTests
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(new PlayerGameTests.FakeSteam())
                 .AddSingleton<IGameStatsDirectory>(fixture.Stats)
+                .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Players.IRiotAccountStore>())
+                .AddSingleton<IRiotDirectory>(new LolStatsTests.FakeRiot())
                 .AddSingleton<IDotaMetaSource>(fixture.Source)
                 .AddSingleton<IDotaMetaPublisher>(new FakePublisher(fixture.Posted, fixture.RolePosts))
                 .AddSingleton<IHeroMetaSource>(fixture.Heroes)

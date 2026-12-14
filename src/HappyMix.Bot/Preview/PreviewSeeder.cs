@@ -103,6 +103,41 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             await coins.TakeUpToAsync(Guild, P(7), 150, "penalty", "Spamming #general", P(0), now.AddDays(-1), stoppingToken);
         }
 
+        // League of Legends: Riot accounts (answered by PreviewRiot), a LoL group, and Dota 2 with LoL on the Dota squad, so a
+        // group with both games shows the game switch. Sharing is turned on first, so linking fetches each card.
+        var riotAccounts = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IRiotAccountStore>();
+        if ((await riotAccounts.ListAsync(P(0))).Count == 0)
+        {
+            Seeding();
+            if (!ids.ContainsKey("League five"))
+            {
+                var organizer = new GroupActor(Guild, P(2), false);
+                await sender.Send(new CreateGroupCommand(organizer, "League five", "Sample League of Legends group of the local preview.", []), stoppingToken);
+                foreach (int member in new[] { 0, 5, 6, 9 })
+                {
+                    var token = Guid.NewGuid();
+                    await sender.Send(new InviteGroupMemberCommand(organizer, "League five", P(member), token), stoppingToken);
+                    await sender.Send(new ResolveGroupInviteCommand(new GroupActor(Guild, P(member), false), "League five", token, true), stoppingToken);
+                }
+                ids = (await sender.Send(new GetVisibleGroupsQuery(owner, false), stoppingToken)).Value!.ToDictionary(group => group.Name, group => group.Id);
+            }
+            // Added by the organizers, like on the dashboard.
+            await sender.Send(new AddGroupGameCommand(new GroupActor(Guild, P(2), false), ids["League five"], "League of Legends", null,
+                GroupGame.IgdbProvider, "115"), stoppingToken);
+            var dotaOrganizer = new GroupActor(Guild, P(3), false);
+            await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "Dota 2", "570"), stoppingToken);
+            await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "League of Legends", null, GroupGame.IgdbProvider, "115"), stoppingToken);
+            (int Person, string RiotId)[] linked =
+            [
+                (0, "HappyMid#EUW"), (0, "MixSmurf#EUW"), (2, "JungleDiff#EUW"), (5, "Supportive#EUW"), (6, "BotLaneKing#EUW"), (3, "Ancient#EUW"),
+                (10, "Roshan#EUW")
+            ];
+            foreach (int person in linked.Select(item => item.Person).Distinct())
+                await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
+            foreach (var (person, riotId) in linked)
+                await sender.Send(new Application.Players.LinkRiotCommand(P(person), riotId, "euw1", Guild), stoppingToken);
+        }
+
         // Last, as it's the slow part.
         var activity = services.GetRequiredService<IActivityStore>();
         if ((await activity.MembersAsync(Guild, null, stoppingToken)).Count == 0)

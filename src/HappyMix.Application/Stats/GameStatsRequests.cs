@@ -32,8 +32,9 @@ public sealed record PlayerStatsCard(ulong UserId, bool Shares, string? SteamId,
 public sealed record GroupStats(IReadOnlyList<StatsGame> Games, IReadOnlyList<PlayerStatsCard> Cards, bool YouShare, bool IsMember, bool SteamLinked,
     bool Cs2Enabled, DateTimeOffset Now)
 {
-    /// <summary>Members who share (a member with twink cards counts once).</summary>
-    public int Sharing => Cards.Where(card => card.Shares).Select(card => card.UserId).Distinct().Count();
+    /// <summary>Members who share (a member with twink cards or several Riot accounts counts once).</summary>
+    public int Sharing => Cards.Where(card => card.Shares).Select(card => card.UserId)
+        .Concat(LolCards.Where(card => card.Shares).Select(card => card.UserId)).Distinct().Count();
     public int MemberCount => Cards.Select(card => card.UserId).Distinct().Count();
     /// <summary>Matches two or more sharing members played together in the last two weeks, newest first.</summary>
     public IReadOnlyList<GroupRecap> Recaps { get; init; } = [];
@@ -48,6 +49,19 @@ public sealed record GroupStats(IReadOnlyList<StatsGame> Games, IReadOnlyList<Pl
     public IReadOnlyList<DotaDuo> Duos { get; init; } = [];
     /// <summary>Per sharing member: matches with at least one other member over <see cref="MatchRecaps.ShowFor"/>, per game.</summary>
     public IReadOnlyDictionary<(ulong UserId, StatsGame Game), WinRecord> WithGroup { get; init; } = new Dictionary<(ulong, StatsGame), WinRecord>();
+
+    /// <summary>
+    /// League of Legends cards (when the group plays it): one per shown Riot account of a sharing member, or one empty
+    /// card for everyone else.
+    /// </summary>
+    public IReadOnlyList<LolCard> LolCards { get; init; } = [];
+    /// <summary>League of Legends matches two or more sharing members played together, newest first.</summary>
+    public IReadOnlyList<LolTogether> LolGames { get; init; } = [];
+    public IReadOnlyDictionary<ulong, WinRecord> LolWithGroup { get; init; } = new Dictionary<ulong, WinRecord>();
+    /// <summary>Whether the viewer has linked a Riot account on My games.</summary>
+    public bool RiotLinked { get; init; }
+    /// <summary>Whether League of Legends cards can be fetched (a Riot API key is configured).</summary>
+    public bool RiotEnabled { get; init; }
 }
 
 public sealed record DotaDuo(ulong First, ulong Second, int Games, int Wins);
@@ -63,7 +77,19 @@ public sealed record GetGroupStatsQuery(GroupActor Actor, Guid GroupId) : IQuery
 public sealed record MyStats(bool Shares, string? SteamId, CachedStats? Dota, CachedStats? Cs2, bool Cs2Enabled)
 {
     public IReadOnlyList<AccountStats> Accounts { get; init; } = [];
+    /// <summary>Every linked Riot account, main first, with its League of Legends card.</summary>
+    public IReadOnlyList<RiotStats> Riot { get; init; } = [];
+    public bool RiotEnabled { get; init; }
 }
+
+/// <summary>One linked Riot account with its League of Legends card.</summary>
+public sealed record RiotStats(RiotAccount Account, CachedStats? Lol)
+{
+    public LolProfile? Profile => GameStats.Read<LolProfile>(Lol);
+}
+
+/// <summary>Fetches one Riot account's League of Legends card now (after linking it or showing it again).</summary>
+public sealed record FetchLolStatsCommand(ulong UserId, string Puuid, ulong? GuildId = null) : ICommand;
 
 /// <summary>One linked Steam account with whether its stats are shown and its cards.</summary>
 public sealed record AccountStats(SteamAccount Account, CachedStats? Dota, CachedStats? Cs2)
@@ -116,10 +142,12 @@ public static class GameStats
     /// <summary>The card games a group plays, from its Steam games.</summary>
     public static IReadOnlyList<StatsGame> GamesOf(IEnumerable<GroupGame> games)
     {
+        games = games.ToArray();
         var appIds = games.Select(game => game.SteamAppId).ToHashSet(StringComparer.Ordinal);
         var result = new List<StatsGame>();
         if (appIds.Contains(DotaAppId)) result.Add(StatsGame.Dota2);
         if (appIds.Contains(Cs2AppId)) result.Add(StatsGame.Cs2);
+        if (games.Any(game => LolStats.Is(game.Provider, game.ExternalId, game.Name))) result.Add(StatsGame.Lol);
         return result;
     }
 
@@ -217,9 +245,10 @@ public static class GameStats
 }
 
 internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStatsDirectory directory, IPlayerGameStore players, IAccountLinkStore accountLinks,
-    IClock clock, ISender sender, Microsoft.Extensions.Logging.ILogger<GameStatsHandlers> logger) :
+    IRiotAccountStore riotAccounts, IRiotDirectory riot, IClock clock, ISender sender, Microsoft.Extensions.Logging.ILogger<GameStatsHandlers> logger) :
     IQueryHandler<GetGroupStatsQuery, GroupStats>, IQueryHandler<GetMyStatsQuery, MyStats>, ICommandHandler<SetStatsSharingCommand, MyStats>,
-    ICommandHandler<RefreshGameStatsCommand, int>, ICommandHandler<RefreshMyStatsCommand, MyStats>, ICommandHandler<SetStatsAccountsCommand, MyStats>
+    ICommandHandler<RefreshGameStatsCommand, int>, ICommandHandler<RefreshMyStatsCommand, MyStats>, ICommandHandler<SetStatsAccountsCommand, MyStats>,
+    ICommandHandler<FetchLolStatsCommand>
 {
     private static readonly ErrorDescriptor NotFound = new("Stats.NotFound", "That group doesn't exist or you don't have access to it.");
 
@@ -238,16 +267,31 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         var cards = new List<PlayerStatsCard>();
         foreach (ulong member in members)
         {
-            // One card per shown account (main first); a member who doesn't share, or shows no account, gets one empty card.
+            // One card per shown account (main first); a member who doesn't share, or shows no account, gets one empty card
+            // (a sharing member without a Steam account, who may share League of Legends only, reads "no Steam account").
             var shown = sharing.Contains(member) ? await ShownAsync(member) : [];
             if (shown.Count == 0)
-                cards.Add(new PlayerStatsCard(member, false, null, null, null));
+                cards.Add(new PlayerStatsCard(member, sharing.Contains(member) && (await players.ListSteamAsync(member)).Count == 0, null, null, null));
             foreach (var account in shown)
                 cards.Add(new PlayerStatsCard(member, true, account.SteamId,
                     cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Dota2),
                     cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Cs2))
                 { IsMain = account.IsMain, Label = account.Label });
         }
+
+        // League of Legends: one card per shown Riot account; members without one get an empty card.
+        var lolCards = new List<LolCard>();
+        if (games.Contains(StatsGame.Lol))
+            foreach (ulong member in members)
+            {
+                bool shares = sharing.Contains(member);
+                var shown = shares ? await ShownRiotAsync(member) : [];
+                if (shown.Count == 0)
+                    lolCards.Add(new LolCard(member, shares, null, null));
+                foreach (var account in shown)
+                    lolCards.Add(new LolCard(member, true, account, cached[(member, account.Puuid)].FirstOrDefault(item => item.Game == StatsGame.Lol)));
+            }
+        var lolGames = LolStats.Together(lolCards);
 
         // Sharing and Steam belong to the Discord account itself, like My games.
         ulong viewer = query.Actor.UserId;
@@ -267,7 +311,12 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             PostDigest = await store.GetDigestChannelAsync(query.Actor.GuildId, query.GroupId),
             CanManage = detail.Summary.CanManage,
             Duos = GameStats.Duos(cards),
-            WithGroup = GameStats.WithGroup(together)
+            WithGroup = GameStats.WithGroup(together),
+            LolCards = lolCards,
+            LolGames = lolGames.Where(match => now - match.StartedAt < MatchRecaps.ShowFor).ToArray(),
+            LolWithGroup = LolStats.WithGroup(lolGames.Where(match => now - match.StartedAt < MatchRecaps.ShowFor)),
+            RiotLinked = (await riotAccounts.ListAsync(viewer)).Count > 0,
+            RiotEnabled = riot.Enabled
         };
     }
 
@@ -289,16 +338,52 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
                 await players.SaveSteamAsync(account with { ShowStats = true });
         foreach (var account in await ShownAsync(command.UserId))
             await FetchAsync(command.UserId, account.SteamId, command.GuildId, cancellationToken);
+        var riotLinked = await riotAccounts.ListAsync(command.UserId);
+        if (riotLinked.Count > 0 && riotLinked.All(account => !account.ShowStats))
+            foreach (var account in riotLinked)
+                await riotAccounts.SaveAsync(account with { ShowStats = true });
+        foreach (var account in await ShownRiotAsync(command.UserId))
+            await FetchLolAsync(account, command.GuildId, cancellationToken);
         return await MineAsync(command.UserId);
+    }
+
+    public async Task<Result> Handle(FetchLolStatsCommand command, CancellationToken cancellationToken)
+    {
+        if ((await riotAccounts.ListAsync(command.UserId)).FirstOrDefault(account => account.Puuid == command.Puuid) is not { } account)
+            return Result.Failure(new ErrorDescriptor("Players.RiotNotLinked", "That Riot account isn’t linked to you."));
+        await FetchLolAsync(account, command.GuildId, cancellationToken);
+        return Result.Success();
+    }
+
+    /// <summary>The person's Riot accounts whose stats are shown, main first.</summary>
+    private async Task<IReadOnlyList<RiotAccount>> ShownRiotAsync(ulong userId) =>
+        (await riotAccounts.ListAsync(userId)).Where(account => account.ShowStats).ToArray();
+
+    /// <summary>
+    /// Fetches one Riot account's card. Matches already on the previous card aren't asked for again; the fresh ones are
+    /// added to them, so the card keeps the last <see cref="LolStats.KeptMatches"/>.
+    /// </summary>
+    private async Task<int> FetchLolAsync(RiotAccount account, ulong? guildId, CancellationToken cancellationToken)
+    {
+        if (!riot.Enabled)
+            return 0;
+        var now = clock.UtcNow;
+        var previous = (await store.ListCachedAsync([account.UserId])).Where(item => item.SteamId == account.Puuid).ToArray();
+        var before = GameStats.Read<LolProfile>(previous.FirstOrDefault(item => item.Game == StatsGame.Lol));
+        var fetch = await riot.GetLolAsync(account.Puuid, account.Region, before, cancellationToken);
+        if (fetch.Profile is { } fresh)
+            fetch = fetch with { Profile = fresh with { Matches = LolStats.Merge(fresh.Matches, before?.Matches) } };
+        await SaveAsync(account.UserId, account.Puuid, guildId, StatsGame.Lol, fetch, previous, now);
+        return 1;
     }
 
     public async Task<Result<MyStats>> Handle(SetStatsAccountsCommand command, CancellationToken cancellationToken)
     {
         var accounts = await players.ListSteamAsync(command.UserId);
         var chosen = command.SteamIds.Where(id => accounts.Any(account => account.SteamId == id)).ToHashSet(StringComparer.Ordinal);
-        if (chosen.Count == 0)
+        if (chosen.Count == 0 && (await ShownRiotAsync(command.UserId)).Count == 0)
         {
-            // None: sharing off, like the switch.
+            // None and no Riot account shown: sharing off, like the switch.
             await store.SetSharingAsync(command.UserId, false, clock.UtcNow);
             await store.RemoveCachedAsync(command.UserId);
             await store.RemoveMatchesAsync(command.UserId);
@@ -341,6 +426,13 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             await FetchAsync(command.UserId, account.SteamId, command.GuildId, cancellationToken);
             any = true;
         }
+        foreach (var account in await ShownRiotAsync(command.UserId))
+        {
+            var card = cards.FirstOrDefault(card => card.SteamId == account.Puuid && card.Game == StatsGame.Lol);
+            if (card is not null && card.Status != StatsStatus.Error && now - card.FetchedAt < GameStats.RefreshAfter)
+                continue;
+            await FetchLolAsync(account, command.GuildId, cancellationToken);
+        }
         if (any)
             await sender.Send(new RefreshPlayerMatchesCommand(command.UserId, command.GuildId), cancellationToken);
         return await MineAsync(command.UserId);
@@ -361,12 +453,30 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
                     || directory.Cs2Enabled && GameStats.IsStale(cards.FirstOrDefault(card => card.Game == StatsGame.Cs2), now))
                     accounts.Add((user, account.SteamId, cards.Select(card => (DateTimeOffset?)card.FetchedAt).Min()));
             }
+        // Riot accounts take turns with Steam accounts by the age of their card.
+        var lol = new List<(RiotAccount Account, DateTimeOffset? Oldest)>();
+        if (riot.Enabled)
+            foreach (ulong user in sharers)
+                foreach (var account in await ShownRiotAsync(user))
+                {
+                    var card = cached[(user, account.Puuid)].FirstOrDefault(item => item.Game == StatsGame.Lol);
+                    if (GameStats.IsStale(card, now))
+                        lol.Add((account, card?.FetchedAt));
+                }
+        var queue = accounts.Select(item => (Steam: item.SteamId, User: item.User, Riot: (RiotAccount?)null, item.Oldest))
+            .Concat(lol.Select(item => (Steam: "", User: item.Account.UserId, Riot: (RiotAccount?)item.Account, item.Oldest)))
+            .OrderBy(item => item.Oldest ?? DateTimeOffset.MinValue).Take(Math.Max(1, command.Limit)).ToArray();
         int fetched = 0;
-        foreach (var (user, steamId, _) in accounts.OrderBy(item => item.Oldest ?? DateTimeOffset.MinValue).Take(Math.Max(1, command.Limit)))
+        foreach (var (steamId, user, riotAccount, _) in queue)
         {
+            if (riotAccount is not null)
+            {
+                fetched += await FetchLolAsync(riotAccount, null, cancellationToken);
+                continue;
+            }
             // Without an OpenDota key the day's budget is shared with Refresh clicks; the rest waits for tomorrow.
             if (!directory.BackgroundBudgetLeft)
-                break;
+                continue;
             fetched += await FetchAsync(user, steamId, null, cancellationToken);
         }
         return fetched;
@@ -444,6 +554,11 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         bool shares = (await store.ListSharingAsync([userId])).Contains(userId);
         // The single-card fields (Discord /stats, older callers) follow the first shown account, or the main one.
         var first = accounts.FirstOrDefault(account => shares && account.Show) ?? accounts.FirstOrDefault();
-        return new MyStats(shares, first?.SteamId, first?.Dota, first?.Cs2, directory.Cs2Enabled) { Accounts = accounts };
+        var riotLinked = (await riotAccounts.ListAsync(userId))
+            .Select(account => new RiotStats(account, cached.FirstOrDefault(item => item.SteamId == account.Puuid && item.Game == StatsGame.Lol))).ToArray();
+        return new MyStats(shares, first?.SteamId, first?.Dota, first?.Cs2, directory.Cs2Enabled)
+        {
+            Accounts = accounts, Riot = riotLinked, RiotEnabled = riot.Enabled
+        };
     }
 }

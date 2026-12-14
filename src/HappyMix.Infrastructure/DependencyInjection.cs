@@ -97,6 +97,13 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("STRATZ_API");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IGameFeatureStore, SqliteGameFeatureStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Players.IRiotAccountStore, SqliteRiotAccountStore>();
+        services.AddHttpClient(HappyMix.Infrastructure.Stats.RiotDirectory.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
+        });
+        services.AddSingleton<HappyMix.Application.Abstractions.Stats.IRiotDirectory, HappyMix.Infrastructure.Stats.RiotDirectory>();
         services.AddHttpClient(HappyMix.Infrastructure.Steam.SteamDirectory.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(10);

@@ -23,7 +23,10 @@
     bool several = mine.Accounts.Count > 1;
 }
 @* The viewer's own Dota 2 and CS2 cards and the sharing switch: the same data and switch as every group's Stats tab. *@
-<partial name="_StatsShare" model="new StatsShareModel(Model.ShareUrl, mine.Shares, mine.Accounts.Select(item => item.Account).ToArray())" />
+@if (Model.ShowShare)
+{
+    <partial name="_StatsShare" model="new StatsShareModel(Model.ShareUrl, mine.Shares, mine.Accounts.Select(item => item.Account).ToArray())" />
+}
 @if (mine.SteamId is null)
 {
     <p class="hm-help hm-stats__hint">@DashboardIcons.Render("info")<span>@T["Stats_LinkSteam"] <a href="/games/@Model.GuildId#steam">@T["Games_Title"]</a></span></p>

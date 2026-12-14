@@ -52,7 +52,7 @@
         </div>
         <div class="hm-row" style="gap: var(--hm-space-2)">
             <span class="hm-badge">@T["Stats_Sharing", stats.Sharing, stats.MemberCount]</span>
-            @if (stats.YouShare && stats.SteamLinked)
+            @if (stats.YouShare && (stats.SteamLinked || stats.RiotLinked))
             {
                 <form method="post" action="@Model.Url/stats/refresh" asp-antiforgery="false">
                     @Html.AntiForgeryToken()
@@ -76,7 +76,11 @@
             </label>
             <button class="hm-btn hm-btn--primary">@T["Save"]</button>
         </form>
-        @if (!stats.SteamLinked)
+        @if (!stats.RiotLinked && stats.Games.Contains(StatsGame.Lol))
+        {
+            <p class="hm-help hm-stats__hint">@DashboardIcons.Render("info")<span>@T["Stats_LinkRiot"] <a href="/games/@Model.GuildId?platform=riot#accounts">@T["Games_Title"]</a></span></p>
+        }
+        @if (!stats.SteamLinked && stats.Games.Any(game => game != StatsGame.Lol))
         {
             <p class="hm-help hm-stats__hint">@DashboardIcons.Render("info")<span>@T["Stats_LinkSteam"] <a href="/games/@Model.GuildId#steam">@T["Games_Title"]</a></span></p>
         }
@@ -93,12 +97,12 @@
             {
                 string id = "stats-game-" + game.ToString().ToLowerInvariant();
                 <input type="radio" name="stats-game" id="@id" value="@game" checked="@(game == stats.Games[0])" class="hm-sr-only" data-stats-switch>
-                <label for="@id">@T[game == StatsGame.Dota2 ? "Stats_Dota" : "Stats_Cs2"]</label>
+                <label for="@id">@T[game switch { StatsGame.Dota2 => "Stats_Dota", StatsGame.Lol => "Stats_Lol", _ => "Stats_Cs2" }]</label>
             }
         </div>
     }
 
-    @foreach (var game in stats.Games)
+    @foreach (var game in stats.Games.Where(game => game != StatsGame.Lol))
     {
         bool dota = game == StatsGame.Dota2;
         <div class="hm-stats__game hm-stats__game--@game.ToString().ToLowerInvariant()" aria-label="@T[dota ? "Stats_Dota" : "Stats_Cs2"]">
@@ -491,6 +495,11 @@
                 }
             </div>
         </div>
+    }
+
+    @if (stats.Games.Contains(StatsGame.Lol))
+    {
+        <partial name="_GroupLolStats" model="Model" />
     }
 
     @if (stats.CanManage)

@@ -360,4 +360,9 @@
 <data name="Dota_GamesTitle" xml:space="preserve"><value>Мои последние 20 игр</value></data>
 <data name="Dota_GamesLead" xml:space="preserve"><value>Ваши последние игры Dota 2 всех типов. Фильтр показывает только рейтинговые, обычные, турбо или другие игры. Обновляется вместе с карточкой статистики.</value></data>
 <data name="Dota_GamesEmpty" xml:space="preserve"><value>Игр пока нет. Включите показ статистики на вкладке «Ваша игровая статистика» или нажмите там «Обновить мою статистику».</value></data>
+<data name="Features_StatusRiotOff" xml:space="preserve"><value>Нужен ключ Riot API</value></data>
+<data name="Features_StatusNoRiot" xml:space="preserve"><value>Аккаунт Riot не привязан</value></data>
+<data name="Features_StatusRiot" xml:space="preserve"><value>Аккаунты Riot: {0}</value></data>
+<data name="Feature_matches" xml:space="preserve"><value>Матчи</value></data>
+<data name="Feature_mastery" xml:space="preserve"><value>Мастерство</value></data>
 </root>

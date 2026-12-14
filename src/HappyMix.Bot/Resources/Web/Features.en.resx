@@ -360,4 +360,9 @@
 <data name="Dota_GamesTitle" xml:space="preserve"><value>My last 20 games</value></data>
 <data name="Dota_GamesLead" xml:space="preserve"><value>Your last Dota 2 games of every kind. Use the chips to show only ranked, unranked, Turbo or other games. Updated with your stats card.</value></data>
 <data name="Dota_GamesEmpty" xml:space="preserve"><value>No games yet. Share your stats on the Your game stats tab, or press Refresh me there.</value></data>
+<data name="Features_StatusRiotOff" xml:space="preserve"><value>Needs a Riot API key</value></data>
+<data name="Features_StatusNoRiot" xml:space="preserve"><value>No Riot account linked</value></data>
+<data name="Features_StatusRiot" xml:space="preserve"><value>Riot accounts: {0}</value></data>
+<data name="Feature_matches" xml:space="preserve"><value>Matches</value></data>
+<data name="Feature_mastery" xml:space="preserve"><value>Mastery</value></data>
 </root>

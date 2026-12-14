@@ -31,7 +31,7 @@
 }
 
 <header class="hm-gamehead">
-    <img src="@Model.Game.Art" alt="" width="230" height="107" data-game-art data-art-fallback="@HappyMix.Bot.Services.SteamArt.Fallback(Model.Game.AppId)">
+    <img src="@Model.Game.Art" alt="" width="230" height="107" data-game-art data-art-fallback="@Model.Game.ArtFallback">
     <div>
         <a class="hm-gamehead__back" href="@url">@DashboardIcons.Render("back")@T["Features_AllGames"]</a>
         <h2 class="hm-gamehead__name">@Model.Game.Name</h2>
