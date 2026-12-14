@@ -1,7 +1,10 @@
 namespace HappyMix.Application.Abstractions.Stats;
 
-/// <summary>Games with stats cards. A group gets a card game when its games include that Steam app.</summary>
-public enum StatsGame { Dota2, Cs2 }
+/// <summary>
+/// Games with stats cards. A group gets a card game when its games include that Steam app (or, for League of Legends,
+/// that IGDB game). Dota 2 and CS2 cards are per Steam account; League of Legends cards are per Riot account.
+/// </summary>
+public enum StatsGame { Dota2, Cs2, Lol }
 
 /// <summary>Why a card has no numbers: shown to the owner as a fix, to others as a plain state.</summary>
 public enum StatsStatus
@@ -71,7 +74,7 @@ public sealed record Cs2Profile(string FaceitId, string Nickname, int? Level, in
 /// </summary>
 public sealed record CachedStats(ulong UserId, StatsGame Game, StatsStatus Status, string? Payload, DateTimeOffset FetchedAt, string? Reason = null)
 {
-    /// <summary>The Steam account the card is for: the main account or a twink.</summary>
+    /// <summary>The account the card is for: a SteamID64 (Dota 2, CS2) or a Riot puuid (League of Legends).</summary>
     public string? SteamId { get; init; }
 
     /// <summary>

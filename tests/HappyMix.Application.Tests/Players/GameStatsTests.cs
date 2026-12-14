@@ -172,7 +172,7 @@ public sealed class GameStatsTests
     public void GroupsGetCardsForTheirGamesAndIdsConvert()
     {
         Guid group = Guid.NewGuid();
-        Assert.Equal([StatsGame.Dota2, StatsGame.Cs2], GameStats.GamesOf([
+        Assert.Equal([StatsGame.Dota2, StatsGame.Cs2, StatsGame.Lol], GameStats.GamesOf([
             new GroupGame(Guid.NewGuid(), group, "Counter-Strike 2", GroupGame.SteamProvider, "730"),
             new GroupGame(Guid.NewGuid(), group, "Dota 2", GroupGame.SteamProvider, "570"),
             new GroupGame(Guid.NewGuid(), group, "League of Legends", GroupGame.IgdbProvider, "115")]));
@@ -675,6 +675,8 @@ public sealed class GameStatsTests
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(new PlayerGameTests.FakeSteam())
                 .AddSingleton<IGameStatsDirectory>(fixture.Stats)
+                .AddSingleton(storage.GetRequiredService<IRiotAccountStore>())
+                .AddSingleton<IRiotDirectory>(new LolStatsTests.FakeRiot())
                 .AddSingleton<IRecapPublisher>(fixture.Posted)
                 .AddApplication().BuildServiceProvider();
             return fixture;
