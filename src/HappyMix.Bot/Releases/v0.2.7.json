@@ -1,0 +1,20 @@
+{
+  "en": [
+    "**v0.2.7 · League of Legends**\nLink your Riot accounts and share League of Legends stats with your groups, next to Dota 2 and CS2.",
+    "**Riot accounts**\nOn **My games → Accounts**, pick **Riot Games** and add up to 5 Riot IDs (like Name#EUW) with their server. Choose your main account and which accounts your groups see. Steam, Riot Games and Discord accounts now each have their own tab.",
+    "**League of Legends stats**\nThe new League of Legends page shows your rank and LP for Solo/Duo and Flex, recent form, KDA, CS, vision and damage per minute, your main role, most played champions, the last 20 matches with items and mastery. My games has a Dota 2 / CS2 / League of Legends switcher.",
+    "**Groups**\nGroups that play League of Legends get a card for each sharing member and a list of games played together. Groups that play both Dota 2 and League of Legends switch between them, so the stats never mix. Hiding all your Steam accounts no longer stops sharing your League of Legends stats."
+  ],
+  "uk": [
+    "**v0.2.7 · League of Legends**\nПід'єднайте акаунти Riot і показуйте статистику League of Legends своїм групам поруч із Dota 2 та CS2.",
+    "**Акаунти Riot**\nУ **Мої ігри → Акаунти** оберіть **Riot Games** і додайте до 5 Riot ID (наприклад, Name#EUW) з їхнім сервером. Оберіть основний акаунт і те, які акаунти бачать ваші групи. Акаунти Steam, Riot Games і Discord тепер мають окремі вкладки.",
+    "**Статистика League of Legends**\nНова сторінка League of Legends показує ранг і LP у Solo/Duo та Flex, останню форму, KDA, CS, обзор і шкоду за хвилину, основну роль, найчастіших чемпіонів, останні 20 матчів із предметами та майстерність. У «Моїх іграх» є перемикач Dota 2 / CS2 / League of Legends.",
+    "**Групи**\nГрупи, що грають у League of Legends, отримують картку для кожного учасника, який ділиться статистикою, і список спільних ігор. Групи, що грають і в Dota 2, і в League of Legends, перемикаються між ними, тож статистика не змішується. Якщо приховати всі акаунти Steam, статистика League of Legends більше не зникає."
+  ],
+  "ru": [
+    "**v0.2.7 · League of Legends**\nПодключите аккаунты Riot и показывайте статистику League of Legends своим группам рядом с Dota 2 и CS2.",
+    "**Аккаунты Riot**\nВ **Мои игры → Аккаунты** выберите **Riot Games** и добавьте до 5 Riot ID (например, Name#EUW) с их сервером. Выберите основной аккаунт и то, какие аккаунты видят ваши группы. У аккаунтов Steam, Riot Games и Discord теперь отдельные вкладки.",
+    "**Статистика League of Legends**\nНовая страница League of Legends показывает ранг и LP в Solo/Duo и Flex, последнюю форму, KDA, CS, обзор и урон в минуту, основную роль, самых частых чемпионов, последние 20 матчей с предметами и мастерство. В «Моих играх» есть переключатель Dota 2 / CS2 / League of Legends.",
+    "**Группы**\nГруппы, играющие в League of Legends, получают карточку для каждого участника, который делится статистикой, и список совместных игр. Группы, играющие и в Dota 2, и в League of Legends, переключаются между ними, так что статистика не смешивается. Если скрыть все аккаунты Steam, статистика League of Legends больше не пропадает."
+  ]
+}
