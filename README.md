@@ -416,6 +416,14 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.7 League of Legends stats
+
+- Riot accounts (`RiotAccounts` table, migration `AddRiotAccounts`, `IRiotAccountStore`, `RiotAccountRequests.cs`): up to `LolStats.MaxAccounts` = 5 per person, Riot ID + server (15 platforms in `LolStats.Regions`), main account and per-account visibility.
+- `RiotDirectory` reads `Riot:ApiKey` (env `Riot__ApiKey`) and calls account-v1, summoner-v4, league-v4, champion-mastery-v4 and match-v5; champion names come from Data Dragon. Without a key, linking is off. Cards are cached in `GameStatsCache` with `Game = Lol` (the puuid in `SteamId`), keep the last 20 matches and refresh with the Steam cards.
+- Dashboard: My games has Steam / Riot Games / Discord account tabs and a Dota 2 / CS2 / LoL stats switcher; `/game-features/{guild}/league-of-legends` (`LeagueOfLegends.cshtml`) has stats, matches and mastery tabs; groups show `_GroupLolStats` beside the Dota 2/CS2 panel.
+- `SetStatsAccountsCommand` with no Steam account picked keeps sharing on while a Riot account is shown.
+- Preview: `PreviewRiot` fakes the Riot API; `PreviewSeeder` adds the "League five" group and LoL to "Dota squad".
+
 ### v0.2.6 no negative coins, many bets, coin votes, penalty appeals, guest invites
 
 - Migration `ZeroNegativeCoins` adds one `adjust` entry per negative balance; `ICoinStore.TakeUpToAsync` takes `MIN(amount, balance)` in one INSERT, so penalties never go below zero (`PenalizeCommand` returns what was taken).
