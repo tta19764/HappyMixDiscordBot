@@ -416,6 +416,17 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.11 Steam inventory value and price alerts
+
+- Inventory page (`/inventory/{guild}`, Me group; `/inventory/{guild}/{member}` for members who share): CS2 (730) and Dota 2 (570) items of every verified Steam account of the member (twinks included) priced from the Steam Community Market, with item pictures, per-game totals, day/week/month change, a daily value chart, items list, account read states and the server board of sharing members.
+- `SteamMarket` reads `steamcommunity.com/inventory/{id}/{app}/2` (up to 3 pages of 2000), `market/priceoverview` (`currency=1`, lowest listing, else median) and `market/listings/{app}/{name}/render` (pictures of alert items nobody holds). Calls are spaced (5 s inventories, 4 s market) and paused 15 minutes after a 429.
+- `SteamInventoryJob` (every 10 minutes) sends `RefreshInventoriesCommand`: up to 6 due inventory reads (12 h, 1 h after a failure), 20 due prices (alert items after 1 h first, then never priced, then older than 24 h) and 5 picture lookups; saves each member's value for the UTC day and returns price alerts.
+- Currencies: USD, EUR, UAH per member (`SetInventoryCurrencyCommand`, POST `/inventory/{guild}/currency`). Prices stay in USD; `NbuExchangeRates` reads bank.gov.ua rates at most twice a day and the page converts. Alert targets keep the currency they were set in.
+- Price alerts (`AddPriceWatchCommand`, up to 25, POST `/inventory/{guild}/watch`, `/watch/remove`): a DM with an embed (item picture, market link) and a `PriceAlert` bell notice once the price is at or under the target; armed again after the price goes back above it.
+- Sharing (`SetInventorySharingCommand`, POST `/inventory/{guild}/share`): off by default; others get a redirect while it's off. Alerts are never shown to others.
+- Migration `AddSteamInventory`: `InventoryScans`, `InventoryItems`, `MarketPrices` (cents), `InventorySnapshots`, `InventoryUsers`, `ExchangeRates`, `ItemIcons`, `PriceWatches`.
+- Preview: `PreviewSteamMarket` answers inventories, prices, listings and NBU rates from a made-up catalog; pictures at `/preview/items/{n}.svg`; seeded 45 days of values, a private inventory, an unproven twink, three sharing members and two alerts (one already under target, so the first run DMs the preview outbox).
+
 ### v0.2.10 voice heat map and suggested hours
 
 - `VoiceHabitTracker` (hosted, with activity tracking on) samples voice channels every minute: weight 1 with another unmuted person, playing or streaming; 0.5 alone and quiet; 0 in the member's "I work in voice" hours, deafened or in the AFK channel. `VoiceSampler` holds muted minutes and drops them after `VoiceHabits.MuteGrace` = 30 minutes. Minutes go to `VoiceHours` (migration `AddVoiceHabits`, also `VoiceWorkHours` and `VoiceSuggestions`) through `IVoiceHabitStore`.
