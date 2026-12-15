@@ -138,6 +138,30 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 await sender.Send(new Application.Players.LinkRiotCommand(P(person), riotId, "euw1", Guild), stoppingToken);
         }
 
+        // Dota 2: Steam accounts with saved cards (no OpenDota in the preview), so the Members tab and group cards have data.
+        var steamPlayers = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>();
+        var statsStore = services.GetRequiredService<HappyMix.Application.Abstractions.Stats.IGameStatsStore>();
+        if ((await steamPlayers.ListSteamAsync(P(1))).Count == 0)
+        {
+            Seeding();
+            var seededAt = DateTimeOffset.UtcNow;
+            (int Person, int RankTier, int? Leaderboard)[] dotaPlayers = [(1, 54, null), (3, 71, null), (4, 45, null), (7, 80, 912), (0, 62, null)];
+            foreach (var (person, rankTier, leaderboard) in dotaPlayers)
+            {
+                await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
+                string steamId = (76561198000100000L + person).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+                var profile = PreviewDota(person, rankTier, leaderboard, seededAt);
+                await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,
+                    HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
+                    System.Text.Json.JsonSerializer.Serialize(profile, HappyMix.Application.Stats.GameStats.Json), seededAt)
+                {
+                    SteamId = steamId,
+                    SucceededAt = seededAt
+                });
+            }
+        }
+
         // Last, as it's the slow part.
         var activity = services.GetRequiredService<IActivityStore>();
         if ((await activity.MembersAsync(Guild, null, stoppingToken)).Count == 0)
@@ -169,4 +193,37 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Preview: sample data ready")]
     private static partial void LogSeeded(ILogger logger);
+
+    private static readonly (int Id, string Name, string Key)[] PreviewHeroes =
+    [
+        (1, "Anti-Mage", "antimage"), (8, "Juggernaut", "juggernaut"), (11, "Shadow Fiend", "nevermore"), (14, "Pudge", "pudge"),
+        (26, "Lion", "lion"), (74, "Invoker", "invoker"), (86, "Rubick", "rubick"), (129, "Mars", "mars")
+    ];
+
+    /// <summary>A made-up but steady Dota 2 card: medal, the last 30 days, top heroes and 20 games of every kind.</summary>
+    private static HappyMix.Application.Abstractions.Stats.DotaProfile PreviewDota(int person, int rankTier, int? leaderboard, DateTimeOffset now)
+    {
+        static string Image(string key) => $"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/{key}.png";
+        string[] kinds = ["ranked", "ranked", "normal", "turbo", "ranked", "other"];
+        var games = Enumerable.Range(0, 20).Select(index =>
+        {
+            var hero = PreviewHeroes[(person * 3 + index) % PreviewHeroes.Length];
+            bool won = (person + index) % 3 != 0;
+            int seed = person * 31 + index * 7;
+            return new HappyMix.Application.Abstractions.Stats.DotaGame(8_100_000_000L + person * 1000 + index, now.AddHours(-5 - index * 11), 1800 + seed * 13 % 1500,
+                won, hero.Name, Image(hero.Key), 2 + seed % 12, 1 + seed % 9, 4 + seed % 15, 380 + seed % 300, 450 + seed % 350, kinds[index % kinds.Length], null,
+                index % 4 == 0);
+        }).ToArray();
+        int wins = games.Count(game => game.Won);
+        var heroes = games.GroupBy(game => game.Hero).Select(group => (Name: group.Key!, Games: group.Count(), Wins: group.Count(game => game.Won),
+            Image: group.First().Image)).OrderByDescending(hero => hero.Games).Take(3)
+            .Select(hero => new HappyMix.Application.Abstractions.Stats.DotaHero(PreviewHeroes.First(item => item.Name == hero.Name).Id, hero.Name, hero.Image,
+                hero.Games * 3, hero.Wins * 3)).ToArray();
+        return new HappyMix.Application.Abstractions.Stats.DotaProfile(100000 + person, "PreviewPlayer" + person, rankTier, leaderboard, wins * 2, (20 - wins) * 2, heroes)
+        {
+            Recent = new HappyMix.Application.Abstractions.Stats.DotaRecent(20, wins, string.Concat(games.Take(10).Select(game => game.Won ? "W" : "L")), 1,
+                games.Average(game => game.Kills), games.Average(game => game.Deaths), games.Average(game => game.Assists), 520, 610, 15, 10, 5, 3, 12, 8),
+            Games = games
+        };
+    }
 }
