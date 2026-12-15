@@ -244,6 +244,7 @@ public static class DashboardIcons
         ["alert"] = ["M12 4l9 16H3z", "M12 10v4", "M12 17v1"],
         ["coin"] = ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.8.8-2.8 1.9s1.1 1.6 2.8 1.9 2.8.9 2.8 2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4", "M12 6.5v1.5", "M12 16v1.5"],
         ["trophy"] = ["M7 4h10v6a5 5 0 0 1-10 0z", "M7 6H4v3h3", "M17 6h3v3h-3", "M12 15v4", "M8 20h8"],
+        ["backpack"] = ["M6 8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12H6z", "M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1", "M6 12h12", "M10 12v2h4v-2"],
         ["podium"] = ["M9 20V8h6v12", "M3 20v-7h6", "M15 20v-4h6v4", "M2 20h20", "M12 4v1"],
         ["shield"] = ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"],
         ["map"] = ["M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z", "M9 4v14", "M15 6v14"],
@@ -433,7 +434,8 @@ public static class SideNavOrder
         new("me", "Side_Me",
         [
             new("profile", "profile", "Profile_Title", "user"),
-            new("my-games", "games", "Games_Title", "games")
+            new("my-games", "games", "Games_Title", "games"),
+            new("inventory", "inventory", "Inv_Title", "backpack")
         ]),
         new("admin", "Side_Admin",
         [

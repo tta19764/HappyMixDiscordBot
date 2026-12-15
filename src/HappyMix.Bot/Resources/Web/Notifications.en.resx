@@ -72,4 +72,5 @@
 <data name="Notice_AppealSplit" xml:space="preserve"><value>The administrators were split on the appeal over a penalty of {0} coins</value></data>
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} joined with a guest invite: temporary until they leave voice</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Your availability differs from when you are usually in voice: check the suggested hours</value></data>
+<data name="Notice_PriceAlert" xml:space="preserve"><value>{0} is down to {1} (your target {2})</value></data>
 </root>

@@ -162,6 +162,62 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             }
         }
 
+        // Steam inventories: items and prices from the fake Steam Community's catalog, 45 days of values, a twink that isn't
+        // proven yet, members who share their value, and two price alerts of yours (one already under its target, so the
+        // first refresh sends a DM to the preview outbox).
+        var inventory = services.GetRequiredService<HappyMix.Application.Abstractions.Inventory.IInventoryStore>();
+        if ((await inventory.PricesAsync(stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var today = DateOnly.FromDateTime(now.UtcDateTime);
+            await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(0), "76561198000100099", false, now, null)
+            {
+                IsMain = false, Label = "Smurf"
+            });
+            foreach (int person in new[] { 0, 1, 3, 4, 7 })
+            {
+                string steamId = (76561198000100000L + person).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                foreach (var game in HappyMix.Application.Inventory.InventoryValuation.Games)
+                {
+                    if (PreviewSteamMarket.IsPrivate(steamId))
+                    {
+                        await inventory.SaveScanAsync(new HappyMix.Application.Abstractions.Inventory.InventoryScan(steamId, game,
+                            HappyMix.Application.Abstractions.Inventory.InventoryStatus.Private, now.AddHours(-3), 0), [], stoppingToken);
+                        continue;
+                    }
+                    var items = PreviewSteamMarket.Holdings(steamId, game).Select(holding => (Item: PreviewSteamMarket.Catalog[holding.Index], holding.Count, holding.Index))
+                        .Select(pair => new HappyMix.Application.Abstractions.Inventory.InventoryItem(steamId, game, pair.Item.Name, pair.Item.Name.TrimStart('★', ' '),
+                            PreviewSteamMarket.Icon(pair.Index), pair.Count, pair.Item.Marketable)).ToArray();
+                    await inventory.SaveScanAsync(new HappyMix.Application.Abstractions.Inventory.InventoryScan(steamId, game,
+                        HappyMix.Application.Abstractions.Inventory.InventoryStatus.Ok, now.AddHours(-2 - person), items.Sum(item => item.Count)), items, stoppingToken);
+                }
+                if (PreviewSteamMarket.IsPrivate(steamId))
+                    continue;
+                for (int day = 45; day >= 1; day--)
+                {
+                    var date = today.AddDays(-day);
+                    decimal Value(HappyMix.Application.Abstractions.Inventory.InventoryGame game) => PreviewSteamMarket.Holdings(steamId, game)
+                        .Select(holding => (Item: PreviewSteamMarket.Catalog[holding.Index], holding.Count))
+                        .Where(pair => pair.Item.Marketable && (day < 20 || pair.Item.Price < 500)) // the knife came 20 days ago
+                        .Sum(pair => PreviewSteamMarket.PriceOn(pair.Item.Name, pair.Item.Price, date) * pair.Count);
+                    await inventory.SaveSnapshotAsync(new HappyMix.Application.Abstractions.Inventory.InventorySnapshot(P(person), date,
+                        Value(HappyMix.Application.Abstractions.Inventory.InventoryGame.Cs2), Value(HappyMix.Application.Abstractions.Inventory.InventoryGame.Dota2)),
+                        stoppingToken);
+                }
+            }
+            foreach (var item in PreviewSteamMarket.Catalog.Where(item => item.Marketable && item.Price > 0.1m))
+                await inventory.SavePriceAsync(new HappyMix.Application.Abstractions.Inventory.MarketPrice(item.Game, item.Name,
+                    PreviewSteamMarket.PriceOn(item.Name, item.Price, today), now.AddHours(-random.Next(1, 20))), stoppingToken);
+            foreach (int person in new[] { 1, 3, 7 })
+                await inventory.SetSharedAsync(P(person), true, stoppingToken);
+            await inventory.SaveRatesAsync(new HappyMix.Application.Abstractions.Inventory.ExchangeRates(0.958076m, 41.82m, now), stoppingToken);
+            await inventory.SetCurrencyAsync(P(3), HappyMix.Application.Abstractions.Inventory.InventoryCurrency.Uah, stoppingToken);
+            await inventory.SaveWatchAsync(new HappyMix.Application.Abstractions.Inventory.PriceWatch(Guid.NewGuid(), P(0), Guild,
+                HappyMix.Application.Abstractions.Inventory.InventoryGame.Cs2, "AWP | Asiimov (Field-Tested)", 120m, now, null), stoppingToken);
+            await inventory.SaveWatchAsync(new HappyMix.Application.Abstractions.Inventory.PriceWatch(Guid.NewGuid(), P(0), Guild,
+                HappyMix.Application.Abstractions.Inventory.InventoryGame.Dota2, "Golden Basher Blades", 20m, now, null), stoppingToken);
+        }
+
         // Last, as it's the slow part.
         var activity = services.GetRequiredService<IActivityStore>();
         if ((await activity.MembersAsync(Guild, null, stoppingToken)).Count == 0)

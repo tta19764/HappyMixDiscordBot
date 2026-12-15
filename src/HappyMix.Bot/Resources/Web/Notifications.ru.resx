@@ -72,4 +72,5 @@
 <data name="Notice_AppealSplit" xml:space="preserve"><value>Администраторы разделились по жалобе на штраф в {0} монет</value></data>
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} присоединился по гостевому приглашению: временный, пока не выйдет из голосового</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Ваша доступность отличается от того, когда вы обычно в голосовом: посмотрите предложенные часы</value></data>
+<data name="Notice_PriceAlert" xml:space="preserve"><value>{0} подешевел до {1} (ваша цель {2})</value></data>
 </root>

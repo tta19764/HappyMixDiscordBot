@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+<data name="Inv_Title" xml:space="preserve"><value>Инвентарь</value></data>
+<data name="Inv_TitleOf" xml:space="preserve"><value>Инвентарь: {0}</value></data>
+<data name="Inv_Lead" xml:space="preserve"><value>Сколько стоят ваши предметы CS2 и Dota 2 на Торговой площадке Steam, день за днём, а также оповещения о ценах.</value></data>
+<data name="Inv_BackToMine" xml:space="preserve"><value>Назад к моему инвентарю</value></data>
+<data name="Inv_NoSteamTitle" xml:space="preserve"><value>Steam не привязан</value></data>
+<data name="Inv_NoSteam" xml:space="preserve"><value>Привяжите аккаунт Steam в «Моих играх» и войдите через Steam, чтобы подтвердить, что он ваш. Тогда ваш публичный инвентарь CS2 и Dota 2 будет считаться здесь.</value></data>
+<data name="Inv_NoSteamOther" xml:space="preserve"><value>Этот участник не привязал Steam.</value></data>
+<data name="Inv_LinkSteam" xml:space="preserve"><value>Привязать Steam</value></data>
+<data name="Inv_ValueTitle" xml:space="preserve"><value>Стоимость инвентаря</value></data>
+<data name="Inv_Total" xml:space="preserve"><value>Общая стоимость</value></data>
+<data name="Inv_TotalOf" xml:space="preserve"><value>Всего у {0}</value></data>
+<data name="Inv_Day" xml:space="preserve"><value>за день</value></data>
+<data name="Inv_Week" xml:space="preserve"><value>за неделю</value></data>
+<data name="Inv_Month" xml:space="preserve"><value>за месяц</value></data>
+<data name="Inv_ItemCount" xml:space="preserve"><value>Предметов: {0}</value></data>
+<data name="Inv_Unpriced" xml:space="preserve"><value>Предметов без цены: {0}. Цены загружаются медленно, чтобы не превысить лимиты Steam, поэтому сумма будет расти в течение нескольких часов.</value></data>
+<data name="Inv_HistoryTitle" xml:space="preserve"><value>Стоимость во времени</value></data>
+<data name="Inv_HistoryEmpty" xml:space="preserve"><value>Стоимость сохраняется раз в день после первой проверки инвентаря. Вернитесь завтра, чтобы увидеть график.</value></data>
+<data name="Inv_Today" xml:space="preserve"><value>Сегодня</value></data>
+<data name="Inv_ItemsTitle" xml:space="preserve"><value>Предметы</value></data>
+<data name="Inv_All" xml:space="preserve"><value>Все</value></data>
+<data name="Inv_ItemsEmpty" xml:space="preserve"><value>Предметы не найдены. Инвентарь может быть пустым, закрытым или ещё не проверенным.</value></data>
+<data name="Inv_Each" xml:space="preserve"><value>{0} за штуку</value></data>
+<data name="Inv_NoPriceYet" xml:space="preserve"><value>Цены пока нет</value></data>
+<data name="Inv_NotSellable" xml:space="preserve"><value>Не продаётся</value></data>
+<data name="Inv_NoListing" xml:space="preserve"><value>Нет лотов</value></data>
+<data name="Inv_MoreItems" xml:space="preserve"><value>И ещё {0}, дешевле.</value></data>
+<data name="Inv_PriceNote" xml:space="preserve"><value>Цены — самый дешёвый лот на Торговой площадке Steam, читаются в долларах США и обновляются примерно раз в день. Предметы, которые нельзя продать, считаются как 0.</value></data>
+<data name="Inv_AccountsTitle" xml:space="preserve"><value>Аккаунты Steam</value></data>
+<data name="Inv_Unverified" xml:space="preserve"><value>не учитывается: войдите через Steam в «Моих играх», чтобы подтвердить, что он ваш</value></data>
+<data name="Inv_ScanWaiting" xml:space="preserve"><value>ждёт первой проверки</value></data>
+<data name="Inv_ScanPrivate" xml:space="preserve"><value>инвентарь скрыт</value></data>
+<data name="Inv_ScanFailed" xml:space="preserve"><value>Steam не ответил; попробуем ещё раз позже</value></data>
+<data name="Inv_ScanOk" xml:space="preserve"><value>предметов: {0}, проверено {1}</value></data>
+<data name="Inv_ScanHelp" xml:space="preserve"><value>Инвентари проверяются каждые 12 часов. Сделайте инвентарь открытым в настройках приватности Steam, чтобы его можно было прочитать.</value></data>
+<data name="Inv_AlertsTitle" xml:space="preserve"><value>Оповещения о ценах</value></data>
+<data name="Inv_AlertsLead" xml:space="preserve"><value>Выберите любой предмет Торговой площадки Steam и желаемую цену в своей валюте. HappyMix напишет вам в личные сообщения Discord с фото предмета, когда он будет стоить столько или меньше, — раз за каждое падение.</value></data>
+<data name="Inv_AlertsEmpty" xml:space="preserve"><value>Оповещений пока нет. Добавьте ниже или колокольчиком рядом с предметом.</value></data>
+<data name="Inv_AlertTarget" xml:space="preserve"><value>цель {0}</value></data>
+<data name="Inv_AlertSent" xml:space="preserve"><value>сообщено {0}</value></data>
+<data name="Inv_AlertRemove" xml:space="preserve"><value>Удалить</value></data>
+<data name="Inv_WatchGame" xml:space="preserve"><value>Игра</value></data>
+<data name="Inv_WatchName" xml:space="preserve"><value>Название предмета на площадке</value></data>
+<data name="Inv_WatchTarget" xml:space="preserve"><value>Желаемая цена, {0}</value></data>
+<data name="Inv_WatchAdd" xml:space="preserve"><value>Добавить оповещение</value></data>
+<data name="Inv_WatchHelp" xml:space="preserve"><value>Укажите точное английское название со страницы предмета на площадке Steam. Цены отслеживаемых предметов проверяются примерно каждый час. До {0} оповещений.</value></data>
+<data name="Inv_WatchSaved" xml:space="preserve"><value>Оповещение сохранено</value></data>
+<data name="Inv_WatchRemoved" xml:space="preserve"><value>Оповещение удалено</value></data>
+<data name="Inv_WatchBadName" xml:space="preserve"><value>Введите название предмета с площадки Steam и выберите игру.</value></data>
+<data name="Inv_WatchBadTarget" xml:space="preserve"><value>Введите цену больше $0, например 12.50.</value></data>
+<data name="Inv_WatchTooMany" xml:space="preserve"><value>У вас уже максимум оповещений. Сначала удалите одно.</value></data>
+<data name="Inv_ShareTitle" xml:space="preserve"><value>Кто видит вашу стоимость</value></data>
+<data name="Inv_Share" xml:space="preserve"><value>Показывать стоимость моего инвентаря участникам сервера</value></data>
+<data name="Inv_ShareHelp" xml:space="preserve"><value>Выключено: видите только вы. Включено: участники видят стоимость, предметы и график, а вы появляетесь в рейтинге ниже. Оповещения о ценах остаются приватными.</value></data>
+<data name="Inv_Shared" xml:space="preserve"><value>Стоимость инвентаря теперь видна участникам</value></data>
+<data name="Inv_Private" xml:space="preserve"><value>Стоимость инвентаря теперь скрыта</value></data>
+<data name="Inv_Hidden" xml:space="preserve"><value>Этот участник скрывает стоимость своего инвентаря.</value></data>
+<data name="Inv_BoardTitle" xml:space="preserve"><value>Рейтинг сервера</value></data>
+<data name="Inv_BoardLead" xml:space="preserve"><value>Участники, которые показывают стоимость инвентаря, от самого дорогого, с изменением за 7 дней.</value></data>
+<data name="Inv_BoardEmpty" xml:space="preserve"><value>Пока никто не показывает стоимость инвентаря.</value></data>
+<data name="Inv_AlertDm" xml:space="preserve"><value>🔔 **{0}** ({1}) продаётся за **{2}** на Торговой площадке Steam — это ваша цель {3} или меньше.</value></data>
+<data name="Inv_Currency" xml:space="preserve"><value>Валюта</value></data>
+<data name="Inv_RatesNote" xml:space="preserve"><value>Евро и гривны пересчитаны из долларов США по курсу НБУ на {0}.</value></data>
+<data name="Inv_RatesMissing" xml:space="preserve"><value>Курсы валют ещё не загружены, поэтому пока суммы в долларах США.</value></data>
+</root>
