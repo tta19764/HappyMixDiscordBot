@@ -14,6 +14,15 @@
     {
         <p class="hm-help">@T["Lol_NoPlayers"]</p>
     }
+    else if (Model.AramAction is { } aramAction)
+    {
+        <form class="hm-lolmatch__aram" method="post" action="@aramAction" asp-antiforgery="false">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="matchId" value="@match.MatchId">
+            <button class="hm-btn hm-btn--sm" type="submit">@T["Lol_AramFind"]</button>
+            <small class="hm-help">@T["Lol_AramFindHelp", LolStats.AramWindow]</small>
+        </form>
+    }
     @foreach (var team in match.Players.GroupBy(player => player.Team).OrderBy(group => group.Key))
     {
         bool won = team.Any(player => player.Won) && !LolStats.IsRemake(match);

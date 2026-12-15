@@ -21,7 +21,8 @@
     // Every shown League of Legends account on the server: marked in match tables, and the ARAM players among them.
     var lolMembers = stats.LolCards.Where(card => card.Account is not null).DistinctBy(card => card.Account!.Puuid, StringComparer.Ordinal)
         .ToDictionary(card => card.Account!.Puuid, card => Model.Names.Name(card.UserId, Localize), StringComparer.Ordinal);
-    var aram = LolStats.AramPlayers(stats.LolCards.Select(card => card.Profile));
+    var aram = LolStats.WithChecked(LolStats.AramPlayers(stats.LolCards.Select(card => card.Profile)), stats.LolAram);
+    string aramAction = $"/game-features/{Model.GuildId}/league-of-legends/aram?back=members";
 }
 <div class="hm-srvstats">
     <p class="hm-help">@T["Features_MembersLead", stats.Sharing]</p>
@@ -76,7 +77,7 @@
                             }
                             else
                             {
-                                <partial name="_LolMatches" model="new LolMatchesModel(profile, Members: lolMembers, Aram: aram)" />
+                                <partial name="_LolMatches" model="new LolMatchesModel(profile, Members: lolMembers, Aram: aram, AramAction: aramAction)" />
                             }
                         </div>
                     </details>

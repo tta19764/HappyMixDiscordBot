@@ -335,6 +335,85 @@ public sealed class LolStatsTests
     }
 
     [Fact]
+    public async Task FindAramPlayersChecksTheOtherPlayersOfASharedMatch()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        LolPlayer Player(string puuid, int team) => new(puuid, puuid + "#EUW", "Lux", "Lux", team, team == 100, 1, 1, 1, 100, 10, [0, 0, 0, 0, 0, 0, 0], 9000, 9000, null);
+        var match = Match("EUW1_42", 1, true, "Lux", 1, 1, 1) with
+        {
+            Players = [Player("kai-main", 100), Player("ally", 100), Player("foe", 200), Player("quiet", 200)]
+        };
+        fixture.Riot.Add("Main", "EUW", "kai-main", match);
+        await fixture.Sender.Send(new SetStatsSharingCommand(Kai, true));
+        await fixture.Sender.Send(new LinkRiotCommand(Kai, "Main#EUW", "euw1"));
+        fixture.Riot.Aram["ally"] = 3;
+        fixture.Riot.Aram["foe"] = 0;
+        fixture.Riot.Aram["quiet"] = 1;
+
+        // Only the match's other players are asked about (not the linked account), and they show on the cards' data.
+        var found = (await fixture.Sender.Send(new FindAramPlayersCommand(Mira, "EUW1_42"))).Value;
+        Assert.Equal(new AramSearch(3, 2, 0), found);
+        Assert.Equal(["ally", "foe", "quiet"], fixture.Riot.AramAsked);
+        var mine = (await fixture.Sender.Send(new GetMyStatsQuery(Kai))).Value;
+        Assert.Equal(new Dictionary<string, int> { ["ally"] = 3, ["quiet"] = 1 }, mine.LolAram);
+
+        // Checked today: nothing is asked again. A day later they are.
+        fixture.Riot.AramAsked.Clear();
+        Assert.Equal(new AramSearch(0, 2, 0), (await fixture.Sender.Send(new FindAramPlayersCommand(Mira, "EUW1_42"))).Value);
+        Assert.Empty(fixture.Riot.AramAsked);
+        fixture.Clock.Advance(LolStats.AramCheckedFor);
+        fixture.Riot.Aram.Remove("foe");
+        // Riot stops answering at "foe": the rest waits for the next press.
+        Assert.Equal(new AramSearch(1, 2, 2), (await fixture.Sender.Send(new FindAramPlayersCommand(Mira, "EUW1_42"))).Value);
+
+        // Unknown matches and a bot without a key are refused.
+        Assert.Equal("Stats.AramMatch", (await fixture.Sender.Send(new FindAramPlayersCommand(Mira, "EUW1_1"))).Error.Code);
+        fixture.Riot.Enabled = false;
+        Assert.Equal("Stats.AramOff", (await fixture.Sender.Send(new FindAramPlayersCommand(Mira, "EUW1_42"))).Error.Code);
+    }
+
+    [Fact]
+    public async Task FindAramPlayersKeepsToTheCallBudget()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        LolPlayer Player(string puuid) => new(puuid, "", "Lux", "Lux", 100, true, 1, 1, 1, 100, 10, [0, 0, 0, 0, 0, 0, 0], 9000, 9000, null);
+        // Enough matches of strangers to use up the budget.
+        var matches = Enumerable.Range(0, 5).Select(index => Match($"EUW1_{index}", index, true, "Lux", 1, 1, 1) with
+        {
+            Players = [Player("kai-main"), .. Enumerable.Range(0, 9).Select(other => Player($"p{index}-{other}"))]
+        }).ToArray();
+        foreach (var match in matches)
+            foreach (var player in match.Players)
+                fixture.Riot.Aram[player.Puuid] = 0;
+        fixture.Riot.Add("Main", "EUW", "kai-main", matches);
+        await fixture.Sender.Send(new SetStatsSharingCommand(Kai, true));
+        await fixture.Sender.Send(new LinkRiotCommand(Kai, "Main#EUW", "euw1"));
+
+        int checkedPlayers = 0;
+        for (int index = 0; index < 3; index++)
+            checkedPlayers += (await fixture.Sender.Send(new FindAramPlayersCommand(Kai, $"EUW1_{index}"))).Value.Checked;
+        var last = (await fixture.Sender.Send(new FindAramPlayersCommand(Kai, "EUW1_3"))).Value;
+        Assert.Equal(LolStats.AramPlayersPerWindow, checkedPlayers + last.Checked);
+        Assert.Equal(9 - last.Checked, last.Left);
+        Assert.Equal("Stats.AramBusy", (await fixture.Sender.Send(new FindAramPlayersCommand(Kai, "EUW1_4"))).Error.Code);
+
+        // The budget is back once the window has passed.
+        fixture.Clock.Advance(LolStats.AramBudgetWindow + TimeSpan.FromSeconds(1));
+        Assert.Equal(9, (await fixture.Sender.Send(new FindAramPlayersCommand(Kai, "EUW1_4"))).Value.Checked);
+    }
+
+    [Fact]
+    public void MatchIdsGiveTheirServer()
+    {
+        Assert.Equal("euw1", LolStats.RegionOfMatch("EUW1_7001"));
+        Assert.Equal("kr", LolStats.RegionOfMatch("KR_123"));
+        Assert.Null(LolStats.RegionOfMatch("MOON_1"));
+        Assert.Null(LolStats.RegionOfMatch("nothing"));
+        var merged = LolStats.WithChecked(new Dictionary<string, int> { ["a"] = 2 }, new Dictionary<string, int> { ["a"] = 9, ["b"] = 1 });
+        Assert.Equal(new Dictionary<string, int> { ["a"] = 2, ["b"] = 1 }, merged);
+    }
+
+    [Fact]
     public async Task GroupsWithBothGamesKeepTheirCardsApart()
     {
         using var fixture = await Fixture.CreateAsync();
@@ -384,6 +463,16 @@ public sealed class LolStatsTests
             if (!accounts.TryGetValue(key, out var known))
                 accounts[key] = known = (new RiotIdentity(puuid, name, tag), []);
             known.Matches.InsertRange(0, matches);
+        }
+
+        /// <summary>ARAM games in each player's latest matches; a player missing here makes Riot "not answer".</summary>
+        public Dictionary<string, int> Aram { get; } = new(StringComparer.Ordinal);
+        public List<string> AramAsked { get; } = [];
+
+        public Task<int?> CountAramAsync(string puuid, string region, CancellationToken cancellationToken)
+        {
+            AramAsked.Add(puuid);
+            return Task.FromResult(Aram.TryGetValue(puuid, out int games) ? games : (int?)null);
         }
 
         public Task<StatsFetch<RiotIdentity>> FindAsync(string gameName, string tagLine, string region, CancellationToken cancellationToken) =>

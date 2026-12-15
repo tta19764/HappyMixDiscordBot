@@ -204,6 +204,19 @@ public sealed partial class DashboardController
         return Redirect($"/groups/{guildId}/{groupId}#stats");
     }
 
+    /// <summary>Find ARAM players on one of the group's League of Legends games together.</summary>
+    [HttpPost("/groups/{guildId}/{groupId:guid}/stats/aram")]
+    public async Task<IActionResult> FindGroupAram(ulong guildId, Guid groupId, string? matchId)
+    {
+        if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
+            return NotMember();
+        var (title, failed) = await FindAramAsync(actor.UserId, matchId);
+        TempData["GroupBannerTitle"] = title;
+        if (failed)
+            TempData["GroupBannerKind"] = "error";
+        return Redirect($"/groups/{guildId}/{groupId}#stats");
+    }
+
     /// <summary>The organizer's switch: also post match recaps in the group's notification channel.</summary>
     [HttpPost("/groups/{guildId}/{groupId:guid}/stats/recaps")]
     public async Task<IActionResult> SetRecapChannel(ulong guildId, Guid groupId, bool post, bool digest)

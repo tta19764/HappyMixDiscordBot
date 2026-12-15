@@ -30,7 +30,8 @@
         .DistinctBy(card => card.Account!.Puuid, StringComparer.Ordinal).ToArray();
     var memberNames = shownAccounts.ToDictionary(card => card.Account!.Puuid, Name, StringComparer.Ordinal);
     var ownerOf = shownAccounts.ToDictionary(card => card.Account!.Puuid, card => card.UserId, StringComparer.Ordinal);
-    var aram = LolStats.AramPlayers(stats.LolCards.Where(card => card.Shares).Select(card => card.Profile));
+    var aram = LolStats.WithChecked(LolStats.AramPlayers(stats.LolCards.Where(card => card.Shares).Select(card => card.Profile)), stats.LolAram);
+    string aramAction = $"/groups/{Model.GuildId}/{Model.Detail.Summary.Id}/stats/aram";
     // How many of the latest matches were ARAM for the member's account in this match (0: not an ARAM player).
     int Aram(ulong user, LolMatch line) => line.Players.Where(player => ownerOf.GetValueOrDefault(player.Puuid) == user)
         .Select(player => aram.GetValueOrDefault(player.Puuid)).DefaultIfEmpty(0).Max();
@@ -86,7 +87,7 @@
                         </ul>
                         @if (game.Players.Select(item => item.Match).FirstOrDefault(line => line.Players.Count > 0) is { } full)
                         {
-                            <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(full, version, memberNames, aram, Open: game == stats.LolGames[0])" />
+                            <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(full, version, memberNames, aram, Open: game == stats.LolGames[0], AramAction: aramAction)" />
                         }
                     </li>
                 }

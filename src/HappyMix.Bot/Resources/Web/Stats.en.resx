@@ -145,4 +145,12 @@
 <data name="Lol_You" xml:space="preserve"><value>you</value></data>
 <data name="Lol_Member" xml:space="preserve"><value>member</value></data>
 <data name="Lol_UnknownPlayer" xml:space="preserve"><value>Unknown player</value></data>
+<data name="Lol_AramFind" xml:space="preserve"><value>Find ARAM players</value></data>
+<data name="Lol_AramFindHelp" xml:space="preserve"><value>Asks Riot about this match's other players: who played ARAM in their last {0} matches. Kept for a day.</value></data>
+<data name="Lol_AramFound" xml:space="preserve"><value>Checked {0} players: {1} of this match's players played ARAM lately.</value></data>
+<data name="Lol_AramAlreadyChecked" xml:space="preserve"><value>Every player of this match was checked today: {0} played ARAM lately.</value></data>
+<data name="Lol_AramMore" xml:space="preserve"><value>{0} more after Riot's limit resets: press the button again in a couple of minutes.</value></data>
+<data name="Lol_Err_AramOff" xml:space="preserve"><value>ARAM players can't be looked up: the bot has no Riot API key.</value></data>
+<data name="Lol_Err_AramMatch" xml:space="preserve"><value>That match isn't on anyone's shared League of Legends card.</value></data>
+<data name="Lol_Err_AramBusy" xml:space="preserve"><value>ARAM searches have used up the Riot API calls for now. Try again in a couple of minutes.</value></data>
 </root>

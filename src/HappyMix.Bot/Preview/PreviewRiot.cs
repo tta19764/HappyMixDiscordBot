@@ -51,10 +51,10 @@ internal sealed class PreviewRiot : DelegatingHandler
                 }))) }));
         if (!uri.Host.EndsWith(".api.riotgames.com", StringComparison.OrdinalIgnoreCase))
             return base.SendAsync(request, cancellationToken);
-        return Task.FromResult(Answer(Uri.UnescapeDataString(uri.AbsolutePath)));
+        return Task.FromResult(Answer(Uri.UnescapeDataString(uri.AbsolutePath), uri.Query));
     }
 
-    private static HttpResponseMessage Answer(string path)
+    private static HttpResponseMessage Answer(string path, string query)
     {
         string[] parts = path.Trim('/').Split('/');
         if (path.StartsWith("/riot/account/v1/accounts/by-riot-id/", StringComparison.Ordinal) && parts.Length >= 7)
@@ -96,7 +96,13 @@ internal sealed class PreviewRiot : DelegatingHandler
             }).ToArray()));
         }
         if (path.EndsWith("/ids", StringComparison.Ordinal) && path.Contains("/matches/by-puuid/", StringComparison.Ordinal))
-            return Json(new JsonArray(MatchesOf(parts[^2]).Take(10).Select(index => (JsonNode)MatchId(index)).ToArray()));
+        {
+            // "queue=450" asks for ARAM matches only.
+            var played = MatchesOf(parts[^2]);
+            if (query.Contains("queue=450", StringComparison.Ordinal))
+                played = played.Where(index => Queues[index % Queues.Length] == 450);
+            return Json(new JsonArray(played.Take(10).Select(index => (JsonNode)MatchId(index)).ToArray()));
+        }
         if (path.Contains("/match/v5/matches/", StringComparison.Ordinal) && int.TryParse(puuidPart.Split('_')[^1], out int number))
             return Json(Match(puuidPart, number - 7_000_000));
         return new HttpResponseMessage(HttpStatusCode.NotFound);

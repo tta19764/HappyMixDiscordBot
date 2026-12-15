@@ -98,8 +98,9 @@ public sealed record ServerStatsModel(ulong GuildId, ServerStats Stats, MemberNa
 /// <param name="Own">The viewer's own account (on their own page), marked "you" in the match tables.</param>
 /// <param name="Members">Server members' accounts by puuid, with the name to show in the match tables.</param>
 /// <param name="Aram">ARAM players by puuid (see <see cref="LolStats.AramPlayers"/>); null: worked out from this account alone.</param>
+/// <param name="AramAction">Where each match's Find ARAM players button posts; null: no button.</param>
 public sealed record LolMatchesModel(LolProfile Profile, string? Own = null, IReadOnlyDictionary<string, string>? Members = null,
-    IReadOnlyDictionary<string, int>? Aram = null);
+    IReadOnlyDictionary<string, int>? Aram = null, string? AramAction = null);
 
 /// <summary>One League of Legends card: an account's rank, form, averages and champions.</summary>
 /// <param name="Mine">The viewer's own card (shows how to fix a missing card instead of a plain state).</param>
@@ -115,8 +116,9 @@ public sealed record LolCardModel(string Name, RiotAccount? Account, CachedStats
 /// <param name="Members">Group members' accounts in the match, by puuid, with the name to show.</param>
 /// <param name="Aram">Linked accounts that played ARAM in their latest matches: puuid to how many of them.</param>
 /// <param name="Own">The viewer's own account on the personal page, marked "you".</param>
+/// <param name="AramAction">Where the Find ARAM players button posts (with the match id); null: no button.</param>
 public sealed record LolMatchPlayersModel(LolMatch Match, string? DataVersion, IReadOnlyDictionary<string, string> Members, IReadOnlyDictionary<string, int> Aram,
-    string? Own = null, bool Open = false);
+    string? Own = null, bool Open = false, string? AramAction = null);
 
 /// <summary>The viewer's own stat cards with the sharing switch and Refresh, as on the Game features pages.</summary>
 /// <param name="Only">Show only this game's card (each game's page shows its own).</param>
@@ -237,6 +239,29 @@ public sealed partial class DashboardController
             return NotMember();
         var mine = await ShareStatsAsync(member.Id, guildId, share, pick, accounts);
         return FeaturesDone(guildId, game, "stats", text[mine.Shares ? "Stats_Shared" : "Stats_Unshared"].Value);
+    }
+
+    /// <summary>Find ARAM players on one League of Legends match, then back to the tab it was pressed on.</summary>
+    [HttpPost("/game-features/{guildId}/league-of-legends/aram")]
+    public async Task<IActionResult> FindAramFromFeatures(ulong guildId, string? matchId, string? back)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        var (title, failed) = await FindAramAsync(member.Id, matchId);
+        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back == "members" ? "members" : "matches", title, failed: failed);
+    }
+
+    /// <summary>Runs Find ARAM players and words the result for the banner.</summary>
+    private async Task<(string Title, bool Failed)> FindAramAsync(ulong userId, string? matchId)
+    {
+        var result = await sender.Send(new FindAramPlayersCommand(userId, matchId ?? ""), HttpContext.RequestAborted);
+        if (!result.IsSuccess)
+            return (text.Message(result.Error.Description).Value, true);
+        var found = result.Value;
+        string title = found.Checked == 0 && found.Left == 0
+            ? text["Lol_AramAlreadyChecked", found.Aram].Value
+            : text["Lol_AramFound", found.Checked, found.Aram].Value;
+        return (found.Left > 0 ? title + " " + text["Lol_AramMore", found.Left].Value : title, false);
     }
 
     [HttpPost("/game-features/{guildId}/{game}/stats/refresh")]

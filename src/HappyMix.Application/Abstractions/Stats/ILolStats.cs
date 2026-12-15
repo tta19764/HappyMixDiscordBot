@@ -49,6 +49,15 @@ public interface IRiotDirectory
 
     /// <param name="previous">The last card, whose matches aren't asked for again.</param>
     Task<StatsFetch<LolProfile>> GetLolAsync(string puuid, string region, LolProfile? previous, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// How many of any player's latest <see cref="Stats.LolStats.AramWindow"/> matches were ARAM (two calls: their latest
+    /// match ids and their latest ARAM ids), or null when Riot didn't answer.
+    /// </summary>
+    Task<int?> CountAramAsync(string puuid, string region, CancellationToken cancellationToken);
 }
+
+/// <summary>When a player of a saved match (not a linked account) was last checked for ARAM, and the answer.</summary>
+public sealed record LolAramCheck(string Puuid, int AramGames, DateTimeOffset CheckedAt);
 
 public sealed record RiotIdentity(string Puuid, string GameName, string TagLine);

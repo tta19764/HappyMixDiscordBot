@@ -103,7 +103,9 @@
             {
                 <h3 class="hm-stats__account">@Label(item.Account)</h3>
             }
-            <partial name="_LolMatches" model="new LolMatchesModel(profile, profile.Puuid)" />
+            var matchesModel = new LolMatchesModel(profile, profile.Puuid, Aram: LolStats.WithChecked(LolStats.AramPlayers([profile]), mine.LolAram),
+                AramAction: Model.Url + "/aram?back=matches");
+            <partial name="_LolMatches" model="matchesModel" />
         }
     </section>
 

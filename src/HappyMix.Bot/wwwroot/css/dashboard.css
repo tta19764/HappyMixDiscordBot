@@ -3448,3 +3448,4 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
     .hm-srvstats__row > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
     .hm-srvstats__fact, .hm-srvstats__top { grid-column: 2 / -1; }
 }
+.hm-lolmatch__aram { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); margin: var(--hm-space-2) 0; }

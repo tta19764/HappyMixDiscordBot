@@ -57,6 +57,35 @@ internal sealed class SqliteRiotAccountStore(IDbContextFactory<HappyMixDbContext
             """);
     }
 
+    public async Task<IReadOnlyDictionary<string, HappyMix.Application.Abstractions.Stats.LolAramCheck>> ListAramAsync(IReadOnlyCollection<string> puuids)
+    {
+        if (puuids.Count == 0)
+            return new Dictionary<string, HappyMix.Application.Abstractions.Stats.LolAramCheck>();
+        await using var db = await factory.CreateDbContextAsync();
+        string list = System.Text.Json.JsonSerializer.Serialize(puuids.Distinct(StringComparer.Ordinal));
+        return (await db.Database.SqlQuery<AramRow>($"SELECT * FROM LolAramChecks WHERE Puuid IN (SELECT value FROM json_each({list}))").ToListAsync())
+            .ToDictionary(row => row.Puuid, row => new HappyMix.Application.Abstractions.Stats.LolAramCheck(row.Puuid, (int)row.AramGames,
+                DateTimeOffset.FromUnixTimeSeconds(row.CheckedUtc)), StringComparer.Ordinal);
+    }
+
+    public async Task SaveAramAsync(HappyMix.Application.Abstractions.Stats.LolAramCheck check)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO LolAramChecks (Puuid, AramGames, CheckedUtc) VALUES ({check.Puuid}, {check.AramGames}, {check.CheckedAt.ToUnixTimeSeconds()})
+            ON CONFLICT (Puuid) DO UPDATE SET AramGames = excluded.AramGames, CheckedUtc = excluded.CheckedUtc
+            """);
+    }
+
+    public async Task<int> CountAramChecksAsync(DateTimeOffset since)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        long from = since.ToUnixTimeSeconds();
+        return await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM LolAramChecks WHERE CheckedUtc >= {from}").SingleAsync();
+    }
+
+    private sealed record AramRow(string Puuid, long AramGames, long CheckedUtc);
+
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
 
     private static RiotAccount ToAccount(RiotRow row) => new(ulong.Parse(row.UserId, CultureInfo.InvariantCulture), row.Puuid, row.GameName, row.TagLine,

@@ -145,4 +145,12 @@
 <data name="Lol_You" xml:space="preserve"><value>вы</value></data>
 <data name="Lol_Member" xml:space="preserve"><value>участник</value></data>
 <data name="Lol_UnknownPlayer" xml:space="preserve"><value>Неизвестный игрок</value></data>
+<data name="Lol_AramFind" xml:space="preserve"><value>Найти игроков ARAM</value></data>
+<data name="Lol_AramFindHelp" xml:space="preserve"><value>Спрашивает Riot о других игроках этого матча: кто играл ARAM в последних {0} матчах. Хранится сутки.</value></data>
+<data name="Lol_AramFound" xml:space="preserve"><value>Проверено игроков: {0}. Играли ARAM в последнее время: {1}.</value></data>
+<data name="Lol_AramAlreadyChecked" xml:space="preserve"><value>Всех игроков этого матча сегодня уже проверили: ARAM играли {0}.</value></data>
+<data name="Lol_AramMore" xml:space="preserve"><value>Ещё {0} — после сброса лимита Riot: нажмите кнопку снова через пару минут.</value></data>
+<data name="Lol_Err_AramOff" xml:space="preserve"><value>Игроков ARAM не найти: у бота нет ключа Riot API.</value></data>
+<data name="Lol_Err_AramMatch" xml:space="preserve"><value>Этого матча нет ни в одной открытой карточке League of Legends.</value></data>
+<data name="Lol_Err_AramBusy" xml:space="preserve"><value>Поиски ARAM пока исчерпали запросы к Riot API. Попробуйте через пару минут.</value></data>
 </root>

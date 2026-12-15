@@ -55,7 +55,7 @@
                     <b class="hm-dotagames__result">@T[remake ? "Lol_Remake" : match.Won ? "Dota_GameWon" : "Dota_GameLost"]</b>
                     <small><time datetime="@match.StartedAt.ToString("O")">@match.StartedAt.ToLocalTime().ToString("d MMM", culture)</time> · @TimeSpan.FromSeconds(match.DurationSeconds).ToString(match.DurationSeconds >= 3600 ? @"h\:mm\:ss" : @"m\:ss", culture)</small>
                 </span>
-                <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(match, profile.DataVersion, members, aram, Model.Own)" />
+                <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(match, profile.DataVersion, members, aram, Model.Own, AramAction: Model.AramAction)" />
             </li>
         }
     </ul>
