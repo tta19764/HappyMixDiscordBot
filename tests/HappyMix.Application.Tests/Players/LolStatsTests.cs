@@ -8,6 +8,7 @@ using HappyMix.Application.Stats;
 using HappyMix.Application.Tests.Persistence;
 using HappyMix.Infrastructure.Stats;
 using MediatR;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HappyMix.Application.Tests.Players;
@@ -400,6 +401,32 @@ public sealed class LolStatsTests
         // The budget is back once the window has passed.
         fixture.Clock.Advance(LolStats.AramBudgetWindow + TimeSpan.FromSeconds(1));
         Assert.Equal(9, (await fixture.Sender.Send(new FindAramPlayersCommand(Kai, "EUW1_4"))).Value.Checked);
+    }
+
+    [Fact]
+    public async Task ARefreshGivesOlderSavedMatchesTheirPlayers()
+    {
+        // The preview's Riot answers, through the real Riot client.
+        using var riot = new RiotDirectory(new PreviewClients(),
+            new ConfigurationBuilder().AddInMemoryCollection([new("Riot:ApiKey", "test")]).Build(),
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<RiotDirectory>.Instance);
+        string puuid = (await riot.FindAsync("Older", "EUW", "euw1", CancellationToken.None)).Profile!.Puuid;
+        var fresh = (await riot.GetLolAsync(puuid, "euw1", null, CancellationToken.None)).Profile!;
+        Assert.Equal(LolStats.MatchesPerFetch, fresh.Matches.Count);
+
+        // A card saved before players were kept: the latest matches and older ones past them, all without players.
+        int newest = fresh.Matches.Max(match => int.Parse(match.MatchId.Split('_')[1], System.Globalization.CultureInfo.InvariantCulture));
+        var older = Enumerable.Range(newest + 1, 3).Select(number => Match($"EUW1_{number}", 1000 + number, true, "Lux", 1, 1, 1));
+        var saved = fresh with { Matches = [.. fresh.Matches.Select(match => match with { Players = [] }), .. older] };
+
+        var again = (await riot.GetLolAsync(puuid, "euw1", saved, CancellationToken.None)).Profile!;
+        Assert.True(again.Matches.Count > LolStats.MatchesPerFetch);
+        Assert.All(again.Matches, match => Assert.Equal(10, match.Players.Count));
+    }
+
+    private sealed class PreviewClients : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(new HappyMix.Bot.Preview.PreviewRiot(), disposeHandler: true);
     }
 
     [Fact]
