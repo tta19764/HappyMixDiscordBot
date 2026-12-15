@@ -71,7 +71,8 @@ internal sealed partial class RiotDirectory(IHttpClientFactory clients, IConfigu
             var matches = new List<LolMatch>();
             foreach (string matchId in RiotJson.MatchIds(ids))
             {
-                if (known.TryGetValue(matchId, out var saved))
+                // Matches saved before every player was kept are read once more, so they get their players.
+                if (known.TryGetValue(matchId, out var saved) && saved.Players.Count > 0)
                 {
                     matches.Add(saved);
                     continue;

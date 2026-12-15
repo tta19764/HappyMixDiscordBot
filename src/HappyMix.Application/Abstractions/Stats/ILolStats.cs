@@ -25,7 +25,16 @@ public sealed record LolMatch(string MatchId, DateTimeOffset StartedAt, int Dura
 {
     /// <summary>The person's team: 100 (blue side) or 200 (red side).</summary>
     public int Team { get; init; }
+
+    /// <summary>Every player of the match, team by team; empty for matches saved before players were kept.</summary>
+    public IReadOnlyList<LolPlayer> Players { get; init; } = [];
 }
+
+/// <summary>One player's line in a match.</summary>
+/// <param name="RiotId">Name#TAG, or the old summoner name; empty when Riot gives neither.</param>
+/// <param name="Team">100 (blue side) or 200 (red side).</param>
+public sealed record LolPlayer(string Puuid, string RiotId, string Champion, string ChampionKey, int Team, bool Won,
+    int Kills, int Deaths, int Assists, int Cs, int Vision, IReadOnlyList<int> Items, int Gold, int Damage, string? Position);
 
 public sealed record LolMastery(string Champion, string ChampionKey, int Level, int Points, DateTimeOffset? LastPlayed);
 

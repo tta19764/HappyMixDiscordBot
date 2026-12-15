@@ -85,7 +85,9 @@ internal static class RiotJson
             : [];
     }
 
-    /// <summary>One match-v5 match from the side of the player <paramref name="puuid"/>; null when they aren't in it.</summary>
+    /// <summary>
+    /// One match-v5 match from the side of the player <paramref name="puuid"/>, with every player's line; null when they aren't in it.
+    /// </summary>
     public static LolMatch? Match(string json, string puuid, IReadOnlyDictionary<int, (string Name, string Key)> champions)
     {
         using var document = JsonDocument.Parse(json);
@@ -105,18 +107,32 @@ internal static class RiotJson
         long duration = Long(info, "gameDuration") ?? 0;
         if (Long(info, "gameEndTimestamp") is null)
             duration /= 1000;
-        string key = Text(me, "championName") ?? "";
-        string name = Number(me, "championId") is { } championId && champions.TryGetValue(championId, out var champion) ? champion.Name : key;
-        if (key.Length == 0 && champions.TryGetValue(Number(me, "championId") ?? -1, out var byId))
-            key = byId.Key;
-        int[] items = Enumerable.Range(0, 7).Select(slot => Number(me, "item" + slot) ?? 0).ToArray();
-        return new LolMatch(matchId, DateTimeOffset.FromUnixTimeMilliseconds(start), (int)duration, Number(info, "queueId") ?? 0, Bool(me, "win"),
-            name, key, Number(me, "kills") ?? 0, Number(me, "deaths") ?? 0, Number(me, "assists") ?? 0,
-            (Number(me, "totalMinionsKilled") ?? 0) + (Number(me, "neutralMinionsKilled") ?? 0), Number(me, "visionScore") ?? 0, items,
-            Number(me, "goldEarned") ?? 0, Number(me, "totalDamageDealtToChampions") ?? 0, Text(me, "teamPosition") is { Length: > 0 } position ? position : null)
+        var players = participants.EnumerateArray().Where(player => player.ValueKind == JsonValueKind.Object)
+            .Select(player => Player(player, champions)).OrderBy(player => player.Team).ToArray();
+        var line = Player(me, champions);
+        return new LolMatch(matchId, DateTimeOffset.FromUnixTimeMilliseconds(start), (int)duration, Number(info, "queueId") ?? 0, line.Won,
+            line.Champion, line.ChampionKey, line.Kills, line.Deaths, line.Assists, line.Cs, line.Vision, line.Items, line.Gold, line.Damage, line.Position)
         {
-            Team = Number(me, "teamId") ?? 0
+            Team = line.Team,
+            Players = players
         };
+    }
+
+    private static LolPlayer Player(JsonElement player, IReadOnlyDictionary<int, (string Name, string Key)> champions)
+    {
+        string key = Text(player, "championName") ?? "";
+        string name = Number(player, "championId") is { } championId && champions.TryGetValue(championId, out var champion) ? champion.Name : key;
+        if (key.Length == 0 && champions.TryGetValue(Number(player, "championId") ?? -1, out var byId))
+            key = byId.Key;
+        string riotId = Text(player, "riotIdGameName") is { Length: > 0 } gameName
+            ? gameName + (Text(player, "riotIdTagline") is { Length: > 0 } tag ? "#" + tag : "")
+            : Text(player, "summonerName") ?? "";
+        int[] items = Enumerable.Range(0, 7).Select(slot => Number(player, "item" + slot) ?? 0).ToArray();
+        return new LolPlayer(Text(player, "puuid") ?? "", riotId, name, key, Number(player, "teamId") ?? 0, Bool(player, "win"),
+            Number(player, "kills") ?? 0, Number(player, "deaths") ?? 0, Number(player, "assists") ?? 0,
+            (Number(player, "totalMinionsKilled") ?? 0) + (Number(player, "neutralMinionsKilled") ?? 0), Number(player, "visionScore") ?? 0, items,
+            Number(player, "goldEarned") ?? 0, Number(player, "totalDamageDealtToChampions") ?? 0,
+            Text(player, "teamPosition") is { Length: > 0 } position ? position : null);
     }
 
     private static string? Text(JsonElement element, string name) =>

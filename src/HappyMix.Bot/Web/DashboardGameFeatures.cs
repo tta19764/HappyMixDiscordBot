@@ -96,6 +96,13 @@ public sealed record LolCardModel(string Name, RiotAccount? Account, CachedStats
     public LolProfile? Profile => GameStats.Read<LolProfile>(Stats);
 }
 
+/// <summary>Every player of one League of Legends match.</summary>
+/// <param name="Members">Group members' accounts in the match, by puuid, with the name to show.</param>
+/// <param name="Aram">Linked accounts that played ARAM in their latest matches: puuid to how many of them.</param>
+/// <param name="Own">The viewer's own account on the personal page, marked "you".</param>
+public sealed record LolMatchPlayersModel(LolMatch Match, string? DataVersion, IReadOnlyDictionary<string, string> Members, IReadOnlyDictionary<string, int> Aram,
+    string? Own = null, bool Open = false);
+
 /// <summary>The viewer's own stat cards with the sharing switch and Refresh, as on the Game features pages.</summary>
 /// <param name="Only">Show only this game's card (each game's page shows its own).</param>
 /// <summary>The extra Dota 2 lines on a stats card: role, medal change, form, averages and, on a group, best teammates.</summary>

@@ -66,7 +66,8 @@ public sealed class LolStatsTests
             {"metadata":{"matchId":"EUW1_7001"},
              "info":{"gameStartTimestamp":1765000000000,"gameEndTimestamp":1765001800000,"gameDuration":1800,"queueId":420,
               "participants":[
-               {"puuid":"other","championId":103,"championName":"Ahri","win":false,"teamId":200,"kills":1,"deaths":5,"assists":2},
+               {"puuid":"other","riotIdGameName":"Rival","riotIdTagline":"EUW","championId":103,"championName":"Ahri","win":false,"teamId":200,
+                "kills":1,"deaths":5,"assists":2,"item0":3089},
                {"puuid":"me","championId":62,"championName":"MonkeyKing","win":true,"teamId":100,"kills":7,"deaths":2,"assists":9,
                 "totalMinionsKilled":150,"neutralMinionsKilled":12,"visionScore":21,"goldEarned":12345,"totalDamageDealtToChampions":23456,
                 "teamPosition":"TOP","item0":3071,"item1":0,"item2":3047,"item3":3053,"item4":0,"item5":0,"item6":3364}]}}
@@ -87,6 +88,34 @@ public sealed class LolStatsTests
         Assert.Equal(100, line.Team);
         Assert.Equal(DateTimeOffset.FromUnixTimeMilliseconds(1765000000000), line.StartedAt);
         Assert.Null(RiotJson.Match(json, "nobody", champions));
+
+        // Every player is kept, blue side first, with their Riot ID; the saved card keeps them too.
+        Assert.Equal([("me", "", 100, true), ("other", "Rival#EUW", 200, false)], line.Players.Select(player => (player.Puuid, player.RiotId, player.Team, player.Won)));
+        Assert.Equal(("Ahri", 3089), (line.Players[1].Champion, line.Players[1].Items[0]));
+        Assert.Equal(line.Players[0], line.Players[0] with { Champion = "Wukong", Cs = 162, Gold = 12345, Damage = 23456, Position = "TOP" });
+        var saved = System.Text.Json.JsonSerializer.Deserialize<LolProfile>(
+            System.Text.Json.JsonSerializer.Serialize(Profile("me", line), GameStats.Json), GameStats.Json)!;
+        Assert.Equal(["me", "other"], saved.Matches[0].Players.Select(player => player.Puuid));
+        Assert.Equal(100, saved.Matches[0].Team);
+    }
+
+    [Fact]
+    public void AramPlayersPlayedAramInTheirLastTenMatches()
+    {
+        LolMatch Game(int hoursAgo, int queue) => Match("m" + hoursAgo, hoursAgo, true, "Lux", 1, 1, 1) with { QueueId = queue };
+        var oneAram = Enumerable.Range(0, 10).Select(hours => Game(hours, hours == 9 ? LolStats.AramQueue : 420)).ToArray();
+        var aramTooLongAgo = Enumerable.Range(0, 11).Select(hours => Game(hours, hours == 10 ? LolStats.AramQueue : 420)).ToArray();
+        var mostlyAram = Enumerable.Range(0, 12).Select(hours => Game(hours, hours < 7 ? LolStats.AramQueue : 440)).ToArray();
+
+        Assert.Equal((1, true), (LolStats.AramGames(oneAram), LolStats.IsAramPlayer(oneAram)));
+        Assert.Equal((0, false), (LolStats.AramGames(aramTooLongAgo), LolStats.IsAramPlayer(aramTooLongAgo)));
+        Assert.Equal(7, LolStats.AramGames(mostlyAram.Reverse().ToArray()));
+        Assert.True(LolStats.IsAramPlayer([Game(1, LolStats.AramQueue)]));
+        Assert.False(LolStats.IsAramPlayer([]));
+        Assert.False(LolStats.IsAramPlayer(null));
+
+        var players = LolStats.AramPlayers([Profile("a", oneAram), Profile("b", aramTooLongAgo), Profile("c", mostlyAram), null]);
+        Assert.Equal(new Dictionary<string, int> { ["a"] = 1, ["c"] = 7 }, players);
     }
 
     [Fact]

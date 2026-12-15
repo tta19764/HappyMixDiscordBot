@@ -15,8 +15,14 @@ internal sealed class PreviewRiot : DelegatingHandler
 {
     private const string Version = "14.24.1";
     private static readonly DateTimeOffset Start = DateTimeOffset.UtcNow;
-    /// <summary>Accounts asked about so far, by puuid: a match lists every one of them that played it.</summary>
-    private static readonly ConcurrentDictionary<string, bool> Known = new(StringComparer.Ordinal);
+    /// <summary>Accounts asked about so far, puuid to Riot ID: a match lists every one of them that played it.</summary>
+    private static readonly ConcurrentDictionary<string, string> Known = new(StringComparer.Ordinal);
+    /// <summary>Riot IDs of the strangers that fill each match up to five players a side.</summary>
+    private static readonly string[] Strangers =
+    [
+        "Faker Fan#KR1", "Baron Steal#EUW", "Mid Or Feed#EUW", "Ward Bot#EUNE", "Tilted Toaster#EUW", "Flash On D#NA1",
+        "Penta Hunter#EUW", "Gank Plz#EUW", "Poro Lover#EUW", "Lucky Smite#TR1", "Dragon Soul#EUW", "No Flash#EUW"
+    ];
 
     private static readonly (int Id, string Key, string Name)[] Champions =
     [
@@ -57,13 +63,13 @@ internal sealed class PreviewRiot : DelegatingHandler
             if (name.StartsWith("nobody", StringComparison.OrdinalIgnoreCase))
                 return new HttpResponseMessage(HttpStatusCode.NotFound);
             string puuid = PuuidOf(name, tag);
-            Known[puuid] = true;
+            Known[puuid] = name + "#" + tag.ToUpperInvariant();
             return Json(new JsonObject { ["puuid"] = puuid, ["gameName"] = name, ["tagLine"] = tag.ToUpperInvariant() });
         }
         string puuidPart = parts.Length > 0 ? parts[^1] : "";
         if (path.Contains("/summoners/by-puuid/", StringComparison.Ordinal))
         {
-            Known[puuidPart] = true;
+            Known.TryAdd(puuidPart, puuidPart);
             int seed = Seed(puuidPart);
             return Json(new JsonObject { ["puuid"] = puuidPart, ["summonerLevel"] = 40 + seed % 500, ["profileIconId"] = Icons[seed % Icons.Length] });
         }
@@ -127,22 +133,32 @@ internal sealed class PreviewRiot : DelegatingHandler
         };
     }
 
-    /// <summary>One pool match: every known account that played it, on the same team unless the match number says otherwise.</summary>
+    /// <summary>
+    /// One pool match: every known account that played it, on the same team unless the match number says otherwise, and
+    /// strangers filling both teams up to five.
+    /// </summary>
     private static JsonObject Match(string matchId, int index)
     {
         bool blueWon = index % 5 is 0 or 1 or 3;
         int queue = Queues[index % Queues.Length];
         int duration = index == 7 ? 200 : 1300 + index * 37 % 900;
-        var players = Known.Keys.Where(puuid => MatchesOf(puuid).Contains(index)).ToArray();
+        var known = Known.Keys.Where(puuid => MatchesOf(puuid).Contains(index)).Take(5).ToArray();
+        var teams = known.Select((puuid, slot) => (Puuid: puuid, RiotId: Known[puuid], Team: index % 11 == 4 && slot % 2 == 1 ? 200 : 100)).ToList();
+        for (int stranger = 0; teams.Count < 10; stranger++)
+        {
+            int team = teams.Count(player => player.Team == 100) < 5 ? 100 : 200;
+            string riotId = Strangers[(index * 5 + stranger) % Strangers.Length];
+            teams.Add(($"preview-stranger-{index}-{stranger}", riotId, team));
+        }
         var list = new JsonArray();
-        foreach (var (puuid, slot) in players.Select((puuid, slot) => (puuid, slot)))
+        foreach (var ((puuid, riotId, team), slot) in teams.Select((player, slot) => (player, slot)))
         {
             int seed = Seed(puuid + matchId);
-            int team = index % 11 == 4 && slot % 2 == 1 ? 200 : 100;
-            var champion = Champions[(Seed(puuid) + index % 3 + slot) % Champions.Length];
+            string[] name = riotId.Split('#');
+            var champion = Champions[(index * 7 + slot) % Champions.Length];
             var player = new JsonObject
             {
-                ["puuid"] = puuid, ["championId"] = champion.Id, ["championName"] = champion.Key, ["teamId"] = team,
+                ["puuid"] = puuid, ["riotIdGameName"] = name[0], ["riotIdTagline"] = name.Length > 1 ? name[1] : "", ["championId"] = champion.Id, ["championName"] = champion.Key, ["teamId"] = team,
                 ["win"] = team == 100 ? blueWon : !blueWon, ["kills"] = seed % 14, ["deaths"] = 1 + seed / 7 % 9, ["assists"] = seed / 3 % 17,
                 ["totalMinionsKilled"] = queue == 450 ? 40 + seed % 30 : 120 + seed % 120, ["neutralMinionsKilled"] = seed % 4 == 0 ? 90 : 4,
                 ["visionScore"] = 8 + seed % 50, ["goldEarned"] = 8000 + seed % 7000, ["totalDamageDealtToChampions"] = 9000 + seed % 25000,

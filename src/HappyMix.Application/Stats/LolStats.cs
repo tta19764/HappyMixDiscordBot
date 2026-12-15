@@ -106,6 +106,25 @@ public static class LolStats
 
     public static bool IsRemake(LolMatch match) => match.DurationSeconds < RemakeSeconds;
 
+    /// <summary>Riot's queue id for ARAM (Howling Abyss).</summary>
+    public const int AramQueue = 450;
+
+    /// <summary>How many of the latest matches decide the ARAM player label.</summary>
+    public const int AramWindow = 10;
+
+    /// <summary>How many of the account's latest <see cref="AramWindow"/> matches were ARAM.</summary>
+    public static int AramGames(IReadOnlyList<LolMatch>? matches) =>
+        (matches ?? []).OrderByDescending(match => match.StartedAt).Take(AramWindow).Count(match => match.QueueId == AramQueue);
+
+    /// <summary>An ARAM player: at least one of the latest <see cref="AramWindow"/> matches was ARAM.</summary>
+    public static bool IsAramPlayer(IReadOnlyList<LolMatch>? matches) => AramGames(matches) > 0;
+
+    /// <summary>The ARAM players among these cards: puuid to how many of their latest matches were ARAM.</summary>
+    public static IReadOnlyDictionary<string, int> AramPlayers(IEnumerable<LolProfile?> profiles) =>
+        profiles.OfType<LolProfile>().DistinctBy(profile => profile.Puuid, StringComparer.Ordinal)
+            .Select(profile => (profile.Puuid, Games: AramGames(profile.Matches))).Where(item => item.Games > 0)
+            .ToDictionary(item => item.Puuid, item => item.Games, StringComparer.Ordinal);
+
     /// <summary>Kinds of queue for the filter chips: ranked, normal, aram, arena or other.</summary>
     public static string Kind(int queueId) => queueId switch
     {
