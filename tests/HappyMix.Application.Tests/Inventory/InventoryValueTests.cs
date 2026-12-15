@@ -61,6 +61,52 @@ public sealed class InventoryValueTests
     }
 
     [Fact]
+    public void ItemListsSortByValuePriceCountNameOrCheapest()
+    {
+        ValuedItem[] items =
+        [
+            new(InventoryGame.Cs2, "Case", "Case", null, 10, true, 0.50m), // 5.00 in all
+            new(InventoryGame.Cs2, "Knife", "Knife", null, 1, true, 800m),
+            new(InventoryGame.Dota2, "Blades", "Blades", null, 2, true, 35m), // 70.00
+            new(InventoryGame.Cs2, "New", "New", null, 3, true, null), // no price yet
+            new(InventoryGame.Cs2, "Medal", "Medal", null, 1, false, null) // can't be sold
+        ];
+        string[] Order(string? sort) => InventoryValuation.Sort(items, sort).Select(item => item.Name).ToArray();
+        Assert.Equal(["Knife", "Blades", "Case", "New", "Medal"], Order(null));
+        Assert.Equal(Order(null), Order("unknown"));
+        Assert.Equal(["Knife", "Blades", "Case", "Medal", "New"], Order("price"));
+        Assert.Equal(["Case", "New", "Blades", "Knife", "Medal"], Order("count"));
+        Assert.Equal(["Blades", "Case", "Knife", "Medal", "New"], Order("name"));
+        Assert.Equal(["Medal", "Case", "Blades", "Knife", "New"], Order("cheap"));
+    }
+
+    [Fact]
+    public void ItemListsFilterByGameNameStatePriceAndSellable()
+    {
+        ValuedItem[] items =
+        [
+            new(InventoryGame.Cs2, "Recoil Case", "Recoil Case", null, 10, true, 0.50m),
+            new(InventoryGame.Cs2, "★ Karambit | Doppler", "Karambit | Doppler", null, 1, true, 800m),
+            new(InventoryGame.Dota2, "Golden Basher Blades", "Golden Basher Blades", null, 2, true, 35m),
+            new(InventoryGame.Cs2, "New Case", "New Case", null, 3, true, null),
+            new(InventoryGame.Cs2, "Service Medal", "Service Medal", null, 1, false, null)
+        ];
+        string[] Names(InventoryGame? game = null, string? search = null, string? show = null, decimal? min = null, bool hide = false) =>
+            InventoryValuation.Filter(items, game, search, show, min, hide).Select(item => item.Name).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(5, Names().Length);
+        Assert.Equal(["Golden Basher Blades"], Names(InventoryGame.Dota2));
+        Assert.Equal(["New Case", "Recoil Case"], Names(search: " case "));
+        Assert.Equal(["Karambit | Doppler"], Names(search: "★")); // the market name counts too
+        Assert.Equal(["Golden Basher Blades", "Karambit | Doppler", "Recoil Case"], Names(show: "priced"));
+        Assert.Equal(["New Case"], Names(show: "unpriced"));
+        Assert.Equal(["Service Medal"], Names(show: "unsellable"));
+        Assert.Equal(["Golden Basher Blades", "Karambit | Doppler"], Names(min: 10m)); // no price: never above a minimum
+        Assert.Equal(["Golden Basher Blades", "Karambit | Doppler", "New Case", "Recoil Case"], Names(hide: true));
+        Assert.Empty(Names(show: "unsellable", hide: true));
+        Assert.Equal(["New Case"], Names(InventoryGame.Cs2, "case", "unpriced", hide: true));
+    }
+
+    [Fact]
     public void WatchedItemsArePricedFirstThenNeverPricedThenOldest()
     {
         InventoryItem[] items =

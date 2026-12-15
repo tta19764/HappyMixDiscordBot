@@ -14,8 +14,9 @@
     string Change(decimal? change) => change is { } delta ? Model.Delta(delta) : "—";
     string ChangeClass(decimal? change) => change switch { > 0 => "hm-inv__up", < 0 => "hm-inv__down", _ => "" };
     bool hasAccounts = view.Accounts.Count > 0;
-    var shownItems = Model.Items.Take(InventoryPage.ItemsShown).ToArray();
-    int itemCount = Model.Items.Count();
+    var matching = Model.Matching;
+    var pageItems = Model.PageItems.ToArray();
+    int firstShown = (Model.CurrentPage - 1) * InventoryPage.PageSize + 1;
 }
 <partial name="_ServerNav" model="nav" />
 
@@ -125,18 +126,56 @@
                 <nav class="hm-segment hm-segment--compact" aria-label="@T["Inv_ItemsTitle"]">
                     @foreach (string filter in InventoryPage.GameFilters)
                     {
-                        <a href="@Model.Url@(filter == "all" ? "" : "?game=" + filter)#inv-items" aria-current="@(Model.Game == filter ? "page" : null)">@(filter switch { "cs2" => "CS2", "dota2" => "Dota 2", _ => T["Inv_All"].Value })</a>
+                        <a href="@Model.ItemsLink(game: filter)" aria-current="@(Model.Game == filter ? "page" : null)">@(filter switch { "cs2" => "CS2", "dota2" => "Dota 2", _ => T["Inv_All"].Value })</a>
                     }
                 </nav>
             </div>
-            @if (itemCount == 0)
+            <nav class="hm-row hm-inv__sort" aria-label="@T["Inv_Sort"]">
+                <span class="hm-label">@T["Inv_Sort"]</span>
+                <span class="hm-segment hm-segment--compact">
+                    @foreach (string sort in HappyMix.Application.Inventory.InventoryValuation.Sorts)
+                    {
+                        <a href="@Model.ItemsLink(sort: sort)" aria-current="@(Model.Sort == sort ? "page" : null)">@T[$"Inv_Sort_{sort}"]</a>
+                    }
+                </span>
+            </nav>
+            <form class="hm-inv__filters" method="get" action="@Model.Url#inv-items" role="search" aria-label="@T["Inv_Filters"]">
+                @if (Model.Game != "all") { <input type="hidden" name="game" value="@Model.Game" /> }
+                @if (Model.Sort != "value") { <input type="hidden" name="sort" value="@Model.Sort" /> }
+                <label class="hm-field hm-inv__search"><span class="hm-label">@T["Inv_Search"]</span>
+                    <input class="hm-input" type="search" name="q" value="@Model.Search" maxlength="100" placeholder="@T["Inv_SearchHint"]" /></label>
+                <label class="hm-field"><span class="hm-label">@T["Inv_Show"]</span>
+                    <select class="hm-select" name="show">
+                        @foreach (string show in HappyMix.Application.Inventory.InventoryValuation.Shows)
+                        {
+                            <option value="@show" selected="@(Model.Show == show)">@T[$"Inv_Show_{show}"]</option>
+                        }
+                    </select></label>
+                <label class="hm-field hm-inv__min"><span class="hm-label">@T["Inv_MinPrice", InventoryPage.Symbol(Model.Shown)]</span>
+                    <input class="hm-input" name="min" inputmode="decimal" value="@Model.Min?.ToString(culture)" placeholder="0" /></label>
+                <label class="hm-check hm-inv__hide"><input type="checkbox" name="hide" value="true" checked="@Model.HideUnsellable" />
+                    <span>@T["Inv_HideUnsellable"]</span></label>
+                <div class="hm-row" style="gap: var(--hm-space-2)">
+                    <button class="hm-btn hm-btn--primary">@T["Inv_Apply"]</button>
+                    @if (Model.Search is not null || Model.Show != "all" || Model.Min is not null || Model.HideUnsellable)
+                    {
+                        <a class="hm-btn hm-btn--ghost" href="@Model.Url@(Model.Game != "all" || Model.Sort != "value" ? "?" + string.Join('&', new[] { Model.Game != "all" ? "game=" + Model.Game : null, Model.Sort != "value" ? "sort=" + Model.Sort : null }.Where(part => part is not null)) : "")#inv-items">@T["Inv_Clear"]</a>
+                    }
+                </div>
+            </form>
+            @if (value.Items.Count == 0)
             {
                 <p class="hm-empty-note">@T["Inv_ItemsEmpty"]</p>
             }
+            else if (matching.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Inv_NoMatch"]</p>
+            }
             else
             {
+                <p class="hm-help" aria-live="polite">@T["Inv_Showing", firstShown, firstShown + pageItems.Length - 1, matching.Count, matching.Sum(item => item.Count)] · @Model.Money(matching.Sum(item => item.Total))</p>
                 <ul class="hm-inv__items">
-                    @foreach (var item in shownItems)
+                    @foreach (var item in pageItems)
                     {
                         <li>
                             @if (InventoryValuation.IconUrl(item.IconUrl) is { } icon)
@@ -166,9 +205,19 @@
                         </li>
                     }
                 </ul>
-                @if (itemCount > shownItems.Length)
+                @if (Model.PageCount > 1)
                 {
-                    <p class="hm-help">@T["Inv_MoreItems", itemCount - shownItems.Length]</p>
+                    <nav class="hm-pager" aria-label="@T["Pages"]">
+                        @if (Model.CurrentPage > 1)
+                        {
+                            <a class="hm-btn" href="@Model.ItemsLink(page: Model.CurrentPage - 1)" rel="prev">@T["Previous"]</a>
+                        }
+                        <span class="hm-pager__status">@T["Page_Arg0_of_Arg1", Model.CurrentPage, Model.PageCount]</span>
+                        @if (Model.CurrentPage < Model.PageCount)
+                        {
+                            <a class="hm-btn" href="@Model.ItemsLink(page: Model.CurrentPage + 1)" rel="next">@T["Next"]</a>
+                        }
+                    </nav>
                 }
             }
             <p class="hm-help">@T["Inv_PriceNote"]

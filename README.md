@@ -416,6 +416,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.12 inventory sorting, filters and pages
+
+- `InventoryValuation.Sort` orders the Inventory item list: `value` (default, total), `price` (one item), `count`, `name`, `cheap`. Unknown prices go last; items that can't be sold come first in `cheap`.
+- `InventoryValuation.Filter` narrows it by game, name search (shown or market name), state (`Shows`: all, priced, unpriced, unsellable), a lowest price each (typed in the shown currency, compared in USD) and `hideUnsellable`.
+- `/inventory/{guild}` and `/inventory/{guild}/{member}` take `game`, `sort`, `q`, `show`, `min`, `hide` and `page`; `InventoryPage.ItemsLink` keeps them all, and a new filter or order goes back to page 1.
+- The 60-item cap is gone: `InventoryPage.PageSize` is 50 with the shared `hm-pager`; out-of-range pages clamp.
+
 ### v0.2.11 Steam inventory value and price alerts
 
 - Inventory page (`/inventory/{guild}`, Me group; `/inventory/{guild}/{member}` for members who share): CS2 (730) and Dota 2 (570) items of every verified Steam account of the member (twinks included) priced from the Steam Community Market, with item pictures, per-game totals, day/week/month change, a daily value chart, items list, account read states and the server board of sharing members.
