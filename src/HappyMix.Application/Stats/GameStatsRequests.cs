@@ -62,6 +62,8 @@ public sealed record GroupStats(IReadOnlyList<StatsGame> Games, IReadOnlyList<Pl
     public bool RiotLinked { get; init; }
     /// <summary>Whether League of Legends cards can be fetched (a Riot API key is configured).</summary>
     public bool RiotEnabled { get; init; }
+    /// <summary>Other players of the LoL matches found to play ARAM lately: puuid to how many of their last 10 matches.</summary>
+    public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
 }
 
 public sealed record DotaDuo(ulong First, ulong Second, int Games, int Wins);
@@ -69,6 +71,34 @@ public sealed record DotaDuo(ulong First, ulong Second, int Games, int Wins);
 public sealed record WinRecord(int Games, int Wins);
 
 public sealed record GetGroupStatsQuery(GroupActor Actor, Guid GroupId) : IQuery<GroupStats>;
+
+/// <summary>
+/// One game's cards for everyone on the server who shares their stats, for the Members tab of its Game features page.
+/// </summary>
+/// <param name="MemberIds">The server's members (linked Discord accounts count once).</param>
+public sealed record GetServerStatsQuery(ulong GuildId, IReadOnlyCollection<ulong> MemberIds, StatsGame Game) : IQuery<ServerStats>;
+
+/// <summary>
+/// The shown accounts of sharing members that have a card for the game: <see cref="Cards"/> for Dota 2 and CS2,
+/// <see cref="LolCards"/> for League of Legends. Members who don't share, and accounts without a card yet, are left out.
+/// </summary>
+/// <param name="Sharing">Sharing members, with a card or not.</param>
+public sealed record ServerStats(StatsGame Game, IReadOnlyList<PlayerStatsCard> Cards, IReadOnlyList<LolCard> LolCards, int Sharing, DateTimeOffset Now)
+{
+    /// <summary>Other players of the LoL matches found to play ARAM lately: puuid to how many of their last 10 matches.</summary>
+    public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
+}
+
+/// <summary>
+/// Find ARAM players on a match: checks the match's other players (teammates and opponents who aren't linked here) with
+/// Riot, within the bot's call budget. Each answer is kept for a day. Only matches on a shared card can be searched.
+/// </summary>
+public sealed record FindAramPlayersCommand(ulong UserId, string MatchId) : ICommand<AramSearch>;
+
+/// <param name="Checked">Players asked about now.</param>
+/// <param name="Aram">The match's other players who played ARAM lately (checked now or before).</param>
+/// <param name="Left">Players still to check, after the call budget ran out.</param>
+public sealed record AramSearch(int Checked, int Aram, int Left);
 
 /// <summary>
 /// The viewer's own sharing choice and cards, for My games and <c>/stats</c>. <see cref="SteamId"/>, <see cref="Dota"/>
@@ -80,6 +110,8 @@ public sealed record MyStats(bool Shares, string? SteamId, CachedStats? Dota, Ca
     /// <summary>Every linked Riot account, main first, with its League of Legends card.</summary>
     public IReadOnlyList<RiotStats> Riot { get; init; } = [];
     public bool RiotEnabled { get; init; }
+    /// <summary>Other players of the LoL matches found to play ARAM lately: puuid to how many of their last 10 matches.</summary>
+    public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
 }
 
 /// <summary>One linked Riot account with its League of Legends card.</summary>
@@ -248,8 +280,13 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
     IRiotAccountStore riotAccounts, IRiotDirectory riot, IClock clock, ISender sender, Microsoft.Extensions.Logging.ILogger<GameStatsHandlers> logger) :
     IQueryHandler<GetGroupStatsQuery, GroupStats>, IQueryHandler<GetMyStatsQuery, MyStats>, ICommandHandler<SetStatsSharingCommand, MyStats>,
     ICommandHandler<RefreshGameStatsCommand, int>, ICommandHandler<RefreshMyStatsCommand, MyStats>, ICommandHandler<SetStatsAccountsCommand, MyStats>,
-    ICommandHandler<FetchLolStatsCommand>
+    ICommandHandler<FetchLolStatsCommand>, IQueryHandler<GetServerStatsQuery, ServerStats>, ICommandHandler<FindAramPlayersCommand, AramSearch>
 {
+    private static readonly ErrorDescriptor AramOff = new("Stats.AramOff", "ARAM players can't be looked up: the bot has no Riot API key.");
+    private static readonly ErrorDescriptor AramMatch = new("Stats.AramMatch", "That match isn't on anyone's shared League of Legends card.");
+    private static readonly ErrorDescriptor AramBusy = new("Stats.AramBusy",
+        "ARAM searches have used up the Riot API calls for now. Try again in a couple of minutes.");
+
     private static readonly ErrorDescriptor NotFound = new("Stats.NotFound", "That group doesn't exist or you don't have access to it.");
 
     public async Task<Result<GroupStats>> Handle(GetGroupStatsQuery query, CancellationToken cancellationToken)
@@ -316,7 +353,40 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             LolGames = lolGames.Where(match => now - match.StartedAt < MatchRecaps.ShowFor).ToArray(),
             LolWithGroup = LolStats.WithGroup(lolGames.Where(match => now - match.StartedAt < MatchRecaps.ShowFor)),
             RiotLinked = (await riotAccounts.ListAsync(viewer)).Count > 0,
-            RiotEnabled = riot.Enabled
+            RiotEnabled = riot.Enabled,
+            LolAram = await CheckedAramAsync(lolCards.Select(card => card.Profile))
+        };
+    }
+
+    public async Task<Result<ServerStats>> Handle(GetServerStatsQuery query, CancellationToken cancellationToken)
+    {
+        var links = await accountLinks.LoadAsync(query.GuildId);
+        var members = links.Representatives(query.MemberIds).Distinct().ToArray();
+        var sharing = await store.ListSharingAsync(members);
+        var sharers = members.Where(sharing.Contains).ToArray();
+        var cached = (await store.ListCachedAsync(sharers)).ToLookup(item => (item.UserId, item.SteamId));
+        var cards = new List<PlayerStatsCard>();
+        var lolCards = new List<LolCard>();
+        foreach (ulong member in sharers)
+        {
+            if (query.Game == StatsGame.Lol)
+            {
+                foreach (var account in await ShownRiotAsync(member))
+                    if (cached[(member, account.Puuid)].FirstOrDefault(item => item.Game == StatsGame.Lol) is { } lol)
+                        lolCards.Add(new LolCard(member, true, account, lol));
+                continue;
+            }
+            foreach (var account in await ShownAsync(member))
+            {
+                var dota = cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Dota2);
+                var cs2 = cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Cs2);
+                if ((query.Game == StatsGame.Dota2 ? dota : cs2) is not null)
+                    cards.Add(new PlayerStatsCard(member, true, account.SteamId, dota, cs2) { IsMain = account.IsMain, Label = account.Label });
+            }
+        }
+        return new ServerStats(query.Game, cards, lolCards, sharers.Length, clock.UtcNow)
+        {
+            LolAram = await CheckedAramAsync(lolCards.Select(card => card.Profile))
         };
     }
 
@@ -558,7 +628,53 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             .Select(account => new RiotStats(account, cached.FirstOrDefault(item => item.SteamId == account.Puuid && item.Game == StatsGame.Lol))).ToArray();
         return new MyStats(shares, first?.SteamId, first?.Dota, first?.Cs2, directory.Cs2Enabled)
         {
-            Accounts = accounts, Riot = riotLinked, RiotEnabled = riot.Enabled
+            Accounts = accounts, Riot = riotLinked, RiotEnabled = riot.Enabled,
+            LolAram = await CheckedAramAsync(riotLinked.Select(item => item.Profile))
         };
+    }
+
+    /// <summary>The checked other players of these cards' matches who played ARAM in their latest matches.</summary>
+    private async Task<IReadOnlyDictionary<string, int>> CheckedAramAsync(IEnumerable<LolProfile?> profiles)
+    {
+        var players = LolStats.MatchPlayers(profiles);
+        if (players.Count == 0)
+            return new Dictionary<string, int>();
+        return (await riotAccounts.ListAramAsync(players)).Values.Where(check => check.AramGames > 0)
+            .ToDictionary(check => check.Puuid, check => check.AramGames, StringComparer.Ordinal);
+    }
+
+    public async Task<Result<AramSearch>> Handle(FindAramPlayersCommand command, CancellationToken cancellationToken)
+    {
+        if (!riot.Enabled)
+            return Result.Failure<AramSearch>(AramOff);
+        // The match on a shared card (any sharer's, as the Members tab shows them all), with its players.
+        var sharers = await store.ListAllSharingAsync();
+        var lolCards = (await store.ListCachedAsync(sharers)).Where(card => card.Game == StatsGame.Lol).ToArray();
+        var match = lolCards.Select(GameStats.Read<LolProfile>).OfType<LolProfile>().SelectMany(profile => profile.Matches)
+            .FirstOrDefault(item => item.MatchId == command.MatchId && item.Players.Count > 0);
+        if (match is null || LolStats.RegionOfMatch(match.MatchId) is not { } region)
+            return Result.Failure<AramSearch>(AramMatch);
+
+        // Linked accounts have their own cards (and label); the rest are checked once a day.
+        var linked = lolCards.Select(card => card.SteamId).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var others = match.Players.Select(player => player.Puuid).Where(puuid => puuid.Length > 0 && !linked.Contains(puuid)).Distinct().ToArray();
+        var now = clock.UtcNow;
+        var checks = (await riotAccounts.ListAramAsync(others)).ToDictionary();
+        var due = others.Where(puuid => !checks.TryGetValue(puuid, out var check) || now - check.CheckedAt >= LolStats.AramCheckedFor).ToArray();
+        int budget = LolStats.AramPlayersPerWindow - await riotAccounts.CountAramChecksAsync(now - LolStats.AramBudgetWindow);
+        if (due.Length > 0 && budget <= 0)
+            return Result.Failure<AramSearch>(AramBusy);
+
+        int done = 0;
+        foreach (string puuid in due.Take(Math.Max(0, budget)))
+        {
+            if (await riot.CountAramAsync(puuid, region, cancellationToken) is not { } games)
+                break;
+            var check = new LolAramCheck(puuid, games, now);
+            await riotAccounts.SaveAramAsync(check);
+            checks[puuid] = check;
+            done++;
+        }
+        return new AramSearch(done, others.Count(puuid => checks.TryGetValue(puuid, out var check) && check.AramGames > 0), due.Length - done);
     }
 }

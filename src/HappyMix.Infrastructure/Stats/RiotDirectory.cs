@@ -40,6 +40,29 @@ internal sealed partial class RiotDirectory(IHttpClientFactory clients, IConfigu
         return RiotJson.Identity(body) is { } identity ? new(StatsStatus.Ok, identity) : new(StatsStatus.NoAccount, null, "Riot sent no account.");
     }
 
+    public async Task<int?> CountAramAsync(string puuid, string region, CancellationToken cancellationToken)
+    {
+        if (Key is null || LolStats.Region(region) is not { } server)
+            return null;
+        string matches = $"https://{server.Cluster}.api.riotgames.com/lol/match/v5/matches/by-puuid/{Uri.EscapeDataString(puuid)}/ids?start=0&count={LolStats.AramWindow}";
+        try
+        {
+            var (_, latest, _) = await GetAsync(matches, cancellationToken);
+            if (latest is null)
+                return null;
+            var (_, aram, _) = await GetAsync($"{matches}&queue={LolStats.AramQueue}", cancellationToken);
+            if (aram is null)
+                return null;
+            // Both lists are newest first: the ARAM ids that are also among the latest ids.
+            return RiotJson.MatchIds(aram).Intersect(RiotJson.MatchIds(latest), StringComparer.Ordinal).Count();
+        }
+        catch (Exception error) when (error is HttpRequestException or System.Text.Json.JsonException
+            || error is TaskCanceledException && !cancellationToken.IsCancellationRequested)
+        {
+            return null;
+        }
+    }
+
     public async Task<StatsFetch<LolProfile>> GetLolAsync(string puuid, string region, LolProfile? previous, CancellationToken cancellationToken)
     {
         if (Key is null)
@@ -71,7 +94,8 @@ internal sealed partial class RiotDirectory(IHttpClientFactory clients, IConfigu
             var matches = new List<LolMatch>();
             foreach (string matchId in RiotJson.MatchIds(ids))
             {
-                if (known.TryGetValue(matchId, out var saved))
+                // Matches saved before every player was kept are read once more, so they get their players.
+                if (known.TryGetValue(matchId, out var saved) && saved.Players.Count > 0)
                 {
                     matches.Add(saved);
                     continue;

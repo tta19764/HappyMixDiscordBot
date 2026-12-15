@@ -25,7 +25,16 @@ public sealed record LolMatch(string MatchId, DateTimeOffset StartedAt, int Dura
 {
     /// <summary>The person's team: 100 (blue side) or 200 (red side).</summary>
     public int Team { get; init; }
+
+    /// <summary>Every player of the match, team by team; empty for matches saved before players were kept.</summary>
+    public IReadOnlyList<LolPlayer> Players { get; init; } = [];
 }
+
+/// <summary>One player's line in a match.</summary>
+/// <param name="RiotId">Name#TAG, or the old summoner name; empty when Riot gives neither.</param>
+/// <param name="Team">100 (blue side) or 200 (red side).</param>
+public sealed record LolPlayer(string Puuid, string RiotId, string Champion, string ChampionKey, int Team, bool Won,
+    int Kills, int Deaths, int Assists, int Cs, int Vision, IReadOnlyList<int> Items, int Gold, int Damage, string? Position);
 
 public sealed record LolMastery(string Champion, string ChampionKey, int Level, int Points, DateTimeOffset? LastPlayed);
 
@@ -40,6 +49,15 @@ public interface IRiotDirectory
 
     /// <param name="previous">The last card, whose matches aren't asked for again.</param>
     Task<StatsFetch<LolProfile>> GetLolAsync(string puuid, string region, LolProfile? previous, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// How many of any player's latest <see cref="Stats.LolStats.AramWindow"/> matches were ARAM (two calls: their latest
+    /// match ids and their latest ARAM ids), or null when Riot didn't answer.
+    /// </summary>
+    Task<int?> CountAramAsync(string puuid, string region, CancellationToken cancellationToken);
 }
+
+/// <summary>When a player of a saved match (not a linked account) was last checked for ARAM, and the answer.</summary>
+public sealed record LolAramCheck(string Puuid, int AramGames, DateTimeOffset CheckedAt);
 
 public sealed record RiotIdentity(string Puuid, string GameName, string TagLine);

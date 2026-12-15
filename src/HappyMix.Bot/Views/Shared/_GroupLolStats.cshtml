@@ -25,6 +25,16 @@
     string Name(LolCard card) => Model.Names.Name(card.UserId, Localize)
         + (card.Account is { } account && stats.LolCards.Count(other => other.UserId == card.UserId) > 1 ? " · " + (account.Label ?? account.GameName) : "");
     string? version = stats.LolCards.Select(card => card.Profile?.DataVersion).FirstOrDefault(found => found is not null);
+    // Shown accounts by puuid: who they belong to and the name match tables show for them.
+    var shownAccounts = stats.LolCards.Where(card => card.Shares && card.Account is not null)
+        .DistinctBy(card => card.Account!.Puuid, StringComparer.Ordinal).ToArray();
+    var memberNames = shownAccounts.ToDictionary(card => card.Account!.Puuid, Name, StringComparer.Ordinal);
+    var ownerOf = shownAccounts.ToDictionary(card => card.Account!.Puuid, card => card.UserId, StringComparer.Ordinal);
+    var aram = LolStats.WithChecked(LolStats.AramPlayers(stats.LolCards.Where(card => card.Shares).Select(card => card.Profile)), stats.LolAram);
+    string aramAction = $"/groups/{Model.GuildId}/{Model.Detail.Summary.Id}/stats/aram";
+    // How many of the latest matches were ARAM for the member's account in this match (0: not an ARAM player).
+    int Aram(ulong user, LolMatch line) => line.Players.Where(player => ownerOf.GetValueOrDefault(player.Puuid) == user)
+        .Select(player => aram.GetValueOrDefault(player.Puuid)).DefaultIfEmpty(0).Max();
 }
 <div class="hm-stats__game hm-stats__game--lol" aria-label="@T["Stats_Lol"]">
     <p class="hm-help hm-stats__source">@T["Stats_SourceLol"]</p>
@@ -67,7 +77,7 @@
                             {
                                 <li class="@(game.Won is null ? (line.Won ? "is-won" : "is-lost") : "")">
                                     <partial name="_MemberAvatars" model="MemberStacks.For(Model, user, Localize, small: true)" />
-                                    <span class="hm-recap__who">@Model.Names.Name(user, Localize)</span>
+                                    <span class="hm-recap__who">@Model.Names.Name(user, Localize)@if (Aram(user, line) is > 0 and var aramGames) { <span class="hm-badge hm-lolaram" title="@T["Lol_AramPlayer_Help", aramGames, LolStats.AramWindow]">@T["Lol_AramPlayer"]</span> }</span>
                                     <img src="@LolStats.ChampionImage(version, line.ChampionKey)" alt="" width="22" height="22" loading="lazy">
                                     <span class="hm-recap__pick">@line.Champion@(line.Position is { } position ? " · " + T["Lol_Role_" + position].Value : "")</span>
                                     <span class="hm-recap__kda" title="@T["Recap_Kda"]">@line.Kills/@line.Deaths/@line.Assists</span>
@@ -75,6 +85,10 @@
                                 </li>
                             }
                         </ul>
+                        @if (game.Players.Select(item => item.Match).FirstOrDefault(line => line.Players.Count > 0) is { } full)
+                        {
+                            <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(full, version, memberNames, aram, Open: game == stats.LolGames[0], AramAction: aramAction)" />
+                        }
                     </li>
                 }
             </ul>

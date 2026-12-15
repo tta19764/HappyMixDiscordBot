@@ -25,4 +25,12 @@ public interface IRiotAccountStore
     /// <summary>Removes one account; when it was the main one, the oldest remaining account becomes main.</summary>
     Task RemoveAsync(ulong userId, string puuid);
     Task SetMainAsync(ulong userId, string puuid);
+
+    /// <summary>The saved ARAM checks of these players, by puuid.</summary>
+    Task<IReadOnlyDictionary<string, HappyMix.Application.Abstractions.Stats.LolAramCheck>> ListAramAsync(IReadOnlyCollection<string> puuids);
+
+    Task SaveAramAsync(HappyMix.Application.Abstractions.Stats.LolAramCheck check);
+
+    /// <summary>How many players were checked for ARAM since then (the Riot call budget).</summary>
+    Task<int> CountAramChecksAsync(DateTimeOffset since);
 }

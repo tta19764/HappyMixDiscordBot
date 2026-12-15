@@ -1,0 +1,139 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@using HappyMix.Application.Stats
+@model ServerStatsModel
+@* A game's Members tab: one row per shown account of everyone on the server who shares, opening to its match history. *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var stats = Model.Stats;
+    string Localize(string key) => T.Message(key);
+    string Percent(int part, int whole) => whole == 0 ? "–" : (part * 100.0 / whole).ToString("0", culture) + "%";
+    string Kda(double kills, double deaths, double assists) =>
+        $"{kills.ToString("0.#", culture)}/{deaths.ToString("0.#", culture)}/{assists.ToString("0.#", culture)}";
+    string Medal(int? rankTier, int? leaderboard) => GameStats.DotaMedal(rankTier) is var (medal, stars)
+        ? T[$"Dota_Medal_{medal}"].Value + (medal < 8 && stars > 0 ? " " + stars.ToString(culture) : "") + (leaderboard is { } place ? " #" + place.ToString(culture) : "")
+        : T["Stats_Unranked"].Value;
+    string Rank(LolRank rank) => T["Lol_Tier_" + rank.Tier.ToUpperInvariant()].Value + (rank.Division is { } division ? " " + division : "");
+    // A member with several shown accounts gets the account's name next to theirs.
+    string Name(ulong user, string? account, int accounts) => Model.Names.Name(user, Localize) + (accounts > 1 && account is not null ? " · " + account : "");
+    bool lol = stats.Game == StatsGame.Lol;
+    int count = lol ? stats.LolCards.Count : stats.Cards.Count;
+    // Every shown League of Legends account on the server: marked in match tables, and the ARAM players among them.
+    var lolMembers = stats.LolCards.Where(card => card.Account is not null).DistinctBy(card => card.Account!.Puuid, StringComparer.Ordinal)
+        .ToDictionary(card => card.Account!.Puuid, card => Model.Names.Name(card.UserId, Localize), StringComparer.Ordinal);
+    var aram = LolStats.WithChecked(LolStats.AramPlayers(stats.LolCards.Select(card => card.Profile)), stats.LolAram);
+    string aramAction = $"/game-features/{Model.GuildId}/league-of-legends/aram?back=members";
+}
+<div class="hm-srvstats">
+    <p class="hm-help">@T["Features_MembersLead", stats.Sharing]</p>
+    @if (count == 0)
+    {
+        <p class="hm-empty-note">@T["Features_MembersEmpty"]</p>
+    }
+    else if (lol)
+    {
+        <ul class="hm-srvstats__list">
+            @foreach (var card in stats.LolCards.Where(card => card.Profile is not null)
+                .OrderByDescending(card => LolStats.Score(LolStats.Solo(card.Profile!)))
+                .ThenBy(card => Model.Names.Name(card.UserId, Localize), StringComparer.CurrentCultureIgnoreCase))
+            {
+                var profile = card.Profile!;
+                var solo = LolStats.Solo(profile);
+                var recent = LolStats.Recent(profile);
+                var top = LolStats.TopChampions(profile, 1).FirstOrDefault();
+                var person = Model.Names.Get(card.UserId);
+                int aramGames = aram.GetValueOrDefault(profile.Puuid);
+                <li>
+                    <details class="hm-srvstats__row @(card.UserId == Model.ViewerId ? "is-mine" : "")">
+                        <summary>
+                            <span class="hm-avatar">@if (person.AvatarUrl is { } avatar) { <img src="@avatar" alt="" loading="lazy"> }</span>
+                            <span class="hm-srvstats__who">
+                                <b>@Name(card.UserId, card.Account?.Label ?? card.Account?.GameName, stats.LolCards.Count(other => other.UserId == card.UserId))</b>
+                                @if (card.UserId == Model.ViewerId) { <span class="hm-badge hm-badge--custom">@T["Features_MembersYou"]</span> }
+                                @if (aramGames > 0) { <span class="hm-badge hm-lolaram" title="@T["Lol_AramPlayer_Help", aramGames, LolStats.AramWindow]">@T["Lol_AramPlayer"]</span> }
+                                <small>@profile.RiotId</small>
+                            </span>
+                            <span class="hm-loltier hm-loltier--@LolStats.TierKey(solo)">@(solo is null ? T["Lol_Unranked"].Value : Rank(solo) + " · " + T["Lol_LP", solo.Points].Value)</span>
+                            <span class="hm-srvstats__fact">
+                                @if (recent is not null)
+                                {
+                                    <b>@T["Stats_WinsLosses", recent.Wins, recent.Matches - recent.Wins]</b>
+                                    <small>@Percent(recent.Wins, recent.Matches) · @Kda(recent.Kills, recent.Deaths, recent.Assists)</small>
+                                }
+                            </span>
+                            <span class="hm-srvstats__top">
+                                @if (top is not null)
+                                {
+                                    <img src="@LolStats.ChampionImage(profile.DataVersion, top.ChampionKey)" alt="" width="28" height="28" loading="lazy">
+                                    <small>@top.Champion</small>
+                                }
+                            </span>
+                        </summary>
+                        <div class="hm-srvstats__body">
+                            <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
+                            @if (profile.Matches.Count == 0)
+                            {
+                                <p class="hm-help">@T["Features_MembersNoGames"]</p>
+                            }
+                            else
+                            {
+                                <partial name="_LolMatches" model="new LolMatchesModel(profile, Members: lolMembers, Aram: aram, AramAction: aramAction)" />
+                            }
+                        </div>
+                    </details>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <ul class="hm-srvstats__list">
+            @foreach (var card in stats.Cards.Where(card => card.DotaProfile is not null)
+                .OrderByDescending(card => card.DotaProfile!.RankTier ?? -1)
+                .ThenBy(card => Model.Names.Name(card.UserId, Localize), StringComparer.CurrentCultureIgnoreCase))
+            {
+                var profile = card.DotaProfile!;
+                var recent = profile.Recent;
+                var top = profile.TopHeroes.FirstOrDefault();
+                var person = Model.Names.Get(card.UserId);
+                int total = profile.Wins + profile.Losses;
+                var medal = GameStats.DotaMedal(profile.RankTier);
+                <li>
+                    <details class="hm-srvstats__row @(card.UserId == Model.ViewerId ? "is-mine" : "")">
+                        <summary>
+                            <span class="hm-avatar">@if (person.AvatarUrl is { } avatar) { <img src="@avatar" alt="" loading="lazy"> }</span>
+                            <span class="hm-srvstats__who">
+                                <b>@Name(card.UserId, card.Label ?? profile.Persona, stats.Cards.Count(other => other.UserId == card.UserId))</b>
+                                @if (card.UserId == Model.ViewerId) { <span class="hm-badge hm-badge--custom">@T["Features_MembersYou"]</span> }
+                                @if (profile.Persona is { } persona) { <small>@persona</small> }
+                            </span>
+                            <span class="hm-medal hm-medal--@(medal?.Medal ?? 0)">@Medal(profile.RankTier, profile.LeaderboardRank)</span>
+                            <span class="hm-srvstats__fact">
+                                <b>@T["Stats_WinsLosses", profile.Wins, profile.Losses]</b>
+                                <small>@T["Stats_Last30"] · @Percent(profile.Wins, total)@(recent is not null ? " · " + Kda(recent.Kills, recent.Deaths, recent.Assists) : "")</small>
+                            </span>
+                            <span class="hm-srvstats__top">
+                                @if (top is not null)
+                                {
+                                    @if (top.Image is { } image) { <img src="@image" alt="" width="48" height="27" loading="lazy" data-game-art> }
+                                    <small>@top.Name</small>
+                                }
+                            </span>
+                        </summary>
+                        <div class="hm-srvstats__body">
+                            <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
+                            @if (profile.Games.Count == 0)
+                            {
+                                <p class="hm-help">@T["Features_MembersNoGames"]</p>
+                            }
+                            else
+                            {
+                                <partial name="_DotaGames" model="profile" />
+                            }
+                        </div>
+                    </details>
+                </li>
+            }
+        </ul>
+    }
+</div>

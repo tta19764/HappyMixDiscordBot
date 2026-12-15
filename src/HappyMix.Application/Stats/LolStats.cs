@@ -106,6 +106,56 @@ public static class LolStats
 
     public static bool IsRemake(LolMatch match) => match.DurationSeconds < RemakeSeconds;
 
+    /// <summary>Riot's queue id for ARAM (Howling Abyss).</summary>
+    public const int AramQueue = 450;
+
+    /// <summary>How many of the latest matches decide the ARAM player label.</summary>
+    public const int AramWindow = 10;
+
+    /// <summary>How many of the account's latest <see cref="AramWindow"/> matches were ARAM.</summary>
+    public static int AramGames(IReadOnlyList<LolMatch>? matches) =>
+        (matches ?? []).OrderByDescending(match => match.StartedAt).Take(AramWindow).Count(match => match.QueueId == AramQueue);
+
+    /// <summary>An ARAM player: at least one of the latest <see cref="AramWindow"/> matches was ARAM.</summary>
+    public static bool IsAramPlayer(IReadOnlyList<LolMatch>? matches) => AramGames(matches) > 0;
+
+    /// <summary>How long an ARAM check of another player holds before Find ARAM players asks Riot again.</summary>
+    public static readonly TimeSpan AramCheckedFor = TimeSpan.FromDays(1);
+
+    /// <summary>
+    /// Players Find ARAM players may check per <see cref="AramBudgetWindow"/> across the bot: two Riot calls each, so 60 of
+    /// a personal key's 100 calls per 2 minutes, leaving the rest for the cards' refresh.
+    /// </summary>
+    public const int AramPlayersPerWindow = 30;
+
+    public static readonly TimeSpan AramBudgetWindow = TimeSpan.FromMinutes(2);
+
+    /// <summary>The server a match was played on, from its id (EUW1_7001 is euw1); null when unknown.</summary>
+    public static string? RegionOfMatch(string matchId) =>
+        matchId.IndexOf('_', StringComparison.Ordinal) is > 0 and var underscore && Region(matchId[..underscore].ToLowerInvariant()) is { } region
+            ? region.Code
+            : null;
+
+    /// <summary>Every player's puuid in these cards' matches.</summary>
+    public static IReadOnlyCollection<string> MatchPlayers(IEnumerable<LolProfile?> profiles) =>
+        profiles.OfType<LolProfile>().SelectMany(profile => profile.Matches).SelectMany(match => match.Players)
+            .Select(player => player.Puuid).Where(puuid => puuid.Length > 0).ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>ARAM players from linked cards, with checked other players added (a linked card's own count wins).</summary>
+    public static IReadOnlyDictionary<string, int> WithChecked(IReadOnlyDictionary<string, int> fromCards, IReadOnlyDictionary<string, int>? checkedPlayers)
+    {
+        var all = new Dictionary<string, int>(checkedPlayers ?? new Dictionary<string, int>(), StringComparer.Ordinal);
+        foreach (var (puuid, games) in fromCards)
+            all[puuid] = games;
+        return all;
+    }
+
+    /// <summary>The ARAM players among these cards: puuid to how many of their latest matches were ARAM.</summary>
+    public static IReadOnlyDictionary<string, int> AramPlayers(IEnumerable<LolProfile?> profiles) =>
+        profiles.OfType<LolProfile>().DistinctBy(profile => profile.Puuid, StringComparer.Ordinal)
+            .Select(profile => (profile.Puuid, Games: AramGames(profile.Matches))).Where(item => item.Games > 0)
+            .ToDictionary(item => item.Puuid, item => item.Games, StringComparer.Ordinal);
+
     /// <summary>Kinds of queue for the filter chips: ranked, normal, aram, arena or other.</summary>
     public static string Kind(int queueId) => queueId switch
     {

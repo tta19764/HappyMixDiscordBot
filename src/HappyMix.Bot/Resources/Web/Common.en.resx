@@ -715,8 +715,8 @@
 <data name="Dnd_Saved" xml:space="preserve"><value>Do-not-disturb saved</value></data>
 <data name="Dnd_Removed" xml:space="preserve"><value>Do-not-disturb removed</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Stats</value></data>
-<data name="Stats_Share" xml:space="preserve"><value>Show my game stats to my groups</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Uses public data from OpenDota and FACEIT for your Steam accounts and the Riot API for your Riot accounts on My games. Applies to all your groups; turning it off deletes the saved stats.</value></data>
+<data name="Stats_Share" xml:space="preserve"><value>Show my game stats to my groups and the server</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Uses public data from OpenDota and FACEIT for your Steam accounts and the Riot API for your Riot accounts on My games. Your groups see it on their Stats tab, and everyone on the server sees it on each game's Members tab. Turning it off deletes the saved stats.</value></data>
 <data name="Stats_LinkSteam" xml:space="preserve"><value>Link your Steam account first, on</value></data>
 <data name="Stats_Cs2Off" xml:space="preserve"><value>CS2 stats aren't set up on this bot yet (it needs a FACEIT key). Cards show profile links only.</value></data>
 <data name="Stats_NoSteam" xml:space="preserve"><value>No Steam account linked yet.</value></data>
@@ -738,7 +738,7 @@
 <data name="Stats_GamesRate" xml:space="preserve"><value>{0} games · {1}</value></data>
 <data name="Stats_Matches" xml:space="preserve"><value>Matches</value></data>
 <data name="Stats_Headshots" xml:space="preserve"><value>Headshots</value></data>
-<data name="Stats_Shared" xml:space="preserve"><value>Your stats are shared with your groups</value></data>
+<data name="Stats_Shared" xml:space="preserve"><value>Your stats are shared with your groups and the server</value></data>
 <data name="Stats_Unshared" xml:space="preserve"><value>Your stats are no longer shared</value></data>
 <data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
 <data name="Digest_Games" xml:space="preserve"><value>{0} games together · {1}W {2}L</value></data>

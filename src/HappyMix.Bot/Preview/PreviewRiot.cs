@@ -15,8 +15,14 @@ internal sealed class PreviewRiot : DelegatingHandler
 {
     private const string Version = "14.24.1";
     private static readonly DateTimeOffset Start = DateTimeOffset.UtcNow;
-    /// <summary>Accounts asked about so far, by puuid: a match lists every one of them that played it.</summary>
-    private static readonly ConcurrentDictionary<string, bool> Known = new(StringComparer.Ordinal);
+    /// <summary>Accounts asked about so far, puuid to Riot ID: a match lists every one of them that played it.</summary>
+    private static readonly ConcurrentDictionary<string, string> Known = new(StringComparer.Ordinal);
+    /// <summary>Riot IDs of the strangers that fill each match up to five players a side.</summary>
+    private static readonly string[] Strangers =
+    [
+        "Faker Fan#KR1", "Baron Steal#EUW", "Mid Or Feed#EUW", "Ward Bot#EUNE", "Tilted Toaster#EUW", "Flash On D#NA1",
+        "Penta Hunter#EUW", "Gank Plz#EUW", "Poro Lover#EUW", "Lucky Smite#TR1", "Dragon Soul#EUW", "No Flash#EUW"
+    ];
 
     private static readonly (int Id, string Key, string Name)[] Champions =
     [
@@ -45,10 +51,10 @@ internal sealed class PreviewRiot : DelegatingHandler
                 }))) }));
         if (!uri.Host.EndsWith(".api.riotgames.com", StringComparison.OrdinalIgnoreCase))
             return base.SendAsync(request, cancellationToken);
-        return Task.FromResult(Answer(Uri.UnescapeDataString(uri.AbsolutePath)));
+        return Task.FromResult(Answer(Uri.UnescapeDataString(uri.AbsolutePath), uri.Query));
     }
 
-    private static HttpResponseMessage Answer(string path)
+    private static HttpResponseMessage Answer(string path, string query)
     {
         string[] parts = path.Trim('/').Split('/');
         if (path.StartsWith("/riot/account/v1/accounts/by-riot-id/", StringComparison.Ordinal) && parts.Length >= 7)
@@ -57,13 +63,13 @@ internal sealed class PreviewRiot : DelegatingHandler
             if (name.StartsWith("nobody", StringComparison.OrdinalIgnoreCase))
                 return new HttpResponseMessage(HttpStatusCode.NotFound);
             string puuid = PuuidOf(name, tag);
-            Known[puuid] = true;
+            Known[puuid] = name + "#" + tag.ToUpperInvariant();
             return Json(new JsonObject { ["puuid"] = puuid, ["gameName"] = name, ["tagLine"] = tag.ToUpperInvariant() });
         }
         string puuidPart = parts.Length > 0 ? parts[^1] : "";
         if (path.Contains("/summoners/by-puuid/", StringComparison.Ordinal))
         {
-            Known[puuidPart] = true;
+            Known.TryAdd(puuidPart, RiotIdOf(puuidPart));
             int seed = Seed(puuidPart);
             return Json(new JsonObject { ["puuid"] = puuidPart, ["summonerLevel"] = 40 + seed % 500, ["profileIconId"] = Icons[seed % Icons.Length] });
         }
@@ -90,10 +96,24 @@ internal sealed class PreviewRiot : DelegatingHandler
             }).ToArray()));
         }
         if (path.EndsWith("/ids", StringComparison.Ordinal) && path.Contains("/matches/by-puuid/", StringComparison.Ordinal))
-            return Json(new JsonArray(MatchesOf(parts[^2]).Take(10).Select(index => (JsonNode)MatchId(index)).ToArray()));
+        {
+            // "queue=450" asks for ARAM matches only.
+            var played = MatchesOf(parts[^2]);
+            if (query.Contains("queue=450", StringComparison.Ordinal))
+                played = played.Where(index => Queues[index % Queues.Length] == 450);
+            return Json(new JsonArray(played.Take(10).Select(index => (JsonNode)MatchId(index)).ToArray()));
+        }
         if (path.Contains("/match/v5/matches/", StringComparison.Ordinal) && int.TryParse(puuidPart.Split('_')[^1], out int number))
             return Json(Match(puuidPart, number - 7_000_000));
         return new HttpResponseMessage(HttpStatusCode.NotFound);
+    }
+
+    /// <summary>A Riot ID back from a preview puuid (accounts linked before a restart), like preview-happymid-euw to happymid#EUW.</summary>
+    private static string RiotIdOf(string puuid)
+    {
+        string rest = puuid.StartsWith("preview-", StringComparison.Ordinal) ? puuid["preview-".Length..] : puuid;
+        int dash = rest.LastIndexOf('-');
+        return dash > 0 ? rest[..dash] + "#" + rest[(dash + 1)..].ToUpperInvariant() : rest;
     }
 
     private static string PuuidOf(string name, string tag) => "preview-" + name.ToLowerInvariant().Replace(' ', '-') + "-" + tag.ToLowerInvariant();
@@ -127,22 +147,32 @@ internal sealed class PreviewRiot : DelegatingHandler
         };
     }
 
-    /// <summary>One pool match: every known account that played it, on the same team unless the match number says otherwise.</summary>
+    /// <summary>
+    /// One pool match: every known account that played it, on the same team unless the match number says otherwise, and
+    /// strangers filling both teams up to five.
+    /// </summary>
     private static JsonObject Match(string matchId, int index)
     {
         bool blueWon = index % 5 is 0 or 1 or 3;
         int queue = Queues[index % Queues.Length];
         int duration = index == 7 ? 200 : 1300 + index * 37 % 900;
-        var players = Known.Keys.Where(puuid => MatchesOf(puuid).Contains(index)).ToArray();
+        var known = Known.Keys.Where(puuid => MatchesOf(puuid).Contains(index)).Take(5).ToArray();
+        var teams = known.Select((puuid, slot) => (Puuid: puuid, RiotId: Known[puuid], Team: index % 11 == 4 && slot % 2 == 1 ? 200 : 100)).ToList();
+        for (int stranger = 0; teams.Count < 10; stranger++)
+        {
+            int team = teams.Count(player => player.Team == 100) < 5 ? 100 : 200;
+            string riotId = Strangers[(index * 5 + stranger) % Strangers.Length];
+            teams.Add(($"preview-stranger-{index}-{stranger}", riotId, team));
+        }
         var list = new JsonArray();
-        foreach (var (puuid, slot) in players.Select((puuid, slot) => (puuid, slot)))
+        foreach (var ((puuid, riotId, team), slot) in teams.Select((player, slot) => (player, slot)))
         {
             int seed = Seed(puuid + matchId);
-            int team = index % 11 == 4 && slot % 2 == 1 ? 200 : 100;
-            var champion = Champions[(Seed(puuid) + index % 3 + slot) % Champions.Length];
+            string[] name = riotId.Split('#');
+            var champion = Champions[(index * 7 + slot) % Champions.Length];
             var player = new JsonObject
             {
-                ["puuid"] = puuid, ["championId"] = champion.Id, ["championName"] = champion.Key, ["teamId"] = team,
+                ["puuid"] = puuid, ["riotIdGameName"] = name[0], ["riotIdTagline"] = name.Length > 1 ? name[1] : "", ["championId"] = champion.Id, ["championName"] = champion.Key, ["teamId"] = team,
                 ["win"] = team == 100 ? blueWon : !blueWon, ["kills"] = seed % 14, ["deaths"] = 1 + seed / 7 % 9, ["assists"] = seed / 3 % 17,
                 ["totalMinionsKilled"] = queue == 450 ? 40 + seed % 30 : 120 + seed % 120, ["neutralMinionsKilled"] = seed % 4 == 0 ? 90 : 4,
                 ["visionScore"] = 8 + seed % 50, ["goldEarned"] = 8000 + seed % 7000, ["totalDamageDealtToChampions"] = 9000 + seed % 25000,

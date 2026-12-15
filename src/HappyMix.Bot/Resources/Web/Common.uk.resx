@@ -715,8 +715,8 @@
 <data name="Dnd_Saved" xml:space="preserve"><value>Режим «Не турбувати» збережено</value></data>
 <data name="Dnd_Removed" xml:space="preserve"><value>Режим «Не турбувати» видалено</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Статистика</value></data>
-<data name="Stats_Share" xml:space="preserve"><value>Показувати мою ігрову статистику моїм групам</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Використовує відкриті дані OpenDota і FACEIT для акаунтів Steam і Riot API для акаунтів Riot зі сторінки «Мої ігри». Діє для всіх ваших груп; якщо вимкнути, збережену статистику буде видалено.</value></data>
+<data name="Stats_Share" xml:space="preserve"><value>Показувати мою ігрову статистику моїм групам і серверу</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Використовує відкриті дані OpenDota і FACEIT для акаунтів Steam і Riot API для акаунтів Riot зі сторінки «Мої ігри». Ваші групи бачать її на вкладці «Статистика», а всі на сервері — на вкладці «Учасники» кожної гри. Якщо вимкнути, збережену статистику буде видалено.</value></data>
 <data name="Stats_LinkSteam" xml:space="preserve"><value>Спершу під'єднайте акаунт Steam на сторінці</value></data>
 <data name="Stats_Cs2Off" xml:space="preserve"><value>Статистику CS2 у цього бота ще не налаштовано (потрібен ключ FACEIT). Картки показують лише посилання на профілі.</value></data>
 <data name="Stats_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не під'єднано.</value></data>
@@ -738,7 +738,7 @@
 <data name="Stats_GamesRate" xml:space="preserve"><value>{0} ігор · {1}</value></data>
 <data name="Stats_Matches" xml:space="preserve"><value>Матчі</value></data>
 <data name="Stats_Headshots" xml:space="preserve"><value>Хедшоти</value></data>
-<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика тепер видна вашим групам</value></data>
+<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика тепер видна вашим групам і серверу</value></data>
 <data name="Stats_Unshared" xml:space="preserve"><value>Ваша статистика більше не показується</value></data>
 <data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
 <data name="Digest_Games" xml:space="preserve"><value>спільних ігор: {0} · перемог {1}, поразок {2}</value></data>

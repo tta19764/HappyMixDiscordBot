@@ -2047,8 +2047,15 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-loltier--diamond { color: #6f9ef0; } .hm-loltier--master { color: #c47ae8; } .hm-loltier--grandmaster { color: #f0605a; }
 .hm-loltier--challenger { color: #f2c94c; }
 .hm-lolgames__row { grid-template-columns: auto 1fr auto auto auto; }
-.hm-lolgames__row img:first-child { width: 2.5rem; border-radius: 50%; }
+.hm-lolgames__row > img:first-child { width: 2.5rem; border-radius: 50%; }
 .hm-lolgames__row.is-remake { opacity: .65; }
+.hm-lolgames__row > .hm-lolmatch { grid-column: 1 / -1; }
+.hm-lolmatch__table img { border-radius: 4px; }
+.hm-lolmatch__table .hm-recap__person > img, .hm-dotagames__row .hm-lolmatch__table .hm-recap__person > img { width: 28px; height: 28px; border-radius: 50%; }
+.hm-lolmatch__items { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+.hm-lolmatch__items img, .hm-recap__person .hm-lolmatch__items img, .hm-dotagames__row .hm-lolmatch__items img { width: 18px; height: 18px; border-radius: 3px; }
+.hm-lolmatch__table tr.is-mine { background: var(--hm-brand-tint); }
+.hm-lolaram { background: var(--hm-surface-2); color: var(--hm-text); border-color: var(--hm-border-strong); white-space: nowrap; }
 .hm-lolgames__items { display: grid; grid-template-columns: repeat(7, 22px); gap: 2px; }
 .hm-lolgames__row .hm-lolgames__items img, .hm-lolgames__slot { width: 22px; height: 22px; border-radius: 4px; background: var(--hm-surface-2); }
 .hm-dotagames:has([data-games-kind="aram"]:checked) .hm-dotagames__row:not([data-kind="aram"]),
@@ -3424,3 +3431,21 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 /* Guest invite link: the new link, ready to copy. */
 .hm-newcomers__invite { display: flex; gap: var(--hm-space-2); align-items: center; }
 .hm-newcomers__invite .hm-input { flex: 1; font-family: var(--hm-font-mono, monospace); }
+
+/* A game's Members tab: one row per sharing member's account, opening to its match history. */
+.hm-srvstats { display: grid; gap: var(--hm-space-3); min-width: 0; }
+.hm-srvstats__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-srvstats__row { border: 1px solid var(--hm-border); border-radius: var(--hm-radius, 8px); background: var(--hm-surface); min-width: 0; }
+.hm-srvstats__row.is-mine { border-color: var(--hm-brand-line); }
+.hm-srvstats__row > summary { cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1.4fr) auto minmax(0, 1fr) minmax(0, .8fr); gap: var(--hm-space-3);
+    align-items: center; padding: var(--hm-space-2) var(--hm-space-3); list-style: none; }
+.hm-srvstats__row > summary::-webkit-details-marker { display: none; }
+.hm-srvstats__who, .hm-srvstats__fact, .hm-srvstats__top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--hm-space-2); min-width: 0; }
+.hm-srvstats__who small, .hm-srvstats__fact small { flex-basis: 100%; color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); }
+.hm-srvstats__top img { border-radius: 4px; }
+.hm-srvstats__body { border-top: 1px solid var(--hm-border); padding: var(--hm-space-3); display: grid; gap: var(--hm-space-2); min-width: 0; }
+@media (max-width: 40rem) {
+    .hm-srvstats__row > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .hm-srvstats__fact, .hm-srvstats__top { grid-column: 2 / -1; }
+}
+.hm-lolmatch__aram { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); margin: var(--hm-space-2) 0; }

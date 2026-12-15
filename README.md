@@ -416,6 +416,13 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.8 whole LoL matches, Members tab, ARAM players
+
+- `LolMatch.Players` keeps every `LolPlayer` of a match (Riot ID, champion, KDA, CS, damage, gold, vision, items); `RiotJson.Match` reads all participants, and `RiotDirectory` reads saved matches without players once more. `_LolMatchPlayers` shows both teams on the LoL page and in group games together.
+- `GetServerStatsQuery` (Dota 2 or LoL) lists the shown accounts of every sharing server member; `_ServerStats` is the Members tab on `/game-features/{guild}/dota-2` and `/league-of-legends`, each row opening to `_DotaGames` or `_LolMatches`. The sharing texts now say the server sees shared stats.
+- ARAM label: `LolStats.AramGames` / `IsAramPlayer` (any ARAM, queue 450, in the last `AramWindow` = 10 matches) for linked accounts. `FindAramPlayersCommand` (POST `/game-features/{guild}/league-of-legends/aram`, `/groups/{guild}/{group}/stats/aram`) asks Riot about a match's other players (`IRiotDirectory.CountAramAsync`: latest ids vs ARAM ids, two calls), keeps answers a day in `LolAramChecks` (migration `AddLolAramChecks`) and stays under `AramPlayersPerWindow` = 30 players per 2 minutes.
+- Preview: matches have ten named players, the queue filter is answered, and Dota 2 cards are seeded for five members.
+
 ### v0.2.7 League of Legends stats
 
 - Riot accounts (`RiotAccounts` table, migration `AddRiotAccounts`, `IRiotAccountStore`, `RiotAccountRequests.cs`): up to `LolStats.MaxAccounts` = 5 per person, Riot ID + server (15 platforms in `LolStats.Regions`), main account and per-account visibility.

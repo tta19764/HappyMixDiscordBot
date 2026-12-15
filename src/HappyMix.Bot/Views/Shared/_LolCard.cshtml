@@ -32,6 +32,10 @@
                 <small class="hm-statcard__account">@(Model.Name == account.RiotId ? region : account.RiotId + " · " + region)</small>
             }
         </span>
+        @if (LolStats.AramGames(profile?.Matches) is > 0 and var aramGames)
+        {
+            <span class="hm-badge hm-lolaram" title="@T["Lol_AramPlayer_Help", aramGames, LolStats.AramWindow]">@T["Lol_AramPlayer"]</span>
+        }
         @if (profile is not null)
         {
             <span class="hm-loltier hm-loltier--@LolStats.TierKey(solo)">@(solo is null ? T["Lol_Unranked"].Value : Rank(solo) + " · " + T["Lol_LP", solo.Points].Value)</span>

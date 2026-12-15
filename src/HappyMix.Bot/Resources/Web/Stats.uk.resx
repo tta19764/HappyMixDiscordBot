@@ -130,4 +130,27 @@
 <data name="Lol_MatchesEmpty" xml:space="preserve"><value>Матчів ще немає. Прив'яжіть акаунт Riot, увімкніть показ статистики й оновіть.</value></data>
 <data name="Lol_MasteryLead" xml:space="preserve"><value>Найвища майстерність чемпіонів на кожному показаному акаунті.</value></data>
 <data name="Lol_MasteryEmpty" xml:space="preserve"><value>Майстерності ще немає.</value></data>
+<data name="Lol_AramPlayer" xml:space="preserve"><value>Гравець ARAM</value></data>
+<data name="Lol_AramPlayer_Help" xml:space="preserve"><value>ARAM у {0} з останніх {1} матчів.</value></data>
+<data name="Lol_AllPlayers" xml:space="preserve"><value>Усі гравці ({0})</value></data>
+<data name="Lol_NoPlayers" xml:space="preserve"><value>Гравців цього матчу не збережено. Новіші матчі показують усіх.</value></data>
+<data name="Lol_Team_100" xml:space="preserve"><value>Синя сторона</value></data>
+<data name="Lol_Team_200" xml:space="preserve"><value>Червона сторона</value></data>
+<data name="Lol_Player" xml:space="preserve"><value>Гравець</value></data>
+<data name="Lol_KdaShort" xml:space="preserve"><value>K/D/A</value></data>
+<data name="Lol_CsShort" xml:space="preserve"><value>CS</value></data>
+<data name="Lol_Damage" xml:space="preserve"><value>Шкода</value></data>
+<data name="Lol_Gold" xml:space="preserve"><value>Золото</value></data>
+<data name="Lol_Vision" xml:space="preserve"><value>Огляд</value></data>
+<data name="Lol_You" xml:space="preserve"><value>ви</value></data>
+<data name="Lol_Member" xml:space="preserve"><value>учасник</value></data>
+<data name="Lol_UnknownPlayer" xml:space="preserve"><value>Невідомий гравець</value></data>
+<data name="Lol_AramFind" xml:space="preserve"><value>Знайти гравців ARAM</value></data>
+<data name="Lol_AramFindHelp" xml:space="preserve"><value>Запитує Riot про інших гравців цього матчу: хто грав ARAM в останніх {0} матчах. Зберігається на добу.</value></data>
+<data name="Lol_AramFound" xml:space="preserve"><value>Перевірено гравців: {0}. Грали ARAM останнім часом: {1}.</value></data>
+<data name="Lol_AramAlreadyChecked" xml:space="preserve"><value>Усіх гравців цього матчу сьогодні вже перевірено: ARAM грали {0}.</value></data>
+<data name="Lol_AramMore" xml:space="preserve"><value>Ще {0} — після скидання ліміту Riot: натисніть кнопку знову за кілька хвилин.</value></data>
+<data name="Lol_Err_AramOff" xml:space="preserve"><value>Гравців ARAM не вдається знайти: у бота немає ключа Riot API.</value></data>
+<data name="Lol_Err_AramMatch" xml:space="preserve"><value>Цього матчу немає в жодній відкритій картці League of Legends.</value></data>
+<data name="Lol_Err_AramBusy" xml:space="preserve"><value>Пошуки ARAM поки вичерпали запити до Riot API. Спробуйте за кілька хвилин.</value></data>
 </root>

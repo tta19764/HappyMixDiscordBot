@@ -130,4 +130,27 @@
 <data name="Lol_MatchesEmpty" xml:space="preserve"><value>No matches yet. Link a Riot account, share your stats and refresh.</value></data>
 <data name="Lol_MasteryLead" xml:space="preserve"><value>Your highest champion mastery on each shown account.</value></data>
 <data name="Lol_MasteryEmpty" xml:space="preserve"><value>No mastery yet.</value></data>
+<data name="Lol_AramPlayer" xml:space="preserve"><value>ARAM player</value></data>
+<data name="Lol_AramPlayer_Help" xml:space="preserve"><value>{0} of the last {1} matches were ARAM.</value></data>
+<data name="Lol_AllPlayers" xml:space="preserve"><value>All players ({0})</value></data>
+<data name="Lol_NoPlayers" xml:space="preserve"><value>The players of this match weren't saved. Newer matches show everyone.</value></data>
+<data name="Lol_Team_100" xml:space="preserve"><value>Blue side</value></data>
+<data name="Lol_Team_200" xml:space="preserve"><value>Red side</value></data>
+<data name="Lol_Player" xml:space="preserve"><value>Player</value></data>
+<data name="Lol_KdaShort" xml:space="preserve"><value>K/D/A</value></data>
+<data name="Lol_CsShort" xml:space="preserve"><value>CS</value></data>
+<data name="Lol_Damage" xml:space="preserve"><value>Damage</value></data>
+<data name="Lol_Gold" xml:space="preserve"><value>Gold</value></data>
+<data name="Lol_Vision" xml:space="preserve"><value>Vision</value></data>
+<data name="Lol_You" xml:space="preserve"><value>you</value></data>
+<data name="Lol_Member" xml:space="preserve"><value>member</value></data>
+<data name="Lol_UnknownPlayer" xml:space="preserve"><value>Unknown player</value></data>
+<data name="Lol_AramFind" xml:space="preserve"><value>Find ARAM players</value></data>
+<data name="Lol_AramFindHelp" xml:space="preserve"><value>Asks Riot about this match's other players: who played ARAM in their last {0} matches. Kept for a day.</value></data>
+<data name="Lol_AramFound" xml:space="preserve"><value>Checked {0} players: {1} of this match's players played ARAM lately.</value></data>
+<data name="Lol_AramAlreadyChecked" xml:space="preserve"><value>Every player of this match was checked today: {0} played ARAM lately.</value></data>
+<data name="Lol_AramMore" xml:space="preserve"><value>{0} more after Riot's limit resets: press the button again in a couple of minutes.</value></data>
+<data name="Lol_Err_AramOff" xml:space="preserve"><value>ARAM players can't be looked up: the bot has no Riot API key.</value></data>
+<data name="Lol_Err_AramMatch" xml:space="preserve"><value>That match isn't on anyone's shared League of Legends card.</value></data>
+<data name="Lol_Err_AramBusy" xml:space="preserve"><value>ARAM searches have used up the Riot API calls for now. Try again in a couple of minutes.</value></data>
 </root>

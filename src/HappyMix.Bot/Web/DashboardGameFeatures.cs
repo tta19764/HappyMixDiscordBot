@@ -22,11 +22,11 @@ public sealed record GameFeatureInfo(string Key, string Name, string AppId, stri
 /// <summary>The games that have features. New games are added here and get a card and a page of their own.</summary>
 public static class GameFeatureCatalog
 {
-    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "meta", "recaps", "digest", "week"]);
+    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "members", "meta", "recaps", "digest", "week"]);
     public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest", "week", "utility"]);
     public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder", "maps"]);
     /// <summary>League of Legends isn't on Steam: its stats come from linked Riot accounts.</summary>
-    public static readonly GameFeatureInfo Lol = new("league-of-legends", LolStats.Name, "", ["stats", "matches", "mastery"],
+    public static readonly GameFeatureInfo Lol = new("league-of-legends", LolStats.Name, "", ["stats", "members", "matches", "mastery"],
         ArtUrl: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg");
     public static readonly IReadOnlyList<GameFeatureInfo> All = [Dota2, Cs2, Lol, Phasmophobia];
 
@@ -49,6 +49,8 @@ public sealed record GameFeaturesPage(ulong GuildId, string GuildName, bool IsAd
 {
     public string Url => $"/game-features/{GuildId}/{Game.Key}";
 
+    /// <summary>The Members tab (Dota 2): everyone on the server who shares their stats.</summary>
+    public ServerStatsModel? Server { get; init; }
 }
 
 /// <summary>
@@ -84,7 +86,21 @@ public sealed record PhasmophobiaPage(ulong GuildId, string GuildName, bool IsAd
 public sealed record LolPage(ulong GuildId, string GuildName, bool IsAdmin, GameFeatureInfo Game, MyStats Mine, DateTimeOffset Now, BannerModel? Banner)
 {
     public string Url => $"/game-features/{GuildId}/{Game.Key}";
+
+    /// <summary>The Members tab: everyone on the server who shares their stats.</summary>
+    public ServerStatsModel? Server { get; init; }
 }
+
+/// <summary>A game's Members tab: the cards of everyone on the server who shares their stats, each with its match history.</summary>
+public sealed record ServerStatsModel(ulong GuildId, ServerStats Stats, MemberNames Names, ulong ViewerId);
+
+/// <summary>One League of Legends account's match list.</summary>
+/// <param name="Own">The viewer's own account (on their own page), marked "you" in the match tables.</param>
+/// <param name="Members">Server members' accounts by puuid, with the name to show in the match tables.</param>
+/// <param name="Aram">ARAM players by puuid (see <see cref="LolStats.AramPlayers"/>); null: worked out from this account alone.</param>
+/// <param name="AramAction">Where each match's Find ARAM players button posts; null: no button.</param>
+public sealed record LolMatchesModel(LolProfile Profile, string? Own = null, IReadOnlyDictionary<string, string>? Members = null,
+    IReadOnlyDictionary<string, int>? Aram = null, string? AramAction = null);
 
 /// <summary>One League of Legends card: an account's rank, form, averages and champions.</summary>
 /// <param name="Mine">The viewer's own card (shows how to fix a missing card instead of a plain state).</param>
@@ -95,6 +111,14 @@ public sealed record LolCardModel(string Name, RiotAccount? Account, CachedStats
 {
     public LolProfile? Profile => GameStats.Read<LolProfile>(Stats);
 }
+
+/// <summary>Every player of one League of Legends match.</summary>
+/// <param name="Members">Group members' accounts in the match, by puuid, with the name to show.</param>
+/// <param name="Aram">Linked accounts that played ARAM in their latest matches: puuid to how many of them.</param>
+/// <param name="Own">The viewer's own account on the personal page, marked "you".</param>
+/// <param name="AramAction">Where the Find ARAM players button posts (with the match id); null: no button.</param>
+public sealed record LolMatchPlayersModel(LolMatch Match, string? DataVersion, IReadOnlyDictionary<string, string> Members, IReadOnlyDictionary<string, int> Aram,
+    string? Own = null, bool Open = false, string? AramAction = null);
 
 /// <summary>The viewer's own stat cards with the sharing switch and Refresh, as on the Game features pages.</summary>
 /// <param name="Only">Show only this game's card (each game's page shows its own).</param>
@@ -155,7 +179,10 @@ public sealed partial class DashboardController
         RememberServer(guildId);
         if (info == GameFeatureCatalog.Lol)
             return View("LeagueOfLegends", new LolPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info,
-                (await sender.Send(new GetMyStatsQuery(member.Id), HttpContext.RequestAborted)).Value, clock.UtcNow, TakeFeaturesBanner()));
+                (await sender.Send(new GetMyStatsQuery(member.Id), HttpContext.RequestAborted)).Value, clock.UtcNow, TakeFeaturesBanner())
+            {
+                Server = await ServerStatsAsync(guildId, member.Id, StatsGame.Lol)
+            });
         if (info == GameFeatureCatalog.Phasmophobia)
         {
             bool admin = member.GuildPermissions.Administrator;
@@ -190,7 +217,19 @@ public sealed partial class DashboardController
         var channels = discord.GetGuild(guildId)?.TextChannels.OrderBy(channel => channel.Position).Select(channel => (channel.Id, channel.Name)).ToArray()
             ?? [];
         return View("GameFeature", new GameFeaturesPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info, data, channels,
-            (await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).Id, TakeFeaturesBanner(), searched ? "meta" : "stats"));
+            (await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).Id, TakeFeaturesBanner(), searched ? "meta" : "stats")
+        {
+            Server = info == GameFeatureCatalog.Dota2 ? await ServerStatsAsync(guildId, member.Id, StatsGame.Dota2) : null
+        });
+    }
+
+    /// <summary>The Members tab: the server's members (from Discord) and the cards of those who share.</summary>
+    private async Task<ServerStatsModel> ServerStatsAsync(ulong guildId, ulong viewerId, StatsGame game)
+    {
+        var (profiles, available) = await memberDirectory.GetMembersAsync(guildId, HttpContext.RequestAborted);
+        var stats = (await sender.Send(new GetServerStatsQuery(guildId, profiles.Values.Where(profile => !profile.IsBot).Select(profile => profile.Id).Append(viewerId).Distinct().ToArray(), game),
+            HttpContext.RequestAborted)).Value;
+        return new ServerStatsModel(guildId, stats, new MemberNames(profiles, available), viewerId);
     }
 
     [HttpPost("/game-features/{guildId}/{game}/stats/share")]
@@ -200,6 +239,29 @@ public sealed partial class DashboardController
             return NotMember();
         var mine = await ShareStatsAsync(member.Id, guildId, share, pick, accounts);
         return FeaturesDone(guildId, game, "stats", text[mine.Shares ? "Stats_Shared" : "Stats_Unshared"].Value);
+    }
+
+    /// <summary>Find ARAM players on one League of Legends match, then back to the tab it was pressed on.</summary>
+    [HttpPost("/game-features/{guildId}/league-of-legends/aram")]
+    public async Task<IActionResult> FindAramFromFeatures(ulong guildId, string? matchId, string? back)
+    {
+        if (await GetDiscordMemberAsync(guildId) is not { } member)
+            return NotMember();
+        var (title, failed) = await FindAramAsync(member.Id, matchId);
+        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back == "members" ? "members" : "matches", title, failed: failed);
+    }
+
+    /// <summary>Runs Find ARAM players and words the result for the banner.</summary>
+    private async Task<(string Title, bool Failed)> FindAramAsync(ulong userId, string? matchId)
+    {
+        var result = await sender.Send(new FindAramPlayersCommand(userId, matchId ?? ""), HttpContext.RequestAborted);
+        if (!result.IsSuccess)
+            return (text.Message(result.Error.Description).Value, true);
+        var found = result.Value;
+        string title = found.Checked == 0 && found.Left == 0
+            ? text["Lol_AramAlreadyChecked", found.Aram].Value
+            : text["Lol_AramFound", found.Checked, found.Aram].Value;
+        return (found.Left > 0 ? title + " " + text["Lol_AramMore", found.Left].Value : title, false);
     }
 
     [HttpPost("/game-features/{guildId}/{game}/stats/refresh")]
