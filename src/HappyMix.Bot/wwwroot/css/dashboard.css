@@ -2051,9 +2051,9 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 .hm-lolgames__row.is-remake { opacity: .65; }
 .hm-lolgames__row > .hm-lolmatch { grid-column: 1 / -1; }
 .hm-lolmatch__table img { border-radius: 4px; }
-.hm-lolmatch__table .hm-recap__person > img { width: 28px; height: 28px; border-radius: 50%; }
+.hm-lolmatch__table .hm-recap__person > img, .hm-dotagames__row .hm-lolmatch__table .hm-recap__person > img { width: 28px; height: 28px; border-radius: 50%; }
 .hm-lolmatch__items { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
-.hm-lolmatch__items img { width: 18px; height: 18px; }
+.hm-lolmatch__items img, .hm-recap__person .hm-lolmatch__items img, .hm-dotagames__row .hm-lolmatch__items img { width: 18px; height: 18px; border-radius: 3px; }
 .hm-lolmatch__table tr.is-mine { background: var(--hm-brand-tint); }
 .hm-lolaram { background: var(--hm-surface-2); color: var(--hm-text); border-color: var(--hm-border-strong); white-space: nowrap; }
 .hm-lolgames__items { display: grid; grid-template-columns: repeat(7, 22px); gap: 2px; }

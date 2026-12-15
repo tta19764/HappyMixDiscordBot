@@ -69,7 +69,7 @@ internal sealed class PreviewRiot : DelegatingHandler
         string puuidPart = parts.Length > 0 ? parts[^1] : "";
         if (path.Contains("/summoners/by-puuid/", StringComparison.Ordinal))
         {
-            Known.TryAdd(puuidPart, puuidPart);
+            Known.TryAdd(puuidPart, RiotIdOf(puuidPart));
             int seed = Seed(puuidPart);
             return Json(new JsonObject { ["puuid"] = puuidPart, ["summonerLevel"] = 40 + seed % 500, ["profileIconId"] = Icons[seed % Icons.Length] });
         }
@@ -100,6 +100,14 @@ internal sealed class PreviewRiot : DelegatingHandler
         if (path.Contains("/match/v5/matches/", StringComparison.Ordinal) && int.TryParse(puuidPart.Split('_')[^1], out int number))
             return Json(Match(puuidPart, number - 7_000_000));
         return new HttpResponseMessage(HttpStatusCode.NotFound);
+    }
+
+    /// <summary>A Riot ID back from a preview puuid (accounts linked before a restart), like preview-happymid-euw to happymid#EUW.</summary>
+    private static string RiotIdOf(string puuid)
+    {
+        string rest = puuid.StartsWith("preview-", StringComparison.Ordinal) ? puuid["preview-".Length..] : puuid;
+        int dash = rest.LastIndexOf('-');
+        return dash > 0 ? rest[..dash] + "#" + rest[(dash + 1)..].ToUpperInvariant() : rest;
     }
 
     private static string PuuidOf(string name, string tag) => "preview-" + name.ToLowerInvariant().Replace(' ', '-') + "-" + tag.ToLowerInvariant();
