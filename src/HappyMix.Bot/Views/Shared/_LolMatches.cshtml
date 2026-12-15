@@ -1,14 +1,14 @@
 @using System.Globalization
 @using HappyMix.Application.Abstractions.Stats
 @using HappyMix.Application.Stats
-@model LolProfile
+@model LolMatchesModel
 @* One Riot account's last matches: champion, result, KDA, CS, vision and items, with chips to show one kind of queue (CSS only). *@
 @{
     var culture = CultureInfo.CurrentCulture;
-    var profile = Model;
+    var profile = Model.Profile;
     string filter = "lg-" + Guid.NewGuid().ToString("N")[..8];
-    var noMembers = new Dictionary<string, string>(StringComparer.Ordinal);
-    var aram = LolStats.AramPlayers([profile]);
+    var members = Model.Members ?? new Dictionary<string, string>(StringComparer.Ordinal);
+    var aram = Model.Aram ?? LolStats.AramPlayers([profile]);
     string[] kinds = ["all", "ranked", "normal", "aram", "arena", "other"];
     string Queue(int queue)
     {
@@ -55,7 +55,7 @@
                     <b class="hm-dotagames__result">@T[remake ? "Lol_Remake" : match.Won ? "Dota_GameWon" : "Dota_GameLost"]</b>
                     <small><time datetime="@match.StartedAt.ToString("O")">@match.StartedAt.ToLocalTime().ToString("d MMM", culture)</time> · @TimeSpan.FromSeconds(match.DurationSeconds).ToString(match.DurationSeconds >= 3600 ? @"h\:mm\:ss" : @"m\:ss", culture)</small>
                 </span>
-                <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(match, profile.DataVersion, noMembers, aram, profile.Puuid)" />
+                <partial name="_LolMatchPlayers" model="new LolMatchPlayersModel(match, profile.DataVersion, members, aram, Model.Own)" />
             </li>
         }
     </ul>

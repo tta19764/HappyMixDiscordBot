@@ -715,8 +715,8 @@
 <data name="Dnd_Saved" xml:space="preserve"><value>Режим «Не беспокоить» сохранён</value></data>
 <data name="Dnd_Removed" xml:space="preserve"><value>Режим «Не беспокоить» удалён</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Статистика</value></data>
-<data name="Stats_Share" xml:space="preserve"><value>Показывать мою игровую статистику моим группам</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Использует открытые данные OpenDota и FACEIT для аккаунтов Steam и Riot API для аккаунтов Riot со страницы «Мои игры». Действует для всех ваших групп; если выключить, сохранённая статистика удалится.</value></data>
+<data name="Stats_Share" xml:space="preserve"><value>Показывать мою игровую статистику моим группам и серверу</value></data>
+<data name="Stats_Share_Help" xml:space="preserve"><value>Использует открытые данные OpenDota и FACEIT для аккаунтов Steam и Riot API для аккаунтов Riot со страницы «Мои игры». Ваши группы видят её на вкладке «Статистика», а все на сервере — на вкладке «Участники» каждой игры. Если выключить, сохранённая статистика удалится.</value></data>
 <data name="Stats_LinkSteam" xml:space="preserve"><value>Сначала подключите аккаунт Steam на странице</value></data>
 <data name="Stats_Cs2Off" xml:space="preserve"><value>Статистика CS2 у этого бота ещё не настроена (нужен ключ FACEIT). Карточки показывают только ссылки на профили.</value></data>
 <data name="Stats_NoSteam" xml:space="preserve"><value>Аккаунт Steam ещё не подключён.</value></data>
@@ -738,7 +738,7 @@
 <data name="Stats_GamesRate" xml:space="preserve"><value>{0} игр · {1}</value></data>
 <data name="Stats_Matches" xml:space="preserve"><value>Матчи</value></data>
 <data name="Stats_Headshots" xml:space="preserve"><value>Хедшоты</value></data>
-<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика теперь видна вашим группам</value></data>
+<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика теперь видна вашим группам и серверу</value></data>
 <data name="Stats_Unshared" xml:space="preserve"><value>Ваша статистика больше не показывается</value></data>
 <data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
 <data name="Digest_Games" xml:space="preserve"><value>совместных игр: {0} · побед {1}, поражений {2}</value></data>

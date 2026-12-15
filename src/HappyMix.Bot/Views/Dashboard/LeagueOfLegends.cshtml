@@ -31,6 +31,7 @@
 
 <nav class="hm-gtabs" aria-label="@Model.Game.Name" data-group-tabs data-default-tab="stats">
     <a class="hm-tab-c-stats" href="#stats" data-tab="stats">@DashboardIcons.Render("stats")@T["Features_MyStats"]</a>
+    <a class="hm-tab-c-members" href="#members" data-tab="members">@DashboardIcons.Render("users")@T["Features_MembersTab"]</a>
     <a class="hm-tab-c-games" href="#matches" data-tab="matches">@DashboardIcons.Render("games")@T["Lol_MatchesTab"]</a>
     <a class="hm-tab-c-meta" href="#mastery" data-tab="mastery">@DashboardIcons.Render("trophy")@T["Lol_MasteryTab"]</a>
 </nav>
@@ -75,6 +76,14 @@
         }
     </section>
 
+    @if (Model.Server is { } server)
+    {
+        <section class="hm-card hm-stack" id="members" aria-labelledby="members-title" data-group-panel="members">
+            <h2 id="members-title">@DashboardIcons.Render("users", cssClass: "hm-heading-icon")@T["Features_MembersTab"]</h2>
+            <partial name="_ServerStats" model="server" />
+        </section>
+    }
+
     <section class="hm-card hm-stack" id="matches" aria-labelledby="matches-title" data-group-panel="matches">
         <div>
             <h2 id="matches-title">@DashboardIcons.Render("games", cssClass: "hm-heading-icon")@T["Lol_MatchesTitle"]</h2>
@@ -94,7 +103,7 @@
             {
                 <h3 class="hm-stats__account">@Label(item.Account)</h3>
             }
-            <partial name="_LolMatches" model="profile" />
+            <partial name="_LolMatches" model="new LolMatchesModel(profile, profile.Puuid)" />
         }
     </section>
 

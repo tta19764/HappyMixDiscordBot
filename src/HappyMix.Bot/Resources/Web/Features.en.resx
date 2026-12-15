@@ -8,7 +8,7 @@
   </resheader>
   <data name="Features_Lead" xml:space="preserve"><value>Features for specific games on this server. Pick a game to see your stats and its tools.</value></data>
 <data name="Features_MyStats" xml:space="preserve"><value>Your game stats</value></data>
-<data name="Features_MyStatsLead" xml:space="preserve"><value>The same cards your groups see on their Stats tab. Changing the switch here changes it everywhere.</value></data>
+<data name="Features_MyStatsLead" xml:space="preserve"><value>The same cards your groups see on their Stats tab and the server sees on the Members tab. Changing the switch here changes it everywhere.</value></data>
 <data name="Features_Cs2Soon" xml:space="preserve"><value>More CS2 features are coming. Your CS2 stats are above and on the Stats tab of groups that play CS2.</value></data>
 <data name="Meta_Lead" xml:space="preserve"><value>The heroes with the best win rate in each lane in recent public matches, from OpenDota. Each lane counts everyone who played there, cores and supports.</value></data>
 <data name="Meta_Updated" xml:space="preserve"><value>Updated {0}</value></data>
@@ -365,4 +365,11 @@
 <data name="Features_StatusRiot" xml:space="preserve"><value>Riot accounts: {0}</value></data>
 <data name="Feature_matches" xml:space="preserve"><value>Matches</value></data>
 <data name="Feature_mastery" xml:space="preserve"><value>Mastery</value></data>
+<data name="Feature_members" xml:space="preserve"><value>Members</value></data>
+<data name="Features_MembersTab" xml:space="preserve"><value>Members</value></data>
+<data name="Features_MembersLead" xml:space="preserve"><value>Everyone on the server who shares their game stats: {0}. Open a member for their match history.</value></data>
+<data name="Features_MembersEmpty" xml:space="preserve"><value>No one on the server shares their stats for this game yet. Turn on sharing under Your game stats to be the first.</value></data>
+<data name="Features_MembersYou" xml:space="preserve"><value>you</value></data>
+<data name="Features_MembersNoGames" xml:space="preserve"><value>No matches saved yet.</value></data>
+<data name="Features_MembersMatches" xml:space="preserve"><value>Match history</value></data>
 </root>

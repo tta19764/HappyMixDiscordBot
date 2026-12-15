@@ -8,7 +8,7 @@
   </resheader>
   <data name="Features_Lead" xml:space="preserve"><value>Функции для отдельных игр на этом сервере. Выберите игру, чтобы увидеть свою статистику и её инструменты.</value></data>
 <data name="Features_MyStats" xml:space="preserve"><value>Ваша игровая статистика</value></data>
-<data name="Features_MyStatsLead" xml:space="preserve"><value>Те же карточки, которые ваши группы видят на вкладке «Статистика». Переключатель здесь меняет выбор везде.</value></data>
+<data name="Features_MyStatsLead" xml:space="preserve"><value>Те же карточки, которые ваши группы видят на вкладке «Статистика», а сервер — на вкладке «Участники». Переключатель здесь меняет выбор везде.</value></data>
 <data name="Features_Cs2Soon" xml:space="preserve"><value>Больше функций для CS2 появится позже. Ваша статистика CS2 — выше и на вкладке «Статистика» групп, которые играют в CS2.</value></data>
 <data name="Meta_Lead" xml:space="preserve"><value>Герои с лучшим процентом побед на каждой линии в недавних публичных матчах, по данным OpenDota. На каждой линии учтены все, кто там играл, и керри, и поддержка.</value></data>
 <data name="Meta_Updated" xml:space="preserve"><value>Обновлено {0}</value></data>
@@ -365,4 +365,11 @@
 <data name="Features_StatusRiot" xml:space="preserve"><value>Аккаунты Riot: {0}</value></data>
 <data name="Feature_matches" xml:space="preserve"><value>Матчи</value></data>
 <data name="Feature_mastery" xml:space="preserve"><value>Мастерство</value></data>
+<data name="Feature_members" xml:space="preserve"><value>Участники</value></data>
+<data name="Features_MembersTab" xml:space="preserve"><value>Участники</value></data>
+<data name="Features_MembersLead" xml:space="preserve"><value>Все на сервере, кто делится игровой статистикой: {0}. Откройте участника, чтобы увидеть историю матчей.</value></data>
+<data name="Features_MembersEmpty" xml:space="preserve"><value>Пока никто на сервере не делится статистикой этой игры. Включите показ в «Вашей игровой статистике», чтобы быть первыми.</value></data>
+<data name="Features_MembersYou" xml:space="preserve"><value>вы</value></data>
+<data name="Features_MembersNoGames" xml:space="preserve"><value>Матчей ещё не сохранено.</value></data>
+<data name="Features_MembersMatches" xml:space="preserve"><value>История матчей</value></data>
 </root>

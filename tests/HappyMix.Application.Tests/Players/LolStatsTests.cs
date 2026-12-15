@@ -309,6 +309,32 @@ public sealed class LolStatsTests
     }
 
     [Fact]
+    public async Task TheServerSeesEverySharingMembersCards()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        fixture.Riot.Add("Main", "EUW", "kai-main", Match("m1", 0, true, "Ahri", 5, 1, 5));
+        fixture.Riot.Add("Hidden", "EUW", "kai-hidden", Match("m2", 0, true, "Lux", 5, 1, 5));
+        fixture.Riot.Add("Mira", "EUW", "mira-main", Match("m3", 0, false, "Jinx", 1, 4, 2));
+        await fixture.Sender.Send(new SetStatsSharingCommand(Kai, true));
+        await fixture.Sender.Send(new LinkRiotCommand(Kai, "Main#EUW", "euw1"));
+        await fixture.Sender.Send(new LinkRiotCommand(Kai, "Hidden#EUW", "euw1"));
+        await fixture.Sender.Send(new SetRiotStatsCommand(Kai, "kai-hidden", false));
+        // Mira links an account but doesn't share; Taro shares without any Riot account.
+        await fixture.Sender.Send(new LinkRiotCommand(Mira, "Mira#EUW", "euw1"));
+        await fixture.Sender.Send(new SetStatsSharingCommand(Taro, true));
+
+        var server = (await fixture.Sender.Send(new GetServerStatsQuery(Guild, [Kai, Mira, Taro, Kai], StatsGame.Lol))).Value;
+        var card = Assert.Single(server.LolCards);
+        Assert.Equal((Kai, "kai-main"), (card.UserId, card.Account!.Puuid));
+        Assert.Equal(["m1"], card.Profile!.Matches.Select(match => match.MatchId));
+        Assert.Equal(2, server.Sharing);
+        Assert.Empty(server.Cards);
+
+        // Only the members asked about are listed.
+        Assert.Empty((await fixture.Sender.Send(new GetServerStatsQuery(Guild, [Mira, Taro], StatsGame.Lol))).Value.LolCards);
+    }
+
+    [Fact]
     public async Task GroupsWithBothGamesKeepTheirCardsApart()
     {
         using var fixture = await Fixture.CreateAsync();

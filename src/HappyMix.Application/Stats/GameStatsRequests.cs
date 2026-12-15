@@ -71,6 +71,19 @@ public sealed record WinRecord(int Games, int Wins);
 public sealed record GetGroupStatsQuery(GroupActor Actor, Guid GroupId) : IQuery<GroupStats>;
 
 /// <summary>
+/// One game's cards for everyone on the server who shares their stats, for the Members tab of its Game features page.
+/// </summary>
+/// <param name="MemberIds">The server's members (linked Discord accounts count once).</param>
+public sealed record GetServerStatsQuery(ulong GuildId, IReadOnlyCollection<ulong> MemberIds, StatsGame Game) : IQuery<ServerStats>;
+
+/// <summary>
+/// The shown accounts of sharing members that have a card for the game: <see cref="Cards"/> for Dota 2 and CS2,
+/// <see cref="LolCards"/> for League of Legends. Members who don't share, and accounts without a card yet, are left out.
+/// </summary>
+/// <param name="Sharing">Sharing members, with a card or not.</param>
+public sealed record ServerStats(StatsGame Game, IReadOnlyList<PlayerStatsCard> Cards, IReadOnlyList<LolCard> LolCards, int Sharing, DateTimeOffset Now);
+
+/// <summary>
 /// The viewer's own sharing choice and cards, for My games and <c>/stats</c>. <see cref="SteamId"/>, <see cref="Dota"/>
 /// and <see cref="Cs2"/> are the first shown account's (or the main account's); <see cref="Accounts"/> has every account.
 /// </summary>
@@ -248,7 +261,7 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
     IRiotAccountStore riotAccounts, IRiotDirectory riot, IClock clock, ISender sender, Microsoft.Extensions.Logging.ILogger<GameStatsHandlers> logger) :
     IQueryHandler<GetGroupStatsQuery, GroupStats>, IQueryHandler<GetMyStatsQuery, MyStats>, ICommandHandler<SetStatsSharingCommand, MyStats>,
     ICommandHandler<RefreshGameStatsCommand, int>, ICommandHandler<RefreshMyStatsCommand, MyStats>, ICommandHandler<SetStatsAccountsCommand, MyStats>,
-    ICommandHandler<FetchLolStatsCommand>
+    ICommandHandler<FetchLolStatsCommand>, IQueryHandler<GetServerStatsQuery, ServerStats>
 {
     private static readonly ErrorDescriptor NotFound = new("Stats.NotFound", "That group doesn't exist or you don't have access to it.");
 
@@ -318,6 +331,35 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
             RiotLinked = (await riotAccounts.ListAsync(viewer)).Count > 0,
             RiotEnabled = riot.Enabled
         };
+    }
+
+    public async Task<Result<ServerStats>> Handle(GetServerStatsQuery query, CancellationToken cancellationToken)
+    {
+        var links = await accountLinks.LoadAsync(query.GuildId);
+        var members = links.Representatives(query.MemberIds).Distinct().ToArray();
+        var sharing = await store.ListSharingAsync(members);
+        var sharers = members.Where(sharing.Contains).ToArray();
+        var cached = (await store.ListCachedAsync(sharers)).ToLookup(item => (item.UserId, item.SteamId));
+        var cards = new List<PlayerStatsCard>();
+        var lolCards = new List<LolCard>();
+        foreach (ulong member in sharers)
+        {
+            if (query.Game == StatsGame.Lol)
+            {
+                foreach (var account in await ShownRiotAsync(member))
+                    if (cached[(member, account.Puuid)].FirstOrDefault(item => item.Game == StatsGame.Lol) is { } lol)
+                        lolCards.Add(new LolCard(member, true, account, lol));
+                continue;
+            }
+            foreach (var account in await ShownAsync(member))
+            {
+                var dota = cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Dota2);
+                var cs2 = cached[(member, account.SteamId)].FirstOrDefault(item => item.Game == StatsGame.Cs2);
+                if ((query.Game == StatsGame.Dota2 ? dota : cs2) is not null)
+                    cards.Add(new PlayerStatsCard(member, true, account.SteamId, dota, cs2) { IsMain = account.IsMain, Label = account.Label });
+            }
+        }
+        return new ServerStats(query.Game, cards, lolCards, sharers.Length, clock.UtcNow);
     }
 
     public async Task<Result<MyStats>> Handle(GetMyStatsQuery query, CancellationToken cancellationToken) => await MineAsync(query.UserId);
