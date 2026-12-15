@@ -11,21 +11,61 @@ namespace HappyMix.Bot.Web;
 /// alerts, and the server's board of members who share their value.
 /// </summary>
 public sealed record InventoryPage(ulong GuildId, string GuildName, bool CanConfigure, InventoryView View, MemberProfile Member,
-    IReadOnlyList<(InventoryBoardEntry Entry, MemberProfile Profile)> Board, ulong Me, string Game)
+    IReadOnlyList<(InventoryBoardEntry Entry, MemberProfile Profile)> Board, ulong Me, string Game, string Sort = "value")
 {
+    /// <summary>Text the item names must contain.</summary>
+    public string? Search { get; init; }
+
+    /// <summary>One of <see cref="InventoryValuation.Shows"/>.</summary>
+    public string Show { get; init; } = "all";
+
+    /// <summary>The lowest price of one item, in the shown currency.</summary>
+    public decimal? Min { get; init; }
+
+    public int Page { get; init; } = 1;
+
+    /// <summary>Leave out items that can't be sold on the market.</summary>
+    public bool HideUnsellable { get; init; }
+
+    public const int PageSize = 50;
+
+    /// <summary>Items that pass the filters, in the chosen order.</summary>
+    public IReadOnlyList<ValuedItem> Matching => matching ??= InventoryValuation.Sort(InventoryValuation.Filter(View.Value.Items, ParseGame(Game), Search, Show,
+        Min is { } min ? min / (InventoryValuation.Convert(1, Shown, View.Rates) ?? 1) : null, HideUnsellable), Sort).ToArray();
+
+    private ValuedItem[]? matching;
+
+    public int PageCount => Math.Max(1, (Matching.Count + PageSize - 1) / PageSize);
+
+    public int CurrentPage => Math.Clamp(Page, 1, PageCount);
+
+    public IEnumerable<ValuedItem> PageItems => Matching.Skip((CurrentPage - 1) * PageSize).Take(PageSize);
+
+    public bool Filtered => Search is not null || Show != "all" || Min is not null || Game != "all" || HideUnsellable;
+
     public BannerModel? Banner { get; init; }
 
-    public const int ItemsShown = 60;
     public static readonly string[] GameFilters = ["all", "cs2", "dota2"];
 
     public string Url => View.IsOwner ? $"/inventory/{GuildId}" : $"/inventory/{GuildId}/{View.MemberId}";
 
-    public IEnumerable<ValuedItem> Items => View.Value.Items.Where(item => Game switch
+    /// <summary>
+    /// The item list with the current filters, changing only what's given; a new filter or order starts at page 1. The
+    /// defaults are left out of the address.
+    /// </summary>
+    public string ItemsLink(string? game = null, string? sort = null, int? page = null)
     {
-        "cs2" => item.Game == InventoryGame.Cs2,
-        "dota2" => item.Game == InventoryGame.Dota2,
-        _ => true
-    });
+        var query = new List<string>();
+        if ((game ?? Game) is var g && g != "all") query.Add("game=" + g);
+        if ((sort ?? Sort) is var s && s != "value") query.Add("sort=" + s);
+        if (Search is { } search) query.Add("q=" + Uri.EscapeDataString(search));
+        if (Show != "all") query.Add("show=" + Show);
+        if (Min is { } min) query.Add("min=" + min.ToString(CultureInfo.InvariantCulture));
+        if (HideUnsellable) query.Add("hide=1");
+        int target = page ?? (game is null && sort is null ? CurrentPage : 1);
+        if (target > 1) query.Add("page=" + target.ToString(CultureInfo.InvariantCulture));
+        return Url + (query.Count > 0 ? "?" + string.Join('&', query) : "") + "#inv-items";
+    }
 
     public static readonly InventoryCurrency[] Currencies = [InventoryCurrency.Usd, InventoryCurrency.Eur, InventoryCurrency.Uah];
 
@@ -80,12 +120,17 @@ public sealed record InventoryPage(ulong GuildId, string GuildName, bool CanConf
 public sealed partial class DashboardController
 {
     [HttpGet("/inventory/{guildId}")]
-    public Task<IActionResult> Inventory(ulong guildId, string? game) => InventoryPageAsync(guildId, null, game);
+    public Task<IActionResult> Inventory(ulong guildId, string? game, string? sort, string? q, string? show, string? min, bool hide = false, int page = 1) =>
+        InventoryPageAsync(guildId, null, game, sort, new ItemFilter(q, show, min, hide, page));
 
     [HttpGet("/inventory/{guildId}/{memberId}")]
-    public Task<IActionResult> MemberInventory(ulong guildId, ulong memberId, string? game) => InventoryPageAsync(guildId, memberId, game);
+    public Task<IActionResult> MemberInventory(ulong guildId, ulong memberId, string? game, string? sort, string? q, string? show, string? min,
+        bool hide = false, int page = 1) => InventoryPageAsync(guildId, memberId, game, sort, new ItemFilter(q, show, min, hide, page));
 
-    private async Task<IActionResult> InventoryPageAsync(ulong guildId, ulong? memberId, string? game)
+    /// <summary>The item list's search, state filter, lowest price (as typed), "hide unsellable" and page, from the address.</summary>
+    private sealed record ItemFilter(string? Search, string? Show, string? Min, bool Hide, int Page);
+
+    private async Task<IActionResult> InventoryPageAsync(ulong guildId, ulong? memberId, string? game, string? sort, ItemFilter filter)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
@@ -105,8 +150,13 @@ public sealed partial class DashboardController
             : new MemberProfile(shown, member.DisplayName, member.Username, member.GetDisplayAvatarUrl(), true, false);
         ViewData["NavGuildName"] = GuildName(guildId);
         return View("Inventory", new InventoryPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, result.Value, profileOf, board,
-            member.Id, InventoryPage.GameFilters.Contains(game) ? game! : "all")
+            member.Id, InventoryPage.GameFilters.Contains(game) ? game! : "all", InventoryValuation.Sorts.Contains(sort) ? sort! : "value")
         {
+            Search = filter.Search?.Trim() is { Length: > 0 } search ? search[..Math.Min(search.Length, 100)] : null,
+            Show = InventoryValuation.Shows.Contains(filter.Show) ? filter.Show! : "all",
+            Min = InventoryValuation.ParsePrice(filter.Min) is { } min and > 0 ? min : null,
+            Page = Math.Max(1, filter.Page),
+            HideUnsellable = filter.Hide,
             Banner = TempData["MessageTitle"] is string title
                 ? new BannerModel(TempData["MessageKind"] as string ?? "success", title, TempData["Message"] as string)
                 : null

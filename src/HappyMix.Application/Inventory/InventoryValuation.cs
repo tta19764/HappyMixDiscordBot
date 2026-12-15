@@ -81,6 +81,53 @@ public static class InventoryValuation
             valued.Where(item => item.Marketable && item.Unit is null).Sum(item => item.Count), valued);
     }
 
+    /// <summary>Item list filters by state: every item, ones with a price, sellable ones with no price yet, or ones that can't be sold.</summary>
+    public static readonly string[] Shows = ["all", "priced", "unpriced", "unsellable"];
+
+    /// <summary>
+    /// Items of one game (null: both), whose name contains <paramref name="search"/>, in one <see cref="Shows"/> state, and
+    /// worth at least <paramref name="minUnitUsd"/> each (items with no price don't pass a minimum), leaving out items that
+    /// can't be sold when <paramref name="hideUnsellable"/> is set.
+    /// </summary>
+    public static IEnumerable<ValuedItem> Filter(IEnumerable<ValuedItem> items, InventoryGame? game, string? search, string? show, decimal? minUnitUsd,
+        bool hideUnsellable = false)
+    {
+        string? text = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        return items.Where(item => (game is null || item.Game == game)
+            && (text is null || item.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
+                || item.MarketHashName.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            && show switch
+            {
+                "priced" => item.Unit is not null,
+                "unpriced" => item.Marketable && item.Unit is null,
+                "unsellable" => !item.Marketable,
+                _ => true
+            }
+            && (minUnitUsd is not { } min || item.Unit is { } unit && unit >= min)
+            && (!hideUnsellable || item.Marketable));
+    }
+
+    /// <summary>Item list orders: total value (the default), price of one, how many, name, or cheapest first.</summary>
+    public static readonly string[] Sorts = ["value", "price", "count", "name", "cheap"];
+
+    /// <summary>
+    /// Items in a list order. Items without a price go last in the value and price orders, and first in "cheap" only when
+    /// they can't be sold (unknown prices stay last there too); ties go by name.
+    /// </summary>
+    public static IEnumerable<ValuedItem> Sort(IEnumerable<ValuedItem> items, string? sort)
+    {
+        var byName = StringComparer.CurrentCultureIgnoreCase;
+        return sort switch
+        {
+            "price" => items.OrderBy(item => item.Unit is null).ThenByDescending(item => item.Unit ?? 0).ThenBy(item => item.Name, byName),
+            "count" => items.OrderByDescending(item => item.Count).ThenByDescending(item => item.Total).ThenBy(item => item.Name, byName),
+            "name" => items.OrderBy(item => item.Name, byName),
+            "cheap" => items.OrderBy(item => item.Marketable && item.Unit is null).ThenBy(item => item.Total).ThenBy(item => item.Name, byName),
+            _ => items.OrderBy(item => item.Unit is null).ThenByDescending(item => item.Total).ThenByDescending(item => item.Count)
+                .ThenBy(item => item.Name, byName)
+        };
+    }
+
     /// <summary>
     /// The items whose price to ask Steam for next: watched items with no price or one older than an hour, then sellable
     /// inventory items never priced, then those whose price is older than a day, oldest first.

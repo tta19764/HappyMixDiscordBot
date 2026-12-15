@@ -32,7 +32,6 @@
 <data name="Inv_NoPriceYet" xml:space="preserve"><value>Ціни ще немає</value></data>
 <data name="Inv_NotSellable" xml:space="preserve"><value>Не продається</value></data>
 <data name="Inv_NoListing" xml:space="preserve"><value>Немає лотів</value></data>
-<data name="Inv_MoreItems" xml:space="preserve"><value>І ще {0}, дешевші.</value></data>
 <data name="Inv_PriceNote" xml:space="preserve"><value>Ціни — найдешевший лот на Торговому майданчику Steam, читаються в доларах США й оновлюються приблизно раз на день. Предмети, які не можна продати, рахуються як 0.</value></data>
 <data name="Inv_AccountsTitle" xml:space="preserve"><value>Акаунти Steam</value></data>
 <data name="Inv_Unverified" xml:space="preserve"><value>не враховується: увійдіть через Steam у «Моїх іграх», щоб підтвердити, що він ваш</value></data>
@@ -70,4 +69,24 @@
 <data name="Inv_Currency" xml:space="preserve"><value>Валюта</value></data>
 <data name="Inv_RatesNote" xml:space="preserve"><value>Євро та гривні перераховано з доларів США за курсом НБУ на {0}.</value></data>
 <data name="Inv_RatesMissing" xml:space="preserve"><value>Курси валют ще не завантажено, тому поки що суми в доларах США.</value></data>
+<data name="Inv_Sort" xml:space="preserve"><value>Сортування</value></data>
+<data name="Inv_Sort_value" xml:space="preserve"><value>Загальна вартість</value></data>
+<data name="Inv_Sort_price" xml:space="preserve"><value>Ціна за штуку</value></data>
+<data name="Inv_Sort_count" xml:space="preserve"><value>Кількість</value></data>
+<data name="Inv_Sort_name" xml:space="preserve"><value>А–Я</value></data>
+<data name="Inv_Sort_cheap" xml:space="preserve"><value>Найдешевші</value></data>
+<data name="Inv_Filters" xml:space="preserve"><value>Фільтри</value></data>
+<data name="Inv_Search" xml:space="preserve"><value>Пошук</value></data>
+<data name="Inv_SearchHint" xml:space="preserve"><value>Назва предмета</value></data>
+<data name="Inv_Show" xml:space="preserve"><value>Показати</value></data>
+<data name="Inv_Show_all" xml:space="preserve"><value>Усі предмети</value></data>
+<data name="Inv_Show_priced" xml:space="preserve"><value>З ціною</value></data>
+<data name="Inv_Show_unpriced" xml:space="preserve"><value>Ще без ціни</value></data>
+<data name="Inv_Show_unsellable" xml:space="preserve"><value>Не продаються</value></data>
+<data name="Inv_MinPrice" xml:space="preserve"><value>Ціна за штуку від, {0}</value></data>
+<data name="Inv_HideUnsellable" xml:space="preserve"><value>Приховати предмети, які не можна продати</value></data>
+<data name="Inv_Apply" xml:space="preserve"><value>Застосувати</value></data>
+<data name="Inv_Clear" xml:space="preserve"><value>Скинути фільтри</value></data>
+<data name="Inv_NoMatch" xml:space="preserve"><value>Жоден предмет не підходить під ці фільтри.</value></data>
+<data name="Inv_Showing" xml:space="preserve"><value>{0}–{1} з {2} видів предметів (усього {3})</value></data>
 </root>

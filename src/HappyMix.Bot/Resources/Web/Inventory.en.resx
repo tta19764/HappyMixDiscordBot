@@ -32,7 +32,6 @@
 <data name="Inv_NoPriceYet" xml:space="preserve"><value>No price yet</value></data>
 <data name="Inv_NotSellable" xml:space="preserve"><value>Not sellable</value></data>
 <data name="Inv_NoListing" xml:space="preserve"><value>No listings</value></data>
-<data name="Inv_MoreItems" xml:space="preserve"><value>And {0} more, worth less.</value></data>
 <data name="Inv_PriceNote" xml:space="preserve"><value>Prices are the lowest Steam Community Market listing, read in US dollars and refreshed about once a day. Items that can’t be sold on the market count as 0.</value></data>
 <data name="Inv_AccountsTitle" xml:space="preserve"><value>Steam accounts</value></data>
 <data name="Inv_Unverified" xml:space="preserve"><value>not counted: sign in through Steam on My games to prove it’s yours</value></data>
@@ -70,4 +69,24 @@
 <data name="Inv_Currency" xml:space="preserve"><value>Currency</value></data>
 <data name="Inv_RatesNote" xml:space="preserve"><value>Euros and hryvnias are converted from US dollars at the National Bank of Ukraine rate of {0}.</value></data>
 <data name="Inv_RatesMissing" xml:space="preserve"><value>Exchange rates aren’t loaded yet, so values are in US dollars for now.</value></data>
+<data name="Inv_Sort" xml:space="preserve"><value>Sort</value></data>
+<data name="Inv_Sort_value" xml:space="preserve"><value>Total value</value></data>
+<data name="Inv_Sort_price" xml:space="preserve"><value>Price each</value></data>
+<data name="Inv_Sort_count" xml:space="preserve"><value>Quantity</value></data>
+<data name="Inv_Sort_name" xml:space="preserve"><value>A–Z</value></data>
+<data name="Inv_Sort_cheap" xml:space="preserve"><value>Cheapest</value></data>
+<data name="Inv_Filters" xml:space="preserve"><value>Filters</value></data>
+<data name="Inv_Search" xml:space="preserve"><value>Search</value></data>
+<data name="Inv_SearchHint" xml:space="preserve"><value>Item name</value></data>
+<data name="Inv_Show" xml:space="preserve"><value>Show</value></data>
+<data name="Inv_Show_all" xml:space="preserve"><value>All items</value></data>
+<data name="Inv_Show_priced" xml:space="preserve"><value>With a price</value></data>
+<data name="Inv_Show_unpriced" xml:space="preserve"><value>No price yet</value></data>
+<data name="Inv_Show_unsellable" xml:space="preserve"><value>Can’t be sold</value></data>
+<data name="Inv_MinPrice" xml:space="preserve"><value>Price each from, {0}</value></data>
+<data name="Inv_HideUnsellable" xml:space="preserve"><value>Hide items that can’t be sold</value></data>
+<data name="Inv_Apply" xml:space="preserve"><value>Apply</value></data>
+<data name="Inv_Clear" xml:space="preserve"><value>Clear filters</value></data>
+<data name="Inv_NoMatch" xml:space="preserve"><value>No items match these filters.</value></data>
+<data name="Inv_Showing" xml:space="preserve"><value>{0}–{1} of {2} kinds of items ({3} in all)</value></data>
 </root>
