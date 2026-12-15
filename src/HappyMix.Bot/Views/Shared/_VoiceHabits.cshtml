@@ -1,0 +1,94 @@
+@model VoiceHabitsSection
+@{
+    var view = Model.View;
+    var pattern = view.Pattern;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    string baseUrl = $"/availability/{Model.GuildId}/voice";
+    DayOfWeek[] days = [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday];
+    string Range(HappyMix.Application.Abstractions.Guilds.WeeklyAvailability range) => range.IsFullDay ? T["Voice_AllDay"].Value
+        : $"{range.Start.ToString("HH:mm", culture)}–{range.End.ToString("HH:mm", culture)}";
+}
+<section id="voice" class="hm-card hm-stack" aria-labelledby="voice-title">
+    <div>
+        <h2 id="voice-title">@DashboardIcons.Render("voice")@(view.IsOwner ? T["Voice_Title"] : T["Voice_TitleOf", Model.Name ?? ""])</h2>
+        <p class="hm-help">@T["Voice_Lead"]</p>
+    </div>
+
+    @if (view.ShowSuggestion && view.Comparison is { } comparison && view.Suggested.Count > 0)
+    {
+        <div class="hm-banner hm-banner--warn" role="status">
+            <div class="hm-stack hm-stack--sm">
+                <b>@T["Voice_SuggestTitle"]</b>
+                <span>@T["Voice_SuggestText", Math.Round(comparison.Outside * 100).ToString(culture), Math.Round(comparison.Unused * 100).ToString(culture)]</span>
+                <ul class="hm-help">
+                    @foreach (var day in view.Suggested.GroupBy(range => range.Day).OrderBy(group => ((int)group.Key + 6) % 7))
+                    {
+                        <li><b>@culture.DateTimeFormat.GetDayName(day.Key)</b>: @string.Join(", ", day.Select(Range))</li>
+                    }
+                </ul>
+                <div class="hm-row" style="gap: var(--hm-space-2)">
+                    @{
+                        var apply = new ConfirmModel(T["Voice_Apply"], T["Voice_ApplyQuestion"], baseUrl + "/apply", T["Voice_Apply"], Inline: true);
+                    }
+                    <partial name="_Confirm" model="apply" />
+                    <form method="post" action="@baseUrl/dismiss" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <button class="hm-btn hm-btn--ghost">@T["Voice_NotNow"]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!pattern.HasData)
+    {
+        <p class="hm-empty-note">@T["Voice_Empty"]</p>
+    }
+    else
+    {
+        <partial name="_VoiceHeatmap" model="view" />
+        <p class="hm-help">
+            @T["Voice_Collected", Math.Floor(pattern.Days).ToString(culture), Math.Round(pattern.Hours, 1).ToString(culture)]
+            · @(pattern.Consistent ? T["Voice_Consistent"] : T["Voice_NotYet", HappyMix.Application.Activity.VoiceHabits.MinDays, HappyMix.Application.Activity.VoiceHabits.MinHours])
+            · @T["Times_in_Arg0", view.TimeZone]
+        </p>
+    }
+
+    @if (view.IsOwner)
+    {
+        <div class="hm-stack hm-stack--sm">
+            <h3 style="font-size: var(--hm-fs-md)">@T["Voice_WorkTitle"]</h3>
+            <p class="hm-help">@T["Voice_WorkHelp"]</p>
+            @if (view.WorkHours.Count > 0)
+            {
+                <ul class="hm-stack hm-stack--sm">
+                    @foreach (var work in view.WorkHours)
+                    {
+                        <li class="hm-row" style="gap: var(--hm-space-2)">
+                            <span><b>@culture.DateTimeFormat.GetDayName(work.Day)</b> @work.Start.ToString("HH:mm", culture)–@work.End.ToString("HH:mm", culture)
+                                @if (work.TimeZone != view.TimeZone) { <small>@work.TimeZone</small> }</span>
+                            <form method="post" action="@baseUrl/work/remove" asp-antiforgery="false">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@work.Id" />
+                                <button class="hm-btn hm-btn--ghost hm-btn--sm" aria-label="@T["Voice_WorkRemove"]">@T["Voice_WorkRemove"]</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+            <form method="post" action="@baseUrl/work" asp-antiforgery="false" class="hm-voice-work">
+                @Html.AntiForgeryToken()
+                <fieldset class="hm-row" style="gap: var(--hm-space-2); border: 0; padding: 0">
+                    <legend class="hm-label">@T["Voice_WorkDays"]</legend>
+                    @foreach (var day in days)
+                    {
+                        <label class="hm-check"><input type="checkbox" name="days" value="@((int)day)" @(day is >= DayOfWeek.Monday and <= DayOfWeek.Friday ? "checked" : "") /> @culture.DateTimeFormat.GetAbbreviatedDayName(day)</label>
+                    }
+                </fieldset>
+                <label class="hm-field"><span class="hm-label">@T["Voice_WorkFrom"]</span><input class="hm-input" type="time" name="start" value="09:00" required /></label>
+                <label class="hm-field"><span class="hm-label">@T["Voice_WorkTo"]</span><input class="hm-input" type="time" name="end" value="18:00" required /></label>
+                <button class="hm-btn">@T["Voice_WorkAdd"]</button>
+            </form>
+        </div>
+    }
+</section>

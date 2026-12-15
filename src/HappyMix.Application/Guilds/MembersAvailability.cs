@@ -21,7 +21,8 @@ public sealed record GetMembersAvailabilityQuery(ulong GuildId, IReadOnlyCollect
     string DefaultTimeZone, bool IncludeMonth = false) : IQuery<MembersAvailability>;
 
 internal sealed class MembersAvailabilityQueries(IAvailabilityStore availability, IGuildSettingsStore settings, IClock clock,
-    IAccountLinkStore accountLinks, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet)
+    IAccountLinkStore accountLinks, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet,
+    IEnumerable<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore> voice)
     : IQueryHandler<GetMembersAvailabilityQuery, MembersAvailability>
 {
     internal const int MaxMembers = 200;
@@ -40,7 +41,8 @@ internal sealed class MembersAvailabilityQueries(IAvailabilityStore availability
         var snapshot = await availability.ListForMembersAsync(query.GuildId, links.Members(members),
             LocalTimes.StartOfDay(first, zone), LocalTimes.StartOfDay(last.AddDays(1), zone));
 
-        var rows = BoardRows.Build(links, members, snapshot, date, zone, await BoardRows.QuietAsync(quiet, links, members));
+        var rows = BoardRows.Build(links, members, snapshot, date, zone, await BoardRows.QuietAsync(quiet, links, members),
+            await BoardRows.VoiceAsync(voice, links, query.GuildId, members, clock.UtcNow));
         var freeByHour = Enumerable.Range(0, 24).Select(hour => rows.Count(row => row.Ranges.Any(range =>
             !range.Tentative && GroupAvailabilityBoard.StartHours(range) < hour + 1 && GroupAvailabilityBoard.EndHours(range) > hour))).ToArray();
         var month = new Dictionary<DateOnly, int>();
@@ -73,17 +75,41 @@ public static class BoardRows
         });
     }
 
+    /// <summary>
+    /// Consistent voice patterns of board members (linked accounts together), for members who fill in no availability.
+    /// Empty when no store is available.
+    /// </summary>
+    public static async Task<IReadOnlyDictionary<ulong, HappyMix.Application.Activity.VoicePattern>> VoiceAsync(
+        IEnumerable<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore> stores, MemberLinks links, ulong guildId,
+        IReadOnlyList<ulong> members, DateTimeOffset now)
+    {
+        if (stores.FirstOrDefault() is not { } store || members.Count == 0)
+            return new Dictionary<ulong, HappyMix.Application.Activity.VoicePattern>();
+        var minutes = (await store.MinutesAsync(guildId, members.SelectMany(links.Accounts).Distinct().ToArray(),
+            now - HappyMix.Application.Activity.VoiceHabits.Window)).ToLookup(item => links.Member(item.UserId));
+        return members.Select(member => (member, Pattern: HappyMix.Application.Activity.VoiceHabits.Pattern(minutes[links.Member(member)], now)))
+            .Where(item => item.Pattern.Consistent).ToDictionary(item => item.member, item => item.Pattern);
+    }
+
     public static BoardRow[] Build(MemberLinks links, IReadOnlyList<ulong> members, MemberAvailabilitySnapshot snapshot, DateOnly date, TimeZoneInfo zone,
-        IReadOnlyDictionary<ulong, QuietSchedule>? quiet = null)
+        IReadOnlyDictionary<ulong, QuietSchedule>? quiet = null, IReadOnlyDictionary<ulong, HappyMix.Application.Activity.VoicePattern>? voice = null)
     {
         var dayStart = LocalTimes.StartOfDay(date, zone);
         var dayEnd = LocalTimes.StartOfDay(date.AddDays(1), zone);
         var windows = snapshot.Windows.ToLookup(item => item.UserId, item => item.Window);
         var weekly = snapshot.Weekly.ToLookup(item => item.UserId, item => item.Weekly);
+        // Members who filled in nothing (no weekly hours, nothing on this date) show their usual voice hours as a guess.
+        IEnumerable<(AvailabilitySource, DateTimeOffset, DateTimeOffset, bool)> Guess(ulong userId) =>
+            voice?.GetValueOrDefault(userId) is { } pattern && !weekly[links.Member(userId)].Any()
+                && !windows[links.Member(userId)].Any(window => window.Start < dayEnd && dayStart < window.End)
+                ? HappyMix.Application.Activity.VoiceHabits.UsualBetween(pattern, dayStart, dayEnd)
+                    .Select(stretch => (AvailabilitySource.Voice, stretch.Start, stretch.End, true))
+                : [];
         return members.Select(userId => new BoardRow(userId,
                 windows[links.Member(userId)].Select(window => (AvailabilitySource.OneOff, window.Start, window.End, window.Tentative))
                     .Concat(weekly[links.Member(userId)].SelectMany(item => WeeklyOccurrences.ForDate(item, date)
                         .Select(occurrence => (AvailabilitySource.Weekly, occurrence.Start, occurrence.End, item.Tentative))))
+                    .Concat(Guess(userId))
                     .Where(item => item.Item2 < dayEnd && dayStart < item.Item3)
                     .OrderBy(item => item.Item2).ThenBy(item => item.Item1)
                     .Select(item => Clip(item.Item1, item.Item2, item.Item3, dayStart, dayEnd, zone, item.Item4))

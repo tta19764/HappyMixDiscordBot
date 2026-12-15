@@ -185,4 +185,39 @@
 <data name="Range_Free" xml:space="preserve"><value>Вільний час</value></data>
 <data name="Range_AddFree" xml:space="preserve"><value>Додати вільний час</value></data>
 <data name="Range_AddDnd" xml:space="preserve"><value>Додати «Не турбувати»</value></data>
+<data name="Voice_UsuallyInVoice" xml:space="preserve"><value>Зазвичай у голосовому (припущення)</value></data>
+<data name="Voice_Title" xml:space="preserve"><value>Коли ви зазвичай у голосовому</value></data>
+<data name="Voice_TitleOf" xml:space="preserve"><value>Коли {0} зазвичай у голосовому</value></data>
+<data name="Voice_Lead" xml:space="preserve"><value>HappyMix помічає години в голосовому: повністю, коли ви спілкуєтеся з іншими, граєте чи стримите, наполовину, коли ви самі й мовчите. Довгий мут, вимкнений звук і AFK-канал не враховуються. Коли картина стала (2 тижні, 5 годин), вона з'являється на дошках доступності для тих, хто не заповнив години.</value></data>
+<data name="Voice_HeatmapLabel" xml:space="preserve"><value>Години в голосовому за днями тижня</value></data>
+<data name="Voice_CellTip" xml:space="preserve"><value>{0} {1}:00 · близько {2} хв на тиждень</value></data>
+<data name="Voice_LegendLittle" xml:space="preserve"><value>трохи</value></data>
+<data name="Voice_LegendMuch" xml:space="preserve"><value>уся година</value></data>
+<data name="Voice_LegendUsual" xml:space="preserve"><value>зазвичай у голосовому</value></data>
+<data name="Voice_Empty" xml:space="preserve"><value>Ще не помічено часу в голосовому. Карта заповниться, коли ви проводитимете час у голосових каналах.</value></data>
+<data name="Voice_Collected" xml:space="preserve"><value>{0} дн., {1} год у голосовому</value></data>
+<data name="Voice_Consistent" xml:space="preserve"><value>стала: видно всьому серверу</value></data>
+<data name="Voice_NotYet" xml:space="preserve"><value>лише ви й адміністратори бачите її, доки не набереться {0} днів і {1} годин зі схожими тижнями</value></data>
+<data name="Voice_SuggestTitle" xml:space="preserve"><value>Ваші години відрізняються від часу в голосовому</value></data>
+<data name="Voice_SuggestText" xml:space="preserve"><value>{0}% вашого часу в голосовому поза тижневими годинами, а в {1}% цих годин ви рідко в голосовому. Запропоновані тижневі години:</value></data>
+<data name="Voice_Apply" xml:space="preserve"><value>Взяти запропоновані години</value></data>
+<data name="Voice_ApplyQuestion" xml:space="preserve"><value>Замінити весь тижневий розклад запропонованими годинами?</value></data>
+<data name="Voice_NotNow" xml:space="preserve"><value>Не зараз</value></data>
+<data name="Voice_Applied" xml:space="preserve"><value>Тижневі години оновлено за вашими звичками в голосовому</value></data>
+<data name="Voice_Dismissed" xml:space="preserve"><value>Гаразд, запитаємо знову за місяць</value></data>
+<data name="Voice_AllDay" xml:space="preserve"><value>увесь день</value></data>
+<data name="Voice_WorkTitle" xml:space="preserve"><value>Я працюю в голосовому</value></data>
+<data name="Voice_WorkHelp" xml:space="preserve"><value>У ці години тиша наодинці в голосовому не вважається вільним часом. Час з іншими, гра чи стрім усе одно враховуються.</value></data>
+<data name="Voice_WorkDays" xml:space="preserve"><value>Дні</value></data>
+<data name="Voice_WorkFrom" xml:space="preserve"><value>З</value></data>
+<data name="Voice_WorkTo" xml:space="preserve"><value>До</value></data>
+<data name="Voice_WorkAdd" xml:space="preserve"><value>Додати робочі години</value></data>
+<data name="Voice_WorkRemove" xml:space="preserve"><value>Видалити</value></data>
+<data name="Voice_WorkSaved" xml:space="preserve"><value>Робочі години збережено</value></data>
+<data name="Voice_WorkRemoved" xml:space="preserve"><value>Робочі години видалено</value></data>
+<data name="Voice_WorkInvalid" xml:space="preserve"><value>Оберіть хоча б один день і два різні часи (до 21 проміжку).</value></data>
+<data name="Voice_Hidden" xml:space="preserve"><value>Звички цього учасника в голосовому ще не показуються.</value></data>
+<data name="Voice_NothingToSuggest" xml:space="preserve"><value>Ще немає сталих годин у голосовому, щоб їх запропонувати.</value></data>
+<data name="Voice_OpenHeatmap" xml:space="preserve"><value>Коли зазвичай у голосовому</value></data>
+<data name="Voice_BackToMembers" xml:space="preserve"><value>Назад до доступності учасників</value></data>
 </root>

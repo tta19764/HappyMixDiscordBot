@@ -3449,3 +3449,16 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
     .hm-srvstats__fact, .hm-srvstats__top { grid-column: 2 / -1; }
 }
 .hm-lolmatch__aram { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hm-space-2); margin: var(--hm-space-2) 0; }
+
+/* Voice habits: "usually in voice" guesses on availability boards, and the voice heat map. */
+.hm-tgrid__block.hm-tgrid__block--voice { background: var(--hm-accent-tint); color: var(--hm-accent); border: 1px dotted var(--hm-accent); }
+.hm-slot__kind--voice { color: var(--hm-accent); }
+.hm-heat { display: grid; grid-template-columns: 3.2rem repeat(24, minmax(0, 1fr)); gap: 2px; font-size: var(--hm-fs-xs, 0.75rem); }
+.hm-heat__day { align-self: center; color: var(--hm-muted, inherit); }
+.hm-heat__axis { grid-column: span 6; color: var(--hm-muted, inherit); }
+.hm-heat__cell { aspect-ratio: 1; min-height: 0.9rem; border-radius: 2px; background: color-mix(in srgb, var(--hm-accent) var(--heat, 0%), var(--hm-grid-line)); }
+.hm-heat__cell--usual { outline: 1px solid var(--hm-accent); outline-offset: -1px; }
+.hm-heat__legend { display: flex; gap: var(--hm-space-3); align-items: center; flex-wrap: wrap; }
+.hm-heat__legend .hm-heat__cell { width: 0.9rem; display: inline-block; }
+.hm-voice-work { display: flex; flex-wrap: wrap; gap: var(--hm-space-3); align-items: end; }
+.hm-tgrid__voice { display: inline-flex; color: var(--hm-accent); margin-inline-start: var(--hm-space-1); }

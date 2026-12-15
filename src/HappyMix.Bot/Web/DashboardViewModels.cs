@@ -92,7 +92,13 @@ public sealed record AvailabilityPage(
     /// <summary>The viewer's free hours and do-not-disturb on the picked date (By date view), in the server zone.</summary>
     public HappyMix.Application.Guilds.BoardRow? MyDay { get; init; }
     public bool IsEditing => Week.Any(row => row.IsEditing);
+    /// <summary>The viewer's voice heat map, suggestion card and work hours (Weekly view).</summary>
+    public VoiceHabitsSection? Voice { get; init; }
 }
+
+/// <summary>A voice heat map on a page: the viewer's own, or <see cref="Name"/>'s.</summary>
+public sealed record VoiceHabitsSection(ulong GuildId, string GuildName, HappyMix.Application.Activity.VoiceHabitsView View, string? Name = null,
+    bool CanConfigure = false);
 
 /// <summary>An accepted event date drawn on the member's own availability. Hours run 0–24 on <see cref="Date"/>.</summary>
 public sealed record EventBlock(DateOnly Date, double StartHour, double EndHour, string Title, string Time, bool Confirmed, string Url);
@@ -102,7 +108,11 @@ public sealed record EventBlock(DateOnly Date, double StartHour, double EndHour,
 /// links calendar days when the month counts are shown.
 /// </summary>
 public sealed record MembersBoardModel(HappyMix.Application.Guilds.MembersAvailability Data, MemberNames Names, ulong Viewer,
-    bool Selectable = false, Func<DateOnly, string>? DayUrl = null, ILookup<ulong, BoardEvent>? Events = null);
+    bool Selectable = false, Func<DateOnly, string>? DayUrl = null, ILookup<ulong, BoardEvent>? Events = null)
+{
+    /// <summary>A member's voice heat map page, when the viewer may open it; null hides the link.</summary>
+    public Func<HappyMix.Application.Guilds.BoardRow, string?>? VoiceUrl { get; init; }
+}
 
 public sealed record RoleOption(ulong Id, string Name, string Color);
 

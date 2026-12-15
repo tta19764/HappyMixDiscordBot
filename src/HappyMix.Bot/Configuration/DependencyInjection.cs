@@ -120,6 +120,9 @@ public static class DependencyInjection
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
         services.AddSingleton<ActivityTracker>();
         services.AddHostedService(provider => provider.GetRequiredService<ActivityTracker>());
+        services.AddSingleton<VoiceHabitTracker>();
+        if (ActivityTracker.Enabled(configuration))
+            services.AddHostedService(provider => provider.GetRequiredService<VoiceHabitTracker>());
         services.AddSingleton<NewcomerWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<NewcomerWatcher>());
         services.AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway, DiscordGameNewsGateway>();
@@ -193,6 +196,11 @@ public static class DependencyInjection
             scheduler.AddJob<WatchReleasesJob>(job => job.WithIdentity(episodesKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(episodesKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(30).RepeatForever()));
+
+            JobKey voiceKey = new("voice-habits");
+            scheduler.AddJob<VoiceHabitsJob>(job => job.WithIdentity(voiceKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(voiceKey).StartAt(DateBuilder.FutureDate(15, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInHours(6).RepeatForever()));
 
             JobKey coinsKey = new("coins");
             scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));

@@ -378,6 +378,9 @@ public sealed partial class DashboardController(ISender sender, DiscordSocketCli
             DoNotDisturb = quiet, MyDay = myDay,
             EventBlocks = eventBlocks, Members = membersBoard,
             SelectedDate = selectedDate,
+            Voice = view == "weekly" && (await sender.Send(new HappyMix.Application.Activity.GetVoiceHabitsQuery(guildId, member.Id,
+                member.GuildPermissions.Administrator, member.Id, zone.Id), cancellationToken)).Value is { } voice
+                ? new VoiceHabitsSection(guildId, guild?.Name ?? "HappyMix", voice) : null,
             ConfiguredDates = upcoming.SelectMany(window =>
             {
                 var first = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(window.Start, zone).DateTime);

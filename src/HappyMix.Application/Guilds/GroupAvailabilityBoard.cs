@@ -10,7 +10,12 @@ public enum AvailabilitySource
     /// <summary>A dated window the member saved for a specific day.</summary>
     OneOff,
     /// <summary>Recurring weekly hours. Certainty is stored separately on each range.</summary>
-    Weekly
+    Weekly,
+    /// <summary>
+    /// A guess for a member who filled in nothing: the hours they're usually in voice, once that pattern is consistent.
+    /// Always tentative.
+    /// </summary>
+    Voice
 }
 
 /// <summary>
@@ -58,7 +63,8 @@ public sealed record GetGroupAvailabilityBoardQuery(GroupActor Actor, Guid Group
     : IQuery<GroupAvailabilityBoard>;
 
 internal sealed class GroupAvailabilityBoardQueries(IGuildGroupStore groups, IAvailabilityStore availability,
-    IGuildSettingsStore settings, IClock clock, IAccountLinkStore accountLinks, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet)
+    IGuildSettingsStore settings, IClock clock, IAccountLinkStore accountLinks, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet,
+    IEnumerable<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore> voice)
     : IQueryHandler<GetGroupAvailabilityBoardQuery, GroupAvailabilityBoard>
 {
     internal const int Days = 7;
@@ -84,7 +90,8 @@ internal sealed class GroupAvailabilityBoardQueries(IGuildGroupStore groups, IAv
         var members = links.Representatives(group!.Members);
         var snapshot = await availability.ListForMembersAsync(actor.GuildId, links.Members(members), dayStart, dayEnd);
 
-        var rows = BoardRows.Build(links, members, snapshot, date, zone, await BoardRows.QuietAsync(quiet, links, members));
+        var rows = BoardRows.Build(links, members, snapshot, date, zone, await BoardRows.QuietAsync(quiet, links, members),
+            await BoardRows.VoiceAsync(voice, links, actor.GuildId, members, clock.UtcNow));
 
         var freeByHour = Enumerable.Range(0, 24).Select(hour => rows.Count(row => row.Ranges.Any(range =>
             !range.Tentative && GroupAvailabilityBoard.StartHours(range) < hour + 1 && GroupAvailabilityBoard.EndHours(range) > hour))).ToArray();
