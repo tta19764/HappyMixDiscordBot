@@ -416,6 +416,11 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.9 /guest-invite, bets settled in turn
+
+- `GuestInviteModule` (`/guest-invite`, administrators): `uses` (1, 5, 10, 0 = no limit), `expires` (1, 24, 168 hours) and `channel` (default: the current one) as choices; it calls `NewcomerWatcher.CreateInviteAsync` like the dashboard and answers only the admin.
+- `SettleBetsCommand` takes due series in turn (`CoinRules.InTurn`: up to 10 per run, starting point moves every 5 minutes), so unsettleable series no longer starve newer ones. `PandaScoreTeamHistory.GetMatchAsync` falls back to `{game}/matches?filter[id]=` when the single-series call is refused, and logs it.
+
 ### v0.2.8 whole LoL matches, Members tab, ARAM players
 
 - `LolMatch.Players` keeps every `LolPlayer` of a match (Riot ID, champion, KDA, CS, damage, gold, vision, items); `RiotJson.Match` reads all participants, and `RiotDirectory` reads saved matches without players once more. `_LolMatchPlayers` shows both teams on the LoL page and in group games together.
