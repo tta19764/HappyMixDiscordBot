@@ -104,4 +104,7 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Notify_BetsReturned" xml:space="preserve"><value>Nobody won or lost: everyone gets their coins back.</value></data>
 <data name="Notify_BetReturnedLine" xml:space="preserve"><value>{0}: {1} back</value></data>
 <data name="Polls_CoinVoteNote" xml:space="preserve"><value>Coin vote: extra votes can be bought on the dashboard</value></data>
+<data name="Guest_InviteMade" xml:space="preserve"><value>Guest invite link for {1} (uses: {2}, works for {3}):
+{0}
+Whoever joins with it is temporary right away and is removed after they join voice and leave it.</value></data>
 </root>

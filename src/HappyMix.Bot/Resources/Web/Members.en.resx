@@ -118,7 +118,7 @@
 <data name="Card_LastInVoice" xml:space="preserve"><value>Last in voice {0}</value></data>
 <data name="Card_NeverInVoice" xml:space="preserve"><value>Not in voice yet</value></data>
 <data name="Newcomers_InviteTitle" xml:space="preserve"><value>Guest invite link</value></data>
-<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Whoever joins with this link is temporary right away and skips the queue. They aren't removed until they have joined voice and left it.</value></data>
+<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Whoever joins with this link is temporary right away and skips the queue. They aren't removed until they have joined voice and left it. In Discord, use /guest-invite.</value></data>
 <data name="Newcomers_InviteChannel" xml:space="preserve"><value>Channel</value></data>
 <data name="Newcomers_InviteUses" xml:space="preserve"><value>Uses</value></data>
 <data name="Newcomers_InviteNoLimit" xml:space="preserve"><value>No limit</value></data>
