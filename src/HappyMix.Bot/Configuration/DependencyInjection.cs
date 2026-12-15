@@ -202,6 +202,11 @@ public static class DependencyInjection
             scheduler.AddTrigger(trigger => trigger.ForJob(voiceKey).StartAt(DateBuilder.FutureDate(15, IntervalUnit.Minute))
                 .WithSimpleSchedule(schedule => schedule.WithIntervalInHours(6).RepeatForever()));
 
+            JobKey inventoryKey = new("steam-inventory");
+            scheduler.AddJob<SteamInventoryJob>(job => job.WithIdentity(inventoryKey));
+            scheduler.AddTrigger(trigger => trigger.ForJob(inventoryKey).StartAt(DateBuilder.FutureDate(2, IntervalUnit.Minute))
+                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
+
             JobKey coinsKey = new("coins");
             scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));
             scheduler.AddTrigger(trigger => trigger.ForJob(coinsKey).StartAt(DateBuilder.FutureDate(5, IntervalUnit.Minute))

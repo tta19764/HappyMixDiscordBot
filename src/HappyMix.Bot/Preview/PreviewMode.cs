@@ -38,5 +38,8 @@ public static class PreviewMode
         // The same for the Riot API and Data Dragon's champion list: made-up League of Legends accounts and matches.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewRiot())));
+        // And Steam inventories and market prices: a small made-up catalog for the inventory page.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamMarket())));
     }
 }

@@ -59,6 +59,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IActivityStore, SqliteActivityStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.INewcomerStore, SqliteNewcomerStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore, SqliteVoiceHabitStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IInventoryStore, SqliteInventoryStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();
@@ -111,6 +112,14 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Players.ISteamDirectory, HappyMix.Infrastructure.Steam.SteamDirectory>();
+        services.AddHttpClient(HappyMix.Infrastructure.Steam.SteamMarket.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(20);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
+        });
+        services.AddSingleton<HappyMix.Application.Abstractions.Inventory.ISteamMarket, HappyMix.Infrastructure.Steam.SteamMarket>();
+        services.AddHttpClient(HappyMix.Infrastructure.Steam.NbuExchangeRates.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IExchangeRateSource, HappyMix.Infrastructure.Steam.NbuExchangeRates>();
         services.AddHttpClient(HappyMix.Infrastructure.Media.MediaCatalog.HttpClientName, client =>
         {
             client.Timeout = TimeSpan.FromSeconds(6);

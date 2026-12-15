@@ -1,0 +1,23 @@
+{
+  "en": [
+    "**v0.2.11 · What your Steam items are worth**\nThe new Inventory page (under Me) shows what your CS2 and Dota 2 items are worth on the Steam Community Market, with a picture of each item. Every Steam account you proved on My games counts, twinks too, while its inventory is public.",
+    "**USD, EUR or UAH**\nPick dollars, euros or hryvnias at the top of the page. Steam prices are read in dollars and converted daily at the National Bank of Ukraine rate.",
+    "**Value over time**\nYour value is saved every day, so you see a chart and how much it changed over a day, a week and a month. Inventories are checked every 12 hours and prices about once a day, slowly, to stay within Steam's limits.",
+    "**Price alerts**\nPick any Steam Market item and a target price in your currency. HappyMix sends you a Discord DM with the item's picture when it sells for that or less. Use the bell next to an item, or type any item's market name.",
+    "**Private until you share**\nOnly you see your value. Turn on sharing to show it to the server's members and join the server board. Price alerts always stay private."
+  ],
+  "uk": [
+    "**v0.2.11 · Скільки коштують ваші предмети Steam**\nНова сторінка «Інвентар» (у розділі «Я») показує, скільки коштують ваші предмети CS2 і Dota 2 на Торговому майданчику Steam, з фото кожного предмета. Рахуються всі акаунти Steam, підтверджені в «Моїх іграх», зокрема твінки, поки їхній інвентар публічний.",
+    "**USD, EUR або UAH**\nВиберіть долари, євро чи гривні вгорі сторінки. Ціни Steam читаються в доларах і щодня перераховуються за курсом НБУ.",
+    "**Вартість у часі**\nВартість зберігається щодня, тож ви бачите графік і зміну за день, тиждень і місяць. Інвентарі перевіряються кожні 12 годин, ціни — приблизно раз на день, повільно, щоб не перевищити ліміти Steam.",
+    "**Сповіщення про ціни**\nВиберіть будь-який предмет Торгового майданчика Steam і бажану ціну у своїй валюті. HappyMix напише вам в особисті повідомлення Discord із фото предмета, коли він коштуватиме стільки або менше. Натисніть дзвіночок біля предмета або введіть назву будь-якого предмета.",
+    "**Приватно, доки не покажете**\nВашу вартість бачите лише ви. Увімкніть показ, щоб її бачили учасники сервера, і з'являйтеся в рейтингу сервера. Сповіщення про ціни завжди приватні."
+  ],
+  "ru": [
+    "**v0.2.11 · Сколько стоят ваши предметы Steam**\nНовая страница «Инвентарь» (в разделе «Я») показывает, сколько стоят ваши предметы CS2 и Dota 2 на Торговой площадке Steam, с фото каждого предмета. Учитываются все аккаунты Steam, подтверждённые в «Моих играх», в том числе твинки, пока их инвентарь открыт.",
+    "**USD, EUR или UAH**\nВыберите доллары, евро или гривны вверху страницы. Цены Steam читаются в долларах и ежедневно пересчитываются по курсу НБУ.",
+    "**Стоимость во времени**\nСтоимость сохраняется каждый день, поэтому вы видите график и изменение за день, неделю и месяц. Инвентари проверяются каждые 12 часов, цены — примерно раз в день, медленно, чтобы не превысить лимиты Steam.",
+    "**Оповещения о ценах**\nВыберите любой предмет Торговой площадки Steam и желаемую цену в своей валюте. HappyMix напишет вам в личные сообщения Discord с фото предмета, когда он будет стоить столько или меньше. Нажмите колокольчик рядом с предметом или введите название любого предмета.",
+    "**Приватно, пока не покажете**\nВашу стоимость видите только вы. Включите показ, чтобы её видели участники сервера, и появляйтесь в рейтинге сервера. Оповещения о ценах всегда приватны."
+  ]
+}

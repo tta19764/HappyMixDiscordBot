@@ -18,6 +18,12 @@ public sealed class PreviewController(IConfiguration configuration, ISender send
         ? View("~/Views/Preview/Index.cshtml", outbox.All)
         : NotFound();
 
+    /// <summary>A made-up Steam item picture for the inventory page.</summary>
+    [HttpGet("/preview/items/{index:int}.svg")]
+    public IActionResult ItemPicture(int index) => PreviewMode.Enabled(configuration) && index >= 0 && index < PreviewSteamMarket.Catalog.Length
+        ? Content(PreviewSteamMarket.Picture(index), "image/svg+xml")
+        : NotFound();
+
     [HttpPost("/preview/signin")]
     public async Task<IActionResult> SignIn(ulong userId, string? returnUrl)
     {

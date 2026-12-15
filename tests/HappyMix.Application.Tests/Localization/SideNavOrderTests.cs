@@ -29,12 +29,12 @@ public sealed class SideNavOrderTests
     public void MovesStayWithinTheirGroup()
     {
         var moved = SideNavOrder.Move([], "groups", -1);
-        Assert.Equal(["home", "members", "availability", "groups", "events", "votes", "leaderboard", "coins", "game-news", "game-features", "esports", "clips", "profile", "my-games",
+        Assert.Equal(["home", "members", "availability", "groups", "events", "votes", "leaderboard", "coins", "game-news", "game-features", "esports", "clips", "profile", "my-games", "inventory",
             "settings", "activity", "newcomers", "links", "logs"], moved);
         // The first link of a group can't go up, the last can't go into the next group.
         Assert.Equal(moved, SideNavOrder.Move(moved, "home", -1));
         Assert.Equal(moved, SideNavOrder.Move(moved, "coins", 1));
-        Assert.Equal(moved, SideNavOrder.Move(moved, "my-games", 1));
+        Assert.Equal(moved, SideNavOrder.Move(moved, "inventory", 1));
         Assert.Equal(["activity", "settings", "newcomers", "links", "logs"], SideNavOrder.Move(moved, "settings", 1)[^5..]);
         Assert.Equal(moved, SideNavOrder.Move(moved, "nothing", 1));
     }
