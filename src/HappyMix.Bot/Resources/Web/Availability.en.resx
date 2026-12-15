@@ -185,4 +185,39 @@
 <data name="Range_Free" xml:space="preserve"><value>Free time</value></data>
 <data name="Range_AddFree" xml:space="preserve"><value>Add free time</value></data>
 <data name="Range_AddDnd" xml:space="preserve"><value>Add do not disturb</value></data>
+<data name="Voice_UsuallyInVoice" xml:space="preserve"><value>Usually in voice (guess)</value></data>
+<data name="Voice_Title" xml:space="preserve"><value>When you are usually in voice</value></data>
+<data name="Voice_TitleOf" xml:space="preserve"><value>When {0} is usually in voice</value></data>
+<data name="Voice_Lead" xml:space="preserve"><value>HappyMix notes the hours spent in voice: fully when talking with others, playing or streaming, half when alone and quiet. Long mutes, deafened time and the AFK channel don't count. Once the pattern is steady (2 weeks, 5 hours), it shows on availability boards for members who filled in no hours.</value></data>
+<data name="Voice_HeatmapLabel" xml:space="preserve"><value>Hours in voice by day of the week</value></data>
+<data name="Voice_CellTip" xml:space="preserve"><value>{0} {1}:00 · about {2} min a week</value></data>
+<data name="Voice_LegendLittle" xml:space="preserve"><value>a little</value></data>
+<data name="Voice_LegendMuch" xml:space="preserve"><value>the whole hour</value></data>
+<data name="Voice_LegendUsual" xml:space="preserve"><value>usually in voice</value></data>
+<data name="Voice_Empty" xml:space="preserve"><value>No time in voice noted yet. The map fills in as you spend time in voice channels.</value></data>
+<data name="Voice_Collected" xml:space="preserve"><value>{0} days, {1} h in voice</value></data>
+<data name="Voice_Consistent" xml:space="preserve"><value>steady: shown to the server</value></data>
+<data name="Voice_NotYet" xml:space="preserve"><value>only you and admins see it until there are {0} days and {1} hours with similar weeks</value></data>
+<data name="Voice_SuggestTitle" xml:space="preserve"><value>Your hours differ from when you are in voice</value></data>
+<data name="Voice_SuggestText" xml:space="preserve"><value>{0}% of your voice time is outside your weekly hours, and {1}% of those hours you are rarely in voice. Suggested weekly hours:</value></data>
+<data name="Voice_Apply" xml:space="preserve"><value>Use suggested hours</value></data>
+<data name="Voice_ApplyQuestion" xml:space="preserve"><value>Replace your whole weekly timetable with the suggested hours?</value></data>
+<data name="Voice_NotNow" xml:space="preserve"><value>Not now</value></data>
+<data name="Voice_Applied" xml:space="preserve"><value>Weekly hours updated from your voice habits</value></data>
+<data name="Voice_Dismissed" xml:space="preserve"><value>Okay, we will ask again in a month</value></data>
+<data name="Voice_AllDay" xml:space="preserve"><value>all day</value></data>
+<data name="Voice_WorkTitle" xml:space="preserve"><value>I work while in voice</value></data>
+<data name="Voice_WorkHelp" xml:space="preserve"><value>In these hours, quiet time alone in voice doesn't count as free time. Time with others, playing or streaming still counts.</value></data>
+<data name="Voice_WorkDays" xml:space="preserve"><value>Days</value></data>
+<data name="Voice_WorkFrom" xml:space="preserve"><value>From</value></data>
+<data name="Voice_WorkTo" xml:space="preserve"><value>To</value></data>
+<data name="Voice_WorkAdd" xml:space="preserve"><value>Add work hours</value></data>
+<data name="Voice_WorkRemove" xml:space="preserve"><value>Remove</value></data>
+<data name="Voice_WorkSaved" xml:space="preserve"><value>Work hours saved</value></data>
+<data name="Voice_WorkRemoved" xml:space="preserve"><value>Work hours removed</value></data>
+<data name="Voice_WorkInvalid" xml:space="preserve"><value>Pick at least one day and two different times (up to 21 ranges).</value></data>
+<data name="Voice_Hidden" xml:space="preserve"><value>This member's voice habits aren't shown yet.</value></data>
+<data name="Voice_NothingToSuggest" xml:space="preserve"><value>There are no steady voice hours to suggest yet.</value></data>
+<data name="Voice_OpenHeatmap" xml:space="preserve"><value>When they are usually in voice</value></data>
+<data name="Voice_BackToMembers" xml:space="preserve"><value>Back to members' availability</value></data>
 </root>

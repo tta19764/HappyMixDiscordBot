@@ -416,6 +416,15 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.10 voice heat map and suggested hours
+
+- `VoiceHabitTracker` (hosted, with activity tracking on) samples voice channels every minute: weight 1 with another unmuted person, playing or streaming; 0.5 alone and quiet; 0 in the member's "I work in voice" hours, deafened or in the AFK channel. `VoiceSampler` holds muted minutes and drops them after `VoiceHabits.MuteGrace` = 30 minutes. Minutes go to `VoiceHours` (migration `AddVoiceHabits`, also `VoiceWorkHours` and `VoiceSuggestions`) through `IVoiceHabitStore`.
+- `VoiceHabits.Pattern`: 168 hourly cells averaged over 8 weeks; consistent after 14 days, 5 hours and similar last two weeks. `Compare` flags a mismatch when over 40% of voice time is outside the weekly hours or over 80% of those hours go unused; `Suggest` turns usual hours into weekly ranges.
+- Availability page (Weekly): `_VoiceHabits` with the heat map, the suggestion card (POST `/availability/{guild}/voice/apply`, `/dismiss`) and work hours (`/voice/work`, `/voice/work/remove`). `/availability/{guild}/voice/{member}` shows someone's map to admins, or to everyone once consistent.
+- `BoardRows.Build` adds `AvailabilitySource.Voice` tentative ranges for members with a consistent pattern and no hours of their own (group boards and Members availability).
+- `VoiceHabitsJob` (every 6 hours) sends one `VoiceSuggestion` bell notice per mismatch, again only 30 days later, and prunes old minutes.
+- Preview: seeded voice hours for Oleh, Dmytro and Anna.
+
 ### v0.2.9 /guest-invite, bets settled in turn, older LoL matches
 
 - `GuestInviteModule` (`/guest-invite`, administrators): `uses` (1, 5, 10, 0 = no limit), `expires` (1, 24, 168 hours) and `channel` (default: the current one) as choices; it calls `NewcomerWatcher.CreateInviteAsync` like the dashboard and answers only the admin.

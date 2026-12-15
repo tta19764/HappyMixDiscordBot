@@ -184,6 +184,28 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                         await activity.AddMessageAsync(Guild, person, PreviewWorld.GeneralChannel, from.AddMinutes(random.Next(240)), stoppingToken);
                 }
         }
+        // Voice heat maps: four steady weeks for Dmytro (who fills in no hours) and for you (Oleh), and a few days for Anna.
+        var voiceHabits = services.GetRequiredService<IVoiceHabitStore>();
+        if ((await voiceHabits.MembersAsync(now.AddDays(-60), stoppingToken)).Count == 0)
+        {
+            Seeding();
+            (ulong User, int Days, DayOfWeek[] On, int From, int To)[] habits =
+            [
+                (900_000_000_000_000_106, 28, [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], 17, 20),
+                (PreviewWorld.DefaultUser, 28, [DayOfWeek.Tuesday, DayOfWeek.Thursday, DayOfWeek.Saturday], 18, 22),
+                (900_000_000_000_000_102, 6, [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday], 16, 18)
+            ];
+            var minutes = new List<VoiceMinutes>();
+            foreach (var (user, days, on, from, to) in habits)
+                for (int day = days; day >= 1; day--)
+                {
+                    var date = now.UtcDateTime.Date.AddDays(-day);
+                    if (on.Contains(date.DayOfWeek))
+                        for (int hour = from; hour < to; hour++)
+                            minutes.Add(new VoiceMinutes(Guild, user, new DateTimeOffset(date.AddHours(hour), TimeSpan.Zero), 30 + random.Next(31)));
+                }
+            await voiceHabits.AddMinutesAsync(minutes, stoppingToken);
+        }
         if (seeded)
             LogSeeded(logger);
     }

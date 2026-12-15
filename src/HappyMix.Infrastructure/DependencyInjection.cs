@@ -58,6 +58,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Utility.IUtilityStore, SqliteUtilityStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IActivityStore, SqliteActivityStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.INewcomerStore, SqliteNewcomerStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore, SqliteVoiceHabitStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();

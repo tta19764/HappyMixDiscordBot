@@ -217,6 +217,10 @@ else if (!Model.IsWeekly)
 }
 else
 {
+    @if (Model.Voice is { } voiceSection)
+    {
+        <div style="margin-bottom: var(--hm-space-5)"><partial name="_VoiceHabits" model="voiceSection" /></div>
+    }
     <section class="hm-card hm-card--flush" aria-labelledby="week-title">
         <div class="hm-card__head" style="padding: var(--hm-space-5) var(--hm-space-5) 0">
             <div>

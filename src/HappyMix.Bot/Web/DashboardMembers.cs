@@ -127,8 +127,14 @@ public sealed partial class DashboardController
         {
             var data = (await sender.Send(new GetMembersAvailabilityQuery(guildId, ids, SelectedAvailabilityDate(zone), options.Value.TimeZoneId,
                 IncludeMonth: true), cancel)).Value;
+            bool admin = member.GuildPermissions.Administrator;
             board = new MembersBoardModel(data, names, member.Id, DayUrl: day => $"/members/{guildId}?tab=availability&date={day:yyyy-MM-dd}",
-                Events: await LoadBoardEventsAsync(guildId, member.Id, data.Rows.Select(row => row.UserId), data.Date, data.TimeZone));
+                Events: await LoadBoardEventsAsync(guildId, member.Id, data.Rows.Select(row => row.UserId), data.Date, data.TimeZone))
+            {
+                // Administrators open anyone's heat map; everyone else only the ones shown on the board (consistent patterns).
+                VoiceUrl = row => admin || row.Ranges.Any(range => range.Source == HappyMix.Application.Guilds.AvailabilitySource.Voice)
+                    ? $"/availability/{guildId}/voice/{row.UserId}" : null
+            };
         }
         else if (tab == "games")
             gameRows = MemberGames(await games.ListForAsync(ids), names, filter, q, membership);

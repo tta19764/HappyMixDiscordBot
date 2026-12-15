@@ -9,7 +9,8 @@
     string Hour(int hour) => hour.ToString("00", CultureInfo.InvariantCulture);
     string RangeText(BoardRange range) => range.AllDay ? T["All_day"]
         : (range.FromPreviousDay ? "↤ " : "") + AvailabilityFormat.Time(range.Start) + (range.IntoNextDay ? " ↦" : "–" + AvailabilityFormat.Time(range.End));
-    string Kind(BoardRange range) => T.Message(range.Tentative ? "Tentative" : "Definite") + " · " + T.Message(range.Source == AvailabilitySource.Weekly ? "Weekly" : "One-off");
+    string Kind(BoardRange range) => range.Source == AvailabilitySource.Voice ? T["Voice_UsuallyInVoice"].Value
+        : T.Message(range.Tentative ? "Tentative" : "Definite") + " · " + T.Message(range.Source == AvailabilitySource.Weekly ? "Weekly" : "One-off");
     int total = data.Rows.Length;
     int Level(int count) => count == 0 || total == 0 ? 0 : Math.Clamp((int)Math.Ceiling(count * 4.0 / total), 1, 4);
     var membership = HappyMix.Bot.Web.Memberships.Of(Context);
@@ -100,6 +101,10 @@
                         <partial name="_Avatar" model="new AvatarModel(Model.Names.Get(row.UserId), name, Small: true)" />
                         <span class="hm-tgrid__who">@name</span>
                     }
+                    @if (Model.VoiceUrl?.Invoke(row) is { } voiceUrl)
+                    {
+                        <a class="hm-tgrid__voice" href="@voiceUrl" title="@T["Voice_OpenHeatmap"]" aria-label="@T["Voice_OpenHeatmap"]">@DashboardIcons.Render("stats")</a>
+                    }
                     @if (row.UserId == Model.Viewer)
                     {
                         <span class="hm-badge hm-tgrid__org">@T["You"]</span>
@@ -124,7 +129,7 @@
                             double left = GroupAvailabilityBoard.StartHours(range) / 24 * 100;
                             double width = Math.Max(0.5, GroupAvailabilityBoard.EndHours(range) / 24 * 100 - left);
                             string tip = $"{name} · {RangeText(range)} · {Kind(range)}";
-                            <span class="hm-tgrid__block @(range.Tentative ? "hm-tgrid__block--tentative" : "") @(range.Source == AvailabilitySource.Weekly ? "hm-tgrid__block--weekly" : "") @(range.FromPreviousDay ? "hm-tgrid__block--carry" : "") @(range.IntoNextDay ? "hm-tgrid__block--next" : "") @(left > 55 ? "hm-tgrid__block--end" : "")"
+                            <span class="hm-tgrid__block @(range.Tentative ? "hm-tgrid__block--tentative" : "") @(range.Source == AvailabilitySource.Weekly ? "hm-tgrid__block--weekly" : "") @(range.Source == AvailabilitySource.Voice ? "hm-tgrid__block--voice" : "") @(range.FromPreviousDay ? "hm-tgrid__block--carry" : "") @(range.IntoNextDay ? "hm-tgrid__block--next" : "") @(left > 55 ? "hm-tgrid__block--end" : "")"
                                   style="left: @Css(left); width: @Css(width)" data-tip="@tip">
                                 @if (width >= 200.0 / 24)
                                 {
