@@ -26,6 +26,18 @@ public static class CoinRules
     /// than the last and a rich member can't simply buy a vote. Going from <paramref name="from"/> to <paramref name="to"/>
     /// costs the difference. The coins are spent, not given to anyone, which also takes coins out of the economy.
     /// </summary>
+    /// <summary>
+    /// The series to check this run: up to <paramref name="max"/>, starting at a place that moves on every 5 minutes, so series
+    /// that can't be settled yet (still running, or a provider error) never keep newer ones waiting.
+    /// </summary>
+    public static IReadOnlyList<T> InTurn<T>(IReadOnlyList<T> due, int max, DateTimeOffset now)
+    {
+        if (due.Count <= max)
+            return due;
+        int start = (int)(now.ToUnixTimeSeconds() / 300 % due.Count);
+        return Enumerable.Range(0, max).Select(index => due[(start + index) % due.Count]).ToArray();
+    }
+
     public static long ExtraVotesCost(long price, int from, int to) => price * ((long)to * to - (long)from * from);
 
     /// <summary>Bets close this long before a series starts.</summary>
@@ -276,9 +288,11 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     {
         var now = clock.UtcNow;
         var settled = new List<CoinBet>();
-        var series = (await store.BetsAsync(null, true, cancellationToken))
+        var due = (await store.BetsAsync(null, true, cancellationToken))
             .Where(bet => bet.BeginAt is not { } begin || begin < now)
-            .GroupBy(bet => (bet.Game, bet.MatchId)).OrderBy(group => group.Min(bet => bet.BeginAt ?? DateTimeOffset.MinValue)).Take(command.MaxSeries);
+            .GroupBy(bet => (bet.Game, bet.MatchId)).OrderBy(group => group.Min(bet => bet.BeginAt ?? DateTimeOffset.MinValue))
+            .ThenBy(group => group.Key.MatchId).ToArray();
+        var series = CoinRules.InTurn(due, command.MaxSeries, now);
         foreach (var group in series)
         {
             EsportsMatch? match;

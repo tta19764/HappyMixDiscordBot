@@ -118,7 +118,7 @@
 <data name="Card_LastInVoice" xml:space="preserve"><value>Востаннє в голосовому {0}</value></data>
 <data name="Card_NeverInVoice" xml:space="preserve"><value>Ще не був у голосовому</value></data>
 <data name="Newcomers_InviteTitle" xml:space="preserve"><value>Гостьове запрошення</value></data>
-<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Хто приєднається за цим посиланням, одразу стає тимчасовим і минає чергу. Його не вилучать, доки він не зайде в голосовий канал і не вийде з нього.</value></data>
+<data name="Newcomers_InviteHelp" xml:space="preserve"><value>Хто приєднається за цим посиланням, одразу стає тимчасовим і минає чергу. Його не вилучать, доки він не зайде в голосовий канал і не вийде з нього. У Discord — команда /guest-invite.</value></data>
 <data name="Newcomers_InviteChannel" xml:space="preserve"><value>Канал</value></data>
 <data name="Newcomers_InviteUses" xml:space="preserve"><value>Використань</value></data>
 <data name="Newcomers_InviteNoLimit" xml:space="preserve"><value>Без обмеження</value></data>

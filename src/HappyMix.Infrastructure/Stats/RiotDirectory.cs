@@ -91,8 +91,13 @@ internal sealed partial class RiotDirectory(IHttpClientFactory clients, IConfigu
                 return new(StatsStatus.Error, null, idsReason);
 
             var known = (previous?.Matches ?? []).ToDictionary(match => match.MatchId, StringComparer.Ordinal);
+            var latest = RiotJson.MatchIds(ids).ToList();
+            // Older saved matches (past the latest ids) that were kept before every player was: read once more too, so
+            // they get their teammates and opponents without waiting for new games.
+            var toRead = latest.Concat(known.Values.Where(match => match.Players.Count == 0 && !latest.Contains(match.MatchId))
+                .OrderByDescending(match => match.StartedAt).Select(match => match.MatchId)).ToList();
             var matches = new List<LolMatch>();
-            foreach (string matchId in RiotJson.MatchIds(ids))
+            foreach (string matchId in toRead)
             {
                 // Matches saved before every player was kept are read once more, so they get their players.
                 if (known.TryGetValue(matchId, out var saved) && saved.Players.Count > 0)

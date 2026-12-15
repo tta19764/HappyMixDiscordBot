@@ -255,14 +255,23 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
 
     public async Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken)
     {
+        string id = matchId.ToString(CultureInfo.InvariantCulture);
         try
         {
-            using var document = await GetAsync($"matches/{matchId}", cancellationToken);
+            using var document = await GetAsync($"matches/{id}", cancellationToken);
             return Match(document.RootElement, game);
         }
         catch (HttpRequestException error) when (error.StatusCode == System.Net.HttpStatusCode.NotFound)
         {
             return null;
+        }
+        catch (HttpRequestException error) when (!cancellationToken.IsCancellationRequested)
+        {
+            // The single-series call can be refused (plan limits for a game) while the lists the Esports page uses still work:
+            // ask the game's match list for just this series.
+            LogMatchRefused(logger, id, (int?)error.StatusCode ?? 0, error.Message);
+            using var list = await GetAsync($"{Path(game)}/matches?filter[id]={id}", cancellationToken);
+            return Matches(list.RootElement, game).FirstOrDefault(match => match.Id == matchId);
         }
     }
 
@@ -347,6 +356,9 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "PandaScore refused CS2 map details with HTTP {Status}: map names and rounds need its historical plan. Showing series scores only; asking again in 6 hours.")]
     private static partial void LogMapsLocked(ILogger logger, int status);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "PandaScore refused series {MatchId} (HTTP {Status}: {Reason}); reading it from the game's match list instead")]
+    private static partial void LogMatchRefused(ILogger logger, string matchId, int status, string reason);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't read the CS2 maps of PandaScore series {MatchId} (HTTP {Status}): {Reason}")]
     private static partial void LogMapsFailed(ILogger logger, string matchId, int status, string reason);

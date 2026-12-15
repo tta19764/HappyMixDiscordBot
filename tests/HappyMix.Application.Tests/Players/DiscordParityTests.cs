@@ -110,6 +110,13 @@ public sealed class DiscordParityTests
         Assert.Contains(events.SlashCommands, command => command.Name == "confirm" && command.Parameters.Any(parameter => parameter.Name == "all-dates"));
         var availability = await interactions.AddModuleAsync<AvailabilityModule>(fixture.Application);
         Assert.Contains(availability.SlashCommands, command => command.Name == "who");
+        // Guest invites: the options and their choices show in Discord.
+        var guest = Assert.Single((await interactions.AddModuleAsync<GuestInviteModule>(fixture.Application)).SlashCommands);
+        Assert.Equal("guest-invite", guest.Name);
+        Assert.Equal(["uses", "expires", "channel"], guest.Parameters.Select(parameter => parameter.Name));
+        Assert.Equal([1, 5, 10, 0], guest.Parameters[0].Choices.Select(choice => Convert.ToInt32(choice.Value, System.Globalization.CultureInfo.InvariantCulture)));
+        Assert.Equal([1, 24, 168], guest.Parameters[1].Choices.Select(choice => Convert.ToInt32(choice.Value, System.Globalization.CultureInfo.InvariantCulture)));
+        Assert.All(guest.Parameters, parameter => Assert.False(parameter.IsRequired));
     }
 
     private sealed class Fixture : IDisposable
