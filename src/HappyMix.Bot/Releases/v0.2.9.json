@@ -1,14 +1,17 @@
 {
   "en": [
     "**v0.2.9 · Guest links from Discord, bets paid on time**\nAdministrators can now make a guest invite link with **/guest-invite** right in Discord. Pick how many people can use it (1, 5, 10 or no limit), how long it works (1 hour, 1 day or 1 week) and the channel. Whoever joins with it is temporary at once and is removed only after they have been in voice and left it.",
-    "**Bets**\nBets on a finished series no longer stay waiting for a result: every unpaid series now gets checked in turn, so a few series without a result can't hold up the rest."
+    "**Bets**\nBets on a finished series no longer stay waiting for a result: every unpaid series now gets checked in turn, so a few series without a result can't hold up the rest.",
+    "**League of Legends**\nMatches played before v0.2.8 now get their teammates and opponents on the next refresh, without playing a new game."
   ],
   "uk": [
     "**v0.2.9 · Гостьові посилання з Discord, ставки виплачуються вчасно**\nАдміністратори тепер можуть створити гостьове посилання командою **/guest-invite** прямо в Discord. Оберіть, скільки людей може ним скористатися (1, 5, 10 або без обмеження), скільки воно діє (1 годину, 1 день або 1 тиждень) і канал. Хто приєднається за ним, одразу стає тимчасовим і вилучається лише після того, як зайде в голосовий і вийде з нього.",
-    "**Ставки**\nСтавки на завершену серію більше не зависають в очікуванні результату: кожну невиплачену серію тепер перевіряють по черзі, тож кілька серій без результату не затримують решту."
+    "**Ставки**\nСтавки на завершену серію більше не зависають в очікуванні результату: кожну невиплачену серію тепер перевіряють по черзі, тож кілька серій без результату не затримують решту.",
+    "**League of Legends**\nМатчі, зіграні до v0.2.8, тепер отримують союзників і суперників під час наступного оновлення, без нової гри."
   ],
   "ru": [
     "**v0.2.9 · Гостевые ссылки из Discord, ставки выплачиваются вовремя**\nАдминистраторы теперь могут создать гостевую ссылку командой **/guest-invite** прямо в Discord. Выберите, сколько людей может ею воспользоваться (1, 5, 10 или без ограничения), сколько она действует (1 час, 1 день или 1 неделю) и канал. Кто присоединится по ней, сразу становится временным и удаляется только после того, как зайдёт в голосовой и выйдет из него.",
-    "**Ставки**\nСтавки на завершённую серию больше не зависают в ожидании результата: каждую невыплаченную серию теперь проверяют по очереди, так что несколько серий без результата не задерживают остальные."
+    "**Ставки**\nСтавки на завершённую серию больше не зависают в ожидании результата: каждую невыплаченную серию теперь проверяют по очереди, так что несколько серий без результата не задерживают остальные.",
+    "**League of Legends**\nМатчи, сыгранные до v0.2.8, теперь получают союзников и соперников при следующем обновлении, без новой игры."
   ]
 }
