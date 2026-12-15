@@ -1,0 +1,20 @@
+{
+  "en": [
+    "**v0.2.8 · Whole matches, the server's stats and ARAM players**\nLeague of Legends matches now show all ten players, each game's Game features page has a Members tab with everyone who shares their stats, and you can find out who plays ARAM.",
+    "**Every player of a match**\nOpen a League of Legends match (on the League of Legends page or in a group's Games together) to see both teams: Riot ID, champion, role, items, K/D/A, CS, damage, gold and vision. The winning side is marked, and you and server members are highlighted.",
+    "**Members tab**\nThe Dota 2 and League of Legends pages under Game features have a new **Members** tab: everyone on the server who shares their stats, with medal or rank, record, KDA and most played hero or champion. Open a member to see their match history. Sharing now means your groups and the server see your stats; the switch says so.",
+    "**ARAM players**\nLinked players who played ARAM in any of their last 10 matches get an **ARAM player** label. For teammates and opponents, press **Find ARAM players** on a match: the bot asks Riot about that match's players and keeps the answer for a day. Searches are limited so the bot stays within Riot's limits; if you hit the limit, try again in a couple of minutes."
+  ],
+  "uk": [
+    "**v0.2.8 · Цілі матчі, статистика сервера і гравці ARAM**\nМатчі League of Legends тепер показують усіх десятьох гравців, сторінка кожної гри в «Ігрових функціях» має вкладку «Учасники» з усіма, хто ділиться статистикою, а ще можна дізнатися, хто грає ARAM.",
+    "**Усі гравці матчу**\nВідкрийте матч League of Legends (на сторінці League of Legends або в «Спільних іграх» групи), щоб побачити обидві команди: Riot ID, чемпіона, роль, предмети, K/D/A, CS, шкоду, золото й огляд. Сторону-переможця позначено, а вас і учасників сервера виділено.",
+    "**Вкладка «Учасники»**\nСторінки Dota 2 і League of Legends в «Ігрових функціях» мають нову вкладку **«Учасники»**: усі на сервері, хто ділиться статистикою, з медаллю чи рангом, результатами, KDA та найчастішим героєм чи чемпіоном. Відкрийте учасника, щоб побачити історію матчів. Тепер показ статистики означає, що її бачать ваші групи й сервер; перемикач про це каже.",
+    "**Гравці ARAM**\nПід'єднані гравці, які грали ARAM хоча б в одному з останніх 10 матчів, отримують позначку **«Гравець ARAM»**. Для союзників і суперників натисніть **«Знайти гравців ARAM»** у матчі: бот запитає Riot про гравців цього матчу й збереже відповідь на добу. Пошуки обмежено, щоб не перевищувати ліміти Riot; якщо ліміт вичерпано, спробуйте за кілька хвилин."
+  ],
+  "ru": [
+    "**v0.2.8 · Целые матчи, статистика сервера и игроки ARAM**\nМатчи League of Legends теперь показывают всех десятерых игроков, у страницы каждой игры в «Игровых функциях» есть вкладка «Участники» со всеми, кто делится статистикой, а ещё можно узнать, кто играет ARAM.",
+    "**Все игроки матча**\nОткройте матч League of Legends (на странице League of Legends или в «Совместных играх» группы), чтобы увидеть обе команды: Riot ID, чемпиона, роль, предметы, K/D/A, CS, урон, золото и обзор. Победившая сторона отмечена, а вы и участники сервера выделены.",
+    "**Вкладка «Участники»**\nУ страниц Dota 2 и League of Legends в «Игровых функциях» есть новая вкладка **«Участники»**: все на сервере, кто делится статистикой, с медалью или рангом, результатами, KDA и самым частым героем или чемпионом. Откройте участника, чтобы увидеть историю матчей. Теперь показ статистики значит, что её видят ваши группы и сервер; переключатель об этом говорит.",
+    "**Игроки ARAM**\nПодключённые игроки, которые играли ARAM хотя бы в одном из последних 10 матчей, получают отметку **«Игрок ARAM»**. Для союзников и соперников нажмите **«Найти игроков ARAM»** в матче: бот спросит Riot об игроках этого матча и сохранит ответ на сутки. Поиски ограничены, чтобы не превышать лимиты Riot; если лимит исчерпан, попробуйте через пару минут."
+  ]
+}
