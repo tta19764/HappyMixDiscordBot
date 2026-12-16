@@ -373,4 +373,9 @@
 <data name="Features_MembersNoGames" xml:space="preserve"><value>Матчей ещё не сохранено.</value></data>
 <data name="Features_MembersMatches" xml:space="preserve"><value>История матчей</value></data>
 <data name="Feature_items" xml:space="preserve"><value>Предметы и цены</value></data>
+<data name="Features_MembersLeadCs2" xml:space="preserve"><value>Все на сервере, кто делится игровой статистикой: {0}. Данные CS2 берутся из FACEIT по привязанному аккаунту Steam каждого участника. Откройте участника, чтобы увидеть его карты.</value></data>
+<data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчей</value></data>
+<data name="Features_MembersNoData" xml:space="preserve"><value>Делятся, но карточки Dota 2 пока нет</value></data>
+<data name="Features_MembersTwink" xml:space="preserve"><value>твинк</value></data>
+<data name="Features_MembersNoDotaData" xml:space="preserve"><value>У OpenDota нет ранга и рейтинговых матчей за последние 90 дней для этого аккаунта, она ещё не знает этот аккаунт, или в Dota 2 выключено «Expose Public Match Data». Точную причину участник видит на своей карточке.</value></data>
 </root>

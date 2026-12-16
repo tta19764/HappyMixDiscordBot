@@ -1,0 +1,207 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@model MemberDebugPage
+@{
+    Layout = "_DashboardLayout";
+    var d = Model.Data;
+    var culture = CultureInfo.CurrentCulture;
+    ViewData["Title"] = T["Debug_Title"] + " · " + Model.Profile.DisplayName;
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "settings", true, "Server settings",
+        T["Where_and_when_HappyMix_posts_esports_announcements_Only_server_administrators_see_this"]);
+    // Times in the server's zone, with the date: this page is for comparing with logs.
+    string Time(DateTimeOffset? at) => at is { } value ? TimeZoneInfo.ConvertTime(value, Model.Zone).ToString("yyyy-MM-dd HH:mm", culture) : "—";
+    string Mark(bool on) => on ? T["MemberSettings_On"].Value : T["MemberSettings_Off"].Value;
+    string Hours(long seconds) => (seconds / 3600.0).ToString("0.#", culture) + " h";
+    string Day(DayOfWeek day) => culture.DateTimeFormat.GetAbbreviatedDayName(day);
+    string StatusClass(StatsStatus status) => status == StatsStatus.Ok ? "hm-dbg__ok" : status == StatsStatus.Error ? "hm-dbg__bad" : "hm-dbg__warn";
+}
+<partial name="_ServerNav" model="nav" />
+<partial name="_SettingsTabs" model='new SettingsTabsModel(Model.GuildId, "members")' />
+<p style="margin-bottom: var(--hm-space-4)"><a href="/settings/@Model.GuildId/members">@DashboardIcons.Render("back")@T["Debug_Back"]</a></p>
+
+<div class="hm-stack hm-stack--lg">
+    <section class="hm-card hm-dbg__head">
+        <partial name="_Avatar" model="new AvatarModel(Model.Profile, Model.Profile.DisplayName)" />
+        <div>
+            <h2>@Model.Profile.DisplayName</h2>
+            <p class="hm-help">@(Model.Profile.Username is { } username ? "@" + username + " · " : "")<code>@d.UserId</code>@(Model.Discord.IsAdmin ? " · " + T["Debug_Admin"] : "")</p>
+        </div>
+    </section>
+    <p class="hm-help">@T["Debug_Lead"]</p>
+
+    <div class="hm-dbg">
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("user", cssClass: "hm-heading-icon")Discord</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_Joined"]</dt><dd>@Time(Model.Discord.JoinedAt)@(Model.Discord.Pending ? " · " + T["Debug_Pending"] : "")</dd>
+                <dt>@T["Debug_Created"]</dt><dd>@Time(Model.Discord.CreatedAt)</dd>
+                <dt>@T["Debug_Status"]</dt><dd>@Model.Discord.Status</dd>
+                <dt>@T["Debug_Voice"]</dt><dd>@(Model.Discord.VoiceChannel is { } channel ? channel + (Model.Discord.VoiceState is { Length: > 0 } state ? " · " + state : "") : "—")</dd>
+                <dt>@T["MemberSettings_DiscordShows"]</dt><dd>@if (Model.Discord.Shows.Count == 0) { <span>—</span> } else { foreach (var shown in Model.Discord.Shows) { <code>@shown</code> } }</dd>
+                @if (Model.Discord.BoostingSince is { } boost) { <dt>@T["Debug_Boosting"]</dt><dd>@Time(boost)</dd> }
+                @if (Model.Discord.TimedOutUntil is { } timeout && timeout > d.Now) { <dt>@T["Debug_TimedOut"]</dt><dd>@Time(timeout)</dd> }
+                <dt>@T["Debug_Roles"]</dt>
+                <dd class="hm-dbg__chips">@if (Model.Discord.Roles.Count == 0) { <span>—</span> }
+                    @foreach (var (name, color) in Model.Discord.Roles) { <span class="hm-badge" style="@(color is null ? "" : "border-color:" + color + ";color:" + color)">@name</span> }</dd>
+                <dt>@T["Debug_Linked"]</dt>
+                <dd>@foreach (var id in d.LinkedAccounts) { <span><a href="/settings/@Model.GuildId/members/@id">@Model.Names[id]</a> <code>@id</code>@(id == d.Member ? " · " + T["Debug_KeptUnder"] : "")</span><br /> }</dd>
+                <dt>@T["Debug_Synced"]</dt><dd>@(d.Profile is { } profile ? Time(profile.SyncedAt) + (profile.ConnectionsChecked ? "" : " · " + T["Debug_NoConnections"]) : T["Debug_Never"])</dd>
+                <dt>@T["Debug_SteamOnDiscord"]</dt><dd>@(d.Profile?.Steam is { } connection ? connection.Name + " · " + connection.SteamId + (connection.Verified ? " · " + T["Debug_Verified"] : "") : "—")</dd>
+            </dl>
+        </section>
+
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("games", cssClass: "hm-heading-icon")@T["Debug_Accounts"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["MemberSettings_Stats"]</dt><dd class="@(d.SharesStats ? "hm-dbg__ok" : "hm-dbg__warn")">@Mark(d.SharesStats)</dd>
+                <dt>@T["Debug_GamesLibrary"]</dt><dd>@d.PlayerGames</dd>
+                <dt>@T["Debug_SavedMatches"]</dt><dd>@d.SavedMatches90Days</dd>
+            </dl>
+            <h4>Steam</h4>
+            @if (d.Steam.Count == 0) { <p class="hm-help">@T["MemberSettings_NoSteam"]</p> }
+            <ul class="hm-dbg__list">
+                @foreach (var account in d.Steam)
+                {
+                    <li>
+                        <b>@(account.Label ?? account.SteamId)</b> <code>@account.SteamId</code>
+                        <small>@(account.IsMain ? T["Debug_Main"] : T["Debug_Twink"]) · @(account.Verified ? T["Debug_Verified"] : T["Debug_Unverified"])
+                            · <span class="@(account.ShowStats ? "" : "hm-dbg__warn")">@(account.ShowStats ? T["Debug_Shown"] : T["Debug_Hidden"])</span>
+                            · @T["Debug_LinkedAt", Time(account.LinkedAt)] · @T["Debug_ImportedAt", Time(account.ImportedAt)]</small>
+                        <small><a href="@account.ProfileUrl" target="_blank" rel="noopener noreferrer">Steam</a>
+                            @if (HappyMix.Application.Stats.GameStats.DotaAccountId(account.SteamId) is { } dotaId)
+                            { <text>· </text><a href="https://www.opendota.com/players/@dotaId" target="_blank" rel="noopener noreferrer">OpenDota @dotaId</a> }</small>
+                    </li>
+                }
+            </ul>
+            <h4>Riot</h4>
+            @if (d.Riot.Count == 0) { <p class="hm-help">—</p> }
+            <ul class="hm-dbg__list">
+                @foreach (var account in d.Riot)
+                {
+                    <li><b>@account.RiotId</b> <small>@account.Region · @(account.IsMain ? T["Debug_Main"] : T["Debug_Twink"]) · @(account.ShowStats ? T["Debug_Shown"] : T["Debug_Hidden"]) · @T["Debug_LinkedAt", Time(account.LinkedAt)]</small></li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <section class="hm-card hm-stack">
+        <h3>@DashboardIcons.Render("stats", cssClass: "hm-heading-icon")@T["Debug_Cards"]</h3>
+        <p class="hm-help">@T["Debug_CardsLead"]</p>
+        @if (d.Cards.Count == 0)
+        {
+            <p class="hm-help">@T["Debug_NoCards"]</p>
+        }
+        else
+        {
+            <div class="hm-dbg__scroll">
+                <table class="hm-dbg__table">
+                    <thead><tr><th>@T["Debug_Game"]</th><th>@T["Debug_Account"]</th><th>@T["Debug_Result"]</th><th>@T["Debug_LastTry"]</th><th>@T["Debug_LastSuccess"]</th><th>@T["Debug_Reason"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var card in d.Cards.OrderBy(card => card.Game).ThenBy(card => card.SteamId))
+                        {
+                            string account = d.Steam.FirstOrDefault(steam => steam.SteamId == card.SteamId) is { } steam ? (steam.Label ?? steam.SteamId) + (steam.IsMain ? "" : " · " + T["Debug_Twink"])
+                                : d.Riot.FirstOrDefault(riot => riot.Puuid == card.SteamId)?.RiotId ?? card.SteamId ?? "—";
+                            <tr>
+                                <td>@card.Game</td>
+                                <td>@account</td>
+                                <td class="@StatusClass(card.Status)">@card.Status@(card.Payload is null ? "" : " · " + T["Debug_HasData"])</td>
+                                <td>@Time(card.FetchedAt)</td>
+                                <td>@Time(card.SucceededAt)</td>
+                                <td><small>@(card.Reason ?? "—")</small></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <div class="hm-dbg">
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("live", cssClass: "hm-heading-icon")@T["Debug_Play"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["MemberSettings_Play"]</dt><dd>@Mark(d.Settings.Play.Share) <small>Steam @Mark(d.Settings.Play.UseSteam).ToLowerInvariant() · Discord @Mark(d.Settings.Play.UseDiscord).ToLowerInvariant()</small></dd>
+                <dt>@T["Debug_HiddenGames"]</dt><dd>@(d.Settings.Play.HiddenGames.Count == 0 ? "—" : string.Join(", ", d.Settings.Play.HiddenGames))</dd>
+                <dt>@T["MemberSettings_BotRecords"]</dt><dd>@(d.Settings.Now is { } now ? $"{now.Game} · {now.Sources} · {Time(now.Started)}" : "—")</dd>
+            </dl>
+            <h4>@T["Debug_RecentPlay"]</h4>
+            @if (d.RecentPlay.Count == 0) { <p class="hm-help">—</p> }
+            <ul class="hm-dbg__list">
+                @foreach (var session in d.RecentPlay)
+                {
+                    <li><b>@session.Game</b> <small>@session.Source · @Time(session.StartedAt) → @(session.EndedAt is null ? T["Debug_Open"].Value : Time(session.EndedAt))</small></li>
+                }
+            </ul>
+        </section>
+
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("groups", cssClass: "hm-heading-icon")@T["Debug_Groups"]</h3>
+            @if (d.Groups.Count == 0) { <p class="hm-help">—</p> }
+            <ul class="hm-dbg__list">
+                @foreach (var group in d.Groups)
+                {
+                    <li><a href="/groups/@Model.GuildId/@group.Id"><b>@group.Name</b></a> <small>@T["Debug_Role_" + group.Role] · Live: @Mark(group.LiveShare).ToLowerInvariant() · @T["Debug_Notify"]: @Mark(group.LiveNotify).ToLowerInvariant()</small></li>
+                }
+            </ul>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_Newcomer"]</dt><dd>@(d.Newcomer is { } newcomer ? $"{newcomer.Status} · {Time(newcomer.JoinedAt)}" + (newcomer.WasTemporary ? " · temporary" : "") + (newcomer.RemovedAt is { } removed ? " · removed " + Time(removed) : "") + (newcomer.Error is { } error ? " · " + error : "") : "—")</dd>
+                <dt>@T["Debug_Regular"]</dt><dd>@(d.Regular is { } regular ? Time(regular.MarkedAt) : "—")</dd>
+            </dl>
+        </section>
+    </div>
+
+    <div class="hm-dbg">
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("availability", cssClass: "hm-heading-icon")@T["Debug_Availability"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_Weekly"]</dt>
+                <dd>@if (d.Weekly.Count == 0) { <span>—</span> }
+                    @foreach (var range in d.Weekly.OrderBy(range => ((int)range.Day + 6) % 7).ThenBy(range => range.Start))
+                    { <span>@Day(range.Day) @range.Start.ToString("HH:mm", culture)–@range.End.ToString("HH:mm", culture) <small>@range.TimeZone@(range.Tentative ? " · ?" : "")</small></span><br /> }</dd>
+                <dt>@T["Debug_Dates"]</dt>
+                <dd>@if (d.Dates.Count == 0) { <span>—</span> }
+                    @foreach (var window in d.Dates.OrderBy(window => window.Start).Take(10)) { <span>@Time(window.Start) – @Time(window.End)@(window.Tentative ? " ?" : "")</span><br /> }</dd>
+                <dt>@T["MemberSettings_Quiet"]</dt>
+                <dd>@T["Debug_QuietCounts", d.Quiet.Weekly.Count, d.Quiet.Dates.Count]@(d.Settings.QuietUntil is { } until ? " · " + T["MemberSettings_QuietUntil", Time(until)] : "")</dd>
+                <dt>@T["Debug_Held"]</dt><dd>@d.HeldMessages</dd>
+            </dl>
+        </section>
+
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("voice", cssClass: "hm-heading-icon")@T["Debug_VoiceHabits"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_VoiceData"]</dt><dd>@T["Voice_Collected", Math.Floor(d.Voice.Days).ToString(culture), Math.Round(d.Voice.Hours, 1).ToString(culture)]</dd>
+                <dt>@T["Debug_VoiceSteady"]</dt><dd class="@(d.Voice.Consistent ? "hm-dbg__ok" : "")">@Mark(d.Voice.Consistent)</dd>
+                <dt>@T["Voice_WorkTitle"]</dt><dd>@(d.WorkHours.Count == 0 ? "—" : string.Join(", ", d.WorkHours.Select(work => Day(work.Day) + " " + work.Start.ToString("HH:mm", culture) + "–" + work.End.ToString("HH:mm", culture))))</dd>
+                <dt>@T["Debug_Suggestion"]</dt><dd>@(d.Suggestion is { } suggestion ? Time(suggestion.SuggestedAt) + (suggestion.DismissedAt is { } dismissed ? " · " + T["Debug_Answered", Time(dismissed)] : "") : "—")</dd>
+            </dl>
+            <p><a href="/availability/@Model.GuildId/voice/@d.UserId">@T["Voice_OpenHeatmap"]</a></p>
+        </section>
+    </div>
+
+    <div class="hm-dbg">
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("overview", cssClass: "hm-heading-icon")@T["Debug_Activity"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_Last30"]</dt><dd>@(d.Activity30Days is { } recent ? $"{Hours(recent.VoiceSeconds)} · {T["Debug_Messages", recent.Messages]}" + (recent.MutedSeconds > 0 ? $" · {T["Debug_Muted", Hours(recent.MutedSeconds)]}" : "") : "—")</dd>
+                <dt>@T["Debug_AllTime"]</dt><dd>@(d.ActivityAll is { } all ? $"{Hours(all.VoiceSeconds)} · {T["Debug_Messages", all.Messages]}" : "—")</dd>
+                <dt>@T["Debug_LastSeen"]</dt><dd>@Time(d.ActivityAll?.LastSeen)</dd>
+                <dt>@T["Debug_LastVoice"]</dt><dd>@(d.LastVoice is { } voice ? Time(voice.Joined) + " → " + Time(voice.Seen) : "—")</dd>
+            </dl>
+        </section>
+
+        <section class="hm-card hm-stack">
+            <h3>@DashboardIcons.Render("coin", cssClass: "hm-heading-icon")@T["Debug_CoinsInventory"]</h3>
+            <dl class="hm-dbg__kv">
+                <dt>@T["Debug_Balance"]</dt><dd>@d.Coins.ToString("N0", culture)</dd>
+                <dt>@T["Debug_OpenBets"]</dt>
+                <dd>@if (d.OpenBets.Count == 0) { <span>—</span> }
+                    @foreach (var bet in d.OpenBets) { <span>@bet.TeamName · @bet.Amount · <small>@T["Debug_Match", bet.MatchId] · @Time(bet.At)</small></span><br /> }</dd>
+                <dt>@T["Debug_InventoryShared"]</dt><dd>@Mark(d.InventoryShared)</dd>
+                <dt>@T["Debug_InventoryScans"]</dt>
+                <dd>@if (d.InventoryScans.Count == 0) { <span>—</span> }
+                    @foreach (var scan in d.InventoryScans) { <span>@scan.Game · <code>@scan.SteamId</code> · <span class="@(scan.Status == HappyMix.Application.Abstractions.Inventory.InventoryStatus.Ok ? "" : "hm-dbg__warn")">@scan.Status</span> · @scan.ItemCount · @Time(scan.CheckedAt)</span><br /> }</dd>
+            </dl>
+        </section>
+    </div>
+</div>

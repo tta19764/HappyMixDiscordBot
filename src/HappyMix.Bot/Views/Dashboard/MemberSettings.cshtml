@@ -71,6 +71,7 @@
                 <div class="hm-mset__who">
                     <partial name="_Avatar" model="new AvatarModel(row.Profile, row.Profile.DisplayName)" />
                     <span><b>@row.Profile.DisplayName</b>@if (row.Profile.Username is { } username) {<small>@@@username</small>}</span>
+                    <a class="hm-btn hm-btn--sm hm-btn--ghost hm-mset__details" href="/settings/@Model.GuildId/members/@row.Profile.Id">@DashboardIcons.Render("info")@T["Debug_Details"]</a>
                 </div>
 
                 <dl class="hm-mset__facts">

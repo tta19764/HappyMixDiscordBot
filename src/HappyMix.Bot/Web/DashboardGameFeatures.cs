@@ -219,7 +219,8 @@ public sealed partial class DashboardController
         return View("GameFeature", new GameFeaturesPage(guildId, GuildName(guildId), member.GuildPermissions.Administrator, info, data, channels,
             (await GetGuildZoneAsync(guildId, HttpContext.RequestAborted)).Id, TakeFeaturesBanner(), searched ? "meta" : "stats")
         {
-            Server = info == GameFeatureCatalog.Dota2 ? await ServerStatsAsync(guildId, member.Id, StatsGame.Dota2) : null
+            Server = info == GameFeatureCatalog.Dota2 ? await ServerStatsAsync(guildId, member.Id, StatsGame.Dota2)
+                : info == GameFeatureCatalog.Cs2 ? await ServerStatsAsync(guildId, member.Id, StatsGame.Cs2) : null
         });
     }
 

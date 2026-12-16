@@ -162,6 +162,32 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             }
         }
 
+        // A twink OpenDota has nothing public for: listed under "no Dota 2 card yet" on the Members tab.
+        if ((await steamPlayers.ListSteamAsync(P(3))).Count == 1)
+        {
+            Seeding();
+            var seededAt = DateTimeOffset.UtcNow;
+            const string twink = "76561198000199003";
+            await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(3), twink, true, seededAt, null) { IsMain = false, Label = "smurf" });
+            await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(3), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,
+                HappyMix.Application.Abstractions.Stats.StatsStatus.NoPublicData, null, seededAt, "No ranked matches.") { SteamId = twink });
+        }
+
+        // CS2: FACEIT cards for the seeded Steam accounts that PreviewFaceit knows, for the CS2 Members tab.
+        if (!(await statsStore.ListCachedAsync([P(1)])).Any(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Cs2))
+        {
+            Seeding();
+            var seededAt = DateTimeOffset.UtcNow;
+            foreach (var (person, profile) in PreviewFaceit.Players)
+                await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Cs2,
+                    HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
+                    System.Text.Json.JsonSerializer.Serialize(profile, HappyMix.Application.Stats.GameStats.Json), seededAt)
+                {
+                    SteamId = PreviewFaceit.SteamId(person),
+                    SucceededAt = seededAt
+                });
+        }
+
         // Steam inventories: items and prices from the fake Steam Community's catalog, 45 days of values, a twink that isn't
         // proven yet, members who share their value, and two price alerts of yours (one already under its target, so the
         // first refresh sends a DM to the preview outbox).

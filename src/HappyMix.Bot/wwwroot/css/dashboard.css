@@ -3643,3 +3643,26 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-sortbar a[aria-current="page"] { background: var(--hm-segment-on); border-color: var(--hm-segment-on); color: var(--hm-segment-on-ink); }
 .hm-sortbar a[aria-current="page"] .hm-icon { color: inherit; }
 .hm-inv__sort { flex-wrap: wrap; align-items: center; min-width: 0; }
+.hm-srvstats__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-srvstats__notes li { display: grid; gap: 2px; padding: var(--hm-space-2) var(--hm-space-3); border: 1px dashed var(--hm-border); border-radius: var(--hm-radius, 8px); }
+.hm-srvstats__notes small { color: var(--hm-muted, inherit); }
+
+/* Administrators' member details page. */
+.hm-dbg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--hm-space-4); }
+.hm-dbg__head { display: flex; gap: var(--hm-space-3); align-items: center; }
+.hm-dbg__head h2 { margin: 0; }
+.hm-dbg__kv { display: grid; grid-template-columns: minmax(8rem, auto) 1fr; gap: var(--hm-space-2) var(--hm-space-3); margin: 0; }
+.hm-dbg__kv dt { color: var(--hm-muted, inherit); font-size: var(--hm-fs-sm, 0.875rem); }
+.hm-dbg__kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.hm-dbg__kv code, .hm-dbg__list code { font-size: var(--hm-fs-xs, 0.75rem); }
+.hm-dbg__chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.hm-dbg__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hm-space-2); }
+.hm-dbg__list li { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.hm-dbg__list small { color: var(--hm-muted, inherit); }
+.hm-dbg__scroll { overflow-x: auto; }
+.hm-dbg__table { width: 100%; border-collapse: collapse; font-size: var(--hm-fs-sm, 0.875rem); }
+.hm-dbg__table th, .hm-dbg__table td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--hm-border); vertical-align: top; }
+.hm-dbg__ok { color: var(--hm-mint, #3fb68b); }
+.hm-dbg__warn { color: var(--hm-warn); }
+.hm-dbg__bad { color: var(--hm-danger, #e5484d); }
+.hm-mset__details { margin-inline-start: auto; }

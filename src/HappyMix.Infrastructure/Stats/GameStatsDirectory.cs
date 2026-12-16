@@ -121,6 +121,12 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                 Games = games is null ? [] : ParseGames(games.RootElement, await heroesTask)
             });
         }
+        catch (LookupFailedException error) when (error.Status == HttpStatusCode.NotFound)
+        {
+            // OpenDota has never seen the account (it adds accounts as their public matches come in or their page is opened):
+            // the player's own setting, like private match data, not a failure worth retrying soon.
+            return new(StatsStatus.NoPublicData, null, $"OpenDota doesn't know account {accountId.ToString(CultureInfo.InvariantCulture)} yet: turn on \"Expose Public Match Data\" in Dota 2 and open https://www.opendota.com/players/{accountId.ToString(CultureInfo.InvariantCulture)} once, then refresh.");
+        }
         catch (Exception error) when (Reason("OpenDota", error) is { } reason)
         {
             LogLookupFailed(logger, "OpenDota", reason);
@@ -688,7 +694,10 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
     };
 
     /// <summary>A failed answer: the service, the endpoint (never the key), the HTTP status and the start of the body.</summary>
-    internal sealed class LookupFailedException(string message) : Exception(message);
+    internal sealed class LookupFailedException(string message, HttpStatusCode? status = null) : Exception(message)
+    {
+        public HttpStatusCode? Status { get; } = status;
+    }
 
     /// <summary>
     /// One OpenDota GET. While the same URL is already on its way (a Refresh click during the hourly refresh, two
@@ -747,7 +756,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         };
         string snippet = body.Length > 160 ? body[..160] + "…" : body;
         return new LookupFailedException(
-            $"{service} answered {(int)answer.StatusCode} {answer.ReasonPhrase} for {path}: {snippet.ReplaceLineEndings(" ")}{hint}");
+            $"{service} answered {(int)answer.StatusCode} {answer.ReasonPhrase} for {path}: {snippet.ReplaceLineEndings(" ")}{hint}", answer.StatusCode);
     }
 
     private static Task<JsonDocument?> FaceitAsync(HttpClient client, string key, string path, bool allowNotFound, CancellationToken cancellationToken) =>

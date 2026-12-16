@@ -22,7 +22,8 @@ public sealed record MemberSettingsPage(ulong GuildId, string GuildName, IReadOn
 
     public IEnumerable<MemberSettingsRow> Shown => Rows.Where(row => Matches(row, Filter)
         && (Search is not { Length: > 0 } search || row.Profile.DisplayName.Contains(search, StringComparison.OrdinalIgnoreCase)
-            || (row.Profile.Username?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)));
+            || (row.Profile.Username?.Contains(search, StringComparison.OrdinalIgnoreCase) ?? false)
+            || row.Profile.Id.ToString(System.Globalization.CultureInfo.InvariantCulture) == search));
 
     /// <summary>"hidden": Discord shows a game the bot doesn't have, the case worth a look.</summary>
     public static bool Matches(MemberSettingsRow row, string filter) => filter switch
