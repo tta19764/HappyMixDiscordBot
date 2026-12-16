@@ -372,4 +372,5 @@
 <data name="Features_MembersYou" xml:space="preserve"><value>you</value></data>
 <data name="Features_MembersNoGames" xml:space="preserve"><value>No matches saved yet.</value></data>
 <data name="Features_MembersMatches" xml:space="preserve"><value>Match history</value></data>
+<data name="Feature_items" xml:space="preserve"><value>Items &amp; prices</value></data>
 </root>

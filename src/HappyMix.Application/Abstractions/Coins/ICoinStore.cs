@@ -112,4 +112,7 @@ public interface ICoinStore
     Task<IReadOnlyList<CoinBet>> BetsOnAsync(ulong guildId, int game, long matchId, CancellationToken cancellationToken = default);
 
     Task SettleBetAsync(long betId, long payout, DateTimeOffset at, CancellationToken cancellationToken = default);
+
+    /// <summary>Moves the start of a series' open bets, when the series was put off to a later time.</summary>
+    Task SetBetBeginAsync(int game, long matchId, DateTimeOffset begin, CancellationToken cancellationToken = default);
 }

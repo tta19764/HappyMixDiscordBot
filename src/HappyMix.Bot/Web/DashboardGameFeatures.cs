@@ -22,8 +22,8 @@ public sealed record GameFeatureInfo(string Key, string Name, string AppId, stri
 /// <summary>The games that have features. New games are added here and get a card and a page of their own.</summary>
 public static class GameFeatureCatalog
 {
-    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "members", "meta", "recaps", "digest", "week"]);
-    public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest", "week", "utility"]);
+    public static readonly GameFeatureInfo Dota2 = new("dota-2", "Dota 2", GameStats.DotaAppId, ["stats", "members", "meta", "recaps", "digest", "week", "items"]);
+    public static readonly GameFeatureInfo Cs2 = new("cs2", "Counter-Strike 2", GameStats.Cs2AppId, ["stats", "recaps", "digest", "week", "utility", "items"]);
     public static readonly GameFeatureInfo Phasmophobia = new("phasmophobia", "Phasmophobia", "739630", ["ghosts", "finder", "maps"]);
     /// <summary>League of Legends isn't on Steam: its stats come from linked Riot accounts.</summary>
     public static readonly GameFeatureInfo Lol = new("league-of-legends", LolStats.Name, "", ["stats", "members", "matches", "mastery"],

@@ -1,0 +1,37 @@
+@model InventoryPage
+@* Server board: members who share their value, most valuable first. *@
+@{
+    string Change(decimal? change) => change is { } delta ? Model.Delta(delta) : "—";
+    string ChangeClass(decimal? change) => change switch { > 0 => "hm-inv__up", < 0 => "hm-inv__down", _ => "" };
+}
+<section class="hm-card hm-stack" aria-labelledby="inv-board">
+    <div>
+        <h2 id="inv-board">@DashboardIcons.Render("podium")@T["Inv_BoardTitle"]</h2>
+        <p class="hm-help">@T["Inv_BoardLead"]</p>
+    </div>
+    @if (Model.Board.Count == 0)
+    {
+        <p class="hm-empty-note">@T["Inv_BoardEmpty"]</p>
+    }
+    else
+    {
+        <ol class="hm-lb__list hm-inv__board">
+            @foreach (var ((entry, profile), index) in Model.Board.Select((row, index) => (row, index)))
+            {
+                <li class="@(entry.UserId == Model.Me ? "is-me" : "")">
+                    <span>#@(index + 1)</span>
+                    <a class="hm-lb__who" href="/inventory/@Model.GuildId/@entry.UserId">
+                        <partial name="_Avatar" model="new AvatarModel(profile, profile.DisplayName, true)" />
+                        <b>@profile.DisplayName</b>
+                    </a>
+                    <span class="hm-help">CS2 @Model.Money(entry.Cs2) · Dota 2 @Model.Money(entry.Dota2)</span>
+                    <span><b>@Model.Money(entry.Total)</b> <small class="@ChangeClass(entry.Change7)">@Change(entry.Change7)</small></span>
+                </li>
+            }
+        </ol>
+    }
+    @if (!Model.View.Shared)
+    {
+        <p class="hm-help">@T["Inv_BoardJoin"] <a href="@Model.Base#share">@T["Inv_ShareTitle"]</a></p>
+    }
+</section>

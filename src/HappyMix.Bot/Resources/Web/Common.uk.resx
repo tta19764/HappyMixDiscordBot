@@ -813,4 +813,133 @@
 <data name="Notice_HoursAgo" xml:space="preserve"><value>{0} год тому</value></data>
 <data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. тому</value></data>
 <data name="Stats_LinkRiot" xml:space="preserve"><value>Прив'яжіть акаунт Riot для статистики League of Legends на сторінці</value></data>
+  <data name="Tz_ServerDefault" xml:space="preserve">
+    <value>за замовчуванням сервера</value>
+  </data>
+  <data name="Tz_ForWindow" xml:space="preserve">
+    <value>для цього проміжку</value>
+  </data>
+  <data name="Tz_WindowLabel" xml:space="preserve">
+    <value>Часовий пояс для цього проміжку</value>
+  </data>
+  <data name="Tz_Overnight" xml:space="preserve">
+    <value>Через ніч</value>
+  </data>
+  <data name="Tz_SameTime" xml:space="preserve">
+    <value>«З» і «До» однакові. Виберіть інший час кінця.</value>
+  </data>
+  <data name="Dev_Title" xml:space="preserve">
+    <value>Розробник</value>
+  </data>
+  <data name="Dev_Lead" xml:space="preserve">
+    <value>Для власників бота: заплановані завдання, черги, обмеження бота та налаштування учасників.</value>
+  </data>
+  <data name="Dev_Jobs" xml:space="preserve">
+    <value>Завдання</value>
+  </data>
+  <data name="Dev_JobsLead" xml:space="preserve">
+    <value>Усі заплановані завдання: як часто й коли запускаються. «Запустити» виконує завдання одразу, поза розкладом.</value>
+  </data>
+  <data name="Dev_Job" xml:space="preserve">
+    <value>Завдання</value>
+  </data>
+  <data name="Dev_Every" xml:space="preserve">
+    <value>Кожні</value>
+  </data>
+  <data name="Dev_LastRun" xml:space="preserve">
+    <value>Останній запуск</value>
+  </data>
+  <data name="Dev_NextRun" xml:space="preserve">
+    <value>Наступний запуск</value>
+  </data>
+  <data name="Dev_State" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="Dev_RunNow" xml:space="preserve">
+    <value>Запустити</value>
+  </data>
+  <data name="Dev_Running" xml:space="preserve">
+    <value>виконується</value>
+  </data>
+  <data name="Dev_Paused" xml:space="preserve">
+    <value>на паузі</value>
+  </data>
+  <data name="Dev_Waiting" xml:space="preserve">
+    <value>очікує</value>
+  </data>
+  <data name="Dev_JobStarted" xml:space="preserve">
+    <value>Запущено {0}</value>
+  </data>
+  <data name="Dev_Queues" xml:space="preserve">
+    <value>Черги</value>
+  </data>
+  <data name="Dev_Bets" xml:space="preserve">
+    <value>Ставки, що чекають розрахунку</value>
+  </data>
+  <data name="Dev_BetsLead" xml:space="preserve">
+    <value>Відкриті ставки за серіями. Серію розраховують, коли вона завершується; повертають, якщо скасована або не завершилася через 3 дні після початку.</value>
+  </data>
+  <data name="Dev_NoBets" xml:space="preserve">
+    <value>Відкритих ставок немає.</value>
+  </data>
+  <data name="Dev_Series" xml:space="preserve">
+    <value>Серія</value>
+  </data>
+  <data name="Dev_Start" xml:space="preserve">
+    <value>Початок</value>
+  </data>
+  <data name="Dev_Started" xml:space="preserve">
+    <value>почалася</value>
+  </data>
+  <data name="Dev_Bettors" xml:space="preserve">
+    <value>Учасників</value>
+  </data>
+  <data name="Dev_Staked" xml:space="preserve">
+    <value>Поставлено</value>
+  </data>
+  <data name="Dev_Limits" xml:space="preserve">
+    <value>Обмеження API</value>
+  </data>
+  <data name="Dev_LimitsLead" xml:space="preserve">
+    <value>Скільки й як часто бот звертається до зовнішніх сервісів, щоб не перевищувати їхніх обмежень.</value>
+  </data>
+  <data name="Dev_Area" xml:space="preserve">
+    <value>Сервіс</value>
+  </data>
+  <data name="Dev_Limit" xml:space="preserve">
+    <value>Обмеження</value>
+  </data>
+  <data name="Dev_Value" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="Dev_Note" xml:space="preserve">
+    <value>Примітка</value>
+  </data>
+  <data name="Dev_Members" xml:space="preserve">
+    <value>Учасники</value>
+  </data>
+  <data name="Dev_MembersLead" xml:space="preserve">
+    <value>Змініть налаштування інвентаря учасника за нього: валюту й показ вартості. Що учасник показує про свою гру — на сторінці</value>
+  </data>
+  <data name="Dev_PlaySettings" xml:space="preserve">
+    <value>Налаштування учасників</value>
+  </data>
+  <data name="Dev_FindMember" xml:space="preserve">
+    <value>Знайти учасника</value>
+  </data>
+  <data name="Dev_Find" xml:space="preserve">
+    <value>Знайти</value>
+  </data>
+  <data name="Dev_Currency" xml:space="preserve">
+    <value>Валюта</value>
+  </data>
+  <data name="Dev_Shared" xml:space="preserve">
+    <value>Вартість показано</value>
+  </data>
+  <data name="Dev_OpenInventory" xml:space="preserve">
+    <value>Інвентар</value>
+  </data>
+  <data name="Dev_MemberSaved" xml:space="preserve">
+    <value>Налаштування учасника збережено</value>
+  </data>
 </root>

@@ -185,9 +185,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                             HappyMix.Application.Abstractions.Inventory.InventoryStatus.Private, now.AddHours(-3), 0), [], stoppingToken);
                         continue;
                     }
-                    var items = PreviewSteamMarket.Holdings(steamId, game).Select(holding => (Item: PreviewSteamMarket.Catalog[holding.Index], holding.Count, holding.Index))
-                        .Select(pair => new HappyMix.Application.Abstractions.Inventory.InventoryItem(steamId, game, pair.Item.Name, pair.Item.Name.TrimStart('★', ' '),
-                            PreviewSteamMarket.Icon(pair.Index), pair.Count, pair.Item.Marketable)).ToArray();
+                    var items = PreviewSteamMarket.Holdings(steamId, game).Select(holding => PreviewSteamMarket.Item(steamId, holding)).ToArray();
                     await inventory.SaveScanAsync(new HappyMix.Application.Abstractions.Inventory.InventoryScan(steamId, game,
                         HappyMix.Application.Abstractions.Inventory.InventoryStatus.Ok, now.AddHours(-2 - person), items.Sum(item => item.Count)), items, stoppingToken);
                 }
@@ -216,6 +214,39 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 HappyMix.Application.Abstractions.Inventory.InventoryGame.Cs2, "AWP | Asiimov (Field-Tested)", 120m, now, null), stoppingToken);
             await inventory.SaveWatchAsync(new HappyMix.Application.Abstractions.Inventory.PriceWatch(Guid.NewGuid(), P(0), Guild,
                 HappyMix.Application.Abstractions.Inventory.InventoryGame.Dota2, "Golden Basher Blades", 20m, now, null), stoppingToken);
+        }
+
+        // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all
+        // three languages. Also fills a preview database seeded before the catalog existed.
+        if ((await inventory.CatalogAsync("en", stoppingToken)).Tags.Count == 0)
+        {
+            Seeding();
+            foreach (int person in new[] { 0, 1, 3, 4, 7 })
+            {
+                string steamId = (76561198000100000L + person).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                if (PreviewSteamMarket.IsPrivate(steamId))
+                    continue;
+                foreach (var game in HappyMix.Application.Inventory.InventoryValuation.Games)
+                {
+                    var items = PreviewSteamMarket.Holdings(steamId, game).Select(holding => PreviewSteamMarket.Item(steamId, holding)).ToArray();
+                    await inventory.SaveScanAsync(new HappyMix.Application.Abstractions.Inventory.InventoryScan(steamId, game,
+                        HappyMix.Application.Abstractions.Inventory.InventoryStatus.Ok, now.AddHours(-2 - person), items.Sum(item => item.Count)), items, stoppingToken);
+                }
+            }
+            foreach (var game in HappyMix.Application.Inventory.InventoryValuation.Games)
+            {
+                var entries = PreviewSteamMarket.Catalog.Where(entry => entry.Game == game).ToArray();
+                foreach (string language in new[] { "en", "uk", "ru" })
+                    await inventory.SaveCatalogAsync(game, language,
+                        entries.Select(entry => new HappyMix.Application.Abstractions.Inventory.InventoryItem("", game, entry.Name, entry.NameIn(language), null, 1,
+                            entry.Marketable) { Tags = entry.Tags }).ToArray(),
+                        PreviewSteamMarket.TagNames(entries, language), stoppingToken);
+            }
+            var priced = (await inventory.PricesAsync(stoppingToken)).Select(price => (price.Game, price.MarketHashName)).ToHashSet();
+            var today = DateOnly.FromDateTime(now.UtcDateTime);
+            foreach (var item in PreviewSteamMarket.Catalog.Where(item => item.Marketable && item.Price > 0.1m && !priced.Contains((item.Game, item.Name))))
+                await inventory.SavePriceAsync(new HappyMix.Application.Abstractions.Inventory.MarketPrice(item.Game, item.Name,
+                    PreviewSteamMarket.PriceOn(item.Name, item.Price, today), now.AddHours(-random.Next(1, 20))), stoppingToken);
         }
 
         // Last, as it's the slow part.

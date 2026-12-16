@@ -15,7 +15,7 @@ OUTPUT = ROOT / 'docs' / 'progress.html'
 STATUSES = {'done', 'partial', 'planned', 'blocked'}
 
 
-def read_rows(source, heading, size):
+def read_rows(source, heading, size, status=2):
     section = source.split('## ' + heading + '\n', 1)[1].split('\n## ', 1)[0]
     rows = []
     for line in section.splitlines():
@@ -24,7 +24,7 @@ def read_rows(source, heading, size):
         cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
         if cells[0] in {'ID', 'Day', 'Slot', 'Date'} or re.fullmatch(r'[- :]+', cells[0]):
             continue
-        if len(cells) != size or cells[2] not in STATUSES:
+        if len(cells) != size or cells[status] not in STATUSES:
             raise ValueError('Invalid roadmap row: ' + line)
         rows.append(cells)
     if not rows:
@@ -34,13 +34,14 @@ def read_rows(source, heading, size):
 
 source = SOURCE.read_text(encoding='utf-8')
 baseline = read_rows(source, 'Current baseline', 5)
-plan = read_rows(source, 'Development checklist', 6)
+# Development days: Day | Date | Area | Status | Deliverable | Acceptance criterion | Depends on.
+plan = read_rows(source, 'Development checklist', 7, status=3)
 presentations = read_rows(source, 'Presentation catch-up', 6)
 if [row[0] for row in plan] != [str(i) for i in range(1, len(plan) + 1)]:
     raise ValueError('Plan must contain unique ordered slots starting at 1')
 ids = {row[0] for row in baseline} | {row[0] for row in plan}
 for row in plan:
-    if any(dep.strip() not in ids for dep in row[5].split(',')):
+    if any(dep.strip() not in ids for dep in row[6].split(',')):
         raise ValueError('Unknown dependency for slot ' + row[0])
 reviewed = re.search(r'Reviewed: ([0-9-]+)', source).group(1)
 payload = json.dumps({'baseline': baseline, 'plan': plan, 'presentations': presentations}, ensure_ascii=True).replace('<', '\\u003c')
@@ -55,7 +56,7 @@ template = r'''<!doctype html>
 <p>Availability → shared games → buying votes → groups → sessions → esports watch parties.</p></header>
 <noscript>This dashboard requires JavaScript. Read <a href="ROADMAP.md">the Markdown roadmap</a> instead.</noscript>
 <h2>Presentation catch-up · Development Days 12–13</h2>
-<p>Development started November 9, 2026 (Day 1). November 20 is Day 12; November 21 is Day 13. The checklist below reflects reviewed implementation; presentation completion is tracked separately.</p>
+<p>Development started November 9, 2026 (Day 1); December 17 is Day 39. Days 13–39 spread the releases since November 20 evenly up to December 17 (an estimate from release order); later days are the remaining plan. Presentation completion is tracked separately.</p>
 <p>Basic voting was already presented; watchlists, logs and the redesign were not. Dates use Europe/Kiev. These features are implemented; the status below tracks presenting them.</p>
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Focus</th><th>Status</th><th>Features</th><th>Walkthrough / completion criterion</th><th>Release sources</th></tr></thead><tbody id="presentations"></tbody></table></div>
 <p class="muted">Allow 15–20 minutes per day. Check the deployed version, demo data, admin access and catalog/Discord permissions first. Read <a href="ROADMAP.md#presentation-catch-up">preparation and fallback guidance</a> before presenting.</p>
@@ -66,7 +67,7 @@ template = r'''<!doctype html>
 <h2>Development checklist</h2>
 <div class="controls"><input id="search" aria-label="Search roadmap" placeholder="Search features, acceptance criteria…"><select id="status" aria-label="Filter status"><option value="">All statuses</option><option>planned</option><option>partial</option><option>done</option><option>blocked</option></select><select id="area" aria-label="Filter area"><option value="">All areas</option></select><button id="reset">Reset filters</button></div>
 <p id="count" class="muted" aria-live="polite"></p>
-<div class="table-wrap"><table><thead><tr><th>Day</th><th>Area</th><th>Status</th><th>Deliverable</th><th>Acceptance criterion</th><th>Depends on</th></tr></thead><tbody id="plan"></tbody></table></div><p id="empty" hidden>No matching development days.</p>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Date</th><th>Area</th><th>Status</th><th>Deliverable</th><th>Acceptance criterion</th><th>Depends on</th></tr></thead><tbody id="plan"></tbody></table></div><p id="empty" hidden>No matching development days.</p>
 <section class="note"><strong>Keep the plan current</strong><p>Edit <a href="ROADMAP.md">docs/ROADMAP.md</a>, update status and evidence, then run <code>python tools/build_progress.py</code>. Commit both files. Reopen or refresh this page. Filters never modify the roadmap.</p><p>Hosting and provider access are validation gates. The roadmap includes deployment, recovery, authorization, and spending checks; source code alone does not establish production readiness.</p></section>
 <footer class="muted">Offline by design · no external libraries, analytics, API keys, or hosting required · <a href="ROADMAP.md">Full scope, decisions and stretch backlog</a></footer>
 <script id="data" type="application/json">__DATA__</script>
@@ -74,16 +75,17 @@ template = r'''<!doctype html>
 const data=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
 function cell(text){const td=document.createElement('td');td.textContent=text;return td}
-function rows(target,items){$(target).replaceChildren();for(const row of items){const tr=document.createElement('tr');row.forEach((value,i)=>{const td=cell(value);if(i===2){const badge=document.createElement('span');badge.className='badge '+value;badge.textContent=value;td.replaceChildren(badge)}tr.append(td)});$(target).append(tr)}}
-const done=items=>items.filter(r=>r[2]==='done').length;
-for(const [title,items] of [['Baseline capabilities',data.baseline],['Development days completed',data.plan]]){const box=document.createElement('div');box.className='stat';const label=document.createElement('span');label.textContent=title;const value=document.createElement('strong');value.textContent=`${done(items)} / ${items.length}`;const progress=document.createElement('progress');progress.max=items.length;progress.value=done(items);progress.setAttribute('aria-label',title);const sub=document.createElement('small');sub.textContent=`${items.filter(r=>r[2]==='partial').length} partial · ${items.filter(r=>r[2]==='blocked').length} blocked`;box.append(label,value,progress,sub);$('stats').append(box)}
-const complete=new Set([...data.baseline,...data.plan].filter(r=>r[2]==='done').map(r=>r[0]));
-const next=data.plan.find(r=>r[2]!=='done'&&r[2]!=='blocked'&&r[5].split(',').every(d=>complete.has(d.trim())));
-$('next').textContent=next?`Next ready day · Day ${next[0]}: ${next[3]}. ${next[4]}`:'No ready day: review incomplete dependencies or blocked items in the roadmap.';
+function rows(target,items,statusAt=2){$(target).replaceChildren();for(const row of items){const tr=document.createElement('tr');row.forEach((value,i)=>{const td=cell(value);if(i===statusAt){const badge=document.createElement('span');badge.className='badge '+value;badge.textContent=value;td.replaceChildren(badge)}tr.append(td)});$(target).append(tr)}}
+const st=r=>r.length===7?r[3]:r[2];
+const done=items=>items.filter(r=>st(r)==='done').length;
+for(const [title,items] of [['Baseline capabilities',data.baseline],['Development days completed',data.plan]]){const box=document.createElement('div');box.className='stat';const label=document.createElement('span');label.textContent=title;const value=document.createElement('strong');value.textContent=`${done(items)} / ${items.length}`;const progress=document.createElement('progress');progress.max=items.length;progress.value=done(items);progress.setAttribute('aria-label',title);const sub=document.createElement('small');sub.textContent=`${items.filter(r=>st(r)==='partial').length} partial · ${items.filter(r=>st(r)==='blocked').length} blocked`;box.append(label,value,progress,sub);$('stats').append(box)}
+const complete=new Set([...data.baseline,...data.plan].filter(r=>st(r)==='done').map(r=>r[0]));
+const next=data.plan.find(r=>st(r)!=='done'&&st(r)!=='blocked'&&r[6].split(',').every(d=>complete.has(d.trim())));
+$('next').textContent=next?`Next ready day · Day ${next[0]} (${next[1]}): ${next[4]}. ${next[5]}`:'No ready day: review incomplete dependencies or blocked items in the roadmap.';
 rows('baseline',data.baseline);
 rows('presentations',data.presentations);
-for(const area of [...new Set(data.plan.map(r=>r[1]))].sort()){const option=document.createElement('option');option.value=area;option.textContent=area;$('area').append(option)}
-function render(){const term=$('search').value.toLowerCase().trim();const items=data.plan.filter(r=>(!$('status').value||r[2]===$('status').value)&&(!$('area').value||r[1]===$('area').value)&&r.join(' ').toLowerCase().includes(term));rows('plan',items);$('count').textContent=`Showing ${items.length} of ${data.plan.length} days`;$('empty').hidden=items.length>0}
+for(const area of [...new Set(data.plan.map(r=>r[2]))].sort()){const option=document.createElement('option');option.value=area;option.textContent=area;$('area').append(option)}
+function render(){const term=$('search').value.toLowerCase().trim();const items=data.plan.filter(r=>(!$('status').value||r[3]===$('status').value)&&(!$('area').value||r[2]===$('area').value)&&r.join(' ').toLowerCase().includes(term));rows('plan',items,3);$('count').textContent=`Showing ${items.length} of ${data.plan.length} days`;$('empty').hidden=items.length>0}
 for(const id of ['search','status','area'])$(id).addEventListener('input',render);
 $('reset').addEventListener('click',()=>{for(const id of ['search','status','area'])$(id).value='';render()});render();
 </script></html>

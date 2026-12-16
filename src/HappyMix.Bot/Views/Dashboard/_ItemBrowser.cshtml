@@ -1,0 +1,259 @@
+@model ItemBrowserModel
+@using HappyMix.Application.Inventory
+@*
+    An item list with filters on the side: search, state, lowest price, "hide unsellable" and, for one game, Steam's
+    tags of that game. The order, page size and page are links that keep the filters; the filter form keeps the order.
+    As the price alert picker, each item gets a target price box instead of the quick alert bell.
+*@
+@{
+    var inv = Model.Page;
+    var list = Model.List;
+    var query = list.Query;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    var items = list.PageItems;
+    string back = Context.Request.Path + Context.Request.QueryString;
+    string formId = Model.Picker ? "pick-filters" : "item-filters";
+    var watched = inv.View.Watches.Select(watch => (watch.Watch.Game, watch.Watch.MarketHashName)).ToHashSet();
+    string Count(int count) => count.ToString("N0", culture);
+    // The picker always leaves out items that can't be sold, so that isn't a filter to clear there.
+    bool filtered = Model.Picker ? query.Search is not null || query.Min is not null || query.Tags.Count > 0 : query.Filtered;
+}
+<div class="hm-ibrowse">
+    <aside class="hm-ibrowse__side">
+        <details class="hm-ibrowse__filters" open data-filters>
+            <summary>@DashboardIcons.Render("sliders")@T["Inv_Filters"]@if (filtered) { <span class="hm-count">@(query.FilterCount - (Model.Picker && query.Hide ? 1 : 0))</span> }</summary>
+            <form id="@formId" class="hm-stack hm-stack--sm" method="get" action="@list.Path@list.Anchor" role="search" aria-label="@T["Inv_Filters"]" data-autosubmit>
+                @if (query.Sort != "value") { <input type="hidden" name="sort" value="@query.Sort" /> }
+                @if (query.PerPage != 48) { <input type="hidden" name="per" value="@query.PerPage" /> }
+                <label class="hm-field"><span class="hm-label">@T["Inv_Search"]</span>
+                    <input class="hm-input" type="search" name="q" value="@query.Search" maxlength="100" placeholder="@T["Inv_SearchHint"]" data-no-autosubmit /></label>
+                @if (!Model.Picker)
+                {
+                    <label class="hm-field"><span class="hm-label">@T["Inv_Show"]</span>
+                        <select class="hm-select" name="show">
+                            @foreach (string show in InventoryValuation.Shows)
+                            {
+                                <option value="@show" selected="@(query.Show == show)">@T[$"Inv_Show_{show}"]</option>
+                            }
+                        </select></label>
+                }
+                <label class="hm-field"><span class="hm-label">@T["Inv_MinPrice", InventoryPage.Symbol(inv.Shown)]</span>
+                    <input class="hm-input" name="min" inputmode="decimal" value="@query.Min?.ToString(culture)" placeholder="0" data-no-autosubmit /></label>
+                @if (!Model.Picker)
+                {
+                    <label class="hm-check"><input type="checkbox" name="hide" value="1" checked="@query.Hide" /><span>@T["Inv_HideUnsellable"]</span></label>
+                }
+                @foreach (var facet in list.Facets)
+                {
+                    <details class="hm-facet" open="@(facet.SelectedCount > 0 || facet.Values.Count <= 8)">
+                        <summary>@facet.Label@if (facet.SelectedCount > 0) { <span class="hm-count">@facet.SelectedCount</span> }</summary>
+                        @if (facet.Values.Count > 8)
+                        {
+                            <input class="hm-input hm-facet__find" type="search" placeholder="@T["Inv_FacetFind", facet.Label]" aria-label="@T["Inv_FacetFind", facet.Label]"
+                                   data-facet-find data-no-autosubmit />
+                        }
+                        <ul class="hm-facet__values">
+                            @foreach (var value in facet.Values)
+                            {
+                                <li data-facet-value="@value.Label.ToLowerInvariant()">
+                                    <label class="hm-facet__value">
+                                        <input type="checkbox" name="t" value="@facet.Category:@value.Value" checked="@value.Selected" />
+                                        @if (value.Color is { } color)
+                                        {
+                                            <i class="hm-facet__dot" style="--hm-rarity:#@color" aria-hidden="true"></i>
+                                        }
+                                        <span>@value.Label</span>
+                                        <small>@Count(value.Count)</small>
+                                    </label>
+                                </li>
+                            }
+                        </ul>
+                    </details>
+                }
+                <div class="hm-row hm-ibrowse__buttons">
+                    <button class="hm-btn hm-btn--primary">@T["Inv_Apply"]</button>
+                    @if (filtered)
+                    {
+                        <a class="hm-btn hm-btn--ghost" href="@list.ClearLink">@T["Inv_Clear"]</a>
+                    }
+                </div>
+            </form>
+        </details>
+    </aside>
+
+    <div class="hm-ibrowse__main" @(Model.Picker ? "id=pick" : "")>
+        <div class="hm-ibrowse__bar">
+            <p class="hm-help" aria-live="polite">
+                @if (list.Matching.Count > 0)
+                {
+                    @T["Inv_Showing", list.First, list.First + items.Count - 1, list.Matching.Count, list.Matching.Sum(item => item.Count)]
+                    @if (!Model.Picker) { <text> · @inv.Money(list.Matching.Sum(item => item.Total))</text> }
+                }
+            </p>
+            <nav class="hm-row hm-inv__sort" aria-label="@T["Inv_Sort"]">
+                <span class="hm-label">@T["Inv_Sort"]</span>
+                @* Buttons sized to their text that wrap to a new line, so long labels never squeeze into each other. *@
+                <span class="hm-sortbar">
+                    @foreach (string sort in InventoryValuation.Sorts.Where(sort => !Model.Picker || sort != "count"))
+                    {
+                        string icon = sort switch { "value" => "stats", "price" => "coin", "count" => "hash", "name" => "pencil", _ => "arrow" };
+                        <a href="@list.SortLink(sort)" aria-current="@(query.Sort == sort ? "page" : null)">@DashboardIcons.Render(icon)@T[$"Inv_Sort_{sort}"]</a>
+                    }
+                </span>
+            </nav>
+        </div>
+        @if (filtered)
+        {
+            <ul class="hm-ibrowse__chips" aria-label="@T["Inv_ActiveFilters"]">
+                @if (query.Search is { } search)
+                {
+                    <li><a class="hm-chip" href="@list.WithoutSearch" title="@T["Inv_RemoveFilter"]">“@search” @DashboardIcons.Render("cross")</a></li>
+                }
+                @if (query.Show != "all" && !Model.Picker)
+                {
+                    <li><a class="hm-chip" href="@list.WithoutShow" title="@T["Inv_RemoveFilter"]">@T[$"Inv_Show_{query.Show}"] @DashboardIcons.Render("cross")</a></li>
+                }
+                @if (query.Min is { } min)
+                {
+                    <li><a class="hm-chip" href="@list.WithoutMin" title="@T["Inv_RemoveFilter"]">≥ @inv.Label(min) @DashboardIcons.Render("cross")</a></li>
+                }
+                @if (query.Hide && !Model.Picker)
+                {
+                    <li><a class="hm-chip" href="@list.WithoutHide" title="@T["Inv_RemoveFilter"]">@T["Inv_SellableOnly"] @DashboardIcons.Render("cross")</a></li>
+                }
+                @foreach (var (category, value, label) in list.PickedTags)
+                {
+                    <li><a class="hm-chip" href="@list.ToggleLink(category, value)" title="@T["Inv_RemoveFilter"]">@label @DashboardIcons.Render("cross")</a></li>
+                }
+                <li><a class="hm-ibrowse__clear" href="@list.ClearLink">@T["Inv_Clear"]</a></li>
+            </ul>
+        }
+
+        @if (list.Matching.Count == 0)
+        {
+            <p class="hm-empty-note">@(filtered ? T["Inv_NoMatch"] : Model.Picker ? T["Inv_PickEmpty"] : T["Inv_ItemsEmpty"])</p>
+        }
+        else
+        {
+            <ul class="hm-icards">
+                @foreach (var item in items)
+                {
+                    string? rarity = ItemSearch.RarityColor(item.Game, item.Tags, list.Catalog);
+                    string id = (Model.Picker ? "p" : "i") + "-" + Math.Abs(HashCode.Combine(item.Game, item.MarketHashName)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    <li class="hm-icard" style="@(rarity is null ? null : "--hm-rarity:#" + rarity)">
+                        <div class="hm-icard__top">
+                            @if (InventoryValuation.IconUrl(item.IconUrl) is { } icon)
+                            {
+                                <img src="@icon" alt="" loading="lazy" width="64" height="64" />
+                            }
+                            else
+                            {
+                                <span class="hm-inv__noicon" aria-hidden="true">@DashboardIcons.Render("backpack")</span>
+                            }
+                            <div class="hm-icard__name">
+                                <a href="@InventoryValuation.MarketUrl(item.Game, item.MarketHashName)" target="_blank" rel="noopener" title="@T["Inv_OnMarket"]">@item.Name</a>
+                                @if (!string.Equals(item.Name, item.MarketHashName.TrimStart('\u2605', ' '), StringComparison.Ordinal) && item.Name != item.MarketHashName)
+                                {
+                                    <small lang="en">@item.MarketHashName</small>
+                                }
+                                <small>@InventoryPage.GameName(item.Game)@(!Model.Picker && item.Count > 1 ? " · ×" + Count(item.Count) : "")</small>
+                            </div>
+                        </div>
+                        @if (ItemSearch.CardTags(item.Game, item.Tags).ToArray() is { Length: > 0 } tags)
+                        {
+                            <ul class="hm-icard__tags">
+                                @foreach (var tag in tags)
+                                {
+                                    <li><a href="@list.ToggleLink(tag.Category, tag.Value)" title="@list.Catalog.CategoryLabel(item.Game, tag.Category)" rel="nofollow">@list.Catalog.TagLabel(item.Game, tag.Category, tag.Value)</a></li>
+                                }
+                            </ul>
+                        }
+                        <div class="hm-icard__foot">
+                            <span class="hm-icard__price">
+                                @if (item.Unit is { } unit)
+                                {
+                                    <b>@inv.Money(Model.Picker ? unit : item.Total)</b>
+                                    @if (!Model.Picker && item.Count > 1)
+                                    {
+                                        <small>@T["Inv_Each", inv.Money(unit)]</small>
+                                    }
+                                }
+                                else
+                                {
+                                    <small>@(item.Marketable ? T["Inv_NoPriceYet"] : T["Inv_NotSellable"])</small>
+                                }
+                            </span>
+                            @if (inv.View.IsOwner && item.Marketable)
+                            {
+                                bool tracking = watched.Contains((item.Game, item.MarketHashName));
+                                <form method="post" action="@inv.Base/watch" asp-antiforgery="false" class="hm-inv__quickwatch">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="back" value="@back" />
+                                    <input type="hidden" name="game" value="@InventoryPage.Slug(item.Game)" />
+                                    <input type="hidden" name="name" value="@item.MarketHashName" />
+                                    <label class="hm-sr-only" for="@id">@T["Inv_WatchTarget", InventoryPage.Symbol(inv.View.Currency)]</label>
+                                    <input class="hm-input" id="@id" name="target" inputmode="decimal" required
+                                           placeholder="@(item.Unit is { } now ? (inv.C(now) * 0.9m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "1.00")" />
+                                    <button class="hm-btn hm-btn--sm @(tracking ? "is-on" : "")" title="@(tracking ? T["Inv_WatchUpdate"] : T["Inv_WatchAdd"])">
+                                        @DashboardIcons.Render("bell")<span class="@(Model.Picker ? "" : "hm-sr-only")">@(tracking ? T["Inv_WatchUpdate"] : T["Inv_WatchAdd"])</span>
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+
+            <nav class="hm-ipager" aria-label="@T["Pages"]">
+                @if (list.PageCount > 1)
+                {
+                    <div class="hm-ipager__pages">
+                        @if (list.CurrentPage > 1)
+                        {
+                            <a class="hm-ipager__step" href="@list.PageLink(list.CurrentPage - 1)" rel="prev">‹ @T["Previous"]</a>
+                        }
+                        @foreach (int? number in list.Pages)
+                        {
+                            if (number is { } n)
+                            {
+                                <a href="@list.PageLink(n)" aria-current="@(n == list.CurrentPage ? "page" : null)" aria-label="@T["Page_Arg0_of_Arg1", n, list.PageCount]">@n</a>
+                            }
+                            else
+                            {
+                                <span class="hm-ipager__gap" aria-hidden="true">…</span>
+                            }
+                        }
+                        @if (list.CurrentPage < list.PageCount)
+                        {
+                            <a class="hm-ipager__step" href="@list.PageLink(list.CurrentPage + 1)" rel="next">@T["Next"] ›</a>
+                        }
+                    </div>
+                    @if (list.PageCount > 7)
+                    {
+                        <form class="hm-ipager__jump" method="get" action="@list.Path@list.Anchor">
+                            @foreach (var pair in Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(query.ToQuery()).Where(pair => pair.Key != "page"))
+                            {
+                                foreach (string? value in pair.Value)
+                                {
+                                    <input type="hidden" name="@pair.Key" value="@value" />
+                                }
+                            }
+                            <label><span>@T["Inv_GoToPage"]</span>
+                                <input class="hm-input" type="number" name="page" min="1" max="@list.PageCount" value="@list.CurrentPage" /></label>
+                            <button class="hm-btn hm-btn--sm">@T["Inv_Go"]</button>
+                        </form>
+                    }
+                }
+                <div class="hm-ipager__size">
+                    <span>@T["Inv_PerPage"]</span>
+                    <span class="hm-segment hm-segment--compact">
+                        @foreach (int size in ItemQuery.PageSizes)
+                        {
+                            <a href="@list.PerPageLink(size)" aria-current="@(query.PerPage == size ? "page" : null)">@size</a>
+                        }
+                    </span>
+                </div>
+            </nav>
+        }
+    </div>
+</div>

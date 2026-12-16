@@ -89,4 +89,111 @@
 <data name="Inv_Clear" xml:space="preserve"><value>Сбросить фильтры</value></data>
 <data name="Inv_NoMatch" xml:space="preserve"><value>Ни один предмет не подходит под эти фильтры.</value></data>
 <data name="Inv_Showing" xml:space="preserve"><value>{0}–{1} из {2} видов предметов (всего {3})</value></data>
+<data name="Inv_Sections" xml:space="preserve"><value>Разделы инвентаря</value></data>
+<data name="Inv_TabOverview" xml:space="preserve"><value>Обзор</value></data>
+<data name="Inv_TabItems" xml:space="preserve"><value>Все предметы</value></data>
+<data name="Inv_TabDota" xml:space="preserve"><value>Предметы Dota 2</value></data>
+<data name="Inv_TabCs2" xml:space="preserve"><value>Предметы CS2</value></data>
+<data name="Inv_OpenSearch" xml:space="preserve"><value>Искать предметы</value></data>
+<data name="Inv_BestTitle" xml:space="preserve"><value>Самые дорогие</value></data>
+<data name="Inv_AllItems" xml:space="preserve"><value>Все предметы</value></data>
+<data name="Inv_AlertsCount" xml:space="preserve"><value>Оповещения о ценах: {0} из {1}</value></data>
+<data name="Inv_ItemsLead" xml:space="preserve"><value>Все предметы из ваших учтённых аккаунтов Steam. Откройте вкладку игры, чтобы фильтровать по герою, редкости, износу и не только.</value></data>
+<data name="Inv_GameItemsLead" xml:space="preserve"><value>Предметы {0} с фильтрами Торговой площадки Steam для этой игры. Несколько значений в одной группе показывают предметы с любым из них; выбор в разных группах должен совпадать весь.</value></data>
+<data name="Inv_NotCounted" xml:space="preserve"><value>Не учитывается</value></data>
+<data name="Inv_BoardJoin" xml:space="preserve"><value>Включите показ, чтобы появиться здесь:</value></data>
+<data name="Inv_FacetFind" xml:space="preserve"><value>Найти: {0}</value></data>
+<data name="Inv_ActiveFilters" xml:space="preserve"><value>Активные фильтры</value></data>
+<data name="Inv_RemoveFilter" xml:space="preserve"><value>Убрать этот фильтр</value></data>
+<data name="Inv_SellableOnly" xml:space="preserve"><value>Только продаваемые</value></data>
+<data name="Inv_PickEmpty" xml:space="preserve"><value>Для этой игры пока нет известных предметов. Они появятся, как только будет прочитан инвентарь участника.</value></data>
+<data name="Inv_OnMarket" xml:space="preserve"><value>Открыть на Торговой площадке Steam</value></data>
+<data name="Inv_WatchUpdate" xml:space="preserve"><value>Изменить целевую цену</value></data>
+<data name="Inv_GoToPage" xml:space="preserve"><value>Страница</value></data>
+<data name="Inv_Go" xml:space="preserve"><value>Перейти</value></data>
+<data name="Inv_PerPage" xml:space="preserve"><value>На странице</value></data>
+<data name="Inv_PickTitle" xml:space="preserve"><value>Добавить оповещение о цене</value></data>
+<data name="Inv_PickLead" xml:space="preserve"><value>Найдите предмет по фильтрам игры, введите целевую цену в {0} и нажмите колокольчик. Предметы взяты из всех инвентарей, прочитанных HappyMix, без указания владельца.</value></data>
+<data name="Inv_ManualTitle" xml:space="preserve"><value>Нет в списке? Введите название предмета с площадки</value></data>
+  <data name="Inv_QueueTitle" xml:space="preserve">
+    <value>Очередь обновления</value>
+  </data>
+  <data name="Queue_Lead" xml:space="preserve">
+    <value>Каждые {0} минут бот читает до {1} инвентарей и запрашивает в Steam до {2} цен в таком порядке: сначала предметы с оповещениями о цене, потом ещё не оценённые, потом цены старше суток. Steam ограничивает, как быстро можно запрашивать.</value>
+  </data>
+  <data name="Queue_Prices" xml:space="preserve">
+    <value>Цены в очереди</value>
+  </data>
+  <data name="Queue_Scans" xml:space="preserve">
+    <value>Инвентари в очереди</value>
+  </data>
+  <data name="Queue_Mine" xml:space="preserve">
+    <value>Мои предметы в очереди</value>
+  </data>
+  <data name="Queue_ClearsIn" xml:space="preserve">
+    <value>около {0} мин до конца</value>
+  </data>
+  <data name="Queue_Priced" xml:space="preserve">
+    <value>{0} предметов уже имеют цену</value>
+  </data>
+  <data name="Queue_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Queue_OnlyMine" xml:space="preserve">
+    <value>Только мои</value>
+  </data>
+  <data name="Queue_Empty" xml:space="preserve">
+    <value>Очередь пуста: все цены свежие.</value>
+  </data>
+  <data name="Queue_ScansEmpty" xml:space="preserve">
+    <value>Все инвентари прочитаны за последние 12 часов.</value>
+  </data>
+  <data name="Queue_Item" xml:space="preserve">
+    <value>Предмет</value>
+  </data>
+  <data name="Queue_Why" xml:space="preserve">
+    <value>Почему</value>
+  </data>
+  <data name="Queue_Last" xml:space="preserve">
+    <value>Последняя проверка</value>
+  </data>
+  <data name="Queue_When" xml:space="preserve">
+    <value>Ожидается</value>
+  </data>
+  <data name="Queue_Within" xml:space="preserve">
+    <value>в течение {0} мин</value>
+  </data>
+  <data name="Queue_Never" xml:space="preserve">
+    <value>никогда</value>
+  </data>
+  <data name="Queue_Yours" xml:space="preserve">
+    <value>ваш</value>
+  </data>
+  <data name="Queue_Reason_Alert" xml:space="preserve">
+    <value>оповещение</value>
+  </data>
+  <data name="Queue_Reason_New" xml:space="preserve">
+    <value>ещё без цены</value>
+  </data>
+  <data name="Queue_Reason_Old" xml:space="preserve">
+    <value>старше суток</value>
+  </data>
+  <data name="Queue_More" xml:space="preserve">
+    <value>и ещё {0}</value>
+  </data>
+  <data name="Queue_Account" xml:space="preserve">
+    <value>Аккаунт Steam</value>
+  </data>
+  <data name="Queue_Member" xml:space="preserve">
+    <value>Аккаунт участника</value>
+  </data>
+  <data name="Queue_Status_Private" xml:space="preserve">
+    <value>в прошлый раз закрыт</value>
+  </data>
+  <data name="Queue_Status_Failed" xml:space="preserve">
+    <value>в прошлый раз ошибка</value>
+  </data>
+  <data name="Queue_Status_Ok" xml:space="preserve">
+    <value>ок</value>
+  </data>
 </root>

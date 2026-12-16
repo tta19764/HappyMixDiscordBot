@@ -10,7 +10,9 @@ releasable. Avoid direct pushes to main and never move a published version tag.
 For each release, add src/HappyMix.Bot/Releases/vMAJOR.MINOR.PATCH.json with en, uk
 and ru arrays of detailed messages, each at most 4,000 characters. Explain user-visible
 changes, fixes, limitations and required administrator actions. Update the feature
-guides and translations when behavior changes. Run tools/check_release.py and tests.
+guides and translations when behavior changes. Add the technical details as a section at
+the top of docs/CHANGELOG.md, add a row to docs/ROADMAP.md (and its "through vX" line), then
+run python tools/build_progress.py. Run tools/check_release.py and tests.
 Merge the pull request, then create an annotated version tag on the main commit and
 push the tag. Only version tags build and deploy production images.
 

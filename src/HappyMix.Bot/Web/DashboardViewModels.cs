@@ -443,7 +443,8 @@ public static class SideNavOrder
             new("activity", "activity", "Activity_Title", "stats"),
             new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
             new("links", "links", "Linked_accounts", "links", "/admin"),
-            new("logs", "logs", "Logs_Title", "logs")
+            new("logs", "logs", "Logs_Title", "logs"),
+            new("dev", "dev", "Dev_Title", "sliders")
         ], AdminOnly: true)
     ];
 

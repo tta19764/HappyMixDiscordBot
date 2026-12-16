@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using HappyMix.Application.Abstractions.Inventory;
 using HappyMix.Application.Inventory;
 using Microsoft.Extensions.Logging;
@@ -27,9 +28,13 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
         priceGate.Dispose();
     }
 
-    public async Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, CancellationToken cancellationToken)
+    /// <summary>Steam's names of the dashboard languages.</summary>
+    private static string SteamLanguage(string language) => language switch { "uk" => "ukrainian", "ru" => "russian", _ => "english" };
+
+    public async Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, string language, CancellationToken cancellationToken)
     {
         var items = new Dictionary<string, InventoryItem>(StringComparer.Ordinal);
+        var tagNames = new Dictionary<(string, string), TagName>();
         string? start = null;
         try
         {
@@ -38,7 +43,7 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
             {
                 if (!await inventoryGate.WaitAsync(InventoryGap, time, cancellationToken))
                     return new InventoryRead(InventoryStatus.Failed, [], RateLimited: true);
-                string url = $"https://steamcommunity.com/inventory/{Uri.EscapeDataString(steamId)}/{(int)game}/2?l=english&count={PageSize}"
+                string url = $"https://steamcommunity.com/inventory/{Uri.EscapeDataString(steamId)}/{(int)game}/2?l={SteamLanguage(language)}&count={PageSize}"
                     + (start is null ? "" : "&start_assetid=" + Uri.EscapeDataString(start));
                 using var answer = await client.GetAsync(url, cancellationToken);
                 if (answer.StatusCode == HttpStatusCode.TooManyRequests)
@@ -71,14 +76,17 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
                     items[name] = items.TryGetValue(name, out var seen)
                         ? seen with { Count = seen.Count + amount, Marketable = seen.Marketable || marketable }
                         : new InventoryItem(steamId, game, name, Text(description, "name") is { Length: > 0 } shown ? shown : name,
-                            Text(description, "icon_url") is { Length: > 0 } icon ? icon : null, amount, marketable);
+                            Text(description, "icon_url") is { Length: > 0 } icon ? icon : null, amount, marketable)
+                        {
+                            Tags = ReadTags(description, game, language, tagNames)
+                        };
                 }
                 if (!(root.TryGetProperty("more_items", out var more) && more.ValueKind == JsonValueKind.Number && more.GetInt32() == 1)
                     || Text(root, "last_assetid") is not { Length: > 0 } last)
                     break;
                 start = last;
             }
-            return new InventoryRead(InventoryStatus.Ok, items.Values.ToArray());
+            return new InventoryRead(InventoryStatus.Ok, items.Values.ToArray()) { TagNames = tagNames.Values.ToArray() };
         }
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException)
         {
@@ -119,6 +127,10 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
         }
     }
 
+    /// <summary>
+    /// An item's picture from its market page. Steam's market pages are now built on its servers without the old JSON
+    /// listings, so the picture is the page's first Steam economy image.
+    /// </summary>
     public async Task<IconLookup> GetIconAsync(InventoryGame game, string marketHashName, CancellationToken cancellationToken)
     {
         try
@@ -127,8 +139,7 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
                 return new IconLookup(PriceLookupStatus.RateLimited, null);
             using var client = clients.CreateClient(HttpClientName);
             using var answer = await client.GetAsync(
-                $"https://steamcommunity.com/market/listings/{(int)game}/{Uri.EscapeDataString(marketHashName)}/render/?start=0&count=1&currency=1&format=json",
-                cancellationToken);
+                $"https://steamcommunity.com/market/listings/{(int)game}/{Uri.EscapeDataString(marketHashName)}", cancellationToken);
             if (answer.StatusCode == HttpStatusCode.TooManyRequests)
             {
                 priceGate.Pause(BackOff, time);
@@ -137,29 +148,45 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
             if (answer.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.InternalServerError)
                 return new IconLookup(PriceLookupStatus.NoPrice, null);
             answer.EnsureSuccessStatusCode();
-            using var document = JsonDocument.Parse(await answer.Content.ReadAsStringAsync(cancellationToken));
-            return document.RootElement.TryGetProperty("assets", out var assets) && FindIcon(assets) is { } icon
+            return PageIcon(await answer.Content.ReadAsStringAsync(cancellationToken)) is { } icon
                 ? new IconLookup(PriceLookupStatus.Ok, icon)
                 : new IconLookup(PriceLookupStatus.NoPrice, null);
         }
-        catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException)
+        catch (Exception error) when (error is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
             LogFailed(logger, "icon", error);
             return new IconLookup(PriceLookupStatus.Failed, null);
         }
     }
 
-    /// <summary>The first <c>icon_url</c> in the listing's assets (app → context → asset).</summary>
-    private static string? FindIcon(JsonElement element)
+    /// <summary>The icon hash of the first <c>…steamstatic.com/economy/image/{hash}</c> on a market page, or null.</summary>
+    internal static string? PageIcon(string html) => EconomyImage().Match(html) is { Success: true } match ? match.Groups[1].Value : null;
+
+    [GeneratedRegex(@"steamstatic\.com/economy/image/([A-Za-z0-9_-]{20,})", RegexOptions.CultureInvariant)]
+    private static partial Regex EconomyImage();
+
+    /// <summary>
+    /// The tags of one item description, keeping what the read's language calls each category and value (and a rarity's
+    /// colour) in <paramref name="names"/>.
+    /// </summary>
+    private static ItemTag[] ReadTags(JsonElement description, InventoryGame game, string language, Dictionary<(string, string), TagName> names)
     {
-        if (element.ValueKind != JsonValueKind.Object)
-            return null;
-        if (Text(element, "icon_url") is { Length: > 0 } icon)
-            return icon;
-        foreach (var property in element.EnumerateObject())
-            if (FindIcon(property.Value) is { } found)
-                return found;
-        return null;
+        if (!description.TryGetProperty("tags", out var tags) || tags.ValueKind != JsonValueKind.Array)
+            return [];
+        var found = new List<ItemTag>();
+        foreach (var tag in tags.EnumerateArray())
+        {
+            string category = Text(tag, "category"), value = Text(tag, "internal_name");
+            if (category.Length == 0 || value.Length == 0)
+                continue;
+            found.Add(new ItemTag(category, value));
+            if (Text(tag, "localized_category_name") is { Length: > 0 } categoryName)
+                names.TryAdd((category, ""), new TagName(game, category, "", language, categoryName, null));
+            if (Text(tag, "localized_tag_name") is { Length: > 0 } valueName)
+                names.TryAdd((category, value), new TagName(game, category, value, language, valueName,
+                    Text(tag, "color") is { Length: 6 } color ? color.ToLowerInvariant() : null));
+        }
+        return found.Distinct().ToArray();
     }
 
     private static string Text(JsonElement element, string name) =>

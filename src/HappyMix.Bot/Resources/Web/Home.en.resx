@@ -36,4 +36,14 @@
 <data name="Home_NoMyEvents" xml:space="preserve"><value>No events coming up.</value></data>
 <data name="Home_PlanEvent" xml:space="preserve"><value>Plan one</value></data>
 <data name="Home_Pages" xml:space="preserve"><value>All pages</value></data>
+<data name="Home_Glance" xml:space="preserve"><value>At a glance</value></data>
+<data name="Home_NextEvent" xml:space="preserve"><value>My next event</value></data>
+<data name="Home_Inventory" xml:space="preserve"><value>My Steam items</value></data>
+<data name="Home_InventoryChange" xml:space="preserve"><value>{0} since yesterday</value></data>
+<data name="Home_InventoryNote" xml:space="preserve"><value>CS2 and Dota 2, Market prices</value></data>
+<data name="Home_InventoryLink" xml:space="preserve"><value>Link Steam to see their value</value></data>
+<data name="Home_GroupsLead" xml:space="preserve"><value>Groups you are in: who is in voice, the next event and shortcuts to each group’s tabs.</value></data>
+<data name="Home_EsportsLead" xml:space="preserve"><value>Live and upcoming matches of the teams this server follows.</value></data>
+<data name="Home_EventsLead" xml:space="preserve"><value>Events you joined, and who is in voice right now.</value></data>
+<data name="Home_PagesLead" xml:space="preserve"><value>Every page of the dashboard, grouped as in the side menu.</value></data>
 </root>

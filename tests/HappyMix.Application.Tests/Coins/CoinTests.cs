@@ -182,6 +182,36 @@ public sealed class CoinTests
     }
 
     [Fact]
+    public async Task PutOffSeriesWaitAndSeriesThatNeverFinishAreRefunded()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true));
+        await fixture.Store.AddAsync(Guild, Ann, 100, "activity", null, null, fixture.Clock.UtcNow, false);
+        var match = new EsportsMatch(7, "A vs B", fixture.Clock.UtcNow.AddHours(1), "not_started", "Major", "Playoffs",
+            [new EsportsOpponent(100, "A"), new EsportsOpponent(200, "B")], [], [], null);
+        Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, 30))).IsSuccess);
+
+        // Put off by a day: nothing is paid, and the bet shows the new start.
+        fixture.Clock.Advance(TimeSpan.FromHours(2));
+        var later = fixture.Clock.UtcNow.AddDays(1);
+        fixture.Esports.Result = match with { BeginAt = later };
+        Assert.Empty((await fixture.Sender.Send(new SettleBetsCommand())).Value);
+        Assert.Equal(later.ToUnixTimeSeconds(), Assert.Single(await fixture.Store.BetsAsync(Guild, true)).BeginAt!.Value.ToUnixTimeSeconds());
+
+        // Running for two days after the new start: still waits.
+        fixture.Clock.Advance(TimeSpan.FromDays(3));
+        fixture.Esports.Result = match with { BeginAt = later, Status = "running" };
+        Assert.Empty((await fixture.Sender.Send(new SettleBetsCommand())).Value);
+
+        // Never closed by the provider: refunded three days after the start.
+        fixture.Clock.Advance(TimeSpan.FromDays(1) + TimeSpan.FromMinutes(5));
+        var refunded = Assert.Single((await fixture.Sender.Send(new SettleBetsCommand())).Value);
+        Assert.Equal(30, refunded.Payout);
+        Assert.Equal(100, await fixture.Store.BalanceAsync(Guild, Ann));
+        Assert.Empty(await fixture.Store.BetsAsync(Guild, true));
+    }
+
+    [Fact]
     public async Task SeriesThatCantBeSettledDontKeepNewerBetsWaiting()
     {
         using var fixture = await Fixture.CreateAsync();

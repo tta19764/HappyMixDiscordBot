@@ -73,9 +73,12 @@
                             </label>
                         </div>
                         @{ int queued = side.CanConfigure ? await NewcomerQueue.PendingCountAsync(side.GuildId) : 0; }
-                        @foreach (var group in SideNavOrder.Groups.Where(group => !group.AdminOnly || side.CanConfigure))
+                        @{ bool botOwner = HappyMix.Bot.Web.BotOwners.Is(User, Context.RequestServices.GetRequiredService<Microsoft.Extensions.Configuration.IConfiguration>()); }
+                        @foreach (var group in SideNavOrder.Groups.Where(group => !group.AdminOnly || side.CanConfigure || botOwner))
                         {
-                            var links = SideNavOrder.Apply(group.Links, navOrder);
+                            @* The developer page is for the bot's owners only. *@
+                            var links = SideNavOrder.Apply(group.Links, navOrder).Where(link => link.Key != "dev" || botOwner).ToArray();
+                            if (group.AdminOnly && !side.CanConfigure) { links = links.Where(link => link.Key == "dev").ToArray(); }
                             bool here = links.Any(link => link.Key == section);
                             int badge = group.Key == "admin" ? queued : 0;
                             @* Each group folds away; dashboard.js remembers it, and the group of the page being shown always opens. *@

@@ -36,4 +36,14 @@
 <data name="Home_NoMyEvents" xml:space="preserve"><value>Ближайших событий нет.</value></data>
 <data name="Home_PlanEvent" xml:space="preserve"><value>Запланировать</value></data>
 <data name="Home_Pages" xml:space="preserve"><value>Все страницы</value></data>
+<data name="Home_Glance" xml:space="preserve"><value>Коротко</value></data>
+<data name="Home_NextEvent" xml:space="preserve"><value>Моё ближайшее событие</value></data>
+<data name="Home_Inventory" xml:space="preserve"><value>Мои предметы Steam</value></data>
+<data name="Home_InventoryChange" xml:space="preserve"><value>{0} со вчера</value></data>
+<data name="Home_InventoryNote" xml:space="preserve"><value>CS2 и Dota 2, цены Торговой площадки</value></data>
+<data name="Home_InventoryLink" xml:space="preserve"><value>Привяжите Steam, чтобы видеть стоимость</value></data>
+<data name="Home_GroupsLead" xml:space="preserve"><value>Группы, в которых вы состоите: кто в голосовом канале, ближайшее событие и быстрые ссылки на вкладки группы.</value></data>
+<data name="Home_EsportsLead" xml:space="preserve"><value>Текущие и ближайшие матчи команд, за которыми следит сервер.</value></data>
+<data name="Home_EventsLead" xml:space="preserve"><value>События, к которым вы присоединились, и кто сейчас в голосовом канале.</value></data>
+<data name="Home_PagesLead" xml:space="preserve"><value>Все страницы панели, сгруппированные как в боковом меню.</value></data>
 </root>

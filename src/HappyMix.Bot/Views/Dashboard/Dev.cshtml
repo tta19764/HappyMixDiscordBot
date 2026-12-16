@@ -1,0 +1,153 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Inventory
+@model DevPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Dev_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "dev", true, "Dev_Title", T["Dev_Lead"]);
+    var culture = CultureInfo.CurrentCulture;
+    string At(DateTimeOffset? at) => at is { } when ? when.ToLocalTime().ToString("d MMM, HH:mm:ss", culture) : "—";
+    string g = Model.GuildId.ToString(CultureInfo.InvariantCulture);
+}
+<partial name="_ServerNav" model="nav" />
+
+@if (Model.Banner is not null)
+{
+    <partial name="_Banner" model="Model.Banner" />
+}
+
+@* Tabs (dashboard.js): jobs, queues, limits and members. *@
+<nav class="hm-gtabs" aria-label="@T["Dev_Title"]" data-group-tabs data-default-tab="jobs">
+    <a class="hm-tab-c-settings" href="#jobs" data-tab="jobs">@DashboardIcons.Render("clock")@T["Dev_Jobs"] <span class="hm-count">@Model.Jobs.Count</span></a>
+    <a class="hm-tab-c-items" href="#queues" data-tab="queues">@DashboardIcons.Render("refresh")@T["Dev_Queues"] <span class="hm-count">@(Model.Queue.Queue.Prices.Count + Model.Queue.Queue.Scans.Count + Model.Bets.Count)</span></a>
+    <a class="hm-tab-c-stats" href="#limits" data-tab="limits">@DashboardIcons.Render("sliders")@T["Dev_Limits"]</a>
+    <a class="hm-tab-c-members" href="#members" data-tab="members">@DashboardIcons.Render("users")@T["Dev_Members"]</a>
+</nav>
+
+<div class="hm-stack hm-dev" id="jobs" data-group-panel="jobs">
+    <section class="hm-card hm-stack" aria-labelledby="dev-jobs">
+        <div>
+            <h2 id="dev-jobs">@DashboardIcons.Render("clock", cssClass: "hm-heading-icon")@T["Dev_Jobs"]</h2>
+            <p class="hm-help">@T["Dev_JobsLead"]</p>
+        </div>
+        <div class="hm-queue__wrap">
+            <table class="hm-queue__table">
+                <thead><tr><th scope="col">@T["Dev_Job"]</th><th scope="col">@T["Dev_Every"]</th><th scope="col">@T["Dev_LastRun"]</th><th scope="col">@T["Dev_NextRun"]</th><th scope="col">@T["Dev_State"]</th><th scope="col"><span class="hm-sr-only">@T["Dev_RunNow"]</span></th></tr></thead>
+                <tbody>
+                    @foreach (var job in Model.Jobs)
+                    {
+                        <tr>
+                            <td><code>@job.Name</code></td>
+                            <td>@(job.Every is { } every && every > TimeSpan.Zero ? DevPage.Span(every) : "—")</td>
+                            <td class="hm-subtle">@At(job.Previous)</td>
+                            <td>@At(job.Next)</td>
+                            <td>
+                                @if (job.Running) { <span class="hm-badge hm-badge--mint">@T["Dev_Running"]</span> }
+                                else if (job.Paused) { <span class="hm-badge hm-badge--warn">@T["Dev_Paused"]</span> }
+                                else { <span class="hm-badge">@T["Dev_Waiting"]</span> }
+                            </td>
+                            <td>
+                                <form method="post" asp-antiforgery="false" action="/dev/@g/jobs/@job.Name/run">
+                                    @Html.AntiForgeryToken()
+                                    <button class="hm-btn hm-btn--sm" type="submit" disabled="@job.Running">@DashboardIcons.Render("bolt")@T["Dev_RunNow"]</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="hm-stack hm-dev" id="queues" data-group-panel="queues">
+    <partial name="_RefreshQueue" model="Model.Queue" />
+    <section class="hm-card hm-stack" aria-labelledby="dev-bets">
+        <div>
+            <h3 id="dev-bets">@DashboardIcons.Render("coin")@T["Dev_Bets"]</h3>
+            <p class="hm-help">@T["Dev_BetsLead"]</p>
+        </div>
+        @if (Model.Bets.Count == 0)
+        {
+            <p class="hm-empty-note">@T["Dev_NoBets"]</p>
+        }
+        else
+        {
+            <div class="hm-queue__wrap">
+                <table class="hm-queue__table">
+                    <thead><tr><th scope="col">@T["Dev_Series"]</th><th scope="col">@T["Dev_Start"]</th><th scope="col">@T["Dev_Bettors"]</th><th scope="col">@T["Dev_Staked"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var series in Model.Bets.GroupBy(bet => (bet.Game, bet.MatchId)))
+                        {
+                            var first = series.First();
+                            bool late = first.BeginAt is { } begin && begin < DateTimeOffset.UtcNow;
+                            <tr>
+                                <td><b>@first.MatchName</b> <small class="hm-subtle">#@series.Key.MatchId</small></td>
+                                <td>@At(first.BeginAt) @if (late) { <span class="hm-badge hm-badge--warn">@T["Dev_Started"]</span> }</td>
+                                <td>@series.Select(bet => bet.UserId).Distinct().Count()</td>
+                                <td>@series.Sum(bet => bet.Amount).ToString("N0", culture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>
+
+<div class="hm-stack hm-dev" id="limits" data-group-panel="limits">
+    <section class="hm-card hm-stack" aria-labelledby="dev-limits">
+        <div>
+            <h2 id="dev-limits">@DashboardIcons.Render("sliders", cssClass: "hm-heading-icon")@T["Dev_Limits"]</h2>
+            <p class="hm-help">@T["Dev_LimitsLead"]</p>
+        </div>
+        <div class="hm-queue__wrap">
+            <table class="hm-queue__table">
+                <thead><tr><th scope="col">@T["Dev_Area"]</th><th scope="col">@T["Dev_Limit"]</th><th scope="col">@T["Dev_Value"]</th><th scope="col">@T["Dev_Note"]</th></tr></thead>
+                <tbody>
+                    @foreach (var limit in Model.Limits)
+                    {
+                        <tr><td>@limit.Area</td><td>@limit.Name</td><td><b>@limit.Value</b></td><td class="hm-subtle">@limit.Note</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="hm-stack hm-dev" id="members" data-group-panel="members">
+    <section class="hm-card hm-stack" aria-labelledby="dev-members">
+        <div>
+            <h2 id="dev-members">@DashboardIcons.Render("users", cssClass: "hm-heading-icon")@T["Dev_Members"]</h2>
+            <p class="hm-help">@T["Dev_MembersLead"] <a href="/settings/@g/members">@T["Dev_PlaySettings"]</a></p>
+        </div>
+        <form class="hm-row" method="get" action="/dev/@g#members" role="search">
+            <input class="hm-input" type="search" name="q" value="@Model.Search" placeholder="@T["Dev_FindMember"]" aria-label="@T["Dev_FindMember"]">
+            <button class="hm-btn hm-btn--ghost" type="submit">@DashboardIcons.Render("search")@T["Dev_Find"]</button>
+        </form>
+        <ul class="hm-dev__members">
+            @foreach (var person in Model.Members)
+            {
+                <li class="hm-dev__member">
+                    <span class="hm-dev__who"><partial name="_Avatar" model="new AvatarModel(person.Profile, person.Profile.DisplayName, true)" />
+                        <span><b>@person.Profile.DisplayName</b><small class="hm-subtle">@person.Profile.Username · Steam: @person.SteamAccounts</small></span></span>
+                    <form class="hm-dev__form" method="post" asp-antiforgery="false" action="/dev/@g/members/@person.Profile.Id">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="q" value="@Model.Search">
+                        <label>@T["Dev_Currency"]
+                            <select class="hm-input hm-input--sm" name="currency">
+                                @foreach (var currency in InventoryPage.Currencies)
+                                {
+                                    <option value="@currency" selected="@(currency == person.Currency)">@InventoryPage.Code(currency)</option>
+                                }
+                            </select>
+                        </label>
+                        <label class="hm-check"><input type="checkbox" name="shared" value="true" checked="@person.Shared">@T["Dev_Shared"]</label>
+                        <a class="hm-btn hm-btn--ghost hm-btn--sm" href="/inventory/@g/@person.Profile.Id">@T["Dev_OpenInventory"]</a>
+                        <button class="hm-btn hm-btn--sm" type="submit">@T["Save"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </section>
+</div>

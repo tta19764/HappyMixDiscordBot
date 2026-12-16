@@ -21,6 +21,8 @@ Remove-Item Env:Discord__Token, Env:PandaScore__Token, Env:Dashboard__ClientSecr
 $env:DOTNET_ENVIRONMENT = 'Preview'
 $env:ASPNETCORE_ENVIRONMENT = 'Preview'
 $env:ASPNETCORE_URLS = "http://localhost:$Port"
+# The sample admin (Oleh Kovalenko) is a bot owner, so the developer page can be tried.
+$env:Dashboard__OwnerIds__0 = '900000000000000101'
 Write-Host "HappyMix preview: http://localhost:$Port/preview"
 Push-Location $bot
 try { dotnet 'bin/Debug/net10.0/HappyMix.Bot.dll' } finally { Pop-Location }

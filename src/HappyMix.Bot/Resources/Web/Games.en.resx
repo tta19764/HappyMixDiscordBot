@@ -144,4 +144,6 @@
 <data name="Players_Err_RiotAlreadyYours" xml:space="preserve"><value>That Riot account is already linked.</value></data>
 <data name="Players_Err_RiotTaken" xml:space="preserve"><value>Someone else has linked that Riot account.</value></data>
 <data name="Players_Err_RiotNotLinked" xml:space="preserve"><value>That Riot account isn’t linked to you.</value></data>
+<data name="Games_TabGames" xml:space="preserve"><value>Games</value></data>
+<data name="Games_TabAccounts" xml:space="preserve"><value>Accounts</value></data>
 </root>

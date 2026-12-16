@@ -2384,3 +2384,23 @@ for (const chart of document.querySelectorAll("[data-chart]")) {
     addEventListener("scroll", closeBets, { passive: true });
     addEventListener("keydown", (event) => { if (event.key === "Escape") closeBets(); });
 })();
+
+// Inventory item filters: a ticked tag or a changed list applies at once (typed text waits for Apply or Enter); long tag
+// lists can be searched; on small screens the filters start folded.
+for (const form of document.querySelectorAll("form[data-autosubmit]")) {
+    form.addEventListener("change", event => {
+        const field = event.target;
+        if (field.matches("[data-no-autosubmit], input[type=search], input[inputmode=decimal]")) return;
+        form.requestSubmit();
+    });
+}
+for (const input of document.querySelectorAll("[data-facet-find]")) {
+    const list = input.parentElement.querySelector(".hm-facet__values");
+    input.addEventListener("input", () => {
+        const text = input.value.trim().toLowerCase();
+        for (const item of list.children) item.hidden = text !== "" && !item.dataset.facetValue.includes(text);
+    });
+    input.addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
+}
+if (window.matchMedia("(max-width: 1100px)").matches)
+    for (const filters of document.querySelectorAll("details[data-filters]")) filters.open = false;

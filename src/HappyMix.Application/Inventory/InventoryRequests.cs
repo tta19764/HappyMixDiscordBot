@@ -23,6 +23,9 @@ public sealed record PriceWatchView(PriceWatch Watch, MarketPrice? Price, string
 public sealed record InventoryView(ulong MemberId, bool IsOwner, bool Shared, IReadOnlyList<InventoryAccount> Accounts, InventoryValue Value,
     IReadOnlyList<InventorySnapshot> History, IReadOnlyList<PriceWatchView> Watches, InventoryCurrency Currency, ExchangeRates? Rates)
 {
+    /// <summary>Item and tag names in the page language; the items in <see cref="Value"/> already carry their names and tags.</summary>
+    public ItemCatalog Catalog { get; init; } = ItemCatalog.Empty;
+
     public decimal? Change(int days) => InventoryValuation.Change(History, days);
     public DateTimeOffset? CheckedAt => Accounts.SelectMany(account => account.Scans).Select(scan => (DateTimeOffset?)scan.CheckedAt).Max();
 }
@@ -35,8 +38,17 @@ public sealed record InventoryBoardEntry(ulong UserId, decimal Cs2, decimal Dota
 
 /// <summary>
 /// The inventory page of <paramref name="MemberId"/>: the member always sees it, others only when the member shares it.
+/// Names are in <paramref name="Language"/> ("en", "uk" or "ru") where Steam gave them.
 /// </summary>
-public sealed record GetInventoryQuery(ulong ViewerId, ulong MemberId) : IQuery<InventoryView>;
+public sealed record GetInventoryQuery(ulong ViewerId, ulong MemberId, string Language = "en") : IQuery<InventoryView>;
+
+/// <summary>
+/// Every kind of item seen in a linked inventory, with prices (US dollars), pictures, tags and names in the page
+/// language: what price alerts are picked from. Item names only, never who holds them.
+/// </summary>
+public sealed record ItemPicker(IReadOnlyList<ValuedItem> Items, ItemCatalog Catalog);
+
+public sealed record GetItemPickerQuery(string Language = "en") : IQuery<ItemPicker>;
 
 /// <summary>Members among <paramref name="MemberIds"/> who share their value, most valuable first.</summary>
 public sealed record GetInventoryBoardQuery(IReadOnlyCollection<ulong> MemberIds) : IQuery<IReadOnlyList<InventoryBoardEntry>>;
@@ -62,10 +74,23 @@ public sealed record PriceAlert(PriceWatch Watch, decimal Price, string? Icon);
 /// </summary>
 public sealed record RefreshInventoriesCommand : ICommand<IReadOnlyList<PriceAlert>>;
 
+/// <summary>An inventory waiting for a read: whose Steam account, which game, and when it was last read (and how).</summary>
+public sealed record QueuedScan(string SteamId, ulong UserId, InventoryGame Game, DateTimeOffset? CheckedAt, InventoryStatus? Status);
+
+/// <summary>
+/// What the Steam refresh will do next, in its order: inventories to read and prices to ask, with how many of each it
+/// does per run; <see cref="Mine"/> marks the viewer's items.
+/// </summary>
+public sealed record RefreshPlan(IReadOnlyList<QueuedScan> Scans, IReadOnlyList<QueuedPrice> Prices, int ScansPerRun, int PricesPerRun,
+    IReadOnlySet<(InventoryGame Game, string MarketHashName)> Mine, ItemCatalog Catalog, int Priced);
+
+/// <summary>The refresh queue; <paramref name="ViewerId"/>'s own items are marked.</summary>
+public sealed record GetRefreshPlanQuery(ulong ViewerId, string Language = "en") : IQuery<RefreshPlan>;
+
 internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore players, ISteamMarket market, IExchangeRateSource exchange, IClock clock) :
-    IQueryHandler<GetInventoryQuery, InventoryView>, IQueryHandler<GetInventoryBoardQuery, IReadOnlyList<InventoryBoardEntry>>,
+    IQueryHandler<GetInventoryQuery, InventoryView>, IQueryHandler<GetInventoryBoardQuery, IReadOnlyList<InventoryBoardEntry>>, IQueryHandler<GetItemPickerQuery, ItemPicker>,
     ICommandHandler<SetInventorySharingCommand>, ICommandHandler<SetInventoryCurrencyCommand>, ICommandHandler<AddPriceWatchCommand>, ICommandHandler<RemovePriceWatchCommand>,
-    ICommandHandler<RefreshInventoriesCommand, IReadOnlyList<PriceAlert>>
+    ICommandHandler<RefreshInventoriesCommand, IReadOnlyList<PriceAlert>>, IQueryHandler<GetRefreshPlanQuery, RefreshPlan>
 {
     private static readonly ErrorDescriptor Hidden = new("Inventory.Hidden", "Inv_Hidden");
     private static readonly ErrorDescriptor BadName = new("Inventory.Name", "Inv_WatchBadName");
@@ -89,13 +114,27 @@ internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore 
         var watches = owner ? await store.WatchesAsync(query.MemberId, cancellationToken) : [];
         var priceOf = prices.ToDictionary(price => (price.Game, price.MarketHashName));
         var iconOf = owner ? await IconsAsync(items, cancellationToken) : new Dictionary<(InventoryGame, string), string>();
+        var catalog = await store.CatalogAsync(query.Language, cancellationToken);
+        var value = InventoryValuation.Value(items, prices);
         return Result.Success(new InventoryView(query.MemberId, owner, shared,
             accounts.Select(account => new InventoryAccount(account, scans.Where(scan => scan.SteamId == account.SteamId).ToArray())).ToArray(),
-            InventoryValuation.Value(items, prices), history,
+            value with { Items = value.Items.Select(item => item.In(catalog)).ToArray() }, history,
             watches.OrderBy(watch => watch.MarketHashName, StringComparer.CurrentCultureIgnoreCase)
                 .Select(watch => new PriceWatchView(watch, priceOf.GetValueOrDefault((watch.Game, watch.MarketHashName)),
                     iconOf.GetValueOrDefault((watch.Game, watch.MarketHashName)))).ToArray(),
-            await store.CurrencyAsync(query.ViewerId, cancellationToken), await store.RatesAsync(cancellationToken)));
+            await store.CurrencyAsync(query.ViewerId, cancellationToken), await store.RatesAsync(cancellationToken)) { Catalog = catalog });
+    }
+
+    public async Task<Result<ItemPicker>> Handle(GetItemPickerQuery query, CancellationToken cancellationToken)
+    {
+        var catalog = await store.CatalogAsync(query.Language, cancellationToken);
+        var prices = (await store.PricesAsync(cancellationToken)).ToDictionary(price => (price.Game, price.MarketHashName), price => price.Price);
+        var icons = await store.IconsAsync(cancellationToken);
+        var items = (await store.KnownItemsAsync(cancellationToken))
+            .Select(item => new ValuedItem(item.Game, item.MarketHashName, item.Name, item.IconUrl ?? icons.GetValueOrDefault((item.Game, item.MarketHashName)), 1,
+                item.Marketable, item.Marketable ? prices.GetValueOrDefault((item.Game, item.MarketHashName)) : null).In(catalog))
+            .ToArray();
+        return Result.Success(new ItemPicker(items, catalog));
     }
 
     /// <summary>Known item pictures: from inventories first, then from market lookups (an empty one means none).</summary>
@@ -166,6 +205,27 @@ internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore 
         return Result.Success();
     }
 
+    public async Task<Result<RefreshPlan>> Handle(GetRefreshPlanQuery query, CancellationToken cancellationToken)
+    {
+        var now = clock.UtcNow;
+        var accounts = await players.ListVerifiedSteamAsync();
+        var ids = accounts.Select(account => account.SteamId).Distinct(StringComparer.Ordinal).ToArray();
+        var owner = accounts.GroupBy(account => account.SteamId, StringComparer.Ordinal).ToDictionary(group => group.Key, group => group.First().UserId, StringComparer.Ordinal);
+        var scanned = (await store.ScansAsync(ids, cancellationToken)).ToDictionary(scan => (scan.SteamId, scan.Game));
+        var scans = ids.SelectMany(id => InventoryValuation.Games.Select(game => (Id: id, Game: game, Scan: scanned.GetValueOrDefault((id, game)))))
+            .Where(item => InventoryValuation.ScanDue(item.Scan, now))
+            .OrderBy(item => item.Scan?.CheckedAt ?? DateTimeOffset.MinValue)
+            .Select(item => new QueuedScan(item.Id, owner[item.Id], item.Game, item.Scan?.CheckedAt, item.Scan?.Status)).ToArray();
+        var items = await store.ItemsAsync(ids, cancellationToken);
+        var prices = await store.PricesAsync(cancellationToken);
+        var mineIds = accounts.Where(account => account.UserId == query.ViewerId).Select(account => account.SteamId).ToHashSet(StringComparer.Ordinal);
+        var mine = items.Where(item => mineIds.Contains(item.SteamId)).Select(item => (item.Game, item.MarketHashName))
+            .Concat((await store.WatchesAsync(query.ViewerId, cancellationToken)).Select(watch => (watch.Game, watch.MarketHashName))).ToHashSet();
+        var queue = InventoryValuation.PriceQueue(items, await store.WatchesAsync(null, cancellationToken), prices, now);
+        return Result.Success(new RefreshPlan(scans, queue, InventoryValuation.ScansPerRun, InventoryValuation.PricesPerRun, mine,
+            await store.CatalogAsync(query.Language, cancellationToken), prices.Count(price => price.Price is not null)));
+    }
+
     public async Task<Result<IReadOnlyList<PriceAlert>>> Handle(RefreshInventoriesCommand command, CancellationToken cancellationToken)
     {
         var now = clock.UtcNow;
@@ -181,17 +241,54 @@ internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore 
         await store.ForgetAccountsAsync(ids, cancellationToken);
 
         // Inventories: never read first, then the oldest reads.
+        bool limited = false;
         var scans = (await store.ScansAsync(ids, cancellationToken)).ToDictionary(scan => (scan.SteamId, scan.Game));
         var dueScans = ids.SelectMany(id => InventoryValuation.Games.Select(game => (Id: id, Game: game, Scan: scans.GetValueOrDefault((id, game)))))
             .Where(item => InventoryValuation.ScanDue(item.Scan, now))
             .OrderBy(item => item.Scan?.CheckedAt ?? DateTimeOffset.MinValue).Take(InventoryValuation.ScansPerRun).ToArray();
         foreach (var (id, game, _) in dueScans)
         {
-            var read = await market.GetInventoryAsync(id, game, cancellationToken);
+            var read = await market.GetInventoryAsync(id, game, "en", cancellationToken);
             if (read.RateLimited)
+            {
+                limited = true;
                 break;
+            }
             await store.SaveScanAsync(new InventoryScan(id, game, read.Status, now, read.Items.Sum(item => item.Count)),
                 read.Status == InventoryStatus.Failed ? null : read.Items, cancellationToken);
+            if (read.Status == InventoryStatus.Ok)
+                await store.SaveCatalogAsync(game, "en", read.Items, read.TagNames, cancellationToken);
+        }
+
+        // Item and tag names in Ukrainian and Russian, with the reads left over: only accounts holding items with no name
+        // in that language yet, each at most every 12 hours.
+        int spare = limited ? 0 : InventoryValuation.ScansPerRun - dueScans.Length;
+        if (spare > 0)
+        {
+            var languageScans = await store.LanguageScansAsync(cancellationToken);
+            var verified = ids.ToHashSet(StringComparer.Ordinal);
+            foreach (string language in InventoryValuation.Languages)
+            {
+                foreach (var (id, game) in (await store.UntranslatedAsync(language, cancellationToken))
+                             .Where(account => verified.Contains(account.SteamId)
+                                 && (!languageScans.TryGetValue((account.SteamId, account.Game, language), out var at) || now - at >= InventoryValuation.ScanAge))
+                             .OrderBy(account => languageScans.TryGetValue((account.SteamId, account.Game, language), out var at) ? at : DateTimeOffset.MinValue)
+                             .Take(spare).ToArray())
+                {
+                    var read = await market.GetInventoryAsync(id, game, language, cancellationToken);
+                    if (read.RateLimited)
+                    {
+                        spare = 0;
+                        break;
+                    }
+                    if (read.Status == InventoryStatus.Ok)
+                        await store.SaveCatalogAsync(game, language, read.Items, read.TagNames, cancellationToken);
+                    await store.SaveLanguageScanAsync(id, game, language, now, cancellationToken);
+                    spare--;
+                }
+                if (spare <= 0)
+                    break;
+            }
         }
 
         // Prices: alerts' items first.
