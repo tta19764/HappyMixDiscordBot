@@ -205,4 +205,20 @@
             }
         </ul>
     }
+    @if (stats.Game == StatsGame.Dota2 && stats.Cards.Where(card => card.Dota is not null && card.DotaProfile is null).ToArray() is { Length: > 0 } withoutData)
+    {
+        @* Shown accounts OpenDota gave no card for (main or twink), with why, so a sharing member doesn't just go missing. *@
+        <div class="hm-srvstats__missing">
+            <h3 class="hm-stats__account">@T["Features_MembersNoData"]</h3>
+            <ul class="hm-srvstats__notes">
+                @foreach (var card in withoutData.OrderBy(card => Model.Names.Name(card.UserId, Localize), StringComparer.CurrentCultureIgnoreCase))
+                {
+                    <li>
+                        <b>@Name(card.UserId, card.Label ?? card.SteamId, stats.Cards.Count(other => other.UserId == card.UserId))</b>
+                        <small>@(card.IsMain ? "" : T["Features_MembersTwink"].Value + " · ")@T[card.Dota!.Status == StatsStatus.Error ? "Stats_ErrorDota" : "Features_MembersNoDotaData"]</small>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
 </div>

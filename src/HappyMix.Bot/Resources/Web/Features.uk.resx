@@ -375,4 +375,7 @@
 <data name="Feature_items" xml:space="preserve"><value>Предмети й ціни</value></data>
 <data name="Features_MembersLeadCs2" xml:space="preserve"><value>Усі на сервері, хто ділиться ігровою статистикою: {0}. Дані CS2 беруться з FACEIT за прив'язаним акаунтом Steam кожного учасника. Відкрийте учасника, щоб побачити його мапи.</value></data>
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчів</value></data>
+<data name="Features_MembersNoData" xml:space="preserve"><value>Діляться, але картки Dota 2 ще немає</value></data>
+<data name="Features_MembersTwink" xml:space="preserve"><value>твінк</value></data>
+<data name="Features_MembersNoDotaData" xml:space="preserve"><value>OpenDota не має рангу й рейтингових матчів за останні 90 днів для цього акаунта, або в Dota 2 вимкнено «Expose Public Match Data». Він з'явиться після рейтингового матчу з увімкненим налаштуванням.</value></data>
 </root>
