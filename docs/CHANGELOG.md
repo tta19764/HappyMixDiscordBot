@@ -1,0 +1,369 @@
+# HappyMix release history
+
+Every release, newest first, with the technical details behind it (pages, commands, settings, migrations). The
+member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
+Russian). Some patch versions only fixed a release and have no section here.
+
+## v0.2.13 game item search, translations and tabs
+
+- Steam inventory reads keep each item kind's tags (`ItemTags`) and what Steam calls them (`ItemTagNames`). Spare reads of a refresh (what's left of `ScansPerRun`) fetch inventories in Ukrainian and Russian (`l=ukrainian` / `l=russian`) for item names (`ItemNames`) and tag names, at most every 12 hours per account (`InventoryLanguageScans`). Migration `AddItemCatalog` makes every inventory due again, so tags fill in.
+- `ItemSearch` gives each game the Steam Market's facets (Dota 2: Hero, Rarity, Quality, Type, Slot; CS2: Type, Weapon, Exterior, Quality, Rarity, ItemSet): values in one facet are OR, facets are AND, and counts follow the other picks. Search matches the start of words, so "ak" finds AK-47 and not StatTrak.
+- The Inventory page is split into routes: `/inventory/{guild}` (overview), `/items`, `/items/dota-2`, `/items/cs2`, `/alerts/{game}`, `/accounts`, `/board`, and the same under `/{member}` for shared inventories. `ItemQuery` holds an item list's state (`sort`, `q`, `show`, `min`, `hide`, `t`, `per`, `page`); links keep it, and it is remembered in a cookie per list (`clear=1` forgets it). Numbered pages, "go to page", 24/48/96 per page.
+- Price alerts: `GetItemPickerQuery` lists every item kind seen in any linked inventory (names only), with the game facets; alerts' targets can be changed in the list. Forms return to the page they were sent from (`back`).
+- Steam's market pages are rendered on its servers now (the JSON `market/listings/…/render`, `market/search/render` and `market/appfilters` answer "Page Not Found"), so alert item pictures come from the first `economy/image` on the listing page.
+- Game features: Dota 2 and CS2 have an "Items & prices" tab linking to their item search. My games is split into tabs (Games, What I play, Accounts, Stats); old `#accounts` / `#stats` links still open the right tab.
+- Home: summary tiles (voice, next event, coins, Steam value), one card per area, pages grouped as in the side menu; group links stretch across the card and show Watchlist, Stats and Live only when the group uses them (`HomePage.TabsOf`).
+- Refresh queue: `GetRefreshPlanQuery` / `InventoryValuation.PriceQueue` list what the Steam refresh does next (alerts, never priced, older than a day); shown at `/inventory/{guild}/queue`.
+- Developer page `/dev/{guild}` for `Dashboard:OwnerIds`: Quartz jobs with last and next runs and "Run now", the refresh and bet queues, the API limits the bot keeps to, and members' inventory currency and sharing, changeable for them. The preview makes its sample admin an owner.
+- Coins: the job's steps run on their own (one failing no longer stops the rest); appeal notes and the /buy and /play questions are passed as templates (`NotificationText.Template`), which fixes the crash that kept every bet unpaid. Bets follow a series put off to a later start and are refunded `CoinRules.SettleTimeout` (3 days) after a start that never finished.
+
+## v0.2.12 inventory sorting, filters and pages
+
+- `InventoryValuation.Sort` orders the Inventory item list: `value` (default, total), `price` (one item), `count`, `name`, `cheap`. Unknown prices go last; items that can't be sold come first in `cheap`.
+- `InventoryValuation.Filter` narrows it by game, name search (shown or market name), state (`Shows`: all, priced, unpriced, unsellable), a lowest price each (typed in the shown currency, compared in USD) and `hideUnsellable`.
+- `/inventory/{guild}` and `/inventory/{guild}/{member}` take `game`, `sort`, `q`, `show`, `min`, `hide` and `page`; `InventoryPage.ItemsLink` keeps them all, and a new filter or order goes back to page 1.
+- The 60-item cap is gone: `InventoryPage.PageSize` is 50 with the shared `hm-pager`; out-of-range pages clamp.
+
+## v0.2.11 Steam inventory value and price alerts
+
+- Inventory page (`/inventory/{guild}`, Me group; `/inventory/{guild}/{member}` for members who share): CS2 (730) and Dota 2 (570) items of every verified Steam account of the member (twinks included) priced from the Steam Community Market, with item pictures, per-game totals, day/week/month change, a daily value chart, items list, account read states and the server board of sharing members.
+- `SteamMarket` reads `steamcommunity.com/inventory/{id}/{app}/2` (up to 3 pages of 2000), `market/priceoverview` (`currency=1`, lowest listing, else median) and `market/listings/{app}/{name}/render` (pictures of alert items nobody holds). Calls are spaced (5 s inventories, 4 s market) and paused 15 minutes after a 429.
+- `SteamInventoryJob` (every 10 minutes) sends `RefreshInventoriesCommand`: up to 6 due inventory reads (12 h, 1 h after a failure), 20 due prices (alert items after 1 h first, then never priced, then older than 24 h) and 5 picture lookups; saves each member's value for the UTC day and returns price alerts.
+- Currencies: USD, EUR, UAH per member (`SetInventoryCurrencyCommand`, POST `/inventory/{guild}/currency`). Prices stay in USD; `NbuExchangeRates` reads bank.gov.ua rates at most twice a day and the page converts. Alert targets keep the currency they were set in.
+- Price alerts (`AddPriceWatchCommand`, up to 25, POST `/inventory/{guild}/watch`, `/watch/remove`): a DM with an embed (item picture, market link) and a `PriceAlert` bell notice once the price is at or under the target; armed again after the price goes back above it.
+- Sharing (`SetInventorySharingCommand`, POST `/inventory/{guild}/share`): off by default; others get a redirect while it's off. Alerts are never shown to others.
+- Migration `AddSteamInventory`: `InventoryScans`, `InventoryItems`, `MarketPrices` (cents), `InventorySnapshots`, `InventoryUsers`, `ExchangeRates`, `ItemIcons`, `PriceWatches`.
+- Preview: `PreviewSteamMarket` answers inventories, prices, listings and NBU rates from a made-up catalog; pictures at `/preview/items/{n}.svg`; seeded 45 days of values, a private inventory, an unproven twink, three sharing members and two alerts (one already under target, so the first run DMs the preview outbox).
+
+## v0.2.10 voice heat map and suggested hours
+
+- `VoiceHabitTracker` (hosted, with activity tracking on) samples voice channels every minute: weight 1 with another unmuted person, playing or streaming; 0.5 alone and quiet; 0 in the member's "I work in voice" hours, deafened or in the AFK channel. `VoiceSampler` holds muted minutes and drops them after `VoiceHabits.MuteGrace` = 30 minutes. Minutes go to `VoiceHours` (migration `AddVoiceHabits`, also `VoiceWorkHours` and `VoiceSuggestions`) through `IVoiceHabitStore`.
+- `VoiceHabits.Pattern`: 168 hourly cells averaged over 8 weeks; consistent after 14 days, 5 hours and similar last two weeks. `Compare` flags a mismatch when over 40% of voice time is outside the weekly hours or over 80% of those hours go unused; `Suggest` turns usual hours into weekly ranges.
+- Availability page (Weekly): `_VoiceHabits` with the heat map, the suggestion card (POST `/availability/{guild}/voice/apply`, `/dismiss`) and work hours (`/voice/work`, `/voice/work/remove`). `/availability/{guild}/voice/{member}` shows someone's map to admins, or to everyone once consistent.
+- `BoardRows.Build` adds `AvailabilitySource.Voice` tentative ranges for members with a consistent pattern and no hours of their own (group boards and Members availability).
+- `VoiceHabitsJob` (every 6 hours) sends one `VoiceSuggestion` bell notice per mismatch, again only 30 days later, and prunes old minutes.
+- Preview: seeded voice hours for Oleh, Dmytro and Anna.
+
+## v0.2.9 /guest-invite, bets settled in turn, older LoL matches
+
+- `GuestInviteModule` (`/guest-invite`, administrators): `uses` (1, 5, 10, 0 = no limit), `expires` (1, 24, 168 hours) and `channel` (default: the current one) as choices; it calls `NewcomerWatcher.CreateInviteAsync` like the dashboard and answers only the admin.
+- `SettleBetsCommand` takes due series in turn (`CoinRules.InTurn`: up to 10 per run, starting point moves every 5 minutes), so unsettleable series no longer starve newer ones. `PandaScoreTeamHistory.GetMatchAsync` falls back to `{game}/matches?filter[id]=` when the single-series call is refused, and logs it.
+- `RiotDirectory` also reads every saved match without players (not only the latest 10 ids), so matches saved before v0.2.8 get their players on the next refresh.
+
+## v0.2.8 whole LoL matches, Members tab, ARAM players
+
+- `LolMatch.Players` keeps every `LolPlayer` of a match (Riot ID, champion, KDA, CS, damage, gold, vision, items); `RiotJson.Match` reads all participants, and `RiotDirectory` reads saved matches without players once more. `_LolMatchPlayers` shows both teams on the LoL page and in group games together.
+- `GetServerStatsQuery` (Dota 2 or LoL) lists the shown accounts of every sharing server member; `_ServerStats` is the Members tab on `/game-features/{guild}/dota-2` and `/league-of-legends`, each row opening to `_DotaGames` or `_LolMatches`. The sharing texts now say the server sees shared stats.
+- ARAM label: `LolStats.AramGames` / `IsAramPlayer` (any ARAM, queue 450, in the last `AramWindow` = 10 matches) for linked accounts. `FindAramPlayersCommand` (POST `/game-features/{guild}/league-of-legends/aram`, `/groups/{guild}/{group}/stats/aram`) asks Riot about a match's other players (`IRiotDirectory.CountAramAsync`: latest ids vs ARAM ids, two calls), keeps answers a day in `LolAramChecks` (migration `AddLolAramChecks`) and stays under `AramPlayersPerWindow` = 30 players per 2 minutes.
+- Preview: matches have ten named players, the queue filter is answered, and Dota 2 cards are seeded for five members.
+
+## v0.2.7 League of Legends stats
+
+- Riot accounts (`RiotAccounts` table, migration `AddRiotAccounts`, `IRiotAccountStore`, `RiotAccountRequests.cs`): up to `LolStats.MaxAccounts` = 5 per person, Riot ID + server (15 platforms in `LolStats.Regions`), main account and per-account visibility.
+- `RiotDirectory` reads `Riot:ApiKey` (env `Riot__ApiKey`) and calls account-v1, summoner-v4, league-v4, champion-mastery-v4 and match-v5; champion names come from Data Dragon. Without a key, linking is off. Cards are cached in `GameStatsCache` with `Game = Lol` (the puuid in `SteamId`), keep the last 20 matches and refresh with the Steam cards.
+- Dashboard: My games has Steam / Riot Games / Discord account tabs and a Dota 2 / CS2 / LoL stats switcher; `/game-features/{guild}/league-of-legends` (`LeagueOfLegends.cshtml`) has stats, matches and mastery tabs; groups show `_GroupLolStats` beside the Dota 2/CS2 panel.
+- `SetStatsAccountsCommand` with no Steam account picked keeps sharing on while a Riot account is shown.
+- Preview: `PreviewRiot` fakes the Riot API; `PreviewSeeder` adds the "League five" group and LoL to "Dota squad".
+
+## v0.2.6 no negative coins, many bets, coin votes, penalty appeals, guest invites
+
+- Migration `ZeroNegativeCoins` adds one `adjust` entry per negative balance; `ICoinStore.TakeUpToAsync` takes `MIN(amount, balance)` in one INSERT, so penalties never go below zero (`PenalizeCommand` returns what was taken).
+- `ManyBetsPerSeries` replaces the one-bet index; `CoinRules.Odds` (pool ÷ backed) shows on the Esports page and bracket. `DiscordMatchAnnouncementPublisher` lists bets in starting posts and winners/losers/returns in result posts (capped at 960 characters).
+- Coin votes (`Polls.CoinVotes`, `PollBoosts`): `BoostPollVoteCommand` sells up to `MaxExtraVotes` = 5 extra votes; price `VotePrice` = max(10, 5 × voice per hour), total cost price × n². Coin votes and appeals post as the bot's card (not a native poll); coin vote cards add a `poll:boost` menu.
+- Appeals (`CoinAppeals`, `AppealRequests.cs`): an `Appeal` poll for the admins minus both sides, posted in the penalty channel; `CoinsJob` resolves it once everyone voted or after 24 h (overturned: refund + same penalty for the giver; upheld: same penalty again; tie: nothing).
+- Guest invites (`TemporaryInvites`, `Newcomers.WaitForVoice`): `NewcomerWatcher.CreateInviteAsync`; on join, `TemporaryInvites.Used` compares invite use counts (needs Manage Server); the guest is temporary at once and kept until they have been in voice and left it.
+
+## v0.2.5 bracket bet form on top
+
+- Each `.hm-bk__match` is its own stacking layer (`z-index: 1`), so a later series (the third place match under the grand final) covered an open bet form; the series or third place block holding an open `details.hm-bk__bet` now gets `z-index: 60`.
+
+## v0.2.4 episode notice choices, Liquipedia-style bracket, bets in the bracket
+
+- `WatchDelivery` (one row per person; no row: defaults): `EpisodeDeliveryMode` for group lists (`GroupChannel`: one post in the group's notification channel from `PollMessages.GroupChannelAsync`, mentioning only those who chose it; `Dm`; `Off`) and `PersonalEpisodeMode` for the personal list (`Bell`, `DmAndBell`, `Off`). Everyone not off also gets the bell notice; a personal list's bell goes to the server the choice was saved in. `POST /profile/{guild}/episode-notices` (`personal=true` for the personal list).
+- `BracketLayout` places each series at the middle of the winners that feed it (walking back from the grand final) and gives third place matches their own part. `_Bracket` draws columns with header bars; `dashboard.js` draws the lines (`data-match`, `data-prev`) and opens the bet form (`position: fixed`). `POST /esports/{guild}/bet` takes series outside the week from `IEsportsTeamHistory.GetMatchAsync` and a local `returnUrl`.
+- `PreviewSeeder` fills each part (groups, events, watchlists, coins, activity) only when missing.
+
+## v0.2.3 Home, coins, episode notices, bracket, local preview
+
+- `/home/{guild}` (`DashboardHome`): the member's groups first (voice, next event, watchlist, `HomePage.GroupTabs` links), then esports this week, then server-wide pages. First in the Community side group; the server picker links there.
+- Coins (`ICoinStore`, `CoinRules`, `CoinsJob` every 5 minutes): pay for mic-on voice time and messages, hourly role rentals (`CoinRoles`), pari-mutuel esports bets settled from PandaScore results, admin penalties posted to the penalty channel. Pages `/coins/{guild}?tab=` and Settings → Coins.
+- Episode notices (`WatchNotify`, `WatchSent`, `WatchReleasesJob` every 30 minutes): TVmaze and AniList airing dates; DMs for personal lists and a bell notice for group lists, after the list's delay and at its time.
+- Esports bracket from PandaScore `tournaments/{id}/brackets`; member cards show last time in voice; games outside Steam use Discord's application icon. Members opens on Overview (`?tab=availability` for availability).
+- Local preview (`tools/preview.ps1`, see Run locally): `PreviewMode` swaps Discord.Net's REST and gateway for in-process fakes (`FakeDiscordRest`, `FakeDiscordGateway`, `PreviewWorld`), PandaScore for `PreviewPandaScore`, and `PreviewSeeder` fills `data/preview.db`. `PreviewDiscordTests` keeps the fakes working with Discord.Net updates.
+
+## v0.2.2 side panel groups, Settings tabs, texts per area
+
+- `SideNavOrder.Groups`: Community, Games, Me and Admin (admins only), each a `<details data-side-group>` remembered in localStorage and opened when it holds the page shown. `SideNavOrder.Move` swaps only within a group; the `hm_nav` cookie keeps working.
+- Settings tabs (`_SettingsTabs`): General and Esports are panels of one form (`?tab=`, a hidden `tab` field; `dashboard.js` switches in place and opens the panel holding a linked field); Members is `/settings/{guild}/members` with the regulars switches and the member settings list. `/member-settings/{guild}` redirects there.
+- Dashboard texts are one resource file per area and language (`DashboardText.Areas`); `DashboardStringLocalizer` reads them all. Tests check every area has three files, each key sits in one area and every `T["…"]` in a view exists.
+
+## v0.2.1 regulars, membership page, members overview, member settings
+
+- `Regulars` (guild, user, who marked, when) and `MembershipSettings` (`LeaderboardRegularsOnly`, `RegularsFirst`). `GetMembershipQuery` gives `Membership` with `Tier` (regular, member, temporary from `Newcomers`), `Rank` and `Order`; `DashboardController.OnActionExecutionAsync` loads it once per server page (`Memberships.Of`), so `_Avatar` rings regulars and lists sorted by name put them first.
+- `/newcomers/{guild}` is Membership: Queue, Regulars, Members, Temporary. `POST /members/{guild}/{user}/regular` (admins; also from the member card). Settings → Regulars posts to `/settings/{guild}/membership`. With regulars only, `LeaderboardHandlers` ranks, titles and counts top games for regulars alone.
+- Members → Overview (`?tab=overview&show=`): Discord status, role, tier, titles, game now (`PlayingNow`), voice channel.
+- Admin → Member settings (`/member-settings/{guild}`, `GetMemberSettingsQuery`): play settings, stats sharing, Steam, group Live choices, quiet time, what Discord shows and what the bot recorded. Changes only for ids in `Dashboard:OwnerIds` (or `Logs:OwnerIds`), each logged.
+
+## v0.1.30 play timeline from Steam and Discord, top games, member cards everywhere
+
+- `PlayingNow` holds one game per member, merged by `PlayTimeline.UpdateAsync` from the raw `LiveSessions` of each source: Steam wins, Discord fills in; the same game from both is one stretch from the earliest start. A Steam-only game survives one missed poll (`PlayRules.SteamGrace`, 5 minutes); `SweepPlayingJob` (5 minutes) re-reads Discord statuses and `CloseStalePlayingCommand` ends games nobody confirmed for 20 minutes at the last sighting. Ended stretches go to `GameDaily` with the sources that saw them.
+- `PlaySettings` (no row: everything on): share, Steam, Discord and hidden games. `PlayRules.NotGames` skips apps (Spotify, OBS, browsers…). My Games → What I play (`_MyPlaying`, POST `/games/{guild}/playing` and `/playing/hide`). Group Live lists every member who plays; `LiveMembership.Share` now only means "tell the group".
+- Leaderboard: game totals and the top 10 games (`ServerGamesAsync`, week and all time) include the game being played. `GameArtwork` finds small Steam pictures by name (`IGameArtLookup`, cached in `ClipGameArt` as `play:<name>`, 6 lookups per page in 3 seconds).
+- Member pictures from `_Avatar`/`_NewcomerWho` carry `data-member`; `dashboard.js` wraps them and the name after them in a `.hm-who` button that opens the member card.
+- Discord statuses need the Presence intent in the Developer Portal and `Live__DiscordPresence=true`.
+
+## v0.1.29 leaderboard, weekly titles, member card, compact side panel
+
+- `/leaderboard/{guild}` (`GetLeaderboardQuery`): week (Monday in the server zone) and all-time rankings for voice with the mic on and messages (`ActivityDaily`), game time (`GameDaily`, filled when a play session ends, at most 12 hours per session) and Dota 2 winrate (stats sharers; 5 matches a week from `PlayerMatches`, 10 overall from the cached profile). Bots and temporary members are left out.
+- `AwardWeeklyTitlesJob` (every 20 minutes) gives each week's leader a title on Sunday from 23:00 (`MemberTitles`, one per server, kind and week) and a `TitleWon` bell notice. All-time #1s hold a title live. `_Titles` shows them on the profile and on `/members/{guild}/{user}`.
+- `[data-member-card]` opens `/members/{guild}/{user}/card`: role, free now/later (availability board ranges), Discord "Playing" status, voice channel, profile link.
+- Side panel: the footer stays at the bottom (links scroll), bell/theme/language/collapse are one row of icon buttons, and the Admin group is a `<details>` remembered in localStorage.
+
+## v0.1.28 join queue, temporary members, bell and live updates
+
+- `NewcomerWatcher` (GuildMembers intent, `Newcomers:Queue`, on by default) puts every non-bot join into `Newcomers` (pending, regular, temporary, left). `/newcomers/{guild}` (Queue, Temporary) decides; temporary members are kicked at once or on leaving voice, their `ActivityDaily` rows are deleted and `ActivityTracker.Skip` ignores them. Rejoining after being temporary sets `WasTemporary`; joins from the last 3 days are caught up when a server comes online.
+- `DashboardNotices` writes bell notices (`DashboardNotices`, audience a user, `0` everyone or `1` admins, optional repeat key) and `DashboardNoticeReads` keeps each member's read position. Sources: newcomers, `NoticingEventNotifier`, `NoticingGroupNotifier`, `LiveNoticeBehavior` (votes, clip favourites), clip reposts, birthdays today, `PublishMatchStartedAsync`, and permission refusals (50013/50001) seen by `DatabaseLogWriter`.
+- `GET /live/{guild}` streams server-sent events from `LiveHub`: `hello` with the build id (tabs reload after a release, or ask if a form was typed in), `notify` (reload the bell) and `refresh` topics that reload `[data-live]` parts (newcomers, voice, events, polls, clips). Tabs close the stream while hidden.
+- Birthday reminder picks are compact chips; the old "You get reminders" line is gone.
+
+## v0.1.27 clip cards, clip reposts and checks, split activity charts
+
+- Clip cards: video with length and server-favourite tags, the game and a `⋯` menu (Outplayed, Discord message, **Post in a channel**, admin delete), sender and two `aria-pressed` favourite toggles. Birthday reminders are tiles; groups and members have different icons.
+- `POST /clips/{guild}/{clip}/repost` posts the clip through `OutplayedClipWatcher.RepostAsync` in a text channel both the member and the bot can write in (`AllowedMentions.None`, once per clip and channel per 10 minutes).
+- `CheckClipsJob` (hourly, 100 clips a run) sends `CheckClipsCommand`: each clip is checked about every 23 hours with `OutplayedMediaReader.CheckAsync` (page 404/410, video 404/410/403 mean missing). Two misses in a row set `Gone`, a later hit clears it and refreshes the video, picture and length; when at least 5 checks and 80% look missing, the run counts as an outage and hides nothing. Migration `AddClipChecks` adds `CheckedUtc`, `Misses`, `Gone`.
+- Activity: `ActivityDay` carries `MutedSeconds` and `BotMessages`; the server's daily voice adds up members' time (`ActivityDaily`) and bots' messages are those of the server's bot users. `_ActivityChart` stacks the two parts and shows the pointed day's numbers under the chart.
+- Profile lists linked accounts with pictures; the esports week list only shows the open team's matches (`EsportsWeek.For(game, teamId)`).
+
+## v0.1.26 clip library, games together by month, group pictures and birthday times
+
+- `OutplayedClipWatcher` saves Outplayed links (`OutplayedLinks`) from every text channel and thread into `OutplayedClips`, with the channel whose members may see them (`ViewChannelId`, a public thread's parent); deleted messages remove their clips, and administrators can scan the last 1,000 messages per channel.
+- `/clips/{guild}` (All, Favourites, My clips, My favourites) filters by game, sender, days in server time and order; members see clips from channels they can open. Favourites live in `ClipFavorites` (user `0` is the server's). Admin delete marks the clip `Removed` and deletes the Discord message.
+- `OutplayedMediaReader` reads og:video/og:image (outplayed.tv only) and the clip length from the MP4 movie header with range requests; `SteamGameArtLookup` finds a game's Steam picture by exact name once per game (`ClipGameArt`).
+- Games together look back 30 days and keep up to 20 per kind (`MatchRecaps.Shown`); `PlayerMatches.Kind` comes from OpenDota's lobby and mode (`players/{id}/matches?date=30`).
+- Group cards show the group picture; birthday reminders keep several times per member (`BirthdayAlerts` keyed by `DaysBefore`, quick picks or typed days 0-365, up to 10).
+- Esports: missing CS2 map details are explained on the page and PandaScore's refusal is logged.
+
+## v0.1.25 last games tab, games together by type and esports fixes
+
+- The last 20 Dota 2 games (`_DotaGames`) left the stats cards (`_DotaMore`) for their own Last games tab (`#games`) on the Dota 2 game page, one list per shared account.
+- Recent games together on a group's Dota 2 Stats tab get the same CSS-only kind chips, read from the saved match details (`MatchDetail.Ranked`, `Mode`); games without details yet show under All only.
+- `PandaScoreTeamHistory` keeps only finished series with a winner for recent results (it asks for three times as many to fill 10) and uses `scheduled_at` when `begin_at` is empty.
+
+## v0.1.24 esports page, picture window, muted time and last Dota 2 games
+
+- Esports page per game (`/esports/{guild}/{cs2|dota-2}`, side panel link `esports`): `GetEsportsTeamPageQuery` reads the followed teams and, through `IEsportsTeamHistory` (`PandaScoreTeamHistory`), the chosen team's last 10 finished series, its running and coming series and its tournaments (PandaScore tournament lists filtered by `teams`, plus the tournaments of its coming series). CS2 map names and rounds come from `csgo/matches/{id}/games`, which needs PandaScore's historical plan; a 401/403 is remembered for 6 hours and the page shows series scores and map winners. The esports week moved from the game pages to this page (`_EsportsWeek`).
+- Picture fields (`_ImagePicker`, group picture and CS2 map picture): a window to drop or choose a file, checked by extension and type (PNG, JPEG, WebP), then dragged and zoomed to a square area that is saved as WebP (or PNG) in the form's field. The server also checks the file name (`ImageNameAllowed`) besides the content. Without scripts the plain file field shows.
+- Muted voice time: `ActivityTracker` counts time members spend muted or deafened (by themselves or a moderator) in `ActivityDaily.MutedSeconds` (migration `AddActivityMuted`); shown as a column on Activity and a tile on the Profile.
+- Dota 2 cards keep the last 20 matches of every kind (`DotaProfile.Games`, one more OpenDota call per refresh) and list them with chips for ranked, unranked, Turbo and other games (CSS only).
+
+## v0.1.23 personal watch list, group pictures and birthday messages
+
+- Profile tab My watch list (`/profile/{guild}/watch`): a personal list stored in `WatchItems` with server 0 and a group id made from the Discord id (`PersonalWatchlist`), using the group watchlist commands; titles from the member's groups (filter by group and kind) can be added in one click, and own titles show which groups track them.
+- Steam name and picture on the Profile via `ISteamDirectory.GetPersonasAsync` (GetPlayerSummaries, cached for an hour). Groups on the Profile show picture, description, tags and size.
+- Group pictures (`GroupImages`, PNG/JPEG/WebP up to 2 MB) set by people who manage the group in its Settings; served at `/groups/{guild}/{group}/image`.
+- Birthday messages: `BirthdayAlerts` (off, on the day, 1/3/7 days before) per member and server; `SendBirthdayAlertsJob` runs every 15 minutes, sends DMs from 9:00 server time, skips do-not-disturb and records sends in `BirthdayAlertsSent`. Migration `AddGroupImagesAndBirthdayAlerts`.
+- Voice time and messages by day are separate charts (`_ActivityChart`) with grid lines, axis values, dates, total and daily average, on the Profile and Activity pages.
+
+## v0.1.22 personal profile and voice time per channel
+
+- Profile shows the member's own activity (`MemberChannelsAsync`, `MemberDaysAsync`; rank among members) and own settings: Steam accounts, stats sharing (`POST /profile/{guild}/stats`), do-not-disturb summary, groups, linked accounts, birthday. The server summary and admin settings list were removed.
+- `ActivityChannelDaily` (migration `AddActivityChannelVoice`) holds time each voice channel had anyone in it, counted once; channel and server voice totals read it, member totals stay per person. Existing days are filled with the longest single member's time per channel. Tracking re-seeds voice sessions on `Connected` after a resumed connection.
+
+## v0.1.21 profile, members page and birthdays
+
+- Profile (`/profile/{guild}`): birthday form (`UserBirthdays`, migration `AddBirthdays`, year optional and private), links to own availability, games and linked accounts, a server/bot summary, and for administrators each main setting with an Edit link. Personal linked accounts moved to `/profile/{guild}/links` (`/links/{guild}` redirects); the side panel Linked accounts link opens the admin page.
+- Members (`/members/{guild}`): Availability (the members board moved from `/availability?view=members`, which redirects), Games (members' lists grouped by game with Want/Can/Won't), Birthdays (upcoming, day and month only).
+- Activity: messages from bots and webhooks are counted; cleanup reads each quiet channel's newest Discord message (Read Message History) before calling it inactive, also on delete.
+
+## v0.1.20 activity stats and inactive cleanup
+
+- `ActivityTracker` (hosted, `Activity:Track`, default on; adds the non-privileged GuildMessages intent) counts voice seconds and message counts per server, member, channel and UTC day in `ActivityDaily`; `ActivityGuilds` keeps when counting started (migration `AddActivity`). Open voice stretches are written every 5 minutes, on leave/move, on disconnect and on shutdown. Bots and the AFK channel aren't counted; thread messages count for the parent channel.
+- Admin **Activity** tab (`/activity/{guild}`): Overview (totals, chart by day, top members and channels), Members and Channels tables (search, sort), and Cleanup for 14–180 idle days.
+- Cleanup kicks members (`/activity/{guild}/kick`) or deletes channels (`/activity/{guild}/delete-channels`), at most 100 per request, re-checking each one server-side; bots, owner, administrators, newcomers, people in voice and rules/system/AFK/updates/widget/safety channels are skipped. Needs the Server Members Intent for the full member list, plus Kick Members / Manage Channels.
+
+## v0.1.19 position shapes and picking spots on the map
+
+- Fix: position areas were dropped when saving with the dashboard in Ukrainian or Russian (model binding read "0.42" with a decimal comma). `PositionArea` is now a polygon (3–64 `MapPoint`s) sent and stored as invariant text in `UtilityPositions.Shape` (migration `AddUtilityPositionShapes`); X–H stay as the box around it and older rectangles still load.
+- Positions tab: tap to add dots, drag for a rectangle, Undo dot; with nothing open, a tap opens the position under it. The Lineups map draws SVG polygons with a chip per spot.
+- Lineup forms (add, sort, edit): tap the map for where it lands and where it's thrown from; the smallest position shape holding the point fills the name (`shapeAt`), with pins and an arrow.
+
+## v0.1.18 CS2 lineups on the map and the Positions tab
+
+- Positions (`UtilityPosition`, migration `AddUtilityPositionAreas`): `UtilityPositions` gains `NameUk`, `NameRu`, an area (`X`, `Y`, `W`, `H` as parts of the map picture) and `Hidden` for built-in callouts a server removed. `UtilityMaps.Positions` merges built-in callouts with the server's rows. `SavePositionAsync` renames a position everywhere, lineups included; a renamed built-in callout is hidden under its old name.
+- Map pictures: `UtilityMapImages` (one PNG, JPEG or WebP per map, up to 4 MB, type checked from the first bytes), uploaded by admins on the Positions tab and served at `/game-features/{guild}/cs2/utility/maps/{map}/image?v=` with a long private cache.
+- Positions tab (`/game-features/{guild}/cs2/positions`): members add, rename, translate and draw positions (drag on the map; a tap opens a position); admins hide or remove them and upload pictures.
+- Lineups tab: map-first view with side and grenade filters, landing spots on the map with counts, an arrow from the throwing spot's area, and spots without an area listed below. The add form picks a spot on the map or draws a landing area (`LandingX`–`LandingH`), saved for that position. Discord autocomplete shows names in the user's locale and matches all three names.
+
+## v0.1.17 Phasmophobia maps redesign and configurable weekly esports post
+
+- Phasmophobia Maps tab: picker grouped by size; a hero with facts (`.hm-map__facts`), fuse box note and tips beside the room plan; hiding spots and cursed possessions as picture grids (`.hm-shots`); open hiding spots per difficulty as wrapping boxes (`.hm-diffs`) instead of a table. Pictures open in an in-page viewer (`<dialog data-zoom-dialog>`, 1600 px wiki copies) with previous/next buttons and arrow keys; without scripts the link opens the picture.
+- Weekly esports post: `GuildEsportsPreferences` gains `WeeklyHour`, `WeeklyChannelId`, `WeeklyCounterStrike` and `WeeklyDota2` (JSON, defaults 10, null, true, true). `WeeklyChannelFor` picks the weekly channel, else the game's channel, else the server's announcement channel; before, games without their own channel were skipped. `PostEsportsWeekNowCommand` (POST `/settings/{guild}/esports-week`) posts the current week at once and marks it posted.
+
+## v0.1.15 CS2 utility library and Phasmophobia maps
+
+- CS2 utility library (`/game-features/{guild}/cs2/utility`, `UtilityLibrary`, `SqliteUtilityStore`, tables `UtilityClips`, `UtilityPositions`, `UtilityChannels`): TikTok and Instagram lineup videos with map, side, grenade, landing and optional throwing spot. `ClipLinks` reads links and embed-fixer mirrors (kktiktok, ddinstagram, …) as the same video; one row per server and video. Links are checked before saving: a TikTok `vt.` link must redirect to a `/video/<id>`, an Instagram embed page must not show `EmbedBrokenMedia`; dead links are never saved, unanswered ones are kept. Full TikTok links can't be checked.
+- Map channels: admins pick or create a channel per map. `UtilityChannelWatcher` adds links posted there for that map (reacts ✅); it needs the privileged Message Content intent (`Utility:WatchChannels`, on by default; set it to false where the Developer Portal switch is off). The scan reads those channels (up to 5,000 messages each) in the background. `/utility add`, `/utility find` and `/utility scan`; `map` defaults to the channel's map. Position names: built-in callouts per map plus names the server adds (autocomplete and `<datalist>` accept new ones). Videos play in the provider's own player (TikTok `player/v1`, Instagram `/embed/`).
+- Phasmophobia maps (`maps.en/uk/ru.json`, `MapDatabase`): official hiding spots by room, open spots per difficulty, cursed possession spots and tips for 13 maps from the wiki, with wiki picture links (shown from the wiki's image server, not checked against the text). Fuse box rooms aren't in the text yet; the room plan is shown instead. `PhasmoPatches` reads the newest patch from Steam news (6 hours); admins see a warning while `PhasmoDataChecks` is older or has no game version.
+- Fix: the evidence finder script stopped at the ghost results (they matched `[data-evidence]`), so difficulty, Reset and the first render didn't work since v0.1.14.
+
+## v0.1.14 esports week, evidence finder redesign and calmer stats
+
+- `GetEsportsWeekQuery` and the This week tab on Dota 2 and CS2 pages; `PostEsportsWeeksCommand` posts each game's week once on the server's week start day from 10:00.
+- Phasmophobia evidence finder: coloured evidence tiles, difficulty pills, crossing out ghosts.
+- Stats cards show the last successful load (`GameStatsCache.SucceededUtc`); failed refreshes are quiet on other members' cards. Wider pages on large screens.
+
+## v0.1.13 play votes, Phasmophobia journal and page cache
+
+- Play votes: `PollPurpose.Play` with `PlayVote` answers (Playing, Maybe, Not playing), stored as Purpose `play`. They reuse the buy vote's command (`CreateBuyVoteCommand` with `Purpose`), dashboard form (`purpose=play`), Discord card and buttons; nobody is counted from Steam. `/vote play` starts one.
+- Phasmophobia: `.hm-journal` redefines the colour tokens as paper and ink (CSS only). The ghost list, finder and entries are wrapped in `<cache vary-by-culture>`; the data is embedded, so a new release (restart) is the only change. `phasmophobia.js` is now included on the page (it was missing). Static files requested with `?v=` get `Cache-Control: public, max-age=31536000, immutable`.
+
+## v0.1.10 per-server cache, Live notices for free people and Phasmophobia
+
+- Per-server cache (`Infrastructure/Caching`, `Microsoft.Extensions.Caching.Hybrid` 10.9.0, which matches the 10.0.11 packages): `CachedAccountLinkStore`, `CachedGuildGroupStore` and `CachedGuildSettingsStore` wrap the SQLite stores. Reads go through `GuildCache.GetAsync`; every write goes through `GuildCache.WriteAsync`, which raises the server's generation (part of every key) and removes its `guild:{id}` tag, so a read that started before a write is never served after it. Settings writes also clear the list of every server's settings. Entries last at most 10 minutes. Values are kept as instances (`Cached<T>` is `[ImmutableObject]`), so cached records must only be replaced with `with`. `CachedStoreTests` fails for a write method that doesn't clear the cache.
+- Live notices (`LiveHandlers.ReachableAsync`): DM recipients and "also wants to play" names leave out members in do-not-disturb, and members with hours within `LiveRules.HoursAround` (12 h) of now who aren't inside one of them. Members without hours nearby still get notices. Live notices are no longer held for after do-not-disturb; the notifier's hold only catches do-not-disturb that starts in between.
+- Game features: `GameFeatureInfo.Placeholder`; Phasmophobia (Steam 739630) has a Coming soon card and page without tabs.
+
+## v0.1.9 vote types and whole matches
+
+- Vote types: `Poll.Purpose` (Choice / Buy) is the type. The New vote tab has a type picker (`.hm-poll-types`, shown with CSS `:has()`; without it both templates show) and one form per type; both share `WhereAndWho` (group channel, or server channel and Everyone / Chosen people). Active and Results have type filter chips (`data-poll-filter`, dashboard.js).
+- Buy votes outside groups: `CreateBuyVoteCommand` takes an optional `GroupId`, `Audience` and `Everyone`. For everyone, owners come from `IPlayerGameStore.ListOwnersAsync` and are counted only when `IGuildMemberGateway` says they are in the server; `SyncBuyVotesCommand` follows the same rules (group members, chosen people, or server members). Server boards offer `PollBoard.BuyGames`: games the viewer wants, earlier vote games and the server's group games. `/vote buy` starts one in Discord.
+- Whole matches (`MatchDetail`, `MatchSide`, `MatchParticipant`; table `MatchDetails`, migration `20261208000100_AddMatchDetails`, pruned with matches): the recap job reads up to `MatchRecaps.DetailsPerRun` = 8 matches per run that the Stats tab shows, from STRATZ `match(id)` when `Stratz__ApiKey` is set, else OpenDota `matches/{id}`, and FACEIT `matches/{id}/stats` for CS2. Matches without public players are saved without players and not asked again. Members are matched by hero (Dota 2) or by side and K/D/A (CS2) in `MatchRecaps.Members`. Private profiles have no name. Discord recaps add the score, the mode and members' net worth and GPM.
+
+## v0.1.8 buy votes, twink accounts and meta posts
+
+- Buy votes in groups with four fixed answers; Steam owners are counted as Already have on creation and after imports. Up to five Steam accounts per person, with labels, a main account and per-account stats sharing. Dota 2 meta posts with hero emojis, lane or role blocks and STRATZ / Dota2ProTracker links.
+
+## v0.1.7 hourly stats and ranked-only Dota 2 cards
+
+- Shared cards refresh hourly within the OpenDota free budget (`FreeBackgroundCalls`); Refresh me reloads only your own cards. Dota 2 card numbers use ranked matchmaking only, and identical OpenDota/STRATZ requests in flight are shared.
+
+## v0.1.6 menu order, weekly do not disturb, Load more and OpenDota timeouts
+
+- Side panel order (`SideNavOrder`, cookie `hm_nav`, keys joined by dots because a comma splits a cookie): a Reorder switch shows up/down buttons (`POST /nav-order` without scripts) and dashboard.js adds drag and drop; links missing from the saved order keep their default place. The move buttons are icon-only with labels, an exception to the words-only button rule.
+- Weekly day editor: each range posts `rangeType` (free / dnd) and `rangeKind` (definite / tentative); `DashboardController.RangeKinds` combines them (older pages that post only `rangeKind` still work). Certainty is hidden for do-not-disturb rows; "Add do not disturb" starts at 23:00.
+- My games: `?page=N` shows the first N × 50 games (up to `MaxListed` = 500) with a Load more link; dashboard.js appends the next batch and updates the URL. Save posts only changed rows; the server accepts up to 500.
+- OpenDota: 45-second timeout (`OpenDotaSeconds`); the card's calls run in parallel; recentMatches and peers are optional; Turbo is left out of averages.
+
+## v0.1.5 group overview and Dota 2 stats
+
+- Group Overview (`_GroupOverview`): next event with who's going (`EventRow.Going`) and the Events tab's answer buttons; today's free members from the availability board and Live "Playing now"; the latest game together and the last 7 days per game; top games by "Want to play" marks and open votes.
+- Dota 2 cards (`DotaProfile.Recent`, `Roles`, `Peers`, `RankHistory`): OpenDota `recentMatches` (last 20: form, streak, K/D/A, GPM/XPM, solo vs party, ranked results) and `peers`; positions 1–5 from STRATZ `player.matches` (50 matches) when `Stratz__ApiKey` is set, else OpenDota lanes. The medal is saved once a day inside the cached card for 90 days (no migration) to show its change; the MMR estimate is ranked wins minus losses × 25. Group Stats tab: games with the group (14 days, from recaps), most games with, and Duos. `/games stats` gets a second Dota 2 line.
+- Game features: game list (`/game-features/{guild}`, cards / table / list with search, view kept in a cookie) and a page per game (`/game-features/{guild}/{game}`) with tabs. The meta search runs on Search only; minimum pick rate filter (default 1%, migration `20261206000100_AddMetaMinPickRate` for posts) and a meta score explanation.
+
+## v0.1.4 weekly summary and Game features
+
+- Weekly summary (`WeeklyDigestRequests`, migration `20261205000100_AddWeeklyDigest`): "Last 7 days" on the Stats tab (games together, record, most played hero/map, best performer with 3+ games) and an organizer switch for a Monday 10:00 post of last week (`post-weekly-digests`, hourly, once per group and week).
+- Game features page (`/game-features/{guild}`, migration `20261205000200_AddGameFeatures`): your stats with the same switch as Stats tabs, Refresh buttons (`RefreshMyStatsCommand`, `RefreshGroupStatsCommand`), and failure reasons stored with the card (`GameStatsCache.Reason`) and logged with UserId (and GuildId when started from a server page).
+- Dota 2 meta: STRATZ search (`Stratz__ApiKey`; `heroStats.winDay`/`winWeek`, ranked All Pick, positions, rank brackets; current patch dated from OpenDota `constants/patch`; Wilson-score order; one cached request per filter for an hour). Without STRATZ: OpenDota `scenarios/laneRoles` by lane. Admins choose or create `#dota-meta`, Post now, and a daily / every-two-days / weekly schedule (`post-dota-meta`, hourly) with saved filters and 5–20 heroes per role.
+
+## v0.1.3 games together
+
+- Match recaps (`MatchRecapRequests`, migration `20261204000100_AddMatchRecaps`): `refresh-matches` (every 10 minutes) reads each sharing member's history at most every 30 minutes (OpenDota `recentMatches`; FACEIT `history` plus `matches/{id}/stats` for new matches), keeping matches 30 days in `PlayerMatches`.
+- A match saved for two or more sharing members of a group is a recap: listed under "Recent games together" on the Stats tab (14 days) and, when the organizer turns it on (`RecapChannels`), posted once in the group's notification route (`DiscordRecapPublisher`), only for matches from the last day. Handled recaps are recorded in `GroupRecaps` even while posting is off.
+- Turning stats sharing off also deletes the person's saved matches.
+
+## v0.1.2 Dota 2 and CS2 stats
+
+- Group **Stats** tab for groups whose games include Dota 2 (Steam 570) or CS2 (730): a card per member from OpenDota (medal, 30-day wins/losses, top heroes of 90 days) and FACEIT (level, Elo, matches, win rate, K/D, headshots, top maps), with OpenDota/Dotabuff/FACEIT/Leetify/Steam links. Plan and later phases: `docs/design/GAME_STATS_PLAN.md`.
+- Opt-in per Discord account (`GameStatsSharing`, migration `20261203000100_AddGameStats`), off by default; turning it off deletes the cache (`GameStatsCache`). Sharing fetches at once; `refresh-game-stats` (every 10 minutes) refreshes cards older than 6 hours, 20 people per run. A failed lookup keeps the last good data.
+- CS2 needs `Faceit__ApiKey`; `OpenDota__ApiKey` is optional. Discord: `/games stats [member]` and `/games share-stats`.
+
+## v0.1.1 do not disturb in the schedule
+
+- Weekly do-not-disturb is edited in the day editor: each range's kind is Definite, Tentative or Do not disturb (`rangeKind=dnd`). Saving splits the day into free hours (`SetWeeklyDayCommand`, this server) and do-not-disturb (`SetQuietDayCommand`, the Discord account, all servers). The week table draws do-not-disturb as a purple band with overnight carry-over; Clear and Copy to… include it. The separate weekly do-not-disturb card is gone.
+- By date: "Your day" card with the picked date's free hours, do-not-disturb and accepted events (`AvailabilityPage.MyDay`). The do-not-disturb dates form hides Repeat through until "Repeat on the following days" is ticked and shows a live summary of every date and time range before saving.
+
+## v0.0.15 My games fixes
+
+- Steam pictures for games released from about 2025: their header only exists under a hashed path, so a failed fixed address (`header.jpg`) falls back to `/steam-art/{appId}`, which reads `header_image` from the store's `appdetails` once and caches it (`SteamArt`). Also used on Game news; pictures that failed before the script ran are caught too.
+- Steam import also reads `GetRecentlyPlayedGames` and adds games the owned list omits (Steam leaves some played free games, such as Dota 2, out of `GetOwnedGames`). Same-name entries picked from the IGDB search become the Steam game on import, keeping their mark.
+- IGDB search recognises a game's Steam store link by its address (IGDB moved website kinds from `category` to `type`), so Steam games picked from search keep their Steam App ID.
+
+## v0.0.14 sign-in, My games and do not disturb
+
+- **Sign-in** (`/login`, `DiscordProfileClaims`, migration `20261202000100_AddUserProfiles`): a sign-in page with "Keep me signed in" (persistent cookie, 30-day sliding expiry; unticked it ends with the browser). Discord OAuth uses `prompt=none`, so people who already allowed HappyMix skip the Authorize screen. Name, display name, avatar and the Discord-connected Steam account are saved in `UserProfiles`; the cookie copy is refreshed on each request when the saved profile is newer. `POST /account/sync` ("Sync with Discord") re-reads them without signing out.
+- **My games**: Steam pictures (`cdn.akamai.steamstatic.com/.../header.jpg`, placeholder on error), sorting by mark / hours played / A–Z / recently played (`?sort=`), and one **Save changes** button (`POST /games/{guild}/marks`, `SetGamePreferencesCommand`) with Undo and an unsaved-changes warning.
+- **Do not disturb** (`QuietRequests`, migration `20261202000200_AddDoNotDisturb`): weekly hours and dated ranges per Discord account (all servers), edited on the Availability page (`/availability/{guild}/dnd`). Personal messages wait in `HeldMessages` (event DMs in their own outbox via `DeferAsync`) and the `release-held-messages` job sends them each minute once do-not-disturb ends, after a relevance check: open request/suggestion/invitation, still a member, player still in the game, date not canceled or past. Repeats collapse by key; messages older than 7 days are dropped. Boards show a striped purple band; `/availability who` lists the hours with 🌙.
+
+## v0.0.13 my games, Steam and Live
+
+- **My games** (`/games/{guild}`, `PlayerGameRequests`, migration `20261130000100_AddPlayerGames`): a per-person list with Want / Can / Won't marks. Steam links by Steam OpenID sign-in (verified), the Discord `connections` scope (verified when Discord says so) or a pasted profile (unverified). Library import needs `Steam__ApiKey` and public Game details; re-importing keeps marks, unlinking removes only imported games.
+- Group pages show members' marks on the group's games and "Popular with members"; vote suggestions rank games members want first (`PollSuggestion.Wanted`).
+- **Live** (`LiveRequests`, migration `20261201000100_AddLiveActivity`): a group tab with who plays now and recent sessions. Members opt in per group to share and, separately, to get DMs; organizers can also post in the group's notification channel. Notices only for the group's games or games another member marked Want/Can, one per player, game and group every 2 hours; sessions are kept 14 days.
+- Live sources: Discord "Playing" statuses when `Live__DiscordPresence=true` (also turn on Presence Intent on the Developer Portal Bot page first, or Discord refuses the connection), and Steam statuses every 2 minutes for verified Steam accounts when `Steam__ApiKey` is set.
+- Discord parity: game news runs through MediatR commands; new `/games`, `/watch`, `/availability who`, `/event confirm all-dates`, `/event transfer`, `/group request-join|withdraw-request|suggest-game|open|tags` and `/game-news sources`; join requests and game suggestions arrive as DMs with Accept/Decline buttons.
+
+## v0.0.12 vote tabs and series confirmation
+
+- `_Polls` splits into Active, Start a vote and Results panels (`data-tabs` sub-tabs, ids `votes-<group|server>-<tab>`); `PollRedirect` sends people back to `#votes-…-active`, or `-new` after a failed start. Without scripts all three panels show with their headings.
+- `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
+- Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
+
+## v0.0.11 dashboard redesign
+
+- Squared, flat design: 2–4 px corners, no gradients or glows, IBM Plex Sans/Condensed/Mono (Latin and Cyrillic) from Google Fonts. Tokens in section 1 of `dashboard.css`; the redesign layer is section 35.
+- Themes: **Night** (dark, warm charcoal) and **Sand** (light: sand page, oat panels, espresso side panel; no white). Section colors stay: Availability green, Events amber, Game news coral, Groups pink, Votes violet, Linked accounts blue, Settings and Logs slate; the layout puts `hm-sec-<section>` on `<body>`.
+- The header and server tabs are replaced by a retractable side panel (`_DashboardLayout`): server switcher, sections, admin links, guide, theme, language, account and sign-out. Collapsed state is kept in `localStorage`; on phones it is a bar with a Menu button. Pages report their section through `SideNav` (`_ServerNav` does it for most pages).
+- Group pages have a tab row (`data-group-tabs`); with scripts on, one `data-group-panel` shows at a time, chosen by the address hash, so existing `#section` redirects open the right tab. Availability and Members keep their server-side mode (`?tab=roster`).
+- `DashboardIcons` is HappyMix's own icon set (24 px grid, square caps). Icons mark navigation, tabs, headings, cards and tags; buttons are words only apart from collapse, switch server, theme, language and sign-out. `DashboardDesignTests` checks icon names and that views use no emoji.
+
+## v0.0.10 game news sources
+
+- Each game news subscription chooses patch notes, Steam page announcements and/or press articles (`GameNews.Sources`, migration `20261129000100_AddGameNewsSources`; existing subscriptions keep patch notes and announcements). Newly ticked kinds start from that moment. Discord headings name patch notes or the press site.
+- `PublishReleaseNotesJob` stops before calling Discord once every note of the current version is posted, and logs only when it posts.
+
+## v0.0.9 admin Logs tab and open groups
+
+- A Logs tab for each server's Discord administrators shows that server's entries; bot owners listed in `Logs:OwnerIds` can also include bot-wide entries. Filters: level, area (actions, Discord, scheduled, dashboard, integrations, system), period and text; entries expand to show source, details and errors; Live adds new entries every 10 seconds; filtered entries download as CSV (formula-safe).
+- `DatabaseLoggerProvider` stores HappyMix entries from Information and framework entries from Warning in `AppLogs` (migration `20261128000100_AddAppLogs`) through a bounded in-memory queue and `DatabaseLogWriter` batches; `Logs:RetentionDays` (14) and `Logs:MaxEntries` (50,000) prune hourly. Tokens, keys, passwords and bearer values are masked; what people type isn't logged.
+- `CommandLoggingBehavior` logs every command with server, user, outcome and duration (rejections as warnings with the error code); minute-by-minute background commands log at Debug. Discord commands, buttons, server joins/leaves, disconnects, vote posts and per-server publishing failures are logged with their server.
+- Every vote posted to Discord is a native Discord poll (answers shortened to 55 characters). Title votes get a static Components V2 info card above the poll; votes for chosen members go into a private thread with just them (needs Create Private Threads and Send Messages in Threads; otherwise the vote stays on the dashboard and a warning is logged). The dashboard lists voters per option and shows ended votes in full for today and this week in the server time zone; the Votes tab defaults to everyone.
+- Watchlist entries backed by catalog seasons only accept existing seasons and episodes (season picker with episode counts, server-side validation); **Finish series** marks the last episode watched.
+- `System.Net.Http.HttpClient` console logging is raised to Warning so request URLs (which can carry API keys) are no longer printed.
+- Groups can be open or invitation only (stored in the group JSON with pending join requests and game suggestions; no migration). Open groups appear for everyone under **Open to join**; their roster stays members-only. Requests go to the organizer, who approves or declines them on the group page (moderators can too); an existing invitation joins directly; closing a group drops pending requests. The organizer, requester and suggester get Discord DMs in the community language through `IGroupNotifier` (best effort).
+- Members suggest games for the group; the organizer adds or dismisses each suggestion. Join and suggestion actions are dashboard-only for now.
+- Games and game votes search IGDB when `Twitch:ClientId` and `Twitch:ClientSecret` are set (otherwise Steam), so non-Steam titles such as League of Legends or Fortnite keep their platforms, cover and official site. A result that is also on Steam is stored as a Steam game so Steam news keeps working. Epic Games Store, GOG and IGDB links are recognised in votes.
+
+## v0.0.8 Discord polls and title cards
+
+- Plain votes (no catalog-backed options, every answer at most 55 characters, for a group or everyone) are posted as native Discord polls (duration rounded up to whole hours, max 768). Votes cast in Discord are copied live from `PollVoteAdded`/`PollVoteRemoved` gateway events (intent `GuildMessagePolls`, not privileged) and resynced every minute and when the poll ends; ending a vote early ends the Discord poll. Dashboard voting on these polls links to Discord instead.
+- Votes with catalog titles, or for chosen members, are posted with Discord's component layout (Components V2): one section per option with a poster thumbnail, linked title, preset details, watch progress and vote bar, a vote menu, and the winner with a large poster once voting ends, kept within Discord's 40-component limit. Older embed messages fall back to embeds when Discord refuses the conversion.
+- Discord.Net is 3.20.2. Catalog parsing treats null numbers as unknown and skips single bad search entries instead of failing the whole search.
+
+## v0.0.7 votes in Discord, media details and watchlists
+
+- Votes with a channel are posted as a Discord message: a summary embed with vote bars, a card per catalog-backed option (poster, year, genres, rating, seasons/episodes or running time, watchlist progress), a select menu to vote and a button to take the vote back. The message updates after every vote (Discord or dashboard) and shows the winner once voting ends; `PublishPollsJob` catches up every minute. Group votes use the group's notification channel when notifications are on; server votes use the channel chosen in the form or the channel of `/vote create`.
+- `IMediaCatalog` (Infrastructure `MediaCatalog`) looks titles up in the Steam store, TVmaze (series, IMDb lookups), AniList (anime; MyAnimeList links by id) and, with `Media__TmdbApiKey`, TMDB (films). Lookups are best effort with a 6-second HTTP timeout (4 seconds while creating a vote) and cached for 7 days in `MediaCache`. Only the typed search text and link ids are sent to these services.
+- Groups tagged series, films or anime have a watchlist (`WatchItems`): status, next season/episode (rolling over by catalog season lengths), and a resume position for unfinished episodes or films. The organizer and moderators edit it; members see it. Migration `20261126000100_AddDiscordVotesAndWatchlist` adds the tables and columns.
+
+## v0.0.6 group tags and votes
+
+- Groups have up to 8 tags (Settings section). Built-in `games`, `series`, `films` and `anime` decide vote suggestions; other tags are labels. Tables `GroupTags`, `Polls`, `PollOptions`, `PollAudience` and `PollVotes` come from migration `20261125000100_AddGroupTagsAndPolls`.
+- Group votes are open to members who can see the roster. Server votes (Votes tab) go to chosen members (2–100 including the creator) or everyone on the server and are listed only to them.
+- Options are titles or Steam/IMDb/MyAnimeList/AniList links; Steam and MyAnimeList slugs fill in titles, IMDb links need a title. Suggestions combine the group's games (games tag) with options from the last 30 votes, least recently won first.
+- Votes close at the chosen time (1 hour to 1 week) or earlier by their creator or the group's organizer/moderators. Winners are the most-voted option, ties going to the first listed.
+
+## v0.0.5 event invitations and canceled events
+
+- Repeating events send each invitee one invitation (for the next date inside the three-day window) with **Accept all dates** / **Decline all dates**. A series decline is stored (`EventInvitees.SeriesDeclinedUtc`, migration `20261124000100_AddSeriesDecline`) and stops further invitations; accepting the series again clears earlier per-date declines of future dates. Single dates can still be skipped on the event page. One-off events keep per-date invitations.
+- Canceled events and dates are hidden from event, group and availability lists immediately and permanently deleted `EventRules.CanceledRetention` (15 minutes) after cancellation, once no messages for them are waiting. A canceled series is deleted with all its dates, answers, messages and its event notification route. Earlier cancellations are cleaned up on the first run.
+
+## v0.0.4 quality-of-life updates
+
+- **Community defaults.** `CommunityDefaults` in configuration sets the starting language and Twitch preferences for servers that haven't chosen their own. The built-in values target Ukrainian users: notifications in Ukrainian, stream language `uk`, country tags `Ukraine,UA,Україна` and tags `Ukrainian,Українська,УкраїнськоюМовою`. Saved choices are never replaced; settings saved by v0.0.2/v0.0.3 keep their explicit language.
+- **Match posts per channel.** Titles, footers, schedule labels and stream lines now use each game's language, so a shared channel never mixes English headings into Ukrainian posts. An empty day posts one note per language, naming only the games routed to that channel. Discovered broadcasts now appear on their own line (the v0.0.2 discovery setting was saved but not yet used in posts).
+- **Settings page.** "Where match posts go" lists each channel with its games and languages, warns about mixed languages or a channel named for the other game (for example `#cs2-tournaments` receiving Dota 2), and offers a one-click own channel. Language can follow the community default; live broadcast options open only when enabled, can follow the community lists, and ranking criteria are ticked and ordered instead of typed.
+- **Optional command options.** `/settings broadcasts` and `/notify set` change only the options supplied. In list options `-` clears a list and `default` returns to the community lists; `/settings broadcasts` with only a game shows the current values. `/notify` targets come from autocomplete instead of pasted IDs.
+- **Group and event channels.** Notification pages show where settings come from (own, group, not set up) with a message preview. Routes gain a per-route reminder lead time and an opt-in for updates when events are scheduled, dates are confirmed or canceled, or a series is canceled (changes from the last six hours only, each posted once). Created channels are named after the group or event, reminders show the start time, attendee count and a dashboard link, and footers carry a short reference instead of the internal delivery key. Migration `20261123000100_AddNotificationRouteOptions` adds the columns; existing routes stay reminder-only.
+
+## v0.0.2 notification workflows
+
+- In each game's settings, choose an existing announcement channel or create one. `/settings create-channel` provides the same action.
+- CS2 and Dota 2 notification languages are independent. `/settings broadcasts` configures language and optional live match discovery. Language, country tags, other tags and viewer count can be enabled by including them in the priority list. Values within each preference list are ordered. Country tags are broadcaster-supplied, not geolocation.
+- Twitch discovery examines at most `Twitch:DiscoveryMaxPages` pages of 100 live streams (default 10) and returns up to `Twitch:DiscoveryMaxResults` links (default 5). Discovery is best effort: both teams must be identifiable in the title. Chosen streamers are checked separately. Credentials remain required.
+- Accept a recurring event once to join its future dates. A dated decline/withdrawal overrides only that date. Earlier date-specific responses remain explicit overrides. Organizers still confirm each occurrence separately.
+- Group and event detail pages link to **Channel notifications**. Choose/create a channel, enable reminders, and select a language. Event settings override group defaults; select inheritance to reset them. `/notify set` and `/notify show` expose the same configuration to organizers and administrators.
+- Confirmed-event reminders run every minute, `EventNotifications:ReminderMinutes` before start (default 15), with a five-minute late recovery window. Mentions include accepted participants and the organizer only when absent from all guild voice channels. Linked alternate accounts count as voice presence. Delivery receipts persist across restarts; footer markers recover recent sends if a crash occurs before recording the receipt. This is not a guarantee of exactly-once Discord delivery.
+- All newly created text channels use **Bot Notifications**. Existing channels retain their location. The bot needs Manage Channels to create them and View Channel, Send Messages, and Embed Links to post. Voice-state gateway intent is enabled; this does not require the privileged member intent.
+
+API references: [Steam news pagination](https://partner.steamgames.com/doc/webapi/ISteamNews), [Twitch stream metadata](https://dev.twitch.tv/docs/api/reference/streams).
