@@ -1,0 +1,130 @@
+@model InventoryPage
+@using HappyMix.Application.Inventory
+@* Overview: the value now and over time, the most valuable items, and (for you) who may see it. *@
+@{
+    var view = Model.View;
+    var value = view.Value;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+    decimal top = Model.ChartTop;
+    string Pct(decimal part) => Math.Min(100, part * 100 / top).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    string Change(decimal? change) => change is { } delta ? Model.Delta(delta) : "—";
+    string ChangeClass(decimal? change) => change switch { > 0 => "hm-inv__up", < 0 => "hm-inv__down", _ => "" };
+    var best = value.Items.Where(item => item.Unit is not null).OrderByDescending(item => item.Total).Take(5).ToArray();
+    string back = Context.Request.Path + Context.Request.QueryString;
+}
+<section class="hm-inv__tiles" aria-label="@T["Inv_ValueTitle"]">
+    <div class="hm-card hm-inv__tile hm-inv__tile--total">
+        <span class="hm-label">@(view.IsOwner ? T["Inv_Total"] : T["Inv_TotalOf", Model.Member.DisplayName])</span>
+        <b class="hm-inv__num">@Model.Money(value.Total)</b>
+        <span class="hm-help"><span class="@ChangeClass(view.Change(1))">@Change(view.Change(1))</span> @T["Inv_Day"] · <span class="@ChangeClass(view.Change(7))">@Change(view.Change(7))</span> @T["Inv_Week"] · <span class="@ChangeClass(view.Change(30))">@Change(view.Change(30))</span> @T["Inv_Month"]</span>
+    </div>
+    @foreach (var game in InventoryValuation.Games)
+    {
+        <a class="hm-card hm-inv__tile hm-inv__tile--link" href="@Model.Url/items/@InventoryPage.Key(game)">
+            <span class="hm-label">@InventoryPage.GameName(game)</span>
+            <b class="hm-inv__num">@Model.Money(value.Of(game))</b>
+            <span class="hm-help">@T["Inv_ItemCount", value.Items.Where(item => item.Game == game).Sum(item => item.Count)] · @T["Inv_OpenSearch"] →</span>
+        </a>
+    }
+</section>
+@if (value.Unpriced > 0)
+{
+    <p class="hm-callout">@DashboardIcons.Render("clock")@T["Inv_Unpriced", value.Unpriced]</p>
+}
+
+<section class="hm-card hm-stack" aria-labelledby="inv-history">
+    <h2 id="inv-history">@DashboardIcons.Render("stats")@T["Inv_HistoryTitle"]</h2>
+    @if (view.History.Count == 0)
+    {
+        <p class="hm-empty-note">@T["Inv_HistoryEmpty"]</p>
+    }
+    else
+    {
+        var last = view.History[^1];
+        <figure class="hm-chart hm-chart--voice" aria-labelledby="inv-history" data-chart>
+            <div class="hm-chart__plot" role="img" aria-label="@T["Inv_HistoryTitle"]">
+                @for (int line = 4; line >= 0; line--)
+                {
+                    <div class="hm-chart__line" style="bottom:@(line * 25)%"><span>@Model.Label(top * line / 4)</span></div>
+                }
+                <div class="hm-chart__bars">
+                    @foreach (var day in view.History)
+                    {
+                        <div class="hm-chart__bar" data-day="@day.Day.ToString("ddd d MMM", culture)" data-lower="@Model.Money(day.Cs2)"
+                             data-upper="@Model.Money(day.Dota2)" data-total="@Model.Money(day.Total)">
+                            @if (day.Dota2 > 0)
+                            {
+                                <span class="hm-chart__upper" style="height:@Pct(Model.C(day.Dota2))%"></span>
+                            }
+                            <span style="height:@Pct(Model.C(day.Cs2))%"></span>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="hm-chart__x" aria-hidden="true">
+                @for (int index = 0; index < view.History.Count; index++)
+                {
+                    <span>@(index % Math.Max(1, view.History.Count / 6) == 0 ? view.History[index].Day.ToString("d MMM", culture) : "")</span>
+                }
+            </div>
+            <div class="hm-chart__read" aria-live="polite" data-chart-read data-day="@T["Inv_Today"]" data-lower="@Model.Money(last.Cs2)"
+                 data-upper="@Model.Money(last.Dota2)" data-total="@Model.Money(last.Total)">
+                <span class="hm-chart__day" data-part="day">@T["Inv_Today"]</span>
+                <span class="hm-chart__key"><i class="hm-chart__swatch"></i>CS2 <b data-part="lower">@Model.Money(last.Cs2)</b></span>
+                <span class="hm-chart__key"><i class="hm-chart__swatch hm-chart__swatch--upper"></i>Dota 2 <b data-part="upper">@Model.Money(last.Dota2)</b></span>
+                <span class="hm-chart__key">@T["Inv_Total"] <b data-part="total">@Model.Money(last.Total)</b></span>
+            </div>
+        </figure>
+    }
+</section>
+
+<div class="hm-inv__split">
+    <section class="hm-card hm-stack" aria-labelledby="inv-best">
+        <div class="hm-row" style="justify-content: space-between; flex-wrap: wrap; gap: var(--hm-space-2)">
+            <h2 id="inv-best">@DashboardIcons.Render("trophy")@T["Inv_BestTitle"]</h2>
+            <a href="@Model.Url/items">@T["Inv_AllItems"] →</a>
+        </div>
+        @if (best.Length == 0)
+        {
+            <p class="hm-empty-note">@T["Inv_ItemsEmpty"]</p>
+        }
+        else
+        {
+            <ul class="hm-inv__mini">
+                @foreach (var item in best)
+                {
+                    <li>
+                        @if (InventoryValuation.IconUrl(item.IconUrl) is { } icon)
+                        {
+                            <img src="@icon" alt="" loading="lazy" width="40" height="40" />
+                        }
+                        else
+                        {
+                            <span class="hm-inv__noicon" aria-hidden="true">@DashboardIcons.Render("backpack")</span>
+                        }
+                        <span class="hm-inv__name"><a href="@InventoryValuation.MarketUrl(item.Game, item.MarketHashName)" target="_blank" rel="noopener">@item.Name</a>
+                            <small>@InventoryPage.GameName(item.Game)@(item.Count > 1 ? " · ×" + item.Count.ToString(culture) : "")</small></span>
+                        <b class="hm-inv__price">@Model.Money(item.Total)</b>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (view.IsOwner)
+    {
+        <section id="share" class="hm-card hm-stack" aria-labelledby="inv-share">
+            <h2 id="inv-share">@DashboardIcons.Render("lock")@T["Inv_ShareTitle"]</h2>
+            <form class="hm-stack hm-stack--sm" method="post" action="@Model.Base/share" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="back" value="@back" />
+                <label class="hm-check">
+                    <input type="checkbox" name="share" value="true" checked="@view.Shared" />
+                    <span>@T["Inv_Share"]<small>@T["Inv_ShareHelp"]</small></span>
+                </label>
+                <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
+            </form>
+            <p class="hm-help"><a href="@Model.Base/alerts">@DashboardIcons.Render("bell")@T["Inv_AlertsCount", view.Watches.Count, InventoryValuation.MaxWatches]</a></p>
+        </section>
+    }
+</div>

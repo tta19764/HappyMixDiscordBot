@@ -97,6 +97,8 @@ public sealed class InventoryValueTests
         Assert.Equal(["Golden Basher Blades"], Names(InventoryGame.Dota2));
         Assert.Equal(["New Case", "Recoil Case"], Names(search: " case "));
         Assert.Equal(["Karambit | Doppler"], Names(search: "★")); // the market name counts too
+        Assert.Equal(["Karambit | Doppler"], Names(search: "kar dop")); // every word, at the start of a word
+        Assert.Empty(Names(search: "ase")); // "Case" doesn't start with it
         Assert.Equal(["Golden Basher Blades", "Karambit | Doppler", "Recoil Case"], Names(show: "priced"));
         Assert.Equal(["New Case"], Names(show: "unpriced"));
         Assert.Equal(["Service Medal"], Names(show: "unsellable"));
@@ -286,6 +288,49 @@ public sealed class InventoryValueTests
         Assert.Equal(InventoryCurrency.Usd, (await fixture.Sender.Send(new GetInventoryQuery(Bob, Bob))).Value.Currency);
     }
 
+    [Fact]
+    public async Task RefreshKeepsTagsAndUsesSpareReadsForNamesInOtherLanguages()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.Players.SaveSteamAsync(new SteamAccount(Ann, AnnMain, true, Now, null));
+        var dota = InventoryGame.Dota2;
+        InventoryItem Blade(string name) => new(AnnMain, dota, "Axe Blade", name, null, 1, true)
+        {
+            Tags = [new("Hero", "npc_dota_hero_axe"), new("Rarity", "Rarity_Rare")]
+        };
+        fixture.Market.Inventories[(AnnMain, dota)] = new InventoryRead(InventoryStatus.Ok, [Blade("Axe Blade")])
+        {
+            TagNames = [new(dota, "Hero", "", "en", "Hero", null), new(dota, "Hero", "npc_dota_hero_axe", "en", "Axe", null),
+                new(dota, "Rarity", "Rarity_Rare", "en", "Rare", "4b69ff")]
+        };
+        fixture.Market.Translations[(AnnMain, dota, "uk")] = new InventoryRead(InventoryStatus.Ok, [Blade("Клинок Акса")])
+        {
+            TagNames = [new(dota, "Hero", "", "uk", "Герой", null), new(dota, "Rarity", "Rarity_Rare", "uk", "Рідкісний", null)]
+        };
+        fixture.Market.Prices[(dota, "Axe Blade")] = 2m;
+
+        await fixture.Sender.Send(new RefreshInventoriesCommand());
+        // Two English reads (one account, two games), then two of the four spare reads: the Dota 2 items in Ukrainian and Russian.
+        Assert.Equal(2, fixture.Market.InventoryCalls);
+        Assert.Equal([(AnnMain, dota, "uk"), (AnnMain, dota, "ru")], fixture.Market.LanguageCalls);
+        await fixture.Sender.Send(new RefreshInventoriesCommand());
+        Assert.Equal(2, fixture.Market.LanguageCalls.Count); // Russian gave no names, but it's not asked again for 12 hours
+
+        var uk = (await fixture.Sender.Send(new GetInventoryQuery(Ann, Ann, "uk"))).Value;
+        var item = Assert.Single(uk.Value.Items);
+        Assert.Equal(("Клинок Акса", "Axe Blade", 2), (item.Name, item.MarketHashName, item.Tags.Count));
+        Assert.Equal("Рідкісний", uk.Catalog.TagLabel(dota, "Rarity", "Rarity_Rare"));
+        Assert.Equal("4b69ff", uk.Catalog.TagColor(dota, "Rarity", "Rarity_Rare")); // the colour from the English read
+        Assert.Equal("Axe", uk.Catalog.TagLabel(dota, "Hero", "npc_dota_hero_axe")); // English where Steam gave no other name
+        Assert.Equal("Герой", uk.Catalog.CategoryLabel(dota, "Hero"));
+        Assert.Equal("Axe Blade", Assert.Single((await fixture.Sender.Send(new GetInventoryQuery(Ann, Ann, "ru"))).Value.Value.Items).Name);
+
+        // The alert picker: every known item kind, without who holds it, with its price and names.
+        var known = Assert.Single((await fixture.Sender.Send(new GetItemPickerQuery("uk"))).Value.Items);
+        Assert.Equal(("Клинок Акса", 2m, 1), (known.Name, known.Unit, known.Count));
+        Assert.Equal(2, known.Tags.Count);
+    }
+
     private static PriceWatch Watch(InventoryGame game, string name, decimal target) => new(Guid.NewGuid(), Ann, 1, game, name, target, Now, null);
 
     private sealed class FakeMarket : ISteamMarket
@@ -296,8 +341,18 @@ public sealed class InventoryValueTests
         public int PriceCalls { get; private set; }
         public bool Limited { get; set; }
 
-        public Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, CancellationToken cancellationToken)
+        /// <summary>Reads in other languages than English, by account, game and language.</summary>
+        public Dictionary<(string, InventoryGame, string), InventoryRead> Translations { get; } = [];
+        public List<(string SteamId, InventoryGame Game, string Language)> LanguageCalls { get; } = [];
+
+        public Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, string language, CancellationToken cancellationToken)
         {
+            if (language != "en")
+            {
+                LanguageCalls.Add((steamId, game, language));
+                return Task.FromResult(Limited ? new InventoryRead(InventoryStatus.Failed, [], true)
+                    : Translations.GetValueOrDefault((steamId, game, language)) ?? new InventoryRead(InventoryStatus.Ok, []));
+            }
             InventoryCalls++;
             return Task.FromResult(Limited ? new InventoryRead(InventoryStatus.Failed, [], true)
                 : Inventories.GetValueOrDefault((steamId, game)) ?? new InventoryRead(InventoryStatus.Ok, []));

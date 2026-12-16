@@ -50,14 +50,14 @@
     <div class="hm-field hm-tz-field">
         <span class="hm-label" aria-hidden="true">@T["Time_zone"]</span>
         <details class="hm-tz" open="@customZone">
-            <summary aria-label="Time zone: @(Model.Offset ?? Model.Zone). Change">
+            <summary aria-label="@T["Time_zone"]: @(Model.Offset ?? Model.Zone). @T["Change"]">
                 @DashboardIcons.Render("globe")
                 <span class="hm-tz__zone">@(Model.Offset ?? Model.Zone)</span>
-                <span class="hm-tz__offset">@(customZone ? "for this window" : Model.ZoneOffset + " · server default")</span>
+                <span class="hm-tz__offset">@(customZone ? T["Tz_ForWindow"].Value : Model.ZoneOffset + " · " + T["Tz_ServerDefault"].Value)</span>
                 <span class="hm-tz__change">@T["Change"]</span>
             </summary>
             <div class="hm-tz__panel">
-                <label class="hm-label" for="@(Model.Id)-offset">Time zone for this window <span class="hm-label__opt">@T["Optional"]</span></label>
+                <label class="hm-label" for="@(Model.Id)-offset">@T["Tz_WindowLabel"] <span class="hm-label__opt">@T["Optional"]</span></label>
                 <input class="hm-input" id="@(Model.Id)-offset" name="offset" list="time-zones" value="@Model.Offset"
                        placeholder="@Model.Zone" maxlength="100" autocomplete="off" spellcheck="false">
                 <p class="hm-help">@T["Leave_empty_for_the_server_default_A_UTC_offset_like_02_00"]</p>
@@ -74,9 +74,9 @@
     <span class="hm-muted" data-hint>@T["Pick_both_times_An_Until_time_earlier_than_From_means_the_next"]</span>
     <span data-ok hidden style="display: contents">
         <span class="hm-preview__text">@Model.DayLabel <span data-from></span><span class="hm-preview__arrow">→</span><b data-until-day></b> <span data-until></span></span>
-        <span class="hm-badge hm-badge--mint" data-overnight hidden>@DashboardIcons.Render("moon")Overnight</span>
+        <span class="hm-badge hm-badge--mint" data-overnight hidden>@DashboardIcons.Render("moon")@T["Tz_Overnight"]</span>
         <span class="hm-badge hm-badge--mint" data-all-day-badge hidden>@DashboardIcons.Render("check")@T["All_day"]</span>
         <span class="hm-preview__dur" data-duration></span>
     </span>
-    <p class="hm-error" data-invalid hidden>@DashboardIcons.Render("alert")From and Until are the same time. Pick a different end time.</p>
+    <p class="hm-error" data-invalid hidden>@DashboardIcons.Render("alert")@T["Tz_SameTime"]</p>
 </div>

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
 
-/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, MarketPrices, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons and PriceWatches. Money is kept in cents.</summary>
+/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, MarketPrices, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons, PriceWatches and the item catalog (ItemTags, ItemTagNames, ItemNames, InventoryLanguageScans). Money is kept in cents.</summary>
 internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> factory) : IInventoryStore
 {
     public async Task SaveScanAsync(InventoryScan scan, IReadOnlyCollection<InventoryItem>? items, CancellationToken cancellationToken = default)
@@ -202,6 +202,101 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
         return await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM PriceWatches WHERE Id = {id.ToString("D")} AND UserId = {Id(userId)}", cancellationToken) > 0;
     }
 
+    public async Task SaveCatalogAsync(InventoryGame game, string language, IReadOnlyCollection<InventoryItem> items, IReadOnlyCollection<TagName> tagNames,
+        CancellationToken cancellationToken = default)
+    {
+        int app = (int)game;
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        foreach (var item in items.DistinctBy(item => item.MarketHashName))
+        {
+            if (language == "en")
+            {
+                await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM ItemTags WHERE AppId = {app} AND MarketHashName = {item.MarketHashName}",
+                    cancellationToken);
+                foreach (var tag in item.Tags.Distinct())
+                    await db.Database.ExecuteSqlInterpolatedAsync($"""
+                        INSERT OR IGNORE INTO ItemTags (AppId, MarketHashName, Category, Value) VALUES ({app}, {item.MarketHashName}, {tag.Category}, {tag.Value})
+                        """, cancellationToken);
+            }
+            else
+                await db.Database.ExecuteSqlInterpolatedAsync($"""
+                    INSERT INTO ItemNames (AppId, MarketHashName, Language, Name) VALUES ({app}, {item.MarketHashName}, {language}, {item.Name})
+                    ON CONFLICT (AppId, MarketHashName, Language) DO UPDATE SET Name = excluded.Name
+                    """, cancellationToken);
+        }
+        foreach (var tag in tagNames.Where(tag => tag.Game == game).DistinctBy(tag => (tag.Category, tag.Value)))
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO ItemTagNames (AppId, Category, Value, Language, Name, Color) VALUES ({app}, {tag.Category}, {tag.Value}, {language}, {tag.Name}, {tag.Color})
+                ON CONFLICT (AppId, Category, Value, Language) DO UPDATE SET Name = excluded.Name, Color = COALESCE(excluded.Color, Color)
+                """, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+    }
+
+    public async Task<ItemCatalog> CatalogAsync(string language, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var tags = await db.Database.SqlQuery<TagRow>($"SELECT AppId, MarketHashName, Category, Value FROM ItemTags").ToListAsync(cancellationToken);
+        var names = language == "en" ? new List<NameRow>() : await db.Database.SqlQuery<NameRow>($"""
+            SELECT AppId, MarketHashName, Name FROM ItemNames WHERE Language = {language}
+            """).ToListAsync(cancellationToken);
+        // English first, so the wanted language's names replace them where Steam gave one.
+        var tagNames = await db.Database.SqlQuery<TagNameRow>($"""
+            SELECT AppId, Category, Value, Language, Name, Color FROM ItemTagNames WHERE Language = 'en' OR Language = {language}
+            ORDER BY CASE WHEN Language = 'en' THEN 0 ELSE 1 END
+            """).ToListAsync(cancellationToken);
+        var labels = new Dictionary<(InventoryGame, string, string), TagName>();
+        foreach (var row in tagNames)
+        {
+            var key = ((InventoryGame)row.AppId, row.Category, row.Value);
+            string? color = row.Color ?? labels.GetValueOrDefault(key)?.Color;
+            labels[key] = new TagName(key.Item1, row.Category, row.Value, row.Language, row.Name, color);
+        }
+        return new ItemCatalog(
+            tags.GroupBy(row => ((InventoryGame)row.AppId, row.MarketHashName))
+                .ToDictionary(group => group.Key, group => (IReadOnlyList<ItemTag>)group.Select(row => new ItemTag(row.Category, row.Value)).ToArray()),
+            names.ToDictionary(row => ((InventoryGame)row.AppId, row.MarketHashName), row => row.Name),
+            labels);
+    }
+
+    public async Task<IReadOnlyList<KnownItem>> KnownItemsAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<KnownRow>($"""
+            SELECT AppId, MarketHashName, MIN(Name) AS Name, MAX(Icon) AS Icon, MAX(Marketable) AS Marketable FROM InventoryItems GROUP BY AppId, MarketHashName
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => new KnownItem((InventoryGame)row.AppId, row.MarketHashName, row.Name, row.Icon, row.Marketable != 0)).ToArray();
+    }
+
+    public async Task<IReadOnlyList<(string SteamId, InventoryGame Game)>> UntranslatedAsync(string language, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<AccountRow>($"""
+            SELECT DISTINCT i.SteamId, i.AppId FROM InventoryItems i
+            LEFT JOIN ItemNames n ON n.AppId = i.AppId AND n.MarketHashName = i.MarketHashName AND n.Language = {language}
+            WHERE n.Name IS NULL
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => (row.SteamId, (InventoryGame)row.AppId)).ToArray();
+    }
+
+    public async Task<IReadOnlyDictionary<(string SteamId, InventoryGame Game, string Language), DateTimeOffset>> LanguageScansAsync(
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<LanguageScanRow>($"SELECT SteamId, AppId, Language, CheckedUtc FROM InventoryLanguageScans")
+            .ToListAsync(cancellationToken);
+        return rows.ToDictionary(row => (row.SteamId, (InventoryGame)row.AppId, row.Language), row => DateTimeOffset.FromUnixTimeSeconds(row.CheckedUtc));
+    }
+
+    public async Task SaveLanguageScanAsync(string steamId, InventoryGame game, string language, DateTimeOffset at, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO InventoryLanguageScans (SteamId, AppId, Language, CheckedUtc) VALUES ({steamId}, {(int)game}, {language}, {at.ToUnixTimeSeconds()})
+            ON CONFLICT (SteamId, AppId, Language) DO UPDATE SET CheckedUtc = excluded.CheckedUtc
+            """, cancellationToken);
+    }
+
     private static long Cents(decimal value) => (long)Math.Round(value * 100m, MidpointRounding.AwayFromZero);
     private static long? Cents(decimal? value) => value is { } amount ? Cents(amount) : null;
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -216,4 +311,10 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
         long? NotifiedUtc);
     private sealed record RatesRow(long EurMicros, long UahMicros, long CheckedUtc);
     private sealed record IconRow(long AppId, string MarketHashName, string Icon);
+    private sealed record TagRow(long AppId, string MarketHashName, string Category, string Value);
+    private sealed record NameRow(long AppId, string MarketHashName, string Name);
+    private sealed record TagNameRow(long AppId, string Category, string Value, string Language, string Name, string? Color);
+    private sealed record KnownRow(long AppId, string MarketHashName, string Name, string? Icon, long Marketable);
+    private sealed record AccountRow(string SteamId, long AppId);
+    private sealed record LanguageScanRow(string SteamId, long AppId, string Language, long CheckedUtc);
 }

@@ -52,7 +52,7 @@ public sealed class VoteModule(ISender sender, PollMessages messages, IOptions<C
         await DeferAsync(ephemeral: true);
         Guid? groupId = Guid.TryParse(group, out var parsed) ? parsed : null;
         // Steam owners are counted as "Already have" straight away; everyone else answers with the buttons.
-        var result = await sender.Send(new CreateBuyVoteCommand(Actor(), groupId, game, NotificationText.Get(Language, "Buy_Question"),
+        var result = await sender.Send(new CreateBuyVoteCommand(Actor(), groupId, game, NotificationText.Template(Language, "Buy_Question"),
             TimeSpan.FromMinutes(duration), Guid.NewGuid(), Context.Channel.Id, Everyone: groupId is null));
         if (result.IsFailure)
         {
@@ -72,7 +72,7 @@ public sealed class VoteModule(ISender sender, PollMessages messages, IOptions<C
     {
         await DeferAsync(ephemeral: true);
         Guid? groupId = Guid.TryParse(group, out var parsed) ? parsed : null;
-        var result = await sender.Send(new CreateBuyVoteCommand(Actor(), groupId, game, NotificationText.Get(Language, "Play_Question"),
+        var result = await sender.Send(new CreateBuyVoteCommand(Actor(), groupId, game, NotificationText.Template(Language, "Play_Question"),
             TimeSpan.FromMinutes(duration), Guid.NewGuid(), Context.Channel.Id, Everyone: groupId is null,
             Purpose: HappyMix.Application.Abstractions.Polls.PollPurpose.Play));
         if (result.IsFailure)

@@ -7,9 +7,25 @@ namespace HappyMix.Application.Inventory;
 public sealed record ValuedItem(InventoryGame Game, string MarketHashName, string Name, string? IconUrl, int Count, bool Marketable, decimal? Unit)
 {
     public decimal Total => (Unit ?? 0) * Count;
+
+    /// <summary>Steam's tags of the item, for the game item search.</summary>
+    public IReadOnlyList<ItemTag> Tags { get; init; } = [];
+
+    /// <summary>The item with its name in the catalog's language and its tags.</summary>
+    public ValuedItem In(ItemCatalog catalog) => this with
+    {
+        Name = catalog.NameOf(Game, MarketHashName, Name),
+        Tags = catalog.TagsOf(Game, MarketHashName)
+    };
 }
 
 /// <summary>What a member's items are worth: per game, and how many sellable items have no price yet.</summary>
+/// <summary>Why an item waits for a price: someone's alert, never priced, or a price older than a day.</summary>
+public enum PriceReason { Alert, New, Old }
+
+/// <summary>An item waiting for its price, with when it was last priced.</summary>
+public sealed record QueuedPrice(InventoryGame Game, string MarketHashName, PriceReason Reason, DateTimeOffset? CheckedAt);
+
 public sealed record InventoryValue(decimal Cs2, decimal Dota2, int Unpriced, IReadOnlyList<ValuedItem> Items)
 {
     public decimal Total => Cs2 + Dota2;
@@ -27,6 +43,8 @@ public static class InventoryValuation
     public static readonly TimeSpan WatchedPriceAge = TimeSpan.FromHours(1);
     /// <summary>Steam calls one refresh may make; the job runs every 10 minutes, so about 120 prices an hour at most.</summary>
     public const int ScansPerRun = 6;
+    /// <summary>Reads for item names in Ukrainian and Russian, made only with what's left of <see cref="ScansPerRun"/>.</summary>
+    public static readonly string[] Languages = ["uk", "ru"];
     public const int PricesPerRun = 20;
     public const int IconsPerRun = 5;
     public static readonly TimeSpan RatesAge = TimeSpan.FromHours(12);
@@ -93,9 +111,9 @@ public static class InventoryValuation
         bool hideUnsellable = false)
     {
         string? text = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        string[] words = text is null ? [] : Words(text);
         return items.Where(item => (game is null || item.Game == game)
-            && (text is null || item.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
-                || item.MarketHashName.Contains(text, StringComparison.CurrentCultureIgnoreCase))
+            && (text is null || NameMatches(item.Name, text, words) || NameMatches(item.MarketHashName, text, words))
             && show switch
             {
                 "priced" => item.Unit is not null,
@@ -106,6 +124,16 @@ public static class InventoryValuation
             && (minUnitUsd is not { } min || item.Unit is { } unit && unit >= min)
             && (!hideUnsellable || item.Marketable));
     }
+
+    /// <summary>
+    /// Whether a name has every searched word at the start of one of its words ("ak" finds "AK-47", not "StatTrak"); a
+    /// search of symbols only ("★") is looked for anywhere.
+    /// </summary>
+    private static bool NameMatches(string name, string text, string[] words) => words.Length == 0
+        ? name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
+        : words.All(word => Words(name).Any(part => part.StartsWith(word, StringComparison.CurrentCultureIgnoreCase)));
+
+    private static string[] Words(string text) => text.Split(text.Where(c => !char.IsLetterOrDigit(c)).Distinct().ToArray(), StringSplitOptions.RemoveEmptyEntries);
 
     /// <summary>Item list orders: total value (the default), price of one, how many, name, or cheapest first.</summary>
     public static readonly string[] Sorts = ["value", "price", "count", "name", "cheap"];
@@ -133,17 +161,24 @@ public static class InventoryValuation
     /// inventory items never priced, then those whose price is older than a day, oldest first.
     /// </summary>
     public static IReadOnlyList<(InventoryGame Game, string MarketHashName)> DuePrices(IEnumerable<InventoryItem> items, IEnumerable<PriceWatch> watches,
-        IEnumerable<MarketPrice> prices, DateTimeOffset now, int limit = PricesPerRun)
+        IEnumerable<MarketPrice> prices, DateTimeOffset now, int limit = PricesPerRun) =>
+        PriceQueue(items, watches, prices, now).Take(limit).Select(entry => (entry.Game, entry.MarketHashName)).ToArray();
+
+    /// <summary>Every item waiting for a price, in the order the refresh asks Steam (see <see cref="DuePrices"/>).</summary>
+    public static IReadOnlyList<QueuedPrice> PriceQueue(IEnumerable<InventoryItem> items, IEnumerable<PriceWatch> watches,
+        IEnumerable<MarketPrice> prices, DateTimeOffset now)
     {
         var checkedAt = prices.ToDictionary(price => Key(price.Game, price.MarketHashName), price => price.CheckedAt);
         DateTimeOffset? Checked((InventoryGame, string) key) => checkedAt.TryGetValue(key, out var at) ? at : null;
         var watched = watches.Select(watch => Key(watch.Game, watch.MarketHashName)).Distinct()
             .Where(key => Checked(key) is not { } at || now - at >= WatchedPriceAge)
-            .OrderBy(key => Checked(key) ?? DateTimeOffset.MinValue);
+            .OrderBy(key => Checked(key) ?? DateTimeOffset.MinValue)
+            .Select(key => new QueuedPrice(key.Item1, key.Item2, PriceReason.Alert, Checked(key)));
         var owned = items.Where(item => item.Marketable).Select(item => Key(item.Game, item.MarketHashName)).Distinct()
             .Where(key => Checked(key) is not { } at || now - at >= PriceAge)
-            .OrderBy(key => Checked(key) ?? DateTimeOffset.MinValue);
-        return watched.Concat(owned).Distinct().Take(limit).ToArray();
+            .OrderBy(key => Checked(key) ?? DateTimeOffset.MinValue)
+            .Select(key => new QueuedPrice(key.Item1, key.Item2, Checked(key) is null ? PriceReason.New : PriceReason.Old, Checked(key)));
+        return watched.Concat(owned).DistinctBy(entry => (entry.Game, entry.MarketHashName)).ToArray();
     }
 
     /// <summary>Whether an account's inventory of a game is due a new read.</summary>

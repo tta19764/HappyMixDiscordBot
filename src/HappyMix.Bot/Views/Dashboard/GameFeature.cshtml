@@ -54,6 +54,8 @@
     <a class="hm-tab-c-stats" href="#stats" data-tab="stats">@DashboardIcons.Render("stats")@T["Features_MyStats"]</a>
     @* Esports (the week, followed teams' results and tournaments) is its own page. *@
     <a class="hm-tab-c-week" href="/esports/@Model.GuildId/@Model.Game.Key">@DashboardIcons.Render("shield")@T["Esports_Title"]</a>
+    @* Items and prices: the game's item search on the Inventory page. *@
+    <a class="hm-tab-c-items" href="/inventory/@Model.GuildId/items/@Model.Game.Key">@DashboardIcons.Render("backpack")@T["Feature_items"]</a>
     @if (Model.Game == GameFeatureCatalog.Cs2)
     {
         @* The utility library is its own page. *@

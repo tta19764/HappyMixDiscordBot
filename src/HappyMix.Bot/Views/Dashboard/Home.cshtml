@@ -13,16 +13,67 @@
         return day + ", " + local.ToString("HH:mm", culture);
     }
     string g = Model.GuildId.ToString(CultureInfo.InvariantCulture);
+    bool botOwner = BotOwners.Is(User, Context.RequestServices.GetRequiredService<Microsoft.Extensions.Configuration.IConfiguration>());
 }
 <partial name="_ServerNav" model="nav" />
 
-<div class="hm-stack hm-stack--lg">
-    @* 1. My groups, with shortcuts into each group's tabs. *@
-    <section class="hm-stack" aria-labelledby="home-groups">
-        <div class="hm-home__head">
-            <h2 id="home-groups">@DashboardIcons.Render("groups")@T["Home_Groups"]</h2>
+<div class="hm-home">
+    @* At a glance: one tile per thing to check, each opening its page. *@
+    <section class="hm-home__glance" aria-label="@T["Home_Glance"]">
+        <a class="hm-card hm-home__tile" href="#home-voice">
+            <span class="hm-home__tile-label">@DashboardIcons.Render("voice")@T["Home_InVoice"]</span>
+            <b class="hm-home__tile-value">@Model.InVoice.Count</b>
+            <span class="hm-home__tile-note">@(Model.InVoice.Count == 0 ? T["Home_NobodyInVoice"].Value : string.Join(", ", Model.InVoice.Take(3).Select(person => person.DisplayName)) + (Model.InVoice.Count > 3 ? " …" : ""))</span>
+        </a>
+        @{ var firstEvent = Model.Events.Count > 0 ? Model.Events[0] : default((Guid Id, string Title, DateTimeOffset Start)?); }
+        <a class="hm-card hm-home__tile" href="@(firstEvent is { } fe ? $"/events/{g}/{fe.Id}" : $"/events/{g}/new")">
+            <span class="hm-home__tile-label">@DashboardIcons.Render("events")@T["Home_NextEvent"]</span>
+            @if (firstEvent is { } ev)
+            {
+                <b class="hm-home__tile-value hm-home__tile-value--text">@ev.Title</b>
+                <span class="hm-home__tile-note">@When(ev.Start)</span>
+            }
+            else
+            {
+                <b class="hm-home__tile-value hm-home__tile-value--text">—</b>
+                <span class="hm-home__tile-note">@T["Home_PlanEvent"]</span>
+            }
+        </a>
+        @if (Model.Coins is { } coins)
+        {
+            <a class="hm-card hm-home__tile" href="/coins/@g">
+                <span class="hm-home__tile-label">@DashboardIcons.Render("coin")@T["Coins_Balance"]</span>
+                <b class="hm-home__tile-value @(coins < 0 ? "is-negative" : "")">@coins.ToString("N0", culture)</b>
+                <span class="hm-home__tile-note">@T["Coins_Tab_shop"] · @T["Coins_Tab_board"]</span>
+            </a>
+        }
+        @if (Model.Inventory is { } inv)
+        {
+            <a class="hm-card hm-home__tile" href="@(inv.Linked ? $"/inventory/{g}" : $"/games/{g}#accounts")">
+                <span class="hm-home__tile-label">@DashboardIcons.Render("backpack")@T["Home_Inventory"]</span>
+                @if (inv.Linked)
+                {
+                    <b class="hm-home__tile-value">@inv.Value</b>
+                    <span class="hm-home__tile-note @(inv.Change is null ? "" : inv.Up ? "is-up" : "is-down")">@(inv.Change is { } change ? T["Home_InventoryChange", change].Value : T["Home_InventoryNote"].Value)</span>
+                }
+                else
+                {
+                    <b class="hm-home__tile-value hm-home__tile-value--text">—</b>
+                    <span class="hm-home__tile-note">@T["Home_InventoryLink"]</span>
+                }
+            </a>
+        }
+    </section>
+
+    @* My groups: one card per group, with links only to the tabs the group uses. *@
+    <section class="hm-card hm-home__panel" aria-labelledby="home-groups">
+        <header class="hm-home__phead">
+            <div>
+                <h2 id="home-groups">@DashboardIcons.Render("groups")@T["Home_Groups"]</h2>
+                <p class="hm-help">@T["Home_GroupsLead"]</p>
+            </div>
             <a class="hm-btn hm-btn--ghost hm-btn--sm" href="/groups/@g">@T["Home_AllGroups"]</a>
-        </div>
+        </header>
         @if (Model.Groups.Count == 0)
         {
             <p class="hm-empty-note">@T["Home_NoGroups"] <a href="/groups/@g">@T["Home_FindGroup"]</a></p>
@@ -68,6 +119,8 @@
                                 <span class="hm-subtle">@T["Home_NoEvent"]</span>
                             }
                         </li>
+                        @if (group.Watches)
+                        {
                         <li>@DashboardIcons.Render("watch")
                             @if (group.Watching is { } item)
                             {
@@ -79,9 +132,10 @@
                                 <span class="hm-subtle">@T["Home_NothingWatched"]</span>
                             }
                         </li>
+                        }
                     </ul>
                     <nav class="hm-home__tabs" aria-label="@group.Name">
-                        @foreach (var (tab, icon, key) in HomePage.GroupTabs)
+                        @foreach (var (tab, icon, key) in HomePage.TabsOf(group))
                         {
                             <a class="hm-chip" href="@url#@tab">@DashboardIcons.Render(icon)@T[key]</a>
                         }
@@ -91,40 +145,60 @@
         </div>
     </section>
 
-    @* 2. Esports: what's live and next for the teams the server follows. *@
-    <section class="hm-stack" aria-labelledby="home-esports">
-        <div class="hm-home__head">
-            <h2 id="home-esports">@DashboardIcons.Render("shield")@T["Home_Esports"]</h2>
-            <span class="hm-row">
-                @foreach (var (slug, game) in EsportsPage.Games)
-                {
-                    <a class="hm-btn hm-btn--ghost hm-btn--sm" href="/esports/@g/@slug">@(game == HappyMix.Domain.Esports.Esport.Dota2 ? "Dota 2" : "CS2")</a>
-                }
-            </span>
-        </div>
-        @if (Model.Matches.Count == 0)
-        {
-            <p class="hm-empty-note">@T["Home_NoMatches"]</p>
-        }
-        <ul class="hm-home__matches">
-            @foreach (var match in Model.Matches)
+    <div class="hm-home__cols">
+        @* Esports: what's live and next for the teams the server follows. *@
+        <section class="hm-card hm-home__panel" aria-labelledby="home-esports">
+            <header class="hm-home__phead">
+                <div>
+                    <h2 id="home-esports">@DashboardIcons.Render("shield")@T["Home_Esports"]</h2>
+                    <p class="hm-help">@T["Home_EsportsLead"]</p>
+                </div>
+                <span class="hm-row">
+                    @foreach (var (slug, game) in EsportsPage.Games)
+                    {
+                        <a class="hm-btn hm-btn--ghost hm-btn--sm" href="/esports/@g/@slug">@(game == HappyMix.Domain.Esports.Esport.Dota2 ? "Dota 2" : "CS2")</a>
+                    }
+                </span>
+            </header>
+            @if (Model.Matches.Count == 0)
             {
-                var teams = match.Opponents.ToArray();
-                <li class="hm-card hm-home__match @(match.IsRunning ? "is-live" : "")">
-                    <a href="/esports/@g/@HomePage.Slug(match.Game)#week">
-                        <span class="hm-home__when">@(match.IsRunning ? T["Home_Live"].Value : match.BeginAt is { } at ? When(at) : T["Esports_WeekTbd"].Value)</span>
-                        <b>@(teams.Length == 2 ? $"{teams[0].Name} vs {teams[1].Name}" : match.Name)</b>
-                        <small class="hm-subtle">@match.LeagueName</small>
-                    </a>
-                </li>
+                <p class="hm-empty-note">@T["Home_NoMatches"]</p>
             }
-        </ul>
-    </section>
+            <ul class="hm-home__matches">
+                @foreach (var match in Model.Matches)
+                {
+                    var teams = match.Opponents.ToArray();
+                    <li class="hm-card hm-home__match @(match.IsRunning ? "is-live" : "")">
+                        <a href="/esports/@g/@HomePage.Slug(match.Game)#week">
+                            <span class="hm-home__when">@(match.IsRunning ? T["Home_Live"].Value : match.BeginAt is { } at ? When(at) : T["Esports_WeekTbd"].Value)</span>
+                            <b>@(teams.Length == 2 ? $"{teams[0].Name} vs {teams[1].Name}" : match.Name)</b>
+                            <small class="hm-subtle">@match.LeagueName</small>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
 
-    @* 3. Everything else. *@
-    <div class="hm-home__rest">
-        <section class="hm-card hm-stack" aria-labelledby="home-voice">
-            <h2 id="home-voice">@DashboardIcons.Render("voice")@T["Home_InVoice"]</h2>
+        @* My plans and who's around. *@
+        <section class="hm-card hm-home__panel" aria-labelledby="home-events">
+            <header class="hm-home__phead">
+                <div>
+                    <h2 id="home-events">@DashboardIcons.Render("events")@T["Home_MyEvents"]</h2>
+                    <p class="hm-help">@T["Home_EventsLead"]</p>
+                </div>
+                <a class="hm-btn hm-btn--ghost hm-btn--sm" href="/events/@g/new">@T["Home_PlanEvent"]</a>
+            </header>
+            @if (Model.Events.Count == 0)
+            {
+                <p class="hm-empty-note">@T["Home_NoMyEvents"]</p>
+            }
+            <ul class="hm-home__list">
+                @foreach (var (id, title, start) in Model.Events)
+                {
+                    <li><a href="/events/@g/@id">@title</a><span class="hm-subtle"> · @When(start)</span></li>
+                }
+            </ul>
+            <h3 class="hm-home__sub" id="home-voice">@DashboardIcons.Render("voice")@T["Home_InVoice"]</h3>
             @if (Model.InVoice.Count == 0)
             {
                 <p class="hm-empty-note">@T["Home_NobodyInVoice"]</p>
@@ -140,35 +214,29 @@
                 @if (Model.InVoice.Count > 12) { <a href="/members/@g">@T["Home_More", Model.InVoice.Count - 12]</a> }
             }
         </section>
-        <section class="hm-card hm-stack" aria-labelledby="home-events">
-            <h2 id="home-events">@DashboardIcons.Render("events")@T["Home_MyEvents"]</h2>
-            @if (Model.Events.Count == 0)
-            {
-                <p class="hm-empty-note">@T["Home_NoMyEvents"] <a href="/events/@g/new">@T["Home_PlanEvent"]</a></p>
-            }
-            <ul class="hm-home__list">
-                @foreach (var (id, title, start) in Model.Events)
-                {
-                    <li><a href="/events/@g/@id">@title</a><span class="hm-subtle"> · @When(start)</span></li>
-                }
-            </ul>
-        </section>
-        @if (Model.Coins is { } coins)
-        {
-            <section class="hm-card hm-stack" aria-labelledby="home-coins">
-                <h2 id="home-coins">@DashboardIcons.Render("coin")@T["Coins_Balance"]</h2>
-                <b class="hm-coins__balance @(coins < 0 ? "is-negative" : "")">@coins.ToString("N0", culture)</b>
-                <span class="hm-row"><a class="hm-btn hm-btn--sm" href="/coins/@g?tab=shop">@T["Coins_Tab_shop"]</a><a class="hm-btn hm-btn--ghost hm-btn--sm" href="/coins/@g?tab=board">@T["Coins_Tab_board"]</a></span>
-            </section>
-        }
-        <section class="hm-card hm-stack hm-home__wide" aria-labelledby="home-pages">
-            <h2 id="home-pages">@DashboardIcons.Render("more")@T["Home_Pages"]</h2>
-            <nav class="hm-home__pages" aria-labelledby="home-pages">
-                @foreach (var link in SideNavOrder.Groups.Where(group => !group.AdminOnly || Model.IsAdmin).SelectMany(group => group.Links).Where(link => link.Key != "home"))
-                {
-                    <a href="/@link.Path/@g@link.Suffix">@DashboardIcons.Render(link.Icon)@T[link.Label]</a>
-                }
-            </nav>
-        </section>
     </div>
+
+    @* Every other page, in the side menu's groups. *@
+    <section class="hm-card hm-home__panel" aria-labelledby="home-pages">
+        <header class="hm-home__phead">
+            <div>
+                <h2 id="home-pages">@DashboardIcons.Render("more")@T["Home_Pages"]</h2>
+                <p class="hm-help">@T["Home_PagesLead"]</p>
+            </div>
+        </header>
+        <div class="hm-home__pagegroups">
+            @foreach (var navGroup in SideNavOrder.Groups.Where(group => !group.AdminOnly || Model.IsAdmin))
+            {
+                var links = navGroup.Links.Where(link => link.Key != "home" && (link.Key != "dev" || botOwner)).ToArray();
+                if (links.Length == 0) { continue; }
+                <nav class="hm-home__pages" aria-label="@T[navGroup.Label]">
+                    <h3 class="hm-home__sub">@T[navGroup.Label]</h3>
+                    @foreach (var link in links)
+                    {
+                        <a href="/@link.Path/@g@link.Suffix">@DashboardIcons.Render(link.Icon)@T[link.Label]</a>
+                    }
+                </nav>
+            }
+        </div>
+    </section>
 </div>

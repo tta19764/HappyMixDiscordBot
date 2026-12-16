@@ -372,4 +372,5 @@
 <data name="Features_MembersYou" xml:space="preserve"><value>вы</value></data>
 <data name="Features_MembersNoGames" xml:space="preserve"><value>Матчей ещё не сохранено.</value></data>
 <data name="Features_MembersMatches" xml:space="preserve"><value>История матчей</value></data>
+<data name="Feature_items" xml:space="preserve"><value>Предметы и цены</value></data>
 </root>

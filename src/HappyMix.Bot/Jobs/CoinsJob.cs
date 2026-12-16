@@ -4,57 +4,84 @@ using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Coins;
 using HappyMix.Bot.Services;
 using MediatR;
+using Microsoft.Extensions.Logging;
 using Quartz;
 
 namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 5 minutes: pays each server's activity in coins, charges rented roles for their next hour (taking the role
-/// when the coins ran out), gives back rented roles that went missing, and pays out bets on finished series.
+/// when the coins ran out), gives back rented roles that went missing, decides appeals, and pays out bets on finished
+/// series. Each step runs on its own: one that fails is logged and the others still run (a failing appeal step once kept
+/// every bet from being paid).
 /// </summary>
 [DisallowConcurrentExecution]
-internal sealed class CoinsJob(ISender sender, ICoinStore store, DiscordSocketClient discord, NewcomerWatcher newcomers, CoinRoles roles,
-    DashboardNotices notices, PollMessages pollMessages) : IJob
+internal sealed partial class CoinsJob(ISender sender, ICoinStore store, DiscordSocketClient discord, NewcomerWatcher newcomers, CoinRoles roles,
+    DashboardNotices notices, PollMessages pollMessages, ILogger<CoinsJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
         if (discord.ConnectionState != ConnectionState.Connected)
             return;
         var cancel = context.CancellationToken;
-        foreach (var settings in await store.ListEnabledAsync(cancel))
-            if (discord.GetGuild(settings.GuildId) is { } guild)
+        await StepAsync("activity", async () =>
+        {
+            foreach (var settings in await store.ListEnabledAsync(cancel))
+                if (discord.GetGuild(settings.GuildId) is { } guild)
+                {
+                    var people = guild.Users.Where(user => !user.IsBot && !newcomers.IsTemporary(guild.Id, user.Id)).Select(user => user.Id).ToArray();
+                    await sender.Send(new PayActivityCommand(guild.Id, people), cancel);
+                }
+        });
+        await StepAsync("rentals", async () =>
+        {
+            var ended = await sender.Send(new ChargeRentalsCommand(), cancel);
+            foreach (var rental in ended.IsSuccess ? ended.Value : [])
             {
-                var people = guild.Users.Where(user => !user.IsBot && !newcomers.IsTemporary(guild.Id, user.Id)).Select(user => user.Id).ToArray();
-                await sender.Send(new PayActivityCommand(guild.Id, people), cancel);
+                await roles.TakeAsync(rental);
+                string roleName = discord.GetGuild(rental.GuildId)?.GetRole(rental.RoleId)?.Name ?? "";
+                await notices.AddAsync(rental.GuildId, rental.UserId, "RentEnded", [roleName], $"/coins/{rental.GuildId}?tab=shop",
+                    $"rent-ended:{rental.Id}", cancel);
             }
-
-        var ended = await sender.Send(new ChargeRentalsCommand(), cancel);
-        foreach (var rental in ended.IsSuccess ? ended.Value : [])
+            await roles.RepairAsync(await store.RentalsAsync(null, true, cancel));
+        });
+        await StepAsync("appeals", async () =>
         {
-            await roles.TakeAsync(rental);
-            string roleName = discord.GetGuild(rental.GuildId)?.GetRole(rental.RoleId)?.Name ?? "";
-            await notices.AddAsync(rental.GuildId, rental.UserId, "RentEnded", [roleName], $"/coins/{rental.GuildId}?tab=shop",
-                $"rent-ended:{rental.Id}", cancel);
-        }
-        await roles.RepairAsync(await store.RentalsAsync(null, true, cancel));
-
-        string language = roles.Language;
-        var decided = await sender.Send(new ResolveAppealsCommand(NotificationText.Get(language, "Coins_AppealUpheldNote"),
-            NotificationText.Get(language, "Coins_AppealOverturnedNote")), cancel);
-        foreach (var result in decided.IsSuccess ? decided.Value : [])
+            string language = roles.Language;
+            var decided = await sender.Send(new ResolveAppealsCommand(NotificationText.Template(language, "Coins_AppealUpheldNote"),
+                NotificationText.Template(language, "Coins_AppealOverturnedNote")), cancel);
+            foreach (var result in decided.IsSuccess ? decided.Value : [])
+            {
+                var appeal = result.Appeal;
+                await roles.PostAppealResultAsync(await store.GetSettingsAsync(appeal.GuildId, cancel), result);
+                await pollMessages.SyncAsync(appeal.PollId, appeal.GuildId, cancel); // the card shows the vote has ended
+                foreach (ulong person in new[] { appeal.UserId, appeal.By })
+                    await notices.AddAsync(appeal.GuildId, person, "Appeal" + result.Outcome, [appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)],
+                        $"/coins/{appeal.GuildId}", $"appeal:{appeal.Id}", cancel);
+            }
+        });
+        await StepAsync("bets", async () =>
         {
-            var appeal = result.Appeal;
-            await roles.PostAppealResultAsync(await store.GetSettingsAsync(appeal.GuildId, cancel), result);
-            await pollMessages.SyncAsync(appeal.PollId, appeal.GuildId, cancel); // the card shows the vote has ended
-            foreach (ulong person in new[] { appeal.UserId, appeal.By })
-                await notices.AddAsync(appeal.GuildId, person, "Appeal" + result.Outcome, [appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)],
-                    $"/coins/{appeal.GuildId}", $"appeal:{appeal.Id}", cancel);
-        }
-
-        var settled = await sender.Send(new SettleBetsCommand(), cancel);
-        foreach (var bet in settled.IsSuccess ? settled.Value : [])
-            await notices.AddAsync(bet.GuildId, bet.UserId, bet.Payout > bet.Amount ? "BetWon" : bet.Payout == bet.Amount ? "BetRefunded" : "BetLost",
-                [bet.MatchName, (bet.Payout ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture)], $"/coins/{bet.GuildId}?tab=bets",
-                $"bet:{bet.Id}", cancel);
+            var settled = await sender.Send(new SettleBetsCommand(), cancel);
+            foreach (var bet in settled.IsSuccess ? settled.Value : [])
+                await notices.AddAsync(bet.GuildId, bet.UserId, bet.Payout > bet.Amount ? "BetWon" : bet.Payout == bet.Amount ? "BetRefunded" : "BetLost",
+                    [bet.MatchName, (bet.Payout ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture)], $"/coins/{bet.GuildId}?tab=bets",
+                    $"bet:{bet.Id}", cancel);
+        });
     }
+
+    private async Task StepAsync(string step, Func<Task> run)
+    {
+        try
+        {
+            await run();
+        }
+        catch (Exception error) when (error is not OperationCanceledException)
+        {
+            StepFailed(logger, error, step);
+        }
+    }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Coins job step {Step} failed")]
+    private static partial void StepFailed(ILogger logger, Exception error, string step);
 }

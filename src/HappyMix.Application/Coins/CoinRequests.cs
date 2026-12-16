@@ -12,6 +12,12 @@ public static class CoinRules
     public const int MaxRate = 1000, MaxMessagesPerDay = 500, MaxPrice = 100_000, MaxPenalty = 1_000_000, MaxReason = 300, MaxBet = 1_000_000;
     public static readonly TimeSpan RentHour = TimeSpan.FromHours(1);
 
+    /// <summary>
+    /// How long after its start a series may stay unfinished (not started, running or postponed) before its bets are
+    /// refunded: the provider sometimes never closes a series, which would hold the stakes for good.
+    /// </summary>
+    public static readonly TimeSpan SettleTimeout = TimeSpan.FromDays(3);
+
     /// <summary>The most extra votes one member can buy in a coin vote, on top of their own.</summary>
     public const int MaxExtraVotes = 5;
 
@@ -305,9 +311,17 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
             {
                 continue;
             }
-            // Canceled (or unknown to the provider) at once; postponed after three days without a new start.
-            bool canceled = match is null || match.Status == "canceled"
-                || (match.Status == "postponed" && group.All(bet => bet.BeginAt is { } begin && now - begin > TimeSpan.FromDays(3)));
+            // Put off to a later time: the bets wait for the new start (and show it).
+            DateTimeOffset? stored = group.Max(bet => bet.BeginAt);
+            if (match is { IsScheduled: true, BeginAt: { } moved } && moved > now && (stored is null || moved > stored))
+            {
+                await store.SetBetBeginAsync(group.Key.Game, group.Key.MatchId, moved, cancellationToken);
+                continue;
+            }
+            // Canceled (or unknown to the provider) at once; anything else unfinished three days after its latest start too.
+            var start = new[] { stored, match?.BeginAt }.OfType<DateTimeOffset>().DefaultIfEmpty(now).Max();
+            bool canceled = match is null || match.Status == "canceled" || (!match.IsFinished && now - start > CoinRules.SettleTimeout)
+                || (match.IsFinished && match.WinnerId is null);
             if (match is not null && !match.IsFinished && !canceled)
                 continue;
             // Every server's bets on the series are separate pools.

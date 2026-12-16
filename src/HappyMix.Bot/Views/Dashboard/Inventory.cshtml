@@ -1,37 +1,31 @@
 @model InventoryPage
 @using HappyMix.Application.Abstractions.Inventory
-@using HappyMix.Application.Inventory
+@* The Inventory page: a header (whose inventory, the currency), the section tabs, and the chosen section. *@
 @{
     Layout = "_DashboardLayout";
     var view = Model.View;
-    var value = view.Value;
-    var culture = System.Globalization.CultureInfo.CurrentCulture;
-    ViewData["Title"] = view.IsOwner ? T["Inv_Title"] : T["Inv_TitleOf", Model.Member.DisplayName];
+    string tabTitle = Model.Tabs.FirstOrDefault(tab => tab.Key == Model.Section).Title ?? "Inv_Title";
+    ViewData["Title"] = (view.IsOwner ? T["Inv_Title"].Value : T["Inv_TitleOf", Model.Member.DisplayName].Value)
+        + (Model.Section == "overview" ? "" : " · " + T[tabTitle].Value);
     var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "inventory", Model.CanConfigure, "Inv_Title", T["Inv_Lead"]);
-    string baseUrl = $"/inventory/{Model.GuildId}";
-    decimal top = Model.ChartTop;
-    string Pct(decimal part) => Math.Min(100, part * 100 / top).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
-    string Change(decimal? change) => change is { } delta ? Model.Delta(delta) : "—";
-    string ChangeClass(decimal? change) => change switch { > 0 => "hm-inv__up", < 0 => "hm-inv__down", _ => "" };
-    bool hasAccounts = view.Accounts.Count > 0;
-    var matching = Model.Matching;
-    var pageItems = Model.PageItems.ToArray();
-    int firstShown = (Model.CurrentPage - 1) * InventoryPage.PageSize + 1;
+    string back = Context.Request.Path + Context.Request.QueryString;
 }
 <partial name="_ServerNav" model="nav" />
 
-<div class="hm-stack hm-stack--lg">
-    @if (Model.Banner is { } banner)
-    {
-        <partial name="_Banner" model="banner" />
-    }
+<div class="hm-inv__head">
     @if (!view.IsOwner)
     {
-        <p><a href="@baseUrl">@DashboardIcons.Render("back")@T["Inv_BackToMine"]</a></p>
+        <div class="hm-row hm-inv__whose">
+            <partial name="_Avatar" model="new AvatarModel(Model.Member, Model.Member.DisplayName, true)" />
+            <div>
+                <b>@T["Inv_TitleOf", Model.Member.DisplayName]</b>
+                <a href="@Model.Base">@DashboardIcons.Render("back")@T["Inv_BackToMine"]</a>
+            </div>
+        </div>
     }
-
-    <form class="hm-row hm-inv__currency" method="post" action="@baseUrl/currency" asp-antiforgery="false" aria-label="@T["Inv_Currency"]">
+    <form class="hm-row hm-inv__currency" method="post" action="@Model.Base/currency" asp-antiforgery="false" aria-label="@T["Inv_Currency"]">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="back" value="@back" />
         <span class="hm-label">@T["Inv_Currency"]</span>
         <span class="hm-segment hm-segment--compact">
             @foreach (var currency in InventoryPage.Currencies)
@@ -40,8 +34,21 @@
             }
         </span>
     </form>
+</div>
 
-    @if (!hasAccounts)
+<nav class="hm-gtabs hm-inv__tabs" aria-label="@T["Inv_Sections"]">
+    @foreach (var (key, href, icon, title) in Model.Tabs)
+    {
+        <a href="@href" aria-current="@(Model.Section == key ? "page" : null)">@DashboardIcons.Render(icon)@T[title]</a>
+    }
+</nav>
+
+<div class="hm-stack hm-stack--lg">
+    @if (Model.Banner is { } banner)
+    {
+        <partial name="_Banner" model="banner" />
+    }
+    @if (view.Accounts.Count == 0 && Model.Section is not ("alerts" or "board"))
     {
         <section class="hm-card hm-stack">
             <h2>@DashboardIcons.Render("backpack")@T["Inv_NoSteamTitle"]</h2>
@@ -54,312 +61,36 @@
     }
     else
     {
-        <section class="hm-inv__tiles" aria-label="@T["Inv_ValueTitle"]">
-            <div class="hm-card hm-inv__tile hm-inv__tile--total">
-                <span class="hm-label">@(view.IsOwner ? T["Inv_Total"] : T["Inv_TotalOf", Model.Member.DisplayName])</span>
-                <b class="hm-inv__num">@Model.Money(value.Total)</b>
-                <span class="hm-help"><span class="@ChangeClass(view.Change(1))">@Change(view.Change(1))</span> @T["Inv_Day"] · <span class="@ChangeClass(view.Change(7))">@Change(view.Change(7))</span> @T["Inv_Week"] · <span class="@ChangeClass(view.Change(30))">@Change(view.Change(30))</span> @T["Inv_Month"]</span>
-            </div>
-            @foreach (var game in InventoryValuation.Games)
-            {
-                <div class="hm-card hm-inv__tile">
-                    <span class="hm-label">@InventoryPage.GameName(game)</span>
-                    <b class="hm-inv__num">@Model.Money(value.Of(game))</b>
-                    <span class="hm-help">@T["Inv_ItemCount", value.Items.Where(item => item.Game == game).Sum(item => item.Count)]</span>
-                </div>
-            }
-        </section>
-        @if (value.Unpriced > 0)
+        switch (Model.Section)
         {
-            <p class="hm-callout">@DashboardIcons.Render("clock")@T["Inv_Unpriced", value.Unpriced]</p>
+            case "overview":
+                <partial name="_InventoryOverview" model="Model" />
+                break;
+            case "items" or "dota-2" or "cs2":
+                <partial name="_InventoryItems" model="Model" />
+                break;
+            case "alerts":
+                <partial name="_InventoryAlerts" model="Model" />
+                break;
+            case "accounts":
+                <partial name="_InventoryAccounts" model="Model" />
+                break;
+            case "board":
+                <partial name="_InventoryBoard" model="Model" />
+                break;
+            case "queue":
+                <partial name="_RefreshQueue" model="Model.Queue" />
+                break;
         }
-
-        <section class="hm-card hm-stack" aria-labelledby="inv-history">
-            <h2 id="inv-history">@DashboardIcons.Render("stats")@T["Inv_HistoryTitle"]</h2>
-            @if (view.History.Count == 0)
-            {
-                <p class="hm-empty-note">@T["Inv_HistoryEmpty"]</p>
-            }
-            else
-            {
-                var last = view.History[^1];
-                <figure class="hm-chart hm-chart--voice" aria-labelledby="inv-history" data-chart>
-                    <div class="hm-chart__plot" role="img" aria-label="@T["Inv_HistoryTitle"]">
-                        @for (int line = 4; line >= 0; line--)
-                        {
-                            <div class="hm-chart__line" style="bottom:@(line * 25)%"><span>@Model.Label(top * line / 4)</span></div>
-                        }
-                        <div class="hm-chart__bars">
-                            @foreach (var day in view.History)
-                            {
-                                <div class="hm-chart__bar" data-day="@day.Day.ToString("ddd d MMM", culture)" data-lower="@Model.Money(day.Cs2)"
-                                     data-upper="@Model.Money(day.Dota2)" data-total="@Model.Money(day.Total)">
-                                    @if (day.Dota2 > 0)
-                                    {
-                                        <span class="hm-chart__upper" style="height:@Pct(Model.C(day.Dota2))%"></span>
-                                    }
-                                    <span style="height:@Pct(Model.C(day.Cs2))%"></span>
-                                </div>
-                            }
-                        </div>
-                    </div>
-                    <div class="hm-chart__x" aria-hidden="true">
-                        @for (int index = 0; index < view.History.Count; index++)
-                        {
-                            <span>@(index % Math.Max(1, view.History.Count / 6) == 0 ? view.History[index].Day.ToString("d MMM", culture) : "")</span>
-                        }
-                    </div>
-                    <div class="hm-chart__read" aria-live="polite" data-chart-read data-day="@T["Inv_Today"]" data-lower="@Model.Money(last.Cs2)"
-                         data-upper="@Model.Money(last.Dota2)" data-total="@Model.Money(last.Total)">
-                        <span class="hm-chart__day" data-part="day">@T["Inv_Today"]</span>
-                        <span class="hm-chart__key"><i class="hm-chart__swatch"></i>CS2 <b data-part="lower">@Model.Money(last.Cs2)</b></span>
-                        <span class="hm-chart__key"><i class="hm-chart__swatch hm-chart__swatch--upper"></i>Dota 2 <b data-part="upper">@Model.Money(last.Dota2)</b></span>
-                        <span class="hm-chart__key">@T["Inv_Total"] <b data-part="total">@Model.Money(last.Total)</b></span>
-                    </div>
-                </figure>
-            }
-        </section>
-
-        <section class="hm-card hm-stack" aria-labelledby="inv-items">
-            <div class="hm-row" style="justify-content: space-between; flex-wrap: wrap; gap: var(--hm-space-2)">
-                <h2 id="inv-items">@DashboardIcons.Render("backpack")@T["Inv_ItemsTitle"]</h2>
-                <nav class="hm-segment hm-segment--compact" aria-label="@T["Inv_ItemsTitle"]">
-                    @foreach (string filter in InventoryPage.GameFilters)
-                    {
-                        <a href="@Model.ItemsLink(game: filter)" aria-current="@(Model.Game == filter ? "page" : null)">@(filter switch { "cs2" => "CS2", "dota2" => "Dota 2", _ => T["Inv_All"].Value })</a>
-                    }
-                </nav>
-            </div>
-            <nav class="hm-row hm-inv__sort" aria-label="@T["Inv_Sort"]">
-                <span class="hm-label">@T["Inv_Sort"]</span>
-                <span class="hm-segment hm-segment--compact">
-                    @foreach (string sort in HappyMix.Application.Inventory.InventoryValuation.Sorts)
-                    {
-                        <a href="@Model.ItemsLink(sort: sort)" aria-current="@(Model.Sort == sort ? "page" : null)">@T[$"Inv_Sort_{sort}"]</a>
-                    }
-                </span>
-            </nav>
-            <form class="hm-inv__filters" method="get" action="@Model.Url#inv-items" role="search" aria-label="@T["Inv_Filters"]">
-                @if (Model.Game != "all") { <input type="hidden" name="game" value="@Model.Game" /> }
-                @if (Model.Sort != "value") { <input type="hidden" name="sort" value="@Model.Sort" /> }
-                <label class="hm-field hm-inv__search"><span class="hm-label">@T["Inv_Search"]</span>
-                    <input class="hm-input" type="search" name="q" value="@Model.Search" maxlength="100" placeholder="@T["Inv_SearchHint"]" /></label>
-                <label class="hm-field"><span class="hm-label">@T["Inv_Show"]</span>
-                    <select class="hm-select" name="show">
-                        @foreach (string show in HappyMix.Application.Inventory.InventoryValuation.Shows)
-                        {
-                            <option value="@show" selected="@(Model.Show == show)">@T[$"Inv_Show_{show}"]</option>
-                        }
-                    </select></label>
-                <label class="hm-field hm-inv__min"><span class="hm-label">@T["Inv_MinPrice", InventoryPage.Symbol(Model.Shown)]</span>
-                    <input class="hm-input" name="min" inputmode="decimal" value="@Model.Min?.ToString(culture)" placeholder="0" /></label>
-                <label class="hm-check hm-inv__hide"><input type="checkbox" name="hide" value="true" checked="@Model.HideUnsellable" />
-                    <span>@T["Inv_HideUnsellable"]</span></label>
-                <div class="hm-row" style="gap: var(--hm-space-2)">
-                    <button class="hm-btn hm-btn--primary">@T["Inv_Apply"]</button>
-                    @if (Model.Search is not null || Model.Show != "all" || Model.Min is not null || Model.HideUnsellable)
-                    {
-                        <a class="hm-btn hm-btn--ghost" href="@Model.Url@(Model.Game != "all" || Model.Sort != "value" ? "?" + string.Join('&', new[] { Model.Game != "all" ? "game=" + Model.Game : null, Model.Sort != "value" ? "sort=" + Model.Sort : null }.Where(part => part is not null)) : "")#inv-items">@T["Inv_Clear"]</a>
-                    }
-                </div>
-            </form>
-            @if (value.Items.Count == 0)
-            {
-                <p class="hm-empty-note">@T["Inv_ItemsEmpty"]</p>
-            }
-            else if (matching.Count == 0)
-            {
-                <p class="hm-empty-note">@T["Inv_NoMatch"]</p>
-            }
-            else
-            {
-                <p class="hm-help" aria-live="polite">@T["Inv_Showing", firstShown, firstShown + pageItems.Length - 1, matching.Count, matching.Sum(item => item.Count)] · @Model.Money(matching.Sum(item => item.Total))</p>
-                <ul class="hm-inv__items">
-                    @foreach (var item in pageItems)
-                    {
-                        <li>
-                            @if (InventoryValuation.IconUrl(item.IconUrl) is { } icon)
-                            {
-                                <img src="@icon" alt="" loading="lazy" width="48" height="48" />
-                            }
-                            else
-                            {
-                                <span class="hm-inv__noicon" aria-hidden="true">@DashboardIcons.Render("backpack")</span>
-                            }
-                            <span class="hm-inv__name">
-                                <a href="@InventoryValuation.MarketUrl(item.Game, item.MarketHashName)" target="_blank" rel="noopener">@item.Name</a>
-                                <small>@InventoryPage.GameName(item.Game)@(item.Count > 1 ? " · ×" + item.Count.ToString(culture) : "")@(item.Unit is { } unit && item.Count > 1 ? " · " + T["Inv_Each", Model.Money(unit)].Value : "")</small>
-                            </span>
-                            <b class="hm-inv__price">@(item.Unit is not null ? Model.Money(item.Total) : item.Marketable ? T["Inv_NoPriceYet"].Value : T["Inv_NotSellable"].Value)</b>
-                            @if (view.IsOwner && item.Marketable)
-                            {
-                                <form method="post" action="@baseUrl/watch" asp-antiforgery="false" class="hm-inv__quickwatch">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="game" value="@InventoryPage.Slug(item.Game)" />
-                                    <input type="hidden" name="name" value="@item.MarketHashName" />
-                                    <label class="hm-sr-only" for="target-@item.GetHashCode()">@T["Inv_WatchTarget", InventoryPage.Symbol(view.Currency)]</label>
-                                    <input class="hm-input" id="target-@item.GetHashCode()" name="target" inputmode="decimal" required placeholder="@(item.Unit is { } now ? (Model.C(now) * 0.9m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) : "1.00")" />
-                                    <button class="hm-btn hm-btn--sm" title="@T["Inv_WatchAdd"]">@DashboardIcons.Render("bell")<span class="hm-sr-only">@T["Inv_WatchAdd"]</span></button>
-                                </form>
-                            }
-                        </li>
-                    }
-                </ul>
-                @if (Model.PageCount > 1)
-                {
-                    <nav class="hm-pager" aria-label="@T["Pages"]">
-                        @if (Model.CurrentPage > 1)
-                        {
-                            <a class="hm-btn" href="@Model.ItemsLink(page: Model.CurrentPage - 1)" rel="prev">@T["Previous"]</a>
-                        }
-                        <span class="hm-pager__status">@T["Page_Arg0_of_Arg1", Model.CurrentPage, Model.PageCount]</span>
-                        @if (Model.CurrentPage < Model.PageCount)
-                        {
-                            <a class="hm-btn" href="@Model.ItemsLink(page: Model.CurrentPage + 1)" rel="next">@T["Next"]</a>
-                        }
-                    </nav>
-                }
-            }
-            <p class="hm-help">@T["Inv_PriceNote"]
-                @if (Model.Shown != InventoryCurrency.Usd && view.Rates is { } rates)
-                {
-                    @T["Inv_RatesNote", rates.CheckedAt.ToLocalTime().ToString("d", culture)]
-                }
-                else if (view.Currency != InventoryCurrency.Usd)
-                {
-                    @T["Inv_RatesMissing"]
-                }
-            </p>
-        </section>
-
-        <section class="hm-card hm-stack" aria-labelledby="inv-accounts">
-            <h2 id="inv-accounts">@DashboardIcons.Render("platform")@T["Inv_AccountsTitle"]</h2>
-            <ul class="hm-stack hm-stack--sm">
-                @foreach (var account in view.Accounts)
-                {
-                    <li>
-                        <b>@(account.Account.Label ?? account.Account.SteamId)</b>
-                        <small class="hm-muted">@T[account.Account.IsMain ? "Games_MainAccount" : "Games_Twink"]</small>
-                        @if (!account.Counted)
-                        {
-                            <span class="hm-help"> — @T["Inv_Unverified"]</span>
-                        }
-                        else
-                        {
-                            foreach (var game in InventoryValuation.Games)
-                            {
-                                var scan = account.Scan(game);
-                                <span class="hm-help"> · @InventoryPage.GameName(game): @(scan switch
-                                {
-                                    null => T["Inv_ScanWaiting"].Value,
-                                    { Status: InventoryStatus.Private } => T["Inv_ScanPrivate"].Value,
-                                    { Status: InventoryStatus.Failed } => T["Inv_ScanFailed"].Value,
-                                    _ => T["Inv_ScanOk", scan.ItemCount, scan.CheckedAt.ToLocalTime().ToString("g", culture)].Value
-                                })</span>
-                            }
-                        }
-                    </li>
-                }
-            </ul>
-            @if (view.IsOwner)
-            {
-                <p class="hm-help">@T["Inv_ScanHelp"]</p>
-            }
-        </section>
     }
-
-    @if (view.IsOwner)
-    {
-        <section id="alerts" class="hm-card hm-stack" aria-labelledby="inv-alerts">
-            <div>
-                <h2 id="inv-alerts">@DashboardIcons.Render("bell")@T["Inv_AlertsTitle"]</h2>
-                <p class="hm-help">@T["Inv_AlertsLead"]</p>
-            </div>
-            @if (view.Watches.Count == 0)
-            {
-                <p class="hm-empty-note">@T["Inv_AlertsEmpty"]</p>
-            }
-            else
-            {
-                <ul class="hm-inv__items hm-inv__items--alerts">
-                    @foreach (var watch in view.Watches)
-                    {
-                        decimal? price = watch.Price?.Price is { } usd ? InventoryValuation.Convert(usd, watch.Watch.Currency, view.Rates) : null;
-                        bool hit = price is { } now && now <= watch.Watch.Target;
-                        <li>
-                            @if (InventoryValuation.IconUrl(watch.Icon) is { } watchIcon)
-                            {
-                                <img src="@watchIcon" alt="" loading="lazy" width="48" height="48" />
-                            }
-                            else
-                            {
-                                <span class="hm-inv__noicon" aria-hidden="true">@DashboardIcons.Render("backpack")</span>
-                            }
-                            <span class="hm-inv__name">
-                                <a href="@InventoryValuation.MarketUrl(watch.Watch.Game, watch.Watch.MarketHashName)" target="_blank" rel="noopener">@watch.Watch.MarketHashName</a>
-                                <small>@InventoryPage.GameName(watch.Watch.Game) · @T["Inv_AlertTarget", InventoryPage.Format(watch.Watch.Target, watch.Watch.Currency)]@(watch.Watch.NotifiedAt is { } sent ? " · " + T["Inv_AlertSent", sent.ToLocalTime().ToString("g", culture)].Value : "")</small>
-                            </span>
-                            <b class="hm-inv__price @(hit ? "hm-inv__hit" : "")">@(price is { } known ? InventoryPage.Format(known, watch.Watch.Currency) : watch.Price?.Price is { } shownUsd ? Model.Money(shownUsd) : watch.Price is null ? T["Inv_NoPriceYet"].Value : T["Inv_NoListing"].Value)</b>
-                            <form method="post" action="@baseUrl/watch/remove" asp-antiforgery="false">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="id" value="@watch.Watch.Id" />
-                                <button class="hm-btn hm-btn--ghost hm-btn--sm">@T["Inv_AlertRemove"]</button>
-                            </form>
-                        </li>
-                    }
-                </ul>
-            }
-            <form method="post" action="@baseUrl/watch" asp-antiforgery="false" class="hm-inv__watchform">
-                @Html.AntiForgeryToken()
-                <label class="hm-field"><span class="hm-label">@T["Inv_WatchGame"]</span>
-                    <select class="hm-select" name="game"><option value="cs2">CS2</option><option value="dota2">Dota 2</option></select></label>
-                <label class="hm-field hm-inv__watchname"><span class="hm-label">@T["Inv_WatchName"]</span>
-                    <input class="hm-input" name="name" required maxlength="200" placeholder="AK-47 | Redline (Field-Tested)" /></label>
-                <label class="hm-field"><span class="hm-label">@T["Inv_WatchTarget", InventoryPage.Symbol(view.Currency)]</span>
-                    <input class="hm-input" name="target" required inputmode="decimal" placeholder="10.00" /></label>
-                <button class="hm-btn hm-btn--primary">@DashboardIcons.Render("bell")@T["Inv_WatchAdd"]</button>
-            </form>
-            <p class="hm-help">@T["Inv_WatchHelp", InventoryValuation.MaxWatches]</p>
-        </section>
-
-        <section id="share" class="hm-card hm-stack" aria-labelledby="inv-share">
-            <h2 id="inv-share">@DashboardIcons.Render("lock")@T["Inv_ShareTitle"]</h2>
-            <form class="hm-stack hm-stack--sm" method="post" action="@baseUrl/share" asp-antiforgery="false">
-                @Html.AntiForgeryToken()
-                <label class="hm-check">
-                    <input type="checkbox" name="share" value="true" checked="@view.Shared" />
-                    <span>@T["Inv_Share"]<small>@T["Inv_ShareHelp"]</small></span>
-                </label>
-                <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
-            </form>
-        </section>
-    }
-
-    <section class="hm-card hm-stack" aria-labelledby="inv-board">
-        <div>
-            <h2 id="inv-board">@DashboardIcons.Render("podium")@T["Inv_BoardTitle"]</h2>
-            <p class="hm-help">@T["Inv_BoardLead"]</p>
-        </div>
-        @if (Model.Board.Count == 0)
+    <p class="hm-help">@T["Inv_PriceNote"]
+        @if (Model.Shown != InventoryCurrency.Usd && view.Rates is { } rates)
         {
-            <p class="hm-empty-note">@T["Inv_BoardEmpty"]</p>
+            @T["Inv_RatesNote", rates.CheckedAt.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture)]
         }
-        else
+        else if (view.Currency != InventoryCurrency.Usd)
         {
-            <ol class="hm-lb__list hm-inv__board">
-                @foreach (var ((entry, profile), index) in Model.Board.Select((row, index) => (row, index)))
-                {
-                    <li class="@(entry.UserId == Model.Me ? "is-me" : "")">
-                        <span>#@(index + 1)</span>
-                        <a class="hm-lb__who" href="/inventory/@Model.GuildId/@entry.UserId">
-                            <partial name="_Avatar" model="new AvatarModel(profile, profile.DisplayName, true)" />
-                            <b>@profile.DisplayName</b>
-                        </a>
-                        <span class="hm-help">CS2 @Model.Money(entry.Cs2) · Dota 2 @Model.Money(entry.Dota2)</span>
-                        <span><b>@Model.Money(entry.Total)</b> <small class="@ChangeClass(entry.Change7)">@Change(entry.Change7)</small></span>
-                    </li>
-                }
-            </ol>
+            @T["Inv_RatesMissing"]
         }
-    </section>
+    </p>
 </div>

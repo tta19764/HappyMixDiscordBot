@@ -813,4 +813,133 @@
 <data name="Notice_HoursAgo" xml:space="preserve"><value>{0} h ago</value></data>
 <data name="Notice_DaysAgo" xml:space="preserve"><value>{0} d ago</value></data>
 <data name="Stats_LinkRiot" xml:space="preserve"><value>Link a Riot account for League of Legends stats, on</value></data>
+  <data name="Tz_ServerDefault" xml:space="preserve">
+    <value>server default</value>
+  </data>
+  <data name="Tz_ForWindow" xml:space="preserve">
+    <value>for this window</value>
+  </data>
+  <data name="Tz_WindowLabel" xml:space="preserve">
+    <value>Time zone for this window</value>
+  </data>
+  <data name="Tz_Overnight" xml:space="preserve">
+    <value>Overnight</value>
+  </data>
+  <data name="Tz_SameTime" xml:space="preserve">
+    <value>From and Until are the same time. Pick a different end time.</value>
+  </data>
+  <data name="Dev_Title" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="Dev_Lead" xml:space="preserve">
+    <value>For the bot’s owners: scheduled jobs, queues, the limits the bot keeps to, and members’ settings.</value>
+  </data>
+  <data name="Dev_Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="Dev_JobsLead" xml:space="preserve">
+    <value>Every scheduled job, how often it runs and when. "Run now" starts one at once, outside its schedule.</value>
+  </data>
+  <data name="Dev_Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="Dev_Every" xml:space="preserve">
+    <value>Every</value>
+  </data>
+  <data name="Dev_LastRun" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="Dev_NextRun" xml:space="preserve">
+    <value>Next run</value>
+  </data>
+  <data name="Dev_State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Dev_RunNow" xml:space="preserve">
+    <value>Run now</value>
+  </data>
+  <data name="Dev_Running" xml:space="preserve">
+    <value>running</value>
+  </data>
+  <data name="Dev_Paused" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="Dev_Waiting" xml:space="preserve">
+    <value>waiting</value>
+  </data>
+  <data name="Dev_JobStarted" xml:space="preserve">
+    <value>Started {0}</value>
+  </data>
+  <data name="Dev_Queues" xml:space="preserve">
+    <value>Queues</value>
+  </data>
+  <data name="Dev_Bets" xml:space="preserve">
+    <value>Bets waiting to be settled</value>
+  </data>
+  <data name="Dev_BetsLead" xml:space="preserve">
+    <value>Open bets by series. A series is settled when it finishes, refunded when canceled, and refunded 3 days after a start it never finished.</value>
+  </data>
+  <data name="Dev_NoBets" xml:space="preserve">
+    <value>No open bets.</value>
+  </data>
+  <data name="Dev_Series" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="Dev_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Dev_Started" xml:space="preserve">
+    <value>started</value>
+  </data>
+  <data name="Dev_Bettors" xml:space="preserve">
+    <value>Bettors</value>
+  </data>
+  <data name="Dev_Staked" xml:space="preserve">
+    <value>Staked</value>
+  </data>
+  <data name="Dev_Limits" xml:space="preserve">
+    <value>API limits</value>
+  </data>
+  <data name="Dev_LimitsLead" xml:space="preserve">
+    <value>How much the bot asks outside services for, and how often, to stay within their limits.</value>
+  </data>
+  <data name="Dev_Area" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Dev_Limit" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Dev_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Dev_Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Dev_Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Dev_MembersLead" xml:space="preserve">
+    <value>Change a member’s inventory settings for them: the currency they see and whether their value is shared. What they show of their play is on</value>
+  </data>
+  <data name="Dev_PlaySettings" xml:space="preserve">
+    <value>Member settings</value>
+  </data>
+  <data name="Dev_FindMember" xml:space="preserve">
+    <value>Find a member</value>
+  </data>
+  <data name="Dev_Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Dev_Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Dev_Shared" xml:space="preserve">
+    <value>Value shared</value>
+  </data>
+  <data name="Dev_OpenInventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="Dev_MemberSaved" xml:space="preserve">
+    <value>Member’s settings saved</value>
+  </data>
 </root>

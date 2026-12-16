@@ -416,6 +416,19 @@ API references: [Steam news pagination](https://partner.steamgames.com/doc/webap
 - `ConfirmEventSeriesCommand` (POST `/events/{guild}/{event}/confirm-all`) confirms every pending upcoming date; each person who accepted one gets a single Confirmed message for their first newly confirmed date.
 - Event date boxes show weekday, day and month; compact series rows show only the times, with status and count underneath. Side panel menus open beside the panel (`position: fixed`) so its scroll area no longer clips them.
 
+### v0.2.13 game item search, translations and tabs
+
+- Steam inventory reads keep each item kind's tags (`ItemTags`) and what Steam calls them (`ItemTagNames`). Spare reads of a refresh (what's left of `ScansPerRun`) fetch inventories in Ukrainian and Russian (`l=ukrainian` / `l=russian`) for item names (`ItemNames`) and tag names, at most every 12 hours per account (`InventoryLanguageScans`). Migration `AddItemCatalog` makes every inventory due again, so tags fill in.
+- `ItemSearch` gives each game the Steam Market's facets (Dota 2: Hero, Rarity, Quality, Type, Slot; CS2: Type, Weapon, Exterior, Quality, Rarity, ItemSet): values in one facet are OR, facets are AND, and counts follow the other picks. Search matches the start of words, so "ak" finds AK-47 and not StatTrak.
+- The Inventory page is split into routes: `/inventory/{guild}` (overview), `/items`, `/items/dota-2`, `/items/cs2`, `/alerts/{game}`, `/accounts`, `/board`, and the same under `/{member}` for shared inventories. `ItemQuery` holds an item list's state (`sort`, `q`, `show`, `min`, `hide`, `t`, `per`, `page`); links keep it, and it is remembered in a cookie per list (`clear=1` forgets it). Numbered pages, "go to page", 24/48/96 per page.
+- Price alerts: `GetItemPickerQuery` lists every item kind seen in any linked inventory (names only), with the game facets; alerts' targets can be changed in the list. Forms return to the page they were sent from (`back`).
+- Steam's market pages are rendered on its servers now (the JSON `market/listings/…/render`, `market/search/render` and `market/appfilters` answer "Page Not Found"), so alert item pictures come from the first `economy/image` on the listing page.
+- Game features: Dota 2 and CS2 have an "Items & prices" tab linking to their item search. My games is split into tabs (Games, What I play, Accounts, Stats); old `#accounts` / `#stats` links still open the right tab.
+- Home: summary tiles (voice, next event, coins, Steam value), one card per area, pages grouped as in the side menu; group links stretch across the card and show Watchlist, Stats and Live only when the group uses them (`HomePage.TabsOf`).
+- Refresh queue: `GetRefreshPlanQuery` / `InventoryValuation.PriceQueue` list what the Steam refresh does next (alerts, never priced, older than a day); shown at `/inventory/{guild}/queue`.
+- Developer page `/dev/{guild}` for `Dashboard:OwnerIds`: Quartz jobs with last and next runs and "Run now", the refresh and bet queues, the API limits the bot keeps to, and members' inventory currency and sharing, changeable for them. The preview makes its sample admin an owner.
+- Coins: the job's steps run on their own (one failing no longer stops the rest); appeal notes and the /buy and /play questions are passed as templates (`NotificationText.Template`), which fixes the crash that kept every bet unpaid. Bets follow a series put off to a later start and are refunded `CoinRules.SettleTimeout` (3 days) after a start that never finished.
+
 ### v0.2.12 inventory sorting, filters and pages
 
 - `InventoryValuation.Sort` orders the Inventory item list: `value` (default, total), `price` (one item), `count`, `name`, `cheap`. Unknown prices go last; items that can't be sold come first in `cheap`.

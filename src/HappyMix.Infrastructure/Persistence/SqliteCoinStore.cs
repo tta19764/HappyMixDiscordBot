@@ -280,6 +280,13 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
             $"UPDATE CoinBets SET Payout = {payout}, SettledUtc = {at.ToUnixTimeSeconds()} WHERE Id = {betId} AND SettledUtc IS NULL", cancellationToken);
     }
 
+    public async Task SetBetBeginAsync(int game, long matchId, DateTimeOffset begin, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE CoinBets SET BeginUtc = {begin.ToUnixTimeSeconds()} WHERE Game = {game} AND MatchId = {matchId} AND SettledUtc IS NULL", cancellationToken);
+    }
+
     private static async Task<long> BalanceAsync(HappyMixDbContext db, string guild, string user, CancellationToken cancellationToken) =>
         (await db.Database.SqlQuery<long>($"SELECT COALESCE(SUM(Amount), 0) AS Value FROM CoinLedger WHERE GuildId = {guild} AND UserId = {user}")
             .ToListAsync(cancellationToken)).Single();

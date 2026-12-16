@@ -45,11 +45,22 @@
 }
 
 <div class="hm-stack hm-stack--lg">
+    @* Tabs (dashboard.js): your games, what you're playing now, your linked accounts and your stats. Links to #accounts,
+       #stats, #playing, #add or #list open the right one. *@
+    <nav class="hm-gtabs hm-games-tabs" aria-label="@T["Games_Title"]" data-group-tabs data-default-tab="list">
+        <a class="hm-tab-c-games" href="#list" data-tab="list">@DashboardIcons.Render("games")@T["Games_TabGames"] <span class="hm-count">@Model.Count(null)</span></a>
+        @if (Model.Playing is not null)
+        {
+            <a class="hm-tab-c-availability" href="#playing" data-tab="playing">@DashboardIcons.Render("live")@T["MyPlay_Title"]</a>
+        }
+        <a class="hm-tab-c-accounts" href="#accounts" data-tab="accounts">@DashboardIcons.Render("platform")@T["Games_TabAccounts"] <span class="hm-count">@platforms.Sum(platform => platform.Count)</span></a>
+        <a class="hm-tab-c-stats" href="#stats" data-tab="stats">@DashboardIcons.Render("stats")@T["Stats_Title"]</a>
+    </nav>
     @if (Model.Playing is not null)
     {
-        <partial name="_MyPlaying" model="Model" />
+        <div data-group-panel="playing"><partial name="_MyPlaying" model="Model" /></div>
     }
-    <section class="hm-card hm-stack hm-platforms" id="accounts" aria-labelledby="accounts-title">
+    <section class="hm-card hm-stack hm-platforms" id="accounts" aria-labelledby="accounts-title" data-group-panel="accounts">
         <div>
             <h2 id="accounts-title">@DashboardIcons.Render("platform", cssClass: "hm-heading-icon")@T["Games_Accounts_Title"]</h2>
             <p class="hm-help">@T["Games_Accounts_Help"]</p>
@@ -297,7 +308,7 @@
         </div>
     </section>
 
-    <section class="hm-card hm-stack hm-stats" id="stats" aria-labelledby="stats-title">
+    <section class="hm-card hm-stack hm-stats" id="stats" aria-labelledby="stats-title" data-group-panel="stats">
         <div>
             <h2 id="stats-title">@DashboardIcons.Render("stats", cssClass: "hm-heading-icon")@T["Stats_Title"]</h2>
             <p class="hm-help">@T["Guide_stats_Body"]</p>
@@ -346,7 +357,7 @@
         }
     </section>
 
-    <section class="hm-card hm-stack" id="add" aria-labelledby="add-title">
+    <section class="hm-card hm-stack" id="add" aria-labelledby="add-title" data-group-panel="list">
         <form class="hm-stack hm-stack--sm" method="post" action="@Model.Url/add" asp-antiforgery="false" data-game-form>
             @Html.AntiForgeryToken()
             <h2 id="add-title">@T["Games_Add"]</h2>
@@ -384,7 +395,7 @@
         </form>
     </section>
 
-    <section class="hm-card hm-stack" id="list" aria-labelledby="list-title">
+    <section class="hm-card hm-stack" id="list" aria-labelledby="list-title" data-group-panel="list">
         <div class="hm-card__head" style="margin: 0">
             <h2 id="list-title">@T["Games_List"] <span class="hm-count">@Model.Count(null)</span></h2>
             <form class="hm-row" method="get" action="@Model.Url" role="search">

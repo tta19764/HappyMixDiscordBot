@@ -144,4 +144,6 @@
 <data name="Players_Err_RiotAlreadyYours" xml:space="preserve"><value>Этот аккаунт Riot уже привязан.</value></data>
 <data name="Players_Err_RiotTaken" xml:space="preserve"><value>Этот аккаунт Riot уже привязал кто-то другой.</value></data>
 <data name="Players_Err_RiotNotLinked" xml:space="preserve"><value>Этот аккаунт Riot не привязан к вам.</value></data>
+<data name="Games_TabGames" xml:space="preserve"><value>Игры</value></data>
+<data name="Games_TabAccounts" xml:space="preserve"><value>Аккаунты</value></data>
 </root>

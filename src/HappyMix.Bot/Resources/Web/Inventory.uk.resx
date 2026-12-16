@@ -89,4 +89,111 @@
 <data name="Inv_Clear" xml:space="preserve"><value>Скинути фільтри</value></data>
 <data name="Inv_NoMatch" xml:space="preserve"><value>Жоден предмет не підходить під ці фільтри.</value></data>
 <data name="Inv_Showing" xml:space="preserve"><value>{0}–{1} з {2} видів предметів (усього {3})</value></data>
+<data name="Inv_Sections" xml:space="preserve"><value>Розділи інвентаря</value></data>
+<data name="Inv_TabOverview" xml:space="preserve"><value>Огляд</value></data>
+<data name="Inv_TabItems" xml:space="preserve"><value>Усі предмети</value></data>
+<data name="Inv_TabDota" xml:space="preserve"><value>Предмети Dota 2</value></data>
+<data name="Inv_TabCs2" xml:space="preserve"><value>Предмети CS2</value></data>
+<data name="Inv_OpenSearch" xml:space="preserve"><value>Шукати предмети</value></data>
+<data name="Inv_BestTitle" xml:space="preserve"><value>Найдорожчі</value></data>
+<data name="Inv_AllItems" xml:space="preserve"><value>Усі предмети</value></data>
+<data name="Inv_AlertsCount" xml:space="preserve"><value>Сповіщення про ціни: {0} з {1}</value></data>
+<data name="Inv_ItemsLead" xml:space="preserve"><value>Усі предмети з ваших врахованих акаунтів Steam. Відкрийте вкладку гри, щоб фільтрувати за героєм, рідкістю, зношеністю тощо.</value></data>
+<data name="Inv_GameItemsLead" xml:space="preserve"><value>Предмети {0} з фільтрами Торгового майданчика Steam для цієї гри. Кілька значень в одній групі показують предмети з будь-яким із них; вибір у різних групах має збігатися весь.</value></data>
+<data name="Inv_NotCounted" xml:space="preserve"><value>Не враховано</value></data>
+<data name="Inv_BoardJoin" xml:space="preserve"><value>Увімкніть показ, щоб з’явитися тут:</value></data>
+<data name="Inv_FacetFind" xml:space="preserve"><value>Знайти: {0}</value></data>
+<data name="Inv_ActiveFilters" xml:space="preserve"><value>Активні фільтри</value></data>
+<data name="Inv_RemoveFilter" xml:space="preserve"><value>Прибрати цей фільтр</value></data>
+<data name="Inv_SellableOnly" xml:space="preserve"><value>Лише ті, що продаються</value></data>
+<data name="Inv_PickEmpty" xml:space="preserve"><value>Для цієї гри ще немає відомих предметів. Вони з’являться, щойно буде прочитано інвентар учасника.</value></data>
+<data name="Inv_OnMarket" xml:space="preserve"><value>Відкрити на Торговому майданчику Steam</value></data>
+<data name="Inv_WatchUpdate" xml:space="preserve"><value>Змінити цільову ціну</value></data>
+<data name="Inv_GoToPage" xml:space="preserve"><value>Сторінка</value></data>
+<data name="Inv_Go" xml:space="preserve"><value>Перейти</value></data>
+<data name="Inv_PerPage" xml:space="preserve"><value>На сторінці</value></data>
+<data name="Inv_PickTitle" xml:space="preserve"><value>Додати сповіщення про ціну</value></data>
+<data name="Inv_PickLead" xml:space="preserve"><value>Знайдіть предмет за фільтрами гри, введіть цільову ціну в {0} і натисніть дзвіночок. Предмети взято з усіх інвентарів, прочитаних HappyMix, без указання власника.</value></data>
+<data name="Inv_ManualTitle" xml:space="preserve"><value>Немає в списку? Введіть назву предмета з майданчика</value></data>
+  <data name="Inv_QueueTitle" xml:space="preserve">
+    <value>Черга оновлення</value>
+  </data>
+  <data name="Queue_Lead" xml:space="preserve">
+    <value>Кожні {0} хвилин бот читає до {1} інвентарів і запитує в Steam до {2} цін у такому порядку: спершу предмети зі сповіщеннями про ціну, потім ще не оцінені, потім ціни, старші за добу. Steam обмежує, як швидко можна запитувати.</value>
+  </data>
+  <data name="Queue_Prices" xml:space="preserve">
+    <value>Ціни в черзі</value>
+  </data>
+  <data name="Queue_Scans" xml:space="preserve">
+    <value>Інвентарі в черзі</value>
+  </data>
+  <data name="Queue_Mine" xml:space="preserve">
+    <value>Мої предмети в черзі</value>
+  </data>
+  <data name="Queue_ClearsIn" xml:space="preserve">
+    <value>близько {0} хв до кінця</value>
+  </data>
+  <data name="Queue_Priced" xml:space="preserve">
+    <value>{0} предметів уже мають ціну</value>
+  </data>
+  <data name="Queue_All" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="Queue_OnlyMine" xml:space="preserve">
+    <value>Лише мої</value>
+  </data>
+  <data name="Queue_Empty" xml:space="preserve">
+    <value>Черга порожня: усі ціни свіжі.</value>
+  </data>
+  <data name="Queue_ScansEmpty" xml:space="preserve">
+    <value>Усі інвентарі прочитано за останні 12 годин.</value>
+  </data>
+  <data name="Queue_Item" xml:space="preserve">
+    <value>Предмет</value>
+  </data>
+  <data name="Queue_Why" xml:space="preserve">
+    <value>Чому</value>
+  </data>
+  <data name="Queue_Last" xml:space="preserve">
+    <value>Остання перевірка</value>
+  </data>
+  <data name="Queue_When" xml:space="preserve">
+    <value>Очікується</value>
+  </data>
+  <data name="Queue_Within" xml:space="preserve">
+    <value>протягом {0} хв</value>
+  </data>
+  <data name="Queue_Never" xml:space="preserve">
+    <value>ніколи</value>
+  </data>
+  <data name="Queue_Yours" xml:space="preserve">
+    <value>ваш</value>
+  </data>
+  <data name="Queue_Reason_Alert" xml:space="preserve">
+    <value>сповіщення</value>
+  </data>
+  <data name="Queue_Reason_New" xml:space="preserve">
+    <value>ще без ціни</value>
+  </data>
+  <data name="Queue_Reason_Old" xml:space="preserve">
+    <value>старша за добу</value>
+  </data>
+  <data name="Queue_More" xml:space="preserve">
+    <value>і ще {0}</value>
+  </data>
+  <data name="Queue_Account" xml:space="preserve">
+    <value>Акаунт Steam</value>
+  </data>
+  <data name="Queue_Member" xml:space="preserve">
+    <value>Акаунт учасника</value>
+  </data>
+  <data name="Queue_Status_Private" xml:space="preserve">
+    <value>минулого разу закритий</value>
+  </data>
+  <data name="Queue_Status_Failed" xml:space="preserve">
+    <value>минулого разу помилка</value>
+  </data>
+  <data name="Queue_Status_Ok" xml:space="preserve">
+    <value>ок</value>
+  </data>
 </root>

@@ -1,0 +1,51 @@
+@model InventoryPage
+@using HappyMix.Application.Abstractions.Inventory
+@using HappyMix.Application.Inventory
+@* Accounts: each linked Steam account, whether it counts and how its last reads went. *@
+@{
+    var view = Model.View;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+}
+<section class="hm-card hm-stack" aria-labelledby="inv-accounts">
+    <h2 id="inv-accounts">@DashboardIcons.Render("platform")@T["Inv_AccountsTitle"]</h2>
+    <ul class="hm-inv__accounts">
+        @foreach (var account in view.Accounts)
+        {
+            <li>
+                <div>
+                    <b>@(account.Account.Label ?? account.Account.SteamId)</b>
+                    <span class="hm-badge">@T[account.Account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span>
+                    @if (!account.Counted)
+                    {
+                        <span class="hm-badge">@T["Inv_NotCounted"]</span>
+                    }
+                </div>
+                @if (!account.Counted)
+                {
+                    <p class="hm-help">@T["Inv_Unverified"]</p>
+                }
+                else
+                {
+                    <dl class="hm-inv__scans">
+                        @foreach (var game in InventoryValuation.Games)
+                        {
+                            var scan = account.Scan(game);
+                            <dt>@InventoryPage.GameName(game)</dt>
+                            <dd>@(scan switch
+                            {
+                                null => T["Inv_ScanWaiting"].Value,
+                                { Status: InventoryStatus.Private } => T["Inv_ScanPrivate"].Value,
+                                { Status: InventoryStatus.Failed } => T["Inv_ScanFailed"].Value,
+                                _ => T["Inv_ScanOk", scan.ItemCount, scan.CheckedAt.ToLocalTime().ToString("g", culture)].Value
+                            })</dd>
+                        }
+                    </dl>
+                }
+            </li>
+        }
+    </ul>
+    @if (view.IsOwner)
+    {
+        <p class="hm-help">@T["Inv_ScanHelp"] <a href="/games/@Model.GuildId?platform=steam#accounts">@T["Inv_LinkSteam"]</a></p>
+    }
+</section>

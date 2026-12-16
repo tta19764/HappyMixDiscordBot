@@ -24,7 +24,48 @@ public enum InventoryStatus { Ok = 0, Private = 1, Failed = 2 }
 /// One kind of item in a Steam account's inventory: <see cref="MarketHashName"/> is the Steam Community Market's name of
 /// it, <see cref="Count"/> how many the account holds. Items that can't be sold on the market are worth nothing here.
 /// </summary>
-public sealed record InventoryItem(string SteamId, InventoryGame Game, string MarketHashName, string Name, string? IconUrl, int Count, bool Marketable);
+public sealed record InventoryItem(string SteamId, InventoryGame Game, string MarketHashName, string Name, string? IconUrl, int Count, bool Marketable)
+{
+    /// <summary>Steam's tags of the item (hero, rarity, exterior…), as read; not kept with the account's items.</summary>
+    public IReadOnlyList<ItemTag> Tags { get; init; } = [];
+}
+
+/// <summary>
+/// One Steam tag of a kind of item: its category ("Hero", "Rarity", "Exterior"…) and value, both Steam's internal names,
+/// which are the same in every language.
+/// </summary>
+public sealed record ItemTag(string Category, string Value);
+
+/// <summary>
+/// What Steam calls a tag value in one <paramref name="Language"/> ("en", "uk" or "ru"); a <paramref name="Value"/> of ""
+/// names the category itself. <paramref name="Color"/> is Steam's colour of the value (rarities have one), as "rrggbb".
+/// </summary>
+public sealed record TagName(InventoryGame Game, string Category, string Value, string Language, string Name, string? Color);
+
+/// <summary>An item kind seen in any linked inventory: the catalog price alerts are picked from.</summary>
+public sealed record KnownItem(InventoryGame Game, string MarketHashName, string Name, string? IconUrl, bool Marketable);
+
+/// <summary>
+/// Steam's tags of every known kind of item, and the names of items and tags in one language (falling back to English).
+/// </summary>
+public sealed record ItemCatalog(IReadOnlyDictionary<(InventoryGame Game, string MarketHashName), IReadOnlyList<ItemTag>> Tags,
+    IReadOnlyDictionary<(InventoryGame Game, string MarketHashName), string> Names,
+    IReadOnlyDictionary<(InventoryGame Game, string Category, string Value), TagName> TagNames)
+{
+    public static readonly ItemCatalog Empty = new(new Dictionary<(InventoryGame, string), IReadOnlyList<ItemTag>>(),
+        new Dictionary<(InventoryGame, string), string>(), new Dictionary<(InventoryGame, string, string), TagName>());
+
+    public IReadOnlyList<ItemTag> TagsOf(InventoryGame game, string marketHashName) => Tags.GetValueOrDefault((game, marketHashName)) ?? [];
+
+    /// <summary>The item's name in the catalog's language, or <paramref name="fallback"/> (its English name).</summary>
+    public string NameOf(InventoryGame game, string marketHashName, string fallback) => Names.GetValueOrDefault((game, marketHashName)) ?? fallback;
+
+    public string TagLabel(InventoryGame game, string category, string value) => TagNames.GetValueOrDefault((game, category, value))?.Name ?? value;
+
+    public string CategoryLabel(InventoryGame game, string category) => TagNames.GetValueOrDefault((game, category, ""))?.Name ?? category;
+
+    public string? TagColor(InventoryGame game, string category, string value) => TagNames.GetValueOrDefault((game, category, value))?.Color;
+}
 
 /// <summary>When one Steam account's inventory of one game was last read, and how it went.</summary>
 public sealed record InventoryScan(string SteamId, InventoryGame Game, InventoryStatus Status, DateTimeOffset CheckedAt, int ItemCount);
@@ -104,6 +145,27 @@ public interface IInventoryStore
     Task SaveWatchAsync(PriceWatch watch, CancellationToken cancellationToken = default);
 
     Task<bool> RemoveWatchAsync(ulong userId, Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Keeps what one inventory read in <paramref name="language"/> told about its kinds of items: their tags (from English
+    /// reads), their names (from other languages) and the tags' names in that language.
+    /// </summary>
+    Task SaveCatalogAsync(InventoryGame game, string language, IReadOnlyCollection<InventoryItem> items, IReadOnlyCollection<TagName> tagNames,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Tags of all known items, with item and tag names in <paramref name="language"/> where Steam gave them.</summary>
+    Task<ItemCatalog> CatalogAsync(string language, CancellationToken cancellationToken = default);
+
+    /// <summary>Every kind of item in any read inventory.</summary>
+    Task<IReadOnlyList<KnownItem>> KnownItemsAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Kinds of items that have no name in <paramref name="language"/> yet, per account and game.</summary>
+    Task<IReadOnlyList<(string SteamId, InventoryGame Game)>> UntranslatedAsync(string language, CancellationToken cancellationToken = default);
+
+    /// <summary>When each account's inventory was last read for names in another language than English.</summary>
+    Task<IReadOnlyDictionary<(string SteamId, InventoryGame Game, string Language), DateTimeOffset>> LanguageScansAsync(CancellationToken cancellationToken = default);
+
+    Task SaveLanguageScanAsync(string steamId, InventoryGame game, string language, DateTimeOffset at, CancellationToken cancellationToken = default);
 }
 
 /// <summary>What Steam said about one item's price.</summary>
@@ -115,7 +177,11 @@ public sealed record PriceLookup(PriceLookupStatus Status, decimal? Price);
 public sealed record IconLookup(PriceLookupStatus Status, string? Icon);
 
 /// <summary>A read of one account's inventory of one game.</summary>
-public sealed record InventoryRead(InventoryStatus Status, IReadOnlyList<InventoryItem> Items, bool RateLimited = false);
+public sealed record InventoryRead(InventoryStatus Status, IReadOnlyList<InventoryItem> Items, bool RateLimited = false)
+{
+    /// <summary>What the read's language calls the categories and values of its items' tags.</summary>
+    public IReadOnlyList<TagName> TagNames { get; init; } = [];
+}
 
 /// <summary>
 /// The Steam Community: public inventories and Steam Community Market prices. Both are rate-limited by Steam, so the
@@ -123,11 +189,15 @@ public sealed record InventoryRead(InventoryStatus Status, IReadOnlyList<Invento
 /// </summary>
 public interface ISteamMarket
 {
-    Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, CancellationToken cancellationToken);
+    /// <summary>
+    /// An account's inventory of a game, with item and tag names in <paramref name="language"/> ("en", "uk" or "ru"); the
+    /// market names stay English.
+    /// </summary>
+    Task<InventoryRead> GetInventoryAsync(string steamId, InventoryGame game, string language, CancellationToken cancellationToken);
 
     Task<PriceLookup> GetPriceAsync(InventoryGame game, string marketHashName, CancellationToken cancellationToken);
 
-    /// <summary>An item's picture from its market listings; counted against the same limit as prices.</summary>
+    /// <summary>An item's picture from its market page; counted against the same limit as prices.</summary>
     Task<IconLookup> GetIconAsync(InventoryGame game, string marketHashName, CancellationToken cancellationToken);
 }
 

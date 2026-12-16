@@ -20,12 +20,19 @@ public sealed record GroupChange(string? Name, bool RoleSyncFailed = false, Guid
 public sealed record GetVisibleGroupsQuery(GroupActor Actor, bool MembersOnly) : IQuery<GuildGroup[]>;
 public sealed record SuggestGroupNamesQuery(GroupActor Actor, string Action, string Search) : IQuery<string[]>;
 
+/// <summary>The games of a server's groups, by group (for the Home page's group links).</summary>
+public sealed record GetGroupGamesQuery(ulong GuildId) : IQuery<IReadOnlyList<GroupGame>>;
+
 /// <summary>The id of a group the person can see (open groups included), by its name.</summary>
 public sealed record FindGroupQuery(GroupActor Actor, string Name) : IQuery<Guid>;
 
 internal sealed class GroupQueries(IGuildGroupStore groups, IAccountLinkStore accountLinks) :
-    IQueryHandler<GetVisibleGroupsQuery, GuildGroup[]>, IQueryHandler<SuggestGroupNamesQuery, string[]>, IQueryHandler<FindGroupQuery, Guid>
+    IQueryHandler<GetVisibleGroupsQuery, GuildGroup[]>, IQueryHandler<SuggestGroupNamesQuery, string[]>, IQueryHandler<FindGroupQuery, Guid>,
+    IQueryHandler<GetGroupGamesQuery, IReadOnlyList<GroupGame>>
 {
+    public async Task<Result<IReadOnlyList<GroupGame>>> Handle(GetGroupGamesQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await groups.ListGamesAsync(query.GuildId));
+
     public async Task<Result<GuildGroup[]>> Handle(GetVisibleGroupsQuery query, CancellationToken cancellationToken)
     {
         var actor = query.Actor;
