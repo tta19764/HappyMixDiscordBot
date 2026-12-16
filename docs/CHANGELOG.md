@@ -4,6 +4,14 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.14 CS2 Members tab, Dota 2 accounts without a card, member details
+
+- CS2 Members tab on `/game-features/{guild}/cs2`: `GetServerStatsQuery` with `StatsGame.Cs2` (already supported) is now shown through `_ServerStats`, listing the shown Steam accounts of sharing members that have a FACEIT card, highest Elo first; `ServerStats.Cs2Enabled` shows "CS2 stats are off" when `Faceit__ApiKey` isn't set.
+- Dota 2 Members tab: shown accounts whose Dota 2 card has no profile (no public data, not known to OpenDota, or an OpenDota error) are listed under "Sharing, but no Dota 2 card yet" with the reason, instead of being left out.
+- `GameStatsDirectory.GetDotaAsync`: a 404 from OpenDota (an account it has never seen) is `StatsStatus.NoPublicData` with what to do, not an error; `LookupFailedException` carries the HTTP status.
+- Member details for administrators at `/settings/{guild}/members/{user}` (a Details button on Settings > Members): `GetMemberDebugQuery` gathers linked Discord accounts and the one data is kept under, the Discord profile sync, Steam and Riot accounts, stats sharing and every cached card (status, last try, last success, reason), play and Live settings, play sessions, groups, weekly and dated availability, do-not-disturb, held messages, voice habits, activity, coins and open bets, newcomer and regular marks, and inventory checks; the page adds what Discord shows now (roles, voice state, status, activities). Settings > Members search also matches a Discord user ID.
+- Preview: `PreviewFaceit` answers `open.faceit.com` with four FACEIT players and the seeder saves their CS2 cards; one twink has no public Dota 2 data.
+
 ## v0.2.13 game item search, translations and tabs
 
 - Steam inventory reads keep each item kind's tags (`ItemTags`) and what Steam calls them (`ItemTagNames`). Spare reads of a refresh (what's left of `ScansPerRun`) fetch inventories in Ukrainian and Russian (`l=ukrainian` / `l=russian`) for item names (`ItemNames`) and tag names, at most every 12 hours per account (`InventoryLanguageScans`). Migration `AddItemCatalog` makes every inventory due again, so tags fill in.
