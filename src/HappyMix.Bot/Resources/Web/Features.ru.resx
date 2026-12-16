@@ -373,4 +373,6 @@
 <data name="Features_MembersNoGames" xml:space="preserve"><value>Матчей ещё не сохранено.</value></data>
 <data name="Features_MembersMatches" xml:space="preserve"><value>История матчей</value></data>
 <data name="Feature_items" xml:space="preserve"><value>Предметы и цены</value></data>
+<data name="Features_MembersLeadCs2" xml:space="preserve"><value>Все на сервере, кто делится игровой статистикой: {0}. Данные CS2 берутся из FACEIT по привязанному аккаунту Steam каждого участника. Откройте участника, чтобы увидеть его карты.</value></data>
+<data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчей</value></data>
 </root>

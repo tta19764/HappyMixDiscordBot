@@ -373,4 +373,6 @@
 <data name="Features_MembersNoGames" xml:space="preserve"><value>No matches saved yet.</value></data>
 <data name="Features_MembersMatches" xml:space="preserve"><value>Match history</value></data>
 <data name="Feature_items" xml:space="preserve"><value>Items &amp; prices</value></data>
+<data name="Features_MembersLeadCs2" xml:space="preserve"><value>Everyone on the server who shares their game stats: {0}. CS2 numbers come from FACEIT, found through each member's linked Steam account. Open a member for their maps.</value></data>
+<data name="Features_Cs2Matches" xml:space="preserve"><value>{0} matches</value></data>
 </root>

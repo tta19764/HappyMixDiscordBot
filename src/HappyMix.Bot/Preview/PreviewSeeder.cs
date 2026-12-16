@@ -162,6 +162,21 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             }
         }
 
+        // CS2: FACEIT cards for the seeded Steam accounts that PreviewFaceit knows, for the CS2 Members tab.
+        if (!(await statsStore.ListCachedAsync([P(1)])).Any(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Cs2))
+        {
+            Seeding();
+            var seededAt = DateTimeOffset.UtcNow;
+            foreach (var (person, profile) in PreviewFaceit.Players)
+                await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Cs2,
+                    HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
+                    System.Text.Json.JsonSerializer.Serialize(profile, HappyMix.Application.Stats.GameStats.Json), seededAt)
+                {
+                    SteamId = PreviewFaceit.SteamId(person),
+                    SucceededAt = seededAt
+                });
+        }
+
         // Steam inventories: items and prices from the fake Steam Community's catalog, 45 days of values, a twink that isn't
         // proven yet, members who share their value, and two price alerts of yours (one already under its target, so the
         // first refresh sends a DM to the preview outbox).

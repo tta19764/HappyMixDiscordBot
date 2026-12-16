@@ -87,6 +87,8 @@ public sealed record ServerStats(StatsGame Game, IReadOnlyList<PlayerStatsCard> 
 {
     /// <summary>Other players of the LoL matches found to play ARAM lately: puuid to how many of their last 10 matches.</summary>
     public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
+    /// <summary>Whether CS2 cards can be fetched (a FACEIT key is configured).</summary>
+    public bool Cs2Enabled { get; init; }
 }
 
 /// <summary>
@@ -386,7 +388,8 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         }
         return new ServerStats(query.Game, cards, lolCards, sharers.Length, clock.UtcNow)
         {
-            LolAram = await CheckedAramAsync(lolCards.Select(card => card.Profile))
+            LolAram = await CheckedAramAsync(lolCards.Select(card => card.Profile)),
+            Cs2Enabled = directory.Cs2Enabled
         };
     }
 

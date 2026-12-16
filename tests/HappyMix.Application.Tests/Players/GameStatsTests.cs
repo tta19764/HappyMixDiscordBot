@@ -184,6 +184,28 @@ public sealed class GameStatsTests
     }
 
     [Fact]
+    public async Task TheCs2MembersTabListsSharingMembersWithFaceit()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var sender = fixture.Sender;
+        fixture.Stats.Faceit[KaiSteam] = new Cs2Profile("f-kai", "kai_aim", 8, 1850, 420, 54, 1.21, 48, [new Cs2Map("Mirage", 120, 58)]);
+        await sender.Send(new LinkSteamCommand(Kai, KaiSteam));
+        await sender.Send(new LinkSteamCommand(Mira, MiraSteam));
+        await sender.Send(new SetStatsSharingCommand(Kai, true));
+        await sender.Send(new SetStatsSharingCommand(Mira, true)); // shares, but has no FACEIT account
+
+        var server = (await sender.Send(new GetServerStatsQuery(Guild, [Kai, Mira], StatsGame.Cs2))).Value;
+        Assert.True(server.Cs2Enabled);
+        Assert.Equal(2, server.Sharing);
+        var kai = Assert.Single(server.Cards, card => card.Cs2Profile is not null); // Mira's card only says "no FACEIT account"
+        Assert.Equal((Kai, KaiSteam, "kai_aim", 1850), (kai.UserId, kai.SteamId, kai.Cs2Profile!.Nickname, kai.Cs2Profile.Elo));
+
+        // Stopping sharing takes them off the tab.
+        await sender.Send(new SetStatsSharingCommand(Kai, false));
+        Assert.DoesNotContain((await sender.Send(new GetServerStatsQuery(Guild, [Kai, Mira], StatsGame.Cs2))).Value.Cards, card => card.UserId == Kai);
+    }
+
+    [Fact]
     public async Task NothingIsFetchedOrShownUntilAMemberShares()
     {
         using var fixture = await Fixture.CreateAsync();
@@ -610,8 +632,12 @@ public sealed class GameStatsTests
                     [new DotaHero(14, "Pudge", null, 8, 5)])));
         }
 
+        /// <summary>FACEIT accounts by Steam account; anyone else has none.</summary>
+        public Dictionary<string, Cs2Profile> Faceit { get; } = [];
+
         public Task<StatsFetch<Cs2Profile>> GetCs2Async(string steamId64, CancellationToken cancellationToken) =>
-            Task.FromResult(new StatsFetch<Cs2Profile>(Fail ? StatsStatus.Error : StatsStatus.NoAccount, null));
+            Task.FromResult(Faceit.TryGetValue(steamId64, out var faceit) && !Fail ? new StatsFetch<Cs2Profile>(StatsStatus.Ok, faceit)
+                : new StatsFetch<Cs2Profile>(Fail ? StatsStatus.Error : StatsStatus.NoAccount, null));
 
         /// <summary>Matches each person "played", by Discord account.</summary>
         public Dictionary<ulong, List<PlayerMatch>> Matches { get; } = [];
