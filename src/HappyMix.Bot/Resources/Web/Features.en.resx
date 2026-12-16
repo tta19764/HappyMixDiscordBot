@@ -377,5 +377,5 @@
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} matches</value></data>
 <data name="Features_MembersNoData" xml:space="preserve"><value>Sharing, but no Dota 2 card yet</value></data>
 <data name="Features_MembersTwink" xml:space="preserve"><value>twink</value></data>
-<data name="Features_MembersNoDotaData" xml:space="preserve"><value>OpenDota has no rank and no ranked matches in the last 90 days for this account, or "Expose Public Match Data" is off in Dota 2. It shows up after a ranked match with that setting on.</value></data>
+<data name="Features_MembersNoDotaData" xml:space="preserve"><value>OpenDota has no rank and no ranked matches in the last 90 days for this account, doesn't know the account yet, or "Expose Public Match Data" is off in Dota 2. The member can see the exact reason on their own card.</value></data>
 </root>

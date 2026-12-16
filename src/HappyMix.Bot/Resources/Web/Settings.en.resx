@@ -319,4 +319,79 @@
 <data name="Settings_GeneralLead" xml:space="preserve"><value>Where HappyMix posts, the server’s time zone and who can organize groups.</value></data>
 <data name="Settings_Esports" xml:space="preserve"><value>Esports</value></data>
 <data name="Settings_Members" xml:space="preserve"><value>Members</value></data>
+<data name="Debug_Title" xml:space="preserve"><value>Member details</value></data>
+<data name="Debug_Lead" xml:space="preserve"><value>Everything HappyMix keeps about this member on this server, to find out why something doesn't show. Times are in the server's time zone.</value></data>
+<data name="Debug_Back" xml:space="preserve"><value>Back to members</value></data>
+<data name="Debug_Open" xml:space="preserve"><value>open</value></data>
+<data name="Debug_Details" xml:space="preserve"><value>Details</value></data>
+<data name="Debug_Admin" xml:space="preserve"><value>administrator</value></data>
+<data name="Debug_Joined" xml:space="preserve"><value>Joined the server</value></data>
+<data name="Debug_Pending" xml:space="preserve"><value>hasn't passed membership screening</value></data>
+<data name="Debug_Created" xml:space="preserve"><value>Discord account created</value></data>
+<data name="Debug_Status" xml:space="preserve"><value>Status</value></data>
+<data name="Debug_Voice" xml:space="preserve"><value>In voice now</value></data>
+<data name="Debug_Boosting" xml:space="preserve"><value>Boosting since</value></data>
+<data name="Debug_TimedOut" xml:space="preserve"><value>Timed out until</value></data>
+<data name="Debug_Roles" xml:space="preserve"><value>Roles</value></data>
+<data name="Debug_Linked" xml:space="preserve"><value>Linked Discord accounts</value></data>
+<data name="Debug_KeptUnder" xml:space="preserve"><value>data kept under this one</value></data>
+<data name="Debug_Synced" xml:space="preserve"><value>Profile synced with Discord</value></data>
+<data name="Debug_NoConnections" xml:space="preserve"><value>connections not read</value></data>
+<data name="Debug_Never" xml:space="preserve"><value>never</value></data>
+<data name="Debug_SteamOnDiscord" xml:space="preserve"><value>Steam connected on Discord</value></data>
+<data name="Debug_Accounts" xml:space="preserve"><value>Game accounts</value></data>
+<data name="Debug_GamesLibrary" xml:space="preserve"><value>Games on My games</value></data>
+<data name="Debug_SavedMatches" xml:space="preserve"><value>Saved matches (90 days)</value></data>
+<data name="Debug_Main" xml:space="preserve"><value>main</value></data>
+<data name="Debug_Twink" xml:space="preserve"><value>twink</value></data>
+<data name="Debug_Verified" xml:space="preserve"><value>verified</value></data>
+<data name="Debug_Unverified" xml:space="preserve"><value>not verified</value></data>
+<data name="Debug_Shown" xml:space="preserve"><value>stats shown</value></data>
+<data name="Debug_Hidden" xml:space="preserve"><value>stats hidden</value></data>
+<data name="Debug_LinkedAt" xml:space="preserve"><value>linked {0}</value></data>
+<data name="Debug_ImportedAt" xml:space="preserve"><value>games imported {0}</value></data>
+<data name="Debug_Cards" xml:space="preserve"><value>Stats cards</value></data>
+<data name="Debug_CardsLead" xml:space="preserve"><value>One row per game and account: what the last lookup answered. A card with an empty result is hidden on the Members tabs.</value></data>
+<data name="Debug_NoCards" xml:space="preserve"><value>No cards: the member doesn't share stats, or nothing was fetched yet.</value></data>
+<data name="Debug_Game" xml:space="preserve"><value>Game</value></data>
+<data name="Debug_Account" xml:space="preserve"><value>Account</value></data>
+<data name="Debug_Result" xml:space="preserve"><value>Result</value></data>
+<data name="Debug_LastTry" xml:space="preserve"><value>Last try</value></data>
+<data name="Debug_LastSuccess" xml:space="preserve"><value>Last success</value></data>
+<data name="Debug_Reason" xml:space="preserve"><value>Reason</value></data>
+<data name="Debug_HasData" xml:space="preserve"><value>has data</value></data>
+<data name="Debug_Play" xml:space="preserve"><value>Play and Live</value></data>
+<data name="Debug_HiddenGames" xml:space="preserve"><value>Hidden games</value></data>
+<data name="Debug_RecentPlay" xml:space="preserve"><value>Play sessions, last 7 days</value></data>
+<data name="Debug_Groups" xml:space="preserve"><value>Groups</value></data>
+<data name="Debug_Role_organizer" xml:space="preserve"><value>organizer</value></data>
+<data name="Debug_Role_member" xml:space="preserve"><value>member</value></data>
+<data name="Debug_Role_invited" xml:space="preserve"><value>invited</value></data>
+<data name="Debug_Role_asked" xml:space="preserve"><value>asked to join</value></data>
+<data name="Debug_Notify" xml:space="preserve"><value>notices</value></data>
+<data name="Debug_Newcomer" xml:space="preserve"><value>Newcomer</value></data>
+<data name="Debug_Regular" xml:space="preserve"><value>Marked regular</value></data>
+<data name="Debug_Availability" xml:space="preserve"><value>Availability</value></data>
+<data name="Debug_Weekly" xml:space="preserve"><value>Weekly hours</value></data>
+<data name="Debug_Dates" xml:space="preserve"><value>Dated hours</value></data>
+<data name="Debug_QuietCounts" xml:space="preserve"><value>{0} weekly, {1} dated</value></data>
+<data name="Debug_Held" xml:space="preserve"><value>Messages held for later</value></data>
+<data name="Debug_VoiceHabits" xml:space="preserve"><value>Voice habits</value></data>
+<data name="Debug_VoiceData" xml:space="preserve"><value>Collected</value></data>
+<data name="Debug_VoiceSteady" xml:space="preserve"><value>Steady (shown to the server)</value></data>
+<data name="Debug_Suggestion" xml:space="preserve"><value>Suggestion sent</value></data>
+<data name="Debug_Answered" xml:space="preserve"><value>answered {0}</value></data>
+<data name="Debug_Activity" xml:space="preserve"><value>Activity</value></data>
+<data name="Debug_Last30" xml:space="preserve"><value>Last 30 days</value></data>
+<data name="Debug_AllTime" xml:space="preserve"><value>All time</value></data>
+<data name="Debug_Messages" xml:space="preserve"><value>{0} messages</value></data>
+<data name="Debug_Muted" xml:space="preserve"><value>{0} muted</value></data>
+<data name="Debug_LastSeen" xml:space="preserve"><value>Last seen</value></data>
+<data name="Debug_LastVoice" xml:space="preserve"><value>Last in voice</value></data>
+<data name="Debug_CoinsInventory" xml:space="preserve"><value>Coins and inventory</value></data>
+<data name="Debug_Balance" xml:space="preserve"><value>Balance</value></data>
+<data name="Debug_OpenBets" xml:space="preserve"><value>Open bets</value></data>
+<data name="Debug_Match" xml:space="preserve"><value>match {0}</value></data>
+<data name="Debug_InventoryShared" xml:space="preserve"><value>Inventory shared</value></data>
+<data name="Debug_InventoryScans" xml:space="preserve"><value>Inventory checks</value></data>
 </root>

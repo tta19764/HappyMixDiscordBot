@@ -273,6 +273,30 @@ public sealed class GameStatsTests
     }
 
     [Fact]
+    public async Task AnAccountOpenDotaHasNeverSeenHasNoPublicDataInsteadOfAnError()
+    {
+        using var directory = new GameStatsDirectory(new NotFoundClients(), new Microsoft.Extensions.Configuration.ConfigurationManager(),
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<GameStatsDirectory>.Instance);
+        var fetch = await directory.GetDotaAsync("76561198257370858", CancellationToken.None);
+        Assert.Equal(StatsStatus.NoPublicData, fetch.Status);
+        Assert.Contains("opendota.com/players/297105130", fetch.Reason, StringComparison.Ordinal);
+    }
+
+    /// <summary>OpenDota answering 404 for every player: an account it has never seen.</summary>
+    private sealed class NotFoundClients : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(new NotFound());
+
+        private sealed class NotFound : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+                Task.FromResult(request.RequestUri!.AbsolutePath.Contains("/players/", StringComparison.Ordinal)
+                    ? new HttpResponseMessage(System.Net.HttpStatusCode.NotFound) { Content = new StringContent("{\"error\":\"Not Found\"}") }
+                    : new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent("{}") });
+        }
+    }
+
+    [Fact]
     public async Task TwinkStatsShowOneCardPerChosenAccountOrNone()
     {
         using var fixture = await Fixture.CreateAsync();

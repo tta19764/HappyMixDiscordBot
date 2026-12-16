@@ -319,4 +319,79 @@
 <data name="Settings_GeneralLead" xml:space="preserve"><value>Куда HappyMix пишет, часовой пояс сервера и кто может организовывать группы.</value></data>
 <data name="Settings_Esports" xml:space="preserve"><value>Киберспорт</value></data>
 <data name="Settings_Members" xml:space="preserve"><value>Участники</value></data>
+<data name="Debug_Title" xml:space="preserve"><value>Данные участника</value></data>
+<data name="Debug_Lead" xml:space="preserve"><value>Всё, что HappyMix хранит об этом участнике на сервере, чтобы выяснить, почему что-то не показывается. Время — в часовом поясе сервера.</value></data>
+<data name="Debug_Back" xml:space="preserve"><value>Назад к участникам</value></data>
+<data name="Debug_Open" xml:space="preserve"><value>открыта</value></data>
+<data name="Debug_Details" xml:space="preserve"><value>Подробнее</value></data>
+<data name="Debug_Admin" xml:space="preserve"><value>администратор</value></data>
+<data name="Debug_Joined" xml:space="preserve"><value>Присоединился к серверу</value></data>
+<data name="Debug_Pending" xml:space="preserve"><value>не прошёл проверку участника</value></data>
+<data name="Debug_Created" xml:space="preserve"><value>Аккаунт Discord создан</value></data>
+<data name="Debug_Status" xml:space="preserve"><value>Статус</value></data>
+<data name="Debug_Voice" xml:space="preserve"><value>Сейчас в голосовом</value></data>
+<data name="Debug_Boosting" xml:space="preserve"><value>Бустит с</value></data>
+<data name="Debug_TimedOut" xml:space="preserve"><value>Тайм-аут до</value></data>
+<data name="Debug_Roles" xml:space="preserve"><value>Роли</value></data>
+<data name="Debug_Linked" xml:space="preserve"><value>Связанные аккаунты Discord</value></data>
+<data name="Debug_KeptUnder" xml:space="preserve"><value>данные хранятся под этим</value></data>
+<data name="Debug_Synced" xml:space="preserve"><value>Профиль синхронизирован с Discord</value></data>
+<data name="Debug_NoConnections" xml:space="preserve"><value>подключения не прочитаны</value></data>
+<data name="Debug_Never" xml:space="preserve"><value>никогда</value></data>
+<data name="Debug_SteamOnDiscord" xml:space="preserve"><value>Steam, подключённый в Discord</value></data>
+<data name="Debug_Accounts" xml:space="preserve"><value>Игровые аккаунты</value></data>
+<data name="Debug_GamesLibrary" xml:space="preserve"><value>Игр в «Мои игры»</value></data>
+<data name="Debug_SavedMatches" xml:space="preserve"><value>Сохранённых матчей (90 дней)</value></data>
+<data name="Debug_Main" xml:space="preserve"><value>основной</value></data>
+<data name="Debug_Twink" xml:space="preserve"><value>твинк</value></data>
+<data name="Debug_Verified" xml:space="preserve"><value>подтверждён</value></data>
+<data name="Debug_Unverified" xml:space="preserve"><value>не подтверждён</value></data>
+<data name="Debug_Shown" xml:space="preserve"><value>статистика показывается</value></data>
+<data name="Debug_Hidden" xml:space="preserve"><value>статистика скрыта</value></data>
+<data name="Debug_LinkedAt" xml:space="preserve"><value>привязан {0}</value></data>
+<data name="Debug_ImportedAt" xml:space="preserve"><value>игры импортированы {0}</value></data>
+<data name="Debug_Cards" xml:space="preserve"><value>Карточки статистики</value></data>
+<data name="Debug_CardsLead" xml:space="preserve"><value>Строка на игру и аккаунт: что ответил последний запрос. Карточка без данных не показывается на вкладках «Участники».</value></data>
+<data name="Debug_NoCards" xml:space="preserve"><value>Карточек нет: участник не делится статистикой или ещё ничего не загружено.</value></data>
+<data name="Debug_Game" xml:space="preserve"><value>Игра</value></data>
+<data name="Debug_Account" xml:space="preserve"><value>Аккаунт</value></data>
+<data name="Debug_Result" xml:space="preserve"><value>Результат</value></data>
+<data name="Debug_LastTry" xml:space="preserve"><value>Последняя попытка</value></data>
+<data name="Debug_LastSuccess" xml:space="preserve"><value>Последний успех</value></data>
+<data name="Debug_Reason" xml:space="preserve"><value>Причина</value></data>
+<data name="Debug_HasData" xml:space="preserve"><value>есть данные</value></data>
+<data name="Debug_Play" xml:space="preserve"><value>Игра и Live</value></data>
+<data name="Debug_HiddenGames" xml:space="preserve"><value>Скрытые игры</value></data>
+<data name="Debug_RecentPlay" xml:space="preserve"><value>Игровые сессии за 7 дней</value></data>
+<data name="Debug_Groups" xml:space="preserve"><value>Группы</value></data>
+<data name="Debug_Role_organizer" xml:space="preserve"><value>организатор</value></data>
+<data name="Debug_Role_member" xml:space="preserve"><value>участник</value></data>
+<data name="Debug_Role_invited" xml:space="preserve"><value>приглашён</value></data>
+<data name="Debug_Role_asked" xml:space="preserve"><value>просит присоединиться</value></data>
+<data name="Debug_Notify" xml:space="preserve"><value>уведомления</value></data>
+<data name="Debug_Newcomer" xml:space="preserve"><value>Новичок</value></data>
+<data name="Debug_Regular" xml:space="preserve"><value>Отмечен постоянным</value></data>
+<data name="Debug_Availability" xml:space="preserve"><value>Доступность</value></data>
+<data name="Debug_Weekly" xml:space="preserve"><value>Недельные часы</value></data>
+<data name="Debug_Dates" xml:space="preserve"><value>Часы на даты</value></data>
+<data name="Debug_QuietCounts" xml:space="preserve"><value>{0} еженедельных, {1} на даты</value></data>
+<data name="Debug_Held" xml:space="preserve"><value>Сообщений отложено</value></data>
+<data name="Debug_VoiceHabits" xml:space="preserve"><value>Привычки в голосовом</value></data>
+<data name="Debug_VoiceData" xml:space="preserve"><value>Собрано</value></data>
+<data name="Debug_VoiceSteady" xml:space="preserve"><value>Устойчивая (видно серверу)</value></data>
+<data name="Debug_Suggestion" xml:space="preserve"><value>Предложение отправлено</value></data>
+<data name="Debug_Answered" xml:space="preserve"><value>ответ {0}</value></data>
+<data name="Debug_Activity" xml:space="preserve"><value>Активность</value></data>
+<data name="Debug_Last30" xml:space="preserve"><value>Последние 30 дней</value></data>
+<data name="Debug_AllTime" xml:space="preserve"><value>За всё время</value></data>
+<data name="Debug_Messages" xml:space="preserve"><value>{0} сообщений</value></data>
+<data name="Debug_Muted" xml:space="preserve"><value>{0} с мьютом</value></data>
+<data name="Debug_LastSeen" xml:space="preserve"><value>Последний раз видели</value></data>
+<data name="Debug_LastVoice" xml:space="preserve"><value>Последний раз в голосовом</value></data>
+<data name="Debug_CoinsInventory" xml:space="preserve"><value>Монеты и инвентарь</value></data>
+<data name="Debug_Balance" xml:space="preserve"><value>Баланс</value></data>
+<data name="Debug_OpenBets" xml:space="preserve"><value>Открытые ставки</value></data>
+<data name="Debug_Match" xml:space="preserve"><value>матч {0}</value></data>
+<data name="Debug_InventoryShared" xml:space="preserve"><value>Инвентарь открыт</value></data>
+<data name="Debug_InventoryScans" xml:space="preserve"><value>Проверки инвентаря</value></data>
 </root>
