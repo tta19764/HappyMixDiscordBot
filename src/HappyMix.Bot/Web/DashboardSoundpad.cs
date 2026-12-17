@@ -74,6 +74,19 @@ public sealed partial class DashboardController
         return audio is null ? NotFound() : File(audio, "audio/ogg");
     }
 
+    /// <summary>A sound's picture.</summary>
+    [HttpGet("/soundpad/{guildId}/sounds/{soundId:guid}/picture")]
+    public async Task<IActionResult> SoundPicture(ulong guildId, Guid soundId)
+    {
+        if (await GetDiscordMemberAsync(guildId) is null)
+            return NotMember();
+        var picture = await soundpadStore.PictureAsync(guildId, soundId, HttpContext.RequestAborted);
+        if (picture is null)
+            return NotFound();
+        Response.Headers.CacheControl = "private, max-age=86400";
+        return File(picture.Data, picture.ContentType);
+    }
+
     [HttpGet("/settings/{guildId}/soundpad")]
     public async Task<IActionResult> SoundpadSettings(ulong guildId)
     {
@@ -105,7 +118,7 @@ public sealed partial class DashboardController
 
     [HttpPost("/settings/{guildId}/soundpad/sounds")]
     [RequestSizeLimit(SoundpadRules.MaxFileBytes + 1024 * 1024)]
-    public async Task<IActionResult> AddSound(ulong guildId, string? name, int price, int volume, IFormFile? file)
+    public async Task<IActionResult> AddSound(ulong guildId, string? name, int price, int volume, IFormFile? file, string? emoji, IFormFile? picture)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member || !member.GuildPermissions.Administrator)
             return StatusCode(StatusCodes.Status403Forbidden);
@@ -114,21 +127,33 @@ public sealed partial class DashboardController
             return SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text["Soundpad_ChooseFile"].Value);
         if (file.Length > SoundpadRules.MaxFileBytes)
             return SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text.Message("The file is too big (8 MB at most).").Value);
+        if (!SoundEmoji.IsValid(emoji))
+            return SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text["Soundpad_BadEmoji"].Value);
+        if (picture is { Length: > SoundpadRules.MaxPictureBytes })
+            return SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text.Message("The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.").Value);
         using var buffer = new MemoryStream();
         await file.CopyToAsync(buffer, HttpContext.RequestAborted);
         string title = string.IsNullOrWhiteSpace(name) ? Path.GetFileNameWithoutExtension(file.FileName) : name;
-        var added = await sender.Send(new AddSoundCommand(guildId, title, price, volume == 0 ? 100 : volume, buffer.ToArray(), member.Id), HttpContext.RequestAborted);
+        var added = await sender.Send(new AddSoundCommand(guildId, title, price, volume == 0 ? 100 : volume, buffer.ToArray(), member.Id, emoji,
+            await ReadAsync(picture)), HttpContext.RequestAborted);
         return added.IsSuccess
             ? SoundpadBack($"/settings/{guildId}/soundpad{to}", "success", text["Soundpad_Added", added.Value.Name].Value)
             : SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text.Message(added.Error.Description).Value);
     }
 
     [HttpPost("/settings/{guildId}/soundpad/sounds/{soundId:guid}")]
-    public async Task<IActionResult> UpdateSound(ulong guildId, Guid soundId, string? name, int price, int volume, bool enabled)
+    [RequestSizeLimit(SoundpadRules.MaxPictureBytes + 256 * 1024)]
+    public async Task<IActionResult> UpdateSound(ulong guildId, Guid soundId, string? name, int price, int volume, bool enabled, string? emoji,
+        IFormFile? picture, bool removePicture)
     {
         if (await GetAdministratorAsync(guildId) is null)
             return StatusCode(StatusCodes.Status403Forbidden);
-        var updated = await sender.Send(new UpdateSoundCommand(guildId, soundId, name ?? "", price, volume, enabled), HttpContext.RequestAborted);
+        if (!SoundEmoji.IsValid(emoji))
+            return SoundpadBack($"/settings/{guildId}/soundpad#sounds", "error", text["Soundpad_BadEmoji"].Value);
+        if (picture is { Length: > SoundpadRules.MaxPictureBytes })
+            return SoundpadBack($"/settings/{guildId}/soundpad#sounds", "error", text.Message("The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.").Value);
+        var updated = await sender.Send(new UpdateSoundCommand(guildId, soundId, name ?? "", price, volume, enabled, emoji, await ReadAsync(picture), removePicture),
+            HttpContext.RequestAborted);
         return updated.IsSuccess
             ? SoundpadBack($"/settings/{guildId}/soundpad#sounds", "success", text["Soundpad_SoundSaved", updated.Value.Name].Value)
             : SoundpadBack($"/settings/{guildId}/soundpad#sounds", "error", text.Message(updated.Error.Description).Value);
@@ -176,6 +201,15 @@ public sealed partial class DashboardController
         TempData["SoundpadTest"] = VoiceTestLines.Write(checks);
         bool ok = checks.All(check => check.Ok);
         return SoundpadBack($"/settings/{guildId}/soundpad#voice", ok ? "success" : "error", text[ok ? "Soundpad_TestOk" : "Soundpad_TestFailed"].Value);
+    }
+
+    private async Task<byte[]?> ReadAsync(IFormFile? file)
+    {
+        if (file is null || file.Length == 0)
+            return null;
+        using var buffer = new MemoryStream();
+        await file.CopyToAsync(buffer, HttpContext.RequestAborted);
+        return buffer.ToArray();
     }
 
     private ISoundpadStore soundpadStore => HttpContext.RequestServices.GetRequiredService<ISoundpadStore>();

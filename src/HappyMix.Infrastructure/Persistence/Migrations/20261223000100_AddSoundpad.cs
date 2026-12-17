@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace HappyMix.Infrastructure.Persistence.Migrations;
 
 /// <summary>
-/// The soundpad: each server's choices, its sounds (Ogg Opus kept in the database), members it's turned off for, and
+/// The soundpad: each server's choices, its sounds (Ogg Opus kept in the database, with an optional picture and Discord emoji), members it's turned off for, and
 /// every sound played or call of the bot, for limits and the administrators' log.
 /// </summary>
 [DbContext(typeof(HappyMixDbContext))]
@@ -23,7 +23,7 @@ internal sealed class AddSoundpad : Migration
         CREATE TABLE Sounds (
             Id TEXT NOT NULL PRIMARY KEY, GuildId TEXT NOT NULL, Name TEXT NOT NULL, Price INTEGER NOT NULL, Volume INTEGER NOT NULL,
             Enabled INTEGER NOT NULL, DurationMs INTEGER NOT NULL, Audio BLOB NOT NULL, CreatedBy TEXT NOT NULL, CreatedUtc INTEGER NOT NULL,
-            Plays INTEGER NOT NULL);
+            Plays INTEGER NOT NULL, Emoji TEXT NULL, Picture BLOB NULL, PictureType TEXT NULL);
         CREATE INDEX IX_Sounds_Guild ON Sounds (GuildId);
         CREATE TABLE SoundpadBans (
             GuildId TEXT NOT NULL, UserId TEXT NOT NULL, ByUserId TEXT NOT NULL, AtUtc INTEGER NOT NULL, Reason TEXT NULL,

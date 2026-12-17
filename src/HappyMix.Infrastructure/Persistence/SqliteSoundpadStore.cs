@@ -7,7 +7,7 @@ namespace HappyMix.Infrastructure.Persistence;
 /// <summary>The soundpad's settings, sounds, bans and plays.</summary>
 internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> factory) : ISoundpadStore
 {
-    private const string SoundColumns = "Id, GuildId, Name, Price, Volume, Enabled, DurationMs, CreatedBy, CreatedUtc, Plays";
+    private const string SoundColumns = "Id, GuildId, Name, Price, Volume, Enabled, DurationMs, CreatedBy, CreatedUtc, Plays, Emoji, (Picture IS NOT NULL) AS HasPicture";
 
     public async Task<SoundpadSettings> GetSettingsAsync(ulong guildId, CancellationToken cancellationToken = default)
     {
@@ -73,9 +73,9 @@ internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> f
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO Sounds (Id, GuildId, Name, Price, Volume, Enabled, DurationMs, Audio, CreatedBy, CreatedUtc, Plays)
+            INSERT INTO Sounds (Id, GuildId, Name, Price, Volume, Enabled, DurationMs, Audio, CreatedBy, CreatedUtc, Plays, Emoji)
             VALUES ({sound.Id.ToString()}, {Id(sound.GuildId)}, {sound.Name}, {sound.Price}, {sound.Volume}, {B(sound.Enabled)}, {sound.DurationMs},
-                {audio}, {Id(sound.CreatedBy)}, {sound.CreatedAt.ToUnixTimeSeconds()}, {sound.Plays})
+                {audio}, {Id(sound.CreatedBy)}, {sound.CreatedAt.ToUnixTimeSeconds()}, {sound.Plays}, {sound.Emoji})
             """, cancellationToken);
     }
 
@@ -83,9 +83,25 @@ internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> f
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            UPDATE Sounds SET Name = {sound.Name}, Price = {sound.Price}, Volume = {sound.Volume}, Enabled = {B(sound.Enabled)}, Plays = {sound.Plays}
+            UPDATE Sounds SET Name = {sound.Name}, Price = {sound.Price}, Volume = {sound.Volume}, Enabled = {B(sound.Enabled)}, Plays = {sound.Plays}, Emoji = {sound.Emoji}
             WHERE GuildId = {Id(sound.GuildId)} AND Id = {sound.Id.ToString()}
             """, cancellationToken);
+    }
+
+    public async Task<SoundPicture?> PictureAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId), id = soundId.ToString();
+        var row = (await db.Database.SqlQuery<PictureRow>($"SELECT Picture, PictureType FROM Sounds WHERE GuildId = {guild} AND Id = {id} AND Picture IS NOT NULL")
+            .ToListAsync(cancellationToken)).FirstOrDefault();
+        return row is null ? null : new SoundPicture(row.Picture, row.PictureType ?? "image/png");
+    }
+
+    public async Task SetPictureAsync(ulong guildId, Guid soundId, SoundPicture? picture, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE Sounds SET Picture = {picture?.Data}, PictureType = {picture?.ContentType} WHERE GuildId = {Id(guildId)} AND Id = {soundId.ToString()}", cancellationToken);
     }
 
     public async Task DeleteSoundAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default)
@@ -153,7 +169,7 @@ internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> f
         r.MustBeInChannel != 0, r.AdminsPlayFree != 0, r.MoveBusyBot != 0, (int)r.Volume, Parse(r.LastChannelId));
 
     private static Sound Sound(SoundRow r) => new(Guid.Parse(r.Id), Parse(r.GuildId), r.Name, (int)r.Price, (int)r.Volume, r.Enabled != 0, (int)r.DurationMs,
-        Parse(r.CreatedBy), DateTimeOffset.FromUnixTimeSeconds(r.CreatedUtc), (int)r.Plays);
+        Parse(r.CreatedBy), DateTimeOffset.FromUnixTimeSeconds(r.CreatedUtc), (int)r.Plays, r.Emoji, r.HasPicture != 0);
 
     private static long B(bool value) => value ? 1 : 0;
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
@@ -162,7 +178,9 @@ internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> f
     private sealed record SettingsRow(string GuildId, long Enabled, string WhoCanCall, long CallPrice, long StayInChannel, long IdleMinutes, long LeaveWhenAlone,
         long CooldownSeconds, long MaxPerMinute, long MaxSeconds, long QueueSize, long MustBeInChannel, long AdminsPlayFree, long MoveBusyBot, long Volume,
         string LastChannelId);
-    private sealed record SoundRow(string Id, string GuildId, string Name, long Price, long Volume, long Enabled, long DurationMs, string CreatedBy, long CreatedUtc, long Plays);
+    private sealed record SoundRow(string Id, string GuildId, string Name, long Price, long Volume, long Enabled, long DurationMs, string CreatedBy, long CreatedUtc, long Plays,
+        string? Emoji, long HasPicture);
+    private sealed record PictureRow(byte[] Picture, string? PictureType);
     private sealed record AudioRow(byte[] Audio);
     private sealed record BanRow(string UserId, string ByUserId, long AtUtc, string? Reason);
     private sealed record PlayRow(string UserId, string? SoundId, string Name, long Price, long AtMs, long Played);

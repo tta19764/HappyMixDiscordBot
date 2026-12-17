@@ -30,9 +30,15 @@ public sealed record SoundpadSettings(
     int Volume = 100,
     ulong LastChannelId = 0);
 
-/// <summary>A sound of the server's soundpad. <see cref="Volume"/> is a percent of the clip's own loudness.</summary>
+/// <summary>
+/// A sound of the server's soundpad. <see cref="Volume"/> is a percent of the clip's own loudness. <see cref="Emoji"/> is
+/// shown on its Discord button (a Unicode emoji or a server emoji like &lt;:name:id&gt;); the picture shows on the dashboard.
+/// </summary>
 public sealed record Sound(Guid Id, ulong GuildId, string Name, int Price, int Volume, bool Enabled, int DurationMs, ulong CreatedBy,
-    DateTimeOffset CreatedAt, int Plays);
+    DateTimeOffset CreatedAt, int Plays, string? Emoji = null, bool HasPicture = false);
+
+/// <summary>A sound's picture.</summary>
+public sealed record SoundPicture(byte[] Data, string ContentType);
 
 /// <summary>A member who may not use the soundpad.</summary>
 public sealed record SoundpadBan(ulong UserId, ulong By, DateTimeOffset At, string? Reason);
@@ -54,6 +60,9 @@ public interface ISoundpadStore
     Task<byte[]?> AudioAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default);
     Task AddSoundAsync(Sound sound, byte[] audio, CancellationToken cancellationToken = default);
     Task UpdateSoundAsync(Sound sound, CancellationToken cancellationToken = default);
+    Task<SoundPicture?> PictureAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default);
+    /// <summary>Sets or (with null) removes a sound's picture.</summary>
+    Task SetPictureAsync(ulong guildId, Guid soundId, SoundPicture? picture, CancellationToken cancellationToken = default);
     Task DeleteSoundAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<SoundpadBan>> BansAsync(ulong guildId, CancellationToken cancellationToken = default);

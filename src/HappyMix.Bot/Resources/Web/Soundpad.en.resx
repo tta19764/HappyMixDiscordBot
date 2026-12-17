@@ -133,4 +133,33 @@
 <data name="Soundpad_Err_NoConverter" xml:space="preserve"><value>The bot can't convert sounds here (ffmpeg is missing).</value></data>
 <data name="Soundpad_Err_TooManySounds" xml:space="preserve"><value>The soundpad is full (60 sounds at most).</value></data>
 <data name="Soundpad_Err_NotYou" xml:space="preserve"><value>Only people in the bot's channel or administrators can send it away.</value></data>
+<data name="Soundpad_Live" xml:space="preserve"><value>Live</value></data>
+<data name="Soundpad_NotLive" xml:space="preserve"><value>Not in voice</value></data>
+<data name="Soundpad_ChatHint" xml:space="preserve"><value>Also in Discord: /soundpad</value></data>
+<data name="Soundpad_AddFirst" xml:space="preserve"><value>Add the first sound</value></data>
+<data name="Soundpad_StatusOn" xml:space="preserve"><value>On</value></data>
+<data name="Soundpad_StatusOff" xml:space="preserve"><value>Off</value></data>
+<data name="Soundpad_TotalPlays" xml:space="preserve"><value>played {0} times in all</value></data>
+<data name="Soundpad_Spent" xml:space="preserve"><value>Coins spent</value></data>
+<data name="Soundpad_SpentHelp" xml:space="preserve"><value>in the last 50 plays</value></data>
+<data name="Soundpad_VoiceTest" xml:space="preserve"><value>Voice test</value></data>
+<data name="Soundpad_DropTitle" xml:space="preserve"><value>Drop a sound file here or click to choose</value></data>
+<data name="Soundpad_Picture" xml:space="preserve"><value>Picture</value></data>
+<data name="Soundpad_PictureHelp" xml:space="preserve"><value>PNG, JPEG, GIF or WebP, 1 MB at most. Shown on the pads.</value></data>
+<data name="Soundpad_Emoji" xml:space="preserve"><value>Emoji for Discord</value></data>
+<data name="Soundpad_EmojiHelp" xml:space="preserve"><value>Shown on the sound's button in Discord: paste an emoji or a server emoji like &lt;:name:id&gt;.</value></data>
+<data name="Soundpad_PlayedTimes" xml:space="preserve"><value>played {0} times</value></data>
+<data name="Soundpad_SoundOffBadge" xml:space="preserve"><value>Off</value></data>
+<data name="Soundpad_Edit" xml:space="preserve"><value>Edit</value></data>
+<data name="Soundpad_ReplacePicture" xml:space="preserve"><value>New picture</value></data>
+<data name="Soundpad_RemovePicture" xml:space="preserve"><value>Remove the picture</value></data>
+<data name="Soundpad_AddedBy" xml:space="preserve"><value>Added by {0}, {1}</value></data>
+<data name="Soundpad_StayingTitle" xml:space="preserve"><value>Staying in voice</value></data>
+<data name="Soundpad_LimitsTitle" xml:space="preserve"><value>Limits</value></data>
+<data name="Soundpad_BadEmoji" xml:space="preserve"><value>That isn't an emoji Discord can show. Paste an emoji or a server emoji like &lt;:name:id&gt;.</value></data>
+<data name="Soundpad_Err_BadPicture" xml:space="preserve"><value>The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.</value></data>
+<data name="Soundpad_QueuedName" xml:space="preserve"><value>{0} is in the queue.</value></data>
+<data name="Soundpad_BalanceNow" xml:space="preserve"><value>Coins left: {0}.</value></data>
+<data name="Soundpad_PanelHelp" xml:space="preserve"><value>Press a sound to play it in the bot's channel. The price is after the name.</value></data>
+<data name="Soundpad_PanelPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
 </root>

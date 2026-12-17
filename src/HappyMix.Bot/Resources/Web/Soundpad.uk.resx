@@ -133,4 +133,33 @@
 <data name="Soundpad_Err_NoConverter" xml:space="preserve"><value>Бот не може тут конвертувати звуки (немає ffmpeg).</value></data>
 <data name="Soundpad_Err_TooManySounds" xml:space="preserve"><value>Саундпад заповнений (не більше 60 звуків).</value></data>
 <data name="Soundpad_Err_NotYou" xml:space="preserve"><value>Відправити бота можуть лише ті, хто в його каналі, або адміністратори.</value></data>
+<data name="Soundpad_Live" xml:space="preserve"><value>В ефірі</value></data>
+<data name="Soundpad_NotLive" xml:space="preserve"><value>Не в голосовому</value></data>
+<data name="Soundpad_ChatHint" xml:space="preserve"><value>Також у Discord: /soundpad</value></data>
+<data name="Soundpad_AddFirst" xml:space="preserve"><value>Додати перший звук</value></data>
+<data name="Soundpad_StatusOn" xml:space="preserve"><value>Увімкнено</value></data>
+<data name="Soundpad_StatusOff" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Soundpad_TotalPlays" xml:space="preserve"><value>зіграно {0} раз загалом</value></data>
+<data name="Soundpad_Spent" xml:space="preserve"><value>Витрачено монет</value></data>
+<data name="Soundpad_SpentHelp" xml:space="preserve"><value>за останні 50 разів</value></data>
+<data name="Soundpad_VoiceTest" xml:space="preserve"><value>Перевірка голосу</value></data>
+<data name="Soundpad_DropTitle" xml:space="preserve"><value>Перетягніть файл зі звуком сюди або натисніть, щоб вибрати</value></data>
+<data name="Soundpad_Picture" xml:space="preserve"><value>Картинка</value></data>
+<data name="Soundpad_PictureHelp" xml:space="preserve"><value>PNG, JPEG, GIF або WebP, до 1 МБ. Показується на кнопках.</value></data>
+<data name="Soundpad_Emoji" xml:space="preserve"><value>Емодзі для Discord</value></data>
+<data name="Soundpad_EmojiHelp" xml:space="preserve"><value>Показується на кнопці звуку в Discord: вставте емодзі або емодзі сервера на кшталт &lt;:name:id&gt;.</value></data>
+<data name="Soundpad_PlayedTimes" xml:space="preserve"><value>зіграно {0} раз</value></data>
+<data name="Soundpad_SoundOffBadge" xml:space="preserve"><value>Вимкнено</value></data>
+<data name="Soundpad_Edit" xml:space="preserve"><value>Змінити</value></data>
+<data name="Soundpad_ReplacePicture" xml:space="preserve"><value>Нова картинка</value></data>
+<data name="Soundpad_RemovePicture" xml:space="preserve"><value>Прибрати картинку</value></data>
+<data name="Soundpad_AddedBy" xml:space="preserve"><value>Додав {0}, {1}</value></data>
+<data name="Soundpad_StayingTitle" xml:space="preserve"><value>Перебування в голосовому</value></data>
+<data name="Soundpad_LimitsTitle" xml:space="preserve"><value>Обмеження</value></data>
+<data name="Soundpad_BadEmoji" xml:space="preserve"><value>Це не емодзі, яке Discord може показати. Вставте емодзі або емодзі сервера на кшталт &lt;:name:id&gt;.</value></data>
+<data name="Soundpad_Err_BadPicture" xml:space="preserve"><value>Картинка має бути PNG, JPEG, GIF або WebP до 1 МБ.</value></data>
+<data name="Soundpad_QueuedName" xml:space="preserve"><value>{0} у черзі.</value></data>
+<data name="Soundpad_BalanceNow" xml:space="preserve"><value>Залишилось монет: {0}.</value></data>
+<data name="Soundpad_PanelHelp" xml:space="preserve"><value>Натисніть звук, щоб увімкнути його в каналі бота. Ціна — після назви.</value></data>
+<data name="Soundpad_PanelPage" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
 </root>

@@ -12,7 +12,21 @@ public static class SoundpadRules
     public const string CallNote = "call";
     public const int MaxPrice = 100_000, MaxSounds = 60, MaxNameLength = 40, MaxFileBytes = 8 * 1024 * 1024;
     public const int MaxClipSeconds = 30, MaxIdleMinutes = 240, MaxCooldownSeconds = 3600, MaxPerMinuteLimit = 60, MaxQueue = 20;
-    public const int MinVolume = 10, MaxVolume = 200;
+    public const int MinVolume = 10, MaxVolume = 200, MaxPictureBytes = 1024 * 1024, MaxEmojiLength = 64;
+
+    /// <summary>The picture's type from its first bytes (PNG, JPEG, GIF or WebP), or null for anything else.</summary>
+    public static string? PictureType(byte[] data) => data switch
+    {
+        [0x89, 0x50, 0x4E, 0x47, ..] => "image/png",
+        [0xFF, 0xD8, 0xFF, ..] => "image/jpeg",
+        [0x47, 0x49, 0x46, 0x38, ..] => "image/gif",
+        [0x52, 0x49, 0x46, 0x46, _, _, _, _, 0x57, 0x45, 0x42, 0x50, ..] => "image/webp",
+        _ => null
+    };
+
+    /// <summary>A trimmed emoji text, or null when empty.</summary>
+    public static string? CleanEmoji(string? emoji) =>
+        string.IsNullOrWhiteSpace(emoji) ? null : emoji.Trim() is { Length: <= MaxEmojiLength } text ? text : null;
 
     /// <summary>Keeps every choice in its allowed range.</summary>
     public static SoundpadSettings Clamp(SoundpadSettings settings) => settings with
@@ -55,9 +69,12 @@ public sealed record GetSoundpadAdminQuery(ulong GuildId) : IQuery<SoundpadAdmin
 public sealed record SaveSoundpadSettingsCommand(SoundpadSettings Settings) : ICommand<SoundpadSettings>;
 
 /// <summary>Converts an uploaded file and adds it as a sound.</summary>
-public sealed record AddSoundCommand(ulong GuildId, string Name, int Price, int Volume, byte[] File, ulong By) : ICommand<Sound>;
+public sealed record AddSoundCommand(ulong GuildId, string Name, int Price, int Volume, byte[] File, ulong By, string? Emoji = null, byte[]? Picture = null)
+    : ICommand<Sound>;
 
-public sealed record UpdateSoundCommand(ulong GuildId, Guid SoundId, string Name, int Price, int Volume, bool Enabled) : ICommand<Sound>;
+/// <summary>Changes a sound; a new <paramref name="Picture"/> replaces the old one, <paramref name="RemovePicture"/> drops it.</summary>
+public sealed record UpdateSoundCommand(ulong GuildId, Guid SoundId, string Name, int Price, int Volume, bool Enabled, string? Emoji = null,
+    byte[]? Picture = null, bool RemovePicture = false) : ICommand<Sound>;
 
 public sealed record DeleteSoundCommand(ulong GuildId, Guid SoundId) : ICommand;
 
@@ -104,6 +121,7 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
     internal static readonly ErrorDescriptor NotAudio = new("Soundpad.NotAudio", "That file isn't audio the bot can read.");
     internal static readonly ErrorDescriptor NoConverter = new("Soundpad.NoConverter", "The bot can't convert sounds here (ffmpeg is missing).");
     internal static readonly ErrorDescriptor TooManySounds = new("Soundpad.TooManySounds", "The soundpad is full (60 sounds at most).");
+    internal static readonly ErrorDescriptor BadPicture = new("Soundpad.BadPicture", "The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.");
     internal static readonly ErrorDescriptor NotYou = new("Soundpad.NotYou", "Only people in the bot's channel or administrators can send it away.");
 
     public async Task<Result<SoundpadOverview>> Handle(GetSoundpadQuery query, CancellationToken cancellationToken)
@@ -143,6 +161,8 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
             return Result.Failure<Sound>(NoName);
         if (command.File.Length == 0 || command.File.Length > SoundpadRules.MaxFileBytes)
             return Result.Failure<Sound>(command.File.Length == 0 ? NotAudio : TooBig);
+        if (Picture(command.Picture) is { IsFailure: true } badPicture)
+            return Result.Failure<Sound>(badPicture.Error);
         if ((await store.SoundsAsync(command.GuildId, cancellationToken)).Count >= SoundpadRules.MaxSounds)
             return Result.Failure<Sound>(TooManySounds);
         if (!await codec.AvailableAsync(cancellationToken))
@@ -151,8 +171,14 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
         if (await codec.ConvertAsync(command.File, settings.MaxSeconds, cancellationToken) is not { } converted)
             return Result.Failure<Sound>(NotAudio);
         var sound = new Sound(Guid.NewGuid(), command.GuildId, name, Math.Clamp(command.Price, 0, SoundpadRules.MaxPrice),
-            Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume), true, converted.DurationMs, command.By, clock.UtcNow, 0);
+            Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume), true, converted.DurationMs, command.By, clock.UtcNow, 0,
+            SoundpadRules.CleanEmoji(command.Emoji));
         await store.AddSoundAsync(sound, converted.Audio, cancellationToken);
+        if (Picture(command.Picture).Value is { } picture)
+        {
+            await store.SetPictureAsync(sound.GuildId, sound.Id, picture, cancellationToken);
+            sound = sound with { HasPicture = true };
+        }
         return Result.Success(sound);
     }
 
@@ -163,12 +189,20 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
         string name = CleanName(command.Name);
         if (name.Length == 0)
             return Result.Failure<Sound>(NoName);
+        var picture = Picture(command.Picture);
+        if (picture.IsFailure)
+            return Result.Failure<Sound>(picture.Error);
         var changed = sound with
         {
             Name = name, Price = Math.Clamp(command.Price, 0, SoundpadRules.MaxPrice), Enabled = command.Enabled,
-            Volume = Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume)
+            Volume = Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume), Emoji = SoundpadRules.CleanEmoji(command.Emoji)
         };
         await store.UpdateSoundAsync(changed, cancellationToken);
+        if (picture.Value is not null || command.RemovePicture)
+        {
+            await store.SetPictureAsync(sound.GuildId, sound.Id, picture.Value, cancellationToken);
+            changed = changed with { HasPicture = picture.Value is not null };
+        }
         return Result.Success(changed);
     }
 
@@ -299,6 +333,16 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
         if (!settings.Enabled)
             return Off;
         return (await store.BansAsync(settings.GuildId, cancellationToken)).Any(ban => ban.UserId == userId) ? Banned : null;
+    }
+
+    /// <summary>No picture (success with null), a checked picture, or why it can't be used.</summary>
+    private static Result<SoundPicture?> Picture(byte[]? data)
+    {
+        if (data is null || data.Length == 0)
+            return Result.Success<SoundPicture?>(null);
+        return data.Length <= SoundpadRules.MaxPictureBytes && SoundpadRules.PictureType(data) is { } type
+            ? Result.Success<SoundPicture?>(new SoundPicture(data, type))
+            : Result.Failure<SoundPicture?>(BadPicture);
     }
 
     private static string CleanName(string? name)

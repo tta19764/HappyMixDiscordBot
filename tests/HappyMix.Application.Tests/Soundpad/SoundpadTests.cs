@@ -146,6 +146,26 @@ public sealed class SoundpadTests
         Assert.Empty(await fixture.Store.SoundsAsync(Guild));
     }
 
+    [Fact]
+    public async Task SoundsKeepAPictureAndAnEmojiThatCanBeChangedOrRemoved()
+    {
+        using var fixture = await Fixture.CreateAsync(new SoundpadSettings(Guild));
+        byte[] png = [0x89, 0x50, 0x4E, 0x47, 1, 2, 3];
+        Assert.Equal("Soundpad.BadPicture", (await fixture.Sender.Send(new AddSoundCommand(Guild, "Horn", 1, 100, [1], Admin, Picture: [1, 2, 3]))).Error.Code);
+        var added = (await fixture.Sender.Send(new AddSoundCommand(Guild, "Horn", 1, 100, [1], Admin, " <:horn:123> ", png))).Value;
+        Assert.Equal(("<:horn:123>", true), (added.Emoji, added.HasPicture));
+        var stored = (await fixture.Store.PictureAsync(Guild, added.Id))!;
+        Assert.Equal("image/png", stored.ContentType);
+        Assert.Equal(png, stored.Data);
+
+        // Saving without a new picture keeps the old one; the remove box drops it.
+        var kept = (await fixture.Sender.Send(new UpdateSoundCommand(Guild, added.Id, "Horn", 1, 100, true, ""))).Value;
+        Assert.Equal((null as string, true), (kept.Emoji, (await fixture.Store.SoundAsync(Guild, added.Id))!.HasPicture));
+        await fixture.Sender.Send(new UpdateSoundCommand(Guild, added.Id, "Horn", 1, 100, true, RemovePicture: true));
+        Assert.Null(await fixture.Store.PictureAsync(Guild, added.Id));
+        Assert.False((await fixture.Store.SoundAsync(Guild, added.Id))!.HasPicture);
+    }
+
     private sealed class Fixture : IDisposable
     {
         public SqliteTestDatabase Database { get; private set; } = null!;

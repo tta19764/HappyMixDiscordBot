@@ -14,6 +14,7 @@ internal static class CommandHelp
         "event" => "Use /event list and /event show to find an event and its dates. Create, respond to, confirm, or cancel events here.",
         "availability" => "Set today's hours or a recurring weekday, then check your saved windows. Earlier end times roll into the next day. Weekly hours show as recurring on the group board.",
         "settings" => "Administrators can inspect server defaults, then set announcement channels, followed teams, notifications, and roles. Per-game settings can inherit the server or deployment defaults.",
+        "soundpad" => "Join a voice channel, use /soundpad call to bring the bot in, then /soundpad play or the buttons from /soundpad panel. Sounds cost coins; administrators set prices, limits and who may use it on the dashboard.",
         "links" => "Create a private approval link and open it while signed in as the alternate. Both accounts must belong to this server. Administrators can review and link server accounts from the dashboard.",
         _ => "Use /ping to check the bot or /help to browse commands. For details, enter a command path such as group invite."
     };
