@@ -11,6 +11,7 @@ Russian). Some patch versions only fixed a release and have no section here.
 - `ParseCs2` keeps FACEIT's `Wins`, `Longest Win Streak`, `Current Win Streak`, `Recent Results`, `ADR`, the player's country, region and avatar, and per-map wins, K/D and headshots, for up to 8 maps (was 2). Older cached cards show the new numbers after their next refresh.
 - `ServerStats.Matches`: for CS2, the saved FACEIT matches of the shown members from the last 30 days.
 - Dota 2 and League of Legends rows open to the My games card (`_DotaMore`, top heroes and profile links; `_LolCard`) next to the match history.
+- Own stats (`_OwnStats`, the LoL page's stats tab) use the same wide layout: the card next to the match history; CS2 shows `_Cs2Level` and `_Cs2Member` with `MyStats.Cs2Matches` (the person's saved FACEIT matches of 30 days). The ARAM check from the LoL stats tab returns there (`back=stats`).
 - Preview: richer FACEIT players with saved matches; Dota 2 cards are saved again on every start, since the real OpenDota doesn't know the made-up accounts.
 
 ## v0.2.14 CS2 Members tab, Dota 2 accounts without a card, member details

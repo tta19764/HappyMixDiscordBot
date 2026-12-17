@@ -2,16 +2,19 @@
   "en": [
     "**v0.2.15 · Bigger, richer CS2 stats**\nOn the Counter-Strike 2 Members tab each player now has a coloured FACEIT level, their Elo with a bar to the next level, their last results and ADR. Open a player for wins and losses, win rate, K/D, headshots, ADR and win streaks, every map with win rate, K/D and headshots, and their FACEIT matches of the last 30 days.",
     "**More on every Members tab**\nOpening a member on the Dota 2 or League of Legends Members tab now shows the same card as your own stats page, next to their match history: for Dota 2 the most played heroes, roles, rank change and recent form, for League of Legends ranks, form, averages, champions and mastery.",
+    "**Your own stats, wide too**\nYour game stats on the Game features pages and in My games use the same wide layout: the full card next to your match history, and for CS2 your FACEIT level and Elo bar, every map and your matches of the last 30 days.",
     "**Clearer names**\nMembers tabs now show each member's name. A member who shares several accounts gets a small \"main\" or \"twink\" tag on each, instead of a pasted profile link or a Steam ID."
   ],
   "uk": [
     "**v0.2.15 · Більша й детальніша статистика CS2**\nНа вкладці «Учасники» Counter-Strike 2 кожен гравець тепер має кольоровий рівень FACEIT, своє Elo зі шкалою до наступного рівня, останні результати та ADR. Відкрийте гравця, щоб побачити перемоги й поразки, відсоток перемог, K/D, хедшоти, ADR і серії перемог, кожну мапу з відсотком перемог, K/D і хедшотами та його матчі FACEIT за останні 30 днів.",
     "**Більше на кожній вкладці «Учасники»**\nЯкщо відкрити учасника на вкладці «Учасники» Dota 2 чи League of Legends, тепер поруч з історією матчів показується така сама картка, як на вашій сторінці статистики: для Dota 2 — найчастіші герої, ролі, зміна рангу й останні результати, для League of Legends — ранги, форма, середні показники, чемпіони та майстерність.",
+    "**Ваша статистика теж широка**\nВаша ігрова статистика на сторінках «Ігрові функції» і в «Мої ігри» тепер у такому ж широкому вигляді: повна картка поруч з історією матчів, а для CS2 — рівень FACEIT зі шкалою Elo, кожна мапа і ваші матчі за останні 30 днів.",
     "**Зрозуміліші імена**\nНа вкладках «Учасники» тепер показується ім'я учасника. Якщо учасник ділиться кількома акаунтами, на кожному є маленька позначка «основний» або «твінк», а не вставлене посилання на профіль чи Steam ID."
   ],
   "ru": [
     "**v0.2.15 · Более крупная и подробная статистика CS2**\nНа вкладке «Участники» Counter-Strike 2 у каждого игрока теперь цветной уровень FACEIT, его Elo со шкалой до следующего уровня, последние результаты и ADR. Откройте игрока, чтобы увидеть победы и поражения, процент побед, K/D, хедшоты, ADR и серии побед, каждую карту с процентом побед, K/D и хедшотами и его матчи FACEIT за последние 30 дней.",
     "**Больше на каждой вкладке «Участники»**\nЕсли открыть участника на вкладке «Участники» Dota 2 или League of Legends, теперь рядом с историей матчей показывается такая же карточка, как на вашей странице статистики: для Dota 2 — самые частые герои, роли, изменение ранга и последние результаты, для League of Legends — ранги, форма, средние показатели, чемпионы и мастерство.",
+    "**Ваша статистика тоже широкая**\nВаша игровая статистика на страницах «Игровые функции» и в «Мои игры» теперь в таком же широком виде: полная карточка рядом с историей матчей, а для CS2 — уровень FACEIT со шкалой Elo, каждая карта и ваши матчи за последние 30 дней.",
     "**Понятные имена**\nНа вкладках «Участники» теперь показывается имя участника. Если участник делится несколькими аккаунтами, у каждого есть маленькая отметка «основной» или «твинк», а не вставленная ссылка на профиль или Steam ID."
   ]
 }

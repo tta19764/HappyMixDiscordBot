@@ -252,7 +252,7 @@ public sealed partial class DashboardController
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         var (title, failed) = await FindAramAsync(member.Id, matchId);
-        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back == "members" ? "members" : "matches", title, failed: failed);
+        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back is "members" or "stats" ? back : "matches", title, failed: failed);
     }
 
     /// <summary>Runs Find ARAM players and words the result for the banner.</summary>

@@ -3726,3 +3726,10 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 }
 .hm-srvstats__card .hm-statcard__head { flex-wrap: wrap; }
 .hm-srvstats__card .hm-statcard__name { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+/* Your own stats in the same wide layout as the Members tab. */
+.hm-ownwide.hm-srvstats__detail { display: grid; }
+.hm-ownwide { margin-bottom: var(--hm-space-3); }
+.hm-ownwide > .hm-statcard, .hm-statcard.hm-ownwide { height: auto; }
+.hm-statcard.hm-ownwide { gap: var(--hm-space-3); padding: var(--hm-space-4); }
+.hm-ownwide__head { align-items: center; flex-wrap: wrap; gap: var(--hm-space-3); }
+.hm-ownwide__head .hm-statcard__name { font-size: 1.05rem; }

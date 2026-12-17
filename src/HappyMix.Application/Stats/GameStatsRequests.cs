@@ -116,6 +116,8 @@ public sealed record MyStats(bool Shares, string? SteamId, CachedStats? Dota, Ca
     public bool RiotEnabled { get; init; }
     /// <summary>Other players of the LoL matches found to play ARAM lately: puuid to how many of their last 10 matches.</summary>
     public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
+    /// <summary>The person's saved FACEIT matches of the 30 days before, newest first.</summary>
+    public IReadOnlyList<PlayerMatch> Cs2Matches { get; init; } = [];
 }
 
 /// <summary>One linked Riot account with its League of Legends card.</summary>
@@ -653,7 +655,11 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         return new MyStats(shares, first?.SteamId, first?.Dota, first?.Cs2, directory.Cs2Enabled)
         {
             Accounts = accounts, Riot = riotLinked, RiotEnabled = riot.Enabled,
-            LolAram = await CheckedAramAsync(riotLinked.Select(item => item.Profile))
+            LolAram = await CheckedAramAsync(riotLinked.Select(item => item.Profile)),
+            Cs2Matches = shares && accounts.Any(account => account.Cs2 is not null)
+                ? (await store.ListMatchesAsync([userId], clock.UtcNow.AddDays(-30))).Where(match => match.Game == StatsGame.Cs2)
+                    .OrderByDescending(match => match.StartedAt).ToArray()
+                : []
         };
     }
 
