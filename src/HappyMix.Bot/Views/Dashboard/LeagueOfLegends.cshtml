@@ -13,6 +13,7 @@
     bool several = shown.Length > 1;
     string Label(HappyMix.Application.Abstractions.Players.RiotAccount account) => account.Label ?? account.RiotId;
     string linkUrl = $"/games/{Model.GuildId}?platform=riot#accounts";
+    string statsAram = Model.Url + "/aram?back=stats";
     var share = new StatsShareModel(Model.Url + "/stats/share", mine.Shares, mine.Accounts.Select(item => item.Account).ToArray());
 }
 <partial name="_ServerNav" model="nav" />
@@ -63,12 +64,29 @@
         }
         else
         {
-            <ul class="hm-stats__cards">
-                @foreach (var item in shown)
-                {
-                    <li><partial name="_LolCard" model="new LolCardModel(Label(item.Account), item.Account, item.Lol, true, Model.Now)" /></li>
-                }
-            </ul>
+            @* Wide, as on the Members tab: each account's card with its last matches next to it. *@
+            @foreach (var item in shown)
+            {
+                <div class="hm-srvstats__detail hm-ownwide">
+                    <div class="hm-srvstats__card">
+                        <partial name="_LolCard" model="new LolCardModel(Label(item.Account), item.Account, item.Lol, true, Model.Now)" />
+                    </div>
+                    @if (item.Profile is { } lolProfile)
+                    {
+                        <div class="hm-srvstats__games">
+                            <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
+                            @if (lolProfile.Matches.Count == 0)
+                            {
+                                <p class="hm-help">@T["Features_MembersNoGames"]</p>
+                            }
+                            else
+                            {
+                                <partial name="_LolMatches" model="new LolMatchesModel(lolProfile, lolProfile.Puuid, Aram: LolStats.WithChecked(LolStats.AramPlayers([lolProfile]), mine.LolAram), AramAction: statsAram)" />
+                            }
+                        </div>
+                    }
+                </div>
+            }
             <form method="post" action="@Model.Url/stats/refresh" asp-antiforgery="false">
                 @Html.AntiForgeryToken()
                 <button class="hm-btn">@DashboardIcons.Render("refresh")@T["Stats_RefreshMine"]</button>

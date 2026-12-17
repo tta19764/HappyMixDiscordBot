@@ -94,6 +94,9 @@ public sealed record LolPage(ulong GuildId, string GuildName, bool IsAdmin, Game
 /// <summary>A game's Members tab: the cards of everyone on the server who shares their stats, each with its match history.</summary>
 public sealed record ServerStatsModel(ulong GuildId, ServerStats Stats, MemberNames Names, ulong ViewerId);
 
+/// <summary>One member's CS2 details on the Members tab: the FACEIT card of one Steam account and the member's saved matches.</summary>
+public sealed record Cs2MemberModel(Cs2Profile Profile, string SteamId, IReadOnlyList<PlayerMatch> Matches, DateTimeOffset Now);
+
 /// <summary>One League of Legends account's match list.</summary>
 /// <param name="Own">The viewer's own account (on their own page), marked "you" in the match tables.</param>
 /// <param name="Members">Server members' accounts by puuid, with the name to show in the match tables.</param>
@@ -249,7 +252,7 @@ public sealed partial class DashboardController
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
         var (title, failed) = await FindAramAsync(member.Id, matchId);
-        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back == "members" ? "members" : "matches", title, failed: failed);
+        return FeaturesDone(guildId, GameFeatureCatalog.Lol.Key, back is "members" or "stats" ? back : "matches", title, failed: failed);
     }
 
     /// <summary>Runs Find ARAM players and words the result for the banner.</summary>

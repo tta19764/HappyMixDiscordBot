@@ -1,0 +1,108 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@using HappyMix.Application.Stats
+@model Cs2MemberModel
+@* A member's CS2 details on the Members tab: lifetime FACEIT numbers and form, every map, and their saved FACEIT matches. *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+    var profile = Model.Profile;
+    string Share(double value) => value.ToString("0", culture) + "%";
+    string Kd(double value) => value.ToString("0.00", culture);
+    int? losses = profile.Wins is { } wins ? Math.Max(0, profile.Matches - wins) : null;
+    double maxMatches = Math.Max(1, profile.Maps.Select(map => map.Matches).DefaultIfEmpty(1).Max());
+}
+<div class="hm-cs2m">
+    <div class="hm-cs2m__card">
+        <dl class="hm-cs2m__facts">
+            <div><dt>@T["Stats_Matches"]</dt><dd>@profile.Matches.ToString("N0", culture)</dd></div>
+            @if (profile.Wins is { } won)
+            {
+                <div><dt>@T["Features_Cs2Record"]</dt><dd>@T["Stats_WinsLosses", won, losses ?? 0]</dd></div>
+            }
+            @if (profile.WinRate is { } rate) { <div><dt>@T["Stats_WinRateShort"]</dt><dd class="@(rate >= 50 ? "is-good" : "is-bad")">@Share(rate)</dd></div> }
+            @if (profile.KillDeath is { } kd) { <div><dt>K/D</dt><dd class="@(kd >= 1 ? "is-good" : "is-bad")">@Kd(kd)</dd></div> }
+            @if (profile.Headshots is { } headshots) { <div><dt>@T["Stats_Headshots"]</dt><dd>@Share(headshots)</dd></div> }
+            @if (profile.Adr is { } adr) { <div><dt>ADR</dt><dd>@adr.ToString("0.#", culture)</dd></div> }
+            @if (profile.LongestStreak is { } longest) { <div><dt>@T["Features_Cs2Longest"]</dt><dd>@longest.ToString(culture)</dd></div> }
+            @if (profile.CurrentStreak is { } current) { <div><dt>@T["Features_Cs2Current"]</dt><dd>@current.ToString(culture)</dd></div> }
+        </dl>
+        @if (profile.Recent is { Length: > 0 } recent)
+        {
+            int recentWins = recent.Count(result => result == 'W');
+            <div class="hm-statcard__record">
+                <span>@T["Features_Cs2Form", recent.Length]</span>
+                <b>@T["Stats_WinsLosses", recentWins, recent.Length - recentWins]</b>
+            </div>
+            @* Oldest on the left, the latest match on the right. *@
+            <div class="hm-form hm-form--tall" role="img" aria-label="@T["Features_Cs2FormLabel", recent.Length, recentWins, recent.Length - recentWins]">
+                @foreach (char result in recent.Reverse())
+                {
+                    <span class="hm-form__@(result == 'W' ? "w" : "l")"></span>
+                }
+            </div>
+        }
+        <p class="hm-cs2m__links">
+            <a href="https://www.faceit.com/en/players/@Uri.EscapeDataString(profile.Nickname)" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")FACEIT</a>
+            <a href="https://leetify.com/app/profile/@Model.SteamId" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")Leetify</a>
+            <a href="https://steamcommunity.com/profiles/@Model.SteamId" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")Steam</a>
+        </p>
+    </div>
+
+    @if (profile.Maps.Count > 0)
+    {
+        <div class="hm-cs2m__maps">
+            <h3 class="hm-stats__account">@T["Features_Cs2Maps"]</h3>
+            <table class="hm-cs2m__table">
+                <thead>
+                    <tr>
+                        <th scope="col">@T["Features_Cs2Map"]</th>
+                        <th scope="col" class="num">@T["Stats_Matches"]</th>
+                        <th scope="col" class="num">@T["Stats_WinRateShort"]</th>
+                        <th scope="col" class="num">K/D</th>
+                        <th scope="col" class="num">HS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var map in profile.Maps)
+                    {
+                        <tr>
+                            <th scope="row">
+                                <span class="hm-cs2m__mapname">@map.Name</span>
+                                <span class="hm-cs2m__bar" aria-hidden="true"><i style="width: @((map.Matches * 100 / maxMatches).ToString("0", CultureInfo.InvariantCulture))%"></i></span>
+                            </th>
+                            <td class="num">@map.Matches.ToString(culture)</td>
+                            <td class="num @(map.WinRate >= 50 ? "is-good" : map.WinRate is null ? "" : "is-bad")">@(map.WinRate is { } mapRate ? Share(mapRate) : "–")</td>
+                            <td class="num">@(map.KillDeath is { } mapKd ? Kd(mapKd) : "–")</td>
+                            <td class="num">@(map.Headshots is { } mapHs ? Share(mapHs) : "–")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="hm-cs2m__matches">
+        <h3 class="hm-stats__account">@T["Features_Cs2RecentMatches"]</h3>
+        @if (Model.Matches.Count == 0)
+        {
+            <p class="hm-help">@T["Features_Cs2NoMatches"]</p>
+        }
+        else
+        {
+            <ul class="hm-cs2m__games">
+                @foreach (var match in Model.Matches.Take(10))
+                {
+                    double matchKd = match.Deaths == 0 ? match.Kills : (double)match.Kills / match.Deaths;
+                    <li class="@(match.Won ? "is-won" : "is-lost")">
+                        <span class="hm-badge @(match.Won ? "hm-badge--mint" : "hm-badge--danger")">@T[match.Won ? "Recap_Result_won" : "Recap_Result_lost"]</span>
+                        <span class="hm-cs2m__gamemap"><b>@(match.Pick ?? "—")</b>@if (match.Score is { Length: > 0 } score) { <small>@score</small> }</span>
+                        <span class="hm-cs2m__kda" title="@T["Recap_Kda"]">@match.Kills/@match.Deaths/@match.Assists <small>K/D @Kd(matchKd)</small></span>
+                        <span class="hm-cs2m__hs">@(match.Headshots is { } hs ? T["Recap_Headshots", hs.ToString("0", culture)].Value : "")</span>
+                        <time class="hm-cs2m__when" datetime="@match.StartedAt.ToString("O", CultureInfo.InvariantCulture)">@match.StartedAt.ToLocalTime().ToString("d MMM, HH:mm", culture)</time>
+                        <a href="https://www.faceit.com/en/cs2/room/@Uri.EscapeDataString(match.MatchId)" target="_blank" rel="noopener noreferrer" aria-label="FACEIT">@DashboardIcons.Render("external")</a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

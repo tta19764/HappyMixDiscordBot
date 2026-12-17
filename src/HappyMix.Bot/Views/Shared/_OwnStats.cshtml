@@ -33,6 +33,8 @@
 }
 @if (mine.Shares && shownAccounts.Length > 0)
 {
+    // Saved FACEIT matches belong to the person, so they show under the first account with a CS2 card.
+    string? matchesUnder = shownAccounts.FirstOrDefault(item => GameStats.Read<Cs2Profile>(item.Cs2) is not null)?.SteamId;
     foreach (var shownAccount in shownAccounts)
     {
     var dota = GameStats.Read<DotaProfile>(shownAccount.Dota);
@@ -42,10 +44,10 @@
     {
         <h3 class="hm-stats__account">@(shownAccount.Account.Label ?? shownAccount.SteamId) <span class="hm-badge @(shownAccount.Account.IsMain ? "hm-badge--mint" : "")">@T[shownAccount.Account.IsMain ? "Games_MainAccount" : "Games_Twink"]</span></h3>
     }
-    <ul class="hm-stats__cards">
-        @if (Model.Only is null or StatsGame.Dota2)
-        {
-        <li>
+    @if (Model.Only is null or StatsGame.Dota2)
+    {
+        @* Wide: the card on the left, the match history next to it (as on the Members tab). *@
+        <div class="hm-srvstats__detail hm-ownwide">
             <article class="hm-statcard hm-statcard--mine" aria-label="Dota 2">
                 <header class="hm-statcard__head">
                     <span class="hm-statcard__name">Dota 2</span>
@@ -86,6 +88,7 @@
                         {
                             <a href="https://www.opendota.com/players/@id" target="_blank" rel="noopener noreferrer">OpenDota</a>
                             <a href="https://www.dotabuff.com/players/@id" target="_blank" rel="noopener noreferrer">Dotabuff</a>
+                            <a href="https://stratz.com/players/@id" target="_blank" rel="noopener noreferrer">STRATZ</a>
                         }
                     </span>
                     @if (shownAccount.Dota is { } fetched)
@@ -94,59 +97,56 @@
                     }
                 </footer>
             </article>
-        </li>
-        }
-        @if (Model.Only is null or StatsGame.Cs2)
-        {
-        <li>
-            <article class="hm-statcard hm-statcard--mine" aria-label="CS2">
-                <header class="hm-statcard__head">
-                    <span class="hm-statcard__name">CS2</span>
-                    @if (cs2 is { Level: { } level })
+            @if (dota is { } withGames)
+            {
+                <div class="hm-srvstats__games">
+                    <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
+                    @if (withGames.Games.Count == 0)
                     {
-                        <span class="hm-faceit hm-faceit--@level">@T["Stats_FaceitLevel", level]@(cs2.Elo is { } elo ? " · " + elo.ToString(culture) + " Elo" : "")</span>
+                        <p class="hm-help">@T["Features_MembersNoGames"]</p>
                     }
-                </header>
-                @if (!mine.Cs2Enabled)
+                    else
+                    {
+                        <partial name="_DotaGames" model="withGames" />
+                    }
+                </div>
+            }
+        </div>
+    }
+    @if (Model.Only is null or StatsGame.Cs2)
+    {
+        <article class="hm-statcard hm-statcard--mine hm-ownwide" aria-label="CS2">
+            <header class="hm-statcard__head hm-ownwide__head">
+                <span class="hm-statcard__name">CS2@(cs2 is { Nickname.Length: > 0 } named ? " · " + named.Nickname : "")</span>
+                @if (cs2 is not null)
                 {
-                    <p class="hm-statcard__state">@T["Stats_Cs2Off"]</p>
+                    <partial name="_Cs2Level" model="cs2" />
                 }
-                else if (cs2 is { } csProfile)
-                {
-                    <dl class="hm-statcard__facts">
-                        <div><dt>@T["Stats_Matches"]</dt><dd>@csProfile.Matches.ToString(culture)</dd></div>
-                        @if (csProfile.WinRate is { } winRate)
-                        {
-                            <div><dt>@T["Stats_WinRateShort"]</dt><dd>@Percent(winRate)</dd></div>
-                        }
-                        @if (csProfile.KillDeath is { } kd)
-                        {
-                            <div><dt>K/D</dt><dd>@kd.ToString("0.00", culture)</dd></div>
-                        }
-                        @if (csProfile.Headshots is { } headshots)
-                        {
-                            <div><dt>@T["Stats_Headshots"]</dt><dd>@Percent(headshots)</dd></div>
-                        }
-                    </dl>
-                }
-                <partial name="_StatsReason" model="(shownAccount.Cs2, true)" />
+            </header>
+            @if (!mine.Cs2Enabled)
+            {
+                <p class="hm-statcard__state">@T["Stats_Cs2Off"]</p>
+            }
+            else if (cs2 is { } csProfile)
+            {
+                <partial name="_Cs2Member" model="new Cs2MemberModel(csProfile, shownAccount.SteamId,
+                    shownAccount.SteamId == matchesUnder ? mine.Cs2Matches : [], Model.Now)" />
+            }
+            <partial name="_StatsReason" model="(shownAccount.Cs2, true)" />
+            @if (shownAccount.Cs2 is { } csFetched)
+            {
                 <footer class="hm-statcard__foot">
                     <span class="hm-statcard__links">
-                        @if (cs2 is { Nickname.Length: > 0 } faceit)
+                        @if (cs2 is null)
                         {
-                            <a href="https://www.faceit.com/en/players/@Uri.EscapeDataString(faceit.Nickname)" target="_blank" rel="noopener noreferrer">FACEIT</a>
+                            <a href="https://leetify.com/app/profile/@shownAccount.SteamId" target="_blank" rel="noopener noreferrer">Leetify</a>
                         }
-                        <a href="https://leetify.com/app/profile/@shownAccount.SteamId" target="_blank" rel="noopener noreferrer">Leetify</a>
                     </span>
-                    @if (shownAccount.Cs2 is { } csFetched)
-                    {
-                        <span class="hm-statcard__when">@Ago(csFetched.ShownAt)</span>
-                    }
+                    <span class="hm-statcard__when">@Ago(csFetched.ShownAt)</span>
                 </footer>
-            </article>
-        </li>
-        }
-    </ul>
+            }
+        </article>
+    }
     }
     <form method="post" action="@Model.RefreshUrl" asp-antiforgery="false">
         @Html.AntiForgeryToken()

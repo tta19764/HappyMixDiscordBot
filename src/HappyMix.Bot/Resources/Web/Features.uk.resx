@@ -376,6 +376,16 @@
 <data name="Features_MembersLeadCs2" xml:space="preserve"><value>Усі на сервері, хто ділиться ігровою статистикою: {0}. Дані CS2 беруться з FACEIT за прив'язаним акаунтом Steam кожного учасника. Відкрийте учасника, щоб побачити його мапи.</value></data>
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчів</value></data>
 <data name="Features_MembersNoData" xml:space="preserve"><value>Діляться, але картки Dota 2 ще немає</value></data>
-<data name="Features_MembersTwink" xml:space="preserve"><value>твінк</value></data>
 <data name="Features_MembersNoDotaData" xml:space="preserve"><value>OpenDota не має рангу й рейтингових матчів за останні 90 днів для цього акаунта, ще не знає цього акаунта, або в Dota 2 вимкнено «Expose Public Match Data». Точну причину учасник бачить на своїй картці.</value></data>
+<data name="Features_Cs2Record" xml:space="preserve"><value>Перемоги / поразки</value></data>
+<data name="Features_Cs2Longest" xml:space="preserve"><value>Найдовша серія перемог</value></data>
+<data name="Features_Cs2Current" xml:space="preserve"><value>Поточна серія перемог</value></data>
+<data name="Features_Cs2Form" xml:space="preserve"><value>Останні {0} матчів FACEIT</value></data>
+<data name="Features_Cs2FormLabel" xml:space="preserve"><value>Останні {0} матчів FACEIT, від найстаршого: {1} перемог, {2} поразок</value></data>
+<data name="Features_Cs2Maps" xml:space="preserve"><value>Мапи</value></data>
+<data name="Features_Cs2Map" xml:space="preserve"><value>Мапа</value></data>
+<data name="Features_Cs2RecentMatches" xml:space="preserve"><value>Матчі FACEIT за 30 днів</value></data>
+<data name="Features_Cs2NoMatches" xml:space="preserve"><value>За останні 30 днів матчів FACEIT не збережено.</value></data>
+<data name="Features_Cs2ToNext" xml:space="preserve"><value>{0} до рівня {1}</value></data>
+<data name="Features_Cs2TopLevel" xml:space="preserve"><value>Найвищий рівень</value></data>
 </root>
