@@ -3666,3 +3666,4 @@ details[open] > summary .hm-esseries__chevron { transform: rotate(180deg); }
 .hm-dbg__warn { color: var(--hm-warn); }
 .hm-dbg__bad { color: var(--hm-danger, #e5484d); }
 .hm-mset__details { margin-inline-start: auto; }
+.hm-srvstats__acct { margin-inline-start: 4px;  font-size: var(--hm-fs-xs, 0.75rem); font-weight: 600; text-transform: lowercase; }
