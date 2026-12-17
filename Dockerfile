@@ -2,7 +2,8 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0.402 AS build
 WORKDIR /source
 
 # Restore from project files first so NuGet packages remain cached when only source code changes.
-COPY Directory.Build.props global.json ./
+COPY Directory.Build.props global.json nuget.config ./
+COPY vendor/discord-net/packages/ vendor/discord-net/packages/
 COPY src/HappyMix.Bot/HappyMix.Bot.csproj src/HappyMix.Bot/
 COPY src/HappyMix.Application/HappyMix.Application.csproj src/HappyMix.Application/
 COPY src/HappyMix.Domain/HappyMix.Domain.csproj src/HappyMix.Domain/

@@ -4,6 +4,11 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.17 soundpad audio
+
+- Soundpad audio was silent: the bot spoke, but clients couldn't decrypt it. Discord.Net 3.20.2 rejected Discord's DAVE MLS welcome ("unrecognized user ID") and read transition ids in the wrong byte order ("Unexpected transition id").
+- The bot now uses Discord.Net 3.20.2 rebuilt with upstream fixes discord-net/Discord.Net#3288 and #3306, as `3.20.3-hm.1` packages in `vendor/discord-net/packages` (sourced through `nuget.config`, copied into the Docker build). `tools/build-discord-net.sh` rebuilds them from `vendor/discord-net/patches`; drop all of it once a Discord.Net release has both fixes.
+
 ## v0.2.16 soundpad
 
 - `/soundpad/{guild}` (side menu): call the bot into your voice channel, send it away, sounds as pads with picture or emoji, length and price, balance, a live cooldown and the last plays. Each play is paid in coins (`sound` in the coin history) and given back when it can't be played.

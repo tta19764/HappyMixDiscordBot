@@ -8,7 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Discord.Net" Version="3.20.2" />
+    <!-- Built from 3.20.2 with voice-encryption fixes: tools/build-discord-net.sh -->
+    <PackageReference Include="Discord.Net.WebSocket" Version="3.20.3-hm.1" />
+    <PackageReference Include="Discord.Net.Interactions" Version="3.20.3-hm.1" />
     <PackageReference Include="Quartz.Extensions.Hosting" Version="3.20.0" />
   </ItemGroup>
 
