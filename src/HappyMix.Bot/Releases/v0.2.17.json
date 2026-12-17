@@ -1,0 +1,11 @@
+{
+  "en": [
+    "**v0.2.17 · Soundpad sounds can be heard**\nThe bot joined voice and its speaking light turned on, but nobody heard anything. Discord encrypts voice calls, and the bot's encryption didn't match yours. That's fixed: sounds and the Test voice beep now play out loud."
+  ],
+  "uk": [
+    "**v0.2.17 · Звуки саундпада тепер чути**\nБот заходив у голосовий канал і його індикатор розмови світився, але ніхто нічого не чув. Discord шифрує голосові дзвінки, а шифрування бота не збігалося з вашим. Це виправлено: звуки й сигнал «Перевірити голос» тепер звучать."
+  ],
+  "ru": [
+    "**v0.2.17 · Звуки саундпада теперь слышно**\nБот заходил в голосовой канал и его индикатор разговора светился, но никто ничего не слышал. Discord шифрует голосовые звонки, а шифрование бота не совпадало с вашим. Это исправлено: звуки и сигнал «Проверить голос» теперь звучат."
+  ]
+}
