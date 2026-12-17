@@ -4,6 +4,16 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.16 soundpad
+
+- `/soundpad/{guild}` (side menu): call the bot into your voice channel, send it away, sounds as pads with picture or emoji, length and price, balance, a live cooldown and the last plays. Each play is paid in coins (`sound` in the coin history) and given back when it can't be played.
+- Settings > Soundpad (`/settings/{guild}/soundpad`): on/off, who can call the bot and its price, stay in the channel (rejoined after a restart through `SoundpadSettings.LastChannelId`) or leave after N idle minutes, leave when alone, moving a busy bot, per-member cooldown, sounds per minute, queue size, longest clip, volume, must be in the bot's channel, free for admins; sounds (upload, name, price, volume, picture up to 1 MB, Discord emoji, on/off, delete, browser preview); members who may not use it, with a reason; the last plays; a voice test (opus, libsodium, libdave, DAVE, ffmpeg, join and a beep).
+- Discord: `/soundpad panel` (buttons, 20 sounds a page; admins can post it for everyone), `/soundpad play` (autocomplete), `/soundpad call`, `/soundpad leave`, answering in the server's language and following the same rules.
+- `SoundpadPlayer`: one Discord.Net voice connection per server, a queue played one by one (ffmpeg decodes, volume applied in code), idle and alone checks every 30 s. `DiscordSocketConfig.EnableVoiceDaveEncryption` is on when libdave is present.
+- `FfmpegSoundCodec`: uploads become Ogg Opus, cut to the longest clip and loudness-normalised; stored in SQLite (migration `AddSoundpad`).
+- Docker image: `libopus0`, `libsodium23`, `ffmpeg` and Discord's prebuilt `libdave` v1.3.0 (checked by SHA-256), linked into `/app` under the names Discord.Net loads.
+- Preview: pretend voice and codec.
+
 ## v0.2.15 richer Members tabs
 
 - `_ServerStats`: rows show the member's Discord name; with several shown accounts each row gets a "main" / "twink" tag (plus the account's label when it isn't a profile link or a Steam ID). `Features_MembersTwink` is gone.
