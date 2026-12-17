@@ -62,11 +62,29 @@ public sealed record DotaPeer(long AccountId, int Games, int Wins);
 
 public sealed record DotaRankPoint(DateOnly Day, int RankTier);
 
-public sealed record Cs2Map(string Name, int Matches, double? WinRate);
+public sealed record Cs2Map(string Name, int Matches, double? WinRate)
+{
+    public int? Wins { get; init; }
+    public double? KillDeath { get; init; }
+    public double? Headshots { get; init; }
+}
 
 /// <param name="Level">FACEIT skill level, 1–10.</param>
 public sealed record Cs2Profile(string FaceitId, string Nickname, int? Level, int? Elo, int Matches, double? WinRate, double? KillDeath,
-    double? Headshots, IReadOnlyList<Cs2Map> Maps);
+    double? Headshots, IReadOnlyList<Cs2Map> Maps)
+{
+    public int? Wins { get; init; }
+    public int? LongestStreak { get; init; }
+    public int? CurrentStreak { get; init; }
+    /// <summary>The last FACEIT results, newest first: "W" or "L".</summary>
+    public string? Recent { get; init; }
+    /// <summary>Average damage per round.</summary>
+    public double? Adr { get; init; }
+    /// <summary>Two-letter country code from FACEIT.</summary>
+    public string? Country { get; init; }
+    public string? Region { get; init; }
+    public string? Avatar { get; init; }
+}
 
 /// <summary>
 /// A fetched card for one person and game. <see cref="Payload"/> is the profile as JSON when there is one;

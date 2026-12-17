@@ -1,0 +1,31 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Stats
+@using HappyMix.Application.Stats
+@model Cs2Profile
+@* The FACEIT level ring with the Elo and how far the next level is; "Unranked" without a level. *@
+@{
+    var culture = CultureInfo.CurrentCulture;
+}
+@if (Model.Level is { } level)
+{
+    var (from, to) = GameStats.FaceitLevelRange(level);
+    <span class="hm-cs2lvl">
+        <span class="hm-cs2lvl__ring hm-cs2lvl__ring--@level" title="@T["Stats_FaceitLevel", level]">@level</span>
+        <span class="hm-cs2lvl__elo">
+            <b>@(Model.Elo is { } elo ? elo.ToString("N0", culture) : "–")<small> Elo</small></b>
+            @if (Model.Elo is { } current && to is { } next)
+            {
+                <span class="hm-cs2lvl__bar" aria-hidden="true"><i style="width: @(Math.Clamp((current - from) * 100.0 / (next - from), 0, 100).ToString("0", CultureInfo.InvariantCulture))%"></i></span>
+                <small>@T["Features_Cs2ToNext", Math.Max(0, next - current), level + 1]</small>
+            }
+            else if (to is null)
+            {
+                <small>@T["Features_Cs2TopLevel"]</small>
+            }
+        </span>
+    </span>
+}
+else
+{
+    <span class="hm-faceit">@T["Stats_Unranked"]</span>
+}

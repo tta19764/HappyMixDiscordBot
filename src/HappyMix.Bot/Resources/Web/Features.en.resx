@@ -376,6 +376,16 @@
 <data name="Features_MembersLeadCs2" xml:space="preserve"><value>Everyone on the server who shares their game stats: {0}. CS2 numbers come from FACEIT, found through each member's linked Steam account. Open a member for their maps.</value></data>
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} matches</value></data>
 <data name="Features_MembersNoData" xml:space="preserve"><value>Sharing, but no Dota 2 card yet</value></data>
-<data name="Features_MembersTwink" xml:space="preserve"><value>twink</value></data>
 <data name="Features_MembersNoDotaData" xml:space="preserve"><value>OpenDota has no rank and no ranked matches in the last 90 days for this account, doesn't know the account yet, or "Expose Public Match Data" is off in Dota 2. The member can see the exact reason on their own card.</value></data>
+<data name="Features_Cs2Record" xml:space="preserve"><value>Won / lost</value></data>
+<data name="Features_Cs2Longest" xml:space="preserve"><value>Longest win streak</value></data>
+<data name="Features_Cs2Current" xml:space="preserve"><value>Current win streak</value></data>
+<data name="Features_Cs2Form" xml:space="preserve"><value>Last {0} FACEIT matches</value></data>
+<data name="Features_Cs2FormLabel" xml:space="preserve"><value>Last {0} FACEIT matches, oldest first: {1} won, {2} lost</value></data>
+<data name="Features_Cs2Maps" xml:space="preserve"><value>Maps</value></data>
+<data name="Features_Cs2Map" xml:space="preserve"><value>Map</value></data>
+<data name="Features_Cs2RecentMatches" xml:space="preserve"><value>FACEIT matches, last 30 days</value></data>
+<data name="Features_Cs2NoMatches" xml:space="preserve"><value>No FACEIT matches saved in the last 30 days.</value></data>
+<data name="Features_Cs2ToNext" xml:space="preserve"><value>{0} to level {1}</value></data>
+<data name="Features_Cs2TopLevel" xml:space="preserve"><value>Top level</value></data>
 </root>

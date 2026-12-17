@@ -141,16 +141,22 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         // Dota 2: Steam accounts with saved cards (no OpenDota in the preview), so the Members tab and group cards have data.
         var steamPlayers = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>();
         var statsStore = services.GetRequiredService<HappyMix.Application.Abstractions.Stats.IGameStatsStore>();
-        if ((await steamPlayers.ListSteamAsync(P(1))).Count == 0)
+        // The made-up accounts aren't known to the real OpenDota, so its hourly refresh turns these cards into "no public
+        // data": every start saves them again as just fetched.
+        bool firstDota = (await steamPlayers.ListSteamAsync(P(1))).Count == 0;
         {
-            Seeding();
+            if (firstDota)
+                Seeding();
             var seededAt = DateTimeOffset.UtcNow;
             (int Person, int RankTier, int? Leaderboard)[] dotaPlayers = [(1, 54, null), (3, 71, null), (4, 45, null), (7, 80, 912), (0, 62, null)];
             foreach (var (person, rankTier, leaderboard) in dotaPlayers)
             {
-                await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
                 string steamId = (76561198000100000L + person).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+                if (firstDota)
+                {
+                    await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
+                    await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+                }
                 var profile = PreviewDota(person, rankTier, leaderboard, seededAt);
                 await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,
                     HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
@@ -174,7 +180,9 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         }
 
         // CS2: FACEIT cards for the seeded Steam accounts that PreviewFaceit knows, for the CS2 Members tab.
-        if (!(await statsStore.ListCachedAsync([P(1)])).Any(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Cs2))
+        // (Seeded again when an older preview database has cards from before the form, ADR and streaks.)
+        if ((await statsStore.ListCachedAsync([P(1)])).FirstOrDefault(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Cs2) is not { Payload: { } cs2Payload }
+            || !cs2Payload.Contains("\"recent\"", StringComparison.Ordinal))
         {
             Seeding();
             var seededAt = DateTimeOffset.UtcNow;
@@ -186,6 +194,20 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                     SteamId = PreviewFaceit.SteamId(person),
                     SucceededAt = seededAt
                 });
+            // A few FACEIT matches of the last days for each of them.
+            string[] maps = ["de_mirage", "de_inferno", "de_dust2", "de_nuke", "de_anubis", "de_ancient"];
+            var matches = new List<HappyMix.Application.Abstractions.Stats.PlayerMatch>();
+            foreach (var (person, _) in PreviewFaceit.Players)
+                for (int i = 0; i < 6; i++)
+                {
+                    bool won = (person + i) % 3 != 0;
+                    int kills = 12 + (person * 7 + i * 5) % 18, deaths = 10 + (person * 3 + i * 4) % 12;
+                    matches.Add(new HappyMix.Application.Abstractions.Stats.PlayerMatch(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Cs2,
+                        $"1-preview-{person}-{i}", seededAt.AddHours(-(i * 19 + person * 3 + 2)), 2100 + i * 90, won, maps[(person + i) % maps.Length], null,
+                        kills, deaths, 3 + i % 5, 35 + (person * 5 + i * 3) % 30, won ? "13 / " + (6 + i % 6).ToString(System.Globalization.CultureInfo.InvariantCulture)
+                            : (7 + i % 5).ToString(System.Globalization.CultureInfo.InvariantCulture) + " / 13"));
+                }
+            await statsStore.SaveMatchesAsync(matches);
         }
 
         // Steam inventories: items and prices from the fake Steam Community's catalog, 45 days of values, a twink that isn't

@@ -926,16 +926,35 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                 .Where(segment => Text(segment, "type") == "Map" && Text(segment, "label") is { Length: > 0 })
                 .Select(segment => segment.TryGetProperty("stats", out var values)
                     ? new Cs2Map(Text(segment, "label")!, Number(values, "Matches") is { } matches ? (int)matches : 0, Number(values, "Win Rate %"))
+                    {
+                        Wins = Int(values, "Wins"),
+                        KillDeath = Number(values, "Average K/D Ratio") ?? Number(values, "K/D Ratio"),
+                        Headshots = Number(values, "Average Headshots %")
+                    }
                     : null)
-                .OfType<Cs2Map>().Where(map => map.Matches > 0).OrderByDescending(map => map.Matches).Take(2).ToArray()
+                .OfType<Cs2Map>().Where(map => map.Matches > 0).OrderByDescending(map => map.Matches).Take(8).ToArray()
             : [];
+        bool hasLife = lifetime.ValueKind == JsonValueKind.Object;
+        string? recent = hasLife && lifetime.TryGetProperty("Recent Results", out var results) && results.ValueKind == JsonValueKind.Array
+            ? string.Concat(results.EnumerateArray().Select(result => (result.ValueKind == JsonValueKind.String ? result.GetString() : result.ToString()) == "1" ? 'W' : 'L'))
+            : null;
         return new Cs2Profile(Text(player, "player_id") ?? "", Text(player, "nickname") ?? "",
             hasGame ? Int(cs2, "skill_level") : null, hasGame ? Int(cs2, "faceit_elo") : null,
             lifetime.ValueKind == JsonValueKind.Object && Number(lifetime, "Matches") is { } total ? (int)total : 0,
             lifetime.ValueKind == JsonValueKind.Object ? Number(lifetime, "Win Rate %") : null,
             lifetime.ValueKind == JsonValueKind.Object ? Number(lifetime, "Average K/D Ratio") : null,
             lifetime.ValueKind == JsonValueKind.Object ? Number(lifetime, "Average Headshots %") : null,
-            maps);
+            maps)
+        {
+            Wins = hasLife ? Int(lifetime, "Wins") : null,
+            LongestStreak = hasLife ? Int(lifetime, "Longest Win Streak") : null,
+            CurrentStreak = hasLife ? Int(lifetime, "Current Win Streak") : null,
+            Recent = recent is { Length: > 0 } ? recent : null,
+            Adr = hasLife ? Number(lifetime, "ADR") : null,
+            Country = Text(player, "country") is { Length: 2 } country ? country.ToUpperInvariant() : null,
+            Region = hasGame ? Text(cs2, "region") : null,
+            Avatar = Text(player, "avatar") is { Length: > 0 } avatar && avatar.StartsWith("https://", StringComparison.Ordinal) ? avatar : null
+        };
     }
 
     private async Task<IReadOnlyDictionary<int, (string Name, string? Image)>> HeroesAsync(CancellationToken cancellationToken)
