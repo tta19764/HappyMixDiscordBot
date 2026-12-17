@@ -1,0 +1,19 @@
+@using System.Text.Json
+@using HappyMix.Bot.Services
+@model (string Id, string? Value, IReadOnlyList<ServerEmote> Emotes)
+@* An emoji field with a menu: the server's own emoji with their pictures, then popular emoji. Pasting still works. *@
+<div class="hm-sp__emo" data-sp-emoji data-t-server="@T["Soundpad_EmojiServer"]" data-t-common="@T["Soundpad_EmojiCommon"]"
+     data-t-none="@T["Soundpad_EmojiNone"]" data-t-empty="@T["Soundpad_EmojiNoMatch"]">
+    <script type="application/json" data-sp-emotes>@Html.Raw(JsonSerializer.Serialize(Model.Emotes.Select(emote => new { c = emote.Code, n = emote.Name, u = emote.Url })).Replace("<", "\\u003c"))</script>
+    <div class="hm-sp__emo-field">
+        <button type="button" class="hm-sp__emo-btn" data-sp-emoji-open aria-haspopup="dialog" aria-expanded="false" aria-label="@T["Soundpad_PickEmoji"]">
+            <span class="hm-sp__emo-now" data-sp-emoji-now>@DashboardIcons.Render("smile")</span>
+            @DashboardIcons.Render("chevron")
+        </button>
+        <input class="hm-input" id="@Model.Id" name="emoji" value="@Model.Value" maxlength="64" placeholder="&lt;:name:id&gt;" autocomplete="off" data-sp-emoji-input />
+    </div>
+    <div class="hm-sp__emo-pop" data-sp-emoji-pop hidden>
+        <div class="hm-sp__emo-search">@DashboardIcons.Render("search")<input class="hm-input" type="search" placeholder="@T["Soundpad_EmojiSearch"]" data-sp-emoji-search /></div>
+        <div class="hm-sp__emo-list" data-sp-emoji-list></div>
+    </div>
+</div>

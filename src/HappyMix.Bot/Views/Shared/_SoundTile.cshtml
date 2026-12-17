@@ -12,7 +12,12 @@
     {
         <img src="/soundpad/@Model.GuildId/sounds/@sound.Id/picture" alt="" loading="lazy" />
     }
-    else if (sound.Emoji is { } emoji && !emoji.StartsWith('<'))
+    else if (sound.Emoji is { } code && System.Text.RegularExpressions.Regex.Match(code, @"^<(a?):\w+:(\d+)>$") is { Success: true } emote)
+    {
+        <img class="hm-sp__emote" src="https://cdn.discordapp.com/emojis/@(emote.Groups[2].Value).@(emote.Groups[1].Value == "a" ? "gif" : "webp")?size=96" alt="" loading="lazy" data-sp-emote />
+        @DashboardIcons.Render("sound")
+    }
+    else if (sound.Emoji is { } emoji)
     {
         <span class="hm-sp__emoji">@emoji</span>
     }

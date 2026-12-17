@@ -162,4 +162,20 @@
 <data name="Soundpad_BalanceNow" xml:space="preserve"><value>Coins left: {0}.</value></data>
 <data name="Soundpad_PanelHelp" xml:space="preserve"><value>Press a sound to play it in the bot's channel. The price is after the name.</value></data>
 <data name="Soundpad_PanelPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
+<data name="Soundpad_TrimTitle" xml:space="preserve"><value>Part to play</value></data>
+<data name="Soundpad_TrimNoPreview" xml:space="preserve"><value>This file can't be previewed here. It will be uploaded and cut to the first {0} s.</value></data>
+<data name="Soundpad_TrimLoading" xml:space="preserve"><value>Loading the sound…</value></data>
+<data name="Soundpad_ChangeFile" xml:space="preserve"><value>Choose another file</value></data>
+<data name="Soundpad_TrimStart" xml:space="preserve"><value>Start of the part</value></data>
+<data name="Soundpad_TrimEnd" xml:space="preserve"><value>End of the part</value></data>
+<data name="Soundpad_TrimPlay" xml:space="preserve"><value>Listen</value></data>
+<data name="Soundpad_TrimHelp" xml:space="preserve"><value>Drag the green edges or the part itself. At most {0} s.</value></data>
+<data name="Soundpad_ChoosePicture" xml:space="preserve"><value>Choose a picture</value></data>
+<data name="Soundpad_EmojiServer" xml:space="preserve"><value>This server</value></data>
+<data name="Soundpad_EmojiCommon" xml:space="preserve"><value>Popular</value></data>
+<data name="Soundpad_EmojiNone" xml:space="preserve"><value>No emoji</value></data>
+<data name="Soundpad_EmojiNoMatch" xml:space="preserve"><value>Nothing found.</value></data>
+<data name="Soundpad_PickEmoji" xml:space="preserve"><value>Pick an emoji</value></data>
+<data name="Soundpad_EmojiSearch" xml:space="preserve"><value>Search the server's emoji</value></data>
+<data name="Soundpad_Cut" xml:space="preserve"><value>Cut</value></data>
 </root>

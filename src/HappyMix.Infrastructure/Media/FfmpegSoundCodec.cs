@@ -30,15 +30,32 @@ internal sealed partial class FfmpegSoundCodec(ILogger<FfmpegSoundCodec> logger)
         return available.Value;
     }
 
-    public async Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, CancellationToken cancellationToken = default)
+    public async Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, SoundCut? cut = null, CancellationToken cancellationToken = default)
     {
-        var (code, audio) = await RunAsync(["-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-t", maxSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "2", "-ar", "48000", "-c:a", "libopus", "-b:a", "96k", "-f", "ogg", "pipe:1"], file, cancellationToken);
+        // A file on disk, not a pipe: MP4 and MOV videos often keep their index at the end, which ffmpeg can't seek to in a pipe.
+        string path = Path.Combine(Path.GetTempPath(), "happymix-sound-" + Guid.NewGuid().ToString("N"));
+        int keepMs = maxSeconds * 1000;
+        if (cut is { EndMs: > 0 })
+            keepMs = Math.Min(keepMs, cut.EndMs - cut.StartMs);
+        byte[] audio;
+        int code;
+        try
+        {
+            await File.WriteAllBytesAsync(path, file, cancellationToken);
+            (code, audio) = await RunAsync(["-hide_banner", "-loglevel", "error", "-ss", Seconds(cut?.StartMs ?? 0), "-i", path, "-t", Seconds(keepMs),
+                "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "2", "-ar", "48000", "-c:a", "libopus", "-b:a", "96k", "-f", "ogg", "pipe:1"], null, cancellationToken);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
         if (code != 0 || audio.Length == 0)
             return null;
         var pcm = await DecodeAsync(audio, cancellationToken);
         return pcm.Length == 0 ? null : new ConvertedSound(audio, (int)(pcm.LongLength * 1000 / BytesPerSecond));
     }
+
+    private static string Seconds(int ms) => (ms / 1000.0).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
 
     public async Task<byte[]> DecodeAsync(byte[] audio, CancellationToken cancellationToken = default)
     {
