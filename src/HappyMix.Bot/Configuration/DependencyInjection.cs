@@ -76,7 +76,9 @@ public static class DependencyInjection
                 | (ActivityTracker.Enabled(configuration) ? GatewayIntents.GuildMessages : GatewayIntents.None)
                 // GuildMembers (privileged: "Server Members Intent" in the Developer Portal) tells the join queue who joins and leaves.
                 | (NewcomerWatcher.Enabled(configuration) ? GatewayIntents.GuildMembers : GatewayIntents.None),
-            LogGatewayIntentWarnings = true
+            LogGatewayIntentWarnings = true,
+            // DAVE end-to-end voice encryption, which Discord requires in voice channels: only when libdave sits next to the app.
+            EnableVoiceDaveEncryption = !HappyMix.Bot.Preview.PreviewMode.Enabled(configuration) && HappyMix.Bot.Services.SoundpadPlayer.DaveAvailable()
         };
         // Local preview: a pretend Discord inside the process instead of the real one.
         if (HappyMix.Bot.Preview.PreviewMode.Enabled(configuration))
@@ -118,6 +120,10 @@ public static class DependencyInjection
         services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
+        Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<IVoiceLink, DiscordVoiceLink>(services);
+        services.AddSingleton<SoundpadPlayer>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(provider => provider.GetRequiredService<SoundpadPlayer>());
+        services.AddHostedService(provider => provider.GetRequiredService<SoundpadPlayer>());
         services.AddSingleton<ActivityTracker>();
         services.AddHostedService(provider => provider.GetRequiredService<ActivityTracker>());
         services.AddSingleton<VoiceHabitTracker>();

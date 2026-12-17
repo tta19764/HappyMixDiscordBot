@@ -134,4 +134,5 @@
 <data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Необоснованная жалоба: {0}</value></data>
 <data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Несправедливый штраф, отменённый по жалобе: {0}</value></data>
 <data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Штраф возвращён</value></data>
+<data name="Coins_Kind_sound" xml:space="preserve"><value>Саундпад</value></data>
 </root>

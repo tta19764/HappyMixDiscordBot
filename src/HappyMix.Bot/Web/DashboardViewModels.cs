@@ -232,6 +232,7 @@ public static class DashboardIcons
         ["done"] = ["M4 4h16v16H4z", "M8 12l3 3 5-6"],
         ["repeat"] = ["M4 9h13l-3-3", "M20 15H7l3 3"],
         ["voice"] = ["M10 4h4v9h-4z", "M6 11v2a6 6 0 0 0 12 0v-2", "M12 19v2"],
+        ["sound"] = ["M4 9h4l5-4v14l-5-4H4z", "M16 9a4 4 0 0 1 0 6", "M18.5 6.5a8 8 0 0 1 0 11"],
         ["mute"] = ["M10 4h4v9h-4z", "M6 11v2a6 6 0 0 0 12 0v-2", "M12 19v2", "M4 4l16 16"],
         ["image"] = ["M4 5h16v14H4z", "M4 16l5-5 4 4 3-3 4 4", "M15 9h1"],
         ["upload"] = ["M12 16V4", "M7 9l5-5 5 5", "M4 20h16"],
@@ -422,7 +423,8 @@ public static class SideNavOrder
             new("groups", "groups", "Groups", "groups"),
             new("votes", "votes", "Polls_Title", "votes"),
             new("leaderboard", "leaderboard", "Lb_Title", "podium"),
-            new("coins", "coins", "Coins_Title", "coin")
+            new("coins", "coins", "Coins_Title", "coin"),
+            new("soundpad", "soundpad", "Soundpad_Title", "sound")
         ]),
         new("games", "Side_Games",
         [

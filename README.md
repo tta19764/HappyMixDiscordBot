@@ -4,7 +4,7 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture. Current version: **v0.2.15**
+Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture. Current version: **v0.2.16**
 (December 17, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
@@ -27,6 +27,7 @@ Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture
 | **Game features** | Dota 2 meta builds, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
 | **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, brackets and team pages. |
 | **Coins** | Earn coins for activity, rent roles, bet on esports series, penalties with appeals decided by vote, and a coin leaderboard. |
+| **Soundpad** | Call the bot into your voice channel and play short sounds paid with coins, from the dashboard or `/soundpad`; admins upload the sounds and set prices, limits and who may use it. |
 | **Members and admin** | Profiles with birthdays, member cards, a join queue with temporary members, regulars, activity stats with cleanup, logs, clips from Outplayed, and a developer page for the bot's owners. |
 
 The dashboard's Info page (also linked from `/help`) explains each area to members in all three languages.

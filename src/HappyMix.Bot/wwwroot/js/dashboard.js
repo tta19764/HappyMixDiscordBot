@@ -2404,3 +2404,21 @@ for (const input of document.querySelectorAll("[data-facet-find]")) {
 }
 if (window.matchMedia("(max-width: 1100px)").matches)
     for (const filters of document.querySelectorAll("details[data-filters]")) filters.open = false;
+
+// Soundpad: the chosen file's name on the drop area (files can be dropped on it too) and the wait before the next sound counting down.
+for (const input of document.querySelectorAll("[data-sp-file]")) {
+    const area = input.closest(".hm-sp__drop");
+    const name = area?.querySelector("[data-sp-file-name]");
+    input.addEventListener("change", () => { if (name) name.textContent = input.files?.[0]?.name ?? ""; });
+    for (const type of ["dragenter", "dragover"]) input.addEventListener(type, () => area?.classList.add("is-over"));
+    for (const type of ["dragleave", "drop"]) input.addEventListener(type, () => area?.classList.remove("is-over"));
+}
+for (const wait of document.querySelectorAll("[data-sp-wait]")) {
+    let left = Number(wait.dataset.spWait);
+    const text = wait.lastChild;
+    const tick = setInterval(() => {
+        left -= 1;
+        if (left <= 0) { clearInterval(tick); wait.remove(); return; }
+        if (text?.nodeType === Node.TEXT_NODE) text.textContent = text.textContent.replace(/\d+/, String(left));
+    }, 1000);
+}

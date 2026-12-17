@@ -134,4 +134,5 @@ Reason: {2}</value></data>
 <data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Groundless appeal: {0}</value></data>
 <data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Wrong penalty, overturned on appeal: {0}</value></data>
 <data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Penalty returned</value></data>
+<data name="Coins_Kind_sound" xml:space="preserve"><value>Soundpad</value></data>
 </root>

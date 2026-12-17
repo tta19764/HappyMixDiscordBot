@@ -32,6 +32,9 @@ public static class PreviewMode
         config.WebSocketProvider = () => new FakeDiscordGateway(world);
         config.GatewayHost = "wss://preview.invalid";
         services.AddHostedService<PreviewSeeder>();
+        // The soundpad: no real voice connection and no ffmpeg; sounds "play" for their length in silence.
+        services.AddSingleton<HappyMix.Bot.Services.IVoiceLink, PreviewVoice>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, PreviewVoice>();
         // Every HttpClient gets the PandaScore stand-in; it answers only requests to api.pandascore.co.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewPandaScore())));
