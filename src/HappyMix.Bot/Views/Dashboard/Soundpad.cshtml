@@ -1,0 +1,130 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Soundpad
+@model SoundpadPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Soundpad_Title"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "soundpad", Model.IsAdmin, "Soundpad_Title", T["Soundpad_Lead"]);
+    var culture = CultureInfo.CurrentCulture;
+    var data = Model.Data;
+    var s = data.Settings;
+    var voice = data.Voice;
+    string Localize(string key) => T.Message(key);
+    string Price(int price) => price == 0 || (Model.IsAdmin && s.AdminsPlayFree) ? T["Soundpad_Free"].Value : T["Soundpad_Price", price.ToString("N0", culture)].Value;
+    string Length(int ms) => (ms / 1000.0).ToString("0.#", culture) + T["Soundpad_Seconds"].Value;
+    bool withBot = voice.ChannelId is not null && data.MemberChannel == voice.ChannelId;
+    bool canPlay = s.Enabled && data.Ban is null && voice.ChannelId is not null && (!s.MustBeInChannel || withBot);
+}
+<partial name="_ServerNav" model="nav" />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg">
+    @if (!s.Enabled)
+    {
+        <p class="hm-callout">@DashboardIcons.Render("sound")@T["Soundpad_Off"]
+            @if (Model.IsAdmin) { <a href="/settings/@Model.GuildId/soundpad">@T["Soundpad_TurnOn"]</a> }</p>
+    }
+    else if (data.Ban is { } ban)
+    {
+        <p class="hm-callout">@DashboardIcons.Render("lock")@T["Soundpad_YouAreBanned"]@(ban.Reason is null ? "" : " " + T["Soundpad_Reason", ban.Reason].Value)</p>
+    }
+
+    <section class="hm-card hm-sp__status" aria-label="@T["Soundpad_Voice"]">
+        <span class="hm-sp__mark @(voice.ChannelId is null ? "" : "is-live")" aria-hidden="true">@DashboardIcons.Render("sound")</span>
+        <div class="hm-sp__where">
+            @if (voice.ChannelId is null)
+            {
+                <b>@T["Soundpad_BotAway"]</b>
+                <small>@T[s.StayInChannel ? "Soundpad_StaysHelp" : "Soundpad_IdleHelp", s.IdleMinutes]</small>
+            }
+            else
+            {
+                <b>@T["Soundpad_BotIn", voice.ChannelName ?? "?"]</b>
+                <small>
+                    @T["Soundpad_Listeners", voice.Listeners]
+                    @if (voice.Playing is { } playing) { <text> · @T["Soundpad_Playing", playing]</text> }
+                    @if (voice.Queued > 0) { <text> · @T["Soundpad_InQueue", voice.Queued]</text> }
+                </small>
+            }
+            <small>@(Model.MemberChannelName is { } mine ? T["Soundpad_YouIn", mine] : T["Soundpad_YouNotInVoice"])</small>
+        </div>
+        <div class="hm-sp__actions">
+            @if (s.Enabled && data.Ban is null && data.MemberChannel is not null && !withBot && (s.WhoCanCall == SoundpadCallers.Everyone || Model.IsAdmin))
+            {
+                <form method="post" action="/soundpad/@Model.GuildId/call" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <button class="hm-btn hm-btn--primary">@DashboardIcons.Render("login")@T["Soundpad_Call"]
+                        @if (s.CallPrice > 0 && !(Model.IsAdmin && s.AdminsPlayFree)) { <small>· @Price(s.CallPrice)</small> }</button>
+                </form>
+            }
+            @if (voice.ChannelId is not null && (withBot || Model.IsAdmin))
+            {
+                <form method="post" action="/soundpad/@Model.GuildId/leave" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <button class="hm-btn hm-btn--ghost">@DashboardIcons.Render("logout")@T["Soundpad_SendAway"]</button>
+                </form>
+            }
+        </div>
+    </section>
+
+    <section class="hm-card hm-section" aria-labelledby="sp-sounds">
+        <div class="hm-section__head">
+            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sound")</span>
+            <div>
+                <h2 id="sp-sounds">@T["Soundpad_Sounds"]</h2>
+                <p>
+                    @if (data.CoinsOn) { @T["Soundpad_Balance", data.Balance.ToString("N0", culture)] }
+                    @if (s.CooldownSeconds > 0) { <text> · @T["Soundpad_CooldownRule", s.CooldownSeconds]</text> }
+                    @if (s.MustBeInChannel) { <text> · @T["Soundpad_InChannelRule"]</text> }
+                </p>
+            </div>
+        </div>
+        @if (data.CooldownLeft > 0)
+        {
+            <p class="hm-help">@T["Soundpad_WaitSeconds", data.CooldownLeft]</p>
+        }
+        @if (data.Sounds.Count == 0)
+        {
+            <p class="hm-empty">@T["Soundpad_NoSounds"]</p>
+        }
+        else
+        {
+            <div class="hm-sp__grid">
+                @foreach (var sound in data.Sounds)
+                {
+                    <form method="post" action="/soundpad/@Model.GuildId/play/@sound.Id" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <button class="hm-sp__pad" disabled="@(!canPlay)">
+                            <b>@sound.Name</b>
+                            <small>@Price(sound.Price) · @Length(sound.DurationMs)</small>
+                        </button>
+                    </form>
+                }
+            </div>
+            @if (!canPlay && s.Enabled && data.Ban is null)
+            {
+                <p class="hm-help">@T[voice.ChannelId is null ? "Soundpad_CallFirst" : "Soundpad_JoinBot"]</p>
+            }
+        }
+    </section>
+
+    @if (data.Recent.Count > 0)
+    {
+        <section class="hm-card hm-section" aria-labelledby="sp-recent">
+            <div class="hm-section__head"><div><h2 id="sp-recent">@T["Soundpad_Recent"]</h2></div></div>
+            <ul class="hm-sp__log">
+                @foreach (var play in data.Recent)
+                {
+                    <li>
+                        <b>@(play.SoundId is null ? T["Soundpad_CalledBot"].Value : play.Name)</b>
+                        <span>@Model.Names.Name(play.UserId, Localize)</span>
+                        <small>@play.At.ToLocalTime().ToString("HH:mm", culture)@(play.Played ? "" : " · " + T["Soundpad_Refunded"].Value)</small>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</div>

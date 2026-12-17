@@ -21,7 +21,7 @@ public sealed class SideNavOrderTests
         var order = SideNavOrder.Parse("votes. groups.hacker.votes..logs.member-settings");
         Assert.Equal(["votes", "groups", "logs"], order); // unknown and removed links are dropped
         // Links not in the saved order keep their default slots; the saved ones fill the rest in their saved order.
-        Assert.Equal(["home", "members", "availability", "events", "votes", "groups", "leaderboard", "coins"], Keys(SideNavOrder.Apply(SideNavOrder.Groups[0].Links, order)));
+        Assert.Equal(["home", "members", "availability", "events", "votes", "groups", "leaderboard", "coins", "soundpad"], Keys(SideNavOrder.Apply(SideNavOrder.Groups[0].Links, order)));
         Assert.Equal(["settings", "activity", "newcomers", "links", "logs", "dev"], Keys(SideNavOrder.Apply(SideNavOrder.Admin, order))); // only one of two saved: no change
     }
 
@@ -29,11 +29,11 @@ public sealed class SideNavOrderTests
     public void MovesStayWithinTheirGroup()
     {
         var moved = SideNavOrder.Move([], "groups", -1);
-        Assert.Equal(["home", "members", "availability", "groups", "events", "votes", "leaderboard", "coins", "game-news", "game-features", "esports", "clips", "profile", "my-games", "inventory",
+        Assert.Equal(["home", "members", "availability", "groups", "events", "votes", "leaderboard", "coins", "soundpad", "game-news", "game-features", "esports", "clips", "profile", "my-games", "inventory",
             "settings", "activity", "newcomers", "links", "logs", "dev"], moved);
         // The first link of a group can't go up, the last can't go into the next group.
         Assert.Equal(moved, SideNavOrder.Move(moved, "home", -1));
-        Assert.Equal(moved, SideNavOrder.Move(moved, "coins", 1));
+        Assert.Equal(moved, SideNavOrder.Move(moved, "soundpad", 1));
         Assert.Equal(moved, SideNavOrder.Move(moved, "inventory", 1));
         Assert.Equal(["activity", "settings", "newcomers", "links", "logs", "dev"], SideNavOrder.Move(moved, "settings", 1)[^6..]);
         Assert.Equal(moved, SideNavOrder.Move(moved, "nothing", 1));

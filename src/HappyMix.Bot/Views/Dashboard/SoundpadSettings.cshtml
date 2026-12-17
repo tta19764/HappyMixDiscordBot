@@ -1,0 +1,249 @@
+@using System.Globalization
+@using HappyMix.Application.Abstractions.Soundpad
+@using HappyMix.Application.Soundpad
+@model SoundpadSettingsPage
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = T["Server_settings"];
+    var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "settings", true, "Server settings",
+        T["Where_and_when_HappyMix_posts_esports_announcements_Only_server_administrators_see_this"]);
+    var culture = CultureInfo.CurrentCulture;
+    var data = Model.Data;
+    var s = data.Settings;
+    var voice = data.Voice;
+    string Localize(string key) => T.Message(key);
+    string When(DateTimeOffset at) => at.ToLocalTime().ToString("d MMM, HH:mm", culture);
+    var banned = data.Bans.Select(ban => ban.UserId).ToHashSet();
+}
+<partial name="_ServerNav" model="nav" />
+<partial name="_SettingsTabs" model='new SettingsTabsModel(Model.GuildId, "soundpad")' />
+@if (Model.Banner is { } banner)
+{
+    <div style="margin-bottom: var(--hm-space-4)"><partial name="_Banner" model="banner" /></div>
+}
+
+<div class="hm-stack hm-stack--lg">
+    <section class="hm-card hm-section" id="voice" aria-labelledby="sp-voice">
+        <div class="hm-section__head">
+            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("voice")</span>
+            <div><h2 id="sp-voice">@T["Soundpad_Voice"]</h2><p>@T["Soundpad_VoiceLead"]</p></div>
+        </div>
+        <p>
+            @if (voice.ChannelId is null) { @T["Soundpad_BotAway"] }
+            else { @T["Soundpad_BotIn", voice.ChannelName ?? "?"] <text> · @T["Soundpad_Listeners", voice.Listeners]</text> }
+            · <a href="/soundpad/@Model.GuildId">@T["Soundpad_OpenPage"]</a>
+        </p>
+        @if (Model.Test is { } test)
+        {
+            <ul class="hm-sp__checks">
+                @foreach (var check in test)
+                {
+                    <li class="@(check.Ok ? "is-ok" : "is-bad")">@DashboardIcons.Render(check.Ok ? "check" : "cross")<b>@check.Name</b>@(check.Detail is null ? "" : " · " + check.Detail)</li>
+                }
+            </ul>
+        }
+        @if (!data.CodecAvailable)
+        {
+            <p class="hm-callout">@DashboardIcons.Render("bang")@T["Soundpad_NoFfmpeg"]</p>
+        }
+        <div class="hm-sp__actions">
+            <form method="post" action="/settings/@Model.GuildId/soundpad/test" asp-antiforgery="false">
+                @Html.AntiForgeryToken()
+                <button class="hm-btn">@DashboardIcons.Render("sound")@T["Soundpad_Test"]</button>
+            </form>
+            @if (voice.ChannelId is not null)
+            {
+                <form method="post" action="/soundpad/@Model.GuildId/leave" asp-antiforgery="false">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="back" value="settings" />
+                    <button class="hm-btn hm-btn--ghost">@DashboardIcons.Render("logout")@T["Soundpad_SendAway"]</button>
+                </form>
+            }
+        </div>
+        <p class="hm-help">@T["Soundpad_TestHelp"]</p>
+    </section>
+
+    <form method="post" action="/settings/@Model.GuildId/soundpad" asp-antiforgery="false">
+        @Html.AntiForgeryToken()
+        <section class="hm-card hm-section" aria-labelledby="sp-settings">
+            <div class="hm-section__head">
+                <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sliders")</span>
+                <div><h2 id="sp-settings">@T["Soundpad_SettingsTitle"]</h2><p>@T["Soundpad_SettingsLead"]</p></div>
+            </div>
+            <div class="hm-stack">
+                <label class="hm-check"><input type="checkbox" name="enabled" value="true" checked="@s.Enabled" /><span>@T["Soundpad_Enabled"]<small>@T["Soundpad_EnabledHelp"]</small></span></label>
+                @if (!data.CoinsOn)
+                {
+                    <p class="hm-help">@T["Soundpad_CoinsOffHelp"] <a href="/settings/@Model.GuildId/coins">@T["Coins_Title"]</a></p>
+                }
+                <h3 class="hm-sp__sub">@T["Soundpad_CallingTitle"]</h3>
+                <div class="hm-fields">
+                    <div class="hm-field">
+                        <label class="hm-label" for="whoCanCall">@T["Soundpad_WhoCanCall"]</label>
+                        <select class="hm-select" id="whoCanCall" name="whoCanCall">
+                            <option value="@SoundpadCallers.Everyone" selected="@(s.WhoCanCall == SoundpadCallers.Everyone)">@T["Soundpad_Everyone"]</option>
+                            <option value="@SoundpadCallers.Admins" selected="@(s.WhoCanCall == SoundpadCallers.Admins)">@T["Soundpad_AdminsOnly"]</option>
+                        </select>
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="callPrice">@T["Soundpad_CallPrice"]</label>
+                        <input class="hm-input" id="callPrice" name="callPrice" type="number" min="0" max="@SoundpadRules.MaxPrice" value="@s.CallPrice" />
+                        <p class="hm-help">@T["Soundpad_CallPriceHelp"]</p>
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="idleMinutes">@T["Soundpad_IdleMinutes"]</label>
+                        <input class="hm-input" id="idleMinutes" name="idleMinutes" type="number" min="1" max="@SoundpadRules.MaxIdleMinutes" value="@s.IdleMinutes" />
+                        <p class="hm-help">@T["Soundpad_IdleMinutesHelp"]</p>
+                    </div>
+                </div>
+                <label class="hm-check"><input type="checkbox" name="stayInChannel" value="true" checked="@s.StayInChannel" /><span>@T["Soundpad_Stay"]<small>@T["Soundpad_StayHelp"]</small></span></label>
+                <label class="hm-check"><input type="checkbox" name="leaveWhenAlone" value="true" checked="@s.LeaveWhenAlone" /><span>@T["Soundpad_LeaveAlone"]<small>@T["Soundpad_LeaveAloneHelp"]</small></span></label>
+                <label class="hm-check"><input type="checkbox" name="moveBusyBot" value="true" checked="@s.MoveBusyBot" /><span>@T["Soundpad_MoveBusy"]<small>@T["Soundpad_MoveBusyHelp"]</small></span></label>
+
+                <h3 class="hm-sp__sub">@T["Soundpad_PlayingTitle"]</h3>
+                <div class="hm-fields">
+                    <div class="hm-field">
+                        <label class="hm-label" for="cooldownSeconds">@T["Soundpad_Cooldown"]</label>
+                        <input class="hm-input" id="cooldownSeconds" name="cooldownSeconds" type="number" min="0" max="@SoundpadRules.MaxCooldownSeconds" value="@s.CooldownSeconds" />
+                        <p class="hm-help">@T["Soundpad_CooldownHelp"]</p>
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="maxPerMinute">@T["Soundpad_MaxPerMinute"]</label>
+                        <input class="hm-input" id="maxPerMinute" name="maxPerMinute" type="number" min="0" max="@SoundpadRules.MaxPerMinuteLimit" value="@s.MaxPerMinute" />
+                        <p class="hm-help">@T["Soundpad_MaxPerMinuteHelp"]</p>
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="queueSize">@T["Soundpad_QueueSize"]</label>
+                        <input class="hm-input" id="queueSize" name="queueSize" type="number" min="1" max="@SoundpadRules.MaxQueue" value="@s.QueueSize" />
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="maxSeconds">@T["Soundpad_MaxSeconds"]</label>
+                        <input class="hm-input" id="maxSeconds" name="maxSeconds" type="number" min="1" max="@SoundpadRules.MaxClipSeconds" value="@s.MaxSeconds" />
+                        <p class="hm-help">@T["Soundpad_MaxSecondsHelp"]</p>
+                    </div>
+                    <div class="hm-field">
+                        <label class="hm-label" for="volume">@T["Soundpad_Volume"]</label>
+                        <input class="hm-input" id="volume" name="volume" type="number" min="@SoundpadRules.MinVolume" max="@SoundpadRules.MaxVolume" value="@s.Volume" />
+                        <p class="hm-help">@T["Soundpad_VolumeHelp"]</p>
+                    </div>
+                </div>
+                <label class="hm-check"><input type="checkbox" name="mustBeInChannel" value="true" checked="@s.MustBeInChannel" /><span>@T["Soundpad_MustBeIn"]<small>@T["Soundpad_MustBeInHelp"]</small></span></label>
+                <label class="hm-check"><input type="checkbox" name="adminsPlayFree" value="true" checked="@s.AdminsPlayFree" /><span>@T["Soundpad_AdminsFree"]<small>@T["Soundpad_AdminsFreeHelp"]</small></span></label>
+                <div><button class="hm-btn hm-btn--primary">@T["Save"]</button></div>
+            </div>
+        </section>
+    </form>
+
+    <section class="hm-card hm-section" id="sounds" aria-labelledby="sp-sounds">
+        <div class="hm-section__head">
+            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("sound")</span>
+            <div><h2 id="sp-sounds">@T["Soundpad_Sounds"]</h2><p>@T["Soundpad_SoundsLead", SoundpadRules.MaxSounds]</p></div>
+        </div>
+        <form method="post" action="/settings/@Model.GuildId/soundpad/sounds" asp-antiforgery="false" enctype="multipart/form-data" class="hm-fields">
+            @Html.AntiForgeryToken()
+            <div class="hm-field">
+                <label class="hm-label" for="sp-file">@T["Soundpad_File"]</label>
+                <input class="hm-input" id="sp-file" name="file" type="file" accept="audio/*,video/*,.ogg,.mp3,.wav,.m4a,.webm" required />
+                <p class="hm-help">@T["Soundpad_FileHelp", s.MaxSeconds]</p>
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="sp-name">@T["Soundpad_Name"]</label>
+                <input class="hm-input" id="sp-name" name="name" maxlength="@SoundpadRules.MaxNameLength" placeholder="@T["Soundpad_NameFromFile"]" />
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="sp-price">@T["Soundpad_PriceLabel"]</label>
+                <input class="hm-input" id="sp-price" name="price" type="number" min="0" max="@SoundpadRules.MaxPrice" value="10" />
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="sp-volume">@T["Soundpad_SoundVolume"]</label>
+                <input class="hm-input" id="sp-volume" name="volume" type="number" min="@SoundpadRules.MinVolume" max="@SoundpadRules.MaxVolume" value="100" />
+            </div>
+            <div><button class="hm-btn hm-btn--primary">@DashboardIcons.Render("upload")@T["Soundpad_Upload"]</button></div>
+        </form>
+        @if (data.Sounds.Count == 0)
+        {
+            <p class="hm-empty">@T["Soundpad_NoSounds"]</p>
+        }
+        <ul class="hm-sp__admin-list">
+            @foreach (var sound in data.Sounds)
+            {
+                <li class="hm-sp__admin-row @(sound.Enabled ? "" : "is-off")">
+                    <form method="post" action="/settings/@Model.GuildId/soundpad/sounds/@sound.Id" asp-antiforgery="false" class="hm-sp__edit">
+                        @Html.AntiForgeryToken()
+                        <input class="hm-input" name="name" maxlength="@SoundpadRules.MaxNameLength" value="@sound.Name" aria-label="@T["Soundpad_Name"]" required />
+                        <label class="hm-sp__num"><span>@T["Soundpad_PriceLabel"]</span><input class="hm-input" name="price" type="number" min="0" max="@SoundpadRules.MaxPrice" value="@sound.Price" /></label>
+                        <label class="hm-sp__num"><span>@T["Soundpad_SoundVolume"]</span><input class="hm-input" name="volume" type="number" min="@SoundpadRules.MinVolume" max="@SoundpadRules.MaxVolume" value="@sound.Volume" /></label>
+                        <label class="hm-check"><input type="checkbox" name="enabled" value="true" checked="@sound.Enabled" /><span>@T["Soundpad_SoundOn"]</span></label>
+                        <button class="hm-btn hm-btn--sm">@T["Save"]</button>
+                    </form>
+                    <audio controls preload="none" src="/soundpad/@Model.GuildId/sounds/@(sound.Id).ogg"></audio>
+                    <small class="hm-help">@T["Soundpad_SoundFacts", (sound.DurationMs / 1000.0).ToString("0.#", culture), sound.Plays, Model.Names.Name(sound.CreatedBy, Localize), When(sound.CreatedAt)]</small>
+                    <form method="post" action="/settings/@Model.GuildId/soundpad/sounds/@sound.Id/delete" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <button class="hm-btn hm-btn--sm hm-btn--ghost" data-confirm="@T["Soundpad_DeleteConfirm", sound.Name]">@DashboardIcons.Render("trash")@T["Soundpad_Delete"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="hm-card hm-section" id="bans" aria-labelledby="sp-bans">
+        <div class="hm-section__head">
+            <span class="hm-game-mark" aria-hidden="true">@DashboardIcons.Render("lock")</span>
+            <div><h2 id="sp-bans">@T["Soundpad_BansTitle"]</h2><p>@T["Soundpad_BansLead"]</p></div>
+        </div>
+        <form method="post" action="/settings/@Model.GuildId/soundpad/bans" asp-antiforgery="false" class="hm-fields">
+            @Html.AntiForgeryToken()
+            <div class="hm-field">
+                <label class="hm-label" for="sp-ban">@T["Soundpad_BanMember"]</label>
+                <select class="hm-select" id="sp-ban" name="userId" required>
+                    <option value="">@T["Soundpad_PickMember"]</option>
+                    @foreach (var person in Model.People.Where(person => !banned.Contains(person.Id)))
+                    {
+                        <option value="@person.Id">@person.DisplayName</option>
+                    }
+                </select>
+            </div>
+            <div class="hm-field">
+                <label class="hm-label" for="sp-reason">@T["Soundpad_BanReason"]</label>
+                <input class="hm-input" id="sp-reason" name="reason" maxlength="200" />
+            </div>
+            <div><button class="hm-btn hm-btn--primary">@T["Soundpad_Ban"]</button></div>
+        </form>
+        @if (data.Bans.Count == 0)
+        {
+            <p class="hm-empty">@T["Soundpad_NoBans"]</p>
+        }
+        <ul class="hm-sp__log">
+            @foreach (var ban in data.Bans)
+            {
+                <li>
+                    <b>@Model.Names.Name(ban.UserId, Localize)</b>
+                    <span>@T["Soundpad_BannedBy", Model.Names.Name(ban.By, Localize), When(ban.At)]@(ban.Reason is null ? "" : " · " + ban.Reason)</span>
+                    <form method="post" action="/settings/@Model.GuildId/soundpad/bans/@ban.UserId/remove" asp-antiforgery="false">
+                        @Html.AntiForgeryToken()
+                        <button class="hm-btn hm-btn--sm hm-btn--ghost">@T["Soundpad_Unban"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="hm-card hm-section" aria-labelledby="sp-plays">
+        <div class="hm-section__head"><div><h2 id="sp-plays">@T["Soundpad_PlaysTitle"]</h2><p>@T["Soundpad_PlaysLead"]</p></div></div>
+        @if (data.Plays.Count == 0)
+        {
+            <p class="hm-empty">@T["Soundpad_NoPlays"]</p>
+        }
+        <ul class="hm-sp__log">
+            @foreach (var play in data.Plays)
+            {
+                <li>
+                    <b>@(play.SoundId is null ? T["Soundpad_CalledBot"].Value : play.Name)</b>
+                    <span>@Model.Names.Name(play.UserId, Localize) · @(play.Price == 0 ? T["Soundpad_Free"].Value : T["Soundpad_Price", play.Price.ToString("N0", culture)].Value)</span>
+                    <small>@When(play.At)@(play.Played ? "" : " · " + T["Soundpad_Refunded"].Value)</small>
+                </li>
+            }
+        </ul>
+    </section>
+</div>
