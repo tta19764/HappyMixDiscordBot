@@ -1,0 +1,89 @@
+diff --git a/src/Discord.Net.WebSocket/Audio/DaveSessionManager.cs b/src/Discord.Net.WebSocket/Audio/DaveSessionManager.cs
+index 3bbd14b211..5bd2fe9d77 100644
+--- a/src/Discord.Net.WebSocket/Audio/DaveSessionManager.cs
++++ b/src/Discord.Net.WebSocket/Audio/DaveSessionManager.cs
+@@ -98,6 +98,12 @@ public bool RemoveUser(ulong id)
+ 
+     public async Task OnBinaryMessageAsync(ReadOnlyMemory<byte> message)
+     {
++        if (message.Length < 3)
++        {
++            await _logger.WarningAsync($"Binary message too short: {message.Length} bytes");
++            return;
++        }
++
+         var span = message.Span;
+ 
+         var seq = BinaryPrimitives.ReadUInt16BigEndian(span[..2]);
+@@ -106,6 +112,12 @@ public async Task OnBinaryMessageAsync(ReadOnlyMemory<byte> message)
+ 
+         await _logger.DebugAsync($"Received Binary {opCode} | {data.Length} bytes, sequence #{seq}");
+ 
++        if (opCode is (VoiceOpCode.DaveAnnounceCommitTransaction or VoiceOpCode.DaveMLSWelcome) && data.Length < 2)
++        {
++            await _logger.WarningAsync($"Binary {opCode} has no transition id");
++            return;
++        }
++
+         switch (opCode)
+         {
+             case VoiceOpCode.DaveMLSExternalSender:
+@@ -116,13 +128,13 @@ public async Task OnBinaryMessageAsync(ReadOnlyMemory<byte> message)
+                 break;
+             case VoiceOpCode.DaveAnnounceCommitTransaction:
+                 await OnDaveMLSAnnounceCommitTransactionAsync(
+-                    BitConverter.ToUInt16(data[..2].Span),
++                    ReadTransitionId(data.Span),
+                     data[2..]
+                 );
+                 break;
+             case VoiceOpCode.DaveMLSWelcome:
+                 await OnMLSWelcomeAsync(
+-                    BitConverter.ToUInt16(data[..2].Span),
++                    ReadTransitionId(data.Span),
+                     data[2..]
+                 );
+                 break;
+@@ -134,6 +146,13 @@ await _logger.WarningAsync(
+         }
+     }
+ 
++    /// <summary>
++    ///     Reads the transition id that starts the payload of binary opcodes 29 and 30. Like the sequence number, it is a
++    ///     big-endian uint16, so <see cref="BitConverter"/> (machine byte order) would byte-swap it on little-endian hosts.
++    /// </summary>
++    internal static ushort ReadTransitionId(ReadOnlySpan<byte> data)
++        => BinaryPrimitives.ReadUInt16BigEndian(data[..2]);
++
+     private async ValueTask OnMLSWelcomeAsync(
+         ushort transitionId,
+         ReadOnlyMemory<byte> payload
+diff --git a/test/Discord.Net.Tests.Unit/DaveSessionManagerTests.cs b/test/Discord.Net.Tests.Unit/DaveSessionManagerTests.cs
+new file mode 100644
+index 0000000000..3f121d58ff
+--- /dev/null
++++ b/test/Discord.Net.Tests.Unit/DaveSessionManagerTests.cs
+@@ -0,0 +1,23 @@
++using Discord.Audio;
++using Xunit;
++
++namespace Discord
++{
++    /// <summary>
++    ///     Tests for parsing DAVE binary voice gateway messages in <see cref="DaveSessionManager"/>.
++    /// </summary>
++    public class DaveSessionManagerTests
++    {
++        /// <summary>
++        ///     The transition id of opcodes 29 and 30 is a big-endian uint16, the same as the sequence number.
++        /// </summary>
++        [Theory]
++        [InlineData(new byte[] { 0x00, 0x01 }, 1)]
++        [InlineData(new byte[] { 0x01, 0x00 }, 256)]
++        [InlineData(new byte[] { 0x12, 0x34, 0xFF }, 0x1234)]
++        public void ReadTransitionIdIsBigEndian(byte[] data, ushort expected)
++        {
++            Assert.Equal(expected, DaveSessionManager.ReadTransitionId(data));
++        }
++    }
++}

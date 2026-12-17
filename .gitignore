@@ -34,6 +34,7 @@ ScaffoldingReadMe.txt
 
 # NuGet Packages
 *.nupkg
+!vendor/discord-net/packages/*.nupkg
 # NuGet Symbol Packages
 *.snupkg
 
