@@ -4,6 +4,11 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.18 libdave 1.2.2
+
+- Soundpad audio was still silent after v0.2.17: libdave 1.3.0 dropped the recognized-user arguments of `daveSessionProcessWelcome` and `daveSessionProcessProposals`, which Discord.Net 3.20 still passes, so it knew only the bot and rejected every MLS welcome ("MLS welcome lists unrecognized user ID").
+- The Docker image now downloads libdave v1.2.2 (Linux X64/ARM64 boringssl builds, checked by SHA-256), whose C API matches all 45 functions Discord.Net calls. Move to 1.3+ only with a Discord.Net that calls `daveSessionAddRecognizedUser`.
+
 ## v0.2.17 soundpad audio
 
 - Soundpad audio was silent: the bot spoke, but clients couldn't decrypt it. Discord.Net 3.20.2 rejected Discord's DAVE MLS welcome ("unrecognized user ID") and read transition ids in the wrong byte order ("Unexpected transition id").
