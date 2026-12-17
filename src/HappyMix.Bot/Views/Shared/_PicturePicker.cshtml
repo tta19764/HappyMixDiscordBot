@@ -1,0 +1,19 @@
+@model (string Id, string? Current)
+@* A picture choice that shows the picture: the file input is hidden behind the tile. *@
+<div class="hm-sp__pic" data-sp-pic>
+    <label class="hm-sp__pic-tile" for="@Model.Id">
+        <span class="hm-sp__pic-thumb" data-sp-pic-thumb>
+            @if (Model.Current is not null) { <img src="@Model.Current" alt="" /> }
+            else { @DashboardIcons.Render("image") }
+        </span>
+        <span class="hm-sp__pic-text">
+            <b data-sp-pic-name>@T[Model.Current is null ? "Soundpad_ChoosePicture" : "Soundpad_ReplacePicture"]</b>
+            <small>@T["Soundpad_PictureHelp"]</small>
+        </span>
+        <input id="@Model.Id" name="picture" type="file" accept="image/png,image/jpeg,image/gif,image/webp" />
+    </label>
+    @if (Model.Current is not null)
+    {
+        <label class="hm-sp__pic-remove"><input type="checkbox" name="removePicture" value="true" data-sp-pic-remove />@DashboardIcons.Render("trash")<span>@T["Soundpad_RemovePicture"]</span></label>
+    }
+</div>

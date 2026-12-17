@@ -16,8 +16,8 @@ public sealed class PreviewVoice : IVoiceLink, ISoundCodec
 
     public Task<bool> AvailableAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
 
-    public Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, CancellationToken cancellationToken = default) =>
-        Task.FromResult<ConvertedSound?>(new ConvertedSound(file, Math.Min(2000, maxSeconds * 1000)));
+    public Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, SoundCut? cut = null, CancellationToken cancellationToken = default) =>
+        Task.FromResult<ConvertedSound?>(new ConvertedSound(file, Math.Min(cut is { EndMs: > 0 } ? cut.EndMs - cut.StartMs : 2000, maxSeconds * 1000)));
 
     public Task<byte[]> DecodeAsync(byte[] audio, CancellationToken cancellationToken = default) => Task.FromResult(new byte[BytesPerSecond * 2]);
 

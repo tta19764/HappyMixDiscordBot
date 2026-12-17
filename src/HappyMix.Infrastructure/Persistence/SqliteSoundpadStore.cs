@@ -88,6 +88,13 @@ internal sealed class SqliteSoundpadStore(IDbContextFactory<HappyMixDbContext> f
             """, cancellationToken);
     }
 
+    public async Task ReplaceAudioAsync(ulong guildId, Guid soundId, byte[] audio, int durationMs, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE Sounds SET Audio = {audio}, DurationMs = {durationMs} WHERE GuildId = {Id(guildId)} AND Id = {soundId.ToString()}", cancellationToken);
+    }
+
     public async Task<SoundPicture?> PictureAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);

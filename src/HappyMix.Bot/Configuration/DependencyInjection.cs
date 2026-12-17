@@ -121,6 +121,7 @@ public static class DependencyInjection
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
         Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<IVoiceLink, DiscordVoiceLink>(services);
+        Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<IServerEmotes, DiscordServerEmotes>(services);
         services.AddSingleton<SoundpadPlayer>();
         services.AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(provider => provider.GetRequiredService<SoundpadPlayer>());
         services.AddHostedService(provider => provider.GetRequiredService<SoundpadPlayer>());
