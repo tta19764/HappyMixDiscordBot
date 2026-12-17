@@ -42,10 +42,12 @@
     }
     else if (cs2)
     {
-        @* FACEIT, found through each member's shown Steam accounts; highest Elo first. *@
+        @* FACEIT, found through each member's shown Steam accounts; highest Elo first. Saved matches belong to the member,
+           so they show under their first (highest) account only. *@
+        var cs2Cards = stats.Cards.Where(card => card.Cs2Profile is not null).OrderByDescending(card => card.Cs2Profile!.Elo ?? -1).ToArray();
+        var firstCard = cs2Cards.DistinctBy(card => card.UserId).ToHashSet();
         <ul class="hm-srvstats__list">
-            @foreach (var card in stats.Cards.Where(card => card.Cs2Profile is not null)
-                .OrderByDescending(card => card.Cs2Profile!.Elo ?? -1)
+            @foreach (var card in cs2Cards.OrderByDescending(card => card.Cs2Profile!.Elo ?? -1)
                 .ThenBy(card => Model.Names.Name(card.UserId, Localize), StringComparer.CurrentCultureIgnoreCase))
             {
                 var profile = card.Cs2Profile!;
@@ -63,7 +65,22 @@
                             </span>
                             @if (profile.Level is { } level)
                             {
-                                <span class="hm-faceit hm-faceit--@level">@T["Stats_FaceitLevel", level]@(profile.Elo is { } elo ? " · " + elo.ToString(culture) + " Elo" : "")</span>
+                                var (from, to) = GameStats.FaceitLevelRange(level);
+                                <span class="hm-cs2lvl">
+                                    <span class="hm-cs2lvl__ring hm-cs2lvl__ring--@level" title="@T["Stats_FaceitLevel", level]">@level</span>
+                                    <span class="hm-cs2lvl__elo">
+                                        <b>@(profile.Elo is { } elo ? elo.ToString("N0", culture) : "–")<small> Elo</small></b>
+                                        @if (profile.Elo is { } current && to is { } next)
+                                        {
+                                            <span class="hm-cs2lvl__bar" aria-hidden="true"><i style="width: @(Math.Clamp((current - from) * 100.0 / (next - from), 0, 100).ToString("0", CultureInfo.InvariantCulture))%"></i></span>
+                                            <small>@T["Features_Cs2ToNext", Math.Max(0, next - current), level + 1]</small>
+                                        }
+                                        else if (to is null)
+                                        {
+                                            <small>@T["Features_Cs2TopLevel"]</small>
+                                        }
+                                    </span>
+                                </span>
                             }
                             else
                             {
@@ -71,33 +88,21 @@
                             }
                             <span class="hm-srvstats__fact">
                                 <b>@T["Features_Cs2Matches", profile.Matches]</b>
-                                <small>@(profile.WinRate is { } summaryRate ? Share(summaryRate) : "–")@(profile.KillDeath is { } summaryKd ? " · K/D " + summaryKd.ToString("0.00", culture) : "")</small>
+                                <small>@(profile.WinRate is { } summaryRate ? Share(summaryRate) : "–")@(profile.KillDeath is { } summaryKd ? " · K/D " + summaryKd.ToString("0.00", culture) : "")@(profile.Adr is { } summaryAdr ? " · ADR " + summaryAdr.ToString("0", culture) : "")</small>
                             </span>
                             <span class="hm-srvstats__top">
+                                @if (profile.Recent is { Length: > 0 } form)
+                                {
+                                    <span class="hm-minform" aria-label="@T["Features_Cs2Form", form.Length]">
+                                        @foreach (char result in form.Take(5).Reverse()) { <i class="hm-minform__@(result == 'W' ? "w" : "l")"></i> }
+                                    </span>
+                                }
                                 @if (best is not null) { <small>@best.Name</small> }
                             </span>
                         </summary>
                         <div class="hm-srvstats__body">
-                            <dl class="hm-statcard__facts">
-                                <div><dt>@T["Stats_Matches"]</dt><dd>@profile.Matches.ToString(culture)</dd></div>
-                                @if (profile.WinRate is { } winRate) { <div><dt>@T["Stats_WinRateShort"]</dt><dd>@Share(winRate)</dd></div> }
-                                @if (profile.KillDeath is { } kd) { <div><dt>K/D</dt><dd>@kd.ToString("0.00", culture)</dd></div> }
-                                @if (profile.Headshots is { } headshots) { <div><dt>@T["Stats_Headshots"]</dt><dd>@Share(headshots)</dd></div> }
-                            </dl>
-                            @if (profile.Maps.Count > 0)
-                            {
-                                <h3 class="hm-stats__account">@T["Stats_BestMaps"]</h3>
-                                <ul class="hm-statcard__list">
-                                    @foreach (var map in profile.Maps)
-                                    {
-                                        <li>
-                                            <span class="hm-statcard__what">@map.Name</span>
-                                            <span class="hm-statcard__num">@T["Stats_GamesRate", map.Matches, map.WinRate is { } rate ? Share(rate) : "—"]</span>
-                                        </li>
-                                    }
-                                </ul>
-                            }
-                            <p><a href="https://www.faceit.com/en/players/@Uri.EscapeDataString(profile.Nickname)" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")FACEIT</a></p>
+                            <partial name="_Cs2Member" model="new Cs2MemberModel(profile, card.SteamId ?? string.Empty,
+                                firstCard.Contains(card) ? stats.Matches.Where(match => match.UserId == card.UserId).ToArray() : [], Model.Stats.Now)" />
                         </div>
                     </details>
                 </li>
@@ -144,7 +149,11 @@
                                 }
                             </span>
                         </summary>
-                        <div class="hm-srvstats__body">
+                        <div class="hm-srvstats__body hm-srvstats__detail">
+                            <div class="hm-srvstats__card">
+                                <partial name="_LolCard" model="new LolCardModel(card.Account?.RiotId ?? Model.Names.Name(card.UserId, Localize), card.Account, card.Stats, false, stats.Now)" />
+                            </div>
+                            <div class="hm-srvstats__games">
                             <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
                             @if (profile.Matches.Count == 0)
                             {
@@ -154,6 +163,7 @@
                             {
                                 <partial name="_LolMatches" model="new LolMatchesModel(profile, Members: lolMembers, Aram: aram, AramAction: aramAction)" />
                             }
+                            </div>
                         </div>
                     </details>
                 </li>
@@ -196,7 +206,30 @@
                                 }
                             </span>
                         </summary>
-                        <div class="hm-srvstats__body">
+                        <div class="hm-srvstats__body hm-srvstats__detail">
+                            <div class="hm-srvstats__card">
+                                @if (profile.TopHeroes.Count > 0)
+                                {
+                                    <h3 class="hm-stats__account">@T["Stats_TopHeroes"]</h3>
+                                    <ul class="hm-statcard__list" aria-label="@T["Stats_TopHeroes"]">
+                                        @foreach (var hero in profile.TopHeroes)
+                                        {
+                                            <li>
+                                                @if (hero.Image is { } heroImage) { <img src="@heroImage" alt="" width="48" height="27" loading="lazy" data-game-art> }
+                                                <span class="hm-statcard__what">@hero.Name</span>
+                                                <span class="hm-statcard__num">@T["Stats_GamesRate", hero.Games, Percent(hero.Wins, hero.Games)]</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                <partial name="_DotaMore" model="new DotaMoreModel(profile, stats.Now, [])" />
+                                <p class="hm-cs2m__links">
+                                    <a href="https://www.opendota.com/players/@profile.AccountId" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")OpenDota</a>
+                                    <a href="https://www.dotabuff.com/players/@profile.AccountId" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")Dotabuff</a>
+                                    <a href="https://stratz.com/players/@profile.AccountId" target="_blank" rel="noopener noreferrer">@DashboardIcons.Render("external")STRATZ</a>
+                                </p>
+                            </div>
+                            <div class="hm-srvstats__games">
                             <h3 class="hm-stats__account">@T["Features_MembersMatches"]</h3>
                             @if (profile.Games.Count == 0)
                             {
@@ -206,6 +239,7 @@
                             {
                                 <partial name="_DotaGames" model="profile" />
                             }
+                            </div>
                         </div>
                     </details>
                 </li>

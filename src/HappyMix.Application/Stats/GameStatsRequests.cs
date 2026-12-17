@@ -89,6 +89,8 @@ public sealed record ServerStats(StatsGame Game, IReadOnlyList<PlayerStatsCard> 
     public IReadOnlyDictionary<string, int> LolAram { get; init; } = new Dictionary<string, int>();
     /// <summary>Whether CS2 cards can be fetched (a FACEIT key is configured).</summary>
     public bool Cs2Enabled { get; init; }
+    /// <summary>CS2: the saved FACEIT matches of the 30 days before, newest first, for each member's match list.</summary>
+    public IReadOnlyList<PlayerMatch> Matches { get; init; } = [];
 }
 
 /// <summary>
@@ -172,6 +174,21 @@ public static class GameStats
     public const long SteamIdBase = 76561197960265728;
 
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    /// <summary>The Elo a FACEIT CS2 level starts at, and where the next one starts (null at level 10).</summary>
+    public static (int From, int? To) FaceitLevelRange(int level) => level switch
+    {
+        <= 1 => (100, 501),
+        2 => (501, 751),
+        3 => (751, 901),
+        4 => (901, 1051),
+        5 => (1051, 1201),
+        6 => (1201, 1351),
+        7 => (1351, 1531),
+        8 => (1531, 1751),
+        9 => (1751, 2001),
+        _ => (2001, null)
+    };
 
     /// <summary>The card games a group plays, from its Steam games.</summary>
     public static IReadOnlyList<StatsGame> GamesOf(IEnumerable<GroupGame> games)
@@ -389,7 +406,11 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         return new ServerStats(query.Game, cards, lolCards, sharers.Length, clock.UtcNow)
         {
             LolAram = await CheckedAramAsync(lolCards.Select(card => card.Profile)),
-            Cs2Enabled = directory.Cs2Enabled
+            Cs2Enabled = directory.Cs2Enabled,
+            Matches = query.Game == StatsGame.Cs2 && cards.Count > 0
+                ? (await store.ListMatchesAsync(cards.Select(card => card.UserId).Distinct().ToArray(), clock.UtcNow.AddDays(-30)))
+                    .Where(match => match.Game == StatsGame.Cs2).OrderByDescending(match => match.StartedAt).ToArray()
+                : []
         };
     }
 

@@ -377,4 +377,15 @@
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчей</value></data>
 <data name="Features_MembersNoData" xml:space="preserve"><value>Делятся, но карточки Dota 2 пока нет</value></data>
 <data name="Features_MembersNoDotaData" xml:space="preserve"><value>У OpenDota нет ранга и рейтинговых матчей за последние 90 дней для этого аккаунта, она ещё не знает этот аккаунт, или в Dota 2 выключено «Expose Public Match Data». Точную причину участник видит на своей карточке.</value></data>
+<data name="Features_Cs2Record" xml:space="preserve"><value>Победы / поражения</value></data>
+<data name="Features_Cs2Longest" xml:space="preserve"><value>Самая длинная серия побед</value></data>
+<data name="Features_Cs2Current" xml:space="preserve"><value>Текущая серия побед</value></data>
+<data name="Features_Cs2Form" xml:space="preserve"><value>Последние {0} матчей FACEIT</value></data>
+<data name="Features_Cs2FormLabel" xml:space="preserve"><value>Последние {0} матчей FACEIT, от самого старого: {1} побед, {2} поражений</value></data>
+<data name="Features_Cs2Maps" xml:space="preserve"><value>Карты</value></data>
+<data name="Features_Cs2Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Features_Cs2RecentMatches" xml:space="preserve"><value>Матчи FACEIT за 30 дней</value></data>
+<data name="Features_Cs2NoMatches" xml:space="preserve"><value>За последние 30 дней матчей FACEIT не сохранено.</value></data>
+<data name="Features_Cs2ToNext" xml:space="preserve"><value>{0} до уровня {1}</value></data>
+<data name="Features_Cs2TopLevel" xml:space="preserve"><value>Высший уровень</value></data>
 </root>

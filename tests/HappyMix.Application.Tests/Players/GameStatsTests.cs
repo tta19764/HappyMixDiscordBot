@@ -151,18 +151,22 @@ public sealed class GameStatsTests
     public void FaceitAnswersBecomeACard()
     {
         using var player = JsonDocument.Parse("""
-            {"player_id":"abc-123","nickname":"kai","games":{"cs2":{"skill_level":8,"faceit_elo":1734,"game_player_id":"76561198000000001"}}}
+            {"player_id":"abc-123","nickname":"kai","country":"ua","avatar":"https://cdn.faceit.com/a.png","games":{"cs2":{"skill_level":8,"faceit_elo":1734,"region":"EU","game_player_id":"76561198000000001"}}}
             """);
         using var stats = JsonDocument.Parse("""
-            {"lifetime":{"Matches":"412","Win Rate %":"53","Average K/D Ratio":"1.12","Average Headshots %":"48"},
-             "segments":[{"label":"Mirage","type":"Map","stats":{"Matches":"120","Win Rate %":"57"}},
+            {"lifetime":{"Matches":"412","Win Rate %":"53","Average K/D Ratio":"1.12","Average Headshots %":"48","Wins":"218","ADR":"82.5",
+                         "Longest Win Streak":"9","Current Win Streak":"2","Recent Results":["1","1","0","1","0"]},
+             "segments":[{"label":"Mirage","type":"Map","stats":{"Matches":"120","Win Rate %":"57","Wins":"68","Average K/D Ratio":"1.2","Average Headshots %":"50"}},
                          {"label":"Inferno","type":"Map","stats":{"Matches":"98","Win Rate %":"49"}},
                          {"label":"Nuke","type":"Map","stats":{"Matches":"12","Win Rate %":"40"}},
                          {"label":"5v5","type":"Mode","stats":{"Matches":"400"}}]}
             """);
         var card = GameStatsDirectory.ParseCs2(player.RootElement, stats.RootElement);
         Assert.Equal(("kai", 8, 1734, 412, 53.0, 1.12, 48.0), (card.Nickname, card.Level, card.Elo, card.Matches, card.WinRate, card.KillDeath, card.Headshots));
-        Assert.Equal(["Mirage", "Inferno"], card.Maps.Select(map => map.Name));
+        Assert.Equal(["Mirage", "Inferno", "Nuke"], card.Maps.Select(map => map.Name));
+        Assert.Equal((68, 1.2, 50.0), (card.Maps[0].Wins, card.Maps[0].KillDeath, card.Maps[0].Headshots));
+        Assert.Equal((218, 9, 2, "WWLWL", 82.5, "UA", "EU"), (card.Wins, card.LongestStreak, card.CurrentStreak, card.Recent, card.Adr, card.Country, card.Region));
+        Assert.Equal((1531, (int?)1751), GameStats.FaceitLevelRange(8));
 
         var noStats = GameStatsDirectory.ParseCs2(player.RootElement, null);
         Assert.Equal((8, 0, (double?)null), (noStats.Level, noStats.Matches, noStats.WinRate));
