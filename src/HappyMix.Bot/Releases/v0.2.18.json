@@ -1,0 +1,11 @@
+{
+  "en": [
+    "**v0.2.18 · Soundpad sounds can be heard, for real this time**\nThe last fix wasn't enough: the bot still spoke without anyone hearing it. The real cause was a newer version of Discord's voice-encryption library that the bot doesn't work with yet. The bot now uses the version before it, so sounds and the Test voice beep play out loud."
+  ],
+  "uk": [
+    "**v0.2.18 · Звуки саундпада чути, цього разу насправді**\nМинулого виправлення виявилося замало: бот і далі говорив, але його ніхто не чув. Справжня причина — новіша версія бібліотеки шифрування голосу Discord, з якою бот поки не працює. Тепер бот використовує попередню версію, тож звуки й сигнал «Перевірити голос» звучать."
+  ],
+  "ru": [
+    "**v0.2.18 · Звуки саундпада слышно, на этот раз по-настоящему**\nПрошлого исправления оказалось мало: бот по-прежнему говорил, но его никто не слышал. Настоящая причина — более новая версия библиотеки шифрования голоса Discord, с которой бот пока не работает. Теперь бот использует предыдущую версию, так что звуки и сигнал «Проверить голос» звучат."
+  ]
+}

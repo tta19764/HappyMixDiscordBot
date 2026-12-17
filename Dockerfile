@@ -24,9 +24,11 @@ WORKDIR /app
 USER root
 # Voice for the soundpad: opus and libsodium from the distribution (linked under the names Discord.Net loads), ffmpeg to
 # convert and decode sounds, and Discord's prebuilt libdave for DAVE end-to-end voice encryption, checked by its SHA-256.
-ARG LIBDAVE_RELEASE=v1.3.0%2Fcpp
-ARG LIBDAVE_SHA256_ARM64=024bb556da335c884471256bcb30e4871e19b0a63aaaf9eec9898f83d8e5f81c
-ARG LIBDAVE_SHA256_X64=096e2b4cb64f4c9a5551b954ff717a89db7c5fe94e901860c339dd98d6f2c15d
+# Stay on 1.2.x: libdave 1.3.0 dropped the recognized-user arguments of daveSessionProcessWelcome/ProcessProposals that
+# Discord.Net 3.20 still passes, so it rejects every MLS welcome and nobody can hear the bot.
+ARG LIBDAVE_RELEASE=v1.2.2%2Fcpp
+ARG LIBDAVE_SHA256_ARM64=8e33063ef1509b03e1e777aa3bf6e97bbecccc0b9e52cc92b14e6827aad3c3cd
+ARG LIBDAVE_SHA256_X64=e9688ba3a1b0908e5e7aa037f400a2f59c69c98677a83a857ed0f2849c338312
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends libopus0 libsodium23 libstdc++6 ffmpeg ca-certificates curl unzip; \
