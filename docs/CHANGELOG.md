@@ -4,6 +4,15 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.15 richer Members tabs
+
+- `_ServerStats`: rows show the member's Discord name; with several shown accounts each row gets a "main" / "twink" tag (plus the account's label when it isn't a profile link or a Steam ID). `Features_MembersTwink` is gone.
+- CS2 rows: a level ring, the Elo with a bar to the next level (`GameStats.FaceitLevelRange`), ADR and the last five results; an opened row renders `_Cs2Member` (lifetime numbers, form, every map, the member's saved FACEIT matches of 30 days, shown under their first account only).
+- `ParseCs2` keeps FACEIT's `Wins`, `Longest Win Streak`, `Current Win Streak`, `Recent Results`, `ADR`, the player's country, region and avatar, and per-map wins, K/D and headshots, for up to 8 maps (was 2). Older cached cards show the new numbers after their next refresh.
+- `ServerStats.Matches`: for CS2, the saved FACEIT matches of the shown members from the last 30 days.
+- Dota 2 and League of Legends rows open to the My games card (`_DotaMore`, top heroes and profile links; `_LolCard`) next to the match history.
+- Preview: richer FACEIT players with saved matches; Dota 2 cards are saved again on every start, since the real OpenDota doesn't know the made-up accounts.
+
 ## v0.2.14 CS2 Members tab, Dota 2 accounts without a card, member details
 
 - CS2 Members tab on `/game-features/{guild}/cs2`: `GetServerStatsQuery` with `StatsGame.Cs2` (already supported) is now shown through `_ServerStats`, listing the shown Steam accounts of sharing members that have a FACEIT card, highest Elo first; `ServerStats.Cs2Enabled` shows "CS2 stats are off" when `Faceit__ApiKey` isn't set.
