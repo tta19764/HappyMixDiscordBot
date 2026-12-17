@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.2.19 soundpad trim
+
+- Settings > Soundpad: picking an upload shows its waveform (Web Audio); drag the edges or the part to choose what to keep, limited to the longest clip, and listen before saving. The form sends `cutStart`/`cutEnd` (ms) and `FfmpegSoundCodec` applies them with `-ss`/`-t`. A saved sound's edit section can cut it shorter (`UpdateSoundCommand.Cut`, `ISoundpadStore.ReplaceAudioAsync`); only the cut audio is stored, so a cut can't be undone.
+- `FfmpegSoundCodec` reads uploads from a temp file instead of stdin, so MP4/MOV files with the index at the end convert.
+- The picture field is a tile with a live preview; the emoji field has a menu with the server's own emoji (`IServerEmotes`, from the gateway cache) and popular emoji. Server emoji show on the pads, falling back to the speaker icon when deleted.
+- No migration.
+
 ## v0.2.18 libdave 1.2.2
 
 - Soundpad audio was still silent after v0.2.17: libdave 1.3.0 dropped the recognized-user arguments of `daveSessionProcessWelcome` and `daveSessionProcessProposals`, which Discord.Net 3.20 still passes, so it knew only the bot and rejected every MLS welcome ("MLS welcome lists unrecognized user ID").
