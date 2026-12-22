@@ -96,7 +96,12 @@ export function SoundpadBlock({ data }: { data: HomeSoundpad }) {
   );
 }
 
-function SoundPicture({ sound }: { sound: HomeSound }): ReactNode {
+/** A sound's picture, emoji or the usual icon. */
+export function SoundPicture({
+  sound,
+}: {
+  sound: { id: string; hasPicture?: boolean; emoji?: string | null };
+}): ReactNode {
   const { server } = useServer();
   const image = 'size-6 shrink-0 rounded-control object-cover';
   if (sound.hasPicture)

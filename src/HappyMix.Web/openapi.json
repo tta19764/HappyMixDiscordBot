@@ -4002,6 +4002,239 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/settings/members": {
+      "get": {
+        "tags": [
+          "MemberChoices"
+        ],
+        "operationId": "getMemberChoices",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberChoicesList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/members/{memberId}/play": {
+      "put": {
+        "tags": [
+          "MemberChoices"
+        ],
+        "operationId": "setMemberPlay",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/members/{memberId}/stats": {
+      "put": {
+        "tags": [
+          "MemberChoices"
+        ],
+        "operationId": "setMemberStats",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatsChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatsChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatsChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}": {
       "get": {
         "tags": [
@@ -5448,6 +5681,437 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SoundpadJoined"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/soundpad/sounds": {
+      "get": {
+        "tags": [
+          "Sounds"
+        ],
+        "operationId": "getSounds",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoundList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sounds"
+        ],
+        "operationId": "addSound",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "File": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  },
+                  "Name": {
+                    "maxLength": 40,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "Price": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Volume": {
+                    "maximum": 200,
+                    "minimum": 10,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Emoji": {
+                    "maxLength": 64,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "Picture": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sound"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/soundpad/sounds/{soundId}": {
+      "put": {
+        "tags": [
+          "Sounds"
+        ],
+        "operationId": "saveSound",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "soundId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "maxLength": 40,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "Price": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Volume": {
+                    "maximum": 200,
+                    "minimum": 10,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Enabled": {
+                    "type": "boolean"
+                  },
+                  "Emoji": {
+                    "maxLength": 64,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "Picture": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  },
+                  "RemovePicture": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sound"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Sounds"
+        ],
+        "operationId": "deleteSound",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "soundId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/soundpad/test": {
+      "post": {
+        "tags": [
+          "Sounds"
+        ],
+        "operationId": "testVoice",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VoiceCheck"
+                  }
                 }
               }
             }
@@ -8664,6 +9328,10 @@
           }
         }
       },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
+      },
       "JoinRequestAnswer": {
         "required": [
           "approve"
@@ -8739,6 +9407,117 @@
           },
           "externalId": {
             "type": "string"
+          }
+        }
+      },
+      "MemberChoices": {
+        "required": [
+          "userId",
+          "showsPlay",
+          "usesSteam",
+          "usesDiscord",
+          "hiddenGames",
+          "sharesStats",
+          "steamAccounts",
+          "steamVerified",
+          "tellsGroups",
+          "hearsGroups",
+          "quietUntil",
+          "recorded",
+          "discordShows",
+          "problem"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "showsPlay": {
+            "type": "boolean"
+          },
+          "usesSteam": {
+            "type": "boolean"
+          },
+          "usesDiscord": {
+            "type": "boolean"
+          },
+          "hiddenGames": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sharesStats": {
+            "type": "boolean"
+          },
+          "steamAccounts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "steamVerified": {
+            "type": "boolean"
+          },
+          "tellsGroups": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hearsGroups": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quietUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "recorded": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RecordedGame"
+              }
+            ]
+          },
+          "discordShows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problem": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NotRecorded"
+              }
+            ]
+          }
+        }
+      },
+      "MemberChoicesList": {
+        "required": [
+          "members",
+          "canChange",
+          "readsStatuses"
+        ],
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberChoices"
+            }
+          },
+          "canChange": {
+            "type": "boolean"
+          },
+          "readsStatuses": {
+            "type": "boolean"
           }
         }
       },
@@ -9147,6 +9926,15 @@
             "format": "int32"
           }
         }
+      },
+      "NotRecorded": {
+        "enum": [
+          "turnedOff",
+          "discordOff",
+          "hidden",
+          "unknown",
+          null
+        ]
       },
       "OccurrenceStatus": {
         "enum": [
@@ -9716,6 +10504,25 @@
           }
         }
       },
+      "PlayChoice": {
+        "required": [
+          "showsPlay",
+          "usesSteam",
+          "usesDiscord"
+        ],
+        "type": "object",
+        "properties": {
+          "showsPlay": {
+            "type": "boolean"
+          },
+          "usesSteam": {
+            "type": "boolean"
+          },
+          "usesDiscord": {
+            "type": "boolean"
+          }
+        }
+      },
       "PollPurpose": {
         "enum": [
           "choice",
@@ -9863,6 +10670,35 @@
             "format": "date-time"
           },
           "end": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RecordedGame": {
+        "required": [
+          "name",
+          "fromSteam",
+          "fromDiscord",
+          "since",
+          "seen"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "fromSteam": {
+            "type": "boolean"
+          },
+          "fromDiscord": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seen": {
             "type": "string",
             "format": "date-time"
           }
@@ -10191,6 +11027,106 @@
           }
         }
       },
+      "Sound": {
+        "required": [
+          "id",
+          "guildId",
+          "name",
+          "price",
+          "volume",
+          "enabled",
+          "durationMs",
+          "createdBy",
+          "createdAt",
+          "plays"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "guildId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "volume": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "durationMs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdBy": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "plays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "emoji": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "hasPicture": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "SoundList": {
+        "required": [
+          "sounds",
+          "most",
+          "maxSeconds",
+          "canAdd",
+          "channel"
+        ],
+        "type": "object",
+        "properties": {
+          "sounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sound"
+            }
+          },
+          "most": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "canAdd": {
+            "type": "boolean"
+          },
+          "channel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SoundpadBan": {
         "required": [
           "userId",
@@ -10368,6 +11304,17 @@
           }
         }
       },
+      "StatsChoice": {
+        "required": [
+          "shares"
+        ],
+        "type": "object",
+        "properties": {
+          "shares": {
+            "type": "boolean"
+          }
+        }
+      },
       "StatsGame": {
         "enum": [
           "dota2",
@@ -10404,6 +11351,28 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "VoiceCheck": {
+        "required": [
+          "name",
+          "ok",
+          "detail"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -10928,6 +11897,9 @@
       "name": "Home"
     },
     {
+      "name": "MemberChoices"
+    },
+    {
       "name": "Server"
     },
     {
@@ -10938,6 +11910,9 @@
     },
     {
       "name": "Soundpad"
+    },
+    {
+      "name": "Sounds"
     },
     {
       "name": "Votes"

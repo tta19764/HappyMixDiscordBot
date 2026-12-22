@@ -108,6 +108,49 @@ test('a game gets its own teams, streams and stream order', async ({ page }) => 
   await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
 });
 
+test('a sound is added, changed and deleted', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  await page.getByRole('link', { name: /^Sounds and voice test/ }).click();
+  await page.getByRole('button', { name: 'Add a sound' }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('button', { name: 'Add', exact: true })).toBeDisabled();
+  await sheet
+    .getByLabel(/^Choose a sound file/)
+    .setInputFiles({ name: 'test clip.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from([1, 2, 3]) });
+  await expect(sheet.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('test clip');
+  await sheet.getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('button', { name: 'Change test clip' }).click();
+  await sheet.getByRole('textbox', { name: /^Price/ }).fill('0');
+  await sheet.getByRole('switch', { name: /^Can be played/ }).click();
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  const card = page.getByRole('listitem').filter({ hasText: 'test clip' });
+  await expect(card).toContainText('Free');
+  await expect(card).toContainText('Off');
+  await page.getByRole('button', { name: 'Change test clip' }).click();
+  await sheet.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('dialog', { name: 'Delete test clip?' }).getByRole('button', { name: 'Delete' }).click();
+  await expect(card).toHaveCount(0);
+  await fits(page);
+});
+
+test('members are filtered, and one opens with their choices', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${settings}/members`);
+  await page.getByRole('searchbox', { name: 'Find a member' }).fill('Oleh');
+  await page
+    .getByRole('button', { name: /Oleh Kovalenko/ })
+    .last()
+    .click();
+  const sheet = page.getByRole('dialog', { name: 'Oleh Kovalenko' });
+  await expect(sheet.getByRole('switch', { name: /^Shows what they play/ })).toBeVisible();
+  await expect(sheet.getByText('HappyMix records')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('searchbox', { name: 'Find a member' }).fill('nobody like this');
+  await expect(page.getByText('No members match.')).toBeVisible();
+  await fits(page);
+});
+
 for (const language of ['en', 'uk', 'ru'])
   test(`settings fit in ${language}`, async ({ page }) => {
     await signIn(page, 'oleh', language);

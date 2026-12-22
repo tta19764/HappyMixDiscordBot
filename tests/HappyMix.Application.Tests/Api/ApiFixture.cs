@@ -24,7 +24,7 @@ namespace HappyMix.Application.Tests.Api;
 /// <summary>The API in a test server with a temporary database and a made-up Discord: one server and four kinds of people.</summary>
 internal sealed class ApiFixture : IAsyncDisposable
 {
-    public const ulong Server = 100, OtherServer = 101, Member = 1, Admin = 2, Owner = 3, Outsider = 4, Organizer = 5;
+    public const ulong Server = 100, OtherServer = 101, Member = 1, Admin = 2, Owner = 3, Outsider = 4, Organizer = 5, OwnerAndAdmin = 6;
     public const string Base = "/api/v1/servers/100/";
 
     private readonly string folder = Path.Combine(Path.GetTempPath(), "HappyMix-tests", Guid.NewGuid().ToString("N"));
@@ -50,7 +50,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         {
             ["Storage:DatabasePath"] = Path.Combine(fixture.folder, "test.db"),
             ["Dashboard:NewSite"] = newSite,
-            ["Dashboard:OwnerIds:0"] = Owner.ToString(CultureInfo.InvariantCulture)
+            ["Dashboard:OwnerIds:0"] = Owner.ToString(CultureInfo.InvariantCulture),
+            ["Dashboard:OwnerIds:1"] = OwnerAndAdmin.ToString(CultureInfo.InvariantCulture)
         });
         builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
         builder.Services.AddControllersWithViews().AddHappyMixApi();
@@ -58,7 +59,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
-            .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice>().AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();
+            .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(new HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice { In = { [Admin] = 70 } }).AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {
             options.LoginPath = "/login";
@@ -111,7 +112,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         {
             lock (Lookups)
                 Lookups.Add((userId, fresh));
-            return Task.FromResult(guildId != Server || userId == Outsider ? null : new DashboardMember(Info, userId, userId == Admin, userId == Admin));
+            return Task.FromResult(guildId != Server || userId == Outsider ? null : new DashboardMember(Info, userId, userId is Admin or OwnerAndAdmin, userId is Admin or OwnerAndAdmin));
         }
 
         public async Task<IReadOnlyList<DashboardMember>> ListServersAsync(ulong userId, CancellationToken cancellationToken = default) =>
@@ -138,6 +139,11 @@ internal sealed class ApiFixture : IAsyncDisposable
 
         public Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
             Task.FromResult(new ServerPlaces([new(50, "general")], [new(60, "Captain", "#ff0000", true), new(61, "Above the bot", null, false)], "general"));
+
+        public Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new MemberStatuses(true, new Dictionary<ulong, MemberStatus> { [Member] = new(["Playing: Dota 2"], "Dota 2") }));
+
+        public bool IsEmoji(string? text) => text != "nonsense";
 
         public Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default) =>
             Task.FromResult<TextChannel?>(new(50, name));

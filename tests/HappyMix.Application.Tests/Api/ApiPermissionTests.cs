@@ -27,7 +27,7 @@ public sealed class ApiPermissionTests
         $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
 
     /// <summary>Reads for administrators only.</summary>
-    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi"];
+    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members"];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
@@ -41,6 +41,12 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "settings/shop/60", new { pricePerHour = 5 }, true),
         (HttpMethod.Put, "settings/soundpad/bans/1", new { reason = "" }, true),
         (HttpMethod.Delete, "settings/soundpad/bans/1", null, true),
+        (HttpMethod.Post, "settings/soundpad/sounds", (Func<HttpContent>)SoundForm, true),
+        (HttpMethod.Put, $"settings/soundpad/sounds/{Guid.Empty}", (Func<HttpContent>)SoundForm, true),
+        (HttpMethod.Delete, $"settings/soundpad/sounds/{Guid.Empty}", null, true),
+        (HttpMethod.Post, "settings/soundpad/test", null, true),
+        (HttpMethod.Put, "settings/members/1/play", new { showsPlay = true, usesSteam = true, usesDiscord = true }, true),
+        (HttpMethod.Put, "settings/members/1/stats", new { shares = true }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
         (HttpMethod.Post, "events", new { requestId = Guid.NewGuid(), people = new[] { "2" }, title = "", date = "2027-01-04", start = "20:00", end = "22:00", recurrence = "once" }, false),
         (HttpMethod.Post, $"events/{Guid.Empty}/dates/2026-12-24/confirm", null, false),
@@ -93,12 +99,18 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, $"groups/{Guid.Empty}/notifications/test", null, false)
     ];
 
+    /// <summary>Forms can be sent once, so each request makes its own.</summary>
+    private static MultipartFormDataContent SoundForm() => new()
+    {
+        { new ByteArrayContent([1, 2, 3]), "file", "horn.mp3" }, { new StringContent("Horn"), "name" }, { new StringContent("5"), "price" }, { new StringContent("100"), "volume" }
+    };
+
     private static T[] List<T>(params T[] items) => items;
 
     private static string Url(string path) => (Base + path).TrimEnd('/');
 
     private static Task<HttpResponseMessage> SendAsync(HttpClient client, HttpMethod method, string path, object? body) =>
-        client.SendAsync(new HttpRequestMessage(method, Url(path)) { Content = body is null ? null : JsonContent.Create(body) });
+        client.SendAsync(new HttpRequestMessage(method, Url(path)) { Content = body is Func<HttpContent> form ? form() : body is null ? null : JsonContent.Create(body) });
 
     private static async Task<string?> CodeAsync(HttpResponseMessage response) =>
         (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString();
@@ -169,7 +181,9 @@ public sealed class ApiPermissionTests
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);
-            Assert.Equal((path, allowed), (path, response.IsSuccessStatusCode));
+            // Only the bot's owners change someone else's choices, and these tests have no sound to change.
+            bool refused = allowed && (path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
+            Assert.Equal((path, allowed && !refused), (path, response.IsSuccessStatusCode));
             if (!allowed)
                 Assert.Equal("not-an-administrator", await CodeAsync(response));
         }

@@ -35,7 +35,7 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 /// <summary>Answers the API's questions about Discord from the live connection.</summary>
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
     PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock,
-    IOptions<DiscordOptions> discordOptions, NotificationChannels channels) : IDashboardDiscord
+    IOptions<DiscordOptions> discordOptions, NotificationChannels channels, IConfiguration configuration) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -99,6 +99,13 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
                     : "#" + role.Colors.PrimaryColor.RawValue.ToString("x6", System.Globalization.CultureInfo.InvariantCulture), CoinRoles.CanGive(guild, role))).ToArray(),
             guild.GetTextChannel(discordOptions.Value.AnnouncementChannelId)?.Name));
     }
+
+    public Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default) => Task.FromResult(new MemberStatuses(
+        LivePresenceWatcher.Enabled(configuration), (discord.GetGuild(guildId)?.Users ?? []).Where(user => user.Activities?.Count > 0).ToDictionary(user => user.Id,
+            user => new MemberStatus(user.Activities.Where(activity => activity.Type != ActivityType.CustomStatus).Select(activity => $"{activity.Type}: {activity.Name}").ToArray(),
+                LivePresenceWatcher.Playing(user)?.Name))));
+
+    public bool IsEmoji(string? text) => SoundEmoji.IsValid(text);
 
     public async Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default)
     {

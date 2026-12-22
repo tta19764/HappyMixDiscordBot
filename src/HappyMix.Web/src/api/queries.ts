@@ -30,6 +30,15 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'settings'],
       queryFn: async () => (await api.getSettings({ path, throwOnError: true })).data,
     }),
+    sounds: queryOptions({
+      queryKey: [...key, 'settings', 'sounds'],
+      queryFn: async () => (await api.getSounds({ path, throwOnError: true })).data,
+    }),
+    memberChoices: queryOptions({
+      queryKey: [...key, 'settings', 'members'],
+      queryFn: async () => (await api.getMemberChoices({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
     details: queryOptions({
       queryKey: [...key, 'details'],
       queryFn: async () => (await api.getServer({ path, throwOnError: true })).data,

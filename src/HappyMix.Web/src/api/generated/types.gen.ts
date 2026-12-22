@@ -616,6 +616,8 @@ export type HourSpan = {
     kind: HourKind;
 };
 
+export type IFormFile = Blob | File;
+
 export type JoinRequestAnswer = {
     approve: null | boolean;
 };
@@ -634,6 +636,29 @@ export type MediaMatch = {
     imageUrl: null | string;
     source: string;
     externalId: string;
+};
+
+export type MemberChoices = {
+    userId: string;
+    showsPlay: boolean;
+    usesSteam: boolean;
+    usesDiscord: boolean;
+    hiddenGames: number;
+    sharesStats: boolean;
+    steamAccounts: number;
+    steamVerified: boolean;
+    tellsGroups: number;
+    hearsGroups: number;
+    quietUntil: null | string;
+    recorded: null | RecordedGame;
+    discordShows: Array<string>;
+    problem: null | NotRecorded;
+};
+
+export type MemberChoicesList = {
+    members: Array<MemberChoices>;
+    canChange: boolean;
+    readsStatuses: boolean;
 };
 
 export type MyDays = {
@@ -717,6 +742,8 @@ export type NoticeList = {
     notices: Array<Notice>;
     unread: number;
 };
+
+export type NotRecorded = 'turnedOff' | 'discordOff' | 'hidden' | 'unknown';
 
 export type OccurrenceStatus = 'pending' | 'confirmed' | 'canceled';
 
@@ -844,6 +871,12 @@ export type PlanVotes = {
     coins: null | PlanVoteCoins;
 };
 
+export type PlayChoice = {
+    showsPlay: boolean;
+    usesSteam: boolean;
+    usesDiscord: boolean;
+};
+
 export type PollPurpose = 'choice' | 'buy' | 'play' | 'appeal';
 
 export type PollSuggestion = {
@@ -876,6 +909,14 @@ export type QuietPeriod = {
     id: string;
     start: string;
     end: string;
+};
+
+export type RecordedGame = {
+    name: string;
+    fromSteam: boolean;
+    fromDiscord: boolean;
+    since: string;
+    seen: string;
 };
 
 export type ServerDetails = {
@@ -952,6 +993,29 @@ export type ShopRole = {
     pricePerHour: number;
 };
 
+export type Sound = {
+    id: string;
+    guildId: string;
+    name: string;
+    price: number;
+    volume: number;
+    enabled: boolean;
+    durationMs: number;
+    createdBy: string;
+    createdAt: string;
+    plays: number;
+    emoji?: null | string;
+    hasPicture?: boolean;
+};
+
+export type SoundList = {
+    sounds: Array<Sound>;
+    most: number;
+    maxSeconds: number;
+    canAdd: boolean;
+    channel: null | string;
+};
+
 export type SoundpadBan = {
     userId: string;
     by: string;
@@ -995,6 +1059,10 @@ export type StatPick = {
     mostBy?: null | string;
 };
 
+export type StatsChoice = {
+    shares: boolean;
+};
+
 export type StatsGame = 'dota2' | 'cs2' | 'lol';
 
 export type StatValue = {
@@ -1005,6 +1073,12 @@ export type StatValue = {
 export type TextChannel = {
     id: string;
     name: string;
+};
+
+export type VoiceCheck = {
+    name: string;
+    ok: boolean;
+    detail: null | string;
 };
 
 export type VoiceDay = {
@@ -3093,6 +3167,109 @@ export type AnswerJoinRequestResponses = {
     204: unknown;
 };
 
+export type GetMemberChoicesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/members';
+};
+
+export type GetMemberChoicesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMemberChoicesError = GetMemberChoicesErrors[keyof GetMemberChoicesErrors];
+
+export type GetMemberChoicesResponses = {
+    /**
+     * OK
+     */
+    200: MemberChoicesList;
+};
+
+export type GetMemberChoicesResponse = GetMemberChoicesResponses[keyof GetMemberChoicesResponses];
+
+export type SetMemberPlayData = {
+    body: PlayChoice;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/members/{memberId}/play';
+};
+
+export type SetMemberPlayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SetMemberPlayError = SetMemberPlayErrors[keyof SetMemberPlayErrors];
+
+export type SetMemberPlayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetMemberStatsData = {
+    body: StatsChoice;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/members/{memberId}/stats';
+};
+
+export type SetMemberStatsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SetMemberStatsError = SetMemberStatsErrors[keyof SetMemberStatsErrors];
+
+export type SetMemberStatsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
 export type GetServerData = {
     body?: never;
     path: {
@@ -3853,6 +4030,208 @@ export type CallSoundpadBotResponses = {
 };
 
 export type CallSoundpadBotResponse = CallSoundpadBotResponses[keyof CallSoundpadBotResponses];
+
+export type GetSoundsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/sounds';
+};
+
+export type GetSoundsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetSoundsError = GetSoundsErrors[keyof GetSoundsErrors];
+
+export type GetSoundsResponses = {
+    /**
+     * OK
+     */
+    200: SoundList;
+};
+
+export type GetSoundsResponse = GetSoundsResponses[keyof GetSoundsResponses];
+
+export type AddSoundData = {
+    body: {
+        File?: IFormFile;
+        Name?: string;
+        Price?: number;
+        Volume?: number;
+        Emoji?: string;
+        Picture?: IFormFile;
+    };
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/sounds';
+};
+
+export type AddSoundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddSoundError = AddSoundErrors[keyof AddSoundErrors];
+
+export type AddSoundResponses = {
+    /**
+     * OK
+     */
+    200: Sound;
+};
+
+export type AddSoundResponse = AddSoundResponses[keyof AddSoundResponses];
+
+export type DeleteSoundData = {
+    body?: never;
+    path: {
+        guildId: string;
+        soundId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/sounds/{soundId}';
+};
+
+export type DeleteSoundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type DeleteSoundError = DeleteSoundErrors[keyof DeleteSoundErrors];
+
+export type DeleteSoundResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveSoundData = {
+    body: {
+        Name?: string;
+        Price?: number;
+        Volume?: number;
+        Enabled?: boolean;
+        Emoji?: string;
+        Picture?: IFormFile;
+        RemovePicture?: boolean;
+    };
+    path: {
+        guildId: string;
+        soundId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/sounds/{soundId}';
+};
+
+export type SaveSoundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveSoundError = SaveSoundErrors[keyof SaveSoundErrors];
+
+export type SaveSoundResponses = {
+    /**
+     * OK
+     */
+    200: Sound;
+};
+
+export type SaveSoundResponse = SaveSoundResponses[keyof SaveSoundResponses];
+
+export type TestVoiceData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/test';
+};
+
+export type TestVoiceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type TestVoiceError = TestVoiceErrors[keyof TestVoiceErrors];
+
+export type TestVoiceResponses = {
+    /**
+     * OK
+     */
+    200: Array<VoiceCheck>;
+};
+
+export type TestVoiceResponse = TestVoiceResponses[keyof TestVoiceResponses];
 
 export type GetVotesData = {
     body?: never;

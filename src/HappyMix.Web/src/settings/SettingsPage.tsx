@@ -8,6 +8,7 @@ import {
   type ServerSetting,
   saveSettings,
 } from '@/api/generated';
+import { AppLink } from '@/components/AppLink';
 import { GameIcon } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
@@ -28,10 +29,10 @@ const textKey = (key: string, end = '') =>
 
 const games = ['cs2', 'dota2'];
 
-/** Parts of a section that aren't here yet. */
-const older: Record<string, [TextKey, string]> = {
-  members: ['Cfg_OldMembers', '/members'],
-  soundpad: ['Cfg_OldSounds', '/soundpad#sounds'],
+/** Parts of a section with a page of their own. */
+const more: Record<string, [TextKey, TextKey, string]> = {
+  members: ['Mem_Title', 'Mem_Link', 'members'],
+  soundpad: ['Snd_Title', 'Snd_Link', 'sounds'],
 };
 
 export function SettingsPage() {
@@ -143,17 +144,17 @@ function Settings({ page }: { page: Page }) {
             {section === 'esports' && !search.trim() && <PostWeek unsaved={changed.length > 0} />}
             {section === 'coins' && !search.trim() && <Shop page={page} />}
             {section === 'soundpad' && !search.trim() && <Bans page={page} />}
-            {older[section] && !search.trim() && (
-              <a
-                href={`/settings/${server.id}${older[section][1]}`}
+            {more[section] && !search.trim() && (
+              <AppLink
+                href={`/app/servers/${server.id}/settings/${more[section][2]}`}
                 className="mt-2 flex min-h-11 items-center gap-3 border-border border-t pt-3 font-medium hover:underline"
               >
                 <span className="flex-1">
-                  {t(older[section][0])}
-                  <span className="block text-small font-normal text-text-subtle">{t('Cfg_Old')}</span>
+                  {t(more[section][0])}
+                  <span className="block text-small font-normal text-text-subtle">{t(more[section][1])}</span>
                 </span>
                 <Icon name="chevron" className="-rotate-90" />
-              </a>
+              </AppLink>
             )}
           </Card>
         ))}

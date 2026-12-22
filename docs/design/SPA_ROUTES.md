@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 77 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 85 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -228,8 +228,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/logs/{guildId}/export` | GET | `DashboardLogs.ExportLogs` |  |
 | [ ] | `/logs/{guildId}/rows` | GET | `DashboardLogs.LogRows` |  |
 | [ ] | `/member-settings/{guildId}` | GET | `DashboardMemberSettings.OldMemberSettings` |  |
-| [ ] | `/member-settings/{guildId}/{userId}/play` | POST | `DashboardMemberSettings.SetMemberPlay` |  |
-| [ ] | `/member-settings/{guildId}/{userId}/stats` | POST | `DashboardMemberSettings.SetMemberStats` |  |
+| [x] | `/member-settings/{guildId}/{userId}/play` | POST | `DashboardMemberSettings.SetMemberPlay` | `PUT settings/members/{memberId}/play` |
+| [x] | `/member-settings/{guildId}/{userId}/stats` | POST | `DashboardMemberSettings.SetMemberStats` | `PUT settings/members/{memberId}/stats` |
 | [ ] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` |  |
 | [ ] | `/newcomers/{guildId}/invite` | POST | `DashboardNewcomers.TemporaryInvite` |  |
 | [ ] | `/newcomers/{guildId}/{userId}/{decision}` | POST | `DashboardNewcomers.DecideNewcomer` |  |
@@ -239,15 +239,15 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/settings/{guildId}/coins` | POST | `DashboardCoins.SaveCoinSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/coins/shop` | POST | `DashboardCoins.SaveShopRole` | `PUT settings/shop/{roleId}` |
 | [x] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` | `POST settings/esports/week` |
-| [ ] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` |  |
+| [x] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` | `GET settings/members` |
 | [ ] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` |  |
 | [x] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` | `PATCH settings` |
-| [ ] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` |  |
+| [x] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` | `GET settings/soundpad/sounds` |
 | [x] | `/settings/{guildId}/soundpad` | POST | `DashboardSoundpad.SaveSoundpadSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/soundpad/bans` | POST | `DashboardSoundpad.BanFromSoundpad` | `PUT settings/soundpad/bans/{userId}` |
 | [x] | `/settings/{guildId}/soundpad/bans/{userId}/remove` | POST | `DashboardSoundpad.UnbanFromSoundpad` | `DELETE settings/soundpad/bans/{userId}` |
-| [ ] | `/settings/{guildId}/soundpad/sounds` | POST | `DashboardSoundpad.AddSound` |  |
-| [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}` | POST | `DashboardSoundpad.UpdateSound` |  |
-| [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}/delete` | POST | `DashboardSoundpad.DeleteSound` |  |
-| [ ] | `/settings/{guildId}/soundpad/test` | POST | `DashboardSoundpad.TestSoundpadVoice` |  |
+| [x] | `/settings/{guildId}/soundpad/sounds` | POST | `DashboardSoundpad.AddSound` | `POST settings/soundpad/sounds` |
+| [x] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}` | POST | `DashboardSoundpad.UpdateSound` | `PUT settings/soundpad/sounds/{soundId}` |
+| [x] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}/delete` | POST | `DashboardSoundpad.DeleteSound` | `DELETE settings/soundpad/sounds/{soundId}` |
+| [x] | `/settings/{guildId}/soundpad/test` | POST | `DashboardSoundpad.TestSoundpadVoice` | `POST settings/soundpad/test` |
 | [x] | `/settings/{guildId}/teams` | GET | `DashboardSettings.SearchTeams` | `GET settings/{game}/teams` |

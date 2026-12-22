@@ -1013,8 +1013,6 @@
   <data name="App_Cfg_esports_weeklyCs_Hint" xml:space="preserve"><value>Матчи команд, за которыми вы следите.</value></data>
   <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 в еженедельной публикации</value></data>
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчи команд, за которыми вы следите.</value></data>
-  <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Звуки и проверка голоса</value></data>
-  <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Настройки каждого участника</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одно из значений недопустимо. Ничего не сохранено. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="App_Cfg_Shop" xml:space="preserve"><value>Роли в магазине</value></data>
   <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Участники арендуют их за монеты по часам. Изменения здесь сохраняются сразу.</value></data>
@@ -1111,6 +1109,97 @@
   <data name="App_Cfg_WeekPosted" xml:space="preserve"><value>Опубликовано: {0}.</value></data>
   <data name="App_Cfg_WeekNothing" xml:space="preserve"><value>Нечего публиковать: на этой неделе нет матчей или канала.</value></data>
   <data name="App_Cfg_WeekSaveFirst" xml:space="preserve"><value>Сначала сохраните изменения.</value></data>
+  <data name="App_Snd_Title" xml:space="preserve"><value>Звуки и проверка голоса</value></data>
+  <data name="App_Snd_Link" xml:space="preserve"><value>Добавьте звуки, измените цены и проверьте, слышно ли бота.</value></data>
+  <data name="App_Snd_Lead" xml:space="preserve"><value>Звуки для саундпада: {0} из {1}.</value></data>
+  <data name="App_Snd_Add" xml:space="preserve"><value>Добавить звук</value></data>
+  <data name="App_Snd_AddShort" xml:space="preserve"><value>Добавить</value></data>
+  <data name="App_Snd_Added" xml:space="preserve"><value>Звук добавлен.</value></data>
+  <data name="App_Snd_Empty" xml:space="preserve"><value>Звуков пока нет</value></data>
+  <data name="App_Snd_EmptyBody" xml:space="preserve"><value>Добавьте первый: короткую запись, которую друзья захотят включить в голосовом канале.</value></data>
+  <data name="App_Snd_NoConverter" xml:space="preserve"><value>Новые звуки нельзя добавить: там, где работает бот, не установлен ffmpeg.</value></data>
+  <data name="App_Snd_Off" xml:space="preserve"><value>Выключен</value></data>
+  <data name="App_Snd_Free" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="App_Snd_Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="App_Snd_Plays" xml:space="preserve"><value>проигрываний: {0}</value></data>
+  <data name="App_Snd_Listen" xml:space="preserve"><value>Прослушать: {0}</value></data>
+  <data name="App_Snd_Stop" xml:space="preserve"><value>Остановить: {0}</value></data>
+  <data name="App_Snd_Edit" xml:space="preserve"><value>Изменить: {0}</value></data>
+  <data name="App_Snd_File" xml:space="preserve"><value>Выберите звуковой файл или перетащите его сюда</value></data>
+  <data name="App_Snd_FileHint" xml:space="preserve"><value>До 8 МБ. Всё после {0} секунд обрезается.</value></data>
+  <data name="App_Snd_TooBig" xml:space="preserve"><value>Файл слишком большой: до {0} МБ.</value></data>
+  <data name="App_Snd_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Snd_Price" xml:space="preserve"><value>Цена в монетах</value></data>
+  <data name="App_Snd_PriceHint" xml:space="preserve"><value>0 — бесплатно.</value></data>
+  <data name="App_Snd_Volume" xml:space="preserve"><value>Громкость: {0}%</value></data>
+  <data name="App_Snd_VolumeHint" xml:space="preserve"><value>100% — громкость самого файла.</value></data>
+  <data name="App_Snd_Emoji" xml:space="preserve"><value>Эмодзи на кнопке в Discord</value></data>
+  <data name="App_Snd_EmojiHint" xml:space="preserve"><value>Любой эмодзи или эмодзи сервера вида &lt;:name:id&gt;.</value></data>
+  <data name="App_Snd_Picture" xml:space="preserve"><value>Картинка для сайта</value></data>
+  <data name="App_Snd_PictureHint" xml:space="preserve"><value>PNG, JPEG, GIF или WebP, до 1 МБ.</value></data>
+  <data name="App_Snd_PictureKeep" xml:space="preserve"><value>Оставить текущую картинку</value></data>
+  <data name="App_Snd_On" xml:space="preserve"><value>Можно включать</value></data>
+  <data name="App_Snd_OnHint" xml:space="preserve"><value>Если выключить, участники его не видят, но здесь он остаётся.</value></data>
+  <data name="App_Snd_Saving" xml:space="preserve"><value>Сохраняем…</value></data>
+  <data name="App_Snd_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="App_Snd_Deleted" xml:space="preserve"><value>Удалено: {0}.</value></data>
+  <data name="App_Snd_DeleteAsk" xml:space="preserve"><value>Удалить {0}?</value></data>
+  <data name="App_Snd_DeleteBody" xml:space="preserve"><value>Звук и его картинка исчезнут навсегда. Чтобы скрыть на время, просто выключите его.</value></data>
+  <data name="App_Snd_Test" xml:space="preserve"><value>Проверка голоса</value></data>
+  <data name="App_Snd_TestLead" xml:space="preserve"><value>Сначала зайдите в голосовой канал. Бот присоединится и включит короткий сигнал.</value></data>
+  <data name="App_Snd_InChannel" xml:space="preserve"><value>Сейчас бот в канале {0}.</value></data>
+  <data name="App_Snd_TestStart" xml:space="preserve"><value>Начать проверку</value></data>
+  <data name="App_Snd_Testing" xml:space="preserve"><value>Проверяем…</value></data>
+  <data name="App_Snd_CheckJoin" xml:space="preserve"><value>Заходит в ваш голосовой канал</value></data>
+  <data name="App_Snd_CheckPlay" xml:space="preserve"><value>Проигрывает звук</value></data>
+  <data name="App_Snd_CheckLibrary" xml:space="preserve"><value>Аудиобиблиотека {0}</value></data>
+  <data name="App_Snd_CheckOk" xml:space="preserve"><value>работает</value></data>
+  <data name="App_Snd_CheckBad" xml:space="preserve"><value>не работает</value></data>
+  <data name="App_Mem_Title" xml:space="preserve"><value>Личные настройки участников</value></data>
+  <data name="App_Mem_Link" xml:space="preserve"><value>Посмотрите, чем делится каждый участник и почему игра не записана.</value></data>
+  <data name="App_Mem_Lead" xml:space="preserve"><value>Чем каждый участник делится о своих играх и что сейчас видят Discord и HappyMix.</value></data>
+  <data name="App_Mem_Filter" xml:space="preserve"><value>Какие участники</value></data>
+  <data name="App_Mem_Filter_all" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Mem_Filter_playing" xml:space="preserve"><value>Играют</value></data>
+  <data name="App_Mem_Filter_problem" xml:space="preserve"><value>Не записано</value></data>
+  <data name="App_Mem_Filter_off" xml:space="preserve"><value>Что-то выключено</value></data>
+  <data name="App_Mem_Search" xml:space="preserve"><value>Найти участника</value></data>
+  <data name="App_Mem_None" xml:space="preserve"><value>Таких участников нет.</value></data>
+  <data name="App_Mem_NoStatuses" xml:space="preserve"><value>HappyMix нельзя читать статусы Discord, поэтому игры приходят только из Steam.</value></data>
+  <data name="App_Mem_Plays" xml:space="preserve"><value>Играет: {0}</value></data>
+  <data name="App_Mem_TurnedOff" xml:space="preserve"><value>Выключено: {0}</value></data>
+  <data name="App_Mem_AllOn" xml:space="preserve"><value>Всё включено</value></data>
+  <data name="App_Mem_NotRecorded" xml:space="preserve"><value>Не записано</value></data>
+  <data name="App_Mem_Play" xml:space="preserve"><value>Показывает, во что играет</value></data>
+  <data name="App_Mem_PlayHint" xml:space="preserve"><value>Серверу и выбранным группам.</value></data>
+  <data name="App_Mem_FromSteam" xml:space="preserve"><value>Игры из Steam</value></data>
+  <data name="App_Mem_FromDiscord" xml:space="preserve"><value>Игры из статуса Discord</value></data>
+  <data name="App_Mem_Stats" xml:space="preserve"><value>Делится игровой статистикой</value></data>
+  <data name="App_Mem_StatsAsk" xml:space="preserve"><value>Выключить статистику: {0}?</value></data>
+  <data name="App_Mem_StatsAction" xml:space="preserve"><value>Выключить и удалить</value></data>
+  <data name="App_Mem_StatsBody" xml:space="preserve"><value>Сохранённая статистика и матчи будут удалены, как и когда участник выключает это сам.</value></data>
+  <data name="App_Mem_DiscordShows" xml:space="preserve"><value>Discord показывает</value></data>
+  <data name="App_Mem_Records" xml:space="preserve"><value>HappyMix записывает</value></data>
+  <data name="App_Mem_RecordsNow" xml:space="preserve"><value>{0}, источник: {1}, начало: {2}</value></data>
+  <data name="App_Mem_Nothing" xml:space="preserve"><value>Ничего</value></data>
+  <data name="App_Mem_Steam" xml:space="preserve"><value>Аккаунты Steam</value></data>
+  <data name="App_Mem_NoSteam" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Mem_SteamVerified" xml:space="preserve"><value>{0}, подтверждено</value></data>
+  <data name="App_Mem_SteamPlain" xml:space="preserve"><value>{0}, не подтверждено</value></data>
+  <data name="App_Mem_HiddenGames" xml:space="preserve"><value>Игры, которые просили не учитывать</value></data>
+  <data name="App_Mem_Groups" xml:space="preserve"><value>Вживую в группах</value></data>
+  <data name="App_Mem_GroupsCount" xml:space="preserve"><value>Видят: {0}, получает от: {1}</value></data>
+  <data name="App_Mem_Quiet" xml:space="preserve"><value>Тихое время</value></data>
+  <data name="App_Mem_QuietUntil" xml:space="preserve"><value>До {0}</value></data>
+  <data name="App_Mem_QuietNo" xml:space="preserve"><value>Не сейчас</value></data>
+  <data name="App_Mem_WhyOff" xml:space="preserve"><value>Игра не записана: участник не показывает, во что играет.</value></data>
+  <data name="App_Mem_WhyDiscord" xml:space="preserve"><value>Игра не записана: участник выключил статус Discord.</value></data>
+  <data name="App_Mem_WhyHidden" xml:space="preserve"><value>Игра не записана: участник просил её не учитывать.</value></data>
+  <data name="App_Mem_WhyUnknown" xml:space="preserve"><value>Discord показывает игру, которая ещё не записана. Если через 5 минут ничего не изменится, проверьте журналы.</value></data>
+  <data name="App_Mem_Saved" xml:space="preserve"><value>Сохранено: {0}.</value></data>
+  <data name="App_Mem_OwnerNote" xml:space="preserve"><value>Вы владелец бота, поэтому можете это менять. Каждое изменение записывается в журналы.</value></data>
+  <data name="App_Mem_ViewNote" xml:space="preserve"><value>Менять это для других может только владелец бота.</value></data>
+  <data name="App_Mem_Everything" xml:space="preserve"><value>Всё, что хранится об участнике</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

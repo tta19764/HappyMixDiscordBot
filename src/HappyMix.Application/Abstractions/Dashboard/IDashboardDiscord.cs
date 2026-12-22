@@ -30,7 +30,6 @@ public sealed record GroupChannelPosts(bool Enabled, ulong? ChannelId, string La
 
 public sealed record GroupChannelState(GroupChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
 
-/// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
 /// <param name="CanGive">HappyMix may give it to people: it is below HappyMix's own role and no app manages it.</param>
 public sealed record ServerRole(ulong Id, string Name, string? Color, bool CanGive);
 
@@ -39,6 +38,14 @@ public sealed record ServerRole(ulong Id, string Name, string? Color, bool CanGi
 /// <param name="DefaultChannel">The bot's own announcement channel, when it is in this server.</param>
 public sealed record ServerPlaces(IReadOnlyList<TextChannel> Channels, IReadOnlyList<ServerRole> Roles, string? DefaultChannel);
 
+/// <param name="Shows">What their Discord status says, as Discord lists it.</param>
+/// <param name="Game">The game in it, if there is one.</param>
+public sealed record MemberStatus(IReadOnlyList<string> Shows, string? Game);
+
+/// <param name="Read">HappyMix may read statuses; without it there are none.</param>
+public sealed record MemberStatuses(bool Read, IReadOnlyDictionary<ulong, MemberStatus> Members);
+
+/// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
 public interface IDashboardDiscord
 {
     /// <summary>Servers where both HappyMix and the person are members, by name.</summary>
@@ -75,6 +82,12 @@ public interface IDashboardDiscord
 
     /// <summary>A text channel with this name, made when there is none yet; null when Discord refuses.</summary>
     Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default);
+
+    /// <summary>What members' Discord statuses say right now.</summary>
+    Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>Whether Discord can show the text as an emoji; empty text counts too.</summary>
+    bool IsEmoji(string? text);
 
     /// <summary>The person's Discord roles in the server.</summary>
     Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
