@@ -67,8 +67,13 @@ test('what one plays can be hidden and shown again', async ({ page }) => {
   await show.click();
   await expect(show).not.toBeChecked();
   await expect(main.getByRole('switch', { name: /From Steam/ })).toBeDisabled();
+  // The switch turns at once; leaving before it is saved would keep it off for the next run.
+  const saved = page.waitForResponse(
+    (answer) => answer.request().method() === 'PUT' && answer.url().endsWith('/me/play'),
+  );
   await show.click();
   await expect(show).toBeChecked();
+  expect((await saved).ok()).toBe(true);
   expect(await fits(page)).toBe(true);
 });
 
