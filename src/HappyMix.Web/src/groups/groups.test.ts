@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import type { GroupCard, GroupMatch } from '@/api/generated';
+import { frame, move, place } from './crop';
 import { marked } from './GamesTab';
 import { findGroups } from './GroupsPage';
 import { together } from './stats';
@@ -63,4 +64,15 @@ test('games together are added up', () => {
   expect(total.pairs[0]).toEqual({ first: '1', second: '2', games: 2, wins: 2 });
   expect(total.picks[0]).toMatchObject({ name: 'Axe', games: 3, mostBy: '1' });
   expect(together([])).toMatchObject({ won: 0, streak: 0, seconds: 0, picks: [], pairs: [] });
+});
+
+test('a picture always covers its frame', () => {
+  const tall = { width: 600, height: 1200 };
+  const middle = { zoom: 1, x: 0.5, y: 0.5 };
+  expect(place(tall, middle)).toEqual({ left: 0, top: -900, width: 1200, height: 2400 });
+  // It has no room to the sides, and stops at its edge.
+  expect(move(tall, middle, 300, 180)).toEqual({ zoom: 1, x: 0.5, y: 0.4 });
+  const end = move(tall, { ...middle, zoom: 2 }, -9999, -9999);
+  const at = place(tall, end);
+  expect([at.left + at.width, at.top + at.height]).toEqual([frame.width, frame.height]);
 });

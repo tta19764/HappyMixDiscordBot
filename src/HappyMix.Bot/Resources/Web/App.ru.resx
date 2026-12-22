@@ -829,6 +829,82 @@
   <data name="App_Watch_NoticeAtHint" xml:space="preserve"><value>Пусто: когда выйдет.</value></data>
   <data name="App_Watch_Remove" xml:space="preserve"><value>Убрать</value></data>
   <data name="App_Stat_FullTeam" xml:space="preserve"><value>Полная команда</value></data>
+  <data name="App_Tag_games" xml:space="preserve"><value>Игры</value></data>
+  <data name="App_Tag_series" xml:space="preserve"><value>Сериалы</value></data>
+  <data name="App_Tag_films" xml:space="preserve"><value>Фильмы</value></data>
+  <data name="App_Tag_anime" xml:space="preserve"><value>Аниме</value></data>
+  <data name="App_Note_Title" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="App_Note_PostsGo" xml:space="preserve"><value>Сообщения этой группы приходят в #{0}.</value></data>
+  <data name="App_Note_NoPosts" xml:space="preserve"><value>Для этой группы ничего не публикуется в Discord.</value></data>
+  <data name="App_Note_WhoChanges" xml:space="preserve"><value>Изменить это может {0}.</value></data>
+  <data name="App_Note_Mine" xml:space="preserve"><value>Сообщения мне</value></data>
+  <data name="App_Note_MineLead" xml:space="preserve"><value>Личные сообщения от HappyMix в Discord. Только вы видите и меняете это.</value></data>
+  <data name="App_Note_Reminders" xml:space="preserve"><value>Напоминания о событиях</value></data>
+  <data name="App_Note_RemindersHint" xml:space="preserve"><value>Для событий, на которые вы идёте.</value></data>
+  <data name="App_Note_Off" xml:space="preserve"><value>Выключено</value></data>
+  <data name="App_Note_Before" xml:space="preserve"><value>за {0} мин</value></data>
+  <data name="App_Note_Default" xml:space="preserve"><value>за {0} мин (обычно)</value></data>
+  <data name="App_Note_Events" xml:space="preserve"><value>Новые события и изменения</value></data>
+  <data name="App_Note_EventsHint" xml:space="preserve"><value>Когда событие планируют, переносят или отменяют.</value></data>
+  <data name="App_Note_Votes" xml:space="preserve"><value>Новые голосования</value></data>
+  <data name="App_Note_VotesHint" xml:space="preserve"><value>Они также видны под колокольчиком на сайте.</value></data>
+  <data name="App_Note_Requests" xml:space="preserve"><value>Запросы на вступление</value></data>
+  <data name="App_Note_RequestsHint" xml:space="preserve"><value>Когда кто-то просит принять его.</value></data>
+  <data name="App_Note_Playing" xml:space="preserve"><value>Кто-то начал играть</value></data>
+  <data name="App_Note_PlayingHint" xml:space="preserve"><value>Когда участник запускает одну из игр группы.</value></data>
+  <data name="App_Note_Episodes" xml:space="preserve"><value>Новые серии</value></data>
+  <data name="App_Note_EpisodesHint" xml:space="preserve"><value>Где вам о них сообщать. Для всех ваших групп.</value></data>
+  <data name="App_Note_InChannel" xml:space="preserve"><value>В канале группы</value></data>
+  <data name="App_Note_Private" xml:space="preserve"><value>Личное сообщение</value></data>
+  <data name="App_Note_Posts" xml:space="preserve"><value>Сообщения в Discord</value></data>
+  <data name="App_Note_Channel" xml:space="preserve"><value>Канал</value></data>
+  <data name="App_Note_ChannelHint" xml:space="preserve"><value>В списке только каналы, где HappyMix может писать.</value></data>
+  <data name="App_Note_DontPost" xml:space="preserve"><value>Не публиковать</value></data>
+  <data name="App_Note_LostChannel" xml:space="preserve"><value>Канал, которого уже нет</value></data>
+  <data name="App_Note_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="App_Note_Test" xml:space="preserve"><value>Отправить пробное сообщение</value></data>
+  <data name="App_Note_DoneTest" xml:space="preserve"><value>Отправлено. Проверьте канал.</value></data>
+  <data name="App_Note_PostRemindersHint" xml:space="preserve"><value>Перед началом события.</value></data>
+  <data name="App_Note_Updates" xml:space="preserve"><value>Изменения событий</value></data>
+  <data name="App_Note_UpdatesHint" xml:space="preserve"><value>Новые, перенесённые, подтверждённые и отменённые события.</value></data>
+  <data name="App_Note_PostVotesHint" xml:space="preserve"><value>Когда голосование начинается и заканчивается.</value></data>
+  <data name="App_Note_PostEpisodesHint" xml:space="preserve"><value>Для названий из списка просмотра.</value></data>
+  <data name="App_Note_PostPlayingHint" xml:space="preserve"><value>Только об участниках, которые этим делятся.</value></data>
+  <data name="App_Note_Results" xml:space="preserve"><value>Результаты игр</value></data>
+  <data name="App_Note_ResultsHint" xml:space="preserve"><value>Игры, в которые играли двое или больше участников.</value></data>
+  <data name="App_Note_Weekly" xml:space="preserve"><value>Итоги недели</value></data>
+  <data name="App_Note_WeeklyHint" xml:space="preserve"><value>По понедельникам: игры, победы и лучший игрок.</value></data>
+  <data name="App_Set_About" xml:space="preserve"><value>О группе</value></data>
+  <data name="App_Set_Picture" xml:space="preserve"><value>Картинка</value></data>
+  <data name="App_Set_Joining" xml:space="preserve"><value>Вступление</value></data>
+  <data name="App_Set_Close" xml:space="preserve"><value>Закрыть группу</value></data>
+  <data name="App_Set_NameHint" xml:space="preserve"><value>Также название роли в Discord. Его нельзя изменить.</value></data>
+  <data name="App_Set_AboutHint" xml:space="preserve"><value>Видно в списке и на странице группы. Осталось символов: {0}.</value></data>
+  <data name="App_Set_Tags" xml:space="preserve"><value>Теги</value></data>
+  <data name="App_Set_TagsHint" xml:space="preserve"><value>Первые четыре также решают, что предлагают голосования. До {0} тегов.</value></data>
+  <data name="App_Set_TagOwn" xml:space="preserve"><value>Свой тег</value></data>
+  <data name="App_Set_TagRemove" xml:space="preserve"><value>Убрать тег {0}</value></data>
+  <data name="App_Set_Choose" xml:space="preserve"><value>Выбрать картинку</value></data>
+  <data name="App_Set_Drop" xml:space="preserve"><value>Перетащите картинку сюда или выберите</value></data>
+  <data name="App_Set_DropHint" xml:space="preserve"><value>Любой размер. Вы выберете, какую часть показать.</value></data>
+  <data name="App_Set_Another" xml:space="preserve"><value>Выбрать другую</value></data>
+  <data name="App_Set_Keep" xml:space="preserve"><value>Оставить прежнюю</value></data>
+  <data name="App_Set_NotPicture" xml:space="preserve"><value>Не удалось открыть этот файл как картинку.</value></data>
+  <data name="App_Set_MoveHint" xml:space="preserve"><value>Перетаскивайте картинку или используйте стрелки, чтобы выбрать видимую часть.</value></data>
+  <data name="App_Set_Zoom" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="App_Set_OnPage" xml:space="preserve"><value>На странице группы</value></data>
+  <data name="App_Set_InList" xml:space="preserve"><value>В списке</value></data>
+  <data name="App_Set_InMenu" xml:space="preserve"><value>В меню</value></data>
+  <data name="App_Set_Unsaved" xml:space="preserve"><value>Есть несохранённые изменения.</value></data>
+  <data name="App_Set_Discard" xml:space="preserve"><value>Отменить изменения</value></data>
+  <data name="App_Set_LeaveTitle" xml:space="preserve"><value>Выйти без сохранения?</value></data>
+  <data name="App_Set_LeaveBody" xml:space="preserve"><value>Ваши изменения этой группы будут потеряны.</value></data>
+  <data name="App_Set_LeaveAction" xml:space="preserve"><value>Выйти</value></data>
+  <data name="App_Set_CloseHint" xml:space="preserve"><value>Удаляет группу, её список просмотра и роль в Discord для всех. Это нельзя отменить.</value></data>
+  <data name="App_Set_CloseAction" xml:space="preserve"><value>Закрыть группу</value></data>
+  <data name="App_Set_CloseTitle" xml:space="preserve"><value>Закрыть {0}?</value></data>
+  <data name="App_Set_CloseType" xml:space="preserve"><value>Введите {0} для подтверждения</value></data>
+  <data name="App_Set_DoneClosed" xml:space="preserve"><value>Группа {0} закрыта.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

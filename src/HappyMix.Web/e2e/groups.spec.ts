@@ -91,6 +91,15 @@ function statsPage() {
   };
 }
 
+/** Pictures for looking at, when SHOTS names a folder. */
+async function shot(page: Page, name: string) {
+  if (process.env.SHOTS)
+    await page.screenshot({
+      path: `${process.env.SHOTS}/${name}-${test.info().project.name}.png`,
+      animations: 'disabled',
+    });
+}
+
 const withStats = (page: Page) =>
   page.route('**/api/v1/**/groups/*/stats', (route) => route.fulfill({ json: statsPage() }));
 
@@ -102,8 +111,7 @@ test('stats show cards, a table and whole matches', async ({ page }) => {
   await expect(main.getByText('2 won, 1 lost')).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Top heroes' })).toHaveCount(2);
   await expect(main.getByText('Not sharing:')).toBeVisible();
-  if (process.env.SHOTS)
-    await page.screenshot({ path: `${process.env.SHOTS}/stats-${test.info().project.name}.png`, fullPage: true });
+  await shot(page, 'stats');
 
   await main
     .getByRole('radio', { name: '7 days' })
@@ -127,6 +135,104 @@ test('stats show cards, a table and whole matches', async ({ page }) => {
   await expect(names.first()).toContainText('Oleh');
   await main.getByRole('button', { name: 'KDA' }).click();
   await expect(names.first()).not.toContainText('Oleh');
-  if (process.env.SHOTS)
-    await page.screenshot({ path: `${process.env.SHOTS}/table-${test.info().project.name}.png`, fullPage: true });
+  await shot(page, 'table');
+});
+
+test('a group is made, set up and closed', async ({ page }) => {
+  await signIn(page);
+  const name = `Test ${Date.now()}`;
+  await page.goto(groups);
+  await page.getByRole('main').getByRole('button', { name: 'New group' }).first().click();
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Create' }).click();
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Settings', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Anime' }).click();
+  await page.getByLabel('Your own tag').fill('Co-op');
+  await page.getByLabel('Your own tag').press('Enter');
+  const picture = await page.evaluate(() => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 900, height: 900 });
+    const context = canvas.getContext('2d');
+    for (const [index, color] of ['#c8553d', '#588b8b', '#f28f3b'].entries()) {
+      if (context) context.fillStyle = color;
+      context?.fillRect(0, index * 300, 900, 300);
+    }
+    return canvas.toDataURL('image/png').split(',')[1] ?? '';
+  });
+  await page
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'picture.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
+  await page.getByLabel('Zoom').fill('150');
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'settings');
+
+  // Leaving asks first.
+  await page.getByRole('link', { name: 'Members', exact: true }).last().click();
+  await expect(page.getByText('Leave without saving?')).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
+  await expect(page.getByRole('main').locator('img[src*="/image?v="]').first()).toBeVisible();
+  await expect(page.getByRole('main').getByText('co-op').first()).toBeVisible();
+
+  await page.getByRole('button', { name: 'Close the group' }).last().click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('button', { name: 'Close the group' })).toBeDisabled();
+  await sheet.getByRole('textbox').fill(name);
+  await sheet.getByRole('button', { name: 'Close the group' }).click();
+  await expect(page).toHaveURL(/\/groups$/);
+  await expect(page.getByRole('main').getByText(name)).toHaveCount(0);
+});
+
+test('messages are chosen and kept', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${dota}/notifications`);
+  const votes = page.getByRole('switch', { name: /^New votes/ }).first();
+  const before = await votes.isChecked();
+  await shot(page, 'notifications');
+  expect(await fits(page)).toBe(true);
+  const saved = page.waitForResponse((response) => response.request().method() === 'PUT');
+  await votes.click();
+  expect((await saved).ok()).toBe(true);
+  await page.reload();
+  await expect(votes).toBeChecked({ checked: !before });
+  const back = page.waitForResponse((response) => response.request().method() === 'PUT');
+  await votes.click();
+  expect((await back).ok()).toBe(true);
+});
+
+test('a title is added, watched with undo and removed', async ({ page }) => {
+  await signIn(page);
+  const title = `Test ${Date.now()}`;
+  await page.goto(`${groups}/264889cd-175f-4133-a907-a368060b442c/watchlist`);
+  await page.getByRole('button', { name: 'Add a title' }).click();
+  await page.getByRole('searchbox').fill(title);
+  await page.getByRole('dialog').getByRole('button', { name: title }).last().click();
+  const card = page.getByRole('main').getByRole('listitem').filter({ hasText: title });
+  await card.getByRole('button', { name: 'Start watching' }).click();
+  await page
+    .getByRole('radio', { name: 'Watching' })
+    .or(page.getByRole('button', { name: 'Watching' }))
+    .first()
+    .click();
+  await card.getByRole('button', { name: 'Watched episode 1' }).click();
+  await expect(card.getByRole('button', { name: 'Watched episode 2' })).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).first().click();
+  await expect(card.getByRole('button', { name: 'Watched episode 1' })).toBeVisible();
+  await card.getByRole('button', { name: `Edit ${title}` }).click();
+  await shot(page, 'watch');
+  await page.getByRole('dialog').getByRole('button', { name: 'Remove' }).click();
+  await expect(card).toHaveCount(0);
+});
+
+test('each tab of a group opens', async ({ page }) => {
+  await signIn(page);
+  for (const tab of ['', '/plan', '/members', '/games', '/notifications', '/settings']) {
+    await page.goto(dota + tab);
+    await expect(page.getByRole('heading', { level: 1, name: 'Dota squad' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeVisible();
+    expect(await fits(page)).toBe(true);
+    await shot(page, `tab${tab.replace('/', '-')}`);
+  }
 });

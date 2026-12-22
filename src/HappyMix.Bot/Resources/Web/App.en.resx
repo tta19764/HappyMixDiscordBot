@@ -829,6 +829,82 @@
   <data name="App_Watch_NoticeAtHint" xml:space="preserve"><value>Empty: when it comes out.</value></data>
   <data name="App_Watch_Remove" xml:space="preserve"><value>Remove</value></data>
   <data name="App_Stat_FullTeam" xml:space="preserve"><value>Full team</value></data>
+  <data name="App_Tag_games" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Tag_series" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Tag_films" xml:space="preserve"><value>Films</value></data>
+  <data name="App_Tag_anime" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Note_Title" xml:space="preserve"><value>Notifications</value></data>
+  <data name="App_Note_PostsGo" xml:space="preserve"><value>Posts for this group go to #{0}.</value></data>
+  <data name="App_Note_NoPosts" xml:space="preserve"><value>Nothing is posted in Discord for this group.</value></data>
+  <data name="App_Note_WhoChanges" xml:space="preserve"><value>{0} can change that.</value></data>
+  <data name="App_Note_Mine" xml:space="preserve"><value>Messages to me</value></data>
+  <data name="App_Note_MineLead" xml:space="preserve"><value>Private messages from HappyMix in Discord. Only you see and change these.</value></data>
+  <data name="App_Note_Reminders" xml:space="preserve"><value>Event reminders</value></data>
+  <data name="App_Note_RemindersHint" xml:space="preserve"><value>For events you are going to.</value></data>
+  <data name="App_Note_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="App_Note_Before" xml:space="preserve"><value>{0} min before</value></data>
+  <data name="App_Note_Default" xml:space="preserve"><value>{0} min before (usual)</value></data>
+  <data name="App_Note_Events" xml:space="preserve"><value>New events and changes</value></data>
+  <data name="App_Note_EventsHint" xml:space="preserve"><value>When an event is planned, moved or cancelled.</value></data>
+  <data name="App_Note_Votes" xml:space="preserve"><value>New votes</value></data>
+  <data name="App_Note_VotesHint" xml:space="preserve"><value>They also show under the bell on this site.</value></data>
+  <data name="App_Note_Requests" xml:space="preserve"><value>Requests to join</value></data>
+  <data name="App_Note_RequestsHint" xml:space="preserve"><value>When someone asks to join.</value></data>
+  <data name="App_Note_Playing" xml:space="preserve"><value>Someone starts playing</value></data>
+  <data name="App_Note_PlayingHint" xml:space="preserve"><value>When a member starts one of the group’s games.</value></data>
+  <data name="App_Note_Episodes" xml:space="preserve"><value>New episodes</value></data>
+  <data name="App_Note_EpisodesHint" xml:space="preserve"><value>Where you hear about them. For all your groups.</value></data>
+  <data name="App_Note_InChannel" xml:space="preserve"><value>In the group’s channel</value></data>
+  <data name="App_Note_Private" xml:space="preserve"><value>Private message</value></data>
+  <data name="App_Note_Posts" xml:space="preserve"><value>Posts in Discord</value></data>
+  <data name="App_Note_Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="App_Note_ChannelHint" xml:space="preserve"><value>Only channels HappyMix can write in are listed.</value></data>
+  <data name="App_Note_DontPost" xml:space="preserve"><value>Don’t post</value></data>
+  <data name="App_Note_LostChannel" xml:space="preserve"><value>A channel that is gone</value></data>
+  <data name="App_Note_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="App_Note_Test" xml:space="preserve"><value>Send a test message</value></data>
+  <data name="App_Note_DoneTest" xml:space="preserve"><value>Sent. Look in the channel.</value></data>
+  <data name="App_Note_PostRemindersHint" xml:space="preserve"><value>Before an event starts.</value></data>
+  <data name="App_Note_Updates" xml:space="preserve"><value>Event changes</value></data>
+  <data name="App_Note_UpdatesHint" xml:space="preserve"><value>New, moved, confirmed and cancelled events.</value></data>
+  <data name="App_Note_PostVotesHint" xml:space="preserve"><value>When a vote starts and ends.</value></data>
+  <data name="App_Note_PostEpisodesHint" xml:space="preserve"><value>For titles on the watchlist.</value></data>
+  <data name="App_Note_PostPlayingHint" xml:space="preserve"><value>Only members who share it.</value></data>
+  <data name="App_Note_Results" xml:space="preserve"><value>Game results</value></data>
+  <data name="App_Note_ResultsHint" xml:space="preserve"><value>Games two or more members played together.</value></data>
+  <data name="App_Note_Weekly" xml:space="preserve"><value>Weekly summary</value></data>
+  <data name="App_Note_WeeklyHint" xml:space="preserve"><value>On Mondays: games, wins and the best player.</value></data>
+  <data name="App_Set_About" xml:space="preserve"><value>About</value></data>
+  <data name="App_Set_Picture" xml:space="preserve"><value>Picture</value></data>
+  <data name="App_Set_Joining" xml:space="preserve"><value>Joining</value></data>
+  <data name="App_Set_Close" xml:space="preserve"><value>Close the group</value></data>
+  <data name="App_Set_NameHint" xml:space="preserve"><value>Also the name of the Discord role. It can’t be changed.</value></data>
+  <data name="App_Set_AboutHint" xml:space="preserve"><value>Shown in the list and on the group’s page. {0} characters left.</value></data>
+  <data name="App_Set_Tags" xml:space="preserve"><value>Tags</value></data>
+  <data name="App_Set_TagsHint" xml:space="preserve"><value>The first four also decide what votes suggest. Up to {0} tags.</value></data>
+  <data name="App_Set_TagOwn" xml:space="preserve"><value>Your own tag</value></data>
+  <data name="App_Set_TagRemove" xml:space="preserve"><value>Remove the tag {0}</value></data>
+  <data name="App_Set_Choose" xml:space="preserve"><value>Choose a picture</value></data>
+  <data name="App_Set_Drop" xml:space="preserve"><value>Drop a picture here, or choose one</value></data>
+  <data name="App_Set_DropHint" xml:space="preserve"><value>Any size. You choose the part that shows.</value></data>
+  <data name="App_Set_Another" xml:space="preserve"><value>Choose another</value></data>
+  <data name="App_Set_Keep" xml:space="preserve"><value>Keep the old one</value></data>
+  <data name="App_Set_NotPicture" xml:space="preserve"><value>That file isn’t a picture we can open.</value></data>
+  <data name="App_Set_MoveHint" xml:space="preserve"><value>Drag the picture, or use the arrow keys, to choose the part that shows.</value></data>
+  <data name="App_Set_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="App_Set_OnPage" xml:space="preserve"><value>On the group’s page</value></data>
+  <data name="App_Set_InList" xml:space="preserve"><value>In the list</value></data>
+  <data name="App_Set_InMenu" xml:space="preserve"><value>In the menu</value></data>
+  <data name="App_Set_Unsaved" xml:space="preserve"><value>You have unsaved changes.</value></data>
+  <data name="App_Set_Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="App_Set_LeaveTitle" xml:space="preserve"><value>Leave without saving?</value></data>
+  <data name="App_Set_LeaveBody" xml:space="preserve"><value>Your changes to this group will be lost.</value></data>
+  <data name="App_Set_LeaveAction" xml:space="preserve"><value>Leave</value></data>
+  <data name="App_Set_CloseHint" xml:space="preserve"><value>Deletes the group, its watchlist and its Discord role for everyone. This can’t be undone.</value></data>
+  <data name="App_Set_CloseAction" xml:space="preserve"><value>Close the group</value></data>
+  <data name="App_Set_CloseTitle" xml:space="preserve"><value>Close {0}?</value></data>
+  <data name="App_Set_CloseType" xml:space="preserve"><value>Type {0} to confirm</value></data>
+  <data name="App_Set_DoneClosed" xml:space="preserve"><value>{0} is closed.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type GroupPage as Group, setGroupSharing } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { colorOf } from '@/components/Avatar';
@@ -15,9 +15,11 @@ import { useServer } from '@/shell/ServerContext';
 import { GamesTab } from './GamesTab';
 import { isMine, JoinButton, Tags } from './GroupsPage';
 import { MembersTab } from './MembersTab';
+import { NotificationsTab } from './NotificationsTab';
 import { Overview } from './Overview';
 import { PlanTab } from './PlanTab';
 import { Toggle, useGroupChange } from './parts';
+import { SettingsPage } from './SettingsPage';
 import { StatsTab } from './StatsTab';
 import { type GroupTab, GroupTile, groupHref, groupImage } from './tile';
 import { WatchlistTab } from './WatchlistTab';
@@ -29,11 +31,16 @@ const tabs: [GroupTab | undefined, TextKey][] = [
   ['games', 'Area_Games'],
   ['watchlist', 'Watch_Title'],
   ['stats', 'Stat_Title'],
+  ['notifications', 'Note_Title'],
 ];
 
 /** The watchlist is for groups that watch things, stats for games that have them. */
 const available = (group: Group, tab: GroupTab | undefined) =>
-  tab === 'watchlist' ? group.hasWatchlist : tab === 'stats' ? group.statsGames.length > 0 : true;
+  tab === 'watchlist'
+    ? group.hasWatchlist
+    : tab === 'stats'
+      ? group.statsGames.length > 0
+      : tab !== 'notifications' || isMine(group) || group.canManage;
 
 export function GroupPage({ groupId, tab }: { groupId: string; tab: string | undefined }) {
   const t = useText();
@@ -174,11 +181,20 @@ function Tabs({ group, tab }: { group: Group; tab: string | undefined }) {
     games: group.canManage ? group.suggestions.length : 0,
   };
   const open = tab === 'settings' && !group.canManage ? undefined : tab;
+  const bar = useRef<HTMLElement>(null);
+  // On a phone the open tab may be past the edge.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it moves when another tab opens.
+  useEffect(() => {
+    const current = bar.current?.querySelector<HTMLElement>('[aria-current=page]');
+    if (bar.current && current)
+      bar.current.scrollLeft = current.offsetLeft - (bar.current.clientWidth - current.clientWidth) / 2;
+  }, [open]);
   return (
     <>
       <nav
+        ref={bar}
         aria-label={group.name}
-        className="no-scrollbar mt-5 mb-6 flex overflow-x-auto border-b border-border max-md:-mx-4 max-md:px-2"
+        className="no-scrollbar relative mt-5 mb-6 flex overflow-x-auto border-b border-border max-md:-mx-4 max-md:px-2"
       >
         {tabs
           .filter(([key]) => available(group, key))
@@ -227,6 +243,10 @@ function Tab({ group, tab }: { group: Group; tab: string | undefined }) {
       return <WatchlistTab group={group} />;
     case 'stats':
       return <StatsTab group={group} />;
+    case 'notifications':
+      return <NotificationsTab group={group} />;
+    case 'settings':
+      return <SettingsPage group={group} />;
     default:
       return <Overview group={group} />;
   }

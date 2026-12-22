@@ -221,13 +221,18 @@ function GroupCard({ group }: { group: Group }) {
   );
 }
 
+/** Built-in tags are kept in English and shown in the reader's language. */
+export const tagName = (t: ReturnType<typeof useText>, tag: string) =>
+  ['games', 'series', 'films', 'anime'].includes(tag) ? t(`Tag_${tag}` as TextKey) : tag;
+
 export function Tags({ tags, children }: { tags: string[]; children?: ReactNode }) {
+  const t = useText();
   if (tags.length === 0 && !children) return null;
   return (
     <p className="flex flex-wrap gap-1.5">
       {children}
       {tags.map((tag) => (
-        <Badge key={tag}>{tag}</Badge>
+        <Badge key={tag}>{tagName(t, tag)}</Badge>
       ))}
     </p>
   );
