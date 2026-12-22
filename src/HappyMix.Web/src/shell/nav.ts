@@ -52,7 +52,7 @@ export const areas = (server: string): Area[] => [
       { label: 'Features_Title', icon: 'trophy', href: `/game-features/${server}` },
       { label: 'Esports_Title', icon: 'shield', href: `/esports/${server}` },
       { label: 'GameNews_Title', icon: 'news', href: `/game-news/${server}` },
-      { label: 'Clips_Title', icon: 'clips', href: `/clips/${server}` },
+      { label: 'Clips_Title', icon: 'clips', href: `${homeHref(server)}/clips` },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const areas = (server: string): Area[] => [
       { label: 'Members_Title', icon: 'server', href: `${homeHref(server)}/people` },
       { label: 'Lb_Title', icon: 'leaderboard', href: `${homeHref(server)}/leaderboard` },
       { label: 'Coins_Title', icon: 'coin', href: `/coins/${server}` },
-      { label: 'Soundpad_Title', icon: 'sound', href: `/soundpad/${server}` },
+      { label: 'Soundpad_Title', icon: 'sound', href: `${homeHref(server)}/soundpad` },
     ],
   },
   {

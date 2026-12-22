@@ -134,8 +134,22 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<IReadOnlyList<VisibleChannel>> ChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<VisibleChannel>>([new(50, "general", false), new(70, "Lobby", true)]);
 
+        /// <summary>Administrators see clips of every channel, the others of channel 50.</summary>
         public Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyCollection<ulong>?>([]);
+            Task.FromResult<IReadOnlyCollection<ulong>?>(viewerId == Admin ? null : [50]);
+
+        public Task<IReadOnlyList<TextChannel>> ClipPostChannelsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<TextChannel>>([new TextChannel(50, "general")]);
+
+        public Task<HappyMix.Application.Abstractions.Clips.ClipRepost> PostClipAsync(HappyMix.Application.Abstractions.Clips.OutplayedClip clip, ulong channelId, ulong userId,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(channelId == 50 ? HappyMix.Application.Abstractions.Clips.ClipRepost.Posted : HappyMix.Application.Abstractions.Clips.ClipRepost.NotAllowed);
+
+        public Task<bool> DeleteClipMessageAsync(HappyMix.Application.Abstractions.Clips.OutplayedClip clip, CancellationToken cancellationToken = default) => Task.FromResult(false);
+
+        public bool ScansClips(ulong guildId) => false;
+
+        public void StartClipScan(ulong guildId) { }
 
         public Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<TextChannel>>([new TextChannel(900, "votes")]);

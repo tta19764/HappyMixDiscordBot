@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   addSound,
   deleteSound,
@@ -19,6 +19,7 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { BackLink, Empty, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { usePlayer } from '@/soundpad/usePlayer';
 import { EmojiPicker } from './EmojiPicker';
 
 const refresh = [['settings'], ['home']];
@@ -126,27 +127,6 @@ function SoundCard({
       </IconButton>
     </Card>
   );
-}
-
-/** Plays one sound at a time in the browser, not in Discord. */
-function usePlayer() {
-  const { server } = useServer();
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState<string>();
-  useEffect(() => () => audio.current?.pause(), []);
-  return {
-    playing,
-    toggle(id: string) {
-      audio.current?.pause();
-      if (playing === id) return setPlaying(undefined);
-      const next = new Audio(`/soundpad/${server.id}/sounds/${id}.ogg`);
-      const stop = () => setPlaying((now) => (audio.current === next ? undefined : now));
-      next.addEventListener('ended', stop);
-      audio.current = next;
-      setPlaying(id);
-      next.play().catch(stop);
-    },
-  };
 }
 
 function SoundSheet({

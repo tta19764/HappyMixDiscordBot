@@ -151,6 +151,58 @@ export type CleanupResult = {
     skipped: number;
 };
 
+export type ClipAuthor = {
+    userId: string;
+    count: number;
+};
+
+export type ClipFavoriteInput = {
+    server: boolean;
+    favorite: boolean;
+};
+
+export type ClipGame = {
+    game: string;
+    name: string;
+    count: number;
+    imageUrl?: null | string;
+};
+
+export type ClipItem = {
+    id: string;
+    game: string;
+    gameName: string;
+    gameImageUrl: null | string;
+    authorId: string;
+    postedAt: string;
+    url: string;
+    messageUrl: string;
+    videoUrl: null | string;
+    imageUrl: null | string;
+    lengthSeconds: null | number;
+    favorite: boolean;
+    mine: boolean;
+};
+
+export type ClipPage = {
+    games: Array<ClipGame>;
+    authors: Array<ClipAuthor>;
+    clips: Array<ClipItem>;
+    total: number;
+    hasMore: boolean;
+    scanning: boolean;
+};
+
+export type ClipPostInput = {
+    channelId: string;
+};
+
+export type ClipRemoved = {
+    messageDeleted: boolean;
+};
+
+export type ClipView = 'all' | 'favorites' | 'mine' | 'myFavorites';
+
 export type CurrencyChoice = {
     currency: InventoryCurrency;
 };
@@ -1526,6 +1578,30 @@ export type NotRecorded = 'turnedOff' | 'discordOff' | 'hidden' | 'unknown';
 
 export type OccurrenceStatus = 'pending' | 'confirmed' | 'canceled';
 
+export type PadPlay = {
+    userId: string;
+    sound: null | string;
+    price: number;
+    at: string;
+    played: boolean;
+};
+
+export type PadRules = {
+    cooldownSeconds: number;
+    mustBeInChannel: boolean;
+    idleMinutes: null | number;
+};
+
+export type PadSound = {
+    id: string;
+    name: string;
+    price: number;
+    emoji: null | string;
+    hasPicture: boolean;
+    durationMs: number;
+    plays: number;
+};
+
 export type PendingLinkRequest = {
     id: string;
     createdAt: string;
@@ -1967,6 +2043,24 @@ export type SoundpadBanInput = {
 
 export type SoundpadJoined = {
     channel: string;
+};
+
+export type SoundpadPage = {
+    enabled: boolean;
+    banned: boolean;
+    banReason: null | string;
+    step: HomeSoundpadStep;
+    channel: null | string;
+    listeners: number;
+    playing: null | string;
+    queued: number;
+    callPrice: number;
+    cooldownLeft: number;
+    maySendAway: boolean;
+    coins: null | number;
+    rules: PadRules;
+    sounds: Array<PadSound>;
+    recent: Array<PadPlay>;
 };
 
 export type SoundQueued = {
@@ -3169,6 +3263,261 @@ export type GetLimitsResponses = {
 };
 
 export type GetLimitsResponse = GetLimitsResponses[keyof GetLimitsResponses];
+
+export type GetClipsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        view?: ClipView;
+        game?: string;
+        author?: null | string;
+        from?: string;
+        to?: string;
+        oldest?: boolean;
+        page?: number;
+    };
+    url: '/api/v1/servers/{guildId}/clips';
+};
+
+export type GetClipsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetClipsError = GetClipsErrors[keyof GetClipsErrors];
+
+export type GetClipsResponses = {
+    /**
+     * OK
+     */
+    200: ClipPage;
+};
+
+export type GetClipsResponse = GetClipsResponses[keyof GetClipsResponses];
+
+export type DeleteClipData = {
+    body?: never;
+    path: {
+        guildId: string;
+        clipId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/{clipId}';
+};
+
+export type DeleteClipErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type DeleteClipError = DeleteClipErrors[keyof DeleteClipErrors];
+
+export type DeleteClipResponses = {
+    /**
+     * OK
+     */
+    200: ClipRemoved;
+};
+
+export type DeleteClipResponse = DeleteClipResponses[keyof DeleteClipResponses];
+
+export type GetClipData = {
+    body?: never;
+    path: {
+        guildId: string;
+        clipId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/{clipId}';
+};
+
+export type GetClipErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetClipError = GetClipErrors[keyof GetClipErrors];
+
+export type GetClipResponses = {
+    /**
+     * OK
+     */
+    200: ClipItem;
+};
+
+export type GetClipResponse = GetClipResponses[keyof GetClipResponses];
+
+export type MarkClipData = {
+    body: ClipFavoriteInput;
+    path: {
+        guildId: string;
+        clipId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/{clipId}/favorite';
+};
+
+export type MarkClipErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type MarkClipError = MarkClipErrors[keyof MarkClipErrors];
+
+export type MarkClipResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetClipChannelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/channels';
+};
+
+export type GetClipChannelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetClipChannelsError = GetClipChannelsErrors[keyof GetClipChannelsErrors];
+
+export type GetClipChannelsResponses = {
+    /**
+     * OK
+     */
+    200: Array<TextChannel>;
+};
+
+export type GetClipChannelsResponse = GetClipChannelsResponses[keyof GetClipChannelsResponses];
+
+export type PostClipData = {
+    body: ClipPostInput;
+    path: {
+        guildId: string;
+        clipId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/{clipId}/posts';
+};
+
+export type PostClipErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostClipError = PostClipErrors[keyof PostClipErrors];
+
+export type PostClipResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ScanClipsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/clips/scan';
+};
+
+export type ScanClipsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type ScanClipsError = ScanClipsErrors[keyof ScanClipsErrors];
+
+export type ScanClipsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetEventsData = {
     body?: never;
@@ -7330,6 +7679,78 @@ export type BanFromSoundpadErrors = {
 export type BanFromSoundpadError = BanFromSoundpadErrors[keyof BanFromSoundpadErrors];
 
 export type BanFromSoundpadResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetSoundpadData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/soundpad';
+};
+
+export type GetSoundpadErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetSoundpadError = GetSoundpadErrors[keyof GetSoundpadErrors];
+
+export type GetSoundpadResponses = {
+    /**
+     * OK
+     */
+    200: SoundpadPage;
+};
+
+export type GetSoundpadResponse = GetSoundpadResponses[keyof GetSoundpadResponses];
+
+export type SendSoundpadBotAwayData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/soundpad/leave';
+};
+
+export type SendSoundpadBotAwayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SendSoundpadBotAwayError = SendSoundpadBotAwayErrors[keyof SendSoundpadBotAwayErrors];
+
+export type SendSoundpadBotAwayResponses = {
     /**
      * No Content
      */

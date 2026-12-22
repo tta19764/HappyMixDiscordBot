@@ -81,6 +81,21 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
             .ToArray();
     }
 
+    public async Task<ClipEntry?> FindAsync(ulong guildId, string clipId, ulong viewerId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        string guild = Id(guildId), viewer = Id(viewerId);
+        return (await db.Database.SqlQuery<ClipRow>($"""
+            SELECT o.*,
+                EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {Server}) AS Favorite,
+                EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {viewer}) AS MyFavorite,
+                (SELECT a.ImageUrl FROM ClipGameArt a WHERE a.Game = o.Game) AS GameImageUrl
+            FROM OutplayedClips o WHERE o.GuildId = {guild} AND o.ClipId = {clipId} AND o.Removed = 0 AND o.Gone = 0
+            """).ToListAsync(cancellationToken)).Select(Entry).FirstOrDefault();
+    }
+
+    private static ClipEntry Entry(ClipRow row) => new(Clip(row), row.Favorite == 1, row.MyFavorite == 1, row.GameImageUrl);
+
     public async Task<(IReadOnlyList<ClipEntry> Clips, int Total)> ListAsync(ulong guildId, ClipFilter filter, string? game, int skip, int take,
         CancellationToken cancellationToken = default)
     {
@@ -109,7 +124,7 @@ internal sealed class SqliteClipStore(IDbContextFactory<HappyMixDbContext> facto
                 AND ({since} IS NULL OR o.PostedUtc >= {since}) AND ({until} IS NULL OR o.PostedUtc < {until})
                 AND ({favoriteOf} IS NULL OR EXISTS (SELECT 1 FROM ClipFavorites f WHERE f.GuildId = o.GuildId AND f.ClipId = o.ClipId AND f.UserId = {favoriteOf})) AND ({game} IS NULL OR o.Game = {game})
             """).ToListAsync(cancellationToken);
-        return (rows.Select(row => new ClipEntry(Clip(row), row.Favorite == 1, row.MyFavorite == 1, row.GameImageUrl)).ToArray(), (int)total.FirstOrDefault());
+        return (rows.Select(Entry).ToArray(), (int)total.FirstOrDefault());
     }
 
     public async Task SetFavoriteAsync(ulong guildId, string clipId, ulong userId, bool favorite, CancellationToken cancellationToken = default)

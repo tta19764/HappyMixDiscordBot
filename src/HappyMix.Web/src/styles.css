@@ -277,6 +277,10 @@
     transition: width 250ms ease-out;
   }
 
+  .sound-bar {
+    animation: sound-bar 700ms ease-in-out infinite alternate;
+  }
+
   .page-in {
     animation: page-in 120ms ease-out;
   }
@@ -289,6 +293,11 @@
 @keyframes bar-in {
   from {
     transform: scaleX(0);
+  }
+}
+@keyframes sound-bar {
+  from {
+    transform: scaleY(0.25);
   }
 }
 @keyframes page-in {

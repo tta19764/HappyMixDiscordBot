@@ -13,9 +13,6 @@ namespace HappyMix.Bot.Services;
 /// <summary>A text channel a clip can be posted in.</summary>
 public sealed record ClipChannel(ulong Id, string Name);
 
-/// <summary>How posting a clip in a channel went.</summary>
-public enum ClipRepost { Posted, NotAllowed, TooSoon, Failed }
-
 /// <summary>
 /// Puts Outplayed clip links posted in any text channel or thread into the clip library, takes them out when the
 /// message is deleted, deletes a clip's message when an administrator removes the clip, and on request reads back

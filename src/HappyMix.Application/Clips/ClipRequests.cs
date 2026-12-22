@@ -140,7 +140,8 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGam
         var clip = await store.GetAsync(command.GuildId, command.ClipId, cancellationToken);
         if (clip is not null)
             await store.RemoveAsync(command.GuildId, command.ClipId, cancellationToken);
-        return clip;
+        // A plain null would count as a failure.
+        return Result.Success<OutplayedClip?>(clip);
     }
 
     public async Task<Result<ClipCheckRun>> Handle(CheckClipsCommand command, CancellationToken cancellationToken)
@@ -172,8 +173,8 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGam
     }
 
     public async Task<Result<OutplayedClip?>> Handle(GetClipQuery query, CancellationToken cancellationToken) =>
-        await store.GetAsync(query.GuildId, query.ClipId, cancellationToken) is { } clip
-            && (query.Channels is null || query.Channels.Contains(clip.ViewChannelId)) ? clip : null;
+        Result.Success(await store.GetAsync(query.GuildId, query.ClipId, cancellationToken) is { } clip
+            && (query.Channels is null || query.Channels.Contains(clip.ViewChannelId)) ? clip : null);
 
     public async Task<Result<ClipLibrary>> Handle(GetClipLibraryQuery query, CancellationToken cancellationToken)
     {

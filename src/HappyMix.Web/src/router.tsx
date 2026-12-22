@@ -20,6 +20,8 @@ import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
 import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
+import { ClipsPage } from './clips/ClipsPage';
+import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
 import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
@@ -40,6 +42,7 @@ import { MembersPage } from './server/MembersPage';
 import { type Board, boards } from './server/ranking';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
+import { SoundpadPage } from './soundpad/SoundpadPage';
 
 const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   component: Outlet,
@@ -212,6 +215,13 @@ const inventory = createRoute({
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
   component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
 });
+const clips = createRoute({
+  getParentRoute: () => server,
+  path: 'clips/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): ClipChoice => readClipChoice(search),
+  component: () => <ClipsPage tab={clips.useParams().tab} choice={clips.useSearch()} />,
+});
+const soundpad = createRoute({ getParentRoute: () => server, path: 'soundpad', component: SoundpadPage });
 const theirInventory = createRoute({
   getParentRoute: () => server,
   path: 'people/$memberId/inventory/{-$tab}',
@@ -309,6 +319,8 @@ export const createAppRouter = (queries: QueryClient) =>
         me,
         myGames,
         inventory,
+        clips,
+        soundpad,
         theirInventory,
       ]),
     ]),

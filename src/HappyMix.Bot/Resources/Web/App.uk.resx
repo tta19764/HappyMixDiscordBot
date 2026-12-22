@@ -2105,6 +2105,111 @@
   <data name="App_Ppl_Messages_few" xml:space="preserve"><value>{0} повідомлення</value></data>
   <data name="App_Ppl_Messages_many" xml:space="preserve"><value>{0} повідомлень</value></data>
   <data name="App_Ppl_Messages_other" xml:space="preserve"><value>{0} повідомлення</value></data>
+  <data name="App_Clp_Lead" xml:space="preserve"><value>Ігрові моменти з каналів цього сервера. Дивіться їх тут і зберігайте найкращі.</value></data>
+  <data name="App_Clp_Favorites" xml:space="preserve"><value>Улюблені сервера</value></data>
+  <data name="App_Clp_MyClips" xml:space="preserve"><value>Мої кліпи</value></data>
+  <data name="App_Clp_MyFavorites" xml:space="preserve"><value>Мої улюблені</value></data>
+  <data name="App_Clp_Mine" xml:space="preserve"><value>Моє</value></data>
+  <data name="App_Clp_Server" xml:space="preserve"><value>Сервера</value></data>
+  <data name="App_Clp_MineHint" xml:space="preserve"><value>Зберегти в моїх улюблених</value></data>
+  <data name="App_Clp_ServerHint" xml:space="preserve"><value>Зберегти в улюблених сервера, для всіх</value></data>
+  <data name="App_Clp_More" xml:space="preserve"><value>Більше про цей кліп</value></data>
+  <data name="App_Clp_Post" xml:space="preserve"><value>Опублікувати в каналі</value></data>
+  <data name="App_Clp_PostLead" xml:space="preserve"><value>HappyMix опублікує там посилання на кліп і напише, хто поділився.</value></data>
+  <data name="App_Clp_PostIn" xml:space="preserve"><value>Опублікувати в {0}</value></data>
+  <data name="App_Clp_PickChannel" xml:space="preserve"><value>Виберіть канал</value></data>
+  <data name="App_Clp_FindChannel" xml:space="preserve"><value>Знайти канал</value></data>
+  <data name="App_Clp_NoChannels" xml:space="preserve"><value>Немає каналу, де можете писати і ви, і HappyMix.</value></data>
+  <data name="App_Clp_Posted" xml:space="preserve"><value>Опубліковано в {0}.</value></data>
+  <data name="App_Clp_Outplayed" xml:space="preserve"><value>Відкрити на Outplayed</value></data>
+  <data name="App_Clp_Message" xml:space="preserve"><value>Відкрити повідомлення в Discord</value></data>
+  <data name="App_Clp_Delete" xml:space="preserve"><value>Видалити кліп</value></data>
+  <data name="App_Clp_DeleteAsk" xml:space="preserve"><value>Видалити цей кліп?</value></data>
+  <data name="App_Clp_DeleteBody" xml:space="preserve"><value>Кліп зникне з бібліотеки для всіх, а його повідомлення в Discord буде видалено, якщо HappyMix має на це право. Відео залишиться на Outplayed.</value></data>
+  <data name="App_Clp_Deleted" xml:space="preserve"><value>Кліп видалено.</value></data>
+  <data name="App_Clp_DeletedOnly" xml:space="preserve"><value>Кліп видалено. HappyMix не зміг видалити його повідомлення в Discord.</value></data>
+  <data name="App_Clp_Missing" xml:space="preserve"><value>Цього кліпу тут немає</value></data>
+  <data name="App_Clp_MissingBody" xml:space="preserve"><value>Його видалили або опублікували в каналі, який ви не можете відкрити.</value></data>
+  <data name="App_Clp_Watch" xml:space="preserve"><value>Дивитися на Outplayed</value></data>
+  <data name="App_Clp_NoMatch" xml:space="preserve"><value>Жоден кліп не підходить під ці фільтри</value></data>
+  <data name="App_Clp_Clear" xml:space="preserve"><value>Скинути фільтри</value></data>
+  <data name="App_Clp_Empty_all" xml:space="preserve"><value>Кліпів ще немає</value></data>
+  <data name="App_Clp_EmptyBody_all" xml:space="preserve"><value>Опублікуйте посилання Outplayed у будь-якому каналі, і воно з’явиться тут.</value></data>
+  <data name="App_Clp_Empty_favorites" xml:space="preserve"><value>У сервера ще немає улюблених</value></data>
+  <data name="App_Clp_EmptyBody_favorites" xml:space="preserve"><value>Натисніть кнопку з кубком під кліпом, щоб зберегти його тут для всіх.</value></data>
+  <data name="App_Clp_Empty_mine" xml:space="preserve"><value>Ви ще не публікували кліпів</value></data>
+  <data name="App_Clp_EmptyBody_mine" xml:space="preserve"><value>Опублікуйте посилання Outplayed у будь-якому каналі, і воно з’явиться тут.</value></data>
+  <data name="App_Clp_Empty_myFavorites" xml:space="preserve"><value>У вас ще немає улюблених</value></data>
+  <data name="App_Clp_EmptyBody_myFavorites" xml:space="preserve"><value>Натисніть кнопку із зіркою під кліпом, щоб зберегти його тут для себе.</value></data>
+  <data name="App_Clp_Scan" xml:space="preserve"><value>Знайти старіші кліпи</value></data>
+  <data name="App_Clp_Scanning" xml:space="preserve"><value>Шукаємо кліпи…</value></data>
+  <data name="App_Clp_ScanHint" xml:space="preserve"><value>HappyMix читає старіші повідомлення в каналах, які може відкрити</value></data>
+  <data name="App_Clp_ScanStarted" xml:space="preserve"><value>HappyMix переглядає старіші повідомлення. Кліпи з’являтимуться, щойно знайдуться.</value></data>
+  <data name="App_Clp_By" xml:space="preserve"><value>Хто опублікував</value></data>
+  <data name="App_Clp_Anyone" xml:space="preserve"><value>Будь-хто</value></data>
+  <data name="App_Clp_When" xml:space="preserve"><value>Коли</value></data>
+  <data name="App_Clp_When_any" xml:space="preserve"><value>Будь-коли</value></data>
+  <data name="App_Clp_When_week" xml:space="preserve"><value>Останні 7 днів</value></data>
+  <data name="App_Clp_When_month" xml:space="preserve"><value>Останні 30 днів</value></data>
+  <data name="App_Clp_When_year" xml:space="preserve"><value>Останній рік</value></data>
+  <data name="App_Clp_When_days" xml:space="preserve"><value>Вибрані дати</value></data>
+  <data name="App_Clp_From" xml:space="preserve"><value>Від</value></data>
+  <data name="App_Clp_To" xml:space="preserve"><value>До</value></data>
+  <data name="App_Clp_Newest" xml:space="preserve"><value>Спочатку нові</value></data>
+  <data name="App_Clp_Oldest" xml:space="preserve"><value>Спочатку старі</value></data>
+  <data name="App_Clp_Games" xml:space="preserve"><value>Ігри</value></data>
+  <data name="App_Clp_Count_one" xml:space="preserve"><value>{0} кліп</value></data>
+  <data name="App_Clp_Count_few" xml:space="preserve"><value>{0} кліпи</value></data>
+  <data name="App_Clp_Count_many" xml:space="preserve"><value>{0} кліпів</value></data>
+  <data name="App_Clp_Count_other" xml:space="preserve"><value>{0} кліпу</value></data>
+  <data name="App_Pad_Title" xml:space="preserve"><value>Саундпад</value></data>
+  <data name="App_Pad_Lead" xml:space="preserve"><value>Увімкніть звук у своєму голосовому каналі. Бот має бути там разом із вами.</value></data>
+  <data name="App_Pad_Settings" xml:space="preserve"><value>Звуки та правила</value></data>
+  <data name="App_Pad_Off" xml:space="preserve"><value>Саундпад вимкнено</value></data>
+  <data name="App_Pad_OffAdmin" xml:space="preserve"><value>Увімкніть його в розділі «Звуки та правила».</value></data>
+  <data name="App_Pad_OffBody" xml:space="preserve"><value>Його може ввімкнути адміністратор.</value></data>
+  <data name="App_Pad_Banned" xml:space="preserve"><value>Ви не можете користуватися саундпадом</value></data>
+  <data name="App_Pad_BannedBody" xml:space="preserve"><value>Адміністратор вимкнув його для вас.</value></data>
+  <data name="App_Pad_Called" xml:space="preserve"><value>Бот у вашому каналі.</value></data>
+  <data name="App_Pad_Left" xml:space="preserve"><value>Бот вийшов із каналу.</value></data>
+  <data name="App_Pad_Ready" xml:space="preserve"><value>Виберіть звук.</value></data>
+  <data name="App_Pad_NotHere" xml:space="preserve"><value>Бота немає в голосовому каналі</value></data>
+  <data name="App_Pad_SendAway" xml:space="preserve"><value>Відпустити бота</value></data>
+  <data name="App_Pad_Listeners_one" xml:space="preserve"><value>{0} слухач</value></data>
+  <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} слухачі</value></data>
+  <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} слухачів</value></data>
+  <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} слухача</value></data>
+  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} звук у черзі</value></data>
+  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} звуки в черзі</value></data>
+  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} звуків у черзі</value></data>
+  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} звуку в черзі</value></data>
+  <data name="App_Pad_Plays_one" xml:space="preserve"><value>Увімкнено {0} раз</value></data>
+  <data name="App_Pad_Plays_few" xml:space="preserve"><value>Увімкнено {0} рази</value></data>
+  <data name="App_Pad_Plays_many" xml:space="preserve"><value>Увімкнено {0} разів</value></data>
+  <data name="App_Pad_Plays_other" xml:space="preserve"><value>Увімкнено {0} разу</value></data>
+  <data name="App_Pad_Seconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="App_Pad_NoSounds" xml:space="preserve"><value>Звуків ще немає</value></data>
+  <data name="App_Pad_NoSoundsAdmin" xml:space="preserve"><value>Додайте перший, і його зможуть вмикати всі.</value></data>
+  <data name="App_Pad_NoSoundsBody" xml:space="preserve"><value>Їх може додати адміністратор.</value></data>
+  <data name="App_Pad_AddSounds" xml:space="preserve"><value>Додати звуки</value></data>
+  <data name="App_Pad_Find" xml:space="preserve"><value>Знайти звук</value></data>
+  <data name="App_Pad_NoMatch" xml:space="preserve"><value>Звуку з такою назвою немає</value></data>
+  <data name="App_Pad_Order_plays" xml:space="preserve"><value>Найпопулярніші</value></data>
+  <data name="App_Pad_Order_name" xml:space="preserve"><value>За назвою</value></data>
+  <data name="App_Pad_Order_price" xml:space="preserve"><value>Спочатку дешевші</value></data>
+  <data name="App_Pad_ListenFirst" xml:space="preserve"><value>Спершу прослухати {0} тут</value></data>
+  <data name="App_Pad_ListenNote" xml:space="preserve"><value>Навушники біля звуку вмикають його лише для вас, тут у браузері, безкоштовно.</value></data>
+  <data name="App_Pad_Recent" xml:space="preserve"><value>Нещодавно вмикали</value></data>
+  <data name="App_Pad_NoRecent" xml:space="preserve"><value>Останнім часом ніхто не вмикав звуків.</value></data>
+  <data name="App_Pad_CalledBot" xml:space="preserve"><value>Виклик бота</value></data>
+  <data name="App_Pad_Refunded" xml:space="preserve"><value>Монети повернуто</value></data>
+  <data name="App_Pad_YourCoins" xml:space="preserve"><value>Ваші монети</value></data>
+  <data name="App_Pad_Rules" xml:space="preserve"><value>Як це працює</value></data>
+  <data name="App_Pad_RuleChannel" xml:space="preserve"><value>Ви маєте бути в одному голосовому каналі з ботом.</value></data>
+  <data name="App_Pad_RuleWait" xml:space="preserve"><value>Чекайте {0} с між своїми звуками.</value></data>
+  <data name="App_Pad_RuleStays" xml:space="preserve"><value>Бот залишається, доки його не відпустять.</value></data>
+  <data name="App_Pad_RuleIdle" xml:space="preserve"><value>Бот виходить після {0} хв без звуків.</value></data>
+  <data name="App_Pad_RuleCall" xml:space="preserve"><value>Виклик бота коштує {0}.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Це сповіщення вже не можна повернути. Додайте його ще раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Скасувати вже не можна. Додайте гру ще раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>

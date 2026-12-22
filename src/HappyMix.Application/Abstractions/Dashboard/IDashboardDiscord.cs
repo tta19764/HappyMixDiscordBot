@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Guilds;
 
 namespace HappyMix.Application.Abstractions.Dashboard;
@@ -85,6 +86,21 @@ public interface IDashboardDiscord
 
     /// <summary>Text channels whose clips the person may see; null means all of them (administrators).</summary>
     Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
+
+    /// <summary>Text channels where both the person and HappyMix may post a clip.</summary>
+    Task<IReadOnlyList<TextChannel>> ClipPostChannelsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
+
+    /// <summary>Posts a clip's link in a channel for the person, and tells whoever posted it first.</summary>
+    Task<ClipRepost> PostClipAsync(OutplayedClip clip, ulong channelId, ulong userId, CancellationToken cancellationToken = default);
+
+    /// <summary>Deletes the Discord message of a clip; false when HappyMix may not.</summary>
+    Task<bool> DeleteClipMessageAsync(OutplayedClip clip, CancellationToken cancellationToken = default);
+
+    /// <summary>Whether older messages are being read for clips now.</summary>
+    bool ScansClips(ulong guildId);
+
+    /// <summary>Starts reading older messages for clips, unless that is running already.</summary>
+    void StartClipScan(ulong guildId);
 
     /// <summary>Text channels the person can see and HappyMix can post votes in.</summary>
     Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);

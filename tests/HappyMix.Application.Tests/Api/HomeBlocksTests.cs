@@ -57,9 +57,9 @@ public sealed class HomeBlocksTests
     {
         static ulong? Channel(int id) => id == 0 ? null : (ulong)id;
         var settings = new SoundpadSettings(1, true, onlyAdmins ? SoundpadCallers.Admins : SoundpadCallers.Everyone);
-        Assert.Equal(step, HomeSoundpadHandler.Step(settings, Channel(bot), Channel(member), others, isAdmin));
+        Assert.Equal(step, SoundpadSteps.Step(settings, Channel(bot), Channel(member), others, isAdmin));
         if (bot != 0)
-            Assert.Equal(HomeSoundpadStep.Ready, HomeSoundpadHandler.Step(settings with { MustBeInChannel = false }, Channel(bot), Channel(member), others, isAdmin));
+            Assert.Equal(HomeSoundpadStep.Ready, SoundpadSteps.Step(settings with { MustBeInChannel = false }, Channel(bot), Channel(member), others, isAdmin));
     }
 
     [Fact]

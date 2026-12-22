@@ -57,7 +57,10 @@ export function SoundpadBlock({ data }: { data: HomeSoundpad }) {
     askAdmin: t('Sound_AskAdmin'),
   };
   return (
-    <Section title="Block_soundpad" aside={<HeaderLink href={`/soundpad/${server.id}`}>{t('Sound_All')}</HeaderLink>}>
+    <Section
+      title="Block_soundpad"
+      aside={<HeaderLink href={`/app/servers/${server.id}/soundpad`}>{t('Sound_All')}</HeaderLink>}
+    >
       <Card className="p-4">
         <p className="icon-host flex items-center gap-2 text-small text-text-muted">
           <Icon name="sound" className={cn('size-4.5', ready && 'text-mint')} />
@@ -128,7 +131,7 @@ export function SoundPicture({
 }
 
 /** Seconds that count down to 0. */
-function useCountdown(start: number) {
+export function useCountdown(start: number) {
   const [left, setLeft] = useState(start);
   useEffect(() => {
     if (left <= 0) return;

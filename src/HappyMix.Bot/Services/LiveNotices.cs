@@ -9,6 +9,7 @@ using HappyMix.Application.Abstractions.Polls;
 using HappyMix.Application.Clips;
 using HappyMix.Application.Events;
 using HappyMix.Application.Polls;
+using HappyMix.Application.Soundpad;
 using HappyMix.Domain.Abstractions;
 using MediatR;
 
@@ -74,6 +75,15 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
                 break;
             case HappyMix.Application.Activity.AddVoiceWorkHoursCommand or HappyMix.Application.Activity.RemoveVoiceWorkHoursCommand:
                 services.GetRequiredService<VoiceHabitTracker>().WorkHoursChanged();
+                break;
+            case PlaySoundCommand played:
+                hub.Refresh(played.GuildId, "soundpad");
+                break;
+            case CallSoundpadBotCommand called:
+                hub.Refresh(called.GuildId, "soundpad");
+                break;
+            case SendSoundpadBotAwayCommand left:
+                hub.Refresh(left.GuildId, "soundpad");
                 break;
             case SaveOutplayedClipsCommand save when response is Result<int> { Value: > 0 }:
                 hub.Refresh(save.GuildId, "clips");

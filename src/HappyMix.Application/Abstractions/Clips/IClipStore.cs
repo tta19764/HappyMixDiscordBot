@@ -53,6 +53,9 @@ public interface IClipStore
     /// <summary>A clip that wasn't removed.</summary>
     Task<OutplayedClip?> GetAsync(ulong guildId, string clipId, CancellationToken cancellationToken = default);
 
+    /// <summary>A clip that wasn't removed, with its game's picture and whether it is a favorite of the server and of the viewer.</summary>
+    Task<ClipEntry?> FindAsync(ulong guildId, string clipId, ulong viewerId, CancellationToken cancellationToken = default);
+
     /// <summary>The games with clips the filter lists, most clips first.</summary>
     Task<IReadOnlyList<ClipGame>> GamesAsync(ulong guildId, ClipFilter filter, CancellationToken cancellationToken = default);
 
@@ -94,6 +97,9 @@ public interface IClipStore
     Task RecordCheckAsync(ulong guildId, string clipId, ClipCheck check, DateTimeOffset checkedAt, int hideAfter,
         CancellationToken cancellationToken = default);
 }
+
+/// <summary>How posting a clip in a channel went.</summary>
+public enum ClipRepost { Posted, NotAllowed, TooSoon, Failed }
 
 /// <summary>What a check of an Outplayed clip found.</summary>
 public enum ClipReach

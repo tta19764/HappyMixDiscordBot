@@ -8,6 +8,8 @@ type ItemQuery = Omit<NonNullable<api.GetInventoryItemsData['query']>, 'member' 
 type ItemSearch = ItemQuery & { q?: string; tags?: string };
 const itemQuery = ({ q, tags, ...rest }: ItemSearch) => ({ ...rest, search: q, tags: tags?.split(',') });
 
+export type ClipSearch = Omit<NonNullable<api.GetClipsData['query']>, 'page'>;
+
 export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
 
 export const sessionQuery = queryOptions({
@@ -383,6 +385,35 @@ export const serverQueries = (guildId: string) => {
         placeholderData: keepPreviousData,
         staleTime: 60 * seconds,
       }),
+    clipList: (choice: ClipSearch) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'clips', 'list', choice],
+        queryFn: async ({ pageParam: page }) =>
+          (await api.getClips({ path, query: { ...choice, page }, throwOnError: true })).data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        // A clip taken off the favorites stays until the list is opened again.
+        staleTime: 0,
+        refetchOnWindowFocus: false,
+      }),
+    clip: (clipId: string) =>
+      queryOptions({
+        queryKey: [...key, 'clips', 'one', clipId],
+        queryFn: async () => (await api.getClip({ path: { ...path, clipId }, throwOnError: true })).data,
+        retry: false,
+      }),
+    clipChannels: queryOptions({
+      queryKey: [...key, 'clip-channels'],
+      queryFn: async () => (await api.getClipChannels({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    soundpadPage: queryOptions({
+      queryKey: [...key, 'soundpad'],
+      queryFn: async () => (await api.getSoundpad({ path, throwOnError: true })).data,
+      // The end of a sound isn't told, so it is asked for while something plays.
+      refetchInterval: ({ state }) => (state.data?.playing ? 4 : 60) * seconds,
+    }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,

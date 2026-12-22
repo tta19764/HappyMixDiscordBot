@@ -66,6 +66,8 @@ export const shapes = define({
   news: ['M4 5h12v14H4z', 'M16 9h4v10h-4', ['M7 9h6', 'draw', 0], ['M7 12h6', 'draw', 1], ['M7 15h4', 'draw', 2]],
   trophy: [['M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v3h3M17 6h3v3h-3', 'tilt'], 'M12 15v4', 'M8 20h8'],
   shield: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', ['M8.5 12l2.5 2.5 4.5-5', 'check']],
+  star: [['M12 3.5l2.6 5.6 6 .7-4.4 4.2 1.1 6L12 17l-5.3 3 1.1-6-4.4-4.2 6-.7z', 'pop']],
+  headphones: ['M4 15v-3a8 8 0 0 1 16 0v3', ['M4 14h4v6H4z', 'pop', 0], ['M16 14h4v6h-4z', 'pop', 1]],
   clips: ['M3 5h18v12H3z', 'M8 21h8', ['M10 8v6l5-3z', 'pop']],
   backpack: [
     ['M6 8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12H6zM9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M6 12h12M10 12v2h4v-2', 'tilt'],

@@ -38,6 +38,14 @@ const inventoryTabs: Record<string, string> = {
   board: 'board',
 };
 
+/** The lists of the old Clips. */
+const clipViews: Record<string, string> = {
+  '': '',
+  '/favorites': '/favorites',
+  '/mine': '/mine',
+  '/mine/favorites': '/my-favorites',
+};
+
 /** The old Inventory, one's own or a member's, with its filters. */
 function inventoryAddress(server: string, member: string | undefined, rest: string[], search: string, hash: string) {
   const [part = hash, game] = rest;
@@ -97,6 +105,26 @@ export function newAddress(href: string) {
     const [, server = '', member, rest = '', search = '', hash = ''] = inventory;
     return inventoryAddress(server, member, rest.split('/').filter(Boolean), search, hash);
   }
+  const clips = /^\/clips\/(\d+)((?:\/\w+)*)\/?(\?[^#]*)?(?:#clip-(.+))?$/.exec(href);
+  if (clips) {
+    const [, server = '', rest = '', search = '', clip] = clips;
+    const view = clipViews[rest];
+    if (view === undefined) return href;
+    const old = new URLSearchParams(search);
+    const next = new URLSearchParams();
+    for (const [key, value] of [
+      ['game', old.get('game')],
+      ['by', old.get('sender')],
+      ['from', old.get('from')],
+      ['to', old.get('to')],
+      ['oldest', old.get('sort') === 'oldest' ? '1' : null],
+      ['clip', clip && decodeURIComponent(clip)],
+    ] as const)
+      if (value) next.set(key, value);
+    return `/app/servers/${server}/clips${view}${next.size > 0 ? `?${next}` : ''}`;
+  }
+  const soundpad = /^\/soundpad\/(\d+)\/?(?:[?#].*)?$/.exec(href);
+  if (soundpad) return `/app/servers/${soundpad[1]}/soundpad`;
   const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);
   if (!match) return href;
   const [, page = '', server, rest = '', search = '', hash = ''] = match;

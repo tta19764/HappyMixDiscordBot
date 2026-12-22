@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Api;
+using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
@@ -35,7 +36,8 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 /// <summary>Answers the API's questions about Discord from the live connection.</summary>
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
     PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock,
-    IOptions<DiscordOptions> discordOptions, NotificationChannels channels, IConfiguration configuration) : IDashboardDiscord
+    IOptions<DiscordOptions> discordOptions, NotificationChannels channels, IConfiguration configuration,
+    DashboardNotices notices) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -84,6 +86,28 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     public async Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer ? []
             : viewer.GuildPermissions.Administrator ? null : clips.VisibleChannels(guildId, viewer);
+
+    public async Task<IReadOnlyList<TextChannel>> ClipPostChannelsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
+        await MemberAsync(guildId, userId, false, cancellationToken) is { } member
+            ? clips.PostableChannels(guildId, member).Select(channel => new TextChannel(channel.Id, channel.Name)).ToArray() : [];
+
+    public async Task<ClipRepost> PostClipAsync(OutplayedClip clip, ulong channelId, ulong userId, CancellationToken cancellationToken = default)
+    {
+        if (await MemberAsync(clip.GuildId, userId, false, cancellationToken) is not { } member)
+            return ClipRepost.NotAllowed;
+        var result = await clips.RepostAsync(clip, channelId, member);
+        if (result == ClipRepost.Posted && clip.AuthorId != userId)
+            await notices.AddAsync(clip.GuildId, clip.AuthorId, "ClipReposted", [clip.GameName, "#" + clips.ChannelName(clip.GuildId, channelId), member.DisplayName],
+                $"/clips/{clip.GuildId}#clip-{Uri.EscapeDataString(clip.ClipId)}", null, cancellationToken);
+        return result;
+    }
+
+    public Task<bool> DeleteClipMessageAsync(OutplayedClip clip, CancellationToken cancellationToken = default) =>
+        clips.DeleteMessageAsync(clip.GuildId, clip.ChannelId, clip.MessageId);
+
+    public bool ScansClips(ulong guildId) => clips.Scanning(guildId);
+
+    public void StartClipScan(ulong guildId) => clips.StartScan(guildId);
 
     public async Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default)
     {

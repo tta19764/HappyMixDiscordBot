@@ -396,7 +396,7 @@ export function ClipsBlock({ data }: { data: HomeClip[] }) {
   return (
     <Slider
       title={t('Block_clips')}
-      link={<HeaderLink href={`/clips/${server.id}`}>{t('Clips_All')}</HeaderLink>}
+      link={<HeaderLink href={`/app/servers/${server.id}/clips`}>{t('Clips_All')}</HeaderLink>}
       items={data.map((clip) => ({ key: clip.id, content: <ClipCard clip={clip} /> }))}
       autoMove={useSlidersMove()}
       itemClass="w-[72%] max-w-65 md:w-65"

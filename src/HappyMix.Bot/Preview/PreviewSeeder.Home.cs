@@ -116,6 +116,11 @@ internal sealed partial class PreviewSeeder
         CancellationToken cancellationToken)
     {
         var admin = new GroupActor(Guild, PreviewWorld.DefaultUser, true);
+        // Pictures of the clips' games; the real ones are looked up with the first clip of a game.
+        var pictures = services.GetRequiredService<IClipStore>();
+        foreach (var (game, app) in new[] { ("counter-strike-2", 730), ("dota-2", 570) })
+            if (!await pictures.HasGameArtAsync(game, cancellationToken))
+                await pictures.SetGameArtAsync(game, $"https://cdn.akamai.steamstatic.com/steam/apps/{app}/header.jpg", now, cancellationToken);
         var needs = (await sender.Send(new GetHomeNeedsQuery(admin), cancellationToken)).Value;
         // A new database has a few answers waiting already, but no clips.
         bool waiting = needs is not null && needs.Invitations.Count + needs.Votes.Count + needs.JoinRequests.Count > 0;

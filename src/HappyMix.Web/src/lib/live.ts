@@ -17,13 +17,12 @@ const topics: Record<string, string[][]> = {
     ['plan', 'hours'],
   ],
   availability: [['groups'], ['home', 'free'], ['plan', 'hours']],
-  clips: [['home', 'clips']],
-  voice: [
-    ['home', 'voice'],
-    ['home', 'soundpad'],
-    ['members', 'all'],
-    ['home', 'groups'],
+  clips: [
+    ['home', 'clips'],
+    ['clips', 'list'],
   ],
+  soundpad: [['home', 'soundpad'], ['soundpad']],
+  voice: [['home', 'voice'], ['home', 'soundpad'], ['soundpad'], ['members', 'all'], ['home', 'groups']],
   newcomers: [['navigation'], ['membership']],
 };
 

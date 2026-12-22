@@ -62,3 +62,18 @@ test('old addresses of profiles open the new pages', () => {
     '/app/servers/1/leaderboard?board=dota&period=all',
   );
 });
+
+test('old addresses of clips keep the list, the filters and the clip', () => {
+  expect(newAddress('/clips/1')).toBe('/app/servers/1/clips');
+  expect(newAddress('/clips/1#clip-aB_-9')).toBe('/app/servers/1/clips?clip=aB_-9');
+  expect(newAddress('/clips/1/favorites#clip-x')).toBe('/app/servers/1/clips/favorites?clip=x');
+  expect(newAddress('/clips/1/mine/favorites?game=dota-2&sender=5&sort=oldest')).toBe(
+    '/app/servers/1/clips/my-favorites?game=dota-2&by=5&oldest=1',
+  );
+  expect(newAddress('/clips/1/x/delete')).toBe('/clips/1/x/delete');
+});
+
+test('the old soundpad opens the new one, its files stay', () => {
+  expect(newAddress('/soundpad/1')).toBe('/app/servers/1/soundpad');
+  expect(newAddress('/soundpad/1/sounds/2.ogg')).toBe('/soundpad/1/sounds/2.ogg');
+});

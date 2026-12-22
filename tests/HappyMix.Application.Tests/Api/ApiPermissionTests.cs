@@ -17,7 +17,7 @@ public sealed class ApiPermissionTests
     private static readonly string[] Reads =
     [
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
-        "home/voice", "home/soundpad", "home/free", "home/clips",
+        "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
@@ -27,7 +27,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications"];
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", "clips/none"];
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
@@ -130,6 +130,11 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false),
         (HttpMethod.Post, $"soundpad/sounds/{Guid.Empty}/play", null, false),
         (HttpMethod.Post, "soundpad/call", null, false),
+        (HttpMethod.Post, "soundpad/leave", null, false),
+        (HttpMethod.Put, "clips/none/favorite", new { server = false, favorite = true }, false),
+        (HttpMethod.Post, "clips/none/posts", new { channelId = "50" }, false),
+        (HttpMethod.Delete, "clips/none", null, true),
+        (HttpMethod.Post, "clips/scan", null, true),
         (HttpMethod.Post, "groups", new { name = "x", open = false }, false),
         (HttpMethod.Post, "groups/repair-roles", null, false),
         (HttpMethod.Delete, $"groups/{Guid.Empty}", null, false),
@@ -241,8 +246,8 @@ public sealed class ApiPermissionTests
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);
-            // Only the bot's owners change someone else's choices, and these tests have no sound to change, no invites and no accounts to link.
-            bool refused = allowed && (path is "membership/invites" or "account-links" || path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
+            // Only the bot's owners change someone else's choices, and these tests have no sound to change, no clips, no invites and no accounts to link.
+            bool refused = allowed && (path is "membership/invites" or "account-links" or "clips/none" || path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
             Assert.Equal((path, allowed && !refused), (path, response.IsSuccessStatusCode));
             if (!allowed)
                 Assert.Equal("not-an-administrator", await CodeAsync(response));

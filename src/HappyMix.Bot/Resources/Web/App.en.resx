@@ -2105,6 +2105,111 @@
   <data name="App_Ppl_Messages_few" xml:space="preserve"><value>{0} messages</value></data>
   <data name="App_Ppl_Messages_many" xml:space="preserve"><value>{0} messages</value></data>
   <data name="App_Ppl_Messages_other" xml:space="preserve"><value>{0} messages</value></data>
+  <data name="App_Clp_Lead" xml:space="preserve"><value>Game moments posted in this server’s channels. Watch them here and keep the best ones.</value></data>
+  <data name="App_Clp_Favorites" xml:space="preserve"><value>Server’s favourites</value></data>
+  <data name="App_Clp_MyClips" xml:space="preserve"><value>My clips</value></data>
+  <data name="App_Clp_MyFavorites" xml:space="preserve"><value>My favourites</value></data>
+  <data name="App_Clp_Mine" xml:space="preserve"><value>Mine</value></data>
+  <data name="App_Clp_Server" xml:space="preserve"><value>Server’s</value></data>
+  <data name="App_Clp_MineHint" xml:space="preserve"><value>Keep it in my favourites</value></data>
+  <data name="App_Clp_ServerHint" xml:space="preserve"><value>Keep it in the server’s favourites, for everyone</value></data>
+  <data name="App_Clp_More" xml:space="preserve"><value>More about this clip</value></data>
+  <data name="App_Clp_Post" xml:space="preserve"><value>Post in a channel</value></data>
+  <data name="App_Clp_PostLead" xml:space="preserve"><value>HappyMix posts the clip’s link there and says who shared it.</value></data>
+  <data name="App_Clp_PostIn" xml:space="preserve"><value>Post in {0}</value></data>
+  <data name="App_Clp_PickChannel" xml:space="preserve"><value>Pick a channel</value></data>
+  <data name="App_Clp_FindChannel" xml:space="preserve"><value>Find a channel</value></data>
+  <data name="App_Clp_NoChannels" xml:space="preserve"><value>There is no channel where both you and HappyMix can write.</value></data>
+  <data name="App_Clp_Posted" xml:space="preserve"><value>Posted in {0}.</value></data>
+  <data name="App_Clp_Outplayed" xml:space="preserve"><value>Open on Outplayed</value></data>
+  <data name="App_Clp_Message" xml:space="preserve"><value>Open the Discord message</value></data>
+  <data name="App_Clp_Delete" xml:space="preserve"><value>Delete clip</value></data>
+  <data name="App_Clp_DeleteAsk" xml:space="preserve"><value>Delete this clip?</value></data>
+  <data name="App_Clp_DeleteBody" xml:space="preserve"><value>It leaves the library for everyone, and its Discord message is deleted if HappyMix may do that. The video stays on Outplayed.</value></data>
+  <data name="App_Clp_Deleted" xml:space="preserve"><value>Clip deleted.</value></data>
+  <data name="App_Clp_DeletedOnly" xml:space="preserve"><value>Clip deleted. HappyMix couldn’t delete its Discord message.</value></data>
+  <data name="App_Clp_Missing" xml:space="preserve"><value>This clip isn’t here</value></data>
+  <data name="App_Clp_MissingBody" xml:space="preserve"><value>It was deleted, or it was posted in a channel you can’t open.</value></data>
+  <data name="App_Clp_Watch" xml:space="preserve"><value>Watch on Outplayed</value></data>
+  <data name="App_Clp_NoMatch" xml:space="preserve"><value>No clips match these filters</value></data>
+  <data name="App_Clp_Clear" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="App_Clp_Empty_all" xml:space="preserve"><value>No clips yet</value></data>
+  <data name="App_Clp_EmptyBody_all" xml:space="preserve"><value>Post an Outplayed link in any channel and it appears here.</value></data>
+  <data name="App_Clp_Empty_favorites" xml:space="preserve"><value>The server has no favourites yet</value></data>
+  <data name="App_Clp_EmptyBody_favorites" xml:space="preserve"><value>Press the trophy button under a clip to keep it here for everyone.</value></data>
+  <data name="App_Clp_Empty_mine" xml:space="preserve"><value>You haven’t posted any clips yet</value></data>
+  <data name="App_Clp_EmptyBody_mine" xml:space="preserve"><value>Post an Outplayed link in any channel and it appears here.</value></data>
+  <data name="App_Clp_Empty_myFavorites" xml:space="preserve"><value>You have no favourites yet</value></data>
+  <data name="App_Clp_EmptyBody_myFavorites" xml:space="preserve"><value>Press the star button under a clip to keep it here for yourself.</value></data>
+  <data name="App_Clp_Scan" xml:space="preserve"><value>Find older clips</value></data>
+  <data name="App_Clp_Scanning" xml:space="preserve"><value>Looking for clips…</value></data>
+  <data name="App_Clp_ScanHint" xml:space="preserve"><value>HappyMix reads older messages in the channels it can open</value></data>
+  <data name="App_Clp_ScanStarted" xml:space="preserve"><value>HappyMix is looking through older messages. Clips appear as they are found.</value></data>
+  <data name="App_Clp_By" xml:space="preserve"><value>Who posted them</value></data>
+  <data name="App_Clp_Anyone" xml:space="preserve"><value>Anyone</value></data>
+  <data name="App_Clp_When" xml:space="preserve"><value>When</value></data>
+  <data name="App_Clp_When_any" xml:space="preserve"><value>Any time</value></data>
+  <data name="App_Clp_When_week" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="App_Clp_When_month" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="App_Clp_When_year" xml:space="preserve"><value>Last year</value></data>
+  <data name="App_Clp_When_days" xml:space="preserve"><value>Chosen dates</value></data>
+  <data name="App_Clp_From" xml:space="preserve"><value>From</value></data>
+  <data name="App_Clp_To" xml:space="preserve"><value>To</value></data>
+  <data name="App_Clp_Newest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="App_Clp_Oldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="App_Clp_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Clp_Count_one" xml:space="preserve"><value>{0} clip</value></data>
+  <data name="App_Clp_Count_few" xml:space="preserve"><value>{0} clips</value></data>
+  <data name="App_Clp_Count_many" xml:space="preserve"><value>{0} clips</value></data>
+  <data name="App_Clp_Count_other" xml:space="preserve"><value>{0} clips</value></data>
+  <data name="App_Pad_Title" xml:space="preserve"><value>Soundpad</value></data>
+  <data name="App_Pad_Lead" xml:space="preserve"><value>Play a sound in your voice channel. The bot has to be there with you.</value></data>
+  <data name="App_Pad_Settings" xml:space="preserve"><value>Sounds and rules</value></data>
+  <data name="App_Pad_Off" xml:space="preserve"><value>The soundpad is off</value></data>
+  <data name="App_Pad_OffAdmin" xml:space="preserve"><value>Turn it on under Sounds and rules.</value></data>
+  <data name="App_Pad_OffBody" xml:space="preserve"><value>An administrator can turn it on.</value></data>
+  <data name="App_Pad_Banned" xml:space="preserve"><value>You can’t use the soundpad</value></data>
+  <data name="App_Pad_BannedBody" xml:space="preserve"><value>An administrator turned it off for you.</value></data>
+  <data name="App_Pad_Called" xml:space="preserve"><value>The bot is in your channel.</value></data>
+  <data name="App_Pad_Left" xml:space="preserve"><value>The bot left the channel.</value></data>
+  <data name="App_Pad_Ready" xml:space="preserve"><value>Pick a sound to play.</value></data>
+  <data name="App_Pad_NotHere" xml:space="preserve"><value>The bot isn’t in voice</value></data>
+  <data name="App_Pad_SendAway" xml:space="preserve"><value>Send it away</value></data>
+  <data name="App_Pad_Listeners_one" xml:space="preserve"><value>{0} listener</value></data>
+  <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} listeners</value></data>
+  <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} listeners</value></data>
+  <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} listeners</value></data>
+  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} sound waiting</value></data>
+  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} sounds waiting</value></data>
+  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} sounds waiting</value></data>
+  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} sounds waiting</value></data>
+  <data name="App_Pad_Plays_one" xml:space="preserve"><value>Played {0} time</value></data>
+  <data name="App_Pad_Plays_few" xml:space="preserve"><value>Played {0} times</value></data>
+  <data name="App_Pad_Plays_many" xml:space="preserve"><value>Played {0} times</value></data>
+  <data name="App_Pad_Plays_other" xml:space="preserve"><value>Played {0} times</value></data>
+  <data name="App_Pad_Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="App_Pad_NoSounds" xml:space="preserve"><value>No sounds yet</value></data>
+  <data name="App_Pad_NoSoundsAdmin" xml:space="preserve"><value>Add the first one and everyone can play it.</value></data>
+  <data name="App_Pad_NoSoundsBody" xml:space="preserve"><value>An administrator can add them.</value></data>
+  <data name="App_Pad_AddSounds" xml:space="preserve"><value>Add sounds</value></data>
+  <data name="App_Pad_Find" xml:space="preserve"><value>Find a sound</value></data>
+  <data name="App_Pad_NoMatch" xml:space="preserve"><value>No sound has this name</value></data>
+  <data name="App_Pad_Order_plays" xml:space="preserve"><value>Most played</value></data>
+  <data name="App_Pad_Order_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Pad_Order_price" xml:space="preserve"><value>Cheapest first</value></data>
+  <data name="App_Pad_ListenFirst" xml:space="preserve"><value>Listen to {0} here first</value></data>
+  <data name="App_Pad_ListenNote" xml:space="preserve"><value>The headphones beside a sound play it only for you, here in the browser, for free.</value></data>
+  <data name="App_Pad_Recent" xml:space="preserve"><value>Played lately</value></data>
+  <data name="App_Pad_NoRecent" xml:space="preserve"><value>Nobody has played a sound lately.</value></data>
+  <data name="App_Pad_CalledBot" xml:space="preserve"><value>Called the bot</value></data>
+  <data name="App_Pad_Refunded" xml:space="preserve"><value>Coins returned</value></data>
+  <data name="App_Pad_YourCoins" xml:space="preserve"><value>Your coins</value></data>
+  <data name="App_Pad_Rules" xml:space="preserve"><value>How it works</value></data>
+  <data name="App_Pad_RuleChannel" xml:space="preserve"><value>You have to be in the same voice channel as the bot.</value></data>
+  <data name="App_Pad_RuleWait" xml:space="preserve"><value>Wait {0} s between your sounds.</value></data>
+  <data name="App_Pad_RuleStays" xml:space="preserve"><value>The bot stays until someone sends it away.</value></data>
+  <data name="App_Pad_RuleIdle" xml:space="preserve"><value>The bot leaves after {0} min without a sound.</value></data>
+  <data name="App_Pad_RuleCall" xml:space="preserve"><value>Calling the bot costs {0}.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>

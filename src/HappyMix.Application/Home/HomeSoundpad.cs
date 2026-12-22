@@ -27,6 +27,20 @@ public sealed record HomeSound(Guid Id, string Name, int Price, string? Emoji, b
 /// <summary>The soundpad's most played sounds; none when it is off or the member may not use it.</summary>
 public sealed record HomeSoundpad(HomeSoundpadStep Step, string? Channel, string? Playing, int CallPrice, int CooldownLeft, IReadOnlyList<HomeSound> Sounds);
 
+public static class SoundpadSteps
+{
+    /// <summary>The same rules as calling the bot and playing a sound, told before the member tries.</summary>
+    public static HomeSoundpadStep Step(SoundpadSettings settings, ulong? bot, ulong? member, int peopleWithBot, bool isAdmin)
+    {
+        if (bot is not null && (!settings.MustBeInChannel || member == bot))
+            return HomeSoundpadStep.Ready;
+        bool mayCall = isAdmin || settings.WhoCanCall != SoundpadCallers.Admins;
+        if (bot is not null && (member is null || !mayCall || (!isAdmin && !settings.MoveBusyBot && peopleWithBot > 0)))
+            return HomeSoundpadStep.JoinBot;
+        return !mayCall ? HomeSoundpadStep.AskAdmin : member is null ? HomeSoundpadStep.JoinVoice : HomeSoundpadStep.Call;
+    }
+}
+
 public sealed record GetHomeSoundpadQuery(ulong GuildId, ulong UserId, bool IsAdmin) : IQuery<HomeSoundpad>;
 
 internal sealed class HomeSoundpadHandler(ISender sender, ISoundpadVoice voice) : IQueryHandler<GetHomeSoundpadQuery, HomeSoundpad>
@@ -40,21 +54,10 @@ internal sealed class HomeSoundpadHandler(ISender sender, ISoundpadVoice voice) 
         if (!settings.Enabled || pad.Ban is not null)
             return new HomeSoundpad(HomeSoundpadStep.JoinVoice, null, null, 0, 0, []);
         int others = pad.Voice.ChannelId is { } channel ? voice.PeopleIn(query.GuildId, channel) : 0;
-        return new HomeSoundpad(Step(settings, pad.Voice.ChannelId, pad.MemberChannel, others, query.IsAdmin), pad.Voice.ChannelName, pad.Voice.Playing,
+        return new HomeSoundpad(SoundpadSteps.Step(settings, pad.Voice.ChannelId, pad.MemberChannel, others, query.IsAdmin), pad.Voice.ChannelName, pad.Voice.Playing,
             SoundpadRules.PriceFor(settings.CallPrice, query.IsAdmin, settings), pad.CooldownLeft,
             pad.Sounds.OrderByDescending(sound => sound.Plays).ThenBy(sound => sound.Name, StringComparer.CurrentCultureIgnoreCase).Take(Shown)
                 .Select(sound => new HomeSound(sound.Id, sound.Name, SoundpadRules.PriceFor(sound.Price, query.IsAdmin, settings), sound.Emoji, sound.HasPicture))
                 .ToArray());
-    }
-
-    /// <summary>The same rules as calling the bot and playing a sound, told before the member tries.</summary>
-    internal static HomeSoundpadStep Step(SoundpadSettings settings, ulong? bot, ulong? member, int peopleWithBot, bool isAdmin)
-    {
-        if (bot is not null && (!settings.MustBeInChannel || member == bot))
-            return HomeSoundpadStep.Ready;
-        bool mayCall = isAdmin || settings.WhoCanCall != SoundpadCallers.Admins;
-        if (bot is not null && (member is null || !mayCall || (!isAdmin && !settings.MoveBusyBot && peopleWithBot > 0)))
-            return HomeSoundpadStep.JoinBot;
-        return !mayCall ? HomeSoundpadStep.AskAdmin : member is null ? HomeSoundpadStep.JoinVoice : HomeSoundpadStep.Call;
     }
 }
