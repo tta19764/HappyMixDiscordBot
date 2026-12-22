@@ -55,7 +55,7 @@
   <data name="App_Theme_Light" xml:space="preserve"><value>Песок</value></data>
   <data name="App_Theme_Dark" xml:space="preserve"><value>Ночь</value></data>
   <data name="App_Theme_dracula" xml:space="preserve"><value>Дракула</value></data>
-  <data name="App_Theme_one-dark" xml:space="preserve"><value>Тёмный Atom</value></data>
+  <data name="App_Theme_one-dark" xml:space="preserve"><value>Тёмный One</value></data>
   <data name="App_Theme_tokyo-night" xml:space="preserve"><value>Токийская ночь</value></data>
   <data name="App_Theme_mocha" xml:space="preserve"><value>Капучино мокко</value></data>
   <data name="App_Theme_nord" xml:space="preserve"><value>Норд</value></data>
