@@ -1,5 +1,6 @@
 import { type UseQueryResult, useQueries, useQuery } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Button, Card, LinkButton, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -10,6 +11,7 @@ import { useServer } from '@/shell/ServerContext';
 import { arrange } from './arrange';
 import { listNeeds } from './needs';
 import { blocks } from './registry';
+import { showsRiotRank } from './YoursStrip';
 
 const EditHome = lazy(() => import('./EditHome'));
 
@@ -17,10 +19,12 @@ export function HomePage() {
   const t = useText();
   const { queries } = useServer();
   const { data: layout, isPending } = useQuery(queries.layout);
+
   const [editing, setEditing] = useState(false);
   const [edited, setEdited] = useState(false);
 
   const hidden = useMemo(() => new Set(layout?.hidden), [layout]);
+  const { data: yours } = useQuery({ ...queries.yours, enabled: !!layout && !hidden.has('yours') });
   const keys = (layout?.order ?? []).filter((key) => blocks[key] && !hidden.has(key));
   const results = useQueries({ queries: keys.map((key) => (blocks[key] as (typeof blocks)[string]).query(queries)) });
   // Blocks load separately; one with nothing to show takes no place.
@@ -82,6 +86,7 @@ export function HomePage() {
           )}
         </div>
       )}
+      {showsRiotRank(yours, hidden) && <RiotNotice />}
       {edited && layout && (
         <Suspense>
           <EditHome open={editing} onOpenChange={setEditing} layout={layout} />

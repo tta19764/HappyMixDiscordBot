@@ -29,7 +29,7 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { blocks } from './registry';
-import { availableItems, itemIcons, yoursItems } from './YoursStrip';
+import { availableItems, ItemIcon, yoursItems } from './YoursStrip';
 
 /** Hides and reorders the blocks of Home, hides single tiles of "About you", and lets the sliders move or not. */
 export default function EditHome({
@@ -150,7 +150,7 @@ export default function EditHome({
                           key={item}
                           className="icon-host flex min-h-10 items-center gap-2.5 pr-3 text-small max-md:min-h-11"
                         >
-                          <Icon name={itemIcons[item]} className="size-4.5 text-text-subtle" />
+                          <ItemIcon item={item} className="text-text-subtle" />
                           <span className="flex-1">{name}</span>
                           <Toggle
                             label={t('EditHome_Show', name)}
