@@ -1,23 +1,30 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { type ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Icon } from './Icon';
 import { IconButton } from './ui';
 
+const pauseBetweenMoves = 6000;
+
 /**
- * A row of cards that people move: with the arrows, swiping, scrolling or the arrow keys. It never moves by itself. The
- * next card peeks in. CSS scroll snapping does the moving, so it works like any other scrolling.
+ * A row of cards that people move: with the arrows, swiping, scrolling or the arrow keys. The next card peeks in. CSS
+ * scroll snapping does the moving, so it works like any other scrolling. With `autoMove` it also goes one card further
+ * every few seconds and starts over at the end, except while someone points at it or uses it with the keyboard, while it
+ * is off screen, and with reduced motion.
  */
 export function Slider({
   title,
   link,
   items,
   itemClass,
+  autoMove = false,
 }: {
   title: string;
   link?: ReactNode;
   items: { key: string; content: ReactNode }[];
   itemClass: string;
+  autoMove?: boolean;
 }) {
   const t = useText();
   const track = useRef<HTMLUListElement>(null);
@@ -65,16 +72,52 @@ export function Slider({
   const forward = () => show(seen.first + page);
   const moves = !(seen.atStart && seen.atEnd);
 
+  const canAutoMove = !useReducedMotion() && autoMove && moves;
+  const [stopped, setStopped] = useState(false);
+  const [pointedAt, setPointedAt] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const running = canAutoMove && !stopped && !pointedAt && !focused;
+  const advance = useEffectEvent(() => {
+    const list = track.current;
+    if (!list || document.hidden) return;
+    const { top, bottom } = list.getBoundingClientRect();
+    const middle = (top + bottom) / 2;
+    if (middle > 0 && middle < innerHeight) show(seen.atEnd ? 0 : seen.first + 1);
+  });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a card someone has just moved to stays for the whole time.
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(advance, pauseBetweenMoves);
+    return () => clearInterval(timer);
+  }, [running, seen.first]);
+
   return (
-    <section aria-label={title} className="min-w-0">
+    <section
+      aria-label={title}
+      className="min-w-0"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setPointedAt(true)}
+      onPointerLeave={() => setPointedAt(false)}
+      // Only the keyboard's focus: a clicked button keeps the focus after the mouse is gone.
+      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+    >
       <header className="mb-3 flex min-h-8.5 items-center gap-3">
         <h2 className="flex-1 text-heading font-semibold">{title}</h2>
         {link}
         {moves && (
           <>
-            <span className="text-small text-text-subtle max-md:hidden" aria-live="polite">
+            <span className="text-small text-text-subtle max-md:hidden" aria-live={running ? 'off' : 'polite'}>
               {t('Slider_Position', seen.first + 1, seen.last + 1, count)}
             </span>
+            {canAutoMove && (
+              <IconButton
+                label={t(stopped ? 'Slider_Play' : 'Slider_Pause')}
+                className="size-8.5"
+                onClick={() => setStopped(!stopped)}
+              >
+                <Icon name={stopped ? 'play' : 'pause'} className="size-4.5" />
+              </IconButton>
+            )}
             <div className="flex gap-2 max-md:hidden">
               <IconButton label={t('Slider_Previous')} className="size-8.5" disabled={seen.atStart} onClick={back}>
                 <Icon name="previous" />

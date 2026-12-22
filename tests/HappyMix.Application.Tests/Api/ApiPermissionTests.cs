@@ -153,8 +153,10 @@ public sealed class ApiPermissionTests
     public void ThePageGetsTheLanguageAndTheme()
     {
         const string html = "<html lang=\"en\">";
-        Assert.Equal("<html lang=\"uk\" data-theme=\"light\">", NewSitePages.Personalize(html, "uk", "light"));
-        Assert.Equal("<html lang=\"en\">", NewSitePages.Personalize(html, "de", "\"><script>"));
+        Assert.Equal("<html lang=\"uk\" data-theme=\"light\">", NewSitePages.Personalize(html, "uk", "light", null));
+        Assert.Equal("<html lang=\"en\" data-theme=\"dark\" data-scheme=\"tokyo-night\">", NewSitePages.Personalize(html, "en", "dark", "tokyo-night"));
+        Assert.Equal("<html lang=\"en\" data-theme=\"dark\">", NewSitePages.Personalize(html, "en", "dark", "\"><script>"));
+        Assert.Equal("<html lang=\"en\">", NewSitePages.Personalize(html, "de", "\"><script>", "nord"));
     }
 
     [Fact]
@@ -213,8 +215,11 @@ public sealed class ApiPermissionTests
         Assert.Equal(("yours", "builtIn"), await ReadAsync(member));
         await SendAsync(admin, HttpMethod.Put, "home/layout/default", new { order = List("clips"), hidden = List("week") });
         Assert.Equal(("clips", "server"), await ReadAsync(member));
-        await SendAsync(member, HttpMethod.Put, "home/layout", new { order = List("voice"), hidden = List("yours:coins", "free") });
+        async Task<bool> MovesAsync() => (await member.GetFromJsonAsync<JsonElement>(Url("home/layout"))).GetProperty("slidersMove").GetBoolean();
+        Assert.True(await MovesAsync());
+        await SendAsync(member, HttpMethod.Put, "home/layout", new { order = List("voice"), hidden = List("yours:coins", "free"), slidersMove = false });
         Assert.Equal(("voice", "member"), await ReadAsync(member));
+        Assert.False(await MovesAsync());
         Assert.Equal(("clips", "server"), await ReadAsync(admin));
         await SendAsync(member, HttpMethod.Put, "home/layout", new { });
         Assert.Equal(("clips", "server"), await ReadAsync(member));

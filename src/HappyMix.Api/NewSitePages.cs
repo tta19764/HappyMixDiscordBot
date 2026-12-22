@@ -12,7 +12,7 @@ namespace HappyMix.Api;
 public static class NewSitePages
 {
     public const string Path = "/app", Folder = "spa";
-    private const string ThemeCookie = "hm_theme";
+    private const string ThemeCookie = "hm_theme", SchemeCookie = "hm_scheme";
 
     /// <summary>The app's scripts, styles and fonts. Their names change with their content, so browsers keep them a year.</summary>
     public static void UseNewSiteFiles(this IApplicationBuilder app, string contentRoot)
@@ -40,11 +40,17 @@ public static class NewSitePages
                 return Results.NotFound();
             http.Response.Headers.CacheControl = "no-store";
             return Results.Content(Personalize(await File.ReadAllTextAsync(index, http.RequestAborted), CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-                http.Request.Cookies[ThemeCookie]), "text/html; charset=utf-8");
+                http.Request.Cookies[ThemeCookie], http.Request.Cookies[SchemeCookie]), "text/html; charset=utf-8");
         }).RequireAuthorization().ExcludeFromDescription();
     }
 
-    /// <summary>Puts the language and theme in the page, so it never flashes in the wrong ones.</summary>
-    internal static string Personalize(string html, string language, string? theme) => html.Replace("<html lang=\"en\">",
-        $"<html lang=\"{(language is "uk" or "ru" ? language : "en")}\"{(theme is "light" or "dark" ? $" data-theme=\"{theme}\"" : "")}>", StringComparison.Ordinal);
+    /// <summary>
+    /// Puts the language and colours in the page, so it never flashes in the wrong ones. The app's styles know the schemes;
+    /// here a name only has to be safe to write into the page.
+    /// </summary>
+    internal static string Personalize(string html, string language, string? theme, string? scheme) => html.Replace("<html lang=\"en\">",
+        $"<html lang=\"{(language is "uk" or "ru" ? language : "en")}\"{(theme is "light" or "dark" ? $" data-theme=\"{theme}\"{Scheme(scheme)}" : "")}>", StringComparison.Ordinal);
+
+    private static string Scheme(string? name) =>
+        name is { Length: > 0 and <= 30 } && name.All(letter => letter is (>= 'a' and <= 'z') or '-') ? $" data-scheme=\"{name}\"" : "";
 }

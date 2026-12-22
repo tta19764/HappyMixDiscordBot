@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { useSlidersMove } from './useSlidersMove';
 
 export const gameName = (slug: string) => (slug === 'cs2' ? 'CS2' : 'Dota 2');
 
@@ -26,7 +27,14 @@ export function HappeningBlock({ data }: { data: HomeHappening }) {
     })),
     ...data.titles.map((title) => ({ key: `title-${title.kind}`, content: <TitleCard title={title} /> })),
   ];
-  return <Slider title={t('Block_happening')} items={items} itemClass="w-[84%] max-w-82.5 md:w-82.5" />;
+  return (
+    <Slider
+      title={t('Block_happening')}
+      items={items}
+      autoMove={useSlidersMove()}
+      itemClass="w-[84%] max-w-82.5 md:w-82.5"
+    />
+  );
 }
 
 function Frame({

@@ -12,7 +12,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace HappyMix.Api.Controllers;
 
 /// <summary>Null <see cref="Order"/> goes back to the default. <see cref="Hidden"/> has blocks and items like yours:coins.</summary>
-public sealed record HomeLayoutInput([MaxLength(50)] IReadOnlyList<string>? Order, [MaxLength(50)] IReadOnlyList<string>? Hidden);
+public sealed record HomeLayoutInput([MaxLength(50)] IReadOnlyList<string>? Order, [MaxLength(50)] IReadOnlyList<string>? Hidden,
+    bool SlidersMove = true);
 
 public sealed record EventAnswer([Required] bool? Going);
 
@@ -32,13 +33,13 @@ public sealed class HomeController(ISender sender, IDashboardDiscord discord) : 
 
     [HttpPut("home/layout", Name = "saveHomeLayout")]
     public async Task<ActionResult<HomeLayout>> SaveLayout(ulong guildId, HomeLayoutInput layout, CancellationToken cancellationToken) =>
-        Answer(await sender.Send(new SaveHomeLayoutCommand(guildId, UserId, layout.Order, layout.Hidden, ForServer: false), cancellationToken));
+        Answer(await sender.Send(new SaveHomeLayoutCommand(guildId, UserId, layout.Order, layout.Hidden, layout.SlidersMove, ForServer: false), cancellationToken));
 
     /// <summary>What members see until they arrange Home themselves.</summary>
     [HttpPut("home/layout/default", Name = "saveDefaultHomeLayout")]
     [ServerMember(Administrator = true)]
     public async Task<ActionResult<HomeLayout>> SaveDefaultLayout(ulong guildId, HomeLayoutInput layout, CancellationToken cancellationToken) =>
-        Answer(await sender.Send(new SaveHomeLayoutCommand(guildId, UserId, layout.Order, layout.Hidden, ForServer: true), cancellationToken));
+        Answer(await sender.Send(new SaveHomeLayoutCommand(guildId, UserId, layout.Order, layout.Hidden, layout.SlidersMove, ForServer: true), cancellationToken));
 
     [HttpGet("home/yours", Name = "getHomeYours")]
     public async Task<ActionResult<HomeYours>> Yours(ulong guildId, CancellationToken cancellationToken) =>

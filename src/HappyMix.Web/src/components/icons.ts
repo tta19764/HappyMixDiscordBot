@@ -102,6 +102,11 @@ export const shapes = define({
   more: ['M5 12h1', 'M11.5 12h1', 'M18 12h1'],
   chevron: ['M6 9l6 6 6-6'],
   next: [['M9 6l6 6-6 6', 'slide-right']],
+  pause: [
+    ['M9 6v12', 'pop', 0],
+    ['M15 6v12', 'pop', 1],
+  ],
+  play: [['M8 5l11 7-11 7z', 'pop']],
   previous: [['M15 6l-6 6 6 6', 'slide-left']],
   up: ['M6 15l6-6 6 6'],
   grip: ['M9 6h1', 'M15 6h1', 'M9 12h1', 'M15 12h1', 'M9 18h1', 'M15 18h1'],

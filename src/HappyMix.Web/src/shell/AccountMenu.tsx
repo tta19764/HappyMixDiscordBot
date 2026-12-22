@@ -4,19 +4,19 @@ import type { ReactElement } from 'react';
 import { toast } from 'sonner';
 import { setLanguage } from '@/api/generated';
 import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icons';
 import { menuItem, menuLabel, menuPopup } from '@/components/menu';
-import type { TextKey } from '@/lib/i18n';
+import { cn } from '@/lib/cn';
 import { type Language, languages, switchTexts } from '@/lib/i18n';
-import { setTheme, type Theme, useTheme } from '@/lib/theme';
+import { type Scheme, schemes, setTheme, useTheme } from '@/lib/theme';
 import { useText } from '@/lib/useText';
 import { useServer } from './ServerContext';
+import { ThemeSwatch } from './ThemeSwatch';
 
-const themes: { value: Theme; label: TextKey; icon: IconName }[] = [
-  { value: 'system', label: 'Theme_System', icon: 'monitor' },
-  { value: 'light', label: 'Theme_Light', icon: 'sun' },
-  { value: 'dark', label: 'Theme_Dark', icon: 'moon' },
-];
+/** Night and Sand are ours and have a name in each language. */
+export const useSchemeName = () => {
+  const t = useText();
+  return (scheme: Scheme) => scheme.name ?? t(scheme.base === 'dark' ? 'Theme_Dark' : 'Theme_Light');
+};
 
 /** Changes the language here and, through the same cookie, on the current site. */
 export function useLanguage() {
@@ -52,6 +52,7 @@ function signOut(token: string) {
 export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; side?: 'top' | 'bottom' }) {
   const t = useText();
   const theme = useTheme();
+  const schemeName = useSchemeName();
   const language = useLanguage();
   const { server, session } = useServer();
   return (
@@ -59,15 +60,35 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
       <Menu.Trigger render={trigger} />
       <Menu.Portal>
         <Menu.Positioner side={side} align="end" sideOffset={6} className="z-60">
-          <Menu.Popup className={menuPopup}>
+          <Menu.Popup
+            className={cn(menuPopup, 'max-h-(--available-height) w-84 max-w-(--available-width) overflow-y-auto')}
+          >
             <Menu.RadioGroup value={theme} onValueChange={setTheme}>
               <Menu.GroupLabel className={menuLabel}>{t('Theme')}</Menu.GroupLabel>
-              {themes.map(({ value, label, icon }) => (
-                <Menu.RadioItem key={value} value={value} className={menuItem} closeOnClick={false}>
-                  <Icon name={icon} />
-                  <span className="flex-1">{t(label)}</span>
-                  <Menu.RadioItemIndicator render={<Icon name="check" className="size-4" />} />
-                </Menu.RadioItem>
+              <Menu.RadioItem value="system" className={menuItem} closeOnClick={false}>
+                <Icon name="monitor" className="mx-2" />
+                <span className="flex-1">{t('Theme_System')}</span>
+                <Menu.RadioItemIndicator render={<Icon name="check" className="size-4" />} />
+              </Menu.RadioItem>
+              {(['dark', 'light'] as const).map((base) => (
+                <div key={base} role="presentation" className="mt-1.5 grid grid-cols-2 gap-1">
+                  {schemes
+                    .filter((scheme) => scheme.base === base)
+                    .map((scheme) => (
+                      <Menu.RadioItem
+                        key={scheme.value}
+                        value={scheme.value}
+                        closeOnClick={false}
+                        className={cn(
+                          menuItem,
+                          'min-w-0 gap-2 border border-transparent px-1.5 leading-tight data-checked:border-border-hover data-checked:bg-hover',
+                        )}
+                      >
+                        <ThemeSwatch scheme={scheme} />
+                        <span className="min-w-0 flex-1">{schemeName(scheme)}</span>
+                      </Menu.RadioItem>
+                    ))}
+                </div>
               ))}
             </Menu.RadioGroup>
             <Menu.Separator className="my-1.5 h-px bg-border" />

@@ -7,7 +7,7 @@ import { Toaster } from 'sonner';
 import './styles.css';
 import { ApiError } from './api/client';
 import { startTexts } from './lib/i18n';
-import { shownTheme, useTheme } from './lib/theme';
+import { colorBrowserBar, shownBase, useTheme } from './lib/theme';
 import { createAppRouter } from './router';
 
 const queries = new QueryClient({
@@ -32,7 +32,7 @@ function App() {
       <MotionConfig reducedMotion="user">
         <RouterProvider router={router} />
         <Toaster
-          theme={shownTheme()}
+          theme={shownBase()}
           position="bottom-center"
           mobileOffset={{ bottom: 88 }}
           toastOptions={{
@@ -45,6 +45,7 @@ function App() {
 }
 
 await startTexts();
+colorBrowserBar();
 const root = document.getElementById('root');
 if (root)
   createRoot(root).render(

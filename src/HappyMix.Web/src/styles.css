@@ -2,144 +2,7 @@
 @import "@fontsource-variable/ibm-plex-sans";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/cyrillic-400.css";
-
-/* Night and Sand: the same colours and names as the old site's dashboard.css. */
-:root {
-  color-scheme: dark;
-  --hm-bg: #121417;
-  --hm-surface: #1a1d21;
-  --hm-surface-2: #22262b;
-  --hm-sunken: #0e1012;
-  --hm-border: #2c3036;
-  --hm-border-strong: #3d424a;
-  --hm-text: #ece8e0;
-  --hm-text-muted: #b8b4ab;
-  --hm-text-subtle: #a6a299;
-  --hm-brand: #ece8e0;
-  --hm-brand-hover: #ffffff;
-  --hm-brand-ink: #121417;
-  --hm-mint: #72ddb4;
-  --hm-mint-fill: #72ddb4;
-  --hm-mint-ink: #062a20;
-  --hm-mint-tint: #15302a;
-  --hm-danger: #ff8a7e;
-  --hm-danger-line: #ff6b5e;
-  --hm-danger-tint: #3a1a17;
-  --hm-warn: #f2b64b;
-  --hm-warn-tint: #33280f;
-  --hm-inherit: #8fc0f0;
-  --hm-inherit-tint: #172331;
-  --hm-focus: #9ccbff;
-  --hm-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
-  --hm-hover: #272b31;
-  --hm-border-hover: #565c66;
-  --hm-overlay: rgb(18 20 23 / 0.96);
-  --hm-side: #0b0c0e;
-  --hm-side-ink: #eee8dd;
-  --hm-side-muted: #9b978f;
-  --hm-side-line: #212428;
-  --hm-side-hover: #17191c;
-  --hm-side-active: #22252a;
-  --hm-c-sky: #6cb8f2;
-  --hm-c-pink: #ee8ec6;
-  --hm-c-amber: #f2b64b;
-  --hm-c-coral: #f2906f;
-  --hm-c-mint: #72ddb4;
-  --hm-c-violet: #afa2ff;
-  --hm-c-slate: #b9c1cc;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --hm-bg: #e2daca;
-  --hm-surface: #ece5d6;
-  --hm-surface-2: #e4dcca;
-  --hm-sunken: #f3eee4;
-  --hm-border: #cdc2ac;
-  --hm-border-strong: #b3a78f;
-  --hm-text: #211d17;
-  --hm-text-muted: #463f35;
-  --hm-text-subtle: #575044;
-  --hm-brand: #211d17;
-  --hm-brand-hover: #3a342b;
-  --hm-brand-ink: #f1ebdf;
-  --hm-mint: #0a6a4a;
-  --hm-mint-fill: #3fae84;
-  --hm-mint-ink: #04301f;
-  --hm-mint-tint: #d5e2d0;
-  --hm-danger: #a32d1b;
-  --hm-danger-line: #c2412c;
-  --hm-danger-tint: #f0d9cc;
-  --hm-warn: #7e5100;
-  --hm-warn-tint: #eedfc0;
-  --hm-inherit: #1c5d93;
-  --hm-inherit-tint: #d6dcdc;
-  --hm-focus: #1c5d93;
-  --hm-shadow: 0 2px 4px rgb(60 45 20 / 0.08), 0 10px 28px rgb(60 45 20 / 0.16);
-  --hm-hover: #e4dcca;
-  --hm-border-hover: #8e826b;
-  --hm-overlay: rgb(226 218 202 / 0.96);
-  --hm-side: #28241e;
-  --hm-side-ink: #eee8dd;
-  --hm-side-muted: #b3aa9b;
-  --hm-side-line: #3a352d;
-  --hm-side-hover: #322d26;
-  --hm-side-active: #3e3830;
-  --hm-c-sky: #1c5d93;
-  --hm-c-pink: #992a67;
-  --hm-c-amber: #7e5100;
-  --hm-c-coral: #a23c1c;
-  --hm-c-mint: #0a6a4a;
-  --hm-c-violet: #5240bf;
-  --hm-c-slate: #46505c;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --hm-bg: #e2daca;
-    --hm-surface: #ece5d6;
-    --hm-surface-2: #e4dcca;
-    --hm-sunken: #f3eee4;
-    --hm-border: #cdc2ac;
-    --hm-border-strong: #b3a78f;
-    --hm-text: #211d17;
-    --hm-text-muted: #463f35;
-    --hm-text-subtle: #575044;
-    --hm-brand: #211d17;
-    --hm-brand-hover: #3a342b;
-    --hm-brand-ink: #f1ebdf;
-    --hm-mint: #0a6a4a;
-    --hm-mint-fill: #3fae84;
-    --hm-mint-ink: #04301f;
-    --hm-mint-tint: #d5e2d0;
-    --hm-danger: #a32d1b;
-    --hm-danger-line: #c2412c;
-    --hm-danger-tint: #f0d9cc;
-    --hm-warn: #7e5100;
-    --hm-warn-tint: #eedfc0;
-    --hm-inherit: #1c5d93;
-    --hm-inherit-tint: #d6dcdc;
-    --hm-focus: #1c5d93;
-    --hm-shadow: 0 2px 4px rgb(60 45 20 / 0.08), 0 10px 28px rgb(60 45 20 / 0.16);
-    --hm-hover: #e4dcca;
-    --hm-border-hover: #8e826b;
-    --hm-overlay: rgb(226 218 202 / 0.96);
-    --hm-side: #28241e;
-    --hm-side-ink: #eee8dd;
-    --hm-side-muted: #b3aa9b;
-    --hm-side-line: #3a352d;
-    --hm-side-hover: #322d26;
-    --hm-side-active: #3e3830;
-    --hm-c-sky: #1c5d93;
-    --hm-c-pink: #992a67;
-    --hm-c-amber: #7e5100;
-    --hm-c-coral: #a23c1c;
-    --hm-c-mint: #0a6a4a;
-    --hm-c-violet: #5240bf;
-    --hm-c-slate: #46505c;
-  }
-}
+@import "./themes.css";
 
 @theme inline {
   --color-bg: var(--hm-bg);
@@ -175,8 +38,7 @@
   --color-side-line: var(--hm-side-line);
   --color-side-hover: var(--hm-side-hover);
   --color-side-active: var(--hm-side-active);
-  /* The menu is dark in both themes. */
-  --color-side-count: #f2b64b;
+  --color-side-count: var(--hm-side-count);
   --color-c-sky: var(--hm-c-sky);
   --color-c-pink: var(--hm-c-pink);
   --color-c-amber: var(--hm-c-amber);
@@ -230,6 +92,11 @@
   :focus-visible {
     outline: 2px solid var(--hm-focus);
     outline-offset: 2px;
+  }
+
+  /* The menu can be dark in a light scheme. */
+  .bg-side :focus-visible {
+    outline-color: var(--hm-side-ink);
   }
 }
 

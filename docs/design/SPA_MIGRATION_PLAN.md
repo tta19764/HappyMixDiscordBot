@@ -26,7 +26,7 @@ Rules for the API:
 - Discord sign-in and the secure cookie stay. The API answers 401/403 instead of redirecting; writes need an antiforgery header. No tokens in the browser.
 - Every endpoint checks membership/admin rights itself; hiding a button is not protection.
 - Errors use ProblemDetails with field errors, so forms can show them next to the field.
-- Live updates keep the current server-sent events; SignalR is not needed.
+- Live updates keep the current server-sent events; SignalR is not needed. Each phase adds the missing topics for its pages (groups, coins, soundpad). SignalR only when a page has to send many small messages both ways, like a shared watch room.
 
 ## Tools
 
@@ -49,7 +49,7 @@ The client generator doesn't run on TypeScript 7 yet, so it has its own small pa
 
 ## Design
 
-Keep: Night and Sand themes, warm neutral colours, IBM Plex Sans (headings too: the condensed font has no Cyrillic in Figma), flat surfaces.
+Keep: Night and Sand themes (plus popular editor themes to choose from: Dracula, One Dark, Tokyo Night, Catppuccin, Nord, Gruvbox, Monokai, GitHub Light, Solarized Light), warm neutral colours, IBM Plex Sans (headings too: the condensed font has no Cyrillic in Figma), flat surfaces.
 
 Change:
 
@@ -79,7 +79,7 @@ Animation: 120–250 ms, only to explain a change (tab indicator, cards entering
 Blocks in order: About you (coins, Steam items' value, and Dota 2, CS2 and LoL for members who have them), Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Soundpad (most played sounds, played through the bot), Free tonight, Fresh clips (slider).
 
 - **Edit Home** lets each member hide and reorder blocks, and turn off single tiles of About you. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
-- **Sliders** never move by themselves. They work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with plain CSS scroll snapping.
+- **Sliders** move one card every 6 seconds, on by default; a switch in Edit Home turns that off. They wait while pointed at or used with the keyboard, have a stop button, and stay still with reduced motion. They also work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with plain CSS scroll snapping.
 - Blocks load separately, so a slow source (clips, stats) doesn't hold up the page.
 
 ### Icons

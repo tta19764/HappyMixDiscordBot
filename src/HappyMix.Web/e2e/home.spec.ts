@@ -132,19 +132,41 @@ test.describe('on a computer', () => {
     await expect(back).toBeDisabled();
   });
 
+  test('sliders move on their own until I turn that off', async ({ page }) => {
+    await openHome(page);
+    const clips = block(page, 'Fresh clips');
+    await expect(clips.getByRole('button', { name: 'Next' })).toBeVisible();
+    await clips
+      .getByRole('link')
+      .last()
+      .evaluate((card) => card.scrollIntoView({ block: 'center', inline: 'nearest' }));
+    await clips.getByRole('list').evaluate((list) => list.scrollTo(0, 0));
+    await page.mouse.move(0, 0);
+    await expect(clips.getByRole('button', { name: 'Previous' })).toBeEnabled({ timeout: 10_000 });
+    await page.getByRole('button', { name: 'Edit Home' }).click();
+    await page.getByRole('switch', { name: 'Sliders move on their own' }).click();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(clips.getByRole('button', { name: 'Next' })).toBeVisible();
+    await expect(clips.getByRole('button', { name: 'Stop moving' })).toBeHidden();
+  });
+
   test('theme and language change at once and stay', async ({ page }) => {
     await openHome(page);
     await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('menuitemradio', { name: 'Sand' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.getByRole('menuitemradio', { name: 'Dracula' }).click();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
     await page.getByRole('menuitemradio', { name: 'Українська' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dracula');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
     await expect(page.getByRole('heading', { name: 'Чекає на відповідь' })).toBeVisible();
     // The current site follows, as it reads the same cookies.
     await page.goto(`/home/${server}`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
   test('a member without the right sees no admin pages', async ({ page }) => {

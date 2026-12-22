@@ -130,12 +130,14 @@ export type HomeJoinRequest = {
 export type HomeLayout = {
     order: Array<string>;
     hidden: Array<string>;
+    slidersMove: boolean;
     source: HomeLayoutSource;
 };
 
 export type HomeLayoutInput = {
     order: null | Array<string>;
     hidden: null | Array<string>;
+    slidersMove?: boolean;
 };
 
 export type HomeLayoutSource = 'builtIn' | 'server' | 'member';

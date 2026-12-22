@@ -75,6 +75,8 @@
   <data name="App_EditHome" xml:space="preserve"><value>Змінити головну</value></data>
   <data name="App_EditHome_Lead" xml:space="preserve"><value>Приховайте зайве. Перетягніть рядок або натискайте стрілки, щоб змінити порядок.</value></data>
   <data name="App_EditHome_Default" xml:space="preserve"><value>Зараз порядок за замовчуванням для сервера.</value></data>
+  <data name="App_EditHome_Sliders" xml:space="preserve"><value>Слайдери рухаються самі</value></data>
+  <data name="App_EditHome_SlidersHelp" xml:space="preserve"><value>Вони чекають, поки на них наведено курсор, і не рухаються, якщо на пристрої зменшено рух.</value></data>
   <data name="App_EditHome_Save" xml:space="preserve"><value>Зберегти</value></data>
   <data name="App_EditHome_Reset" xml:space="preserve"><value>Повернути стандартний</value></data>
   <data name="App_EditHome_ForServer" xml:space="preserve"><value>Зробити стандартним для всіх</value></data>
@@ -200,6 +202,8 @@
   <data name="App_Slider_Position" xml:space="preserve"><value>{0}–{1} з {2}</value></data>
   <data name="App_Slider_Previous" xml:space="preserve"><value>Назад</value></data>
   <data name="App_Slider_Next" xml:space="preserve"><value>Уперед</value></data>
+  <data name="App_Slider_Pause" xml:space="preserve"><value>Зупинити рух</value></data>
+  <data name="App_Slider_Play" xml:space="preserve"><value>Рухати автоматично</value></data>
   <data name="App_Slider_GoTo" xml:space="preserve"><value>Перейти до {0}</value></data>
   <data name="App_Next_Calendar" xml:space="preserve"><value>Відкрити календар</value></data>
   <data name="App_Next_Waiting" xml:space="preserve"><value>Ви ще не відповіли</value></data>

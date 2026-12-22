@@ -75,6 +75,8 @@
   <data name="App_EditHome" xml:space="preserve"><value>Edit Home</value></data>
   <data name="App_EditHome_Lead" xml:space="preserve"><value>Hide what you don’t need. Drag a row, or use its arrows, to change the order.</value></data>
   <data name="App_EditHome_Default" xml:space="preserve"><value>You see the server’s default order.</value></data>
+  <data name="App_EditHome_Sliders" xml:space="preserve"><value>Sliders move on their own</value></data>
+  <data name="App_EditHome_SlidersHelp" xml:space="preserve"><value>They wait while you point at them, and stay still if your device is set to reduce motion.</value></data>
   <data name="App_EditHome_Save" xml:space="preserve"><value>Save</value></data>
   <data name="App_EditHome_Reset" xml:space="preserve"><value>Back to default</value></data>
   <data name="App_EditHome_ForServer" xml:space="preserve"><value>Make it the default for everyone</value></data>
@@ -200,6 +202,8 @@
   <data name="App_Slider_Position" xml:space="preserve"><value>{0} to {1} of {2}</value></data>
   <data name="App_Slider_Previous" xml:space="preserve"><value>Previous</value></data>
   <data name="App_Slider_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="App_Slider_Pause" xml:space="preserve"><value>Stop moving</value></data>
+  <data name="App_Slider_Play" xml:space="preserve"><value>Move on its own</value></data>
   <data name="App_Slider_GoTo" xml:space="preserve"><value>Go to {0}</value></data>
   <data name="App_Next_Calendar" xml:space="preserve"><value>Open calendar</value></data>
   <data name="App_Next_Waiting" xml:space="preserve"><value>You have not answered</value></data>

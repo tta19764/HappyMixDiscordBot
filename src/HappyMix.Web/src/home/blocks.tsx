@@ -18,6 +18,7 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { gameName } from './HappeningBlock';
 import { HeaderLink, Section } from './Section';
+import { useSlidersMove } from './useSlidersMove';
 
 const stripes = ['bg-c-coral', 'bg-c-violet', 'bg-c-pink', 'bg-c-mint', 'bg-c-amber'];
 
@@ -388,6 +389,7 @@ export function ClipsBlock({ data }: { data: HomeClip[] }) {
       title={t('Block_clips')}
       link={<HeaderLink href={`/clips/${server.id}`}>{t('Clips_All')}</HeaderLink>}
       items={data.map((clip) => ({ key: clip.id, content: <ClipCard clip={clip} /> }))}
+      autoMove={useSlidersMove()}
       itemClass="w-[72%] max-w-65 md:w-65"
     />
   );

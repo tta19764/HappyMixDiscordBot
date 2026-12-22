@@ -2497,6 +2497,7 @@
         "required": [
           "order",
           "hidden",
+          "slidersMove",
           "source"
         ],
         "type": "object",
@@ -2512,6 +2513,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "slidersMove": {
+            "type": "boolean"
           },
           "source": {
             "$ref": "#/components/schemas/HomeLayoutSource"
@@ -2542,6 +2546,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "slidersMove": {
+            "type": "boolean",
+            "default": true
           }
         }
       },

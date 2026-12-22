@@ -16,8 +16,11 @@ public static class HomeBlocks
     internal static bool CanHide(string key) => All.Contains(key) || Items.Contains(key);
 }
 
-/// <summary>The order of the Home blocks, and the hidden blocks and items. <see cref="Source"/> says whose choice it is.</summary>
-public sealed record HomeLayout(IReadOnlyList<string> Order, IReadOnlyList<string> Hidden, HomeLayoutSource Source);
+/// <summary>
+/// The order of the Home blocks, the hidden blocks and items, and whether the sliders move on their own.
+/// <see cref="Source"/> says whose choice it is.
+/// </summary>
+public sealed record HomeLayout(IReadOnlyList<string> Order, IReadOnlyList<string> Hidden, bool SlidersMove, HomeLayoutSource Source);
 
 public enum HomeLayoutSource { BuiltIn, Server, Member }
 
@@ -28,7 +31,8 @@ public sealed record GetHomeLayoutQuery(ulong GuildId, ulong UserId) : IQuery<Ho
 /// Saves the member's own layout, or the server's default when <paramref name="ForServer"/> is set (the caller checks that
 /// they are an administrator). Null <paramref name="Order"/> goes back to the default.
 /// </summary>
-public sealed record SaveHomeLayoutCommand(ulong GuildId, ulong UserId, IReadOnlyList<string>? Order, IReadOnlyList<string>? Hidden, bool ForServer)
+public sealed record SaveHomeLayoutCommand(ulong GuildId, ulong UserId, IReadOnlyList<string>? Order, IReadOnlyList<string>? Hidden, bool SlidersMove,
+    bool ForServer)
     : ICommand<HomeLayout>;
 
 /// <summary>A page a member keeps in the menu. <see cref="Path"/> is an address on this site.</summary>
@@ -45,7 +49,7 @@ internal sealed class HomePreferenceHandlers(IDashboardPreferenceStore store) :
     internal const string LayoutKey = "home-layout", PinsKey = "pins";
     internal const int MaxPins = 8, MaxPath = 200, MaxLabel = 60;
 
-    private sealed record SavedLayout(string[] Order, string[] Hidden);
+    private sealed record SavedLayout(string[] Order, string[] Hidden, bool SlidersMove = true);
 
     public async Task<Result<HomeLayout>> Handle(GetHomeLayoutQuery query, CancellationToken cancellationToken) =>
         await LoadAsync(query.GuildId, query.UserId, cancellationToken);
@@ -58,7 +62,7 @@ internal sealed class HomePreferenceHandlers(IDashboardPreferenceStore store) :
             var hidden = command.Hidden ?? [];
             if (order.Any(block => !HomeBlocks.All.Contains(block)) || !hidden.All(HomeBlocks.CanHide))
                 return Result.Failure<HomeLayout>(new ErrorDescriptor("Home.Block", "Home_UnknownBlock"));
-            json = JsonSerializer.Serialize(new SavedLayout(Complete(order), hidden.Distinct().ToArray()));
+            json = JsonSerializer.Serialize(new SavedLayout(Complete(order), hidden.Distinct().ToArray(), command.SlidersMove));
         }
         await store.SaveAsync(command.GuildId, command.ForServer ? IDashboardPreferenceStore.ServerDefault : command.UserId, LayoutKey, json, cancellationToken);
         return await LoadAsync(command.GuildId, command.UserId, cancellationToken);
@@ -86,11 +90,11 @@ internal sealed class HomePreferenceHandlers(IDashboardPreferenceStore store) :
         if (Read<SavedLayout>(await store.GetAsync(guildId, userId, LayoutKey, cancellationToken)) is { } mine)
             return Layout(mine, HomeLayoutSource.Member);
         return Read<SavedLayout>(await store.GetAsync(guildId, IDashboardPreferenceStore.ServerDefault, LayoutKey, cancellationToken)) is { } server
-            ? Layout(server, HomeLayoutSource.Server) : new HomeLayout(HomeBlocks.All, [], HomeLayoutSource.BuiltIn);
+            ? Layout(server, HomeLayoutSource.Server) : new HomeLayout(HomeBlocks.All, [], true, HomeLayoutSource.BuiltIn);
     }
 
     private static HomeLayout Layout(SavedLayout saved, HomeLayoutSource source) =>
-        new(Complete(saved.Order), saved.Hidden.Where(HomeBlocks.CanHide).ToArray(), source);
+        new(Complete(saved.Order), saved.Hidden.Where(HomeBlocks.CanHide).ToArray(), saved.SlidersMove, source);
 
     /// <summary>Known blocks only; ones missing from a saved order (added in a later version) go to the end.</summary>
     private static string[] Complete(IEnumerable<string> order)

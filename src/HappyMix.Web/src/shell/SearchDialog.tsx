@@ -7,11 +7,13 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { cn } from '@/lib/cn';
-import { setTheme, shownTheme } from '@/lib/theme';
+import { schemes, setTheme, shownBase } from '@/lib/theme';
 import { useText } from '@/lib/useText';
+import { useSchemeName } from './AccountMenu';
 import { areasFor, homeHref } from './nav';
 import { usePins } from './pins';
 import { useServer } from './ServerContext';
+import { ThemeSwatch } from './ThemeSwatch';
 
 /** Ctrl+K: every page, my groups, members and a few actions. Pages and groups can be pinned from here. */
 export default function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -41,6 +43,7 @@ function Results({ close }: { close: () => void }) {
   const { isPinned, toggle } = usePins();
   const { data: groups = [] } = useQuery(queries.groups);
   const { data: people } = useQuery(queries.people);
+  const schemeName = useSchemeName();
   const [text, setText] = useState('');
   const [active, setActive] = useState('');
 
@@ -147,7 +150,7 @@ function Results({ close }: { close: () => void }) {
           {item(`/votes/${server.id}#votes-server-new`, [t('Action_NewVote')], icon('plus'), t('Action_NewVote'))}
           {item(`/groups/${server.id}/new`, [t('Action_NewGroup')], icon('plus'), t('Action_NewGroup'))}
           {item('theme', [t('Action_Theme'), t('Theme')], icon('moon'), t('Action_Theme'), undefined, () =>
-            setTheme(shownTheme() === 'light' ? 'dark' : 'light'),
+            setTheme(shownBase() === 'light' ? 'dark' : 'light'),
           )}
         </Command.Group>
         {groups.length > 0 && (
@@ -155,7 +158,21 @@ function Results({ close }: { close: () => void }) {
             {groups.map((entry) => item(`/groups/${server.id}/${entry.id}`, [entry.name], icon('groups'), entry.name))}
           </Command.Group>
         )}
-        {/* A long list: only once something is typed. */}
+        {/* Long lists: only once something is typed. */}
+        {text.trim().length > 1 && (
+          <Command.Group heading={t('Theme')} className={group}>
+            {schemes.map((scheme) =>
+              item(
+                `theme:${scheme.value}`,
+                [schemeName(scheme), t('Theme')],
+                <ThemeSwatch scheme={scheme} />,
+                schemeName(scheme),
+                undefined,
+                () => setTheme(scheme.value),
+              ),
+            )}
+          </Command.Group>
+        )}
         {text.trim().length > 1 && people && (
           <Command.Group heading={t('Search_Members')} className={group}>
             {[...people.values()]

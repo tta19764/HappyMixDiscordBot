@@ -31,7 +31,7 @@ import { useServer } from '@/shell/ServerContext';
 import { blocks } from './registry';
 import { availableItems, itemIcons, yoursItems } from './YoursStrip';
 
-/** Hides and reorders the blocks of Home, and hides single tiles of "About you". */
+/** Hides and reorders the blocks of Home, hides single tiles of "About you", and lets the sliders move or not. */
 export default function EditHome({
   open,
   onOpenChange,
@@ -47,11 +47,13 @@ export default function EditHome({
   const { data: yours } = useQuery(queries.yours);
   const [order, setOrder] = useState(layout.order);
   const [hidden, setHidden] = useState(layout.hidden);
+  const [slidersMove, setSlidersMove] = useState(layout.slidersMove);
   // Opening starts from what is saved.
   useEffect(() => {
     if (!open) return;
     setOrder(layout.order);
     setHidden(layout.hidden);
+    setSlidersMove(layout.slidersMove);
   }, [open, layout]);
 
   const sensors = useSensors(
@@ -62,7 +64,7 @@ export default function EditHome({
     mutationFn: async ({ forServer, reset }: { forServer?: boolean; reset?: boolean }) => {
       const options = {
         path: { guildId: server.id },
-        body: reset ? { order: null, hidden: null } : { order, hidden },
+        body: reset ? { order: null, hidden: null } : { order, hidden, slidersMove },
         throwOnError: true,
       } as const;
       if (!forServer) return (await saveHomeLayout(options)).data;
@@ -165,6 +167,13 @@ export default function EditHome({
           </ul>
         </SortableContext>
       </DndContext>
+      <div className="mt-5 flex items-center gap-4 border-t border-border pt-4 pr-3">
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">{t('EditHome_Sliders')}</p>
+          <p className="text-caption text-text-subtle">{t('EditHome_SlidersHelp')}</p>
+        </div>
+        <Toggle label={t('EditHome_Sliders')} on={slidersMove} onChange={() => setSlidersMove(!slidersMove)} />
+      </div>
     </Sheet>
   );
 }
