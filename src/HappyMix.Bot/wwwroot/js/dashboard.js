@@ -2405,14 +2405,7 @@ for (const input of document.querySelectorAll("[data-facet-find]")) {
 if (window.matchMedia("(max-width: 1100px)").matches)
     for (const filters of document.querySelectorAll("details[data-filters]")) filters.open = false;
 
-// Soundpad: the chosen file's name on the drop area (files can be dropped on it too) and the wait before the next sound counting down.
-for (const input of document.querySelectorAll("[data-sp-file]")) {
-    const area = input.closest(".hm-sp__drop");
-    const name = area?.querySelector("[data-sp-file-name]");
-    input.addEventListener("change", () => { if (name) name.textContent = input.files?.[0]?.name ?? ""; });
-    for (const type of ["dragenter", "dragover"]) input.addEventListener(type, () => area?.classList.add("is-over"));
-    for (const type of ["dragleave", "drop"]) input.addEventListener(type, () => area?.classList.remove("is-over"));
-}
+// Soundpad: the wait before the next sound counting down.
 for (const wait of document.querySelectorAll("[data-sp-wait]")) {
     let left = Number(wait.dataset.spWait);
     const text = wait.lastChild;
@@ -2422,3 +2415,280 @@ for (const wait of document.querySelectorAll("[data-sp-wait]")) {
         if (text?.nodeType === Node.TEXT_NODE) text.textContent = text.textContent.replace(/\d+/, String(left));
     }, 1000);
 }
+
+// Soundpad trim: draws the sound's waveform and lets the admin drag the part to keep; the server cuts the file to it.
+(() => {
+    let audio;
+    const context = () => audio ??= new AudioContext();
+    for (const root of document.querySelectorAll("[data-sp-trim]")) {
+        const max = Number(root.dataset.max) || 10;
+        const input = root.querySelector("[data-sp-file]");
+        const drop = root.querySelector("[data-sp-drop]");
+        const box = root.querySelector("[data-sp-editor]");
+        const wave = root.querySelector("[data-sp-wave]");
+        const canvas = wave.querySelector("canvas");
+        const selection = root.querySelector("[data-sp-sel]");
+        const [shadeStart, shadeEnd] = root.querySelectorAll("[data-sp-shade]");
+        const playhead = root.querySelector("[data-sp-playhead]");
+        const times = root.querySelector("[data-sp-trim-times]");
+        const message = root.querySelector("[data-sp-trim-msg]");
+        const play = root.querySelector("[data-sp-trim-play]");
+        const name = root.querySelector("[data-sp-trim-name]");
+        const cutStart = root.querySelector("[data-sp-cut=start]");
+        const cutEnd = root.querySelector("[data-sp-cut=end]");
+        let buffer = null, start = 0, end = 0, source = null, frame = 0;
+        const seconds = value => value.toFixed(1).replace(".", (0.5).toLocaleString().charAt(1)) + root.dataset.tSeconds;
+        const say = text => { message.textContent = text; message.hidden = !text; };
+
+        function draw() {
+            if (!buffer) return;
+            const ratio = window.devicePixelRatio || 1;
+            const width = canvas.width = Math.max(1, Math.round(wave.clientWidth * ratio));
+            const height = canvas.height = Math.round(wave.clientHeight * ratio);
+            const g = canvas.getContext("2d");
+            const data = buffer.getChannelData(0);
+            const step = Math.max(1, Math.floor(data.length / width));
+            g.fillStyle = getComputedStyle(root).getPropertyValue("--hm-c-violet") || "#afa2ff";
+            for (let x = 0; x < width; x += 2) {
+                let peak = 0;
+                for (let i = x * step, last = Math.min(data.length, i + step * 2); i < last; i += 4) peak = Math.max(peak, Math.abs(data[i]));
+                const bar = Math.max(ratio, peak * height * .92);
+                g.fillRect(x, (height - bar) / 2, Math.max(1, ratio), bar);
+            }
+        }
+        function show() {
+            const length = buffer.duration;
+            const left = start / length * 100, right = end / length * 100;
+            selection.style.left = left + "%";
+            selection.style.width = (right - left) + "%";
+            shadeStart.style.width = left + "%";
+            shadeEnd.style.width = (100 - right) + "%";
+            times.textContent = `${seconds(start)} – ${seconds(end)} (${seconds(end - start)})`;
+            const whole = start < .01 && end > length - .01;
+            cutStart.value = whole ? 0 : Math.round(start * 1000);
+            cutEnd.value = whole ? 0 : Math.round(end * 1000);
+        }
+        function stop() {
+            if (source) { source.onended = null; try { source.stop(); } catch { } source = null; }
+            cancelAnimationFrame(frame);
+            playhead.hidden = true;
+            play.classList.remove("is-playing");
+        }
+        async function load(bytes, label) {
+            stop();
+            buffer = null;
+            say(root.dataset.tLoading);
+            try {
+                buffer = await context().decodeAudioData(bytes);
+            } catch {
+                box.hidden = true;
+                if (drop) drop.hidden = false;
+                cutStart.value = cutEnd.value = 0;
+                say(root.dataset.tNoprev);
+                return;
+            }
+            say("");
+            if (label) name.textContent = label;
+            if (drop) drop.hidden = true;
+            box.hidden = false;
+            start = 0;
+            end = Math.min(buffer.duration, max);
+            requestAnimationFrame(() => { draw(); show(); });
+        }
+
+        input?.addEventListener("change", async () => {
+            const file = input.files?.[0];
+            if (!file) return;
+            const title = root.closest("form")?.querySelector("[name=name]");
+            if (title && !title.value) title.placeholder = file.name.replace(/\.[^.]+$/, "");
+            await load(await file.arrayBuffer(), file.name);
+        });
+        drop?.addEventListener("dragover", () => drop.classList.add("is-over"));
+        drop?.addEventListener("dragleave", () => drop.classList.remove("is-over"));
+        drop?.addEventListener("drop", () => drop.classList.remove("is-over"));
+        root.querySelector("[data-sp-trim-change]")?.addEventListener("click", () => input.click());
+
+        // A saved sound loads when its edit section opens.
+        if (root.dataset.src) {
+            const details = root.closest("details");
+            const fetchSound = async () => {
+                if (buffer) return;
+                const response = await fetch(root.dataset.src);
+                if (response.ok) await load(await response.arrayBuffer(), null);
+            };
+            if (details) details.addEventListener("toggle", () => details.open ? fetchSound() : stop());
+            else fetchSound();
+        }
+
+        // Dragging an edge resizes, dragging the middle moves; the part stays within the longest allowed clip.
+        let drag = null;
+        wave.addEventListener("pointerdown", event => {
+            if (!buffer) return;
+            const handle = event.target.closest("[data-sp-handle]")?.dataset.spHandle;
+            const at = (event.clientX - wave.getBoundingClientRect().left) / wave.clientWidth * buffer.duration;
+            if (!handle && !event.target.closest("[data-sp-sel]")) {
+                // A click outside the part moves the nearest edge there.
+                const which = Math.abs(at - start) < Math.abs(at - end) ? "start" : "end";
+                drag = { kind: which, from: at, start, end };
+                move(event);
+            } else drag = { kind: handle ?? "move", from: at, start, end };
+            wave.setPointerCapture(event.pointerId);
+            stop();
+        });
+        wave.addEventListener("pointermove", move);
+        wave.addEventListener("pointerup", () => drag = null);
+        function move(event) {
+            if (!drag || !buffer) return;
+            const length = buffer.duration, gap = Math.min(.2, length);
+            const at = Math.min(length, Math.max(0, (event.clientX - wave.getBoundingClientRect().left) / wave.clientWidth * length));
+            if (drag.kind === "start") { start = Math.min(at, end - gap); if (end - start > max) end = start + max; }
+            else if (drag.kind === "end") { end = Math.max(at, start + gap); if (end - start > max) start = end - max; }
+            else {
+                const size = drag.end - drag.start;
+                start = Math.min(length - size, Math.max(0, drag.start + at - drag.from));
+                end = start + size;
+            }
+            show();
+        }
+        for (const handle of root.querySelectorAll("[data-sp-handle]"))
+            handle.addEventListener("keydown", event => {
+                if (!buffer || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+                event.preventDefault();
+                const delta = (event.key === "ArrowLeft" ? -1 : 1) * (event.shiftKey ? 1 : .1);
+                if (handle.dataset.spHandle === "start") start = Math.max(0, Math.min(end - .2, start + delta));
+                else end = Math.min(buffer.duration, Math.max(start + .2, end + delta));
+                if (end - start > max) handle.dataset.spHandle === "start" ? end = start + max : start = end - max;
+                show();
+            });
+
+        play.addEventListener("click", () => {
+            if (!buffer) return;
+            if (source) { stop(); return; }
+            const ctx = context();
+            ctx.resume();
+            source = ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(ctx.destination);
+            const began = ctx.currentTime;
+            source.start(0, start, end - start);
+            source.onended = stop;
+            play.classList.add("is-playing");
+            playhead.hidden = false;
+            const tick = () => {
+                const at = start + ctx.currentTime - began;
+                playhead.style.left = (at / buffer.duration * 100) + "%";
+                if (source) frame = requestAnimationFrame(tick);
+            };
+            tick();
+        });
+        new ResizeObserver(() => draw()).observe(wave);
+    }
+})();
+
+// Soundpad pictures: shows the chosen picture in the tile.
+for (const root of document.querySelectorAll("[data-sp-pic]")) {
+    const input = root.querySelector("input[type=file]");
+    const thumb = root.querySelector("[data-sp-pic-thumb]");
+    const label = root.querySelector("[data-sp-pic-name]");
+    input.addEventListener("change", () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = URL.createObjectURL(file);
+        thumb.replaceChildren(image);
+        label.textContent = file.name;
+        const remove = root.querySelector("[data-sp-pic-remove]");
+        if (remove) remove.checked = false;
+        root.classList.remove("is-removed");
+    });
+    root.querySelector("[data-sp-pic-remove]")?.addEventListener("change", event => root.classList.toggle("is-removed", event.target.checked));
+}
+
+// Soundpad emoji: a menu of the server's emoji (with pictures) and popular emoji; typing or pasting still works.
+(() => {
+    const popular = [0x1F602, 0x1F923, 0x1F62D, 0x1F631, 0x1F525, 0x1F4AF, 0x1F44F, 0x1F389, 0x1F480, 0x1F921, 0x1F608, 0x1F47B, 0x1F648, 0x1F60E,
+        0x1F914, 0x1F644, 0x1F634, 0x1F92F, 0x1F973, 0x1F97A, 0x1F622, 0x1F621, 0x1F92C, 0x1F44D, 0x1F44E, 0x1F44B, 0x1F4AA, 0x1F64F, 0x1F440,
+        0x1F4A9, 0x1F4A5, 0x1F4A8, 0x1F4A4, 0x1F3B5, 0x1F3B6, 0x1F3BA, 0x1F941, 0x1F514, 0x1F4E3, 0x1F6A8, 0x1F3C6, 0x1F3AE, 0x1F52B, 0x1F4A3,
+        0x1F680, 0x1F984, 0x1F438, 0x1F436, 0x1F431, 0x1F414, 0x1F40D, 0x1F95A, 0x1F37A, 0x1F355, 0x1F346, 0x1F351, 0x1F4B0, 0x1F48E, 0x1F451,
+        0x1F31F, 0x26A1, 0x2764, 0x1F494, 0x1F3AF, 0x23F0, 0x274C, 0x2705, 0x2753, 0x203C].map(code => String.fromCodePoint(code));
+    const pattern = /^<(a?):(\w+):(\d+)>$/;
+    const picture = code => { const m = pattern.exec(code); return m ? `https://cdn.discordapp.com/emojis/${m[3]}.${m[1] ? "gif" : "webp"}?size=48` : null; };
+    let open = null;
+    const close = () => { if (!open) return; open.pop.hidden = true; open.button.setAttribute("aria-expanded", "false"); open = null; };
+    document.addEventListener("pointerdown", event => { if (open && !open.root.contains(event.target)) close(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && open) { const button = open.button; close(); button.focus(); } });
+
+    for (const root of document.querySelectorAll("[data-sp-emoji]")) {
+        const emotes = JSON.parse(root.querySelector("[data-sp-emotes]")?.textContent || "[]");
+        const input = root.querySelector("[data-sp-emoji-input]");
+        const now = root.querySelector("[data-sp-emoji-now]");
+        const button = root.querySelector("[data-sp-emoji-open]");
+        const pop = root.querySelector("[data-sp-emoji-pop]");
+        const search = root.querySelector("[data-sp-emoji-search]");
+        const list = root.querySelector("[data-sp-emoji-list]");
+        const blank = now.innerHTML;
+
+        function preview() {
+            const value = input.value.trim();
+            const url = emotes.find(emote => emote.c === value)?.u ?? picture(value);
+            if (!value) now.innerHTML = blank;
+            else if (url) { const image = document.createElement("img"); image.alt = ""; image.src = url; now.replaceChildren(image); }
+            else now.textContent = value;
+        }
+        function pick(value) { input.value = value; preview(); close(); input.dispatchEvent(new Event("change", { bubbles: true })); button.focus(); }
+        function section(title, items) {
+            if (!items.length) return;
+            const head = document.createElement("h4");
+            head.textContent = title;
+            const grid = document.createElement("div");
+            grid.className = "hm-sp__emo-grid";
+            for (const item of items) {
+                const choice = document.createElement("button");
+                choice.type = "button";
+                choice.title = item.title;
+                if (item.url) { const image = document.createElement("img"); image.alt = item.title; image.src = item.url; image.loading = "lazy"; choice.append(image); }
+                else choice.textContent = item.value;
+                choice.addEventListener("click", () => pick(item.value));
+                grid.append(choice);
+            }
+            list.append(head, grid);
+        }
+        function render() {
+            const text = search.value.trim().toLowerCase().replace(/:/g, "");
+            list.replaceChildren();
+            const none = document.createElement("button");
+            none.type = "button";
+            none.className = "hm-sp__emo-none";
+            none.textContent = root.dataset.tNone;
+            none.addEventListener("click", () => pick(""));
+            list.append(none);
+            section(root.dataset.tServer, emotes.filter(emote => !text || emote.n.toLowerCase().includes(text))
+                .map(emote => ({ value: emote.c, title: ":" + emote.n + ":", url: emote.u })));
+            if (!text) section(root.dataset.tCommon, popular.map(value => ({ value, title: value })));
+            if (list.children.length === 1 && text) {
+                const empty = document.createElement("p");
+                empty.className = "hm-help";
+                empty.textContent = root.dataset.tEmpty;
+                list.append(empty);
+            }
+        }
+        button.addEventListener("click", () => {
+            if (open?.root === root) { close(); return; }
+            close();
+            search.value = "";
+            render();
+            pop.hidden = false;
+            button.setAttribute("aria-expanded", "true");
+            open = { root, pop, button };
+            search.focus();
+        });
+        search.addEventListener("input", render);
+        search.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); list.querySelector(".hm-sp__emo-grid button")?.click(); } });
+        input.addEventListener("input", preview);
+        preview();
+    }
+})();
+
+// A server emoji that was deleted can't load: the tile falls back to the speaker icon.
+document.addEventListener("error", event => { if (event.target instanceof HTMLImageElement && event.target.matches("[data-sp-emote]")) event.target.remove(); }, true);

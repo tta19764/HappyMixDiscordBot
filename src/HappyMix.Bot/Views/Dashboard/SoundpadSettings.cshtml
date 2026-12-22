@@ -91,13 +91,7 @@
 
         <form method="post" action="/settings/@Model.GuildId/soundpad/sounds" asp-antiforgery="false" enctype="multipart/form-data" class="hm-sp__upload">
             @Html.AntiForgeryToken()
-            <label class="hm-sp__drop">
-                @DashboardIcons.Render("upload")
-                <b>@T["Soundpad_DropTitle"]</b>
-                <small>@T["Soundpad_FileHelp", s.MaxSeconds]</small>
-                <input name="file" type="file" accept="audio/*,video/*,.ogg,.mp3,.wav,.m4a,.webm" required data-sp-file />
-                <span class="hm-sp__drop-name" data-sp-file-name></span>
-            </label>
+            <partial name="_SoundTrim" model='("sp-new", (string?)null, s.MaxSeconds)' />
             <div class="hm-sp__upload-fields">
                 <div class="hm-field">
                     <label class="hm-label" for="sp-name">@T["Soundpad_Name"]</label>
@@ -111,14 +105,13 @@
                     <label class="hm-label" for="sp-volume">@T["Soundpad_SoundVolume"]</label>
                     <input class="hm-input" id="sp-volume" name="volume" type="number" min="@SoundpadRules.MinVolume" max="@SoundpadRules.MaxVolume" value="100" />
                 </div>
-                <div class="hm-field">
-                    <label class="hm-label" for="sp-picture">@T["Soundpad_Picture"]</label>
-                    <input class="hm-input" id="sp-picture" name="picture" type="file" accept="image/png,image/jpeg,image/gif,image/webp" />
-                    <p class="hm-help">@T["Soundpad_PictureHelp"]</p>
+                <div class="hm-field hm-sp__wide">
+                    <span class="hm-label">@T["Soundpad_Picture"]</span>
+                    <partial name="_PicturePicker" model='("sp-picture", (string?)null)' />
                 </div>
-                <div class="hm-field">
+                <div class="hm-field hm-sp__wide">
                     <label class="hm-label" for="sp-emoji">@T["Soundpad_Emoji"]</label>
-                    <input class="hm-input" id="sp-emoji" name="emoji" maxlength="@SoundpadRules.MaxEmojiLength" placeholder="&lt;:name:id&gt;" />
+                    <partial name="_EmojiPicker" model='("sp-emoji", (string?)null, Model.Emotes)' />
                     <p class="hm-help">@T["Soundpad_EmojiHelp"]</p>
                 </div>
                 <div class="hm-sp__upload-go"><button class="hm-btn hm-btn--primary">@DashboardIcons.Render("upload")@T["Soundpad_Upload"]</button></div>
@@ -153,7 +146,7 @@
                                 <label class="hm-label" for="n-@sound.Id">@T["Soundpad_Name"]</label>
                                 <input class="hm-input" id="n-@sound.Id" name="name" maxlength="@SoundpadRules.MaxNameLength" value="@sound.Name" required />
                             </div>
-                            <div class="hm-sp__edit-row">
+                            <div class="hm-sp__edit-row hm-sp__edit-row--two">
                                 <div class="hm-field">
                                     <label class="hm-label" for="p-@sound.Id">@T["Soundpad_PriceLabel"]</label>
                                     <input class="hm-input" id="p-@sound.Id" name="price" type="number" min="0" max="@SoundpadRules.MaxPrice" value="@sound.Price" />
@@ -162,19 +155,19 @@
                                     <label class="hm-label" for="v-@sound.Id">@T["Soundpad_SoundVolume"]</label>
                                     <input class="hm-input" id="v-@sound.Id" name="volume" type="number" min="@SoundpadRules.MinVolume" max="@SoundpadRules.MaxVolume" value="@sound.Volume" />
                                 </div>
-                                <div class="hm-field">
-                                    <label class="hm-label" for="e-@sound.Id">@T["Soundpad_Emoji"]</label>
-                                    <input class="hm-input" id="e-@sound.Id" name="emoji" maxlength="@SoundpadRules.MaxEmojiLength" value="@sound.Emoji" />
-                                </div>
                             </div>
                             <div class="hm-field">
-                                <label class="hm-label" for="i-@sound.Id">@T[sound.HasPicture ? "Soundpad_ReplacePicture" : "Soundpad_Picture"]</label>
-                                <input class="hm-input" id="i-@sound.Id" name="picture" type="file" accept="image/png,image/jpeg,image/gif,image/webp" />
+                                <label class="hm-label" for="e-@sound.Id">@T["Soundpad_Emoji"]</label>
+                                <partial name="_EmojiPicker" model='("e-" + sound.Id, sound.Emoji, Model.Emotes)' />
                             </div>
-                            @if (sound.HasPicture)
-                            {
-                                <label class="hm-check"><input type="checkbox" name="removePicture" value="true" /><span>@T["Soundpad_RemovePicture"]</span></label>
-                            }
+                            <div class="hm-field">
+                                <span class="hm-label">@T["Soundpad_Picture"]</span>
+                                <partial name="_PicturePicker" model='("i-" + sound.Id, sound.HasPicture ? $"/soundpad/{Model.GuildId}/sounds/{sound.Id}/picture" : null)' />
+                            </div>
+                            <div class="hm-field">
+                                <span class="hm-label">@T["Soundpad_Cut"]</span>
+                                <partial name="_SoundTrim" model='("t-" + sound.Id, $"/soundpad/{Model.GuildId}/sounds/{sound.Id}.ogg", s.MaxSeconds)' />
+                            </div>
                             <label class="hm-check"><input type="checkbox" name="enabled" value="true" checked="@sound.Enabled" /><span>@T["Soundpad_SoundOn"]</span></label>
                             <small class="hm-help">@T["Soundpad_AddedBy", Model.Names.Name(sound.CreatedBy, Localize), When(sound.CreatedAt)]</small>
                             <div class="hm-sp__actions">

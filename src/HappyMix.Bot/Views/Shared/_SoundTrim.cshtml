@@ -1,0 +1,41 @@
+@model (string Id, string? Src, int MaxSeconds)
+@* Picks the part of a sound to play: a waveform with two edges to drag. Without Src it starts as a drop area for a new file. *@
+<div class="hm-sp__trim" data-sp-trim data-max="@Model.MaxSeconds" data-src="@Model.Src"
+     data-t-seconds="@T["Soundpad_Seconds"]" data-t-noprev="@T["Soundpad_TrimNoPreview", Model.MaxSeconds]" data-t-loading="@T["Soundpad_TrimLoading"]">
+    @if (Model.Src is null)
+    {
+        <label class="hm-sp__drop" data-sp-drop>
+            @DashboardIcons.Render("upload")
+            <b>@T["Soundpad_DropTitle"]</b>
+            <small>@T["Soundpad_FileHelp", Model.MaxSeconds]</small>
+            <input name="file" type="file" accept="audio/*,video/*,.ogg,.mp3,.wav,.m4a,.webm,.mp4,.mov" required data-sp-file />
+        </label>
+    }
+    <div class="hm-sp__trim-box" data-sp-editor hidden>
+        <div class="hm-sp__trim-head">
+            <span class="hm-sp__trim-title">@DashboardIcons.Render("scissors")<b data-sp-trim-name>@T["Soundpad_TrimTitle"]</b></span>
+            @if (Model.Src is null)
+            {
+                <button type="button" class="hm-btn hm-btn--sm hm-btn--ghost" data-sp-trim-change>@T["Soundpad_ChangeFile"]</button>
+            }
+        </div>
+        <div class="hm-sp__wave" data-sp-wave>
+            <canvas></canvas>
+            <div class="hm-sp__shade" data-sp-shade="start"></div>
+            <div class="hm-sp__shade" data-sp-shade="end"></div>
+            <div class="hm-sp__sel" data-sp-sel>
+                <span class="hm-sp__handle" data-sp-handle="start" role="slider" tabindex="0" aria-label="@T["Soundpad_TrimStart"]"></span>
+                <span class="hm-sp__handle" data-sp-handle="end" role="slider" tabindex="0" aria-label="@T["Soundpad_TrimEnd"]"></span>
+            </div>
+            <div class="hm-sp__playhead" data-sp-playhead hidden></div>
+        </div>
+        <div class="hm-sp__trim-foot">
+            <button type="button" class="hm-btn hm-btn--sm" data-sp-trim-play>@DashboardIcons.Render("play")<span>@T["Soundpad_TrimPlay"]</span></button>
+            <span class="hm-sp__trim-times" data-sp-trim-times></span>
+            <small class="hm-help">@T["Soundpad_TrimHelp", Model.MaxSeconds]</small>
+        </div>
+    </div>
+    <p class="hm-help" data-sp-trim-msg hidden></p>
+    <input type="hidden" name="cutStart" value="0" data-sp-cut="start" />
+    <input type="hidden" name="cutEnd" value="0" data-sp-cut="end" />
+</div>

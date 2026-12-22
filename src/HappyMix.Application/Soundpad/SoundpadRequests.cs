@@ -69,12 +69,14 @@ public sealed record GetSoundpadAdminQuery(ulong GuildId) : IQuery<SoundpadAdmin
 public sealed record SaveSoundpadSettingsCommand(SoundpadSettings Settings) : ICommand<SoundpadSettings>;
 
 /// <summary>Converts an uploaded file and adds it as a sound.</summary>
-public sealed record AddSoundCommand(ulong GuildId, string Name, int Price, int Volume, byte[] File, ulong By, string? Emoji = null, byte[]? Picture = null)
-    : ICommand<Sound>;
+/// <summary>Adds a sound from a file, keeping <paramref name="Cut"/> of it when given.</summary>
+public sealed record AddSoundCommand(ulong GuildId, string Name, int Price, int Volume, byte[] File, ulong By, string? Emoji = null, byte[]? Picture = null,
+    SoundCut? Cut = null) : ICommand<Sound>;
 
 /// <summary>Changes a sound; a new <paramref name="Picture"/> replaces the old one, <paramref name="RemovePicture"/> drops it.</summary>
+/// <remarks><paramref name="Cut"/> trims the saved sound further; it can only make it shorter.</remarks>
 public sealed record UpdateSoundCommand(ulong GuildId, Guid SoundId, string Name, int Price, int Volume, bool Enabled, string? Emoji = null,
-    byte[]? Picture = null, bool RemovePicture = false) : ICommand<Sound>;
+    byte[]? Picture = null, bool RemovePicture = false, SoundCut? Cut = null) : ICommand<Sound>;
 
 public sealed record DeleteSoundCommand(ulong GuildId, Guid SoundId) : ICommand;
 
@@ -170,7 +172,7 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
         if (!await codec.AvailableAsync(cancellationToken))
             return Result.Failure<Sound>(NoConverter);
         var settings = await store.GetSettingsAsync(command.GuildId, cancellationToken);
-        if (await codec.ConvertAsync(command.File, settings.MaxSeconds, cancellationToken) is not { } converted)
+        if (await codec.ConvertAsync(command.File, settings.MaxSeconds, command.Cut, cancellationToken) is not { } converted)
             return Result.Failure<Sound>(NotAudio);
         var sound = new Sound(Guid.NewGuid(), command.GuildId, name, Math.Clamp(command.Price, 0, SoundpadRules.MaxPrice),
             Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume), true, converted.DurationMs, command.By, clock.UtcNow, 0,
@@ -199,6 +201,15 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
             Name = name, Price = Math.Clamp(command.Price, 0, SoundpadRules.MaxPrice), Enabled = command.Enabled,
             Volume = Math.Clamp(command.Volume, SoundpadRules.MinVolume, SoundpadRules.MaxVolume), Emoji = SoundpadRules.CleanEmoji(command.Emoji)
         };
+        if (command.Cut is { } cut && (cut.StartMs > 0 || (cut.EndMs > 0 && cut.EndMs < sound.DurationMs)))
+        {
+            var settings = await store.GetSettingsAsync(command.GuildId, cancellationToken);
+            if (await store.AudioAsync(command.GuildId, sound.Id, cancellationToken) is not { } audio
+                || await codec.ConvertAsync(audio, settings.MaxSeconds, cut, cancellationToken) is not { } converted)
+                return Result.Failure<Sound>(NotAudio);
+            await store.ReplaceAudioAsync(sound.GuildId, sound.Id, converted.Audio, converted.DurationMs, cancellationToken);
+            changed = changed with { DurationMs = converted.DurationMs };
+        }
         await store.UpdateSoundAsync(changed, cancellationToken);
         if (picture.Value is not null || command.RemovePicture)
         {

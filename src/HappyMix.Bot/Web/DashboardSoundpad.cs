@@ -11,7 +11,7 @@ public sealed record SoundpadPage(ulong GuildId, string GuildName, bool IsAdmin,
 
 /// <summary>Settings → Soundpad: every choice, the sounds, who may not use it, the voice test and what was played.</summary>
 public sealed record SoundpadSettingsPage(ulong GuildId, string GuildName, SoundpadAdmin Data, MemberNames Names, IReadOnlyList<MemberProfile> People,
-    IReadOnlyList<VoiceCheck>? Test, BannerModel? Banner);
+    IReadOnlyList<VoiceCheck>? Test, BannerModel? Banner, IReadOnlyList<ServerEmote> Emotes);
 
 public sealed partial class DashboardController
 {
@@ -100,7 +100,8 @@ public sealed partial class DashboardController
         var people = profiles.Values.Where(profile => profile.InServer && !profile.IsBot)
             .OrderBy(profile => profile.DisplayName, StringComparer.CurrentCultureIgnoreCase).ToArray();
         var test = TempData["SoundpadTest"] is string lines ? VoiceTestLines.Read(lines) : null;
-        return View("SoundpadSettings", new SoundpadSettingsPage(guildId, guild.Name, data, new MemberNames(profiles, available), people, test, SoundpadBanner()));
+        return View("SoundpadSettings", new SoundpadSettingsPage(guildId, guild.Name, data, new MemberNames(profiles, available), people, test, SoundpadBanner(),
+            HttpContext.RequestServices.GetRequiredService<IServerEmotes>().List(guildId)));
     }
 
     [HttpPost("/settings/{guildId}/soundpad")]
@@ -118,7 +119,8 @@ public sealed partial class DashboardController
 
     [HttpPost("/settings/{guildId}/soundpad/sounds")]
     [RequestSizeLimit(SoundpadRules.MaxFileBytes + 1024 * 1024)]
-    public async Task<IActionResult> AddSound(ulong guildId, string? name, int price, int volume, IFormFile? file, string? emoji, IFormFile? picture)
+    public async Task<IActionResult> AddSound(ulong guildId, string? name, int price, int volume, IFormFile? file, string? emoji, IFormFile? picture,
+        int cutStart = 0, int cutEnd = 0)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member || !member.GuildPermissions.Administrator)
             return StatusCode(StatusCodes.Status403Forbidden);
@@ -135,7 +137,7 @@ public sealed partial class DashboardController
         await file.CopyToAsync(buffer, HttpContext.RequestAborted);
         string title = string.IsNullOrWhiteSpace(name) ? Path.GetFileNameWithoutExtension(file.FileName) : name;
         var added = await sender.Send(new AddSoundCommand(guildId, title, price, volume == 0 ? 100 : volume, buffer.ToArray(), member.Id, emoji,
-            await ReadAsync(picture)), HttpContext.RequestAborted);
+            await ReadAsync(picture), SoundCut.From(cutStart, cutEnd)), HttpContext.RequestAborted);
         return added.IsSuccess
             ? SoundpadBack($"/settings/{guildId}/soundpad{to}", "success", text["Soundpad_Added", added.Value.Name].Value)
             : SoundpadBack($"/settings/{guildId}/soundpad{to}", "error", text.Message(added.Error.Description).Value);
@@ -144,7 +146,7 @@ public sealed partial class DashboardController
     [HttpPost("/settings/{guildId}/soundpad/sounds/{soundId:guid}")]
     [RequestSizeLimit(SoundpadRules.MaxPictureBytes + 256 * 1024)]
     public async Task<IActionResult> UpdateSound(ulong guildId, Guid soundId, string? name, int price, int volume, bool enabled, string? emoji,
-        IFormFile? picture, bool removePicture)
+        IFormFile? picture, bool removePicture, int cutStart = 0, int cutEnd = 0)
     {
         if (await GetAdministratorAsync(guildId) is null)
             return StatusCode(StatusCodes.Status403Forbidden);
@@ -152,7 +154,8 @@ public sealed partial class DashboardController
             return SoundpadBack($"/settings/{guildId}/soundpad#sounds", "error", text["Soundpad_BadEmoji"].Value);
         if (picture is { Length: > SoundpadRules.MaxPictureBytes })
             return SoundpadBack($"/settings/{guildId}/soundpad#sounds", "error", text.Message("The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.").Value);
-        var updated = await sender.Send(new UpdateSoundCommand(guildId, soundId, name ?? "", price, volume, enabled, emoji, await ReadAsync(picture), removePicture),
+        var updated = await sender.Send(new UpdateSoundCommand(guildId, soundId, name ?? "", price, volume, enabled, emoji, await ReadAsync(picture), removePicture,
+            SoundCut.From(cutStart, cutEnd)),
             HttpContext.RequestAborted);
         return updated.IsSuccess
             ? SoundpadBack($"/settings/{guildId}/soundpad#sounds", "success", text["Soundpad_SoundSaved", updated.Value.Name].Value)

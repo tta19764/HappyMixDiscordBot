@@ -162,4 +162,20 @@
 <data name="Soundpad_BalanceNow" xml:space="preserve"><value>Залишилось монет: {0}.</value></data>
 <data name="Soundpad_PanelHelp" xml:space="preserve"><value>Натисніть звук, щоб увімкнути його в каналі бота. Ціна — після назви.</value></data>
 <data name="Soundpad_PanelPage" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
+<data name="Soundpad_TrimTitle" xml:space="preserve"><value>Частина, яку грати</value></data>
+<data name="Soundpad_TrimNoPreview" xml:space="preserve"><value>Цей файл не вдається показати тут. Його буде завантажено й обрізано до перших {0} с.</value></data>
+<data name="Soundpad_TrimLoading" xml:space="preserve"><value>Завантаження звуку…</value></data>
+<data name="Soundpad_ChangeFile" xml:space="preserve"><value>Вибрати інший файл</value></data>
+<data name="Soundpad_TrimStart" xml:space="preserve"><value>Початок частини</value></data>
+<data name="Soundpad_TrimEnd" xml:space="preserve"><value>Кінець частини</value></data>
+<data name="Soundpad_TrimPlay" xml:space="preserve"><value>Прослухати</value></data>
+<data name="Soundpad_TrimHelp" xml:space="preserve"><value>Перетягуйте зелені краї або саму частину. Не більше {0} с.</value></data>
+<data name="Soundpad_ChoosePicture" xml:space="preserve"><value>Вибрати картинку</value></data>
+<data name="Soundpad_EmojiServer" xml:space="preserve"><value>Цей сервер</value></data>
+<data name="Soundpad_EmojiCommon" xml:space="preserve"><value>Популярні</value></data>
+<data name="Soundpad_EmojiNone" xml:space="preserve"><value>Без емодзі</value></data>
+<data name="Soundpad_EmojiNoMatch" xml:space="preserve"><value>Нічого не знайдено.</value></data>
+<data name="Soundpad_PickEmoji" xml:space="preserve"><value>Вибрати емодзі</value></data>
+<data name="Soundpad_EmojiSearch" xml:space="preserve"><value>Пошук емодзі сервера</value></data>
+<data name="Soundpad_Cut" xml:space="preserve"><value>Обрізати</value></data>
 </root>

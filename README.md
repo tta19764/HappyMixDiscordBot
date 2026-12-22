@@ -4,7 +4,7 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture. Current version: **v0.2.18**
+Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture. Current version: **v0.2.19**
 (December 17, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)

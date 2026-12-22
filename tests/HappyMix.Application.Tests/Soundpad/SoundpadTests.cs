@@ -166,6 +166,22 @@ public sealed class SoundpadTests
         Assert.False((await fixture.Store.SoundAsync(Guild, added.Id))!.HasPicture);
     }
 
+    [Fact]
+    public async Task ACutIsPassedToTheConverterAndCanShortenASavedSound()
+    {
+        using var fixture = await Fixture.CreateAsync(new SoundpadSettings(Guild, MaxSeconds: 10));
+        var added = (await fixture.Sender.Send(new AddSoundCommand(Guild, "Horn", 1, 100, [1], Admin, Cut: SoundCut.From(3000, 8000)))).Value;
+        Assert.Equal(new SoundCut(3000, 8000), fixture.Codec.LastCut);
+        Assert.Null(SoundCut.From(0, 0));
+        Assert.Equal(new SoundCut(500, 0), SoundCut.From(500, 400));
+
+        // Keeping the whole saved sound doesn't convert it again; a shorter part does.
+        await fixture.Sender.Send(new UpdateSoundCommand(Guild, added.Id, "Horn", 1, 100, true, Cut: new SoundCut(0, added.DurationMs)));
+        Assert.Equal(new SoundCut(3000, 8000), fixture.Codec.LastCut);
+        await fixture.Sender.Send(new UpdateSoundCommand(Guild, added.Id, "Horn", 1, 100, true, Cut: new SoundCut(200, 1000)));
+        Assert.Equal(new SoundCut(200, 1000), fixture.Codec.LastCut);
+    }
+
     private sealed class Fixture : IDisposable
     {
         public SqliteTestDatabase Database { get; private set; } = null!;
@@ -261,9 +277,12 @@ public sealed class SoundpadTests
         public Task<bool> AvailableAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
 
         /// <summary>A file starting with 0 isn't audio; anything else becomes 9 followed by its bytes, 1.5 seconds long.</summary>
-        public Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, CancellationToken cancellationToken = default)
+        public SoundCut? LastCut { get; private set; }
+
+        public Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, SoundCut? cut = null, CancellationToken cancellationToken = default)
         {
             LastMaxSeconds = maxSeconds;
+            LastCut = cut;
             return Task.FromResult(file[0] == 0 ? null : new ConvertedSound([9, .. file], 1500));
         }
 

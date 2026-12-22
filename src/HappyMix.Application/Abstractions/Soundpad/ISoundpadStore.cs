@@ -60,6 +60,8 @@ public interface ISoundpadStore
     Task<byte[]?> AudioAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default);
     Task AddSoundAsync(Sound sound, byte[] audio, CancellationToken cancellationToken = default);
     Task UpdateSoundAsync(Sound sound, CancellationToken cancellationToken = default);
+    /// <summary>Replaces a sound's audio after it was cut again.</summary>
+    Task ReplaceAudioAsync(ulong guildId, Guid soundId, byte[] audio, int durationMs, CancellationToken cancellationToken = default);
     Task<SoundPicture?> PictureAsync(ulong guildId, Guid soundId, CancellationToken cancellationToken = default);
     /// <summary>Sets or (with null) removes a sound's picture.</summary>
     Task SetPictureAsync(ulong guildId, Guid soundId, SoundPicture? picture, CancellationToken cancellationToken = default);
@@ -86,13 +88,27 @@ public interface ISoundCodec
     /// Converts any audio or video file to Ogg Opus, cut to <paramref name="maxSeconds"/> and evened out in loudness.
     /// Null when the file isn't audio the converter understands.
     /// </summary>
-    Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, CancellationToken cancellationToken = default);
+    Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, SoundCut? cut = null, CancellationToken cancellationToken = default);
 
     /// <summary>48 kHz 16-bit stereo PCM of a converted sound.</summary>
     Task<byte[]> DecodeAsync(byte[] audio, CancellationToken cancellationToken = default);
 }
 
 public sealed record ConvertedSound(byte[] Audio, int DurationMs);
+
+/// <summary>The part of a file to keep: from <paramref name="StartMs"/> to <paramref name="EndMs"/> (0 = to the end).</summary>
+public sealed record SoundCut(int StartMs, int EndMs)
+{
+    /// <summary>A cut from form values, or null when it keeps the whole file.</summary>
+    public static SoundCut? From(int startMs, int endMs)
+    {
+        startMs = Math.Max(0, startMs);
+        endMs = Math.Max(0, endMs);
+        if (endMs != 0 && endMs <= startMs)
+            endMs = 0;
+        return startMs == 0 && endMs == 0 ? null : new SoundCut(startMs, endMs);
+    }
+}
 
 /// <summary>What the bot is doing in voice on one server.</summary>
 public sealed record SoundpadVoiceState(ulong? ChannelId, string? ChannelName, string? Playing, int Queued, DateTimeOffset? Since, int Listeners);
