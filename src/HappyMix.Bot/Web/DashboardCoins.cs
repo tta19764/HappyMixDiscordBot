@@ -198,7 +198,9 @@ public sealed partial class DashboardController
         if (await GetAdministratorAsync(guildId) is not { } guild)
             return StatusCode(StatusCodes.Status403Forbidden);
         ulong channel = guild.GetTextChannel(penaltyChannelId) is { } chosen && CanPostAnnouncements(guild, chosen) ? penaltyChannelId : 0;
-        await sender.Send(new SaveCoinSettingsCommand(new CoinSettings(guildId, enabled, voicePerHour, perMessage, messagesPerDay, channel)), HttpContext.RequestAborted);
+        // The appeal times are only on the new page: they stay as they are.
+        var saved = await coinStore.GetSettingsAsync(guildId, HttpContext.RequestAborted);
+        await sender.Send(new SaveCoinSettingsCommand(saved with { Enabled = enabled, VoicePerHour = voicePerHour, PerMessage = perMessage, MessagesPerDay = messagesPerDay, PenaltyChannelId = channel }), HttpContext.RequestAborted);
         TempData["CoinSettingsMessage"] = text["Coins_SettingsSaved"].Value;
         return Redirect($"/settings/{guildId}/coins");
     }

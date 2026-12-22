@@ -97,7 +97,7 @@ public sealed class CoinTests
     public async Task AppealedPenaltiesAreDecidedByTheOtherAdministrators()
     {
         using var fixture = await Fixture.CreateAsync();
-        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true));
+        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true, AppealDays: 3, AppealVoteHours: 6));
         await fixture.Store.AddAsync(Guild, Ann, 100, "activity", null, null, fixture.Clock.UtcNow, false);
         await fixture.Store.AddAsync(Guild, Bob, 30, "activity", null, null, fixture.Clock.UtcNow, false);
         long Penalty(ulong user, long amount, string reason)
@@ -131,16 +131,16 @@ public sealed class CoinTests
         long late = Penalty(Ann, 20, "Late");
         appeal = (await Appeal(Ann, late, Bob, Cat, Dan)).Value;
         await Vote(Cat, appeal.PollId, AppealRules.Fair);
-        fixture.Clock.Advance(AppealRules.VoteTime);
+        fixture.Clock.Advance(TimeSpan.FromHours(6));
         result = Assert.Single((await fixture.Sender.Send(notes)).Value);
         Assert.Equal((AppealOutcome.Upheld, (ulong?)Ann, 20L), (result.Outcome, result.Penalized, result.Taken));
         Assert.Equal(60, await fixture.Store.BalanceAsync(Guild, Ann));
         Assert.Equal("Groundless appeal: Late", (await fixture.Store.HistoryAsync(Guild, Ann, "penalty", 1))[0].Note);
         Assert.Empty((await fixture.Sender.Send(notes)).Value); // decided once
 
-        // Too late to appeal after a week.
+        // Too late to appeal after the three days this server gives.
         long old = Penalty(Ann, 5, "Old");
-        fixture.Clock.Advance(AppealRules.Window + TimeSpan.FromMinutes(1));
+        fixture.Clock.Advance(TimeSpan.FromDays(3) + TimeSpan.FromMinutes(1));
         Assert.Equal("Coins_AppealNotAllowed", (await Appeal(Ann, old, Bob, Cat)).Error.Description);
     }
 

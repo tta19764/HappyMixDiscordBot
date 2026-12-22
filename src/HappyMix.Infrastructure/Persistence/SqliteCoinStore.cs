@@ -25,10 +25,12 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId)
-            VALUES ({Id(settings.GuildId)}, {(settings.Enabled ? 1 : 0)}, {settings.VoicePerHour}, {settings.PerMessage}, {settings.MessagesPerDay}, {Id(settings.PenaltyChannelId)})
+            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId, AppealDays, AppealVoteHours)
+            VALUES ({Id(settings.GuildId)}, {(settings.Enabled ? 1 : 0)}, {settings.VoicePerHour}, {settings.PerMessage}, {settings.MessagesPerDay}, {Id(settings.PenaltyChannelId)},
+                {settings.AppealDays}, {settings.AppealVoteHours})
             ON CONFLICT (GuildId) DO UPDATE SET Enabled = excluded.Enabled, VoicePerHour = excluded.VoicePerHour, PerMessage = excluded.PerMessage,
-                MessagesPerDay = excluded.MessagesPerDay, PenaltyChannelId = excluded.PenaltyChannelId
+                MessagesPerDay = excluded.MessagesPerDay, PenaltyChannelId = excluded.PenaltyChannelId,
+                AppealDays = excluded.AppealDays, AppealVoteHours = excluded.AppealVoteHours
             """, cancellationToken);
     }
 
@@ -292,7 +294,7 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
             .ToListAsync(cancellationToken)).Single();
 
     private static CoinSettings Settings(SettingsRow row) => new(Parse(row.GuildId), row.Enabled != 0, (int)row.VoicePerHour, (int)row.PerMessage,
-        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId));
+        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId), (int)row.AppealDays, (int)row.AppealVoteHours);
 
     private static string Id(ulong id) => id.ToString(CultureInfo.InvariantCulture);
 
@@ -300,7 +302,8 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
 
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-    private sealed record SettingsRow(string GuildId, long Enabled, long VoicePerHour, long PerMessage, long MessagesPerDay, string PenaltyChannelId);
+    private sealed record SettingsRow(string GuildId, long Enabled, long VoicePerHour, long PerMessage, long MessagesPerDay, string PenaltyChannelId,
+        long AppealDays, long AppealVoteHours);
 
     private sealed record TotalRow(string UserId, long Balance, long Earned);
 

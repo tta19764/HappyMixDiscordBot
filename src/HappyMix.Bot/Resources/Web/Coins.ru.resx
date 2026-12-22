@@ -111,14 +111,14 @@
 <data name="Coins_OddsHelp" xml:space="preserve"><value>Коэффициент (×) показывает, сколько вернёт каждая монета, если эта команда выиграет: всё поставленное на серию, делённое на поставленное на команду. Он меняется, когда люди делают ставки.</value></data>
 <data name="Coins_Kind_vote" xml:space="preserve"><value>Дополнительные голоса</value></data>
 <data name="Coins_AppealButton" xml:space="preserve"><value>Обжаловать</value></data>
-<data name="Coins_AppealHelp" xml:space="preserve"><value>Администраторы (не вы и не тот, кто дал штраф) голосуют в течение суток. Несправедливый: вам возвращают монеты, а тот, кто дал штраф, теряет столько же. Справедливый: вы теряете столько же ещё раз. Ничья ничего не меняет.</value></data>
+<data name="Coins_AppealHelp" xml:space="preserve"><value>Администраторы (не вы и не тот, кто дал штраф) голосуют. Несправедливый: вам возвращают монеты, а тот, кто дал штраф, теряет столько же. Справедливый: вы теряете столько же ещё раз. Ничья ничего не меняет.</value></data>
 <data name="Coins_AppealConfirm" xml:space="preserve"><value>Обжаловать этот штраф? Если администраторы решат, что он справедливый, вы потеряете ещё {0} монет.</value></data>
-<data name="Coins_Appealed" xml:space="preserve"><value>Жалоба отправлена: администраторы проголосуют по штрафу на {0} монет в течение суток.</value></data>
+<data name="Coins_Appealed" xml:space="preserve"><value>Жалоба отправлена: администраторы проголосуют по штрафу на {0} монет.</value></data>
 <data name="Coins_Appeal_Open" xml:space="preserve"><value>Жалоба: голосование</value></data>
 <data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Жалоба: штраф несправедливый</value></data>
 <data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Жалоба: штраф справедливый</value></data>
 <data name="Coins_Appeal_Split" xml:space="preserve"><value>Жалоба: голоса разделились</value></data>
-<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Обжаловать можно только свои штрафы от администратора, в течение 7 дней.</value></data>
+<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Обжаловать можно только свои штрафы от администратора и только в течение ограниченного времени.</value></data>
 <data name="Coins_AppealTwice" xml:space="preserve"><value>Этот штраф уже обжалован.</value></data>
 <data name="Coins_AppealNoAdmins" xml:space="preserve"><value>Нет другого администратора, который решил бы жалобу.</value></data>
 <data name="Coins_AppealQuestion" xml:space="preserve"><value>Жалоба: справедлив ли штраф на {1} монет, который {2} дал(а) {0}? Причина: {3}</value></data>

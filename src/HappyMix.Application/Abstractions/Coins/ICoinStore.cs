@@ -2,10 +2,11 @@ namespace HappyMix.Application.Abstractions.Coins;
 
 /// <summary>
 /// A server's coins: off until an administrator turns them on. Members earn them for time in voice with the mic on and
-/// for messages (up to a daily number), per the server's rates. <see cref="PenaltyChannelId"/> is where penalties are posted (0: nowhere).
+/// for messages (up to a daily number), per the server's rates. <see cref="PenaltyChannelId"/> is where penalties are posted (0: nowhere). A penalty may be appealed for
+/// <see cref="AppealDays"/> days, and administrators vote on an appeal for up to <see cref="AppealVoteHours"/> hours.
 /// </summary>
 public sealed record CoinSettings(ulong GuildId, bool Enabled = false, int VoicePerHour = 10, int PerMessage = 1, int MessagesPerDay = 30,
-    ulong PenaltyChannelId = 0);
+    ulong PenaltyChannelId = 0, int AppealDays = 7, int AppealVoteHours = 24);
 
 /// <summary>One change to a member's coins. Kinds: activity, rent, penalty, bet, bet-win, bet-refund.</summary>
 public sealed record CoinEntry(long Id, ulong UserId, long Amount, string Kind, string? Note, ulong? By, DateTimeOffset At);

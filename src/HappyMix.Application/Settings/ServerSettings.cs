@@ -106,6 +106,8 @@ internal static class ServerSettings
         Amount("coins.message", 0, CoinRules.MaxRate, "coins", saved => saved.Coins.PerMessage, (saved, value) => saved with { Coins = saved.Coins with { PerMessage = value } }, "coins.enabled"),
         Amount("coins.messagesPerDay", 0, CoinRules.MaxMessagesPerDay, "messages", saved => saved.Coins.MessagesPerDay, (saved, value) => saved with { Coins = saved.Coins with { MessagesPerDay = value } }, "coins.enabled"),
         new("coins.penaltyChannel", SettingKind.Channel, saved => Channel(saved.Coins.PenaltyChannelId), (saved, value) => saved with { Coins = saved.Coins with { PenaltyChannelId = Id(value) ?? 0 } }) { Parent = "coins.enabled" },
+        Amount("coins.appealDays", 1, AppealRules.MaxDays, "days", saved => saved.Coins.AppealDays, (saved, value) => saved with { Coins = saved.Coins with { AppealDays = value } }, "coins.enabled"),
+        Amount("coins.appealHours", 1, AppealRules.MaxVoteHours, "hours", saved => saved.Coins.AppealVoteHours, (saved, value) => saved with { Coins = saved.Coins with { AppealVoteHours = value } }, "coins.enabled"),
 
         Toggle("soundpad.enabled", saved => saved.Soundpad.Enabled, (saved, on) => saved with { Soundpad = saved.Soundpad with { Enabled = on } }),
         new("soundpad.callers", SettingKind.Choice, saved => saved.Soundpad.WhoCanCall, (saved, value) => saved with { Soundpad = saved.Soundpad with { WhoCanCall = value } })

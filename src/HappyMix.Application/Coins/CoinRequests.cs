@@ -168,7 +168,9 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         {
             VoicePerHour = Math.Clamp(command.Settings.VoicePerHour, 0, CoinRules.MaxRate),
             PerMessage = Math.Clamp(command.Settings.PerMessage, 0, CoinRules.MaxRate),
-            MessagesPerDay = Math.Clamp(command.Settings.MessagesPerDay, 0, CoinRules.MaxMessagesPerDay)
+            MessagesPerDay = Math.Clamp(command.Settings.MessagesPerDay, 0, CoinRules.MaxMessagesPerDay),
+            AppealDays = Math.Clamp(command.Settings.AppealDays, 1, AppealRules.MaxDays),
+            AppealVoteHours = Math.Clamp(command.Settings.AppealVoteHours, 1, AppealRules.MaxVoteHours)
         };
         await store.SaveSettingsAsync(settings, cancellationToken);
         return Result.Success(settings);

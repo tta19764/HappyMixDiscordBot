@@ -198,7 +198,7 @@
                             {
                                 <span class="hm-badge" title="@T["Coins_AppealHelp"]">@T[appeal.Outcome is { } outcome ? "Coins_Appeal_" + outcome : "Coins_Appeal_Open"]</span>
                             }
-                            else if (AppealRules.CanAppeal(entry, Model.Me, DateTimeOffset.UtcNow))
+                            else if (AppealRules.CanAppeal(entry, Model.Me, Model.Mine.Settings.AppealDays, DateTimeOffset.UtcNow))
                             {
                                 <form method="post" action="/coins/@Model.GuildId/appeal" asp-antiforgery="false"
                                       data-confirm="@T["Coins_AppealConfirm", -entry.Amount]">

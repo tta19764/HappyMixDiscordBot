@@ -1040,6 +1040,12 @@
   <data name="App_Cfg_BanDone" xml:space="preserve"><value>Теперь саундпад недоступен: {0}.</value></data>
   <data name="App_Cfg_BanLifted" xml:space="preserve"><value>Саундпад снова доступен: {0}.</value></data>
   <data name="App_Cfg_BanNobody" xml:space="preserve"><value>Этого человека нет на сервере.</value></data>
+  <data name="App_Cfg_Unit_days" xml:space="preserve"><value>дней</value></data>
+  <data name="App_Cfg_Unit_hours" xml:space="preserve"><value>часов</value></data>
+  <data name="App_Cfg_coins_appealDays" xml:space="preserve"><value>Сколько времени можно обжаловать штраф</value></data>
+  <data name="App_Cfg_coins_appealDays_Hint" xml:space="preserve"><value>Позже штраф обжаловать нельзя.</value></data>
+  <data name="App_Cfg_coins_appealHours" xml:space="preserve"><value>Сколько длится голосование по жалобе</value></data>
+  <data name="App_Cfg_coins_appealHours_Hint" xml:space="preserve"><value>Голосование закончится раньше, если проголосуют все администраторы. Для уже открытых голосований время не изменится.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

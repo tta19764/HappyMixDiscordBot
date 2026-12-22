@@ -1040,6 +1040,12 @@
   <data name="App_Cfg_BanDone" xml:space="preserve"><value>{0} can’t use the soundpad now.</value></data>
   <data name="App_Cfg_BanLifted" xml:space="preserve"><value>{0} can use the soundpad again.</value></data>
   <data name="App_Cfg_BanNobody" xml:space="preserve"><value>This person isn’t in the server.</value></data>
+  <data name="App_Cfg_Unit_days" xml:space="preserve"><value>days</value></data>
+  <data name="App_Cfg_Unit_hours" xml:space="preserve"><value>hours</value></data>
+  <data name="App_Cfg_coins_appealDays" xml:space="preserve"><value>Time to appeal a penalty</value></data>
+  <data name="App_Cfg_coins_appealDays_Hint" xml:space="preserve"><value>Later the penalty can’t be appealed.</value></data>
+  <data name="App_Cfg_coins_appealHours" xml:space="preserve"><value>Time to vote on an appeal</value></data>
+  <data name="App_Cfg_coins_appealHours_Hint" xml:space="preserve"><value>The vote ends sooner when every administrator has voted. Votes already open keep their time.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>
