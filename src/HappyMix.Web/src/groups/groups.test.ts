@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
-import type { GroupCard } from '@/api/generated';
+import type { GroupCard, GroupMatch } from '@/api/generated';
 import { marked } from './GamesTab';
 import { findGroups } from './GroupsPage';
+import { together } from './stats';
 import { gameEntry } from './steam';
 
 const group = (name: string, relation: GroupCard['relation'], open = false, games: string[] = []) =>
@@ -33,4 +34,33 @@ test('a Steam link gives the number and the name', () => {
 test('a member has one answer per game', () => {
   const game = { want: ['1', '2'], can: ['3'], wont: [] } as never;
   expect(marked(game, '1', 'can')).toEqual({ want: ['2'], can: ['3', '1'], wont: [] });
+});
+
+test('games together are added up', () => {
+  const match = (day: number, won: boolean | null, players: [string, string][]) =>
+    ({
+      won,
+      map: null,
+      seconds: day * 60,
+      startedAt: `2026-12-0${day}T20:00:00Z`,
+      players: players.map(([userId, pick]) => ({ userId, pick, imageUrl: null, ours: true })),
+    }) as unknown as GroupMatch;
+  const total = together([
+    match(3, true, [
+      ['2', 'Lion'],
+      ['1', 'Axe'],
+    ]),
+    match(2, true, [
+      ['1', 'Axe'],
+      ['2', 'Luna'],
+    ]),
+    match(1, false, [
+      ['1', 'Axe'],
+      ['3', 'Lion'],
+    ]),
+  ]);
+  expect(total).toMatchObject({ won: 2, lost: 1, streak: 2, seconds: 120, members: 2 });
+  expect(total.pairs[0]).toEqual({ first: '1', second: '2', games: 2, wins: 2 });
+  expect(total.picks[0]).toMatchObject({ name: 'Axe', games: 3, mostBy: '1' });
+  expect(together([])).toMatchObject({ won: 0, streak: 0, seconds: 0, picks: [], pairs: [] });
 });

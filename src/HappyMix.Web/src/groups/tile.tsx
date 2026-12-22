@@ -20,6 +20,11 @@ export function GroupTile({
   className?: string;
 }) {
   return (
-    <Avatar id={group.id} name={group.name} url={groupImage(server, group)} className={cn('rounded-[6px]', className)} />
+    <Avatar
+      id={group.id}
+      name={group.name}
+      url={groupImage(server, group)}
+      className={cn('rounded-[6px]', className)}
+    />
   );
 }

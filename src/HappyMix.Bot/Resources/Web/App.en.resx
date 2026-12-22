@@ -690,6 +690,145 @@
   <data name="App_Grp_AllDays" xml:space="preserve"><value>All days</value></data>
   <data name="App_Grp_PlayingNow" xml:space="preserve"><value>Playing now</value></data>
   <data name="App_Grp_NobodyPlays" xml:space="preserve"><value>Nobody is playing right now.</value></data>
+  <data name="App_Stat_Title" xml:space="preserve"><value>Stats</value></data>
+  <data name="App_Stat_kda" xml:space="preserve"><value>KDA</value></data>
+  <data name="App_Stat_killDeath" xml:space="preserve"><value>K/D</value></data>
+  <data name="App_Stat_damagePerRound" xml:space="preserve"><value>ADR</value></data>
+  <data name="App_Stat_headshots" xml:space="preserve"><value>Headshots</value></data>
+  <data name="App_Stat_mvps" xml:space="preserve"><value>MVP</value></data>
+  <data name="App_Stat_goldPerMinute" xml:space="preserve"><value>GPM</value></data>
+  <data name="App_Stat_xpPerMinute" xml:space="preserve"><value>XPM</value></data>
+  <data name="App_Stat_netWorth" xml:space="preserve"><value>Net worth</value></data>
+  <data name="App_Stat_lastHits" xml:space="preserve"><value>Last hits</value></data>
+  <data name="App_Stat_denies" xml:space="preserve"><value>Denies</value></data>
+  <data name="App_Stat_heroDamage" xml:space="preserve"><value>Hero damage</value></data>
+  <data name="App_Stat_creepsPerMinute" xml:space="preserve"><value>CS/min</value></data>
+  <data name="App_Stat_creeps" xml:space="preserve"><value>CS</value></data>
+  <data name="App_Stat_gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="App_Stat_damage" xml:space="preserve"><value>Damage</value></data>
+  <data name="App_Stat_KDA" xml:space="preserve"><value>K / D / A</value></data>
+  <data name="App_Stat_Ranked" xml:space="preserve"><value>Ranked</value></data>
+  <data name="App_Stat_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="App_Stat_Turbo" xml:space="preserve"><value>Turbo</value></data>
+  <data name="App_Stat_Aram" xml:space="preserve"><value>ARAM</value></data>
+  <data name="App_Stat_Arena" xml:space="preserve"><value>Arena</value></data>
+  <data name="App_Stat_Match" xml:space="preserve"><value>Match</value></data>
+  <data name="App_Stat_Won" xml:space="preserve"><value>Won</value></data>
+  <data name="App_Stat_Lost" xml:space="preserve"><value>Lost</value></data>
+  <data name="App_Stat_Against" xml:space="preserve"><value>Against each other</value></data>
+  <data name="App_Stat_OurTeam" xml:space="preserve"><value>Your side</value></data>
+  <data name="App_Stat_TheirTeam" xml:space="preserve"><value>Other side</value></data>
+  <data name="App_Stat_Hidden" xml:space="preserve"><value>Hidden player</value></data>
+  <data name="App_Stat_PlaysAram" xml:space="preserve"><value>ARAM: {0} of 10</value></data>
+  <data name="App_Stat_AramFind" xml:space="preserve"><value>Find ARAM players</value></data>
+  <data name="App_Stat_AramSearching" xml:space="preserve"><value>Asking Riot…</value></data>
+  <data name="App_Stat_AramHint" xml:space="preserve"><value>Checks who else in this match often plays ARAM.</value></data>
+  <data name="App_Stat_AramFound" xml:space="preserve"><value>Checked: {0}. Play ARAM: {1}. Left to check: {2}.</value></data>
+  <data name="App_Stat_NoGameTitle" xml:space="preserve"><value>No stats for this group’s games</value></data>
+  <data name="App_Stat_NoGameBody" xml:space="preserve"><value>Stats come for Dota 2, Counter-Strike 2 and League of Legends. Add one of them under Games.</value></data>
+  <data name="App_Stat_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="App_Stat_Days_one" xml:space="preserve"><value>{0} day</value></data>
+  <data name="App_Stat_Days_few" xml:space="preserve"><value>{0} days</value></data>
+  <data name="App_Stat_Days_many" xml:space="preserve"><value>{0} days</value></data>
+  <data name="App_Stat_Days_other" xml:space="preserve"><value>{0} days</value></data>
+  <data name="App_Stat_Updated" xml:space="preserve"><value>Yours updated {0}</value></data>
+  <data name="App_Stat_Refresh" xml:space="preserve"><value>Read my stats again</value></data>
+  <data name="App_Stat_DoneRefresh" xml:space="preserve"><value>Your stats are up to date.</value></data>
+  <data name="App_Stat_LinkSteam" xml:space="preserve"><value>Link your Steam account to see your own numbers here.</value></data>
+  <data name="App_Stat_LinkRiot" xml:space="preserve"><value>Link your Riot account to see your own numbers here.</value></data>
+  <data name="App_Stat_NotSharing" xml:space="preserve"><value>You don’t share your stats. Turn it on under “What I share”.</value></data>
+  <data name="App_Stat_Together" xml:space="preserve"><value>Games together</value></data>
+  <data name="App_Stat_WonLost" xml:space="preserve"><value>{0} won, {1} lost</value></data>
+  <data name="App_Stat_WonOf" xml:space="preserve"><value>{0} of {1} won</value></data>
+  <data name="App_Stat_WinRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="App_Stat_BestStreak" xml:space="preserve"><value>Best streak</value></data>
+  <data name="App_Stat_WinsInRow" xml:space="preserve"><value>wins in a row</value></data>
+  <data name="App_Stat_AverageGame" xml:space="preserve"><value>Average game</value></data>
+  <data name="App_Stat_Squad" xml:space="preserve"><value>Usual squad</value></data>
+  <data name="App_Stat_SquadHint" xml:space="preserve"><value>members in a game</value></data>
+  <data name="App_Stat_Players" xml:space="preserve"><value>Players</value></data>
+  <data name="App_Stat_Player" xml:space="preserve"><value>Player</value></data>
+  <data name="App_Stat_Cards" xml:space="preserve"><value>Cards</value></data>
+  <data name="App_Stat_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="App_Stat_Rank" xml:space="preserve"><value>Rank</value></data>
+  <data name="App_Stat_GamesColumn" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Stat_LastGames" xml:space="preserve"><value>Last games</value></data>
+  <data name="App_Stat_NobodyTitle" xml:space="preserve"><value>No stats to show yet</value></data>
+  <data name="App_Stat_NobodyBody" xml:space="preserve"><value>Members appear here once they link an account and share their stats.</value></data>
+  <data name="App_Stat_DontShare" xml:space="preserve"><value>Not sharing: {0}</value></data>
+  <data name="App_Stat_NoAccount" xml:space="preserve"><value>No linked account</value></data>
+  <data name="App_Stat_Private" xml:space="preserve"><value>Private profile</value></data>
+  <data name="App_Stat_WaitingState" xml:space="preserve"><value>Being read now</value></data>
+  <data name="App_Stat_Failed" xml:space="preserve"><value>Couldn’t be read</value></data>
+  <data name="App_Stat_TurnedOff" xml:space="preserve"><value>Turned off on this server</value></data>
+  <data name="App_Stat_LastTen" xml:space="preserve"><value>Last games: {0} won, {1} lost</value></data>
+  <data name="App_Stat_WinStreak" xml:space="preserve"><value>{0} wins in a row</value></data>
+  <data name="App_Stat_LossStreak" xml:space="preserve"><value>{0} losses in a row</value></data>
+  <data name="App_Stat_AllTime" xml:space="preserve"><value>all time</value></data>
+  <data name="App_Stat_Games_one" xml:space="preserve"><value>{0} game</value></data>
+  <data name="App_Stat_Games_few" xml:space="preserve"><value>{0} games</value></data>
+  <data name="App_Stat_Games_many" xml:space="preserve"><value>{0} games</value></data>
+  <data name="App_Stat_Games_other" xml:space="preserve"><value>{0} games</value></data>
+  <data name="App_Stat_BestMaps" xml:space="preserve"><value>Best maps</value></data>
+  <data name="App_Stat_TopHeroes" xml:space="preserve"><value>Top heroes</value></data>
+  <data name="App_Stat_TopChampions" xml:space="preserve"><value>Top champions</value></data>
+  <data name="App_Stat_WithGroup" xml:space="preserve"><value>With the group</value></data>
+  <data name="App_Stat_BestWith" xml:space="preserve"><value>Best with</value></data>
+  <data name="App_Stat_RankedGames" xml:space="preserve"><value>Ranked: {0}</value></data>
+  <data name="App_Stat_PartyGames" xml:space="preserve"><value>In a party: {0}</value></data>
+  <data name="App_Stat_AramGames" xml:space="preserve"><value>ARAM: {0} of the last 10</value></data>
+  <data name="App_Stat_Maps" xml:space="preserve"><value>Maps together</value></data>
+  <data name="App_Stat_Picks" xml:space="preserve"><value>Picks together</value></data>
+  <data name="App_Stat_MostBy" xml:space="preserve"><value>mostly {0}</value></data>
+  <data name="App_Stat_Pairs" xml:space="preserve"><value>Pairs</value></data>
+  <data name="App_Stat_WhoPlayed" xml:space="preserve"><value>Who played</value></data>
+  <data name="App_Stat_AnyMembers" xml:space="preserve"><value>Any members</value></data>
+  <data name="App_Stat_WithMe" xml:space="preserve"><value>With me</value></data>
+  <data name="App_Stat_NoMatches" xml:space="preserve"><value>Games of two or more members appear here a few minutes after they end.</value></data>
+  <data name="App_Stat_Older" xml:space="preserve"><value>Show older games</value></data>
+  <data name="App_Stat_LastGame" xml:space="preserve"><value>Last game together</value></data>
+  <data name="App_Stat_AllGames" xml:space="preserve"><value>All games</value></data>
+  <data name="App_Stat_ThisWeek" xml:space="preserve"><value>This week: {0} of {1} won, {2}.</value></data>
+  <data name="App_Watch_Title" xml:space="preserve"><value>Watchlist</value></data>
+  <data name="App_Watch_Watching" xml:space="preserve"><value>Watching</value></data>
+  <data name="App_Watch_Planned" xml:space="preserve"><value>Planned</value></data>
+  <data name="App_Watch_Watched" xml:space="preserve"><value>Watched</value></data>
+  <data name="App_Watch_Dropped" xml:space="preserve"><value>Dropped</value></data>
+  <data name="App_Watch_Film" xml:space="preserve"><value>Film</value></data>
+  <data name="App_Watch_Add" xml:space="preserve"><value>Add a title</value></data>
+  <data name="App_Watch_AddLink" xml:space="preserve"><value>Add this link</value></data>
+  <data name="App_Watch_Find" xml:space="preserve"><value>Search, or paste a link</value></data>
+  <data name="App_Watch_NoneTitle" xml:space="preserve"><value>Nothing here</value></data>
+  <data name="App_Watch_NoneBody" xml:space="preserve"><value>Add a series, a film or anime to watch together.</value></data>
+  <data name="App_Watch_Next" xml:space="preserve"><value>Next: season {0}, episode {1}</value></data>
+  <data name="App_Watch_Of" xml:space="preserve"><value>of {0}</value></data>
+  <data name="App_Watch_StoppedAt" xml:space="preserve"><value>You stopped at {0}</value></data>
+  <data name="App_Watch_Seen" xml:space="preserve"><value>{0} of {1} episodes seen</value></data>
+  <data name="App_Watch_AddedBy" xml:space="preserve"><value>Added by {0}</value></data>
+  <data name="App_Watch_Edit" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="App_Watch_Start" xml:space="preserve"><value>Start watching</value></data>
+  <data name="App_Watch_MarkEpisode" xml:space="preserve"><value>Watched episode {0}</value></data>
+  <data name="App_Watch_MarkLast" xml:space="preserve"><value>Watched the last episode</value></data>
+  <data name="App_Watch_MarkFilm" xml:space="preserve"><value>Watched it</value></data>
+  <data name="App_Watch_DoneEpisode" xml:space="preserve"><value>{0}: episode {1} is marked.</value></data>
+  <data name="App_Watch_DoneAll" xml:space="preserve"><value>{0} is finished.</value></data>
+  <data name="App_Watch_DoneStart" xml:space="preserve"><value>Started {0}.</value></data>
+  <data name="App_Watch_DoneAdded" xml:space="preserve"><value>Added to Planned.</value></data>
+  <data name="App_Watch_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="App_Watch_Season" xml:space="preserve"><value>Season</value></data>
+  <data name="App_Watch_NextEpisode" xml:space="preserve"><value>Next episode</value></data>
+  <data name="App_Watch_Stopped" xml:space="preserve"><value>Stopped at (optional)</value></data>
+  <data name="App_Watch_Notice" xml:space="preserve"><value>New episode notice</value></data>
+  <data name="App_Watch_SameDay" xml:space="preserve"><value>On the day</value></data>
+  <data name="App_Watch_DaysLater_one" xml:space="preserve"><value>{0} day later</value></data>
+  <data name="App_Watch_DaysLater_few" xml:space="preserve"><value>{0} days later</value></data>
+  <data name="App_Watch_DaysLater_many" xml:space="preserve"><value>{0} days later</value></data>
+  <data name="App_Watch_DaysLater_other" xml:space="preserve"><value>{0} days later</value></data>
+  <data name="App_Watch_Never" xml:space="preserve"><value>Never</value></data>
+  <data name="App_Watch_NoticeAt" xml:space="preserve"><value>At</value></data>
+  <data name="App_Watch_NoticeAtHint" xml:space="preserve"><value>Empty: when it comes out.</value></data>
+  <data name="App_Watch_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Stat_FullTeam" xml:space="preserve"><value>Full team</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

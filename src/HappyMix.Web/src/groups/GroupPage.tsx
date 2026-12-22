@@ -18,14 +18,22 @@ import { MembersTab } from './MembersTab';
 import { Overview } from './Overview';
 import { PlanTab } from './PlanTab';
 import { Toggle, useGroupChange } from './parts';
+import { StatsTab } from './StatsTab';
 import { type GroupTab, GroupTile, groupHref, groupImage } from './tile';
+import { WatchlistTab } from './WatchlistTab';
 
 const tabs: [GroupTab | undefined, TextKey][] = [
   [undefined, 'Grp_Overview'],
   ['plan', 'Area_Plan'],
   ['members', 'Members_Title'],
   ['games', 'Area_Games'],
+  ['watchlist', 'Watch_Title'],
+  ['stats', 'Stat_Title'],
 ];
+
+/** The watchlist is for groups that watch things, stats for games that have them. */
+const available = (group: Group, tab: GroupTab | undefined) =>
+  tab === 'watchlist' ? group.hasWatchlist : tab === 'stats' ? group.statsGames.length > 0 : true;
 
 export function GroupPage({ groupId, tab }: { groupId: string; tab: string | undefined }) {
   const t = useText();
@@ -172,31 +180,33 @@ function Tabs({ group, tab }: { group: Group; tab: string | undefined }) {
         aria-label={group.name}
         className="no-scrollbar mt-5 mb-6 flex overflow-x-auto border-b border-border max-md:-mx-4 max-md:px-2"
       >
-        {tabs.map(([key, label]) => {
-          const count = (key && waiting[key]) ?? 0;
-          return (
-            <Link
-              key={label}
-              to="/servers/$serverId/groups/$groupId/{-$tab}"
-              params={{ serverId: server.id, groupId: group.id, tab: key }}
-              resetScroll={false}
-              aria-current={open === key ? 'page' : undefined}
-              activeOptions={{ exact: true }}
-              className={cn(
-                'flex min-h-10 shrink-0 items-center gap-2 border-b-2 border-transparent px-3.5 font-medium whitespace-nowrap text-text-muted transition-colors duration-120 hover:text-text max-md:min-h-11 max-md:px-3',
-                open === key && 'border-brand text-text',
-              )}
-            >
-              {t(label)}
-              {count > 0 && (
-                <span className="text-small font-semibold text-warn">
-                  <span aria-hidden="true">{count}</span>
-                  <span className="sr-only">, {t.count('WaitingCount', count)}</span>
-                </span>
-              )}
-            </Link>
-          );
-        })}
+        {tabs
+          .filter(([key]) => available(group, key))
+          .map(([key, label]) => {
+            const count = (key && waiting[key]) ?? 0;
+            return (
+              <Link
+                key={label}
+                to="/servers/$serverId/groups/$groupId/{-$tab}"
+                params={{ serverId: server.id, groupId: group.id, tab: key }}
+                resetScroll={false}
+                aria-current={open === key ? 'page' : undefined}
+                activeOptions={{ exact: true }}
+                className={cn(
+                  'flex min-h-10 shrink-0 items-center gap-2 border-b-2 border-transparent px-3.5 font-medium whitespace-nowrap text-text-muted transition-colors duration-120 hover:text-text max-md:min-h-11 max-md:px-3',
+                  open === key && 'border-brand text-text',
+                )}
+              >
+                {t(label)}
+                {count > 0 && (
+                  <span className="text-small font-semibold text-warn">
+                    <span aria-hidden="true">{count}</span>
+                    <span className="sr-only">, {t.count('WaitingCount', count)}</span>
+                  </span>
+                )}
+              </Link>
+            );
+          })}
       </nav>
       <div key={open ?? 'overview'} className="page-in">
         <Tab group={group} tab={open} />
@@ -213,6 +223,10 @@ function Tab({ group, tab }: { group: Group; tab: string | undefined }) {
       return <MembersTab group={group} />;
     case 'games':
       return <GamesTab group={group} />;
+    case 'watchlist':
+      return <WatchlistTab group={group} />;
+    case 'stats':
+      return <StatsTab group={group} />;
     default:
       return <Overview group={group} />;
   }

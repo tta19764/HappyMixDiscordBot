@@ -690,6 +690,145 @@
   <data name="App_Grp_AllDays" xml:space="preserve"><value>Все дни</value></data>
   <data name="App_Grp_PlayingNow" xml:space="preserve"><value>Играют сейчас</value></data>
   <data name="App_Grp_NobodyPlays" xml:space="preserve"><value>Сейчас никто не играет.</value></data>
+  <data name="App_Stat_Title" xml:space="preserve"><value>Статистика</value></data>
+  <data name="App_Stat_kda" xml:space="preserve"><value>KDA</value></data>
+  <data name="App_Stat_killDeath" xml:space="preserve"><value>K/D</value></data>
+  <data name="App_Stat_damagePerRound" xml:space="preserve"><value>ADR</value></data>
+  <data name="App_Stat_headshots" xml:space="preserve"><value>Хедшоты</value></data>
+  <data name="App_Stat_mvps" xml:space="preserve"><value>MVP</value></data>
+  <data name="App_Stat_goldPerMinute" xml:space="preserve"><value>GPM</value></data>
+  <data name="App_Stat_xpPerMinute" xml:space="preserve"><value>XPM</value></data>
+  <data name="App_Stat_netWorth" xml:space="preserve"><value>Ценность</value></data>
+  <data name="App_Stat_lastHits" xml:space="preserve"><value>Добито</value></data>
+  <data name="App_Stat_denies" xml:space="preserve"><value>Денаи</value></data>
+  <data name="App_Stat_heroDamage" xml:space="preserve"><value>Урон героям</value></data>
+  <data name="App_Stat_creepsPerMinute" xml:space="preserve"><value>CS/мин</value></data>
+  <data name="App_Stat_creeps" xml:space="preserve"><value>CS</value></data>
+  <data name="App_Stat_gold" xml:space="preserve"><value>Золото</value></data>
+  <data name="App_Stat_damage" xml:space="preserve"><value>Урон</value></data>
+  <data name="App_Stat_KDA" xml:space="preserve"><value>K / D / A</value></data>
+  <data name="App_Stat_Ranked" xml:space="preserve"><value>Рейтинговая</value></data>
+  <data name="App_Stat_Normal" xml:space="preserve"><value>Обычная</value></data>
+  <data name="App_Stat_Turbo" xml:space="preserve"><value>Turbo</value></data>
+  <data name="App_Stat_Aram" xml:space="preserve"><value>ARAM</value></data>
+  <data name="App_Stat_Arena" xml:space="preserve"><value>Арена</value></data>
+  <data name="App_Stat_Match" xml:space="preserve"><value>Матч</value></data>
+  <data name="App_Stat_Won" xml:space="preserve"><value>Победа</value></data>
+  <data name="App_Stat_Lost" xml:space="preserve"><value>Поражение</value></data>
+  <data name="App_Stat_Against" xml:space="preserve"><value>Друг против друга</value></data>
+  <data name="App_Stat_OurTeam" xml:space="preserve"><value>Ваша сторона</value></data>
+  <data name="App_Stat_TheirTeam" xml:space="preserve"><value>Соперники</value></data>
+  <data name="App_Stat_Hidden" xml:space="preserve"><value>Скрытый игрок</value></data>
+  <data name="App_Stat_PlaysAram" xml:space="preserve"><value>ARAM: {0} из 10</value></data>
+  <data name="App_Stat_AramFind" xml:space="preserve"><value>Найти игроков ARAM</value></data>
+  <data name="App_Stat_AramSearching" xml:space="preserve"><value>Спрашиваем Riot…</value></data>
+  <data name="App_Stat_AramHint" xml:space="preserve"><value>Проверяет, кто ещё из этого матча часто играет ARAM.</value></data>
+  <data name="App_Stat_AramFound" xml:space="preserve"><value>Проверено: {0}. Играют ARAM: {1}. Осталось: {2}.</value></data>
+  <data name="App_Stat_NoGameTitle" xml:space="preserve"><value>Нет статистики для игр группы</value></data>
+  <data name="App_Stat_NoGameBody" xml:space="preserve"><value>Статистика есть для Dota 2, Counter-Strike 2 и League of Legends. Добавьте одну из них в «Игры».</value></data>
+  <data name="App_Stat_Period" xml:space="preserve"><value>Период</value></data>
+  <data name="App_Stat_Days_one" xml:space="preserve"><value>{0} день</value></data>
+  <data name="App_Stat_Days_few" xml:space="preserve"><value>{0} дня</value></data>
+  <data name="App_Stat_Days_many" xml:space="preserve"><value>{0} дней</value></data>
+  <data name="App_Stat_Days_other" xml:space="preserve"><value>{0} дня</value></data>
+  <data name="App_Stat_Updated" xml:space="preserve"><value>Ваше обновлено {0}</value></data>
+  <data name="App_Stat_Refresh" xml:space="preserve"><value>Обновить мою статистику</value></data>
+  <data name="App_Stat_DoneRefresh" xml:space="preserve"><value>Ваша статистика обновлена.</value></data>
+  <data name="App_Stat_LinkSteam" xml:space="preserve"><value>Привяжите аккаунт Steam, чтобы видеть здесь и свои числа.</value></data>
+  <data name="App_Stat_LinkRiot" xml:space="preserve"><value>Привяжите аккаунт Riot, чтобы видеть здесь и свои числа.</value></data>
+  <data name="App_Stat_NotSharing" xml:space="preserve"><value>Вы не делитесь статистикой. Включите это в «Чем я делюсь».</value></data>
+  <data name="App_Stat_Together" xml:space="preserve"><value>Совместные игры</value></data>
+  <data name="App_Stat_WonLost" xml:space="preserve"><value>побед: {0}, поражений: {1}</value></data>
+  <data name="App_Stat_WonOf" xml:space="preserve"><value>выиграно {0} из {1}</value></data>
+  <data name="App_Stat_WinRate" xml:space="preserve"><value>Доля побед</value></data>
+  <data name="App_Stat_BestStreak" xml:space="preserve"><value>Лучшая серия</value></data>
+  <data name="App_Stat_WinsInRow" xml:space="preserve"><value>побед подряд</value></data>
+  <data name="App_Stat_AverageGame" xml:space="preserve"><value>Средняя игра</value></data>
+  <data name="App_Stat_Squad" xml:space="preserve"><value>Обычный состав</value></data>
+  <data name="App_Stat_SquadHint" xml:space="preserve"><value>участников в игре</value></data>
+  <data name="App_Stat_Players" xml:space="preserve"><value>Игроки</value></data>
+  <data name="App_Stat_Player" xml:space="preserve"><value>Игрок</value></data>
+  <data name="App_Stat_Cards" xml:space="preserve"><value>Карточки</value></data>
+  <data name="App_Stat_Table" xml:space="preserve"><value>Таблица</value></data>
+  <data name="App_Stat_Rank" xml:space="preserve"><value>Ранг</value></data>
+  <data name="App_Stat_GamesColumn" xml:space="preserve"><value>Игр</value></data>
+  <data name="App_Stat_LastGames" xml:space="preserve"><value>Последние игры</value></data>
+  <data name="App_Stat_NobodyTitle" xml:space="preserve"><value>Пока нет статистики</value></data>
+  <data name="App_Stat_NobodyBody" xml:space="preserve"><value>Участники появятся здесь, когда привяжут аккаунт и поделятся статистикой.</value></data>
+  <data name="App_Stat_DontShare" xml:space="preserve"><value>Не делятся: {0}</value></data>
+  <data name="App_Stat_NoAccount" xml:space="preserve"><value>Нет привязанного аккаунта</value></data>
+  <data name="App_Stat_Private" xml:space="preserve"><value>Закрытый профиль</value></data>
+  <data name="App_Stat_WaitingState" xml:space="preserve"><value>Сейчас считывается</value></data>
+  <data name="App_Stat_Failed" xml:space="preserve"><value>Не удалось считать</value></data>
+  <data name="App_Stat_TurnedOff" xml:space="preserve"><value>Выключено на этом сервере</value></data>
+  <data name="App_Stat_LastTen" xml:space="preserve"><value>Последние игры: побед {0}, поражений {1}</value></data>
+  <data name="App_Stat_WinStreak" xml:space="preserve"><value>побед подряд: {0}</value></data>
+  <data name="App_Stat_LossStreak" xml:space="preserve"><value>поражений подряд: {0}</value></data>
+  <data name="App_Stat_AllTime" xml:space="preserve"><value>за всё время</value></data>
+  <data name="App_Stat_Games_one" xml:space="preserve"><value>{0} игра</value></data>
+  <data name="App_Stat_Games_few" xml:space="preserve"><value>{0} игры</value></data>
+  <data name="App_Stat_Games_many" xml:space="preserve"><value>{0} игр</value></data>
+  <data name="App_Stat_Games_other" xml:space="preserve"><value>{0} игры</value></data>
+  <data name="App_Stat_BestMaps" xml:space="preserve"><value>Лучшие карты</value></data>
+  <data name="App_Stat_TopHeroes" xml:space="preserve"><value>Главные герои</value></data>
+  <data name="App_Stat_TopChampions" xml:space="preserve"><value>Главные чемпионы</value></data>
+  <data name="App_Stat_WithGroup" xml:space="preserve"><value>С группой</value></data>
+  <data name="App_Stat_BestWith" xml:space="preserve"><value>Лучше всего с</value></data>
+  <data name="App_Stat_RankedGames" xml:space="preserve"><value>Рейтинговых: {0}</value></data>
+  <data name="App_Stat_PartyGames" xml:space="preserve"><value>В группе: {0}</value></data>
+  <data name="App_Stat_AramGames" xml:space="preserve"><value>ARAM: {0} из последних 10</value></data>
+  <data name="App_Stat_Maps" xml:space="preserve"><value>Карты вместе</value></data>
+  <data name="App_Stat_Picks" xml:space="preserve"><value>Выбор в совместных играх</value></data>
+  <data name="App_Stat_MostBy" xml:space="preserve"><value>чаще всего {0}</value></data>
+  <data name="App_Stat_Pairs" xml:space="preserve"><value>Пары</value></data>
+  <data name="App_Stat_WhoPlayed" xml:space="preserve"><value>Кто играл</value></data>
+  <data name="App_Stat_AnyMembers" xml:space="preserve"><value>Любые участники</value></data>
+  <data name="App_Stat_WithMe" xml:space="preserve"><value>Со мной</value></data>
+  <data name="App_Stat_NoMatches" xml:space="preserve"><value>Игры двух и более участников появляются здесь через несколько минут после окончания.</value></data>
+  <data name="App_Stat_Older" xml:space="preserve"><value>Показать более старые игры</value></data>
+  <data name="App_Stat_LastGame" xml:space="preserve"><value>Последняя совместная игра</value></data>
+  <data name="App_Stat_AllGames" xml:space="preserve"><value>Все игры</value></data>
+  <data name="App_Stat_ThisWeek" xml:space="preserve"><value>На этой неделе: выиграно {0} из {1}, {2}.</value></data>
+  <data name="App_Watch_Title" xml:space="preserve"><value>Список просмотра</value></data>
+  <data name="App_Watch_Watching" xml:space="preserve"><value>Смотрим</value></data>
+  <data name="App_Watch_Planned" xml:space="preserve"><value>Запланировано</value></data>
+  <data name="App_Watch_Watched" xml:space="preserve"><value>Просмотрено</value></data>
+  <data name="App_Watch_Dropped" xml:space="preserve"><value>Бросили</value></data>
+  <data name="App_Watch_Film" xml:space="preserve"><value>Фильм</value></data>
+  <data name="App_Watch_Add" xml:space="preserve"><value>Добавить название</value></data>
+  <data name="App_Watch_AddLink" xml:space="preserve"><value>Добавить эту ссылку</value></data>
+  <data name="App_Watch_Find" xml:space="preserve"><value>Поиск или ссылка</value></data>
+  <data name="App_Watch_NoneTitle" xml:space="preserve"><value>Здесь пусто</value></data>
+  <data name="App_Watch_NoneBody" xml:space="preserve"><value>Добавьте сериал, фильм или аниме, чтобы смотреть вместе.</value></data>
+  <data name="App_Watch_Next" xml:space="preserve"><value>Дальше: сезон {0}, серия {1}</value></data>
+  <data name="App_Watch_Of" xml:space="preserve"><value>из {0}</value></data>
+  <data name="App_Watch_StoppedAt" xml:space="preserve"><value>Вы остановились на {0}</value></data>
+  <data name="App_Watch_Seen" xml:space="preserve"><value>просмотрено серий: {0} из {1}</value></data>
+  <data name="App_Watch_AddedBy" xml:space="preserve"><value>Добавлено: {0}</value></data>
+  <data name="App_Watch_Edit" xml:space="preserve"><value>Изменить: {0}</value></data>
+  <data name="App_Watch_Start" xml:space="preserve"><value>Начать смотреть</value></data>
+  <data name="App_Watch_MarkEpisode" xml:space="preserve"><value>Серия {0} просмотрена</value></data>
+  <data name="App_Watch_MarkLast" xml:space="preserve"><value>Последняя серия просмотрена</value></data>
+  <data name="App_Watch_MarkFilm" xml:space="preserve"><value>Посмотрели</value></data>
+  <data name="App_Watch_DoneEpisode" xml:space="preserve"><value>{0}: серия {1} отмечена.</value></data>
+  <data name="App_Watch_DoneAll" xml:space="preserve"><value>{0}: просмотрено полностью.</value></data>
+  <data name="App_Watch_DoneStart" xml:space="preserve"><value>Начали: {0}.</value></data>
+  <data name="App_Watch_DoneAdded" xml:space="preserve"><value>Добавлено в запланированное.</value></data>
+  <data name="App_Watch_Status" xml:space="preserve"><value>Статус</value></data>
+  <data name="App_Watch_Season" xml:space="preserve"><value>Сезон</value></data>
+  <data name="App_Watch_NextEpisode" xml:space="preserve"><value>Следующая серия</value></data>
+  <data name="App_Watch_Stopped" xml:space="preserve"><value>Остановились на (необязательно)</value></data>
+  <data name="App_Watch_Notice" xml:space="preserve"><value>Уведомление о серии</value></data>
+  <data name="App_Watch_SameDay" xml:space="preserve"><value>В тот же день</value></data>
+  <data name="App_Watch_DaysLater_one" xml:space="preserve"><value>через {0} день</value></data>
+  <data name="App_Watch_DaysLater_few" xml:space="preserve"><value>через {0} дня</value></data>
+  <data name="App_Watch_DaysLater_many" xml:space="preserve"><value>через {0} дней</value></data>
+  <data name="App_Watch_DaysLater_other" xml:space="preserve"><value>через {0} дня</value></data>
+  <data name="App_Watch_Never" xml:space="preserve"><value>Никогда</value></data>
+  <data name="App_Watch_NoticeAt" xml:space="preserve"><value>Во сколько</value></data>
+  <data name="App_Watch_NoticeAtHint" xml:space="preserve"><value>Пусто: когда выйдет.</value></data>
+  <data name="App_Watch_Remove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="App_Stat_FullTeam" xml:space="preserve"><value>Полная команда</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

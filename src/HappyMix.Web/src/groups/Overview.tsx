@@ -8,6 +8,7 @@ import { OpenVote } from '@/plan/VotesPage';
 import { useServer } from '@/shell/ServerContext';
 import { FreeBoard } from './PlanTab';
 import { Block } from './parts';
+import { StatsGlance } from './StatsTab';
 import { type GroupTab, groupHref } from './tile';
 
 /** What goes on in the group now. */
@@ -64,6 +65,7 @@ export function Overview({ group }: { group: Group }) {
             );
           }}
         </Loaded>
+        <StatsGlance group={group} aside={more('stats', t('Stat_AllGames'))} />
       </div>
       <div className="space-y-4">
         <Block title={t('Grp_PlayingNow')}>

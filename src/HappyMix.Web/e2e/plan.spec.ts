@@ -1,20 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
-
-const server = '900000000000000001';
-const people = { oleh: '900000000000000101', anna: '900000000000000102' };
-const app = `/app/servers/${server}`;
-
-async function signIn(page: Page, user: keyof typeof people = 'oleh', language = 'en') {
-  await page.request.post('/preview/signin', { form: { userId: people[user] } });
-  const session = await (await page.request.get('/api/v1/session')).json();
-  const headers = { RequestVerificationToken: session.csrfToken };
-  await page.request.put('/api/v1/session/language', { headers, data: { language } });
-  return headers;
-}
-
-/** The page never scrolls sideways. */
-const fits = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+import { expect, test } from '@playwright/test';
+import { app, fits, server, signIn } from './helpers';
 
 test.beforeEach(({ page }) => {
   page.on('pageerror', (error) => {
