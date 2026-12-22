@@ -31,7 +31,8 @@ if (enabled)
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {
-            options.LoginPath = "/login";
+            // The preview has no Discord sign-in: its page lets you pick a sample member.
+            options.LoginPath = HappyMix.Bot.Preview.PreviewMode.Enabled(builder.Configuration) ? "/preview" : "/login";
             // "Keep me signed in" makes the cookie persistent; either way the sign-in renews while it is used and
             // ends after 30 days without a visit. Without it, the browser drops the cookie when it closes.
             options.ExpireTimeSpan = TimeSpan.FromDays(30);

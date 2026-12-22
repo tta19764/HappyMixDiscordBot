@@ -24,6 +24,9 @@ public sealed class PreviewController(IConfiguration configuration, ISender send
         ? Content(PreviewSteamMarket.Picture(index), "image/svg+xml")
         : NotFound();
 
+    /// <summary>The new dashboard opens when its files are built (see tools/preview.ps1).</summary>
+    private static bool NewSiteBuilt => System.IO.File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "spa", "index.html"));
+
     [HttpPost("/preview/signin")]
     public async Task<IActionResult> SignIn(ulong userId, string? returnUrl)
     {
@@ -38,6 +41,6 @@ public sealed class PreviewController(IConfiguration configuration, ISender send
             DiscordProfileClaims.Apply(identity, saved.Value);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity),
             new AuthenticationProperties { IsPersistent = true });
-        return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : $"/home/{PreviewWorld.GuildId}");
+        return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : NewSiteBuilt ? "/app" : $"/home/{PreviewWorld.GuildId}");
     }
 }
