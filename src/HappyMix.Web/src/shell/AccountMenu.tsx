@@ -68,7 +68,9 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
               <Menu.RadioItem value="system" className={menuItem} closeOnClick={false}>
                 <Icon name="monitor" className="mx-2" />
                 <span className="flex-1">{t('Theme_System')}</span>
-                <Menu.RadioItemIndicator render={<Icon name="check" className="size-4" />} />
+                <Menu.RadioItemIndicator>
+                  <Icon name="check" className="size-4" />
+                </Menu.RadioItemIndicator>
               </Menu.RadioItem>
               {(['dark', 'light'] as const).map((base) => (
                 <div key={base} role="presentation" className="mt-1.5 grid grid-cols-2 gap-1">
@@ -97,7 +99,9 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
               {Object.entries(languages).map(([code, name]) => (
                 <Menu.RadioItem key={code} value={code} className={menuItem} closeOnClick={false} lang={code}>
                   <span className="flex-1">{name}</span>
-                  <Menu.RadioItemIndicator render={<Icon name="check" className="size-4" />} />
+                  <Menu.RadioItemIndicator>
+                    <Icon name="check" className="size-4" />
+                  </Menu.RadioItemIndicator>
                 </Menu.RadioItem>
               ))}
             </Menu.RadioGroup>

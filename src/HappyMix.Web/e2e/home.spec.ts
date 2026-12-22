@@ -153,13 +153,21 @@ test.describe('on a computer', () => {
   test('theme and language change at once and stay', async ({ page }) => {
     await openHome(page);
     await page.getByRole('button', { name: 'Account' }).click();
+    // The device's row has its own picture, and a check mark only while it is chosen.
+    const device = page.getByRole('menuitemradio', { name: 'As on the device' });
+    await device.click();
+    await expect(device.locator('svg')).toHaveCount(2);
     await page.getByRole('menuitemradio', { name: 'Sand' }).click();
+    await expect(device.locator('svg')).toHaveCount(1);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await page.getByRole('menuitemradio', { name: 'Dracula' }).click();
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
     await page.getByRole('menuitemradio', { name: 'Українська' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
     await expect(page.getByRole('menuitemradio', { name: 'Токійська ніч' })).toBeVisible();
+    // Only the chosen language has the check mark.
+    await expect(page.getByRole('menuitemradio', { name: 'Українська' }).locator('svg')).toBeVisible();
+    await expect(page.getByRole('menuitemradio', { name: 'English' }).locator('svg')).toHaveCount(0);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dracula');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
