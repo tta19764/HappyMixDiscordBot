@@ -532,17 +532,17 @@ function Board({ board, date }: { board: PlanBoard; date: string }) {
       {shown.map((row) => {
         const { name, avatarUrl } = person(row.userId);
         const me = row.userId === session.userId;
+        const show = () => {
+          setMember(row.userId);
+          setOpen(true);
+        };
         return (
           <DayRow
             key={row.userId}
             label={
               <button
                 type="button"
-                title={t('Board_VoiceOf', name)}
-                onClick={() => {
-                  setMember(row.userId);
-                  setOpen(true);
-                }}
+                onClick={show}
                 className="flex min-h-9 min-w-0 items-center gap-2 rounded-control text-left hover:underline"
               >
                 <Avatar id={row.userId} name={name} url={avatarUrl} className="size-7 max-md:hidden" />
@@ -552,10 +552,15 @@ function Board({ board, date }: { board: PlanBoard; date: string }) {
             spans={row.spans}
             events={row.events}
             onHour={plan}
+            action={
+              <IconButton label={t('Board_VoiceOf', name)} onClick={show} className="max-md:border-transparent">
+                <Icon name="voice" />
+              </IconButton>
+            }
           />
         );
       })}
-      <DayScale />
+      <DayScale actions />
       <Legend kinds={['free', 'maybe', 'doNotDisturb', 'voice', 'event']}>
         <span>{t('Hours_Zone', board.timeZone)}</span>
       </Legend>

@@ -23,7 +23,7 @@ const columns = 'grid items-center gap-2 md:gap-3';
 const widths = {
   plain: 'grid-cols-[4.75rem_minmax(0,1fr)] md:grid-cols-[9rem_minmax(0,1fr)]',
   /** With room for two buttons at the end. */
-  actions: 'grid-cols-[4.5rem_minmax(0,1fr)_5.5rem] md:grid-cols-[7rem_minmax(0,1fr)_5rem]',
+  actions: 'grid-cols-[4.5rem_minmax(0,1fr)_5.5rem] md:grid-cols-[9rem_minmax(0,1fr)_5rem]',
 };
 
 export const Swatch = ({ kind }: { kind: HourKind | 'event' }) => (

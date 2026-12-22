@@ -163,6 +163,23 @@ test('one date changes without the usual week, and everyone sees it', async ({ p
   expect(await fits(page)).toBe(true);
 });
 
+test('administrators open the heat map of any member', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/availability`);
+  await page.getByRole('combobox', { name: 'Whose heat map to show' }).selectOption({ label: 'Anna Shevchenko' });
+  await expect(page.getByRole('heading', { name: 'Anna Shevchenko: usual time in voice' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Monday:/ })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('button', { name: 'Everyone' }).click();
+  await page.getByRole('button', { name: 'Anna Shevchenko: usual time in voice' }).click();
+  await expect(page.getByRole('dialog').getByRole('img', { name: /^Monday:/ })).toBeVisible();
+
+  await signIn(page, 'anna');
+  await page.goto(`${app}/availability`);
+  await expect(page.getByRole('heading', { name: 'When you’re usually in voice' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Whose heat map to show' })).toHaveCount(0);
+});
+
 test('links from before the move still open their page', async ({ page }) => {
   await signIn(page);
   await page.goto(app);

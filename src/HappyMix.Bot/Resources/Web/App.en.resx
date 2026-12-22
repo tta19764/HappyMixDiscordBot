@@ -543,7 +543,7 @@
   <data name="App_Board_NobodyLeft" xml:space="preserve"><value>Nobody is free later this day</value></data>
   <data name="App_Board_Plan" xml:space="preserve"><value>Plan an event at {0}</value></data>
   <data name="App_Board_VoiceOf" xml:space="preserve"><value>{0}: usual time in voice</value></data>
-  <data name="App_Board_Hint" xml:space="preserve"><value>Click an hour to plan an event then, or a name to see when they’re usually in voice.</value></data>
+  <data name="App_Board_Hint" xml:space="preserve"><value>Click an hour to plan an event then, or the voice button to see when someone is usually in voice.</value></data>
   <data name="App_Board_NoHours_one" xml:space="preserve"><value>{0} member has no hours on this day.</value></data>
   <data name="App_Board_NoHours_few" xml:space="preserve"><value>{0} members have no hours on this day.</value></data>
   <data name="App_Board_NoHours_many" xml:space="preserve"><value>{0} members have no hours on this day.</value></data>
@@ -555,8 +555,10 @@
   <data name="App_Voice_Collected" xml:space="preserve"><value>Collected over {0} days, {1} hours in voice.</value></data>
   <data name="App_Voice_Steady" xml:space="preserve"><value>The weeks look alike, so other members can see it too.</value></data>
   <data name="App_Voice_NotSteady" xml:space="preserve"><value>The weeks differ, so only you and the admins see it.</value></data>
+  <data name="App_Voice_NotSteadyOther" xml:space="preserve"><value>The weeks differ, so only this member and the admins see it.</value></data>
+  <data name="App_Voice_Whose" xml:space="preserve"><value>Whose heat map to show</value></data>
+  <data name="App_Voice_Mine" xml:space="preserve"><value>My heat map</value></data>
   <data name="App_Voice_NotEnough" xml:space="preserve"><value>It appears after {0} days and {1} hours in voice. So far: {2} days, {3} hours.</value></data>
-  <data name="App_Voice_NoneYet" xml:space="preserve"><value>There isn’t enough time in voice yet.</value></data>
   <data name="App_Voice_Privacy" xml:space="preserve"><value>Members see this only once the weeks look alike. Until then just the member and the admins do.</value></data>
   <data name="App_Voice_Point" xml:space="preserve"><value>Point at an hour, or tap it, to see the time.</value></data>
   <data name="App_Voice_At" xml:space="preserve"><value>{0}, {1}: about {2} min a week</value></data>

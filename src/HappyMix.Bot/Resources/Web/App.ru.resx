@@ -543,7 +543,7 @@
   <data name="App_Board_NobodyLeft" xml:space="preserve"><value>Дальше в этот день свободных нет</value></data>
   <data name="App_Board_Plan" xml:space="preserve"><value>Запланировать событие в {0}</value></data>
   <data name="App_Board_VoiceOf" xml:space="preserve"><value>{0}: обычное время в голосовом</value></data>
-  <data name="App_Board_Hint" xml:space="preserve"><value>Нажмите на час, чтобы запланировать событие, или на имя, чтобы увидеть обычное время в голосовом.</value></data>
+  <data name="App_Board_Hint" xml:space="preserve"><value>Нажмите на час, чтобы запланировать событие, или на кнопку голоса, чтобы увидеть обычное время участника в голосовом.</value></data>
   <data name="App_Board_NoHours_one" xml:space="preserve"><value>{0} участник не указал часов на этот день.</value></data>
   <data name="App_Board_NoHours_few" xml:space="preserve"><value>{0} участника не указали часов на этот день.</value></data>
   <data name="App_Board_NoHours_many" xml:space="preserve"><value>{0} участников не указали часов на этот день.</value></data>
@@ -555,8 +555,10 @@
   <data name="App_Voice_Collected" xml:space="preserve"><value>Собрано за {0} дн., {1} ч в голосовом.</value></data>
   <data name="App_Voice_Steady" xml:space="preserve"><value>Недели похожи, поэтому это видят и другие участники.</value></data>
   <data name="App_Voice_NotSteady" xml:space="preserve"><value>Недели разные, поэтому это видите только вы и администраторы.</value></data>
+  <data name="App_Voice_NotSteadyOther" xml:space="preserve"><value>Недели разные, поэтому это видят только этот участник и администраторы.</value></data>
+  <data name="App_Voice_Whose" xml:space="preserve"><value>Чью карту показать</value></data>
+  <data name="App_Voice_Mine" xml:space="preserve"><value>Моя карта</value></data>
   <data name="App_Voice_NotEnough" xml:space="preserve"><value>Появится после {0} дн. и {1} ч в голосовом. Пока: {2} дн., {3} ч.</value></data>
-  <data name="App_Voice_NoneYet" xml:space="preserve"><value>Пока мало времени в голосовом.</value></data>
   <data name="App_Voice_Privacy" xml:space="preserve"><value>Участники видят это, только когда недели становятся похожими. До того — только сам участник и администраторы.</value></data>
   <data name="App_Voice_Point" xml:space="preserve"><value>Наведите на час или коснитесь его, чтобы увидеть время.</value></data>
   <data name="App_Voice_At" xml:space="preserve"><value>{0}, {1}: около {2} мин в неделю</value></data>

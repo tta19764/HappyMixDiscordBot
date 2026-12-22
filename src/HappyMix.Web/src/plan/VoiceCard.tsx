@@ -15,7 +15,7 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { HourScale } from './HourPicker';
-import { Loaded, useChange } from './parts';
+import { inputClass, Loaded, useChange } from './parts';
 import { WorkHours } from './WorkHours';
 
 const hoursRefresh = [
@@ -101,27 +101,63 @@ const Key = ({ share, usual, children }: { share: number; usual?: boolean; child
   </span>
 );
 
-/** My voice map under the usual week, so that the two can be compared. */
+/** What the map is made of, and who sees it. */
+function About({ map }: { map: VoiceMap }) {
+  const t = useText();
+  const seenBy = map.steady ? 'Voice_Steady' : map.isOwner ? 'Voice_NotSteady' : 'Voice_NotSteadyOther';
+  return (
+    <p className="text-small text-text-subtle">
+      {map.hasData
+        ? `${t('Voice_Collected', map.daysCollected, map.hoursCollected)} ${t(seenBy)}`
+        : t('Voice_NotEnough', map.daysNeeded, map.hoursNeeded, map.daysCollected, map.hoursCollected)}
+    </p>
+  );
+}
+
+/** The voice map under the usual week, so that the two can be compared. Administrators can look at anyone's. */
 export function VoiceCard() {
   const t = useText();
-  const { queries } = useServer();
+  const { server, session, queries, person } = useServer();
+  const { data: people } = useQuery(queries.people);
+  const [member, setMember] = useState('');
+  const mine = useQuery(queries.voiceMap());
+  const shown = useQuery(queries.voiceMap(member || undefined));
+  const others = [...(people?.values() ?? [])]
+    .filter((other) => other.id !== session.userId)
+    .toSorted((a, b) => a.name.localeCompare(b.name));
   return (
-    <Loaded query={useQuery(queries.voiceMap())} skeleton="h-72">
-      {(map) => (
-        <div className="space-y-4">
-          <Card className="p-5">
-            <h2 className="text-heading font-semibold">{t('Voice_Title')}</h2>
-            <p className="mt-0.5 mb-3.5 text-small text-text-subtle">
-              {!map.hasData
-                ? t('Voice_NotEnough', map.daysNeeded, map.hoursNeeded, map.daysCollected, map.hoursCollected)
-                : `${t('Voice_Collected', map.daysCollected, map.hoursCollected)} ${t(map.steady ? 'Voice_Steady' : 'Voice_NotSteady')}`}
-            </p>
-            <HeatMap map={map} />
-          </Card>
-          <WorkHours map={map} />
+    <div className="space-y-4">
+      <Card className="p-5">
+        <div className="mb-3.5 flex flex-wrap items-start gap-x-4 gap-y-3">
+          <div className="min-w-56 flex-1 space-y-0.5">
+            <h2 className="text-heading font-semibold">
+              {member ? t('Voice_TitleOf', person(member).name) : t('Voice_Title')}
+            </h2>
+            {shown.data && <About map={shown.data} />}
+          </div>
+          {server.administrator && (
+            <select
+              aria-label={t('Voice_Whose')}
+              title={t('Voice_Whose')}
+              value={member}
+              onChange={(event) => setMember(event.target.value)}
+              className={cn(inputClass, 'md:w-56')}
+            >
+              <option value="">{t('Voice_Mine')}</option>
+              {others.map((other) => (
+                <option key={other.id} value={other.id}>
+                  {other.name}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
-      )}
-    </Loaded>
+        <Loaded query={shown} skeleton="h-56">
+          {(map) => <HeatMap map={map} />}
+        </Loaded>
+      </Card>
+      {mine.data && <WorkHours map={mine.data} />}
+    </div>
   );
 }
 
@@ -182,11 +218,14 @@ export function MemberVoiceSheet({ memberId, open, close }: { memberId: string; 
         {(map) =>
           map.hasData ? (
             <>
+              <div className="mb-4">
+                <About map={map} />
+              </div>
               <HeatMap map={map} />
               <p className="mt-4 text-small text-text-subtle">{t('Voice_Privacy')}</p>
             </>
           ) : (
-            <p className="text-text-muted">{t('Voice_NoneYet')}</p>
+            <About map={map} />
           )
         }
       </Loaded>

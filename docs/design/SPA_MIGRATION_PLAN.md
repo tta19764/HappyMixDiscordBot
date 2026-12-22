@@ -90,7 +90,7 @@ Approved screens: [plan-screens.html](plan-screens.html).
 - **Votes:** one click votes, a second one takes it back. A side sheet starts a vote.
 - **Availability:** the usual week, single dates of the next 7 days, and everyone's hours. Hours are painted with a mouse; the pencil opens a sheet with exact times, which is also how it works on a phone. New: one date can differ from the usual week without changing it.
 - A copy button next to the pencil puts a day's hours on other days. "I work while in voice" shows the same hours of several days as one row; hours of a day that overlap become one range.
-- The voice map sits under the usual week. Other members see it only once the weeks look alike, as before.
+- The voice map sits under the usual week. Other members see it only once the weeks look alike, as before; administrators pick any member there. Under Everyone, each row has a button for it.
 
 ### Icons
 

@@ -543,7 +543,7 @@
   <data name="App_Board_NobodyLeft" xml:space="preserve"><value>Далі цього дня вільних немає</value></data>
   <data name="App_Board_Plan" xml:space="preserve"><value>Запланувати подію о {0}</value></data>
   <data name="App_Board_VoiceOf" xml:space="preserve"><value>{0}: звичний час у голосовому</value></data>
-  <data name="App_Board_Hint" xml:space="preserve"><value>Натисніть годину, щоб запланувати подію, або ім’я, щоб побачити звичний час у голосовому.</value></data>
+  <data name="App_Board_Hint" xml:space="preserve"><value>Натисніть годину, щоб запланувати подію, або кнопку голосу, щоб побачити звичний час учасника в голосовому.</value></data>
   <data name="App_Board_NoHours_one" xml:space="preserve"><value>{0} учасник не вказав годин на цей день.</value></data>
   <data name="App_Board_NoHours_few" xml:space="preserve"><value>{0} учасники не вказали годин на цей день.</value></data>
   <data name="App_Board_NoHours_many" xml:space="preserve"><value>{0} учасників не вказали годин на цей день.</value></data>
@@ -555,8 +555,10 @@
   <data name="App_Voice_Collected" xml:space="preserve"><value>Зібрано за {0} дн., {1} год у голосовому.</value></data>
   <data name="App_Voice_Steady" xml:space="preserve"><value>Тижні схожі, тож це бачать й інші учасники.</value></data>
   <data name="App_Voice_NotSteady" xml:space="preserve"><value>Тижні різні, тож це бачите лише ви й адміністратори.</value></data>
+  <data name="App_Voice_NotSteadyOther" xml:space="preserve"><value>Тижні різні, тож це бачать лише цей учасник і адміністратори.</value></data>
+  <data name="App_Voice_Whose" xml:space="preserve"><value>Чию карту показати</value></data>
+  <data name="App_Voice_Mine" xml:space="preserve"><value>Моя карта</value></data>
   <data name="App_Voice_NotEnough" xml:space="preserve"><value>З’явиться після {0} дн. і {1} год у голосовому. Поки що: {2} дн., {3} год.</value></data>
-  <data name="App_Voice_NoneYet" xml:space="preserve"><value>Поки замало часу в голосовому.</value></data>
   <data name="App_Voice_Privacy" xml:space="preserve"><value>Учасники бачать це, лише коли тижні стають схожими. До того — тільки сам учасник і адміністратори.</value></data>
   <data name="App_Voice_Point" xml:space="preserve"><value>Наведіть на годину або торкніться її, щоб побачити час.</value></data>
   <data name="App_Voice_At" xml:space="preserve"><value>{0}, {1}: близько {2} хв на тиждень</value></data>
