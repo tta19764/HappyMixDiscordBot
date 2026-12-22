@@ -1,20 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, people, server, signIn } from './helpers';
-
-// The names of items come late in a new sample database.
-test.beforeAll(async ({ browser }) => {
-  test.setTimeout(200_000);
-  const page = await browser.newPage();
-  await signIn(page);
-  await expect
-    .poll(
-      async () =>
-        (await (await page.request.get(`/api/v1/servers/${server}/inventory/market?game=dota2`)).json()).facets.length,
-      { timeout: 180_000 },
-    )
-    .toBeGreaterThan(0);
-  await page.close();
-});
+import { app, fits, people, signIn } from './helpers';
 
 test('the overview tells the value, and the currency changes it', async ({ page }) => {
   await signIn(page);

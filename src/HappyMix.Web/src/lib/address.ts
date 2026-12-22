@@ -81,8 +81,7 @@ export function newAddress(href: string) {
     if (page === 'members') {
       if (part) return /^\d+$/.test(part) ? `/app/servers/${server}/people/${part}` : href;
       const tab = new URLSearchParams(/\?([^#]*)/.exec(href)?.[1]).get('tab');
-      if (tab === 'availability') return `/app/servers/${server}/availability?view=everyone`;
-      return `/app/servers/${server}/people${tab === 'games' || tab === 'birthdays' ? `/${tab}` : ''}`;
+      return `/app/servers/${server}/people${tab === 'availability' || tab === 'games' || tab === 'birthdays' ? `/${tab}` : ''}`;
     }
     if (part && !profileTabs[part]) return href;
     return `/app/servers/${server}/me${part ? `/${profileTabs[part]}` : ''}`;

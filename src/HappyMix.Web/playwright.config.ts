@@ -12,6 +12,7 @@ const { port } = new URL(url);
 
 export default defineConfig({
   testDir: 'e2e',
+  globalSetup: './e2e/ready.ts',
   // The tests change the same sample data.
   workers: 1,
   forbidOnly: Boolean(process.env.CI),

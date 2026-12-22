@@ -32,8 +32,15 @@ test('the tabs of Members have their own addresses', async ({ page }) => {
   ).toBeVisible();
   expect(await fits(page)).toBe(true);
   await page.goto(`${app}/people`);
-  await page.getByRole('link', { name: 'See who is free' }).click();
-  await expect(page).toHaveURL(/availability\?view=everyone$/);
+  await page.getByRole('main').getByRole('link', { name: 'Availability' }).click();
+  await expect(page).toHaveURL(/people\/availability$/);
+  await expect(
+    page
+      .getByRole('main')
+      .getByRole('button', { name: /usual time in voice/ })
+      .first(),
+  ).toBeVisible();
+  expect(await fits(page)).toBe(true);
 });
 
 test('the leaderboard shows the chosen category and period, also from its address', async ({ page }) => {

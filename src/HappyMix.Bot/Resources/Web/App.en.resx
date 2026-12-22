@@ -1822,8 +1822,7 @@
   <data name="App_Prof_Week" xml:space="preserve"><value>This week</value></data>
   <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Whole leaderboard</value></data>
-  <data name="App_Ppl_Lead" xml:space="preserve"><value>Who is here, what they’re doing now, what they want to play and whose birthday is next.</value></data>
-  <data name="App_Ppl_WhoIsFree" xml:space="preserve"><value>See who is free</value></data>
+  <data name="App_Ppl_Lead" xml:space="preserve"><value>Who is here, what they’re doing now, when they’re free, what they want to play and whose birthday is next.</value></data>
   <data name="App_Ppl_Everyone" xml:space="preserve"><value>Everyone</value></data>
   <data name="App_Ppl_Games" xml:space="preserve"><value>What we want to play</value></data>
   <data name="App_Ppl_Birthdays" xml:space="preserve"><value>Birthdays</value></data>

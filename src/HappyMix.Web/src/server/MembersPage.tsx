@@ -13,40 +13,40 @@ import { birthdayDate, InDays } from '@/people/Birthday';
 import { Badges, NowLines } from '@/people/CardView';
 import { profileHref } from '@/people/card';
 import { PersonButton } from '@/people/PersonCard';
+import { Everyone as WhoIsFree } from '@/plan/Everyone';
 import { Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { fits, type MemberView, offered } from './members';
 
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Ppl_Everyone'],
+  ['availability', 'Availability'],
   ['games', 'Ppl_Games'],
   ['birthdays', 'Ppl_Birthdays'],
 ];
 
-/** Everyone on the server: what they do now, what they want to play and whose birthday comes next. */
+/** Everyone on the server: what they do now, when they are free, what they want to play and whose birthday comes next. */
 export function MembersPage({ tab }: { tab: string | undefined }) {
   const t = useText();
-  const { server } = useServer();
   const [open] = tabs.find(([key]) => key === tab) ?? [undefined];
   return (
     <>
-      <PageHead
-        title={t('Members_Title')}
-        lead={t('Ppl_Lead')}
-        aside={
-          <LinkButton href={`/app/servers/${server.id}/availability?view=everyone`} className="max-md:w-full">
-            <Icon name="availability" />
-            {t('Ppl_WhoIsFree')}
-          </LinkButton>
-        }
-      />
+      <PageHead title={t('Members_Title')} lead={t('Ppl_Lead')} />
       <Tabs
         label={t('Members_Title')}
         page="people"
         open={open}
         items={tabs.map(([key, label]) => ({ key, label: t(label) }))}
       />
-      {open === 'games' ? <Games /> : open === 'birthdays' ? <Birthdays /> : <Everyone />}
+      {open === 'availability' ? (
+        <WhoIsFree />
+      ) : open === 'games' ? (
+        <Games />
+      ) : open === 'birthdays' ? (
+        <Birthdays />
+      ) : (
+        <Everyone />
+      )}
     </>
   );
 }

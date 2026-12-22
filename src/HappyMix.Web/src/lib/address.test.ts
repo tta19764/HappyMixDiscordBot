@@ -57,7 +57,7 @@ test('old addresses of profiles open the new pages', () => {
   expect(newAddress('/members/1/2')).toBe('/app/servers/1/people/2');
   expect(newAddress('/members/1')).toBe('/app/servers/1/people');
   expect(newAddress('/members/1?tab=birthdays')).toBe('/app/servers/1/people/birthdays');
-  expect(newAddress('/members/1?tab=availability')).toBe('/app/servers/1/availability?view=everyone');
+  expect(newAddress('/members/1?tab=availability')).toBe('/app/servers/1/people/availability');
   expect(newAddress('/leaderboard/1?board=dota&period=all#lb-ranking')).toBe(
     '/app/servers/1/leaderboard?board=dota&period=all',
   );

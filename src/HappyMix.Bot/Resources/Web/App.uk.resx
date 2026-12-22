@@ -1822,8 +1822,7 @@
   <data name="App_Prof_Week" xml:space="preserve"><value>Цього тижня</value></data>
   <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} з {1}</value></data>
   <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Уся таблиця лідерів</value></data>
-  <data name="App_Ppl_Lead" xml:space="preserve"><value>Хто тут є, що вони роблять зараз, у що хочуть пограти й чий день народження наступний.</value></data>
-  <data name="App_Ppl_WhoIsFree" xml:space="preserve"><value>Хто вільний</value></data>
+  <data name="App_Ppl_Lead" xml:space="preserve"><value>Хто тут є, що вони роблять зараз, коли вільні, у що хочуть пограти й чий день народження наступний.</value></data>
   <data name="App_Ppl_Everyone" xml:space="preserve"><value>Усі</value></data>
   <data name="App_Ppl_Games" xml:space="preserve"><value>У що хочемо пограти</value></data>
   <data name="App_Ppl_Birthdays" xml:space="preserve"><value>Дні народження</value></data>
