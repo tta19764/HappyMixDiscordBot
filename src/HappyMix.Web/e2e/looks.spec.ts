@@ -22,6 +22,25 @@ test('a look is tried on, put on for free by an administrator and taken off', as
   expect(await fits(page)).toBe(true);
 });
 
+test('several looks are put on and taken off together', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'both would change the same looks');
+  await signIn(page);
+  await page.goto(`${app}/coins/looks`);
+  const main = page.getByRole('main');
+  const tiles = ['Laurel', 'Moon', 'Ocean'].map((name) => main.getByRole('button', { name: new RegExp(`^${name}`) }));
+  const pressAll = async () => {
+    for (const tile of tiles) await tile.click();
+  };
+  await pressAll();
+  const bar = main.getByRole('region', { name: '3 looks' });
+  await bar.getByRole('button', { name: 'Put on all' }).click();
+  for (const tile of tiles) await expect(tile).toContainText('Worn');
+  await expect(bar).toHaveCount(0);
+  await pressAll();
+  await bar.getByRole('button', { name: 'Take off all' }).click();
+  for (const tile of tiles) await expect(tile).toContainText('Yours');
+});
+
 test('a member sees what a look costs and is asked nothing for trying', async ({ page }) => {
   await signIn(page, 'anna');
   await page.goto(`${app}/coins/looks`);

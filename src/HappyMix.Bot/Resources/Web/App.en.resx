@@ -2414,6 +2414,16 @@
   <data name="App_Cfg_coins_lookMoving_Hint" xml:space="preserve"><value>For a week.</value></data>
   <data name="App_Cfg_coins_lookEffect" xml:space="preserve"><value>Price of a card effect</value></data>
   <data name="App_Cfg_coins_lookEffect_Hint" xml:space="preserve"><value>For a week.</value></data>
+  <data name="App_Looks_Picked_one" xml:space="preserve"><value>{0} look</value></data>
+  <data name="App_Looks_Picked_few" xml:space="preserve"><value>{0} looks</value></data>
+  <data name="App_Looks_Picked_many" xml:space="preserve"><value>{0} looks</value></data>
+  <data name="App_Looks_Picked_other" xml:space="preserve"><value>{0} looks</value></data>
+  <data name="App_Looks_PutOnAll" xml:space="preserve"><value>Put on all</value></data>
+  <data name="App_Looks_TakeOffAll" xml:space="preserve"><value>Take off all</value></data>
+  <data name="App_Looks_RentAll" xml:space="preserve"><value>Rent all for {0}</value></data>
+  <data name="App_Looks_AllOn" xml:space="preserve"><value>You’re wearing all of them.</value></data>
+  <data name="App_Looks_AllOff" xml:space="preserve"><value>All of them are off.</value></data>
+  <data name="App_Looks_Leave" xml:space="preserve"><value>Don’t try on {0}</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>

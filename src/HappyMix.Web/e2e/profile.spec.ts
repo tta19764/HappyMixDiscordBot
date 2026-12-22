@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, people, signIn } from './helpers';
+import { app, fits, people, server, signIn } from './helpers';
 
 // Anna’s page: not the person who usually looks at the preview.
 test('a member sets their birthday, and others see the day without the year', async ({ page }) => {
@@ -40,6 +40,13 @@ test('birthday messages are chosen by pressing, and one’s own time can be adde
   const own = box.getByRole('button', { name: '5 days before' });
   await expect(own).toHaveAttribute('aria-pressed', 'true');
   await page.waitForLoadState('networkidle');
+  // The page shows a choice before it is saved, so the server is asked.
+  await expect
+    .poll(async () => {
+      const profile = await page.request.get(`/api/v1/servers/${server}/members/${people.anna}/profile`);
+      return (await profile.json()).mine.birthdayAlerts;
+    })
+    .toContain(5);
   await page.reload();
   await expect(week).toHaveAttribute('aria-pressed', 'true');
   await own.click();

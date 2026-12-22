@@ -40,14 +40,11 @@ function Wardrobe({ page }: { page: LooksPage }) {
   const { session, queries } = useServer();
   const { data: card } = useQuery(queries.card(session.userId));
   const [tried, setTried] = useState<Partial<Record<LookKind, string>>>({});
-  const [pickedId, setPicked] = useState<string>();
-  const picked = page.looks.find(({ id }) => id === pickedId);
+  const picked = page.looks.filter(({ id, kind }) => tried[kind] === id);
+  const [only] = picked;
   const worn = Object.fromEntries(page.looks.filter(({ mine }) => mine?.worn).map(({ kind, id }) => [kind, id]));
-  const press = ({ id, kind }: LookTile) => {
-    const off = tried[kind] === id;
-    setTried({ ...tried, [kind]: off ? undefined : id });
-    setPicked(off ? undefined : id);
-  };
+  const press = ({ id, kind }: LookTile) => setTried({ ...tried, [kind]: tried[kind] === id ? undefined : id });
+  const stop = () => setTried({});
   const seen = { ...nothing, ...worn };
   for (const kind of kinds) seen[kind] = tried[kind] ?? seen[kind];
   return (
@@ -55,14 +52,8 @@ function Wardrobe({ page }: { page: LooksPage }) {
       <section aria-label={t('Looks_Preview')} className="lg:sticky lg:top-6 lg:order-last">
         <div className="mb-2 flex min-h-8 items-center gap-2">
           <h2 className="flex-1 text-small font-medium text-text-muted">{t('Looks_Preview')}</h2>
-          {Object.values(tried).some(Boolean) && (
-            <Button
-              className="min-h-8 px-2.5 text-small"
-              onClick={() => {
-                setTried({});
-                setPicked(undefined);
-              }}
-            >
+          {picked.length > 0 && (
+            <Button className="min-h-8 px-2.5 text-small" onClick={stop}>
               {t('Looks_StopTrying')}
             </Button>
           )}
@@ -99,7 +90,11 @@ function Wardrobe({ page }: { page: LooksPage }) {
             )
           );
         })}
-        {picked && <Picked key={picked.id} look={picked} balance={page.balance} close={() => press(picked)} />}
+        {picked.length > 1 ? (
+          <PickedAll looks={picked} balance={page.balance} leave={press} close={stop} />
+        ) : (
+          only && <Picked key={only.id} look={only} balance={page.balance} close={stop} />
+        )}
       </div>
     </div>
   );
@@ -145,7 +140,94 @@ function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPr
   );
 }
 
-/** What can be done with the look that was pressed, always in reach at the bottom. */
+const bar = 'page-in sticky bottom-4 z-10 border-border-strong p-3 pl-4 shadow-lg max-md:bottom-22';
+
+/** All the looks being tried on, put on or rented together. */
+function PickedAll({
+  looks,
+  balance,
+  leave,
+  close,
+}: {
+  looks: LookTile[];
+  balance: number;
+  leave: (look: LookTile) => void;
+  close: () => void;
+}) {
+  const t = useText();
+  const { server } = useServer();
+  const path = { guildId: server.id };
+  const toRent = looks.filter(({ mine }) => !mine);
+  const price = toRent.reduce((sum, look) => sum + look.price, 0);
+  const missing = price - balance;
+  const allOn = looks.every(({ mine }) => mine?.worn);
+  const wear = useChange<void>({
+    refresh: all,
+    // One after another: each rent looks at the coins the one before it left.
+    send: async () => {
+      for (const { id, mine } of looks)
+        if (!mine) await rentLook({ path, body: { lookId: id }, throwOnError: true });
+        else if (mine.worn === allOn)
+          await changeLook({
+            path: { ...path, rentalId: mine.id },
+            body: { renews: mine.renews, worn: !allOn },
+            throwOnError: true,
+          });
+    },
+    done: () => t(allOn ? 'Looks_AllOff' : 'Looks_AllOn'),
+    after: close,
+  });
+  return (
+    <Card role="region" aria-label={t.count('Looks_Picked', looks.length)} className={bar}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="min-w-24 flex-1">
+          <p className="font-semibold">{t.count('Looks_Picked', looks.length)}</p>
+          {toRent.length > 0 && (
+            <p className="text-small text-text-muted">
+              {price === 0
+                ? t('Looks_FreeForYou')
+                : missing > 0
+                  ? t('Looks_Missing', t.count('Coins', missing))
+                  : t('Looks_AWeek', t.count('Coins', price))}
+            </p>
+          )}
+        </div>
+        <Button
+          variant={allOn ? undefined : 'primary'}
+          disabled={wear.isPending || (price > 0 && missing > 0)}
+          onClick={() => wear.mutate()}
+        >
+          {allOn
+            ? t('Looks_TakeOffAll')
+            : price > 0
+              ? t('Looks_RentAll', t.count('Coins', price))
+              : t('Looks_PutOnAll')}
+        </Button>
+        <IconButton label={t('Looks_StopTrying')} onClick={close}>
+          <Icon name="close" />
+        </IconButton>
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-2 border-t border-border pt-2.5">
+        {looks.map((look) => (
+          <li key={look.id}>
+            <button
+              type="button"
+              aria-label={t('Looks_Leave', t(lookText(look.id)))}
+              disabled={wear.isPending}
+              onClick={() => leave(look)}
+              className="icon-host flex min-h-8 items-center gap-1.5 rounded-control border border-border px-2.5 text-small transition-colors duration-120 hover:border-border-hover hover:bg-hover max-md:min-h-10"
+            >
+              {t(lookText(look.id))}
+              <Icon name="close" className="size-3.5" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+/** What can be done with the only look being tried on, always in reach at the bottom. */
 function Picked({ look, balance, close }: { look: LookTile; balance: number; close: () => void }) {
   const t = useText();
   const { server, format, person } = useServer();
@@ -169,11 +251,7 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
   const until = mine?.paidUntil && format.dayMonth(mine.paidUntil);
   const missing = price - balance;
   return (
-    <Card
-      role="region"
-      aria-label={name}
-      className="page-in sticky bottom-4 z-10 border-border-strong p-3 pl-4 shadow-lg max-md:bottom-22"
-    >
+    <Card role="region" aria-label={name} className={bar}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="min-w-24 flex-1">
           <p className="font-semibold">{name}</p>
