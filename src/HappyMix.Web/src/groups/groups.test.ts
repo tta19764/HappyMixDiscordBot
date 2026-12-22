@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { GroupCard, GroupMatch } from '@/api/generated';
-import { frame, move, place } from './crop';
+import { frames, move, place } from '@/components/crop';
 import { marked } from './GamesTab';
 import { findGroups } from './GroupsPage';
 import { together } from './stats';
@@ -76,12 +76,15 @@ test('games together are added up', () => {
 });
 
 test('a picture always covers its frame', () => {
+  const frame = { width: 1200, height: 600 };
   const tall = { width: 600, height: 1200 };
   const middle = { zoom: 1, x: 0.5, y: 0.5 };
-  expect(place(tall, middle)).toEqual({ left: 0, top: -900, width: 1200, height: 2400 });
+  expect(place(tall, frame, middle)).toEqual({ left: 0, top: -900, width: 1200, height: 2400 });
   // It has no room to the sides, and stops at its edge.
-  expect(move(tall, middle, 300, 180)).toEqual({ zoom: 1, x: 0.5, y: 0.4 });
-  const end = move(tall, { ...middle, zoom: 2 }, -9999, -9999);
-  const at = place(tall, end);
+  expect(move(tall, frame, middle, 300, 180)).toEqual({ zoom: 1, x: 0.5, y: 0.4 });
+  const end = move(tall, frame, { ...middle, zoom: 2 }, -9999, -9999);
+  const at = place(tall, frame, end);
   expect([at.left + at.width, at.top + at.height]).toEqual([frame.width, frame.height]);
+  const square = place(tall, frames.image, middle);
+  expect([square.left, square.width, square.height]).toEqual([0, 640, 1280]);
 });

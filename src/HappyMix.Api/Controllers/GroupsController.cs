@@ -43,7 +43,7 @@ public sealed record GroupSharingChoice(bool Playing, bool Stats);
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
 public sealed class GroupsController(ISender sender, IDashboardDiscord discord, IGroupImageStore images, TimeProvider clock) : ApiController
 {
-    private const int MaxImageBytes = 2 * 1024 * 1024;
+    private const string PicturePath = "{groupId:guid}/{picture:regex(^(image|background)$)}";
 
     [HttpGet(Name = "getGroups")]
     public async Task<ActionResult<GroupList>> List(ulong guildId, CancellationToken cancellationToken) =>
@@ -191,29 +191,38 @@ public sealed class GroupsController(ISender sender, IDashboardDiscord discord, 
         return NoContent();
     }
 
-    /// <summary>The group's picture as the request's body: PNG, JPEG or WebP, up to 2 MB.</summary>
-    [HttpPut("{groupId:guid}/image")]
+    /// <summary>The group's picture or background.</summary>
+    [HttpGet(PicturePath)]
     [ApiExplorerSettings(IgnoreApi = true)]
-    [RequestSizeLimit(MaxImageBytes)]
-    public async Task<IActionResult> SaveImage(ulong guildId, Guid groupId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Picture(ulong guildId, Guid groupId, GroupPicture picture, CancellationToken cancellationToken)
+    {
+        if ((await sender.Send(new GetGroupDetailQuery(Member.Actor, groupId), cancellationToken)).IsFailure
+            || await images.GetAsync(guildId, groupId, picture, cancellationToken) is not { } found)
+            return NotFound();
+        return Pictures.Show(Response, found);
+    }
+
+    /// <summary>The picture is the request's body: PNG, JPEG or WebP, up to 2 MB.</summary>
+    [HttpPut(PicturePath)]
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [RequestSizeLimit(Pictures.MaxBytes)]
+    public async Task<IActionResult> SaveImage(ulong guildId, Guid groupId, GroupPicture picture, CancellationToken cancellationToken)
     {
         if (await RefusedToManageAsync(groupId, cancellationToken) is { } refused)
             return refused;
-        using var buffer = new MemoryStream();
-        await Request.Body.CopyToAsync(buffer, cancellationToken);
-        if (ImageType(buffer.GetBuffer().AsSpan(0, (int)buffer.Length)) is not { } type)
+        if (await Pictures.ReadAsync(Request, clock.GetUtcNow(), cancellationToken) is not { } image)
             return Refused(new ErrorDescriptor("Group.Image", "Group_ImageInvalid"));
-        await images.SetAsync(guildId, groupId, new GroupImage(type, buffer.ToArray(), clock.GetUtcNow()), cancellationToken);
+        await images.SetAsync(guildId, groupId, image, picture, cancellationToken);
         return NoContent();
     }
 
-    [HttpDelete("{groupId:guid}/image", Name = "removeGroupImage")]
+    [HttpDelete(PicturePath, Name = "removeGroupImage")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> RemoveImage(ulong guildId, Guid groupId, CancellationToken cancellationToken)
+    public async Task<IActionResult> RemoveImage(ulong guildId, Guid groupId, GroupPicture picture, CancellationToken cancellationToken)
     {
         if (await RefusedToManageAsync(groupId, cancellationToken) is { } refused)
             return refused;
-        await images.SetAsync(guildId, groupId, null, cancellationToken);
+        await images.SetAsync(guildId, groupId, null, picture, cancellationToken);
         return NoContent();
     }
 
@@ -254,9 +263,4 @@ public sealed class GroupsController(ISender sender, IDashboardDiscord discord, 
         return group.IsFailure ? Missing(group.Error)
             : group.Value.Summary.CanManage ? null : ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status403Forbidden, "not-the-organizer");
     }
-
-    private static string? ImageType(ReadOnlySpan<byte> data) =>
-        data.StartsWith(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }) ? "image/png"
-        : data.StartsWith(new byte[] { 0xFF, 0xD8, 0xFF }) ? "image/jpeg"
-        : data.Length > 12 && data[..4].SequenceEqual("RIFF"u8) && data[8..12].SequenceEqual("WEBP"u8) ? "image/webp" : null;
 }

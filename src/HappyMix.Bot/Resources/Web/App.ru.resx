@@ -875,7 +875,6 @@
   <data name="App_Note_Weekly" xml:space="preserve"><value>Итоги недели</value></data>
   <data name="App_Note_WeeklyHint" xml:space="preserve"><value>По понедельникам: игры, победы и лучший игрок.</value></data>
   <data name="App_Set_About" xml:space="preserve"><value>О группе</value></data>
-  <data name="App_Set_Picture" xml:space="preserve"><value>Картинка</value></data>
   <data name="App_Set_Joining" xml:space="preserve"><value>Вступление</value></data>
   <data name="App_Set_Close" xml:space="preserve"><value>Закрыть группу</value></data>
   <data name="App_Set_NameHint" xml:space="preserve"><value>Также название роли в Discord. Его нельзя изменить.</value></data>
@@ -1679,11 +1678,66 @@
   <data name="App_Lim_seriesPerRun_Hint" xml:space="preserve"><value>Для каждого нужен запрос о результате. Ставки на матч без результата возвращаются через {1} после начала.</value></data>
   <data name="App_Lim_liveCooldown" xml:space="preserve"><value>Между сообщениями об одном игроке</value></data>
   <data name="App_Lim_liveCooldown_Hint" xml:space="preserve"><value>Группа узнаёт, что кто-то играет в игру, раз в {0}, чтобы в каналах было спокойно.</value></data>
+  <data name="App_Card_Admin" xml:space="preserve"><value>Администратор</value></data>
+  <data name="App_Card_Regular" xml:space="preserve"><value>Постоянный</value></data>
+  <data name="App_Card_Temporary" xml:space="preserve"><value>Временный</value></data>
+  <data name="App_Card_FreeNow" xml:space="preserve"><value>Сейчас есть время</value></data>
+  <data name="App_Card_Until" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Card_RestOfDay" xml:space="preserve"><value>до конца дня</value></data>
+  <data name="App_Card_FreeLater" xml:space="preserve"><value>Будет время</value></data>
+  <data name="App_Card_FromToday" xml:space="preserve"><value>сегодня с {0}</value></data>
+  <data name="App_Card_FromTomorrow" xml:space="preserve"><value>завтра с {0}</value></data>
+  <data name="App_Card_NotToday" xml:space="preserve"><value>Сегодня и завтра свободного времени нет</value></data>
+  <data name="App_Card_Playing" xml:space="preserve"><value>Играет в {0}</value></data>
+  <data name="App_Card_Profile" xml:space="preserve"><value>Профиль</value></data>
+  <data name="App_Card_LastInVoice" xml:space="preserve"><value>Последний раз в голосовом {0}</value></data>
+  <data name="App_Title_Voice_all" xml:space="preserve"><value>Голос сервера</value></data>
+  <data name="App_Title_Messages_all" xml:space="preserve"><value>Болтун сервера</value></data>
+  <data name="App_Title_Games_all" xml:space="preserve"><value>Игрок сервера</value></data>
+  <data name="App_Title_DotaWinrate_all" xml:space="preserve"><value>Лучший винрейт Dota 2</value></data>
+  <data name="App_Card_InVoice" xml:space="preserve"><value>В голосовом: {0}</value></data>
+  <data name="App_Card_Mine" xml:space="preserve"><value>Мой мини-профиль</value></data>
+  <data name="App_Card_Lead" xml:space="preserve"><value>Небольшое окно, которое открывается, когда кто-то нажимает на ваше имя. Вы выбираете, что в нём видно.</value></data>
+  <data name="App_Card_Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="App_Card_Preview" xml:space="preserve"><value>Как это видят другие</value></data>
+  <data name="App_Card_About" xml:space="preserve"><value>Пара слов о вас</value></data>
+  <data name="App_Card_AboutExample" xml:space="preserve"><value>Играю на поддержке, вечерами после 20:00</value></data>
+  <data name="App_Card_Left" xml:space="preserve"><value>Осталось символов: {0}.</value></data>
+  <data name="App_Card_Color" xml:space="preserve"><value>Цвет</value></data>
+  <data name="App_Card_ColorAuto" xml:space="preserve"><value>Подобранный автоматически</value></data>
+  <data name="App_Card_Color_sky" xml:space="preserve"><value>Голубой</value></data>
+  <data name="App_Card_Color_mint" xml:space="preserve"><value>Зелёный</value></data>
+  <data name="App_Card_Color_amber" xml:space="preserve"><value>Жёлтый</value></data>
+  <data name="App_Card_Color_coral" xml:space="preserve"><value>Коралловый</value></data>
+  <data name="App_Card_Color_pink" xml:space="preserve"><value>Розовый</value></data>
+  <data name="App_Card_Color_violet" xml:space="preserve"><value>Фиолетовый</value></data>
+  <data name="App_Card_Shows" xml:space="preserve"><value>Что показывать</value></data>
+  <data name="App_Card_ShowsHint" xml:space="preserve"><value>Это касается только мини-профиля. Другие страницы не изменятся.</value></data>
+  <data name="App_Card_titles" xml:space="preserve"><value>Ваши титулы</value></data>
+  <data name="App_Card_free" xml:space="preserve"><value>Когда вы свободны</value></data>
+  <data name="App_Card_game" xml:space="preserve"><value>Во что вы сейчас играете</value></data>
+  <data name="App_Card_voice" xml:space="preserve"><value>Ваш голосовой канал или когда вы были в голосовом в последний раз</value></data>
+  <data name="App_Card_groups" xml:space="preserve"><value>Общие группы с тем, кто смотрит</value></data>
+  <data name="App_Card_stats" xml:space="preserve"><value>Ваши ранги в играх</value></data>
+  <data name="App_Card_Nothing" xml:space="preserve"><value>Пока нечего показать</value></data>
+  <data name="App_Card_Saved" xml:space="preserve"><value>Мини-профиль сохранён.</value></data>
+  <data name="App_Card_Together" xml:space="preserve"><value>Общие группы</value></data>
+  <data name="App_Card_MyGroups" xml:space="preserve"><value>Группы</value></data>
+  <data name="App_Card_Quiet" xml:space="preserve"><value>Сейчас больше нечего показать.</value></data>
+  <data name="App_Card_Open" xml:space="preserve"><value>Мини-профиль: {0}</value></data>
+  <data name="App_Set_Pictures" xml:space="preserve"><value>Картинки</value></data>
+  <data name="App_Set_Main" xml:space="preserve"><value>Главная картинка</value></data>
+  <data name="App_Set_MainHint" xml:space="preserve"><value>Квадратная. Обозначает группу в списках и меню.</value></data>
+  <data name="App_Set_Background" xml:space="preserve"><value>Фон</value></data>
+  <data name="App_Set_BackgroundHint" xml:space="preserve"><value>Широкий. Он вверху страницы и карточки группы. Без него показываем главную картинку.</value></data>
+  <data name="App_Set_OnCard" xml:space="preserve"><value>На карточке группы</value></data>
+  <data name="App_Card_PictureHint" xml:space="preserve"><value>Ваша картинка вверху. Без неё будет цвет, выбранный ниже.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="Pins_TooMany" xml:space="preserve"><value>Можно закрепить до 8 страниц. Сначала уберите одну.</value></data>
   <data name="Group_MessagesMembersOnly" xml:space="preserve"><value>Сообщения о группе получают только её участники.</value></data>
   <data name="Group_GameMissing" xml:space="preserve"><value>Этой игры уже нет в группе.</value></data>
+  <data name="Card_Invalid" xml:space="preserve"><value>Не удалось сохранить мини-профиль. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Эту страницу нельзя закрепить.</value></data>
 </root>

@@ -6,6 +6,7 @@ import { Sheet } from '@/components/Sheet';
 import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonInSheet } from '@/people/PersonCard';
 import { AccountMenu } from './AccountMenu';
 import { NavLink, useIsOpen } from './NavLink';
 import { NoticeBell } from './NoticeBell';
@@ -155,11 +156,13 @@ function More({ areas, close }: { areas: Area[]; close: () => void }) {
   return (
     <div className="space-y-5">
       <div className="flex items-center gap-3">
-        <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">{me.name}</span>
-          {coins != null && <span className="block text-caption text-text-muted">{t.count('Coins', coins)}</span>}
-        </span>
+        <PersonInSheet id={me.id} leave={close} className="flex min-h-11 flex-1 items-center gap-3">
+          <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-medium">{me.name}</span>
+            {coins != null && <span className="block text-caption text-text-muted">{t.count('Coins', coins)}</span>}
+          </span>
+        </PersonInSheet>
         <AccountMenu
           trigger={
             <IconButton label={t('Account')}>

@@ -118,6 +118,8 @@ export type BusySpan = {
     title: null | string;
 };
 
+export type CardFree = 'now' | 'later' | 'notToday';
+
 export type ChangedDates = {
     dates: number;
 };
@@ -229,6 +231,7 @@ export type GroupCard = {
     memberCount: number;
     members: Array<string>;
     imageAt: null | string;
+    backgroundAt: null | string;
     tags: Array<string>;
     games: Array<string>;
     eventTitle: null | string;
@@ -340,6 +343,7 @@ export type GroupPage = {
     organizerId: string;
     memberCount: number;
     imageAt: null | string;
+    backgroundAt: null | string;
     tags: Array<string>;
     members: Array<string>;
     invited: Array<string>;
@@ -375,6 +379,8 @@ export type GroupPageSuggestion = {
     suggestedBy: string;
     at: string;
 };
+
+export type GroupPicture = 'image' | 'background';
 
 export type GroupPlay = {
     userId: string;
@@ -908,6 +914,64 @@ export type MediaMatch = {
     externalId: string;
 };
 
+export type MemberCard = {
+    userId: string;
+    administrator: boolean;
+    tier: MemberTier;
+    about: null | string;
+    color: null | string;
+    pictureAt: null | string;
+    titles: Array<MemberCardTitle>;
+    free: null | MemberCardFree;
+    game: null | MemberCardGame;
+    voice: null | MemberCardVoice;
+    groups: Array<MemberCardGroup>;
+    dota: null | HomeDota;
+    cs2: null | HomeCs2;
+    lol: null | HomeLol;
+    mine: null | MemberCardChoices;
+};
+
+export type MemberCardChoices = {
+    hidden: Array<string>;
+    about: null | string;
+    color: null | string;
+};
+
+export type MemberCardFree = {
+    state: CardFree;
+    at: null | number;
+    tomorrow: boolean;
+};
+
+export type MemberCardGame = {
+    name: string;
+    since: string;
+};
+
+export type MemberCardGroup = {
+    id: string;
+    name: string;
+    imageAt: null | string;
+};
+
+export type MemberCardInput = {
+    hidden: Array<string>;
+    about: null | string;
+    color: null | string;
+};
+
+export type MemberCardTitle = {
+    kind: LeaderboardKind;
+    allTime: boolean;
+    times: number;
+};
+
+export type MemberCardVoice = {
+    room: null | string;
+    last: null | string;
+};
+
 export type MemberChoices = {
     userId: string;
     showsPlay: boolean;
@@ -981,6 +1045,8 @@ export type MembershipBoard = {
     temporary: Array<TemporaryMember>;
     invites: Array<GuestInvite>;
 };
+
+export type MemberTier = 'regular' | 'member' | 'temporary';
 
 export type MyDays = {
     timeZone: string;
@@ -3508,9 +3574,10 @@ export type RemoveGroupImageData = {
     path: {
         guildId: string;
         groupId: string;
+        picture: GroupPicture;
     };
     query?: never;
-    url: '/api/v1/servers/{guildId}/groups/{groupId}/image';
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/{picture}';
 };
 
 export type RemoveGroupImageErrors = {
@@ -4263,6 +4330,114 @@ export type GetLogFileResponses = {
      * OK
      */
     200: unknown;
+};
+
+export type GetMemberCardData = {
+    body?: never;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/members/{memberId}/card';
+};
+
+export type GetMemberCardErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMemberCardError = GetMemberCardErrors[keyof GetMemberCardErrors];
+
+export type GetMemberCardResponses = {
+    /**
+     * OK
+     */
+    200: MemberCard;
+};
+
+export type GetMemberCardResponse = GetMemberCardResponses[keyof GetMemberCardResponses];
+
+export type SaveMyCardData = {
+    body: MemberCardInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/card';
+};
+
+export type SaveMyCardErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyCardError = SaveMyCardErrors[keyof SaveMyCardErrors];
+
+export type SaveMyCardResponses = {
+    /**
+     * OK
+     */
+    200: MemberCardChoices;
+};
+
+export type SaveMyCardResponse = SaveMyCardResponses[keyof SaveMyCardResponses];
+
+export type RemoveMyCardPictureData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/card/picture';
+};
+
+export type RemoveMyCardPictureErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMyCardPictureError = RemoveMyCardPictureErrors[keyof RemoveMyCardPictureErrors];
+
+export type RemoveMyCardPictureResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
 };
 
 export type GetMemberChoicesData = {

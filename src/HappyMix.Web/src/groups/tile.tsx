@@ -6,8 +6,20 @@ export type GroupTab = 'plan' | 'members' | 'games' | 'watchlist' | 'stats' | 'n
 export const groupHref = (server: string, group: string, tab?: GroupTab) =>
   `/app/servers/${server}/groups/${group}${tab ? `/${tab}` : ''}`;
 
+/** Where the API keeps a group. */
+export const groupPath = (server: string, group: string) => `/api/v1/servers/${server}/groups/${group}`;
+
+const picture = (server: string, group: string, kind: 'image' | 'background', at: string | null) =>
+  at && `${groupPath(server, group)}/${kind}?v=${Math.floor(Date.parse(at) / 1000)}`;
+
 export const groupImage = (server: string, group: { id: string; imageAt: string | null }) =>
-  group.imageAt && `/groups/${server}/${group.id}/image?v=${Math.floor(Date.parse(group.imageAt) / 1000)}`;
+  picture(server, group.id, 'image', group.imageAt);
+
+/** The wide picture on top of the group's page and card: its background, or its main picture without one. */
+export const groupCover = (
+  server: string,
+  group: { id: string; imageAt: string | null; backgroundAt: string | null },
+) => picture(server, group.id, 'background', group.backgroundAt) ?? groupImage(server, group);
 
 /** The group's picture, or its initials on its colour. */
 export function GroupTile({

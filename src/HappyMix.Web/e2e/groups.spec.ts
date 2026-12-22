@@ -160,10 +160,10 @@ test('a group is made, set up and closed', async ({ page }) => {
     }
     return canvas.toDataURL('image/png').split(',')[1] ?? '';
   });
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({ name: 'picture.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
+  const file = { name: 'picture.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') };
+  await page.getByLabel('Choose a picture: Main picture').setInputFiles(file);
   await page.getByLabel('Zoom').fill('150');
+  await page.getByLabel('Choose a picture: Background').setInputFiles(file);
   expect(await fits(page)).toBe(true);
   await shot(page, 'settings');
 
@@ -173,7 +173,16 @@ test('a group is made, set up and closed', async ({ page }) => {
   await page.getByRole('button', { name: 'Cancel' }).click();
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
-  await expect(page.getByRole('main').locator('img[src*="/image?v="]').first()).toBeVisible();
+  // The header shows both: the background on top, the main picture over it.
+  for (const [kind, width] of [
+    ['image', 640],
+    ['background', 1500],
+  ] as const) {
+    const shown = page.getByRole('main').locator(`img[src*="/${kind}?v="]`).first();
+    await expect(shown).toBeVisible();
+    await expect.poll(() => shown.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(width);
+  }
+  await shot(page, 'pictures');
   await expect(page.getByRole('main').getByText('co-op').first()).toBeVisible();
 
   // The note covers the button on a phone, and stays while the mouse is over it.

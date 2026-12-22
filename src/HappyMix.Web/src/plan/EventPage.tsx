@@ -18,6 +18,7 @@ import { cn } from '@/lib/cn';
 import { noon } from '@/lib/format';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { GoingButtons } from './EventsPage';
 import { BackLink, Choice, Loaded, useChange } from './parts';
@@ -108,15 +109,21 @@ function Details({ event }: { event: PlanEventDetails }) {
                   </h2>
                   <ul className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-x-4 gap-y-2.5">
                     {people.map((item) => (
-                      <li key={item.userId} className="flex min-w-0 items-center gap-3">
-                        <Avatar id={item.userId} name={person(item.userId).name} url={person(item.userId).avatarUrl} />
-                        <span className="min-w-0">
-                          <span className="block truncate">
-                            {person(item.userId).name}
-                            {item.userId === session.userId && ` (${t('Plan_You')})`}
+                      <li key={item.userId} className="min-w-0">
+                        <PersonButton id={item.userId} className="group/person flex w-full items-center gap-3">
+                          <Avatar
+                            id={item.userId}
+                            name={person(item.userId).name}
+                            url={person(item.userId).avatarUrl}
+                          />
+                          <span className="min-w-0">
+                            <span className="block truncate group-hover/person:underline">
+                              {person(item.userId).name}
+                              {item.userId === session.userId && ` (${t('Plan_You')})`}
+                            </span>
+                            <PersonNote item={item} organizer={event.organizerId} />
                           </span>
-                          <PersonNote item={item} organizer={event.organizerId} />
-                        </span>
+                        </PersonButton>
                       </li>
                     ))}
                   </ul>

@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { type Language, languages, switchTexts } from '@/lib/i18n';
 import { type Scheme, schemes, setTheme, useTheme } from '@/lib/theme';
 import { useText } from '@/lib/useText';
+import { editMyCard } from '@/people/PersonCard';
 import { useServer } from './ServerContext';
 import { ThemeSwatch } from './ThemeSwatch';
 
@@ -106,6 +107,10 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
               ))}
             </Menu.RadioGroup>
             <Menu.Separator className="my-1.5 h-px bg-border" />
+            <Menu.Item className={menuItem} onClick={editMyCard}>
+              <Icon name="me" />
+              {t('Card_Mine')}
+            </Menu.Item>
             <Menu.LinkItem href={`/home/${server.id}`} className={menuItem}>
               <Icon name="external" />
               {t('OldSite')}

@@ -875,7 +875,6 @@
   <data name="App_Note_Weekly" xml:space="preserve"><value>Підсумок тижня</value></data>
   <data name="App_Note_WeeklyHint" xml:space="preserve"><value>Щопонеділка: ігри, перемоги та найкращий гравець.</value></data>
   <data name="App_Set_About" xml:space="preserve"><value>Про групу</value></data>
-  <data name="App_Set_Picture" xml:space="preserve"><value>Зображення</value></data>
   <data name="App_Set_Joining" xml:space="preserve"><value>Вступ</value></data>
   <data name="App_Set_Close" xml:space="preserve"><value>Закрити групу</value></data>
   <data name="App_Set_NameHint" xml:space="preserve"><value>Також назва ролі в Discord. Її не можна змінити.</value></data>
@@ -1679,11 +1678,66 @@
   <data name="App_Lim_seriesPerRun_Hint" xml:space="preserve"><value>Для кожного потрібен запит про результат. Ставки на матч без результату повертаються через {1} після початку.</value></data>
   <data name="App_Lim_liveCooldown" xml:space="preserve"><value>Між повідомленнями про одного гравця</value></data>
   <data name="App_Lim_liveCooldown_Hint" xml:space="preserve"><value>Група дізнається, що хтось грає в гру, раз на {0}, щоб у каналах було спокійно.</value></data>
+  <data name="App_Card_Admin" xml:space="preserve"><value>Адміністратор</value></data>
+  <data name="App_Card_Regular" xml:space="preserve"><value>Постійний</value></data>
+  <data name="App_Card_Temporary" xml:space="preserve"><value>Тимчасовий</value></data>
+  <data name="App_Card_FreeNow" xml:space="preserve"><value>Зараз є час</value></data>
+  <data name="App_Card_Until" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Card_RestOfDay" xml:space="preserve"><value>до кінця дня</value></data>
+  <data name="App_Card_FreeLater" xml:space="preserve"><value>Буде час</value></data>
+  <data name="App_Card_FromToday" xml:space="preserve"><value>сьогодні з {0}</value></data>
+  <data name="App_Card_FromTomorrow" xml:space="preserve"><value>завтра з {0}</value></data>
+  <data name="App_Card_NotToday" xml:space="preserve"><value>Сьогодні й завтра вільного часу немає</value></data>
+  <data name="App_Card_Playing" xml:space="preserve"><value>Грає в {0}</value></data>
+  <data name="App_Card_Profile" xml:space="preserve"><value>Профіль</value></data>
+  <data name="App_Card_LastInVoice" xml:space="preserve"><value>Востаннє в голосовому {0}</value></data>
+  <data name="App_Title_Voice_all" xml:space="preserve"><value>Голос сервера</value></data>
+  <data name="App_Title_Messages_all" xml:space="preserve"><value>Балакун сервера</value></data>
+  <data name="App_Title_Games_all" xml:space="preserve"><value>Гравець сервера</value></data>
+  <data name="App_Title_DotaWinrate_all" xml:space="preserve"><value>Найкращий вінрейт Dota 2</value></data>
+  <data name="App_Card_InVoice" xml:space="preserve"><value>У голосовому: {0}</value></data>
+  <data name="App_Card_Mine" xml:space="preserve"><value>Мій міні-профіль</value></data>
+  <data name="App_Card_Lead" xml:space="preserve"><value>Невелике вікно, що відкривається, коли хтось натискає ваше ім’я. Ви вибираєте, що в ньому видно.</value></data>
+  <data name="App_Card_Edit" xml:space="preserve"><value>Змінити</value></data>
+  <data name="App_Card_Preview" xml:space="preserve"><value>Як це бачать інші</value></data>
+  <data name="App_Card_About" xml:space="preserve"><value>Кілька слів про вас</value></data>
+  <data name="App_Card_AboutExample" xml:space="preserve"><value>Граю на підтримці, вечорами після 20:00</value></data>
+  <data name="App_Card_Left" xml:space="preserve"><value>Лишилося символів: {0}.</value></data>
+  <data name="App_Card_Color" xml:space="preserve"><value>Колір</value></data>
+  <data name="App_Card_ColorAuto" xml:space="preserve"><value>Підібраний автоматично</value></data>
+  <data name="App_Card_Color_sky" xml:space="preserve"><value>Блакитний</value></data>
+  <data name="App_Card_Color_mint" xml:space="preserve"><value>Зелений</value></data>
+  <data name="App_Card_Color_amber" xml:space="preserve"><value>Жовтий</value></data>
+  <data name="App_Card_Color_coral" xml:space="preserve"><value>Кораловий</value></data>
+  <data name="App_Card_Color_pink" xml:space="preserve"><value>Рожевий</value></data>
+  <data name="App_Card_Color_violet" xml:space="preserve"><value>Фіолетовий</value></data>
+  <data name="App_Card_Shows" xml:space="preserve"><value>Що показувати</value></data>
+  <data name="App_Card_ShowsHint" xml:space="preserve"><value>Це стосується лише міні-профілю. Інші сторінки не зміняться.</value></data>
+  <data name="App_Card_titles" xml:space="preserve"><value>Ваші титули</value></data>
+  <data name="App_Card_free" xml:space="preserve"><value>Коли ви вільні</value></data>
+  <data name="App_Card_game" xml:space="preserve"><value>У що ви зараз граєте</value></data>
+  <data name="App_Card_voice" xml:space="preserve"><value>Ваш голосовий канал або коли ви були в голосовому востаннє</value></data>
+  <data name="App_Card_groups" xml:space="preserve"><value>Спільні групи з тим, хто дивиться</value></data>
+  <data name="App_Card_stats" xml:space="preserve"><value>Ваші ранги в іграх</value></data>
+  <data name="App_Card_Nothing" xml:space="preserve"><value>Поки нічого показати</value></data>
+  <data name="App_Card_Saved" xml:space="preserve"><value>Міні-профіль збережено.</value></data>
+  <data name="App_Card_Together" xml:space="preserve"><value>Спільні групи</value></data>
+  <data name="App_Card_MyGroups" xml:space="preserve"><value>Групи</value></data>
+  <data name="App_Card_Quiet" xml:space="preserve"><value>Зараз більше нічого показати.</value></data>
+  <data name="App_Card_Open" xml:space="preserve"><value>Міні-профіль: {0}</value></data>
+  <data name="App_Set_Pictures" xml:space="preserve"><value>Зображення</value></data>
+  <data name="App_Set_Main" xml:space="preserve"><value>Головне зображення</value></data>
+  <data name="App_Set_MainHint" xml:space="preserve"><value>Квадратне. Позначає групу в списках і меню.</value></data>
+  <data name="App_Set_Background" xml:space="preserve"><value>Фон</value></data>
+  <data name="App_Set_BackgroundHint" xml:space="preserve"><value>Широкий. Він угорі сторінки й картки групи. Без нього показуємо головне зображення.</value></data>
+  <data name="App_Set_OnCard" xml:space="preserve"><value>На картці групи</value></data>
+  <data name="App_Card_PictureHint" xml:space="preserve"><value>Ваше зображення вгорі. Без нього буде колір, вибраний нижче.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="Pins_TooMany" xml:space="preserve"><value>Можна закріпити до 8 сторінок. Спершу приберіть одну.</value></data>
   <data name="Group_MessagesMembersOnly" xml:space="preserve"><value>Повідомлення про групу отримують лише її учасники.</value></data>
   <data name="Group_GameMissing" xml:space="preserve"><value>Цієї гри вже немає в групі.</value></data>
+  <data name="Card_Invalid" xml:space="preserve"><value>Не вдалося зберегти міні-профіль. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Цю сторінку не можна закріпити.</value></data>
 </root>

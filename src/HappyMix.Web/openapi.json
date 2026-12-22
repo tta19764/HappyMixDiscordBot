@@ -3703,7 +3703,7 @@
         }
       }
     },
-    "/api/v1/servers/{guildId}/groups/{groupId}/image": {
+    "/api/v1/servers/{guildId}/groups/{groupId}/{picture}": {
       "delete": {
         "tags": [
           "Groups"
@@ -3726,6 +3726,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "picture",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/GroupPicture"
             }
           }
         ],
@@ -5247,6 +5255,224 @@
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
               },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/members/{memberId}/card": {
+      "get": {
+        "tags": [
+          "MemberCard"
+        ],
+        "operationId": "getMemberCard",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberCard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/card": {
+      "put": {
+        "tags": [
+          "MemberCard"
+        ],
+        "operationId": "saveMyCard",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberCardInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberCardInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberCardInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberCardChoices"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/card/picture": {
+      "delete": {
+        "tags": [
+          "MemberCard"
+        ],
+        "operationId": "removeMyCardPicture",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
               "application/json": { }
             }
           }
@@ -8793,6 +9019,13 @@
           }
         }
       },
+      "CardFree": {
+        "enum": [
+          "now",
+          "later",
+          "notToday"
+        ]
+      },
       "ChangedDates": {
         "required": [
           "dates"
@@ -9183,6 +9416,7 @@
           "memberCount",
           "members",
           "imageAt",
+          "backgroundAt",
           "tags",
           "games",
           "eventTitle",
@@ -9230,6 +9464,13 @@
             }
           },
           "imageAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "backgroundAt": {
             "type": [
               "null",
               "string"
@@ -9696,6 +9937,7 @@
           "organizerId",
           "memberCount",
           "imageAt",
+          "backgroundAt",
           "tags",
           "members",
           "invited",
@@ -9749,6 +9991,13 @@
             "format": "int32"
           },
           "imageAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "backgroundAt": {
             "type": [
               "null",
               "string"
@@ -9936,6 +10185,14 @@
             "format": "date-time"
           }
         }
+      },
+      "GroupPicture": {
+        "pattern": "^(image|background)$",
+        "enum": [
+          "image",
+          "background"
+        ],
+        "type": "string"
       },
       "GroupPlay": {
         "required": [
@@ -12278,6 +12535,300 @@
           }
         }
       },
+      "MemberCard": {
+        "required": [
+          "userId",
+          "administrator",
+          "tier",
+          "about",
+          "color",
+          "pictureAt",
+          "titles",
+          "free",
+          "game",
+          "voice",
+          "groups",
+          "dota",
+          "cs2",
+          "lol",
+          "mine"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "administrator": {
+            "type": "boolean"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/MemberTier"
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pictureAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "titles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberCardTitle"
+            }
+          },
+          "free": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardFree"
+              }
+            ]
+          },
+          "game": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardGame"
+              }
+            ]
+          },
+          "voice": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardVoice"
+              }
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberCardGroup"
+            }
+          },
+          "dota": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeDota"
+              }
+            ]
+          },
+          "cs2": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeCs2"
+              }
+            ]
+          },
+          "lol": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeLol"
+              }
+            ]
+          },
+          "mine": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardChoices"
+              }
+            ]
+          }
+        }
+      },
+      "MemberCardChoices": {
+        "required": [
+          "hidden",
+          "about",
+          "color"
+        ],
+        "type": "object",
+        "properties": {
+          "hidden": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MemberCardFree": {
+        "required": [
+          "state",
+          "at",
+          "tomorrow"
+        ],
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/CardFree"
+          },
+          "at": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "tomorrow": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MemberCardGame": {
+        "required": [
+          "name",
+          "since"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MemberCardGroup": {
+        "required": [
+          "id",
+          "name",
+          "imageAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imageAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MemberCardInput": {
+        "required": [
+          "hidden",
+          "about",
+          "color"
+        ],
+        "type": "object",
+        "properties": {
+          "hidden": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "about": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "MemberCardTitle": {
+        "required": [
+          "kind",
+          "allTime",
+          "times"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/LeaderboardKind"
+          },
+          "allTime": {
+            "type": "boolean"
+          },
+          "times": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "MemberCardVoice": {
+        "required": [
+          "room",
+          "last"
+        ],
+        "type": "object",
+        "properties": {
+          "room": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "last": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "MemberChoices": {
         "required": [
           "userId",
@@ -12657,6 +13208,13 @@
             }
           }
         }
+      },
+      "MemberTier": {
+        "enum": [
+          "regular",
+          "member",
+          "temporary"
+        ]
       },
       "MyDays": {
         "required": [
@@ -15825,6 +16383,9 @@
     },
     {
       "name": "Logs"
+    },
+    {
+      "name": "MemberCard"
     },
     {
       "name": "MemberChoices"

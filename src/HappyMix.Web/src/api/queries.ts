@@ -115,6 +115,12 @@ export const serverQueries = (guildId: string) => {
       },
       staleTime: 300 * seconds,
     }),
+    card: (memberId: string) =>
+      queryOptions({
+        queryKey: [...key, 'cards', memberId],
+        queryFn: async () => (await api.getMemberCard({ path: { ...path, memberId }, throwOnError: true })).data,
+        staleTime: 15 * seconds,
+      }),
     navigation: queryOptions({
       queryKey: [...key, 'navigation'],
       queryFn: async () => (await api.getNavigation({ path, throwOnError: true })).data,

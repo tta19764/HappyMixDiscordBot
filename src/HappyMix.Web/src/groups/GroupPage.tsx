@@ -21,7 +21,7 @@ import { PlanTab } from './PlanTab';
 import { Toggle, useGroupChange } from './parts';
 import { SettingsPage } from './SettingsPage';
 import { StatsTab } from './StatsTab';
-import { type GroupTab, GroupTile, groupHref, groupImage } from './tile';
+import { type GroupTab, GroupTile, groupCover, groupHref } from './tile';
 import { WatchlistTab } from './WatchlistTab';
 
 const tabs: [GroupTab | undefined, TextKey][] = [
@@ -72,10 +72,10 @@ function Header({ group, tab }: { group: Group; tab: string | undefined }) {
   const t = useText();
   const { server } = useServer();
   const [sharing, setSharing] = useState(false);
-  const image = groupImage(server.id, group);
+  const image = groupCover(server.id, group);
   return (
     <Card className="mt-2 overflow-hidden">
-      <div className={cn(image ? 'h-28 md:h-40' : 'h-2', !image && colorOf(group.id))}>
+      <div className={cn(image ? 'h-28 md:h-48' : 'h-2', !image && colorOf(group.id))}>
         {image && <img src={image} alt="" className="size-full object-cover" />}
       </div>
       <div className="flex flex-wrap items-start gap-4 p-4 md:p-5">

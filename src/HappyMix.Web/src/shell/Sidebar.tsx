@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { AccountMenu } from './AccountMenu';
 import { NavLink, useIsOpen } from './NavLink';
 import { type Area, type AreaKey, areasFor, type Page } from './nav';
@@ -86,16 +87,16 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
             <AreaRow key={area.key} area={area} />
           ))}
         <div className="flex items-center gap-1">
-          <a
-            href={`/profile/${server.id}`}
-            className="flex min-w-0 flex-1 items-center gap-3 rounded-control px-2 py-1.5 transition-colors duration-120 hover:bg-side-hover"
+          <PersonButton
+            id={me.id}
+            className="flex flex-1 items-center gap-3 px-2 py-1.5 transition-colors duration-120 hover:bg-side-hover"
           >
             <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
             <span className="min-w-0">
               <span className="block truncate text-small font-medium">{me.name}</span>
               {coins != null && <span className="block text-caption text-side-muted">{t.count('Coins', coins)}</span>}
             </span>
-          </a>
+          </PersonButton>
           <AccountMenu
             trigger={
               <button

@@ -19,12 +19,12 @@ public sealed class ApiPermissionTests
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice", "groups"
+        "availability/voice", "groups", "members/1/card"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications"];
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
@@ -47,6 +47,9 @@ public sealed class ApiPermissionTests
     [
         (HttpMethod.Put, "pins", Array.Empty<object>(), false),
         (HttpMethod.Post, "notices/read", null, false),
+        (HttpMethod.Put, "card/picture", null, false),
+        (HttpMethod.Delete, "card/picture", null, false),
+        (HttpMethod.Put, "card", new { hidden = new[] { "voice" } }, false),
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
         (HttpMethod.Patch, "settings", new { changes = new Dictionary<string, string>() }, true),

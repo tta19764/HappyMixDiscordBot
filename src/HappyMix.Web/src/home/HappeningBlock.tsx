@@ -8,6 +8,7 @@ import { Badge, Card, LinkButton, type Tone } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { useSlidersMove } from './useSlidersMove';
 
@@ -112,16 +113,16 @@ function EpisodeCard({ episode }: { episode: HomeEpisode }) {
 }
 
 function Hero({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  const { server, person } = useServer();
+  const { person } = useServer();
   const { name, avatarUrl } = person(id);
   return (
-    <a href={`/members/${server.id}/${id}`} className="my-auto flex items-center gap-3 rounded-control">
+    <PersonButton id={id} className="my-auto flex items-center gap-3">
       <Avatar id={id} name={name} url={avatarUrl} />
       <span className="min-w-0">
         <span className="line-clamp-2 text-heading font-semibold">{title}</span>
         <span className="block text-small text-text-muted">{children}</span>
       </span>
-    </a>
+    </PersonButton>
   );
 }
 

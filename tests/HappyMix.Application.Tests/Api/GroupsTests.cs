@@ -115,11 +115,11 @@ public sealed class GroupsTests
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await TryAsync(member, HttpMethod.Put, $"groups/{id}/about", about)).StatusCode);
         await SendAsync<object>(organizer, HttpMethod.Put, $"groups/{id}/about", about);
 
-        async Task<HttpStatusCode> UploadAsync(HttpClient client, byte[] data)
+        async Task<HttpStatusCode> UploadAsync(HttpClient client, byte[] data, string picture = "image")
         {
             var content = new ByteArrayContent(data);
             content.Headers.ContentType = new MediaTypeHeaderValue("image/png");
-            return (await client.PutAsync(Base + $"groups/{id}/image", content)).StatusCode;
+            return (await client.PutAsync(Base + $"groups/{id}/{picture}", content)).StatusCode;
         }
         byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3];
         Assert.Equal(HttpStatusCode.Forbidden, await UploadAsync(member, png));
@@ -130,8 +130,18 @@ public sealed class GroupsTests
         Assert.Equal(("Later games", false), (page.Description, page.Open));
         Assert.Equal(2, page.Tags.Count);
         Assert.NotNull(page.ImageAt);
+        Assert.Null(page.BackgroundAt);
+        Assert.Equal(HttpStatusCode.NoContent, await UploadAsync(organizer, [.. png, 4], "background"));
+        Assert.Equal([.. png, 4], await member.GetByteArrayAsync(Base + $"groups/{id}/background"));
+        using (var picture = await member.GetAsync(Base + $"groups/{id}/image"))
+        {
+            Assert.Equal(png, await picture.Content.ReadAsByteArrayAsync());
+            Assert.Contains("immutable", picture.Headers.CacheControl!.ToString());
+        }
         await SendAsync<object>(organizer, HttpMethod.Delete, $"groups/{id}/image");
-        Assert.Null((await GetAsync<GroupPage>(member, $"groups/{id}")).ImageAt);
+        page = await GetAsync<GroupPage>(member, $"groups/{id}");
+        Assert.Null(page.ImageAt);
+        Assert.NotNull(page.BackgroundAt);
         await SendAsync<GroupSaved>(organizer, HttpMethod.Delete, $"groups/{id}");
         Assert.Empty((await GetAsync<GroupList>(member, "groups")).Groups);
     }

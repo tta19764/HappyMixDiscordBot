@@ -236,7 +236,7 @@ public sealed partial class DashboardController
             : [];
         var tags = groups.Length == 0 ? new Dictionary<Guid, string[]>()
             : (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancel)).Value;
-        var stamps = groups.Length == 0 ? new Dictionary<Guid, DateTimeOffset>() : await groupImages.StampsAsync(guildId, cancel);
+        var stamps = groups.Length == 0 ? new Dictionary<Guid, DateTimeOffset>() : await groupImages.StampsAsync(guildId, cancellationToken: cancel);
         var steamAccounts = await games.ListSteamAsync(member.Id);
         var links = await sender.Send(new GetLinkedAccountsQuery(guildId, member.Id), cancel) is { IsSuccess: true, Value: var linkView }
             && linkView.Alternates.Length > 0

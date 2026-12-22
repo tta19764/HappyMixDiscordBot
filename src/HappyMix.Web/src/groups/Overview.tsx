@@ -3,6 +3,7 @@ import type { GroupPage as Group } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
 import { LinkButton } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { Avatars, Loaded } from '@/plan/parts';
 import { OpenVote } from '@/plan/VotesPage';
 import { useServer } from '@/shell/ServerContext';
@@ -76,14 +77,16 @@ export function Overview({ group }: { group: Group }) {
               {group.playing.map((play) => {
                 const { name, avatarUrl } = person(play.userId);
                 return (
-                  <li key={play.userId} className="flex items-center gap-3">
-                    <Avatar id={play.userId} name={name} url={avatarUrl} />
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium">{name}</span>
-                      <span className="block truncate text-small text-text-subtle">
-                        {play.game}, {format.duration(play.since)}
+                  <li key={play.userId}>
+                    <PersonButton id={play.userId} className="group/person flex w-full items-center gap-3">
+                      <Avatar id={play.userId} name={name} url={avatarUrl} />
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium group-hover/person:underline">{name}</span>
+                        <span className="block truncate text-small text-text-subtle">
+                          {play.game}, {format.duration(play.since)}
+                        </span>
                       </span>
-                    </span>
+                    </PersonButton>
                   </li>
                 );
               })}

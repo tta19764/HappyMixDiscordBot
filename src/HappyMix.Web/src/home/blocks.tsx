@@ -13,9 +13,11 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Slider } from '@/components/Slider';
 import { Badge, Bar, Card, LinkButton, type Tone } from '@/components/ui';
+import { GroupTile } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { gameName } from './HappeningBlock';
 import { HeaderLink, Section } from './Section';
@@ -168,7 +170,6 @@ function GroupCard({ group }: { group: HomeGroupCard }) {
   const t = useText();
   const { server, format } = useServer();
   const href = `/groups/${server.id}/${group.id}`;
-  const image = group.imageAt && `${href}/image?v=${Math.floor(Date.parse(group.imageAt) / 1000)}`;
   const watching =
     group.watchTitle &&
     t(
@@ -186,7 +187,7 @@ function GroupCard({ group }: { group: HomeGroupCard }) {
     <Card className="flex w-full transition-colors duration-120 hover:border-border-hover">
       <AppLink href={href} className="min-w-0 flex-1 rounded-card p-4">
         <span className="mb-3 flex items-center gap-3">
-          <Avatar id={group.id} name={group.name} url={image} />
+          <GroupTile server={server.id} group={group} />
           <span className="min-w-0">
             <span className="block truncate font-medium">{group.name}</span>
             <span className={cn('block text-caption', group.inVoice.length > 0 ? 'text-mint' : 'text-text-muted')}>
@@ -231,10 +232,13 @@ export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
                   {board.top.map((rank) => (
                     <li key={rank.userId}>
                       <span className="mb-1 flex gap-2 text-small">
-                        <span className={cn('min-w-0 flex-1 truncate', rank.isMe && 'font-medium text-c-sky')}>
+                        <PersonButton
+                          id={rank.userId}
+                          className={cn('flex-1 truncate hover:underline', rank.isMe && 'font-medium text-c-sky')}
+                        >
                           {rank.isMe ? t('You') : person(rank.userId).name}
                           {rank.place > 3 && `, ${t('Week_Place', rank.place)}`}
-                        </span>
+                        </PersonButton>
                         <span className="font-mono">
                           {timed
                             ? format.number(rank.score / 3600, rank.score < 36_000 ? 1 : 0)
@@ -256,7 +260,7 @@ export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
 
 export function VoiceBlock({ data }: { data: HomeVoiceRoom[] }) {
   const t = useText();
-  const { server, person, format } = useServer();
+  const { person, format } = useServer();
   const people = data.flatMap((room) => room.people);
   return (
     <Section title="Block_voice">
@@ -290,9 +294,9 @@ export function VoiceBlock({ data }: { data: HomeVoiceRoom[] }) {
                 const since = item.gameSince ?? item.joinedAt;
                 return (
                   <li key={item.userId}>
-                    <a
-                      href={`/members/${server.id}/${item.userId}`}
-                      className="-mx-2 flex items-center gap-3 rounded-control px-2 py-1 hover:bg-hover"
+                    <PersonButton
+                      id={item.userId}
+                      className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-control px-2 py-1 hover:bg-hover"
                     >
                       <Avatar id={item.userId} name={name} url={avatarUrl} />
                       <span className="min-w-0">
@@ -302,7 +306,7 @@ export function VoiceBlock({ data }: { data: HomeVoiceRoom[] }) {
                           {since && `, ${format.duration(since)}`}
                         </span>
                       </span>
-                    </a>
+                    </PersonButton>
                   </li>
                 );
               })}
@@ -330,10 +334,14 @@ export function FreeBlock({ data }: { data: HomeFree }) {
             const { name, avatarUrl } = person(userId);
             return (
               <li key={userId} className="flex items-center gap-3">
-                <Avatar id={userId} name={name} url={avatarUrl} />
+                <PersonButton id={userId} tabIndex={-1} aria-hidden="true" className="rounded-full">
+                  <Avatar id={userId} name={name} url={avatarUrl} />
+                </PersonButton>
                 <span className="min-w-0 flex-1">
                   <span className="mb-1.5 flex gap-2 text-small">
-                    <span className="min-w-0 flex-1 truncate">{userId === session.userId ? t('You') : name}</span>
+                    <PersonButton id={userId} className="flex-1 truncate hover:underline">
+                      {userId === session.userId ? t('You') : name}
+                    </PersonButton>
                     <span className="text-caption text-text-muted">
                       {spans
                         .map((span) => t('Free_Range', format.clock(span.start), format.clock(span.end)))

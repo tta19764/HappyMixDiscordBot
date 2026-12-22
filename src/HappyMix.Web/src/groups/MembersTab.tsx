@@ -14,6 +14,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, IconButton } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { inputClass } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { ActionMenu, Block, Confirm, useGroupChange } from './parts';
@@ -178,14 +179,16 @@ function Row({ id, note, children }: { id: string; note?: string; children: Reac
   const { name, avatarUrl } = person(id);
   return (
     <li className="flex min-h-14 flex-wrap items-center gap-3 py-2">
-      <Avatar id={id} name={name} url={avatarUrl} className="size-9" />
-      <span className="min-w-0 flex-1 basis-32">
-        <span className="block font-medium wrap-anywhere">
-          {name}
-          {id === session.userId && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
+      <PersonButton id={id} className="group/person flex flex-1 basis-32 items-center gap-3">
+        <Avatar id={id} name={name} url={avatarUrl} className="size-9" />
+        <span className="min-w-0">
+          <span className="block font-medium wrap-anywhere group-hover/person:underline">
+            {name}
+            {id === session.userId && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
+          </span>
+          {note && <span className="block text-small text-text-subtle">{note}</span>}
         </span>
-        {note && <span className="block text-small text-text-subtle">{note}</span>}
-      </span>
+      </PersonButton>
       {children}
     </li>
   );

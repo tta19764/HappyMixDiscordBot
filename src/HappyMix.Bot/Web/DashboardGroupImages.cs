@@ -30,7 +30,7 @@ public sealed partial class DashboardController
         string back = $"/groups/{guildId}/{groupId}#settings";
         if (remove)
         {
-            await images.SetAsync(guildId, groupId, null, HttpContext.RequestAborted);
+            await images.SetAsync(guildId, groupId, null, cancellationToken: HttpContext.RequestAborted);
             TempData["GroupBannerTitle"] = text["Group_ImageRemoved"].Value;
             return Redirect(back);
         }
@@ -47,7 +47,7 @@ public sealed partial class DashboardController
             TempData["GroupBannerKind"] = "error";
             return Redirect(back);
         }
-        await images.SetAsync(guildId, groupId, new GroupImage(type, data, clock.UtcNow), HttpContext.RequestAborted);
+        await images.SetAsync(guildId, groupId, new GroupImage(type, data, clock.UtcNow), cancellationToken: HttpContext.RequestAborted);
         TempData["GroupBannerTitle"] = text["Group_ImageSaved"].Value;
         return Redirect(back);
     }
@@ -58,7 +58,7 @@ public sealed partial class DashboardController
         if (await GetGroupActorAsync(guildId) is not ({ } actor, _, _))
             return NotMember();
         if ((await sender.Send(new GetGroupDetailQuery(actor, groupId), HttpContext.RequestAborted)).IsFailure
-            || await images.GetAsync(guildId, groupId, HttpContext.RequestAborted) is not { } picture)
+            || await images.GetAsync(guildId, groupId, cancellationToken: HttpContext.RequestAborted) is not { } picture)
             return NotFound();
         Response.Headers.CacheControl = "private, max-age=31536000, immutable";
         return File(picture.Data, picture.ContentType);

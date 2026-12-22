@@ -79,7 +79,7 @@ public sealed partial class DashboardController
             details.Event.CanceledAt is null && details.Occurrences.Where(item => item.Status != OccurrenceStatus.Canceled && item.End > now)
                 .OrderBy(item => item.Start).FirstOrDefault() is { } next ? (details.Event.Id, details.Event.Title, next.Start) : null;
 
-        var images = await groupImages.StampsAsync(guildId, cancel);
+        var images = await groupImages.StampsAsync(guildId, cancellationToken: cancel);
         var tags = (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancel)).Value;
         var games = (await sender.Send(new GetGroupGamesQuery(guildId), cancel)).Value.ToLookup(game => game.GroupId);
         var groups = new List<HomeGroup>();

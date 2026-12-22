@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 101 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 102 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -70,8 +70,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/groups/{guildId}/{groupId:guid}/games` | POST | `DashboardGroups.AddGroupGame` | `POST /api/v1/servers/{id}/groups/{groupId}/games` |
 | [x] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}` | POST | `DashboardGroups.UpdateGroupGame` | `PUT /api/v1/servers/{id}/groups/{groupId}/games/{gameId}` |
 | [x] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}/remove` | POST | `DashboardGroups.RemoveGroupGame` | `DELETE /api/v1/servers/{id}/groups/{groupId}/games/{gameId}` |
-| [x] | `/groups/{guildId}/{groupId:guid}/image` | GET | `DashboardGroupImages.GroupImageFile` | reused as it is |
-| [x] | `/groups/{guildId}/{groupId:guid}/image` | POST | `DashboardGroupImages.SaveGroupImage` | `PUT /api/v1/servers/{id}/groups/{groupId}/image` |
+| [x] | `/groups/{guildId}/{groupId:guid}/image` | GET | `DashboardGroupImages.GroupImageFile` | `GET /api/v1/servers/{id}/groups/{groupId}/image` or `/background` |
+| [x] | `/groups/{guildId}/{groupId:guid}/image` | POST | `DashboardGroupImages.SaveGroupImage` | `PUT` or `DELETE /api/v1/servers/{id}/groups/{groupId}/image` or `/background` |
 | [x] | `/groups/{guildId}/{groupId:guid}/invitation` | POST | `DashboardGroups.RespondToInvitation` | `PUT /api/v1/servers/{id}/groups/{groupId}/invitation` |
 | [x] | `/groups/{guildId}/{groupId:guid}/invite` | POST | `DashboardGroups.InviteToGroup` | `POST /api/v1/servers/{id}/groups/{groupId}/invites` |
 | [x] | `/groups/{guildId}/{groupId:guid}/join` | POST | `DashboardGroupJoin.RequestToJoinGroup` | `PUT /api/v1/servers/{id}/groups/{groupId}/request` |
@@ -144,7 +144,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` |  |
 | [ ] | `/members/{guildId}` | GET | `DashboardMembers.Members` |  |
 | [ ] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` |  |
-| [ ] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` |  |
+| [x] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` | `GET /api/v1/servers/{guildId}/members/{memberId}/card` |
 | [x] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` | `PUT /api/v1/servers/{id}/membership/regulars/{memberId}` |
 | [ ] | `/soundpad/{guildId}` | GET | `DashboardSoundpad.Soundpad` |  |
 | [ ] | `/soundpad/{guildId}/call` | POST | `DashboardSoundpad.CallSoundpadBot` |  |

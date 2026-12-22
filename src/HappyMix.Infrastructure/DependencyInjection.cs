@@ -76,6 +76,7 @@ public static class DependencyInjection
         Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Infrastructure.Media.FfmpegSoundCodec>(services);
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.ICardPictureStore, SqliteCardPictureStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup, HappyMix.Infrastructure.Clips.SteamGameArtLookup>();

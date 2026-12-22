@@ -18,6 +18,7 @@ import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { MatchRow, Pick, useNumbers } from './MatchRow';
@@ -261,9 +262,15 @@ function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCard }) {
   return (
     <Card className={cn('flex w-full flex-col gap-4 p-4', card.userId === session.userId && 'border-border-hover')}>
       <header className="flex items-center gap-3">
-        <Avatar id={card.userId} name={name} url={avatarUrl} className="size-10" />
+        <PersonButton id={card.userId} tabIndex={-1} aria-hidden="true" className="rounded-full">
+          <Avatar id={card.userId} name={name} url={avatarUrl} className="size-10" />
+        </PersonButton>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-semibold">{name}</h3>
+          <h3 className="flex font-semibold">
+            <PersonButton id={card.userId} className="truncate hover:underline">
+              {name}
+            </PersonButton>
+          </h3>
           <p className="truncate text-small text-text-subtle">
             {[card.label, card.role && roleName(card.role), rank.note].filter(Boolean).join(' · ')}
           </p>

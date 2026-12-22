@@ -8,6 +8,7 @@ import { Badge, Bar, Button, Card, LinkButton, type Tone } from '@/components/ui
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonButton } from '@/people/PersonCard';
 import { optionLabel } from '@/plan/votes';
 import { useServer } from '@/shell/ServerContext';
 import { listNeeds, type Need, useAnswer } from './needs';
@@ -183,17 +184,17 @@ function EventBody({ need, item }: { need: Need; item: HomeInvitation }) {
 
 function JoinBody({ need, item }: { need: Need; item: HomeJoinRequest }) {
   const t = useText();
-  const { server, person } = useServer();
+  const { person } = useServer();
   return (
     <>
       <p className="mt-1 text-small text-text-muted">
         {t('Needs_YouOrganize')}{' '}
-        <a
-          href={`/members/${server.id}/${item.userId}`}
+        <PersonButton
+          id={item.userId}
           className="text-text underline decoration-border-strong underline-offset-3 hover:decoration-current"
         >
           {person(item.userId).name}
-        </a>
+        </PersonButton>
       </p>
       <YesNo need={need} yes="Needs_Accept" no="Needs_Decline" />
     </>

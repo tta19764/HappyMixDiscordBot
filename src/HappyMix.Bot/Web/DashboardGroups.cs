@@ -35,7 +35,7 @@ public sealed partial class DashboardController
         var (members, available) = await memberDirectory.GetMembersAsync(guildId, cancellationToken);
         var tags = (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancellationToken)).Value;
         return View("Groups", new GroupsPage(guildId, GuildName(guildId), viewer, canCreate, chosen, q?.Trim(), directory,
-            new MemberNames(members, available), TakeBanner()) { Tags = tags, Images = await groupImages.StampsAsync(guildId, cancellationToken) });
+            new MemberNames(members, available), TakeBanner()) { Tags = tags, Images = await groupImages.StampsAsync(guildId, cancellationToken: cancellationToken) });
     }
 
     [HttpGet("/groups/{guildId}/new")]
@@ -384,7 +384,7 @@ public sealed partial class DashboardController
             Live = await LoadLiveAsync(guildId, actor, group, cancellationToken),
             Stats = await LoadStatsAsync(actor, group, cancellationToken),
             Tags = (await sender.Send(new HappyMix.Application.Polls.GetGroupTagsQuery(guildId), cancellationToken)).Value.GetValueOrDefault(groupId) ?? [],
-            ImageAt = (await groupImages.StampsAsync(guildId, cancellationToken)).TryGetValue(groupId, out var imageAt) ? imageAt : null,
+            ImageAt = (await groupImages.StampsAsync(guildId, cancellationToken: cancellationToken)).TryGetValue(groupId, out var imageAt) ? imageAt : null,
             Watch = watch,
             Events = events,
             BoardEvents = board is null ? BoardEvents.Empty

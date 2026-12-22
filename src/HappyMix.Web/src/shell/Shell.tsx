@@ -2,6 +2,7 @@ import { Outlet } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLive } from '@/lib/live';
 import { useText } from '@/lib/useText';
+import { PersonCards } from '@/people/PersonCard';
 import { PhoneBar, PhoneTop } from './PhoneBars';
 import { useServer } from './ServerContext';
 import { Sidebar } from './Sidebar';
@@ -54,6 +55,7 @@ export function Shell() {
         </main>
       </div>
       <PhoneBar />
+      <PersonCards />
       {searched && (
         <Suspense>
           <SearchDialog open={searching} onOpenChange={setSearching} />

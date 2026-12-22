@@ -1,56 +1,59 @@
 import { useBlocker, useNavigate } from '@tanstack/react-router';
-import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { type ReactNode, useState } from 'react';
 import {
   closeGroup,
   type GroupPage as Group,
   type GroupAbout,
+  type GroupPicture,
   removeGroupImage,
   saveGroupAbout,
 } from '@/api/generated';
-import { client } from '@/api/generated/client.gen';
+import { frames } from '@/components/crop';
 import { Icon } from '@/components/Icon';
+import { type Picture, PicturePicker, upload } from '@/components/PicturePicker';
 import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Field, inputClass } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { frame, move, type Placement, place } from './crop';
 import { tagName } from './GroupsPage';
 import { Block, Confirm, Toggle, useGroupChange } from './parts';
-import { groupImage } from './tile';
+import { groupCover, groupImage, groupPath } from './tile';
 
 const maxTags = 8;
 const builtIn = ['games', 'series', 'films', 'anime'];
 const sections: [string, TextKey][] = [
   ['about', 'Set_About'],
-  ['picture', 'Set_Picture'],
+  ['picture', 'Set_Pictures'],
   ['joining', 'Set_Joining'],
   ['close', 'Set_Close'],
 ];
 
-type Picture = { bitmap: ImageBitmap; at: Placement } | 'removed';
+const kinds = ['image', 'background'] as const;
 
 export function SettingsPage({ group }: { group: Group }) {
   const t = useText();
   const { server } = useServer();
   const path = { guildId: server.id, groupId: group.id };
   const [edit, setEdit] = useState<Partial<GroupAbout>>({});
-  const [picture, setPicture] = useState<Picture>();
+  const [pictures, setPictures] = useState<Partial<Record<GroupPicture, Picture>>>({});
   const saved: GroupAbout = { description: group.description ?? '', tags: group.tags, open: group.open };
   const about = { ...saved, ...edit };
   const changed = JSON.stringify(about) !== JSON.stringify(saved);
-  const dirty = changed || picture !== undefined;
+  const dirty = changed || kinds.some((kind) => pictures[kind]);
   const discard = () => {
     setEdit({});
-    setPicture(undefined);
+    setPictures({});
   };
   const save = useGroupChange({
     send: async () => {
       if (changed) await saveGroupAbout({ path, body: about, throwOnError: true });
-      if (picture === 'removed') await removeGroupImage({ path, throwOnError: true });
-      else if (picture) await upload(path, picture);
+      for (const kind of kinds) {
+        const picture = pictures[kind];
+        if (picture === 'removed') await removeGroupImage({ path: { ...path, picture: kind }, throwOnError: true });
+        else if (picture) await upload(`${groupPath(server.id, group.id)}/${kind}`, frames[kind], picture);
+      }
     },
     done: 'Plan_Saved',
     after: discard,
@@ -93,7 +96,20 @@ export function SettingsPage({ group }: { group: Group }) {
           </div>
         </Section>
         <Section id="picture">
-          <PictureEditor group={group} picture={picture} onChange={setPicture} />
+          <div className="space-y-6">
+            {kinds.map((kind) => (
+              <PicturePicker
+                key={kind}
+                frame={frames[kind]}
+                {...shapes[kind]}
+                saved={
+                  kind === 'image' ? groupImage(server.id, group) : group.backgroundAt && groupCover(server.id, group)
+                }
+                picture={pictures[kind]}
+                onChange={(picture) => setPictures({ ...pictures, [kind]: picture })}
+              />
+            ))}
+          </div>
         </Section>
         <Section id="joining">
           <Toggle
@@ -216,187 +232,27 @@ function TagPicker({ tags, onChange }: { tags: string[]; onChange: (tags: string
   );
 }
 
-function PictureEditor({
-  group,
-  picture,
-  onChange,
-}: {
-  group: Group;
-  picture: Picture | undefined;
-  onChange: (picture: Picture | undefined) => void;
-}) {
-  const t = useText();
-  const { server } = useServer();
-  const [over, setOver] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  const saved = groupImage(server.id, group);
-  const choose = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      onChange({ bitmap: await createImageBitmap(file), at: { zoom: 1, x: 0.5, y: 0.5 } });
-    } catch {
-      toast.error(t('Set_NotPicture'));
-    }
-  };
-  const editing = picture && picture !== 'removed' ? picture : undefined;
-  const shown = editing || (saved && picture !== 'removed');
-  return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: dropping is an extra; the button does the same.
-    <div
-      onDragOver={(event) => {
-        event.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setOver(false);
-        void choose(event.dataTransfer.files[0]);
-      }}
-    >
-      <input
-        ref={input}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        aria-label={t('Set_Choose')}
-        onChange={(event) => {
-          void choose(event.target.files?.[0]);
-          event.target.value = '';
-        }}
-      />
-      {editing ? (
-        <Cropper picture={editing} onChange={onChange} />
-      ) : shown && saved ? (
-        <img src={saved} alt={t('Set_Picture')} className="aspect-2/1 w-full max-w-xl rounded-card object-cover" />
-      ) : (
-        <button
-          type="button"
-          onClick={() => input.current?.click()}
-          className={cn(
-            'grid w-full justify-items-center gap-1.5 rounded-card border-[1.5px] border-dashed border-border-strong bg-sunken px-4 py-9 text-center transition-colors duration-120 hover:border-brand hover:bg-hover',
-            over && 'border-brand bg-hover',
-          )}
-        >
-          <Icon name="up" className="size-6" />
-          <span className="font-semibold">{t('Set_Drop')}</span>
-          <span className="text-small text-text-subtle">{t('Set_DropHint')}</span>
-        </button>
-      )}
-      {(shown || picture === 'removed') && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {shown && <Button onClick={() => input.current?.click()}>{t('Set_Another')}</Button>}
-          {picture && saved ? (
-            <Button onClick={() => onChange(undefined)}>{t('Set_Keep')}</Button>
-          ) : (
-            <Button className="text-danger" onClick={() => onChange(saved ? 'removed' : undefined)}>
-              {t('Watch_Remove')}
-            </Button>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function draw(canvas: HTMLCanvasElement, { bitmap, at }: Exclude<Picture, 'removed'>) {
-  const { left, top, width, height } = place(bitmap, at);
-  const context = canvas.getContext('2d');
-  context?.clearRect(0, 0, frame.width, frame.height);
-  context?.drawImage(bitmap, left, top, width, height);
-}
-
-function Cropper({
-  picture,
-  onChange,
-}: {
-  picture: Exclude<Picture, 'removed'>;
-  onChange: (picture: Picture) => void;
-}) {
-  const t = useText();
-  const box = useRef<HTMLDivElement>(null);
-  const { bitmap, at } = picture;
-  useEffect(() => {
-    for (const canvas of box.current?.querySelectorAll('canvas') ?? []) draw(canvas, picture);
-  }, [picture]);
-  const shift = (dx: number, dy: number) => onChange({ bitmap, at: move(bitmap, at, dx, dy) });
-  const drag = (event: PointerEvent<HTMLCanvasElement>) => {
-    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    const scale = frame.width / event.currentTarget.clientWidth;
-    shift(event.movementX * scale, event.movementY * scale);
-  };
-  const arrows: Record<string, [number, number]> = {
-    ArrowLeft: [30, 0],
-    ArrowRight: [-30, 0],
-    ArrowUp: [0, 30],
-    ArrowDown: [0, -30],
-  };
-  const canvas = (className: string) => (
-    <canvas width={frame.width} height={frame.height} className={cn('object-cover', className)} />
-  );
-  return (
-    <div ref={box} className="space-y-4">
-      <canvas
-        width={frame.width}
-        height={frame.height}
-        role="img"
-        aria-label={t('Set_MoveHint')}
-        tabIndex={0}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
-        onPointerMove={drag}
-        onKeyDown={(event) => {
-          const by = arrows[event.key];
-          if (!by) return;
-          event.preventDefault();
-          shift(...by);
-        }}
-        className="aspect-2/1 w-full max-w-xl cursor-grab touch-none rounded-card bg-surface-2 active:cursor-grabbing"
-      />
-      <p className="text-small text-text-subtle">{t('Set_MoveHint')}</p>
-      <label className="flex max-w-xl items-center gap-3 text-small font-medium">
-        {t('Set_Zoom')}
-        <input
-          type="range"
-          min={100}
-          max={300}
-          value={at.zoom * 100}
-          onChange={(event) => onChange({ bitmap, at: { ...at, zoom: Number(event.target.value) / 100 } })}
-          className="min-h-10 flex-1 accent-brand"
-        />
-      </label>
-      <div aria-hidden="true" className="flex flex-wrap items-end gap-4 text-caption text-text-subtle">
-        <figure className="flex-1 basis-60">
-          {canvas('h-16 w-full rounded-card')}
-          <figcaption className="mt-1.5">{t('Set_OnPage')}</figcaption>
-        </figure>
-        <figure>
-          {canvas('size-14 rounded-[6px]')}
-          <figcaption className="mt-1.5">{t('Set_InList')}</figcaption>
-        </figure>
-        <figure>
-          {canvas('size-6 rounded-[6px]')}
-          <figcaption className="mt-1.5">{t('Set_InMenu')}</figcaption>
-        </figure>
-      </div>
-    </div>
-  );
-}
-
-/** Sends only the chosen part. */
-async function upload(path: { guildId: string; groupId: string }, picture: Exclude<Picture, 'removed'>) {
-  const canvas = Object.assign(document.createElement('canvas'), frame);
-  draw(canvas, picture);
-  // A browser that can't write WebP gives a PNG instead.
-  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/webp', 0.9));
-  await client.put({
-    url: '/api/v1/servers/{guildId}/groups/{groupId}/image',
-    path,
-    body: blob,
-    bodySerializer: null,
-    headers: { 'Content-Type': blob?.type ?? 'image/webp' },
-    throwOnError: true,
-  });
-}
+const shapes = {
+  image: {
+    title: 'Set_Main',
+    hint: 'Set_MainHint',
+    shape: 'aspect-square w-full max-w-60',
+    samples: [
+      ['size-16', 'Set_OnPage'],
+      ['size-11', 'Set_InList'],
+      ['size-6', 'Set_InMenu'],
+    ],
+  },
+  background: {
+    title: 'Set_Background',
+    hint: 'Set_BackgroundHint',
+    shape: 'aspect-3/1 w-full max-w-2xl',
+    samples: [
+      ['h-20 w-full max-w-lg', 'Set_OnPage'],
+      ['h-16 w-56', 'Set_OnCard'],
+    ],
+  },
+} as const;
 
 function CloseGroup({ group }: { group: Group }) {
   const t = useText();

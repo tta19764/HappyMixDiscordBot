@@ -176,7 +176,7 @@ internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IC
         var actor = query.Actor;
         var now = clock.UtcNow;
         var links = await accountLinks.LoadAsync(actor.GuildId);
-        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken);
+        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken: cancellationToken);
         var games = (await groupStore.ListGamesAsync(actor.GuildId)).ToLookup(game => game.GroupId, game => game.Name);
         var inVoice = (await discord.VoiceRoomsAsync(actor.GuildId, actor.UserId, cancellationToken)).SelectMany(room => room.Members).ToHashSet();
         var cards = new List<HomeGroupCard>();

@@ -22,7 +22,7 @@ namespace HappyMix.Application.Groups;
 /// <summary>A group in the list. Members, games, the next event and who is playing are there only for people who may see the roster.</summary>
 /// <param name="Asking">People waiting for an answer to join, for whoever manages the group.</param>
 public sealed record GroupCard(Guid Id, string Name, string? Description, bool Open, GroupRelation Relation, bool CanManage, ulong OrganizerId,
-    int MemberCount, IReadOnlyList<ulong> Members, DateTimeOffset? ImageAt, IReadOnlyList<string> Tags, IReadOnlyList<string> Games,
+    int MemberCount, IReadOnlyList<ulong> Members, DateTimeOffset? ImageAt, DateTimeOffset? BackgroundAt, IReadOnlyList<string> Tags, IReadOnlyList<string> Games,
     string? EventTitle, DateTimeOffset? EventStart, int Playing, int Asking);
 
 /// <param name="CanModerate">The member manages every group of the server.</param>
@@ -51,7 +51,7 @@ public sealed record GroupSharing(bool Playing, bool Stats);
 /// <param name="LinkedAccounts">Other Discord accounts of a member, by member.</param>
 /// <param name="StatsGames">Games with a Stats page.</param>
 public sealed record GroupPage(Guid Id, string Name, string? Description, bool Open, GroupRelation Relation, bool CanManage, bool CanLeave,
-    bool CanSeeMembers, ulong OrganizerId, int MemberCount, DateTimeOffset? ImageAt, IReadOnlyList<string> Tags, IReadOnlyList<ulong> Members,
+    bool CanSeeMembers, ulong OrganizerId, int MemberCount, DateTimeOffset? ImageAt, DateTimeOffset? BackgroundAt, IReadOnlyList<string> Tags, IReadOnlyList<ulong> Members,
     IReadOnlyList<ulong> Invited, IReadOnlyList<ulong> Asking, IReadOnlyDictionary<ulong, ulong[]> LinkedAccounts, IReadOnlyList<GroupPageGame> Games,
     IReadOnlyList<GroupPageSuggestion> Suggestions, IReadOnlyList<GroupWantedGame> Wanted, IReadOnlyList<GroupPlay> Playing,
     IReadOnlyList<GroupPlay> Recent, GroupSharing? Sharing, IReadOnlyList<Abstractions.Stats.StatsGame> StatsGames, bool HasWatchlist);
@@ -123,7 +123,8 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
             found.AddRange(directory.Items);
             pages = directory.PageCount;
         }
-        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken);
+        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken: cancellationToken);
+        var backgrounds = await images.StampsAsync(actor.GuildId, GroupPicture.Background, cancellationToken);
         var tags = (await sender.Send(new GetGroupTagsQuery(actor.GuildId), cancellationToken)).Value;
         var now = clock.UtcNow;
         var cards = new List<GroupCard>();
@@ -134,7 +135,8 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
             var next = member ? await NextAsync(actor.GuildId, summary.Id, now) : null;
             var live = member && await sender.Send(new GetGroupLiveQuery(actor, summary.Id), cancellationToken) is { IsSuccess: true } playing ? playing.Value : null;
             cards.Add(new GroupCard(summary.Id, summary.Name, summary.Description, summary.Open, summary.Relation, summary.CanManage, summary.OrganizerId,
-                summary.MemberCount, detail?.Members ?? [], stamps.TryGetValue(summary.Id, out var at) ? at : null, tags.GetValueOrDefault(summary.Id) ?? [],
+                summary.MemberCount, detail?.Members ?? [], stamps.TryGetValue(summary.Id, out var at) ? at : null,
+                backgrounds.TryGetValue(summary.Id, out var wide) ? wide : null, tags.GetValueOrDefault(summary.Id) ?? [],
                 summary.Games, next?.Title, next?.Start, live?.Playing.Count ?? 0, detail?.JoinRequests.Length ?? 0));
         }
         bool canCreate = (await sender.Send(new CanCreateGroupQuery(actor, [.. query.Roles]), cancellationToken)).Value;
@@ -150,7 +152,8 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
         var group = found.Value;
         var summary = group.Summary;
         bool member = summary.Relation is GroupRelation.Member or GroupRelation.Organizer;
-        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken);
+        var stamps = await images.StampsAsync(actor.GuildId, cancellationToken: cancellationToken);
+        var backgrounds = await images.StampsAsync(actor.GuildId, GroupPicture.Background, cancellationToken);
         var tags = (await sender.Send(new GetGroupTagsQuery(actor.GuildId), cancellationToken)).Value.GetValueOrDefault(groupId) ?? [];
         var interest = group.CanViewRoster && await sender.Send(new GetGroupGameInterestQuery(actor, groupId), cancellationToken) is { IsSuccess: true } wishes ? wishes.Value : null;
         var live = group.CanViewRoster && await sender.Send(new GetGroupLiveQuery(actor, groupId), cancellationToken) is { IsSuccess: true } playing ? playing.Value : null;
@@ -166,7 +169,8 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
                 steam is not null ? $"https://cdn.akamai.steamstatic.com/steam/apps/{steam}/header.jpg" : info?.ImageUrl, said?.Want ?? [], said?.Can ?? [], said?.Wont ?? []));
         }
         return new GroupPage(summary.Id, summary.Name, summary.Description, summary.Open, summary.Relation, summary.CanManage, group.CanLeave, group.CanViewRoster,
-            summary.OrganizerId, summary.MemberCount, stamps.TryGetValue(groupId, out var at) ? at : null, tags, group.Members, group.Invites, group.JoinRequests,
+            summary.OrganizerId, summary.MemberCount, stamps.TryGetValue(groupId, out var at) ? at : null,
+            backgrounds.TryGetValue(groupId, out var wide) ? wide : null, tags, group.Members, group.Invites, group.JoinRequests,
             group.LinkedAccounts, games, group.Suggestions.Select(item => new GroupPageSuggestion(item.Id, item.Name, item.SuggestedBy, item.At)).ToArray(),
             interest?.Popular.Select(item => new GroupWantedGame(item.Name, item.Provider, item.ExternalId, item.Want)).ToArray() ?? [],
             live?.Playing.Select(item => new GroupPlay(item.UserId, item.Game, item.Since, null)).ToArray() ?? [],

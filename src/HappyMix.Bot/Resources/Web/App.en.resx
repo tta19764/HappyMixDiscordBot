@@ -875,7 +875,6 @@
   <data name="App_Note_Weekly" xml:space="preserve"><value>Weekly summary</value></data>
   <data name="App_Note_WeeklyHint" xml:space="preserve"><value>On Mondays: games, wins and the best player.</value></data>
   <data name="App_Set_About" xml:space="preserve"><value>About</value></data>
-  <data name="App_Set_Picture" xml:space="preserve"><value>Picture</value></data>
   <data name="App_Set_Joining" xml:space="preserve"><value>Joining</value></data>
   <data name="App_Set_Close" xml:space="preserve"><value>Close the group</value></data>
   <data name="App_Set_NameHint" xml:space="preserve"><value>Also the name of the Discord role. It can’t be changed.</value></data>
@@ -1679,11 +1678,66 @@
   <data name="App_Lim_seriesPerRun_Hint" xml:space="preserve"><value>Each needs a question about its result. Bets on a match without a result {1} after its start are given back.</value></data>
   <data name="App_Lim_liveCooldown" xml:space="preserve"><value>Between messages about one player</value></data>
   <data name="App_Lim_liveCooldown_Hint" xml:space="preserve"><value>A group hears once in {0} that someone plays a game, so channels stay calm.</value></data>
+  <data name="App_Card_Admin" xml:space="preserve"><value>Administrator</value></data>
+  <data name="App_Card_Regular" xml:space="preserve"><value>Regular</value></data>
+  <data name="App_Card_Temporary" xml:space="preserve"><value>Temporary</value></data>
+  <data name="App_Card_FreeNow" xml:space="preserve"><value>Free now</value></data>
+  <data name="App_Card_Until" xml:space="preserve"><value>until {0}</value></data>
+  <data name="App_Card_RestOfDay" xml:space="preserve"><value>until the end of the day</value></data>
+  <data name="App_Card_FreeLater" xml:space="preserve"><value>Free later</value></data>
+  <data name="App_Card_FromToday" xml:space="preserve"><value>today from {0}</value></data>
+  <data name="App_Card_FromTomorrow" xml:space="preserve"><value>tomorrow from {0}</value></data>
+  <data name="App_Card_NotToday" xml:space="preserve"><value>Not free again today or tomorrow</value></data>
+  <data name="App_Card_Playing" xml:space="preserve"><value>Playing {0}</value></data>
+  <data name="App_Card_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="App_Card_LastInVoice" xml:space="preserve"><value>Last in voice {0}</value></data>
+  <data name="App_Title_Voice_all" xml:space="preserve"><value>Voice of the server</value></data>
+  <data name="App_Title_Messages_all" xml:space="preserve"><value>Chatterbox of the server</value></data>
+  <data name="App_Title_Games_all" xml:space="preserve"><value>Gamer of the server</value></data>
+  <data name="App_Title_DotaWinrate_all" xml:space="preserve"><value>Best Dota 2 winrate</value></data>
+  <data name="App_Card_InVoice" xml:space="preserve"><value>In voice: {0}</value></data>
+  <data name="App_Card_Mine" xml:space="preserve"><value>My mini profile</value></data>
+  <data name="App_Card_Lead" xml:space="preserve"><value>A small window that opens when someone presses your name. You choose what it shows.</value></data>
+  <data name="App_Card_Edit" xml:space="preserve"><value>Change</value></data>
+  <data name="App_Card_Preview" xml:space="preserve"><value>How others see it</value></data>
+  <data name="App_Card_About" xml:space="preserve"><value>A few words about you</value></data>
+  <data name="App_Card_AboutExample" xml:space="preserve"><value>Support main, evenings after 20:00</value></data>
+  <data name="App_Card_Left" xml:space="preserve"><value>{0} characters left.</value></data>
+  <data name="App_Card_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="App_Card_ColorAuto" xml:space="preserve"><value>Picked for you</value></data>
+  <data name="App_Card_Color_sky" xml:space="preserve"><value>Blue</value></data>
+  <data name="App_Card_Color_mint" xml:space="preserve"><value>Green</value></data>
+  <data name="App_Card_Color_amber" xml:space="preserve"><value>Yellow</value></data>
+  <data name="App_Card_Color_coral" xml:space="preserve"><value>Coral</value></data>
+  <data name="App_Card_Color_pink" xml:space="preserve"><value>Pink</value></data>
+  <data name="App_Card_Color_violet" xml:space="preserve"><value>Violet</value></data>
+  <data name="App_Card_Shows" xml:space="preserve"><value>What it shows</value></data>
+  <data name="App_Card_ShowsHint" xml:space="preserve"><value>This is only about the mini profile. Other pages stay as they are.</value></data>
+  <data name="App_Card_titles" xml:space="preserve"><value>Titles you hold</value></data>
+  <data name="App_Card_free" xml:space="preserve"><value>When you’re free</value></data>
+  <data name="App_Card_game" xml:space="preserve"><value>What you play now</value></data>
+  <data name="App_Card_voice" xml:space="preserve"><value>Your voice channel, or when you were last in voice</value></data>
+  <data name="App_Card_groups" xml:space="preserve"><value>Groups you share with the person looking</value></data>
+  <data name="App_Card_stats" xml:space="preserve"><value>Your ranks in games</value></data>
+  <data name="App_Card_Nothing" xml:space="preserve"><value>Nothing to show yet</value></data>
+  <data name="App_Card_Saved" xml:space="preserve"><value>Your mini profile is saved.</value></data>
+  <data name="App_Card_Together" xml:space="preserve"><value>Groups you share</value></data>
+  <data name="App_Card_MyGroups" xml:space="preserve"><value>Groups</value></data>
+  <data name="App_Card_Quiet" xml:space="preserve"><value>Nothing else to show right now.</value></data>
+  <data name="App_Card_Open" xml:space="preserve"><value>Mini profile: {0}</value></data>
+  <data name="App_Set_Pictures" xml:space="preserve"><value>Pictures</value></data>
+  <data name="App_Set_Main" xml:space="preserve"><value>Main picture</value></data>
+  <data name="App_Set_MainHint" xml:space="preserve"><value>Square. It stands for the group in lists and menus.</value></data>
+  <data name="App_Set_Background" xml:space="preserve"><value>Background</value></data>
+  <data name="App_Set_BackgroundHint" xml:space="preserve"><value>Wide. It’s on top of the group’s page and card. Without one, the main picture is used.</value></data>
+  <data name="App_Set_OnCard" xml:space="preserve"><value>On the group’s card</value></data>
+  <data name="App_Card_PictureHint" xml:space="preserve"><value>Your own picture on top. Without one, the color below is used.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>
   <data name="Pins_TooMany" xml:space="preserve"><value>You can pin up to 8 pages. Remove one first.</value></data>
   <data name="Group_MessagesMembersOnly" xml:space="preserve"><value>Only members of the group get messages about it.</value></data>
   <data name="Group_GameMissing" xml:space="preserve"><value>This game isn’t in the group anymore.</value></data>
+  <data name="Card_Invalid" xml:space="preserve"><value>The mini profile couldn’t be saved. Reload the page and try again.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>This page can’t be pinned.</value></data>
 </root>

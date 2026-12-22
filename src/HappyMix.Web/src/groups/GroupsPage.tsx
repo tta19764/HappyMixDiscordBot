@@ -21,7 +21,7 @@ import { Avatars, Empty, Field, inputClass, Loaded, Segments } from '@/plan/part
 import { useServer } from '@/shell/ServerContext';
 import { ActionMenu, Toggle, useGroupChange } from './parts';
 import { gameEntry } from './steam';
-import { GroupTile, groupHref, groupImage } from './tile';
+import { GroupTile, groupCover, groupHref } from './tile';
 
 export const groupViews = ['mine', 'open', 'all'] as const;
 export type GroupView = (typeof groupViews)[number];
@@ -162,7 +162,7 @@ function Invitation({ group }: { group: Group }) {
 function GroupCard({ group }: { group: Group }) {
   const t = useText();
   const { server, format } = useServer();
-  const image = groupImage(server.id, group);
+  const image = groupCover(server.id, group);
   const mine = isMine(group);
   return (
     <Card className="group relative flex w-full flex-col overflow-hidden transition-colors duration-120 hover:border-border-hover">

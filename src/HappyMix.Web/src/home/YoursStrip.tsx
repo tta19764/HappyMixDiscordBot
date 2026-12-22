@@ -1,5 +1,5 @@
 import type { HomeYours } from '@/api/generated';
-import { GameIcon, RankPicture, rankPictures } from '@/components/GameRank';
+import { GameIcon, RankPicture, rankName, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Card } from '@/components/ui';
@@ -62,23 +62,16 @@ export function YoursStrip({ data, hidden }: { data: HomeYours; hidden: Readonly
         note: itemsChange ? t('Yours_ItemsChange', format.money(itemsChange, currency, true)) : t('Yours_ItemsSame'),
         trend: itemsChange ?? 0,
       };
-    if (item === 'dota' && dota) {
-      const medal = dota.medal ? t(`Dota_Medal_${dota.medal}` as TextKey) : t('Yours_Unranked');
+    if (item === 'dota' && dota)
       return {
         href: `/game-features/${server.id}/dota-2`,
-        value: [
-          medal,
-          dota.place ? `#${format.number(dota.place)}` : dota.stars > 0 && dota.medal !== 8 ? dota.stars : '',
-        ]
-          .join(' ')
-          .trim(),
+        value: rankName(t, format, item, data),
         note: record(dota.wins, dota.losses, 'Yours_Month'),
       };
-    }
     if (item === 'cs2' && cs2)
       return {
         href: `/game-features/${server.id}/cs2`,
-        value: cs2.level ? t('Yours_FaceitLevel', cs2.level) : t('Yours_FaceitNone'),
+        value: rankName(t, format, item, data),
         note: [
           cs2.elo && t('Yours_Elo', format.number(cs2.elo)),
           cs2.winRate !== null && t('Yours_Winrate', format.percent(cs2.winRate)),
@@ -89,9 +82,7 @@ export function YoursStrip({ data, hidden }: { data: HomeYours; hidden: Readonly
     if (item === 'lol' && lol)
       return {
         href: `/game-features/${server.id}/lol`,
-        value: lol.tier
-          ? [t(`Lol_${lol.tier}` as TextKey), lol.division].filter(Boolean).join(' ')
-          : t('Yours_Unranked'),
+        value: rankName(t, format, item, data),
         note: lol.tier
           ? `${t('Yours_Points', lol.points)}, ${record(lol.wins, lol.losses, 'Yours_Season')}`
           : 'League of Legends',
