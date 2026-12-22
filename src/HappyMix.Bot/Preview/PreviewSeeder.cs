@@ -96,7 +96,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         {
             Seeding();
             // Coins: on, a shop with two roles, some earnings and a penalty.
-            await coins.SaveSettingsAsync(new CoinSettings(Guild, true, PenaltyChannelId: PreviewWorld.PenaltyChannel), stoppingToken);
+            await coins.SaveSettingsAsync(new CoinSettings(Guild, true, PenaltyChannelId: PreviewWorld.PenaltyChannel, Odds: OddsFrom.Bookmakers), stoppingToken);
             await coins.SetShopRoleAsync(Guild, PreviewWorld.ExtraRoles[0].Id, 20, stoppingToken);
             await coins.SetShopRoleAsync(Guild, PreviewWorld.ExtraRoles[1].Id, 60, stoppingToken);
             foreach (var person in people)
@@ -393,6 +393,8 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         // After the week, which is skipped once anyone has time in games.
         if (await SeedLibraryAsync(P(0), now, stoppingToken))
             Seeding();
+        // Looks these titles, hours and messages have earned.
+        await sender.Send(new HappyMix.Application.Looks.AwardLooksCommand(Guild, people), stoppingToken);
         if (seeded)
             LogSeeded(logger);
     }

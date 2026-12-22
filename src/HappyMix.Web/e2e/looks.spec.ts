@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, people, server, signIn } from './helpers';
+import { app, fits, people, server, shot, signIn } from './helpers';
 
 test('a look is tried on, put on for free by an administrator and taken off', async ({ page, isMobile }) => {
   test.skip(isMobile, 'both would change the same look');
@@ -86,4 +86,44 @@ test('with reduced motion looks stand still', async ({ page }) => {
   const spectrum = page.locator('.look-spectrum').first();
   await expect(spectrum).toBeAttached();
   expect(await spectrum.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
+});
+
+test('a look that is earned shows how far one is and can’t be rented', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/coins/looks`);
+  const earned = page.getByRole('region', { name: 'Earned looks' });
+  await expect(earned.getByRole('button')).toHaveCount(10);
+  const early = earned.getByRole('button', { name: /^Falling coins/ });
+  await expect(early).toContainText(/\d+ of 10,000/);
+  await early.click();
+  const bar = page.getByRole('region', { name: 'Falling coins', exact: true });
+  await expect(bar.getByText('Not earned yet')).toBeVisible();
+  await expect(bar.getByRole('button', { name: /^(Rent|Put)/ })).toHaveCount(0);
+  await expect(page.locator('.look-effect-coins').first()).toBeAttached();
+  await earned.getByRole('button', { name: /^Champion/ }).click();
+  await earned.scrollIntoViewIfNeeded();
+  await shot(page, 'earned', true);
+  expect(await fits(page)).toBe(true);
+});
+
+test('an administrator changes what it takes to earn a look', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'both would change the same goal');
+  await signIn(page);
+  await page.goto(`${app}/settings#cfg-coins`);
+  const coins = page.getByRole('region', { name: 'Coins' });
+  await coins.getByText('Looks to earn', { exact: true }).click();
+  const goal = coins.getByRole('textbox', { name: 'Goal of Dice' });
+  await expect(goal).toHaveAttribute('placeholder', '10');
+  await goal.fill('12');
+  await goal.blur();
+  await expect(page.getByText(/Dice/).last()).toBeVisible();
+  await expect
+    .poll(async () => {
+      const { looks } = await (await page.request.get(`/api/v1/servers/${server}/looks/manage`)).json();
+      return looks.find(({ id }: { id: string }) => id === 'badge-dice').goal;
+    })
+    .toBe(12);
+  await shot(page, 'goals');
+  await goal.fill('');
+  await goal.blur();
 });

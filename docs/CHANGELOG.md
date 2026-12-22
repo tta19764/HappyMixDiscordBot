@@ -15,7 +15,9 @@ Russian). Some patch versions only fixed a release and have no section here.
 - Games: CS2 lineups and positions, Dota 2 meta, League of Legends, Phasmophobia; Esports with group stages and whole playoffs.
 - Settings: one page with search, defaults and one Save. New server settings (`AddServerRules`): birthday hour, leaderboard minimums, invitation lead and limit, appeal and vote time, clip checks, linked account limit. New for the bot's owners (`AddBotSettings`): log retention, defaults and job intervals, applied without a restart.
 - Clean-up treats linked accounts as one person.
-- Nine migrations, `AddDashboardPreferences` to `AddLooks`; they only add. The deploy script backs the database up first. Going back means deploying the v0.2.19 image.
+- Bets at bookmakers' coefficients (`coins.odds`, off by default): `IBookmakerOdds` / `OddsLinkClient` reads match winner prices from OddsLink (one request per game every 2 hours, only while someone looks; the middle price of all bookmakers). `BookmakerLines` finds the series by team names and time. A bet keeps its coefficient (`CoinBet.Pays`) and the server pays it, up to `coins.maxBet` coins per member and series; series without one use the shared pool as before. Needs `OddsLink__ApiKey`.
+- Earned looks: ten looks with a `LookFeat` and a goal that each server can change. `AwardLooksCommand` runs with `CoinsJob`, gives them for good and adds a notice.
+- Ten migrations, `AddDashboardPreferences` to `AddCoefficientsAndEarnedLooks`; they only add. The deploy script backs the database up first. Going back means deploying the v0.2.19 image.
 - No new required settings. About 2,000 texts used only by the old pages were removed from the `.resx` files.
 
 ## v0.2.19 soundpad trim

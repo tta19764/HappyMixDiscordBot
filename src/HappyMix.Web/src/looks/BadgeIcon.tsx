@@ -48,6 +48,42 @@ const badges: Record<string, { color: string; move: string; path: string; lines?
     path: 'M12 3a3.7 3.7 0 0 1 3.2 5.6 3.7 3.7 0 1 1-1.7 6.4h-3a3.7 3.7 0 1 1-1.7-6.4A3.7 3.7 0 0 1 12 3z',
     lines: 'M12 11.5c0 4 .8 6.5 3 9.5',
   },
+  'badge-mic': {
+    color: 'mint',
+    move: 'i-pop',
+    path: 'M12 2.5a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0V6A3.5 3.5 0 0 1 12 2.5z',
+    lines: 'M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7',
+  },
+  'badge-chat': {
+    color: 'sky',
+    move: 'i-tilt',
+    path: 'M6 4h12a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 16h-5.5L7.5 20.5V16H6a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 6 4z',
+    lines: 'M8 10h.01M12 10h.01M16 10h.01',
+  },
+  'badge-pad': {
+    color: 'violet',
+    move: 'i-tilt',
+    path: 'M7.5 6.5h9a5 5 0 0 1 4.9 4.2l.8 4.6a2.6 2.6 0 0 1-4.6 2L16 15H8l-1.6 2.3a2.6 2.6 0 0 1-4.6-2l.8-4.6a5 5 0 0 1 4.9-4.2z',
+    lines: 'M8 9v3M6.5 10.5h3M15 10.5h.01M17.5 10.5h.01',
+  },
+  'badge-shield': {
+    color: 'amber',
+    move: 'i-turn',
+    path: 'M12 2.5l8 3v6c0 5-3.3 8.4-8 10-4.7-1.6-8-5-8-10v-6z',
+    lines: 'M12 7v10M8 10.5h8',
+  },
+  'badge-quill': {
+    color: 'pink',
+    move: 'i-lift',
+    path: 'M20.5 3.5C12 3.5 6.5 8.5 6.5 16v1.5H8c7.5 0 12.5-5.5 12.5-14z',
+    lines: 'M3.5 20.5L14 10',
+  },
+  'badge-dice': {
+    color: 'coral',
+    move: 'i-turn',
+    path: 'M6.5 3.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3z',
+    lines: 'M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
+  },
 };
 
 /** The badge someone rented. It moves once when what it is in is pointed at. */

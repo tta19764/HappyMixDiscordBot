@@ -113,6 +113,7 @@ export type BetInput = {
     seriesId: number;
     teamId: number;
     amount: number;
+    pays?: null | number;
 };
 
 export type BetRecord = {
@@ -1495,6 +1496,8 @@ export type LookChange = {
     worn: boolean;
 };
 
+export type LookFeat = 'voiceTitles' | 'messagesTitles' | 'gamesTitles' | 'dotaTitles' | 'titles' | 'voiceHours' | 'messages' | 'gameHours' | 'coinsEarned' | 'betsWon';
+
 export type LookInput = {
     lookId: string;
 };
@@ -1507,6 +1510,9 @@ export type LookOnSale = {
     moving: boolean;
     price: null | number;
     hidden: boolean;
+    feat: null | LookFeat;
+    goal: null | number;
+    usualGoal: number;
 };
 
 export type LookPresent = {
@@ -1526,6 +1532,13 @@ export type LookPresentInput = {
 export type LookPriceInput = {
     price: null | number;
     hidden: boolean;
+    goal?: null | number;
+};
+
+export type LookProgress = {
+    feat: LookFeat;
+    done: number;
+    goal: number;
 };
 
 export type LooksForAdmins = {
@@ -1546,6 +1559,7 @@ export type LookTile = {
     moving: boolean;
     price: number;
     mine: null | MyLook;
+    earned: null | LookProgress;
 };
 
 export type MapChannel = {
@@ -1840,6 +1854,7 @@ export type MyBet = {
     beginsAt: null | string;
     state: BetState;
     payout: null | number;
+    pays: null | number;
 };
 
 export type MyChannel = {
@@ -2500,6 +2515,7 @@ export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
 export type SeriesBets = {
     open: boolean;
     teams: Array<TeamStake>;
+    left: null | number;
 };
 
 export type SeriesMap = {

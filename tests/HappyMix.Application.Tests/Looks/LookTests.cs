@@ -1,6 +1,8 @@
 using HappyMix.Application.Abstractions;
+using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Looks;
+using HappyMix.Application.Activity;
 using HappyMix.Application.Looks;
 using HappyMix.Application.Tests.Persistence;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +29,8 @@ public sealed class LookTests : IDisposable
         _database = await SqliteTestDatabase.CreateAsync();
         _coins = _database.Services.GetRequiredService<ICoinStore>();
         _looks = _database.Services.GetRequiredService<ILookStore>();
-        _handlers = new LookHandlers(_looks, _coins, _clock);
+        _handlers = new LookHandlers(_looks, _coins, _clock,
+            _database.Services.GetRequiredService<IActivityStore>(), _database.Services.GetRequiredService<ILeaderboardStore>());
         foreach (ulong guild in new[] { Guild, OtherGuild })
         {
             await _coins.SaveSettingsAsync(new CoinSettings(guild, true));
@@ -66,6 +69,47 @@ public sealed class LookTests : IDisposable
         Assert.Equal(["badge-star"], await ChargeAsync());
         Assert.Equal(20, await _coins.BalanceAsync(Guild, Ann));
         Assert.Empty(await WornAsync());
+    }
+
+    private async Task<string[]> AwardAsync(params ulong[] members) =>
+        (await _handlers.Handle(new AwardLooksCommand(Guild, members), default)).Value.Select(look => $"{look.UserId} {look.LookId}").ToArray();
+
+    [Fact]
+    public async Task ReachingAGoalEarnsALookForGood()
+    {
+        await StartAsync(9_999);
+        Assert.Equal("Looks.NotThere", await RentAsync("effect-coins"));
+        Assert.Equal("Looks.NotThere", await RentAsync("effect-coins", Admin, admin: true));
+        var offer = (await _handlers.Handle(new GetLooksQuery(Guild, Ann, false), default)).Value.Offers.Single(offer => offer.Look.Id == "effect-coins");
+        Assert.Equal((new LookProgress(LookFeat.CoinsEarned, 9_999, 10_000), (LookRental?)null), (offer.Earned, offer.Mine));
+        Assert.Empty(await AwardAsync(Ann, Admin));
+
+        await _coins.AddAsync(Guild, Ann, 1, "activity", null, null, _clock.UtcNow, false);
+        Assert.Equal([$"{Ann} effect-coins"], await AwardAsync(Ann, Admin));
+        Assert.Empty(await AwardAsync(Ann, Admin)); // only once
+        Assert.Equal(10_000, await _coins.BalanceAsync(Guild, Ann));
+
+        // It isn't put on by itself, and it never ends or costs anything.
+        var mine = (await _looks.ListAsync(Guild)).Single();
+        Assert.Equal((null, false, 0, null), (mine.PaidUntil, mine.Worn, mine.Price, mine.GivenBy));
+        Assert.Empty(await WornAsync());
+        Assert.True((await _handlers.Handle(new ChangeLookCommand(Guild, Ann, mine.Id, false, true), default)).IsSuccess);
+        _clock.UtcNow += TimeSpan.FromDays(400);
+        Assert.Empty(await ChargeAsync());
+        Assert.Equal(["effect-coins"], await WornAsync());
+    }
+
+    [Fact]
+    public async Task TitlesEarnLooksAndAServerSetsItsOwnGoals()
+    {
+        await StartAsync(50);
+        await _database.Services.GetRequiredService<ILeaderboardStore>().AwardAsync(
+            new MemberTitle(Guild, Ann, nameof(LeaderboardKind.Voice), new DateOnly(2026, 11, 30), "10 h", _clock.UtcNow));
+        await _looks.SetPriceAsync(Guild, new LookPrice("effect-coins", null, false, 50));
+        await _looks.SetPriceAsync(Guild, new LookPrice("badge-mic", null, true));
+        Assert.Equal([$"{Ann} effect-coins"], await AwardAsync(Ann)); // the badge is turned off
+        await _looks.SetPriceAsync(Guild, new LookPrice("badge-mic", null, false));
+        Assert.Equal([$"{Ann} badge-mic"], await AwardAsync(Ann));
     }
 
     [Fact]

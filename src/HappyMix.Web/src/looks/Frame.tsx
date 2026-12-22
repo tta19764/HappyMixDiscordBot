@@ -1,4 +1,4 @@
-import { flames, leaf, leaves, pixels, size } from './shapes';
+import { bars, flames, leaf, leaves, pixels, size, star } from './shapes';
 
 const middle = size / 2;
 const box = `0 0 ${size} ${size}`;
@@ -7,6 +7,31 @@ function Drawing({ look }: { look: string }) {
   switch (look) {
     case 'frame-gold':
       return <i className="look-ring look-gold" />;
+    case 'frame-champion':
+      return (
+        <>
+          <i className="look-ring look-gold look-spin look-move" />
+          <svg aria-hidden="true" viewBox={box}>
+            {[-56, -28, 0, 28, 56].map((turn, index) => (
+              <path
+                key={turn}
+                d={star}
+                className="look-star look-move"
+                style={{ animationDelay: `${index * -0.4}s` }}
+                transform={`rotate(${turn} ${middle} ${middle}) translate(${middle} ${middle + 55}) scale(${turn === 0 ? 1.9 : 1.4})`}
+              />
+            ))}
+          </svg>
+        </>
+      );
+    case 'frame-sound':
+      return (
+        <svg aria-hidden="true" viewBox={box} className="look-sound" strokeWidth="2.8" strokeLinecap="round">
+          {bars.map((path, group) => (
+            <path key={path} d={path} className="look-move" style={{ animationDelay: `${group * -0.3}s` }} />
+          ))}
+        </svg>
+      );
     case 'frame-spectrum':
       return <i className="look-ring look-spectrum look-move" />;
     case 'frame-glow':

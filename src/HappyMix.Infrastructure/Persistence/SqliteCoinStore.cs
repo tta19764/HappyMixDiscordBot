@@ -25,12 +25,13 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId, AppealDays, AppealVoteHours)
+            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId, AppealDays, AppealVoteHours, Odds, MaxBookmakerBet)
             VALUES ({Id(settings.GuildId)}, {(settings.Enabled ? 1 : 0)}, {settings.VoicePerHour}, {settings.PerMessage}, {settings.MessagesPerDay}, {Id(settings.PenaltyChannelId)},
-                {settings.AppealDays}, {settings.AppealVoteHours})
+                {settings.AppealDays}, {settings.AppealVoteHours}, {settings.Odds}, {settings.MaxBookmakerBet})
             ON CONFLICT (GuildId) DO UPDATE SET Enabled = excluded.Enabled, VoicePerHour = excluded.VoicePerHour, PerMessage = excluded.PerMessage,
                 MessagesPerDay = excluded.MessagesPerDay, PenaltyChannelId = excluded.PenaltyChannelId,
-                AppealDays = excluded.AppealDays, AppealVoteHours = excluded.AppealVoteHours
+                AppealDays = excluded.AppealDays, AppealVoteHours = excluded.AppealVoteHours,
+                Odds = excluded.Odds, MaxBookmakerBet = excluded.MaxBookmakerBet
             """, cancellationToken);
     }
 
@@ -198,11 +199,11 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     public async Task<long> PlaceBetAsync(CoinBet bet, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        long? begin = bet.BeginAt?.ToUnixTimeSeconds();
+        long? begin = bet.BeginAt?.ToUnixTimeSeconds(), pays = bet.Pays is { } coefficient ? (long)(coefficient * 100) : null;
         return (await db.Database.SqlQuery<long>($"""
-                INSERT INTO CoinBets (GuildId, UserId, Game, MatchId, TeamId, TeamName, Amount, AtUtc, MatchName, BeginUtc)
+                INSERT INTO CoinBets (GuildId, UserId, Game, MatchId, TeamId, TeamName, Amount, AtUtc, MatchName, BeginUtc, PaysHundredths)
                 VALUES ({Id(bet.GuildId)}, {Id(bet.UserId)}, {bet.Game}, {bet.MatchId}, {bet.TeamId}, {bet.TeamName}, {bet.Amount}, {bet.At.ToUnixTimeSeconds()},
-                        {bet.MatchName}, {begin})
+                        {bet.MatchName}, {begin}, {pays})
                 RETURNING Id AS Value
                 """).ToListAsync(cancellationToken)).Single();
     }
@@ -220,7 +221,14 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
 
     private static CoinBet Bet(BetRow row) => new(row.Id, Parse(row.GuildId), Parse(row.UserId), (int)row.Game, row.MatchId, row.TeamId, row.TeamName,
         row.Amount, DateTimeOffset.FromUnixTimeSeconds(row.AtUtc), row.MatchName, row.BeginUtc is { } begin ? DateTimeOffset.FromUnixTimeSeconds(begin) : null,
-        row.Payout, row.SettledUtc is { } settled ? DateTimeOffset.FromUnixTimeSeconds(settled) : null);
+        row.Payout, row.SettledUtc is { } settled ? DateTimeOffset.FromUnixTimeSeconds(settled) : null, row.PaysHundredths / 100m);
+
+    public async Task<IReadOnlyDictionary<ulong, int>> BetsWonAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<WonRow>($"SELECT UserId, COUNT(*) AS Won FROM CoinBets WHERE GuildId = {Id(guildId)} AND Payout > Amount GROUP BY UserId")
+            .ToListAsync(cancellationToken)).ToDictionary(row => Parse(row.UserId), row => (int)row.Won);
+    }
 
     public async Task<CoinEntry?> EntryAsync(ulong guildId, long entryId, CancellationToken cancellationToken = default)
     {
@@ -294,7 +302,7 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
             .ToListAsync(cancellationToken)).Single();
 
     private static CoinSettings Settings(SettingsRow row) => new(Parse(row.GuildId), row.Enabled != 0, (int)row.VoicePerHour, (int)row.PerMessage,
-        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId), (int)row.AppealDays, (int)row.AppealVoteHours);
+        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId), (int)row.AppealDays, (int)row.AppealVoteHours, row.Odds, (int)row.MaxBookmakerBet);
 
     private static string Id(ulong id) => id.ToString(CultureInfo.InvariantCulture);
 
@@ -303,7 +311,9 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     private sealed record SettingsRow(string GuildId, long Enabled, long VoicePerHour, long PerMessage, long MessagesPerDay, string PenaltyChannelId,
-        long AppealDays, long AppealVoteHours);
+        long AppealDays, long AppealVoteHours, string Odds, long MaxBookmakerBet);
+
+    private sealed record WonRow(string UserId, long Won);
 
     private sealed record TotalRow(string UserId, long Balance, long Earned);
 
@@ -319,5 +329,5 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     private sealed record RentalRow(long Id, string GuildId, string UserId, string RoleId, long PricePerHour, long StartedUtc, long PaidUntilUtc, long? EndedUtc);
 
     private sealed record BetRow(long Id, string GuildId, string UserId, long Game, long MatchId, long TeamId, string TeamName, long Amount, long AtUtc,
-        string MatchName, long? BeginUtc, long? Payout, long? SettledUtc);
+        string MatchName, long? BeginUtc, long? Payout, long? SettledUtc, long? PaysHundredths);
 }

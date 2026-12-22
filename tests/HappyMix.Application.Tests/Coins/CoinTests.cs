@@ -6,6 +6,7 @@ using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Coins;
 using HappyMix.Application.Tests.Persistence;
+using HappyMix.Domain.Abstractions;
 using HappyMix.Domain.Esports;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -145,6 +146,49 @@ public sealed class CoinTests
     }
 
     [Fact]
+    public async Task ABetKeepsTheBookmakersCoefficient()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.Store.SaveSettingsAsync(new CoinSettings(Guild, true, Odds: OddsFrom.Bookmakers, MaxBookmakerBet: 100));
+        await fixture.Store.AddAsync(Guild, Ann, 500, "activity", null, null, fixture.Clock.UtcNow, false);
+        var begin = fixture.Clock.UtcNow.AddHours(1);
+        var match = new EsportsMatch(7, "Spirit vs Vitality", begin, "not_started", "Major", "Playoffs",
+            [new EsportsOpponent(100, "Team Spirit"), new EsportsOpponent(200, "Vitality", "VIT")], [], [], null);
+        Task<Result<long>> Bet(long team, long amount, decimal? pays) => fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, team, amount, pays));
+
+        // The other way round, a little later: still the same series.
+        fixture.Odds.Lines.Add(new BookmakerLine("Team Vitality", "Spirit", begin.AddMinutes(30), 1.15m, 5.5m));
+        Assert.Equal("Coins.OddsMoved", (await Bet(200, 60, null)).Error.Code);
+        Assert.Equal("Coins.OddsMoved", (await Bet(200, 60, 1.2m)).Error.Code);
+        Assert.True((await Bet(200, 60, 1.15m)).IsSuccess);
+        Assert.Equal("Coins.TooMuch", (await Bet(100, 41, 5.5m)).Error.Code);
+        Assert.True((await Bet(100, 40, 5.5m)).IsSuccess);
+        fixture.Odds.Lines.Clear();
+        Assert.True((await Bet(100, 200, null)).IsSuccess); // members' bets again, without that limit
+
+        var bets = await fixture.Store.BetsOnAsync(Guild, (int)match.Game, match.Id);
+        Assert.Equal([null, 1.15m, 5.5m], bets.Select(bet => bet.Pays));
+        Assert.Equal([200L, 69L, 0L], bets.Select(bet => CoinRules.Payouts(bets, 200)[bet.Id])); // nobody else shares: that stake comes back
+        Assert.Equal([200L, 0L, 220L], bets.Select(bet => CoinRules.Payouts(bets, 100)[bet.Id]));
+        Assert.Equal([200L, 60L, 40L], bets.Select(bet => CoinRules.Payouts(bets, null)[bet.Id]));
+        Assert.Equal(1.15m, CoinRules.Odds(bets, 200));
+    }
+
+    [Theory]
+    [InlineData("Spirit", 0, true)]
+    [InlineData("TEAM SPIRIT eSports", 0, true)]
+    [InlineData("TS", 0, true)]
+    [InlineData("Spirit Academy", 0, false)]
+    [InlineData("Spirit", 7, false)]
+    public void ASeriesIsFoundByNamesAndTime(string name, int hoursApart, bool found)
+    {
+        var begin = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+        var match = new EsportsMatch(7, "", begin, "not_started", "", "", [new EsportsOpponent(1, "Team Spirit", "TS"), new EsportsOpponent(2, "FURIA")], [], [], null);
+        var pays = HappyMix.Application.Esports.BookmakerLines.Find([new BookmakerLine(name, "Furia Esports", begin.AddHours(hoursApart), 2m, 1.8m)], match);
+        Assert.Equal(found ? 2m : null, pays?[1]);
+    }
+
+    [Fact]
     public async Task BetsArePaidWhenTheSeriesFinishes()
     {
         using var fixture = await Fixture.CreateAsync();
@@ -248,6 +292,7 @@ public sealed class CoinTests
         private ServiceProvider application = null!;
         public MutableClock Clock { get; } = new();
         public FakeEsports Esports { get; } = new();
+        public FakeOdds Odds { get; } = new();
         public ISender Sender => application.GetRequiredService<ISender>();
         public ICoinStore Store => Database.Services.GetRequiredService<ICoinStore>();
 
@@ -260,6 +305,7 @@ public sealed class CoinTests
                 .AddSingleton(fixture.Database.Services.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<IEsportsTeamHistory>(fixture.Esports)
+                .AddSingleton<IBookmakerOdds>(fixture.Odds)
                 .AddApplication().BuildServiceProvider();
             return fixture;
         }
@@ -275,6 +321,13 @@ public sealed class CoinTests
     {
         public DateTimeOffset UtcNow { get; private set; } = new(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
         public void Advance(TimeSpan by) => UtcNow += by;
+    }
+
+    private sealed class FakeOdds : IBookmakerOdds
+    {
+        public List<BookmakerLine> Lines { get; } = [];
+        public bool Connected => true;
+        public Task<IReadOnlyList<BookmakerLine>> LinesAsync(Esport game, CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<BookmakerLine>>(Lines);
     }
 
     private sealed class FakeEsports : IEsportsTeamHistory

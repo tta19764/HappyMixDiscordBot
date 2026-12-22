@@ -94,7 +94,7 @@ Progress is counted by completed items, not estimated hours. Baseline capabiliti
 | B59 | Coins | done | Soundpad audio fix | v0.2.17: soundpad sounds are heard; Discord.Net rebuilt with two upstream voice-encryption (DAVE) fixes |
 | B60 | Coins | done | libdave 1.2.2 | v0.2.18: soundpad sounds are heard; the image uses libdave 1.2.2, whose interface matches Discord.Net |
 | B61 | Coins | done | Soundpad trim | v0.2.19: pick the part of a sound to play on a waveform, cut saved sounds, picture tile and server emoji menu |
-| B62 | Dashboard | done | New dashboard | v0.3.1: React site at `/app` with a JSON API in place of the MVC pages; old addresses lead to the new ones; arranged Home, Ctrl+K, 12 color schemes, phone bar, mini profiles, looks rented with coins, one searchable Settings page. Real Discord and Steam sign-in, and group stages from the real PandaScore service, not yet verified live |
+| B62 | Dashboard | done | New dashboard | v0.3.1: React site at `/app` with a JSON API in place of the MVC pages; old addresses lead to the new ones; arranged Home, Ctrl+K, 12 color schemes, phone bar, mini profiles, looks rented with coins or earned, bookmakers' coefficients for bets, one searchable Settings page. Real Discord and Steam sign-in, coefficients from the real OddsLink service, and group stages from the real PandaScore service, not yet verified live |
 
 ## Development checklist
 

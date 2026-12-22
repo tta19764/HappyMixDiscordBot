@@ -12,6 +12,11 @@ export function byDay(series: EsportsSeries[], dateOf: (at: string) => string) {
 
 /** What a bet would bring back if the team won, with the bet itself counted in. */
 export function wouldPay(bets: SeriesBets, teamId: number, amount: number) {
+  // A bookmaker's coefficient has two decimals; whole numbers keep 100 × 1.15 from becoming 114.
+  if (bets.left !== null)
+    return Math.floor(
+      (amount * Math.round((bets.teams.find((team) => team.teamId === teamId)?.pays ?? 0) * 100)) / 100,
+    );
   const all = bets.teams.reduce((sum, team) => sum + team.staked, 0) + amount;
   const backed = (bets.teams.find((team) => team.teamId === teamId)?.staked ?? 0) + amount;
   return backed === 0 ? 0 : Math.floor((amount * all) / backed);

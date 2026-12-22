@@ -4,9 +4,17 @@ namespace HappyMix.Application.Abstractions.Coins;
 /// A server's coins: off until an administrator turns them on. Members earn them for time in voice with the mic on and
 /// for messages (up to a daily number), per the server's rates. <see cref="PenaltyChannelId"/> is where penalties are posted (0: nowhere). A penalty may be appealed for
 /// <see cref="AppealDays"/> days, and administrators vote on an appeal for up to <see cref="AppealVoteHours"/> hours.
+/// <see cref="Odds"/> is where coefficients come from (<see cref="OddsFrom"/>). At bookmakers' ones the server pays the winnings, so a member may stake
+/// only <see cref="MaxBookmakerBet"/> coins on a series.
 /// </summary>
 public sealed record CoinSettings(ulong GuildId, bool Enabled = false, int VoicePerHour = 10, int PerMessage = 1, int MessagesPerDay = 30,
-    ulong PenaltyChannelId = 0, int AppealDays = 7, int AppealVoteHours = 24);
+    ulong PenaltyChannelId = 0, int AppealDays = 7, int AppealVoteHours = 24, string Odds = OddsFrom.Players, int MaxBookmakerBet = 500);
+
+/// <summary>Coefficients: the winners share what the losers staked, or what bookmakers pay (the first where they don't have a series).</summary>
+public static class OddsFrom
+{
+    public const string Players = "players", Bookmakers = "bookmakers";
+}
 
 /// <summary>One change to a member's coins. Kinds: activity, rent, penalty, bet, bet-win, bet-refund.</summary>
 public sealed record CoinEntry(long Id, ulong UserId, long Amount, string Kind, string? Note, ulong? By, DateTimeOffset At);
@@ -35,8 +43,9 @@ public sealed record RoleRental(long Id, ulong GuildId, ulong UserId, ulong Role
 /// A bet on an esports series: <see cref="Amount"/> coins on <see cref="TeamId"/>. Settled with <see cref="Payout"/>
 /// (0 when lost, the stake back when refunded).
 /// </summary>
+/// <param name="Pays">The bookmakers' coefficient it was placed at, which stays; null when the winners share what was staked.</param>
 public sealed record CoinBet(long Id, ulong GuildId, ulong UserId, int Game, long MatchId, long TeamId, string TeamName, long Amount, DateTimeOffset At,
-    string MatchName, DateTimeOffset? BeginAt, long? Payout = null, DateTimeOffset? Settled = null);
+    string MatchName, DateTimeOffset? BeginAt, long? Payout = null, DateTimeOffset? Settled = null, decimal? Pays = null);
 
 /// <summary>Time in voice with the mic on and messages of one member on one day.</summary>
 public sealed record CoinActivity(ulong UserId, long VoiceSeconds, int Messages);
@@ -97,6 +106,9 @@ public interface ICoinStore
 
     /// <summary>Bets of one server, or of all; only unsettled ones with <paramref name="openOnly"/>.</summary>
     Task<IReadOnlyList<CoinBet>> BetsAsync(ulong? guildId, bool openOnly, CancellationToken cancellationToken = default);
+
+    /// <summary>How many bets each member won, counting only those that brought more than the stake.</summary>
+    Task<IReadOnlyDictionary<ulong, int>> BetsWonAsync(ulong guildId, CancellationToken cancellationToken = default);
 
     /// <summary>One entry of a server's history.</summary>
     Task<CoinEntry?> EntryAsync(ulong guildId, long entryId, CancellationToken cancellationToken = default);

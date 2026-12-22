@@ -176,6 +176,13 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IEsportsTeamDirectory, PandaScoreTeamDirectory>();
         services.AddSingleton<IEsportsTeamHistory, PandaScoreTeamHistory>();
+        services.AddOptions<HappyMix.Infrastructure.Odds.OddsLinkOptions>().Bind(configuration.GetSection(HappyMix.Infrastructure.Odds.OddsLinkOptions.SectionName));
+        services.AddHttpClient(HappyMix.Infrastructure.Odds.OddsLinkClient.HttpClientName, client =>
+        {
+            client.BaseAddress = new Uri("https://oddslink.app/");
+            client.Timeout = TimeSpan.FromSeconds(8);
+        });
+        services.AddSingleton<IBookmakerOdds, HappyMix.Infrastructure.Odds.OddsLinkClient>();
 
         return services;
     }

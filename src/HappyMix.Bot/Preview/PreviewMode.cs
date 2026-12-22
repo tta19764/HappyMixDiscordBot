@@ -40,6 +40,9 @@ public static class PreviewMode
         // Every HttpClient gets the PandaScore stand-in; it answers only requests to api.pandascore.co.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewPandaScore())));
+        // OddsLink: coefficients of the same sample series.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewOddsLink())));
         // The same for the Riot API and Data Dragon's champion list: made-up League of Legends accounts and matches.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewRiot())));

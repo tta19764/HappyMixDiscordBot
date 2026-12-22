@@ -51,3 +51,20 @@ export const flames = [0, 1, 2].map((moment) =>
 /** The leaves of one side of a wreath: how far each is turned from the bottom, and whether it points inwards. */
 export const leaves = Array.from({ length: 9 }, (_, index) => ({ turn: 12 + index * 15.5, inwards: index % 2 === 1 }));
 export const leaf = 'M0 0C4-5 11-5 16 0C11 5 4 5 0 0Z';
+
+/** A star around the point 0, 0. */
+export const star = `M${Array.from({ length: 10 }, (_, index) => {
+  const [away, turn] = [index % 2 ? 3 : 7, (index * Math.PI) / 5];
+  return `${(Math.sin(turn) * away).toFixed(2)} ${(-Math.cos(turn) * away).toFixed(2)}`;
+}).join('L')}Z`;
+
+/** Bars of an equalizer around the picture, in three groups that take turns growing. */
+export const bars = [0, 1, 2].map((group) =>
+  Array.from({ length: 16 }, (_, index) => {
+    const turn = ((index * 3 + group) * Math.PI) / 24;
+    const far = 56 + noise(index * 3 + group) * 5;
+    const at = (away: number) =>
+      `${(middle + Math.sin(turn) * away).toFixed(1)} ${(middle - Math.cos(turn) * away).toFixed(1)}`;
+    return `M${at(52)}L${at(far)}`;
+  }).join(''),
+);

@@ -161,7 +161,10 @@ export function SeriesCard({
                 )}
               </span>
               {stake && stake.pays !== null && (
-                <span title={t('Es_PaysHelp')} className="text-small text-text-muted tabular-nums">
+                <span
+                  title={t(bets?.left == null ? 'Es_PaysHelp' : 'Es_PaysFixed')}
+                  className="text-small text-text-muted tabular-nums"
+                >
                   ×{format.number(stake.pays, 2)}
                 </span>
               )}

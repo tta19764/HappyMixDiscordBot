@@ -1,5 +1,5 @@
 /*
- * What members rent for coins. It is drawn from the colors of the theme. Things with .look-move stand still in lists until
+ * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move stand still in lists until
  * they are pointed at, always move inside .looks-live, and never do with reduced motion.
  */
 .look-frame {
@@ -77,6 +77,20 @@
 .look-thread {
   stroke: var(--hm-c-coral);
 }
+.look-star {
+  fill: #fff3c9;
+  stroke: #6b480a;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.look-sound > path {
+  stroke: var(--hm-c-mint);
+  transform-origin: center;
+
+  &:nth-child(2) {
+    stroke: var(--hm-c-sky);
+  }
+}
 .look-flame:not(.look-flame-0) {
   opacity: 0;
 }
@@ -107,6 +121,16 @@
   --from: color-mix(in srgb, var(--hm-c-mint) 70%, var(--hm-text));
   --to: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
 }
+.look-name-legend {
+  --from: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-violet) 70%, var(--hm-text));
+  background-image: linear-gradient(
+    90deg,
+    var(--from),
+    color-mix(in srgb, var(--hm-c-coral) 70%, var(--hm-text)),
+    var(--to)
+  );
+}
 .look-name-shine {
   --shine: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
   background-image: linear-gradient(100deg, var(--hm-text) 35%, var(--shine) 47% 53%, var(--hm-text) 65%);
@@ -129,7 +153,7 @@
   pointer-events: none;
 }
 /* Each flake is a column as tall as the card with a dot at its top, so it can fall by exactly one card. */
-:is(.look-effect-snow, .look-effect-embers, .look-effect-stars) > i {
+:is(.look-effect-snow, .look-effect-embers, .look-effect-stars, .look-effect-coins) > i {
   position: absolute;
   inset-block: 0;
   width: calc(var(--size) * 5px);
@@ -159,6 +183,18 @@
     }
     &:nth-child(3n)::before {
       background: var(--hm-c-sky);
+    }
+  }
+}
+.look-effect-coins {
+  color: color-mix(in srgb, var(--hm-c-amber) 40%, transparent);
+
+  > i {
+    width: calc(var(--size) * 10px);
+    opacity: 0.7;
+
+    &:nth-child(n)::before {
+      border: 1.5px solid var(--hm-c-amber);
     }
   }
 }
@@ -213,8 +249,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .look-spectrum.look-move,
-  .look-orbit.look-move {
+  .look-orbit.look-move,
+  .look-spin.look-move {
     animation: look-turn 7s linear infinite;
+  }
+  .look-star.look-move {
+    animation: look-glint 2s ease-in-out infinite;
+  }
+  .look-sound > .look-move {
+    animation: look-loud 900ms ease-in-out infinite alternate;
   }
   .look-halo.look-move {
     animation: look-breathe 1.8s ease-in-out infinite alternate;
@@ -231,7 +274,7 @@
   .look-name-shine.look-move {
     animation: look-shine 5s ease-in-out infinite;
   }
-  .look-effect-snow > .look-move {
+  :is(.look-effect-snow, .look-effect-coins) > .look-move {
     animation: look-fall 10s linear infinite;
   }
   .look-effect-embers > .look-move {
@@ -259,6 +302,16 @@
 @keyframes look-turn {
   to {
     rotate: 360deg;
+  }
+}
+@keyframes look-glint {
+  50% {
+    fill: #ffbe3d;
+  }
+}
+@keyframes look-loud {
+  to {
+    scale: 1.07;
   }
 }
 @keyframes look-breathe {

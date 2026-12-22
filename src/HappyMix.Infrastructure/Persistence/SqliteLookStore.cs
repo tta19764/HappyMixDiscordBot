@@ -29,15 +29,15 @@ internal sealed class SqliteLookStore(IDbContextFactory<HappyMixDbContext> facto
     public async Task<IReadOnlyList<LookPrice>> PricesAsync(ulong guildId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        return (await db.Database.SqlQuery<PriceRow>($"SELECT LookId, Price, Hidden FROM LookPrices WHERE GuildId = {Id(guildId)}").ToListAsync(cancellationToken))
-            .Select(row => new LookPrice(row.LookId, (int?)row.Price, row.Hidden != 0)).ToArray();
+        return (await db.Database.SqlQuery<PriceRow>($"SELECT LookId, Price, Hidden, Goal FROM LookPrices WHERE GuildId = {Id(guildId)}").ToListAsync(cancellationToken))
+            .Select(row => new LookPrice(row.LookId, (int?)row.Price, row.Hidden != 0, (int?)row.Goal)).ToArray();
     }
 
     public async Task SetPriceAsync(ulong guildId, LookPrice price, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT OR REPLACE INTO LookPrices (GuildId, LookId, Price, Hidden) VALUES ({Id(guildId)}, {price.LookId}, {price.Price}, {(price.Hidden ? 1 : 0)})", cancellationToken);
+            $"INSERT OR REPLACE INTO LookPrices (GuildId, LookId, Price, Hidden, Goal) VALUES ({Id(guildId)}, {price.LookId}, {price.Price}, {(price.Hidden ? 1 : 0)}, {price.Goal})", cancellationToken);
     }
 
     public async Task<IReadOnlyList<LookRental>> ListAsync(ulong? guildId, CancellationToken cancellationToken = default)
@@ -130,6 +130,6 @@ internal sealed class SqliteLookStore(IDbContextFactory<HappyMixDbContext> facto
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
 
     private sealed record SettingsRow(long Enabled, long AdminsFree, long BadgePrice, long NamePrice, long FramePrice, long MovingFramePrice, long EffectPrice);
-    private sealed record PriceRow(string LookId, long? Price, long Hidden);
+    private sealed record PriceRow(string LookId, long? Price, long Hidden, long? Goal);
     private sealed record RentalRow(long Id, string GuildId, string UserId, string LookId, long Price, long StartedUtc, long? PaidUntilUtc, long Renews, long Worn, string? GivenBy);
 }

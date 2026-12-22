@@ -2268,7 +2268,7 @@
   <data name="App_Coin_StopAsk" xml:space="preserve"><value>Зупинити оренду {0}?</value></data>
   <data name="App_Coin_StopBody" xml:space="preserve"><value>Роль зникне одразу. Уже оплачена година не повертається.</value></data>
   <data name="App_Coin_Stopped" xml:space="preserve"><value>Оренду зупинено.</value></data>
-  <data name="App_Coin_BetsLead" xml:space="preserve"><value>Ставте монети на кіберспортивні матчі до їх початку. Ті, хто вгадав переможця, ділять усі ставки.</value></data>
+  <data name="App_Coin_BetsLead" xml:space="preserve"><value>Ставте монети на кіберспортивні матчі до їх початку.</value></data>
   <data name="App_Coin_BetsLink" xml:space="preserve"><value>Відкрити «Кіберспорт»</value></data>
   <data name="App_Coin_NoBets" xml:space="preserve"><value>У вас ще немає ставок</value></data>
   <data name="App_Coin_BetOn" xml:space="preserve"><value>{0} на {1}</value></data>
@@ -2342,7 +2342,7 @@
   <data name="App_Looks_AWeek" xml:space="preserve"><value>{0} за тиждень</value></data>
   <data name="App_Looks_FreeForYou" xml:space="preserve"><value>Для вас безкоштовно</value></data>
   <data name="App_Looks_Free" xml:space="preserve"><value>Безкоштовно</value></data>
-  <data name="App_Looks_AdminsFree" xml:space="preserve"><value>Ви адміністратор, тому для вас усе це безкоштовно.</value></data>
+  <data name="App_Looks_AdminsFree" xml:space="preserve"><value>Ви адміністратор, тому все, що орендують, для вас безкоштовне.</value></data>
   <data name="App_Looks_Moving" xml:space="preserve"><value>Рухається</value></data>
   <data name="App_Looks_Worn" xml:space="preserve"><value>Вдягнено</value></data>
   <data name="App_Looks_Yours" xml:space="preserve"><value>Ваше</value></data>
@@ -2918,4 +2918,45 @@
   <data name="Group_GameMissing" xml:space="preserve"><value>Цієї гри вже немає в групі.</value></data>
   <data name="Card_Invalid" xml:space="preserve"><value>Не вдалося зберегти міні-профіль. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Цю сторінку не можна закріпити.</value></data>
+  <data name="App_Cfg_coins_odds" xml:space="preserve"><value>Звідки беруться коефіцієнти</value></data>
+  <data name="App_Cfg_coins_odds_Hint" xml:space="preserve"><value>За ставками учасників переможці ділять усе поставлене. З букмекерами коефіцієнт відомий одразу, а виграш платить сервер; матчі, яких у них немає, рахуються за ставками учасників. Потрібен ключ OddsLink у бота.</value></data>
+  <data name="App_Cfg_coins_odds_players" xml:space="preserve"><value>Ставки учасників</value></data>
+  <data name="App_Cfg_coins_odds_bookmakers" xml:space="preserve"><value>Букмекери</value></data>
+  <data name="App_Cfg_coins_maxBet" xml:space="preserve"><value>Найбільше монет на один матч</value></data>
+  <data name="App_Cfg_coins_maxBet_Hint" xml:space="preserve"><value>Для кожного учасника, за коефіцієнтами букмекерів.</value></data>
+  <data name="App_Es_OddsMoved" xml:space="preserve"><value>Коефіцієнт щойно змінився. Подивіться на новий і поставте ще раз.</value></data>
+  <data name="App_Es_TooMuch" xml:space="preserve"><value>Це більше, ніж можна поставити на один матч.</value></data>
+  <data name="App_Es_PaysFixed" xml:space="preserve"><value>× — коефіцієнт букмекерів. Для вашої ставки він залишиться таким, як зараз.</value></data>
+  <data name="App_Es_PaysYou" xml:space="preserve"><value>Якщо переможе {0}, ви отримаєте {1}.</value></data>
+  <data name="App_Es_Left" xml:space="preserve"><value>На цей матч можна поставити ще {0}.</value></data>
+  <data name="App_Looks_Earned" xml:space="preserve"><value>Зароблені прикраси</value></data>
+  <data name="App_Looks_EarnedHint" xml:space="preserve"><value>Їх не можна купити. Досягніть мети, і прикраса ваша назавжди.</value></data>
+  <data name="App_Looks_Progress" xml:space="preserve"><value>{0} з {1}</value></data>
+  <data name="App_Looks_NotEarned" xml:space="preserve"><value>Ви ще не заробили всі ці прикраси.</value></data>
+  <data name="App_Looks_NotYet" xml:space="preserve"><value>Ще не зароблено</value></data>
+  <data name="App_Looks_ManageEarned" xml:space="preserve"><value>Прикраси, які заробляють</value></data>
+  <data name="App_Looks_ManageEarnedHint" xml:space="preserve"><value>Скільки треба, щоб заробити кожну. Вимкнену ніхто новий не заробить, а хто має, той лишає собі. Зміни тут зберігаються одразу.</value></data>
+  <data name="App_Looks_CanEarn" xml:space="preserve"><value>Можна заробити</value></data>
+  <data name="App_Looks_CanEarnOf" xml:space="preserve"><value>{0}: можна заробити</value></data>
+  <data name="App_Looks_GoalOf" xml:space="preserve"><value>Мета для «{0}»</value></data>
+  <data name="App_Feat_voiceTitles" xml:space="preserve"><value>Титули «Голос тижня»</value></data>
+  <data name="App_Feat_messagesTitles" xml:space="preserve"><value>Титули «Балакун тижня»</value></data>
+  <data name="App_Feat_gamesTitles" xml:space="preserve"><value>Титули «Гравець тижня»</value></data>
+  <data name="App_Feat_dotaTitles" xml:space="preserve"><value>Титули «Вінрейт Dota 2 тижня»</value></data>
+  <data name="App_Feat_titles" xml:space="preserve"><value>Будь-які титули тижня</value></data>
+  <data name="App_Feat_voiceHours" xml:space="preserve"><value>Години в голосовому з увімкненим мікрофоном</value></data>
+  <data name="App_Feat_messages" xml:space="preserve"><value>Написані повідомлення</value></data>
+  <data name="App_Feat_gameHours" xml:space="preserve"><value>Години в іграх</value></data>
+  <data name="App_Feat_coinsEarned" xml:space="preserve"><value>Зароблені монети</value></data>
+  <data name="App_Feat_betsWon" xml:space="preserve"><value>Виграні ставки</value></data>
+  <data name="App_Look_badge_mic" xml:space="preserve"><value>Мікрофон</value></data>
+  <data name="App_Look_badge_chat" xml:space="preserve"><value>Репліка</value></data>
+  <data name="App_Look_badge_pad" xml:space="preserve"><value>Геймпад</value></data>
+  <data name="App_Look_badge_shield" xml:space="preserve"><value>Щит</value></data>
+  <data name="App_Look_badge_quill" xml:space="preserve"><value>Перо</value></data>
+  <data name="App_Look_badge_dice" xml:space="preserve"><value>Кубик</value></data>
+  <data name="App_Look_frame_champion" xml:space="preserve"><value>Чемпіон</value></data>
+  <data name="App_Look_frame_sound" xml:space="preserve"><value>Звукові хвилі</value></data>
+  <data name="App_Look_name_legend" xml:space="preserve"><value>Легенда</value></data>
+  <data name="App_Look_effect_coins" xml:space="preserve"><value>Дощ монет</value></data>
 </root>

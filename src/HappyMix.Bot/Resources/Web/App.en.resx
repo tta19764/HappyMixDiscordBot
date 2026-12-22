@@ -2268,7 +2268,7 @@
   <data name="App_Coin_StopAsk" xml:space="preserve"><value>Stop renting {0}?</value></data>
   <data name="App_Coin_StopBody" xml:space="preserve"><value>You lose the role now. The hour already paid isn’t given back.</value></data>
   <data name="App_Coin_Stopped" xml:space="preserve"><value>Rent stopped.</value></data>
-  <data name="App_Coin_BetsLead" xml:space="preserve"><value>Bet coins on esports matches before they start. Those who picked the winner share everything that was bet.</value></data>
+  <data name="App_Coin_BetsLead" xml:space="preserve"><value>Bet coins on esports matches before they start.</value></data>
   <data name="App_Coin_BetsLink" xml:space="preserve"><value>Open Esports</value></data>
   <data name="App_Coin_NoBets" xml:space="preserve"><value>You have no bets yet</value></data>
   <data name="App_Coin_BetOn" xml:space="preserve"><value>{0} on {1}</value></data>
@@ -2342,7 +2342,7 @@
   <data name="App_Looks_AWeek" xml:space="preserve"><value>{0} a week</value></data>
   <data name="App_Looks_FreeForYou" xml:space="preserve"><value>Free for you</value></data>
   <data name="App_Looks_Free" xml:space="preserve"><value>Free</value></data>
-  <data name="App_Looks_AdminsFree" xml:space="preserve"><value>You are an administrator, so all of these are free for you.</value></data>
+  <data name="App_Looks_AdminsFree" xml:space="preserve"><value>You are an administrator, so everything you can rent is free for you.</value></data>
   <data name="App_Looks_Moving" xml:space="preserve"><value>Moving</value></data>
   <data name="App_Looks_Worn" xml:space="preserve"><value>Worn</value></data>
   <data name="App_Looks_Yours" xml:space="preserve"><value>Yours</value></data>
@@ -2918,4 +2918,45 @@
   <data name="Group_GameMissing" xml:space="preserve"><value>This game isn’t in the group anymore.</value></data>
   <data name="Card_Invalid" xml:space="preserve"><value>The mini profile couldn’t be saved. Reload the page and try again.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>This page can’t be pinned.</value></data>
+  <data name="App_Cfg_coins_odds" xml:space="preserve"><value>Where coefficients come from</value></data>
+  <data name="App_Cfg_coins_odds_Hint" xml:space="preserve"><value>With members’ bets the winners share what was bet. With bookmakers the coefficient is known at once and the server pays the winnings; matches they don’t have use members’ bets. Needs the bot’s OddsLink key.</value></data>
+  <data name="App_Cfg_coins_odds_players" xml:space="preserve"><value>Members’ bets</value></data>
+  <data name="App_Cfg_coins_odds_bookmakers" xml:space="preserve"><value>Bookmakers</value></data>
+  <data name="App_Cfg_coins_maxBet" xml:space="preserve"><value>Most coins on one match</value></data>
+  <data name="App_Cfg_coins_maxBet_Hint" xml:space="preserve"><value>For each member, at bookmakers’ coefficients.</value></data>
+  <data name="App_Es_OddsMoved" xml:space="preserve"><value>The coefficient has just changed. Look at the new one and bet again.</value></data>
+  <data name="App_Es_TooMuch" xml:space="preserve"><value>That’s more than you can bet on one match.</value></data>
+  <data name="App_Es_PaysFixed" xml:space="preserve"><value>× is the bookmakers’ coefficient. For your bet it stays as it is now.</value></data>
+  <data name="App_Es_PaysYou" xml:space="preserve"><value>If {0} win, you get {1} back.</value></data>
+  <data name="App_Es_Left" xml:space="preserve"><value>You can bet {0} more on this match.</value></data>
+  <data name="App_Looks_Earned" xml:space="preserve"><value>Earned looks</value></data>
+  <data name="App_Looks_EarnedHint" xml:space="preserve"><value>They can’t be bought. Reach the goal and the look is yours for good.</value></data>
+  <data name="App_Looks_Progress" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="App_Looks_NotEarned" xml:space="preserve"><value>You haven’t earned all of these yet.</value></data>
+  <data name="App_Looks_NotYet" xml:space="preserve"><value>Not earned yet</value></data>
+  <data name="App_Looks_ManageEarned" xml:space="preserve"><value>Looks to earn</value></data>
+  <data name="App_Looks_ManageEarnedHint" xml:space="preserve"><value>How much it takes to earn each one. When one is turned off, nobody new can earn it and those who have it keep it. Changes here are saved at once.</value></data>
+  <data name="App_Looks_CanEarn" xml:space="preserve"><value>Can be earned</value></data>
+  <data name="App_Looks_CanEarnOf" xml:space="preserve"><value>{0} can be earned</value></data>
+  <data name="App_Looks_GoalOf" xml:space="preserve"><value>Goal of {0}</value></data>
+  <data name="App_Feat_voiceTitles" xml:space="preserve"><value>“Voice of the week” titles</value></data>
+  <data name="App_Feat_messagesTitles" xml:space="preserve"><value>“Chatterbox of the week” titles</value></data>
+  <data name="App_Feat_gamesTitles" xml:space="preserve"><value>“Gamer of the week” titles</value></data>
+  <data name="App_Feat_dotaTitles" xml:space="preserve"><value>“Dota 2 winrate of the week” titles</value></data>
+  <data name="App_Feat_titles" xml:space="preserve"><value>Weekly titles of any kind</value></data>
+  <data name="App_Feat_voiceHours" xml:space="preserve"><value>Hours in voice with the mic on</value></data>
+  <data name="App_Feat_messages" xml:space="preserve"><value>Messages written</value></data>
+  <data name="App_Feat_gameHours" xml:space="preserve"><value>Hours in games</value></data>
+  <data name="App_Feat_coinsEarned" xml:space="preserve"><value>Coins earned</value></data>
+  <data name="App_Feat_betsWon" xml:space="preserve"><value>Bets won</value></data>
+  <data name="App_Look_badge_mic" xml:space="preserve"><value>Microphone</value></data>
+  <data name="App_Look_badge_chat" xml:space="preserve"><value>Speech bubble</value></data>
+  <data name="App_Look_badge_pad" xml:space="preserve"><value>Gamepad</value></data>
+  <data name="App_Look_badge_shield" xml:space="preserve"><value>Shield</value></data>
+  <data name="App_Look_badge_quill" xml:space="preserve"><value>Quill</value></data>
+  <data name="App_Look_badge_dice" xml:space="preserve"><value>Dice</value></data>
+  <data name="App_Look_frame_champion" xml:space="preserve"><value>Champion</value></data>
+  <data name="App_Look_frame_sound" xml:space="preserve"><value>Sound waves</value></data>
+  <data name="App_Look_name_legend" xml:space="preserve"><value>Legend</value></data>
+  <data name="App_Look_effect_coins" xml:space="preserve"><value>Falling coins</value></data>
 </root>

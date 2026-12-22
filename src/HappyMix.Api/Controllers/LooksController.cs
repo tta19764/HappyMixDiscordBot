@@ -16,7 +16,8 @@ public sealed record MyLook(long Id, DateTimeOffset? PaidUntil, bool Renews, boo
 
 /// <param name="Price">For a week; 0 when this member doesn't pay.</param>
 /// <param name="Mine">Null when they don't have it.</param>
-public sealed record LookTile(string Id, LookKind Kind, bool Moving, int Price, MyLook? Mine);
+/// <param name="Earned">Set for a look that can't be rented, only earned: how far they are.</param>
+public sealed record LookTile(string Id, LookKind Kind, bool Moving, int Price, MyLook? Mine, LookProgress? Earned);
 
 /// <param name="Free">Administrators don't pay on this server, and this is one.</param>
 public sealed record LooksPage(bool Enabled, bool Free, long Balance, IReadOnlyList<LookTile> Looks);
@@ -26,19 +27,21 @@ public sealed record LookInput([Required] string LookId);
 public sealed record LookChange(bool Renews, bool Worn);
 
 /// <param name="Price">Its own price; null: the price of its kind.</param>
-public sealed record LookOnSale(string Id, LookKind Kind, bool Moving, int? Price, bool Hidden);
+/// <param name="Feat">What it is earned by; null for one that is rented.</param>
+/// <param name="Goal">How much of it this server asks for; null: the usual <paramref name="UsualGoal"/>.</param>
+public sealed record LookOnSale(string Id, LookKind Kind, bool Moving, int? Price, bool Hidden, LookFeat? Feat, int? Goal, int UsualGoal);
 
 /// <param name="Until">Null: for good.</param>
 public sealed record LookPresent(long Id, ulong UserId, string LookId, ulong By, DateTimeOffset? Until);
 
 public sealed record LooksForAdmins(IReadOnlyList<LookOnSale> Looks, IReadOnlyList<LookPresent> Presents);
 
-public sealed record LookPriceInput([Range(0, CoinRules.MaxPrice)] int? Price, bool Hidden);
+public sealed record LookPriceInput([Range(0, CoinRules.MaxPrice)] int? Price, bool Hidden, [Range(1, LookRules.MaxGoal)] int? Goal = null);
 
 /// <param name="Days">Null: for good.</param>
 public sealed record LookPresentInput(ulong UserId, [Required] string LookId, [Range(1, LookRules.MaxGiftDays)] int? Days);
 
-/// <summary>Frames, badges, name styles and card effects that members rent for coins by the week.</summary>
+/// <summary>Frames, badges, name styles and card effects that members rent for coins by the week or earn.</summary>
 [Route("api/v1/servers/{guildId}/looks")]
 [ServerMember]
 public sealed class LooksController(ISender sender, ILookStore store, IDashboardDiscord discord) : ApiController
@@ -48,7 +51,7 @@ public sealed class LooksController(ISender sender, ILookStore store, IDashboard
     {
         var looks = (await sender.Send(new GetLooksQuery(guildId, UserId, Member.Administrator), cancellationToken)).Value;
         return new LooksPage(looks.Enabled, looks.Free, looks.Balance, looks.Offers.Select(offer => new LookTile(offer.Look.Id, offer.Look.Kind, offer.Look.Moving, offer.Price,
-            offer.Mine is { } mine ? new MyLook(mine.Id, mine.PaidUntil, mine.Renews, mine.Worn, mine.GivenBy) : null)).ToArray());
+            offer.Mine is { } mine ? new MyLook(mine.Id, mine.PaidUntil, mine.Renews, mine.Worn, mine.GivenBy) : null, offer.Earned)).ToArray());
     }
 
     /// <summary>Pays a week and puts the look on.</summary>
@@ -72,7 +75,8 @@ public sealed class LooksController(ISender sender, ILookStore store, IDashboard
     {
         var prices = (await store.PricesAsync(guildId, cancellationToken)).ToDictionary(price => price.LookId);
         return new LooksForAdmins(
-            LookCatalog.All.Select(look => new LookOnSale(look.Id, look.Kind, look.Moving, prices.GetValueOrDefault(look.Id)?.Price, prices.GetValueOrDefault(look.Id)?.Hidden == true)).ToArray(),
+            LookCatalog.All.Select(look => new LookOnSale(look.Id, look.Kind, look.Moving, prices.GetValueOrDefault(look.Id)?.Price, prices.GetValueOrDefault(look.Id)?.Hidden == true,
+                look.Feat, prices.GetValueOrDefault(look.Id)?.Goal, look.Goal)).ToArray(),
             (await store.ListAsync(guildId, cancellationToken)).Where(rental => rental.GivenBy is not null)
                 .Select(rental => new LookPresent(rental.Id, rental.UserId, rental.LookId, rental.GivenBy!.Value, rental.PaidUntil)).ToArray());
     }
@@ -82,7 +86,7 @@ public sealed class LooksController(ISender sender, ILookStore store, IDashboard
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
     public Task<ActionResult> SetPrice(ulong guildId, string lookId, LookPriceInput input, CancellationToken cancellationToken) =>
-        SendAsync(new SetLookPriceCommand(guildId, new LookPrice(lookId, input.Price, input.Hidden)), cancellationToken);
+        SendAsync(new SetLookPriceCommand(guildId, new LookPrice(lookId, input.Price, input.Hidden, input.Goal)), cancellationToken);
 
     /// <summary>Gives a look for free, for some days or for good.</summary>
     [HttpPost("presents", Name = "giveLook")]

@@ -41,6 +41,24 @@ public sealed class BetPostsTests
     }
 
     [Fact]
+    public void EachBetAtABookmakersCoefficientShowsItsOwn()
+    {
+        CoinBet[] bets = [Bet(1, 11, 100, 50) with { Pays = 1.5m }, Bet(2, 22, 100, 20) with { Pays = 2m }];
+        var started = new EmbedBuilder();
+        DiscordMatchAnnouncementPublisher.AddBets(started, bets, "en");
+        Assert.Contains("×1.50", ((string)started.Fields[0].Value).Split('\n')[0]);
+        Assert.Contains("×2.00", ((string)started.Fields[0].Value).Split('\n')[1]);
+        // Everyone bet on the winner, and they are still paid.
+        var result = new EmbedBuilder();
+        DiscordMatchAnnouncementPublisher.AddBetResults(result, Match, bets, "en");
+        Assert.Equal("<@11>: gets 75 (bet 50 on A)\n<@22>: gets 40 (bet 20 on A)", Assert.Single(result.Fields).Value);
+        // Everyone bet on the loser, and nobody gets anything back.
+        var lost = new EmbedBuilder();
+        DiscordMatchAnnouncementPublisher.AddBetResults(lost, Match with { WinnerId = 200 }, bets, "en");
+        Assert.Equal("<@11>: −50 on A\n<@22>: −20 on A", Assert.Single(lost.Fields).Value);
+    }
+
+    [Fact]
     public void NoBetsMeansNoField()
     {
         var embed = new EmbedBuilder();

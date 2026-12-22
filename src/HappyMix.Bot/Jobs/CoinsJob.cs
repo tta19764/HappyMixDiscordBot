@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 5 minutes: pays each server's activity in coins, charges rented roles for their next hour (taking the role
-/// when the coins ran out) and rented looks for their next week, gives back rented roles that went missing, decides appeals, and pays out bets on finished
+/// when the coins ran out) and rented looks for their next week, gives looks that were earned, gives back rented roles that went missing, decides appeals, and pays out bets on finished
 /// series. Each step runs on its own: one that fails is logged and the others still run (a failing appeal step once kept
 /// every bet from being paid).
 /// </summary>
@@ -55,6 +55,18 @@ internal sealed partial class CoinsJob(ISender sender, ICoinStore store, Discord
                 await notices.AddAsync(look.GuildId, look.UserId, "LookEnded", ["App_Look_" + look.LookId.Replace('-', '_')], $"/coins/{look.GuildId}?tab=looks",
                     $"look-ended:{look.Id}", cancel);
             }
+            foreach (var settings in await store.ListEnabledAsync(cancel))
+                if (discord.GetGuild(settings.GuildId) is { } guild)
+                {
+                    var people = guild.Users.Where(user => !user.IsBot && !newcomers.IsTemporary(guild.Id, user.Id)).Select(user => user.Id).ToArray();
+                    var earned = await sender.Send(new AwardLooksCommand(guild.Id, people), cancel);
+                    foreach (var look in earned.IsSuccess ? earned.Value : [])
+                    {
+                        hub.Refresh(look.GuildId, "looks");
+                        await notices.AddAsync(look.GuildId, look.UserId, "LookEarned", ["App_Look_" + look.LookId.Replace('-', '_')], $"/coins/{look.GuildId}?tab=looks",
+                            $"look-earned:{look.LookId}", cancel);
+                    }
+                }
         });
         await StepAsync("appeals", async () =>
         {

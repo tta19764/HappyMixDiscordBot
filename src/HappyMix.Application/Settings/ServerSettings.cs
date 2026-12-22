@@ -130,6 +130,9 @@ internal static class ServerSettings
         new("coins.penaltyChannel", SettingKind.Channel, saved => Channel(saved.Coins.PenaltyChannelId), (saved, value) => saved with { Coins = saved.Coins with { PenaltyChannelId = Id(value) ?? 0 } }) { Parent = "coins.enabled" },
         Amount("coins.appealDays", 1, AppealRules.MaxDays, "days", saved => saved.Coins.AppealDays, (saved, value) => saved with { Coins = saved.Coins with { AppealDays = value } }, "coins.enabled"),
         Amount("coins.appealHours", 1, AppealRules.MaxVoteHours, "hours", saved => saved.Coins.AppealVoteHours, (saved, value) => saved with { Coins = saved.Coins with { AppealVoteHours = value } }, "coins.enabled"),
+        new("coins.odds", SettingKind.Choice, saved => saved.Coins.Odds, (saved, value) => saved with { Coins = saved.Coins with { Odds = value } })
+            { Choices = [OddsFrom.Players, OddsFrom.Bookmakers], Parent = "coins.enabled" },
+        Amount("coins.maxBet", 1, CoinRules.MaxBet, "coins", saved => saved.Coins.MaxBookmakerBet, (saved, value) => saved with { Coins = saved.Coins with { MaxBookmakerBet = value } }, "coins.enabled"),
 
         Toggle("coins.looks", saved => saved.Looks.Enabled, (saved, on) => saved with { Looks = saved.Looks with { Enabled = on } }, "coins.enabled"),
         Toggle("coins.looksFree", saved => saved.Looks.AdminsFree, (saved, on) => saved with { Looks = saved.Looks with { AdminsFree = on } }, "coins.looks"),

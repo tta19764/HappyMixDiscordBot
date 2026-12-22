@@ -16198,6 +16198,13 @@
           "amount": {
             "type": "integer",
             "format": "int64"
+          },
+          "pays": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
         }
       },
@@ -22251,6 +22258,20 @@
           }
         }
       },
+      "LookFeat": {
+        "enum": [
+          "voiceTitles",
+          "messagesTitles",
+          "gamesTitles",
+          "dotaTitles",
+          "titles",
+          "voiceHours",
+          "messages",
+          "gameHours",
+          "coinsEarned",
+          "betsWon"
+        ]
+      },
       "LookInput": {
         "required": [
           "lookId"
@@ -22276,7 +22297,10 @@
           "kind",
           "moving",
           "price",
-          "hidden"
+          "hidden",
+          "feat",
+          "goal",
+          "usualGoal"
         ],
         "type": "object",
         "properties": {
@@ -22298,6 +22322,27 @@
           },
           "hidden": {
             "type": "boolean"
+          },
+          "feat": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LookFeat"
+              }
+            ]
+          },
+          "goal": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "usualGoal": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -22375,6 +22420,34 @@
           },
           "hidden": {
             "type": "boolean"
+          },
+          "goal": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "LookProgress": {
+        "required": [
+          "feat",
+          "done",
+          "goal"
+        ],
+        "type": "object",
+        "properties": {
+          "feat": {
+            "$ref": "#/components/schemas/LookFeat"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "goal": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -22432,7 +22505,8 @@
           "kind",
           "moving",
           "price",
-          "mine"
+          "mine",
+          "earned"
         ],
         "type": "object",
         "properties": {
@@ -22456,6 +22530,16 @@
               },
               {
                 "$ref": "#/components/schemas/MyLook"
+              }
+            ]
+          },
+          "earned": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LookProgress"
               }
             ]
           }
@@ -23854,7 +23938,8 @@
           "at",
           "beginsAt",
           "state",
-          "payout"
+          "payout",
+          "pays"
         ],
         "type": "object",
         "properties": {
@@ -23892,6 +23977,13 @@
               "integer"
             ],
             "format": "int64"
+          },
+          "pays": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
         }
       },
@@ -26675,7 +26767,8 @@
       "SeriesBets": {
         "required": [
           "open",
-          "teams"
+          "teams",
+          "left"
         ],
         "type": "object",
         "properties": {
@@ -26687,6 +26780,13 @@
             "items": {
               "$ref": "#/components/schemas/TeamStake"
             }
+          },
+          "left": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
           }
         }
       },

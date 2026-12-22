@@ -42,6 +42,7 @@ function Wardrobe({ page }: { page: LooksPage }) {
   const [tried, setTried] = useState<Partial<Record<LookKind, string>>>({});
   const picked = page.looks.filter(({ id, kind }) => tried[kind] === id);
   const [only] = picked;
+  const earned = page.looks.filter((look) => look.earned);
   const worn = Object.fromEntries(page.looks.filter(({ mine }) => mine?.worn).map(({ kind, id }) => [kind, id]));
   const press = ({ id, kind }: LookTile) => setTried({ ...tried, [kind]: tried[kind] === id ? undefined : id });
   const stop = () => setTried({});
@@ -71,7 +72,7 @@ function Wardrobe({ page }: { page: LooksPage }) {
         <p className="max-w-prose text-text-muted">{t('Looks_Lead')}</p>
         {page.free && <Note>{t('Looks_AdminsFree')}</Note>}
         {kinds.map((kind) => {
-          const looks = page.looks.filter((look) => look.kind === kind);
+          const looks = page.looks.filter((look) => look.kind === kind && !look.earned);
           return (
             looks.length > 0 && (
               <section key={kind} aria-labelledby={`looks-${kind}`}>
@@ -90,6 +91,21 @@ function Wardrobe({ page }: { page: LooksPage }) {
             )
           );
         })}
+        {earned.length > 0 && (
+          <section aria-labelledby="looks-earned">
+            <h2 id="looks-earned" className="text-heading font-semibold">
+              {t('Looks_Earned')}
+            </h2>
+            <p className="mb-3 text-small text-text-subtle">{t('Looks_EarnedHint')}</p>
+            <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
+              {earned.map((look) => (
+                <li key={look.id} className="flex min-w-0">
+                  <Tile look={look} chosen={tried[look.kind] === look.id} onPress={() => press(look)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {picked.length > 1 ? (
           <PickedAll looks={picked} balance={page.balance} leave={press} close={stop} />
         ) : (
@@ -103,7 +119,7 @@ function Wardrobe({ page }: { page: LooksPage }) {
 function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPress: () => void }) {
   const t = useText();
   const { format } = useServer();
-  const { mine } = look;
+  const { mine, earned } = look;
   return (
     <button
       type="button"
@@ -121,6 +137,10 @@ function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPr
         <span className="mt-1 flex min-h-5 flex-wrap items-center gap-1.5 text-small text-text-muted">
           {mine ? (
             <Badge tone="good">{t(mine.worn ? 'Looks_Worn' : 'Looks_Yours')}</Badge>
+          ) : earned ? (
+            <span className="tabular-nums">
+              {t('Looks_Progress', format.number(Math.min(earned.done, earned.goal)), format.number(earned.goal))}
+            </span>
           ) : (
             <span className="inline-flex items-center gap-1 tabular-nums">
               {look.price > 0 ? (
@@ -135,6 +155,19 @@ function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPr
           )}
           {look.moving && <span className="text-text-subtle">· {t('Looks_Moving')}</span>}
         </span>
+        {earned && (
+          <>
+            {!mine && (
+              <span className="my-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-2">
+                <span
+                  className="block h-full rounded-full bg-mint"
+                  style={{ width: `${Math.min(100, (earned.done / earned.goal) * 100)}%` }}
+                />
+              </span>
+            )}
+            <span className="block text-small text-text-subtle">{t(`Feat_${earned.feat}`)}</span>
+          </>
+        )}
       </span>
     </button>
   );
@@ -158,6 +191,7 @@ function PickedAll({
   const { server } = useServer();
   const path = { guildId: server.id };
   const toRent = looks.filter(({ mine }) => !mine);
+  const early = toRent.some(({ earned }) => earned);
   const price = toRent.reduce((sum, look) => sum + look.price, 0);
   const missing = price - balance;
   const allOn = looks.every(({ mine }) => mine?.worn);
@@ -184,17 +218,19 @@ function PickedAll({
           <p className="font-semibold">{t.count('Looks_Picked', looks.length)}</p>
           {toRent.length > 0 && (
             <p className="text-small text-text-muted">
-              {price === 0
-                ? t('Looks_FreeForYou')
-                : missing > 0
-                  ? t('Looks_Missing', t.count('Coins', missing))
-                  : t('Looks_AWeek', t.count('Coins', price))}
+              {early
+                ? t('Looks_NotEarned')
+                : price === 0
+                  ? t('Looks_FreeForYou')
+                  : missing > 0
+                    ? t('Looks_Missing', t.count('Coins', missing))
+                    : t('Looks_AWeek', t.count('Coins', price))}
             </p>
           )}
         </div>
         <Button
           variant={allOn ? undefined : 'primary'}
-          disabled={wear.isPending || (price > 0 && missing > 0)}
+          disabled={wear.isPending || early || (price > 0 && missing > 0)}
           onClick={() => wear.mutate()}
         >
           {allOn
@@ -231,7 +267,7 @@ function PickedAll({
 function Picked({ look, balance, close }: { look: LookTile; balance: number; close: () => void }) {
   const t = useText();
   const { server, format, person } = useServer();
-  const { mine, price } = look;
+  const { mine, price, earned } = look;
   const name = t(lookText(look.id));
   const path = { guildId: server.id };
   const rent = useChange<void>({
@@ -265,11 +301,13 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
                 ]
                   .filter(Boolean)
                   .join(' ')
-              : price === 0
-                ? t('Looks_FreeForYou')
-                : missing > 0
-                  ? t('Looks_Missing', t.count('Coins', missing))
-                  : t('Looks_AWeek', t.count('Coins', price))}
+              : earned
+                ? `${t(`Feat_${earned.feat}`)}: ${t('Looks_Progress', format.number(Math.min(earned.done, earned.goal)), format.number(earned.goal))}`
+                : price === 0
+                  ? t('Looks_FreeForYou')
+                  : missing > 0
+                    ? t('Looks_Missing', t.count('Coins', missing))
+                    : t('Looks_AWeek', t.count('Coins', price))}
           </p>
         </div>
         {mine ? (
@@ -280,6 +318,8 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
           >
             {t(mine.worn ? 'Looks_TakeOff' : 'Looks_PutOn')}
           </Button>
+        ) : earned ? (
+          <Badge>{t('Looks_NotYet')}</Badge>
         ) : (
           <Button variant="primary" disabled={rent.isPending || missing > 0} onClick={() => rent.mutate()}>
             {price > 0 ? t('Looks_Rent', t.count('Coins', price)) : t('Looks_TakeFree')}
@@ -289,7 +329,7 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
           <Icon name="close" />
         </IconButton>
       </div>
-      {mine && !mine.givenBy && (
+      {mine?.paidUntil && !mine.givenBy && (
         <div className="mt-2 border-t border-border pt-1">
           <Toggle
             label={t('Looks_Renews')}

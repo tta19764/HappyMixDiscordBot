@@ -55,6 +55,7 @@ function BetCard({ bet }: { bet: MyBet }) {
         <b className="block truncate font-semibold">{bet.match}</b>
         <span className="block truncate text-small text-text-muted">
           {t('Coin_BetOn', t.count('Coins', amount), bet.team)}
+          {bet.pays !== null && ` · ×${format.number(bet.pays, 2)}`}
         </span>
         <span className="block truncate text-small text-text-subtle">{format.moment(bet.beginsAt ?? bet.at)}</span>
       </span>

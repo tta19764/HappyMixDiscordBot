@@ -22,6 +22,22 @@ One of each kind is worn at a time. All are drawn in code, in the style of our o
 - Suggested prices a week: badge 40, name style 60, still frame 60, card effect 100, moving frame 120. An active member earns about 50 coins a day with the usual settings (2 hours in voice and 30 messages).
 - What you rent stays on that server, like the coins.
 
+## Earned looks
+
+Ten more looks can't be rented, only earned, and then stay for good. They aren't free for administrators either, but can be given as presents.
+
+| Look | Earned by | Usual goal |
+| --- | --- | --- |
+| Badge: microphone, speech bubble, gamepad, shield | The weekly title for voice, messages, games or Dota 2 winrate | 1 |
+| Badge: quill | Messages written | 5,000 |
+| Badge: dice | Bets won | 10 |
+| Moving frame: champion | Weekly titles of any kind | 5 |
+| Moving frame: sound waves | Hours in voice with the mic on | 100 |
+| Name style: legend | Hours in games | 500 |
+| Card effect: falling coins | Coins earned | 10,000 |
+
+The Looks tab shows how far you are. Everything counts from when the bot began counting. The job that charges for looks also gives the earned ones, with a notice. Administrators change each goal or turn a look off in Settings > Coins.
+
 ## For administrators
 
 In Settings > Coins, under a heading **Looks**:

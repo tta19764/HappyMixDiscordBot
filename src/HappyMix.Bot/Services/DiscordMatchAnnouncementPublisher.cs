@@ -230,7 +230,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             return;
         embed.AddField(NotificationText.Get(language, "Notify_BetsTitle", bets.Sum(bet => bet.Amount)),
             Lines(PerPerson(bets, bet => bet.Amount).Select(stake => NotificationText.Get(language, "Notify_BetLine",
-                MentionUtils.MentionUser(stake.UserId), stake.Amount, stake.TeamName, CoinRules.FormatOdds(CoinRules.Odds(bets, stake.TeamId)))), language));
+                MentionUtils.MentionUser(stake.UserId), stake.Amount, stake.TeamName, CoinRules.FormatOdds(CoinRules.Odds(bets, stake.TeamId, stake.UserId)))), language));
     }
 
     /// <summary>A member's bets on one team added up (they may bet several times, on either team), biggest first.</summary>
@@ -248,7 +248,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
         if (bets.Count == 0)
             return;
         long pool = bets.Sum(bet => bet.Amount), backed = bets.Where(bet => bet.TeamId == match.WinnerId).Sum(bet => bet.Amount);
-        if (match.WinnerId is null || backed == 0 || backed == pool)
+        if (match.WinnerId is null || (backed == 0 || backed == pool) && bets.All(bet => bet.Pays is null))
         {
             embed.AddField(NotificationText.Get(language, "Notify_BetsTitle", pool), NotificationText.Get(language, "Notify_BetsReturned") + "\n"
                 + Lines(bets.GroupBy(bet => bet.UserId).OrderByDescending(person => person.Sum(bet => bet.Amount)).Select(person =>
@@ -258,11 +258,13 @@ internal sealed class DiscordMatchAnnouncementPublisher(
 
         var payouts = CoinRules.Payouts(bets, match.WinnerId);
         string odds = CoinRules.FormatOdds(CoinRules.Odds(bets, match.WinnerId.Value));
-        embed.AddField(NotificationText.Get(language, "Notify_BetWinners", odds),
+        if (backed > 0)
+            embed.AddField(NotificationText.Get(language, "Notify_BetWinners", odds),
             Lines(PerPerson(bets.Where(bet => bet.TeamId == match.WinnerId), bet => payouts[bet.Id]).Select(stake => NotificationText.Get(language,
                 "Notify_BetWinnerLine", MentionUtils.MentionUser(stake.UserId), stake.Value, stake.Amount, stake.TeamName)), language));
-        embed.AddField(NotificationText.Get(language, "Notify_BetLosers"),
-            Lines(PerPerson(bets.Where(bet => bet.TeamId != match.WinnerId), bet => bet.Amount).Select(stake => NotificationText.Get(language,
+        if (bets.Any(bet => payouts[bet.Id] == 0))
+            embed.AddField(NotificationText.Get(language, "Notify_BetLosers"),
+            Lines(PerPerson(bets.Where(bet => bet.TeamId != match.WinnerId && payouts[bet.Id] == 0), bet => bet.Amount).Select(stake => NotificationText.Get(language,
                 "Notify_BetLoserLine", MentionUtils.MentionUser(stake.UserId), stake.Amount, stake.TeamName)), language));
     }
 

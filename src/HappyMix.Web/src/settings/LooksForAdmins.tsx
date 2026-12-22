@@ -15,7 +15,9 @@ import { useServer } from '@/shell/ServerContext';
 import type { Values } from './values';
 
 const maxPrice = 100_000;
-const allowed = (price: string) => /^\d+$/.test(price) && Number(price) <= maxPrice;
+const maxGoal = 1_000_000;
+const allowed = (text: string, earned: boolean) =>
+  /^\d+$/.test(text) && (earned ? Number(text) > 0 && Number(text) <= maxGoal : Number(text) <= maxPrice);
 const refresh = [['looks'], ['people']];
 const kindPrices = { badge: 'lookBadge', name: 'lookName', effect: 'lookEffect', frame: 'lookFrame' } as const;
 
@@ -33,14 +35,28 @@ export function LooksForAdmins({ values }: { values: Values }) {
             <More label={t('Looks_Manage')}>
               <p className="max-w-prose text-small text-text-subtle">{t('Looks_ManageHint')}</p>
               <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {looks.map((look) => (
-                  <li key={look.id} className="flex min-w-0">
-                    <OnSale
-                      look={look}
-                      kindPrice={values[`coins.${look.moving ? 'lookMoving' : kindPrices[look.kind]}`] ?? ''}
-                    />
-                  </li>
-                ))}
+                {looks
+                  .filter(({ feat }) => !feat)
+                  .map((look) => (
+                    <li key={look.id} className="flex min-w-0">
+                      <OnSale
+                        look={look}
+                        kindPrice={values[`coins.${look.moving ? 'lookMoving' : kindPrices[look.kind]}`] ?? ''}
+                      />
+                    </li>
+                  ))}
+              </ul>
+            </More>
+            <More label={t('Looks_ManageEarned')}>
+              <p className="max-w-prose text-small text-text-subtle">{t('Looks_ManageEarnedHint')}</p>
+              <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {looks
+                  .filter(({ feat }) => feat)
+                  .map((look) => (
+                    <li key={look.id} className="flex min-w-0">
+                      <OnSale look={look} kindPrice={String(look.usualGoal)} />
+                    </li>
+                  ))}
               </ul>
             </More>
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -62,17 +78,24 @@ export function LooksForAdmins({ values }: { values: Values }) {
   );
 }
 
+/** A look in the shop with its price, or one that is earned with its goal. */
 function OnSale({ look, kindPrice }: { look: LookOnSale; kindPrice: string }) {
   const t = useText();
   const { server } = useServer();
   const name = t(lookText(look.id));
-  const send = (price: number | null, hidden: boolean) =>
-    setLookPrice({ path: { guildId: server.id, lookId: look.id }, body: { price, hidden }, throwOnError: true });
-  const change = useChange<{ price: number | null; hidden: boolean }>({
+  const earned = look.feat !== null;
+  const now = earned ? look.goal : look.price;
+  const send = (value: number | null, hidden: boolean) =>
+    setLookPrice({
+      path: { guildId: server.id, lookId: look.id },
+      body: { price: earned ? null : value, goal: earned ? value : null, hidden },
+      throwOnError: true,
+    });
+  const change = useChange<{ value: number | null; hidden: boolean }>({
     refresh,
-    send: ({ price, hidden }) => send(price, hidden),
+    send: ({ value, hidden }) => send(value, hidden),
     done: () => t('Looks_Saved', name),
-    undo: () => () => send(look.price, look.hidden),
+    undo: () => () => send(now, look.hidden),
   });
   return (
     <div
@@ -86,20 +109,21 @@ function OnSale({ look, kindPrice }: { look: LookOnSale; kindPrice: string }) {
       </span>
       <span className="min-w-0 flex-1 space-y-1.5">
         <span className="block truncate font-medium">{name}</span>
+        {look.feat && <span className="block text-small text-text-subtle">{t(`Feat_${look.feat}`)}</span>}
         <input
           // A price saved elsewhere replaces what is shown.
-          key={look.price}
+          key={now}
           inputMode="numeric"
-          defaultValue={look.price ?? ''}
+          defaultValue={now ?? ''}
           placeholder={kindPrice}
-          aria-label={t('Looks_PriceOf', name)}
-          title={look.price === null ? t('Looks_KindPrice') : undefined}
+          aria-label={t(earned ? 'Looks_GoalOf' : 'Looks_PriceOf', name)}
+          title={now === null && !earned ? t('Looks_KindPrice') : undefined}
           onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
           onBlur={({ currentTarget }) => {
             const next = currentTarget.value.trim();
-            const price = next === '' ? null : Number(next);
-            if (next !== '' && !allowed(next)) currentTarget.value = String(look.price ?? '');
-            else if (price !== look.price) change.mutate({ price, hidden: look.hidden });
+            const value = next === '' ? null : Number(next);
+            if (next !== '' && !allowed(next, earned)) currentTarget.value = String(now ?? '');
+            else if (value !== now) change.mutate({ value, hidden: look.hidden });
           }}
           className={cn(inputClass, 'min-h-8.5 tabular-nums')}
         />
@@ -107,11 +131,11 @@ function OnSale({ look, kindPrice }: { look: LookOnSale; kindPrice: string }) {
           <input
             type="checkbox"
             checked={!look.hidden}
-            aria-label={t('Looks_InShop', name)}
-            onChange={(event) => change.mutate({ price: look.price, hidden: !event.target.checked })}
+            aria-label={t(earned ? 'Looks_CanEarnOf' : 'Looks_InShop', name)}
+            onChange={(event) => change.mutate({ value: now, hidden: !event.target.checked })}
             className="size-4.5 accent-brand"
           />
-          {t('Looks_InShopShort')}
+          {t(earned ? 'Looks_CanEarn' : 'Looks_InShopShort')}
         </label>
       </span>
     </div>

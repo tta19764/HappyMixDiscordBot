@@ -21,3 +21,9 @@ export async function groupHref(page: Page, name: string) {
 /** The page never scrolls sideways. */
 export const fits = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+
+/** A picture for looking at, when SHOTS names a folder. */
+export async function shot(page: Page, name: string, fullPage = false) {
+  if (process.env.SHOTS)
+    await page.screenshot({ path: `${process.env.SHOTS}/${name}-${page.viewportSize()?.width}.png`, fullPage });
+}

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, signIn } from './helpers';
+import { app, fits, shot, signIn } from './helpers';
 
 test('a match of the week takes a bet', async ({ page, isMobile }) => {
   test.skip(isMobile, 'one bet is enough');
@@ -12,6 +12,10 @@ test('a match of the week takes a bet', async ({ page, isMobile }) => {
   await sheet.getByRole('button', { name: /Team Vitality/ }).click();
   await sheet.getByRole('button', { name: '10', exact: true }).click();
   await expect(sheet.getByText(/^If Team Vitality win, you get \d+ coins? back/)).toBeVisible();
+  // The sample coefficient of the bookmakers, 1.32, holds whatever others bet.
+  await expect(sheet.getByText('If Team Vitality win, you get 13 coins back.')).toBeVisible();
+  await expect(sheet.getByText(/bookmakers’ coefficient/)).toBeVisible();
+  await shot(page, 'bet');
   await sheet.getByRole('button', { name: 'Bet 10 coins on Team Vitality' }).click();
   await expect(sheet).toHaveCount(0);
   await expect(main.getByText(/^You bet \d+ coins/).first()).toBeVisible();

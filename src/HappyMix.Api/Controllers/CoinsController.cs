@@ -31,7 +31,8 @@ public sealed record ShopShelf(ulong RoleId, string? Name, string? Color, int Pr
 public enum BetState { Open, Won, Lost, Refunded }
 
 /// <param name="Payout">What came back; for an open bet, what would if the team wins as things stand.</param>
-public sealed record MyBet(long Id, string Match, string Team, long Amount, DateTimeOffset At, DateTimeOffset? BeginsAt, BetState State, long? Payout);
+/// <param name="Pays">The bookmakers' coefficient it was placed at; null when the winners share what was staked.</param>
+public sealed record MyBet(long Id, string Match, string Team, long Amount, DateTimeOffset At, DateTimeOffset? BeginsAt, BetState State, long? Payout, decimal? Pays);
 
 /// <param name="Place">In the week's leaderboard; null for those who earned nothing.</param>
 /// <param name="AppealDays">Days in which a penalty can be appealed.</param>
@@ -190,5 +191,5 @@ public sealed class CoinsController(ISender sender, ICoinStore store, IDashboard
 
     private static MyBet Bet(CoinBet bet, IEnumerable<CoinBet> pool) => new(bet.Id, bet.MatchName, bet.TeamName, bet.Amount, bet.At, bet.BeginAt,
         bet.Payout is not { } payout ? BetState.Open : payout > bet.Amount ? BetState.Won : payout == bet.Amount ? BetState.Refunded : BetState.Lost,
-        bet.Payout ?? CoinRules.Payouts(pool.ToArray(), bet.TeamId).GetValueOrDefault(bet.Id, bet.Amount));
+        bet.Payout ?? CoinRules.Payouts(pool.ToArray(), bet.TeamId).GetValueOrDefault(bet.Id, bet.Amount), bet.Pays);
 }

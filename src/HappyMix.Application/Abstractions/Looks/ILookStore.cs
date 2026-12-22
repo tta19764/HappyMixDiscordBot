@@ -9,11 +9,14 @@ public enum LookKind { Frame, Badge, Name, Effect }
 public sealed record LookSettings(ulong GuildId, bool Enabled = true, bool AdminsFree = true, int BadgePrice = 40, int NamePrice = 60, int FramePrice = 60,
     int MovingFramePrice = 120, int EffectPrice = 100);
 
-/// <summary>A look with a price of its own (null: the price of its kind), or taken out of the shop.</summary>
-public sealed record LookPrice(string LookId, int? Price, bool Hidden);
+/// <summary>
+/// A look with a price of its own (null: the price of its kind), or taken out of the shop. One that is earned has a goal
+/// instead (null: the usual one), and can't be earned while hidden.
+/// </summary>
+public sealed record LookPrice(string LookId, int? Price, bool Hidden, int? Goal = null);
 
 /// <summary>
-/// A look someone has. <see cref="PaidUntil"/> is null when it was given for good. At that time it is paid for another
+/// A look someone has. <see cref="PaidUntil"/> is null when it was earned or given for good. At that time it is paid for another
 /// week when it <see cref="Renews"/>, and ends when it doesn't or the coins ran out. One of each kind is worn at a time.
 /// </summary>
 /// <param name="Price">What the last week cost; 0 for administrators who don't pay and for presents.</param>

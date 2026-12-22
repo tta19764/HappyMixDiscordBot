@@ -34,6 +34,7 @@
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} has started ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>You got the title “{0}”</value></data>
 <data name="Notice_RentEnded" xml:space="preserve"><value>Your rental of {0} ended: not enough coins for the next hour.</value></data>
+<data name="Notice_LookEarned" xml:space="preserve"><value>You earned a look: {0}. Put it on under Looks.</value></data>
 <data name="Notice_LookEnded" xml:space="preserve"><value>{0} is off your profile: its time ended.</value></data>
 <data name="Notice_LookGiven" xml:space="preserve"><value>You got a present: {0}.</value></data>
 <data name="Notice_BetWon" xml:space="preserve"><value>Your bet on {0} won: {1} coins.</value></data>

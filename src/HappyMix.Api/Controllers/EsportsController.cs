@@ -21,13 +21,14 @@ public sealed record SeriesTeam(long Id, string Name, string? Acronym, string? I
 /// <param name="Rounds">Rounds won, in the order of the teams; empty when not told.</param>
 public sealed record SeriesMap(int Number, string? Name, bool Live, long? WinnerId, IReadOnlyList<int> Rounds, int? Seconds);
 
-/// <param name="Staked">Everyone's coins on the team.</param>
-/// <param name="Pays">What each coin on it pays back if it wins, as things stand; null while nobody backed it.</param>
+/// <param name="Staked">Everyone's coins on the team; without those at bookmakers' coefficients when the winners share the coins.</param>
+/// <param name="Pays">What each coin on it pays back if it wins: the bookmakers' coefficient, or how things stand (null while nobody backed it).</param>
 /// <param name="Mine">One's own coins on it.</param>
 public sealed record TeamStake(long TeamId, long Staked, decimal? Pays, long Mine);
 
 /// <param name="Open">Whether a bet can be placed now.</param>
-public sealed record SeriesBets(bool Open, IReadOnlyList<TeamStake> Teams);
+/// <param name="Left">At bookmakers' coefficients: how many more coins one may stake on the series. Null when the winners share what was staked.</param>
+public sealed record SeriesBets(bool Open, IReadOnlyList<TeamStake> Teams, long? Left);
 
 /// <param name="Stage">Like "Semifinal"; null when the provider doesn't tell.</param>
 /// <param name="Bets">Null when nobody bet and nobody can, or when the server has no coins.</param>
@@ -77,7 +78,7 @@ public sealed record EsportsStagesPage(IReadOnlyList<TournamentStages> Tournamen
 public sealed record EsportsTeams(IReadOnlyList<FollowedTeam> Followed, long? Selected, IReadOnlyList<EsportsSeries> Recent, IReadOnlyList<EsportsSeries> Upcoming,
     IReadOnlyList<TeamTournament> Tournaments, bool MapDetails, long? Balance, bool Failed, string? Reason);
 
-public sealed record BetInput(long SeriesId, long TeamId, [Range(1, CoinRules.MaxBet)] long Amount);
+public sealed record BetInput(long SeriesId, long TeamId, [Range(1, CoinRules.MaxBet)] long Amount, decimal? Pays = null);
 
 /// <summary>The followed teams' series, results and brackets, and bets on them.</summary>
 [Route("api/v1/servers/{guildId}/esports/{game}")]
@@ -154,7 +155,7 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
         }
         if (series is null)
             return Refused(Closed);
-        return await sender.Send(new PlaceBetCommand(guildId, UserId, series, input.TeamId, input.Amount), cancellationToken) is { IsFailure: true } refused
+        return await sender.Send(new PlaceBetCommand(guildId, UserId, series, input.TeamId, input.Amount, input.Pays), cancellationToken) is { IsFailure: true } refused
             ? Refused(refused.Error) : NoContent();
     }
 
@@ -162,10 +163,12 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
 
     private async Task<Stakes> StakesAsync(ulong guildId, Esport game, CancellationToken cancellationToken)
     {
-        if (!(await coins.GetSettingsAsync(guildId, cancellationToken)).Enabled)
-            return new Stakes(null, null, UserId, clock.GetUtcNow());
+        var settings = await coins.GetSettingsAsync(guildId, cancellationToken);
+        if (!settings.Enabled)
+            return new Stakes(null, null, [], 0, UserId, clock.GetUtcNow());
         var bets = (await sender.Send(new GetBetsQuery(guildId), cancellationToken)).Value.Where(bet => bet.Game == (int)game).ToLookup(bet => bet.MatchId);
-        return new Stakes(await coins.BalanceAsync(guildId, UserId, cancellationToken), bets, UserId, clock.GetUtcNow());
+        return new Stakes(await coins.BalanceAsync(guildId, UserId, cancellationToken), bets,
+            (await sender.Send(new GetBookmakerLinesQuery(guildId, game), cancellationToken)).Value, settings.MaxBookmakerBet, UserId, clock.GetUtcNow());
     }
 
     private static BracketPart[] Bracket(EsportsBracket bracket, Stakes stakes)
@@ -177,7 +180,7 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
     }
 
     /// <summary>Turns the provider's series into the page's, with what is staked on them.</summary>
-    private sealed record Stakes(long? Balance, ILookup<long, CoinBet>? Bets, ulong Me, DateTimeOffset Now)
+    private sealed record Stakes(long? Balance, ILookup<long, CoinBet>? Bets, IReadOnlyList<BookmakerLine> Lines, int MaxBookmakerBet, ulong Me, DateTimeOffset Now)
     {
         public EsportsSeries Series(EsportsMatch match)
         {
@@ -200,8 +203,14 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
                 return null;
             var placed = Bets[match.Id].ToArray();
             bool open = match.IsScheduled && match.BeginAt is { } start && start - CoinRules.BetsClose > Now;
-            return !open && placed.Length == 0 ? null : new SeriesBets(open, match.Opponents.Select(team => new TeamStake(team.Id, placed.Where(bet => bet.TeamId == team.Id).Sum(bet => bet.Amount),
-                CoinRules.Odds(placed, team.Id), placed.Where(bet => bet.TeamId == team.Id && bet.UserId == Me).Sum(bet => bet.Amount))).ToArray());
+            if (!open && placed.Length == 0)
+                return null;
+            var pays = open ? BookmakerLines.Find(Lines, match) : null;
+            // While the winners share the coins, bets at a coefficient of their own don't count.
+            var counted = open && pays is null ? placed.Where(bet => bet.Pays is null).ToArray() : placed;
+            return new SeriesBets(open, match.Opponents.Select(team => new TeamStake(team.Id, counted.Where(bet => bet.TeamId == team.Id).Sum(bet => bet.Amount),
+                pays?[team.Id] ?? CoinRules.Odds(counted, team.Id), placed.Where(bet => bet.TeamId == team.Id && bet.UserId == Me).Sum(bet => bet.Amount))).ToArray(),
+                pays is null ? null : Math.Max(0, MaxBookmakerBet - placed.Where(bet => bet.UserId == Me && bet.Pays is not null).Sum(bet => bet.Amount)));
         }
     }
 }
