@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { AppLink } from './AppLink';
 
 type Variant = 'primary' | 'secondary' | 'quiet';
 
@@ -22,7 +23,7 @@ export const Button = ({ variant, className, ...props }: ComponentProps<'button'
 );
 
 export const LinkButton = ({ variant, className, ...props }: ComponentProps<'a'> & { variant?: Variant }) => (
-  <a className={buttonClass(variant, className)} {...props} />
+  <AppLink className={buttonClass(variant, className)} {...props} />
 );
 
 export const IconButton = ({ className, label, ...props }: ComponentProps<'button'> & { label: string }) => (

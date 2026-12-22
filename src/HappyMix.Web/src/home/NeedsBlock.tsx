@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { type ReactNode, useState } from 'react';
 import type { HomeInvitation, HomeJoinRequest, HomeNeeds, HomeVote } from '@/api/generated';
+import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card, LinkButton, type Tone } from '@/components/ui';
@@ -126,9 +127,9 @@ function NeedCard({ need, position }: { need: Need; position: string | undefined
 }
 
 const EventLink = ({ item, children }: { item: HomeInvitation; children: ReactNode }) => (
-  <a href={`/events/${useServer().server.id}/${item.eventId}?date=${item.date}`} className="hover:underline">
+  <AppLink href={`/events/${useServer().server.id}/${item.eventId}?date=${item.date}`} className="hover:underline">
     {children}
-  </a>
+  </AppLink>
 );
 
 /** Two buttons; the chosen one stays filled while the card goes away. */

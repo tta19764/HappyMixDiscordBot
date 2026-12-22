@@ -105,6 +105,67 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getHomeClips({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    events: queryOptions({
+      queryKey: [...key, 'plan', 'events'],
+      queryFn: async () => (await api.getEvents({ path, throwOnError: true })).data,
+    }),
+    event: (eventId: string, date?: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'event', eventId, date ?? ''],
+        queryFn: async () =>
+          (await api.getEvent({ path: { ...path, eventId }, query: { date }, throwOnError: true })).data,
+      }),
+    eventGroups: queryOptions({
+      queryKey: [...key, 'plan', 'groups'],
+      queryFn: async () => (await api.getEventGroups({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    votes: queryOptions({
+      queryKey: [...key, 'plan', 'votes'],
+      queryFn: async () => (await api.getVotes({ path, throwOnError: true })).data,
+    }),
+    voteForm: (groupId?: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'vote-form', groupId ?? ''],
+        queryFn: async () => (await api.getVoteForm({ path, query: { groupId }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    media: (kind: string, text: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'media', kind, text],
+        queryFn: async ({ signal }) =>
+          (await api.findMedia({ path, query: { kind, text }, signal, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+        enabled: text.length > 1,
+      }),
+    myWeek: queryOptions({
+      queryKey: [...key, 'plan', 'hours', 'week'],
+      queryFn: async () => (await api.getMyWeek({ path, throwOnError: true })).data,
+    }),
+    myDays: queryOptions({
+      queryKey: [...key, 'plan', 'hours', 'days'],
+      queryFn: async () => (await api.getMyDays({ path, throwOnError: true })).data,
+    }),
+    /** Who is free on a date: a group, some people, or everyone. */
+    board: (who: { groupId?: string; people?: string[] }, date?: string) =>
+      queryOptions({
+        queryKey: [
+          ...key,
+          'plan',
+          'hours',
+          'board',
+          who.groupId ?? '',
+          who.people?.toSorted().join() ?? '',
+          date ?? '',
+        ],
+        queryFn: async () => (await api.getPlanBoard({ path, query: { ...who, date }, throwOnError: true })).data,
+      }),
+    voiceMap: (memberId?: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'voice', memberId ?? ''],
+        queryFn: async () => (await api.getVoiceMap({ path, query: { memberId }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
   };
 };
 

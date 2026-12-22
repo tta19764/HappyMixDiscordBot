@@ -8,6 +8,7 @@ import type {
   HomeVoiceRoom,
   HomeWeekBoard,
 } from '@/api/generated';
+import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Slider } from '@/components/Slider';
@@ -71,7 +72,7 @@ function NextRow({
 }) {
   const { format } = useServer();
   return (
-    <a
+    <AppLink
       href={href}
       className="flex min-h-16 items-center gap-4 px-4 py-3 transition-colors duration-120 hover:bg-hover md:px-5"
     >
@@ -89,7 +90,7 @@ function NextRow({
         </span>
         {badge && <Badge tone={tone}>{badge}</Badge>}
       </span>
-    </a>
+    </AppLink>
   );
 }
 
@@ -370,9 +371,9 @@ export function FreeBlock({ data }: { data: HomeFree }) {
               </span>
             )}{' '}
             {more > 0 && (
-              <a href={`/availability/${server.id}`} className="hover:text-text hover:underline">
+              <AppLink href={`/availability/${server.id}`} className="hover:text-text hover:underline">
                 {t.count('Free_More', more)}
-              </a>
+              </AppLink>
             )}
           </p>
         )}

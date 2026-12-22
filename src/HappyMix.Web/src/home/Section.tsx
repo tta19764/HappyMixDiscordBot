@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { AppLink } from '@/components/AppLink';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 
@@ -17,7 +18,7 @@ export function Section({ title, aside, children }: { title: TextKey; aside?: Re
 }
 
 export const HeaderLink = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} className="text-small font-medium text-text-muted hover:text-text hover:underline">
+  <AppLink href={href} className="text-small font-medium text-text-muted hover:text-text hover:underline">
     {children}
-  </a>
+  </AppLink>
 );

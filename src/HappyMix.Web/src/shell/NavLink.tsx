@@ -1,5 +1,6 @@
-import { Link, useLocation } from '@tanstack/react-router';
+import { useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { AppLink } from '@/components/AppLink';
 import { cn } from '@/lib/cn';
 import { homeHref } from './nav';
 import { useServer } from './ServerContext';
@@ -12,25 +13,25 @@ interface NavLinkProps {
   children: ReactNode;
 }
 
-/** A link inside the new site, or a normal one for pages that are still in the current site. */
-export function NavLink({ href, className, activeClassName, onClick, children }: NavLinkProps) {
+/** Whether a page of the menu, or a page under it, is open. */
+export function useIsOpen() {
   const { server } = useServer();
   const { pathname } = useLocation();
-  if (href !== homeHref(server.id))
-    return (
-      <a href={href} className={className} onClick={onClick}>
-        {children}
-      </a>
-    );
-  const active = pathname.replace(/\/$/, '') === `/servers/${server.id}`;
+  const here = `/app${pathname.replace(/\/$/, '')}`;
+  return (href: string) => here === href || (href !== homeHref(server.id) && here.startsWith(`${href}/`));
+}
+
+/** A link of the menu that is marked while its page is open. */
+export function NavLink({ href, className, activeClassName, onClick, children }: NavLinkProps) {
+  const open = useIsOpen()(href);
   return (
-    <Link
-      to="/servers/$serverId"
-      params={{ serverId: server.id }}
-      className={cn(className, active && activeClassName)}
+    <AppLink
+      href={href}
+      aria-current={open ? 'page' : undefined}
+      className={cn(className, open && activeClassName)}
       onClick={onClick}
     >
       {children}
-    </Link>
+    </AppLink>
   );
 }

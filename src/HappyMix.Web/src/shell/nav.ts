@@ -33,9 +33,9 @@ export const areas = (server: string): Area[] => [
     label: 'Area_Plan',
     icon: 'plan',
     pages: [
-      { label: 'Events', icon: 'events', href: `/events/${server}` },
-      { label: 'Polls_Title', icon: 'votes', href: `/votes/${server}` },
-      { label: 'Availability', icon: 'availability', href: `/availability/${server}` },
+      { label: 'Events', icon: 'events', href: `${homeHref(server)}/events` },
+      { label: 'Polls_Title', icon: 'votes', href: `${homeHref(server)}/votes` },
+      { label: 'Availability', icon: 'availability', href: `${homeHref(server)}/availability` },
     ],
   },
   {

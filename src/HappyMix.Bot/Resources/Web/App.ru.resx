@@ -282,6 +282,291 @@
   <data name="App_BackHome" xml:space="preserve"><value>На главную</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Всё на главной скрыто.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>Здесь тихо. Запланируем что-нибудь на вечер?</value></data>
+  <data name="App_Plan_Days" xml:space="preserve"><value>Дни</value></data>
+  <data name="App_Plan_FindPeople" xml:space="preserve"><value>Найти участника</value></data>
+  <data name="App_Plan_From" xml:space="preserve"><value>С</value></data>
+  <data name="App_Plan_To" xml:space="preserve"><value>До</value></data>
+  <data name="App_Plan_MoreOptions" xml:space="preserve"><value>Больше настроек</value></data>
+  <data name="App_Plan_Next" xml:space="preserve"><value>Далее</value></data>
+  <data name="App_Plan_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="App_Plan_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="App_Plan_Saved" xml:space="preserve"><value>Сохранено.</value></data>
+  <data name="App_Plan_You" xml:space="preserve"><value>вы</value></data>
+  <data name="App_Ev_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Ev_Waiting" xml:space="preserve"><value>Ждут</value></data>
+  <data name="App_Ev_ImGoing" xml:space="preserve"><value>Я иду</value></data>
+  <data name="App_Ev_IOrganize" xml:space="preserve"><value>Я организую</value></data>
+  <data name="App_Ev_Show" xml:space="preserve"><value>Показать</value></data>
+  <data name="App_Ev_WholeWeek" xml:space="preserve"><value>Показать всю неделю</value></data>
+  <data name="App_Ev_EmptyTitle" xml:space="preserve"><value>Событий пока нет</value></data>
+  <data name="App_Ev_EmptyBody" xml:space="preserve"><value>Создайте событие, и HappyMix спросит всех в Discord, кто придёт.</value></data>
+  <data name="App_Ev_NothingTitle" xml:space="preserve"><value>Здесь пусто</value></data>
+  <data name="App_Ev_NothingBody" xml:space="preserve"><value>Нет подходящих событий. Выберите другой день или создайте событие.</value></data>
+  <data name="App_Ev_Daily" xml:space="preserve"><value>Каждый день</value></data>
+  <data name="App_Ev_Weekly" xml:space="preserve"><value>Каждую неделю</value></data>
+  <data name="App_Ev_GoingOf" xml:space="preserve"><value>идут {0} из {1}</value></data>
+  <data name="App_Ev_Canceled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="App_Ev_Confirmed" xml:space="preserve"><value>Подтверждено</value></data>
+  <data name="App_Ev_NotConfirmed" xml:space="preserve"><value>Ещё не подтверждено</value></data>
+  <data name="App_Ev_YouOrganize" xml:space="preserve"><value>Вы организуете</value></data>
+  <data name="App_Ev_Answer" xml:space="preserve"><value>Ваш ответ</value></data>
+  <data name="App_Ev_AllEvents" xml:space="preserve"><value>Все события</value></data>
+  <data name="App_Ev_ByYou" xml:space="preserve"><value>Организуете вы.</value></data>
+  <data name="App_Ev_By" xml:space="preserve"><value>Организует {0}.</value></data>
+  <data name="App_Ev_AreYouComing" xml:space="preserve"><value>Вы придёте?</value></data>
+  <data name="App_Ev_YoureGoing" xml:space="preserve"><value>Вы идёте</value></data>
+  <data name="App_Ev_YouCant" xml:space="preserve"><value>Вы не сможете</value></data>
+  <data name="App_Ev_GoingAll" xml:space="preserve"><value>Иду во все даты</value></data>
+  <data name="App_Ev_CantAll" xml:space="preserve"><value>Не смогу ни в одну дату</value></data>
+  <data name="App_Ev_Going" xml:space="preserve"><value>Идут</value></data>
+  <data name="App_Ev_NoAnswer" xml:space="preserve"><value>Ещё не ответили</value></data>
+  <data name="App_Ev_Cant" xml:space="preserve"><value>Не смогут</value></data>
+  <data name="App_Ev_Organizer" xml:space="preserve"><value>Организатор</value></data>
+  <data name="App_Ev_Withdrew" xml:space="preserve"><value>Согласие, затем отказ</value></data>
+  <data name="App_Ev_WithdrewLate" xml:space="preserve"><value>Отказ после подтверждения</value></data>
+  <data name="App_Ev_NotDelivered" xml:space="preserve"><value>Discord не доставил приглашение</value></data>
+  <data name="App_Ev_Notifications" xml:space="preserve"><value>Уведомления для этого события</value></data>
+  <data name="App_Ev_Dates" xml:space="preserve"><value>Даты</value></data>
+  <data name="App_Ev_Until" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Ev_AllDates" xml:space="preserve"><value>Показать все даты ({0})</value></data>
+  <data name="App_Ev_YouOrganizeThis" xml:space="preserve"><value>Вы это организуете</value></data>
+  <data name="App_Ev_ConfirmHint" xml:space="preserve"><value>Все, кто идёт, получат сообщение в Discord.</value></data>
+  <data name="App_Ev_ConfirmedHint" xml:space="preserve"><value>Эта дата подтверждена. Её ещё можно отменить.</value></data>
+  <data name="App_Ev_Confirm" xml:space="preserve"><value>Подтвердить: идут {0} из {1}</value></data>
+  <data name="App_Ev_ConfirmAll" xml:space="preserve"><value>Подтвердить все даты ({0})</value></data>
+  <data name="App_Ev_HandOver" xml:space="preserve"><value>Передать кому-то</value></data>
+  <data name="App_Ev_HandOverBody" xml:space="preserve"><value>Этот человек станет организатором. Вы останетесь среди тех, кто идёт.</value></data>
+  <data name="App_Ev_HandOverTo" xml:space="preserve"><value>Передать: {0}</value></data>
+  <data name="App_Ev_Cancel" xml:space="preserve"><value>Отменить событие</value></data>
+  <data name="App_Ev_CancelMore" xml:space="preserve"><value>Отменить событие…</value></data>
+  <data name="App_Ev_CancelDate" xml:space="preserve"><value>Отменить эту дату</value></data>
+  <data name="App_Ev_CancelDateMore" xml:space="preserve"><value>Отменить…</value></data>
+  <data name="App_Ev_CancelAll" xml:space="preserve"><value>Отменить все даты</value></data>
+  <data name="App_Ev_CancelTitle" xml:space="preserve"><value>Отменить событие?</value></data>
+  <data name="App_Ev_CancelDateTitle" xml:space="preserve"><value>Отменить эту дату?</value></data>
+  <data name="App_Ev_CancelBody" xml:space="preserve"><value>Все, кто идёт, получат сообщение в Discord. Это нельзя вернуть.</value></data>
+  <data name="App_Ev_CancelDateBody" xml:space="preserve"><value>Все, кто идёт, получат сообщение в Discord. Другие даты останутся, если не отменить все. Это нельзя вернуть.</value></data>
+  <data name="App_Ev_Keep" xml:space="preserve"><value>Оставить</value></data>
+  <data name="App_Ev_DoneGoing" xml:space="preserve"><value>Вы идёте на «{0}».</value></data>
+  <data name="App_Ev_DoneCant" xml:space="preserve"><value>Вы не сможете быть на «{0}».</value></data>
+  <data name="App_Ev_DoneAllGoing" xml:space="preserve"><value>Вы идёте во все даты.</value></data>
+  <data name="App_Ev_DoneAllCant" xml:space="preserve"><value>Вы не сможете ни в одну дату.</value></data>
+  <data name="App_Ev_DoneConfirm" xml:space="preserve"><value>Подтверждено. Те, кто идёт, получат сообщение.</value></data>
+  <data name="App_Ev_DoneConfirmAll" xml:space="preserve"><value>Все даты подтверждены.</value></data>
+  <data name="App_Ev_DoneCancel" xml:space="preserve"><value>Отменено.</value></data>
+  <data name="App_Ev_DoneCancelAll" xml:space="preserve"><value>Все даты отменены.</value></data>
+  <data name="App_Ev_DoneHandOver" xml:space="preserve"><value>Теперь организует {0}.</value></data>
+  <data name="App_New_Who" xml:space="preserve"><value>Кто</value></data>
+  <data name="App_New_When" xml:space="preserve"><value>Когда</value></data>
+  <data name="App_New_What" xml:space="preserve"><value>Что</value></data>
+  <data name="App_New_WhoTitle" xml:space="preserve"><value>Кого пригласить?</value></data>
+  <data name="App_New_WhenTitle" xml:space="preserve"><value>Когда?</value></data>
+  <data name="App_New_WhatTitle" xml:space="preserve"><value>Что это будет?</value></data>
+  <data name="App_New_Group" xml:space="preserve"><value>Группу</value></data>
+  <data name="App_New_People" xml:space="preserve"><value>Людей на выбор</value></data>
+  <data name="App_New_NoGroups" xml:space="preserve"><value>Вы ещё не в группе. Выберите людей.</value></data>
+  <data name="App_New_OtherDate" xml:space="preserve"><value>Другая дата</value></data>
+  <data name="App_New_FreeTitle" xml:space="preserve"><value>Кто свободен по часам</value></data>
+  <data name="App_New_Drag" xml:space="preserve"><value>Потяните, чтобы выбрать время</value></data>
+  <data name="App_New_FreeAt" xml:space="preserve"><value>{0}: свободны {1} из {2}</value></data>
+  <data name="App_New_FreeAll" xml:space="preserve"><value>{0} из {1} свободны всё время</value></data>
+  <data name="App_New_NextDay" xml:space="preserve"><value>Закончится на следующий день.</value></data>
+  <data name="App_New_Repeat" xml:space="preserve"><value>Повторение</value></data>
+  <data name="App_New_Once" xml:space="preserve"><value>Один раз</value></data>
+  <data name="App_New_HowLong" xml:space="preserve"><value>Как долго</value></data>
+  <data name="App_New_ForWeeks_one" xml:space="preserve"><value>{0} неделю</value></data>
+  <data name="App_New_ForWeeks_few" xml:space="preserve"><value>{0} недели</value></data>
+  <data name="App_New_ForWeeks_many" xml:space="preserve"><value>{0} недель</value></data>
+  <data name="App_New_ForWeeks_other" xml:space="preserve"><value>{0} недели</value></data>
+  <data name="App_New_Weekdays" xml:space="preserve"><value>Дни недели</value></data>
+  <data name="App_New_TimeZone" xml:space="preserve"><value>Часовой пояс</value></data>
+  <data name="App_New_TimeZoneHint" xml:space="preserve"><value>Только если время указано для другого места.</value></data>
+  <data name="App_New_ServerZone" xml:space="preserve"><value>{0} (сервер)</value></data>
+  <data name="App_New_Title" xml:space="preserve"><value>Название</value></data>
+  <data name="App_New_TitleExample" xml:space="preserve"><value>Тренировка в четверг</value></data>
+  <data name="App_New_Description" xml:space="preserve"><value>Описание</value></data>
+  <data name="App_New_Optional" xml:space="preserve"><value>Необязательно</value></data>
+  <data name="App_New_YourEvent" xml:space="preserve"><value>Ваше событие</value></data>
+  <data name="App_New_Invited_one" xml:space="preserve"><value>{0} приглашённый</value></data>
+  <data name="App_New_Invited_few" xml:space="preserve"><value>{0} приглашённых</value></data>
+  <data name="App_New_Invited_many" xml:space="preserve"><value>{0} приглашённых</value></data>
+  <data name="App_New_Invited_other" xml:space="preserve"><value>{0} приглашённых</value></data>
+  <data name="App_New_AllFree" xml:space="preserve"><value>Все свободны всё время.</value></data>
+  <data name="App_New_NotFree" xml:space="preserve"><value>Не свободны всё время: {0}.</value></data>
+  <data name="App_New_NothingYet" xml:space="preserve"><value>До последней кнопки ничего не отправляется.</value></data>
+  <data name="App_New_Create_one" xml:space="preserve"><value>Создать и пригласить {0}</value></data>
+  <data name="App_New_Create_few" xml:space="preserve"><value>Создать и пригласить {0}</value></data>
+  <data name="App_New_Create_many" xml:space="preserve"><value>Создать и пригласить {0}</value></data>
+  <data name="App_New_Create_other" xml:space="preserve"><value>Создать и пригласить {0}</value></data>
+  <data name="App_New_Done_one" xml:space="preserve"><value>Событие создано, приглашён {0} человек.</value></data>
+  <data name="App_New_Done_few" xml:space="preserve"><value>Событие создано, приглашены {0} человека.</value></data>
+  <data name="App_New_Done_many" xml:space="preserve"><value>Событие создано, приглашены {0} человек.</value></data>
+  <data name="App_New_Done_other" xml:space="preserve"><value>Событие создано, приглашены {0} человека.</value></data>
+  <data name="App_Vote_Start" xml:space="preserve"><value>Начать голосование</value></data>
+  <data name="App_Vote_Active" xml:space="preserve"><value>Активные</value></data>
+  <data name="App_Vote_Results" xml:space="preserve"><value>Результаты</value></data>
+  <data name="App_Vote_EmptyTitle" xml:space="preserve"><value>Сейчас нет голосований</value></data>
+  <data name="App_Vote_EmptyBody" xml:space="preserve"><value>Спросите, во что играть, что смотреть или кто купит игру.</value></data>
+  <data name="App_Vote_NoResults" xml:space="preserve"><value>Результатов пока нет</value></data>
+  <data name="App_Vote_Everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Vote_ByYou" xml:space="preserve"><value>вы</value></data>
+  <data name="App_Vote_WhoBy" xml:space="preserve"><value>{0}, автор: {1}.</value></data>
+  <data name="App_Vote_One" xml:space="preserve"><value>Выберите одно.</value></data>
+  <data name="App_Vote_Several" xml:space="preserve"><value>Можно несколько.</value></data>
+  <data name="App_Vote_About" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="App_Vote_InDiscord" xml:space="preserve"><value>Голосовать в Discord</value></data>
+  <data name="App_Vote_OpenDiscord" xml:space="preserve"><value>Открыть в Discord</value></data>
+  <data name="App_Vote_Done" xml:space="preserve"><value>Вы проголосовали за «{0}».</value></data>
+  <data name="App_Vote_TakenBack" xml:space="preserve"><value>Голос отозван.</value></data>
+  <data name="App_Vote_End" xml:space="preserve"><value>Завершить</value></data>
+  <data name="App_Vote_EndTitle" xml:space="preserve"><value>Завершить голосование сейчас?</value></data>
+  <data name="App_Vote_EndBody" xml:space="preserve"><value>После этого никто не сможет голосовать, результат будет окончательным.</value></data>
+  <data name="App_Vote_KeepOpen" xml:space="preserve"><value>Не завершать</value></data>
+  <data name="App_Vote_DoneEnd" xml:space="preserve"><value>Голосование завершено.</value></data>
+  <data name="App_Vote_DoneStart" xml:space="preserve"><value>Голосование начато.</value></data>
+  <data name="App_Vote_ExtraHint" xml:space="preserve"><value>Голосование за монеты: дополнительные голоса идут за ваш выбор.</value></data>
+  <data name="App_Vote_ExtraHave_one" xml:space="preserve"><value>У вас {0} дополнительный голос.</value></data>
+  <data name="App_Vote_ExtraHave_few" xml:space="preserve"><value>У вас {0} дополнительных голоса.</value></data>
+  <data name="App_Vote_ExtraHave_many" xml:space="preserve"><value>У вас {0} дополнительных голосов.</value></data>
+  <data name="App_Vote_ExtraHave_other" xml:space="preserve"><value>У вас {0} дополнительного голоса.</value></data>
+  <data name="App_Vote_ExtraMost" xml:space="preserve"><value>Это максимум</value></data>
+  <data name="App_Vote_ExtraBuy_one" xml:space="preserve"><value>Добавить голос за {0} монету</value></data>
+  <data name="App_Vote_ExtraBuy_few" xml:space="preserve"><value>Добавить голос за {0} монеты</value></data>
+  <data name="App_Vote_ExtraBuy_many" xml:space="preserve"><value>Добавить голос за {0} монет</value></data>
+  <data name="App_Vote_ExtraBuy_other" xml:space="preserve"><value>Добавить голос за {0} монеты</value></data>
+  <data name="App_Vote_DoneExtra" xml:space="preserve"><value>Дополнительный голос добавлен.</value></data>
+  <data name="App_Vote_Balance_one" xml:space="preserve"><value>У вас {0} монета.</value></data>
+  <data name="App_Vote_Balance_few" xml:space="preserve"><value>У вас {0} монеты.</value></data>
+  <data name="App_Vote_Balance_many" xml:space="preserve"><value>У вас {0} монет.</value></data>
+  <data name="App_Vote_Balance_other" xml:space="preserve"><value>У вас {0} монеты.</value></data>
+  <data name="App_Vote_NobodyVoted" xml:space="preserve"><value>Никто не голосовал</value></data>
+  <data name="App_Vote_Won" xml:space="preserve"><value>Победил вариант «{0}», голосов: {1}</value></data>
+  <data name="App_Vote_Tie" xml:space="preserve"><value>Ничья: {0}, голосов у каждого: {1}</value></data>
+  <data name="App_Vote_StartedBy" xml:space="preserve"><value>Автор: {0}.</value></data>
+  <data name="App_Start_Kind" xml:space="preserve"><value>Тип</value></data>
+  <data name="App_Start_Choice" xml:space="preserve"><value>Выбрать вариант</value></data>
+  <data name="App_Start_ChoiceHint" xml:space="preserve"><value>Люди выбирают из вашего списка</value></data>
+  <data name="App_Start_Play" xml:space="preserve"><value>Будете играть?</value></data>
+  <data name="App_Start_PlayHint" xml:space="preserve"><value>Играю, возможно или не играю</value></data>
+  <data name="App_Start_Buy" xml:space="preserve"><value>Купите?</value></data>
+  <data name="App_Start_BuyHint" xml:space="preserve"><value>Готовы, возможно, уже есть или нет</value></data>
+  <data name="App_Start_Question" xml:space="preserve"><value>Вопрос</value></data>
+  <data name="App_Start_QuestionExample" xml:space="preserve"><value>Во что играем?</value></data>
+  <data name="App_Start_Options" xml:space="preserve"><value>Варианты</value></data>
+  <data name="App_Start_Option" xml:space="preserve"><value>Вариант {0}</value></data>
+  <data name="App_Start_OptionHint" xml:space="preserve"><value>Название или ссылка на Steam</value></data>
+  <data name="App_Start_AddOption" xml:space="preserve"><value>Добавить вариант</value></data>
+  <data name="App_Start_RemoveOption" xml:space="preserve"><value>Убрать вариант {0}</value></data>
+  <data name="App_Start_GameName" xml:space="preserve"><value>Игра</value></data>
+  <data name="App_Start_GameExample" xml:space="preserve"><value>Название или ссылка на Steam</value></data>
+  <data name="App_Start_Suggestions" xml:space="preserve"><value>Предложения</value></data>
+  <data name="App_Start_Wanted_one" xml:space="preserve"><value>{0} участник хочет в это играть</value></data>
+  <data name="App_Start_Wanted_few" xml:space="preserve"><value>{0} участника хотят в это играть</value></data>
+  <data name="App_Start_Wanted_many" xml:space="preserve"><value>{0} участников хотят в это играть</value></data>
+  <data name="App_Start_Wanted_other" xml:space="preserve"><value>{0} участника хотят в это играть</value></data>
+  <data name="App_Start_Find" xml:space="preserve"><value>Найти название с картинкой</value></data>
+  <data name="App_Start_FindTitle" xml:space="preserve"><value>Поиск названия</value></data>
+  <data name="App_Start_Game" xml:space="preserve"><value>Игры</value></data>
+  <data name="App_Start_Film" xml:space="preserve"><value>Фильмы</value></data>
+  <data name="App_Start_Series" xml:space="preserve"><value>Сериалы</value></data>
+  <data name="App_Start_Anime" xml:space="preserve"><value>Аниме</value></data>
+  <data name="App_Start_Who" xml:space="preserve"><value>Кто голосует</value></data>
+  <data name="App_Start_Everyone" xml:space="preserve"><value>Все на сервере</value></data>
+  <data name="App_Start_Chosen" xml:space="preserve"><value>Люди на мой выбор</value></data>
+  <data name="App_Start_Ends" xml:space="preserve"><value>Завершится</value></data>
+  <data name="App_Start_InHours_one" xml:space="preserve"><value>через {0} час</value></data>
+  <data name="App_Start_InHours_few" xml:space="preserve"><value>через {0} часа</value></data>
+  <data name="App_Start_InHours_many" xml:space="preserve"><value>через {0} часов</value></data>
+  <data name="App_Start_InHours_other" xml:space="preserve"><value>через {0} часа</value></data>
+  <data name="App_Start_InDays_one" xml:space="preserve"><value>через {0} день</value></data>
+  <data name="App_Start_InDays_few" xml:space="preserve"><value>через {0} дня</value></data>
+  <data name="App_Start_InDays_many" xml:space="preserve"><value>через {0} дней</value></data>
+  <data name="App_Start_InDays_other" xml:space="preserve"><value>через {0} дня</value></data>
+  <data name="App_Start_Several" xml:space="preserve"><value>Разрешить несколько вариантов</value></data>
+  <data name="App_Start_Coins" xml:space="preserve"><value>Голосование за монеты</value></data>
+  <data name="App_Start_CoinsHint" xml:space="preserve"><value>Можно покупать дополнительные голоса за монеты</value></data>
+  <data name="App_Start_PostIn" xml:space="preserve"><value>Также опубликовать в {0}</value></data>
+  <data name="App_Start_Channel" xml:space="preserve"><value>Также опубликовать в Discord</value></data>
+  <data name="App_Start_NoChannel" xml:space="preserve"><value>Не публиковать</value></data>
+  <data name="App_Start_Private" xml:space="preserve"><value>Это голосование видят только выбранные люди.</value></data>
+  <data name="App_Start_Go" xml:space="preserve"><value>Начать</value></data>
+  <data name="App_Hours_UsualWeek" xml:space="preserve"><value>Обычная неделя</value></data>
+  <data name="App_Hours_ThisWeek" xml:space="preserve"><value>Эта неделя</value></data>
+  <data name="App_Hours_Everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Hours_Brush" xml:space="preserve"><value>Чем рисовать</value></data>
+  <data name="App_Hours_Free" xml:space="preserve"><value>Свободно</value></data>
+  <data name="App_Hours_Maybe" xml:space="preserve"><value>Возможно</value></data>
+  <data name="App_Hours_Quiet" xml:space="preserve"><value>Не беспокоить</value></data>
+  <data name="App_Hours_QuietLong" xml:space="preserve"><value>Не беспокоить: без сообщений от HappyMix</value></data>
+  <data name="App_Hours_Guess" xml:space="preserve"><value>Обычно в голосовом (догадка)</value></data>
+  <data name="App_Hours_Event" xml:space="preserve"><value>Событие</value></data>
+  <data name="App_Hours_Busy" xml:space="preserve"><value>Занято событием</value></data>
+  <data name="App_Hours_Erase" xml:space="preserve"><value>Стереть</value></data>
+  <data name="App_Hours_None" xml:space="preserve"><value>Нет часов</value></data>
+  <data name="App_Hours_NoneThisDay" xml:space="preserve"><value>На этот день часов нет.</value></data>
+  <data name="App_Hours_Edit" xml:space="preserve"><value>Изменить время</value></data>
+  <data name="App_Hours_Every" xml:space="preserve"><value>{0}, каждую неделю</value></data>
+  <data name="App_Hours_EveryHint" xml:space="preserve"><value>Повторяется каждую неделю.</value></data>
+  <data name="App_Hours_OnlyDate" xml:space="preserve"><value>Только для этой даты.</value></data>
+  <data name="App_Hours_AsUsual" xml:space="preserve"><value>Как обычно</value></data>
+  <data name="App_Hours_Changed" xml:space="preserve"><value>Изменено</value></data>
+  <data name="App_Hours_Reset" xml:space="preserve"><value>Вернуть обычный день</value></data>
+  <data name="App_Hours_DoneReset" xml:space="preserve"><value>День снова обычный.</value></data>
+  <data name="App_Hours_QuietStays" xml:space="preserve"><value>Сохранено. «Не беспокоить» из обычной недели остаётся.</value></data>
+  <data name="App_Hours_Zone" xml:space="preserve"><value>Время: {0}</value></data>
+  <data name="App_Hours_PaintHint" xml:space="preserve"><value>Рисуйте мышью или укажите точное время через карандаш.</value></data>
+  <data name="App_Hours_Remove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="App_Hours_Kind" xml:space="preserve"><value>Тип</value></data>
+  <data name="App_Hours_Add" xml:space="preserve"><value>Добавить часы</value></data>
+  <data name="App_Hours_MidnightHint" xml:space="preserve"><value>00:00 в конце означает полночь. Часы после полуночи добавьте к следующему дню.</value></data>
+  <data name="App_Hours_CopyTo" xml:space="preserve"><value>Скопировать на</value></data>
+  <data name="App_Quiet_Title" xml:space="preserve"><value>Не беспокоить дольше</value></data>
+  <data name="App_Quiet_Hint" xml:space="preserve"><value>Для поездки или экзаменов. HappyMix придержит сообщения до конца. Действует на всех серверах.</value></data>
+  <data name="App_Quiet_First" xml:space="preserve"><value>Первый день</value></data>
+  <data name="App_Quiet_Last" xml:space="preserve"><value>Последний день</value></data>
+  <data name="App_Quiet_Whole" xml:space="preserve"><value>Целыми днями</value></data>
+  <data name="App_Quiet_Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="App_Quiet_Removed" xml:space="preserve"><value>Убрано.</value></data>
+  <data name="App_Quiet_Until" xml:space="preserve"><value>«Не беспокоить» действует до: {0}, {1}.</value></data>
+  <data name="App_Quiet_Held_one" xml:space="preserve"><value>Ждёт {0} сообщение.</value></data>
+  <data name="App_Quiet_Held_few" xml:space="preserve"><value>Ждут {0} сообщения.</value></data>
+  <data name="App_Quiet_Held_many" xml:space="preserve"><value>Ждут {0} сообщений.</value></data>
+  <data name="App_Quiet_Held_other" xml:space="preserve"><value>Ждут {0} сообщения.</value></data>
+  <data name="App_Board_Best" xml:space="preserve"><value>Больше всего свободных в {0}: {1}</value></data>
+  <data name="App_Board_NobodyLeft" xml:space="preserve"><value>Дальше в этот день свободных нет</value></data>
+  <data name="App_Board_Plan" xml:space="preserve"><value>Запланировать событие в {0}</value></data>
+  <data name="App_Board_VoiceOf" xml:space="preserve"><value>{0}: обычное время в голосовом</value></data>
+  <data name="App_Board_Hint" xml:space="preserve"><value>Нажмите на час, чтобы запланировать событие, или на имя, чтобы увидеть обычное время в голосовом.</value></data>
+  <data name="App_Board_NoHours_one" xml:space="preserve"><value>{0} участник не указал часов на этот день.</value></data>
+  <data name="App_Board_NoHours_few" xml:space="preserve"><value>{0} участника не указали часов на этот день.</value></data>
+  <data name="App_Board_NoHours_many" xml:space="preserve"><value>{0} участников не указали часов на этот день.</value></data>
+  <data name="App_Board_NoHours_other" xml:space="preserve"><value>{0} участника не указали часов на этот день.</value></data>
+  <data name="App_Board_EmptyTitle" xml:space="preserve"><value>На этот день никто не указал часов</value></data>
+  <data name="App_Board_EmptyBody" xml:space="preserve"><value>Добавьте свои в «Обычная неделя», чтобы другие могли планировать с вами.</value></data>
+  <data name="App_Voice_Title" xml:space="preserve"><value>Когда вы обычно в голосовом</value></data>
+  <data name="App_Voice_TitleOf" xml:space="preserve"><value>{0}: обычное время в голосовом</value></data>
+  <data name="App_Voice_Collected" xml:space="preserve"><value>Собрано за {0} дн., {1} ч в голосовом.</value></data>
+  <data name="App_Voice_Steady" xml:space="preserve"><value>Недели похожи, поэтому это видят и другие участники.</value></data>
+  <data name="App_Voice_NotSteady" xml:space="preserve"><value>Недели разные, поэтому это видите только вы и администраторы.</value></data>
+  <data name="App_Voice_NotEnough" xml:space="preserve"><value>Появится после {0} дн. и {1} ч в голосовом. Пока: {2} дн., {3} ч.</value></data>
+  <data name="App_Voice_NoneYet" xml:space="preserve"><value>Пока мало времени в голосовом.</value></data>
+  <data name="App_Voice_Privacy" xml:space="preserve"><value>Участники видят это, только когда недели становятся похожими. До того — только сам участник и администраторы.</value></data>
+  <data name="App_Voice_Point" xml:space="preserve"><value>Наведите на час или коснитесь его, чтобы увидеть время.</value></data>
+  <data name="App_Voice_At" xml:space="preserve"><value>{0}, {1}: около {2} мин в неделю</value></data>
+  <data name="App_Voice_UsualAt" xml:space="preserve"><value>обычно в голосовом: {0}</value></data>
+  <data name="App_Voice_NoUsual" xml:space="preserve"><value>нет обычных часов</value></data>
+  <data name="App_Voice_Little" xml:space="preserve"><value>Немного</value></data>
+  <data name="App_Voice_Whole" xml:space="preserve"><value>Весь час</value></data>
+  <data name="App_Voice_Usual" xml:space="preserve"><value>Обычно в голосовом</value></data>
+  <data name="App_Voice_SuggestTitle" xml:space="preserve"><value>Заполнить обычную неделю по голосовому?</value></data>
+  <data name="App_Voice_SuggestBody" xml:space="preserve"><value>Это заменит нынешние свободные часы.</value></data>
+  <data name="App_Voice_Accept" xml:space="preserve"><value>Обновить</value></data>
+  <data name="App_Voice_NotNow" xml:space="preserve"><value>Не сейчас</value></data>
+  <data name="App_Voice_DoneAccept" xml:space="preserve"><value>Обычная неделя обновлена.</value></data>
+  <data name="App_Work_Title" xml:space="preserve"><value>Я работаю в голосовом</value></data>
+  <data name="App_Work_Hint" xml:space="preserve"><value>В эти часы тихое присутствие в голосовом не считается свободным временем.</value></data>
+  <data name="App_Work_Add" xml:space="preserve"><value>Добавить рабочие часы</value></data>
+  <data name="App_Work_Removed" xml:space="preserve"><value>Рабочие часы убраны.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

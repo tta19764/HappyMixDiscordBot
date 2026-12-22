@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { AccountMenu } from './AccountMenu';
-import { NavLink } from './NavLink';
-import { type Area, type AreaKey, areasFor } from './nav';
+import { NavLink, useIsOpen } from './NavLink';
+import { type Area, type AreaKey, areasFor, type Page } from './nav';
 import { usePins } from './pins';
 import { useServer } from './ServerContext';
 import { ServerSwitcher } from './ServerSwitcher';
@@ -57,10 +58,10 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
               const label = page ? t(page.label) : pin.label;
               return (
                 <li key={pin.path} className="group relative">
-                  <a href={pin.path} className={cn(row, 'pr-9')}>
+                  <AppLink href={pin.path} className={cn(row, 'pr-9')}>
                     <Icon name="pin" />
                     <span className="truncate">{label}</span>
-                  </a>
+                  </AppLink>
                   <button
                     type="button"
                     aria-label={`${t('Unpin')}: ${label}`}
@@ -114,7 +115,11 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
 /** One area: a link when it is a single page, otherwise it opens its pages below. */
 function AreaRow({ area }: { area: Area }) {
   const t = useText();
-  const [open, setOpen] = useState(false);
+  const isOpen = useIsOpen();
+  const hasOpenPage = area.pages.some((page) => isOpen(page.href));
+  const [choice, setChoice] = useState<boolean>();
+  // Open while one of its pages is, until the person folds it.
+  const open = choice ?? hasOpenPage;
   const inside = (
     <>
       <Icon name={area.icon} />
@@ -131,7 +136,7 @@ function AreaRow({ area }: { area: Area }) {
     );
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={row}>
+      <button type="button" aria-expanded={open} onClick={() => setChoice(!open)} className={row}>
         {inside}
         <Icon
           name="chevron"
@@ -151,15 +156,33 @@ function AreaRow({ area }: { area: Area }) {
         <ul className="ml-5 min-h-0 overflow-hidden border-l border-side-line pl-2" inert={!open}>
           {area.pages.map((page) => (
             <li key={page.href}>
-              <a href={page.href} className={cn(row, 'min-h-9 text-small')}>
+              <NavLink
+                href={page.href}
+                className={cn(row, 'min-h-9 text-small')}
+                activeClassName="bg-side-active text-side-ink"
+              >
                 <Icon name={page.icon} className="size-4.5" />
-                <span className="truncate">{t(page.label)}</span>
-              </a>
+                <span className="flex-1 truncate">{t(page.label)}</span>
+                <PageCount page={page} />
+              </NavLink>
             </li>
           ))}
         </ul>
       </div>
     </>
+  );
+}
+
+/** How many events or votes wait for an answer. */
+function PageCount({ page }: { page: Page }) {
+  const t = useText();
+  const count = useCounts().ofPage(page);
+  if (count === 0) return null;
+  return (
+    <span className="font-semibold text-side-count">
+      <span aria-hidden="true">{count}</span>
+      <span className="sr-only">, {t.count('WaitingCount', count)}</span>
+    </span>
   );
 }
 

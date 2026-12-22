@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phase 1 is built and waits for review, 2026-12-22. Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home) and 2 (Plan) are built and wait for review, 2026-12-22. Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
@@ -81,6 +81,15 @@ Blocks in order: About you (coins, Steam items' value, and Dota 2, CS2 and LoL f
 - **Edit Home** lets each member hide and reorder blocks, and turn off single tiles of About you. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
 - **Sliders** move one card every 6 seconds, on by default; a switch in Edit Home turns that off. They wait while pointed at or used with the keyboard, have a stop button, and stay still with reduced motion. They also work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with plain CSS scroll snapping.
 - Blocks load separately, so a slow source (clips, stats) doesn't hold up the page.
+
+### Plan
+
+Approved screens: [plan-screens.html](plan-screens.html).
+
+- **Events:** the coming week on top, then a list by day; answers are given in the list. A new event takes three steps: who, when (with who is free each hour), what. The organizer confirms, hands over or cancels on the event's page.
+- **Votes:** one click votes, a second one takes it back. A side sheet starts a vote.
+- **Availability:** the usual week, single dates of the next 7 days, and everyone's hours. Hours are painted with a mouse; the pencil opens a sheet with exact times, which is also how it works on a phone. New: one date can differ from the usual week without changing it.
+- The voice map sits under the usual week. Other members see it only once the weeks look alike, as before.
 
 ### Icons
 

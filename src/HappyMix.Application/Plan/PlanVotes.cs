@@ -67,7 +67,7 @@ internal sealed class PlanVoteHandlers(IPollStore polls, IGuildGroupStore groups
                 poll is { Native: true, MessageId: not null },
                 poll is { ChannelId: { } channel, MessageId: { } message } ? $"https://discord.com/channels/{poll.GuildId}/{channel}/{message}" : null,
                 !closed && (poll.Everyone || poll.Audience.Contains(viewer) || (group is not null && poll.Audience.Count == 0)),
-                !closed && (poll.CreatorId == viewer || (group is not null && (actor.CanModerate || links.Same(group.OrganizerId, actor.UserId)))),
+                !closed && poll.Purpose != PollPurpose.Appeal && (poll.CreatorId == viewer || (group is not null && (actor.CanModerate || links.Same(group.OrganizerId, actor.UserId)))),
                 poll.Boosts.GetValueOrDefault(viewer),
                 poll.Options.OrderBy(option => option.Position).Select(option => new PlanVoteOption(option.Position, option.Label, option.Url,
                     option.Media is { } media ? pictures.GetValueOrDefault(media) : null, poll.Count(option.Position),

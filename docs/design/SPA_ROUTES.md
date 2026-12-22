@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 9 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 34 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -30,31 +30,31 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
-| [ ] | `/availability/{guildId}` | GET | `DashboardController.Availability` |  |
-| [ ] | `/availability/{guildId}` | POST | `DashboardController.Save` |  |
-| [ ] | `/availability/{guildId}/dnd` | POST | `DashboardController.AddDoNotDisturb` |  |
-| [ ] | `/availability/{guildId}/dnd/remove` | POST | `DashboardController.RemoveDoNotDisturb` |  |
-| [ ] | `/availability/{guildId}/voice/apply` | POST | `DashboardVoice.ApplyVoiceSuggestion` |  |
-| [ ] | `/availability/{guildId}/voice/dismiss` | POST | `DashboardVoice.DismissVoiceSuggestion` |  |
-| [ ] | `/availability/{guildId}/voice/work` | POST | `DashboardVoice.AddVoiceWorkHours` |  |
-| [ ] | `/availability/{guildId}/voice/work/remove` | POST | `DashboardVoice.RemoveVoiceWorkHours` |  |
-| [ ] | `/availability/{guildId}/voice/{memberId}` | GET | `DashboardVoice.VoiceHabits` |  |
-| [ ] | `/events/{guildId}` | GET | `DashboardEvents.Events` |  |
-| [ ] | `/events/{guildId}/availability` | GET | `DashboardEvents.EventAvailability` |  |
-| [ ] | `/events/{guildId}/new` | GET | `DashboardEvents.NewEvent` |  |
-| [ ] | `/events/{guildId}/new` | POST | `DashboardEvents.CreateEvent` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}` | GET | `DashboardEvents.EventDetail` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}/cancel` | POST | `DashboardEvents.CancelEvent` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}/confirm` | POST | `DashboardEvents.ConfirmEvent` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}/confirm-all` | POST | `DashboardEvents.ConfirmEventSeries` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}/respond` | POST | `DashboardEvents.RespondToEvent` |  |
-| [ ] | `/events/{guildId}/{eventId:guid}/transfer` | POST | `DashboardEvents.TransferEvent` |  |
-| [ ] | `/votes/{guildId}` | GET | `DashboardPolls.Votes` |  |
-| [ ] | `/votes/{guildId}/buy` | POST | `DashboardPolls.CreateBuyVote` |  |
-| [ ] | `/votes/{guildId}/new` | POST | `DashboardPolls.CreatePoll` |  |
-| [ ] | `/votes/{guildId}/{pollId:guid}/boost` | POST | `DashboardPolls.BoostPoll` |  |
-| [ ] | `/votes/{guildId}/{pollId:guid}/close` | POST | `DashboardPolls.ClosePoll` |  |
-| [ ] | `/votes/{guildId}/{pollId:guid}/vote` | POST | `DashboardPolls.VotePoll` |  |
+| [x] | `/availability/{guildId}` | GET | `DashboardController.Availability` | `/app/servers/{id}/availability` |
+| [x] | `/availability/{guildId}` | POST | `DashboardController.Save` | `PUT /api/v1/servers/{id}/availability/week`, `…/days/{date}` |
+| [x] | `/availability/{guildId}/dnd` | POST | `DashboardController.AddDoNotDisturb` | `/api/v1/servers/{id}/availability/quiet` |
+| [x] | `/availability/{guildId}/dnd/remove` | POST | `DashboardController.RemoveDoNotDisturb` | `DELETE /api/v1/servers/{id}/availability/quiet/{id}` |
+| [x] | `/availability/{guildId}/voice/apply` | POST | `DashboardVoice.ApplyVoiceSuggestion` | `/api/v1/servers/{id}/availability/voice/suggestion/accept` |
+| [x] | `/availability/{guildId}/voice/dismiss` | POST | `DashboardVoice.DismissVoiceSuggestion` | `/api/v1/servers/{id}/availability/voice/suggestion/dismiss` |
+| [x] | `/availability/{guildId}/voice/work` | POST | `DashboardVoice.AddVoiceWorkHours` | `/api/v1/servers/{id}/availability/voice/work` |
+| [x] | `/availability/{guildId}/voice/work/remove` | POST | `DashboardVoice.RemoveVoiceWorkHours` | `DELETE /api/v1/servers/{id}/availability/voice/work/{id}` |
+| [x] | `/availability/{guildId}/voice/{memberId}` | GET | `DashboardVoice.VoiceHabits` | `/api/v1/servers/{id}/availability/voice` |
+| [x] | `/events/{guildId}` | GET | `DashboardEvents.Events` | `/app/servers/{id}/events` |
+| [x] | `/events/{guildId}/availability` | GET | `DashboardEvents.EventAvailability` | `/api/v1/servers/{id}/availability/board` |
+| [x] | `/events/{guildId}/new` | GET | `DashboardEvents.NewEvent` | `/app/servers/{id}/events/new` |
+| [x] | `/events/{guildId}/new` | POST | `DashboardEvents.CreateEvent` | `/api/v1/servers/{id}/events` |
+| [x] | `/events/{guildId}/{eventId:guid}` | GET | `DashboardEvents.EventDetail` | `/app/servers/{id}/events/{eventId}` |
+| [x] | `/events/{guildId}/{eventId:guid}/cancel` | POST | `DashboardEvents.CancelEvent` | `/api/v1/servers/{id}/events/{eventId}/cancel` |
+| [x] | `/events/{guildId}/{eventId:guid}/confirm` | POST | `DashboardEvents.ConfirmEvent` | `/api/v1/servers/{id}/events/{eventId}/dates/{date}/confirm` |
+| [x] | `/events/{guildId}/{eventId:guid}/confirm-all` | POST | `DashboardEvents.ConfirmEventSeries` | `/api/v1/servers/{id}/events/{eventId}/confirm` |
+| [x] | `/events/{guildId}/{eventId:guid}/respond` | POST | `DashboardEvents.RespondToEvent` | `PUT /api/v1/servers/{id}/events/{eventId}/dates/{date}/answer` |
+| [x] | `/events/{guildId}/{eventId:guid}/transfer` | POST | `DashboardEvents.TransferEvent` | `PUT /api/v1/servers/{id}/events/{eventId}/organizer` |
+| [x] | `/votes/{guildId}` | GET | `DashboardPolls.Votes` | `/app/servers/{id}/votes` |
+| [x] | `/votes/{guildId}/buy` | POST | `DashboardPolls.CreateBuyVote` | `/api/v1/servers/{id}/votes` |
+| [x] | `/votes/{guildId}/new` | POST | `DashboardPolls.CreatePoll` | `/api/v1/servers/{id}/votes` |
+| [x] | `/votes/{guildId}/{pollId:guid}/boost` | POST | `DashboardPolls.BoostPoll` | `PUT /api/v1/servers/{id}/votes/{pollId}/extra` |
+| [x] | `/votes/{guildId}/{pollId:guid}/close` | POST | `DashboardPolls.ClosePoll` | `/api/v1/servers/{id}/votes/{pollId}/end` |
+| [x] | `/votes/{guildId}/{pollId:guid}/vote` | POST | `DashboardPolls.VotePoll` | `PUT /api/v1/servers/{id}/votes/{pollId}/answer` |
 
 ## Groups
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
@@ -6,7 +7,7 @@ import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { AccountMenu } from './AccountMenu';
-import { NavLink } from './NavLink';
+import { NavLink, useIsOpen } from './NavLink';
 import { NoticeBell } from './NoticeBell';
 import { type Area, areasFor } from './nav';
 import { usePins } from './pins';
@@ -38,6 +39,7 @@ export function PhoneBar() {
   const t = useText();
   const { server, session } = useServer();
   const counts = useCounts();
+  const isOpen = useIsOpen();
   const [open, setOpen] = useState<'plan' | 'games' | 'more' | null>(null);
   // What the sheet shows while it slides away.
   const [shown, setShown] = useState<'plan' | 'games' | 'more'>('more');
@@ -86,7 +88,11 @@ export function PhoneBar() {
                 ) : (
                   <button
                     type="button"
-                    className={cn(tab, 'w-full')}
+                    className={cn(
+                      tab,
+                      'w-full',
+                      area.pages.some((page) => isOpen(page.href)) && 'bg-side-active text-side-ink',
+                    )}
                     onClick={() => show(area.key as 'plan' | 'games')}
                   >
                     {inside}
@@ -115,7 +121,7 @@ export function PhoneBar() {
         {shown === 'more' ? (
           <More areas={rest} close={() => setOpen(null)} />
         ) : (
-          <Pages area={all.find((area) => area.key === shown)} />
+          <Pages area={all.find((area) => area.key === shown)} close={() => setOpen(null)} />
         )}
       </Sheet>
     </>
@@ -124,16 +130,16 @@ export function PhoneBar() {
 
 const sheetRow = 'icon-host flex min-h-12 items-center gap-3 rounded-control px-2 text-body hover:bg-hover';
 
-const Pages = ({ area }: { area: Area | undefined }) => {
+const Pages = ({ area, close }: { area: Area | undefined; close: () => void }) => {
   const t = useText();
   return (
     <ul>
       {area?.pages.map((page) => (
         <li key={page.href}>
-          <a href={page.href} className={sheetRow}>
+          <NavLink href={page.href} className={sheetRow} activeClassName="bg-surface-2" onClick={close}>
             <Icon name={page.icon} className="text-text-muted" />
             {t(page.label)}
-          </a>
+          </NavLink>
         </li>
       ))}
     </ul>
@@ -168,10 +174,10 @@ function More({ areas, close }: { areas: Area[]; close: () => void }) {
           <ul>
             {pins.map((pin) => (
               <li key={pin.path}>
-                <a href={pin.path} className={sheetRow} onClick={close}>
+                <AppLink href={pin.path} className={sheetRow} onClick={close}>
                   <Icon name="pin" className="text-text-muted" />
                   {pin.label}
-                </a>
+                </AppLink>
               </li>
             ))}
           </ul>
@@ -180,7 +186,7 @@ function More({ areas, close }: { areas: Area[]; close: () => void }) {
       {areas.map((area) => (
         <section key={area.key}>
           <h3 className="mb-1 text-caption text-text-subtle">{t(area.label)}</h3>
-          <Pages area={area} />
+          <Pages area={area} close={close} />
         </section>
       ))}
     </div>

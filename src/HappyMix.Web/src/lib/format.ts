@@ -1,8 +1,16 @@
 import { useMemo } from 'react';
+import type { DayOfWeek } from '@/api/generated';
 import { type T, useText } from './useText';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 const minute = 60_000;
+
+/** Monday first, as everywhere on the site. */
+export const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+/** The middle of a date (2026-12-24), so that showing it in any time zone keeps the date. */
+export const noon = (date: string) => new Date(`${date}T12:00:00Z`);
+export const addDays = (date: string, days: number) =>
+  new Date(noon(date).getTime() + days * 86_400_000).toISOString().slice(0, 10);
 
 /** Dates, times and numbers in the reader's language and the server's time zone. */
 export function createFormat(t: T, timeZone: string) {
@@ -19,6 +27,9 @@ export function createFormat(t: T, timeZone: string) {
   const hour = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' });
   const capital = (value: string) => value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);
   const number = new Intl.NumberFormat(locale);
+  const shortDate = part({ weekday: 'short', day: 'numeric', month: 'short' });
+  const weekdayOf = (style: 'long' | 'short', at: Date) =>
+    capital(new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(at));
 
   /** Whole days between today and the date, in the server's time zone. */
   const daysAway = (at: string | Date, now: Date) =>
@@ -27,6 +38,18 @@ export function createFormat(t: T, timeZone: string) {
   return {
     time,
     dayMonth,
+    /** Thu, 24 Dec. */
+    shortDate: (at: string | Date) => capital(shortDate(at)),
+    /** The date in the server's time zone, as 2026-12-24. */
+    dateOf: (at: string | Date) => isoDay.format(new Date(at)),
+    /** The name of a weekday, or of a date's (2026-12-24). */
+    weekday: (day: DayOfWeek | string, style: 'long' | 'short' = 'long') => {
+      const index = weekdays.indexOf(day as DayOfWeek);
+      return weekdayOf(style, index < 0 ? noon(day) : new Date(Date.UTC(2024, 0, index + 1)));
+    },
+    /** Minutes of a day as 09:30; 24:00 is the end of the day. */
+    minutes: (value: number) =>
+      `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`,
     fullDay: (at: Date) => capital(fullDay(at)),
     hourNow: (now = new Date()) => Number(hour.format(now)),
     daysAway: (at: string | Date, now = new Date()) => daysAway(at, now),

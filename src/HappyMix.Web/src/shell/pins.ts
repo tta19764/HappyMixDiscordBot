@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { PinnedPage } from '@/api/generated';
 import { savePins } from '@/api/generated';
+import { newAddress } from '@/lib/address';
 import { useText } from '@/lib/useText';
 import { useServer } from './ServerContext';
 
@@ -11,7 +12,8 @@ export function usePins() {
   const { server, queries } = useServer();
   const cache = useQueryClient();
   const { data } = useQuery(queries.pins);
-  const pins = data ?? [];
+  // A page pinned before it moved is still the same page.
+  const pins = (data ?? []).map((pin) => ({ ...pin, path: newAddress(pin.path) }));
   const { queryKey } = queries.pins;
   const { mutate } = useMutation({
     mutationFn: (body: PinnedPage[]) => savePins({ path: { guildId: server.id }, body, throwOnError: true }),
@@ -31,7 +33,7 @@ export function usePins() {
     isPinned,
     toggle: (pin: PinnedPage) => {
       // Saving replaces the whole list, so not before it is here.
-      if (data) mutate(isPinned(pin.path) ? data.filter((item) => item.path !== pin.path) : [...data, pin]);
+      if (data) mutate(isPinned(pin.path) ? pins.filter((item) => item.path !== pin.path) : [...pins, pin]);
     },
   };
 }

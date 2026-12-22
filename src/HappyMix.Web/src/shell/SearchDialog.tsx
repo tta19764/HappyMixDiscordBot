@@ -6,6 +6,7 @@ import { type ReactNode, useState } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { routeOf } from '@/lib/address';
 import { cn } from '@/lib/cn';
 import { schemes, setTheme, shownBase } from '@/lib/theme';
 import { useText } from '@/lib/useText';
@@ -49,7 +50,8 @@ function Results({ close }: { close: () => void }) {
 
   const go = (href: string) => {
     close();
-    if (href === homeHref(server.id)) void navigate({ to: '/servers/$serverId', params: { serverId: server.id } });
+    const route = routeOf(href);
+    if (route) void navigate({ to: route.to as '/', search: route.search as never });
     else location.assign(href);
   };
   const pages = areasFor(server.id, server.administrator, session.botOwner).flatMap((area) =>

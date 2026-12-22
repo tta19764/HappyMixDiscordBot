@@ -1,12 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import type { AreaKey } from './nav';
+import type { AreaKey, Page } from './nav';
 import { useServer } from './ServerContext';
 
-/** The numbers next to the menu's areas. */
+/** The numbers next to the menu's areas and pages. */
 export function useCounts() {
-  const { data } = useQuery(useServer().queries.navigation);
+  const { queries } = useServer();
+  const { data } = useQuery(queries.navigation);
+  const { data: needs } = useQuery(queries.needs);
   return {
     coins: data?.coins ?? null,
+    events: needs?.invitations.length ?? 0,
+    votes: needs?.votes.length ?? 0,
     of: (area: AreaKey) => (data && (area === 'plan' || area === 'groups' || area === 'admin') ? data[area] : 0),
+    ofPage: ({ icon }: Page) => (icon === 'events' || icon === 'votes' ? (needs?.[iconNeeds[icon]].length ?? 0) : 0),
   };
 }
+
+const iconNeeds = { events: 'invitations', votes: 'votes' } as const;

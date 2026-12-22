@@ -282,6 +282,291 @@
   <data name="App_BackHome" xml:space="preserve"><value>Back to Home</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Everything on Home is hidden.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>It’s quiet here. Plan something for the evening?</value></data>
+  <data name="App_Plan_Days" xml:space="preserve"><value>Days</value></data>
+  <data name="App_Plan_FindPeople" xml:space="preserve"><value>Find a member</value></data>
+  <data name="App_Plan_From" xml:space="preserve"><value>From</value></data>
+  <data name="App_Plan_To" xml:space="preserve"><value>To</value></data>
+  <data name="App_Plan_MoreOptions" xml:space="preserve"><value>More options</value></data>
+  <data name="App_Plan_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="App_Plan_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="App_Plan_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="App_Plan_Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="App_Plan_You" xml:space="preserve"><value>you</value></data>
+  <data name="App_Ev_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ev_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="App_Ev_ImGoing" xml:space="preserve"><value>I’m going</value></data>
+  <data name="App_Ev_IOrganize" xml:space="preserve"><value>I organize</value></data>
+  <data name="App_Ev_Show" xml:space="preserve"><value>Show</value></data>
+  <data name="App_Ev_WholeWeek" xml:space="preserve"><value>Show the whole week</value></data>
+  <data name="App_Ev_EmptyTitle" xml:space="preserve"><value>No events yet</value></data>
+  <data name="App_Ev_EmptyBody" xml:space="preserve"><value>Start one, and HappyMix asks everyone in Discord who is coming.</value></data>
+  <data name="App_Ev_NothingTitle" xml:space="preserve"><value>Nothing here</value></data>
+  <data name="App_Ev_NothingBody" xml:space="preserve"><value>No events match. Choose another day or start one.</value></data>
+  <data name="App_Ev_Daily" xml:space="preserve"><value>Every day</value></data>
+  <data name="App_Ev_Weekly" xml:space="preserve"><value>Every week</value></data>
+  <data name="App_Ev_GoingOf" xml:space="preserve"><value>{0} of {1} going</value></data>
+  <data name="App_Ev_Canceled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="App_Ev_Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="App_Ev_NotConfirmed" xml:space="preserve"><value>Not confirmed yet</value></data>
+  <data name="App_Ev_YouOrganize" xml:space="preserve"><value>You organize</value></data>
+  <data name="App_Ev_Answer" xml:space="preserve"><value>Your answer</value></data>
+  <data name="App_Ev_AllEvents" xml:space="preserve"><value>All events</value></data>
+  <data name="App_Ev_ByYou" xml:space="preserve"><value>Organized by you.</value></data>
+  <data name="App_Ev_By" xml:space="preserve"><value>Organized by {0}.</value></data>
+  <data name="App_Ev_AreYouComing" xml:space="preserve"><value>Are you coming?</value></data>
+  <data name="App_Ev_YoureGoing" xml:space="preserve"><value>You’re going</value></data>
+  <data name="App_Ev_YouCant" xml:space="preserve"><value>You can’t make it</value></data>
+  <data name="App_Ev_GoingAll" xml:space="preserve"><value>Going on all dates</value></data>
+  <data name="App_Ev_CantAll" xml:space="preserve"><value>Can’t on any date</value></data>
+  <data name="App_Ev_Going" xml:space="preserve"><value>Going</value></data>
+  <data name="App_Ev_NoAnswer" xml:space="preserve"><value>No answer yet</value></data>
+  <data name="App_Ev_Cant" xml:space="preserve"><value>Can’t</value></data>
+  <data name="App_Ev_Organizer" xml:space="preserve"><value>Organizer</value></data>
+  <data name="App_Ev_Withdrew" xml:space="preserve"><value>Said yes, then no</value></data>
+  <data name="App_Ev_WithdrewLate" xml:space="preserve"><value>Cancelled after it was confirmed</value></data>
+  <data name="App_Ev_NotDelivered" xml:space="preserve"><value>Discord didn’t deliver the invitation</value></data>
+  <data name="App_Ev_Notifications" xml:space="preserve"><value>Notifications for this event</value></data>
+  <data name="App_Ev_Dates" xml:space="preserve"><value>Dates</value></data>
+  <data name="App_Ev_Until" xml:space="preserve"><value>until {0}</value></data>
+  <data name="App_Ev_AllDates" xml:space="preserve"><value>Show all {0} dates</value></data>
+  <data name="App_Ev_YouOrganizeThis" xml:space="preserve"><value>You organize this</value></data>
+  <data name="App_Ev_ConfirmHint" xml:space="preserve"><value>Everyone who’s going gets a Discord message.</value></data>
+  <data name="App_Ev_ConfirmedHint" xml:space="preserve"><value>This date is confirmed. You can still cancel it.</value></data>
+  <data name="App_Ev_Confirm" xml:space="preserve"><value>Confirm with {0} of {1} going</value></data>
+  <data name="App_Ev_ConfirmAll" xml:space="preserve"><value>Confirm all dates ({0})</value></data>
+  <data name="App_Ev_HandOver" xml:space="preserve"><value>Hand over to someone</value></data>
+  <data name="App_Ev_HandOverBody" xml:space="preserve"><value>They become the organizer. You stay invited and going.</value></data>
+  <data name="App_Ev_HandOverTo" xml:space="preserve"><value>Hand over to {0}</value></data>
+  <data name="App_Ev_Cancel" xml:space="preserve"><value>Cancel the event</value></data>
+  <data name="App_Ev_CancelMore" xml:space="preserve"><value>Cancel the event…</value></data>
+  <data name="App_Ev_CancelDate" xml:space="preserve"><value>Cancel this date</value></data>
+  <data name="App_Ev_CancelDateMore" xml:space="preserve"><value>Cancel…</value></data>
+  <data name="App_Ev_CancelAll" xml:space="preserve"><value>Cancel all dates</value></data>
+  <data name="App_Ev_CancelTitle" xml:space="preserve"><value>Cancel the event?</value></data>
+  <data name="App_Ev_CancelDateTitle" xml:space="preserve"><value>Cancel this date?</value></data>
+  <data name="App_Ev_CancelBody" xml:space="preserve"><value>Everyone who’s going gets a Discord message. This can’t be undone.</value></data>
+  <data name="App_Ev_CancelDateBody" xml:space="preserve"><value>Everyone who’s going gets a Discord message. The other dates stay unless you cancel all of them. This can’t be undone.</value></data>
+  <data name="App_Ev_Keep" xml:space="preserve"><value>Keep it</value></data>
+  <data name="App_Ev_DoneGoing" xml:space="preserve"><value>You’re going to “{0}”.</value></data>
+  <data name="App_Ev_DoneCant" xml:space="preserve"><value>You can’t make it to “{0}”.</value></data>
+  <data name="App_Ev_DoneAllGoing" xml:space="preserve"><value>You’re going on all dates.</value></data>
+  <data name="App_Ev_DoneAllCant" xml:space="preserve"><value>You can’t make it on any date.</value></data>
+  <data name="App_Ev_DoneConfirm" xml:space="preserve"><value>Confirmed. People who’re going get a message.</value></data>
+  <data name="App_Ev_DoneConfirmAll" xml:space="preserve"><value>All dates confirmed.</value></data>
+  <data name="App_Ev_DoneCancel" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="App_Ev_DoneCancelAll" xml:space="preserve"><value>All dates cancelled.</value></data>
+  <data name="App_Ev_DoneHandOver" xml:space="preserve"><value>{0} organizes it now.</value></data>
+  <data name="App_New_Who" xml:space="preserve"><value>Who</value></data>
+  <data name="App_New_When" xml:space="preserve"><value>When</value></data>
+  <data name="App_New_What" xml:space="preserve"><value>What</value></data>
+  <data name="App_New_WhoTitle" xml:space="preserve"><value>Who’s invited?</value></data>
+  <data name="App_New_WhenTitle" xml:space="preserve"><value>When?</value></data>
+  <data name="App_New_WhatTitle" xml:space="preserve"><value>What is it?</value></data>
+  <data name="App_New_Group" xml:space="preserve"><value>A group</value></data>
+  <data name="App_New_People" xml:space="preserve"><value>People I pick</value></data>
+  <data name="App_New_NoGroups" xml:space="preserve"><value>You’re not in a group yet. Pick people instead.</value></data>
+  <data name="App_New_OtherDate" xml:space="preserve"><value>Another date</value></data>
+  <data name="App_New_FreeTitle" xml:space="preserve"><value>Who’s free, hour by hour</value></data>
+  <data name="App_New_Drag" xml:space="preserve"><value>Drag to pick the time</value></data>
+  <data name="App_New_FreeAt" xml:space="preserve"><value>{0}: {1} of {2} free</value></data>
+  <data name="App_New_FreeAll" xml:space="preserve"><value>{0} of {1} free the whole time</value></data>
+  <data name="App_New_NextDay" xml:space="preserve"><value>It ends on the next day.</value></data>
+  <data name="App_New_Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="App_New_Once" xml:space="preserve"><value>Once</value></data>
+  <data name="App_New_HowLong" xml:space="preserve"><value>For how long</value></data>
+  <data name="App_New_ForWeeks_one" xml:space="preserve"><value>for {0} week</value></data>
+  <data name="App_New_ForWeeks_few" xml:space="preserve"><value>for {0} weeks</value></data>
+  <data name="App_New_ForWeeks_many" xml:space="preserve"><value>for {0} weeks</value></data>
+  <data name="App_New_ForWeeks_other" xml:space="preserve"><value>for {0} weeks</value></data>
+  <data name="App_New_Weekdays" xml:space="preserve"><value>Days of the week</value></data>
+  <data name="App_New_TimeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="App_New_TimeZoneHint" xml:space="preserve"><value>Only when the time is meant for another place.</value></data>
+  <data name="App_New_ServerZone" xml:space="preserve"><value>{0} (server)</value></data>
+  <data name="App_New_Title" xml:space="preserve"><value>Title</value></data>
+  <data name="App_New_TitleExample" xml:space="preserve"><value>Thursday scrims</value></data>
+  <data name="App_New_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="App_New_Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="App_New_YourEvent" xml:space="preserve"><value>Your event</value></data>
+  <data name="App_New_Invited_one" xml:space="preserve"><value>{0} invited</value></data>
+  <data name="App_New_Invited_few" xml:space="preserve"><value>{0} invited</value></data>
+  <data name="App_New_Invited_many" xml:space="preserve"><value>{0} invited</value></data>
+  <data name="App_New_Invited_other" xml:space="preserve"><value>{0} invited</value></data>
+  <data name="App_New_AllFree" xml:space="preserve"><value>Everyone is free the whole time.</value></data>
+  <data name="App_New_NotFree" xml:space="preserve"><value>Not free the whole time: {0}.</value></data>
+  <data name="App_New_NothingYet" xml:space="preserve"><value>Nothing is sent before the last button.</value></data>
+  <data name="App_New_Create_one" xml:space="preserve"><value>Create and invite {0}</value></data>
+  <data name="App_New_Create_few" xml:space="preserve"><value>Create and invite {0}</value></data>
+  <data name="App_New_Create_many" xml:space="preserve"><value>Create and invite {0}</value></data>
+  <data name="App_New_Create_other" xml:space="preserve"><value>Create and invite {0}</value></data>
+  <data name="App_New_Done_one" xml:space="preserve"><value>Event created, {0} person invited.</value></data>
+  <data name="App_New_Done_few" xml:space="preserve"><value>Event created, {0} people invited.</value></data>
+  <data name="App_New_Done_many" xml:space="preserve"><value>Event created, {0} people invited.</value></data>
+  <data name="App_New_Done_other" xml:space="preserve"><value>Event created, {0} people invited.</value></data>
+  <data name="App_Vote_Start" xml:space="preserve"><value>Start a vote</value></data>
+  <data name="App_Vote_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="App_Vote_Results" xml:space="preserve"><value>Results</value></data>
+  <data name="App_Vote_EmptyTitle" xml:space="preserve"><value>No votes are running</value></data>
+  <data name="App_Vote_EmptyBody" xml:space="preserve"><value>Ask what to play, what to watch or who buys a game.</value></data>
+  <data name="App_Vote_NoResults" xml:space="preserve"><value>No results yet</value></data>
+  <data name="App_Vote_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Vote_ByYou" xml:space="preserve"><value>you</value></data>
+  <data name="App_Vote_WhoBy" xml:space="preserve"><value>{0}, by {1}.</value></data>
+  <data name="App_Vote_One" xml:space="preserve"><value>Choose one.</value></data>
+  <data name="App_Vote_Several" xml:space="preserve"><value>Choose several.</value></data>
+  <data name="App_Vote_About" xml:space="preserve"><value>About it</value></data>
+  <data name="App_Vote_InDiscord" xml:space="preserve"><value>Vote in Discord</value></data>
+  <data name="App_Vote_OpenDiscord" xml:space="preserve"><value>Open in Discord</value></data>
+  <data name="App_Vote_Done" xml:space="preserve"><value>You voted for “{0}”.</value></data>
+  <data name="App_Vote_TakenBack" xml:space="preserve"><value>Vote taken back.</value></data>
+  <data name="App_Vote_End" xml:space="preserve"><value>End now</value></data>
+  <data name="App_Vote_EndTitle" xml:space="preserve"><value>End the vote now?</value></data>
+  <data name="App_Vote_EndBody" xml:space="preserve"><value>Nobody can vote after that, and the result is final.</value></data>
+  <data name="App_Vote_KeepOpen" xml:space="preserve"><value>Keep it open</value></data>
+  <data name="App_Vote_DoneEnd" xml:space="preserve"><value>The vote has ended.</value></data>
+  <data name="App_Vote_DoneStart" xml:space="preserve"><value>Vote started.</value></data>
+  <data name="App_Vote_ExtraHint" xml:space="preserve"><value>Coin vote: extra votes count for your choice.</value></data>
+  <data name="App_Vote_ExtraHave_one" xml:space="preserve"><value>You have {0} extra vote.</value></data>
+  <data name="App_Vote_ExtraHave_few" xml:space="preserve"><value>You have {0} extra votes.</value></data>
+  <data name="App_Vote_ExtraHave_many" xml:space="preserve"><value>You have {0} extra votes.</value></data>
+  <data name="App_Vote_ExtraHave_other" xml:space="preserve"><value>You have {0} extra votes.</value></data>
+  <data name="App_Vote_ExtraMost" xml:space="preserve"><value>The most possible</value></data>
+  <data name="App_Vote_ExtraBuy_one" xml:space="preserve"><value>Add a vote for {0} coin</value></data>
+  <data name="App_Vote_ExtraBuy_few" xml:space="preserve"><value>Add a vote for {0} coins</value></data>
+  <data name="App_Vote_ExtraBuy_many" xml:space="preserve"><value>Add a vote for {0} coins</value></data>
+  <data name="App_Vote_ExtraBuy_other" xml:space="preserve"><value>Add a vote for {0} coins</value></data>
+  <data name="App_Vote_DoneExtra" xml:space="preserve"><value>Extra vote added.</value></data>
+  <data name="App_Vote_Balance_one" xml:space="preserve"><value>You have {0} coin.</value></data>
+  <data name="App_Vote_Balance_few" xml:space="preserve"><value>You have {0} coins.</value></data>
+  <data name="App_Vote_Balance_many" xml:space="preserve"><value>You have {0} coins.</value></data>
+  <data name="App_Vote_Balance_other" xml:space="preserve"><value>You have {0} coins.</value></data>
+  <data name="App_Vote_NobodyVoted" xml:space="preserve"><value>Nobody voted</value></data>
+  <data name="App_Vote_Won" xml:space="preserve"><value>{0} won, votes: {1}</value></data>
+  <data name="App_Vote_Tie" xml:space="preserve"><value>A tie: {0}, votes each: {1}</value></data>
+  <data name="App_Vote_StartedBy" xml:space="preserve"><value>Started by {0}.</value></data>
+  <data name="App_Start_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Start_Choice" xml:space="preserve"><value>Pick an option</value></data>
+  <data name="App_Start_ChoiceHint" xml:space="preserve"><value>People choose between what you list</value></data>
+  <data name="App_Start_Play" xml:space="preserve"><value>Will you play?</value></data>
+  <data name="App_Start_PlayHint" xml:space="preserve"><value>Playing, maybe or not playing</value></data>
+  <data name="App_Start_Buy" xml:space="preserve"><value>Will you buy?</value></data>
+  <data name="App_Start_BuyHint" xml:space="preserve"><value>Ready, willing, have it or not buying</value></data>
+  <data name="App_Start_Question" xml:space="preserve"><value>Question</value></data>
+  <data name="App_Start_QuestionExample" xml:space="preserve"><value>What are we playing?</value></data>
+  <data name="App_Start_Options" xml:space="preserve"><value>Options</value></data>
+  <data name="App_Start_Option" xml:space="preserve"><value>Option {0}</value></data>
+  <data name="App_Start_OptionHint" xml:space="preserve"><value>A title or a Steam link</value></data>
+  <data name="App_Start_AddOption" xml:space="preserve"><value>Add an option</value></data>
+  <data name="App_Start_RemoveOption" xml:space="preserve"><value>Remove option {0}</value></data>
+  <data name="App_Start_GameName" xml:space="preserve"><value>Game</value></data>
+  <data name="App_Start_GameExample" xml:space="preserve"><value>A name or a Steam link</value></data>
+  <data name="App_Start_Suggestions" xml:space="preserve"><value>Suggestions</value></data>
+  <data name="App_Start_Wanted_one" xml:space="preserve"><value>{0} member wants to play it</value></data>
+  <data name="App_Start_Wanted_few" xml:space="preserve"><value>{0} members want to play it</value></data>
+  <data name="App_Start_Wanted_many" xml:space="preserve"><value>{0} members want to play it</value></data>
+  <data name="App_Start_Wanted_other" xml:space="preserve"><value>{0} members want to play it</value></data>
+  <data name="App_Start_Find" xml:space="preserve"><value>Find a title with a picture</value></data>
+  <data name="App_Start_FindTitle" xml:space="preserve"><value>Search for a title</value></data>
+  <data name="App_Start_Game" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Start_Film" xml:space="preserve"><value>Films</value></data>
+  <data name="App_Start_Series" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Start_Anime" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Start_Who" xml:space="preserve"><value>Who votes</value></data>
+  <data name="App_Start_Everyone" xml:space="preserve"><value>Everyone on the server</value></data>
+  <data name="App_Start_Chosen" xml:space="preserve"><value>People I choose</value></data>
+  <data name="App_Start_Ends" xml:space="preserve"><value>Voting ends</value></data>
+  <data name="App_Start_InHours_one" xml:space="preserve"><value>in {0} hour</value></data>
+  <data name="App_Start_InHours_few" xml:space="preserve"><value>in {0} hours</value></data>
+  <data name="App_Start_InHours_many" xml:space="preserve"><value>in {0} hours</value></data>
+  <data name="App_Start_InHours_other" xml:space="preserve"><value>in {0} hours</value></data>
+  <data name="App_Start_InDays_one" xml:space="preserve"><value>in {0} day</value></data>
+  <data name="App_Start_InDays_few" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Start_InDays_many" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Start_InDays_other" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Start_Several" xml:space="preserve"><value>Allow several choices</value></data>
+  <data name="App_Start_Coins" xml:space="preserve"><value>Coin vote</value></data>
+  <data name="App_Start_CoinsHint" xml:space="preserve"><value>People can buy extra votes with coins</value></data>
+  <data name="App_Start_PostIn" xml:space="preserve"><value>Also post it in {0}</value></data>
+  <data name="App_Start_Channel" xml:space="preserve"><value>Also post it in Discord</value></data>
+  <data name="App_Start_NoChannel" xml:space="preserve"><value>Don’t post</value></data>
+  <data name="App_Start_Private" xml:space="preserve"><value>Only the people you choose see this vote.</value></data>
+  <data name="App_Start_Go" xml:space="preserve"><value>Start the vote</value></data>
+  <data name="App_Hours_UsualWeek" xml:space="preserve"><value>Usual week</value></data>
+  <data name="App_Hours_ThisWeek" xml:space="preserve"><value>This week</value></data>
+  <data name="App_Hours_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Hours_Brush" xml:space="preserve"><value>What to paint</value></data>
+  <data name="App_Hours_Free" xml:space="preserve"><value>Free</value></data>
+  <data name="App_Hours_Maybe" xml:space="preserve"><value>Maybe</value></data>
+  <data name="App_Hours_Quiet" xml:space="preserve"><value>Do not disturb</value></data>
+  <data name="App_Hours_QuietLong" xml:space="preserve"><value>Do not disturb: no messages from HappyMix</value></data>
+  <data name="App_Hours_Guess" xml:space="preserve"><value>Usually in voice (a guess)</value></data>
+  <data name="App_Hours_Event" xml:space="preserve"><value>Event</value></data>
+  <data name="App_Hours_Busy" xml:space="preserve"><value>Busy with an event</value></data>
+  <data name="App_Hours_Erase" xml:space="preserve"><value>Erase</value></data>
+  <data name="App_Hours_None" xml:space="preserve"><value>No hours</value></data>
+  <data name="App_Hours_NoneThisDay" xml:space="preserve"><value>No hours on this day.</value></data>
+  <data name="App_Hours_Edit" xml:space="preserve"><value>Edit the times</value></data>
+  <data name="App_Hours_Every" xml:space="preserve"><value>{0}, every week</value></data>
+  <data name="App_Hours_EveryHint" xml:space="preserve"><value>Repeats every week.</value></data>
+  <data name="App_Hours_OnlyDate" xml:space="preserve"><value>Only for this date.</value></data>
+  <data name="App_Hours_AsUsual" xml:space="preserve"><value>As usual</value></data>
+  <data name="App_Hours_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="App_Hours_Reset" xml:space="preserve"><value>Back to the usual day</value></data>
+  <data name="App_Hours_DoneReset" xml:space="preserve"><value>The day is back to usual.</value></data>
+  <data name="App_Hours_QuietStays" xml:space="preserve"><value>Saved. Do not disturb from your usual week stays on.</value></data>
+  <data name="App_Hours_Zone" xml:space="preserve"><value>Times in {0}</value></data>
+  <data name="App_Hours_PaintHint" xml:space="preserve"><value>Paint with the mouse, or use the pencil for exact times.</value></data>
+  <data name="App_Hours_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Hours_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Hours_Add" xml:space="preserve"><value>Add hours</value></data>
+  <data name="App_Hours_MidnightHint" xml:space="preserve"><value>00:00 at the end means midnight. Add hours after midnight to the next day.</value></data>
+  <data name="App_Hours_CopyTo" xml:space="preserve"><value>Copy to</value></data>
+  <data name="App_Quiet_Title" xml:space="preserve"><value>Do not disturb for longer</value></data>
+  <data name="App_Quiet_Hint" xml:space="preserve"><value>For a trip or exams. HappyMix keeps messages for you until it ends. It counts on every server.</value></data>
+  <data name="App_Quiet_First" xml:space="preserve"><value>First day</value></data>
+  <data name="App_Quiet_Last" xml:space="preserve"><value>Last day</value></data>
+  <data name="App_Quiet_Whole" xml:space="preserve"><value>Whole days</value></data>
+  <data name="App_Quiet_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="App_Quiet_Removed" xml:space="preserve"><value>Removed.</value></data>
+  <data name="App_Quiet_Until" xml:space="preserve"><value>Do not disturb is on until {0}, {1}.</value></data>
+  <data name="App_Quiet_Held_one" xml:space="preserve"><value>{0} message is waiting.</value></data>
+  <data name="App_Quiet_Held_few" xml:space="preserve"><value>{0} messages are waiting.</value></data>
+  <data name="App_Quiet_Held_many" xml:space="preserve"><value>{0} messages are waiting.</value></data>
+  <data name="App_Quiet_Held_other" xml:space="preserve"><value>{0} messages are waiting.</value></data>
+  <data name="App_Board_Best" xml:space="preserve"><value>Most people are free at {0}: {1}</value></data>
+  <data name="App_Board_NobodyLeft" xml:space="preserve"><value>Nobody is free later this day</value></data>
+  <data name="App_Board_Plan" xml:space="preserve"><value>Plan an event at {0}</value></data>
+  <data name="App_Board_VoiceOf" xml:space="preserve"><value>{0}: usual time in voice</value></data>
+  <data name="App_Board_Hint" xml:space="preserve"><value>Click an hour to plan an event then, or a name to see when they’re usually in voice.</value></data>
+  <data name="App_Board_NoHours_one" xml:space="preserve"><value>{0} member has no hours on this day.</value></data>
+  <data name="App_Board_NoHours_few" xml:space="preserve"><value>{0} members have no hours on this day.</value></data>
+  <data name="App_Board_NoHours_many" xml:space="preserve"><value>{0} members have no hours on this day.</value></data>
+  <data name="App_Board_NoHours_other" xml:space="preserve"><value>{0} members have no hours on this day.</value></data>
+  <data name="App_Board_EmptyTitle" xml:space="preserve"><value>Nobody has hours on this day</value></data>
+  <data name="App_Board_EmptyBody" xml:space="preserve"><value>Add yours in “Usual week”, so others can plan with you.</value></data>
+  <data name="App_Voice_Title" xml:space="preserve"><value>When you’re usually in voice</value></data>
+  <data name="App_Voice_TitleOf" xml:space="preserve"><value>{0}: usual time in voice</value></data>
+  <data name="App_Voice_Collected" xml:space="preserve"><value>Collected over {0} days, {1} hours in voice.</value></data>
+  <data name="App_Voice_Steady" xml:space="preserve"><value>The weeks look alike, so other members can see it too.</value></data>
+  <data name="App_Voice_NotSteady" xml:space="preserve"><value>The weeks differ, so only you and the admins see it.</value></data>
+  <data name="App_Voice_NotEnough" xml:space="preserve"><value>It appears after {0} days and {1} hours in voice. So far: {2} days, {3} hours.</value></data>
+  <data name="App_Voice_NoneYet" xml:space="preserve"><value>There isn’t enough time in voice yet.</value></data>
+  <data name="App_Voice_Privacy" xml:space="preserve"><value>Members see this only once the weeks look alike. Until then just the member and the admins do.</value></data>
+  <data name="App_Voice_Point" xml:space="preserve"><value>Point at an hour, or tap it, to see the time.</value></data>
+  <data name="App_Voice_At" xml:space="preserve"><value>{0}, {1}: about {2} min a week</value></data>
+  <data name="App_Voice_UsualAt" xml:space="preserve"><value>usually in voice at {0}</value></data>
+  <data name="App_Voice_NoUsual" xml:space="preserve"><value>no usual hours</value></data>
+  <data name="App_Voice_Little" xml:space="preserve"><value>A little</value></data>
+  <data name="App_Voice_Whole" xml:space="preserve"><value>The whole hour</value></data>
+  <data name="App_Voice_Usual" xml:space="preserve"><value>Usually in voice</value></data>
+  <data name="App_Voice_SuggestTitle" xml:space="preserve"><value>Take your usual week from voice?</value></data>
+  <data name="App_Voice_SuggestBody" xml:space="preserve"><value>This replaces the free hours you have now.</value></data>
+  <data name="App_Voice_Accept" xml:space="preserve"><value>Update</value></data>
+  <data name="App_Voice_NotNow" xml:space="preserve"><value>Not now</value></data>
+  <data name="App_Voice_DoneAccept" xml:space="preserve"><value>Your usual week is updated.</value></data>
+  <data name="App_Work_Title" xml:space="preserve"><value>I work while in voice</value></data>
+  <data name="App_Work_Hint" xml:space="preserve"><value>In these hours, quiet time alone in voice doesn’t count as free time.</value></data>
+  <data name="App_Work_Add" xml:space="preserve"><value>Add work hours</value></data>
+  <data name="App_Work_Removed" xml:space="preserve"><value>Work hours removed.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

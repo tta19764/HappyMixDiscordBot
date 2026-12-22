@@ -26,8 +26,12 @@ interface Block {
   height: string;
 }
 
+type HomeQuery = {
+  [Key in Exclude<keyof ServerQueries, 'key'>]: ServerQueries[Key] extends (...args: never) => unknown ? never : Key;
+}[Exclude<keyof ServerQueries, 'key'>];
+
 const block = <
-  K extends Exclude<keyof ServerQueries, 'key'>,
+  K extends HomeQuery,
   T = Awaited<ReturnType<Extract<ServerQueries[K]['queryFn'], (...args: never) => unknown>>>,
 >(
   area: Block['area'],

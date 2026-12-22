@@ -15,6 +15,11 @@ import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
 import { HomePage } from './home/HomePage';
 import { useText } from './lib/useText';
+import { AvailabilityPage } from './plan/AvailabilityPage';
+import { EventPage } from './plan/EventPage';
+import { EventsPage } from './plan/EventsPage';
+import { NewEventPage, type NewEventStart } from './plan/NewEventPage';
+import { VotesPage } from './plan/VotesPage';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 
@@ -71,6 +76,36 @@ function ServerPage() {
 
 const home = createRoute({ getParentRoute: () => server, path: '/', component: HomePage });
 
+const date = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined);
+
+const events = createRoute({ getParentRoute: () => server, path: 'events', component: EventsPage });
+const newEvent = createRoute({
+  getParentRoute: () => server,
+  path: 'events/new',
+  validateSearch: (search: Record<string, unknown>): NewEventStart => ({
+    date: date(search.date),
+    from: Number(search.from) >= 0 && Number(search.from) < 1440 ? Math.floor(Number(search.from)) : undefined,
+    groupId: typeof search.groupId === 'string' ? search.groupId : undefined,
+  }),
+  component: () => <NewEventPage start={newEvent.useSearch()} />,
+});
+const event = createRoute({
+  getParentRoute: () => server,
+  path: 'events/$eventId',
+  validateSearch: (search: Record<string, unknown>): { date?: string } => ({ date: date(search.date) }),
+  component: () => {
+    const { eventId } = event.useParams();
+    return <EventPage key={eventId} eventId={eventId} date={event.useSearch().date} />;
+  },
+});
+const votes = createRoute({
+  getParentRoute: () => server,
+  path: 'votes',
+  validateSearch: (search: Record<string, unknown>): { start?: number } => ({ start: search.start ? 1 : undefined }),
+  component: () => <VotesPage start={votes.useSearch().start === 1} />,
+});
+const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
+
 function Message({
   title,
   body,
@@ -124,7 +159,7 @@ function Failed({ retry }: { retry: () => void }) {
 
 export const createAppRouter = (queries: QueryClient) =>
   createRouter({
-    routeTree: root.addChildren([start, server.addChildren([home])]),
+    routeTree: root.addChildren([start, server.addChildren([home, events, newEvent, event, votes, availability])]),
     basepath: '/app',
     context: { queries },
     defaultPreload: 'intent',

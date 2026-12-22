@@ -142,7 +142,8 @@ http://localhost:8080/signin-discord and open http://localhost:8080 directly.
 
 The new dashboard is being built at `/app` next to the current one. It is off by
 default: `Dashboard__NewSite=Owners` opens it to `Dashboard__OwnerIds`, `Everyone`
-to all members.
+to all members. Home and Plan (events, votes, availability) are there so far; other
+pages open in the current dashboard.
 
 After signing in, choose **Server settings** next to your server. The same
 Discord Administrator permission required by /settings is checked for both

@@ -4,8 +4,20 @@ import { serverQueries } from '@/api/queries';
 
 /** Which parts of the page a live message from the bot makes old. */
 const topics: Record<string, string[][]> = {
-  polls: [['home', 'needs'], ['navigation']],
-  events: [['home', 'needs'], ['home', 'next'], ['home', 'groups'], ['navigation']],
+  polls: [['home', 'needs'], ['navigation'], ['plan', 'votes']],
+  events: [
+    ['home', 'needs'],
+    ['home', 'next'],
+    ['home', 'groups'],
+    ['navigation'],
+    ['plan', 'events'],
+    ['plan', 'event'],
+    ['plan', 'hours'],
+  ],
+  availability: [
+    ['home', 'free'],
+    ['plan', 'hours'],
+  ],
   clips: [['home', 'clips']],
   voice: [
     ['home', 'voice'],

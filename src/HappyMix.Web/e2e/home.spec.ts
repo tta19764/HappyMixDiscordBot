@@ -211,7 +211,7 @@ test.describe('on a phone', () => {
     const bar = page.getByRole('navigation', { name: 'Menu' });
     await bar.getByRole('button', { name: /^Plan/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Plan' });
-    await expect(sheet.getByRole('link', { name: 'Events' })).toHaveAttribute('href', `/events/${server}`);
+    await expect(sheet.getByRole('link', { name: 'Events' })).toHaveAttribute('href', `/app/servers/${server}/events`);
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
     await bar.getByRole('button', { name: /^More/ }).click();

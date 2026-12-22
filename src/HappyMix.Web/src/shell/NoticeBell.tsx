@@ -2,6 +2,7 @@ import { Popover } from '@base-ui/react/popover';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { readNotices } from '@/api/generated';
+import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { menuPopup } from '@/components/menu';
@@ -34,11 +35,14 @@ export function NoticeBell({ className }: { className?: string }) {
     mutationFn: () => readNotices({ path: { guildId: server.id }, throwOnError: true }),
     onSuccess: () => cache.invalidateQueries({ queryKey: queries.notices.queryKey }),
   });
+  const [open, setOpen] = useState(false);
   const unread = data?.unread ?? 0;
   const label = unread > 0 ? t.count('Notices_New', unread) : t('Notices');
   return (
     <Popover.Root
+      open={open}
       onOpenChange={(open) => {
+        setOpen(open);
         setFresh(new Set(open ? data?.notices.filter((notice) => notice.unread).map((notice) => notice.id) : []));
         if (open && unread > 0) markRead();
       }}
@@ -65,7 +69,8 @@ export function NoticeBell({ className }: { className?: string }) {
               <ul className="max-h-[60dvh] overflow-y-auto overscroll-contain p-1.5">
                 {data.notices.map((notice) => (
                   <li key={notice.id}>
-                    <a
+                    <AppLink
+                      onClick={() => setOpen(false)}
                       href={notice.url ?? '#'}
                       className="icon-host flex gap-3 rounded-control px-2.5 py-2.5 text-small hover:bg-hover"
                     >
@@ -82,7 +87,7 @@ export function NoticeBell({ className }: { className?: string }) {
                       {fresh.has(notice.id) && (
                         <span className="mt-1.5 size-2 rounded-full bg-warn" title={t('Needs_New')} />
                       )}
-                    </a>
+                    </AppLink>
                   </li>
                 ))}
               </ul>
