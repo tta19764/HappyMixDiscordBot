@@ -1,6 +1,8 @@
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
+using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Bot.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HappyMix.Bot.Web;
@@ -60,11 +62,9 @@ public sealed class ActivityCleanupForm
 
 public sealed partial class DashboardController
 {
-    private const int CleanupLimit = 100;
-
     [HttpGet("/activity/{guildId}")]
     public async Task<IActionResult> Activity(ulong guildId, string? view, string? range, int? idle, [FromServices] IActivityStore activity,
-        [FromServices] TimeProvider time, [FromServices] HappyMix.Bot.Services.NewcomerWatcher newcomers)
+        [FromServices] TimeProvider time, [FromServices] HappyMix.Bot.Services.NewcomerWatcher newcomers, [FromServices] IServerAdministration administration)
     {
         if (await GetAdministratorAsync(guildId) is not { } guild)
             return await ActivityForbiddenAsync(guildId);
@@ -78,7 +78,7 @@ public sealed partial class DashboardController
         var cancel = HttpContext.RequestAborted;
         var memberTotals = (await activity.MembersAsync(guildId, since, cancel)).ToDictionary(total => total.Id);
         var channelTotals = (await activity.ChannelsAsync(guildId, since, cancel)).ToDictionary(total => total.Id);
-        var (allUsers, available) = await GuildUsersAsync(guild, cancel);
+        var (allUsers, available) = await ServerAdministration.UsersAsync(guild, cancel);
         // Temporary members still waiting to leave voice don't count anywhere in the stats.
         var users = allUsers.Where(user => !newcomers.IsTemporary(guildId, user.Id)).ToArray();
 
@@ -87,7 +87,7 @@ public sealed partial class DashboardController
             var total = memberTotals.GetValueOrDefault(user.Id);
             return new MemberActivityRow(user.Id, user.DisplayName, user.Username, user.GetDisplayAvatarUrl(size: 64), user.JoinedAt,
                 total?.VoiceSeconds ?? 0, total?.Messages ?? 0, total?.LastSeen, user.IsBot,
-                Protected: user.Id == guild.OwnerId || user.GuildPermissions.Administrator, MutedSeconds: total?.MutedSeconds ?? 0);
+                Protected: ServerAdministration.Protected(guild, user), MutedSeconds: total?.MutedSeconds ?? 0);
         }).ToList();
         var known = members.Select(member => member.Id).ToHashSet();
         // Without the member list, rows come from tracked activity only (names fall back to the bot's cache).
@@ -99,18 +99,14 @@ public sealed partial class DashboardController
                     user?.JoinedAt, total.VoiceSeconds, total.Messages, total.LastSeen, user?.IsBot ?? false, Protected: true, total.MutedSeconds);
             }));
 
-        var channels = guild.Channels.Where(channel => channel is (SocketVoiceChannel or SocketTextChannel or SocketForumChannel) and not SocketThreadChannel)
+        var channels = guild.Channels.Where(ServerAdministration.Listed)
             .Select(channel =>
             {
                 var total = channelTotals.GetValueOrDefault(channel.Id);
-                string kind = channel switch { SocketStageChannel or SocketVoiceChannel => "voice", SocketForumChannel => "forum", _ => "text" };
                 string? category = (channel as INestedChannel)?.CategoryId is { } parent ? guild.GetCategoryChannel(parent)?.Name : null;
                 int inVoice = channel is SocketVoiceChannel voice ? voice.ConnectedUsers.Count : 0;
-                // Channels the server relies on are kept out of cleanup: rules, system, AFK, updates and widget channels.
-                bool important = channel.Id == guild.SystemChannel?.Id || channel.Id == guild.RulesChannel?.Id || channel.Id == guild.AFKChannel?.Id
-                    || channel.Id == guild.PublicUpdatesChannel?.Id || channel.Id == guild.WidgetChannel?.Id || channel.Id == guild.SafetyAlertsChannel?.Id;
-                return new ChannelActivityRow(channel.Id, channel.Name, kind, category, channel.CreatedAt, total?.VoiceSeconds ?? 0, total?.Messages ?? 0,
-                    total?.LastSeen, inVoice, important);
+                return new ChannelActivityRow(channel.Id, channel.Name, ServerAdministration.Kind(channel), category, channel.CreatedAt, total?.VoiceSeconds ?? 0, total?.Messages ?? 0,
+                    total?.LastSeen, inVoice, ServerAdministration.Important(guild, channel.Id));
             }).ToList();
 
         if (view == "cleanup")
@@ -118,7 +114,7 @@ public sealed partial class DashboardController
             // Tracking only knows messages since it started; Discord's newest message fills the gap for quiet-looking channels.
             var idleBefore = now.AddDays(-idleDays);
             var quiet = channels.Where(channel => channel.LastSeen is null || channel.LastSeen < idleBefore).Select(channel => channel.Id).ToArray();
-            var newest = await LastMessagesAsync(guild, quiet, cancel);
+            var newest = await administration.LastMessagesAsync(guildId, quiet, cancel);
             channels = channels.Select(channel => newest.GetValueOrDefault(channel.Id) is var at && at != default && (channel.LastSeen is null || at > channel.LastSeen)
                 ? channel with { LastSeen = at } : channel).ToList();
         }
@@ -132,105 +128,25 @@ public sealed partial class DashboardController
             members, channels, days, available, banner));
     }
 
-    /// <summary>Kicks the chosen inactive members. The list is checked again here, so a stale page can't remove someone active.</summary>
+    /// <summary>Kicks the chosen inactive members. The list is checked again, so a stale page can't remove someone active.</summary>
     [HttpPost("/activity/{guildId}/kick")]
-    public async Task<IActionResult> KickInactive(ulong guildId, ActivityCleanupForm form, [FromServices] IActivityStore activity, [FromServices] TimeProvider time, [FromServices] ILogger<DashboardController> log)
-    {
-        if (await GetAdministratorAsync(guildId) is not { } guild || await GetDiscordMemberAsync(guildId) is not { } admin)
-            return StatusCode(StatusCodes.Status403Forbidden);
-        int idle = ActivityPage.IdleChoices.Contains(form.Idle) ? form.Idle : 30;
-        var idleBefore = time.GetUtcNow().AddDays(-idle);
-        var seen = (await activity.MembersAsync(guildId, null, HttpContext.RequestAborted)).ToDictionary(total => total.Id, total => total.LastSeen);
-        int removed = 0, failed = 0;
-        foreach (ulong id in form.Ids.Distinct().Take(CleanupLimit))
-        {
-            IGuildUser? user = guild.GetUser(id) ?? await ((IGuild)guild).GetUserAsync(id, CacheMode.AllowDownload);
-            if (user is null || user.IsBot || user.Id == guild.OwnerId || user.GuildPermissions.Administrator
-                || user.JoinedAt >= idleBefore || seen.GetValueOrDefault(id) >= idleBefore)
-            {
-                failed++;
-                continue;
-            }
-            try
-            {
-                await user.KickAsync($"Inactive for {idle} days · HappyMix dashboard, by {admin.Username}");
-                removed++;
-            }
-            catch (Discord.Net.HttpException)
-            {
-                failed++;
-            }
-        }
-        LogCleanup(log, guildId, admin.Id, "members", removed, failed);
-        ActivityResult(text["Activity_Kicked", removed].Value, failed);
-        return Redirect($"/activity/{guildId}?view=cleanup&idle={idle}");
-    }
+    public Task<IActionResult> KickInactive(ulong guildId, ActivityCleanupForm form, [FromServices] IServerAdministration administration) =>
+        CleanUpAsync(guildId, form, "Activity_Kicked", administration.KickInactiveAsync);
 
     /// <summary>Deletes the chosen inactive channels, after checking again that they're still quiet and not needed by the server.</summary>
     [HttpPost("/activity/{guildId}/delete-channels")]
-    public async Task<IActionResult> DeleteInactiveChannels(ulong guildId, ActivityCleanupForm form, [FromServices] IActivityStore activity,
-        [FromServices] TimeProvider time, [FromServices] ILogger<DashboardController> log)
+    public Task<IActionResult> DeleteInactiveChannels(ulong guildId, ActivityCleanupForm form, [FromServices] IServerAdministration administration) =>
+        CleanUpAsync(guildId, form, "Activity_Deleted", administration.DeleteQuietChannelsAsync);
+
+    private async Task<IActionResult> CleanUpAsync(ulong guildId, ActivityCleanupForm form, string done,
+        Func<ulong, ulong, IReadOnlyCollection<ulong>, int, CancellationToken, Task<CleanupResult>> clean)
     {
-        if (await GetAdministratorAsync(guildId) is not { } guild || await GetDiscordMemberAsync(guildId) is not { } admin)
+        if (await GetAdministratorAsync(guildId) is null || await GetDiscordMemberAsync(guildId) is not { } admin)
             return StatusCode(StatusCodes.Status403Forbidden);
         int idle = ActivityPage.IdleChoices.Contains(form.Idle) ? form.Idle : 30;
-        var idleBefore = time.GetUtcNow().AddDays(-idle);
-        var seen = (await activity.ChannelsAsync(guildId, null, HttpContext.RequestAborted)).ToDictionary(total => total.Id, total => total.LastSeen);
-        foreach (var (id, at) in await LastMessagesAsync(guild, form.Ids.Distinct().Take(CleanupLimit).ToArray(), HttpContext.RequestAborted))
-            if (seen.GetValueOrDefault(id) is not { } tracked || at > tracked)
-                seen[id] = at;
-        var deleted = new List<ulong>();
-        int failed = 0;
-        foreach (ulong id in form.Ids.Distinct().Take(CleanupLimit))
-        {
-            var channel = guild.GetChannel(id);
-            bool important = id == guild.SystemChannel?.Id || id == guild.RulesChannel?.Id || id == guild.AFKChannel?.Id
-                || id == guild.PublicUpdatesChannel?.Id || id == guild.WidgetChannel?.Id || id == guild.SafetyAlertsChannel?.Id;
-            if (channel is null or SocketCategoryChannel or SocketThreadChannel || important || channel.CreatedAt >= idleBefore
-                || seen.GetValueOrDefault(id) >= idleBefore || channel is SocketVoiceChannel { ConnectedUsers.Count: > 0 })
-            {
-                failed++;
-                continue;
-            }
-            try
-            {
-                await channel.DeleteAsync(new RequestOptions { AuditLogReason = $"Inactive for {idle} days · HappyMix dashboard, by {admin.Username}" });
-                deleted.Add(id);
-            }
-            catch (Discord.Net.HttpException)
-            {
-                failed++;
-            }
-        }
-        await activity.ForgetChannelsAsync(guildId, deleted, HttpContext.RequestAborted);
-        LogCleanup(log, guildId, admin.Id, "channels", deleted.Count, failed);
-        ActivityResult(text["Activity_Deleted", deleted.Count].Value, failed);
+        var result = await clean(guildId, admin.Id, form.Ids, idle, HttpContext.RequestAborted);
+        ActivityResult(text[done, result.Removed].Value, result.Skipped);
         return Redirect($"/activity/{guildId}?view=cleanup&idle={idle}");
-    }
-
-    /// <summary>
-    /// When the newest message in each channel was posted, from Discord (any author, bots included). Channels the bot can't
-    /// read are left out; at most 100 channels, 8 at a time.
-    /// </summary>
-    private static async Task<Dictionary<ulong, DateTimeOffset>> LastMessagesAsync(SocketGuild guild, IReadOnlyCollection<ulong> ids,
-        CancellationToken cancellationToken)
-    {
-        var result = new System.Collections.Concurrent.ConcurrentDictionary<ulong, DateTimeOffset>();
-        var channels = ids.Take(CleanupLimit).Select(guild.GetChannel).OfType<SocketTextChannel>().Where(channel => channel is not SocketThreadChannel);
-        await Parallel.ForEachAsync(channels, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cancellationToken }, async (channel, cancel) =>
-        {
-            try
-            {
-                var messages = await channel.GetMessagesAsync(1, options: new RequestOptions { CancelToken = cancel }).FlattenAsync();
-                if (messages.FirstOrDefault() is { } last)
-                    result[channel.Id] = last.Timestamp;
-            }
-            catch (Discord.Net.HttpException)
-            {
-                // No Read Message History here: the tracked activity is all there is.
-            }
-        });
-        return new Dictionary<ulong, DateTimeOffset>(result);
     }
 
     private void ActivityResult(string message, int failed)
@@ -239,29 +155,12 @@ public sealed partial class DashboardController
         TempData["ActivityKind"] = failed > 0 ? "warning" : "success";
     }
 
-    /// <summary>Every member with join date and permissions. Needs the Server Members Intent; without it only the cache is used.</summary>
-    private static async Task<(IReadOnlyList<IGuildUser> Users, bool Available)> GuildUsersAsync(SocketGuild guild, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var users = await ((IGuild)guild).GetUsersAsync(CacheMode.AllowDownload, new RequestOptions { CancelToken = cancellationToken });
-            return (users.ToArray(), true);
-        }
-        catch (Discord.Net.HttpException)
-        {
-            return (guild.Users.ToArray<IGuildUser>(), false);
-        }
-    }
-
     private async Task<IActionResult> ActivityForbiddenAsync(ulong guildId)
     {
         if (await GetDiscordMemberAsync(guildId) is null)
             return NotMember();
         return Forbidden(new ForbiddenPage(text["Logs_AdminsOnly"], text["Activity_AdminsOnlyText"], $"/availability/{guildId}", text["Logs_BackToAvailability"]));
     }
-
-    [LoggerMessage(Level = LogLevel.Information, Message = "Activity cleanup in server {GuildId} by {AdminId}: removed {Removed} {What}, skipped {Failed}")]
-    private static partial void LogCleanup(ILogger logger, ulong guildId, ulong adminId, string what, int removed, int failed);
 }
 
 /// <summary>

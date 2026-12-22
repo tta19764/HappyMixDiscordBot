@@ -32,6 +32,8 @@ internal sealed class ApiFixture : IAsyncDisposable
     private WebApplication app = null!;
 
     public FakeDiscord Discord { get; } = new();
+    public FakeAdministration Administration { get; } = new();
+    public FakeJobs Jobs { get; } = new();
     public ISender Sender => app.Services.GetRequiredService<ISender>();
     public IServiceProvider Services => app.Services;
     public string ContentRoot => folder;
@@ -58,6 +60,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed, NoMatches>();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
+            .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
             .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
             .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(new HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice { In = { [Admin] = 70 } }).AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
@@ -180,6 +183,59 @@ internal sealed class ApiFixture : IAsyncDisposable
         {
             RefreshedPolls.Add(pollId);
             return Task.CompletedTask;
+        }
+    }
+
+    internal sealed class FakeAdministration : IServerAdministration
+    {
+        public static readonly DateTimeOffset LongAgo = new(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        public ServerCensus Census { get; set; } = new([new(Member, LongAgo, false, false), new(Admin, LongAgo, false, true), new(Organizer, DateTimeOffset.UtcNow, false, false), new(9, LongAgo, true, false)],
+            [new(50, "general", "text", "Chat", LongAgo, 0, true), new(51, "old", "text", null, LongAgo, 0, false), new(52, "Lobby", "voice", null, LongAgo, 1, false), new(53, "posted", "text", null, LongAgo, 0, false)], true);
+        public List<(string What, ulong Admin, ulong[] Ids, int Days)> Removed { get; } = [];
+        public List<(ulong User, ulong Admin, NewcomerDecision Decision)> Decisions { get; } = [];
+
+        public Task<ServerCensus> CensusAsync(ulong guildId, CancellationToken cancellationToken = default) => Task.FromResult(Census);
+
+        public Task<IReadOnlyDictionary<ulong, DateTimeOffset>> LastMessagesAsync(ulong guildId, IReadOnlyCollection<ulong> channels, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyDictionary<ulong, DateTimeOffset>>(new Dictionary<ulong, DateTimeOffset> { [51] = LongAgo.AddDays(5), [53] = DateTimeOffset.UtcNow });
+
+        public Task<CleanupResult> KickInactiveAsync(ulong guildId, ulong adminId, IReadOnlyCollection<ulong> members, int idleDays, CancellationToken cancellationToken = default) => Remove("members", adminId, members, idleDays);
+
+        public Task<CleanupResult> DeleteQuietChannelsAsync(ulong guildId, ulong adminId, IReadOnlyCollection<ulong> channels, int idleDays, CancellationToken cancellationToken = default) => Remove("channels", adminId, channels, idleDays);
+
+        public Task<MemberOnDiscord> MemberAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new MemberOnDiscord("user" + userId, LongAgo, LongAgo, [new("Captain", "#ff0000")], null, [], "Online", [], false, null, null, false));
+
+        public Task<NewcomerDesk> NewcomerDeskAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new NewcomerDesk(true, true, true, [new(50, "general", false)], new HashSet<ulong>()));
+
+        public Task<NewcomerOutcome> DecideAsync(ulong guildId, ulong userId, ulong adminId, NewcomerDecision decision, CancellationToken cancellationToken = default)
+        {
+            Decisions.Add((userId, adminId, decision));
+            return Task.FromResult(decision == NewcomerDecision.Regular ? NewcomerOutcome.Kept : NewcomerOutcome.Removed);
+        }
+
+        public Task<(HappyMix.Application.Abstractions.Activity.TemporaryInvite? Invite, string? Problem)> InviteGuestsAsync(ulong guildId, ulong adminId, ulong channelId, int uses, int hours,
+            CancellationToken cancellationToken = default) => Task.FromResult<(HappyMix.Application.Abstractions.Activity.TemporaryInvite?, string?)>((null, "Newcomers_InviteFailed"));
+
+        private Task<CleanupResult> Remove(string what, ulong admin, IReadOnlyCollection<ulong> ids, int days)
+        {
+            Removed.Add((what, admin, [.. ids], days));
+            return Task.FromResult(new CleanupResult(ids.Count, 0));
+        }
+    }
+
+    internal sealed class FakeJobs : IJobSchedule
+    {
+        public List<string> Ran { get; } = [];
+
+        public Task<IReadOnlyList<JobState>> ListAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<JobState>>([new("coins", 5, null, DateTimeOffset.UtcNow, false)]);
+
+        public Task<bool> RunAsync(string name, CancellationToken cancellationToken = default)
+        {
+            Ran.Add(name);
+            return Task.FromResult(name == "coins");
         }
     }
 

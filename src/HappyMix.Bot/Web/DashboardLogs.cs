@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using HappyMix.Application.Abstractions.Logs;
 using Microsoft.AspNetCore.Mvc;
 
@@ -74,18 +73,7 @@ public sealed partial class DashboardController
         if (await GetAdministratorAsync(guildId) is null)
             return StatusCode(StatusCodes.Status403Forbidden);
         var (query, owner) = LogQueryFor(level, area, q, range, botwide);
-        var csv = new StringBuilder("time_utc,level,area,server,user,message,exception\n");
-        long? before = null;
-        for (int page = 0; page < 10; page++)
-        {
-            var entries = await logs.ReadAsync(Filter(guildId, query, owner, before, null, 500), HttpContext.RequestAborted);
-            foreach (var entry in entries)
-                csv.Append(CultureInfo.InvariantCulture, $"{entry.At.UtcDateTime:yyyy-MM-dd HH:mm:ss},{entry.Level},{entry.Area},{entry.GuildId},{entry.UserId},")
-                    .Append(Csv(entry.Message)).Append(',').Append(Csv(entry.Exception ?? "")).Append('\n');
-            if (entries.Count < 500) break;
-            before = entries[^1].Id;
-        }
-        return File(Encoding.UTF8.GetBytes(csv.ToString()), "text/csv", $"happymix-logs-{guildId}-{clock.UtcNow:yyyyMMdd-HHmm}.csv");
+        return File(await HappyMix.Application.Logs.LogCsv.WriteAsync(logs, Filter(guildId, query, owner, null, null, 0), HttpContext.RequestAborted), "text/csv", $"happymix-logs-{guildId}-{clock.UtcNow:yyyyMMdd-HHmm}.csv");
     }
 
     private (LogQuery Query, bool Owner) LogQueryFor(string? level, string? area, string? search, string? range, bool botWide)
@@ -116,13 +104,5 @@ public sealed partial class DashboardController
         if (await GetDiscordMemberAsync(guildId) is null)
             return NotMember();
         return Forbidden(new ForbiddenPage(text["Logs_AdminsOnly"], text["Logs_AdminsOnlyText"], $"/availability/{guildId}", text["Logs_BackToAvailability"]));
-    }
-
-    /// <summary>A CSV field; a leading = + - @ is neutralised so spreadsheets don't run it as a formula.</summary>
-    private static string Csv(string value)
-    {
-        if (value.Length > 0 && value[0] is '=' or '+' or '-' or '@')
-            value = "'" + value;
-        return "\"" + value.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";
     }
 }

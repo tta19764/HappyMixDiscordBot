@@ -11,11 +11,10 @@ namespace HappyMix.Bot.Jobs;
 [DisallowConcurrentExecution]
 internal sealed partial class CheckClipsJob(ISender sender, ILogger<CheckClipsJob> logger) : IJob
 {
-    public const int PerRun = 100;
 
     public async Task Execute(IJobExecutionContext context)
     {
-        var run = await sender.Send(new CheckClipsCommand(PerRun, TimeSpan.FromSeconds(1)), context.CancellationToken);
+        var run = await sender.Send(new CheckClipsCommand(HappyMix.Application.Clips.ClipChecks.PerRun, TimeSpan.FromSeconds(1)), context.CancellationToken);
         if (!run.IsSuccess || run.Value.Checked == 0)
             return;
         if (run.Value.Outage)

@@ -29,7 +29,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
     /// OpenDota allows 2,000 calls a day without a key. Scheduled refreshes stop at this many calls (per UTC day) so
     /// Refresh clicks, match recaps and the hero list keep working.
     /// </summary>
-    public const int FreeBackgroundCalls = 1500;
+    public const int FreeBackgroundCalls = HappyMix.Application.Stats.GameStatsLimits.OpenDotaBackgroundCalls;
     private readonly Lock callsLock = new();
     /// <summary>Requests on their way, by URL (or STRATZ query): an identical request waits for the same answer instead of asking again.</summary>
     private readonly ConcurrentDictionary<string, Lazy<Task<string>>> inFlight = new(StringComparer.Ordinal);

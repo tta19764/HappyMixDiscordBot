@@ -5,6 +5,550 @@
     "version": "v1"
   },
   "paths": {
+    "/api/v1/servers/{guildId}/account-links": {
+      "get": {
+        "tags": [
+          "AccountLinks"
+        ],
+        "operationId": "getAccountLinks",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LinkedAccountFamily"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AccountLinks"
+        ],
+        "operationId": "linkAccounts",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkAccounts"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkAccounts"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkAccounts"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountsLinked"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/account-links/preview": {
+      "get": {
+        "tags": [
+          "AccountLinks"
+        ],
+        "operationId": "previewAccountLink",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "primaryId",
+            "in": "query",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "alternateId",
+            "in": "query",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkPreview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/activity": {
+      "get": {
+        "tags": [
+          "Activity"
+        ],
+        "operationId": "getActivity",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "maximum": 365,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerActivity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/activity/idle": {
+      "get": {
+        "tags": [
+          "Activity"
+        ],
+        "operationId": "getIdle",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "maximum": 365,
+              "minimum": 14,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdleList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/activity/idle/members/remove": {
+      "post": {
+        "tags": [
+          "Activity"
+        ],
+        "operationId": "removeIdleMembers",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CleanupResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/activity/idle/channels/delete": {
+      "post": {
+        "tags": [
+          "Activity"
+        ],
+        "operationId": "deleteIdleChannels",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CleanUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CleanupResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/availability/week": {
       "get": {
         "tags": [
@@ -672,6 +1216,505 @@
             "description": "No Content",
             "content": {
               "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/settings": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "getBotSettings",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotSettingsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "saveBotSettings",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsChange"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsChange"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotSettingsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/jobs": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "getJobs",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/jobs/{name}/run": {
+      "post": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "runJob",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/jobs/{name}": {
+      "put": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "setJobInterval",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInterval"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInterval"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInterval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/queues": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "getQueues",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BotQueues"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/bot/limits": {
+      "get": {
+        "tags": [
+          "Bot"
+        ],
+        "operationId": "getLimits",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BotLimit"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
             }
           }
         }
@@ -4002,6 +5045,214 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/logs": {
+      "get": {
+        "tags": [
+          "Logs"
+        ],
+        "operationId": "getLogs",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Level",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/LogSeverity"
+            }
+          },
+          {
+            "name": "Area",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Text",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Period",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/LogPeriod"
+            }
+          },
+          {
+            "name": "BotWide",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogLines"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/logs/file": {
+      "get": {
+        "tags": [
+          "Logs"
+        ],
+        "operationId": "getLogFile",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Level",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/LogSeverity"
+            }
+          },
+          {
+            "name": "Area",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Text",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Period",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/LogPeriod"
+            }
+          },
+          {
+            "name": "BotWide",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { },
+              "text/csv": { }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/settings/members": {
       "get": {
         "tags": [
@@ -4230,6 +5481,500 @@
             "description": "No Content",
             "content": {
               "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/members/{memberId}": {
+      "get": {
+        "tags": [
+          "MemberRecord"
+        ],
+        "operationId": "getMemberRecord",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRecord"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/settings/members/{memberId}/inventory": {
+      "put": {
+        "tags": [
+          "MemberRecord"
+        ],
+        "operationId": "setMemberInventory",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/membership": {
+      "get": {
+        "tags": [
+          "Membership"
+        ],
+        "operationId": "getMembership",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipBoard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/membership/newcomers/{memberId}": {
+      "post": {
+        "tags": [
+          "Membership"
+        ],
+        "operationId": "decideNewcomer",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewcomerChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewcomerChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewcomerChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewcomerResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/membership/regulars/{memberId}": {
+      "put": {
+        "tags": [
+          "Membership"
+        ],
+        "operationId": "setRegular",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegularChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegularChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegularChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/membership/invites": {
+      "post": {
+        "tags": [
+          "Membership"
+        ],
+        "operationId": "inviteGuests",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestInviteInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestInviteInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestInviteInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestInvite"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
             }
           }
         }
@@ -6553,6 +8298,253 @@
   },
   "components": {
     "schemas": {
+      "AccountLink": {
+        "required": [
+          "primaryId",
+          "alternateId",
+          "linkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "alternateId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "linkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AccountsLinked": {
+        "required": [
+          "rolesFailed"
+        ],
+        "type": "object",
+        "properties": {
+          "rolesFailed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ActiveChannel": {
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "category",
+          "voiceSeconds",
+          "messages",
+          "lastSeen",
+          "createdAt",
+          "inVoice"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "voiceSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastSeen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "inVoice": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ActiveMember": {
+        "required": [
+          "userId",
+          "voiceSeconds",
+          "mutedSeconds",
+          "messages",
+          "lastSeen",
+          "joinedAt",
+          "isBot"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "voiceSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mutedSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastSeen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "joinedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "isBot": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ActivityDay": {
+        "required": [
+          "day",
+          "voiceSeconds",
+          "messages",
+          "people"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "voiceSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "people": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mutedSeconds": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "botMessages": {
+            "type": "integer",
+            "format": "int32",
+            "default": 0
+          }
+        }
+      },
+      "ActivityRecord": {
+        "required": [
+          "month",
+          "allTime",
+          "lastSeen",
+          "voiceFrom",
+          "voiceUntil"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ActivitySum"
+              }
+            ]
+          },
+          "allTime": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ActivitySum"
+              }
+            ]
+          },
+          "lastSeen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "voiceFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "voiceUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ActivitySum": {
+        "required": [
+          "voiceSeconds",
+          "mutedSeconds",
+          "messages"
+        ],
+        "type": "object",
+        "properties": {
+          "voiceSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mutedSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "AramSearch": {
         "required": [
           "checked",
@@ -6572,6 +8564,192 @@
           "left": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "AvailabilityRecord": {
+        "required": [
+          "weekly",
+          "dates",
+          "quietDays",
+          "quietDates",
+          "quietUntil",
+          "held"
+        ],
+        "type": "object",
+        "properties": {
+          "weekly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HoursRecord"
+            }
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DatesRecord"
+            }
+          },
+          "quietDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quietDates": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quietUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "held": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AvailabilityWindow": {
+        "required": [
+          "id",
+          "start",
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tentative": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "BetRecord": {
+        "required": [
+          "team",
+          "match",
+          "amount",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "match": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "BotLimit": {
+        "required": [
+          "key",
+          "value",
+          "minutes"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minutes": {
+            "type": "boolean"
+          },
+          "also": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "alsoMinutes": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "BotQueues": {
+        "required": [
+          "refreshMinutes",
+          "priced",
+          "prices",
+          "inventories",
+          "bets"
+        ],
+        "type": "object",
+        "properties": {
+          "refreshMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priced": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "prices": {
+            "$ref": "#/components/schemas/WaitingPrices"
+          },
+          "inventories": {
+            "$ref": "#/components/schemas/WaitingInventories"
+          },
+          "bets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaitingSeries"
+            }
+          }
+        }
+      },
+      "BotSettingsPage": {
+        "required": [
+          "settings",
+          "servers",
+          "channels"
+        ],
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerSetting"
+            }
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerName"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TextChannel"
+            }
           }
         }
       },
@@ -6624,6 +8802,64 @@
           "dates": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "CleanUp": {
+        "required": [
+          "ids",
+          "idleDays"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "idleDays": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CleanupResult": {
+        "required": [
+          "removed",
+          "skipped"
+        ],
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DatesRecord": {
+        "required": [
+          "start",
+          "end",
+          "maybe"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "maybe": {
+            "type": "boolean"
           }
         }
       },
@@ -6681,6 +8917,24 @@
           "friday",
           "saturday"
         ]
+      },
+      "DiscordRole": {
+        "required": [
+          "name",
+          "color"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
       },
       "EpisodeDeliveryMode": {
         "enum": [
@@ -7735,6 +9989,34 @@
           }
         }
       },
+      "GroupRecord": {
+        "required": [
+          "id",
+          "name",
+          "role",
+          "tellsPlay",
+          "hearsPlay"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "tellsPlay": {
+            "type": "boolean"
+          },
+          "hearsPlay": {
+            "type": "boolean"
+          }
+        }
+      },
       "GroupRelation": {
         "enum": [
           "none",
@@ -8134,6 +10416,62 @@
             "items": {
               "$ref": "#/components/schemas/PlanEventDetails"
             }
+          }
+        }
+      },
+      "GuestInvite": {
+        "required": [
+          "url",
+          "channelId",
+          "expiresAt",
+          "uses",
+          "maxUses"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "uses": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxUses": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "GuestInviteInput": {
+        "required": [
+          "channelId",
+          "uses",
+          "hours"
+        ],
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "uses": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hours": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -9126,6 +11464,7 @@
           "voters",
           "audience",
           "inDiscord",
+          "purpose",
           "options",
           "mine"
         ],
@@ -9171,6 +11510,9 @@
           },
           "inDiscord": {
             "type": "boolean"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/PollPurpose"
           },
           "options": {
             "type": "array",
@@ -9328,9 +11670,288 @@
           }
         }
       },
+      "HoursRecord": {
+        "required": [
+          "day",
+          "start",
+          "end",
+          "timeZone",
+          "maybe"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "maybe": {
+            "type": "boolean"
+          }
+        }
+      },
+      "IdleChannel": {
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "category",
+          "lastSeen",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastSeen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "IdleList": {
+        "required": [
+          "trackingSince",
+          "tooShort",
+          "members",
+          "channels"
+        ],
+        "type": "object",
+        "properties": {
+          "trackingSince": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "tooShort": {
+            "type": "boolean"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdleMember"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdleChannel"
+            }
+          }
+        }
+      },
+      "IdleMember": {
+        "required": [
+          "userId",
+          "lastSeen",
+          "joinedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "lastSeen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "joinedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "IFormFile": {
         "type": "string",
         "format": "binary"
+      },
+      "InventoryChoice": {
+        "required": [
+          "currency",
+          "sharesValue"
+        ],
+        "type": "object",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/InventoryCurrency"
+          },
+          "sharesValue": {
+            "type": "boolean"
+          }
+        }
+      },
+      "InventoryCurrency": {
+        "enum": [
+          "usd",
+          "eur",
+          "uah"
+        ]
+      },
+      "InventoryGame": {
+        "enum": [
+          "dota2",
+          "cs2"
+        ]
+      },
+      "InventoryRecord": {
+        "required": [
+          "steamId",
+          "game",
+          "status",
+          "items",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "steamId": {
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InventoryStatus"
+          },
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "InventoryStatus": {
+        "enum": [
+          "ok",
+          "private",
+          "failed",
+          null
+        ]
+      },
+      "InviteChannel": {
+        "required": [
+          "id",
+          "name",
+          "voice"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Job": {
+        "required": [
+          "name",
+          "every",
+          "usual",
+          "min",
+          "max",
+          "previous",
+          "next",
+          "running"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "every": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usual": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "min": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "max": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "previous": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "next": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "running": {
+            "type": "boolean"
+          }
+        }
+      },
+      "JobInterval": {
+        "required": [
+          "minutes"
+        ],
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
       },
       "JoinRequestAnswer": {
         "required": [
@@ -9363,6 +11984,253 @@
           "messages",
           "games",
           "dotaWinrate"
+        ]
+      },
+      "LinkAccounts": {
+        "required": [
+          "primaryId",
+          "alternateId"
+        ],
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "alternateId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "weekly": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScheduleChoice"
+            }
+          },
+          "windows": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScheduleChoice"
+            }
+          },
+          "acknowledge": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "LinkedAccountFamily": {
+        "required": [
+          "primaryId",
+          "alternates"
+        ],
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "alternates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountLink"
+            }
+          }
+        }
+      },
+      "LinkPreview": {
+        "required": [
+          "primaryId",
+          "alternateId",
+          "expiresAt",
+          "sharedGroups",
+          "groupsFromAlternate",
+          "groupsFromPrimary",
+          "organizedByAlternate",
+          "mergedInvitations",
+          "windowsMoved",
+          "weeklyDaysMoved",
+          "duplicatesMerged",
+          "weeklyConflicts",
+          "windowConflicts"
+        ],
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "alternateId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sharedGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "groupsFromAlternate": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "groupsFromPrimary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organizedByAlternate": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mergedInvitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "windowsMoved": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weeklyDaysMoved": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "duplicatesMerged": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weeklyConflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeeklyConflict"
+            }
+          },
+          "windowConflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WindowConflict"
+            }
+          }
+        }
+      },
+      "LogLine": {
+        "required": [
+          "id",
+          "at",
+          "level",
+          "area",
+          "source",
+          "message",
+          "error",
+          "userId",
+          "botWide",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LogSeverity"
+          },
+          "area": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "botWide": {
+            "type": "boolean"
+          },
+          "details": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "LogLines": {
+        "required": [
+          "lines",
+          "hasMore",
+          "canSeeBotWide"
+        ],
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogLine"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "canSeeBotWide": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LogPeriod": {
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "all"
+        ]
+      },
+      "LogSeverity": {
+        "enum": [
+          "trace",
+          "debug",
+          "information",
+          "warning",
+          "error",
+          "critical"
         ]
       },
       "MediaMatch": {
@@ -9521,6 +12389,275 @@
           }
         }
       },
+      "MemberOnDiscord": {
+        "required": [
+          "userName",
+          "joinedAt",
+          "createdAt",
+          "roles",
+          "voiceChannel",
+          "voiceState",
+          "status",
+          "shows",
+          "pending",
+          "boostingSince",
+          "timedOutUntil",
+          "administrator"
+        ],
+        "type": "object",
+        "properties": {
+          "userName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "joinedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscordRole"
+            }
+          },
+          "voiceChannel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "voiceState": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "shows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pending": {
+            "type": "boolean"
+          },
+          "boostingSince": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "timedOutUntil": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "administrator": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MemberRecord": {
+        "required": [
+          "userId",
+          "discord",
+          "linkedAccounts",
+          "keptUnder",
+          "syncedAt",
+          "discordSteam",
+          "choices",
+          "hiddenGames",
+          "games",
+          "steam",
+          "riot",
+          "stats",
+          "savedMatches",
+          "played",
+          "groups",
+          "standing",
+          "availability",
+          "voice",
+          "activity",
+          "property",
+          "canChange"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "discord": {
+            "$ref": "#/components/schemas/MemberOnDiscord"
+          },
+          "linkedAccounts": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "keptUnder": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "syncedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "discordSteam": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "choices": {
+            "$ref": "#/components/schemas/MemberChoices"
+          },
+          "hiddenGames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "steam": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SteamRecord"
+            }
+          },
+          "riot": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RiotRecord"
+            }
+          },
+          "stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatsRecord"
+            }
+          },
+          "savedMatches": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "played": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayRecord"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupRecord"
+            }
+          },
+          "standing": {
+            "$ref": "#/components/schemas/StandingRecord"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/AvailabilityRecord"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/VoiceRecord"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/ActivityRecord"
+          },
+          "property": {
+            "$ref": "#/components/schemas/PropertyRecord"
+          },
+          "canChange": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MembershipBoard": {
+        "required": [
+          "queueOn",
+          "canKick",
+          "canInvite",
+          "channels",
+          "queue",
+          "regulars",
+          "members",
+          "temporary",
+          "invites"
+        ],
+        "type": "object",
+        "properties": {
+          "queueOn": {
+            "type": "boolean"
+          },
+          "canKick": {
+            "type": "boolean"
+          },
+          "canInvite": {
+            "type": "boolean"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InviteChannel"
+            }
+          },
+          "queue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaitingNewcomer"
+            }
+          },
+          "regulars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegularMark"
+            }
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "temporary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemporaryMember"
+            }
+          },
+          "invites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuestInvite"
+            }
+          }
+        }
+      },
       "MyDays": {
         "required": [
           "timeZone",
@@ -9609,6 +12746,44 @@
               "integer"
             ],
             "format": "int64"
+          }
+        }
+      },
+      "NewcomerChoice": {
+        "required": [
+          "decision"
+        ],
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/NewcomerDecision"
+          }
+        }
+      },
+      "NewcomerDecision": {
+        "enum": [
+          "regular",
+          "temporary",
+          "remove"
+        ]
+      },
+      "NewcomerOutcome": {
+        "enum": [
+          "kept",
+          "removed",
+          "waitingForVoice",
+          "failed",
+          "stale"
+        ]
+      },
+      "NewcomerResult": {
+        "required": [
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/NewcomerOutcome"
           }
         }
       },
@@ -10523,6 +13698,34 @@
           }
         }
       },
+      "PlayRecord": {
+        "required": [
+          "game",
+          "source",
+          "startedAt",
+          "endedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "PollPurpose": {
         "enum": [
           "choice",
@@ -10580,6 +13783,13 @@
           }
         }
       },
+      "PriceReason": {
+        "enum": [
+          "alert",
+          "new",
+          "old"
+        ]
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -10613,6 +13823,40 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "PropertyRecord": {
+        "required": [
+          "coins",
+          "bets",
+          "sharesValue",
+          "currency",
+          "inventories"
+        ],
+        "type": "object",
+        "properties": {
+          "coins": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BetRecord"
+            }
+          },
+          "sharesValue": {
+            "type": "boolean"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/InventoryCurrency"
+          },
+          "inventories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryRecord"
+            }
           }
         }
       },
@@ -10704,6 +13948,113 @@
           }
         }
       },
+      "RegularChoice": {
+        "required": [
+          "regular"
+        ],
+        "type": "object",
+        "properties": {
+          "regular": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RegularMark": {
+        "required": [
+          "userId",
+          "markedBy",
+          "markedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "markedBy": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "markedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RiotRecord": {
+        "required": [
+          "riotId",
+          "region",
+          "main",
+          "shown",
+          "linkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "riotId": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "main": {
+            "type": "boolean"
+          },
+          "shown": {
+            "type": "boolean"
+          },
+          "linkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ScheduleChoice": {
+        "enum": [
+          "keepPrimary",
+          "keepAlternate"
+        ]
+      },
+      "ServerActivity": {
+        "required": [
+          "trackingSince",
+          "days",
+          "members",
+          "channels",
+          "complete"
+        ],
+        "type": "object",
+        "properties": {
+          "trackingSince": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityDay"
+            }
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveMember"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveChannel"
+            }
+          },
+          "complete": {
+            "type": "boolean"
+          }
+        }
+      },
       "ServerDetails": {
         "required": [
           "id",
@@ -10752,6 +14103,22 @@
         "type": "object",
         "properties": {
           "text": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ServerName": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[0-9]+$",
             "type": "string"
           },
           "name": {
@@ -11212,6 +14579,51 @@
           }
         }
       },
+      "StandingRecord": {
+        "required": [
+          "newcomer",
+          "queuedAt",
+          "removedAt",
+          "newcomerError",
+          "regularSince"
+        ],
+        "type": "object",
+        "properties": {
+          "newcomer": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "queuedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "removedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "newcomerError": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "regularSince": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "StatCardState": {
         "enum": [
           "ready",
@@ -11344,6 +14756,60 @@
           "lol"
         ]
       },
+      "StatsRecord": {
+        "required": [
+          "game",
+          "account",
+          "status",
+          "hasNumbers",
+          "triedAt",
+          "succeededAt",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/StatsGame"
+          },
+          "account": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatsStatus"
+          },
+          "hasNumbers": {
+            "type": "boolean"
+          },
+          "triedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "succeededAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "StatsStatus": {
+        "enum": [
+          "ok",
+          "noPublicData",
+          "noAccount",
+          "error"
+        ]
+      },
       "StatValue": {
         "required": [
           "kind",
@@ -11359,6 +14825,128 @@
             "format": "double"
           }
         }
+      },
+      "SteamRecord": {
+        "required": [
+          "steamId",
+          "label",
+          "main",
+          "verified",
+          "shown",
+          "linkedAt",
+          "importedAt",
+          "dotaId"
+        ],
+        "type": "object",
+        "properties": {
+          "steamId": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "main": {
+            "type": "boolean"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "shown": {
+            "type": "boolean"
+          },
+          "linkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "importedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "dotaId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "TemporaryMember": {
+        "required": [
+          "userId",
+          "name",
+          "avatarUrl",
+          "state",
+          "decidedAt",
+          "decidedBy",
+          "goneAt",
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "state": {
+            "$ref": "#/components/schemas/TemporaryState"
+          },
+          "decidedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "decidedBy": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "goneAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "TemporaryState": {
+        "enum": [
+          "guest",
+          "leaving",
+          "failed",
+          "removed",
+          "left"
+        ]
       },
       "TextChannel": {
         "required": [
@@ -11508,6 +15096,50 @@
           }
         }
       },
+      "VoiceRecord": {
+        "required": [
+          "days",
+          "hours",
+          "steady",
+          "work",
+          "suggestedAt",
+          "answeredAt"
+        ],
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number",
+            "format": "double"
+          },
+          "hours": {
+            "type": "number",
+            "format": "double"
+          },
+          "steady": {
+            "type": "boolean"
+          },
+          "work": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HoursRecord"
+            }
+          },
+          "suggestedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "answeredAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "VoiceWork": {
         "required": [
           "id",
@@ -11595,6 +15227,195 @@
           "pollId": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "WaitingInventories": {
+        "required": [
+          "count",
+          "perRun",
+          "first"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "perRun": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "first": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaitingInventory"
+            }
+          }
+        }
+      },
+      "WaitingInventory": {
+        "required": [
+          "userId",
+          "steamId",
+          "game",
+          "status",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "steamId": {
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InventoryStatus"
+              }
+            ]
+          },
+          "checkedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "WaitingNewcomer": {
+        "required": [
+          "userId",
+          "name",
+          "avatarUrl",
+          "joinedAt",
+          "inVoice",
+          "wasTemporary"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "joinedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "inVoice": {
+            "type": "boolean"
+          },
+          "wasTemporary": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WaitingPrice": {
+        "required": [
+          "name",
+          "game",
+          "reason",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PriceReason"
+          },
+          "checkedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "WaitingPrices": {
+        "required": [
+          "count",
+          "perRun",
+          "first"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "perRun": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "first": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaitingPrice"
+            }
+          }
+        }
+      },
+      "WaitingSeries": {
+        "required": [
+          "matchId",
+          "name",
+          "beginAt",
+          "bets",
+          "people",
+          "staked"
+        ],
+        "type": "object",
+        "properties": {
+          "matchId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "beginAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "bets": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "people": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "staked": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -11875,6 +15696,81 @@
           }
         }
       },
+      "WeeklyAvailability": {
+        "required": [
+          "day",
+          "start",
+          "end",
+          "timeZone"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "start": {
+            "type": "string",
+            "format": "time"
+          },
+          "end": {
+            "type": "string",
+            "format": "time"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "tentative": {
+            "type": "boolean",
+            "default": false
+          },
+          "isFullDay": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WeeklyConflict": {
+        "required": [
+          "day",
+          "primary",
+          "alternate"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "primary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeeklyAvailability"
+            }
+          },
+          "alternate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeeklyAvailability"
+            }
+          }
+        }
+      },
+      "WindowConflict": {
+        "required": [
+          "alternate",
+          "primary"
+        ],
+        "type": "object",
+        "properties": {
+          "alternate": {
+            "$ref": "#/components/schemas/AvailabilityWindow"
+          },
+          "primary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailabilityWindow"
+            }
+          }
+        }
+      },
       "WorkInput": {
         "required": [
           "days",
@@ -11901,7 +15797,16 @@
   },
   "tags": [
     {
+      "name": "AccountLinks"
+    },
+    {
+      "name": "Activity"
+    },
+    {
       "name": "Availability"
+    },
+    {
+      "name": "Bot"
     },
     {
       "name": "Events"
@@ -11919,7 +15824,16 @@
       "name": "Home"
     },
     {
+      "name": "Logs"
+    },
+    {
       "name": "MemberChoices"
+    },
+    {
+      "name": "MemberRecord"
+    },
+    {
+      "name": "Membership"
     },
     {
       "name": "Server"

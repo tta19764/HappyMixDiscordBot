@@ -66,6 +66,11 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IMembershipStore, SqliteMembershipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Guilds.IServerRulesStore, SqliteServerRulesStore>();
+        // Added last, so what the owner saves on the dashboard wins over files and environment variables.
+        var saved = new SavedConfiguration();
+        (configuration as IConfigurationBuilder)?.Add(saved);
+        services.AddSingleton(provider => new SqliteBotConfiguration(saved, configuration, provider.GetRequiredService<IDbContextFactory<HappyMixDbContext>>()));
+        services.AddSingleton<HappyMix.Application.Abstractions.Settings.IBotConfiguration>(provider => provider.GetRequiredService<SqliteBotConfiguration>());
         services.AddSingleton<HappyMix.Application.Abstractions.Coins.ICoinStore, SqliteCoinStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadStore, SqliteSoundpadStore>();
         Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Infrastructure.Media.FfmpegSoundCodec>(services);
@@ -186,5 +191,7 @@ public static class DependencyInjection
         var factory = services.GetRequiredService<IDbContextFactory<HappyMixDbContext>>();
         await using var context = await factory.CreateDbContextAsync(cancellationToken);
         await context.Database.MigrateAsync(cancellationToken);
+        if (services.GetService<SqliteBotConfiguration>() is { } bot)
+            await bot.LoadAsync(cancellationToken);
     }
 }

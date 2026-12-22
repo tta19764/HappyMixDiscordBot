@@ -27,7 +27,21 @@ public sealed class ApiPermissionTests
         $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
 
     /// <summary>Reads for administrators only.</summary>
-    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members"];
+    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links"];
+
+    /// <summary>Asks about two accounts these tests can't link.</summary>
+    private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
+
+    /// <summary>For the bot's owners only, administrators or not.</summary>
+    private static readonly string[] OwnerReads = ["bot/settings", "bot/jobs", "bot/queues", "bot/limits"];
+
+    private static readonly (HttpMethod Method, string Path, object? Body)[] OwnerWrites =
+    [
+        (HttpMethod.Patch, "bot/settings", new { changes = new Dictionary<string, string> { ["logs.days"] = "30" } }),
+        (HttpMethod.Post, "bot/jobs/coins/run", null),
+        (HttpMethod.Put, "bot/jobs/coins", new { minutes = 10 })
+    ];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
@@ -45,6 +59,13 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, $"settings/soundpad/sounds/{Guid.Empty}", (Func<HttpContent>)SoundForm, true),
         (HttpMethod.Delete, $"settings/soundpad/sounds/{Guid.Empty}", null, true),
         (HttpMethod.Post, "settings/soundpad/test", null, true),
+        (HttpMethod.Post, "activity/idle/members/remove", new { ids = new[] { "1" }, idleDays = 30 }, true),
+        (HttpMethod.Post, "activity/idle/channels/delete", new { ids = new[] { "51" }, idleDays = 30 }, true),
+        (HttpMethod.Post, "membership/newcomers/1", new { decision = "regular" }, true),
+        (HttpMethod.Put, "membership/regulars/1", new { regular = true }, true),
+        (HttpMethod.Post, "membership/invites", new { channelId = "50", uses = 1, hours = 24 }, true),
+        (HttpMethod.Post, "account-links", new { primaryId = "1", alternateId = "1" }, true),
+        (HttpMethod.Put, "settings/members/1/inventory", new { currency = "eur", sharesValue = true }, true),
         (HttpMethod.Put, "settings/members/1/play", new { showsPlay = true, usesSteam = true, usesDiscord = true }, true),
         (HttpMethod.Put, "settings/members/1/stats", new { shares = true }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
@@ -121,7 +142,7 @@ public sealed class ApiPermissionTests
         var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
             .Where(type => type.Name != "SessionController")
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
-        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length);
+        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length + OwnerReads.Length + OwnerWrites.Length + List(LinkPreview).Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));
     }
 
@@ -130,7 +151,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(null);
-        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(path)).StatusCode);
         foreach (var (method, path, body, _) in Writes)
             Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(client, method, path, body)).StatusCode);
@@ -141,7 +162,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(Outsider);
-        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview))
         {
             var response = await client.GetAsync(Url(path));
             Assert.Equal((path, HttpStatusCode.Forbidden), (path, response.StatusCode));
@@ -181,12 +202,31 @@ public sealed class ApiPermissionTests
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);
-            // Only the bot's owners change someone else's choices, and these tests have no sound to change.
-            bool refused = allowed && (path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
+            // Only the bot's owners change someone else's choices, and these tests have no sound to change, no invites and no accounts to link.
+            bool refused = allowed && (path is "membership/invites" or "account-links" || path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
             Assert.Equal((path, allowed && !refused), (path, response.IsSuccessStatusCode));
             if (!allowed)
                 Assert.Equal("not-an-administrator", await CodeAsync(response));
         }
+    }
+
+    [Theory]
+    [InlineData(Member, false)]
+    [InlineData(Admin, false)] // running a server gives no rights over the whole bot
+    [InlineData(Owner, true)]
+    public async Task OnlyTheBotsOwnersSeeAndChangeTheBot(ulong user, bool allowed)
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(user);
+        foreach (string path in OwnerReads)
+        {
+            var response = await client.GetAsync(Url(path));
+            Assert.Equal((path, allowed), (path, response.IsSuccessStatusCode));
+            if (!allowed)
+                Assert.Equal("not-the-bots-owner", await CodeAsync(response));
+        }
+        foreach (var (method, path, body) in OwnerWrites)
+            Assert.Equal((path, allowed), (path, (await SendAsync(client, method, path, body)).IsSuccessStatusCode));
     }
 
     [Fact]
@@ -254,6 +294,8 @@ public sealed class ApiPermissionTests
         Assert.Equal("Raid night", needs.GetProperty("invitations")[0].GetProperty("title").GetString());
         Assert.Equal("5", needs.GetProperty("invitations")[0].GetProperty("organizerId").GetString()); // ids are text
         Assert.Equal(1, needs.GetProperty("votes").GetArrayLength());
+        // The page shows the answers of "will you buy" votes in the reader's language by this.
+        Assert.Equal("choice", needs.GetProperty("votes")[0].GetProperty("purpose").GetString());
 
         // Only the organizer lets people in.
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await SendAsync(member, HttpMethod.Put, $"groups/{group}/requests/{Member}", new { approve = true })).StatusCode);

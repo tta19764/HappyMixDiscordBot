@@ -80,7 +80,7 @@ public sealed partial class MemberChoicesController(ISender sender, IDashboardDi
             : ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status404NotFound, "no-such-member");
     }
 
-    private static MemberChoices Row(MemberSettings member, MemberStatus? status)
+    internal static MemberChoices Row(MemberSettings member, MemberStatus? status)
     {
         var play = member.Play;
         NotRecorded? problem = status?.Game is not { } game || member.Now is not null ? null

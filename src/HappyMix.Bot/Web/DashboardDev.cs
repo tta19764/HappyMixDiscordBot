@@ -34,9 +34,6 @@ public sealed record DevPage(ulong GuildId, string GuildName, IReadOnlyList<DevJ
 
 public sealed partial class DashboardController
 {
-    /// <summary>GameStatsDirectory.FreeBackgroundCalls, which is internal to Infrastructure (a test keeps the two equal).</summary>
-    internal const int OpenDotaBackgroundCalls = 1500;
-
     /// <summary>The limits the bot keeps to, with what each is for.</summary>
     internal static IReadOnlyList<DevLimit> DevLimits() =>
     [
@@ -46,9 +43,9 @@ public sealed partial class DashboardController
         new("Steam", "Price asked again after", DevPage.Span(InventoryValuation.PriceAge), $"{DevPage.Span(InventoryValuation.WatchedPriceAge)} for items with price alerts"),
         new("Steam", "Item pictures per run", InventoryValuation.IconsPerRun.ToString(CultureInfo.InvariantCulture), "Read from the market listing page"),
         new("Exchange rates", "Read again after", DevPage.Span(InventoryValuation.RatesAge), "National Bank of Ukraine"),
-        new("OpenDota", "Background calls a day", OpenDotaBackgroundCalls.ToString(CultureInfo.InvariantCulture), "Of 2,000 free a day without a key; the rest is kept for Refresh clicks"),
+        new("OpenDota", "Background calls a day", GameStatsLimits.OpenDotaBackgroundCalls.ToString(CultureInfo.InvariantCulture), "Of 2,000 free a day without a key; the rest is kept for Refresh clicks"),
         new("Match recaps", "Match details per run", MatchRecaps.DetailsPerRun.ToString(CultureInfo.InvariantCulture), $"A member's history is read every {DevPage.Span(MatchRecaps.FetchEvery)}"),
-        new("Clips", "Checked per run", HappyMix.Bot.Jobs.CheckClipsJob.PerRun.ToString(CultureInfo.InvariantCulture), $"Each again after {DevPage.Span(HappyMix.Application.Clips.ClipChecks.CheckEvery)}"),
+        new("Clips", "Checked per run", HappyMix.Application.Clips.ClipChecks.PerRun.ToString(CultureInfo.InvariantCulture), $"Each again after {DevPage.Span(HappyMix.Application.Clips.ClipChecks.CheckEvery)}"),
         new("Coins", "Series settled per run", new SettleBetsCommand().MaxSeries.ToString(CultureInfo.InvariantCulture), $"Every 5 min; bets refunded {DevPage.Span(CoinRules.SettleTimeout)} after a start that never finished"),
         new("Live", "Announcement cooldown", DevPage.Span(HappyMix.Application.Live.LiveRules.Cooldown), "Per group and game")
     ];

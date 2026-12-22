@@ -73,6 +73,9 @@ public static class ClipChecks
     /// <summary>A clip is checked again this long after its last check: about once a day.</summary>
     public static readonly TimeSpan CheckEvery = TimeSpan.FromHours(23);
 
+    /// <summary>How many clips one run of the job checks.</summary>
+    public const int PerRun = 100;
+
     /// <summary>
     /// When nearly every clip of a run looks gone, Outplayed is more likely down or changed than the clips deleted: at
     /// least 5 checks with 80 % or more missing count as an outage.

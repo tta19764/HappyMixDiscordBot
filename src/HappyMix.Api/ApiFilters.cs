@@ -55,6 +55,23 @@ internal sealed class ApiRulesAttribute : Attribute, IAsyncAuthorizationFilter, 
     }
 }
 
+/// <summary>Only the bot's owners get in. Used together with <see cref="ServerMemberAttribute"/>.</summary>
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+internal sealed class BotOwnerAttribute : Attribute, IAsyncActionFilter, IOrderedFilter
+{
+    /// <summary>After the membership check, which is what outsiders should hear about.</summary>
+    public int Order => 1;
+
+    public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+    {
+        var http = context.HttpContext;
+        if (NewSiteAccess.IsOwner(http.User, http.RequestServices.GetRequiredService<IConfiguration>()))
+            await next();
+        else
+            context.Result = ApiRulesAttribute.Problem(http, StatusCodes.Status403Forbidden, "not-the-bots-owner");
+    }
+}
+
 /// <summary>
 /// Loads the signed-in person's membership of the <c>guildId</c> in the address before the action runs, and answers 403
 /// when they (or HappyMix) aren't in that server. Writes ask Discord again instead of using a recent answer.

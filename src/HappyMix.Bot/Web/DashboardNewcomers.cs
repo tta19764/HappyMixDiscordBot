@@ -97,7 +97,7 @@ public sealed partial class DashboardController
                     ? (text["Newcomers_KeptRegular", name].Value, "success") : (text["Newcomers_Stale"].Value, "warning"));
                 break;
             case "temporary":
-                NewcomerResult(await watcher.MarkTemporaryAsync(guild, userId, admin, cancel) switch
+                NewcomerResult(await watcher.MarkTemporaryAsync(guild, userId, admin.Id, cancel) switch
                 {
                     TemporaryOutcome.Removed => (text["Newcomers_Removed", name].Value, "success"),
                     TemporaryOutcome.WaitingForVoice => (text["Newcomers_WaitingVoice", name].Value, "success"),

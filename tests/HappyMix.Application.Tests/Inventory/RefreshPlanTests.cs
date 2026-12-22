@@ -38,5 +38,5 @@ public sealed class RefreshPlanTests
 
     [Fact]
     public void DeveloperPageShowsTheRealOpenDotaBudget() =>
-        Assert.Equal(HappyMix.Infrastructure.Stats.GameStatsDirectory.FreeBackgroundCalls, DashboardController.OpenDotaBackgroundCalls);
+        Assert.Equal(HappyMix.Infrastructure.Stats.GameStatsDirectory.FreeBackgroundCalls, HappyMix.Application.Stats.GameStatsLimits.OpenDotaBackgroundCalls);
 }
