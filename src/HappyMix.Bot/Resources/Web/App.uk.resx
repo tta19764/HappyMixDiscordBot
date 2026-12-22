@@ -1013,7 +1013,6 @@
   <data name="App_Cfg_esports_weeklyCs_Hint" xml:space="preserve"><value>Матчі команд, за якими ви стежите.</value></data>
   <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 у щотижневій публікації</value></data>
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчі команд, за якими ви стежите.</value></data>
-  <data name="App_Cfg_OldTeams" xml:space="preserve"><value>Команди, трансляції та канали ігор</value></data>
   <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Звуки й перевірка голосу</value></data>
   <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Налаштування кожного учасника</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одне зі значень недопустиме. Нічого не збережено. Оновіть сторінку й спробуйте ще раз.</value></data>
@@ -1046,6 +1045,72 @@
   <data name="App_Cfg_coins_appealDays_Hint" xml:space="preserve"><value>Пізніше штраф оскаржити не можна.</value></data>
   <data name="App_Cfg_coins_appealHours" xml:space="preserve"><value>Скільки триває голосування за скаргою</value></data>
   <data name="App_Cfg_coins_appealHours_Hint" xml:space="preserve"><value>Голосування завершиться раніше, якщо проголосують усі адміністратори. Для вже відкритих голосувань час не зміниться.</value></data>
+  <data name="App_Cfg_cs2" xml:space="preserve"><value>Counter-Strike 2</value></data>
+  <data name="App_Cfg_dota2" xml:space="preserve"><value>Dota 2</value></data>
+  <data name="App_Cfg_game_channel" xml:space="preserve"><value>Канал для цієї гри</value></data>
+  <data name="App_Cfg_game_channel_Hint" xml:space="preserve"><value>Сюди надходять публікації про матчі цієї гри.</value></data>
+  <data name="App_Cfg_game_language" xml:space="preserve"><value>Мова публікацій</value></data>
+  <data name="App_Cfg_game_language_Hint" xml:space="preserve"><value>Мову сайту кожен вибирає сам.</value></data>
+  <data name="App_Cfg_game_pingRole" xml:space="preserve"><value>Роль, яку згадувати перед матчем</value></data>
+  <data name="App_Cfg_game_pingRole_Hint" xml:space="preserve"><value>Її учасники отримають сповіщення Discord разом із нагадуванням.</value></data>
+  <data name="App_Cfg_game_teams" xml:space="preserve"><value>За якими командами стежити</value></data>
+  <data name="App_Cfg_game_teams_Hint" xml:space="preserve"><value>Їхні матчі публікуються та показуються на сторінці «Кіберспорт».</value></data>
+  <data name="App_Cfg_game_twitch" xml:space="preserve"><value>Канали Twitch у публікаціях</value></data>
+  <data name="App_Cfg_game_twitch_Hint" xml:space="preserve"><value>Посилання під матчем; спершу ті, що його показують.</value></data>
+  <data name="App_Cfg_game_streams" xml:space="preserve"><value>Шукати інші трансляції</value></data>
+  <data name="App_Cfg_game_streams_Hint" xml:space="preserve"><value>Додає трансляції Twitch, у назвах яких є обидві команди.</value></data>
+  <data name="App_Cfg_game_streamOrder" xml:space="preserve"><value>Які трансляції кращі</value></data>
+  <data name="App_Cfg_game_streamOrder_Hint" xml:space="preserve"><value>Перше важить найбільше. Зніміть позначку з неважливого.</value></data>
+  <data name="App_Cfg_game_ownStreamLists" xml:space="preserve"><value>Вибрати власні мови й теги</value></data>
+  <data name="App_Cfg_game_ownStreamLists_Hint" xml:space="preserve"><value>Вимкнено: діють звичайні мови й теги бота.</value></data>
+  <data name="App_Cfg_game_streamLanguages" xml:space="preserve"><value>Мови трансляцій</value></data>
+  <data name="App_Cfg_game_streamLanguages_Hint" xml:space="preserve"><value>Коди через кому, найкращий перший: uk, en.</value></data>
+  <data name="App_Cfg_game_streamCountries" xml:space="preserve"><value>Теги країн</value></data>
+  <data name="App_Cfg_game_streamCountries_Hint" xml:space="preserve"><value>Їх вибирають самі стримери, тож це не перевірене місце.</value></data>
+  <data name="App_Cfg_game_streamTags" xml:space="preserve"><value>Інші теги</value></data>
+  <data name="App_Cfg_game_streamTags_Hint" xml:space="preserve"><value>Через кому, до 10.</value></data>
+  <data name="App_Cfg_game_names" xml:space="preserve"><value>Короткі назви команд для команд бота</value></data>
+  <data name="App_Cfg_game_names_Hint" xml:space="preserve"><value>Потрібно рідко. Одна назва й номер команди в рядку, наприклад NAVI=3216.</value></data>
+  <data name="App_Cfg_NamesUsual" xml:space="preserve"><value>Звичайні назви бота</value></data>
+  <data name="App_Cfg_NamesOwn" xml:space="preserve"><value>Написати власні</value></data>
+  <data name="App_Cfg_NamesReset" xml:space="preserve"><value>Повернути звичайні</value></data>
+  <data name="App_Cfg_ListUsual" xml:space="preserve"><value>Звичайні</value></data>
+  <data name="App_Cfg_ListOwn" xml:space="preserve"><value>Власні</value></data>
+  <data name="App_Cfg_ListNone" xml:space="preserve"><value>Жодних</value></data>
+  <data name="App_Cfg_ListEmpty" xml:space="preserve"><value>Тут поки порожньо.</value></data>
+  <data name="App_Cfg_ListFull" xml:space="preserve"><value>Більше ніж {0} не можна. Приберіть щось, щоб додати інше.</value></data>
+  <data name="App_Cfg_NoTeams" xml:space="preserve"><value>Матчі цієї гри не публікуються.</value></data>
+  <data name="App_Cfg_NoTwitch" xml:space="preserve"><value>Без посилань на Twitch під матчами.</value></data>
+  <data name="App_Cfg_TeamUnknown" xml:space="preserve"><value>Команда {0}</value></data>
+  <data name="App_Cfg_FindTeam" xml:space="preserve"><value>Знайти команду за назвою</value></data>
+  <data name="App_Cfg_NoTeamFound" xml:space="preserve"><value>Команди з такою назвою немає.</value></data>
+  <data name="App_Cfg_TwitchAdd" xml:space="preserve"><value>Назва або посилання Twitch</value></data>
+  <data name="App_Cfg_TwitchWrong" xml:space="preserve"><value>Введіть назву на зразок esl_cs або посилання на twitch.tv.</value></data>
+  <data name="App_Cfg_Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="App_Cfg_MoveUp" xml:space="preserve"><value>Вище: {0}</value></data>
+  <data name="App_Cfg_MoveDown" xml:space="preserve"><value>Нижче: {0}</value></data>
+  <data name="App_Cfg_Order_language" xml:space="preserve"><value>Мова</value></data>
+  <data name="App_Cfg_Order_country" xml:space="preserve"><value>Теги країн</value></data>
+  <data name="App_Cfg_Order_tags" xml:space="preserve"><value>Інші теги</value></data>
+  <data name="App_Cfg_Order_viewers" xml:space="preserve"><value>Кількість глядачів</value></data>
+  <data name="App_Cfg_OrderUsual" xml:space="preserve"><value>звичайний порядок</value></data>
+  <data name="App_Cfg_LanguageUsual" xml:space="preserve"><value>Звичайна для бота: {0}</value></data>
+  <data name="App_Cfg_NoPing" xml:space="preserve"><value>Нікого</value></data>
+  <data name="App_Cfg_RoleGone" xml:space="preserve"><value>Видалена роль</value></data>
+  <data name="App_Cfg_ServerChannel" xml:space="preserve"><value>Канал оголошень</value></data>
+  <data name="App_Cfg_ChannelMake" xml:space="preserve"><value>Створити #{0} у Discord</value></data>
+  <data name="App_Cfg_ChannelMade" xml:space="preserve"><value>Тепер публікації цієї гри йдуть у #{0}.</value></data>
+  <data name="App_Cfg_ChannelFailed" xml:space="preserve"><value>HappyMix не може створювати тут канали. Дайте його ролі дозвіл «Керувати каналами» в Discord.</value></data>
+  <data name="App_Cfg_WrongWords" xml:space="preserve"><value>До 10 слів через кому, кожне до 25 літер.</value></data>
+  <data name="App_Cfg_WrongLanguages" xml:space="preserve"><value>Введіть коди через кому, наприклад uk, en.</value></data>
+  <data name="App_Cfg_WrongNames" xml:space="preserve"><value>У кожному рядку потрібні назва, = і номер команди.</value></data>
+  <data name="App_Cfg_WeekNow" xml:space="preserve"><value>Опублікувати матчі цього тижня зараз</value></data>
+  <data name="App_Cfg_WeekNowHint" xml:space="preserve"><value>Надійде в канали, вибрані вище. Щотижнева публікація цього не повторить.</value></data>
+  <data name="App_Cfg_WeekPost" xml:space="preserve"><value>Опублікувати</value></data>
+  <data name="App_Cfg_WeekAsk" xml:space="preserve"><value>Опублікувати матчі цього тижня?</value></data>
+  <data name="App_Cfg_WeekPosted" xml:space="preserve"><value>Опубліковано: {0}.</value></data>
+  <data name="App_Cfg_WeekNothing" xml:space="preserve"><value>Нічого публікувати: цього тижня немає матчів або каналу.</value></data>
+  <data name="App_Cfg_WeekSaveFirst" xml:space="preserve"><value>Спершу збережіть зміни.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>

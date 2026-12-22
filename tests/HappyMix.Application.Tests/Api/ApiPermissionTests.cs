@@ -27,7 +27,7 @@ public sealed class ApiPermissionTests
         $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
 
     /// <summary>Reads for administrators only.</summary>
-    private static readonly string[] AdminReads = ["settings"];
+    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi"];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
@@ -36,6 +36,8 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
         (HttpMethod.Patch, "settings", new { changes = new Dictionary<string, string>() }, true),
+        (HttpMethod.Post, "settings/cs2/channel", null, true),
+        (HttpMethod.Post, "settings/esports/week", null, true),
         (HttpMethod.Put, "settings/shop/60", new { pricePerHour = 5 }, true),
         (HttpMethod.Put, "settings/soundpad/bans/1", new { reason = "" }, true),
         (HttpMethod.Delete, "settings/soundpad/bans/1", null, true),

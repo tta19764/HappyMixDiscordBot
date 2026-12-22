@@ -12,9 +12,38 @@ export function edited(settings: ServerSetting[], edits: Values, key: string, va
   return settings.find((setting) => setting.key === key)?.value === value ? rest : { ...rest, [key]: value };
 }
 
-export const isValid = ({ kind, min, max }: ServerSetting, value: string) =>
-  kind !== 'number' ||
-  (/^\d+$/.test(value) && Number(value) >= (min ?? 0) && Number(value) <= (max ?? Number.MAX_SAFE_INTEGER));
+/** The items of a list with commas. */
+export const items = (value?: string | null) =>
+  (value ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+/** The handle in a Twitch link or a typed name; undefined when it is neither. */
+export const twitchHandle = (text: string) =>
+  /^(?:https:\/\/(?:www\.)?twitch\.tv\/)?(\w{1,25})\/?$/.exec(text.trim())?.[1]?.toLowerCase();
+
+export function isValid({ kind, min, max, unit }: ServerSetting, value: string) {
+  switch (kind) {
+    case 'number':
+      return /^\d+$/.test(value) && Number(value) >= (min ?? 0) && Number(value) <= (max ?? Number.MAX_SAFE_INTEGER);
+    case 'words': {
+      const words = items(value);
+      return (
+        words.length <= (max ?? 10) &&
+        value.length <= 200 &&
+        words.every((word) => (unit === 'language' ? /^[a-z-]{2,8}$/i.test(word) : word.length <= 25))
+      );
+    }
+    case 'teamNames':
+      return (
+        value === 'default' ||
+        value.split('\n').every((line) => !line.trim() || /^[^,=]{1,40}=\s*[1-9]\d*\s*$/.test(line))
+      );
+    default:
+      return true;
+  }
+}
 
 /** Numbers worked out from the values, for hints that say what a setting means in practice. */
 export function example(key: string, values: Values): string | undefined {

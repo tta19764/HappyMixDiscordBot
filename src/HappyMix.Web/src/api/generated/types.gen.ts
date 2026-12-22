@@ -37,6 +37,14 @@ export type DayOfWeek = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursda
 
 export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
 
+export type EsportsTeam = {
+    id: number;
+    name: string;
+    acronym: null | string;
+    location: null | string;
+    imageUrl: null | string;
+};
+
 export type EventAnswerInput = {
     going: null | boolean;
     allDates?: boolean;
@@ -898,6 +906,7 @@ export type ServerSetting = {
     unit: null | string;
     choices: null | Array<string>;
     parent: null | string;
+    inherited?: null | string;
 };
 
 export type ServerSummary = {
@@ -916,7 +925,7 @@ export type Session = {
     lastServerId: null | string;
 };
 
-export type SettingKind = 'toggle' | 'number' | 'choice' | 'channel' | 'roles' | 'timeZone';
+export type SettingKind = 'toggle' | 'number' | 'choice' | 'channel' | 'role' | 'roles' | 'timeZone' | 'teams' | 'twitchChannels' | 'words' | 'order' | 'teamNames';
 
 export type SettingsChange = {
     changes: {
@@ -931,6 +940,7 @@ export type SettingsPage = {
     defaultChannel: null | string;
     shop: Array<ShopRole>;
     soundpadBans: Array<SoundpadBan>;
+    teams: Array<EsportsTeam>;
 };
 
 export type ShopPrice = {
@@ -3498,6 +3508,127 @@ export type SaveSettingsResponses = {
 };
 
 export type SaveSettingsResponse = SaveSettingsResponses[keyof SaveSettingsResponses];
+
+export type FindTeamsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: {
+        text?: string;
+    };
+    url: '/api/v1/servers/{guildId}/settings/{game}/teams';
+};
+
+export type FindTeamsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindTeamsError = FindTeamsErrors[keyof FindTeamsErrors];
+
+export type FindTeamsResponses = {
+    /**
+     * OK
+     */
+    200: Array<EsportsTeam>;
+};
+
+export type FindTeamsResponse = FindTeamsResponses[keyof FindTeamsResponses];
+
+export type CreateGameChannelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/{game}/channel';
+};
+
+export type CreateGameChannelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateGameChannelError = CreateGameChannelErrors[keyof CreateGameChannelErrors];
+
+export type CreateGameChannelResponses = {
+    /**
+     * OK
+     */
+    200: TextChannel;
+};
+
+export type CreateGameChannelResponse = CreateGameChannelResponses[keyof CreateGameChannelResponses];
+
+export type PostEsportsWeekData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/esports/week';
+};
+
+export type PostEsportsWeekErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostEsportsWeekError = PostEsportsWeekErrors[keyof PostEsportsWeekErrors];
+
+export type PostEsportsWeekResponses = {
+    /**
+     * OK
+     */
+    200: number;
+};
+
+export type PostEsportsWeekResponse = PostEsportsWeekResponses[keyof PostEsportsWeekResponses];
 
 export type SetShopRoleData = {
     body: ShopPrice;

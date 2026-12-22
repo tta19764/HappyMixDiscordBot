@@ -1,6 +1,7 @@
 using System.Globalization;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
+using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Abstractions.Soundpad;
@@ -15,15 +16,17 @@ using Microsoft.Extensions.Logging;
 
 namespace HappyMix.Application.Settings;
 
-public enum SettingKind { Toggle, Number, Choice, Channel, Roles, TimeZone }
+public enum SettingKind { Toggle, Number, Choice, Channel, Role, Roles, TimeZone, Teams, TwitchChannels, Words, Order, TeamNames }
 
 /// <summary>
 /// One server setting as the Settings page shows it. Values are text: true or false, a number, a choice, a channel id (empty
-/// for the default channel) or role ids with commas.
+/// for the default channel) or role ids with commas. The lists of a game are described in <see cref="EsportsGameSettings"/>.
 /// </summary>
+/// <param name="Max">The highest number, or how many items a list may have.</param>
 /// <param name="Parent">The switch that has to be on for this one to matter.</param>
+/// <param name="Inherited">What the value "default" (or, for a choice, an empty one) stands for right now.</param>
 public sealed record ServerSetting(string Key, string Section, SettingKind Kind, string Value, string Default, int? Min, int? Max, string? Unit,
-    IReadOnlyList<string>? Choices, string? Parent);
+    IReadOnlyList<string>? Choices, string? Parent, string? Inherited = null);
 
 public sealed record GetServerSettingsQuery(ulong GuildId, string DefaultTimeZone) : IQuery<IReadOnlyList<ServerSetting>>;
 
@@ -37,11 +40,12 @@ public sealed record SaveServerSettingsCommand(ulong GuildId, ulong UserId, stri
 internal static class ServerSettings
 {
     /// <summary>What is saved now, from all the places settings live in.</summary>
-    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members)
+    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members, EsportsSetup Setup)
     {
         public GuildEsportsPreferences Esports => Server.Preferences ?? GuildEsportsPreferences.Default;
         public Saved With(GuildEsportsPreferences esports) => this with { Server = Server with { Preferences = esports } };
-        public static Saved Defaults(ulong guildId, string timeZone) => new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId));
+        public static Saved Defaults(ulong guildId, string timeZone, EsportsSetup setup) =>
+            new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId), setup);
     }
 
     internal sealed record Definition(string Key, SettingKind Kind, Func<Saved, string> Read, Func<Saved, string, Saved> Write)
@@ -51,10 +55,12 @@ internal static class ServerSettings
         public string? Unit { get; init; }
         public string[]? Choices { get; init; }
         public string? Parent { get; init; }
+        public Func<Saved, string>? Inherited { get; init; }
+        public Func<EsportsSetup, int>? Limit { get; init; }
         public string Section => Key[..Key.IndexOf('.', StringComparison.Ordinal)];
 
         /// <summary>The value as it is saved, or null when it isn't allowed.</summary>
-        public string? Check(string value, SaveServerSettingsCommand command)
+        public string? Check(string value, SaveServerSettingsCommand command, EsportsSetup setup)
         {
             value = value.Trim();
             switch (Kind)
@@ -64,19 +70,21 @@ internal static class ServerSettings
                     return int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number >= Min && number <= Max ? Text(number) : null;
                 case SettingKind.Choice: return Choices!.Contains(value) ? value : null;
                 case SettingKind.Channel: return value.Length == 0 || (Ids(value) is [var channel] && command.Channels.Contains(channel)) ? value : null;
+                case SettingKind.Role: return value.Length == 0 || (Ids(value) is [var role] && command.Roles.Contains(role)) ? value : null;
                 case SettingKind.Roles:
                     return Ids(value) is { } roles && roles.All(command.Roles.Contains) ? string.Join(',', roles.Distinct().Select(Text)) : null;
-                default: return TimeZoneInfo.TryFindSystemTimeZoneById(value, out var zone) && (zone.HasIanaId || zone.Id == "UTC") ? zone.Id : null;
+                case SettingKind.TimeZone: return TimeZoneInfo.TryFindSystemTimeZoneById(value, out var zone) && (zone.HasIanaId || zone.Id == "UTC") ? zone.Id : null;
+                default: return EsportsGameSettings.Check(this, value, setup);
             }
         }
     }
 
-    private static string Text(bool value) => value ? "true" : "false";
+    internal static string Text(bool value) => value ? "true" : "false";
     private static string Text(int value) => value.ToString(CultureInfo.InvariantCulture);
     private static string Text(ulong value) => value.ToString(CultureInfo.InvariantCulture);
-    private static string Channel(ulong? value) => value is null or 0 ? "" : Text(value.Value);
+    internal static string Channel(ulong? value) => value is null or 0 ? "" : Text(value.Value);
     private static int Number(string value) => int.Parse(value, CultureInfo.InvariantCulture);
-    private static ulong? Id(string value) => value.Length == 0 ? null : ulong.Parse(value, CultureInfo.InvariantCulture);
+    internal static ulong? Id(string value) => value.Length == 0 ? null : ulong.Parse(value, CultureInfo.InvariantCulture);
     private static ulong[]? Ids(string value)
     {
         string[] parts = value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -137,12 +145,15 @@ internal static class ServerSettings
         Amount("esports.weeklyHour", 0, 23, "hour", saved => saved.Esports.WeeklyHour, (saved, value) => saved.With(saved.Esports with { WeeklyHour = value }), "esports.weekly"),
         new("esports.weeklyChannel", SettingKind.Channel, saved => Channel(saved.Esports.WeeklyChannelId), (saved, value) => saved.With(saved.Esports with { WeeklyChannelId = Id(value) })) { Parent = "esports.weekly" },
         Toggle("esports.weeklyCs", saved => saved.Esports.WeeklyCounterStrike, (saved, on) => saved.With(saved.Esports with { WeeklyCounterStrike = on }), "esports.weekly"),
-        Toggle("esports.weeklyDota", saved => saved.Esports.WeeklyDota2, (saved, on) => saved.With(saved.Esports with { WeeklyDota2 = on }), "esports.weekly")
+        Toggle("esports.weeklyDota", saved => saved.Esports.WeeklyDota2, (saved, on) => saved.With(saved.Esports with { WeeklyDota2 = on }), "esports.weekly"),
+
+        .. EsportsGameSettings.For("cs2", Esport.CounterStrike2),
+        .. EsportsGameSettings.For("dota2", Esport.Dota2)
     ];
 }
 
 internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSettingsStore server, ICoinStore coins, ISoundpadStore soundpad, IMembershipStore members,
-    ILogger<ServerSettingsHandlers> logger) :
+    EsportsSetup setup, ILogger<ServerSettingsHandlers> logger) :
     IQueryHandler<GetServerSettingsQuery, IReadOnlyList<ServerSetting>>, ICommandHandler<SaveServerSettingsCommand, IReadOnlyList<ServerSetting>>
 {
     public async Task<Result<IReadOnlyList<ServerSetting>>> Handle(GetServerSettingsQuery query, CancellationToken cancellationToken) =>
@@ -155,13 +166,15 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
         foreach (var (key, value) in command.Changes)
         {
             var setting = ServerSettings.All.FirstOrDefault(item => item.Key == key);
-            if (setting?.Check(value, command) is not { } allowed)
+            if (setting?.Check(value, command, setup) is not { } allowed)
                 return Result.Failure<IReadOnlyList<ServerSetting>>(new ErrorDescriptor("setting:" + key, "App_Cfg_Invalid"));
             // An untouched value isn't written, so a channel deleted in Discord doesn't stop other changes.
             string old = setting.Read(before);
             if (old != allowed)
                 valid.Add((setting, old, allowed));
         }
+        // In the page's order: a list of its own is switched on before its items change.
+        valid.Sort((one, other) => Position(one.Setting).CompareTo(Position(other.Setting)));
         ServerSettings.Saved Apply(ServerSettings.Saved saved) => valid.Aggregate(saved, (current, change) => change.Setting.Write(current, change.Value));
         var after = Apply(before);
         if (after.Server != before.Server)
@@ -180,13 +193,15 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
 
     private async Task<ServerSettings.Saved> LoadAsync(ulong guildId, string timeZone, CancellationToken cancellationToken) =>
         new(await server.GetAsync(guildId, cancellationToken) ?? new GuildSettings(guildId, 0, timeZone), await coins.GetSettingsAsync(guildId, cancellationToken),
-            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken));
+            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken), setup);
 
-    private static ServerSetting[] Describe(ServerSettings.Saved saved, string timeZone)
+    private static int Position(ServerSettings.Definition setting) => ServerSettings.All.TakeWhile(item => item != setting).Count();
+
+    private ServerSetting[] Describe(ServerSettings.Saved saved, string timeZone)
     {
-        var defaults = ServerSettings.Saved.Defaults(saved.Server.GuildId, timeZone);
-        return ServerSettings.All.Select(item => new ServerSetting(item.Key, item.Section, item.Kind, item.Read(saved), item.Read(defaults), item.Min, item.Max, item.Unit,
-            item.Choices, item.Parent)).ToArray();
+        var defaults = ServerSettings.Saved.Defaults(saved.Server.GuildId, timeZone, setup);
+        return ServerSettings.All.Select(item => new ServerSetting(item.Key, item.Section, item.Kind, item.Read(saved), item.Read(defaults), item.Min, item.Limit?.Invoke(setup) ?? item.Max, item.Unit,
+            item.Choices, item.Parent, item.Inherited?.Invoke(saved))).ToArray();
     }
 
     [LoggerMessage(EventId = 1, EventName = "SettingChanged", Level = LogLevel.Information,

@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 73 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 77 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -233,12 +233,12 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` |  |
 | [ ] | `/newcomers/{guildId}/invite` | POST | `DashboardNewcomers.TemporaryInvite` |  |
 | [ ] | `/newcomers/{guildId}/{userId}/{decision}` | POST | `DashboardNewcomers.DecideNewcomer` |  |
-| [ ] | `/settings/{guildId}` | GET | `DashboardSettings.Settings` |  |
-| [ ] | `/settings/{guildId}` | POST | `DashboardSettings.SaveSettings` |  |
+| [x] | `/settings/{guildId}` | GET | `DashboardSettings.Settings` | `GET settings` |
+| [x] | `/settings/{guildId}` | POST | `DashboardSettings.SaveSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/coins` | GET | `DashboardCoins.CoinSettings` | `GET settings` |
 | [x] | `/settings/{guildId}/coins` | POST | `DashboardCoins.SaveCoinSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/coins/shop` | POST | `DashboardCoins.SaveShopRole` | `PUT settings/shop/{roleId}` |
-| [ ] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` |  |
+| [x] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` | `POST settings/esports/week` |
 | [ ] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` |  |
 | [ ] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` |  |
 | [x] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` | `PATCH settings` |
@@ -250,4 +250,4 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}` | POST | `DashboardSoundpad.UpdateSound` |  |
 | [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}/delete` | POST | `DashboardSoundpad.DeleteSound` |  |
 | [ ] | `/settings/{guildId}/soundpad/test` | POST | `DashboardSoundpad.TestSoundpadVoice` |  |
-| [ ] | `/settings/{guildId}/teams` | GET | `DashboardSettings.SearchTeams` |  |
+| [x] | `/settings/{guildId}/teams` | GET | `DashboardSettings.SearchTeams` | `GET settings/{game}/teams` |

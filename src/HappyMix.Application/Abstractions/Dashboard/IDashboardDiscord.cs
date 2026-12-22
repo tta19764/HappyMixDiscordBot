@@ -73,6 +73,9 @@ public interface IDashboardDiscord
     /// <summary>The channels and roles an administrator can choose in the settings.</summary>
     Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default);
 
+    /// <summary>A text channel with this name, made when there is none yet; null when Discord refuses.</summary>
+    Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default);
+
     /// <summary>The person's Discord roles in the server.</summary>
     Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
 

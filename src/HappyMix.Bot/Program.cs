@@ -28,6 +28,7 @@ if (enabled)
     builder.Services.AddControllersWithViews().AddHappyMixApi();
     builder.Services.AddSingleton<IApiHost, DashboardApiHost>();
     builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
+    builder.Services.AddSingleton(DashboardApiHost.EsportsSetup);
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {

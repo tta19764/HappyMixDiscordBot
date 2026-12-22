@@ -68,6 +68,46 @@ test('a member is kept from the soundpad and let back', async ({ page }) => {
   await expect(again).toHaveCount(0);
 });
 
+test('a game gets its own teams, streams and stream order', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  const game = page.getByRole('region', { name: 'Dota 2' });
+  const teams = game.getByRole('group', { name: 'Teams to follow' });
+  await teams.getByRole('button', { name: 'Our own' }).click();
+  const chosen = game.getByRole('listitem').filter({ hasText: 'Team Liquid' });
+  await game.getByRole('searchbox', { name: 'Find a team by name' }).fill('liquid');
+  await game.getByRole('button', { name: /Team Liquid/ }).click();
+  await expect(chosen.first()).toBeVisible();
+  await game.getByRole('group', { name: 'Twitch channels in posts' }).getByRole('button', { name: 'Our own' }).click();
+  const twitch = game.getByRole('textbox', { name: 'Twitch name or link' });
+  await twitch.fill('https://example.com/x');
+  await expect(game.getByRole('alert')).toContainText('twitch.tv');
+  await twitch.fill('https://www.twitch.tv/Some_Channel');
+  await twitch.press('Enter');
+  await expect(game.getByRole('link', { name: 'some_channel' })).toBeVisible();
+  const streams = game.getByRole('switch', { name: /^Find more live streams/ });
+  if (!(await streams.isChecked())) await streams.click();
+  await game.getByRole('button', { name: 'Move Language down' }).click();
+  await expect(
+    game.getByRole('list', { name: 'What makes a stream better' }).getByRole('listitem').first(),
+  ).toContainText('Country tags');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
+  await page.reload();
+  await expect(chosen.first()).toBeVisible();
+  await expect(game.getByRole('link', { name: 'some_channel' })).toBeVisible();
+  // Back to the usual, for the next run.
+  await teams.getByRole('button', { name: 'Bot’s usual' }).click();
+  await game
+    .getByRole('group', { name: 'Twitch channels in posts' })
+    .getByRole('button', { name: 'Bot’s usual' })
+    .click();
+  await game.getByRole('button', { name: /^Reset to the usual order/ }).click();
+  await streams.click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
+});
+
 for (const language of ['en', 'uk', 'ru'])
   test(`settings fit in ${language}`, async ({ page }) => {
     await signIn(page, 'oleh', language);

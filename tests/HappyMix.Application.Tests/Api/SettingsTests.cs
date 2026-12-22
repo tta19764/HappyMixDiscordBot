@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using HappyMix.Api;
 using HappyMix.Api.Controllers;
+using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Guilds;
 using static HappyMix.Application.Tests.Api.ApiFixture;
@@ -58,6 +59,40 @@ public sealed class SettingsTests
     }
 
     [Fact]
+    public async Task AGameHasItsOwnChannelTeamsAndStreams()
+    {
+        await using var fixture = await CreateAsync();
+        var admin = await fixture.SignInAsync(Admin);
+        var found = await admin.GetFromJsonAsync<EsportsTeam[]>(Base + "settings/cs2/teams?text=navi", ApiJson.Options);
+        Assert.Equal(3216, Assert.Single(found!).Id);
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync(Base + "settings/chess/teams?text=navi")).StatusCode);
+        Assert.True((await admin.PostAsync(Base + "settings/cs2/channel", null)).IsSuccessStatusCode);
+
+        // Sent out of order: the own lists are switched on before their items change.
+        var response = await SaveAsync(admin, ("cs2.streamTags", "Fun, #Cozy,fun"), ("cs2.streamLanguages", "UK,en"), ("cs2.ownStreamLists", "true"), ("cs2.streams", "true"),
+            ("cs2.teams", "3216,99,3216"), ("cs2.twitch", "https://www.twitch.tv/ESL_CS, shroud"), ("cs2.language", "ru"), ("cs2.pingRole", "60"),
+            ("cs2.streamOrder", "viewers,language"), ("cs2.names", "NAVI=3216\n\nVita = 3455"), ("dota2.teams", ""));
+        Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
+        var page = (await response.Content.ReadFromJsonAsync<SettingsPage>(ApiJson.Options))!;
+        Assert.Equal("Natus Vincere", Assert.Single(page.Teams).Name);
+        var now = page.Settings.ToDictionary(item => item.Key, item => item.Value);
+        Assert.Equal(("50", "3216,99", "esl_cs,shroud", "", "default"), (now["cs2.channel"], now["cs2.teams"], now["cs2.twitch"], now["dota2.teams"], now["dota2.twitch"]));
+        Assert.Equal(("Fun,Cozy", "uk,en", "viewers,language", "NAVI=3216\nVita=3455"),
+            (now["cs2.streamTags"], now["cs2.streamLanguages"], now["cs2.streamOrder"], now["cs2.names"]));
+        var saved = (await fixture.Sender.Send(new GetGuildSettingsQuery(Server))).Value!.Preferences!;
+        Assert.Equal((60UL, "ru", null), (saved.CounterStrikePingRoleId, saved.CounterStrikeLanguage, saved.Dota2Discovery));
+        Assert.Equal(new StreamDiscoveryPreferences(true, "uk,en", "Ukraine,UA,Україна", "Fun,Cozy", "viewers,language"), saved.CounterStrikeDiscovery);
+
+        // The own lists come back after following the community's for a while.
+        await SaveAsync(admin, ("cs2.ownStreamLists", "false"));
+        saved = (await fixture.Sender.Send(new GetGuildSettingsQuery(Server))).Value!.Preferences!;
+        Assert.Equal("uk", saved.DiscoveryFor(Domain.Esports.Esport.CounterStrike2, CommunityDefaults.Ukrainian).Languages);
+        await SaveAsync(admin, ("cs2.ownStreamLists", "true"), ("cs2.teams", "default"));
+        now = await ReadAsync(admin);
+        Assert.Equal(("uk,en", "default"), (now["cs2.streamLanguages"], now["cs2.teams"]));
+    }
+
+    [Fact]
     public async Task PeopleAreKeptFromTheSoundpadAndLetBack()
     {
         await using var fixture = await CreateAsync();
@@ -95,6 +130,14 @@ public sealed class SettingsTests
     }
 
     [Theory]
+    [InlineData("cs2.teams", "navi")]
+    [InlineData("cs2.teams", "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21")]
+    [InlineData("cs2.twitch", "https://example.com/shroud")]
+    [InlineData("cs2.language", "de")]
+    [InlineData("cs2.pingRole", "62")]
+    [InlineData("cs2.streamOrder", "luck")]
+    [InlineData("cs2.streamLanguages", "ukrainian!")]
+    [InlineData("cs2.names", "NAVI 3216")]
     [InlineData("coins.voice", "-1")]
     [InlineData("esports.lead", "0")]
     [InlineData("esports.weekStart", "Someday")]

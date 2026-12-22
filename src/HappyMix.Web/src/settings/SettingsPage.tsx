@@ -1,7 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { useBlocker } from '@tanstack/react-router';
 import { type ReactNode, useId, useState } from 'react';
-import { type SettingsPage as Page, type ServerSetting, saveSettings } from '@/api/generated';
+import {
+  createGameChannel,
+  type SettingsPage as Page,
+  postEsportsWeek,
+  type ServerSetting,
+  saveSettings,
+} from '@/api/generated';
+import { GameIcon } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
 import { Confirm, Toggle } from '@/groups/parts';
@@ -11,17 +18,20 @@ import { type T, useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Bans } from './Bans';
+import { OrderList, TeamList, TwitchList } from './GameLists';
 import { Shop } from './Shop';
 import { current, edited, example, isValid, matches, type Values } from './values';
 
-/** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. */
-const textKey = (key: string, end = '') => `Cfg_${key.replaceAll('.', '_')}${end}` as TextKey;
+/** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. Both games share theirs. */
+const textKey = (key: string, end = '') =>
+  `Cfg_${key.replace(/^(cs2|dota2)\./, 'game.').replaceAll('.', '_')}${end}` as TextKey;
+
+const games = ['cs2', 'dota2'];
 
 /** Parts of a section that aren't here yet. */
 const older: Record<string, [TextKey, string]> = {
   members: ['Cfg_OldMembers', '/members'],
   soundpad: ['Cfg_OldSounds', '/soundpad#sounds'],
-  esports: ['Cfg_OldTeams', '?tab=esports'],
 };
 
 export function SettingsPage() {
@@ -70,7 +80,10 @@ function Settings({ page }: { page: Page }) {
   const words = (setting: ServerSetting) =>
     [t(textKey(setting.section)), t(textKey(setting.key)), t(textKey(setting.key, '_Hint'))].join(' ');
   const shown = search.trim() ? settings.filter((setting) => matches(words(setting), search.trim())) : settings;
-  const sections = [...Map.groupBy(shown, (setting) => setting.section)];
+  // A game has many settings: those that do nothing right now only show up in a search.
+  const matters = ({ section, parent }: ServerSetting) =>
+    !!search.trim() || !games.includes(section) || !parent?.startsWith(section) || values[parent] === 'true';
+  const sections = [...Map.groupBy(shown.filter(matters), (setting) => setting.section)];
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
       <nav aria-label={t('Cfg_Title')} className="sticky top-6 max-lg:hidden">
@@ -102,8 +115,19 @@ function Settings({ page }: { page: Page }) {
         </label>
         {sections.length === 0 && <Empty title={t('Cfg_None', search.trim())} body={t('Cfg_NoneBody')} />}
         {sections.map(([section, items]) => (
-          <Card key={section} id={`cfg-${section}`} className="page-in scroll-mt-6 p-4 md:p-5">
-            <h2 className="mb-1 text-heading font-semibold">{t(textKey(section))}</h2>
+          <Card
+            key={section}
+            id={`cfg-${section}`}
+            role="region"
+            aria-labelledby={`cfg-${section}-title`}
+            className="page-in scroll-mt-6 p-4 md:p-5"
+          >
+            <h2 id={`cfg-${section}-title`} className="mb-1 flex items-center gap-2 text-heading font-semibold">
+              {games.includes(section) && (
+                <GameIcon game={section === 'cs2' ? 'cs2' : 'dota'} className="size-6 rounded-control" />
+              )}
+              {t(textKey(section))}
+            </h2>
             <ul className="divide-y divide-border">
               {items.map((setting) => (
                 <li key={setting.key} className="py-3">
@@ -111,11 +135,12 @@ function Settings({ page }: { page: Page }) {
                     page={page}
                     setting={setting}
                     values={values}
-                    onChange={(value) => setEdits(edited(settings, edits, setting.key, value))}
+                    onChange={(value) => setEdits((before) => edited(settings, before, setting.key, value))}
                   />
                 </li>
               ))}
             </ul>
+            {section === 'esports' && !search.trim() && <PostWeek unsaved={changed.length > 0} />}
             {section === 'coins' && !search.trim() && <Shop page={page} />}
             {section === 'soundpad' && !search.trim() && <Bans page={page} />}
             {older[section] && !search.trim() && (
@@ -176,7 +201,7 @@ function Row({ page, setting, values, onChange }: RowProps) {
   const value = values[setting.key] ?? setting.value;
   const label = t(textKey(setting.key));
   const blocked = setting.parent && values[setting.parent] !== 'true' ? setting.parent : undefined;
-  const wrong = !isValid(setting, value);
+  const wrong = !blocked && !isValid(setting, value);
   const hint = blocked
     ? t('Cfg_NeedsParent', t(textKey(blocked)))
     : t(textKey(setting.key, '_Hint'), example(setting.key, values) ?? '');
@@ -206,8 +231,9 @@ function Row({ page, setting, values, onChange }: RowProps) {
         {reset}
       </>
     );
+  const wide = ['teams', 'twitchChannels', 'order', 'teamNames'].includes(setting.kind);
   return (
-    <div className="grid items-start gap-x-6 gap-y-2 md:grid-cols-[minmax(0,1fr)_17rem]">
+    <div className={cn('grid items-start gap-x-6 gap-y-2', !wide && 'md:grid-cols-[minmax(0,1fr)_17rem]')}>
       <div className={cn('min-w-0', blocked && 'opacity-45')}>
         <label htmlFor={id} className="block font-medium">
           {label}
@@ -221,6 +247,7 @@ function Row({ page, setting, values, onChange }: RowProps) {
           id={id}
           page={page}
           setting={setting}
+          label={label}
           value={value}
           disabled={!!blocked}
           wrong={wrong}
@@ -228,11 +255,22 @@ function Row({ page, setting, values, onChange }: RowProps) {
         />
         {wrong && (
           <p role="alert" className="mt-1 text-small text-danger">
-            {t('Cfg_WrongNumber', setting.min ?? 0, setting.max ?? 0)}
+            {setting.kind === 'number'
+              ? t('Cfg_WrongNumber', setting.min ?? 0, setting.max ?? 0)
+              : t(
+                  setting.kind === 'teamNames'
+                    ? 'Cfg_WrongNames'
+                    : setting.unit === 'language'
+                      ? 'Cfg_WrongLanguages'
+                      : 'Cfg_WrongWords',
+                )}
           </p>
         )}
       </div>
-      <div className="md:col-span-2 md:-mt-1.5 empty:hidden">{reset}</div>
+      {/* The lists say themselves whether they are the usual ones. */}
+      <div className={cn('md:-mt-1.5 empty:hidden', !wide && 'md:col-span-2')}>
+        {!['teams', 'twitchChannels', 'teamNames'].includes(setting.kind) && reset}
+      </div>
     </div>
   );
 }
@@ -241,11 +279,12 @@ function Control({
   id,
   page,
   setting,
+  label,
   value,
   disabled,
   wrong,
   onChange,
-}: Omit<RowProps, 'values'> & { id: string; value: string; disabled: boolean; wrong: boolean }) {
+}: Omit<RowProps, 'values'> & { id: string; label: string; value: string; disabled: boolean; wrong: boolean }) {
   const t = useText();
   const shared = { id, disabled, 'aria-describedby': `${id}-hint` };
   const select = (children: ReactNode) => (
@@ -285,24 +324,79 @@ function Control({
         )),
       );
     case 'channel':
-      return select(
+      return (
         <>
-          <option value="">{noChannel(t, page, setting)}</option>
-          {value && !page.channels.some((channel) => channel.id === value) && (
-            <option value={value}>{t('Cfg_ChannelGone')}</option>
+          {select(
+            <>
+              <option value="">{noChannel(t, page, setting)}</option>
+              {value && !page.channels.some((channel) => channel.id === value) && (
+                <option value={value}>{t('Cfg_ChannelGone')}</option>
+              )}
+              {page.channels.map((channel) => (
+                <option key={channel.id} value={channel.id}>
+                  #{channel.name}
+                </option>
+              ))}
+            </>,
           )}
-          {page.channels.map((channel) => (
-            <option key={channel.id} value={channel.id}>
-              #{channel.name}
-            </option>
-          ))}
-        </>,
+          {games.includes(setting.section) && !value && <NewChannel game={setting.section} />}
+        </>
       );
     case 'timeZone':
       return select(
         [...new Set([value, 'UTC', ...Intl.supportedValuesOf('timeZone')])].map((zone) => (
           <option key={zone}>{zone}</option>
         )),
+      );
+    case 'role':
+      return select(
+        <>
+          <option value="">{t('Cfg_NoPing')}</option>
+          {value && !page.roles.some((role) => role.id === value) && <option value={value}>{t('Cfg_RoleGone')}</option>}
+          {page.roles.map((role) => (
+            <option key={role.id} value={role.id}>
+              {role.name}
+            </option>
+          ))}
+        </>,
+      );
+    case 'teams':
+      return <TeamList {...{ setting, value, label, onChange }} known={page.teams} />;
+    case 'twitchChannels':
+      return <TwitchList {...{ setting, value, label, onChange }} />;
+    case 'order':
+      return <OrderList {...{ setting, value, label, onChange }} />;
+    case 'words':
+      return (
+        <input
+          {...shared}
+          value={value}
+          aria-invalid={wrong}
+          spellCheck={false}
+          onChange={(event) => onChange(event.target.value)}
+          className={cn(inputClass, 'disabled:opacity-45', wrong && 'border-danger')}
+        />
+      );
+    case 'teamNames':
+      return value === 'default' ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-small text-text-muted">{t('Cfg_NamesUsual')}</span>
+          <Button onClick={() => onChange(setting.inherited ?? '')}>{t('Cfg_NamesOwn')}</Button>
+        </div>
+      ) : (
+        <div className="max-w-md space-y-2">
+          <textarea
+            {...shared}
+            rows={5}
+            value={value}
+            aria-invalid={wrong}
+            spellCheck={false}
+            placeholder="NAVI=3216"
+            onChange={(event) => onChange(event.target.value)}
+            className={cn(inputClass, 'h-auto py-2 font-mono', wrong && 'border-danger')}
+          />
+          <Button onClick={() => onChange('default')}>{t('Cfg_NamesReset')}</Button>
+        </div>
       );
     default: {
       const chosen = value.split(',').filter(Boolean);
@@ -355,9 +449,12 @@ function Control({
   }
 }
 
+const languages: Record<string, string> = { en: 'English', uk: 'Українська', ru: 'Русский' };
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 function choiceText(t: T, setting: ServerSetting, choice: string) {
+  if (setting.key.endsWith('.language'))
+    return choice ? (languages[choice] ?? choice) : t('Cfg_LanguageUsual', languages[setting.inherited ?? ''] ?? '');
   const day = weekdays.indexOf(choice);
   if (day < 0) return t(textKey(`${setting.key}.${choice}`));
   // 1 January 2023 was a Sunday.
@@ -367,6 +464,7 @@ function choiceText(t: T, setting: ServerSetting, choice: string) {
 /** What happens while no channel is chosen. */
 function noChannel(t: T, page: Page, { key }: ServerSetting) {
   if (key === 'coins.penaltyChannel') return t('Cfg_NoChannel');
+  if (key.endsWith('2.channel')) return t('Cfg_ServerChannel');
   if (key === 'esports.weeklyChannel') return t('Cfg_AnnouncementChannel');
   return page.defaultChannel ? t('Cfg_BotDefaultNamed', page.defaultChannel) : t('Cfg_BotDefault');
 }
@@ -383,7 +481,72 @@ function valueText(t: T, page: Page, setting: ServerSetting) {
       return noChannel(t, page, setting);
     case 'roles':
       return t('Cfg_NoRoles');
+    case 'role':
+      return t('Cfg_NoPing');
+    case 'order':
+      return t('Cfg_OrderUsual');
     default:
       return value;
   }
+}
+
+/** Makes the game's own channel in Discord and uses it at once. */
+function NewChannel({ game }: { game: string }) {
+  const t = useText();
+  const { server } = useServer();
+  const create = useChange({
+    send: () => createGameChannel({ path: { guildId: server.id, game }, throwOnError: true }),
+    done: () => t('Cfg_ChannelMade', `${game}-announcements`),
+    refresh: [['settings']],
+  });
+  return (
+    <button
+      type="button"
+      onClick={() => create.mutate()}
+      disabled={create.isPending}
+      className="mt-1 min-h-8 text-left text-small text-text-muted underline hover:text-text disabled:opacity-45 max-md:min-h-11"
+    >
+      {t('Cfg_ChannelMake', `${game}-announcements`)}
+    </button>
+  );
+}
+
+function PostWeek({ unsaved }: { unsaved: boolean }) {
+  const t = useText();
+  const { server } = useServer();
+  const [asking, setAsking] = useState(false);
+  const [posted, setPosted] = useState<number>();
+  const post = useChange({
+    send: async () => setPosted((await postEsportsWeek({ path: { guildId: server.id }, throwOnError: true })).data),
+    refresh: [],
+  });
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-border border-t pt-4 pb-2">
+      <div className="min-w-0 flex-1 basis-60">
+        <h3 className="font-medium">{t('Cfg_WeekNow')}</h3>
+        <p role="status" className="text-small text-text-subtle">
+          {unsaved
+            ? t('Cfg_WeekSaveFirst')
+            : posted === undefined
+              ? t('Cfg_WeekNowHint')
+              : t(posted ? 'Cfg_WeekPosted' : 'Cfg_WeekNothing', posted)}
+        </p>
+      </div>
+      <Button onClick={() => setAsking(true)} disabled={unsaved || post.isPending}>
+        {t('Cfg_WeekPost')}
+      </Button>
+      <Confirm
+        open={asking}
+        close={() => setAsking(false)}
+        title={t('Cfg_WeekAsk')}
+        action={t('Cfg_WeekPost')}
+        onConfirm={() => {
+          setAsking(false);
+          post.mutate();
+        }}
+      >
+        <p>{t('Cfg_WeekNowHint')}</p>
+      </Confirm>
+    </div>
+  );
 }

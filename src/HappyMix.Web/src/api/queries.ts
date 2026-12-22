@@ -142,6 +142,14 @@ export const serverQueries = (guildId: string) => {
         staleTime: 300 * seconds,
         enabled: text.length > 1,
       }),
+    teams: (game: string, text: string) =>
+      queryOptions({
+        queryKey: [...key, 'teams', game, text],
+        queryFn: async ({ signal }) =>
+          (await api.findTeams({ path: { ...path, game }, query: { text }, signal, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+        enabled: text.length > 1,
+      }),
     myWeek: queryOptions({
       queryKey: [...key, 'plan', 'hours', 'week'],
       queryFn: async () => (await api.getMyWeek({ path, throwOnError: true })).data,

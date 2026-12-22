@@ -4,6 +4,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using HappyMix.Api;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Guilds;
@@ -53,6 +54,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         });
         builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
         builder.Services.AddControllersWithViews().AddHappyMixApi();
+        builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed, NoMatches>();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
@@ -137,6 +139,9 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
             Task.FromResult(new ServerPlaces([new(50, "general")], [new(60, "Captain", "#ff0000", true), new(61, "Above the bot", null, false)], "general"));
 
+        public Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default) =>
+            Task.FromResult<TextChannel?>(new(50, name));
+
         public Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>>([]);
 
@@ -212,5 +217,26 @@ internal sealed class ApiFixture : IAsyncDisposable
     private sealed class NoGroups : IGroupNotifier
     {
         public Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    private sealed class NoMatches : IGuildMatchFeed
+    {
+        public Task<HappyMix.Domain.Esports.EsportsMatchDay> GetMatchesAsync(DateTimeOffset now, string timeZoneId, GuildEsportsPreferences preferences, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<IReadOnlyList<HappyMix.Domain.Esports.EsportsMatch>> GetWeekAsync(DateOnly weekStart, string timeZoneId, GuildEsportsPreferences preferences,
+            CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<HappyMix.Domain.Esports.EsportsMatch>>([]);
+    }
+
+    /// <summary>One team, so tests never ask the real provider.</summary>
+    private sealed class Teams : IEsportsTeamDirectory
+    {
+        private static readonly EsportsTeam Navi = new(3216, "Natus Vincere", "NAVI", "UA", null);
+
+        public Task<IReadOnlyList<EsportsTeam>> SearchAsync(HappyMix.Domain.Esports.Esport game, string query, CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<EsportsTeam>>([Navi]);
+
+        public Task<IReadOnlyList<EsportsTeam>> GetAsync(IReadOnlyCollection<long> ids, CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<EsportsTeam>>(ids.Contains(Navi.Id) ? [Navi] : []);
     }
 }

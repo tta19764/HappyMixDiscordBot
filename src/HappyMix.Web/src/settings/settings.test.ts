@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { ServerSetting } from '@/api/generated';
-import { current, edited, example, isValid, matches } from './values';
+import { current, edited, example, isValid, matches, twitchHandle } from './values';
 
 const setting = (key: string, value: string, more: Partial<ServerSetting> = {}): ServerSetting => ({
   key,
@@ -45,4 +45,26 @@ test('hints work out what a number means', () => {
 test('search finds every word in any order', () => {
   expect(matches('Coins for an hour in voice', 'voice coin')).toBe(true);
   expect(matches('Coins for an hour in voice', 'voice sound')).toBe(false);
+});
+
+test('lists are checked before they are sent', () => {
+  const words = setting('cs2.streamTags', '', { kind: 'words', max: 3 });
+  expect(isValid(words, 'one, two ,three')).toBe(true);
+  expect(isValid(words, '1,2,3,4')).toBe(false);
+  expect(isValid(words, 'x'.repeat(26))).toBe(false);
+  expect(isValid({ ...words, unit: 'language' }, 'uk, en')).toBe(true);
+  expect(isValid({ ...words, unit: 'language' }, 'uk1')).toBe(false);
+  const names = setting('cs2.names', '', { kind: 'teamNames' });
+  expect(['default', 'NAVI=3216\n\nVita = 3455', 'NAVI', 'NAVI=0'].map((value) => isValid(names, value))).toEqual([
+    true,
+    true,
+    false,
+    false,
+  ]);
+});
+
+test('a Twitch channel is a name or a link', () => {
+  expect(twitchHandle(' https://www.twitch.tv/ESL_CS/ ')).toBe('esl_cs');
+  expect(twitchHandle('shroud')).toBe('shroud');
+  expect(twitchHandle('https://example.com/shroud')).toBeUndefined();
 });

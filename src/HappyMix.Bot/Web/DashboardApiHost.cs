@@ -4,6 +4,8 @@ using Discord;
 using Discord.WebSocket;
 using HappyMix.Api;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Esports;
+using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
 using MediatR;
@@ -18,12 +20,22 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
     public string DefaultTimeZone => options.Value.TimeZoneId;
 
     public string Translate(string messageOrKey, params object[] arguments) => text.Message(messageOrKey, arguments).Value;
+
+    /// <summary>What this deployment gives servers that haven't chosen their own teams and streams.</summary>
+    public static EsportsSetup EsportsSetup(IServiceProvider services)
+    {
+        var teams = services.GetRequiredService<IOptions<PandaScoreOptions>>().Value;
+        var channels = services.GetRequiredService<IOptions<DiscordOptions>>().Value;
+        return new(new(teams.DefaultCounterStrikeTeams, channels.CounterStrikeTwitchChannels, teams.CounterStrikeTeamAliases),
+            new(teams.DefaultDota2Teams, channels.Dota2TwitchChannels, teams.Dota2TeamAliases), channels.MaxFollowedTeamsPerGame, channels.MaxTwitchChannelsPerGame,
+            services.GetRequiredService<IOptions<CommunityDefaults>>().Value);
+    }
 }
 
 /// <summary>Answers the API's questions about Discord from the live connection.</summary>
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
     PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock,
-    IOptions<DiscordOptions> discordOptions) : IDashboardDiscord
+    IOptions<DiscordOptions> discordOptions, NotificationChannels channels) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -86,6 +98,21 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
                 .Select(role => new ServerRole(role.Id, role.Name, role.Colors.PrimaryColor.RawValue == 0 ? null
                     : "#" + role.Colors.PrimaryColor.RawValue.ToString("x6", System.Globalization.CultureInfo.InvariantCulture), CoinRoles.CanGive(guild, role))).ToArray(),
             guild.GetTextChannel(discordOptions.Value.AnnouncementChannelId)?.Name));
+    }
+
+    public async Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default)
+    {
+        if (discord.GetGuild(guildId) is not { } guild)
+            return null;
+        try
+        {
+            var channel = await channels.FindOrCreateAsync(guild, name);
+            return new TextChannel(channel.Id, channel.Name);
+        }
+        catch (Exception error) when (error is Discord.Net.HttpException or HttpRequestException or TimeoutException or InvalidOperationException)
+        {
+            return null;
+        }
     }
 
     public async Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
