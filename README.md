@@ -46,7 +46,8 @@ It starts the bot in the `Preview` environment (`appsettings.Preview.json`, also
 http://localhost:5190/preview. A pretend Discord server with 12 sample members and a pretend PandaScore run inside
 the process, data goes to `data/preview.db` (filled with sample groups, events, watchlists, activity and coins on
 first start), and `/preview` lets you sign in as any sample member and shows every message and DM the bot sent.
-`-Reset` starts from fresh sample data, `-NoBuild` skips the build. `Development` settings and real tokens are not
+With Node 24 installed the script also builds the new dashboard (`src/HappyMix.Web`), served at `/app`; `npm run dev`
+in that folder reloads it while you edit. `-Reset` starts from fresh sample data, `-NoBuild` skips the builds. `Development` settings and real tokens are not
 loaded, and `Preview:Enabled` is refused in any other environment.
 
 ### Run locally
@@ -138,6 +139,10 @@ OAuth client secret.
 Recreate the Compose service after updating its environment. Open the HTTPS URL
 or use /availability dashboard in Discord. For local OAuth testing, register
 http://localhost:8080/signin-discord and open http://localhost:8080 directly.
+
+The new dashboard is being built at `/app` next to the current one. It is off by
+default: `Dashboard__NewSite=Owners` opens it to `Dashboard__OwnerIds`, `Everyone`
+to all members.
 
 After signing in, choose **Server settings** next to your server. The same
 Discord Administrator permission required by /settings is checked for both

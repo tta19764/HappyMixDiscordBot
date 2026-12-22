@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: proposed, 2026-12-22. Nothing is implemented yet.
+Status: phase 1 is built and waits for review, 2026-12-22. Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
@@ -45,7 +45,7 @@ npm versions checked on 2026-12-22.
 | Languages | i18next 27; texts converted from the current `.resx` files by a script |
 | Quality | Biome 2.6, Vitest 5.1, Playwright 1.66 against the existing Preview mode |
 
-To check in phase 1: TypeScript 7 and the client generator working together. Fallback: the newest TypeScript version the generator supports.
+The client generator doesn't run on TypeScript 7 yet, so it has its own small package with TypeScript 6 in `src/HappyMix.Web/tools/api-client` (`npm run api`). The site itself uses TypeScript 7.
 
 ## Design
 
@@ -76,15 +76,15 @@ Animation: 120–250 ms, only to explain a change (tab indicator, cards entering
 
 ### Home
 
-Blocks in order: Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Free tonight, Yours, Fresh clips (slider).
+Blocks in order: About you (coins, Steam items' value, and Dota 2, CS2 and LoL for members who have them), Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Free tonight, Fresh clips (slider).
 
-- **Edit Home** lets each member hide and reorder blocks. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
-- **Sliders** never move by themselves. They work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with Embla Carousel or plain CSS scroll snapping, decided in phase 1.
+- **Edit Home** lets each member hide and reorder blocks, and turn off single tiles of About you. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
+- **Sliders** never move by themselves. They work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with plain CSS scroll snapping.
 - Blocks load separately, so a slow source (clips, stats) doesn't hold up the page.
 
 ### Icons
 
-Our own icons stay and become React components with Motion. Each has one short hover movement (about 450 ms) that fits its meaning: the bell rings, vote bars grow, the flag waves, the coin turns. They play once on hover or keyboard focus, on menu items and cards when the whole item is hovered, never in a loop, and not at all with "reduce motion".
+Our own icons stay and become React components, moved by CSS. Each has one short hover movement (about 450 ms) that fits its meaning: the bell rings, vote bars grow, the flag waves, the coin turns. They play once on hover or keyboard focus, on menu items and cards when the whole item is hovered, never in a loop, and not at all with "reduce motion".
 
 ### Figma
 
@@ -126,7 +126,7 @@ Discord presence needs a privileged Discord permission and a restart, so the sit
 
 ## Order of work
 
-The new site lives at `/app`, visible only to bot owners at first through a config switch. The old site keeps working, and pages not moved yet open in it. Each phase is its own `feature/...` branch, ends with a working preview and screenshots, and **stops for your review**.
+The new site lives at `/app`, visible only to bot owners at first through a config switch (`Dashboard__NewSite`: `Off`, `Owners` or `Everyone`). The old site keeps working, and pages not moved yet open in it. Each phase is its own `feature/...` branch, ends with a working preview and screenshots, and **stops for your review**.
 
 | # | Phase | You check | Output tokens | My time |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,253 @@
+# Routes to migrate
+
+Every route of the current site on 2026-12-22, by area of the new menu: 9 of 209 have a replacement in the new dashboard.
+Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
+
+## Sign-in and shell
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [x] | `/` | GET | `DashboardController.Index` | `/app` |
+| [ ] | `/info` | GET | `DashboardInfo.Info` |  |
+| [x] | `/language` | POST | `DashboardController.SetLanguage` | `PUT /api/v1/session/language` |
+| [x] | `/live/{guildId}` | GET | `DashboardLive.Live` | reused as it is |
+| [ ] | `/login` | GET | `DashboardController.Login` |  |
+| [ ] | `/login` | POST | `DashboardController.LoginWithDiscord` |  |
+| [x] | `/logout` | POST | `DashboardController.Logout` | reused as it is |
+| [x] | `/nav-order` | POST | `DashboardController.SetNavOrder` | `/api/v1/servers/{id}/pins` |
+| [x] | `/notices/{guildId}` | GET | `DashboardLive.Notices` | `/api/v1/servers/{id}/notices` |
+| [x] | `/notices/{guildId}/read` | POST | `DashboardLive.ReadNotices` | `/api/v1/servers/{id}/notices` |
+| [ ] | `/signed-out` | GET | `DashboardController.SignedOut` |  |
+| [x] | `/theme` | POST | `DashboardController.SetTheme` | cookie set in the browser |
+
+## Home
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [x] | `/home/{guildId}` | GET | `DashboardHome.Home` | `/app/servers/{id}` |
+
+## Plan
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/availability/{guildId}` | GET | `DashboardController.Availability` |  |
+| [ ] | `/availability/{guildId}` | POST | `DashboardController.Save` |  |
+| [ ] | `/availability/{guildId}/dnd` | POST | `DashboardController.AddDoNotDisturb` |  |
+| [ ] | `/availability/{guildId}/dnd/remove` | POST | `DashboardController.RemoveDoNotDisturb` |  |
+| [ ] | `/availability/{guildId}/voice/apply` | POST | `DashboardVoice.ApplyVoiceSuggestion` |  |
+| [ ] | `/availability/{guildId}/voice/dismiss` | POST | `DashboardVoice.DismissVoiceSuggestion` |  |
+| [ ] | `/availability/{guildId}/voice/work` | POST | `DashboardVoice.AddVoiceWorkHours` |  |
+| [ ] | `/availability/{guildId}/voice/work/remove` | POST | `DashboardVoice.RemoveVoiceWorkHours` |  |
+| [ ] | `/availability/{guildId}/voice/{memberId}` | GET | `DashboardVoice.VoiceHabits` |  |
+| [ ] | `/events/{guildId}` | GET | `DashboardEvents.Events` |  |
+| [ ] | `/events/{guildId}/availability` | GET | `DashboardEvents.EventAvailability` |  |
+| [ ] | `/events/{guildId}/new` | GET | `DashboardEvents.NewEvent` |  |
+| [ ] | `/events/{guildId}/new` | POST | `DashboardEvents.CreateEvent` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}` | GET | `DashboardEvents.EventDetail` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}/cancel` | POST | `DashboardEvents.CancelEvent` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}/confirm` | POST | `DashboardEvents.ConfirmEvent` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}/confirm-all` | POST | `DashboardEvents.ConfirmEventSeries` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}/respond` | POST | `DashboardEvents.RespondToEvent` |  |
+| [ ] | `/events/{guildId}/{eventId:guid}/transfer` | POST | `DashboardEvents.TransferEvent` |  |
+| [ ] | `/votes/{guildId}` | GET | `DashboardPolls.Votes` |  |
+| [ ] | `/votes/{guildId}/buy` | POST | `DashboardPolls.CreateBuyVote` |  |
+| [ ] | `/votes/{guildId}/new` | POST | `DashboardPolls.CreatePoll` |  |
+| [ ] | `/votes/{guildId}/{pollId:guid}/boost` | POST | `DashboardPolls.BoostPoll` |  |
+| [ ] | `/votes/{guildId}/{pollId:guid}/close` | POST | `DashboardPolls.ClosePoll` |  |
+| [ ] | `/votes/{guildId}/{pollId:guid}/vote` | POST | `DashboardPolls.VotePoll` |  |
+
+## Groups
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/groups/{guildId}` | GET | `DashboardGroups.Groups` |  |
+| [ ] | `/groups/{guildId}/new` | GET | `DashboardGroups.NewGroup` |  |
+| [ ] | `/groups/{guildId}/new` | POST | `DashboardGroups.CreateGroup` |  |
+| [ ] | `/groups/{guildId}/repair-roles` | POST | `DashboardGroups.RepairAllGroupRoles` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}` | GET | `DashboardGroups.Group` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/close` | POST | `DashboardGroups.CloseGroup` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/description` | POST | `DashboardGroups.EditGroupDescription` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/games` | POST | `DashboardGroups.AddGroupGame` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}` | POST | `DashboardGroups.UpdateGroupGame` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}/remove` | POST | `DashboardGroups.RemoveGroupGame` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/image` | GET | `DashboardGroupImages.GroupImageFile` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/image` | POST | `DashboardGroupImages.SaveGroupImage` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/invitation` | POST | `DashboardGroups.RespondToInvitation` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/invite` | POST | `DashboardGroups.InviteToGroup` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/join` | POST | `DashboardGroupJoin.RequestToJoinGroup` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/join/cancel` | POST | `DashboardGroupJoin.CancelJoinRequest` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/leave` | POST | `DashboardGroups.LeaveGroup` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/live` | POST | `DashboardGroups.SetLiveSharing` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/live/channel` | POST | `DashboardGroups.SetLiveChannel` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/remove` | POST | `DashboardGroups.RemoveGroupMember` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/repair` | POST | `DashboardGroups.RepairMemberRoles` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/open` | POST | `DashboardGroupJoin.SetGroupOpen` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/requests/{memberId}` | POST | `DashboardGroupJoin.ResolveJoinRequest` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/stats/aram` | POST | `DashboardGroups.FindGroupAram` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/stats/recaps` | POST | `DashboardGroups.SetRecapChannel` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/stats/refresh` | POST | `DashboardGroups.RefreshGroupStats` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/stats/share` | POST | `DashboardGroups.SetStatsSharing` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/suggest` | POST | `DashboardGroupJoin.SuggestGroupGame` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/suggestions/{suggestionId:guid}` | POST | `DashboardGroupJoin.ResolveGameSuggestion` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/tags` | POST | `DashboardPolls.SetGroupTags` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/watch` | POST | `DashboardWatchlist.AddWatchItem` |  |
+| [ ] | `/groups/{guildId}/{groupId:guid}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateWatchItem` |  |
+
+## Games
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/clips/{guildId}` | GET | `DashboardClips.Clips` |  |
+| [ ] | `/clips/{guildId}/favorites` | GET | `DashboardClips.ClipFavorites` |  |
+| [ ] | `/clips/{guildId}/mine` | GET | `DashboardClips.MyClips` |  |
+| [ ] | `/clips/{guildId}/mine/favorites` | GET | `DashboardClips.MyClipFavorites` |  |
+| [ ] | `/clips/{guildId}/scan` | POST | `DashboardClips.ScanClips` |  |
+| [ ] | `/clips/{guildId}/{clipId}/delete` | POST | `DashboardClips.DeleteClip` |  |
+| [ ] | `/clips/{guildId}/{clipId}/favorite` | POST | `DashboardClips.SetClipFavorite` |  |
+| [ ] | `/clips/{guildId}/{clipId}/repost` | POST | `DashboardClips.RepostClip` |  |
+| [ ] | `/esports/{guildId}` | GET | `DashboardEsports.EsportsHome` |  |
+| [ ] | `/esports/{guildId}/bet` | POST | `DashboardCoins.Bet` |  |
+| [ ] | `/esports/{guildId}/{game}` | GET | `DashboardEsports.EsportsGame` |  |
+| [ ] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` |  |
+| [ ] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` |  |
+| [ ] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` |  |
+| [ ] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` |  |
+| [ ] | `/game-features/{guildId}/cs2/positions/save` | POST | `DashboardUtilityPositions.SaveUtilityPosition` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility` | GET | `DashboardUtility.Utility` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/add` | POST | `DashboardUtility.AddUtility` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/channels` | POST | `DashboardUtility.SaveUtilityChannels` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/channels/create` | POST | `DashboardUtility.CreateUtilityChannel` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/maps/{map}/image` | GET | `DashboardUtilityPositions.UtilityMapImage` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/scan` | POST | `DashboardUtility.ScanUtility` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/delete` | POST | `DashboardUtility.DeleteUtility` |  |
+| [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/save` | POST | `DashboardUtility.SaveUtility` |  |
+| [ ] | `/game-features/{guildId}/dota-meta` | POST | `DashboardGameFeatures.SaveDotaMeta` |  |
+| [ ] | `/game-features/{guildId}/dota-meta/channel` | POST | `DashboardGameFeatures.CreateDotaMetaChannel` |  |
+| [ ] | `/game-features/{guildId}/dota-meta/post` | POST | `DashboardGameFeatures.PostDotaMetaNow` |  |
+| [ ] | `/game-features/{guildId}/league-of-legends/aram` | POST | `DashboardGameFeatures.FindAramFromFeatures` |  |
+| [ ] | `/game-features/{guildId}/{game}` | GET | `DashboardGameFeatures.GameFeaturePage` |  |
+| [ ] | `/game-features/{guildId}/{game}/stats/refresh` | POST | `DashboardGameFeatures.RefreshStatsFromFeatures` |  |
+| [ ] | `/game-features/{guildId}/{game}/stats/share` | POST | `DashboardGameFeatures.ShareStatsFromFeatures` |  |
+| [ ] | `/game-news/{guildId}` | GET | `DashboardGameNews.GameNews` |  |
+| [ ] | `/game-news/{guildId}` | POST | `DashboardGameNews.ChangeGameNews` |  |
+| [ ] | `/media/{guildId}/search` | GET | `DashboardWatchlist.SearchMedia` |  |
+
+## Server
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/coins/{guildId}` | GET | `DashboardCoins.Coins` |  |
+| [ ] | `/coins/{guildId}/appeal` | POST | `DashboardCoins.Appeal` |  |
+| [ ] | `/coins/{guildId}/penalty` | POST | `DashboardCoins.Penalize` |  |
+| [ ] | `/coins/{guildId}/rent` | POST | `DashboardCoins.RentRole` |  |
+| [ ] | `/coins/{guildId}/rentals/{rentalId}/stop` | POST | `DashboardCoins.StopRental` |  |
+| [ ] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` |  |
+| [ ] | `/members/{guildId}` | GET | `DashboardMembers.Members` |  |
+| [ ] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` |  |
+| [ ] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` |  |
+| [ ] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` |  |
+| [ ] | `/soundpad/{guildId}` | GET | `DashboardSoundpad.Soundpad` |  |
+| [ ] | `/soundpad/{guildId}/call` | POST | `DashboardSoundpad.CallSoundpadBot` |  |
+| [ ] | `/soundpad/{guildId}/leave` | POST | `DashboardSoundpad.SendSoundpadBotAway` |  |
+| [ ] | `/soundpad/{guildId}/play/{soundId:guid}` | POST | `DashboardSoundpad.PlaySound` |  |
+| [ ] | `/soundpad/{guildId}/sounds/{soundId:guid}.ogg` | GET | `DashboardSoundpad.SoundAudio` |  |
+| [ ] | `/soundpad/{guildId}/sounds/{soundId:guid}/picture` | GET | `DashboardSoundpad.SoundPicture` |  |
+
+## Me
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/account/sync` | POST | `DashboardController.SyncWithDiscord` |  |
+| [ ] | `/games/{guildId}` | GET | `DashboardMyGames.MyGames` |  |
+| [ ] | `/games/{guildId}/add` | POST | `DashboardMyGames.AddPlayerGame` |  |
+| [ ] | `/games/{guildId}/import` | POST | `DashboardMyGames.ImportSteamGames` |  |
+| [ ] | `/games/{guildId}/mark` | POST | `DashboardMyGames.MarkPlayerGame` |  |
+| [ ] | `/games/{guildId}/marks` | POST | `DashboardMyGames.SavePlayerGameMarks` |  |
+| [ ] | `/games/{guildId}/playing` | POST | `DashboardMyGames.SetPlaying` |  |
+| [ ] | `/games/{guildId}/playing/hide` | POST | `DashboardMyGames.HidePlayed` |  |
+| [ ] | `/games/{guildId}/remove` | POST | `DashboardMyGames.RemovePlayerGame` |  |
+| [ ] | `/games/{guildId}/riot` | POST | `DashboardMyGames.LinkRiot` |  |
+| [ ] | `/games/{guildId}/riot/main` | POST | `DashboardMyGames.SetMainRiot` |  |
+| [ ] | `/games/{guildId}/riot/remove` | POST | `DashboardMyGames.RemoveRiot` |  |
+| [ ] | `/games/{guildId}/riot/stats` | POST | `DashboardMyGames.SetRiotStats` |  |
+| [ ] | `/games/{guildId}/stats` | POST | `DashboardMyGames.ShareGameStats` |  |
+| [ ] | `/games/{guildId}/steam` | POST | `DashboardMyGames.LinkSteam` |  |
+| [ ] | `/games/{guildId}/steam/discord` | POST | `DashboardMyGames.LinkDiscordSteam` |  |
+| [ ] | `/games/{guildId}/steam/label` | POST | `DashboardMyGames.SetSteamLabel` |  |
+| [ ] | `/games/{guildId}/steam/main` | POST | `DashboardMyGames.SetMainSteam` |  |
+| [ ] | `/games/{guildId}/steam/remove` | POST | `DashboardMyGames.RemoveSteamAccount` |  |
+| [ ] | `/games/{guildId}/steam/return` | GET | `DashboardMyGames.SteamSignInReturn` |  |
+| [ ] | `/games/{guildId}/steam/signin` | GET | `DashboardMyGames.SteamSignIn` |  |
+| [ ] | `/games/{guildId}/steam/unlink` | POST | `DashboardMyGames.UnlinkSteam` |  |
+| [ ] | `/inventory/{guildId}` | GET | `DashboardInventory.Inventory` |  |
+| [ ] | `/inventory/{guildId}/accounts` | GET | `DashboardInventory.InventoryAccounts` |  |
+| [ ] | `/inventory/{guildId}/alerts/{game?}` | GET | `DashboardInventory.InventoryAlerts` |  |
+| [ ] | `/inventory/{guildId}/board` | GET | `DashboardInventory.InventoryBoard` |  |
+| [ ] | `/inventory/{guildId}/currency` | POST | `DashboardInventory.InventoryCurrency` |  |
+| [ ] | `/inventory/{guildId}/items/{game?}` | GET | `DashboardInventory.InventoryItems` |  |
+| [ ] | `/inventory/{guildId}/queue` | GET | `DashboardInventory.InventoryQueue` |  |
+| [ ] | `/inventory/{guildId}/share` | POST | `DashboardInventory.ShareInventory` |  |
+| [ ] | `/inventory/{guildId}/watch` | POST | `DashboardInventory.WatchPrice` |  |
+| [ ] | `/inventory/{guildId}/watch/remove` | POST | `DashboardInventory.RemovePriceWatch` |  |
+| [ ] | `/inventory/{guildId}/{memberId:long}` | GET | `DashboardInventory.MemberInventory` |  |
+| [ ] | `/inventory/{guildId}/{memberId:long}/accounts` | GET | `DashboardInventory.MemberInventoryAccounts` |  |
+| [ ] | `/inventory/{guildId}/{memberId:long}/items/{game?}` | GET | `DashboardInventory.MemberInventoryItems` |  |
+| [ ] | `/links/{guildId}` | GET | `DashboardLinks.LinksMoved` |  |
+| [ ] | `/links/{guildId}/approve/{requestId:guid}` | GET | `DashboardLinks.ApproveLink` |  |
+| [ ] | `/links/{guildId}/approve/{requestId:guid}` | POST | `DashboardLinks.ConfirmLink` |  |
+| [ ] | `/links/{guildId}/requests` | POST | `DashboardLinks.CreateLinkRequest` |  |
+| [ ] | `/links/{guildId}/requests/{requestId:guid}/revoke` | POST | `DashboardLinks.RevokeLinkRequest` |  |
+| [ ] | `/links/{guildId}/unlink/{alternateId}` | GET | `DashboardLinks.UnlinkPreview` |  |
+| [ ] | `/links/{guildId}/unlink/{alternateId}` | POST | `DashboardLinks.Unlink` |  |
+| [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | GET | `DashboardNotificationSettings.NotificationSettings` |  |
+| [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | POST | `DashboardNotificationSettings.SaveNotificationSettings` |  |
+| [ ] | `/profile/{guildId}` | GET | `DashboardMembers.Profile` |  |
+| [ ] | `/profile/{guildId}/birthday` | POST | `DashboardMembers.SaveBirthday` |  |
+| [ ] | `/profile/{guildId}/birthday-alerts` | POST | `DashboardMembers.SaveBirthdayAlerts` |  |
+| [ ] | `/profile/{guildId}/episode-notices` | POST | `DashboardWatchlist.SaveEpisodeDelivery` |  |
+| [ ] | `/profile/{guildId}/links` | GET | `DashboardLinks.Links` |  |
+| [ ] | `/profile/{guildId}/stats` | POST | `DashboardMembers.ShareProfileStats` |  |
+| [ ] | `/profile/{guildId}/watch` | GET | `DashboardWatchlist.ProfileWatch` |  |
+| [ ] | `/profile/{guildId}/watch` | POST | `DashboardWatchlist.AddMyWatchItem` |  |
+| [ ] | `/profile/{guildId}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateMyWatchItem` |  |
+| [ ] | `/steam-art/{appId}` | GET | `DashboardMyGames.SteamArtImage` |  |
+
+## Admin
+
+| Done | Route | Method | Now in | New |
+| --- | --- | --- | --- | --- |
+| [ ] | `/activity/{guildId}` | GET | `DashboardActivity.Activity` |  |
+| [ ] | `/activity/{guildId}/delete-channels` | POST | `DashboardActivity.DeleteInactiveChannels` |  |
+| [ ] | `/activity/{guildId}/kick` | POST | `DashboardActivity.KickInactive` |  |
+| [ ] | `/dev/{guildId}` | GET | `DashboardDev.Dev` |  |
+| [ ] | `/dev/{guildId}/jobs/{name}/run` | POST | `DashboardDev.DevRunJob` |  |
+| [ ] | `/dev/{guildId}/members/{userId}` | POST | `DashboardDev.DevMemberSettings` |  |
+| [ ] | `/links/{guildId}/admin` | GET | `DashboardLinks.AdminLinks` |  |
+| [ ] | `/links/{guildId}/admin` | POST | `DashboardLinks.SaveAdminLink` |  |
+| [ ] | `/logs/{guildId}` | GET | `DashboardLogs.Logs` |  |
+| [ ] | `/logs/{guildId}/export` | GET | `DashboardLogs.ExportLogs` |  |
+| [ ] | `/logs/{guildId}/rows` | GET | `DashboardLogs.LogRows` |  |
+| [ ] | `/member-settings/{guildId}` | GET | `DashboardMemberSettings.OldMemberSettings` |  |
+| [ ] | `/member-settings/{guildId}/{userId}/play` | POST | `DashboardMemberSettings.SetMemberPlay` |  |
+| [ ] | `/member-settings/{guildId}/{userId}/stats` | POST | `DashboardMemberSettings.SetMemberStats` |  |
+| [ ] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` |  |
+| [ ] | `/newcomers/{guildId}/invite` | POST | `DashboardNewcomers.TemporaryInvite` |  |
+| [ ] | `/newcomers/{guildId}/{userId}/{decision}` | POST | `DashboardNewcomers.DecideNewcomer` |  |
+| [ ] | `/settings/{guildId}` | GET | `DashboardSettings.Settings` |  |
+| [ ] | `/settings/{guildId}` | POST | `DashboardSettings.SaveSettings` |  |
+| [ ] | `/settings/{guildId}/coins` | GET | `DashboardCoins.CoinSettings` |  |
+| [ ] | `/settings/{guildId}/coins` | POST | `DashboardCoins.SaveCoinSettings` |  |
+| [ ] | `/settings/{guildId}/coins/shop` | POST | `DashboardCoins.SaveShopRole` |  |
+| [ ] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` |  |
+| [ ] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` |  |
+| [ ] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` |  |
+| [ ] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` |  |
+| [ ] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` |  |
+| [ ] | `/settings/{guildId}/soundpad` | POST | `DashboardSoundpad.SaveSoundpadSettings` |  |
+| [ ] | `/settings/{guildId}/soundpad/bans` | POST | `DashboardSoundpad.BanFromSoundpad` |  |
+| [ ] | `/settings/{guildId}/soundpad/bans/{userId}/remove` | POST | `DashboardSoundpad.UnbanFromSoundpad` |  |
+| [ ] | `/settings/{guildId}/soundpad/sounds` | POST | `DashboardSoundpad.AddSound` |  |
+| [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}` | POST | `DashboardSoundpad.UpdateSound` |  |
+| [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}/delete` | POST | `DashboardSoundpad.DeleteSound` |  |
+| [ ] | `/settings/{guildId}/soundpad/test` | POST | `DashboardSoundpad.TestSoundpadVoice` |  |
+| [ ] | `/settings/{guildId}/teams` | GET | `DashboardSettings.SearchTeams` |  |
