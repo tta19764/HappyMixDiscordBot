@@ -2429,7 +2429,7 @@
   <data name="App_Es_ChooseTeams" xml:space="preserve"><value>Choose teams</value></data>
   <data name="App_Es_Week" xml:space="preserve"><value>This week</value></data>
   <data name="App_Es_Teams" xml:space="preserve"><value>Teams</value></data>
-  <data name="App_Es_Playoffs" xml:space="preserve"><value>Playoffs</value></data>
+  <data name="App_Es_Playoffs" xml:space="preserve"><value>Playoffs and groups</value></data>
   <data name="App_Es_Now" xml:space="preserve"><value>Playing now</value></data>
   <data name="App_Es_Earlier" xml:space="preserve"><value>Earlier this week</value></data>
   <data name="App_Es_NoTime" xml:space="preserve"><value>Time not set</value></data>
@@ -2458,8 +2458,6 @@
   <data name="App_Es_NoTeams" xml:space="preserve"><value>No teams are followed</value></data>
   <data name="App_Es_NoTeamsBody" xml:space="preserve"><value>An administrator can choose them in the settings.</value></data>
   <data name="App_Es_NoTeamsAdmin" xml:space="preserve"><value>Press “Choose teams” to add the first one.</value></data>
-  <data name="App_Es_NoBracket" xml:space="preserve"><value>No playoffs now</value></data>
-  <data name="App_Es_NoBracketBody" xml:space="preserve"><value>The bracket appears here when the team’s tournament reaches the playoffs.</value></data>
   <data name="App_Es_Upper" xml:space="preserve"><value>Upper bracket</value></data>
   <data name="App_Es_Lower" xml:space="preserve"><value>Lower bracket</value></data>
   <data name="App_Es_Final" xml:space="preserve"><value>Grand final</value></data>
@@ -2734,6 +2732,123 @@
   <data name="App_Ph_DataNoVersion" xml:space="preserve"><value>not recorded</value></data>
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Latest patch: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>The latest patch couldn't be read from Steam right now.</value></data>
+  <data name="App_Ln_Lineups" xml:space="preserve"><value>Lineups</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Map positions</value></data>
+  <data name="App_Ln_Channels" xml:space="preserve"><value>Map channels</value></data>
+  <data name="App_Ln_smoke" xml:space="preserve"><value>Smoke</value></data>
+  <data name="App_Ln_flash" xml:space="preserve"><value>Flash</value></data>
+  <data name="App_Ln_molotov" xml:space="preserve"><value>Molotov</value></data>
+  <data name="App_Ln_HighExplosive" xml:space="preserve"><value>HE</value></data>
+  <data name="App_Ln_decoy" xml:space="preserve"><value>Decoy</value></data>
+  <data name="App_Ln_Side" xml:space="preserve"><value>Side</value></data>
+  <data name="App_Ln_AnySide" xml:space="preserve"><value>Both</value></data>
+  <data name="App_Ln_Grenade" xml:space="preserve"><value>Grenade</value></data>
+  <data name="App_Ln_AnyGrenade" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ln_Add" xml:space="preserve"><value>Add a lineup</value></data>
+  <data name="App_Ln_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="App_Ln_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Ln_More" xml:space="preserve"><value>More</value></data>
+  <data name="App_Ln_OpenSite" xml:space="preserve"><value>Open on its site</value></data>
+  <data name="App_Ln_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="App_Ln_NoPlayer" xml:space="preserve"><value>This video can only be watched on its site.</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>This map has no picture yet</value></data>
+  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Add a picture</value></data>
+  <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Not placed on the map yet:</value></data>
+  <data name="App_Ln_AllOn" xml:space="preserve"><value>Everything on {0}</value></data>
+  <data name="App_Ln_ShowAll" xml:space="preserve"><value>Show all</value></data>
+  <data name="App_Ln_None" xml:space="preserve"><value>No lineups here</value></data>
+  <data name="App_Ln_NoneBody" xml:space="preserve"><value>Choose another side or grenade, or add the first one.</value></data>
+  <data name="App_Ln_FromSpot" xml:space="preserve"><value>From {0}</value></data>
+  <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Where from isn't set</value></data>
+  <data name="App_Ln_Waiting" xml:space="preserve"><value>Waiting to be sorted: {0}</value></data>
+  <data name="App_Ln_WaitingBody" xml:space="preserve"><value>These videos came from the map channels. Watch one and say what it throws and where; anyone can help.</value></data>
+  <data name="App_Ln_WaitingElsewhere" xml:space="preserve"><value>On other maps: {0}.</value></data>
+  <data name="App_Ln_Sort" xml:space="preserve"><value>Sort</value></data>
+  <data name="App_Ln_Message" xml:space="preserve"><value>Message in Discord</value></data>
+  <data name="App_Ln_RemoveTitle" xml:space="preserve"><value>Remove this lineup?</value></data>
+  <data name="App_Ln_RemoveBody" xml:space="preserve"><value>It disappears for everyone. The video stays on its site.</value></data>
+  <data name="App_Ln_Removed" xml:space="preserve"><value>Lineup removed</value></data>
+  <data name="App_Ln_Saved" xml:space="preserve"><value>Lineup saved</value></data>
+  <data name="App_Ln_Added" xml:space="preserve"><value>Lineup added</value></data>
+  <data name="App_Ln_AddTitle" xml:space="preserve"><value>Add a lineup</value></data>
+  <data name="App_Ln_EditTitle" xml:space="preserve"><value>Edit the lineup</value></data>
+  <data name="App_Ln_SortTitle" xml:space="preserve"><value>What does it throw?</value></data>
+  <data name="App_Ln_AddBody" xml:space="preserve"><value>A short video that shows how to throw a grenade.</value></data>
+  <data name="App_Ln_Link" xml:space="preserve"><value>Video link</value></data>
+  <data name="App_Ln_LinkHint" xml:space="preserve"><value>From TikTok or Instagram</value></data>
+  <data name="App_Ln_Landing" xml:space="preserve"><value>Lands at</value></data>
+  <data name="App_Ln_From" xml:space="preserve"><value>Thrown from</value></data>
+  <data name="App_Ln_Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Choose on the map</value></data>
+  <data name="App_Ln_PickHint" xml:space="preserve"><value>Press the map: first where it lands, then where it is thrown from.</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>There is no position at that point. Write its name, or draw it under Map positions.</value></data>
+  <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Position saved</value></data>
+  <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Position removed</value></data>
+  <data name="App_Ln_DrawHint" xml:space="preserve"><value>Press to put dots around the place, at least 3, or drag to draw a rectangle.</value></data>
+  <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Press a place on the map to change it. Everyone can add and change positions.</value></data>
+  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Add one below to draw the positions on it.</value></data>
+  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>An administrator can add one. The names can be changed already.</value></data>
+  <data name="App_Ln_NewSpot" xml:space="preserve"><value>New position</value></data>
+  <data name="App_Ln_EditSpot" xml:space="preserve"><value>Change the position</value></data>
+  <data name="App_Ln_FewDots" xml:space="preserve"><value>A shape needs at least 3 dots.</value></data>
+  <data name="App_Ln_Drawn" xml:space="preserve"><value>Drawn on the map.</value></data>
+  <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Not drawn on the map yet.</value></data>
+  <data name="App_Ln_UndoDot" xml:space="preserve"><value>Undo a dot</value></data>
+  <data name="App_Ln_ClearShape" xml:space="preserve"><value>Clear</value></data>
+  <data name="App_Ln_HideSpot" xml:space="preserve"><value>Hide</value></data>
+  <data name="App_Ln_FindSpot" xml:space="preserve"><value>Find a position</value></data>
+  <data name="App_Ln_NoSpot" xml:space="preserve"><value>No such position</value></data>
+  <data name="App_Ln_UsedBy" xml:space="preserve"><value>Lineups: {0}</value></data>
+  <data name="App_Ln_OnMap" xml:space="preserve"><value>On the map</value></data>
+  <data name="App_Ln_HideTitle" xml:space="preserve"><value>Hide {0}?</value></data>
+  <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Nobody can choose it any more. Lineups that use it stay.</value></data>
+  <data name="App_Ln_Picture" xml:space="preserve"><value>Picture of {0}</value></data>
+  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>A picture from above, such as the radar: PNG, JPEG or WebP, up to 4 MB. A new one should have the same layout, so the drawn positions still fit.</value></data>
+  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Picture saved</value></data>
+  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Picture removed</value></data>
+  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Replace</value></data>
+  <data name="App_Ln_Uploading" xml:space="preserve"><value>Sending…</value></data>
+  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Remove the picture?</value></data>
+  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>The drawn positions stay and show again with the next picture.</value></data>
+  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture of up to 4 MB.</value></data>
+  <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Choose the channel where each map's videos are posted. New links there come to the site by themselves.</value></data>
+  <data name="App_Ln_Guessed" xml:space="preserve"><value>Nothing is saved yet. These were guessed by their names: check them and save.</value></data>
+  <data name="App_Ln_NoChannel" xml:space="preserve"><value>No channel</value></data>
+  <data name="App_Ln_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="App_Ln_CreateFor" xml:space="preserve"><value>Create a channel for {0}</value></data>
+  <data name="App_Ln_ChannelsSaved" xml:space="preserve"><value>Map channels saved</value></data>
+  <data name="App_Ln_SameChannel" xml:space="preserve"><value>One channel is chosen for two maps.</value></data>
+  <data name="App_Ln_Scan" xml:space="preserve"><value>Older messages</value></data>
+  <data name="App_Ln_ScanHelp" xml:space="preserve"><value>Find videos posted before. Ones that no longer work or are here already are left out.</value></data>
+  <data name="App_Ln_ScanNeedsChannels" xml:space="preserve"><value>Save at least one map channel first.</value></data>
+  <data name="App_Ln_ScanRunning" xml:space="preserve"><value>Reading</value></data>
+  <data name="App_Ln_ScanStart" xml:space="preserve"><value>Read older messages</value></data>
+  <data name="App_Ln_ScanStarted" xml:space="preserve"><value>Reading started</value></data>
+  <data name="App_Ln_ScanAt" xml:space="preserve"><value>Last read {0}</value></data>
+  <data name="App_Ln_ScanLinks" xml:space="preserve"><value>Links found</value></data>
+  <data name="App_Ln_ScanNew" xml:space="preserve"><value>New</value></data>
+  <data name="App_Ln_ScanDead" xml:space="preserve"><value>Not working</value></data>
+  <data name="App_Ln_ScanRefused" xml:space="preserve"><value>No map channels are saved, or they are being read already.</value></data>
+  <data name="App_Ln_NoMap" xml:space="preserve"><value>Choose a map.</value></data>
+  <data name="App_Ln_NotYours" xml:space="preserve"><value>Only who added it or an administrator can change this lineup.</value></data>
+  <data name="App_Ln_NeedsName" xml:space="preserve"><value>Write the English name.</value></data>
+  <data name="App_Ln_PositionGone" xml:space="preserve"><value>This position isn't here any more.</value></data>
+  <data name="App_Ln_PositionExists" xml:space="preserve"><value>This map already has a position with that name.</value></data>
+  <data name="App_Ln_TooFewPoints" xml:space="preserve"><value>The shape is too small or has too few dots.</value></data>
+  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>This video is here already.</value></data>
+  <data name="App_Ln_Add_Dead" xml:space="preserve"><value>This video isn't available any more.</value></data>
+  <data name="App_Ln_Add_NotAVideo" xml:space="preserve"><value>This isn't a link to a TikTok or Instagram video.</value></data>
+  <data name="App_Ln_Add_MissingDetails" xml:space="preserve"><value>Choose the map, side, grenade and where it lands.</value></data>
+  <data name="App_Es_NoStages" xml:space="preserve"><value>No tournaments now</value></data>
+  <data name="App_Es_NoStagesBody" xml:space="preserve"><value>Groups and playoffs appear here when a followed team enters a tournament.</value></data>
+  <data name="App_Es_Highlighted" xml:space="preserve"><value>The teams this server follows are highlighted.</value></data>
+  <data name="App_Es_NowIn" xml:space="preserve"><value>Now in {0}</value></data>
+  <data name="App_Es_BracketUnknown" xml:space="preserve"><value>The pairs aren’t known yet.</value></data>
+  <data name="App_Es_GroupUnknown" xml:space="preserve"><value>The teams aren’t known yet.</value></data>
+  <data name="App_Es_StageFailed" xml:space="preserve"><value>This part couldn’t be read. It is tried again in a while.</value></data>
+  <data name="App_Es_Place" xml:space="preserve"><value>Place</value></data>
+  <data name="App_Es_Team" xml:space="preserve"><value>Team</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>

@@ -383,6 +383,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 }
             await voiceHabits.AddMinutesAsync(minutes, stoppingToken);
         }
+        await SeedLineupsAsync(people, now, stoppingToken);
         if (await SeedSoundpadAsync(now, stoppingToken))
             Seeding();
         if (await SeedHomeAsync(sender, ids, people, now, stoppingToken))

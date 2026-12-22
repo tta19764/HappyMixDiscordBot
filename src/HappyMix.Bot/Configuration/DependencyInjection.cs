@@ -122,6 +122,7 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; HappyMixBot/1.0)");
         }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddSingleton<UtilityLibrary>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Utility.IUtilityLibrary>(provider => provider.GetRequiredService<UtilityLibrary>());
         services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());

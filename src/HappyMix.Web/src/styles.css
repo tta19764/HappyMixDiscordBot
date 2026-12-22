@@ -196,6 +196,19 @@
   }
 }
 
+/* A grenade's way over the map. */
+@keyframes throw-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .throw-in {
+    animation: throw-in 250ms ease-out;
+  }
+}
+
 @keyframes i-pop {
   0% {
     scale: 0.4;

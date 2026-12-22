@@ -13,8 +13,8 @@ import { useText } from '@/lib/useText';
 import { Empty, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { BetSheet } from './BetSheet';
-import { Bracket } from './Bracket';
-import { SeriesCard, TeamLogo } from './parts';
+import { Failure, SeriesCard, TeamLogo } from './parts';
+import { Stages, TeamStages } from './Stages';
 import { byDay, record, share } from './series';
 
 export const esportsGames = ['cs2', 'dota-2'] as const;
@@ -26,7 +26,7 @@ const tabs: [string | undefined, TextKey][] = [
   ['playoffs', 'Es_Playoffs'],
 ];
 
-/** The followed teams of one game: this week, each team's results and the playoffs it is in. */
+/** The followed teams of one game: this week, each team's results, and the tournaments they are in. */
 export function EsportsPage({
   game,
   tab,
@@ -75,14 +75,15 @@ export function EsportsPage({
         open={open}
         items={tabs.map(([key, label]) => ({ key, label: t(label) }))}
       />
-      {open ? <Teams key={game} game={game} team={team} view={open} /> : <Week key={game} game={game} />}
+      {open === 'playoffs' ? (
+        <Stages key={game} game={game} />
+      ) : open ? (
+        <Teams key={game} game={game} team={team} />
+      ) : (
+        <Week key={game} game={game} />
+      )}
     </>
   );
-}
-
-function Failure({ reason }: { reason: string | null }) {
-  const t = useText();
-  return <Empty title={t('Es_Failed')} body={reason ? t('Es_FailedAdmin', reason) : t('Es_FailedBody')} />;
 }
 
 const grid = 'grid auto-rows-fr grid-cols-1 gap-3 lg:grid-cols-2';
@@ -157,7 +158,7 @@ function Week({ game }: { game: EsportsGame }) {
   );
 }
 
-function Teams({ game, team, view }: { game: EsportsGame; team: number | undefined; view: string }) {
+function Teams({ game, team }: { game: EsportsGame; team: number | undefined }) {
   const t = useText();
   const { server, queries } = useServer();
   const [betting, setBetting] = useState<EsportsSeries>();
@@ -168,7 +169,7 @@ function Teams({ game, team, view }: { game: EsportsGame; team: number | undefin
           return (
             <Empty title={t('Es_NoTeams')} body={t(server.administrator ? 'Es_NoTeamsAdmin' : 'Es_NoTeamsBody')} />
           );
-        const page = `/app/servers/${server.id}/esports/${game}/${view}`;
+        const page = `/app/servers/${server.id}/esports/${game}/teams`;
         return (
           <div className="page-in space-y-5">
             {data.followed.length > 1 && (
@@ -191,17 +192,8 @@ function Teams({ game, team, view }: { game: EsportsGame; team: number | undefin
             )}
             {data.failed ? (
               <Failure reason={data.reason} />
-            ) : view === 'playoffs' ? (
-              data.bracket ? (
-                <>
-                  <h2 className="text-heading font-semibold">{data.bracket.tournament}</h2>
-                  <Bracket bracket={data.bracket} team={data.selected} onBet={setBetting} />
-                </>
-              ) : (
-                <Empty title={t('Es_NoBracket')} body={t('Es_NoBracketBody')} />
-              )
             ) : (
-              <Team data={data} team={data.selected} onBet={setBetting} />
+              <Team data={data} game={game} team={data.selected} onBet={setBetting} />
             )}
             <BetSheet game={game} series={betting} balance={data.balance ?? 0} close={() => setBetting(undefined)} />
           </div>
@@ -211,7 +203,17 @@ function Teams({ game, team, view }: { game: EsportsGame; team: number | undefin
   );
 }
 
-function Team({ data, team, onBet }: { data: EsportsTeams; team: number; onBet: (series: EsportsSeries) => void }) {
+function Team({
+  data,
+  game,
+  team,
+  onBet,
+}: {
+  data: EsportsTeams;
+  game: EsportsGame;
+  team: number;
+  onBet: (series: EsportsSeries) => void;
+}) {
   const t = useText();
   const { format } = useServer();
   const total = record(data.recent, team);
@@ -266,6 +268,7 @@ function Team({ data, team, onBet }: { data: EsportsTeams; team: number; onBet: 
           </ol>
         </div>
       </Card>
+      <TeamStages game={game} team={team} onBet={onBet} />
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <SeriesList title={t('Es_Next')} none={t('Es_NoNext')} series={data.upcoming} onBet={onBet} />

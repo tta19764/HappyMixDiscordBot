@@ -18,8 +18,8 @@ public sealed class ApiPermissionTests
     [
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
-        "esports/cs2/week", "esports/dota-2/teams", "news", "news/posts",
-        "games/stats/cs2", "games/dota2/meta", "games/phasmophobia",
+        "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
+        "games/stats/cs2", "games/dota2/meta", "games/phasmophobia", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
@@ -29,11 +29,11 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", "clips/none"];
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", "clips/none", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
-        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data"];
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
@@ -97,6 +97,16 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "games/dota2/meta/posts", new { schedule = "off", day = "monday", hour = 12, count = 10, rank = "all", patch = "current", sort = "score", minPickRate = 1 }, true),
         (HttpMethod.Post, "games/dota2/meta/posts/channel", null, true),
         (HttpMethod.Post, "games/dota2/meta/posts/now", null, true),
+        (HttpMethod.Post, "games/cs2/lineups", new { url = "https://example.com", map = "mirage", side = "t", kind = "smoke", landing = "Window" }, false),
+        (HttpMethod.Put, $"games/cs2/lineups/{Guid.Empty}", new { map = "mirage", side = "t", kind = "smoke", landing = "Window" }, false),
+        (HttpMethod.Delete, $"games/cs2/lineups/{Guid.Empty}", null, false),
+        (HttpMethod.Put, "games/cs2/lineups/maps/mirage/positions", new { name = "New spot", shape = Array.Empty<object>() }, false),
+        (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/positions?name=Window", null, true),
+        (HttpMethod.Put, "games/cs2/lineups/maps/mirage/image", (Func<HttpContent>)(() => new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), true),
+        (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/image", null, true),
+        (HttpMethod.Put, "games/cs2/lineups/channels", new { maps = Array.Empty<object>() }, true),
+        (HttpMethod.Post, "games/cs2/lineups/maps/mirage/channel", null, true),
+        (HttpMethod.Post, "games/cs2/lineups/scan", null, true),
         (HttpMethod.Put, "settings/shop/60", new { pricePerHour = 5 }, true),
         (HttpMethod.Put, "settings/soundpad/bans/1", new { reason = "" }, true),
         (HttpMethod.Delete, "settings/soundpad/bans/1", null, true),

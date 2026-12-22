@@ -12,18 +12,11 @@ public enum LinkState { Alive, Dead, Unknown }
 /// <summary>A checked link: its state and, for TikTok short links, the resolved video id.</summary>
 public sealed record LinkCheck(LinkState State, string Key);
 
-/// <summary>What adding a video did.</summary>
-public enum AddOutcome { Added, Duplicate, Dead, NotAVideo, MissingDetails }
-
-/// <summary>What a channel scan found.</summary>
-public sealed record UtilityScanReport(int Channels, int Messages, int Links, int Added, int Dead, int Known, int Unknown, bool Running,
-    DateTimeOffset StartedAt, string? Error = null);
-
 /// <summary>
 /// The CS2 utility library: checks links, adds videos (with their position names) from Discord or the dashboard, and
 /// scans a category's map channels for old links. Dead links are never saved; links a site wouldn't answer for are kept.
 /// </summary>
-public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFactory clients, DiscordSocketClient discord, ILogger<UtilityLibrary> logger)
+public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFactory clients, DiscordSocketClient discord, ILogger<UtilityLibrary> logger) : IUtilityLibrary
 {
     public const string HttpClientName = "UtilityLinks";
     private static readonly TimeSpan Pause = TimeSpan.FromMilliseconds(400);

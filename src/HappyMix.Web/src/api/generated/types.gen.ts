@@ -232,6 +232,8 @@ export type ClipPostInput = {
     channelId: string;
 };
 
+export type ClipProvider = 'tikTok' | 'instagram';
+
 export type ClipRemoved = {
     messageDeleted: boolean;
 };
@@ -362,6 +364,14 @@ export type EsportsSeries = {
     bets: null | SeriesBets;
 };
 
+export type EsportsStagesPage = {
+    tournaments: Array<TournamentStages>;
+    follows: boolean;
+    balance: null | number;
+    failed: boolean;
+    reason: null | string;
+};
+
 export type EsportsTeam = {
     id: number;
     name: string;
@@ -376,7 +386,6 @@ export type EsportsTeams = {
     recent: Array<EsportsSeries>;
     upcoming: Array<EsportsSeries>;
     tournaments: Array<TeamTournament>;
-    bracket: null | TournamentBracket;
     mapDetails: boolean;
     balance: null | number;
     failed: boolean;
@@ -706,6 +715,16 @@ export type GroupRecord = {
 };
 
 export type GroupRelation = 'none' | 'invited' | 'member' | 'organizer' | 'requested';
+
+export type GroupRow = {
+    rank: number;
+    team: SeriesTeam;
+    wins: number;
+    draws: number;
+    losses: number;
+    mapsWon: number;
+    mapsLost: number;
+};
 
 export type GroupSaved = {
     groupId: null | string;
@@ -1309,6 +1328,64 @@ export type LeaderboardWeek = {
     titles: Array<LeaderboardTitle>;
 };
 
+export type Lineup = {
+    id: string;
+    map: string;
+    side: null | UtilitySide;
+    kind: null | UtilityKind;
+    landing: null | string;
+    throwFrom: null | string;
+    provider: ClipProvider;
+    url: string;
+    embedUrl: null | string;
+    messageUrl: null | string;
+    addedBy: string;
+    addedAt: string;
+    canEdit: boolean;
+    canRemove: boolean;
+};
+
+export type LineupChannelsInput = {
+    maps: Array<MapChannel>;
+};
+
+export type LineupChannelsPage = {
+    maps: Array<MapChannel>;
+    guessed: boolean;
+    channels: Array<TextChannel>;
+    scan: null | UtilityScanReport;
+};
+
+export type LineupInput = {
+    url?: null | string;
+    map: string;
+    side: null | UtilitySide;
+    kind: null | UtilityKind;
+    landing: string;
+    throwFrom?: null | string;
+};
+
+export type LineupMap = {
+    id: string;
+    name: string;
+    imageUrl: null | string;
+    positions: Array<LineupPosition>;
+};
+
+export type LineupPosition = {
+    name: string;
+    label: string;
+    nameUk: null | string;
+    nameRu: null | string;
+    shape: Array<ShapePoint>;
+    builtIn: boolean;
+};
+
+export type LineupsPage = {
+    maps: Array<LineupMap>;
+    lineups: Array<Lineup>;
+};
+
 export type LinkAccounts = {
     primaryId: string;
     alternateId: string;
@@ -1421,6 +1498,11 @@ export type LookTile = {
     moving: boolean;
     price: number;
     mine: null | MyLook;
+};
+
+export type MapChannel = {
+    map: string;
+    channelId: null | string;
 };
 
 export type MapEntry = {
@@ -2251,6 +2333,14 @@ export type PollSuggestion = {
     wanted?: number;
 };
 
+export type PositionInput = {
+    original?: null | string;
+    name: string;
+    nameUk?: null | string;
+    nameRu?: null | string;
+    shape: Array<ShapePoint>;
+};
+
 export type PresenceState = 'offline' | 'online' | 'away' | 'busy';
 
 export type PriceInLine = {
@@ -2497,6 +2587,11 @@ export type SettingsPage = {
     teams: Array<EsportsTeam>;
 };
 
+export type ShapePoint = {
+    x: number;
+    y: number;
+};
+
 export type ShopPrice = {
     pricePerHour: number;
 };
@@ -2718,9 +2813,26 @@ export type TextChannel = {
     name: string;
 };
 
-export type TournamentBracket = {
-    tournament: string;
-    parts: Array<BracketPart>;
+export type TournamentStage = {
+    id: number;
+    name: string;
+    live: boolean;
+    start: null | string;
+    end: null | string;
+    teams: Array<number>;
+    playoffs: boolean;
+    bracket: Array<BracketPart>;
+    table: Array<GroupRow>;
+    failed: boolean;
+};
+
+export type TournamentStages = {
+    name: string;
+    season: null | string;
+    imageUrl: null | string;
+    live: boolean;
+    teams: Array<number>;
+    stages: Array<TournamentStage>;
 };
 
 export type UnlinkPreview = {
@@ -2732,6 +2844,23 @@ export type UnlinkPreview = {
     windowsRestored: number;
     weeklyDaysRestored: number;
 };
+
+export type UtilityKind = 'smoke' | 'flash' | 'molotov' | 'grenade' | 'decoy';
+
+export type UtilityScanReport = {
+    channels: number;
+    messages: number;
+    links: number;
+    added: number;
+    dead: number;
+    known: number;
+    unknown: number;
+    running: boolean;
+    startedAt: string;
+    error?: null | string;
+};
+
+export type UtilitySide = 't' | 'ct';
 
 export type ValueChanges = {
     day: null | number;
@@ -4393,6 +4522,42 @@ export type GetEsportsTeamsResponses = {
 };
 
 export type GetEsportsTeamsResponse = GetEsportsTeamsResponses[keyof GetEsportsTeamsResponses];
+
+export type GetEsportsStagesData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/esports/{game}/stages';
+};
+
+export type GetEsportsStagesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetEsportsStagesError = GetEsportsStagesErrors[keyof GetEsportsStagesErrors];
+
+export type GetEsportsStagesResponses = {
+    /**
+     * OK
+     */
+    200: EsportsStagesPage;
+};
+
+export type GetEsportsStagesResponse = GetEsportsStagesResponses[keyof GetEsportsStagesResponses];
 
 export type PlaceBetData = {
     body: BetInput;
@@ -6708,6 +6873,415 @@ export type GetInventoryQueueResponses = {
 };
 
 export type GetInventoryQueueResponse = GetInventoryQueueResponses[keyof GetInventoryQueueResponses];
+
+export type GetLineupsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups';
+};
+
+export type GetLineupsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLineupsError = GetLineupsErrors[keyof GetLineupsErrors];
+
+export type GetLineupsResponses = {
+    /**
+     * OK
+     */
+    200: LineupsPage;
+};
+
+export type GetLineupsResponse = GetLineupsResponses[keyof GetLineupsResponses];
+
+export type AddLineupData = {
+    body: LineupInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups';
+};
+
+export type AddLineupErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddLineupError = AddLineupErrors[keyof AddLineupErrors];
+
+export type AddLineupResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveLineupData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/{id}';
+};
+
+export type RemoveLineupErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveLineupError = RemoveLineupErrors[keyof RemoveLineupErrors];
+
+export type RemoveLineupResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveLineupData = {
+    body: LineupInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/{id}';
+};
+
+export type SaveLineupErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveLineupError = SaveLineupErrors[keyof SaveLineupErrors];
+
+export type SaveLineupResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveLineupPositionData = {
+    body?: never;
+    path: {
+        guildId: string;
+        map: string;
+    };
+    query: {
+        name: string;
+    };
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions';
+};
+
+export type RemoveLineupPositionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveLineupPositionError = RemoveLineupPositionErrors[keyof RemoveLineupPositionErrors];
+
+export type RemoveLineupPositionResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveLineupPositionData = {
+    body: PositionInput;
+    path: {
+        guildId: string;
+        map: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions';
+};
+
+export type SaveLineupPositionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveLineupPositionError = SaveLineupPositionErrors[keyof SaveLineupPositionErrors];
+
+export type SaveLineupPositionResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveMapImageData = {
+    body?: never;
+    path: {
+        guildId: string;
+        map: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image';
+};
+
+export type RemoveMapImageErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMapImageError = RemoveMapImageErrors[keyof RemoveMapImageErrors];
+
+export type RemoveMapImageResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetLineupChannelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/channels';
+};
+
+export type GetLineupChannelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLineupChannelsError = GetLineupChannelsErrors[keyof GetLineupChannelsErrors];
+
+export type GetLineupChannelsResponses = {
+    /**
+     * OK
+     */
+    200: LineupChannelsPage;
+};
+
+export type GetLineupChannelsResponse = GetLineupChannelsResponses[keyof GetLineupChannelsResponses];
+
+export type SaveLineupChannelsData = {
+    body: LineupChannelsInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/channels';
+};
+
+export type SaveLineupChannelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveLineupChannelsError = SaveLineupChannelsErrors[keyof SaveLineupChannelsErrors];
+
+export type SaveLineupChannelsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type CreateLineupChannelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        map: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/channel';
+};
+
+export type CreateLineupChannelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateLineupChannelError = CreateLineupChannelErrors[keyof CreateLineupChannelErrors];
+
+export type CreateLineupChannelResponses = {
+    /**
+     * OK
+     */
+    200: TextChannel;
+};
+
+export type CreateLineupChannelResponse = CreateLineupChannelResponses[keyof CreateLineupChannelResponses];
+
+export type ScanLineupChannelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/lineups/scan';
+};
+
+export type ScanLineupChannelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ScanLineupChannelsError = ScanLineupChannelsErrors[keyof ScanLineupChannelsErrors];
+
+export type ScanLineupChannelsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetLogsData = {
     body?: never;

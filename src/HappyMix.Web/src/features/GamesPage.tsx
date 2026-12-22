@@ -7,15 +7,26 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { DotaMeta } from './DotaMeta';
 import { type FeatureGame, featureGames } from './games';
+import { LineupChannels } from './lineups/LineupChannels';
+import { Lineups } from './lineups/Lineups';
 import { Mastery } from './Mastery';
 import { MetaPosting } from './MetaPosting';
 import { Phasmophobia } from './Phasmophobia';
 import { ServerStats } from './ServerStats';
 
 /** Every game with pages of its own, or one of them. */
-export function GamesPage({ game: key, tab }: { game: string | undefined; tab: string | undefined }) {
+export function GamesPage({
+  game: key,
+  tab,
+  map,
+}: {
+  game: string | undefined;
+  tab: string | undefined;
+  /** The map of the lineups, kept in the address. */
+  map: string | undefined;
+}) {
   const game = featureGames.find((item) => item.key === key);
-  return game ? <Game key={game.key} game={game} tab={tab} /> : <Games />;
+  return game ? <Game key={game.key} game={game} tab={tab} map={map} /> : <Games />;
 }
 
 function useTabs() {
@@ -61,7 +72,7 @@ function Games() {
   );
 }
 
-function Game({ game, tab }: { game: FeatureGame; tab: string | undefined }) {
+function Game({ game, tab, map }: { game: FeatureGame; tab: string | undefined; map: string | undefined }) {
   const t = useText();
   const { server } = useServer();
   const tabs = useTabs()(game);
@@ -82,6 +93,7 @@ function Game({ game, tab }: { game: FeatureGame; tab: string | undefined }) {
         label={game.name}
         page={`games/${game.key}`}
         open={open}
+        search={map ? `?map=${map}` : ''}
         items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
       />
       {game.key === 'phasmophobia' ? (
@@ -90,6 +102,10 @@ function Game({ game, tab }: { game: FeatureGame; tab: string | undefined }) {
         <DotaMeta />
       ) : open === 'posting' ? (
         <MetaPosting />
+      ) : open === 'lineups' || open === 'positions' ? (
+        <Lineups map={map} view={open} />
+      ) : open === 'channels' ? (
+        <LineupChannels />
       ) : open === 'mastery' ? (
         <Mastery />
       ) : (

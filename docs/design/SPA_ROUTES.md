@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 184 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 196 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -109,18 +109,18 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/esports/{guildId}/bet` | POST | `DashboardCoins.Bet` | `POST /api/v1/servers/{guildId}/esports/{game}/bets` |
 | [x] | `/esports/{guildId}/{game}` | GET | `DashboardEsports.EsportsGame` | `/app/servers/{id}/esports/{game}` |
 | [x] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` | `/app/servers/{id}/games` |
-| [ ] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` |  |
-| [ ] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` |  |
-| [ ] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` |  |
-| [ ] | `/game-features/{guildId}/cs2/positions/save` | POST | `DashboardUtilityPositions.SaveUtilityPosition` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility` | GET | `DashboardUtility.Utility` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/add` | POST | `DashboardUtility.AddUtility` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/channels` | POST | `DashboardUtility.SaveUtilityChannels` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/channels/create` | POST | `DashboardUtility.CreateUtilityChannel` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/maps/{map}/image` | GET | `DashboardUtilityPositions.UtilityMapImage` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/scan` | POST | `DashboardUtility.ScanUtility` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/delete` | POST | `DashboardUtility.DeleteUtility` |  |
-| [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/save` | POST | `DashboardUtility.SaveUtility` |  |
+| [x] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` | `GET /api/v1/servers/{guildId}/games/cs2/lineups` |
+| [x] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` | `DELETE /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions` |
+| [x] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image` |
+| [x] | `/game-features/{guildId}/cs2/positions/save` | POST | `DashboardUtilityPositions.SaveUtilityPosition` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions` |
+| [x] | `/game-features/{guildId}/cs2/utility` | GET | `DashboardUtility.Utility` | `GET /api/v1/servers/{guildId}/games/cs2/lineups` |
+| [x] | `/game-features/{guildId}/cs2/utility/add` | POST | `DashboardUtility.AddUtility` | `POST /api/v1/servers/{guildId}/games/cs2/lineups` |
+| [x] | `/game-features/{guildId}/cs2/utility/channels` | POST | `DashboardUtility.SaveUtilityChannels` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/channels` |
+| [x] | `/game-features/{guildId}/cs2/utility/channels/create` | POST | `DashboardUtility.CreateUtilityChannel` | `POST /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/channel` |
+| [x] | `/game-features/{guildId}/cs2/utility/maps/{map}/image` | GET | `DashboardUtilityPositions.UtilityMapImage` | `GET /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image` |
+| [x] | `/game-features/{guildId}/cs2/utility/scan` | POST | `DashboardUtility.ScanUtility` | `POST /api/v1/servers/{guildId}/games/cs2/lineups/scan` |
+| [x] | `/game-features/{guildId}/cs2/utility/{id:guid}/delete` | POST | `DashboardUtility.DeleteUtility` | `DELETE /api/v1/servers/{guildId}/games/cs2/lineups/{id}` |
+| [x] | `/game-features/{guildId}/cs2/utility/{id:guid}/save` | POST | `DashboardUtility.SaveUtility` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/{id}` |
 | [x] | `/game-features/{guildId}/dota-meta` | POST | `DashboardGameFeatures.SaveDotaMeta` | `PUT /api/v1/servers/{id}/games/dota2/meta/posts` |
 | [x] | `/game-features/{guildId}/dota-meta/channel` | POST | `DashboardGameFeatures.CreateDotaMetaChannel` | `POST /api/v1/servers/{id}/games/dota2/meta/posts/channel` |
 | [x] | `/game-features/{guildId}/dota-meta/post` | POST | `DashboardGameFeatures.PostDotaMetaNow` | `POST /api/v1/servers/{id}/games/dota2/meta/posts/now` |

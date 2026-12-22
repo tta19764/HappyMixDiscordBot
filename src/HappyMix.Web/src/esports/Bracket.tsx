@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { BracketPart, BracketSeries, TournamentBracket } from '@/api/generated';
+import type { BracketPart, BracketSeries } from '@/api/generated';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
@@ -9,18 +9,21 @@ const seriesId = (id: number) => `series-${id}`;
 
 /** A tournament's playoffs: a column for each round, and lines from each series to the one its winner plays next. */
 export function Bracket({
-  bracket,
-  team,
+  name,
+  parts,
+  teams,
   onBet,
 }: {
-  bracket: TournamentBracket;
-  team: number | null;
+  name: string;
+  parts: BracketPart[];
+  /** The teams to highlight. */
+  teams: number[];
   onBet: (series: BracketSeries['series']) => void;
 }) {
   const t = useText();
   const board = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState<{ path: string; ours: boolean }[]>([]);
-  const part = (kind: string) => bracket.parts.find((item) => item.kind === kind);
+  const part = (kind: string) => parts.find((item) => item.kind === kind);
   const [upper, lower, final, third] = ['upper', 'lower', 'final', 'third'].map(part);
 
   const draw = useCallback(() => {
@@ -29,7 +32,7 @@ export function Bracket({
     const origin = area.getBoundingClientRect();
     const boxOf = (id: number) => area.querySelector(`#${seriesId(id)}`)?.getBoundingClientRect();
     setLines(
-      bracket.parts
+      parts
         .flatMap(({ rounds }) => rounds.flatMap(({ series }) => series))
         .flatMap(({ series, after }) =>
           after
@@ -45,16 +48,19 @@ export function Bracket({
                 to.top + to.height / 2 - origin.top,
               ];
               const middle = Math.round((x1 + x2) / 2);
-              const before = bracket.parts
+              const before = parts
                 .flatMap(({ rounds }) => rounds.flatMap((round) => round.series))
                 .find((item) => item.series.id === link.seriesId);
               return [
-                { path: `M${x1} ${y1}H${middle}V${y2}H${x2}`, ours: team !== null && before?.series.winnerId === team },
+                {
+                  path: `M${x1} ${y1}H${middle}V${y2}H${x2}`,
+                  ours: before?.series.winnerId != null && teams.includes(before.series.winnerId),
+                },
               ];
             }),
         ),
     );
-  }, [bracket, team]);
+  }, [parts, teams]);
 
   useEffect(() => {
     draw();
@@ -76,7 +82,7 @@ export function Bracket({
         </h3>
         <div className="flex flex-1 flex-col justify-around gap-4">
           {round.series.map(({ series }) => (
-            <BracketCard key={series.id} series={series} team={team} onBet={onBet} />
+            <BracketCard key={series.id} series={series} ours={teams} onBet={onBet} />
           ))}
         </div>
       </section>
@@ -84,7 +90,7 @@ export function Bracket({
 
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a wide board is scrolled with the keyboard too.
-    <section aria-label={bracket.tournament} tabIndex={0} className="overflow-x-auto pb-3 max-md:-mx-4 max-md:px-4">
+    <section aria-label={name} tabIndex={0} className="overflow-x-auto pb-3 max-md:-mx-4 max-md:px-4">
       <div ref={board} className="relative w-max min-w-full space-y-8">
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" fill="none">
           {lines.map(({ path, ours }) => (
@@ -117,11 +123,11 @@ export function Bracket({
 
 function BracketCard({
   series,
-  team: ours,
+  ours,
   onBet,
 }: {
   series: BracketSeries['series'];
-  team: number | null;
+  ours: number[];
   onBet: (series: BracketSeries['series']) => void;
 }) {
   const t = useText();
@@ -134,8 +140,8 @@ function BracketCard({
         'relative rounded-card border bg-surface',
         live
           ? 'border-danger-line'
-          : series.teams.some(({ id }) => id === ours)
-            ? 'border-border-hover'
+          : series.teams.some(({ id }) => ours.includes(id))
+            ? 'border-c-amber'
             : 'border-border',
       )}
     >
@@ -145,11 +151,12 @@ function BracketCard({
           key={index}
           className={cn(
             'flex min-h-10 items-center gap-2.5 px-3 text-small not-first:border-t not-first:border-border',
+            team && ours.includes(team.id) && 'bg-c-amber/20 shadow-[inset_3px_0_0_var(--hm-c-amber)]',
             (!team || (series.winnerId !== null && series.winnerId !== team.id)) && 'text-text-muted',
           )}
         >
           {team && <TeamLogo team={team} className="size-6" />}
-          <span className={cn('min-w-0 flex-1 truncate', team && team.id === ours && 'font-semibold')}>
+          <span className={cn('min-w-0 flex-1 truncate', team && ours.includes(team.id) && 'font-semibold')}>
             {team?.name ?? t('Es_Tbd')}
           </span>
           {team?.score != null && (

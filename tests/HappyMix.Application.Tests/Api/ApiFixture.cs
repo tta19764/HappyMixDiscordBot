@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Utility;
 using HappyMix.Application.Abstractions.Stats;
 using System.Globalization;
 using System.Net.Http.Json;
@@ -64,7 +65,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddControllersWithViews().AddHappyMixApi();
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
-            .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta);
+            .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
+            .AddSingleton<IUtilityLibrary, FakeLibrary>();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
@@ -360,7 +362,43 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) =>
             Task.FromResult<EsportsBracket?>(new EsportsBracket(tournament, [new(Last, []), new(Next, [(Played, false)])]));
 
+        /// <summary>A Major with a finished group of NAVI and its playoffs, and a cup without followed teams.</summary>
+        public Task<IReadOnlyList<(EsportsTournament Tournament, IReadOnlyList<long> Teams)>> GetTournamentsAsync(Esport game, CancellationToken cancellationToken)
+        {
+            static EsportsTournament Stage(long id, string name, string league, int day) => new(id, name, league, "2026", DateTimeOffset.UtcNow.AddDays(day), null, "running", "s", null, null, 2);
+            return Down ? throw new HttpRequestException("no token") : Task.FromResult<IReadOnlyList<(EsportsTournament, IReadOnlyList<long>)>>(
+                [(Stage(1, "Playoffs", "Major", -1) with { HasBracket = true }, []), (Stage(2, "Group A", "Major", -5), [Navi, Faze]), (Stage(3, "Group B", "Major", -5), [Faze]), (Stage(4, "Group A", "Cup", -5), [Faze])]);
+        }
+
+        public Task<IReadOnlyList<EsportsStanding>> GetStandingsAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) =>
+            tournament.Id == 3 ? throw new HttpRequestException("busy") : Task.FromResult(HappyMix.Application.Esports.GroupTable.From([Last, Next]));
+
         public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) => Task.FromResult<EsportsMatch?>(null);
+    }
+
+    /// <summary>The lineup library without the internet: every link works, unless its video is number 404404.</summary>
+    internal sealed class FakeLibrary(IUtilityStore store) : IUtilityLibrary
+    {
+        public async Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,
+            string? landing, string? throwFrom, CancellationToken ct)
+        {
+            if (ClipLinks.Parse(url) is not { } link)
+                return (AddOutcome.NotAVideo, null);
+            if (link.Key == "404404")
+                return (AddOutcome.Dead, null);
+            var clip = new UtilityClip(Guid.NewGuid(), guildId, link.Provider, link.Key, link.Url, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, null, null, userId, DateTimeOffset.UtcNow);
+            return await store.AddAsync(clip, ct) ? (AddOutcome.Added, clip) : (AddOutcome.Duplicate, null);
+        }
+
+        public Task<bool> UpdateAsync(ulong guildId, ulong userId, Guid id, string map, UtilitySide? side, UtilityKind? kind, string? landing, string? throwFrom, CancellationToken ct) =>
+            store.UpdateAsync(guildId, id, UtilityMaps.IdFor(map), side, kind, landing, throwFrom, ct);
+
+        public async Task<IReadOnlyDictionary<ulong, string>> ChannelsAsync(ulong guildId, CancellationToken ct) =>
+            (await store.ChannelsAsync(guildId, ct)).ToDictionary(channel => channel.ChannelId, channel => channel.Map);
+
+        public Task SetChannelsAsync(ulong guildId, IReadOnlyCollection<UtilityChannel> channels, CancellationToken ct) => store.SetChannelsAsync(guildId, channels, ct);
+        public UtilityScanReport? ScanFor(ulong guildId) => null;
+        public async Task<bool> StartScanAsync(ulong guildId, ulong userId, CancellationToken ct) => (await ChannelsAsync(guildId, ct)).Count > 0;
     }
 
     /// <summary>STRATZ and OpenDota with two heroes, and Steam with a Phasmophobia patch newer than any check.</summary>

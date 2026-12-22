@@ -42,7 +42,12 @@ export const featureGames: FeatureGame[] = [
     appId: '730',
     picture: null,
     stats: 'cs2',
-    tabs: [{ label: 'Gf_ServerStats', icon: 'stats' }],
+    tabs: [
+      { label: 'Gf_ServerStats', icon: 'stats' },
+      { key: 'lineups', label: 'Ln_Lineups', icon: 'lineup' },
+      { key: 'positions', label: 'Ln_Spots', icon: 'map' },
+      { key: 'channels', label: 'Ln_Channels', icon: 'bell', admin: true },
+    ],
   },
   {
     key: 'league-of-legends',

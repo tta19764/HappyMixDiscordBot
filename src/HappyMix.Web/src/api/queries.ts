@@ -443,6 +443,12 @@ export const serverQueries = (guildId: string) => {
         // Scores of a running match change.
         refetchInterval: 120 * seconds,
       }),
+    esportsStages: (game: string) =>
+      queryOptions({
+        queryKey: [...key, 'esports', game, 'stages'],
+        queryFn: async () => (await api.getEsportsStages({ path: { ...path, game }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
     esportsTeams: (game: string, team?: number) =>
       queryOptions({
         queryKey: [...key, 'esports', game, 'teams', team ?? 0],
@@ -467,6 +473,17 @@ export const serverQueries = (guildId: string) => {
     metaPosts: queryOptions({
       queryKey: [...key, 'meta-posts'],
       queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,
+    }),
+    lineups: queryOptions({
+      queryKey: [...key, 'lineups', 'all'],
+      queryFn: async () => (await api.getLineups({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    lineupChannels: queryOptions({
+      queryKey: [...key, 'lineups', 'channels'],
+      queryFn: async () => (await api.getLineupChannels({ path, throwOnError: true })).data,
+      // While old messages are read, the counts grow.
+      refetchInterval: (query) => (query.state.data?.scan?.running ? 3 * seconds : false),
     }),
     phasmophobia: queryOptions({
       queryKey: [...key, 'phasmophobia'],

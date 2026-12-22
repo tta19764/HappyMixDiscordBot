@@ -129,8 +129,14 @@ export function newAddress(href: string) {
   if (esports) {
     const [, server, game, search, hash] = esports;
     const team = new URLSearchParams(search).get('team');
-    const tab = hash === 'bracket' ? '/playoffs' : team && hash !== 'week' ? '/teams' : '';
+    const tab = team && hash !== 'week' ? '/teams' : hash === 'bracket' ? '/playoffs' : '';
     return `/app/servers/${server}/esports${game || tab ? `/${game ?? 'cs2'}` : ''}${tab}${tab && team ? `?team=${team}` : ''}`;
+  }
+  const lineups = /^\/game-features\/(\d+)\/cs2\/(utility|positions)\/?(\?[^#]*)?(?:#.*)?$/.exec(href);
+  if (lineups) {
+    const [, server, page, search] = lineups;
+    const map = new URLSearchParams(search).get('map')?.toLowerCase();
+    return `/app/servers/${server}/games/cs2/${page === 'utility' ? 'lineups' : 'positions'}${map ? `?map=${encodeURIComponent(map)}` : ''}`;
   }
   const features =
     /^\/game-features\/(\d+)(?:\/(dota-2|cs2|league-of-legends|lol|phasmophobia))?\/?(?:\?[^#]*)?(?:#([\w-]+))?$/.exec(

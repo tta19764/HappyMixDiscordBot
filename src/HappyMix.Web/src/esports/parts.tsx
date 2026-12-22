@@ -4,6 +4,7 @@ import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { Empty } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 
 /** A team's logo as it is, or its short name when there is none. */
@@ -36,6 +37,12 @@ export function TeamLogo({
       )}
     </span>
   );
+}
+
+/** The provider didn't answer; administrators read why. */
+export function Failure({ reason }: { reason: string | null }) {
+  const t = useText();
+  return <Empty title={t('Es_Failed')} body={reason ? t('Es_FailedAdmin', reason) : t('Es_FailedBody')} />;
 }
 
 /** One map or game: its name and the rounds, the winner's first letter in bold when rounds aren't told. */

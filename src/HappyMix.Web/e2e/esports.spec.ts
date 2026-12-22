@@ -17,7 +17,7 @@ test('a match of the week takes a bet', async ({ page, isMobile }) => {
   await expect(main.getByText(/^You bet \d+ coins/).first()).toBeVisible();
 });
 
-test('a team has its record, maps and playoffs', async ({ page }) => {
+test('a team has its record, maps and the playoffs it is in', async ({ page }) => {
   await signIn(page);
   await page.goto(`${app}/esports/cs2/teams`);
   const main = page.getByRole('main');
@@ -25,9 +25,19 @@ test('a team has its record, maps and playoffs', async ({ page }) => {
   await expect(main.getByRole('heading', { name: 'Maps played' })).toBeVisible();
   await expect(main.getByRole('region', { name: 'Recent results' }).getByRole('listitem').first()).toBeVisible();
   expect(await fits(page)).toBe(true);
-  await main.getByRole('link', { name: 'Playoffs' }).click();
-  await expect(main.getByRole('region', { name: /BLAST/ }).getByRole('article')).toHaveCount(8);
+  const now = main.getByRole('region', { name: 'Now in BLAST Major 2026' });
+  await expect(now.getByRole('article')).toHaveCount(8);
+});
+
+test('a tournament shows its groups and whole playoffs', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/esports/cs2/playoffs`);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('article')).toHaveCount(8);
+  await expect(main.getByRole('region', { name: 'Group A' }).getByRole('row')).toHaveCount(5);
   expect(await fits(page)).toBe(true);
   await main.getByRole('group', { name: 'Game' }).getByRole('button', { name: 'Dota 2' }).click();
-  await expect(main.getByText('No playoffs now')).toBeVisible();
+  const group = main.getByRole('region', { name: 'Group stage' });
+  await expect(group.getByRole('row', { name: /Tundra/ })).toBeVisible();
+  expect(await fits(page)).toBe(true);
 });

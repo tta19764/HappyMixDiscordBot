@@ -2429,7 +2429,7 @@
   <data name="App_Es_ChooseTeams" xml:space="preserve"><value>Вибрати команди</value></data>
   <data name="App_Es_Week" xml:space="preserve"><value>Цей тиждень</value></data>
   <data name="App_Es_Teams" xml:space="preserve"><value>Команди</value></data>
-  <data name="App_Es_Playoffs" xml:space="preserve"><value>Плейоф</value></data>
+  <data name="App_Es_Playoffs" xml:space="preserve"><value>Плейоф і групи</value></data>
   <data name="App_Es_Now" xml:space="preserve"><value>Грають зараз</value></data>
   <data name="App_Es_Earlier" xml:space="preserve"><value>Раніше цього тижня</value></data>
   <data name="App_Es_NoTime" xml:space="preserve"><value>Час невідомий</value></data>
@@ -2458,8 +2458,6 @@
   <data name="App_Es_NoTeams" xml:space="preserve"><value>Сервер не стежить за командами</value></data>
   <data name="App_Es_NoTeamsBody" xml:space="preserve"><value>Адміністратор може вибрати їх у налаштуваннях.</value></data>
   <data name="App_Es_NoTeamsAdmin" xml:space="preserve"><value>Натисніть «Вибрати команди», щоб додати першу.</value></data>
-  <data name="App_Es_NoBracket" xml:space="preserve"><value>Зараз немає плейоф</value></data>
-  <data name="App_Es_NoBracketBody" xml:space="preserve"><value>Сітка з’явиться тут, коли турнір команди дійде до плейоф.</value></data>
   <data name="App_Es_Upper" xml:space="preserve"><value>Верхня сітка</value></data>
   <data name="App_Es_Lower" xml:space="preserve"><value>Нижня сітка</value></data>
   <data name="App_Es_Final" xml:space="preserve"><value>Гранд-фінал</value></data>
@@ -2734,6 +2732,123 @@
   <data name="App_Ph_DataNoVersion" xml:space="preserve"><value>не записана</value></data>
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Останній патч: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Зараз не вдалося прочитати останній патч зі Steam.</value></data>
+  <data name="App_Ln_Lineups" xml:space="preserve"><value>Розкидки</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Позиції на картах</value></data>
+  <data name="App_Ln_Channels" xml:space="preserve"><value>Канали карт</value></data>
+  <data name="App_Ln_smoke" xml:space="preserve"><value>Смок</value></data>
+  <data name="App_Ln_flash" xml:space="preserve"><value>Флешка</value></data>
+  <data name="App_Ln_molotov" xml:space="preserve"><value>Молотов</value></data>
+  <data name="App_Ln_HighExplosive" xml:space="preserve"><value>Осколкова</value></data>
+  <data name="App_Ln_decoy" xml:space="preserve"><value>Обманка</value></data>
+  <data name="App_Ln_Side" xml:space="preserve"><value>Сторона</value></data>
+  <data name="App_Ln_AnySide" xml:space="preserve"><value>Обидві</value></data>
+  <data name="App_Ln_Grenade" xml:space="preserve"><value>Граната</value></data>
+  <data name="App_Ln_AnyGrenade" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Ln_Add" xml:space="preserve"><value>Додати розкидку</value></data>
+  <data name="App_Ln_Edit" xml:space="preserve"><value>Змінити</value></data>
+  <data name="App_Ln_Remove" xml:space="preserve"><value>Видалити</value></data>
+  <data name="App_Ln_More" xml:space="preserve"><value>Ще</value></data>
+  <data name="App_Ln_OpenSite" xml:space="preserve"><value>Відкрити на сайті</value></data>
+  <data name="App_Ln_Watch" xml:space="preserve"><value>Дивитися</value></data>
+  <data name="App_Ln_NoPlayer" xml:space="preserve"><value>Це відео можна переглянути лише на його сайті.</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Ця карта ще не має зображення</value></data>
+  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Додати зображення</value></data>
+  <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Ще не позначені на карті:</value></data>
+  <data name="App_Ln_AllOn" xml:space="preserve"><value>Усе на {0}</value></data>
+  <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показати все</value></data>
+  <data name="App_Ln_None" xml:space="preserve"><value>Розкидок тут немає</value></data>
+  <data name="App_Ln_NoneBody" xml:space="preserve"><value>Виберіть іншу сторону чи гранату або додайте першу.</value></data>
+  <data name="App_Ln_FromSpot" xml:space="preserve"><value>Звідки: {0}</value></data>
+  <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Звідки, не вказано</value></data>
+  <data name="App_Ln_Waiting" xml:space="preserve"><value>Чекають на сортування: {0}</value></data>
+  <data name="App_Ln_WaitingBody" xml:space="preserve"><value>Ці відео прийшли з каналів карт. Перегляньте одне й укажіть, що й куди кидають; допомогти може кожен.</value></data>
+  <data name="App_Ln_WaitingElsewhere" xml:space="preserve"><value>На інших картах: {0}.</value></data>
+  <data name="App_Ln_Sort" xml:space="preserve"><value>Сортувати</value></data>
+  <data name="App_Ln_Message" xml:space="preserve"><value>Повідомлення в Discord</value></data>
+  <data name="App_Ln_RemoveTitle" xml:space="preserve"><value>Видалити цю розкидку?</value></data>
+  <data name="App_Ln_RemoveBody" xml:space="preserve"><value>Вона зникне для всіх. Відео залишиться на своєму сайті.</value></data>
+  <data name="App_Ln_Removed" xml:space="preserve"><value>Розкидку видалено</value></data>
+  <data name="App_Ln_Saved" xml:space="preserve"><value>Розкидку збережено</value></data>
+  <data name="App_Ln_Added" xml:space="preserve"><value>Розкидку додано</value></data>
+  <data name="App_Ln_AddTitle" xml:space="preserve"><value>Додати розкидку</value></data>
+  <data name="App_Ln_EditTitle" xml:space="preserve"><value>Змінити розкидку</value></data>
+  <data name="App_Ln_SortTitle" xml:space="preserve"><value>Що тут кидають?</value></data>
+  <data name="App_Ln_AddBody" xml:space="preserve"><value>Коротке відео, яке показує, як кинути гранату.</value></data>
+  <data name="App_Ln_Link" xml:space="preserve"><value>Посилання на відео</value></data>
+  <data name="App_Ln_LinkHint" xml:space="preserve"><value>З TikTok або Instagram</value></data>
+  <data name="App_Ln_Landing" xml:space="preserve"><value>Куди летить</value></data>
+  <data name="App_Ln_From" xml:space="preserve"><value>Звідки кидають</value></data>
+  <data name="App_Ln_Optional" xml:space="preserve"><value>Необов’язково</value></data>
+  <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Вибрати на карті</value></data>
+  <data name="App_Ln_PickHint" xml:space="preserve"><value>Натисніть на карту: спершу куди летить, потім звідки кидають.</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>У цій точці немає позиції. Напишіть її назву або намалюйте її в «Позиціях на картах».</value></data>
+  <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Позицію збережено</value></data>
+  <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Позицію видалено</value></data>
+  <data name="App_Ln_DrawHint" xml:space="preserve"><value>Натискайте, щоб поставити точки навколо місця, щонайменше 3, або протягніть, щоб намалювати прямокутник.</value></data>
+  <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Натисніть місце на карті, щоб змінити його. Додавати й змінювати позиції можуть усі.</value></data>
+  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Додайте його нижче, щоб позначати на ньому позиції.</value></data>
+  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>Його може додати адміністратор. Назви можна змінювати вже зараз.</value></data>
+  <data name="App_Ln_NewSpot" xml:space="preserve"><value>Нова позиція</value></data>
+  <data name="App_Ln_EditSpot" xml:space="preserve"><value>Змінити позицію</value></data>
+  <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фігури потрібно щонайменше 3 точки.</value></data>
+  <data name="App_Ln_Drawn" xml:space="preserve"><value>Позначено на карті.</value></data>
+  <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Ще не позначено на карті.</value></data>
+  <data name="App_Ln_UndoDot" xml:space="preserve"><value>Прибрати точку</value></data>
+  <data name="App_Ln_ClearShape" xml:space="preserve"><value>Очистити</value></data>
+  <data name="App_Ln_HideSpot" xml:space="preserve"><value>Приховати</value></data>
+  <data name="App_Ln_FindSpot" xml:space="preserve"><value>Знайти позицію</value></data>
+  <data name="App_Ln_NoSpot" xml:space="preserve"><value>Такої позиції немає</value></data>
+  <data name="App_Ln_UsedBy" xml:space="preserve"><value>Розкидок: {0}</value></data>
+  <data name="App_Ln_OnMap" xml:space="preserve"><value>На карті</value></data>
+  <data name="App_Ln_HideTitle" xml:space="preserve"><value>Приховати {0}?</value></data>
+  <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Видалити {0}?</value></data>
+  <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Її більше не можна буде вибрати. Розкидки, які її використовують, залишаться.</value></data>
+  <data name="App_Ln_Picture" xml:space="preserve"><value>Зображення карти {0}</value></data>
+  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Зображення згори, наприклад радар: PNG, JPEG або WebP, до 4 МБ. Нове має бути з тим самим розташуванням, щоб позиції збігалися.</value></data>
+  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Зображення збережено</value></data>
+  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Зображення видалено</value></data>
+  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Замінити</value></data>
+  <data name="App_Ln_Uploading" xml:space="preserve"><value>Надсилаємо…</value></data>
+  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Видалити зображення?</value></data>
+  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>Позначені позиції залишаться й з’являться на наступному зображенні.</value></data>
+  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 4 МБ.</value></data>
+  <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Виберіть канал, куди надсилають відео кожної карти. Нові посилання звідти самі з’являтимуться на сайті.</value></data>
+  <data name="App_Ln_Guessed" xml:space="preserve"><value>Ще нічого не збережено. Ці канали вгадано за назвами: перевірте й збережіть.</value></data>
+  <data name="App_Ln_NoChannel" xml:space="preserve"><value>Без каналу</value></data>
+  <data name="App_Ln_Create" xml:space="preserve"><value>Створити</value></data>
+  <data name="App_Ln_CreateFor" xml:space="preserve"><value>Створити канал для {0}</value></data>
+  <data name="App_Ln_ChannelsSaved" xml:space="preserve"><value>Канали карт збережено</value></data>
+  <data name="App_Ln_SameChannel" xml:space="preserve"><value>Один канал вибрано для двох карт.</value></data>
+  <data name="App_Ln_Scan" xml:space="preserve"><value>Старіші повідомлення</value></data>
+  <data name="App_Ln_ScanHelp" xml:space="preserve"><value>Знайти відео, надіслані раніше. Ті, що не працюють або вже є тут, пропускаються.</value></data>
+  <data name="App_Ln_ScanNeedsChannels" xml:space="preserve"><value>Спершу збережіть хоча б один канал карти.</value></data>
+  <data name="App_Ln_ScanRunning" xml:space="preserve"><value>Читаємо</value></data>
+  <data name="App_Ln_ScanStart" xml:space="preserve"><value>Прочитати старіші повідомлення</value></data>
+  <data name="App_Ln_ScanStarted" xml:space="preserve"><value>Читання почалося</value></data>
+  <data name="App_Ln_ScanAt" xml:space="preserve"><value>Востаннє: {0}</value></data>
+  <data name="App_Ln_ScanLinks" xml:space="preserve"><value>Знайдено посилань</value></data>
+  <data name="App_Ln_ScanNew" xml:space="preserve"><value>Нових</value></data>
+  <data name="App_Ln_ScanDead" xml:space="preserve"><value>Не працюють</value></data>
+  <data name="App_Ln_ScanRefused" xml:space="preserve"><value>Канали карт не збережено, або їх уже читають.</value></data>
+  <data name="App_Ln_NoMap" xml:space="preserve"><value>Виберіть карту.</value></data>
+  <data name="App_Ln_NotYours" xml:space="preserve"><value>Змінити цю розкидку може лише той, хто її додав, або адміністратор.</value></data>
+  <data name="App_Ln_NeedsName" xml:space="preserve"><value>Напишіть англійську назву.</value></data>
+  <data name="App_Ln_PositionGone" xml:space="preserve"><value>Цієї позиції вже немає.</value></data>
+  <data name="App_Ln_PositionExists" xml:space="preserve"><value>На цій карті вже є позиція з такою назвою.</value></data>
+  <data name="App_Ln_TooFewPoints" xml:space="preserve"><value>Фігура замала або має замало точок.</value></data>
+  <data name="App_Ln_Add_Duplicate" xml:space="preserve"><value>Це відео вже є.</value></data>
+  <data name="App_Ln_Add_Dead" xml:space="preserve"><value>Це відео більше не доступне.</value></data>
+  <data name="App_Ln_Add_NotAVideo" xml:space="preserve"><value>Це не посилання на відео TikTok або Instagram.</value></data>
+  <data name="App_Ln_Add_MissingDetails" xml:space="preserve"><value>Виберіть карту, сторону, гранату й куди вона летить.</value></data>
+  <data name="App_Es_NoStages" xml:space="preserve"><value>Зараз немає турнірів</value></data>
+  <data name="App_Es_NoStagesBody" xml:space="preserve"><value>Групи й плейоф з’являться тут, коли команда, за якою стежать, гратиме в турнірі.</value></data>
+  <data name="App_Es_Highlighted" xml:space="preserve"><value>Команди, за якими стежить сервер, виділено.</value></data>
+  <data name="App_Es_NowIn" xml:space="preserve"><value>Зараз на {0}</value></data>
+  <data name="App_Es_BracketUnknown" xml:space="preserve"><value>Пари ще не відомі.</value></data>
+  <data name="App_Es_GroupUnknown" xml:space="preserve"><value>Команди ще не відомі.</value></data>
+  <data name="App_Es_StageFailed" xml:space="preserve"><value>Не вдалося прочитати цю частину. Незабаром буде ще спроба.</value></data>
+  <data name="App_Es_Place" xml:space="preserve"><value>Місце</value></data>
+  <data name="App_Es_Team" xml:space="preserve"><value>Команда</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Це сповіщення вже не можна повернути. Додайте його ще раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Скасувати вже не можна. Додайте гру ще раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>

@@ -246,9 +246,12 @@ const esports = createRoute({
 const games = createRoute({
   getParentRoute: () => server,
   path: 'games/{-$game}/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): { map?: string } => ({
+    map: typeof search.map === 'string' && /^[a-z0-9]{1,40}$/.test(search.map) ? search.map : undefined,
+  }),
   component: () => {
     const { game, tab } = games.useParams();
-    return <GamesPage game={game} tab={tab} />;
+    return <GamesPage game={game} tab={tab} map={games.useSearch().map} />;
   },
 });
 const news = createRoute({

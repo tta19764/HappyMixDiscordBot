@@ -283,6 +283,8 @@ public sealed class CoinTests
         public IReadOnlyList<long> FollowedTeams(Esport game, GuildEsportsPreferences preferences) => [];
         public Task<EsportsTeamHistory> GetAsync(Esport game, long teamId, int count, CancellationToken cancellationToken) => throw new NotSupportedException();
         public Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) => Task.FromResult<EsportsBracket?>(null);
+        public Task<IReadOnlyList<(EsportsTournament Tournament, IReadOnlyList<long> Teams)>> GetTournamentsAsync(Esport game, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<IReadOnlyList<EsportsStanding>> GetStandingsAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) => throw new NotSupportedException();
         /// <summary>Series ids the provider refuses, as PandaScore does with an error status.</summary>
         public HashSet<long> Refused { get; } = [];
         public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) =>

@@ -57,13 +57,25 @@ public sealed record BracketRound(string? Title, int Number, IReadOnlyList<Brack
 /// <param name="Kind">upper, lower, final or third.</param>
 public sealed record BracketPart(string Kind, IReadOnlyList<BracketRound> Rounds);
 
-public sealed record TournamentBracket(string Tournament, IReadOnlyList<BracketPart> Parts);
+/// <param name="Draws">Always 0 where series can't end in a draw.</param>
+public sealed record GroupRow(int Rank, SeriesTeam Team, int Wins, int Draws, int Losses, int MapsWon, int MapsLost);
+
+/// <param name="Name">Like "Group A" or "Playoffs".</param>
+/// <param name="Teams">The followed teams in it.</param>
+/// <param name="Playoffs">Whether it is a bracket; its parts, or a group's table, are empty while the teams aren't known.</param>
+public sealed record TournamentStage(long Id, string Name, bool Live, DateTimeOffset? Start, DateTimeOffset? End, IReadOnlyList<long> Teams, bool Playoffs,
+    IReadOnlyList<BracketPart> Bracket, IReadOnlyList<GroupRow> Table, bool Failed);
+
+/// <param name="Teams">The followed teams in any of its stages.</param>
+public sealed record TournamentStages(string Name, string? Season, string? ImageUrl, bool Live, IReadOnlyList<long> Teams, IReadOnlyList<TournamentStage> Stages);
+
+public sealed record EsportsStagesPage(IReadOnlyList<TournamentStages> Tournaments, bool Follows, long? Balance, bool Failed, string? Reason);
 
 /// <param name="Selected">The team the rest is about; null when the server follows none.</param>
 /// <param name="Recent">Finished series, the newest first.</param>
 /// <param name="MapDetails">False when the provider doesn't give map names and rounds.</param>
 public sealed record EsportsTeams(IReadOnlyList<FollowedTeam> Followed, long? Selected, IReadOnlyList<EsportsSeries> Recent, IReadOnlyList<EsportsSeries> Upcoming,
-    IReadOnlyList<TeamTournament> Tournaments, TournamentBracket? Bracket, bool MapDetails, long? Balance, bool Failed, string? Reason);
+    IReadOnlyList<TeamTournament> Tournaments, bool MapDetails, long? Balance, bool Failed, string? Reason);
 
 public sealed record BetInput(long SeriesId, long TeamId, [Range(1, CoinRules.MaxBet)] long Amount);
 
@@ -98,8 +110,28 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
             (data?.Recent ?? []).Select(stakes.Series).ToArray(), (data?.Upcoming ?? []).Select(stakes.Series).ToArray(),
             (data?.Tournaments ?? []).Select(item => new TeamTournament(item.Id, item.Name, item.LeagueName, item.SerieName, item.LeagueImageUrl, item.Status == "running",
                 item.BeginAt, item.EndAt, item.Tier, item.Prizepool, item.Teams)).ToArray(),
-            data?.Bracket is { Matches.Count: > 0 } bracket ? Bracket(bracket, stakes) : null, data?.MapDetails ?? true, stakes.Balance, page.Problem is not null,
+            data?.MapDetails ?? true, stakes.Balance, page.Problem is not null,
             Member.Administrator ? page.Problem : null);
+    }
+
+    /// <summary>The tournaments followed teams play in: every group's table and the whole playoffs.</summary>
+    [HttpGet("stages", Name = "getEsportsStages")]
+    public async Task<ActionResult<EsportsStagesPage>> Stages(ulong guildId, string game, CancellationToken cancellationToken)
+    {
+        if (Game(game) is not { } chosen)
+            return NotFound();
+        var page = (await sender.Send(new GetEsportsStagesQuery(guildId, chosen, Host.DefaultTimeZone), cancellationToken)).Value;
+        var stakes = await StakesAsync(guildId, chosen, cancellationToken);
+        return new EsportsStagesPage(page.Stages.GroupBy(stage => (stage.Tournament.LeagueName, stage.Tournament.SerieName)).Select(group => new TournamentStages(group.Key.LeagueName, group.Key.SerieName,
+                group.Select(stage => stage.Tournament.LeagueImageUrl).FirstOrDefault(url => url is not null), group.Any(Running), group.SelectMany(stage => stage.Teams).Distinct().ToArray(),
+                group.Select(stage => new TournamentStage(stage.Tournament.Id, stage.Tournament.Name, Running(stage), stage.Tournament.BeginAt, stage.Tournament.EndAt, stage.Teams,
+                    stage.Tournament.HasBracket, stage.Bracket is { Matches.Count: > 0 } bracket ? Bracket(bracket, stakes) : [],
+                    stage.Table.Select(row => new GroupRow(row.Rank, new SeriesTeam(row.Team.Id, row.Team.Name, row.Team.Acronym, row.Team.ImageUrl, null), row.Wins, row.Draws, row.Losses, row.MapsWon, row.MapsLost)).ToArray(),
+                    stage.Failed)).ToArray())).ToArray(),
+            page.Followed.Count > 0, stakes.Balance, page.Problem is not null, Member.Administrator ? page.Problem : null);
+
+        // The list of running tournaments is up to an hour old.
+        bool Running(EsportsStage stage) => stage.Tournament.Status == "running" && !(stage.Tournament.EndAt < clock.GetUtcNow());
     }
 
     /// <summary>Bets coins on a team of a series that hasn't started.</summary>
@@ -136,13 +168,12 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
         return new Stakes(await coins.BalanceAsync(guildId, UserId, cancellationToken), bets, UserId, clock.GetUtcNow());
     }
 
-    private static TournamentBracket Bracket(EsportsBracket bracket, Stakes stakes)
+    private static BracketPart[] Bracket(EsportsBracket bracket, Stakes stakes)
     {
         var after = bracket.Matches.GroupBy(item => item.Match.Id).ToDictionary(group => group.Key,
             group => (IReadOnlyList<BracketLink>)group.First().Previous.Select(link => new BracketLink(link.MatchId, link.Loser)).ToArray());
-        return new TournamentBracket(string.Join(" · ", new[] { bracket.Tournament.LeagueName, bracket.Tournament.SerieName, bracket.Tournament.Name }.Where(part => !string.IsNullOrEmpty(part))),
-            BracketLayout.Build(bracket).Select(part => new BracketPart(part.Kind, part.Columns.Select(column => new BracketRound(column.Title, column.Round + 1,
-                column.Matches.Select(match => new BracketSeries(stakes.Series(match), after[match.Id])).ToArray())).ToArray())).ToArray());
+        return BracketLayout.Build(bracket).Select(part => new BracketPart(part.Kind, part.Columns.Select(column => new BracketRound(column.Title, column.Round + 1,
+                column.Matches.Select(match => new BracketSeries(stakes.Series(match), after[match.Id])).ToArray())).ToArray())).ToArray();
     }
 
     /// <summary>Turns the provider's series into the page's, with what is staked on them.</summary>

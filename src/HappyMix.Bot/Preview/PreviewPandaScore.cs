@@ -11,7 +11,7 @@ namespace HappyMix.Bot.Preview;
 /// </summary>
 internal sealed class PreviewPandaScore : DelegatingHandler
 {
-    private const long Major = 900_001, DreamLeague = 900_002, Cologne = 900_003;
+    private const long Major = 900_001, DreamLeague = 900_002, MajorGroupA = 9_104, DreamPlayoffs = 9_105, Cologne = 900_003;
     private static readonly DateTimeOffset Start = DateTimeOffset.UtcNow;
 
     private static readonly (long Id, string Name, string Acronym)[] Teams =
@@ -45,7 +45,18 @@ internal sealed class PreviewPandaScore : DelegatingHandler
         (920_003, "dota2", "Group stage", "finished", -44, [1699, 132557], 1699, [2, 0], DreamLeague, []),
         (920_004, "dota2", "Group stage", "finished", -68, [129904, 1699], 1699, [1, 2], DreamLeague, []),
         (920_001, "dota2", "Group stage", "finished", -20, [1699, 1657], 1657, [0, 2], DreamLeague, []),
-        (920_002, "dota2", "Group stage", "not_started", 22, [1699, 129904], null, [], DreamLeague, [])
+        (920_002, "dota2", "Group stage", "not_started", 22, [1699, 129904], null, [], DreamLeague, []),
+        (920_005, "dota2", "Group stage", "finished", -70, [1657, 132557], 1657, [2, 1], DreamLeague, []),
+        (920_006, "dota2", "Group stage", "finished", -46, [129904, 1657], 129904, [2, 0], DreamLeague, []),
+        (920_011, "dota2", "Semifinal 1", "not_started", 70, [], null, [], DreamPlayoffs, []),
+        (920_012, "dota2", "Semifinal 2", "not_started", 74, [], null, [], DreamPlayoffs, []),
+        (920_013, "dota2", "Grand final", "not_started", 98, [], null, [], DreamPlayoffs, [920_011, 920_012]),
+        (940_001, "csgo", "Group A", "finished", -150, [3216, 131441], 3216, [2, 0], MajorGroupA, []),
+        (940_002, "csgo", "Group A", "finished", -148, [3455, 3240], 3455, [2, 1], MajorGroupA, []),
+        (940_003, "csgo", "Group A", "finished", -126, [3216, 3240], 3216, [2, 1], MajorGroupA, []),
+        (940_004, "csgo", "Group A", "finished", -124, [3455, 131441], 131441, [1, 2], MajorGroupA, []),
+        (940_005, "csgo", "Group A", "finished", -102, [3216, 3455], 3455, [1, 2], MajorGroupA, []),
+        (940_006, "csgo", "Group A", "finished", -100, [3240, 131441], 3240, [2, 0], MajorGroupA, [])
     ];
 
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -66,9 +77,10 @@ internal sealed class PreviewPandaScore : DelegatingHandler
                 ? Match(found) : new JsonObject(),
             [_, "matches", var match, "games"] => Series.FirstOrDefault(series => series.Id.ToString(System.Globalization.CultureInfo.InvariantCulture) == match) is { Id: > 0 } series
                 ? Games(series) : new JsonArray(),
-            [var game, "tournaments", "running"] => new JsonArray(Tournament(game == "csgo" ? Major : DreamLeague)),
+            [var game, "tournaments", "running"] => game == "csgo" ? new JsonArray(Tournament(MajorGroupA), Tournament(Major)) : new JsonArray(Tournament(DreamLeague)),
+            ["dota2", "tournaments", "upcoming"] => new JsonArray(Tournament(DreamPlayoffs)),
             [_, "tournaments", _] => new JsonArray(),
-            ["tournaments", var tournament, "brackets"] => new JsonArray(Series.Where(series => series.Tournament.ToString(System.Globalization.CultureInfo.InvariantCulture) == tournament)
+            ["tournaments", var tournament, "brackets" or "matches"] => new JsonArray(Series.Where(series => series.Tournament.ToString(System.Globalization.CultureInfo.InvariantCulture) == tournament)
                 .Select(series => (JsonNode)Match(series)).ToArray()),
             ["teams"] or [_, "teams"] => new JsonArray(Teams.Where(team => query["filter[id]"] is not { } ids || ids.Split(',').Contains(team.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)))
                 .Where(team => query["search[name]"] is not { } search || team.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
@@ -106,9 +118,13 @@ internal sealed class PreviewPandaScore : DelegatingHandler
         }).ToArray());
     }
 
-    private static string League(long tournament) => tournament switch { Major => "BLAST", Cologne => "IEM", _ => "DreamLeague" };
+    private static string League(long tournament) => tournament switch { Major or MajorGroupA => "BLAST", Cologne => "IEM", _ => "DreamLeague" };
 
-    private static string Serie(long tournament) => tournament switch { Major => "Major 2026", Cologne => "Cologne 2026", _ => "Season 27 2026" };
+    private static string Serie(long tournament) => tournament switch { Major or MajorGroupA => "Major 2026", Cologne => "Cologne 2026", _ => "Season 27 2026" };
+
+    private static string Stage(long tournament) => tournament switch { MajorGroupA => "Group A", DreamLeague => "Group stage", _ => "Playoffs" };
+
+    private static bool HasBracket(long tournament) => tournament is Major or DreamPlayoffs;
 
     private static string Status(string status) => status switch { "finished" => "past", "running" => "running", _ => "upcoming" };
 
@@ -117,10 +133,11 @@ internal sealed class PreviewPandaScore : DelegatingHandler
 
     private static JsonObject Tournament(long id) => new()
     {
-        ["id"] = id, ["name"] = id == Major ? "Playoffs" : "Group stage", ["tier"] = "s", ["prizepool"] = id == Major ? "1250000 United States Dollar" : null,
-        ["begin_at"] = Start.AddDays(-3).ToString("o"), ["end_at"] = Start.AddDays(2).ToString("o"), ["has_bracket"] = id == Major,
+        ["id"] = id, ["name"] = Stage(id), ["tier"] = "s", ["prizepool"] = League(id) == "BLAST" ? "1250000 United States Dollar" : null,
+        ["begin_at"] = Start.AddDays(id switch { MajorGroupA => -7, DreamPlayoffs => 3, _ => -3 }).ToString("o"),
+        ["end_at"] = Start.AddDays(id switch { MajorGroupA => -4, DreamPlayoffs => 5, _ => 2 }).ToString("o"), ["has_bracket"] = HasBracket(id),
         ["league"] = new JsonObject { ["id"] = id, ["name"] = League(id), ["image_url"] = null },
-        ["serie"] = new JsonObject { ["id"] = id, ["full_name"] = id == Major ? "Major 2026" : "Season 27 2026" },
+        ["serie"] = new JsonObject { ["id"] = id, ["full_name"] = Serie(id) },
         ["teams"] = new JsonArray(Series.Where(series => series.Tournament == id).SelectMany(series => series.Teams).Distinct().Select(team => (JsonNode)Team(team)).ToArray())
     };
 
@@ -136,7 +153,7 @@ internal sealed class PreviewPandaScore : DelegatingHandler
             ["serie"] = new JsonObject { ["id"] = series.Tournament, ["full_name"] = Serie(series.Tournament) },
             ["tournament"] = new JsonObject
             {
-                ["id"] = series.Tournament, ["name"] = series.Tournament == DreamLeague ? "Group stage" : "Playoffs", ["tier"] = "s", ["has_bracket"] = series.Tournament == Major
+                ["id"] = series.Tournament, ["name"] = Stage(series.Tournament), ["tier"] = "s", ["has_bracket"] = HasBracket(series.Tournament)
             },
             ["opponents"] = new JsonArray(series.Teams.Select(team => (JsonNode)new JsonObject { ["type"] = "Team", ["opponent"] = Team(team) }).ToArray()),
             ["results"] = new JsonArray(series.Teams.Select((team, index) => (JsonNode)new JsonObject

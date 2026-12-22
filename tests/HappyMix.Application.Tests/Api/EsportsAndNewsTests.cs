@@ -44,7 +44,7 @@ public sealed class EsportsAndNewsTests
     }
 
     [Fact]
-    public async Task ATeamHasItsResultsAndItsBracket()
+    public async Task ATeamHasItsResults()
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(Member);
@@ -53,9 +53,6 @@ public sealed class EsportsAndNewsTests
         var map = page.Recent.Single().Maps.Single();
         Assert.Equal(("Mirage", FakeEsports.Navi), (map.Name, map.WinnerId));
         Assert.Equal([13, 9], map.Rounds);
-        var rounds = page.Bracket!.Parts.Single().Rounds;
-        Assert.Equal(["Quarterfinal", "Semifinal"], rounds.Select(round => round.Title));
-        Assert.Equal(new BracketLink(FakeEsports.Played, false), rounds[1].Series.Single().After.Single());
         Assert.Null((await GetAsync<EsportsTeams>(client, "esports/dota-2/teams")).Selected);
 
         // Only administrators read why the provider failed.
@@ -94,6 +91,26 @@ public sealed class EsportsAndNewsTests
         Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync(Base + "news/570")).StatusCode);
         Assert.Empty(await GetAsync<NewsGame[]>(client, "news"));
         Assert.Equal(["create Dota 2", "take 1", "delete"], fixture.News.Done);
+    }
+
+    [Fact]
+    public async Task TournamentsOfFollowedTeamsHaveTheirGroupsAndPlayoffs()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        // The cup has no followed team; the Major's stages come in the order they are played.
+        var major = (await GetAsync<EsportsStagesPage>(client, "esports/cs2/stages")).Tournaments.Single();
+        Assert.Equal(["Group A", "Group B", "Playoffs"], major.Stages.Select(stage => stage.Name));
+        Assert.Equal([FakeEsports.Navi], major.Teams);
+        var group = major.Stages[0];
+        Assert.Equal([(1, FakeEsports.Navi, 1, 0, 2, 1), (2, FakeEsports.Faze, 0, 1, 1, 2)], group.Table.Select(row => (row.Rank, row.Team.Id, row.Wins, row.Losses, row.MapsWon, row.MapsLost)));
+        Assert.True(major.Stages[1] is { Failed: true, Table.Count: 0 });
+        var rounds = major.Stages[2].Bracket.Single().Rounds;
+        Assert.Equal(new BracketLink(FakeEsports.Played, false), rounds[1].Series.Single().After.Single());
+        Assert.False((await GetAsync<EsportsStagesPage>(client, "esports/dota-2/stages")).Follows);
+
+        fixture.Matches.Down = true;
+        Assert.True(await GetAsync<EsportsStagesPage>(client, "esports/cs2/stages") is { Failed: true, Reason: null });
     }
 
     [Fact]

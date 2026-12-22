@@ -89,7 +89,7 @@ test('old Esports and Game news links open the new pages', () => {
   expect(newAddress('/esports/1')).toBe('/app/servers/1/esports');
   expect(newAddress('/esports/1/dota-2#week')).toBe('/app/servers/1/esports/dota-2');
   expect(newAddress('/esports/1/cs2?team=3216')).toBe('/app/servers/1/esports/cs2/teams?team=3216');
-  expect(newAddress('/esports/1/cs2?team=3216#bracket')).toBe('/app/servers/1/esports/cs2/playoffs?team=3216');
+  expect(newAddress('/esports/1/cs2?team=3216#bracket')).toBe('/app/servers/1/esports/cs2/teams?team=3216');
   expect(newAddress('/game-news/1')).toBe('/app/servers/1/news');
   expect(newAddress('/game-news/1#news-570')).toBe('/app/servers/1/news/games');
 });
@@ -98,5 +98,9 @@ test('old game features open the same game', () => {
   expect(newAddress('/game-features/1')).toBe('/app/servers/1/games');
   expect(newAddress('/game-features/1/dota-2#meta')).toBe('/app/servers/1/games/dota-2/meta');
   expect(newAddress('/game-features/1/lol')).toBe('/app/servers/1/games/league-of-legends');
+  expect(newAddress('/game-features/1/cs2/utility?map=mirage#library')).toBe(
+    '/app/servers/1/games/cs2/lineups?map=mirage',
+  );
+  expect(newAddress('/game-features/1/cs2/positions')).toBe('/app/servers/1/games/cs2/positions');
   expect(newAddress('/game-features/1/phasmophobia#maps')).toBe('/app/servers/1/games/phasmophobia/maps');
 });
