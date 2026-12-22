@@ -11,6 +11,7 @@ import {
 import { AppLink } from '@/components/AppLink';
 import { GameIcon } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
+import type { IconName } from '@/components/icons';
 import { Badge, Button, Card } from '@/components/ui';
 import { Confirm, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
@@ -24,6 +25,15 @@ import { Shop } from './Shop';
 import { current, edited, example, isValid, matches, type Values } from './values';
 
 /** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. Both games share theirs. */
+const sectionIcons: Record<string, IconName> = {
+  members: 'groups',
+  leaderboard: 'leaderboard',
+  events: 'events',
+  clips: 'clips',
+  coins: 'coin',
+  soundpad: 'sound',
+  esports: 'trophy',
+};
 const textKey = (key: string, end = '') =>
   `Cfg_${key.replace(/^(cs2|dota2)\./, 'game.').replaceAll('.', '_')}${end}` as TextKey;
 
@@ -86,16 +96,21 @@ function Settings({ page }: { page: Page }) {
     !!search.trim() || !games.includes(section) || !parent?.startsWith(section) || values[parent] === 'true';
   const sections = [...Map.groupBy(shown.filter(matters), (setting) => setting.section)];
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
-      <nav aria-label={t('Cfg_Title')} className="sticky top-6 max-lg:hidden">
+    <div className="grid items-start gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <nav aria-label={t('Cfg_Title')} className="sticky top-6 space-y-1.5 max-lg:hidden">
         {sections.map(([section, items]) => (
           <button
             key={section}
             type="button"
             onClick={() => document.getElementById(`cfg-${section}`)?.scrollIntoView({ behavior: 'smooth' })}
-            className="flex min-h-9 w-full items-center gap-2 rounded-control px-3 text-left font-medium text-text-muted hover:bg-hover hover:text-text"
+            className="icon-host flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-control border border-border bg-surface px-3 py-1.5 text-left text-small font-medium text-text-muted transition-colors duration-120 hover:border-border-hover hover:bg-hover hover:text-text"
           >
-            <span className="flex-1">{t(textKey(section))}</span>
+            {games.includes(section) ? (
+              <GameIcon game={section === 'cs2' ? 'cs2' : 'dota'} className="size-5 shrink-0 rounded-control" />
+            ) : (
+              <Icon name={sectionIcons[section] ?? 'settings'} className="shrink-0" />
+            )}
+            <span className="min-w-0 flex-1">{t(textKey(section))}</span>
             {items.some((setting) => setting.key in edits) && (
               <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
             )}

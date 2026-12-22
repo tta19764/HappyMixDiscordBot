@@ -89,7 +89,8 @@ function EmojiList({ value, own, pick }: { value: string; own: ServerEmoji[]; pi
         className={inputClass}
       />
       {!typed && (
-        <fieldset className="mt-2 flex flex-wrap gap-1">
+        // The hidden legend is the first child: an even last one is alone in its row.
+        <fieldset className="mt-2 grid grid-cols-2 gap-1.5">
           <legend className="sr-only">{t('Snd_EmojiGroups')}</legend>
           {Object.entries(groups).map(([name, [first]]) => (
             <button
@@ -98,8 +99,8 @@ function EmojiList({ value, own, pick }: { value: string; own: ServerEmoji[]; pi
               aria-pressed={group === name}
               onClick={() => setGroup(name)}
               className={cn(
-                'flex h-8 cursor-pointer items-center gap-1.5 rounded-control px-2 text-caption text-text-muted transition-colors duration-120 hover:bg-hover max-md:h-10',
-                group === name && 'bg-hover font-medium text-text',
+                'flex min-h-9 cursor-pointer items-center gap-2 rounded-control border border-border bg-surface px-2 py-1 text-left text-small text-text-muted transition-colors duration-120 last:even:col-span-2 hover:border-border-hover hover:bg-hover hover:text-text max-md:min-h-11',
+                group === name && 'border-brand bg-hover font-medium text-text',
               )}
             >
               {first && <Emoji text={first.text} />}

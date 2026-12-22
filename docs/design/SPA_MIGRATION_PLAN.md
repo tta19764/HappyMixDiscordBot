@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Phase 4 (Settings) has begun: the general, members, coins (with the role shop), soundpad (with bans) and esports settings (with each game’s channel, teams and streams) are at `/app/servers/{id}/settings`, with pages for sounds, the voice test and members’ own choices. The page with everything kept about one member is still old, and of the new settings these are not made yet: turning whole features on or off, the newcomer queue, activity tracking, channel watching, the clean-up time of cancelled events, and everything for the bot owner only. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Phase 4 (Settings) has begun: the general, members, coins (with the role shop), soundpad (with bans) and esports settings (with each game’s channel, teams and streams) are at `/app/servers/{id}/settings`, with pages for sounds, the voice test and members’ own choices. The page with everything kept about one member is still old, and of the new settings these are not made yet: the newcomer queue, activity tracking, channel watching, the clean-up time of cancelled events, and everything for the bot owner only. Turning whole features on or off is put aside for now (2026-12-22). Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
@@ -138,7 +138,7 @@ Who can change what:
 | Level | Settings |
 | --- | --- |
 | Server admin, already exist | Channels, time zone, esports, coins and shop, soundpad, membership, meta posts |
-| Server admin, new | Turn whole features on or off; newcomer queue; activity tracking; clip and utility channel watching; leaderboard minimum matches (5 week / 10 all time), top games (10) and title hour (23:00); birthday hour (09:00); invite lead (3 days); invitee limit (50); cancelled event clean-up (15 min); appeal period (7 days) and vote time (24 h); clip repost gap (10 min) and missed checks before hiding (2); linked account limit (5) |
+| Server admin, new | Turn whole features on or off (put aside for now); newcomer queue; activity tracking; clip and utility channel watching; leaderboard minimum matches (5 week / 10 all time), top games (10) and title hour (23:00); birthday hour (09:00); invite lead (3 days); invitee limit (50); cancelled event clean-up (15 min); appeal period (7 days) and vote time (24 h); clip repost gap (10 min) and missed checks before hiding (2); linked account limit (5) |
 | Bot owner only | Log retention (14 days / 50,000 rows), default reminder, community defaults, release posts, job intervals within safe limits |
 | Not on the site | Tokens and API keys (the page only shows "connected" or "missing"), database path, proxy, Discord and provider hard limits |
 
