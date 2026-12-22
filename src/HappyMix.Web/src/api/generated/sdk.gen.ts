@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptVoiceSuggestionData, AcceptVoiceSuggestionErrors, AcceptVoiceSuggestionResponses, AddGroupGameData, AddGroupGameErrors, AddGroupGameResponses, AddQuietDatesData, AddQuietDatesErrors, AddQuietDatesResponses, AddSoundData, AddSoundErrors, AddSoundResponses, AddWatchTitleData, AddWatchTitleErrors, AddWatchTitleResponses, AddWorkHoursData, AddWorkHoursErrors, AddWorkHoursResponses, AllowSoundpadData, AllowSoundpadErrors, AllowSoundpadResponses, AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerGameSuggestionData, AnswerGameSuggestionErrors, AnswerGameSuggestionResponses, AnswerGroupInvitationData, AnswerGroupInvitationErrors, AnswerGroupInvitationResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, AskToJoinGroupData, AskToJoinGroupErrors, AskToJoinGroupResponses, BanFromSoundpadData, BanFromSoundpadErrors, BanFromSoundpadResponses, BuyExtraVotesData, BuyExtraVotesErrors, BuyExtraVotesResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, CancelEventDateData, CancelEventDateErrors, CancelEventDateResponses, CancelEventSeriesData, CancelEventSeriesErrors, CancelEventSeriesResponses, CloseGroupData, CloseGroupErrors, CloseGroupResponses, ConfirmEventDateData, ConfirmEventDateErrors, ConfirmEventDateResponses, ConfirmEventSeriesData, ConfirmEventSeriesErrors, ConfirmEventSeriesResponses, CreateEventData, CreateEventErrors, CreateEventResponses, CreateGameChannelData, CreateGameChannelErrors, CreateGameChannelResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, DeleteSoundData, DeleteSoundErrors, DeleteSoundResponses, DismissVoiceSuggestionData, DismissVoiceSuggestionErrors, DismissVoiceSuggestionResponses, EndVoteData, EndVoteErrors, EndVoteResponses, FindAramPlayersData, FindAramPlayersErrors, FindAramPlayersResponses, FindMediaData, FindMediaErrors, FindMediaResponses, FindTeamsData, FindTeamsErrors, FindTeamsResponses, GetEventData, GetEventErrors, GetEventGroupsData, GetEventGroupsErrors, GetEventGroupsResponses, GetEventResponses, GetEventsData, GetEventsErrors, GetEventsResponses, GetGroupData, GetGroupErrors, GetGroupNotificationsData, GetGroupNotificationsErrors, GetGroupNotificationsResponses, GetGroupResponses, GetGroupsData, GetGroupsErrors, GetGroupsResponses, GetGroupStatsData, GetGroupStatsErrors, GetGroupStatsResponses, GetGroupWatchlistData, GetGroupWatchlistErrors, GetGroupWatchlistResponses, GetGroupWeekData, GetGroupWeekErrors, GetGroupWeekResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetMemberChoicesData, GetMemberChoicesErrors, GetMemberChoicesResponses, GetMyDaysData, GetMyDaysErrors, GetMyDaysResponses, GetMyWeekData, GetMyWeekErrors, GetMyWeekResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetPlanBoardData, GetPlanBoardErrors, GetPlanBoardResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, GetSettingsData, GetSettingsErrors, GetSettingsResponses, GetSoundsData, GetSoundsErrors, GetSoundsResponses, GetVoiceMapData, GetVoiceMapErrors, GetVoiceMapResponses, GetVoteFormData, GetVoteFormErrors, GetVoteFormResponses, GetVotesData, GetVotesErrors, GetVotesResponses, InviteToGroupData, InviteToGroupErrors, InviteToGroupResponses, LeaveGroupData, LeaveGroupErrors, LeaveGroupResponses, MarkGroupGameData, MarkGroupGameErrors, MarkGroupGameResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, PostEsportsWeekData, PostEsportsWeekErrors, PostEsportsWeekResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, RefreshMyStatsData, RefreshMyStatsErrors, RefreshMyStatsResponses, RemoveGroupGameData, RemoveGroupGameErrors, RemoveGroupGameResponses, RemoveGroupImageData, RemoveGroupImageErrors, RemoveGroupImageResponses, RemoveGroupMemberData, RemoveGroupMemberErrors, RemoveGroupMemberResponses, RemoveQuietDatesData, RemoveQuietDatesErrors, RemoveQuietDatesResponses, RemoveWatchTitleData, RemoveWatchTitleErrors, RemoveWatchTitleResponses, RemoveWorkHoursData, RemoveWorkHoursErrors, RemoveWorkHoursResponses, RepairAllGroupRolesData, RepairAllGroupRolesErrors, RepairAllGroupRolesResponses, RepairGroupMemberData, RepairGroupMemberErrors, RepairGroupMemberResponses, ResetMyDayData, ResetMyDayErrors, ResetMyDayResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveGroupAboutData, SaveGroupAboutErrors, SaveGroupAboutResponses, SaveGroupMessagesData, SaveGroupMessagesErrors, SaveGroupMessagesResponses, SaveGroupPostsData, SaveGroupPostsErrors, SaveGroupPostsResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SaveMyDayData, SaveMyDayErrors, SaveMyDayResponses, SaveMyWeekData, SaveMyWeekErrors, SaveMyWeekResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SaveSettingsData, SaveSettingsErrors, SaveSettingsResponses, SaveSoundData, SaveSoundErrors, SaveSoundResponses, SetEventOrganizerData, SetEventOrganizerErrors, SetEventOrganizerResponses, SetGroupSharingData, SetGroupSharingErrors, SetGroupSharingResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses, SetMemberPlayData, SetMemberPlayErrors, SetMemberPlayResponses, SetMemberStatsData, SetMemberStatsErrors, SetMemberStatsResponses, SetShopRoleData, SetShopRoleErrors, SetShopRoleResponses, StartVoteData, StartVoteErrors, StartVoteResponses, TakeBackGroupRequestData, TakeBackGroupRequestErrors, TakeBackGroupRequestResponses, TestGroupChannelData, TestGroupChannelErrors, TestGroupChannelResponses, TestVoiceData, TestVoiceErrors, TestVoiceResponses, UpdateGroupGameData, UpdateGroupGameErrors, UpdateGroupGameResponses, UpdateWatchTitleData, UpdateWatchTitleErrors, UpdateWatchTitleResponses } from './types.gen';
+import type { AcceptVoiceSuggestionData, AcceptVoiceSuggestionErrors, AcceptVoiceSuggestionResponses, AddGroupGameData, AddGroupGameErrors, AddGroupGameResponses, AddQuietDatesData, AddQuietDatesErrors, AddQuietDatesResponses, AddSoundData, AddSoundErrors, AddSoundResponses, AddWatchTitleData, AddWatchTitleErrors, AddWatchTitleResponses, AddWorkHoursData, AddWorkHoursErrors, AddWorkHoursResponses, AllowSoundpadData, AllowSoundpadErrors, AllowSoundpadResponses, AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerGameSuggestionData, AnswerGameSuggestionErrors, AnswerGameSuggestionResponses, AnswerGroupInvitationData, AnswerGroupInvitationErrors, AnswerGroupInvitationResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, AskToJoinGroupData, AskToJoinGroupErrors, AskToJoinGroupResponses, BanFromSoundpadData, BanFromSoundpadErrors, BanFromSoundpadResponses, BuyExtraVotesData, BuyExtraVotesErrors, BuyExtraVotesResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, CancelEventDateData, CancelEventDateErrors, CancelEventDateResponses, CancelEventSeriesData, CancelEventSeriesErrors, CancelEventSeriesResponses, CloseGroupData, CloseGroupErrors, CloseGroupResponses, ConfirmEventDateData, ConfirmEventDateErrors, ConfirmEventDateResponses, ConfirmEventSeriesData, ConfirmEventSeriesErrors, ConfirmEventSeriesResponses, CreateEventData, CreateEventErrors, CreateEventResponses, CreateGameChannelData, CreateGameChannelErrors, CreateGameChannelResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, DecideNewcomerData, DecideNewcomerErrors, DecideNewcomerResponses, DeleteIdleChannelsData, DeleteIdleChannelsErrors, DeleteIdleChannelsResponses, DeleteSoundData, DeleteSoundErrors, DeleteSoundResponses, DismissVoiceSuggestionData, DismissVoiceSuggestionErrors, DismissVoiceSuggestionResponses, EndVoteData, EndVoteErrors, EndVoteResponses, FindAramPlayersData, FindAramPlayersErrors, FindAramPlayersResponses, FindMediaData, FindMediaErrors, FindMediaResponses, FindTeamsData, FindTeamsErrors, FindTeamsResponses, GetAccountLinksData, GetAccountLinksErrors, GetAccountLinksResponses, GetActivityData, GetActivityErrors, GetActivityResponses, GetBotSettingsData, GetBotSettingsErrors, GetBotSettingsResponses, GetEventData, GetEventErrors, GetEventGroupsData, GetEventGroupsErrors, GetEventGroupsResponses, GetEventResponses, GetEventsData, GetEventsErrors, GetEventsResponses, GetGroupData, GetGroupErrors, GetGroupNotificationsData, GetGroupNotificationsErrors, GetGroupNotificationsResponses, GetGroupResponses, GetGroupsData, GetGroupsErrors, GetGroupsResponses, GetGroupStatsData, GetGroupStatsErrors, GetGroupStatsResponses, GetGroupWatchlistData, GetGroupWatchlistErrors, GetGroupWatchlistResponses, GetGroupWeekData, GetGroupWeekErrors, GetGroupWeekResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetIdleData, GetIdleErrors, GetIdleResponses, GetJobsData, GetJobsErrors, GetJobsResponses, GetLimitsData, GetLimitsErrors, GetLimitsResponses, GetLogFileData, GetLogFileErrors, GetLogFileResponses, GetLogsData, GetLogsErrors, GetLogsResponses, GetMemberChoicesData, GetMemberChoicesErrors, GetMemberChoicesResponses, GetMemberRecordData, GetMemberRecordErrors, GetMemberRecordResponses, GetMembershipData, GetMembershipErrors, GetMembershipResponses, GetMyDaysData, GetMyDaysErrors, GetMyDaysResponses, GetMyWeekData, GetMyWeekErrors, GetMyWeekResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetPlanBoardData, GetPlanBoardErrors, GetPlanBoardResponses, GetQueuesData, GetQueuesErrors, GetQueuesResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, GetSettingsData, GetSettingsErrors, GetSettingsResponses, GetSoundsData, GetSoundsErrors, GetSoundsResponses, GetVoiceMapData, GetVoiceMapErrors, GetVoiceMapResponses, GetVoteFormData, GetVoteFormErrors, GetVoteFormResponses, GetVotesData, GetVotesErrors, GetVotesResponses, InviteGuestsData, InviteGuestsErrors, InviteGuestsResponses, InviteToGroupData, InviteToGroupErrors, InviteToGroupResponses, LeaveGroupData, LeaveGroupErrors, LeaveGroupResponses, LinkAccountsData, LinkAccountsErrors, LinkAccountsResponses, MarkGroupGameData, MarkGroupGameErrors, MarkGroupGameResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, PostEsportsWeekData, PostEsportsWeekErrors, PostEsportsWeekResponses, PreviewAccountLinkData, PreviewAccountLinkErrors, PreviewAccountLinkResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, RefreshMyStatsData, RefreshMyStatsErrors, RefreshMyStatsResponses, RemoveGroupGameData, RemoveGroupGameErrors, RemoveGroupGameResponses, RemoveGroupImageData, RemoveGroupImageErrors, RemoveGroupImageResponses, RemoveGroupMemberData, RemoveGroupMemberErrors, RemoveGroupMemberResponses, RemoveIdleMembersData, RemoveIdleMembersErrors, RemoveIdleMembersResponses, RemoveQuietDatesData, RemoveQuietDatesErrors, RemoveQuietDatesResponses, RemoveWatchTitleData, RemoveWatchTitleErrors, RemoveWatchTitleResponses, RemoveWorkHoursData, RemoveWorkHoursErrors, RemoveWorkHoursResponses, RepairAllGroupRolesData, RepairAllGroupRolesErrors, RepairAllGroupRolesResponses, RepairGroupMemberData, RepairGroupMemberErrors, RepairGroupMemberResponses, ResetMyDayData, ResetMyDayErrors, ResetMyDayResponses, RunJobData, RunJobErrors, RunJobResponses, SaveBotSettingsData, SaveBotSettingsErrors, SaveBotSettingsResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveGroupAboutData, SaveGroupAboutErrors, SaveGroupAboutResponses, SaveGroupMessagesData, SaveGroupMessagesErrors, SaveGroupMessagesResponses, SaveGroupPostsData, SaveGroupPostsErrors, SaveGroupPostsResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SaveMyDayData, SaveMyDayErrors, SaveMyDayResponses, SaveMyWeekData, SaveMyWeekErrors, SaveMyWeekResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SaveSettingsData, SaveSettingsErrors, SaveSettingsResponses, SaveSoundData, SaveSoundErrors, SaveSoundResponses, SetEventOrganizerData, SetEventOrganizerErrors, SetEventOrganizerResponses, SetGroupSharingData, SetGroupSharingErrors, SetGroupSharingResponses, SetJobIntervalData, SetJobIntervalErrors, SetJobIntervalResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses, SetMemberInventoryData, SetMemberInventoryErrors, SetMemberInventoryResponses, SetMemberPlayData, SetMemberPlayErrors, SetMemberPlayResponses, SetMemberStatsData, SetMemberStatsErrors, SetMemberStatsResponses, SetRegularData, SetRegularErrors, SetRegularResponses, SetShopRoleData, SetShopRoleErrors, SetShopRoleResponses, StartVoteData, StartVoteErrors, StartVoteResponses, TakeBackGroupRequestData, TakeBackGroupRequestErrors, TakeBackGroupRequestResponses, TestGroupChannelData, TestGroupChannelErrors, TestGroupChannelResponses, TestVoiceData, TestVoiceErrors, TestVoiceResponses, UpdateGroupGameData, UpdateGroupGameErrors, UpdateGroupGameResponses, UpdateWatchTitleData, UpdateWatchTitleErrors, UpdateWatchTitleResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,41 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+export const getAccountLinks = <ThrowOnError extends boolean = false>(options: Options<GetAccountLinksData, ThrowOnError>): RequestResult<GetAccountLinksResponses, GetAccountLinksErrors, ThrowOnError> => (options.client ?? client).get<GetAccountLinksResponses, GetAccountLinksErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/account-links', ...options });
+
+export const linkAccounts = <ThrowOnError extends boolean = false>(options: Options<LinkAccountsData, ThrowOnError>): RequestResult<LinkAccountsResponses, LinkAccountsErrors, ThrowOnError> => (options.client ?? client).post<LinkAccountsResponses, LinkAccountsErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/account-links',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const previewAccountLink = <ThrowOnError extends boolean = false>(options: Options<PreviewAccountLinkData, ThrowOnError>): RequestResult<PreviewAccountLinkResponses, PreviewAccountLinkErrors, ThrowOnError> => (options.client ?? client).get<PreviewAccountLinkResponses, PreviewAccountLinkErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/account-links/preview', ...options });
+
+export const getActivity = <ThrowOnError extends boolean = false>(options: Options<GetActivityData, ThrowOnError>): RequestResult<GetActivityResponses, GetActivityErrors, ThrowOnError> => (options.client ?? client).get<GetActivityResponses, GetActivityErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/activity', ...options });
+
+export const getIdle = <ThrowOnError extends boolean = false>(options: Options<GetIdleData, ThrowOnError>): RequestResult<GetIdleResponses, GetIdleErrors, ThrowOnError> => (options.client ?? client).get<GetIdleResponses, GetIdleErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/activity/idle', ...options });
+
+export const removeIdleMembers = <ThrowOnError extends boolean = false>(options: Options<RemoveIdleMembersData, ThrowOnError>): RequestResult<RemoveIdleMembersResponses, RemoveIdleMembersErrors, ThrowOnError> => (options.client ?? client).post<RemoveIdleMembersResponses, RemoveIdleMembersErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/activity/idle/members/remove',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteIdleChannels = <ThrowOnError extends boolean = false>(options: Options<DeleteIdleChannelsData, ThrowOnError>): RequestResult<DeleteIdleChannelsResponses, DeleteIdleChannelsErrors, ThrowOnError> => (options.client ?? client).post<DeleteIdleChannelsResponses, DeleteIdleChannelsErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/activity/idle/channels/delete',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const getMyWeek = <ThrowOnError extends boolean = false>(options: Options<GetMyWeekData, ThrowOnError>): RequestResult<GetMyWeekResponses, GetMyWeekErrors, ThrowOnError> => (options.client ?? client).get<GetMyWeekResponses, GetMyWeekErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/week', ...options });
 
@@ -71,6 +106,34 @@ export const addWorkHours = <ThrowOnError extends boolean = false>(options: Opti
 });
 
 export const removeWorkHours = <ThrowOnError extends boolean = false>(options: Options<RemoveWorkHoursData, ThrowOnError>): RequestResult<RemoveWorkHoursResponses, RemoveWorkHoursErrors, ThrowOnError> => (options.client ?? client).delete<RemoveWorkHoursResponses, RemoveWorkHoursErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/voice/work/{id}', ...options });
+
+export const getBotSettings = <ThrowOnError extends boolean = false>(options: Options<GetBotSettingsData, ThrowOnError>): RequestResult<GetBotSettingsResponses, GetBotSettingsErrors, ThrowOnError> => (options.client ?? client).get<GetBotSettingsResponses, GetBotSettingsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/bot/settings', ...options });
+
+export const saveBotSettings = <ThrowOnError extends boolean = false>(options: Options<SaveBotSettingsData, ThrowOnError>): RequestResult<SaveBotSettingsResponses, SaveBotSettingsErrors, ThrowOnError> => (options.client ?? client).patch<SaveBotSettingsResponses, SaveBotSettingsErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/bot/settings',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getJobs = <ThrowOnError extends boolean = false>(options: Options<GetJobsData, ThrowOnError>): RequestResult<GetJobsResponses, GetJobsErrors, ThrowOnError> => (options.client ?? client).get<GetJobsResponses, GetJobsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/bot/jobs', ...options });
+
+export const runJob = <ThrowOnError extends boolean = false>(options: Options<RunJobData, ThrowOnError>): RequestResult<RunJobResponses, RunJobErrors, ThrowOnError> => (options.client ?? client).post<RunJobResponses, RunJobErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/bot/jobs/{name}/run', ...options });
+
+export const setJobInterval = <ThrowOnError extends boolean = false>(options: Options<SetJobIntervalData, ThrowOnError>): RequestResult<SetJobIntervalResponses, SetJobIntervalErrors, ThrowOnError> => (options.client ?? client).put<SetJobIntervalResponses, SetJobIntervalErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/bot/jobs/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getQueues = <ThrowOnError extends boolean = false>(options: Options<GetQueuesData, ThrowOnError>): RequestResult<GetQueuesResponses, GetQueuesErrors, ThrowOnError> => (options.client ?? client).get<GetQueuesResponses, GetQueuesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/bot/queues', ...options });
+
+export const getLimits = <ThrowOnError extends boolean = false>(options: Options<GetLimitsData, ThrowOnError>): RequestResult<GetLimitsResponses, GetLimitsErrors, ThrowOnError> => (options.client ?? client).get<GetLimitsResponses, GetLimitsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/bot/limits', ...options });
 
 export const getEvents = <ThrowOnError extends boolean = false>(options: Options<GetEventsData, ThrowOnError>): RequestResult<GetEventsResponses, GetEventsErrors, ThrowOnError> => (options.client ?? client).get<GetEventsResponses, GetEventsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events', ...options });
 
@@ -315,6 +378,10 @@ export const answerJoinRequest = <ThrowOnError extends boolean = false>(options:
     }
 });
 
+export const getLogs = <ThrowOnError extends boolean = false>(options: Options<GetLogsData, ThrowOnError>): RequestResult<GetLogsResponses, GetLogsErrors, ThrowOnError> => (options.client ?? client).get<GetLogsResponses, GetLogsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/logs', ...options });
+
+export const getLogFile = <ThrowOnError extends boolean = false>(options: Options<GetLogFileData, ThrowOnError>): RequestResult<GetLogFileResponses, GetLogFileErrors, ThrowOnError> => (options.client ?? client).get<GetLogFileResponses, GetLogFileErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/logs/file', ...options });
+
 export const getMemberChoices = <ThrowOnError extends boolean = false>(options: Options<GetMemberChoicesData, ThrowOnError>): RequestResult<GetMemberChoicesResponses, GetMemberChoicesErrors, ThrowOnError> => (options.client ?? client).get<GetMemberChoicesResponses, GetMemberChoicesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/settings/members', ...options });
 
 export const setMemberPlay = <ThrowOnError extends boolean = false>(options: Options<SetMemberPlayData, ThrowOnError>): RequestResult<SetMemberPlayResponses, SetMemberPlayErrors, ThrowOnError> => (options.client ?? client).put<SetMemberPlayResponses, SetMemberPlayErrors, ThrowOnError>({
@@ -328,6 +395,46 @@ export const setMemberPlay = <ThrowOnError extends boolean = false>(options: Opt
 
 export const setMemberStats = <ThrowOnError extends boolean = false>(options: Options<SetMemberStatsData, ThrowOnError>): RequestResult<SetMemberStatsResponses, SetMemberStatsErrors, ThrowOnError> => (options.client ?? client).put<SetMemberStatsResponses, SetMemberStatsErrors, ThrowOnError>({
     url: '/api/v1/servers/{guildId}/settings/members/{memberId}/stats',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getMemberRecord = <ThrowOnError extends boolean = false>(options: Options<GetMemberRecordData, ThrowOnError>): RequestResult<GetMemberRecordResponses, GetMemberRecordErrors, ThrowOnError> => (options.client ?? client).get<GetMemberRecordResponses, GetMemberRecordErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/settings/members/{memberId}', ...options });
+
+export const setMemberInventory = <ThrowOnError extends boolean = false>(options: Options<SetMemberInventoryData, ThrowOnError>): RequestResult<SetMemberInventoryResponses, SetMemberInventoryErrors, ThrowOnError> => (options.client ?? client).put<SetMemberInventoryResponses, SetMemberInventoryErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/settings/members/{memberId}/inventory',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getMembership = <ThrowOnError extends boolean = false>(options: Options<GetMembershipData, ThrowOnError>): RequestResult<GetMembershipResponses, GetMembershipErrors, ThrowOnError> => (options.client ?? client).get<GetMembershipResponses, GetMembershipErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/membership', ...options });
+
+export const decideNewcomer = <ThrowOnError extends boolean = false>(options: Options<DecideNewcomerData, ThrowOnError>): RequestResult<DecideNewcomerResponses, DecideNewcomerErrors, ThrowOnError> => (options.client ?? client).post<DecideNewcomerResponses, DecideNewcomerErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/membership/newcomers/{memberId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const setRegular = <ThrowOnError extends boolean = false>(options: Options<SetRegularData, ThrowOnError>): RequestResult<SetRegularResponses, SetRegularErrors, ThrowOnError> => (options.client ?? client).put<SetRegularResponses, SetRegularErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/membership/regulars/{memberId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const inviteGuests = <ThrowOnError extends boolean = false>(options: Options<InviteGuestsData, ThrowOnError>): RequestResult<InviteGuestsResponses, InviteGuestsErrors, ThrowOnError> => (options.client ?? client).post<InviteGuestsResponses, InviteGuestsErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/membership/invites',
     ...options,
     headers: {
         'Content-Type': 'application/json',

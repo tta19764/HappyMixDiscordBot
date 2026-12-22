@@ -1,8 +1,10 @@
-import { queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
 import { setCsrfToken } from './client';
 import * as api from './generated';
 
 const seconds = 1000;
+
+export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
 
 export const sessionQuery = queryOptions({
   queryKey: ['session'],
@@ -38,6 +40,67 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'settings', 'members'],
       queryFn: async () => (await api.getMemberChoices({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
+    }),
+    memberRecord: (memberId: string) =>
+      queryOptions({
+        queryKey: [...key, 'settings', 'members', memberId],
+        queryFn: async () => (await api.getMemberRecord({ path: { ...path, memberId }, throwOnError: true })).data,
+      }),
+    logs: (query: LogChoice) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'logs', query],
+        queryFn: async ({ pageParam }) =>
+          (await api.getLogs({ path, query: { ...query, before: pageParam }, throwOnError: true })).data,
+        initialPageParam: undefined as number | undefined,
+        getNextPageParam: (last) => (last.hasMore ? last.lines.at(-1)?.id : undefined),
+        // The list stays while another choice loads.
+        placeholderData: keepPreviousData,
+      }),
+    activity: (days?: number) =>
+      queryOptions({
+        queryKey: [...key, 'activity', days ?? 'all'],
+        queryFn: async () => (await api.getActivity({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    idle: (days: number) =>
+      queryOptions({
+        queryKey: [...key, 'activity', 'idle', days],
+        queryFn: async () => (await api.getIdle({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    membership: queryOptions({
+      queryKey: [...key, 'membership'],
+      queryFn: async () => (await api.getMembership({ path, throwOnError: true })).data,
+    }),
+    accountLinks: queryOptions({
+      queryKey: [...key, 'account-links'],
+      queryFn: async () => (await api.getAccountLinks({ path, throwOnError: true })).data,
+    }),
+    linkPreview: (primaryId: string, alternateId: string) =>
+      queryOptions({
+        queryKey: [...key, 'account-links', primaryId, alternateId],
+        queryFn: async () =>
+          (await api.previewAccountLink({ path, query: { primaryId, alternateId }, throwOnError: true })).data,
+      }),
+    botSettings: queryOptions({
+      queryKey: [...key, 'bot', 'settings'],
+      queryFn: async () => (await api.getBotSettings({ path, throwOnError: true })).data,
+    }),
+    jobs: queryOptions({
+      queryKey: [...key, 'bot', 'jobs'],
+      queryFn: async () => (await api.getJobs({ path, throwOnError: true })).data,
+      refetchInterval: 10 * seconds,
+    }),
+    queues: queryOptions({
+      queryKey: [...key, 'bot', 'queues'],
+      queryFn: async () => (await api.getQueues({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
+    limits: queryOptions({
+      queryKey: [...key, 'bot', 'limits'],
+      queryFn: async () => (await api.getLimits({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
     }),
     details: queryOptions({
       queryKey: [...key, 'details'],

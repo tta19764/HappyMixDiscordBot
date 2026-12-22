@@ -39,7 +39,9 @@ public sealed class ActivityController(IActivityStore activity, IServerAdministr
     [HttpGet(Name = "getActivity")]
     public async Task<ActionResult<ServerActivity>> Get(ulong guildId, [Range(1, 365)] int? days, CancellationToken cancellationToken)
     {
-        DateTimeOffset? since = days is { } count ? clock.UtcNow.AddDays(-count) : null;
+        // Activity is kept by day (UTC); today is the last of them.
+        var today = new DateTimeOffset(clock.UtcNow.UtcDateTime.Date, TimeSpan.Zero);
+        DateTimeOffset? since = days is { } count ? today.AddDays(1 - count) : null;
         var census = await administration.CensusAsync(guildId, cancellationToken);
         var members = (await activity.MembersAsync(guildId, since, cancellationToken)).ToDictionary(total => total.Id);
         var channels = (await activity.ChannelsAsync(guildId, since, cancellationToken)).ToDictionary(total => total.Id);
@@ -54,7 +56,7 @@ public sealed class ActivityController(IActivityStore activity, IServerAdministr
             return new(channel.Id, channel.Name, channel.Kind, channel.Category, total?.VoiceSeconds ?? 0, total?.Messages ?? 0, total?.LastSeen, channel.CreatedAt, channel.InVoice);
         }
         return new ServerActivity(await activity.TrackingSinceAsync(guildId, cancellationToken),
-            await activity.DaysAsync(guildId, since ?? clock.UtcNow.AddDays(-90), census.Members.Where(member => member.IsBot).Select(member => member.Id).ToArray(), cancellationToken),
+            await activity.DaysAsync(guildId, since ?? today.AddDays(-89), census.Members.Where(member => member.IsBot).Select(member => member.Id).ToArray(), cancellationToken),
             census.Members.Select(Member).ToArray(), census.Channels.Select(Channel).ToArray(), census.Complete);
     }
 

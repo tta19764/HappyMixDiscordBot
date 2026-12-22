@@ -1246,6 +1246,439 @@
   <data name="App_Snd_Emoji_things" xml:space="preserve"><value>Things</value></data>
   <data name="App_Snd_Emoji_symbols" xml:space="preserve"><value>Symbols</value></data>
   <data name="App_Snd_Emoji_flags" xml:space="preserve"><value>Flags</value></data>
+  <data name="App_Rec_Lead" xml:space="preserve"><value>Everything HappyMix keeps about this member on this server, to find out why something doesn’t show.</value></data>
+  <data name="App_Rec_Admin" xml:space="preserve"><value>Administrator</value></data>
+  <data name="App_Rec_Regular" xml:space="preserve"><value>Regular</value></data>
+  <data name="App_Rec_Waiting" xml:space="preserve"><value>Waiting for a decision</value></data>
+  <data name="App_Rec_Temporary" xml:space="preserve"><value>Temporary</value></data>
+  <data name="App_Rec_TimedOut" xml:space="preserve"><value>Timed out</value></data>
+  <data name="App_Rec_Joined" xml:space="preserve"><value>Joined the server</value></data>
+  <data name="App_Rec_Created" xml:space="preserve"><value>Discord account made</value></data>
+  <data name="App_Rec_Status" xml:space="preserve"><value>Status now</value></data>
+  <data name="App_Rec_Online" xml:space="preserve"><value>Online</value></data>
+  <data name="App_Rec_Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="App_Rec_Busy" xml:space="preserve"><value>Do not disturb</value></data>
+  <data name="App_Rec_Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="App_Rec_Unknown" xml:space="preserve"><value>Not known</value></data>
+  <data name="App_Rec_Shows" xml:space="preserve"><value>Discord shows</value></data>
+  <data name="App_Rec_InVoice" xml:space="preserve"><value>In voice now</value></data>
+  <data name="App_Rec_SelfMuted" xml:space="preserve"><value>muted their microphone</value></data>
+  <data name="App_Rec_ServerMuted" xml:space="preserve"><value>muted by a moderator</value></data>
+  <data name="App_Rec_SelfDeaf" xml:space="preserve"><value>turned off sound</value></data>
+  <data name="App_Rec_ServerDeaf" xml:space="preserve"><value>sound turned off by a moderator</value></data>
+  <data name="App_Rec_Streaming" xml:space="preserve"><value>streaming</value></data>
+  <data name="App_Rec_Video" xml:space="preserve"><value>camera on</value></data>
+  <data name="App_Rec_Boosting" xml:space="preserve"><value>Boosts the server since</value></data>
+  <data name="App_Rec_TimedOutUntil" xml:space="preserve"><value>Timed out until</value></data>
+  <data name="App_Rec_Rules" xml:space="preserve"><value>Server rules</value></data>
+  <data name="App_Rec_RulesNot" xml:space="preserve"><value>Not accepted yet</value></data>
+  <data name="App_Rec_Synced" xml:space="preserve"><value>Last visit to the site</value></data>
+  <data name="App_Rec_NeverSignedIn" xml:space="preserve"><value>Never signed in</value></data>
+  <data name="App_Rec_RegularSince" xml:space="preserve"><value>Regular since</value></data>
+  <data name="App_Rec_Queued" xml:space="preserve"><value>Joined the queue</value></data>
+  <data name="App_Rec_NotRemoved" xml:space="preserve"><value>Couldn’t be removed</value></data>
+  <data name="App_Rec_Linked" xml:space="preserve"><value>Linked Discord accounts</value></data>
+  <data name="App_Rec_KeptUnder" xml:space="preserve"><value>data is kept here</value></data>
+  <data name="App_Rec_Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="App_Rec_Choices" xml:space="preserve"><value>What they show</value></data>
+  <data name="App_Rec_Games" xml:space="preserve"><value>Games in their library</value></data>
+  <data name="App_Rec_Matches" xml:space="preserve"><value>Matches saved in 90 days</value></data>
+  <data name="App_Rec_Accounts" xml:space="preserve"><value>Game accounts</value></data>
+  <data name="App_Rec_NoAccounts" xml:space="preserve"><value>No game accounts linked.</value></data>
+  <data name="App_Rec_Main" xml:space="preserve"><value>Main</value></data>
+  <data name="App_Rec_Verified" xml:space="preserve"><value>Verified</value></data>
+  <data name="App_Rec_NotVerified" xml:space="preserve"><value>Not verified</value></data>
+  <data name="App_Rec_StatsShown" xml:space="preserve"><value>Stats shown</value></data>
+  <data name="App_Rec_StatsHidden" xml:space="preserve"><value>Stats hidden</value></data>
+  <data name="App_Rec_LinkedAt" xml:space="preserve"><value>Linked {0}</value></data>
+  <data name="App_Rec_ImportedAt" xml:space="preserve"><value>games read {0}</value></data>
+  <data name="App_Rec_DiscordSteam" xml:space="preserve"><value>Steam connected on Discord: {0}</value></data>
+  <data name="App_Rec_Stats" xml:space="preserve"><value>Reading of stats</value></data>
+  <data name="App_Rec_StatsLead" xml:space="preserve"><value>What each site answered last time.</value></data>
+  <data name="App_Rec_NoStats" xml:space="preserve"><value>Nothing was read: they don’t share stats, or it’s still in the queue.</value></data>
+  <data name="App_Rec_Ok" xml:space="preserve"><value>Fine</value></data>
+  <data name="App_Rec_Private" xml:space="preserve"><value>Private</value></data>
+  <data name="App_Rec_NoAccount" xml:space="preserve"><value>No such account</value></data>
+  <data name="App_Rec_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="App_Rec_Tried" xml:space="preserve"><value>checked {0}</value></data>
+  <data name="App_Rec_Worked" xml:space="preserve"><value>worked {0}</value></data>
+  <data name="App_Rec_OldNumbers" xml:space="preserve"><value>Old numbers shown</value></data>
+  <data name="App_Rec_Played" xml:space="preserve"><value>Played in the last 7 days</value></data>
+  <data name="App_Rec_NotPlayed" xml:space="preserve"><value>No games recorded.</value></data>
+  <data name="App_Rec_Now" xml:space="preserve"><value>Now</value></data>
+  <data name="App_Rec_Organizer" xml:space="preserve"><value>Organizer</value></data>
+  <data name="App_Rec_Member" xml:space="preserve"><value>Member</value></data>
+  <data name="App_Rec_Invited" xml:space="preserve"><value>Invited</value></data>
+  <data name="App_Rec_Asked" xml:space="preserve"><value>Asked to join</value></data>
+  <data name="App_Rec_Tells" xml:space="preserve"><value>tells what they play</value></data>
+  <data name="App_Rec_Hears" xml:space="preserve"><value>hears what others play</value></data>
+  <data name="App_Rec_NoGroups" xml:space="preserve"><value>Not in any group.</value></data>
+  <data name="App_Rec_NoHours" xml:space="preserve"><value>No weekly hours set.</value></data>
+  <data name="App_Rec_AllDay" xml:space="preserve"><value>all day</value></data>
+  <data name="App_Rec_Dates" xml:space="preserve"><value>Hours on single dates</value></data>
+  <data name="App_Rec_Quiet" xml:space="preserve"><value>Do not disturb</value></data>
+  <data name="App_Rec_QuietCount" xml:space="preserve"><value>Weekly: {0} · dates: {1}</value></data>
+  <data name="App_Rec_QuietUntil" xml:space="preserve"><value>Quiet until</value></data>
+  <data name="App_Rec_Held" xml:space="preserve"><value>Messages waiting for quiet to end</value></data>
+  <data name="App_Rec_Activity" xml:space="preserve"><value>Activity and voice</value></data>
+  <data name="App_Rec_Month" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="App_Rec_AllTime" xml:space="preserve"><value>All time</value></data>
+  <data name="App_Rec_LastSeen" xml:space="preserve"><value>Last seen</value></data>
+  <data name="App_Rec_LastVoice" xml:space="preserve"><value>Last in voice</value></data>
+  <data name="App_Rec_Messages" xml:space="preserve"><value>messages: {0}</value></data>
+  <data name="App_Rec_Muted" xml:space="preserve"><value>{0} muted</value></data>
+  <data name="App_Rec_Habits" xml:space="preserve"><value>Voice habits</value></data>
+  <data name="App_Rec_HabitsSteady" xml:space="preserve"><value>Regular: {1} h over {0} days</value></data>
+  <data name="App_Rec_HabitsNot" xml:space="preserve"><value>Not regular enough yet: {1} h over {0} days</value></data>
+  <data name="App_Rec_Suggested" xml:space="preserve"><value>Hours suggested</value></data>
+  <data name="App_Rec_Answered" xml:space="preserve"><value>answered {0}</value></data>
+  <data name="App_Rec_Work" xml:space="preserve"><value>Works in voice</value></data>
+  <data name="App_Rec_Property" xml:space="preserve"><value>Coins and inventory</value></data>
+  <data name="App_Rec_Coins" xml:space="preserve"><value>{0} coins</value></data>
+  <data name="App_Rec_Bets" xml:space="preserve"><value>Open bets</value></data>
+  <data name="App_Rec_NoBets" xml:space="preserve"><value>No open bets.</value></data>
+  <data name="App_Rec_Inventories" xml:space="preserve"><value>Inventories read</value></data>
+  <data name="App_Rec_NoInventories" xml:space="preserve"><value>No inventory was read yet.</value></data>
+  <data name="App_Rec_Items" xml:space="preserve"><value>items: {0}</value></data>
+  <data name="App_Rec_SharesValue" xml:space="preserve"><value>Shares what the inventory is worth</value></data>
+  <data name="App_Rec_SharesValueHint" xml:space="preserve"><value>Others see it in the member list.</value></data>
+  <data name="App_Rec_Currency" xml:space="preserve"><value>Currency of prices</value></data>
+  <data name="App_Mbr_TemporaryNow" xml:space="preserve"><value>A temporary member can’t be a regular. Keep them first.</value></data>
+  <data name="App_Mbr_Lead" xml:space="preserve"><value>Who joined and waits for your decision, who the regulars are, and temporary guests.</value></data>
+  <data name="App_Mbr_Queue" xml:space="preserve"><value>Waiting</value></data>
+  <data name="App_Mbr_Regulars" xml:space="preserve"><value>Regulars</value></data>
+  <data name="App_Mbr_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="App_Mbr_Guests" xml:space="preserve"><value>Temporary</value></data>
+  <data name="App_Mbr_QueueHint" xml:space="preserve"><value>Everyone who joins comes here first. Keep the people who stay. Temporary ones are removed when they leave voice, and don’t count anywhere.</value></data>
+  <data name="App_Mbr_QueueOff" xml:space="preserve"><value>The queue is off in the bot’s configuration, so new people aren’t added here.</value></data>
+  <data name="App_Mbr_NoKick" xml:space="preserve"><value>HappyMix doesn’t have the Kick Members permission, so it can’t remove anyone.</value></data>
+  <data name="App_Mbr_QueueEmpty" xml:space="preserve"><value>Nobody is waiting</value></data>
+  <data name="App_Mbr_QueueEmptyBody" xml:space="preserve"><value>You’ll see new people here as soon as they join.</value></data>
+  <data name="App_Mbr_JoinedAt" xml:space="preserve"><value>Joined {0}</value></data>
+  <data name="App_Mbr_InVoice" xml:space="preserve"><value>In voice</value></data>
+  <data name="App_Mbr_WasTemporary" xml:space="preserve"><value>Was temporary before</value></data>
+  <data name="App_Mbr_Keep" xml:space="preserve"><value>Keep</value></data>
+  <data name="App_Mbr_MakeTemporary" xml:space="preserve"><value>Temporary</value></data>
+  <data name="App_Mbr_TemporaryAsk" xml:space="preserve"><value>Make {0} temporary?</value></data>
+  <data name="App_Mbr_TemporaryBody" xml:space="preserve"><value>They aren’t in voice, so they’re removed from the server now. Their activity is deleted. They can come back with an invite.</value></data>
+  <data name="App_Mbr_TemporaryVoiceBody" xml:space="preserve"><value>They’re in voice now. They’re removed from the server as soon as they leave it, and their activity is deleted.</value></data>
+  <data name="App_Mbr_Kept" xml:space="preserve"><value>{0} stays on the server.</value></data>
+  <data name="App_Mbr_WasRemoved" xml:space="preserve"><value>{0} was removed from the server.</value></data>
+  <data name="App_Mbr_WillRemove" xml:space="preserve"><value>{0} is removed when they leave voice.</value></data>
+  <data name="App_Mbr_CantRemove" xml:space="preserve"><value>{0} couldn’t be removed. HappyMix needs Kick Members and a role above theirs.</value></data>
+  <data name="App_Mbr_Stale" xml:space="preserve"><value>{0} was already decided on, or left.</value></data>
+  <data name="App_Mbr_RegularsHint" xml:space="preserve"><value>The core of the server. They have a gold ring around their picture.</value></data>
+  <data name="App_Mbr_RegularsSettings" xml:space="preserve"><value>Choose what being a regular gives</value></data>
+  <data name="App_Mbr_NoRegulars" xml:space="preserve"><value>No regulars yet</value></data>
+  <data name="App_Mbr_NoRegularsBody" xml:space="preserve"><value>Mark them in the Members tab.</value></data>
+  <data name="App_Mbr_MarkedBy" xml:space="preserve"><value>Marked by {0}, {1}</value></data>
+  <data name="App_Mbr_Mark" xml:space="preserve"><value>Make a regular</value></data>
+  <data name="App_Mbr_Unmark" xml:space="preserve"><value>Not a regular</value></data>
+  <data name="App_Mbr_Made" xml:space="preserve"><value>{0} is a regular now.</value></data>
+  <data name="App_Mbr_Unmade" xml:space="preserve"><value>{0} isn’t a regular any more.</value></data>
+  <data name="App_Mbr_MembersHint" xml:space="preserve"><value>Everyone who stays on the server and isn’t a regular.</value></data>
+  <data name="App_Mbr_GuestsHint" xml:space="preserve"><value>Guests who are here for one evening, and those already gone. They don’t count in any numbers.</value></data>
+  <data name="App_Mbr_NoGuests" xml:space="preserve"><value>No temporary members yet</value></data>
+  <data name="App_Mbr_StateGuest" xml:space="preserve"><value>Guest, not in voice yet</value></data>
+  <data name="App_Mbr_StateLeaving" xml:space="preserve"><value>Leaves after voice</value></data>
+  <data name="App_Mbr_StateFailed" xml:space="preserve"><value>Couldn’t remove</value></data>
+  <data name="App_Mbr_StateRemoved" xml:space="preserve"><value>Removed</value></data>
+  <data name="App_Mbr_StateLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="App_Mbr_DecidedAt" xml:space="preserve"><value>temporary since {0}</value></data>
+  <data name="App_Mbr_GoneAt" xml:space="preserve"><value>gone {0}</value></data>
+  <data name="App_Mbr_RemoveNow" xml:space="preserve"><value>Remove now</value></data>
+  <data name="App_Mbr_RemoveAsk" xml:space="preserve"><value>Remove {0} from the server?</value></data>
+  <data name="App_Mbr_RemoveBody" xml:space="preserve"><value>They leave at once, even in the middle of a call. They can come back with an invite.</value></data>
+  <data name="App_Mbr_InviteTitle" xml:space="preserve"><value>Link for guests</value></data>
+  <data name="App_Mbr_InviteHint" xml:space="preserve"><value>Whoever joins with it is temporary at once and skips the queue. They’re removed after they were in voice and left it.</value></data>
+  <data name="App_Mbr_InviteChannel" xml:space="preserve"><value>Channel</value></data>
+  <data name="App_Mbr_InviteUses" xml:space="preserve"><value>For how many</value></data>
+  <data name="App_Mbr_InviteHours" xml:space="preserve"><value>Works for</value></data>
+  <data name="App_Mbr_InviteMake" xml:space="preserve"><value>Make a link</value></data>
+  <data name="App_Mbr_NoLimit" xml:space="preserve"><value>No limit</value></data>
+  <data name="App_Mbr_VoiceChannel" xml:space="preserve"><value>{0} (voice)</value></data>
+  <data name="App_Mbr_LinkMade" xml:space="preserve"><value>The link is ready below.</value></data>
+  <data name="App_Mbr_CopyLink" xml:space="preserve"><value>Copy</value></data>
+  <data name="App_Mbr_LinkCopied" xml:space="preserve"><value>Link copied.</value></data>
+  <data name="App_Mbr_LinkNotCopied" xml:space="preserve"><value>The browser didn’t let us copy. Select the link and copy it.</value></data>
+  <data name="App_Mbr_UsedOf" xml:space="preserve"><value>used {0} of {1}</value></data>
+  <data name="App_Mbr_Used" xml:space="preserve"><value>used: {0}</value></data>
+  <data name="App_Mbr_Until" xml:space="preserve"><value>until {0}</value></data>
+  <data name="App_Mbr_NeedsManage" xml:space="preserve"><value>HappyMix needs the Manage Server permission to see which invite someone used.</value></data>
+  <data name="App_Mbr_NeedsCreate" xml:space="preserve"><value>HappyMix needs the Create Invite permission in at least one channel.</value></data>
+  <data name="App_Act_Lead" xml:space="preserve"><value>Who is in voice and in chats, which channels are used, and removing what nobody needs.</value></data>
+  <data name="App_Act_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="App_Act_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="App_Act_Channels" xml:space="preserve"><value>Channels</value></data>
+  <data name="App_Act_Cleanup" xml:space="preserve"><value>Clean up</value></data>
+  <data name="App_Act_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="App_Act_Period_7" xml:space="preserve"><value>7 days</value></data>
+  <data name="App_Act_Period_30" xml:space="preserve"><value>30 days</value></data>
+  <data name="App_Act_Period_90" xml:space="preserve"><value>90 days</value></data>
+  <data name="App_Act_Period_all" xml:space="preserve"><value>All time</value></data>
+  <data name="App_Act_NoList" xml:space="preserve"><value>Discord didn’t give the whole member list. Turn on the Server Members Intent for the bot.</value></data>
+  <data name="App_Act_Since" xml:space="preserve"><value>Counting since {0}.</value></data>
+  <data name="App_Act_NotStarted" xml:space="preserve"><value>Counting starts when the bot is online on this server.</value></data>
+  <data name="App_Act_ActiveMembers" xml:space="preserve"><value>Active members</value></data>
+  <data name="App_Act_ActiveChannels" xml:space="preserve"><value>Used channels</value></data>
+  <data name="App_Act_Of" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="App_Act_VoiceTime" xml:space="preserve"><value>Time in voice</value></data>
+  <data name="App_Act_MutedShare" xml:space="preserve"><value>{0} with the microphone off</value></data>
+  <data name="App_Act_Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Act_Unmuted" xml:space="preserve"><value>Microphone on</value></data>
+  <data name="App_Act_Muted" xml:space="preserve"><value>Microphone off</value></data>
+  <data name="App_Act_ByMembers" xml:space="preserve"><value>From members</value></data>
+  <data name="App_Act_ByBots" xml:space="preserve"><value>From bots</value></data>
+  <data name="App_Act_Total" xml:space="preserve"><value>Total: {0} · {1} a day on average</value></data>
+  <data name="App_Act_People" xml:space="preserve"><value>people: {0}</value></data>
+  <data name="App_Act_TopMembers" xml:space="preserve"><value>Most in voice</value></data>
+  <data name="App_Act_TopWriters" xml:space="preserve"><value>Write the most</value></data>
+  <data name="App_Act_TopVoice" xml:space="preserve"><value>Busiest voice channels</value></data>
+  <data name="App_Act_TopChannels" xml:space="preserve"><value>Busiest chats</value></data>
+  <data name="App_Act_SeeAll" xml:space="preserve"><value>See all</value></data>
+  <data name="App_Act_Nothing" xml:space="preserve"><value>No activity in this period.</value></data>
+  <data name="App_Act_Bot" xml:space="preserve"><value>Bot</value></data>
+  <data name="App_Act_InVoiceTime" xml:space="preserve"><value>{0} in voice</value></data>
+  <data name="App_Act_Seen" xml:space="preserve"><value>last active {0}</value></data>
+  <data name="App_Act_NeverSeen" xml:space="preserve"><value>never active</value></data>
+  <data name="App_Act_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Act_By_voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="App_Act_By_messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Act_By_lastSeen" xml:space="preserve"><value>Last active</value></data>
+  <data name="App_Act_By_name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Act_Search" xml:space="preserve"><value>Find by name</value></data>
+  <data name="App_Act_NotFound" xml:space="preserve"><value>Nothing matches.</value></data>
+  <data name="App_Act_More" xml:space="preserve"><value>Show more</value></data>
+  <data name="App_Act_IdleFor" xml:space="preserve"><value>No activity for</value></data>
+  <data name="App_Act_TooShort" xml:space="preserve"><value>We’ve been counting for less than {0}, so “never active” may only mean “not seen yet”. Look carefully before you remove anything.</value></data>
+  <data name="App_Act_IdleMembers" xml:space="preserve"><value>Inactive members</value></data>
+  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Bots, the owner and administrators are never listed.</value></data>
+  <data name="App_Act_IdleChannels" xml:space="preserve"><value>Quiet channels</value></data>
+  <data name="App_Act_IdleChannelsHint" xml:space="preserve"><value>Channels the server needs (rules, system, AFK, updates) are never listed.</value></data>
+  <data name="App_Act_JoinedAt" xml:space="preserve"><value>joined {0}</value></data>
+  <data name="App_Act_CreatedAt" xml:space="preserve"><value>made {0}</value></data>
+  <data name="App_Act_NobodyIdle" xml:space="preserve"><value>Nothing to clean up here.</value></data>
+  <data name="App_Act_ChooseAll" xml:space="preserve"><value>Choose all</value></data>
+  <data name="App_Act_NoneChosen" xml:space="preserve"><value>Nothing is chosen</value></data>
+  <data name="App_Act_ChooseFirst" xml:space="preserve"><value>Choose the first {0}</value></data>
+  <data name="App_Act_RemoveMembers_one" xml:space="preserve"><value>Remove {0} member</value></data>
+  <data name="App_Act_RemoveMembers_few" xml:space="preserve"><value>Remove {0} members</value></data>
+  <data name="App_Act_RemoveMembers_many" xml:space="preserve"><value>Remove {0} members</value></data>
+  <data name="App_Act_RemoveMembers_other" xml:space="preserve"><value>Remove {0} members</value></data>
+  <data name="App_Act_RemoveMembersBody" xml:space="preserve"><value>They can come back with an invite, but lose their roles.</value></data>
+  <data name="App_Act_DeleteChannels_one" xml:space="preserve"><value>Delete {0} channel</value></data>
+  <data name="App_Act_DeleteChannels_few" xml:space="preserve"><value>Delete {0} channels</value></data>
+  <data name="App_Act_DeleteChannels_many" xml:space="preserve"><value>Delete {0} channels</value></data>
+  <data name="App_Act_DeleteChannels_other" xml:space="preserve"><value>Delete {0} channels</value></data>
+  <data name="App_Act_DeleteChannelsBody" xml:space="preserve"><value>All messages in them are deleted too. This can’t be undone.</value></data>
+  <data name="App_Act_MembersRemoved_one" xml:space="preserve"><value>Removed {0} member.</value></data>
+  <data name="App_Act_MembersRemoved_few" xml:space="preserve"><value>Removed {0} members.</value></data>
+  <data name="App_Act_MembersRemoved_many" xml:space="preserve"><value>Removed {0} members.</value></data>
+  <data name="App_Act_MembersRemoved_other" xml:space="preserve"><value>Removed {0} members.</value></data>
+  <data name="App_Act_ChannelsDeleted_one" xml:space="preserve"><value>Deleted {0} channel.</value></data>
+  <data name="App_Act_ChannelsDeleted_few" xml:space="preserve"><value>Deleted {0} channels.</value></data>
+  <data name="App_Act_ChannelsDeleted_many" xml:space="preserve"><value>Deleted {0} channels.</value></data>
+  <data name="App_Act_ChannelsDeleted_other" xml:space="preserve"><value>Deleted {0} channels.</value></data>
+  <data name="App_Act_Skipped" xml:space="preserve"><value>Skipped: {0}. They became active, are protected, or HappyMix isn’t allowed to.</value></data>
+  <data name="App_Lnk_Lead" xml:space="preserve"><value>Join two Discord accounts of one person, so groups, hours and stats count as one.</value></data>
+  <data name="App_Lnk_New" xml:space="preserve"><value>Link two accounts</value></data>
+  <data name="App_Lnk_None" xml:space="preserve"><value>No linked accounts yet</value></data>
+  <data name="App_Lnk_NoneBody" xml:space="preserve"><value>Link two here, or let members link their own accounts on their My accounts page.</value></data>
+  <data name="App_Lnk_Main" xml:space="preserve"><value>Main account</value></data>
+  <data name="App_Lnk_Step1" xml:space="preserve"><value>1. Choose the accounts</value></data>
+  <data name="App_Lnk_Step2" xml:space="preserve"><value>2. Link {0} to {1}</value></data>
+  <data name="App_Lnk_MainAccount" xml:space="preserve"><value>Main account</value></data>
+  <data name="App_Lnk_MainHint" xml:space="preserve"><value>Everything is kept under this one.</value></data>
+  <data name="App_Lnk_OtherAccount" xml:space="preserve"><value>Other account</value></data>
+  <data name="App_Lnk_OtherHint" xml:space="preserve"><value>Their second account.</value></data>
+  <data name="App_Lnk_Choose" xml:space="preserve"><value>Choose a member</value></data>
+  <data name="App_Lnk_Check" xml:space="preserve"><value>See what changes</value></data>
+  <data name="App_Lnk_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="App_Lnk_SharedGroups" xml:space="preserve"><value>Both are already in: {0}.</value></data>
+  <data name="App_Lnk_GroupsMove" xml:space="preserve"><value>{0} joins: {1}.</value></data>
+  <data name="App_Lnk_Invitations" xml:space="preserve"><value>Invitations become one: {0}.</value></data>
+  <data name="App_Lnk_Hours" xml:space="preserve"><value>Hours move to the main account: {0} weekdays, {1} dates.</value></data>
+  <data name="App_Lnk_Duplicates" xml:space="preserve"><value>Same hours become one: {0}.</value></data>
+  <data name="App_Lnk_NoPermissions" xml:space="preserve"><value>Discord roles and permissions stay separate, except group roles.</value></data>
+  <data name="App_Lnk_NothingLost" xml:space="preserve"><value>Nothing is deleted without asking you.</value></data>
+  <data name="App_Lnk_Conflicts" xml:space="preserve"><value>The hours differ. Whose should stay?</value></data>
+  <data name="App_Lnk_Whose" xml:space="preserve"><value>Whose hours to keep: {0}</value></data>
+  <data name="App_Lnk_Organizer" xml:space="preserve"><value>{0} will also organize: {1}</value></data>
+  <data name="App_Lnk_Link" xml:space="preserve"><value>Link the accounts</value></data>
+  <data name="App_Lnk_Done" xml:space="preserve"><value>{0} is linked to {1}.</value></data>
+  <data name="App_Lnk_RolesFailed" xml:space="preserve"><value>Linked, but Discord didn’t update the group roles.</value></data>
+  <data name="App_Log_Lead" xml:space="preserve"><value>What HappyMix did on this server. Open a line to see more.</value></data>
+  <data name="App_Log_File" xml:space="preserve"><value>Download as a file</value></data>
+  <data name="App_Log_Level" xml:space="preserve"><value>What to show</value></data>
+  <data name="App_Log_Show_information" xml:space="preserve"><value>Everything</value></data>
+  <data name="App_Log_Show_warning" xml:space="preserve"><value>Problems</value></data>
+  <data name="App_Log_Show_error" xml:space="preserve"><value>Errors only</value></data>
+  <data name="App_Log_Show_debug" xml:space="preserve"><value>With routine</value></data>
+  <data name="App_Log_Area" xml:space="preserve"><value>From where</value></data>
+  <data name="App_Log_AllAreas" xml:space="preserve"><value>Everywhere</value></data>
+  <data name="App_Log_Area_commands" xml:space="preserve"><value>Actions</value></data>
+  <data name="App_Log_Area_discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="App_Log_Area_jobs" xml:space="preserve"><value>Scheduled</value></data>
+  <data name="App_Log_Area_dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="App_Log_Area_integrations" xml:space="preserve"><value>Integrations</value></data>
+  <data name="App_Log_Area_system" xml:space="preserve"><value>System</value></data>
+  <data name="App_Log_Period" xml:space="preserve"><value>When</value></data>
+  <data name="App_Log_Period_hour" xml:space="preserve"><value>Last hour</value></data>
+  <data name="App_Log_Period_day" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="App_Log_Period_week" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="App_Log_Period_all" xml:space="preserve"><value>Everything kept</value></data>
+  <data name="App_Log_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="App_Log_SearchHint" xml:space="preserve"><value>A command, an error, a member’s id…</value></data>
+  <data name="App_Log_Live" xml:space="preserve"><value>Keep it fresh</value></data>
+  <data name="App_Log_LiveHint" xml:space="preserve"><value>New lines appear every 10 seconds.</value></data>
+  <data name="App_Log_BotWide" xml:space="preserve"><value>Also the bot itself</value></data>
+  <data name="App_Log_BotWideHint" xml:space="preserve"><value>Lines that belong to no server. Only you see them.</value></data>
+  <data name="App_Log_None" xml:space="preserve"><value>Nothing here</value></data>
+  <data name="App_Log_NoneBody" xml:space="preserve"><value>Try a longer time or show everything.</value></data>
+  <data name="App_Log_Older" xml:space="preserve"><value>Show older</value></data>
+  <data name="App_Log_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="App_Log_Routine" xml:space="preserve"><value>Routine</value></data>
+  <data name="App_Log_Warning" xml:space="preserve"><value>Problem</value></data>
+  <data name="App_Log_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="App_Log_Source" xml:space="preserve"><value>Part of the bot</value></data>
+  <data name="App_Log_User" xml:space="preserve"><value>Member</value></data>
+  <data name="App_Log_Scope" xml:space="preserve"><value>Belongs to</value></data>
+  <data name="App_Log_ScopeBot" xml:space="preserve"><value>The whole bot</value></data>
+  <data name="App_Log_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="App_Log_ErrorText" xml:space="preserve"><value>Error text</value></data>
+  <data name="App_Bot_Title" xml:space="preserve"><value>Bot settings</value></data>
+  <data name="App_Bot_Link" xml:space="preserve"><value>For every server. Only you see this.</value></data>
+  <data name="App_Bot_Lead" xml:space="preserve"><value>These count for every server the bot is on. Changes work at once, without a restart.</value></data>
+  <data name="App_Bot_ServerLink" xml:space="preserve"><value>Settings of this server</value></data>
+  <data name="App_Cfg_community" xml:space="preserve"><value>Usual choices for servers</value></data>
+  <data name="App_Cfg_logs" xml:space="preserve"><value>Logs</value></data>
+  <data name="App_Cfg_releases" xml:space="preserve"><value>News about new versions</value></data>
+  <data name="App_Cfg_community_language" xml:space="preserve"><value>Language of posts</value></data>
+  <data name="App_Cfg_community_language_Hint" xml:space="preserve"><value>For servers that didn’t choose one.</value></data>
+  <data name="App_Cfg_community_streamLanguages" xml:space="preserve"><value>Stream languages</value></data>
+  <data name="App_Cfg_community_streamLanguages_Hint" xml:space="preserve"><value>Short codes with commas, best first: uk, en.</value></data>
+  <data name="App_Cfg_community_streamCountries" xml:space="preserve"><value>Stream countries</value></data>
+  <data name="App_Cfg_community_streamCountries_Hint" xml:space="preserve"><value>Words in a stream’s tags or title that show its country.</value></data>
+  <data name="App_Cfg_community_streamTags" xml:space="preserve"><value>Stream tags</value></data>
+  <data name="App_Cfg_community_streamTags_Hint" xml:space="preserve"><value>Streams with these Twitch tags come first.</value></data>
+  <data name="App_Cfg_community_reminder" xml:space="preserve"><value>Remind about events</value></data>
+  <data name="App_Cfg_community_reminder_Hint" xml:space="preserve"><value>How long before the start, unless a server or group chose its own time.</value></data>
+  <data name="App_Cfg_logs_days" xml:space="preserve"><value>Keep logs for</value></data>
+  <data name="App_Cfg_logs_days_Hint" xml:space="preserve"><value>Older lines are deleted. Lowering this deletes them within an hour.</value></data>
+  <data name="App_Cfg_logs_entries" xml:space="preserve"><value>Keep at most</value></data>
+  <data name="App_Cfg_logs_entries_Hint" xml:space="preserve"><value>When there are more lines, the oldest go first.</value></data>
+  <data name="App_Cfg_Unit_entries" xml:space="preserve"><value>lines</value></data>
+  <data name="App_Cfg_releases_server" xml:space="preserve"><value>Server</value></data>
+  <data name="App_Cfg_releases_server_Hint" xml:space="preserve"><value>Where the bot tells about its new versions.</value></data>
+  <data name="App_Cfg_releases_channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="App_Cfg_releases_channel_Hint" xml:space="preserve"><value>A new version is posted here once.</value></data>
+  <data name="App_Cfg_releases_language" xml:space="preserve"><value>Language</value></data>
+  <data name="App_Cfg_releases_language_Hint" xml:space="preserve"><value>The language of these posts.</value></data>
+  <data name="App_Cfg_NoReleases" xml:space="preserve"><value>Don’t post</value></data>
+  <data name="App_Cfg_OnlyServer" xml:space="preserve"><value>The bot’s only server</value></data>
+  <data name="App_Cfg_ServerGone" xml:space="preserve"><value>A server you aren’t on</value></data>
+  <data name="App_Cfg_SaveServerFirst" xml:space="preserve"><value>Save the server first, then choose its channel.</value></data>
+  <data name="App_Dev_Intro" xml:space="preserve"><value>How the bot works inside. Only the bot’s owners see this.</value></data>
+  <data name="App_Dev_OwnersOnly" xml:space="preserve"><value>Only the bot’s owners can open this page.</value></data>
+  <data name="App_Dev_Jobs" xml:space="preserve"><value>Jobs</value></data>
+  <data name="App_Dev_JobsHelp" xml:space="preserve"><value>Work the bot repeats on its own. Open one to see what it does, run it now or change how often it runs.</value></data>
+  <data name="App_Dev_Queues" xml:space="preserve"><value>Queues</value></data>
+  <data name="App_Dev_QueuesHelp" xml:space="preserve"><value>What waits for its turn. The bot goes slowly on purpose, so other sites don’t block it.</value></data>
+  <data name="App_Dev_Limits" xml:space="preserve"><value>Limits</value></data>
+  <data name="App_Dev_LimitsHelp" xml:space="preserve"><value>How much the bot asks other sites for. These are fixed. Open one to see why it’s there.</value></data>
+  <data name="App_Dev_EveryTime" xml:space="preserve"><value>Every {0}</value></data>
+  <data name="App_Dev_NextIn" xml:space="preserve"><value>next {0}</value></data>
+  <data name="App_Dev_RunningNow" xml:space="preserve"><value>Running</value></data>
+  <data name="App_Dev_Last" xml:space="preserve"><value>Last run</value></data>
+  <data name="App_Dev_Next" xml:space="preserve"><value>Next run</value></data>
+  <data name="App_Dev_NotYet" xml:space="preserve"><value>Not since the bot started</value></data>
+  <data name="App_Dev_Interval" xml:space="preserve"><value>Time between runs</value></data>
+  <data name="App_Dev_IntervalRange" xml:space="preserve"><value>From {0} to {1}. Usually {2}.</value></data>
+  <data name="App_Dev_IntervalSaved" xml:space="preserve"><value>Saved: {0}.</value></data>
+  <data name="App_Dev_Usual" xml:space="preserve"><value>Back to usual</value></data>
+  <data name="App_Dev_Run" xml:space="preserve"><value>Run now</value></data>
+  <data name="App_Dev_Started" xml:space="preserve"><value>Started: {0}.</value></data>
+  <data name="App_Dev_Prices" xml:space="preserve"><value>Item prices</value></data>
+  <data name="App_Dev_PricesHint" xml:space="preserve"><value>Prices of skins and items come from the Steam market. Items with a price alert go first, then new ones, then the oldest prices. Items with a price now: {0}.</value></data>
+  <data name="App_Dev_Inventories" xml:space="preserve"><value>Inventories</value></data>
+  <data name="App_Dev_InventoriesHint" xml:space="preserve"><value>Which Steam inventories are read next. A private one is tried again later.</value></data>
+  <data name="App_Dev_QueueEmpty" xml:space="preserve"><value>Nothing waits</value></data>
+  <data name="App_Dev_QueuePace" xml:space="preserve"><value>{0} per run, every {1}. About {2} for all.</value></data>
+  <data name="App_Dev_ForAlert" xml:space="preserve"><value>Price alert</value></data>
+  <data name="App_Dev_NewItem" xml:space="preserve"><value>New</value></data>
+  <data name="App_Dev_OldPrice" xml:space="preserve"><value>Old price</value></data>
+  <data name="App_Dev_NeverChecked" xml:space="preserve"><value>not checked yet</value></data>
+  <data name="App_Dev_First" xml:space="preserve"><value>The first {0} are shown.</value></data>
+  <data name="App_Dev_BetsWaiting" xml:space="preserve"><value>Bets to pay out</value></data>
+  <data name="App_Dev_BetsNone" xml:space="preserve"><value>No open bets</value></data>
+  <data name="App_Dev_BetsHintShort" xml:space="preserve"><value>Matches people bet on</value></data>
+  <data name="App_Dev_BetsHint" xml:space="preserve"><value>Paid out when the match ends. If it’s canceled, or hasn’t ended 3 days after its start, everyone gets their coins back.</value></data>
+  <data name="App_Dev_BetsPeople" xml:space="preserve"><value>bets: {0} · people: {1}</value></data>
+  <data name="App_Dev_SeriesStarted" xml:space="preserve"><value>Started</value></data>
+  <data name="App_Job_synchronize_esports_matches" xml:space="preserve"><value>Match updates</value></data>
+  <data name="App_Job_synchronize_esports_matches_Hint" xml:space="preserve"><value>Gets the schedule and scores of CS2 and Dota 2 matches, and posts reminders and results.</value></data>
+  <data name="App_Job_dispatch_event_messages" xml:space="preserve"><value>Event messages</value></data>
+  <data name="App_Job_dispatch_event_messages_Hint" xml:space="preserve"><value>Sends invitations and event changes to people, up to 20 at a time. What fails is tried again.</value></data>
+  <data name="App_Job_publish_event_channels" xml:space="preserve"><value>Event posts in channels</value></data>
+  <data name="App_Job_publish_event_channels_Hint" xml:space="preserve"><value>Posts reminders before events, and news about planned and canceled ones.</value></data>
+  <data name="App_Job_publish_polls" xml:space="preserve"><value>Votes</value></data>
+  <data name="App_Job_publish_polls_Hint" xml:space="preserve"><value>Posts votes that couldn’t be posted before, and shows the result when the time is up.</value></data>
+  <data name="App_Job_release_held_messages" xml:space="preserve"><value>Messages after quiet time</value></data>
+  <data name="App_Job_release_held_messages_Hint" xml:space="preserve"><value>Sends messages that waited while someone didn’t want to be disturbed.</value></data>
+  <data name="App_Job_send_birthday_alerts" xml:space="preserve"><value>Birthday messages</value></data>
+  <data name="App_Job_send_birthday_alerts_Hint" xml:space="preserve"><value>Tells members about birthdays, if they asked for it.</value></data>
+  <data name="App_Job_sync_steam_playing" xml:space="preserve"><value>Who plays, from Steam</value></data>
+  <data name="App_Job_sync_steam_playing_Hint" xml:space="preserve"><value>Asks Steam what sharing members with a verified account play now.</value></data>
+  <data name="App_Job_sweep_playing" xml:space="preserve"><value>Finished games</value></data>
+  <data name="App_Job_sweep_playing_Hint" xml:space="preserve"><value>Checks who still plays, and ends games that nobody confirmed for a while.</value></data>
+  <data name="App_Job_refresh_game_stats" xml:space="preserve"><value>Game stats</value></data>
+  <data name="App_Job_refresh_game_stats_Hint" xml:space="preserve"><value>Reads ranks and numbers again for people who share their stats, oldest first.</value></data>
+  <data name="App_Job_refresh_matches" xml:space="preserve"><value>Matches played together</value></data>
+  <data name="App_Job_refresh_matches_Hint" xml:space="preserve"><value>Reads members’ latest matches and posts games they played together.</value></data>
+  <data name="App_Job_steam_inventory" xml:space="preserve"><value>Inventories and prices</value></data>
+  <data name="App_Job_steam_inventory_Hint" xml:space="preserve"><value>Reads a few Steam inventories and prices, saves today’s value and sends price alerts. See the queues.</value></data>
+  <data name="App_Job_coins" xml:space="preserve"><value>Coins</value></data>
+  <data name="App_Job_coins_Hint" xml:space="preserve"><value>Pays coins for activity, takes rent for roles, decides appeals and pays out bets.</value></data>
+  <data name="App_Job_award_weekly_titles" xml:space="preserve"><value>Weekly titles</value></data>
+  <data name="App_Job_award_weekly_titles_Hint" xml:space="preserve"><value>Gives titles to the week’s leaders on Sunday evening, from 23:00.</value></data>
+  <data name="App_Job_post_weekly_digests" xml:space="preserve"><value>Weekly summary</value></data>
+  <data name="App_Job_post_weekly_digests_Hint" xml:space="preserve"><value>On Monday from 10:00, posts last week’s games together where it’s turned on.</value></data>
+  <data name="App_Job_post_esports_weeks" xml:space="preserve"><value>Esports week</value></data>
+  <data name="App_Job_post_esports_weeks_Hint" xml:space="preserve"><value>Posts the week’s matches on the server’s chosen day, from 10:00.</value></data>
+  <data name="App_Job_post_dota_meta" xml:space="preserve"><value>Dota 2 meta</value></data>
+  <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Posts which heroes do well now, where a server asked for it.</value></data>
+  <data name="App_Job_publish_game_news" xml:space="preserve"><value>Game news</value></data>
+  <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Looks for news about followed games and posts it.</value></data>
+  <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
+  <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
+  <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>
+  <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Checks each clip about once a day, and hides those that are gone.</value></data>
+  <data name="App_Job_voice_habits" xml:space="preserve"><value>Voice habits</value></data>
+  <data name="App_Job_voice_habits_Hint" xml:space="preserve"><value>Suggests free hours to people whose hours don’t match when they’re in voice, and deletes old voice data.</value></data>
+  <data name="App_Job_publish_release_notes" xml:space="preserve"><value>News about the bot</value></data>
+  <data name="App_Job_publish_release_notes_Hint" xml:space="preserve"><value>After an update, posts what’s new, once.</value></data>
+  <data name="App_Lim_inventoriesPerRun" xml:space="preserve"><value>Inventories per run</value></data>
+  <data name="App_Lim_inventoriesPerRun_Hint" xml:space="preserve"><value>Steam blocks an address that asks for many inventories at once. The rest wait in the queue.</value></data>
+  <data name="App_Lim_inventoryAge" xml:space="preserve"><value>An inventory is read again after</value></data>
+  <data name="App_Lim_inventoryAge_Hint" xml:space="preserve"><value>Items don’t change often, so {0} is enough. After a failed try, the bot tries again in {1}.</value></data>
+  <data name="App_Lim_pricesPerRun" xml:space="preserve"><value>Prices per run</value></data>
+  <data name="App_Lim_pricesPerRun_Hint" xml:space="preserve"><value>Steam allows only a few price questions a minute, so prices come in small parts.</value></data>
+  <data name="App_Lim_priceAge" xml:space="preserve"><value>A price is checked again after</value></data>
+  <data name="App_Lim_priceAge_Hint" xml:space="preserve"><value>Prices of items with a price alert are checked after {1} already.</value></data>
+  <data name="App_Lim_picturesPerRun" xml:space="preserve"><value>Missing pictures per run</value></data>
+  <data name="App_Lim_picturesPerRun_Hint" xml:space="preserve"><value>Pictures of new items are looked up a few at a time. Until then the item has a stand-in.</value></data>
+  <data name="App_Lim_ratesAge" xml:space="preserve"><value>Currency rates are renewed after</value></data>
+  <data name="App_Lim_ratesAge_Hint" xml:space="preserve"><value>The National Bank of Ukraine publishes them once a day.</value></data>
+  <data name="App_Lim_openDotaCalls" xml:space="preserve"><value>Dota 2 questions a day</value></data>
+  <data name="App_Lim_openDotaCalls_Hint" xml:space="preserve"><value>OpenDota gives {1} free questions a day. Jobs may use {0}; the rest is kept for people who press Refresh. With a key there’s no such limit.</value></data>
+  <data name="App_Lim_matchDetails" xml:space="preserve"><value>Match details per run</value></data>
+  <data name="App_Lim_matchDetails_Hint" xml:space="preserve"><value>Full numbers of a match need a question each. Each member’s match list is read every {1} at most.</value></data>
+  <data name="App_Lim_clipsPerRun" xml:space="preserve"><value>Clips checked per run</value></data>
+  <data name="App_Lim_clipsPerRun_Hint" xml:space="preserve"><value>One clip a second, so the clip site isn’t overloaded. The same clip is checked again after {1}.</value></data>
+  <data name="App_Lim_seriesPerRun" xml:space="preserve"><value>Matches paid out per run</value></data>
+  <data name="App_Lim_seriesPerRun_Hint" xml:space="preserve"><value>Each needs a question about its result. Bets on a match without a result {1} after its start are given back.</value></data>
+  <data name="App_Lim_liveCooldown" xml:space="preserve"><value>Between messages about one player</value></data>
+  <data name="App_Lim_liveCooldown_Hint" xml:space="preserve"><value>A group hears once in {0} that someone plays a game, so channels stay calm.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

@@ -5062,35 +5062,35 @@
             }
           },
           {
-            "name": "Level",
+            "name": "level",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/LogSeverity"
             }
           },
           {
-            "name": "Area",
+            "name": "area",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Text",
+            "name": "text",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Period",
+            "name": "period",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/LogPeriod"
             }
           },
           {
-            "name": "BotWide",
+            "name": "botWide",
             "in": "query",
             "schema": {
               "type": "boolean"
@@ -5174,35 +5174,35 @@
             }
           },
           {
-            "name": "Level",
+            "name": "level",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/LogSeverity"
             }
           },
           {
-            "name": "Area",
+            "name": "area",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Text",
+            "name": "text",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Period",
+            "name": "period",
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/LogPeriod"
             }
           },
           {
-            "name": "BotWide",
+            "name": "botWide",
             "in": "query",
             "schema": {
               "type": "boolean"

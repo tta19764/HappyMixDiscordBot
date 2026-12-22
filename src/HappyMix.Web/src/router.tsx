@@ -9,6 +9,12 @@ import {
   redirect,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { ActivityPage } from '@/admin/ActivityPage';
+import { DeveloperPage } from '@/admin/DeveloperPage';
+import { LinksPage } from '@/admin/LinksPage';
+import { LogsPage } from '@/admin/LogsPage';
+import { MemberPage } from '@/admin/MemberPage';
+import { MembershipPage } from '@/admin/MembershipPage';
 import { MembersPage } from '@/settings/MembersPage';
 import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
@@ -132,6 +138,31 @@ const group = createRoute({
 const settings = createRoute({ getParentRoute: () => server, path: 'settings', component: SettingsPage });
 const sounds = createRoute({ getParentRoute: () => server, path: 'settings/sounds', component: SoundsPage });
 const members = createRoute({ getParentRoute: () => server, path: 'settings/members', component: MembersPage });
+const member = createRoute({
+  getParentRoute: () => server,
+  path: 'settings/members/$memberId',
+  component: () => {
+    const { memberId } = member.useParams();
+    return <MemberPage key={memberId} memberId={memberId} />;
+  },
+});
+const activity = createRoute({
+  getParentRoute: () => server,
+  path: 'activity/{-$tab}',
+  component: () => <ActivityPage tab={activity.useParams().tab} />,
+});
+const membership = createRoute({
+  getParentRoute: () => server,
+  path: 'membership/{-$tab}',
+  component: () => <MembershipPage tab={membership.useParams().tab} />,
+});
+const accountLinks = createRoute({ getParentRoute: () => server, path: 'account-links', component: LinksPage });
+const logs = createRoute({ getParentRoute: () => server, path: 'logs', component: LogsPage });
+const developer = createRoute({
+  getParentRoute: () => server,
+  path: 'developer/{-$tab}',
+  component: () => <DeveloperPage tab={developer.useParams().tab} />,
+});
 const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
 
 function Message({
@@ -201,6 +232,12 @@ export const createAppRouter = (queries: QueryClient) =>
         settings,
         sounds,
         members,
+        member,
+        activity,
+        membership,
+        accountLinks,
+        logs,
+        developer,
       ]),
     ]),
     basepath: '/app',

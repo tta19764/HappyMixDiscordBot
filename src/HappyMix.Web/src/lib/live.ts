@@ -23,7 +23,7 @@ const topics: Record<string, string[][]> = {
     ['home', 'soundpad'],
     ['home', 'groups'],
   ],
-  newcomers: [['navigation']],
+  newcomers: [['navigation'], ['membership']],
 };
 
 /** Keeps the page current through the bot's event stream; the browser reconnects by itself. */

@@ -6,9 +6,22 @@ export type Values = Record<string, string>;
 export const current = (settings: ServerSetting[], edits: Values): Values =>
   Object.fromEntries(settings.map((setting) => [setting.key, edits[setting.key] ?? setting.value]));
 
+export const releaseServer = 'releases.server';
+export const releaseChannel = 'releases.channel';
+
+/** The saved values that a save replaces, for undoing it. Another server also drops the channel. */
+export const beforeSave = (settings: ServerSetting[], changes: Values): Values =>
+  Object.fromEntries(
+    settings
+      .filter(({ key }) => key in changes || (key === releaseChannel && releaseServer in changes))
+      .map(({ key, value }) => [key, value]),
+  );
+
 /** One more edit; going back to the saved value is no edit. */
 export function edited(settings: ServerSetting[], edits: Values, key: string, value: string): Values {
   const { [key]: _, ...rest } = edits;
+  // A channel belongs to its server.
+  if (key === releaseServer) delete rest[releaseChannel];
   return settings.find((setting) => setting.key === key)?.value === value ? rest : { ...rest, [key]: value };
 }
 

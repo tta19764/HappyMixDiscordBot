@@ -1246,6 +1246,439 @@
   <data name="App_Snd_Emoji_things" xml:space="preserve"><value>Речі</value></data>
   <data name="App_Snd_Emoji_symbols" xml:space="preserve"><value>Символи</value></data>
   <data name="App_Snd_Emoji_flags" xml:space="preserve"><value>Прапори</value></data>
+  <data name="App_Rec_Lead" xml:space="preserve"><value>Усе, що HappyMix зберігає про цього учасника на цьому сервері: щоб з’ясувати, чому щось не показується.</value></data>
+  <data name="App_Rec_Admin" xml:space="preserve"><value>Адміністратор</value></data>
+  <data name="App_Rec_Regular" xml:space="preserve"><value>Постійний</value></data>
+  <data name="App_Rec_Waiting" xml:space="preserve"><value>Чекає на рішення</value></data>
+  <data name="App_Rec_Temporary" xml:space="preserve"><value>Тимчасовий</value></data>
+  <data name="App_Rec_TimedOut" xml:space="preserve"><value>У тайм-ауті</value></data>
+  <data name="App_Rec_Joined" xml:space="preserve"><value>На сервері з</value></data>
+  <data name="App_Rec_Created" xml:space="preserve"><value>Акаунт Discord створено</value></data>
+  <data name="App_Rec_Status" xml:space="preserve"><value>Статус зараз</value></data>
+  <data name="App_Rec_Online" xml:space="preserve"><value>У мережі</value></data>
+  <data name="App_Rec_Idle" xml:space="preserve"><value>Неактивний</value></data>
+  <data name="App_Rec_Busy" xml:space="preserve"><value>Не турбувати</value></data>
+  <data name="App_Rec_Offline" xml:space="preserve"><value>Не в мережі</value></data>
+  <data name="App_Rec_Unknown" xml:space="preserve"><value>Невідомо</value></data>
+  <data name="App_Rec_Shows" xml:space="preserve"><value>Discord показує</value></data>
+  <data name="App_Rec_InVoice" xml:space="preserve"><value>Зараз у голосовому</value></data>
+  <data name="App_Rec_SelfMuted" xml:space="preserve"><value>вимкнув(-ла) мікрофон</value></data>
+  <data name="App_Rec_ServerMuted" xml:space="preserve"><value>мікрофон вимкнув модератор</value></data>
+  <data name="App_Rec_SelfDeaf" xml:space="preserve"><value>вимкнув(-ла) звук</value></data>
+  <data name="App_Rec_ServerDeaf" xml:space="preserve"><value>звук вимкнув модератор</value></data>
+  <data name="App_Rec_Streaming" xml:space="preserve"><value>транслює екран</value></data>
+  <data name="App_Rec_Video" xml:space="preserve"><value>камера ввімкнена</value></data>
+  <data name="App_Rec_Boosting" xml:space="preserve"><value>Підтримує сервер з</value></data>
+  <data name="App_Rec_TimedOutUntil" xml:space="preserve"><value>Тайм-аут до</value></data>
+  <data name="App_Rec_Rules" xml:space="preserve"><value>Правила сервера</value></data>
+  <data name="App_Rec_RulesNot" xml:space="preserve"><value>Ще не прийняв(-ла)</value></data>
+  <data name="App_Rec_Synced" xml:space="preserve"><value>Останній вхід на сайт</value></data>
+  <data name="App_Rec_NeverSignedIn" xml:space="preserve"><value>Ніколи не входив(-ла)</value></data>
+  <data name="App_Rec_RegularSince" xml:space="preserve"><value>Постійний з</value></data>
+  <data name="App_Rec_Queued" xml:space="preserve"><value>У черзі з</value></data>
+  <data name="App_Rec_NotRemoved" xml:space="preserve"><value>Не вдалося видалити</value></data>
+  <data name="App_Rec_Linked" xml:space="preserve"><value>Пов’язані акаунти Discord</value></data>
+  <data name="App_Rec_KeptUnder" xml:space="preserve"><value>дані зберігаються тут</value></data>
+  <data name="App_Rec_Roles" xml:space="preserve"><value>Ролі</value></data>
+  <data name="App_Rec_Choices" xml:space="preserve"><value>Що показує</value></data>
+  <data name="App_Rec_Games" xml:space="preserve"><value>Ігор у бібліотеці</value></data>
+  <data name="App_Rec_Matches" xml:space="preserve"><value>Матчів збережено за 90 днів</value></data>
+  <data name="App_Rec_Accounts" xml:space="preserve"><value>Ігрові акаунти</value></data>
+  <data name="App_Rec_NoAccounts" xml:space="preserve"><value>Ігрових акаунтів не додано.</value></data>
+  <data name="App_Rec_Main" xml:space="preserve"><value>Основний</value></data>
+  <data name="App_Rec_Verified" xml:space="preserve"><value>Підтверджений</value></data>
+  <data name="App_Rec_NotVerified" xml:space="preserve"><value>Не підтверджений</value></data>
+  <data name="App_Rec_StatsShown" xml:space="preserve"><value>Статистику показано</value></data>
+  <data name="App_Rec_StatsHidden" xml:space="preserve"><value>Статистику приховано</value></data>
+  <data name="App_Rec_LinkedAt" xml:space="preserve"><value>Додано {0}</value></data>
+  <data name="App_Rec_ImportedAt" xml:space="preserve"><value>ігри прочитано {0}</value></data>
+  <data name="App_Rec_DiscordSteam" xml:space="preserve"><value>Steam, під’єднаний у Discord: {0}</value></data>
+  <data name="App_Rec_Stats" xml:space="preserve"><value>Читання статистики</value></data>
+  <data name="App_Rec_StatsLead" xml:space="preserve"><value>Що кожен сайт відповів востаннє.</value></data>
+  <data name="App_Rec_NoStats" xml:space="preserve"><value>Нічого не прочитано: статистикою не діляться, або вона ще в черзі.</value></data>
+  <data name="App_Rec_Ok" xml:space="preserve"><value>Гаразд</value></data>
+  <data name="App_Rec_Private" xml:space="preserve"><value>Приватний</value></data>
+  <data name="App_Rec_NoAccount" xml:space="preserve"><value>Акаунта немає</value></data>
+  <data name="App_Rec_Failed" xml:space="preserve"><value>Помилка</value></data>
+  <data name="App_Rec_Tried" xml:space="preserve"><value>перевірено {0}</value></data>
+  <data name="App_Rec_Worked" xml:space="preserve"><value>вдалося {0}</value></data>
+  <data name="App_Rec_OldNumbers" xml:space="preserve"><value>Показано старі числа</value></data>
+  <data name="App_Rec_Played" xml:space="preserve"><value>У що грали за 7 днів</value></data>
+  <data name="App_Rec_NotPlayed" xml:space="preserve"><value>Ігор не записано.</value></data>
+  <data name="App_Rec_Now" xml:space="preserve"><value>Зараз</value></data>
+  <data name="App_Rec_Organizer" xml:space="preserve"><value>Організатор</value></data>
+  <data name="App_Rec_Member" xml:space="preserve"><value>Учасник</value></data>
+  <data name="App_Rec_Invited" xml:space="preserve"><value>Запрошений</value></data>
+  <data name="App_Rec_Asked" xml:space="preserve"><value>Просить прийняти</value></data>
+  <data name="App_Rec_Tells" xml:space="preserve"><value>розповідає, у що грає</value></data>
+  <data name="App_Rec_Hears" xml:space="preserve"><value>дізнається, у що грають інші</value></data>
+  <data name="App_Rec_NoGroups" xml:space="preserve"><value>Не в жодній групі.</value></data>
+  <data name="App_Rec_NoHours" xml:space="preserve"><value>Щотижневих годин не вказано.</value></data>
+  <data name="App_Rec_AllDay" xml:space="preserve"><value>увесь день</value></data>
+  <data name="App_Rec_Dates" xml:space="preserve"><value>Години на окремі дати</value></data>
+  <data name="App_Rec_Quiet" xml:space="preserve"><value>Не турбувати</value></data>
+  <data name="App_Rec_QuietCount" xml:space="preserve"><value>Щотижня: {0} · дат: {1}</value></data>
+  <data name="App_Rec_QuietUntil" xml:space="preserve"><value>Тиша до</value></data>
+  <data name="App_Rec_Held" xml:space="preserve"><value>Повідомлень чекає на кінець тиші</value></data>
+  <data name="App_Rec_Activity" xml:space="preserve"><value>Активність і голосові</value></data>
+  <data name="App_Rec_Month" xml:space="preserve"><value>Останні 30 днів</value></data>
+  <data name="App_Rec_AllTime" xml:space="preserve"><value>За весь час</value></data>
+  <data name="App_Rec_LastSeen" xml:space="preserve"><value>Востаннє тут</value></data>
+  <data name="App_Rec_LastVoice" xml:space="preserve"><value>Востаннє в голосовому</value></data>
+  <data name="App_Rec_Messages" xml:space="preserve"><value>повідомлень: {0}</value></data>
+  <data name="App_Rec_Muted" xml:space="preserve"><value>{0} без мікрофона</value></data>
+  <data name="App_Rec_Habits" xml:space="preserve"><value>Звички в голосових</value></data>
+  <data name="App_Rec_HabitsSteady" xml:space="preserve"><value>Регулярні: {1} год за {0} дн.</value></data>
+  <data name="App_Rec_HabitsNot" xml:space="preserve"><value>Ще не регулярні: {1} год за {0} дн.</value></data>
+  <data name="App_Rec_Suggested" xml:space="preserve"><value>Години запропоновано</value></data>
+  <data name="App_Rec_Answered" xml:space="preserve"><value>відповідь {0}</value></data>
+  <data name="App_Rec_Work" xml:space="preserve"><value>Працює в голосовому</value></data>
+  <data name="App_Rec_Property" xml:space="preserve"><value>Монети та інвентар</value></data>
+  <data name="App_Rec_Coins" xml:space="preserve"><value>Монет: {0}</value></data>
+  <data name="App_Rec_Bets" xml:space="preserve"><value>Відкриті ставки</value></data>
+  <data name="App_Rec_NoBets" xml:space="preserve"><value>Відкритих ставок немає.</value></data>
+  <data name="App_Rec_Inventories" xml:space="preserve"><value>Прочитані інвентарі</value></data>
+  <data name="App_Rec_NoInventories" xml:space="preserve"><value>Інвентар ще не читали.</value></data>
+  <data name="App_Rec_Items" xml:space="preserve"><value>предметів: {0}</value></data>
+  <data name="App_Rec_SharesValue" xml:space="preserve"><value>Показує, скільки коштує інвентар</value></data>
+  <data name="App_Rec_SharesValueHint" xml:space="preserve"><value>Інші бачать це у списку учасників.</value></data>
+  <data name="App_Rec_Currency" xml:space="preserve"><value>Валюта цін</value></data>
+  <data name="App_Mbr_TemporaryNow" xml:space="preserve"><value>Тимчасовий учасник не може бути постійним. Спершу залиште його на сервері.</value></data>
+  <data name="App_Mbr_Lead" xml:space="preserve"><value>Хто приєднався й чекає на ваше рішення, хто постійний, і тимчасові гості.</value></data>
+  <data name="App_Mbr_Queue" xml:space="preserve"><value>Чекають</value></data>
+  <data name="App_Mbr_Regulars" xml:space="preserve"><value>Постійні</value></data>
+  <data name="App_Mbr_Members" xml:space="preserve"><value>Учасники</value></data>
+  <data name="App_Mbr_Guests" xml:space="preserve"><value>Тимчасові</value></data>
+  <data name="App_Mbr_QueueHint" xml:space="preserve"><value>Кожен, хто приєднується, спершу потрапляє сюди. Залиште тих, хто буде надовго. Тимчасових буде видалено, коли вони вийдуть із голосового, і їх ніде не рахують.</value></data>
+  <data name="App_Mbr_QueueOff" xml:space="preserve"><value>Чергу вимкнено в налаштуваннях бота, тому нових людей сюди не додають.</value></data>
+  <data name="App_Mbr_NoKick" xml:space="preserve"><value>HappyMix не має дозволу «Виганяти учасників», тому нікого не може видалити.</value></data>
+  <data name="App_Mbr_QueueEmpty" xml:space="preserve"><value>Ніхто не чекає</value></data>
+  <data name="App_Mbr_QueueEmptyBody" xml:space="preserve"><value>Нові люди з’являться тут, щойно приєднаються.</value></data>
+  <data name="App_Mbr_JoinedAt" xml:space="preserve"><value>Приєднався(-лась) {0}</value></data>
+  <data name="App_Mbr_InVoice" xml:space="preserve"><value>У голосовому</value></data>
+  <data name="App_Mbr_WasTemporary" xml:space="preserve"><value>Уже був(-ла) тимчасовим</value></data>
+  <data name="App_Mbr_Keep" xml:space="preserve"><value>Залишити</value></data>
+  <data name="App_Mbr_MakeTemporary" xml:space="preserve"><value>Тимчасовий</value></data>
+  <data name="App_Mbr_TemporaryAsk" xml:space="preserve"><value>Зробити {0} тимчасовим?</value></data>
+  <data name="App_Mbr_TemporaryBody" xml:space="preserve"><value>Зараз не в голосовому, тож їх буде видалено із сервера відразу. Їхню активність буде стерто. Повернутися можна за запрошенням.</value></data>
+  <data name="App_Mbr_TemporaryVoiceBody" xml:space="preserve"><value>Зараз у голосовому. Їх буде видалено із сервера, щойно вони вийдуть, а їхню активність стерто.</value></data>
+  <data name="App_Mbr_Kept" xml:space="preserve"><value>{0} залишається на сервері.</value></data>
+  <data name="App_Mbr_WasRemoved" xml:space="preserve"><value>{0} видалено із сервера.</value></data>
+  <data name="App_Mbr_WillRemove" xml:space="preserve"><value>{0} буде видалено після виходу з голосового.</value></data>
+  <data name="App_Mbr_CantRemove" xml:space="preserve"><value>{0} не вдалося видалити. HappyMix потрібен дозвіл «Виганяти учасників» і роль, вища за їхню.</value></data>
+  <data name="App_Mbr_Stale" xml:space="preserve"><value>Щодо {0} уже вирішили, або людина вийшла.</value></data>
+  <data name="App_Mbr_RegularsHint" xml:space="preserve"><value>Основа сервера. Навколо їхнього фото золоте кільце.</value></data>
+  <data name="App_Mbr_RegularsSettings" xml:space="preserve"><value>Виберіть, що дає статус постійного</value></data>
+  <data name="App_Mbr_NoRegulars" xml:space="preserve"><value>Постійних ще немає</value></data>
+  <data name="App_Mbr_NoRegularsBody" xml:space="preserve"><value>Позначте їх на вкладці «Учасники».</value></data>
+  <data name="App_Mbr_MarkedBy" xml:space="preserve"><value>Позначив(-ла) {0}, {1}</value></data>
+  <data name="App_Mbr_Mark" xml:space="preserve"><value>Зробити постійним</value></data>
+  <data name="App_Mbr_Unmark" xml:space="preserve"><value>Більше не постійний</value></data>
+  <data name="App_Mbr_Made" xml:space="preserve"><value>{0} тепер серед постійних.</value></data>
+  <data name="App_Mbr_Unmade" xml:space="preserve"><value>{0} більше не серед постійних.</value></data>
+  <data name="App_Mbr_MembersHint" xml:space="preserve"><value>Усі, хто залишається на сервері й не є постійним.</value></data>
+  <data name="App_Mbr_GuestsHint" xml:space="preserve"><value>Гості на один вечір і ті, хто вже пішов. Їх не рахують у жодній статистиці.</value></data>
+  <data name="App_Mbr_NoGuests" xml:space="preserve"><value>Тимчасових учасників ще немає</value></data>
+  <data name="App_Mbr_StateGuest" xml:space="preserve"><value>Гість, ще не був(-ла) в голосовому</value></data>
+  <data name="App_Mbr_StateLeaving" xml:space="preserve"><value>Піде після голосового</value></data>
+  <data name="App_Mbr_StateFailed" xml:space="preserve"><value>Не вдалося видалити</value></data>
+  <data name="App_Mbr_StateRemoved" xml:space="preserve"><value>Видалено</value></data>
+  <data name="App_Mbr_StateLeft" xml:space="preserve"><value>Вийшов(-ла)</value></data>
+  <data name="App_Mbr_DecidedAt" xml:space="preserve"><value>тимчасовий з {0}</value></data>
+  <data name="App_Mbr_GoneAt" xml:space="preserve"><value>пішов(-ла) {0}</value></data>
+  <data name="App_Mbr_RemoveNow" xml:space="preserve"><value>Видалити зараз</value></data>
+  <data name="App_Mbr_RemoveAsk" xml:space="preserve"><value>Видалити {0} із сервера?</value></data>
+  <data name="App_Mbr_RemoveBody" xml:space="preserve"><value>Людина вийде відразу, навіть посеред розмови. Повернутися можна за запрошенням.</value></data>
+  <data name="App_Mbr_InviteTitle" xml:space="preserve"><value>Посилання для гостей</value></data>
+  <data name="App_Mbr_InviteHint" xml:space="preserve"><value>Хто приєднається за ним, відразу стане тимчасовим і омине чергу. Його буде видалено після того, як він побуває в голосовому й вийде.</value></data>
+  <data name="App_Mbr_InviteChannel" xml:space="preserve"><value>Канал</value></data>
+  <data name="App_Mbr_InviteUses" xml:space="preserve"><value>На скількох</value></data>
+  <data name="App_Mbr_InviteHours" xml:space="preserve"><value>Діє</value></data>
+  <data name="App_Mbr_InviteMake" xml:space="preserve"><value>Створити посилання</value></data>
+  <data name="App_Mbr_NoLimit" xml:space="preserve"><value>Без обмежень</value></data>
+  <data name="App_Mbr_VoiceChannel" xml:space="preserve"><value>{0} (голосовий)</value></data>
+  <data name="App_Mbr_LinkMade" xml:space="preserve"><value>Посилання готове, воно нижче.</value></data>
+  <data name="App_Mbr_CopyLink" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="App_Mbr_LinkCopied" xml:space="preserve"><value>Посилання скопійовано.</value></data>
+  <data name="App_Mbr_LinkNotCopied" xml:space="preserve"><value>Браузер не дав скопіювати. Виділіть посилання й скопіюйте його.</value></data>
+  <data name="App_Mbr_UsedOf" xml:space="preserve"><value>використано {0} із {1}</value></data>
+  <data name="App_Mbr_Used" xml:space="preserve"><value>використано: {0}</value></data>
+  <data name="App_Mbr_Until" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Mbr_NeedsManage" xml:space="preserve"><value>HappyMix потрібен дозвіл «Керувати сервером», щоб бачити, за яким запрошенням хтось прийшов.</value></data>
+  <data name="App_Mbr_NeedsCreate" xml:space="preserve"><value>HappyMix потрібен дозвіл «Створити запрошення» хоча б в одному каналі.</value></data>
+  <data name="App_Act_Lead" xml:space="preserve"><value>Хто буває в голосових і чатах, якими каналами користуються, і прибирання зайвого.</value></data>
+  <data name="App_Act_Overview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="App_Act_Members" xml:space="preserve"><value>Учасники</value></data>
+  <data name="App_Act_Channels" xml:space="preserve"><value>Канали</value></data>
+  <data name="App_Act_Cleanup" xml:space="preserve"><value>Прибирання</value></data>
+  <data name="App_Act_Period" xml:space="preserve"><value>Період</value></data>
+  <data name="App_Act_Period_7" xml:space="preserve"><value>7 днів</value></data>
+  <data name="App_Act_Period_30" xml:space="preserve"><value>30 днів</value></data>
+  <data name="App_Act_Period_90" xml:space="preserve"><value>90 днів</value></data>
+  <data name="App_Act_Period_all" xml:space="preserve"><value>Весь час</value></data>
+  <data name="App_Act_NoList" xml:space="preserve"><value>Discord не дав повного списку учасників. Увімкніть для бота Server Members Intent.</value></data>
+  <data name="App_Act_Since" xml:space="preserve"><value>Рахуємо з {0}.</value></data>
+  <data name="App_Act_NotStarted" xml:space="preserve"><value>Підрахунок почнеться, коли бот буде в мережі на цьому сервері.</value></data>
+  <data name="App_Act_ActiveMembers" xml:space="preserve"><value>Активні учасники</value></data>
+  <data name="App_Act_ActiveChannels" xml:space="preserve"><value>Використовувані канали</value></data>
+  <data name="App_Act_Of" xml:space="preserve"><value>{0} із {1}</value></data>
+  <data name="App_Act_VoiceTime" xml:space="preserve"><value>Час у голосових</value></data>
+  <data name="App_Act_MutedShare" xml:space="preserve"><value>{0} з вимкненим мікрофоном</value></data>
+  <data name="App_Act_Messages" xml:space="preserve"><value>Повідомлення</value></data>
+  <data name="App_Act_Unmuted" xml:space="preserve"><value>Мікрофон увімкнено</value></data>
+  <data name="App_Act_Muted" xml:space="preserve"><value>Мікрофон вимкнено</value></data>
+  <data name="App_Act_ByMembers" xml:space="preserve"><value>Від учасників</value></data>
+  <data name="App_Act_ByBots" xml:space="preserve"><value>Від ботів</value></data>
+  <data name="App_Act_Total" xml:space="preserve"><value>Разом: {0} · у середньому {1} на день</value></data>
+  <data name="App_Act_People" xml:space="preserve"><value>людей: {0}</value></data>
+  <data name="App_Act_TopMembers" xml:space="preserve"><value>Найбільше в голосових</value></data>
+  <data name="App_Act_TopWriters" xml:space="preserve"><value>Пишуть найбільше</value></data>
+  <data name="App_Act_TopVoice" xml:space="preserve"><value>Найживіші голосові канали</value></data>
+  <data name="App_Act_TopChannels" xml:space="preserve"><value>Найживіші чати</value></data>
+  <data name="App_Act_SeeAll" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Act_Nothing" xml:space="preserve"><value>За цей період активності немає.</value></data>
+  <data name="App_Act_Bot" xml:space="preserve"><value>Бот</value></data>
+  <data name="App_Act_InVoiceTime" xml:space="preserve"><value>{0} у голосових</value></data>
+  <data name="App_Act_Seen" xml:space="preserve"><value>остання активність {0}</value></data>
+  <data name="App_Act_NeverSeen" xml:space="preserve"><value>жодної активності</value></data>
+  <data name="App_Act_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Act_By_voice" xml:space="preserve"><value>Голосові</value></data>
+  <data name="App_Act_By_messages" xml:space="preserve"><value>Повідомлення</value></data>
+  <data name="App_Act_By_lastSeen" xml:space="preserve"><value>Остання активність</value></data>
+  <data name="App_Act_By_name" xml:space="preserve"><value>Ім’я</value></data>
+  <data name="App_Act_Search" xml:space="preserve"><value>Знайти за назвою</value></data>
+  <data name="App_Act_NotFound" xml:space="preserve"><value>Нічого не знайдено.</value></data>
+  <data name="App_Act_More" xml:space="preserve"><value>Показати ще</value></data>
+  <data name="App_Act_IdleFor" xml:space="preserve"><value>Без активності</value></data>
+  <data name="App_Act_TooShort" xml:space="preserve"><value>Ми рахуємо менше ніж {0}, тож «жодної активності» може означати лише «ще не бачили». Перевірте уважно, перш ніж щось видаляти.</value></data>
+  <data name="App_Act_IdleMembers" xml:space="preserve"><value>Неактивні учасники</value></data>
+  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Ботів, власника й адміністраторів тут ніколи немає.</value></data>
+  <data name="App_Act_IdleChannels" xml:space="preserve"><value>Тихі канали</value></data>
+  <data name="App_Act_IdleChannelsHint" xml:space="preserve"><value>Каналів, потрібних серверу (правила, системний, AFK, оновлення), тут ніколи немає.</value></data>
+  <data name="App_Act_JoinedAt" xml:space="preserve"><value>на сервері з {0}</value></data>
+  <data name="App_Act_CreatedAt" xml:space="preserve"><value>створено {0}</value></data>
+  <data name="App_Act_NobodyIdle" xml:space="preserve"><value>Тут нічого прибирати.</value></data>
+  <data name="App_Act_ChooseAll" xml:space="preserve"><value>Вибрати все</value></data>
+  <data name="App_Act_NoneChosen" xml:space="preserve"><value>Нічого не вибрано</value></data>
+  <data name="App_Act_ChooseFirst" xml:space="preserve"><value>Вибрати перші {0}</value></data>
+  <data name="App_Act_RemoveMembers_one" xml:space="preserve"><value>Видалити {0} учасника</value></data>
+  <data name="App_Act_RemoveMembers_few" xml:space="preserve"><value>Видалити {0} учасників</value></data>
+  <data name="App_Act_RemoveMembers_many" xml:space="preserve"><value>Видалити {0} учасників</value></data>
+  <data name="App_Act_RemoveMembers_other" xml:space="preserve"><value>Видалити {0} учасників</value></data>
+  <data name="App_Act_RemoveMembersBody" xml:space="preserve"><value>Вони зможуть повернутися за запрошенням, але втратять ролі.</value></data>
+  <data name="App_Act_DeleteChannels_one" xml:space="preserve"><value>Видалити {0} канал</value></data>
+  <data name="App_Act_DeleteChannels_few" xml:space="preserve"><value>Видалити {0} канали</value></data>
+  <data name="App_Act_DeleteChannels_many" xml:space="preserve"><value>Видалити {0} каналів</value></data>
+  <data name="App_Act_DeleteChannels_other" xml:space="preserve"><value>Видалити {0} каналів</value></data>
+  <data name="App_Act_DeleteChannelsBody" xml:space="preserve"><value>Усі повідомлення в них теж буде видалено. Скасувати це не можна.</value></data>
+  <data name="App_Act_MembersRemoved_one" xml:space="preserve"><value>Видалено {0} учасника.</value></data>
+  <data name="App_Act_MembersRemoved_few" xml:space="preserve"><value>Видалено {0} учасників.</value></data>
+  <data name="App_Act_MembersRemoved_many" xml:space="preserve"><value>Видалено {0} учасників.</value></data>
+  <data name="App_Act_MembersRemoved_other" xml:space="preserve"><value>Видалено {0} учасників.</value></data>
+  <data name="App_Act_ChannelsDeleted_one" xml:space="preserve"><value>Видалено {0} канал.</value></data>
+  <data name="App_Act_ChannelsDeleted_few" xml:space="preserve"><value>Видалено {0} канали.</value></data>
+  <data name="App_Act_ChannelsDeleted_many" xml:space="preserve"><value>Видалено {0} каналів.</value></data>
+  <data name="App_Act_ChannelsDeleted_other" xml:space="preserve"><value>Видалено {0} каналів.</value></data>
+  <data name="App_Act_Skipped" xml:space="preserve"><value>Пропущено: {0}. Вони знову активні, захищені, або HappyMix не має дозволу.</value></data>
+  <data name="App_Lnk_Lead" xml:space="preserve"><value>Об’єднайте два акаунти Discord однієї людини, щоб групи, години й статистика були спільними.</value></data>
+  <data name="App_Lnk_New" xml:space="preserve"><value>Пов’язати два акаунти</value></data>
+  <data name="App_Lnk_None" xml:space="preserve"><value>Пов’язаних акаунтів ще немає</value></data>
+  <data name="App_Lnk_NoneBody" xml:space="preserve"><value>Пов’яжіть два тут, або учасники зроблять це самі на сторінці «Мої акаунти».</value></data>
+  <data name="App_Lnk_Main" xml:space="preserve"><value>Основний акаунт</value></data>
+  <data name="App_Lnk_Step1" xml:space="preserve"><value>1. Виберіть акаунти</value></data>
+  <data name="App_Lnk_Step2" xml:space="preserve"><value>2. Пов’язати {0} з {1}</value></data>
+  <data name="App_Lnk_MainAccount" xml:space="preserve"><value>Основний акаунт</value></data>
+  <data name="App_Lnk_MainHint" xml:space="preserve"><value>Усе зберігатиметься тут.</value></data>
+  <data name="App_Lnk_OtherAccount" xml:space="preserve"><value>Інший акаунт</value></data>
+  <data name="App_Lnk_OtherHint" xml:space="preserve"><value>Другий акаунт цієї людини.</value></data>
+  <data name="App_Lnk_Choose" xml:space="preserve"><value>Виберіть учасника</value></data>
+  <data name="App_Lnk_Check" xml:space="preserve"><value>Подивитися, що зміниться</value></data>
+  <data name="App_Lnk_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="App_Lnk_SharedGroups" xml:space="preserve"><value>Обидва вже в групах: {0}.</value></data>
+  <data name="App_Lnk_GroupsMove" xml:space="preserve"><value>{0} приєднується до: {1}.</value></data>
+  <data name="App_Lnk_Invitations" xml:space="preserve"><value>Запрошення стануть спільними: {0}.</value></data>
+  <data name="App_Lnk_Hours" xml:space="preserve"><value>Години перейдуть до основного акаунта: днів тижня {0}, дат {1}.</value></data>
+  <data name="App_Lnk_Duplicates" xml:space="preserve"><value>Однакові години стануть одними: {0}.</value></data>
+  <data name="App_Lnk_NoPermissions" xml:space="preserve"><value>Ролі та дозволи Discord залишаються окремими, крім ролей груп.</value></data>
+  <data name="App_Lnk_NothingLost" xml:space="preserve"><value>Без вашої згоди нічого не видаляється.</value></data>
+  <data name="App_Lnk_Conflicts" xml:space="preserve"><value>Години різняться. Чиї залишити?</value></data>
+  <data name="App_Lnk_Whose" xml:space="preserve"><value>Чиї години залишити: {0}</value></data>
+  <data name="App_Lnk_Organizer" xml:space="preserve"><value>{0} також керуватиме групами: {1}</value></data>
+  <data name="App_Lnk_Link" xml:space="preserve"><value>Пов’язати акаунти</value></data>
+  <data name="App_Lnk_Done" xml:space="preserve"><value>{0} тепер пов’язано з {1}.</value></data>
+  <data name="App_Lnk_RolesFailed" xml:space="preserve"><value>Пов’язано, але Discord не оновив ролі груп.</value></data>
+  <data name="App_Log_Lead" xml:space="preserve"><value>Що HappyMix робив на цьому сервері. Відкрийте рядок, щоб побачити більше.</value></data>
+  <data name="App_Log_File" xml:space="preserve"><value>Завантажити файлом</value></data>
+  <data name="App_Log_Level" xml:space="preserve"><value>Що показати</value></data>
+  <data name="App_Log_Show_information" xml:space="preserve"><value>Усе</value></data>
+  <data name="App_Log_Show_warning" xml:space="preserve"><value>Проблеми</value></data>
+  <data name="App_Log_Show_error" xml:space="preserve"><value>Лише помилки</value></data>
+  <data name="App_Log_Show_debug" xml:space="preserve"><value>Разом із рутиною</value></data>
+  <data name="App_Log_Area" xml:space="preserve"><value>Звідки</value></data>
+  <data name="App_Log_AllAreas" xml:space="preserve"><value>Звідусіль</value></data>
+  <data name="App_Log_Area_commands" xml:space="preserve"><value>Дії</value></data>
+  <data name="App_Log_Area_discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="App_Log_Area_jobs" xml:space="preserve"><value>За розкладом</value></data>
+  <data name="App_Log_Area_dashboard" xml:space="preserve"><value>Панель</value></data>
+  <data name="App_Log_Area_integrations" xml:space="preserve"><value>Інтеграції</value></data>
+  <data name="App_Log_Area_system" xml:space="preserve"><value>Система</value></data>
+  <data name="App_Log_Period" xml:space="preserve"><value>Коли</value></data>
+  <data name="App_Log_Period_hour" xml:space="preserve"><value>Остання година</value></data>
+  <data name="App_Log_Period_day" xml:space="preserve"><value>Останні 24 години</value></data>
+  <data name="App_Log_Period_week" xml:space="preserve"><value>Останні 7 днів</value></data>
+  <data name="App_Log_Period_all" xml:space="preserve"><value>Усе, що збережено</value></data>
+  <data name="App_Log_Search" xml:space="preserve"><value>Пошук</value></data>
+  <data name="App_Log_SearchHint" xml:space="preserve"><value>Команда, помилка, id учасника…</value></data>
+  <data name="App_Log_Live" xml:space="preserve"><value>Оновлювати саме</value></data>
+  <data name="App_Log_LiveHint" xml:space="preserve"><value>Нові рядки з’являються кожні 10 секунд.</value></data>
+  <data name="App_Log_BotWide" xml:space="preserve"><value>Також сам бот</value></data>
+  <data name="App_Log_BotWideHint" xml:space="preserve"><value>Рядки, що не належать жодному серверу. Їх бачите лише ви.</value></data>
+  <data name="App_Log_None" xml:space="preserve"><value>Тут нічого немає</value></data>
+  <data name="App_Log_NoneBody" xml:space="preserve"><value>Виберіть довший час або покажіть усе.</value></data>
+  <data name="App_Log_Older" xml:space="preserve"><value>Показати старіші</value></data>
+  <data name="App_Log_Info" xml:space="preserve"><value>Інфо</value></data>
+  <data name="App_Log_Routine" xml:space="preserve"><value>Рутина</value></data>
+  <data name="App_Log_Warning" xml:space="preserve"><value>Проблема</value></data>
+  <data name="App_Log_Error" xml:space="preserve"><value>Помилка</value></data>
+  <data name="App_Log_Source" xml:space="preserve"><value>Частина бота</value></data>
+  <data name="App_Log_User" xml:space="preserve"><value>Учасник</value></data>
+  <data name="App_Log_Scope" xml:space="preserve"><value>Стосується</value></data>
+  <data name="App_Log_ScopeBot" xml:space="preserve"><value>Усього бота</value></data>
+  <data name="App_Log_Details" xml:space="preserve"><value>Подробиці</value></data>
+  <data name="App_Log_ErrorText" xml:space="preserve"><value>Текст помилки</value></data>
+  <data name="App_Bot_Title" xml:space="preserve"><value>Налаштування бота</value></data>
+  <data name="App_Bot_Link" xml:space="preserve"><value>Для всіх серверів. Це бачите лише ви.</value></data>
+  <data name="App_Bot_Lead" xml:space="preserve"><value>Діють для всіх серверів бота. Зміни працюють відразу, без перезапуску.</value></data>
+  <data name="App_Bot_ServerLink" xml:space="preserve"><value>Налаштування цього сервера</value></data>
+  <data name="App_Cfg_community" xml:space="preserve"><value>Звичайні значення для серверів</value></data>
+  <data name="App_Cfg_logs" xml:space="preserve"><value>Журнал</value></data>
+  <data name="App_Cfg_releases" xml:space="preserve"><value>Новини про нові версії</value></data>
+  <data name="App_Cfg_community_language" xml:space="preserve"><value>Мова дописів</value></data>
+  <data name="App_Cfg_community_language_Hint" xml:space="preserve"><value>Для серверів, що не вибрали своєї.</value></data>
+  <data name="App_Cfg_community_streamLanguages" xml:space="preserve"><value>Мови трансляцій</value></data>
+  <data name="App_Cfg_community_streamLanguages_Hint" xml:space="preserve"><value>Короткі коди через кому, найкращі спершу: uk, en.</value></data>
+  <data name="App_Cfg_community_streamCountries" xml:space="preserve"><value>Країни трансляцій</value></data>
+  <data name="App_Cfg_community_streamCountries_Hint" xml:space="preserve"><value>Слова в тегах чи назві трансляції, що вказують на країну.</value></data>
+  <data name="App_Cfg_community_streamTags" xml:space="preserve"><value>Теги трансляцій</value></data>
+  <data name="App_Cfg_community_streamTags_Hint" xml:space="preserve"><value>Трансляції з цими тегами Twitch ідуть першими.</value></data>
+  <data name="App_Cfg_community_reminder" xml:space="preserve"><value>Нагадувати про події</value></data>
+  <data name="App_Cfg_community_reminder_Hint" xml:space="preserve"><value>За скільки до початку, якщо сервер чи група не вибрали свій час.</value></data>
+  <data name="App_Cfg_logs_days" xml:space="preserve"><value>Зберігати журнал</value></data>
+  <data name="App_Cfg_logs_days_Hint" xml:space="preserve"><value>Старіші рядки видаляються. Якщо зменшити, їх видалить протягом години.</value></data>
+  <data name="App_Cfg_logs_entries" xml:space="preserve"><value>Зберігати не більше</value></data>
+  <data name="App_Cfg_logs_entries_Hint" xml:space="preserve"><value>Коли рядків більше, найстаріші зникають першими.</value></data>
+  <data name="App_Cfg_Unit_entries" xml:space="preserve"><value>рядків</value></data>
+  <data name="App_Cfg_releases_server" xml:space="preserve"><value>Сервер</value></data>
+  <data name="App_Cfg_releases_server_Hint" xml:space="preserve"><value>Де бот розповідає про свої нові версії.</value></data>
+  <data name="App_Cfg_releases_channel" xml:space="preserve"><value>Канал</value></data>
+  <data name="App_Cfg_releases_channel_Hint" xml:space="preserve"><value>Про нову версію тут буде один допис.</value></data>
+  <data name="App_Cfg_releases_language" xml:space="preserve"><value>Мова</value></data>
+  <data name="App_Cfg_releases_language_Hint" xml:space="preserve"><value>Мова цих дописів.</value></data>
+  <data name="App_Cfg_NoReleases" xml:space="preserve"><value>Не публікувати</value></data>
+  <data name="App_Cfg_OnlyServer" xml:space="preserve"><value>Єдиний сервер бота</value></data>
+  <data name="App_Cfg_ServerGone" xml:space="preserve"><value>Сервер, на якому вас немає</value></data>
+  <data name="App_Cfg_SaveServerFirst" xml:space="preserve"><value>Спершу збережіть сервер, потім виберіть його канал.</value></data>
+  <data name="App_Dev_Intro" xml:space="preserve"><value>Як бот працює всередині. Це бачать лише власники бота.</value></data>
+  <data name="App_Dev_OwnersOnly" xml:space="preserve"><value>Цю сторінку можуть відкрити лише власники бота.</value></data>
+  <data name="App_Dev_Jobs" xml:space="preserve"><value>Завдання</value></data>
+  <data name="App_Dev_JobsHelp" xml:space="preserve"><value>Робота, яку бот повторює сам. Відкрийте завдання, щоб дізнатися, що воно робить, запустити його чи змінити частоту.</value></data>
+  <data name="App_Dev_Queues" xml:space="preserve"><value>Черги</value></data>
+  <data name="App_Dev_QueuesHelp" xml:space="preserve"><value>Що чекає своєї черги. Бот навмисно не поспішає, щоб інші сайти його не заблокували.</value></data>
+  <data name="App_Dev_Limits" xml:space="preserve"><value>Обмеження</value></data>
+  <data name="App_Dev_LimitsHelp" xml:space="preserve"><value>Скільки бот запитує в інших сайтів. Ці значення сталі. Відкрийте, щоб дізнатися, навіщо вони.</value></data>
+  <data name="App_Dev_EveryTime" xml:space="preserve"><value>Період: {0}</value></data>
+  <data name="App_Dev_NextIn" xml:space="preserve"><value>наступний запуск {0}</value></data>
+  <data name="App_Dev_RunningNow" xml:space="preserve"><value>Працює</value></data>
+  <data name="App_Dev_Last" xml:space="preserve"><value>Останній запуск</value></data>
+  <data name="App_Dev_Next" xml:space="preserve"><value>Наступний запуск</value></data>
+  <data name="App_Dev_NotYet" xml:space="preserve"><value>Ще не було після запуску бота</value></data>
+  <data name="App_Dev_Interval" xml:space="preserve"><value>Час між запусками</value></data>
+  <data name="App_Dev_IntervalRange" xml:space="preserve"><value>Від {0} до {1}. Зазвичай {2}.</value></data>
+  <data name="App_Dev_IntervalSaved" xml:space="preserve"><value>Збережено: {0}.</value></data>
+  <data name="App_Dev_Usual" xml:space="preserve"><value>Повернути звичайне</value></data>
+  <data name="App_Dev_Run" xml:space="preserve"><value>Запустити зараз</value></data>
+  <data name="App_Dev_Started" xml:space="preserve"><value>Запущено: {0}.</value></data>
+  <data name="App_Dev_Prices" xml:space="preserve"><value>Ціни предметів</value></data>
+  <data name="App_Dev_PricesHint" xml:space="preserve"><value>Ціни скінів і предметів беруться з ринку Steam. Спершу предмети зі сповіщенням про ціну, потім нові, далі найстаріші ціни. Предметів із ціною зараз: {0}.</value></data>
+  <data name="App_Dev_Inventories" xml:space="preserve"><value>Інвентарі</value></data>
+  <data name="App_Dev_InventoriesHint" xml:space="preserve"><value>Які інвентарі Steam буде прочитано далі. Приватний спробують пізніше.</value></data>
+  <data name="App_Dev_QueueEmpty" xml:space="preserve"><value>Нічого не чекає</value></data>
+  <data name="App_Dev_QueuePace" xml:space="preserve"><value>По {0} за раз, період: {1}. На все приблизно {2}.</value></data>
+  <data name="App_Dev_ForAlert" xml:space="preserve"><value>Сповіщення про ціну</value></data>
+  <data name="App_Dev_NewItem" xml:space="preserve"><value>Новий</value></data>
+  <data name="App_Dev_OldPrice" xml:space="preserve"><value>Стара ціна</value></data>
+  <data name="App_Dev_NeverChecked" xml:space="preserve"><value>ще не перевіряли</value></data>
+  <data name="App_Dev_First" xml:space="preserve"><value>Показано перші {0}.</value></data>
+  <data name="App_Dev_BetsWaiting" xml:space="preserve"><value>Ставки до виплати</value></data>
+  <data name="App_Dev_BetsNone" xml:space="preserve"><value>Відкритих ставок немає</value></data>
+  <data name="App_Dev_BetsHintShort" xml:space="preserve"><value>Матчі, на які поставили</value></data>
+  <data name="App_Dev_BetsHint" xml:space="preserve"><value>Виплата після завершення матчу. Якщо його скасовано або він не завершився за 3 дні від початку, усі отримають монети назад.</value></data>
+  <data name="App_Dev_BetsPeople" xml:space="preserve"><value>ставок: {0} · людей: {1}</value></data>
+  <data name="App_Dev_SeriesStarted" xml:space="preserve"><value>Почався</value></data>
+  <data name="App_Job_synchronize_esports_matches" xml:space="preserve"><value>Оновлення матчів</value></data>
+  <data name="App_Job_synchronize_esports_matches_Hint" xml:space="preserve"><value>Отримує розклад і рахунок матчів CS2 та Dota 2, публікує нагадування й результати.</value></data>
+  <data name="App_Job_dispatch_event_messages" xml:space="preserve"><value>Повідомлення про події</value></data>
+  <data name="App_Job_dispatch_event_messages_Hint" xml:space="preserve"><value>Надсилає людям запрошення та зміни подій, до 20 за раз. Що не вдалося, пробує знову.</value></data>
+  <data name="App_Job_publish_event_channels" xml:space="preserve"><value>Дописи про події в каналах</value></data>
+  <data name="App_Job_publish_event_channels_Hint" xml:space="preserve"><value>Публікує нагадування перед подіями та новини про заплановані й скасовані.</value></data>
+  <data name="App_Job_publish_polls" xml:space="preserve"><value>Голосування</value></data>
+  <data name="App_Job_publish_polls_Hint" xml:space="preserve"><value>Публікує голосування, які не вдалося опублікувати раніше, і показує результат, коли час вийшов.</value></data>
+  <data name="App_Job_release_held_messages" xml:space="preserve"><value>Повідомлення після тиші</value></data>
+  <data name="App_Job_release_held_messages_Hint" xml:space="preserve"><value>Надсилає повідомлення, що чекали, поки людина просила не турбувати.</value></data>
+  <data name="App_Job_send_birthday_alerts" xml:space="preserve"><value>Повідомлення про дні народження</value></data>
+  <data name="App_Job_send_birthday_alerts_Hint" xml:space="preserve"><value>Повідомляє учасників про дні народження, якщо вони цього просили.</value></data>
+  <data name="App_Job_sync_steam_playing" xml:space="preserve"><value>Хто грає, зі Steam</value></data>
+  <data name="App_Job_sync_steam_playing_Hint" xml:space="preserve"><value>Запитує в Steam, у що зараз грають учасники з підтвердженим акаунтом, які цим діляться.</value></data>
+  <data name="App_Job_sweep_playing" xml:space="preserve"><value>Завершені ігри</value></data>
+  <data name="App_Job_sweep_playing_Hint" xml:space="preserve"><value>Перевіряє, хто ще грає, і завершує ігри, яких давно ніхто не підтверджував.</value></data>
+  <data name="App_Job_refresh_game_stats" xml:space="preserve"><value>Ігрова статистика</value></data>
+  <data name="App_Job_refresh_game_stats_Hint" xml:space="preserve"><value>Знову читає ранги й числа тих, хто ділиться статистикою, найстаріші першими.</value></data>
+  <data name="App_Job_refresh_matches" xml:space="preserve"><value>Спільні матчі</value></data>
+  <data name="App_Job_refresh_matches_Hint" xml:space="preserve"><value>Читає останні матчі учасників і публікує ігри, у які вони грали разом.</value></data>
+  <data name="App_Job_steam_inventory" xml:space="preserve"><value>Інвентарі та ціни</value></data>
+  <data name="App_Job_steam_inventory_Hint" xml:space="preserve"><value>Читає кілька інвентарів і цін Steam, зберігає сьогоднішню вартість і надсилає сповіщення про ціни. Дивіться черги.</value></data>
+  <data name="App_Job_coins" xml:space="preserve"><value>Монети</value></data>
+  <data name="App_Job_coins_Hint" xml:space="preserve"><value>Нараховує монети за активність, бере оренду за ролі, вирішує оскарження й виплачує ставки.</value></data>
+  <data name="App_Job_award_weekly_titles" xml:space="preserve"><value>Титули тижня</value></data>
+  <data name="App_Job_award_weekly_titles_Hint" xml:space="preserve"><value>Дає титули лідерам тижня в неділю ввечері, з 23:00.</value></data>
+  <data name="App_Job_post_weekly_digests" xml:space="preserve"><value>Підсумок тижня</value></data>
+  <data name="App_Job_post_weekly_digests_Hint" xml:space="preserve"><value>У понеділок з 10:00 публікує спільні ігри минулого тижня там, де це ввімкнено.</value></data>
+  <data name="App_Job_post_esports_weeks" xml:space="preserve"><value>Тиждень кіберспорту</value></data>
+  <data name="App_Job_post_esports_weeks_Hint" xml:space="preserve"><value>Публікує матчі тижня у вибраний сервером день, з 10:00.</value></data>
+  <data name="App_Job_post_dota_meta" xml:space="preserve"><value>Мета Dota 2</value></data>
+  <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Публікує, які герої зараз сильні, там, де сервер цього просив.</value></data>
+  <data name="App_Job_publish_game_news" xml:space="preserve"><value>Новини ігор</value></data>
+  <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Шукає новини про ігри, за якими стежать, і публікує їх.</value></data>
+  <data name="App_Job_watch_releases" xml:space="preserve"><value>Нові серії</value></data>
+  <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Перевіряє серіали й фільми зі списків і повідомляє, коли щось вийшло.</value></data>
+  <data name="App_Job_check_clips" xml:space="preserve"><value>Посилання на кліпи</value></data>
+  <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Перевіряє кожен кліп приблизно раз на день і ховає ті, яких уже немає.</value></data>
+  <data name="App_Job_voice_habits" xml:space="preserve"><value>Звички в голосових</value></data>
+  <data name="App_Job_voice_habits_Hint" xml:space="preserve"><value>Пропонує вільні години тим, чиї години не збігаються з часом у голосових, і видаляє старі дані.</value></data>
+  <data name="App_Job_publish_release_notes" xml:space="preserve"><value>Новини про бота</value></data>
+  <data name="App_Job_publish_release_notes_Hint" xml:space="preserve"><value>Після оновлення один раз публікує, що нового.</value></data>
+  <data name="App_Lim_inventoriesPerRun" xml:space="preserve"><value>Інвентарів за раз</value></data>
+  <data name="App_Lim_inventoriesPerRun_Hint" xml:space="preserve"><value>Steam блокує адресу, яка запитує багато інвентарів одразу. Решта чекає в черзі.</value></data>
+  <data name="App_Lim_inventoryAge" xml:space="preserve"><value>Інвентар читається знову через</value></data>
+  <data name="App_Lim_inventoryAge_Hint" xml:space="preserve"><value>Предмети змінюються нечасто, тож досить {0}. Після невдалої спроби бот пробує ще раз через {1}.</value></data>
+  <data name="App_Lim_pricesPerRun" xml:space="preserve"><value>Цін за раз</value></data>
+  <data name="App_Lim_pricesPerRun_Hint" xml:space="preserve"><value>Steam дозволяє лише кілька запитів цін за хвилину, тому ціни надходять невеликими частинами.</value></data>
+  <data name="App_Lim_priceAge" xml:space="preserve"><value>Ціна перевіряється знову через</value></data>
+  <data name="App_Lim_priceAge_Hint" xml:space="preserve"><value>Ціни предметів зі сповіщенням перевіряються вже через {1}.</value></data>
+  <data name="App_Lim_picturesPerRun" xml:space="preserve"><value>Відсутніх картинок за раз</value></data>
+  <data name="App_Lim_picturesPerRun_Hint" xml:space="preserve"><value>Картинки нових предметів шукаються по кілька за раз. До того предмет має заглушку.</value></data>
+  <data name="App_Lim_ratesAge" xml:space="preserve"><value>Курси валют оновлюються через</value></data>
+  <data name="App_Lim_ratesAge_Hint" xml:space="preserve"><value>Національний банк України публікує їх раз на день.</value></data>
+  <data name="App_Lim_openDotaCalls" xml:space="preserve"><value>Запитів про Dota 2 за день</value></data>
+  <data name="App_Lim_openDotaCalls_Hint" xml:space="preserve"><value>OpenDota дає {1} безкоштовних запитів на день. Завдання можуть узяти {0}; решта — для тих, хто натискає «Оновити». З ключем такого обмеження немає.</value></data>
+  <data name="App_Lim_matchDetails" xml:space="preserve"><value>Деталей матчів за раз</value></data>
+  <data name="App_Lim_matchDetails_Hint" xml:space="preserve"><value>Повні дані матчу потребують окремого запиту. Список матчів кожного учасника читається не частіше ніж раз на {1}.</value></data>
+  <data name="App_Lim_clipsPerRun" xml:space="preserve"><value>Кліпів за раз</value></data>
+  <data name="App_Lim_clipsPerRun_Hint" xml:space="preserve"><value>Один кліп за секунду, щоб не перевантажити сайт кліпів. Той самий кліп перевіряється знову через {1}.</value></data>
+  <data name="App_Lim_seriesPerRun" xml:space="preserve"><value>Матчів до виплати за раз</value></data>
+  <data name="App_Lim_seriesPerRun_Hint" xml:space="preserve"><value>Для кожного потрібен запит про результат. Ставки на матч без результату повертаються через {1} після початку.</value></data>
+  <data name="App_Lim_liveCooldown" xml:space="preserve"><value>Між повідомленнями про одного гравця</value></data>
+  <data name="App_Lim_liveCooldown_Hint" xml:space="preserve"><value>Група дізнається, що хтось грає в гру, раз на {0}, щоб у каналах було спокійно.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>

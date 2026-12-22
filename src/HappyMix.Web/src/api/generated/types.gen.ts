@@ -4,10 +4,110 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type AccountLink = {
+    primaryId: string;
+    alternateId: string;
+    linkedAt: string;
+};
+
+export type AccountsLinked = {
+    rolesFailed: boolean;
+};
+
+export type ActiveChannel = {
+    id: string;
+    name: string;
+    kind: string;
+    category: null | string;
+    voiceSeconds: number;
+    messages: number;
+    lastSeen: null | string;
+    createdAt: string;
+    inVoice: number;
+};
+
+export type ActiveMember = {
+    userId: string;
+    voiceSeconds: number;
+    mutedSeconds: number;
+    messages: number;
+    lastSeen: null | string;
+    joinedAt: null | string;
+    isBot: boolean;
+};
+
+export type ActivityDay = {
+    day: string;
+    voiceSeconds: number;
+    messages: number;
+    people: number;
+    mutedSeconds?: number;
+    botMessages?: number;
+};
+
+export type ActivityRecord = {
+    month: null | ActivitySum;
+    allTime: null | ActivitySum;
+    lastSeen: null | string;
+    voiceFrom: null | string;
+    voiceUntil: null | string;
+};
+
+export type ActivitySum = {
+    voiceSeconds: number;
+    mutedSeconds: number;
+    messages: number;
+};
+
 export type AramSearch = {
     checked: number;
     aram: number;
     left: number;
+};
+
+export type AvailabilityRecord = {
+    weekly: Array<HoursRecord>;
+    dates: Array<DatesRecord>;
+    quietDays: number;
+    quietDates: number;
+    quietUntil: null | string;
+    held: number;
+};
+
+export type AvailabilityWindow = {
+    id: string;
+    start: string;
+    end: string;
+    tentative?: boolean;
+};
+
+export type BetRecord = {
+    team: string;
+    match: string;
+    amount: number;
+    at: string;
+};
+
+export type BotLimit = {
+    key: string;
+    value: number;
+    minutes: boolean;
+    also?: null | number;
+    alsoMinutes?: boolean;
+};
+
+export type BotQueues = {
+    refreshMinutes: number;
+    priced: number;
+    prices: WaitingPrices;
+    inventories: WaitingInventories;
+    bets: Array<WaitingSeries>;
+};
+
+export type BotSettingsPage = {
+    settings: Array<ServerSetting>;
+    servers: Array<ServerName>;
+    channels: Array<TextChannel>;
 };
 
 export type BusySpan = {
@@ -22,6 +122,22 @@ export type ChangedDates = {
     dates: number;
 };
 
+export type CleanUp = {
+    ids: Array<string>;
+    idleDays: number;
+};
+
+export type CleanupResult = {
+    removed: number;
+    skipped: number;
+};
+
+export type DatesRecord = {
+    start: string;
+    end: string;
+    maybe: boolean;
+};
+
 export type DayHours = {
     date: string;
     changed: boolean;
@@ -34,6 +150,11 @@ export type DayInput = {
 };
 
 export type DayOfWeek = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
+
+export type DiscordRole = {
+    name: string;
+    color: null | string;
+};
 
 export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
 
@@ -269,6 +390,14 @@ export type GroupPosts = {
     weekly: boolean;
 };
 
+export type GroupRecord = {
+    id: string;
+    name: string;
+    role: string;
+    tellsPlay: boolean;
+    hearsPlay: boolean;
+};
+
 export type GroupRelation = 'none' | 'invited' | 'member' | 'organizer' | 'requested';
 
 export type GroupSaved = {
@@ -352,6 +481,20 @@ export type GroupWeek = {
     days: Array<GroupDay>;
     best: Array<GroupBestTime>;
     events: Array<PlanEventDetails>;
+};
+
+export type GuestInvite = {
+    url: string;
+    channelId: string;
+    expiresAt: null | string;
+    uses: number;
+    maxUses: number;
+};
+
+export type GuestInviteInput = {
+    channelId: string;
+    uses: number;
+    hours: number;
 };
 
 export type HomeAnswer = 'waiting' | 'going' | 'organizer';
@@ -582,6 +725,7 @@ export type HomeVote = {
     voters: number;
     audience: null | number;
     inDiscord: boolean;
+    purpose: PollPurpose;
     options: Array<HomeVoteOption>;
     mine: Array<number>;
 };
@@ -616,7 +760,77 @@ export type HourSpan = {
     kind: HourKind;
 };
 
+export type HoursRecord = {
+    day: DayOfWeek;
+    start: string;
+    end: string;
+    timeZone: string;
+    maybe: boolean;
+};
+
+export type IdleChannel = {
+    id: string;
+    name: string;
+    kind: string;
+    category: null | string;
+    lastSeen: null | string;
+    createdAt: string;
+};
+
+export type IdleList = {
+    trackingSince: null | string;
+    tooShort: boolean;
+    members: Array<IdleMember>;
+    channels: Array<IdleChannel>;
+};
+
+export type IdleMember = {
+    userId: string;
+    lastSeen: null | string;
+    joinedAt: null | string;
+};
+
 export type IFormFile = Blob | File;
+
+export type InventoryChoice = {
+    currency: InventoryCurrency;
+    sharesValue: boolean;
+};
+
+export type InventoryCurrency = 'usd' | 'eur' | 'uah';
+
+export type InventoryGame = 'dota2' | 'cs2';
+
+export type InventoryRecord = {
+    steamId: string;
+    game: InventoryGame;
+    status: InventoryStatus;
+    items: number;
+    checkedAt: string;
+};
+
+export type InventoryStatus = 'ok' | 'private' | 'failed';
+
+export type InviteChannel = {
+    id: string;
+    name: string;
+    voice: boolean;
+};
+
+export type Job = {
+    name: string;
+    every: number;
+    usual: number;
+    min: number;
+    max: number;
+    previous: null | string;
+    next: null | string;
+    running: boolean;
+};
+
+export type JobInterval = {
+    minutes: null | number;
+};
 
 export type JoinRequestAnswer = {
     approve: null | boolean;
@@ -627,6 +841,62 @@ export type LanguageChoice = {
 };
 
 export type LeaderboardKind = 'voice' | 'messages' | 'games' | 'dotaWinrate';
+
+export type LinkAccounts = {
+    primaryId: string;
+    alternateId: string;
+    weekly?: null | {
+        [key: string]: ScheduleChoice;
+    };
+    windows?: null | {
+        [key: string]: ScheduleChoice;
+    };
+    acknowledge?: boolean;
+};
+
+export type LinkedAccountFamily = {
+    primaryId: string;
+    alternates: Array<AccountLink>;
+};
+
+export type LinkPreview = {
+    primaryId: string;
+    alternateId: string;
+    expiresAt: string;
+    sharedGroups: Array<string>;
+    groupsFromAlternate: Array<string>;
+    groupsFromPrimary: Array<string>;
+    organizedByAlternate: Array<string>;
+    mergedInvitations: Array<string>;
+    windowsMoved: number;
+    weeklyDaysMoved: number;
+    duplicatesMerged: number;
+    weeklyConflicts: Array<WeeklyConflict>;
+    windowConflicts: Array<WindowConflict>;
+};
+
+export type LogLine = {
+    id: number;
+    at: string;
+    level: LogSeverity;
+    area: string;
+    source: string;
+    message: string;
+    error: null | string;
+    userId: null | string;
+    botWide: boolean;
+    details: null | string;
+};
+
+export type LogLines = {
+    lines: Array<LogLine>;
+    hasMore: boolean;
+    canSeeBotWide: boolean;
+};
+
+export type LogPeriod = 'hour' | 'day' | 'week' | 'all';
+
+export type LogSeverity = 'trace' | 'debug' | 'information' | 'warning' | 'error' | 'critical';
 
 export type MediaMatch = {
     title: string;
@@ -661,6 +931,57 @@ export type MemberChoicesList = {
     readsStatuses: boolean;
 };
 
+export type MemberOnDiscord = {
+    userName: null | string;
+    joinedAt: null | string;
+    createdAt: string;
+    roles: Array<DiscordRole>;
+    voiceChannel: null | string;
+    voiceState: Array<string>;
+    status: string;
+    shows: Array<string>;
+    pending: boolean;
+    boostingSince: null | string;
+    timedOutUntil: null | string;
+    administrator: boolean;
+};
+
+export type MemberRecord = {
+    userId: string;
+    discord: MemberOnDiscord;
+    linkedAccounts: Array<string>;
+    keptUnder: string;
+    syncedAt: null | string;
+    discordSteam: null | string;
+    choices: MemberChoices;
+    hiddenGames: Array<string>;
+    games: number;
+    steam: Array<SteamRecord>;
+    riot: Array<RiotRecord>;
+    stats: Array<StatsRecord>;
+    savedMatches: number;
+    played: Array<PlayRecord>;
+    groups: Array<GroupRecord>;
+    standing: StandingRecord;
+    availability: AvailabilityRecord;
+    voice: VoiceRecord;
+    activity: ActivityRecord;
+    property: PropertyRecord;
+    canChange: boolean;
+};
+
+export type MembershipBoard = {
+    queueOn: boolean;
+    canKick: boolean;
+    canInvite: boolean;
+    channels: Array<InviteChannel>;
+    queue: Array<WaitingNewcomer>;
+    regulars: Array<RegularMark>;
+    members: Array<string>;
+    temporary: Array<TemporaryMember>;
+    invites: Array<GuestInvite>;
+};
+
 export type MyDays = {
     timeZone: string;
     today: string;
@@ -680,6 +1001,18 @@ export type NavigationCounts = {
     groups: number;
     admin: number;
     coins: null | number;
+};
+
+export type NewcomerChoice = {
+    decision: NewcomerDecision;
+};
+
+export type NewcomerDecision = 'regular' | 'temporary' | 'remove';
+
+export type NewcomerOutcome = 'kept' | 'removed' | 'waitingForVoice' | 'failed' | 'stale';
+
+export type NewcomerResult = {
+    outcome: NewcomerOutcome;
 };
 
 export type NewEvent = {
@@ -877,6 +1210,13 @@ export type PlayChoice = {
     usesDiscord: boolean;
 };
 
+export type PlayRecord = {
+    game: string;
+    source: string;
+    startedAt: string;
+    endedAt: null | string;
+};
+
 export type PollPurpose = 'choice' | 'buy' | 'play' | 'appeal';
 
 export type PollSuggestion = {
@@ -890,12 +1230,22 @@ export type PollSuggestion = {
     wanted?: number;
 };
 
+export type PriceReason = 'alert' | 'new' | 'old';
+
 export type ProblemDetails = {
     type?: null | string;
     title?: null | string;
     status?: null | number;
     detail?: null | string;
     instance?: null | string;
+};
+
+export type PropertyRecord = {
+    coins: number;
+    bets: Array<BetRecord>;
+    sharesValue: boolean;
+    currency: InventoryCurrency;
+    inventories: Array<InventoryRecord>;
 };
 
 export type QuietInput = {
@@ -919,6 +1269,34 @@ export type RecordedGame = {
     seen: string;
 };
 
+export type RegularChoice = {
+    regular: boolean;
+};
+
+export type RegularMark = {
+    userId: string;
+    markedBy: string;
+    markedAt: string;
+};
+
+export type RiotRecord = {
+    riotId: string;
+    region: string;
+    main: boolean;
+    shown: boolean;
+    linkedAt: string;
+};
+
+export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
+
+export type ServerActivity = {
+    trackingSince: null | string;
+    days: Array<ActivityDay>;
+    members: Array<ActiveMember>;
+    channels: Array<ActiveChannel>;
+    complete: boolean;
+};
+
 export type ServerDetails = {
     id: string;
     name: string;
@@ -931,6 +1309,11 @@ export type ServerDetails = {
 
 export type ServerEmoji = {
     text: string;
+    name: string;
+};
+
+export type ServerName = {
+    id: string;
     name: string;
 };
 
@@ -1041,6 +1424,14 @@ export type SoundQueued = {
     coins: number;
 };
 
+export type StandingRecord = {
+    newcomer: null | string;
+    queuedAt: null | string;
+    removedAt: null | string;
+    newcomerError: null | string;
+    regularSince: null | string;
+};
+
 export type StatCardState = 'ready' | 'notShared' | 'noAccount' | 'private' | 'waiting' | 'failed' | 'turnedOff';
 
 export type StatLink = {
@@ -1071,10 +1462,46 @@ export type StatsChoice = {
 
 export type StatsGame = 'dota2' | 'cs2' | 'lol';
 
+export type StatsRecord = {
+    game: StatsGame;
+    account: null | string;
+    status: StatsStatus;
+    hasNumbers: boolean;
+    triedAt: string;
+    succeededAt: null | string;
+    reason: null | string;
+};
+
+export type StatsStatus = 'ok' | 'noPublicData' | 'noAccount' | 'error';
+
 export type StatValue = {
     kind: StatNumber;
     value: number;
 };
+
+export type SteamRecord = {
+    steamId: string;
+    label: null | string;
+    main: boolean;
+    verified: boolean;
+    shown: boolean;
+    linkedAt: string;
+    importedAt: null | string;
+    dotaId: null | number;
+};
+
+export type TemporaryMember = {
+    userId: string;
+    name: string;
+    avatarUrl: null | string;
+    state: TemporaryState;
+    decidedAt: null | string;
+    decidedBy: null | string;
+    goneAt: null | string;
+    error: null | string;
+};
+
+export type TemporaryState = 'guest' | 'leaving' | 'failed' | 'removed' | 'left';
 
 export type TextChannel = {
     id: string;
@@ -1113,6 +1540,15 @@ export type VoiceRange = {
     end: string;
 };
 
+export type VoiceRecord = {
+    days: number;
+    hours: number;
+    steady: boolean;
+    work: Array<HoursRecord>;
+    suggestedAt: null | string;
+    answeredAt: null | string;
+};
+
 export type VoiceWork = {
     id: string;
     day: DayOfWeek;
@@ -1133,6 +1569,51 @@ export type VoteForm = {
 
 export type VoteStarted = {
     pollId: string;
+};
+
+export type WaitingInventories = {
+    count: number;
+    perRun: number;
+    first: Array<WaitingInventory>;
+};
+
+export type WaitingInventory = {
+    userId: string;
+    steamId: string;
+    game: InventoryGame;
+    status: null | InventoryStatus;
+    checkedAt: null | string;
+};
+
+export type WaitingNewcomer = {
+    userId: string;
+    name: string;
+    avatarUrl: null | string;
+    joinedAt: string;
+    inVoice: boolean;
+    wasTemporary: boolean;
+};
+
+export type WaitingPrice = {
+    name: string;
+    game: InventoryGame;
+    reason: PriceReason;
+    checkedAt: null | string;
+};
+
+export type WaitingPrices = {
+    count: number;
+    perRun: number;
+    first: Array<WaitingPrice>;
+};
+
+export type WaitingSeries = {
+    matchId: number;
+    name: string;
+    beginAt: null | string;
+    bets: number;
+    people: number;
+    staked: number;
 };
 
 export type WatchNotice = {
@@ -1191,11 +1672,291 @@ export type WeekInput = {
     days: Array<WeekdayHours>;
 };
 
+export type WeeklyAvailability = {
+    day: DayOfWeek;
+    start: string;
+    end: string;
+    timeZone: string;
+    tentative?: boolean;
+    isFullDay?: boolean;
+};
+
+export type WeeklyConflict = {
+    day: DayOfWeek;
+    primary: Array<WeeklyAvailability>;
+    alternate: Array<WeeklyAvailability>;
+};
+
+export type WindowConflict = {
+    alternate: AvailabilityWindow;
+    primary: Array<AvailabilityWindow>;
+};
+
 export type WorkInput = {
     days: Array<DayOfWeek>;
     start: string;
     end: string;
 };
+
+export type GetAccountLinksData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/account-links';
+};
+
+export type GetAccountLinksErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAccountLinksError = GetAccountLinksErrors[keyof GetAccountLinksErrors];
+
+export type GetAccountLinksResponses = {
+    /**
+     * OK
+     */
+    200: Array<LinkedAccountFamily>;
+};
+
+export type GetAccountLinksResponse = GetAccountLinksResponses[keyof GetAccountLinksResponses];
+
+export type LinkAccountsData = {
+    body: LinkAccounts;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/account-links';
+};
+
+export type LinkAccountsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type LinkAccountsError = LinkAccountsErrors[keyof LinkAccountsErrors];
+
+export type LinkAccountsResponses = {
+    /**
+     * OK
+     */
+    200: AccountsLinked;
+};
+
+export type LinkAccountsResponse = LinkAccountsResponses[keyof LinkAccountsResponses];
+
+export type PreviewAccountLinkData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        primaryId?: string;
+        alternateId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/account-links/preview';
+};
+
+export type PreviewAccountLinkErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PreviewAccountLinkError = PreviewAccountLinkErrors[keyof PreviewAccountLinkErrors];
+
+export type PreviewAccountLinkResponses = {
+    /**
+     * OK
+     */
+    200: LinkPreview;
+};
+
+export type PreviewAccountLinkResponse = PreviewAccountLinkResponses[keyof PreviewAccountLinkResponses];
+
+export type GetActivityData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        days?: number;
+    };
+    url: '/api/v1/servers/{guildId}/activity';
+};
+
+export type GetActivityErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetActivityError = GetActivityErrors[keyof GetActivityErrors];
+
+export type GetActivityResponses = {
+    /**
+     * OK
+     */
+    200: ServerActivity;
+};
+
+export type GetActivityResponse = GetActivityResponses[keyof GetActivityResponses];
+
+export type GetIdleData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        days?: number;
+    };
+    url: '/api/v1/servers/{guildId}/activity/idle';
+};
+
+export type GetIdleErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetIdleError = GetIdleErrors[keyof GetIdleErrors];
+
+export type GetIdleResponses = {
+    /**
+     * OK
+     */
+    200: IdleList;
+};
+
+export type GetIdleResponse = GetIdleResponses[keyof GetIdleResponses];
+
+export type RemoveIdleMembersData = {
+    body: CleanUp;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/activity/idle/members/remove';
+};
+
+export type RemoveIdleMembersErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveIdleMembersError = RemoveIdleMembersErrors[keyof RemoveIdleMembersErrors];
+
+export type RemoveIdleMembersResponses = {
+    /**
+     * OK
+     */
+    200: CleanupResult;
+};
+
+export type RemoveIdleMembersResponse = RemoveIdleMembersResponses[keyof RemoveIdleMembersResponses];
+
+export type DeleteIdleChannelsData = {
+    body: CleanUp;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/activity/idle/channels/delete';
+};
+
+export type DeleteIdleChannelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type DeleteIdleChannelsError = DeleteIdleChannelsErrors[keyof DeleteIdleChannelsErrors];
+
+export type DeleteIdleChannelsResponses = {
+    /**
+     * OK
+     */
+    200: CleanupResult;
+};
+
+export type DeleteIdleChannelsResponse = DeleteIdleChannelsResponses[keyof DeleteIdleChannelsResponses];
 
 export type GetMyWeekData = {
     body?: never;
@@ -1547,6 +2308,257 @@ export type RemoveWorkHoursResponses = {
      */
     204: unknown;
 };
+
+export type GetBotSettingsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/settings';
+};
+
+export type GetBotSettingsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBotSettingsError = GetBotSettingsErrors[keyof GetBotSettingsErrors];
+
+export type GetBotSettingsResponses = {
+    /**
+     * OK
+     */
+    200: BotSettingsPage;
+};
+
+export type GetBotSettingsResponse = GetBotSettingsResponses[keyof GetBotSettingsResponses];
+
+export type SaveBotSettingsData = {
+    body: SettingsChange;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/settings';
+};
+
+export type SaveBotSettingsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveBotSettingsError = SaveBotSettingsErrors[keyof SaveBotSettingsErrors];
+
+export type SaveBotSettingsResponses = {
+    /**
+     * OK
+     */
+    200: BotSettingsPage;
+};
+
+export type SaveBotSettingsResponse = SaveBotSettingsResponses[keyof SaveBotSettingsResponses];
+
+export type GetJobsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/jobs';
+};
+
+export type GetJobsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetJobsError = GetJobsErrors[keyof GetJobsErrors];
+
+export type GetJobsResponses = {
+    /**
+     * OK
+     */
+    200: Array<Job>;
+};
+
+export type GetJobsResponse = GetJobsResponses[keyof GetJobsResponses];
+
+export type RunJobData = {
+    body?: never;
+    path: {
+        guildId: string;
+        name: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/jobs/{name}/run';
+};
+
+export type RunJobErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RunJobError = RunJobErrors[keyof RunJobErrors];
+
+export type RunJobResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetJobIntervalData = {
+    body: JobInterval;
+    path: {
+        guildId: string;
+        name: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/jobs/{name}';
+};
+
+export type SetJobIntervalErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetJobIntervalError = SetJobIntervalErrors[keyof SetJobIntervalErrors];
+
+export type SetJobIntervalResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetQueuesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/queues';
+};
+
+export type GetQueuesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetQueuesError = GetQueuesErrors[keyof GetQueuesErrors];
+
+export type GetQueuesResponses = {
+    /**
+     * OK
+     */
+    200: BotQueues;
+};
+
+export type GetQueuesResponse = GetQueuesResponses[keyof GetQueuesResponses];
+
+export type GetLimitsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bot/limits';
+};
+
+export type GetLimitsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLimitsError = GetLimitsErrors[keyof GetLimitsErrors];
+
+export type GetLimitsResponses = {
+    /**
+     * OK
+     */
+    200: Array<BotLimit>;
+};
+
+export type GetLimitsResponse = GetLimitsResponses[keyof GetLimitsResponses];
 
 export type GetEventsData = {
     body?: never;
@@ -3173,6 +4185,86 @@ export type AnswerJoinRequestResponses = {
     204: unknown;
 };
 
+export type GetLogsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        level?: LogSeverity;
+        area?: string;
+        text?: string;
+        period?: LogPeriod;
+        botWide?: boolean;
+        before?: number;
+        after?: number;
+    };
+    url: '/api/v1/servers/{guildId}/logs';
+};
+
+export type GetLogsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLogsError = GetLogsErrors[keyof GetLogsErrors];
+
+export type GetLogsResponses = {
+    /**
+     * OK
+     */
+    200: LogLines;
+};
+
+export type GetLogsResponse = GetLogsResponses[keyof GetLogsResponses];
+
+export type GetLogFileData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        level?: LogSeverity;
+        area?: string;
+        text?: string;
+        period?: LogPeriod;
+        botWide?: boolean;
+    };
+    url: '/api/v1/servers/{guildId}/logs/file';
+};
+
+export type GetLogFileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: unknown;
+    /**
+     * Forbidden
+     */
+    403: unknown;
+    /**
+     * Not Found
+     */
+    404: unknown;
+};
+
+export type GetLogFileResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
 export type GetMemberChoicesData = {
     body?: never;
     path: {
@@ -3275,6 +4367,224 @@ export type SetMemberStatsResponses = {
      */
     204: unknown;
 };
+
+export type GetMemberRecordData = {
+    body?: never;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/members/{memberId}';
+};
+
+export type GetMemberRecordErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMemberRecordError = GetMemberRecordErrors[keyof GetMemberRecordErrors];
+
+export type GetMemberRecordResponses = {
+    /**
+     * OK
+     */
+    200: MemberRecord;
+};
+
+export type GetMemberRecordResponse = GetMemberRecordResponses[keyof GetMemberRecordResponses];
+
+export type SetMemberInventoryData = {
+    body: InventoryChoice;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/members/{memberId}/inventory';
+};
+
+export type SetMemberInventoryErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SetMemberInventoryError = SetMemberInventoryErrors[keyof SetMemberInventoryErrors];
+
+export type SetMemberInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetMembershipData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/membership';
+};
+
+export type GetMembershipErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMembershipError = GetMembershipErrors[keyof GetMembershipErrors];
+
+export type GetMembershipResponses = {
+    /**
+     * OK
+     */
+    200: MembershipBoard;
+};
+
+export type GetMembershipResponse = GetMembershipResponses[keyof GetMembershipResponses];
+
+export type DecideNewcomerData = {
+    body: NewcomerChoice;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/membership/newcomers/{memberId}';
+};
+
+export type DecideNewcomerErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type DecideNewcomerError = DecideNewcomerErrors[keyof DecideNewcomerErrors];
+
+export type DecideNewcomerResponses = {
+    /**
+     * OK
+     */
+    200: NewcomerResult;
+};
+
+export type DecideNewcomerResponse = DecideNewcomerResponses[keyof DecideNewcomerResponses];
+
+export type SetRegularData = {
+    body: RegularChoice;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/membership/regulars/{memberId}';
+};
+
+export type SetRegularErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetRegularError = SetRegularErrors[keyof SetRegularErrors];
+
+export type SetRegularResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type InviteGuestsData = {
+    body: GuestInviteInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/membership/invites';
+};
+
+export type InviteGuestsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type InviteGuestsError = InviteGuestsErrors[keyof InviteGuestsErrors];
+
+export type InviteGuestsResponses = {
+    /**
+     * OK
+     */
+    200: GuestInvite;
+};
+
+export type InviteGuestsResponse = InviteGuestsResponses[keyof InviteGuestsResponses];
 
 export type GetServerData = {
     body?: never;

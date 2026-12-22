@@ -3,8 +3,9 @@ import { useBlocker } from '@tanstack/react-router';
 import { type ReactNode, useId, useState } from 'react';
 import {
   createGameChannel,
-  type SettingsPage as Page,
   postEsportsWeek,
+  type ServerName,
+  type SettingsPage as ServerPage,
   type ServerSetting,
   saveSettings,
 } from '@/api/generated';
@@ -22,7 +23,20 @@ import { useServer } from '@/shell/ServerContext';
 import { Bans } from './Bans';
 import { OrderList, TeamList, TwitchList } from './GameLists';
 import { Shop } from './Shop';
-import { current, edited, example, isValid, matches, type Values } from './values';
+import {
+  beforeSave,
+  current,
+  edited,
+  example,
+  isValid,
+  matches,
+  releaseChannel,
+  releaseServer,
+  type Values,
+} from './values';
+
+/** What the controls need to know. The bot's own settings also choose among servers. */
+export type Page = ServerPage & { servers?: ServerName[] };
 
 /** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. Both games share theirs. */
 const sectionIcons: Record<string, IconName> = {
@@ -33,6 +47,9 @@ const sectionIcons: Record<string, IconName> = {
   coins: 'coin',
   soundpad: 'sound',
   esports: 'trophy',
+  community: 'groups',
+  logs: 'logs',
+  releases: 'news',
 };
 const textKey = (key: string, end = '') =>
   `Cfg_${key.replace(/^(cs2|dota2)\./, 'game.').replaceAll('.', '_')}${end}` as TextKey;
@@ -47,20 +64,52 @@ const more: Record<string, [TextKey, TextKey, string]> = {
 
 export function SettingsPage() {
   const t = useText();
-  const { queries } = useServer();
+  const { server, session, queries } = useServer();
   const query = useQuery(queries.settings);
+  const send = (changes: Values) =>
+    saveSettings({ path: { guildId: server.id }, body: { changes }, throwOnError: true });
   return (
     <>
       <header className="mb-5">
         <h1 className="text-[1.375rem]/8 font-semibold md:text-[1.75rem]/9">{t('Cfg_Title')}</h1>
         <p className="mt-1 text-text-muted">{t('Cfg_Lead')}</p>
       </header>
-      <Loaded query={query}>{(page) => <Settings page={page} />}</Loaded>
+      {session.botOwner && (
+        <AppLink
+          href={`/app/servers/${server.id}/developer/settings`}
+          className="icon-host mb-5 flex min-h-14 items-center gap-3 rounded-card border border-border bg-surface px-4 py-2.5 transition-colors duration-120 hover:border-border-hover hover:bg-hover"
+        >
+          <Icon name="code" />
+          <span className="flex-1 font-medium">
+            {t('Bot_Title')}
+            <span className="block text-small font-normal text-text-subtle">{t('Bot_Link')}</span>
+          </span>
+          <Icon name="chevron" className="-rotate-90" />
+        </AppLink>
+      )}
+      <Loaded query={query}>
+        {(page) => (
+          <Settings
+            page={page}
+            send={send}
+            refresh={[['settings'], ['details'], ['home'], ['navigation'], ['groups']]}
+          />
+        )}
+      </Loaded>
     </>
   );
 }
 
-function Settings({ page }: { page: Page }) {
+/** Settings by section, with a search and one Save for all changes. */
+export function Settings({
+  page,
+  send,
+  refresh,
+}: {
+  page: Page;
+  send: (changes: Values) => Promise<unknown>;
+  refresh: string[][];
+}) {
   const t = useText();
   const { server } = useServer();
   const [edits, setEdits] = useState<Values>({});
@@ -68,20 +117,16 @@ function Settings({ page }: { page: Page }) {
   const { settings } = page;
   const values = current(settings, edits);
   const changed = settings.filter((setting) => setting.key in edits);
-  const send = (changes: Values) =>
-    saveSettings({ path: { guildId: server.id }, body: { changes }, throwOnError: true });
   const save = useChange<Values>({
     send,
     done: () => t('Plan_Saved'),
     // Read before the page is refreshed, so these are the values from before the save.
     undo: (changes) => {
-      const before = Object.fromEntries(
-        settings.filter(({ key }) => key in changes).map(({ key, value }) => [key, value]),
-      );
+      const before = beforeSave(settings, changes);
       return () => send(before);
     },
     after: () => setEdits({}),
-    refresh: [['settings'], ['details'], ['home'], ['navigation'], ['groups']],
+    refresh,
   });
   const leaving = useBlocker({
     shouldBlockFn: () => changed.length > 0,
@@ -216,11 +261,21 @@ function Row({ page, setting, values, onChange }: RowProps) {
   const id = useId();
   const value = values[setting.key] ?? setting.value;
   const label = t(textKey(setting.key));
-  const blocked = setting.parent && values[setting.parent] !== 'true' ? setting.parent : undefined;
+  // The channels are those of the saved server.
+  const otherServer =
+    setting.key === releaseChannel &&
+    values[releaseServer] !== page.settings.find(({ key }) => key === releaseServer)?.value;
+  const blocked = otherServer
+    ? releaseServer
+    : setting.parent && values[setting.parent] !== 'true'
+      ? setting.parent
+      : undefined;
   const wrong = !blocked && !isValid(setting, value);
-  const hint = blocked
-    ? t('Cfg_NeedsParent', t(textKey(blocked)))
-    : t(textKey(setting.key, '_Hint'), example(setting.key, values) ?? '');
+  const hint = otherServer
+    ? t('Cfg_SaveServerFirst')
+    : blocked
+      ? t('Cfg_NeedsParent', t(textKey(blocked)))
+      : t(textKey(setting.key, '_Hint'), example(setting.key, values) ?? '');
   const reset = value !== setting.default && (
     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-small">
       <Badge>{t('Cfg_Changed')}</Badge>
@@ -335,7 +390,7 @@ function Control({
       return select(
         setting.choices?.map((choice) => (
           <option key={choice} value={choice}>
-            {choiceText(t, setting, choice)}
+            {choiceText(t, page, setting, choice)}
           </option>
         )),
       );
@@ -468,7 +523,11 @@ function Control({
 const languages: Record<string, string> = { en: 'English', uk: 'Українська', ru: 'Русский' };
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-function choiceText(t: T, setting: ServerSetting, choice: string) {
+function choiceText(t: T, page: Page, setting: ServerSetting, choice: string) {
+  if (setting.key === releaseServer)
+    return (
+      page.servers?.find(({ id }) => id === choice)?.name ?? t(choice === '0' ? 'Cfg_OnlyServer' : 'Cfg_ServerGone')
+    );
   if (setting.key.endsWith('.language'))
     return choice ? (languages[choice] ?? choice) : t('Cfg_LanguageUsual', languages[setting.inherited ?? ''] ?? '');
   const day = weekdays.indexOf(choice);
@@ -479,6 +538,7 @@ function choiceText(t: T, setting: ServerSetting, choice: string) {
 
 /** What happens while no channel is chosen. */
 function noChannel(t: T, page: Page, { key }: ServerSetting) {
+  if (key === releaseChannel) return t('Cfg_NoReleases');
   if (key === 'coins.penaltyChannel') return t('Cfg_NoChannel');
   if (key.endsWith('2.channel')) return t('Cfg_ServerChannel');
   if (key === 'esports.weeklyChannel') return t('Cfg_AnnouncementChannel');
@@ -492,7 +552,7 @@ function valueText(t: T, page: Page, setting: ServerSetting) {
     case 'toggle':
       return t(value === 'true' ? 'Cfg_On' : 'Cfg_Off');
     case 'choice':
-      return choiceText(t, setting, value);
+      return choiceText(t, page, setting, value);
     case 'channel':
       return noChannel(t, page, setting);
     case 'roles':

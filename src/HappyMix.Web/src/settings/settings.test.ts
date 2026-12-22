@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { ServerSetting } from '@/api/generated';
-import { current, edited, example, isValid, matches, twitchHandle } from './values';
+import { beforeSave, current, edited, example, isValid, matches, twitchHandle } from './values';
 
 const setting = (key: string, value: string, more: Partial<ServerSetting> = {}): ServerSetting => ({
   key,
@@ -67,4 +67,12 @@ test('a Twitch channel is a name or a link', () => {
   expect(twitchHandle(' https://www.twitch.tv/ESL_CS/ ')).toBe('esl_cs');
   expect(twitchHandle('shroud')).toBe('shroud');
   expect(twitchHandle('https://example.com/shroud')).toBeUndefined();
+});
+
+test('another server for release news drops the channel, and undoing brings both back', () => {
+  const settings = [setting('releases.server', '1'), setting('releases.channel', '10')];
+  const edits = edited(settings, { 'releases.channel': '11' }, 'releases.server', '2');
+  expect(edits).toEqual({ 'releases.server': '2' });
+  expect(beforeSave(settings, edits)).toEqual({ 'releases.server': '1', 'releases.channel': '10' });
+  expect(beforeSave(settings, { 'releases.channel': '11' })).toEqual({ 'releases.channel': '10' });
 });

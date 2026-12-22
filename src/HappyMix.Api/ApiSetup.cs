@@ -40,6 +40,9 @@ public static class ApiSetup
                 // Every action inherits 200; the ones that answer without a body say 204.
                 if (operation.Responses?.ContainsKey("204") == true)
                     operation.Responses.Remove("200");
+                // Values bound to a record would keep its property names.
+                foreach (var parameter in operation.Parameters?.OfType<OpenApiParameter>().Where(item => item.In == ParameterLocation.Query && item.Name is not null) ?? [])
+                    parameter.Name = JsonNamingPolicy.CamelCase.ConvertName(parameter.Name!);
                 return Task.CompletedTask;
             });
             options.AddSchemaTransformer((schema, context, _) =>

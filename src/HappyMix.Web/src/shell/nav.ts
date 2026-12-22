@@ -83,11 +83,11 @@ export const areas = (server: string): Area[] => [
     icon: 'admin',
     pages: [
       { label: 'Settings', icon: 'settings', href: `/app/servers/${server}/settings` },
-      { label: 'Activity_Title', icon: 'activity', href: `/activity/${server}` },
-      { label: 'Newcomers_Title', icon: 'newcomer', href: `/newcomers/${server}` },
-      { label: 'Page_LinkedAccounts', icon: 'links', href: `/links/${server}/admin` },
-      { label: 'Logs_Title', icon: 'logs', href: `/logs/${server}` },
-      { label: 'Dev_Title', icon: 'code', href: `/dev/${server}`, ownerOnly: true },
+      { label: 'Activity_Title', icon: 'activity', href: `${homeHref(server)}/activity` },
+      { label: 'Newcomers_Title', icon: 'newcomer', href: `${homeHref(server)}/membership` },
+      { label: 'Page_LinkedAccounts', icon: 'links', href: `${homeHref(server)}/account-links` },
+      { label: 'Logs_Title', icon: 'logs', href: `${homeHref(server)}/logs` },
+      { label: 'Dev_Title', icon: 'code', href: `${homeHref(server)}/developer`, ownerOnly: true },
     ],
   },
 ];

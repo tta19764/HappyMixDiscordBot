@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 85 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 101 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -145,7 +145,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/members/{guildId}` | GET | `DashboardMembers.Members` |  |
 | [ ] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` |  |
 | [ ] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` |  |
-| [ ] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` |  |
+| [x] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` | `PUT /api/v1/servers/{id}/membership/regulars/{memberId}` |
 | [ ] | `/soundpad/{guildId}` | GET | `DashboardSoundpad.Soundpad` |  |
 | [ ] | `/soundpad/{guildId}/call` | POST | `DashboardSoundpad.CallSoundpadBot` |  |
 | [ ] | `/soundpad/{guildId}/leave` | POST | `DashboardSoundpad.SendSoundpadBotAway` |  |
@@ -216,23 +216,23 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
-| [ ] | `/activity/{guildId}` | GET | `DashboardActivity.Activity` |  |
-| [ ] | `/activity/{guildId}/delete-channels` | POST | `DashboardActivity.DeleteInactiveChannels` |  |
-| [ ] | `/activity/{guildId}/kick` | POST | `DashboardActivity.KickInactive` |  |
-| [ ] | `/dev/{guildId}` | GET | `DashboardDev.Dev` |  |
-| [ ] | `/dev/{guildId}/jobs/{name}/run` | POST | `DashboardDev.DevRunJob` |  |
-| [ ] | `/dev/{guildId}/members/{userId}` | POST | `DashboardDev.DevMemberSettings` |  |
-| [ ] | `/links/{guildId}/admin` | GET | `DashboardLinks.AdminLinks` |  |
-| [ ] | `/links/{guildId}/admin` | POST | `DashboardLinks.SaveAdminLink` |  |
-| [ ] | `/logs/{guildId}` | GET | `DashboardLogs.Logs` |  |
-| [ ] | `/logs/{guildId}/export` | GET | `DashboardLogs.ExportLogs` |  |
-| [ ] | `/logs/{guildId}/rows` | GET | `DashboardLogs.LogRows` |  |
+| [x] | `/activity/{guildId}` | GET | `DashboardActivity.Activity` | `/app/servers/{id}/activity` |
+| [x] | `/activity/{guildId}/delete-channels` | POST | `DashboardActivity.DeleteInactiveChannels` | `POST /api/v1/servers/{id}/activity/idle/channels/delete` |
+| [x] | `/activity/{guildId}/kick` | POST | `DashboardActivity.KickInactive` | `POST /api/v1/servers/{id}/activity/idle/members/remove` |
+| [x] | `/dev/{guildId}` | GET | `DashboardDev.Dev` | `/app/servers/{id}/developer` |
+| [x] | `/dev/{guildId}/jobs/{name}/run` | POST | `DashboardDev.DevRunJob` | `POST /api/v1/servers/{id}/bot/jobs/{name}/run` |
+| [x] | `/dev/{guildId}/members/{userId}` | POST | `DashboardDev.DevMemberSettings` | `PUT /api/v1/servers/{id}/settings/members/{memberId}/inventory` |
+| [x] | `/links/{guildId}/admin` | GET | `DashboardLinks.AdminLinks` | `/app/servers/{id}/account-links` |
+| [x] | `/links/{guildId}/admin` | POST | `DashboardLinks.SaveAdminLink` | `POST /api/v1/servers/{id}/account-links` |
+| [x] | `/logs/{guildId}` | GET | `DashboardLogs.Logs` | `/app/servers/{id}/logs` |
+| [x] | `/logs/{guildId}/export` | GET | `DashboardLogs.ExportLogs` | `GET /api/v1/servers/{id}/logs/file` |
+| [x] | `/logs/{guildId}/rows` | GET | `DashboardLogs.LogRows` | `GET /api/v1/servers/{id}/logs` |
 | [ ] | `/member-settings/{guildId}` | GET | `DashboardMemberSettings.OldMemberSettings` |  |
 | [x] | `/member-settings/{guildId}/{userId}/play` | POST | `DashboardMemberSettings.SetMemberPlay` | `PUT settings/members/{memberId}/play` |
 | [x] | `/member-settings/{guildId}/{userId}/stats` | POST | `DashboardMemberSettings.SetMemberStats` | `PUT settings/members/{memberId}/stats` |
-| [ ] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` |  |
-| [ ] | `/newcomers/{guildId}/invite` | POST | `DashboardNewcomers.TemporaryInvite` |  |
-| [ ] | `/newcomers/{guildId}/{userId}/{decision}` | POST | `DashboardNewcomers.DecideNewcomer` |  |
+| [x] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` | `/app/servers/{id}/membership` |
+| [x] | `/newcomers/{guildId}/invite` | POST | `DashboardNewcomers.TemporaryInvite` | `POST /api/v1/servers/{id}/membership/invites` |
+| [x] | `/newcomers/{guildId}/{userId}/{decision}` | POST | `DashboardNewcomers.DecideNewcomer` | `POST /api/v1/servers/{id}/membership/newcomers/{memberId}` |
 | [x] | `/settings/{guildId}` | GET | `DashboardSettings.Settings` | `GET settings` |
 | [x] | `/settings/{guildId}` | POST | `DashboardSettings.SaveSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/coins` | GET | `DashboardCoins.CoinSettings` | `GET settings` |
@@ -240,7 +240,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/settings/{guildId}/coins/shop` | POST | `DashboardCoins.SaveShopRole` | `PUT settings/shop/{roleId}` |
 | [x] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` | `POST settings/esports/week` |
 | [x] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` | `GET settings/members` |
-| [ ] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` |  |
+| [x] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` | `/app/servers/{id}/settings/members/{memberId}` |
 | [x] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` | `PATCH settings` |
 | [x] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` | `GET settings/soundpad/sounds` |
 | [x] | `/settings/{guildId}/soundpad` | POST | `DashboardSoundpad.SaveSoundpadSettings` | `PATCH settings` |

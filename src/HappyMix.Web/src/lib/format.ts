@@ -28,6 +28,8 @@ export function createFormat(t: T, timeZone: string) {
   const capital = (value: string) => value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);
   const number = new Intl.NumberFormat(locale);
   const shortDate = part({ weekday: 'short', day: 'numeric', month: 'short' });
+  const date = part({ day: 'numeric', month: 'short', year: 'numeric' });
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const weekdayOf = (style: 'long' | 'short', at: Date) =>
     capital(new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(at));
 
@@ -35,8 +37,38 @@ export function createFormat(t: T, timeZone: string) {
   const daysAway = (at: string | Date, now: Date) =>
     Math.round((Date.parse(isoDay.format(new Date(at))) - Date.parse(isoDay.format(now))) / 86_400_000);
 
+  const span = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    if (hours === 0) return t('Minutes', minutes);
+    return minutes % 60 === 0
+      ? t('Hours', number.format(hours))
+      : t('HoursMinutes', number.format(hours), minutes % 60);
+  };
+
   return {
     time,
+    /** 24 Dec 2026. */
+    date,
+    /** A date and time; the year instead of the time when it is long ago. */
+    moment: (at: string | Date, now = new Date()) =>
+      Math.abs(daysAway(at, now)) > 300 ? date(at) : `${dayMonth(at)}, ${time(at)}`,
+    /** In 3 minutes, in 2 hours. */
+    ahead: (at: string | Date, now = new Date()) => {
+      const minutes = Math.max(0, Math.round((new Date(at).getTime() - now.getTime()) / minute));
+      return minutes < 90 ? relative.format(minutes, 'minute') : relative.format(Math.round(minutes / 60), 'hour');
+    },
+    /** A length of time in its largest whole unit: 7 days, 12 hours, 90 minutes. */
+    amount: (minutes: number) => {
+      const [value, unit] =
+        minutes >= 2880 && minutes % 1440 === 0
+          ? [minutes / 1440, 'day']
+          : minutes >= 60 && minutes % 60 === 0
+            ? [minutes / 60, 'hour']
+            : [minutes, 'minute'];
+      return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+    },
+    /** Seconds as 1 h 20 min. */
+    seconds: (value: number) => span(Math.floor(value / 60)),
     dayMonth,
     /** Thu, 24 Dec. */
     shortDate: (at: string | Date) => capital(shortDate(at)),
@@ -84,9 +116,7 @@ export function createFormat(t: T, timeZone: string) {
     /** 1 h 20 min. */
     duration(from: string | Date, to: string | Date = new Date()) {
       const minutes = Math.max(1, Math.floor((new Date(to).getTime() - new Date(from).getTime()) / minute));
-      const hours = Math.floor(minutes / 60);
-      if (hours === 0) return t('Minutes', minutes);
-      return minutes % 60 === 0 ? t('Hours', hours) : t('HoursMinutes', hours, minutes % 60);
+      return span(minutes);
     },
     ago(at: string | Date, now = new Date()) {
       const minutes = Math.floor((now.getTime() - new Date(at).getTime()) / minute);
@@ -94,7 +124,8 @@ export function createFormat(t: T, timeZone: string) {
       if (minutes < 60) return t('Ago_Minutes', minutes);
       const days = -daysAway(at, now);
       if (days === 0) return t('Ago_Hours', Math.floor(minutes / 60));
-      return days === 1 ? t('Ago_Yesterday') : dayMonth(at);
+      if (days === 1) return t('Ago_Yesterday');
+      return days > 300 ? date(at) : dayMonth(at);
     },
     left(until: string | Date, now = new Date()) {
       const minutes = Math.max(0, Math.floor((new Date(until).getTime() - now.getTime()) / minute));

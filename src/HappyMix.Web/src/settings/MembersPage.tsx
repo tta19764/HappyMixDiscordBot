@@ -1,24 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { type MemberChoices, type MemberChoicesList, setMemberPlay, setMemberStats } from '@/api/generated';
+import type { MemberChoices, MemberChoicesList } from '@/api/generated';
+import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Card } from '@/components/ui';
-import { Confirm, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-import { BackLink, Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
+import { BackLink, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { ChoiceToggles, StopSharing, useChoices } from './Choices';
 import { memberFilters, off, shows } from './members';
-
-const problems: Record<NonNullable<MemberChoices['problem']>, TextKey> = {
-  turnedOff: 'Mem_WhyOff',
-  discordOff: 'Mem_WhyDiscord',
-  hidden: 'Mem_WhyHidden',
-  unknown: 'Mem_WhyUnknown',
-};
 
 export function MembersPage() {
   const t = useText();
@@ -150,31 +144,10 @@ function Details({
   close: () => void;
 }) {
   const t = useText();
-  const { server, queries, person, format } = useServer();
+  const { server, person, format } = useServer();
   const [asking, setAsking] = useState(false);
   const { name } = person(member.userId);
-  const path = { guildId: server.id, memberId: member.userId };
-  const refresh = [['settings', 'members'], ['home']];
-  const replace = (change: Partial<MemberChoices>) => (list: MemberChoicesList) => ({
-    ...list,
-    members: list.members.map((item) => (item.userId === member.userId ? { ...item, ...change } : item)),
-  });
-  type Play = Pick<MemberChoices, 'showsPlay' | 'usesSteam' | 'usesDiscord'>;
-  const before: Play = { showsPlay: member.showsPlay, usesSteam: member.usesSteam, usesDiscord: member.usesDiscord };
-  const sendPlay = (body: Play) => setMemberPlay({ path, body, throwOnError: true });
-  const play = useChange<Play>({
-    send: sendPlay,
-    done: () => t('Mem_Saved', name),
-    undo: () => () => sendPlay(before),
-    show: (choice, set) => set(queries.memberChoices, replace(choice)),
-    refresh,
-  });
-  const stats = useChange<boolean>({
-    send: (shares) => setMemberStats({ path, body: { shares }, throwOnError: true }),
-    done: () => t('Mem_Saved', name),
-    show: (sharesStats, set) => set(queries.memberChoices, replace({ sharesStats })),
-    refresh,
-  });
+  const choices = useChoices(member);
   const time = (at: string) => `${format.day(at)}, ${format.time(at)}`;
   const facts: [TextKey, string][] = [
     ['Mem_DiscordShows', member.discordShows.join(', ') || t('Mem_Nothing')],
@@ -201,21 +174,7 @@ function Details({
     ['Mem_Groups', t('Mem_GroupsCount', member.tellsGroups, member.hearsGroups)],
     ['Mem_Quiet', member.quietUntil ? t('Mem_QuietUntil', time(member.quietUntil)) : t('Mem_QuietNo')],
   ];
-  if (asking)
-    return (
-      <Confirm
-        open={open}
-        close={() => setAsking(false)}
-        title={t('Mem_StatsAsk', name)}
-        action={t('Mem_StatsAction')}
-        onConfirm={() => {
-          setAsking(false);
-          stats.mutate(false);
-        }}
-      >
-        <p>{t('Mem_StatsBody')}</p>
-      </Confirm>
-    );
+  if (asking) return <StopSharing member={member} choices={choices} open={open} close={() => setAsking(false)} />;
   return (
     <Sheet
       open={open}
@@ -223,48 +182,16 @@ function Details({
       title={name}
       description={t(canChange ? 'Mem_OwnerNote' : 'Mem_ViewNote')}
       footer={
-        <a
-          href={`/settings/${server.id}/members/${member.userId}`}
-          className="flex min-h-9.5 items-center gap-3 font-medium hover:underline"
+        <AppLink
+          href={`/app/servers/${server.id}/settings/members/${member.userId}`}
+          className="flex min-h-11 items-center gap-3 rounded-control border border-border-strong px-3 font-medium transition-colors duration-120 hover:border-border-hover hover:bg-hover"
         >
-          <span className="flex-1">
-            {t('Mem_Everything')}
-            <span className="block text-small font-normal text-text-subtle">{t('Cfg_Old')}</span>
-          </span>
+          <span className="flex-1">{t('Mem_Everything')}</span>
           <Icon name="chevron" className="-rotate-90" />
-        </a>
+        </AppLink>
       }
     >
-      {member.problem && (
-        <p role="status" className="mb-3 rounded-card bg-warn-tint p-3 text-small text-warn">
-          {t(problems[member.problem])}
-        </p>
-      )}
-      <Toggle
-        label={t('Mem_Play')}
-        hint={t('Mem_PlayHint')}
-        checked={member.showsPlay}
-        disabled={!canChange}
-        onChange={(showsPlay) => play.mutate({ ...before, showsPlay })}
-      />
-      <Toggle
-        label={t('Mem_FromSteam')}
-        checked={member.usesSteam}
-        disabled={!canChange || !member.showsPlay}
-        onChange={(usesSteam) => play.mutate({ ...before, usesSteam })}
-      />
-      <Toggle
-        label={t('Mem_FromDiscord')}
-        checked={member.usesDiscord}
-        disabled={!canChange || !member.showsPlay}
-        onChange={(usesDiscord) => play.mutate({ ...before, usesDiscord })}
-      />
-      <Toggle
-        label={t('Mem_Stats')}
-        checked={member.sharesStats}
-        disabled={!canChange}
-        onChange={(shares) => (shares ? stats.mutate(true) : setAsking(true))}
-      />
+      <ChoiceToggles member={member} choices={choices} canChange={canChange} stopSharing={() => setAsking(true)} />
       <dl className="mt-3 divide-y divide-border border-border border-t">
         {facts.map(([label, value]) => (
           <div key={label} className="py-2.5">
