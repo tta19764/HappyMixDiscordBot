@@ -2123,7 +2123,11 @@
             "format": "date-time"
           },
           "inVoice": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
           },
           "games": {
             "type": "array",
@@ -2245,7 +2249,11 @@
             "type": "string"
           },
           "going": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
           },
           "repeats": {
             "type": "boolean"
@@ -3116,7 +3124,11 @@
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
           }
         }
       },

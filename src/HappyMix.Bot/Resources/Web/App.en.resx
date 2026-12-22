@@ -108,9 +108,9 @@
   <data name="App_Yours_Month" xml:space="preserve"><value>{0} W, {1} L in 30 days</value></data>
   <data name="App_Yours_Season" xml:space="preserve"><value>{0} W, {1} L this season</value></data>
   <data name="App_Yours_NoGames" xml:space="preserve"><value>No matches in 30 days</value></data>
-  <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>No level</value></data>
-  <data name="App_Yours_Elo" xml:space="preserve"><value>FACEIT, {0} Elo</value></data>
+  <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} wins</value></data>
   <data name="App_Yours_LastResults" xml:space="preserve"><value>Last matches: {0}</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>

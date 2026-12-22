@@ -341,6 +341,8 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 }
             await voiceHabits.AddMinutesAsync(minutes, stoppingToken);
         }
+        if (await SeedHomeAsync(sender, ids, people, now, stoppingToken))
+            Seeding();
         if (seeded)
             LogSeeded(logger);
     }

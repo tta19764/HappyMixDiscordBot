@@ -1,0 +1,119 @@
+/**
+ * HappyMix's own icon set, the same shapes as DashboardIcons in the bot: a 24 px grid, 1.75 px strokes, square caps and
+ * mitred joins. The second value says how that part moves on hover (see "Icon movement" in styles.css), the third its turn.
+ */
+type Move =
+  'pop' | 'lift' | 'bob' | 'tilt' | 'ring' | 'grow' | 'wave' | 'turn' | 'slide-right' | 'slide-left' | 'draw' | 'check';
+export type Shape = string | [path: string, move: Move, turn?: number];
+
+const define = <K extends string>(shapes: Record<K, Shape[]>) => shapes;
+
+export const shapes = define({
+  // Areas
+  home: [
+    ['M4 4h7v7H4z', 'pop', 0],
+    ['M13 4h7v4h-7z', 'pop', 1],
+    ['M13 10h7v10h-7z', 'pop', 2],
+    ['M4 13h7v7H4z', 'pop', 3],
+  ],
+  plan: [
+    'M4 6h16v14H4z',
+    'M4 10h16',
+    ['M8 3v4', 'lift', 0],
+    ['M16 3v4', 'lift', 1],
+    ['M8.5 15l2.5 2.5 4.5-5', 'check'],
+  ],
+  groups: [
+    ['M10 3h4v4h-4z', 'bob', 1],
+    ['M3 7h4v4H3z', 'bob', 0],
+    ['M17 7h4v4h-4z', 'bob', 2],
+    'M8 14v-4h8v4',
+    'M2 20v-6h20v6',
+  ],
+  games: [['M3 8h18v9H3zM7 10.5v4M5 12.5h4M15 11.5h1M18 13.5h1', 'tilt']],
+  server: [['M6 5h4v4H6z', 'bob', 0], 'M4 19v-6h8v6', ['M15 7h4v4h-4z', 'bob', 1], 'M14 19v-5h7v5'],
+  me: [['M12 4a4 4 0 1 1 0 8a4 4 0 0 1 0-8z', 'bob'], 'M4 21c1-4 4-6 8-6s7 2 8 6'],
+  admin: [
+    ['M4 7h9M17 7h3', 'slide-left'],
+    ['M13 4v6', 'slide-right'],
+    ['M4 17h3M11 17h9', 'slide-right'],
+    ['M7 14v6', 'slide-left'],
+  ],
+  // Pages and cards
+  availability: [
+    'M4 6h16v14H4z',
+    'M4 10h16',
+    ['M8 3v4', 'lift', 0],
+    ['M16 3v4', 'lift', 1],
+    ['M8 14h3M13 14h3M8 17h3', 'draw'],
+  ],
+  events: ['M6 21V3', ['M6 4h12l-3 4 3 4H6', 'wave']],
+  votes: ['M4 20h16', ['M6 20v-8h3v8', 'grow', 0], ['M11 20V6h3v14', 'grow', 1], ['M16 20v-5h3v5', 'grow', 2]],
+  leaderboard: [
+    ['M9 20V8h6v12', 'grow', 1],
+    ['M3 20v-7h6', 'grow', 0],
+    ['M15 20v-4h6v4', 'grow', 2],
+    'M2 20h20',
+    ['M12 4v1', 'lift', 3],
+  ],
+  coin: [
+    [
+      'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.8.8-2.8 1.9s1.1 1.6 2.8 1.9 2.8.9 2.8 2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4M12 6.5v1.5M12 16v1.5',
+      'turn',
+    ],
+  ],
+  sound: ['M4 9h4l5-4v14l-5-4H4z', ['M16 9a4 4 0 0 1 0 6', 'draw', 0], ['M18.5 6.5a8 8 0 0 1 0 11', 'draw', 2]],
+  news: ['M4 5h12v14H4z', 'M16 9h4v10h-4', ['M7 9h6', 'draw', 0], ['M7 12h6', 'draw', 1], ['M7 15h4', 'draw', 2]],
+  trophy: [['M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v3h3M17 6h3v3h-3', 'tilt'], 'M12 15v4', 'M8 20h8'],
+  shield: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', ['M8.5 12l2.5 2.5 4.5-5', 'check']],
+  clips: ['M3 5h18v12H3z', 'M8 21h8', ['M10 8v6l5-3z', 'pop']],
+  backpack: [
+    ['M6 8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12H6zM9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M6 12h12M10 12v2h4v-2', 'tilt'],
+  ],
+  settings: [
+    ['M4 7h9M17 7h3', 'slide-left'],
+    ['M13 4v6', 'slide-right'],
+    ['M4 17h3M11 17h9', 'slide-right'],
+    ['M7 14v6', 'slide-left'],
+  ],
+  activity: [['M4 20V10', 'grow', 0], ['M10 20V4', 'grow', 1], ['M16 20v-7', 'grow', 2], 'M22 20H2'],
+  newcomer: [
+    ['M10 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8', 'bob'],
+    'M3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1',
+    ['M19 7v6M16 10h6', 'pop', 1],
+  ],
+  links: [['M10 7H5v10h5', 'slide-right'], ['M14 7h5v10h-5', 'slide-left'], 'M8 12h8'],
+  logs: ['M5 4h14v16H5z', ['M8 8h8', 'draw', 0], ['M8 12h8', 'draw', 1], ['M8 16h5', 'draw', 2]],
+  cake: [
+    'M4 21h16',
+    'M5 21v-7h14v7',
+    'M5 17c2 1 4 1 7 0s5-1 7 0',
+    'M12 14v-3',
+    ['M12 8c-1-1-1-2 0-3c1 1 1 2 0 3z', 'tilt'],
+  ],
+  voice: [['M10 4h4v9h-4z', 'bob'], 'M6 11v2a6 6 0 0 0 12 0v-2', 'M12 19v2'],
+  stats: [['M3 12h4l2-5 4 10 2-5h6', 'draw']],
+  // Controls
+  search: [['M5 5h10v10H5zM15 15l5 5', 'tilt']],
+  bell: [['M6 17v-7a6 6 0 0 1 12 0v7M4 17h16', 'ring'], 'M10 20h4'],
+  pin: [['M9 4h6M10 4v6l-3 4h10l-3-4V4', 'lift'], 'M12 14v7'],
+  switch: ['M8 9l4-4 4 4', 'M8 15l4 4 4-4'],
+  more: ['M5 12h1', 'M11.5 12h1', 'M18 12h1'],
+  chevron: ['M6 9l6 6 6-6'],
+  next: [['M9 6l6 6-6 6', 'slide-right']],
+  previous: [['M15 6l-6 6 6 6', 'slide-left']],
+  up: ['M6 15l6-6 6 6'],
+  grip: ['M9 6h1', 'M15 6h1', 'M9 12h1', 'M15 12h1', 'M9 18h1', 'M15 18h1'],
+  check: [['M5 12l5 5 9-10', 'draw']],
+  close: ['M6 6l12 12', 'M18 6 6 18'],
+  plus: [['M12 5v14M5 12h14', 'pop']],
+  pencil: [['M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'tilt']],
+  monitor: ['M3 5h18v11H3z', 'M8 20h8', 'M12 16v4'],
+  sun: ['M9 9h6v6H9z', ['M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2', 'pop']],
+  moon: [['M14 3h-1a9 9 0 0 0 0 18h1a9 9 0 0 0 7-4 8 8 0 0 1-7-14z', 'tilt']],
+  external: ['M17 14v6H4V7h6', ['M14 4h6v6M20 4l-9 9', 'lift']],
+  logout: ['M13 4H5v16h8', ['M10 12h10M17 9l3 3-3 3', 'slide-right']],
+  refresh: [['M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5', 'tilt']],
+});
+
+export type IconName = keyof typeof shapes;

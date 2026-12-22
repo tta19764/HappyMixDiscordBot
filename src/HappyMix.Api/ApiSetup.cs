@@ -42,6 +42,9 @@ public static class ApiSetup
             });
             options.AddSchemaTransformer((schema, context, _) =>
             {
+                // A list of ids comes without its item type.
+                if (context.JsonTypeInfo.ElementType == typeof(ulong))
+                    schema.Items = new OpenApiSchema { Type = JsonSchemaType.String };
                 if (context.JsonTypeInfo.Type == typeof(ulong) || context.JsonTypeInfo.Type == typeof(ulong?))
                 {
                     schema.Type = context.JsonTypeInfo.Type == typeof(ulong) ? JsonSchemaType.String : JsonSchemaType.String | JsonSchemaType.Null;

@@ -4,7 +4,8 @@
 .DESCRIPTION
     Uses the Preview environment: an in-process fake Discord server and PandaScore, its own database
     (src/HappyMix.Bot/data/preview.db) and no Discord sign-in. Nothing is sent to Discord or production.
-    -Reset starts from fresh sample data; -NoBuild skips the build.
+    The new dashboard (src/HappyMix.Web) is at /app when Node is installed; "npm run dev" there reloads it while you edit.
+    -Reset starts from fresh sample data; -NoBuild skips the builds.
 #>
 param([switch]$Reset, [switch]$NoBuild, [int]$Port = 5190)
 
@@ -14,6 +15,13 @@ if ($Reset) { Remove-Item (Join-Path $bot 'data/preview.db*') -ErrorAction Silen
 if (-not $NoBuild) {
     dotnet build $bot -c Debug
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    if (Get-Command npm -ErrorAction SilentlyContinue) {
+        $web = Join-Path (Split-Path $PSScriptRoot -Parent) 'src/HappyMix.Web'
+        if (-not (Test-Path (Join-Path $web 'node_modules'))) { npm --prefix $web ci --no-audit --no-fund }
+        npm --prefix $web run build
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+    else { Write-Warning 'Node.js is not installed, so the new dashboard at /app is not built.' }
 }
 
 # Real tokens from the environment are never needed here; drop them so they can't reach this process.

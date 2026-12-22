@@ -1,0 +1,140 @@
+import type { QueryClient } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import {
+  createRootRouteWithContext,
+  createRoute,
+  createRouter,
+  type ErrorComponentProps,
+  Outlet,
+  redirect,
+} from '@tanstack/react-router';
+import type { ReactNode } from 'react';
+import { ApiError } from './api/client';
+import { serverQueries, serversQuery, sessionQuery } from './api/queries';
+import { Icon } from './components/Icon';
+import { Button, LinkButton, Skeleton } from './components/ui';
+import { HomePage } from './home/HomePage';
+import { useText } from './lib/useText';
+import { ServerProvider } from './shell/ServerContext';
+import { Shell } from './shell/Shell';
+
+const root = createRootRouteWithContext<{ queries: QueryClient }>()({
+  component: Outlet,
+  // The session brings the antiforgery token that every change needs.
+  beforeLoad: ({ context }) => context.queries.ensureQueryData(sessionQuery),
+  notFoundComponent: NotFound,
+  errorComponent: ({ reset }) => <Failed retry={reset} />,
+});
+
+/** /app opens the server used last. */
+const start = createRoute({
+  getParentRoute: () => root,
+  path: '/',
+  loader: async ({ context }) => {
+    const [session, servers] = await Promise.all([
+      context.queries.ensureQueryData(sessionQuery),
+      context.queries.ensureQueryData(serversQuery),
+    ]);
+    const server = servers.find((item) => item.id === session.lastServerId) ?? servers[0];
+    if (server) throw redirect({ to: '/servers/$serverId', params: { serverId: server.id }, replace: true });
+  },
+  component: () => <Message title="NoServers_Title" body="NoServers_Body" />,
+});
+
+const server = createRoute({
+  getParentRoute: () => root,
+  path: '/servers/$serverId',
+  loader: ({ context, params }) => context.queries.ensureQueryData(serverQueries(params.serverId).details),
+  pendingComponent: () => (
+    <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-10">
+      <Skeleton className="h-12 w-80 max-w-full" />
+      <Skeleton className="h-28" />
+      <Skeleton className="h-56" />
+    </div>
+  ),
+  errorComponent: ServerFailed,
+  component: ServerPage,
+});
+
+function ServerPage() {
+  const { serverId } = server.useParams();
+  const { data: session } = useSuspenseQuery(sessionQuery);
+  const loaded = server.useLoaderData();
+  const { data: details = loaded } = useQuery(serverQueries(serverId).details);
+  return (
+    // A new server starts with a fresh page.
+    <ServerProvider key={serverId} server={details} session={session}>
+      <Shell />
+    </ServerProvider>
+  );
+}
+
+const home = createRoute({ getParentRoute: () => server, path: '/', component: HomePage });
+
+function Message({
+  title,
+  body,
+  action,
+}: {
+  title: 'NotFound_Title' | 'NoServer_Title' | 'NoServers_Title';
+  body?: 'NoServer_Body' | 'NoServers_Body';
+  action?: ReactNode;
+}) {
+  const t = useText();
+  return (
+    <main className="mx-auto grid min-h-dvh max-w-md content-center gap-3 p-6">
+      <h1 className="text-display font-semibold">{t(title)}</h1>
+      {body && <p className="text-text-muted">{t(body)}</p>}
+      {action && <div className="mt-2">{action}</div>}
+    </main>
+  );
+}
+
+function NotFound() {
+  const t = useText();
+  return <Message title="NotFound_Title" action={<LinkButton href="/app">{t('BackHome')}</LinkButton>} />;
+}
+
+/** No such server, not a member of it, or a page that couldn't load. */
+function ServerFailed({ error, reset }: ErrorComponentProps) {
+  const t = useText();
+  if (error instanceof ApiError && [400, 403, 404].includes(error.status))
+    return (
+      <Message
+        title="NoServer_Title"
+        body="NoServer_Body"
+        action={<LinkButton href="/">{t('SwitchServer')}</LinkButton>}
+      />
+    );
+  return <Failed retry={reset} />;
+}
+
+function Failed({ retry }: { retry: () => void }) {
+  const t = useText();
+  return (
+    <main className="mx-auto grid min-h-dvh max-w-md content-center justify-items-start gap-4 p-6">
+      <p>{t('Error_Offline')}</p>
+      <Button onClick={retry}>
+        <Icon name="refresh" />
+        {t('Error_Retry')}
+      </Button>
+    </main>
+  );
+}
+
+export const createAppRouter = (queries: QueryClient) =>
+  createRouter({
+    routeTree: root.addChildren([start, server.addChildren([home])]),
+    basepath: '/app',
+    context: { queries },
+    defaultPreload: 'intent',
+    // TanStack Query decides what is fresh.
+    defaultPreloadStaleTime: 0,
+    scrollRestoration: true,
+  });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: ReturnType<typeof createAppRouter>;
+  }
+}

@@ -108,9 +108,9 @@
   <data name="App_Yours_Month" xml:space="preserve"><value>{0} В, {1} П за 30 днів</value></data>
   <data name="App_Yours_Season" xml:space="preserve"><value>{0} В, {1} П за сезон</value></data>
   <data name="App_Yours_NoGames" xml:space="preserve"><value>Без матчів за 30 днів</value></data>
-  <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>Рівень {0}</value></data>
+  <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>Без рівня</value></data>
-  <data name="App_Yours_Elo" xml:space="preserve"><value>FACEIT, {0} Elo</value></data>
+  <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} перемог</value></data>
   <data name="App_Yours_LastResults" xml:space="preserve"><value>Останні матчі: {0}</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>

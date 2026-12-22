@@ -1,0 +1,106 @@
+import { queryOptions } from '@tanstack/react-query';
+import { setCsrfToken } from './client';
+import * as api from './generated';
+
+const seconds = 1000;
+
+export const sessionQuery = queryOptions({
+  queryKey: ['session'],
+  queryFn: async () => {
+    const { data } = await api.getSession({ throwOnError: true });
+    setCsrfToken(data.csrfToken);
+    return data;
+  },
+  staleTime: Number.POSITIVE_INFINITY,
+});
+
+export const serversQuery = queryOptions({
+  queryKey: ['servers'],
+  queryFn: async () => (await api.getServers({ throwOnError: true })).data,
+  staleTime: 300 * seconds,
+});
+
+/** Everything of one server is under ['server', id], so leaving a server or a live message can refresh a part of it. */
+export const serverQueries = (guildId: string) => {
+  const path = { guildId };
+  const key = ['server', guildId] as const;
+  return {
+    key,
+    details: queryOptions({
+      queryKey: [...key, 'details'],
+      queryFn: async () => (await api.getServer({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    people: queryOptions({
+      queryKey: [...key, 'people'],
+      queryFn: async () => {
+        const { data } = await api.getPeople({ path, throwOnError: true });
+        return new Map(data.map((person) => [person.id, person]));
+      },
+      staleTime: 300 * seconds,
+    }),
+    navigation: queryOptions({
+      queryKey: [...key, 'navigation'],
+      queryFn: async () => (await api.getNavigation({ path, throwOnError: true })).data,
+    }),
+    pins: queryOptions({
+      queryKey: [...key, 'pins'],
+      queryFn: async () => (await api.getPins({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    notices: queryOptions({
+      queryKey: [...key, 'notices'],
+      queryFn: async () => (await api.getNotices({ path, throwOnError: true })).data,
+    }),
+    layout: queryOptions({
+      queryKey: [...key, 'layout'],
+      queryFn: async () => (await api.getHomeLayout({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    yours: queryOptions({
+      queryKey: [...key, 'home', 'yours'],
+      queryFn: async () => (await api.getHomeYours({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    needs: queryOptions({
+      queryKey: [...key, 'home', 'needs'],
+      queryFn: async () => (await api.getHomeNeeds({ path, throwOnError: true })).data,
+    }),
+    happening: queryOptions({
+      queryKey: [...key, 'home', 'happening'],
+      queryFn: async () => (await api.getHomeHappening({ path, throwOnError: true })).data,
+      // Scores of live matches are fetched by the bot every minute.
+      refetchInterval: 60 * seconds,
+    }),
+    next: queryOptions({
+      queryKey: [...key, 'home', 'next'],
+      queryFn: async () => (await api.getHomeNext({ path, throwOnError: true })).data,
+    }),
+    groups: queryOptions({
+      queryKey: [...key, 'home', 'groups'],
+      queryFn: async () => (await api.getHomeGroups({ path, throwOnError: true })).data,
+    }),
+    week: queryOptions({
+      queryKey: [...key, 'home', 'week'],
+      queryFn: async () => (await api.getHomeWeek({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    voice: queryOptions({
+      queryKey: [...key, 'home', 'voice'],
+      queryFn: async () => (await api.getHomeVoice({ path, throwOnError: true })).data,
+      refetchInterval: 120 * seconds,
+    }),
+    free: queryOptions({
+      queryKey: [...key, 'home', 'free'],
+      queryFn: async () => (await api.getHomeFree({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    clips: queryOptions({
+      queryKey: [...key, 'home', 'clips'],
+      queryFn: async () => (await api.getHomeClips({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+  };
+};
+
+export type ServerQueries = ReturnType<typeof serverQueries>;

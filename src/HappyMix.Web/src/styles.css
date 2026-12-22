@@ -1,0 +1,420 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/cyrillic-400.css";
+
+/* Night and Sand: the same colours and names as the old site's dashboard.css. */
+:root {
+  color-scheme: dark;
+  --hm-bg: #121417;
+  --hm-surface: #1a1d21;
+  --hm-surface-2: #22262b;
+  --hm-sunken: #0e1012;
+  --hm-border: #2c3036;
+  --hm-border-strong: #3d424a;
+  --hm-text: #ece8e0;
+  --hm-text-muted: #b8b4ab;
+  --hm-text-subtle: #a6a299;
+  --hm-brand: #ece8e0;
+  --hm-brand-hover: #ffffff;
+  --hm-brand-ink: #121417;
+  --hm-mint: #72ddb4;
+  --hm-mint-fill: #72ddb4;
+  --hm-mint-ink: #062a20;
+  --hm-mint-tint: #15302a;
+  --hm-danger: #ff8a7e;
+  --hm-danger-line: #ff6b5e;
+  --hm-danger-tint: #3a1a17;
+  --hm-warn: #f2b64b;
+  --hm-warn-tint: #33280f;
+  --hm-inherit: #8fc0f0;
+  --hm-inherit-tint: #172331;
+  --hm-focus: #9ccbff;
+  --hm-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+  --hm-hover: #272b31;
+  --hm-border-hover: #565c66;
+  --hm-overlay: rgb(18 20 23 / 0.96);
+  --hm-side: #0b0c0e;
+  --hm-side-ink: #eee8dd;
+  --hm-side-muted: #9b978f;
+  --hm-side-line: #212428;
+  --hm-side-hover: #17191c;
+  --hm-side-active: #22252a;
+  --hm-c-sky: #6cb8f2;
+  --hm-c-pink: #ee8ec6;
+  --hm-c-amber: #f2b64b;
+  --hm-c-coral: #f2906f;
+  --hm-c-mint: #72ddb4;
+  --hm-c-violet: #afa2ff;
+  --hm-c-slate: #b9c1cc;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --hm-bg: #e2daca;
+  --hm-surface: #ece5d6;
+  --hm-surface-2: #e4dcca;
+  --hm-sunken: #f3eee4;
+  --hm-border: #cdc2ac;
+  --hm-border-strong: #b3a78f;
+  --hm-text: #211d17;
+  --hm-text-muted: #463f35;
+  --hm-text-subtle: #575044;
+  --hm-brand: #211d17;
+  --hm-brand-hover: #3a342b;
+  --hm-brand-ink: #f1ebdf;
+  --hm-mint: #0a6a4a;
+  --hm-mint-fill: #3fae84;
+  --hm-mint-ink: #04301f;
+  --hm-mint-tint: #d5e2d0;
+  --hm-danger: #a32d1b;
+  --hm-danger-line: #c2412c;
+  --hm-danger-tint: #f0d9cc;
+  --hm-warn: #7e5100;
+  --hm-warn-tint: #eedfc0;
+  --hm-inherit: #1c5d93;
+  --hm-inherit-tint: #d6dcdc;
+  --hm-focus: #1c5d93;
+  --hm-shadow: 0 2px 4px rgb(60 45 20 / 0.08), 0 10px 28px rgb(60 45 20 / 0.16);
+  --hm-hover: #e4dcca;
+  --hm-border-hover: #8e826b;
+  --hm-overlay: rgb(226 218 202 / 0.96);
+  --hm-side: #28241e;
+  --hm-side-ink: #eee8dd;
+  --hm-side-muted: #b3aa9b;
+  --hm-side-line: #3a352d;
+  --hm-side-hover: #322d26;
+  --hm-side-active: #3e3830;
+  --hm-c-sky: #1c5d93;
+  --hm-c-pink: #992a67;
+  --hm-c-amber: #7e5100;
+  --hm-c-coral: #a23c1c;
+  --hm-c-mint: #0a6a4a;
+  --hm-c-violet: #5240bf;
+  --hm-c-slate: #46505c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --hm-bg: #e2daca;
+    --hm-surface: #ece5d6;
+    --hm-surface-2: #e4dcca;
+    --hm-sunken: #f3eee4;
+    --hm-border: #cdc2ac;
+    --hm-border-strong: #b3a78f;
+    --hm-text: #211d17;
+    --hm-text-muted: #463f35;
+    --hm-text-subtle: #575044;
+    --hm-brand: #211d17;
+    --hm-brand-hover: #3a342b;
+    --hm-brand-ink: #f1ebdf;
+    --hm-mint: #0a6a4a;
+    --hm-mint-fill: #3fae84;
+    --hm-mint-ink: #04301f;
+    --hm-mint-tint: #d5e2d0;
+    --hm-danger: #a32d1b;
+    --hm-danger-line: #c2412c;
+    --hm-danger-tint: #f0d9cc;
+    --hm-warn: #7e5100;
+    --hm-warn-tint: #eedfc0;
+    --hm-inherit: #1c5d93;
+    --hm-inherit-tint: #d6dcdc;
+    --hm-focus: #1c5d93;
+    --hm-shadow: 0 2px 4px rgb(60 45 20 / 0.08), 0 10px 28px rgb(60 45 20 / 0.16);
+    --hm-hover: #e4dcca;
+    --hm-border-hover: #8e826b;
+    --hm-overlay: rgb(226 218 202 / 0.96);
+    --hm-side: #28241e;
+    --hm-side-ink: #eee8dd;
+    --hm-side-muted: #b3aa9b;
+    --hm-side-line: #3a352d;
+    --hm-side-hover: #322d26;
+    --hm-side-active: #3e3830;
+    --hm-c-sky: #1c5d93;
+    --hm-c-pink: #992a67;
+    --hm-c-amber: #7e5100;
+    --hm-c-coral: #a23c1c;
+    --hm-c-mint: #0a6a4a;
+    --hm-c-violet: #5240bf;
+    --hm-c-slate: #46505c;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--hm-bg);
+  --color-surface: var(--hm-surface);
+  --color-surface-2: var(--hm-surface-2);
+  --color-sunken: var(--hm-sunken);
+  --color-border: var(--hm-border);
+  --color-border-strong: var(--hm-border-strong);
+  --color-text: var(--hm-text);
+  --color-text-muted: var(--hm-text-muted);
+  --color-text-subtle: var(--hm-text-subtle);
+  --color-brand: var(--hm-brand);
+  --color-brand-hover: var(--hm-brand-hover);
+  --color-brand-ink: var(--hm-brand-ink);
+  --color-mint: var(--hm-mint);
+  --color-mint-fill: var(--hm-mint-fill);
+  --color-mint-ink: var(--hm-mint-ink);
+  --color-mint-tint: var(--hm-mint-tint);
+  --color-danger: var(--hm-danger);
+  --color-danger-line: var(--hm-danger-line);
+  --color-danger-tint: var(--hm-danger-tint);
+  --color-warn: var(--hm-warn);
+  --color-warn-tint: var(--hm-warn-tint);
+  --color-inherit: var(--hm-inherit);
+  --color-inherit-tint: var(--hm-inherit-tint);
+  --color-focus: var(--hm-focus);
+  --color-hover: var(--hm-hover);
+  --color-border-hover: var(--hm-border-hover);
+  --color-overlay: var(--hm-overlay);
+  --color-side: var(--hm-side);
+  --color-side-ink: var(--hm-side-ink);
+  --color-side-muted: var(--hm-side-muted);
+  --color-side-line: var(--hm-side-line);
+  --color-side-hover: var(--hm-side-hover);
+  --color-side-active: var(--hm-side-active);
+  /* The menu is dark in both themes. */
+  --color-side-count: #f2b64b;
+  --color-c-sky: var(--hm-c-sky);
+  --color-c-pink: var(--hm-c-pink);
+  --color-c-amber: var(--hm-c-amber);
+  --color-c-coral: var(--hm-c-coral);
+  --color-c-mint: var(--hm-c-mint);
+  --color-c-violet: var(--hm-c-violet);
+  --color-c-slate: var(--hm-c-slate);
+
+  --font-sans: "IBM Plex Sans Variable", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.5rem;
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --shadow-float: var(--hm-shadow);
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--hm-border-strong) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text;
+    min-height: 100dvh;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  [role="option"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hm-focus);
+    outline-offset: 2px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Icon movement: each part of an icon has a class naming how it moves. It plays once when the whole item (.icon-host, or
+ * the icon itself) is hovered or focused with the keyboard, and never with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .icon-host:is(:hover, :focus-visible) .icon [class^="i-"],
+  .icon-host:has(:focus-visible) > .icon [class^="i-"] {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+    animation-fill-mode: backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .icon-host:is(:hover, :focus-visible) .icon .i-pop {
+    animation-name: i-pop;
+    animation-duration: 240ms;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-lift {
+    animation-name: i-lift;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-bob {
+    animation-name: i-lift;
+    animation-duration: 310ms;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-tilt {
+    animation-name: i-tilt;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-ring {
+    animation-name: i-ring;
+    transform-origin: top;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-grow {
+    animation-name: i-grow;
+    animation-duration: 310ms;
+    transform-origin: bottom;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-wave {
+    animation-name: i-wave;
+    transform-origin: left;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-turn {
+    animation-name: i-turn;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-slide-right {
+    animation-name: i-slide-right;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-slide-left {
+    animation-name: i-slide-left;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-draw {
+    animation-name: i-draw;
+    stroke-dasharray: 1;
+  }
+}
+
+/* A check that shows only while the calendar's pins lift. */
+.i-check {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon-host:is(:hover, :focus-visible) .icon .i-check {
+    animation: i-draw 450ms ease-out;
+    opacity: 1;
+    stroke-dasharray: 1;
+  }
+}
+
+@keyframes i-pop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  70% {
+    scale: 1.12;
+    opacity: 1;
+  }
+}
+@keyframes i-lift {
+  40% {
+    translate: 0 -2.5px;
+  }
+}
+@keyframes i-tilt {
+  30% {
+    rotate: -14deg;
+  }
+  65% {
+    rotate: 10deg;
+  }
+}
+@keyframes i-ring {
+  20% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -11deg;
+  }
+  70% {
+    rotate: 6deg;
+  }
+}
+@keyframes i-grow {
+  0% {
+    scale: 1 0;
+  }
+}
+@keyframes i-wave {
+  30% {
+    transform: skewY(-9deg) scaleX(0.94);
+  }
+  65% {
+    transform: skewY(6deg);
+  }
+}
+@keyframes i-turn {
+  50% {
+    scale: 0.1 1;
+  }
+}
+@keyframes i-slide-right {
+  45% {
+    translate: 4px 0;
+  }
+}
+@keyframes i-slide-left {
+  45% {
+    translate: -4px 0;
+  }
+}
+@keyframes i-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Bars grow to their value once, when they appear. */
+.bar-in {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-in {
+    animation: bar-in 250ms ease-out;
+    transition: width 250ms ease-out;
+  }
+
+  .page-in {
+    animation: page-in 120ms ease-out;
+  }
+
+  .sheet-in {
+    animation: sheet-in 180ms ease-out;
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: var(--from-x, 0) var(--from-y, 12px);
+  }
+}
