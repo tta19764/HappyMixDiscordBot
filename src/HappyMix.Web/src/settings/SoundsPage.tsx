@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   addSound,
   deleteSound,
+  type ServerEmoji,
   type Sound,
   type SoundList,
   saveSound,
@@ -18,6 +19,7 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { BackLink, Empty, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { EmojiPicker } from './EmojiPicker';
 
 const refresh = [['settings'], ['home']];
 
@@ -82,6 +84,7 @@ function Sounds({ data }: { data: SoundList }) {
         open={sheet.open}
         close={() => setSheet((before) => ({ ...before, open: false }))}
         maxSeconds={data.maxSeconds}
+        emojis={data.emojis}
       />
     </>
   );
@@ -151,11 +154,13 @@ function SoundSheet({
   open,
   close,
   maxSeconds,
+  emojis,
 }: {
   sound?: Sound;
   open: boolean;
   close: () => void;
   maxSeconds: number;
+  emojis: ServerEmoji[];
 }) {
   const t = useText();
   const { server } = useServer();
@@ -173,7 +178,7 @@ function SoundSheet({
     Name: name.trim() || undefined,
     Price: Number(price),
     Volume: volume,
-    Emoji: emoji.trim() || undefined,
+    Emoji: emoji || undefined,
     Picture: picture,
   };
   const save = useChange({
@@ -279,14 +284,7 @@ function SoundSheet({
             className="h-10 w-full accent-brand"
           />
         </Field>
-        <Field label={t('Snd_Emoji')} hint={t('Snd_EmojiHint')}>
-          <input
-            value={emoji}
-            maxLength={64}
-            onChange={(event) => setEmoji(event.target.value)}
-            className={inputClass}
-          />
-        </Field>
+        <EmojiPicker value={emoji} onChange={setEmoji} own={emojis} />
         <FilePick
           label={t('Snd_Picture')}
           hint={t('Snd_PictureHint')}

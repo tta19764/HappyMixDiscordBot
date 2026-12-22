@@ -929,6 +929,11 @@ export type ServerDetails = {
     timeZone: string;
 };
 
+export type ServerEmoji = {
+    text: string;
+    name: string;
+};
+
 export type ServerRole = {
     id: string;
     name: string;
@@ -1014,6 +1019,7 @@ export type SoundList = {
     maxSeconds: number;
     canAdd: boolean;
     channel: null | string;
+    emojis: Array<ServerEmoji>;
 };
 
 export type SoundpadBan = {

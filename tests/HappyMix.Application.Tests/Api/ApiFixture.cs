@@ -143,6 +143,9 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
             Task.FromResult(new MemberStatuses(true, new Dictionary<ulong, MemberStatus> { [Member] = new(["Playing: Dota 2"], "Dota 2") }));
 
+        public Task<IReadOnlyList<ServerEmoji>> EmojisAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<ServerEmoji>>([new("<:pog:123>", "pog")]);
+
         public bool IsEmoji(string? text) => text != "nonsense";
 
         public Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default) =>

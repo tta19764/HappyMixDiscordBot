@@ -96,6 +96,23 @@ export function SoundpadBlock({ data }: { data: HomeSoundpad }) {
   );
 }
 
+export function Emoji({ text }: { text: string }) {
+  // A server's own emoji is written as <:name:id>, or <a:name:id> when it moves.
+  const custom = text.match(/^<a?:\w+:(\d+)>$/)?.[1];
+  return custom ? (
+    <img
+      src={`https://cdn.discordapp.com/emojis/${custom}.webp?size=48`}
+      alt=""
+      loading="lazy"
+      className="size-6 shrink-0 rounded-control object-cover"
+    />
+  ) : (
+    <span aria-hidden="true" className="w-6 shrink-0 text-center text-lg/6">
+      {text}
+    </span>
+  );
+}
+
 /** A sound's picture, emoji or the usual icon. */
 export function SoundPicture({
   sound,
@@ -106,18 +123,7 @@ export function SoundPicture({
   const image = 'size-6 shrink-0 rounded-control object-cover';
   if (sound.hasPicture)
     return <img src={`/soundpad/${server.id}/sounds/${sound.id}/picture`} alt="" loading="lazy" className={image} />;
-  // A server's own emoji is written as <:name:id>, or <a:name:id> when it moves.
-  const custom = sound.emoji?.match(/^<a?:\w+:(\d+)>$/)?.[1];
-  if (custom)
-    return (
-      <img src={`https://cdn.discordapp.com/emojis/${custom}.webp?size=48`} alt="" loading="lazy" className={image} />
-    );
-  if (sound.emoji)
-    return (
-      <span aria-hidden="true" className="w-6 shrink-0 text-center text-lg/6">
-        {sound.emoji}
-      </span>
-    );
+  if (sound.emoji) return <Emoji text={sound.emoji} />;
   return <Icon name="sound" className="shrink-0 text-text-subtle" />;
 }
 

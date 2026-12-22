@@ -40,12 +40,12 @@ public sealed record SaveServerSettingsCommand(ulong GuildId, ulong UserId, stri
 internal static class ServerSettings
 {
     /// <summary>What is saved now, from all the places settings live in.</summary>
-    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members, EsportsSetup Setup)
+    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members, ServerRules Rules, EsportsSetup Setup)
     {
         public GuildEsportsPreferences Esports => Server.Preferences ?? GuildEsportsPreferences.Default;
         public Saved With(GuildEsportsPreferences esports) => this with { Server = Server with { Preferences = esports } };
         public static Saved Defaults(ulong guildId, string timeZone, EsportsSetup setup) =>
-            new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId), setup);
+            new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId), new(guildId), setup);
     }
 
     internal sealed record Definition(string Key, SettingKind Kind, Func<Saved, string> Read, Func<Saved, string, Saved> Write)
@@ -108,6 +108,19 @@ internal static class ServerSettings
 
         Toggle("members.regularsOnly", saved => saved.Members.LeaderboardRegularsOnly, (saved, on) => saved with { Members = saved.Members with { LeaderboardRegularsOnly = on } }),
         Toggle("members.regularsFirst", saved => saved.Members.RegularsFirst, (saved, on) => saved with { Members = saved.Members with { RegularsFirst = on } }),
+        Amount("members.birthdayHour", 0, 23, "hour", saved => saved.Rules.BirthdayHour, (saved, value) => saved with { Rules = saved.Rules with { BirthdayHour = value } }),
+        Amount("members.linkedAccounts", 1, 20, "accounts", saved => saved.Rules.LinkedAccounts, (saved, value) => saved with { Rules = saved.Rules with { LinkedAccounts = value } }),
+
+        Amount("leaderboard.weekMatches", 1, 100, "matches", saved => saved.Rules.WeekMatches, (saved, value) => saved with { Rules = saved.Rules with { WeekMatches = value } }),
+        Amount("leaderboard.allTimeMatches", 1, 1000, "matches", saved => saved.Rules.AllTimeMatches, (saved, value) => saved with { Rules = saved.Rules with { AllTimeMatches = value } }),
+        Amount("leaderboard.topGames", 3, 50, "games", saved => saved.Rules.TopGames, (saved, value) => saved with { Rules = saved.Rules with { TopGames = value } }),
+        Amount("leaderboard.titleHour", 0, 23, "hour", saved => saved.Rules.TitleHour, (saved, value) => saved with { Rules = saved.Rules with { TitleHour = value } }),
+
+        Amount("events.inviteDays", 1, 30, "days", saved => saved.Rules.InviteDays, (saved, value) => saved with { Rules = saved.Rules with { InviteDays = value } }),
+        Amount("events.people", 1, ServerRules.MostInvitees, "people", saved => saved.Rules.MaxInvitees, (saved, value) => saved with { Rules = saved.Rules with { MaxInvitees = value } }),
+
+        Amount("clips.repostMinutes", 0, 1440, "minutes", saved => saved.Rules.ClipRepostMinutes, (saved, value) => saved with { Rules = saved.Rules with { ClipRepostMinutes = value } }),
+        Amount("clips.misses", 1, 30, "checks", saved => saved.Rules.ClipMisses, (saved, value) => saved with { Rules = saved.Rules with { ClipMisses = value } }),
 
         Toggle("coins.enabled", saved => saved.Coins.Enabled, (saved, on) => saved with { Coins = saved.Coins with { Enabled = on } }),
         Amount("coins.voice", 0, CoinRules.MaxRate, "coins", saved => saved.Coins.VoicePerHour, (saved, value) => saved with { Coins = saved.Coins with { VoicePerHour = value } }, "coins.enabled"),
@@ -153,7 +166,7 @@ internal static class ServerSettings
 }
 
 internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSettingsStore server, ICoinStore coins, ISoundpadStore soundpad, IMembershipStore members,
-    EsportsSetup setup, ILogger<ServerSettingsHandlers> logger) :
+    IServerRulesStore rules, EsportsSetup setup, ILogger<ServerSettingsHandlers> logger) :
     IQueryHandler<GetServerSettingsQuery, IReadOnlyList<ServerSetting>>, ICommandHandler<SaveServerSettingsCommand, IReadOnlyList<ServerSetting>>
 {
     public async Task<Result<IReadOnlyList<ServerSetting>>> Handle(GetServerSettingsQuery query, CancellationToken cancellationToken) =>
@@ -186,6 +199,8 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
             await sender.Send(new SaveSoundpadSettingsCommand(after.Soundpad), cancellationToken);
         if (after.Members != before.Members)
             await sender.Send(new SaveMembershipSettingsCommand(command.GuildId, after.Members.LeaderboardRegularsOnly, after.Members.RegularsFirst), cancellationToken);
+        if (after.Rules != before.Rules)
+            await rules.SaveAsync(after.Rules, cancellationToken);
         foreach (var (setting, old, value) in valid)
             LogChanged(logger, setting.Key, old, value, command.UserId, command.GuildId);
         return Result.Success<IReadOnlyList<ServerSetting>>(Describe(await LoadAsync(command.GuildId, command.DefaultTimeZone, cancellationToken), command.DefaultTimeZone));
@@ -193,7 +208,7 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
 
     private async Task<ServerSettings.Saved> LoadAsync(ulong guildId, string timeZone, CancellationToken cancellationToken) =>
         new(await server.GetAsync(guildId, cancellationToken) ?? new GuildSettings(guildId, 0, timeZone), await coins.GetSettingsAsync(guildId, cancellationToken),
-            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken), setup);
+            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken), await rules.GetAsync(guildId, cancellationToken), setup);
 
     private static int Position(ServerSettings.Definition setting) => ServerSettings.All.TakeWhile(item => item != setting).Count();
 

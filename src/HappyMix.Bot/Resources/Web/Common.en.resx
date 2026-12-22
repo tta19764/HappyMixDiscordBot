@@ -334,7 +334,7 @@
     <value>Use this account's</value>
   </data>
   <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
-    <value>An account can have up to 5 linked alternates.</value>
+    <value>This account already has as many linked accounts as the server allows.</value>
   </data>
   <data name="Both_accounts_must_be_members_of_this_server" xml:space="preserve">
     <value>Both accounts must be members of this server.</value>
@@ -376,7 +376,7 @@
     <value>You already have 3 open requests. Revoke one or wait for it to expire.</value>
   </data>
   <data name="You_can_link_up_to_5_alternate_accounts" xml:space="preserve">
-    <value>You can link up to 5 alternate accounts.</value>
+    <value>This account already has as many linked accounts as the server allows.</value>
   </data>
   <data name="You_need_to_be_a_member_of_this_server" xml:space="preserve">
     <value>You need to be a member of this server.</value>

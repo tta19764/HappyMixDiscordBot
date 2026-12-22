@@ -33,6 +33,9 @@ public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt
     public IReadOnlyList<ServerGame> TopGamesWeek { get; init; } = [];
     public IReadOnlyList<ServerGame> TopGamesAllTime { get; init; } = [];
 
+    /// <summary>How many matches and games count here, and when the titles are given.</summary>
+    public ServerRules Rules { get; init; } = new(0);
+
     /// <summary>Whether only the server's regulars are ranked.</summary>
     public bool RegularsOnly { get; init; }
 
@@ -54,7 +57,7 @@ public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt
 public sealed record GetLeaderboardQuery(ulong GuildId, IReadOnlyCollection<ulong> Members, string DefaultTimeZone) : IQuery<Leaderboard>;
 
 /// <summary>
-/// On Sunday from 23:00 in the server's zone, the week's leader of each category gets that week's title (once).
+/// On Sunday from the server's title hour (23:00 unless changed) in its zone, the week's leader of each category gets that week's title (once).
 /// Returns the titles given now.
 /// </summary>
 public sealed record AwardWeeklyTitlesCommand(ulong GuildId, IReadOnlyCollection<ulong> Members, string DefaultTimeZone) : ICommand<IReadOnlyList<MemberTitle>>;
@@ -62,19 +65,9 @@ public sealed record AwardWeeklyTitlesCommand(ulong GuildId, IReadOnlyCollection
 /// <summary>A server's weekly titles; only one member's when <paramref name="UserId"/> is set.</summary>
 public sealed record GetMemberTitlesQuery(ulong GuildId, ulong? UserId) : IQuery<IReadOnlyList<MemberTitle>>;
 
-public static class LeaderboardRules
-{
-    /// <summary>Fewest Dota 2 matches that put a member on the weekly and on the all-time winrate list.</summary>
-    public const int WeekMatches = 5, AllTimeMatches = 10;
-    /// <summary>How many of the server's games the leaderboard lists.</summary>
-    public const int TopGames = 10;
-    /// <summary>The hour on Sunday from which the week's titles are given.</summary>
-    public const int AwardHour = 23;
-}
-
 internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock,
     IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline, IEnumerable<HappyMix.Application.Live.GameArtwork>? artwork = null,
-    IEnumerable<IMembershipStore>? membership = null)
+    IEnumerable<IMembershipStore>? membership = null, IServerRulesStore? serverRules = null)
     : IQueryHandler<GetLeaderboardQuery, Leaderboard>, ICommandHandler<AwardWeeklyTitlesCommand, IReadOnlyList<MemberTitle>>,
       IQueryHandler<GetMemberTitlesQuery, IReadOnlyList<MemberTitle>>
 {
@@ -85,7 +78,7 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
     {
         var zone = await ZoneAsync(command.GuildId, command.DefaultTimeZone, cancellationToken);
         var local = TimeZoneInfo.ConvertTime(clock.UtcNow, zone);
-        if (local.DayOfWeek != DayOfWeek.Sunday || local.Hour < LeaderboardRules.AwardHour)
+        if (local.DayOfWeek != DayOfWeek.Sunday || local.Hour < (await RulesAsync(command.GuildId, cancellationToken)).TitleHour)
             return Result.Success<IReadOnlyList<MemberTitle>>([]);
         var board = await BuildAsync(command.GuildId, command.Members, command.DefaultTimeZone, cancellationToken);
         var given = new List<MemberTitle>();
@@ -107,6 +100,9 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         ? string.Create(CultureInfo.InvariantCulture, $"{entry.Score:0}/{entry.Matches}")
         : ((long)entry.Score).ToString(CultureInfo.InvariantCulture);
 
+    private async Task<ServerRules> RulesAsync(ulong guildId, CancellationToken cancellationToken) =>
+        serverRules is null ? new ServerRules(guildId) : await serverRules.GetAsync(guildId, cancellationToken);
+
     private async Task<Leaderboard> BuildAsync(ulong guildId, IReadOnlyCollection<ulong> members, string defaultZone, CancellationToken cancellationToken)
     {
         var zone = await ZoneAsync(guildId, defaultZone, cancellationToken);
@@ -114,6 +110,7 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         var weekStart = WeeklyDigests.WeekStart(local.DateTime);
         var weekStartsAt = LocalTimes.StartOfDay(weekStart, zone);
         var people = members.ToHashSet();
+        var rules = await RulesAsync(guildId, cancellationToken);
         // A server can keep the leaderboard (and its titles) to its regulars.
         bool regularsOnly = false;
         if (membership?.FirstOrDefault() is { } regulars && (await regulars.GetSettingsAsync(guildId, cancellationToken)).LeaderboardRegularsOnly)
@@ -159,10 +156,10 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
                     ? game with { Seconds = game.Seconds + seconds, PlayerIds = game.PlayerIds.Append(playing.UserId).Distinct().ToArray() }
                     : new ServerGame(playing.Game, seconds, [playing.UserId]);
             }
-            return games.Values.OrderByDescending(game => game.Seconds).Take(LeaderboardRules.TopGames).ToArray();
+            return games.Values.OrderByDescending(game => game.Seconds).Take(rules.TopGames).ToArray();
         }
-        var topWeek = TopWithNow(await store.ServerGamesAsync(people, weekStart, LeaderboardRules.TopGames * 2, cancellationToken), weekStartsAt);
-        var topAll = TopWithNow(await store.ServerGamesAsync(people, null, LeaderboardRules.TopGames * 2, cancellationToken), DateTimeOffset.MinValue);
+        var topWeek = TopWithNow(await store.ServerGamesAsync(people, weekStart, rules.TopGames * 2, cancellationToken), weekStartsAt);
+        var topAll = TopWithNow(await store.ServerGamesAsync(people, null, rules.TopGames * 2, cancellationToken), DateTimeOffset.MinValue);
         var gamesWeek = WithNow(await store.GameTimeAsync(people, weekStart, cancellationToken), weekStartsAt);
         var gamesAll = WithNow(await store.GameTimeAsync(people, null, cancellationToken), DateTimeOffset.MinValue);
         static LeaderboardEntry[] Games(IEnumerable<GameTime> times) =>
@@ -171,12 +168,12 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         var sharing = await stats.ListSharingAsync(people);
         var matches = sharing.Count == 0 ? [] : await stats.ListMatchesAsync(sharing, weekStartsAt);
         var dotaWeek = matches.Where(match => match.Game == StatsGame.Dota2 && match.StartedAt >= weekStartsAt)
-            .GroupBy(match => match.UserId).Where(member => member.Count() >= LeaderboardRules.WeekMatches)
+            .GroupBy(match => match.UserId).Where(member => member.Count() >= rules.WeekMatches)
             .Select(member => new LeaderboardEntry(member.Key, 100.0 * member.Count(match => match.Won) / member.Count(), member.Count()));
         var dotaAll = new List<LeaderboardEntry>();
         foreach (var card in sharing.Count == 0 ? [] : await stats.ListCachedAsync(sharing))
             if (card is { Game: StatsGame.Dota2, Payload: { } payload } && Read(payload) is { } profile
-                && profile.Wins + profile.Losses >= LeaderboardRules.AllTimeMatches)
+                && profile.Wins + profile.Losses >= rules.AllTimeMatches)
                 dotaAll.Add(new LeaderboardEntry(card.UserId, 100.0 * profile.Wins / (profile.Wins + profile.Losses), profile.Wins + profile.Losses));
 
         return new Leaderboard(weekStart, weekStartsAt, zone.Id,
@@ -187,7 +184,7 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
             new(LeaderboardKind.DotaWinrate, Rank(dotaWeek), Rank(dotaAll.DistinctBy(entry => entry.UserId)))
         ])
         {
-            TopGamesWeek = topWeek, TopGamesAllTime = topAll, RegularsOnly = regularsOnly,
+            Rules = rules, TopGamesWeek = topWeek, TopGamesAllTime = topAll, RegularsOnly = regularsOnly,
             Pictures = artwork?.FirstOrDefault() is { } art
                 ? await art.PicturesAsync(topWeek.Concat(topAll).Select(game => game.Game), cancellationToken)
                 : new Dictionary<string, string>()

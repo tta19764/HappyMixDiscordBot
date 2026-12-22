@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="Lb_Lead" xml:space="preserve"><value>Кто самый активный на сервере. Боты и временные участники не учитываются. Винрейт Dota 2 считается только для тех, кто делится статистикой, от {0} матчей за неделю или {1} всего.</value></data>
-<data name="Lb_WeekRange" xml:space="preserve"><value>{0} – {1} · лидеры недели получают титулы в воскресенье с 23:00</value></data>
+<data name="Lb_WeekRange" xml:space="preserve"><value>{0} – {1} · лидеры недели получают титулы в воскресенье с {2}:00</value></data>
 <data name="Lb_AllTimeHelp" xml:space="preserve"><value>Титул держится, пока вы №1</value></data>
 <data name="Lb_Kind_Voice" xml:space="preserve"><value>Голосовой, микрофон включён</value></data>
 <data name="Lb_Kind_Messages" xml:space="preserve"><value>Сообщения</value></data>

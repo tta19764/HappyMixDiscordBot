@@ -334,7 +334,7 @@
     <value>Взять время этого аккаунта</value>
   </data>
   <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
-    <value>У аккаунта может быть до 5 связанных альтернативных аккаунтов.</value>
+    <value>У этого аккаунта уже столько связанных аккаунтов, сколько разрешает сервер.</value>
   </data>
   <data name="Both_accounts_must_be_members_of_this_server" xml:space="preserve">
     <value>Оба аккаунта должны быть участниками этого сервера.</value>
@@ -376,7 +376,7 @@
     <value>У вас уже 3 открытых запроса. Отзовите один или подождите, пока он истечёт.</value>
   </data>
   <data name="You_can_link_up_to_5_alternate_accounts" xml:space="preserve">
-    <value>Можно связать до 5 альтернативных аккаунтов.</value>
+    <value>У этого аккаунта уже столько связанных аккаунтов, сколько разрешает сервер.</value>
   </data>
   <data name="You_need_to_be_a_member_of_this_server" xml:space="preserve">
     <value>Вы должны быть участником этого сервера.</value>

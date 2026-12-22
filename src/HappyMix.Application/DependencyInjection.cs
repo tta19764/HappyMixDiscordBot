@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddSingleton<GroupRoles>();
         // The bot registers the deployment's own values before this.
         services.TryAddSingleton(HappyMix.Application.Abstractions.Esports.EsportsSetup.BuiltIn);
+        services.TryAddSingleton<HappyMix.Application.Abstractions.Guilds.IServerRulesStore, HappyMix.Application.Abstractions.Guilds.DefaultServerRules>();
         services.AddSingleton<HappyMix.Application.Live.GameArtwork>();
 
         return services;

@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Phase 4 (Settings) has begun: the general, members, coins (with the role shop), soundpad (with bans) and esports settings (with each game’s channel, teams and streams) are at `/app/servers/{id}/settings`, with pages for sounds, the voice test and members’ own choices. The page with everything kept about one member is still old, and of the new settings only the penalty appeal and vote times are made. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Phase 4 (Settings) has begun: the general, members, coins (with the role shop), soundpad (with bans) and esports settings (with each game’s channel, teams and streams) are at `/app/servers/{id}/settings`, with pages for sounds, the voice test and members’ own choices. The page with everything kept about one member is still old, and of the new settings these are not made yet: turning whole features on or off, the newcomer queue, activity tracking, channel watching, the clean-up time of cancelled events, and everything for the bot owner only. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 

@@ -11,7 +11,8 @@ namespace HappyMix.Api.Controllers;
 
 /// <param name="CanAdd">Whether this computer can turn files into sounds (it needs ffmpeg).</param>
 /// <param name="Channel">The voice channel the bot is in now.</param>
-public sealed record SoundList(IReadOnlyList<Sound> Sounds, int Most, int MaxSeconds, bool CanAdd, string? Channel);
+/// <param name="Emojis">The server's own emojis, to choose from.</param>
+public sealed record SoundList(IReadOnlyList<Sound> Sounds, int Most, int MaxSeconds, bool CanAdd, string? Channel, IReadOnlyList<ServerEmoji> Emojis);
 
 public sealed class NewSound
 {
@@ -44,9 +45,12 @@ public sealed class SoundsController(ISender sender, IDashboardDiscord discord, 
     private static readonly ErrorDescriptor BadPicture = new("Soundpad.Picture", "The picture must be a PNG, JPEG, GIF or WebP of 1 MB at most.");
 
     [HttpGet("sounds", Name = "getSounds")]
-    public async Task<ActionResult<SoundList>> List(ulong guildId, CancellationToken cancellationToken) =>
-        Answer(await sender.Send(new GetSoundpadAdminQuery(guildId), cancellationToken), data => new SoundList(data.Sounds, SoundpadRules.MaxSounds,
-            data.Settings.MaxSeconds, data.CodecAvailable, data.Voice.ChannelName));
+    public async Task<ActionResult<SoundList>> List(ulong guildId, CancellationToken cancellationToken)
+    {
+        var emojis = await discord.EmojisAsync(guildId, cancellationToken);
+        return Answer(await sender.Send(new GetSoundpadAdminQuery(guildId), cancellationToken), data => new SoundList(data.Sounds, SoundpadRules.MaxSounds,
+            data.Settings.MaxSeconds, data.CodecAvailable, data.Voice.ChannelName, emojis));
+    }
 
     [HttpPost("sounds", Name = "addSound")]
     [Consumes("multipart/form-data")]

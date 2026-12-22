@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Guilds;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using HappyMix.Application.Abstractions;
@@ -60,7 +61,7 @@ public sealed record RemoveClipCommand(ulong GuildId, string ClipId) : ICommand<
 
 /// <summary>
 /// Checks up to <paramref name="Take"/> clips not checked for about a day on Outplayed, waiting <paramref name="Pause"/>
-/// between pages. Clips missing twice in a row are hidden from the library until they are found again.
+/// between pages. Clips missing several times in a row (the server's choice) are hidden from the library until they are found again.
 /// </summary>
 public sealed record CheckClipsCommand(int Take, TimeSpan Pause = default) : ICommand<ClipCheckRun>;
 
@@ -71,9 +72,6 @@ public static class ClipChecks
 {
     /// <summary>A clip is checked again this long after its last check: about once a day.</summary>
     public static readonly TimeSpan CheckEvery = TimeSpan.FromHours(23);
-
-    /// <summary>Checks in a row a clip must be missing before it is hidden.</summary>
-    public const int HideAfter = 2;
 
     /// <summary>
     /// When nearly every clip of a run looks gone, Outplayed is more likely down or changed than the clips deleted: at
@@ -97,7 +95,7 @@ public sealed record ClipLibrary(ClipView View, IReadOnlyList<ClipGame> Games, s
     public const int PageSize = 24;
 }
 
-internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGameArtLookup art, IClock clock) :
+internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGameArtLookup art, IClock clock, IServerRulesStore? rules = null) :
     ICommandHandler<SaveOutplayedClipsCommand, int>, ICommandHandler<RemoveMessageClipsCommand, int>,
     ICommandHandler<SetClipFavoriteCommand, bool>, ICommandHandler<RemoveClipCommand, OutplayedClip?>, ICommandHandler<CheckClipsCommand, ClipCheckRun>,
     IQueryHandler<GetClipQuery, OutplayedClip?>, IQueryHandler<GetClipLibraryQuery, ClipLibrary>
@@ -161,9 +159,12 @@ internal sealed class ClipHandlers(IClipStore store, IOutplayedMedia media, IGam
         }
         int missing = results.Count(result => result.Check.Reach == ClipReach.Missing);
         bool outage = ClipChecks.LooksLikeOutage(results.Count, missing);
+        var hideAfter = new Dictionary<ulong, int>();
+        foreach (ulong guild in results.Select(result => result.Clip.GuildId).Distinct())
+            hideAfter[guild] = (rules is null ? new ServerRules(guild) : await rules.GetAsync(guild, cancellationToken)).ClipMisses;
         foreach (var (clip, check) in results)
             await store.RecordCheckAsync(clip.GuildId, clip.ClipId, outage && check.Reach == ClipReach.Missing ? new ClipCheck(ClipReach.Unknown) : check,
-                now, ClipChecks.HideAfter, cancellationToken);
+                now, hideAfter[clip.GuildId], cancellationToken);
         return new ClipCheckRun(results.Count, missing, outage);
     }
 

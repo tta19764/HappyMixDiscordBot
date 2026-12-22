@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Guilds;
 using System.ComponentModel.DataAnnotations;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Events;
@@ -15,7 +16,7 @@ public sealed record EventAnswerInput([Required] bool? Going, bool AllDates = fa
 /// <summary>A new event for a group or for chosen people. Times are HH:mm; an end at or before the start is on the next day.</summary>
 /// <param name="RequestId">The same id again doesn't make a second event.</param>
 /// <param name="TimeZone">The server's when missing.</param>
-public sealed record NewEvent([Required] Guid? RequestId, Guid? GroupId, [MaxLength(EventRules.MaxInvitees)] IReadOnlyList<ulong>? People,
+public sealed record NewEvent([Required] Guid? RequestId, Guid? GroupId, [MaxLength(ServerRules.MostInvitees)] IReadOnlyList<ulong>? People,
     [Required(AllowEmptyStrings = true), MaxLength(200)] string Title, [MaxLength(2000)] string? Description, [Required] DateOnly? Date,
     [Required, MaxLength(5)] string Start, [Required, MaxLength(5)] string End, [MaxLength(100)] string? TimeZone, EventRecurrence Recurrence,
     [MaxLength(7)] IReadOnlyList<DayOfWeek>? Weekdays, DateOnly? Until);

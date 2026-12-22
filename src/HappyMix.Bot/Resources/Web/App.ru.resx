@@ -1134,7 +1134,7 @@
   <data name="App_Snd_Volume" xml:space="preserve"><value>Громкость: {0}%</value></data>
   <data name="App_Snd_VolumeHint" xml:space="preserve"><value>100% — громкость самого файла.</value></data>
   <data name="App_Snd_Emoji" xml:space="preserve"><value>Эмодзи на кнопке в Discord</value></data>
-  <data name="App_Snd_EmojiHint" xml:space="preserve"><value>Любой эмодзи или эмодзи сервера вида &lt;:name:id&gt;.</value></data>
+  <data name="App_Snd_EmojiHint" xml:space="preserve"><value>Показывается, когда у звука нет картинки, а в Discord — всегда.</value></data>
   <data name="App_Snd_Picture" xml:space="preserve"><value>Картинка для сайта</value></data>
   <data name="App_Snd_PictureHint" xml:space="preserve"><value>PNG, JPEG, GIF или WebP, до 1 МБ.</value></data>
   <data name="App_Snd_PictureKeep" xml:space="preserve"><value>Оставить текущую картинку</value></data>
@@ -1200,6 +1200,52 @@
   <data name="App_Mem_OwnerNote" xml:space="preserve"><value>Вы владелец бота, поэтому можете это менять. Каждое изменение записывается в журналы.</value></data>
   <data name="App_Mem_ViewNote" xml:space="preserve"><value>Менять это для других может только владелец бота.</value></data>
   <data name="App_Mem_Everything" xml:space="preserve"><value>Всё, что хранится об участнике</value></data>
+  <data name="App_Cfg_leaderboard" xml:space="preserve"><value>Таблица лидеров</value></data>
+  <data name="App_Cfg_events" xml:space="preserve"><value>События</value></data>
+  <data name="App_Cfg_clips" xml:space="preserve"><value>Клипы</value></data>
+  <data name="App_Cfg_members_birthdayHour" xml:space="preserve"><value>Поздравления с днём рождения с</value></data>
+  <data name="App_Cfg_members_birthdayHour_Hint" xml:space="preserve"><value>По времени сервера. Напоминания за несколько дней тоже приходят в этот час.</value></data>
+  <data name="App_Cfg_members_linkedAccounts" xml:space="preserve"><value>Сколько других аккаунтов может связать участник</value></data>
+  <data name="App_Cfg_members_linkedAccounts_Hint" xml:space="preserve"><value>Связанные аккаунты считаются одним человеком. Уже созданные связи остаются.</value></data>
+  <data name="App_Cfg_leaderboard_weekMatches" xml:space="preserve"><value>Сколько матчей нужно за неделю</value></data>
+  <data name="App_Cfg_leaderboard_weekMatches_Hint" xml:space="preserve"><value>С меньшим числом матчей Dota 2 недельный винрейт не учитывается.</value></data>
+  <data name="App_Cfg_leaderboard_allTimeMatches" xml:space="preserve"><value>Сколько матчей нужно за всё время</value></data>
+  <data name="App_Cfg_leaderboard_allTimeMatches_Hint" xml:space="preserve"><value>То же для винрейта за всё время.</value></data>
+  <data name="App_Cfg_leaderboard_topGames" xml:space="preserve"><value>Сколько игр в списке</value></data>
+  <data name="App_Cfg_leaderboard_topGames_Hint" xml:space="preserve"><value>Игры, в которые на сервере играют больше всего.</value></data>
+  <data name="App_Cfg_leaderboard_titleHour" xml:space="preserve"><value>Титулы недели в воскресенье с</value></data>
+  <data name="App_Cfg_leaderboard_titleHour_Hint" xml:space="preserve"><value>Титул получит тот, кто лидирует в этот момент. Дальнейшая игра в тот день уже не влияет.</value></data>
+  <data name="App_Cfg_events_inviteDays" xml:space="preserve"><value>За сколько дней отправлять приглашения</value></data>
+  <data name="App_Cfg_events_inviteDays_Hint" xml:space="preserve"><value>На более близкие события приглашения приходят сразу.</value></data>
+  <data name="App_Cfg_events_people" xml:space="preserve"><value>Сколько людей можно пригласить на событие</value></data>
+  <data name="App_Cfg_events_people_Hint" xml:space="preserve"><value>Каждый получит сообщение от бота.</value></data>
+  <data name="App_Cfg_clips_repostMinutes" xml:space="preserve"><value>Пауза перед повторной публикацией клипа</value></data>
+  <data name="App_Cfg_clips_repostMinutes_Hint" xml:space="preserve"><value>Для того же клипа в том же канале. 0 — без паузы.</value></data>
+  <data name="App_Cfg_clips_misses" xml:space="preserve"><value>Скрывать пропавший клип после</value></data>
+  <data name="App_Cfg_clips_misses_Hint" xml:space="preserve"><value>Клипы проверяются на Outplayed примерно раз в день. Вернувшийся клип снова показывается.</value></data>
+  <data name="App_Cfg_Unit_accounts" xml:space="preserve"><value>аккаунтов</value></data>
+  <data name="App_Cfg_Unit_matches" xml:space="preserve"><value>матчей</value></data>
+  <data name="App_Cfg_Unit_games" xml:space="preserve"><value>игр</value></data>
+  <data name="App_Cfg_Unit_people" xml:space="preserve"><value>человек</value></data>
+  <data name="App_Cfg_Unit_checks" xml:space="preserve"><value>проверок</value></data>
+  <data name="App_Snd_EmojiNone" xml:space="preserve"><value>Без эмодзи</value></data>
+  <data name="App_Snd_EmojiPick" xml:space="preserve"><value>Выбрать эмодзи</value></data>
+  <data name="App_Snd_EmojiClear" xml:space="preserve"><value>Убрать эмодзи</value></data>
+  <data name="App_Snd_EmojiSearch" xml:space="preserve"><value>Ищите или вставьте эмодзи</value></data>
+  <data name="App_Snd_EmojiNothing" xml:space="preserve"><value>Эмодзи не найдены. Попробуйте английское слово, например «fire».</value></data>
+  <data name="App_Snd_EmojiUse" xml:space="preserve"><value>Взять {0}</value></data>
+  <data name="App_Snd_EmojiGroups" xml:space="preserve"><value>Виды эмодзи</value></data>
+  <data name="App_Snd_Emoji_popular" xml:space="preserve"><value>Популярные</value></data>
+  <data name="App_Snd_Emoji_server" xml:space="preserve"><value>С сервера</value></data>
+  <data name="App_Snd_Emoji_faces" xml:space="preserve"><value>Лица</value></data>
+  <data name="App_Snd_Emoji_people" xml:space="preserve"><value>Люди</value></data>
+  <data name="App_Snd_Emoji_nature" xml:space="preserve"><value>Животные и природа</value></data>
+  <data name="App_Snd_Emoji_food" xml:space="preserve"><value>Еда</value></data>
+  <data name="App_Snd_Emoji_play" xml:space="preserve"><value>Игры и развлечения</value></data>
+  <data name="App_Snd_Emoji_places" xml:space="preserve"><value>Путешествия</value></data>
+  <data name="App_Snd_Emoji_things" xml:space="preserve"><value>Вещи</value></data>
+  <data name="App_Snd_Emoji_symbols" xml:space="preserve"><value>Символы</value></data>
+  <data name="App_Snd_Emoji_flags" xml:space="preserve"><value>Флаги</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

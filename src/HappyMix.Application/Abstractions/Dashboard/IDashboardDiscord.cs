@@ -36,6 +36,9 @@ public sealed record ServerRole(ulong Id, string Name, string? Color, bool CanGi
 /// <param name="Channels">Text channels HappyMix can post in.</param>
 /// <param name="Roles">Every role except @everyone, highest first.</param>
 /// <param name="DefaultChannel">The bot's own announcement channel, when it is in this server.</param>
+/// <param name="Text">How Discord writes it: &lt;:name:id&gt;, or &lt;a:name:id&gt; when it moves.</param>
+public sealed record ServerEmoji(string Text, string Name);
+
 public sealed record ServerPlaces(IReadOnlyList<TextChannel> Channels, IReadOnlyList<ServerRole> Roles, string? DefaultChannel);
 
 /// <param name="Shows">What their Discord status says, as Discord lists it.</param>
@@ -85,6 +88,9 @@ public interface IDashboardDiscord
 
     /// <summary>What members' Discord statuses say right now.</summary>
     Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>The server's own emojis the bot can use, by name.</summary>
+    Task<IReadOnlyList<ServerEmoji>> EmojisAsync(ulong guildId, CancellationToken cancellationToken = default);
 
     /// <summary>Whether Discord can show the text as an emoji; empty text counts too.</summary>
     bool IsEmoji(string? text);

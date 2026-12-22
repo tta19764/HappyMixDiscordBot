@@ -105,6 +105,10 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
             user => new MemberStatus(user.Activities.Where(activity => activity.Type != ActivityType.CustomStatus).Select(activity => $"{activity.Type}: {activity.Name}").ToArray(),
                 LivePresenceWatcher.Playing(user)?.Name))));
 
+    public Task<IReadOnlyList<ServerEmoji>> EmojisAsync(ulong guildId, CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<ServerEmoji>>(
+        (discord.GetGuild(guildId)?.Emotes ?? []).Where(emote => emote.IsAvailable != false).OrderBy(emote => emote.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(emote => new ServerEmoji(emote.ToString(), emote.Name)).ToArray());
+
     public bool IsEmoji(string? text) => SoundEmoji.IsValid(text);
 
     public async Task<TextChannel?> CreateChannelAsync(ulong guildId, string name, CancellationToken cancellationToken = default)

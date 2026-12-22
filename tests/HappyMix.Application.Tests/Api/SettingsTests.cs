@@ -129,7 +129,22 @@ public sealed class SettingsTests
         Assert.Empty(await ShopAsync());
     }
 
+    [Fact]
+    public async Task ServerNumbersAreSavedTogetherAndApartFromOtherServers()
+    {
+        await using var fixture = await CreateAsync();
+        var admin = await fixture.SignInAsync(Admin);
+        Assert.Equal(HttpStatusCode.OK, (await SaveAsync(admin, ("leaderboard.weekMatches", "7"), ("leaderboard.allTimeMatches", "20"), ("leaderboard.topGames", "12"),
+            ("leaderboard.titleHour", "20"), ("members.birthdayHour", "11"), ("members.linkedAccounts", "2"), ("events.inviteDays", "4"), ("events.people", "60"),
+            ("clips.repostMinutes", "0"), ("clips.misses", "3"))).StatusCode);
+        var store = (IServerRulesStore)fixture.Services.GetService(typeof(IServerRulesStore))!;
+        Assert.Equal(new ServerRules(Server, 7, 20, 12, 20, 11, 4, 60, 2, 0, 3), await store.GetAsync(Server));
+        Assert.Equal(new ServerRules(OtherServer), await store.GetAsync(OtherServer));
+    }
+
     [Theory]
+    [InlineData("leaderboard.titleHour", "24")]
+    [InlineData("events.people", "101")]
     [InlineData("cs2.teams", "navi")]
     [InlineData("cs2.teams", "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21")]
     [InlineData("cs2.twitch", "https://example.com/shroud")]

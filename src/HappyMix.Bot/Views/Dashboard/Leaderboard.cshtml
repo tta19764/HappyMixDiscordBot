@@ -4,11 +4,11 @@
     Layout = "_DashboardLayout";
     ViewData["Title"] = T["Lb_Title"];
     var nav = new ServerNavModel(Model.GuildId, Model.GuildName, "leaderboard", Model.CanConfigure, "Lb_Title",
-        T["Lb_Lead", LeaderboardRules.WeekMatches, LeaderboardRules.AllTimeMatches]);
+        T["Lb_Lead", Model.Data.Rules.WeekMatches, Model.Data.Rules.AllTimeMatches]);
     string Text(string key, object[] args) => T[key, args].Value;
     string baseUrl = $"/leaderboard/{Model.GuildId}";
     var culture = System.Globalization.CultureInfo.CurrentCulture;
-    string week = T["Lb_WeekRange", Model.Data.WeekStart.ToString("d MMM", culture), Model.Data.WeekStart.AddDays(6).ToString("d MMM", culture)].Value;
+    string week = T["Lb_WeekRange", Model.Data.WeekStart.ToString("d MMM", culture), Model.Data.WeekStart.AddDays(6).ToString("d MMM", culture), Model.Data.Rules.TitleHour.ToString("00", culture)].Value;
     var ranking = Model.Data.Board(Model.Board) is var shown && Model.Week ? shown.Week : shown.AllTime;
     long top = ranking.Count > 0 ? Math.Max(1, (long)ranking[0].Score) : 1;
 }
@@ -62,7 +62,7 @@
 
     <section aria-labelledby="lb-games">
         <div class="hm-lb__head">
-            <h2 id="lb-games">@T["Lb_TopGames", LeaderboardRules.TopGames]</h2>
+            <h2 id="lb-games">@T["Lb_TopGames", Model.Data.Rules.TopGames]</h2>
             <span>@T["Lb_TopGamesHelp"]</span>
         </div>
         <div class="hm-lb__games">

@@ -313,7 +313,7 @@
     <value>No events planned for this group yet.</value>
   </data>
   <data name="Invite_up_to_50_people" xml:space="preserve">
-    <value>Invite up to 50 people.</value>
+    <value>That's more people than one event can invite on this server.</value>
   </data>
   <data name="Invite_at_least_one_person" xml:space="preserve">
     <value>Invite at least one person.</value>

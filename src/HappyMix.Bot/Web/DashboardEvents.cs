@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Guilds;
 using System.Globalization;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Events;
@@ -54,7 +55,7 @@ public sealed partial class DashboardController
                 return NotFound();
             people = chosen.MemberIds;
         }
-        var ids = people.Append(member.Id).Distinct().Take(EventRules.MaxInvitees + 1).ToArray();
+        var ids = people.Append(member.Id).Distinct().Take(ServerRules.MostInvitees + 1).ToArray();
         var data = (await sender.Send(new GetMembersAvailabilityQuery(guildId, ids, day, options.Value.TimeZoneId), HttpContext.RequestAborted)).Value;
         var (profiles, available) = await memberDirectory.GetMembersAsync(guildId, HttpContext.RequestAborted);
         var events = await LoadBoardEventsAsync(guildId, member.Id, data.Rows.Select(row => row.UserId), data.Date, data.TimeZone);

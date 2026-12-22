@@ -10744,6 +10744,21 @@
           }
         }
       },
+      "ServerEmoji": {
+        "required": [
+          "text",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "ServerRole": {
         "required": [
           "id",
@@ -11098,7 +11113,8 @@
           "most",
           "maxSeconds",
           "canAdd",
-          "channel"
+          "channel",
+          "emojis"
         ],
         "type": "object",
         "properties": {
@@ -11124,6 +11140,12 @@
               "null",
               "string"
             ]
+          },
+          "emojis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerEmoji"
+            }
           }
         }
       },

@@ -334,7 +334,7 @@
     <value>Взяти час цього акаунта</value>
   </data>
   <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
-    <value>В акаунта може бути до 5 пов’язаних альтернативних акаунтів.</value>
+    <value>Цей акаунт уже має стільки зв’язаних акаунтів, скільки дозволяє сервер.</value>
   </data>
   <data name="Both_accounts_must_be_members_of_this_server" xml:space="preserve">
     <value>Обидва акаунти мають бути учасниками цього сервера.</value>
@@ -376,7 +376,7 @@
     <value>У вас уже 3 відкриті запити. Відкличте один або зачекайте, доки він спливе.</value>
   </data>
   <data name="You_can_link_up_to_5_alternate_accounts" xml:space="preserve">
-    <value>Можна пов’язати до 5 альтернативних акаунтів.</value>
+    <value>Цей акаунт уже має стільки зв’язаних акаунтів, скільки дозволяє сервер.</value>
   </data>
   <data name="You_need_to_be_a_member_of_this_server" xml:space="preserve">
     <value>Ви маєте бути учасником цього сервера.</value>

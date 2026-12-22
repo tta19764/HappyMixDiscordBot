@@ -313,7 +313,7 @@
     <value>Для цієї групи ще немає подій.</value>
   </data>
   <data name="Invite_up_to_50_people" xml:space="preserve">
-    <value>Запросіть до 50 людей.</value>
+    <value>Це більше людей, ніж можна запросити на одну подію на цьому сервері.</value>
   </data>
   <data name="Invite_at_least_one_person" xml:space="preserve">
     <value>Запросіть хоча б одну людину.</value>

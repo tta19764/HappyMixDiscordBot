@@ -44,6 +44,7 @@ public sealed class SoundsAndMembersTests
         sound = Assert.Single((await ListAsync(client)).Sounds);
         Assert.Equal(("Horn", 0, 50, false, false), (sound.Name, sound.Price, sound.Volume, sound.Enabled, sound.HasPicture));
 
+        Assert.Equal("<:pog:123>", Assert.Single((await ListAsync(client)).Emojis).Text);
         Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync($"{Sounds}/{sound.Id}")).StatusCode);
         Assert.Empty((await ListAsync(client)).Sounds);
     }

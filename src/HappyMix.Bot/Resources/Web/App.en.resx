@@ -1134,7 +1134,7 @@
   <data name="App_Snd_Volume" xml:space="preserve"><value>Volume: {0}%</value></data>
   <data name="App_Snd_VolumeHint" xml:space="preserve"><value>100% is the file’s own loudness.</value></data>
   <data name="App_Snd_Emoji" xml:space="preserve"><value>Emoji on the Discord button</value></data>
-  <data name="App_Snd_EmojiHint" xml:space="preserve"><value>Any emoji, or a server one like &lt;:name:id&gt;.</value></data>
+  <data name="App_Snd_EmojiHint" xml:space="preserve"><value>Shown when the sound has no picture, and always on Discord.</value></data>
   <data name="App_Snd_Picture" xml:space="preserve"><value>Picture for the site</value></data>
   <data name="App_Snd_PictureHint" xml:space="preserve"><value>PNG, JPEG, GIF or WebP, up to 1 MB.</value></data>
   <data name="App_Snd_PictureKeep" xml:space="preserve"><value>Keep the current picture</value></data>
@@ -1200,6 +1200,52 @@
   <data name="App_Mem_OwnerNote" xml:space="preserve"><value>You own the bot, so you can change these. Each change is written to the logs.</value></data>
   <data name="App_Mem_ViewNote" xml:space="preserve"><value>Only the bot’s owner can change these for someone else.</value></data>
   <data name="App_Mem_Everything" xml:space="preserve"><value>Everything kept about this member</value></data>
+  <data name="App_Cfg_leaderboard" xml:space="preserve"><value>Leaderboard</value></data>
+  <data name="App_Cfg_events" xml:space="preserve"><value>Events</value></data>
+  <data name="App_Cfg_clips" xml:space="preserve"><value>Clips</value></data>
+  <data name="App_Cfg_members_birthdayHour" xml:space="preserve"><value>Birthday messages from</value></data>
+  <data name="App_Cfg_members_birthdayHour_Hint" xml:space="preserve"><value>In the server’s time zone. Reminders some days before go out at this hour too.</value></data>
+  <data name="App_Cfg_members_linkedAccounts" xml:space="preserve"><value>Other accounts a member can link</value></data>
+  <data name="App_Cfg_members_linkedAccounts_Hint" xml:space="preserve"><value>Linked accounts count as one person. Links made already stay.</value></data>
+  <data name="App_Cfg_leaderboard_weekMatches" xml:space="preserve"><value>Matches needed this week</value></data>
+  <data name="App_Cfg_leaderboard_weekMatches_Hint" xml:space="preserve"><value>Fewer Dota 2 matches don’t count for the weekly winrate.</value></data>
+  <data name="App_Cfg_leaderboard_allTimeMatches" xml:space="preserve"><value>Matches needed for all time</value></data>
+  <data name="App_Cfg_leaderboard_allTimeMatches_Hint" xml:space="preserve"><value>The same for the all-time winrate.</value></data>
+  <data name="App_Cfg_leaderboard_topGames" xml:space="preserve"><value>Games in the list</value></data>
+  <data name="App_Cfg_leaderboard_topGames_Hint" xml:space="preserve"><value>The server’s most played games.</value></data>
+  <data name="App_Cfg_leaderboard_titleHour" xml:space="preserve"><value>Weekly titles on Sunday from</value></data>
+  <data name="App_Cfg_leaderboard_titleHour_Hint" xml:space="preserve"><value>Whoever leads then gets the title. Later play that day doesn’t count for it.</value></data>
+  <data name="App_Cfg_events_inviteDays" xml:space="preserve"><value>Send invitations before the date</value></data>
+  <data name="App_Cfg_events_inviteDays_Hint" xml:space="preserve"><value>Sooner events invite at once.</value></data>
+  <data name="App_Cfg_events_people" xml:space="preserve"><value>People one event can invite</value></data>
+  <data name="App_Cfg_events_people_Hint" xml:space="preserve"><value>Each of them gets a message from the bot.</value></data>
+  <data name="App_Cfg_clips_repostMinutes" xml:space="preserve"><value>Wait before sharing a clip again</value></data>
+  <data name="App_Cfg_clips_repostMinutes_Hint" xml:space="preserve"><value>For the same clip in the same channel. 0 means no wait.</value></data>
+  <data name="App_Cfg_clips_misses" xml:space="preserve"><value>Hide a missing clip after</value></data>
+  <data name="App_Cfg_clips_misses_Hint" xml:space="preserve"><value>Clips are checked on Outplayed about once a day. A clip that comes back is shown again.</value></data>
+  <data name="App_Cfg_Unit_accounts" xml:space="preserve"><value>accounts</value></data>
+  <data name="App_Cfg_Unit_matches" xml:space="preserve"><value>matches</value></data>
+  <data name="App_Cfg_Unit_games" xml:space="preserve"><value>games</value></data>
+  <data name="App_Cfg_Unit_people" xml:space="preserve"><value>people</value></data>
+  <data name="App_Cfg_Unit_checks" xml:space="preserve"><value>checks</value></data>
+  <data name="App_Snd_EmojiNone" xml:space="preserve"><value>No emoji</value></data>
+  <data name="App_Snd_EmojiPick" xml:space="preserve"><value>Choose an emoji</value></data>
+  <data name="App_Snd_EmojiClear" xml:space="preserve"><value>Remove the emoji</value></data>
+  <data name="App_Snd_EmojiSearch" xml:space="preserve"><value>Search, or paste an emoji</value></data>
+  <data name="App_Snd_EmojiNothing" xml:space="preserve"><value>No emoji found. Try an English word, like “fire”.</value></data>
+  <data name="App_Snd_EmojiUse" xml:space="preserve"><value>Use {0}</value></data>
+  <data name="App_Snd_EmojiGroups" xml:space="preserve"><value>Kinds of emoji</value></data>
+  <data name="App_Snd_Emoji_popular" xml:space="preserve"><value>Popular</value></data>
+  <data name="App_Snd_Emoji_server" xml:space="preserve"><value>This server’s</value></data>
+  <data name="App_Snd_Emoji_faces" xml:space="preserve"><value>Faces</value></data>
+  <data name="App_Snd_Emoji_people" xml:space="preserve"><value>People</value></data>
+  <data name="App_Snd_Emoji_nature" xml:space="preserve"><value>Animals and nature</value></data>
+  <data name="App_Snd_Emoji_food" xml:space="preserve"><value>Food</value></data>
+  <data name="App_Snd_Emoji_play" xml:space="preserve"><value>Games and fun</value></data>
+  <data name="App_Snd_Emoji_places" xml:space="preserve"><value>Travel</value></data>
+  <data name="App_Snd_Emoji_things" xml:space="preserve"><value>Things</value></data>
+  <data name="App_Snd_Emoji_symbols" xml:space="preserve"><value>Symbols</value></data>
+  <data name="App_Snd_Emoji_flags" xml:space="preserve"><value>Flags</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

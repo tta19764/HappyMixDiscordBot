@@ -96,7 +96,7 @@ public interface IEventStore
     /// Queues invitations for occurrences that start before <paramref name="windowEnd"/>: once per person and date for a
     /// one-off event, and once per person for a repeating event (its next date), unless they already answered.
     /// </summary>
-    Task<int> EnqueueDueInvitesAsync(DateTimeOffset now, DateTimeOffset windowEnd);
+    Task<int> EnqueueDueInvitesAsync(DateTimeOffset now);
 
     Task<IReadOnlyList<EventOutboxItem>> DueMessagesAsync(DateTimeOffset now, int limit);
 

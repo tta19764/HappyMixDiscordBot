@@ -123,14 +123,33 @@ test('a sound is added, changed and deleted', async ({ page }) => {
   await page.getByRole('button', { name: 'Change test clip' }).click();
   await sheet.getByRole('textbox', { name: /^Price/ }).fill('0');
   await sheet.getByRole('switch', { name: /^Can be played/ }).click();
+  await sheet.getByRole('button', { name: 'Choose an emoji' }).click();
+  await sheet.getByRole('button', { name: 'Food' }).click();
+  await expect(sheet.getByRole('button', { name: 'pizza' })).toBeVisible();
+  await sheet.getByRole('searchbox').fill('fire');
+  await sheet.getByRole('button', { name: 'fire flame' }).click();
+  await expect(sheet.getByRole('searchbox')).toHaveCount(0);
   await sheet.getByRole('button', { name: 'Save', exact: true }).click();
   const card = page.getByRole('listitem').filter({ hasText: 'test clip' });
+  await expect(card).toContainText('🔥');
   await expect(card).toContainText('Free');
   await expect(card).toContainText('Off');
   await page.getByRole('button', { name: 'Change test clip' }).click();
   await sheet.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('dialog', { name: 'Delete test clip?' }).getByRole('button', { name: 'Delete' }).click();
   await expect(card).toHaveCount(0);
+  await fits(page);
+});
+
+test('event and leaderboard numbers are checked before saving', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  const days = page.getByRole('textbox', { name: /^Send invitations before the date/ });
+  await expect(days).toHaveValue('3');
+  await days.fill('31');
+  await expect(days).toHaveAttribute('aria-invalid', 'true');
+  await days.fill('3');
+  await expect(page.getByRole('textbox', { name: /^Weekly titles on Sunday from/ })).toHaveValue('23');
   await fits(page);
 });
 
