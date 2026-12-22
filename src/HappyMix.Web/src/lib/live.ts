@@ -9,6 +9,7 @@ const topics: Record<string, string[][]> = {
   clips: [['home', 'clips']],
   voice: [
     ['home', 'voice'],
+    ['home', 'soundpad'],
     ['home', 'groups'],
   ],
   newcomers: [['navigation']],

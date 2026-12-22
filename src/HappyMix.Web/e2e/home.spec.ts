@@ -100,6 +100,26 @@ test.describe('on a computer', () => {
     await expect(page).toHaveURL(`/leaderboard/${server}`);
   });
 
+  test('I call the bot and play a sound', async ({ page }) => {
+    await openHome(page);
+    const soundpad = block(page, 'Soundpad');
+    const horn = soundpad.getByRole('button', { name: 'Play Air horn: 5 coins' });
+    const call = soundpad.getByRole('button', { name: 'Call the bot' });
+    await expect(horn).toBeVisible();
+    // An earlier run may have left the bot in the channel.
+    if (await call.isVisible()) {
+      await expect(horn).toBeDisabled();
+      await call.click();
+      await expect(page.getByText('The bot joined CS2.')).toBeVisible();
+    }
+    await expect(horn).toBeEnabled({ timeout: 15_000 });
+    await horn.click();
+    await expect(page.getByText('Air horn is in the queue.')).toBeVisible();
+    // The next one has to wait.
+    await expect(soundpad.getByText(/Next sound in \d+ s/)).toBeVisible();
+    await expect(horn).toBeDisabled();
+  });
+
   test('sliders move with the arrows and with the keyboard', async ({ page }) => {
     await openHome(page);
     const clips = block(page, 'Fresh clips');

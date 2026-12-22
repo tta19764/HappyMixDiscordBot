@@ -5,6 +5,7 @@ import { ClipsBlock, FreeBlock, GroupsBlock, NextBlock, VoiceBlock, WeekBlock } 
 import { HappeningBlock } from './HappeningBlock';
 import { NeedsBlock } from './NeedsBlock';
 import { listNeeds } from './needs';
+import { SoundpadBlock } from './SoundpadBlock';
 import { availableItems, YoursStrip } from './YoursStrip';
 
 export interface BlockProps<T> {
@@ -53,6 +54,7 @@ export const blocks: Record<string, Block> = {
   groups: block('main', 'groups', 'h-31', GroupsBlock, () => false),
   week: block('main', 'week', 'h-41', WeekBlock, (data) => data.length === 0),
   voice: block('side', 'voice', 'h-31', VoiceBlock, (data) => data.length === 0),
+  soundpad: block('side', 'soundpad', 'h-60', SoundpadBlock, (data) => data.sounds.length === 0),
   free: block('side', 'free', 'h-57', FreeBlock, (data) => data.people.length === 0),
   clips: block('full', 'clips', 'h-51', ClipsBlock, (data) => data.length === 0),
 };

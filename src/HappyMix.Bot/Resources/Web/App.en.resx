@@ -93,6 +93,21 @@
   <data name="App_Block_groups" xml:space="preserve"><value>Your groups</value></data>
   <data name="App_Block_week" xml:space="preserve"><value>This week</value></data>
   <data name="App_Block_voice" xml:space="preserve"><value>In voice now</value></data>
+  <data name="App_Block_soundpad" xml:space="preserve"><value>Soundpad</value></data>
+  <data name="App_Sound_All" xml:space="preserve"><value>All sounds</value></data>
+  <data name="App_Sound_In" xml:space="preserve"><value>The bot is in {0}</value></data>
+  <data name="App_Sound_Playing" xml:space="preserve"><value>Playing {0}</value></data>
+  <data name="App_Sound_Call" xml:space="preserve"><value>Call the bot</value></data>
+  <data name="App_Sound_CallFor" xml:space="preserve"><value>Call the bot for {0}</value></data>
+  <data name="App_Sound_JoinVoice" xml:space="preserve"><value>Join a voice channel to play sounds.</value></data>
+  <data name="App_Sound_JoinBot" xml:space="preserve"><value>Join {0} to play sounds.</value></data>
+  <data name="App_Sound_AskAdmin" xml:space="preserve"><value>An administrator has to call the bot first.</value></data>
+  <data name="App_Sound_CallFirst" xml:space="preserve"><value>Bring the bot to your voice channel to play sounds.</value></data>
+  <data name="App_Sound_Free" xml:space="preserve"><value>Free</value></data>
+  <data name="App_Sound_Play" xml:space="preserve"><value>Play {0}: {1}</value></data>
+  <data name="App_Sound_Queued" xml:space="preserve"><value>{0} is in the queue.</value></data>
+  <data name="App_Sound_Joined" xml:space="preserve"><value>The bot joined {0}.</value></data>
+  <data name="App_Sound_Wait" xml:space="preserve"><value>Next sound in {0} s</value></data>
   <data name="App_Block_free" xml:space="preserve"><value>Free tonight</value></data>
   <data name="App_Block_clips" xml:space="preserve"><value>Fresh clips</value></data>
   <data name="App_Item_coins" xml:space="preserve"><value>Coins</value></data>

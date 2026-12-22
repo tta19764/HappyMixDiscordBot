@@ -84,6 +84,7 @@ export const shapes = define({
   ],
   links: [['M10 7H5v10h5', 'slide-right'], ['M14 7h5v10h-5', 'slide-left'], 'M8 12h8'],
   logs: ['M5 4h14v16H5z', ['M8 8h8', 'draw', 0], ['M8 12h8', 'draw', 1], ['M8 16h5', 'draw', 2]],
+  code: [['M8 7l-5 5 5 5', 'slide-left'], ['M16 7l5 5-5 5', 'slide-right'], 'M14 4l-4 16'],
   cake: [
     'M4 21h16',
     'M5 21v-7h14v7',

@@ -87,7 +87,7 @@ export const areas = (server: string): Area[] => [
       { label: 'Newcomers_Title', icon: 'newcomer', href: `/newcomers/${server}` },
       { label: 'Page_LinkedAccounts', icon: 'links', href: `/links/${server}/admin` },
       { label: 'Logs_Title', icon: 'logs', href: `/logs/${server}` },
-      { label: 'Dev_Title', icon: 'admin', href: `/dev/${server}`, ownerOnly: true },
+      { label: 'Dev_Title', icon: 'code', href: `/dev/${server}`, ownerOnly: true },
     ],
   },
 ];

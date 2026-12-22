@@ -93,6 +93,21 @@
   <data name="App_Block_groups" xml:space="preserve"><value>Ваші групи</value></data>
   <data name="App_Block_week" xml:space="preserve"><value>Цього тижня</value></data>
   <data name="App_Block_voice" xml:space="preserve"><value>Зараз у голосових</value></data>
+  <data name="App_Block_soundpad" xml:space="preserve"><value>Саундпад</value></data>
+  <data name="App_Sound_All" xml:space="preserve"><value>Усі звуки</value></data>
+  <data name="App_Sound_In" xml:space="preserve"><value>Бот у каналі {0}</value></data>
+  <data name="App_Sound_Playing" xml:space="preserve"><value>Грає {0}</value></data>
+  <data name="App_Sound_Call" xml:space="preserve"><value>Покликати бота</value></data>
+  <data name="App_Sound_CallFor" xml:space="preserve"><value>Покликати бота за {0}</value></data>
+  <data name="App_Sound_JoinVoice" xml:space="preserve"><value>Зайдіть у голосовий канал, щоб вмикати звуки.</value></data>
+  <data name="App_Sound_JoinBot" xml:space="preserve"><value>Зайдіть у {0}, щоб вмикати звуки.</value></data>
+  <data name="App_Sound_AskAdmin" xml:space="preserve"><value>Спершу бота має покликати адміністратор.</value></data>
+  <data name="App_Sound_CallFirst" xml:space="preserve"><value>Покличте бота у свій голосовий канал, щоб вмикати звуки.</value></data>
+  <data name="App_Sound_Free" xml:space="preserve"><value>Безкоштовно</value></data>
+  <data name="App_Sound_Play" xml:space="preserve"><value>Увімкнути «{0}»: {1}</value></data>
+  <data name="App_Sound_Queued" xml:space="preserve"><value>«{0}» у черзі.</value></data>
+  <data name="App_Sound_Joined" xml:space="preserve"><value>Бот зайшов у {0}.</value></data>
+  <data name="App_Sound_Wait" xml:space="preserve"><value>Наступний звук за {0} с</value></data>
   <data name="App_Block_free" xml:space="preserve"><value>Вільні ввечері</value></data>
   <data name="App_Block_clips" xml:space="preserve"><value>Свіжі кліпи</value></data>
   <data name="App_Item_coins" xml:space="preserve"><value>Монети</value></data>

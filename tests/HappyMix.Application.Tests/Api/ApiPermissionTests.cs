@@ -17,7 +17,7 @@ public sealed class ApiPermissionTests
     private static readonly string[] Reads =
     [
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
-        "home/voice", "home/free", "home/clips"
+        "home/voice", "home/soundpad", "home/free", "home/clips"
     ];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
@@ -28,7 +28,9 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
         (HttpMethod.Put, $"votes/{Guid.Empty}/answer", new { positions = new[] { 0 } }, false),
-        (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false)
+        (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false),
+        (HttpMethod.Post, $"soundpad/sounds/{Guid.Empty}/play", null, false),
+        (HttpMethod.Post, "soundpad/call", null, false)
     ];
 
     private static T[] List<T>(params T[] items) => items;

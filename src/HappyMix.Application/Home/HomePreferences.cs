@@ -8,7 +8,7 @@ namespace HappyMix.Application.Home;
 /// <summary>The blocks of the Home page in their built-in order, and the parts of a block that can be hidden alone.</summary>
 public static class HomeBlocks
 {
-    public static readonly IReadOnlyList<string> All = ["yours", "needs", "happening", "next", "groups", "week", "voice", "free", "clips"];
+    public static readonly IReadOnlyList<string> All = ["yours", "needs", "happening", "next", "groups", "week", "voice", "soundpad", "free", "clips"];
 
     /// <summary>Tiles of the "yours" strip. They keep their order; a member can hide the ones they don't need.</summary>
     public static readonly IReadOnlyList<string> Items = ["yours:coins", "yours:items", "yours:dota", "yours:cs2", "yours:lol"];

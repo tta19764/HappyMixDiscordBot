@@ -55,7 +55,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddControllersWithViews().AddHappyMixApi();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
-            .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>();
+            .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
+            .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice>().AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {
             options.LoginPath = "/login";

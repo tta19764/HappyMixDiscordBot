@@ -1,5 +1,6 @@
 using System.Text.Json;
 using HappyMix.Application.Abstractions.Players;
+using HappyMix.Application.Abstractions.Soundpad;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Home;
 using HappyMix.Application.Stats;
@@ -39,6 +40,26 @@ public sealed class HomeBlocksTests
         Assert.Equal(new HomeLol("SILVER", "I", 75, 20, 15, false), Of(flex, solo));
         Assert.Equal(new HomeLol("GOLD", "II", 40, 10, 9, true), Of(flex));
         Assert.Equal(new HomeLol(null, null, 0, 0, 0, false), Of());
+    }
+
+    [Theory]
+    // The bot's channel, the member's, others with the bot, administrator, only administrators call → what to do.
+    [InlineData(1, 1, 3, false, false, HomeSoundpadStep.Ready)]
+    [InlineData(0, 1, 0, false, false, HomeSoundpadStep.Call)]
+    [InlineData(0, 0, 0, false, false, HomeSoundpadStep.JoinVoice)]
+    [InlineData(0, 1, 0, false, true, HomeSoundpadStep.AskAdmin)]
+    [InlineData(0, 1, 0, true, true, HomeSoundpadStep.Call)]
+    [InlineData(1, 2, 3, false, false, HomeSoundpadStep.JoinBot)] // busy with others
+    [InlineData(1, 2, 0, false, false, HomeSoundpadStep.Call)]
+    [InlineData(1, 2, 3, true, false, HomeSoundpadStep.Call)]
+    [InlineData(1, 0, 0, true, false, HomeSoundpadStep.JoinBot)]
+    public void TheSoundpadSaysWhatToDoFirst(int bot, int member, int others, bool isAdmin, bool onlyAdmins, HomeSoundpadStep step)
+    {
+        static ulong? Channel(int id) => id == 0 ? null : (ulong)id;
+        var settings = new SoundpadSettings(1, true, onlyAdmins ? SoundpadCallers.Admins : SoundpadCallers.Everyone);
+        Assert.Equal(step, HomeSoundpadHandler.Step(settings, Channel(bot), Channel(member), others, isAdmin));
+        if (bot != 0)
+            Assert.Equal(HomeSoundpadStep.Ready, HomeSoundpadHandler.Step(settings with { MustBeInChannel = false }, Channel(bot), Channel(member), others, isAdmin));
     }
 
     [Fact]

@@ -216,7 +216,7 @@ public sealed class SoundpadTests
         public void Advance(TimeSpan by) => UtcNow += by;
     }
 
-    private sealed class FakeVoice : ISoundpadVoice
+    internal sealed class FakeVoice : ISoundpadVoice
     {
         public ulong? BotIn { get; set; }
         public bool JoinFails { get; set; }
@@ -254,7 +254,7 @@ public sealed class SoundpadTests
             Task.FromResult<IReadOnlyList<VoiceCheck>>([]);
     }
 
-    private sealed class FakeCodec : ISoundCodec
+    internal sealed class FakeCodec : ISoundCodec
     {
         public int LastMaxSeconds { get; private set; }
 

@@ -90,6 +90,11 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getHomeVoice({ path, throwOnError: true })).data,
       refetchInterval: 120 * seconds,
     }),
+    soundpad: queryOptions({
+      queryKey: [...key, 'home', 'soundpad'],
+      queryFn: async () => (await api.getHomeSoundpad({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
     free: queryOptions({
       queryKey: [...key, 'home', 'free'],
       queryFn: async () => (await api.getHomeFree({ path, throwOnError: true })).data,

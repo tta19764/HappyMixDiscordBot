@@ -2,6 +2,7 @@ using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Profiles;
+using HappyMix.Application.Abstractions.Soundpad;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
@@ -13,6 +14,24 @@ namespace HappyMix.Bot.Preview;
 
 internal sealed partial class PreviewSeeder
 {
+    /// <summary>The soundpad, on, with a few sounds. The preview has no real audio (see PreviewVoice).</summary>
+    private async Task<bool> SeedSoundpadAsync(DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var soundpad = services.GetRequiredService<ISoundpadStore>();
+        if ((await soundpad.SoundsAsync(Guild, cancellationToken)).Count > 0)
+            return false;
+        await soundpad.SaveSettingsAsync(new SoundpadSettings(Guild, true), cancellationToken);
+        (string Name, int Price, string Emoji)[] sounds =
+        [
+            ("Air horn", 5, "📣"), ("Sad trombone", 5, "🎺"), ("Drum roll", 0, "🥁"), ("Applause", 0, "👏"), ("Crickets", 3, "🦗"), ("Victory", 10, "🏆"),
+            ("Doorbell", 2, "🔔")
+        ];
+        foreach (var (index, (name, price, emoji)) in sounds.Index())
+            await soundpad.AddSoundAsync(new Sound(Guid.NewGuid(), Guild, name, price, 100, true, 2000, PreviewWorld.DefaultUser, now, sounds.Length - index, emoji),
+                [0], cancellationToken);
+        return true;
+    }
+
     private const string Kyiv = "Europe/Kyiv";
 
     /// <summary>

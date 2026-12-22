@@ -179,6 +179,25 @@ export type HomeRank = {
     isMe: boolean;
 };
 
+export type HomeSound = {
+    id: string;
+    name: string;
+    price: number;
+    emoji: null | string;
+    hasPicture: boolean;
+};
+
+export type HomeSoundpad = {
+    step: HomeSoundpadStep;
+    channel: null | string;
+    playing: null | string;
+    callPrice: number;
+    cooldownLeft: number;
+    sounds: Array<HomeSound>;
+};
+
+export type HomeSoundpadStep = 'ready' | 'call' | 'joinVoice' | 'joinBot' | 'askAdmin';
+
 export type HomeTeam = {
     name: string;
     score: null | number;
@@ -320,6 +339,14 @@ export type Session = {
     language: string;
     csrfToken: string;
     lastServerId: null | string;
+};
+
+export type SoundpadJoined = {
+    channel: string;
+};
+
+export type SoundQueued = {
+    coins: number;
 };
 
 export type VoteAnswer = {
@@ -1205,3 +1232,117 @@ export type GetServersResponses = {
 };
 
 export type GetServersResponse = GetServersResponses[keyof GetServersResponses];
+
+export type GetHomeSoundpadData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/home/soundpad';
+};
+
+export type GetHomeSoundpadErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetHomeSoundpadError = GetHomeSoundpadErrors[keyof GetHomeSoundpadErrors];
+
+export type GetHomeSoundpadResponses = {
+    /**
+     * OK
+     */
+    200: HomeSoundpad;
+};
+
+export type GetHomeSoundpadResponse = GetHomeSoundpadResponses[keyof GetHomeSoundpadResponses];
+
+export type PlaySoundData = {
+    body?: never;
+    path: {
+        guildId: string;
+        soundId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/soundpad/sounds/{soundId}/play';
+};
+
+export type PlaySoundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PlaySoundError = PlaySoundErrors[keyof PlaySoundErrors];
+
+export type PlaySoundResponses = {
+    /**
+     * OK
+     */
+    200: SoundQueued;
+};
+
+export type PlaySoundResponse = PlaySoundResponses[keyof PlaySoundResponses];
+
+export type CallSoundpadBotData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/soundpad/call';
+};
+
+export type CallSoundpadBotErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CallSoundpadBotError = CallSoundpadBotErrors[keyof CallSoundpadBotErrors];
+
+export type CallSoundpadBotResponses = {
+    /**
+     * OK
+     */
+    200: SoundpadJoined;
+};
+
+export type CallSoundpadBotResponse = CallSoundpadBotResponses[keyof CallSoundpadBotResponses];

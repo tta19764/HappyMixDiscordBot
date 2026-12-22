@@ -76,7 +76,7 @@ Animation: 120–250 ms, only to explain a change (tab indicator, cards entering
 
 ### Home
 
-Blocks in order: About you (coins, Steam items' value, and Dota 2, CS2 and LoL for members who have them), Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Free tonight, Fresh clips (slider).
+Blocks in order: About you (coins, Steam items' value, and Dota 2, CS2 and LoL for members who have them), Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Soundpad (most played sounds, played through the bot), Free tonight, Fresh clips (slider).
 
 - **Edit Home** lets each member hide and reorder blocks, and turn off single tiles of About you. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
 - **Sliders** never move by themselves. They work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with plain CSS scroll snapping.

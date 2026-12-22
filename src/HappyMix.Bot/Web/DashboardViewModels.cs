@@ -202,6 +202,7 @@ public static class DashboardIcons
         ["cake"] = ["M4 21h16", "M5 21v-7h14v7", "M5 17c2 1 4 1 7 0s5-1 7 0", "M12 14v-3", "M12 8c-1-1-1-2 0-3c1 1 1 2 0 3z"],
         ["settings"] = ["M4 7h9", "M17 7h3", "M13 4v6", "M4 17h3", "M11 17h9", "M7 14v6"],
         ["logs"] = ["M5 4h14v16H5z", "M8 8h8", "M8 12h8", "M8 16h5"],
+        ["code"] = ["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M14 4l-4 16"],
         ["guide"] = ["M5 4h10l4 4v12H5z", "M15 4v4h4", "M9 13h6", "M9 16h4"],
         ["overview"] = ["M4 4h7v7H4z", "M13 4h7v4h-7z", "M13 10h7v10h-7z", "M4 13h7v7H4z"],
         ["watch"] = ["M3 5h18v12H3z", "M8 21h8", "M10 8v6l5-3z"],
@@ -446,7 +447,7 @@ public static class SideNavOrder
             new("newcomers", "newcomers", "Newcomers_Title", "user-plus"),
             new("links", "links", "Linked_accounts", "links", "/admin"),
             new("logs", "logs", "Logs_Title", "logs"),
-            new("dev", "dev", "Dev_Title", "sliders")
+            new("dev", "dev", "Dev_Title", "code")
         ], AdminOnly: true)
     ];
 
