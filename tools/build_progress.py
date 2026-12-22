@@ -56,7 +56,7 @@ template = r'''<!doctype html>
 <p>Availability → shared games → buying votes → groups → sessions → esports watch parties.</p></header>
 <noscript>This dashboard requires JavaScript. Read <a href="ROADMAP.md">the Markdown roadmap</a> instead.</noscript>
 <h2>Presentation catch-up · Development Days 12–13</h2>
-<p>Development started November 9, 2026 (Day 1); December 17 is Day 39. Days 13–39 spread the releases since November 20 evenly up to December 17 (an estimate from release order); later days are the remaining plan. Presentation completion is tracked separately.</p>
+<p>Development started November 9, 2026 (Day 1); December 22 is Day 44. Days 13–44 spread the releases since November 20 evenly up to December 22 (an estimate from release order); later days are the remaining plan. Presentation completion is tracked separately.</p>
 <p>Basic voting was already presented; watchlists, logs and the redesign were not. Dates use Europe/Kiev. These features are implemented; the status below tracks presenting them.</p>
 <div class="table-wrap"><table><thead><tr><th>Date</th><th>Focus</th><th>Status</th><th>Features</th><th>Walkthrough / completion criterion</th><th>Release sources</th></tr></thead><tbody id="presentations"></tbody></table></div>
 <p class="muted">Allow 15–20 minutes per day. Check the deployed version, demo data, admin access and catalog/Discord permissions first. Read <a href="ROADMAP.md#presentation-catch-up">preparation and fallback guidance</a> before presenting.</p>
