@@ -9,6 +9,7 @@ using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Groups;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Plan;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
 namespace HappyMix.Application.Tests.Api;
@@ -193,6 +194,21 @@ public sealed class GroupsTests
         var week = await GetAsync<GroupWeek>(organizer, $"groups/{id}/week");
         Assert.Equal(7, week.Days.Count);
         Assert.All(week.Days, day => Assert.Equal([Member, Organizer], day.People.Select(person => person.UserId).Order()));
+    }
+
+    [Fact]
+    public async Task TheWeekShowsDoNotDisturbAndDoesNotCountItAsFree()
+    {
+        var (fixture, organizer, _, id) = await GroupAsync();
+        await using var _f = fixture;
+        var week = await GetAsync<GroupWeek>(organizer, $"groups/{id}/week");
+        var day = week.Days[2].Date;
+        var spans = new[] { new HourSpan(18 * 60, 20 * 60, HourKind.Free), new HourSpan(20 * 60, 22 * 60, HourKind.DoNotDisturb) };
+        using (var saved = await organizer.PutAsJsonAsync($"{Base}availability/days/{day:yyyy-MM-dd}", new { spans }, ApiJson.Options))
+            Assert.True(saved.IsSuccessStatusCode, await saved.Content.ReadAsStringAsync());
+        var shown = (await GetAsync<GroupWeek>(organizer, $"groups/{id}/week")).Days[2];
+        Assert.Equal(spans, shown.People.Single(person => person.UserId == Organizer).Spans);
+        Assert.Equal((1, 1, 0), (shown.FreeByHour[18], shown.FreeByHour[19], shown.FreeByHour[20]));
     }
 
     [Fact]

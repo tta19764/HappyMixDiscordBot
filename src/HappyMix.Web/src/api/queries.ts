@@ -8,6 +8,13 @@ type ItemQuery = Omit<NonNullable<api.GetInventoryItemsData['query']>, 'member' 
 type ItemSearch = ItemQuery & { q?: string; tags?: string };
 const itemQuery = ({ q, tags, ...rest }: ItemSearch) => ({ ...rest, search: q, tags: tags?.split(',') });
 
+/** What the price changes of an inventory are compared with. */
+export interface ChangeChoice {
+  days: number;
+  game?: api.InventoryGame;
+  sort: api.ChangeOrder;
+}
+
 export type ClipSearch = Omit<NonNullable<api.GetClipsData['query']>, 'page'>;
 
 export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
@@ -381,6 +388,14 @@ export const serverQueries = (guildId: string) => {
       queryOptions({
         queryKey: [...key, 'inventory', 'of', member ?? ''],
         queryFn: async () => (await api.getInventory({ path, query: { member }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    itemChanges: (member: string | undefined, choice: ChangeChoice) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'changes', member ?? '', choice],
+        queryFn: async () =>
+          (await api.getItemChanges({ path, query: { member, ...choice }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
         staleTime: 60 * seconds,
       }),
     inventoryItems: (member: string | undefined, choice: ItemSearch) =>

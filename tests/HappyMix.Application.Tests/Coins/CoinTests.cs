@@ -188,6 +188,19 @@ public sealed class CoinTests
         Assert.Equal(found ? 2m : null, pays?[1]);
     }
 
+    [Theory]
+    [InlineData("NAVI Junior", true)]
+    [InlineData("Natus Vincere Junior", true)]
+    [InlineData("Navi Jr.", true)]
+    [InlineData("NAVI", false)]
+    [InlineData("Natus Vincere", false)]
+    public void ASecondTeamIsFoundUnderItsShortName(string name, bool found)
+    {
+        var begin = new DateTimeOffset(2026, 12, 10, 12, 0, 0, TimeSpan.Zero);
+        var match = new EsportsMatch(7, "", begin, "not_started", "", "", [new EsportsOpponent(1, "Natus Vincere Junior", null), new EsportsOpponent(2, "FURIA")], [], [], null);
+        Assert.Equal(found, HappyMix.Application.Esports.BookmakerLines.Find([new BookmakerLine(name, "FURIA", begin, 2m, 1.8m)], match) is not null);
+    }
+
     [Fact]
     public async Task BetsArePaidWhenTheSeriesFinishes()
     {

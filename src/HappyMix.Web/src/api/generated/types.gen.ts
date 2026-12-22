@@ -192,6 +192,8 @@ export type ChangedDates = {
     dates: number;
 };
 
+export type ChangeOrder = 'money' | 'percent';
+
 export type CleanUp = {
     ids: Array<string>;
     idleDays: number;
@@ -1271,6 +1273,28 @@ export type ItemAlerts = {
     alerts: Array<ItemAlert>;
     limit: number;
     money: MoneyIn;
+};
+
+export type ItemChange = {
+    item: SteamItem;
+    before: number;
+    now: number;
+    total: number;
+    percent: number;
+    since: string;
+};
+
+export type ItemChanges = {
+    money: MoneyIn;
+    up: number;
+    down: number;
+    rose: number;
+    fell: number;
+    same: number;
+    waiting: number;
+    keptSince: null | string;
+    risers: Array<ItemChange>;
+    fallers: Array<ItemChange>;
 };
 
 export type ItemFacet = {
@@ -2516,6 +2540,7 @@ export type SeriesBets = {
     open: boolean;
     teams: Array<TeamStake>;
     left: null | number;
+    noCoefficient: boolean;
 };
 
 export type SeriesMap = {
@@ -6818,6 +6843,42 @@ export type GetInventoryItemsResponses = {
 };
 
 export type GetInventoryItemsResponse = GetInventoryItemsResponses[keyof GetInventoryItemsResponses];
+
+export type GetItemChangesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        member?: null | string;
+        game?: InventoryGame;
+        sort?: ChangeOrder;
+        days?: number;
+    };
+    url: '/api/v1/servers/{guildId}/inventory/changes';
+};
+
+export type GetItemChangesErrors = {
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetItemChangesError = GetItemChangesErrors[keyof GetItemChangesErrors];
+
+export type GetItemChangesResponses = {
+    /**
+     * OK
+     */
+    200: ItemChanges;
+};
+
+export type GetItemChangesResponse = GetItemChangesResponses[keyof GetItemChangesResponses];
 
 export type GetMarketItemsData = {
     body?: never;

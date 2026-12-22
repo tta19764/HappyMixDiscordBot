@@ -339,6 +339,20 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                     PreviewSteamMarket.PriceOn(item.Name, item.Price, today), now.AddHours(-random.Next(1, 20))), stoppingToken);
         }
 
+        // What items cost on the days before, also in a preview database from before that was kept.
+        var pricedItems = PreviewSteamMarket.Catalog.Where(item => item.Marketable && item.Price > 0.1m).ToArray();
+        var thisDay = DateOnly.FromDateTime(now.UtcDateTime);
+        var known = (await inventory.PriceDaysAsync(pricedItems.Select(item => item.Name).ToArray(), thisDay.AddDays(-40), stoppingToken))
+            .Where(day => day.Day < thisDay.AddDays(-7)).Select(day => (day.Game, day.MarketHashName)).ToHashSet();
+        foreach (var item in pricedItems.Where(item => !known.Contains((item.Game, item.Name))))
+        {
+            Seeding();
+            // One for each period of the page; the last one is the current price.
+            foreach (int day in new[] { 31, 8, 2, 0 })
+                await inventory.SavePriceAsync(new HappyMix.Application.Abstractions.Inventory.MarketPrice(item.Game, item.Name,
+                    PreviewSteamMarket.PriceOn(item.Name, item.Price, thisDay.AddDays(-day)), now.AddDays(-day)), stoppingToken);
+        }
+
         // Last, as it's the slow part.
         var activity = services.GetRequiredService<IActivityStore>();
         if ((await activity.MembersAsync(Guild, null, stoppingToken)).Count == 0)

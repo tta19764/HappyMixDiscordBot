@@ -2959,4 +2959,28 @@
   <data name="App_Look_frame_sound" xml:space="preserve"><value>Звукові хвилі</value></data>
   <data name="App_Look_name_legend" xml:space="preserve"><value>Легенда</value></data>
   <data name="App_Look_effect_coins" xml:space="preserve"><value>Дощ монет</value></data>
+  <data name="App_Inv_Changes" xml:space="preserve"><value>Зміни цін</value></data>
+  <data name="App_Inv_ChangesPeriod" xml:space="preserve"><value>Порівняти з ціною</value></data>
+  <data name="App_Inv_ChangesAgo_1" xml:space="preserve"><value>1 день тому</value></data>
+  <data name="App_Inv_ChangesAgo_7" xml:space="preserve"><value>7 днів тому</value></data>
+  <data name="App_Inv_ChangesAgo_30" xml:space="preserve"><value>30 днів тому</value></data>
+  <data name="App_Inv_ChangesSort" xml:space="preserve"><value>Спершу найбільші</value></data>
+  <data name="App_Inv_ChangesSort_money" xml:space="preserve"><value>У грошах</value></data>
+  <data name="App_Inv_ChangesSort_percent" xml:space="preserve"><value>У відсотках</value></data>
+  <data name="App_Inv_Rose" xml:space="preserve"><value>Подорожчали</value></data>
+  <data name="App_Inv_Fell" xml:space="preserve"><value>Подешевшали</value></data>
+  <data name="App_Inv_NetChange" xml:space="preserve"><value>Усе разом</value></data>
+  <data name="App_Inv_NoRose" xml:space="preserve"><value>Нічого не подорожчало.</value></data>
+  <data name="App_Inv_NoFell" xml:space="preserve"><value>Нічого не подешевшало.</value></data>
+  <data name="App_Inv_WasNow" xml:space="preserve"><value>{0} → {1} за штуку</value></data>
+  <data name="App_Inv_SinceDay" xml:space="preserve"><value>з {0}</value></data>
+  <data name="App_Inv_AllChanges" xml:space="preserve"><value>Усі зміни</value></data>
+  <data name="App_Inv_ChangesWeek" xml:space="preserve"><value>Зміни цін за 7 днів</value></data>
+  <data name="App_Inv_KeptSince" xml:space="preserve"><value>Ціни окремих предметів зберігаються з {0}, тож поки що порівнюємо з тим днем.</value></data>
+  <data name="App_Inv_ChangesNone" xml:space="preserve"><value>Ще нема з чим порівняти</value></data>
+  <data name="App_Inv_ChangesNoneBody" xml:space="preserve"><value>Для кожного предмета потрібні ціни за два різні дні. Зазирніть завтра.</value></data>
+  <data name="App_Inv_ChangesTop" xml:space="preserve"><value>Показано {0} найбільших із {1}.</value></data>
+  <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Пораховано за всі копії предмета за сьогоднішнім курсом. Ціни читаються приблизно раз на день, тож період може бути на день довшим.</value></data>
+  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекери ще не дали коефіцієнта на цей матч, тож монети поділять переможці.</value></data>
+  <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Показати більше предметів</value></data>
 </root>

@@ -24,7 +24,7 @@ public sealed class ApiPermissionTests
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
-        "inventory", "inventory/items", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue"
+        "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>

@@ -33,7 +33,7 @@ public static class BookmakerLines
         return other.Length > 0 && (Plain(team.Name) == other || team.Acronym is { } acronym && Plain(acronym) == other);
     }
 
-    /// <summary>"Team Spirit", "Spirit" and "SPIRIT eSports" are the same; "Spirit Academy" isn't.</summary>
+    /// <summary>"Team Spirit", "Spirit" and "SPIRIT eSports" are the same; "Spirit Academy" isn't. "Natus Vincere Junior" is "NAVI Jr".</summary>
     private static string Plain(string name)
     {
         var letters = new StringBuilder();
@@ -42,6 +42,8 @@ public static class BookmakerLines
                 letters.Append(char.IsLetterOrDigit(letter) ? letter : ' ');
         string[] words = letters.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         string[] own = words.Except(Common).ToArray();
-        return string.Concat(own.Length > 0 ? own : words);
+        string plain = string.Concat((own.Length > 0 ? own : words).Select(word => word is "junior" or "juniors" or "jrs" ? "jr" : word));
+        // Written in full by one service and short by the other, also in the names of their second teams, where the short name doesn't help.
+        return plain.Replace("natusvincere", "navi", StringComparison.Ordinal);
     }
 }

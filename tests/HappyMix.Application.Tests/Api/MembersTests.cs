@@ -32,7 +32,8 @@ public sealed class MembersTests
     {
         await using var fixture = await CreateAsync();
         var played = fixture.Services.GetRequiredService<ILeaderboardStore>();
-        var now = DateTimeOffset.UtcNow;
+        // Whole seconds: time over midnight is kept in two parts, which are rounded.
+        var now = DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         foreach (ulong user in new[] { Member, Organizer })
         {
             await played.AddGameTimeAsync(user, "Dota 2", now.AddDays(-90), now.AddDays(-90).AddHours(3));

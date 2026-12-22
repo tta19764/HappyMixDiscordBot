@@ -80,7 +80,11 @@ internal sealed partial class OddsLinkClient(IHttpClientFactory http, IOptions<O
         response.EnsureSuccessStatusCode();
         await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
-        return document.RootElement.EnumerateArray().Select(Line).OfType<BookmakerLine>().ToArray();
+        var lines = document.RootElement.EnumerateArray().Select(Line).OfType<BookmakerLine>().OrderBy(line => line.Start).ToArray();
+        // Names what there is, so that a missing coefficient on the site can be explained.
+        string series = string.Join("; ", lines.Select(line => $"{line.Home} – {line.Away} ({line.Start.UtcDateTime:dd.MM HH:mm})"));
+        Read(logger, sport, lines.Length, series);
+        return lines;
     }
 
     private static BookmakerLine? Line(JsonElement fixture)
@@ -102,6 +106,9 @@ internal sealed partial class OddsLinkClient(IHttpClientFactory http, IOptions<O
         decimal[] sorted = prices.Order().ToArray();
         return Math.Max(1.01m, Math.Round((sorted[(sorted.Length - 1) / 2] + sorted[sorted.Length / 2]) / 2, 2));
     }
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "OddsLink has coefficients for {Count} {Sport} series: {Series}")]
+    private static partial void Read(ILogger logger, string sport, int count, string series);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "OddsLink coefficients for {Sport} could not be read (status {Status}, {Problem})")]
     private static partial void Unread(ILogger logger, string sport, int? status, string problem);

@@ -67,6 +67,19 @@ public sealed record ItemFacet(string Category, string Label, IReadOnlyList<Item
 /// <param name="Kinds">How many different items match; <paramref name="Pieces"/> with every copy.</param>
 public sealed record ItemPage(MoneyIn Money, IReadOnlyList<SteamItem> Items, int Kinds, int Pieces, decimal Total, bool HasMore, IReadOnlyList<ItemFacet> Facets);
 
+/// <param name="Before">The price of one on <paramref name="Since"/>; <paramref name="Now"/> on the last check.</param>
+/// <param name="Total">What it changed for every copy together, in the shown currency.</param>
+public sealed record ItemChange(SteamItem Item, decimal Before, decimal Now, decimal Total, decimal Percent, DateOnly Since);
+
+public enum ChangeOrder { Money, Percent }
+
+/// <param name="Up">What the items that became more expensive added; <paramref name="Down"/> what the others lost, as a negative number.</param>
+/// <param name="Same">How many kinds cost the same; <paramref name="Waiting"/> how many have only one day of prices so far.</param>
+/// <param name="KeptSince">The first day with prices, when that is later than the period starts.</param>
+/// <param name="Risers">The biggest changes, at most 50; <paramref name="Rose"/> says how many there are.</param>
+public sealed record ItemChanges(MoneyIn Money, decimal Up, decimal Down, int Rose, int Fell, int Same, int Waiting, DateOnly? KeptSince,
+    IReadOnlyList<ItemChange> Risers, IReadOnlyList<ItemChange> Fallers);
+
 /// <param name="Price">The latest price in the alert's currency; null when Steam gave none.</param>
 /// <param name="Known">Steam was already asked for the price.</param>
 /// <param name="ToldAt">When the message went out; it goes out again after the price has been above the target.</param>
@@ -100,7 +113,7 @@ public sealed record InventoryLine(int EveryMinutes, int PricesPerRun, int Inven
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
 public sealed class InventoryController(ISender sender, IDashboardDiscord discord, ISteamDirectory steam, IInventoryStore store, IJobSchedule schedule, IMemoryCache memory) : ApiController
 {
-    private const int PageSize = 48, BestShown = 6, LineShown = 100;
+    private const int PageSize = 48, BestShown = 6, LineShown = 100, ChangesShown = 50;
     private static readonly TimeSpan UndoFor = TimeSpan.FromMinutes(5);
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is var language && language is "uk" or "ru" ? language : "en";
@@ -147,6 +160,31 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
         var view = found.Value;
         var watches = view.IsOwner ? Alerts(view) : Alerts(await store.WatchesAsync(UserId, cancellationToken));
         return Page(view.Value.Items, view.Catalog, filter, new Converter(view.Currency, view.Rates), watches);
+    }
+
+    /// <summary>Which items became more or less expensive, and by how much.</summary>
+    [HttpGet("changes", Name = "getItemChanges")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ItemChanges>> Changes(ulong guildId, ulong? member, InventoryGame? game, ChangeOrder sort, [Range(1, PriceHistory.MaxPeriod)] int days = 7,
+        CancellationToken cancellationToken = default)
+    {
+        if (!await IsHereAsync(guildId, member, cancellationToken))
+            return NotFound();
+        var found = await sender.Send(new GetPriceMovesQuery(UserId, member ?? UserId, days, Language), cancellationToken);
+        if (found.IsFailure)
+            return Refused(found.Error);
+        var (view, all, waiting, since) = found.Value;
+        var moves = all.Where(move => game is null || move.Item.Game == game).ToArray();
+        var money = new Converter(view.Currency, view.Rates);
+        var alerts = view.IsOwner ? Alerts(view) : Alerts(await store.WatchesAsync(UserId, cancellationToken));
+        var up = moves.Where(move => move.Each > 0).ToArray();
+        var down = moves.Where(move => move.Each < 0).ToArray();
+        ItemChange[] Biggest(PriceMove[] list) => list.OrderByDescending(move => Math.Abs(sort == ChangeOrder.Percent ? move.Percent : move.Total))
+            .ThenByDescending(move => Math.Abs(move.Total)).ThenBy(move => move.Item.Name, StringComparer.CurrentCulture).Take(ChangesShown)
+            .Select(move => new ItemChange(Item(move.Item, view.Catalog, money, alerts), money.Of(move.Before), money.Of(move.Now), money.Of(move.Total),
+                Math.Round(move.Percent, 1), move.Since)).ToArray();
+        return new ItemChanges(money.Info, money.Of(up.Sum(move => move.Total)), money.Of(down.Sum(move => move.Total)), up.Length, down.Length,
+            moves.Length - up.Length - down.Length, waiting, since, Biggest(up), Biggest(down));
     }
 
     /// <summary>Every kind of item HappyMix has seen, to set a price alert for. It doesn't tell who has them.</summary>

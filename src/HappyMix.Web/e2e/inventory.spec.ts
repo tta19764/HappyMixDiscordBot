@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, people, signIn } from './helpers';
+import { app, fits, people, shot, signIn } from './helpers';
 
 test('the overview tells the value, and the currency changes it', async ({ page }) => {
   await signIn(page);
@@ -109,4 +109,23 @@ test('the checks tell the accounts and what is next', async ({ page }) => {
   await expect(main.getByRole('heading', { name: 'What is checked next' })).toBeVisible();
   await main.getByRole('group', { name: 'Show' }).getByRole('button', { name: 'All' }).click();
   expect(await fits(page)).toBe(true);
+});
+
+test('price changes tell which items became more or less expensive', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/inventory`);
+  const main = page.getByRole('main');
+  const week = main.getByRole('region', { name: 'Price changes in 7 days' });
+  await expect(week.getByRole('heading', { name: 'More expensive' })).toBeVisible();
+  await week.getByRole('link', { name: 'All changes' }).click();
+  await expect(page).toHaveURL(/inventory\/changes$/);
+  const first = main.getByRole('listitem').filter({ hasText: 'each' }).first();
+  await expect(first).toContainText('+$');
+  const before = await first.textContent();
+  await main.getByRole('group', { name: 'Biggest first' }).getByRole('button', { name: 'In percent' }).click();
+  await expect(first).not.toHaveText(before ?? '');
+  await main.getByRole('group', { name: 'Compare with' }).getByRole('button', { name: '30 days ago' }).click();
+  await expect(main.getByRole('button', { name: '30 days ago' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'price-changes', true);
 });
