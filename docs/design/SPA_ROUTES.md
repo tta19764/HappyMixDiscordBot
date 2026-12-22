@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 119 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 141 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -157,28 +157,28 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
-| [ ] | `/account/sync` | POST | `DashboardController.SyncWithDiscord` |  |
-| [ ] | `/games/{guildId}` | GET | `DashboardMyGames.MyGames` |  |
-| [ ] | `/games/{guildId}/add` | POST | `DashboardMyGames.AddPlayerGame` |  |
-| [ ] | `/games/{guildId}/import` | POST | `DashboardMyGames.ImportSteamGames` |  |
-| [ ] | `/games/{guildId}/mark` | POST | `DashboardMyGames.MarkPlayerGame` |  |
-| [ ] | `/games/{guildId}/marks` | POST | `DashboardMyGames.SavePlayerGameMarks` |  |
-| [ ] | `/games/{guildId}/playing` | POST | `DashboardMyGames.SetPlaying` |  |
-| [ ] | `/games/{guildId}/playing/hide` | POST | `DashboardMyGames.HidePlayed` |  |
-| [ ] | `/games/{guildId}/remove` | POST | `DashboardMyGames.RemovePlayerGame` |  |
-| [ ] | `/games/{guildId}/riot` | POST | `DashboardMyGames.LinkRiot` |  |
-| [ ] | `/games/{guildId}/riot/main` | POST | `DashboardMyGames.SetMainRiot` |  |
-| [ ] | `/games/{guildId}/riot/remove` | POST | `DashboardMyGames.RemoveRiot` |  |
-| [ ] | `/games/{guildId}/riot/stats` | POST | `DashboardMyGames.SetRiotStats` |  |
-| [ ] | `/games/{guildId}/stats` | POST | `DashboardMyGames.ShareGameStats` |  |
-| [ ] | `/games/{guildId}/steam` | POST | `DashboardMyGames.LinkSteam` |  |
-| [ ] | `/games/{guildId}/steam/discord` | POST | `DashboardMyGames.LinkDiscordSteam` |  |
-| [ ] | `/games/{guildId}/steam/label` | POST | `DashboardMyGames.SetSteamLabel` |  |
-| [ ] | `/games/{guildId}/steam/main` | POST | `DashboardMyGames.SetMainSteam` |  |
-| [ ] | `/games/{guildId}/steam/remove` | POST | `DashboardMyGames.RemoveSteamAccount` |  |
-| [ ] | `/games/{guildId}/steam/return` | GET | `DashboardMyGames.SteamSignInReturn` |  |
-| [ ] | `/games/{guildId}/steam/signin` | GET | `DashboardMyGames.SteamSignIn` |  |
-| [ ] | `/games/{guildId}/steam/unlink` | POST | `DashboardMyGames.UnlinkSteam` |  |
+| [x] | `/account/sync` | POST | `DashboardController.SyncWithDiscord` | `stays: the accounts tab sends its form there` |
+| [x] | `/games/{guildId}` | GET | `DashboardMyGames.MyGames` | ``/app/servers/{id}/my-games`, `/play`, `/accounts`, `/stats`` |
+| [x] | `/games/{guildId}/add` | POST | `DashboardMyGames.AddPlayerGame` | ``POST me/games`` |
+| [x] | `/games/{guildId}/import` | POST | `DashboardMyGames.ImportSteamGames` | ``POST me/games/import`` |
+| [x] | `/games/{guildId}/mark` | POST | `DashboardMyGames.MarkPlayerGame` | ``PUT me/games/mark`` |
+| [x] | `/games/{guildId}/marks` | POST | `DashboardMyGames.SavePlayerGameMarks` | ``PUT me/games/mark`: every mark saves at once` |
+| [x] | `/games/{guildId}/playing` | POST | `DashboardMyGames.SetPlaying` | ``PUT me/play`` |
+| [x] | `/games/{guildId}/playing/hide` | POST | `DashboardMyGames.HidePlayed` | ``PUT me/play/games`` |
+| [x] | `/games/{guildId}/remove` | POST | `DashboardMyGames.RemovePlayerGame` | ``POST me/games/remove`, undone by `me/games/restore`` |
+| [x] | `/games/{guildId}/riot` | POST | `DashboardMyGames.LinkRiot` | ``POST me/game-accounts/riot`` |
+| [x] | `/games/{guildId}/riot/main` | POST | `DashboardMyGames.SetMainRiot` | ``PUT me/game-accounts/riot/{id}/main`` |
+| [x] | `/games/{guildId}/riot/remove` | POST | `DashboardMyGames.RemoveRiot` | ``DELETE me/game-accounts/riot/{id}`` |
+| [x] | `/games/{guildId}/riot/stats` | POST | `DashboardMyGames.SetRiotStats` | ``PUT me/stats/accounts/{id}`` |
+| [x] | `/games/{guildId}/stats` | POST | `DashboardMyGames.ShareGameStats` | ``PUT me/stats`, `PUT me/stats/accounts/{id}`` |
+| [x] | `/games/{guildId}/steam` | POST | `DashboardMyGames.LinkSteam` | ``POST me/game-accounts/steam`` |
+| [x] | `/games/{guildId}/steam/discord` | POST | `DashboardMyGames.LinkDiscordSteam` | ``POST me/game-accounts/steam/from-discord`` |
+| [x] | `/games/{guildId}/steam/label` | POST | `DashboardMyGames.SetSteamLabel` | ``PUT me/game-accounts/steam/{id}/label`` |
+| [x] | `/games/{guildId}/steam/main` | POST | `DashboardMyGames.SetMainSteam` | ``PUT me/game-accounts/steam/{id}/main`` |
+| [x] | `/games/{guildId}/steam/remove` | POST | `DashboardMyGames.RemoveSteamAccount` | ``DELETE me/game-accounts/steam/{id}`` |
+| [x] | `/games/{guildId}/steam/return` | GET | `DashboardMyGames.SteamSignInReturn` | `stays: returns to the page it started from` |
+| [x] | `/games/{guildId}/steam/signin` | GET | `DashboardMyGames.SteamSignIn` | `stays: `?app=true` from the new site` |
+| [x] | `/games/{guildId}/steam/unlink` | POST | `DashboardMyGames.UnlinkSteam` | ``DELETE me/game-accounts/steam/{id}` of the last one` |
 | [ ] | `/inventory/{guildId}` | GET | `DashboardInventory.Inventory` |  |
 | [ ] | `/inventory/{guildId}/accounts` | GET | `DashboardInventory.InventoryAccounts` |  |
 | [ ] | `/inventory/{guildId}/alerts/{game?}` | GET | `DashboardInventory.InventoryAlerts` |  |

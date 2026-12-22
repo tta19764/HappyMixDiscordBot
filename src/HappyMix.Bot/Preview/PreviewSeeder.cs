@@ -357,6 +357,9 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             Seeding();
         if (await SeedWeekAsync(people, now, stoppingToken))
             Seeding();
+        // After the week, which is skipped once anyone has time in games.
+        if (await SeedLibraryAsync(P(0), now, stoppingToken))
+            Seeding();
         if (seeded)
             LogSeeded(logger);
     }

@@ -18,6 +18,15 @@ const groupTabs: Record<string, string> = {
   settings: 'settings',
 };
 
+/** The sections of the old My games page. Its accounts were on the first screen, with one service open. */
+const gamesTabs: Record<string, string> = {
+  playing: 'play',
+  accounts: 'accounts',
+  steam: 'accounts',
+  riot: 'accounts',
+  stats: 'stats',
+};
+
 const profileTabs: Record<string, string> = { watch: 'watchlist', links: 'accounts' };
 
 /** Addresses of pages that moved to the new site, for links saved earlier: Discord messages, notices and pins. */
@@ -43,6 +52,12 @@ export function newAddress(href: string) {
     }
     if (part && !profileTabs[part]) return href;
     return `/app/servers/${server}/me${part ? `/${profileTabs[part]}` : ''}`;
+  }
+  const games = /^\/games\/(\d+)\/?(\?[^#]*)?(?:#([\w-]+))?$/.exec(href);
+  if (games) {
+    const [, server, search, hash = ''] = games;
+    const tab = gamesTabs[hash] ?? (new URLSearchParams(search).has('platform') ? 'accounts' : undefined);
+    return `/app/servers/${server}/my-games${tab ? `/${tab}` : ''}`;
   }
   const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);
   if (!match) return href;

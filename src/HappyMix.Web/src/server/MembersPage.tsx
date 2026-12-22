@@ -183,7 +183,7 @@ function Games() {
             { value: 'all', label: t('Ppl_AllGames') },
           ]}
         />
-        <LinkButton href={`/games/${server.id}`}>
+        <LinkButton href={`/app/servers/${server.id}/my-games`}>
           <Icon name="pencil" />
           {t('Ppl_MyGames')}
         </LinkButton>

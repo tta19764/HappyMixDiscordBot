@@ -163,7 +163,7 @@ function Sharing({ group, open, close }: { group: Group; open: boolean; close: (
       </div>
       <p className="mt-4 text-small text-text-muted">
         {t('Grp_ShareAccounts')}{' '}
-        <AppLink href={`/games/${server.id}`} className="underline underline-offset-3 hover:text-text">
+        <AppLink href={`/app/servers/${server.id}/my-games`} className="underline underline-offset-3 hover:text-text">
           {t('Games_Title')}
         </AppLink>
       </p>

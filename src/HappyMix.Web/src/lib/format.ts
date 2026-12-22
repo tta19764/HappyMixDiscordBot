@@ -122,6 +122,8 @@ export function createFormat(t: T, timeZone: string) {
       const minutes = Math.round((hours % 1) * 60);
       return minutes === 0 ? String(Math.floor(hours)) : `${Math.floor(hours)}:${String(minutes).padStart(2, '0')}`;
     },
+    /** Time in a game, from minutes: 1 h 20 min, and whole hours once there are many. */
+    played: (minutes: number) => span(minutes < 600 ? Math.max(1, Math.round(minutes)) : Math.round(minutes / 60) * 60),
     /** 1 h 20 min. */
     duration(from: string | Date, to: string | Date = new Date()) {
       const minutes = Math.max(1, Math.floor((new Date(to).getTime() - new Date(from).getTime()) / minute));

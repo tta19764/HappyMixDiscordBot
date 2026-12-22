@@ -211,4 +211,4 @@ function Line({
 }
 
 /** For the middle of a sentence: "yesterday", but still "23 November". */
-const lowerFirst = (text: string) => text.slice(0, 1).toLocaleLowerCase() + text.slice(1);
+export const lowerFirst = (text: string) => text.slice(0, 1).toLocaleLowerCase() + text.slice(1);

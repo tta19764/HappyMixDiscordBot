@@ -1,5 +1,7 @@
 using System.Globalization;
+using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Messaging;
+using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Home;
@@ -55,11 +57,25 @@ public sealed record GroupStatsPage(StatsGame Game, int Won, int Lost, int BestS
 /// <param name="RiotLinked">The reader has linked a Riot account; same for Steam.</param>
 public sealed record GroupStatsPages(IReadOnlyList<GroupStatsPage> Games, bool YouShare, bool IsMember, bool SteamLinked, bool RiotLinked);
 
+/// <param name="Matches">The latest ones, newest first.</param>
+public sealed record MyStatsPage(StatsGame Game, IReadOnlyList<GroupStatsCard> Cards, IReadOnlyList<GroupMatch> Matches);
+
+/// <param name="Id">A Steam or Riot account.</param>
+/// <param name="Shown">Its stats are shown while the person shares stats.</param>
+public sealed record MyStatsAccount(string Id, bool OnSteam, string Name, bool IsMain, bool Shown);
+
+/// <param name="Games">The games the shown accounts can have stats in; none while nothing is shared.</param>
+public sealed record MyStatsPages(bool Shares, IReadOnlyList<MyStatsAccount> Accounts, IReadOnlyList<MyStatsPage> Games);
+
+/// <summary>One's own cards and latest matches, drawn like those on a group's Stats tab.</summary>
+public sealed record GetMyStatsPagesQuery(ulong UserId) : IQuery<MyStatsPages>;
+
 public sealed record GetGroupStatsPagesQuery(GroupActor Actor, Guid GroupId) : IQuery<GroupStatsPages>;
 
-internal sealed class GroupStatsPageHandler(ISender sender) : IQueryHandler<GetGroupStatsPagesQuery, GroupStatsPages>
+internal sealed class GroupStatsPageHandler(ISender sender, IGameStatsStore store, ISteamDirectory steam, IClock clock)
+    : IQueryHandler<GetGroupStatsPagesQuery, GroupStatsPages>, IQueryHandler<GetMyStatsPagesQuery, MyStatsPages>
 {
-    private const int TopPicks = 3, Partners = 2;
+    private const int TopPicks = 3, Partners = 2, OwnMatches = 20;
 
     public async Task<Result<GroupStatsPages>> Handle(GetGroupStatsPagesQuery query, CancellationToken cancellationToken)
     {
@@ -68,6 +84,38 @@ internal sealed class GroupStatsPageHandler(ISender sender) : IQueryHandler<GetG
             return Result.Failure<GroupStatsPages>(found.Error);
         var stats = found.Value;
         return new GroupStatsPages(stats.Games.Select(game => Page(stats, game)).ToArray(), stats.YouShare, stats.IsMember, stats.SteamLinked, stats.RiotLinked);
+    }
+
+    public async Task<Result<MyStatsPages>> Handle(GetMyStatsPagesQuery query, CancellationToken cancellationToken)
+    {
+        ulong user = query.UserId;
+        var mine = (await sender.Send(new GetMyStatsQuery(user), cancellationToken)).Value;
+        var personas = mine.Accounts.Count == 0 ? new Dictionary<string, SteamPersona>()
+            : await steam.GetPersonasAsync(mine.Accounts.Select(account => account.SteamId).ToArray(), cancellationToken);
+        string Name(SteamAccount account) => account.Label ?? personas.GetValueOrDefault(account.SteamId)?.Name ?? account.SteamId;
+        MyStatsAccount[] accounts = [.. mine.Accounts.Select(item => new MyStatsAccount(item.SteamId, true, Name(item.Account), item.Account.IsMain, item.Show)),
+            .. mine.Riot.Select(item => new MyStatsAccount(item.Account.Puuid, false, item.Account.RiotId, item.Account.IsMain, item.Account.ShowStats))];
+        if (!mine.Shares)
+            return new MyStatsPages(false, accounts, []);
+        var shown = mine.Accounts.Where(item => item.Show).ToArray();
+        var riot = mine.Riot.Where(item => item.Account.ShowStats).ToArray();
+        StatsGame[] games = [.. shown.Length > 0 ? new[] { StatsGame.Dota2, StatsGame.Cs2 } : [], .. riot.Length > 0 ? new[] { StatsGame.Lol } : []];
+        // A group of one.
+        var stats = new GroupStats(games, shown.Select(item => new PlayerStatsCard(user, true, item.SteamId, item.Dota, item.Cs2) { IsMain = item.Account.IsMain, Label = Name(item.Account) }).ToArray(),
+            true, true, mine.Accounts.Count > 0, mine.Cs2Enabled, clock.UtcNow)
+        {
+            LolCards = riot.Select(item => new LolCard(user, true, item.Account, item.Lol)).ToArray(), RiotEnabled = mine.RiotEnabled, RiotLinked = mine.Riot.Count > 0, LolAram = mine.LolAram
+        };
+        var saved = shown.Length == 0 ? [] : await store.ListMatchesAsync([user], clock.UtcNow.AddDays(-30));
+        string? version = stats.LolCards.Select(card => card.Profile?.DataVersion).FirstOrDefault(value => value is not null);
+        IEnumerable<GroupMatch> Matches(StatsGame game) => game == StatsGame.Lol
+            ? stats.LolCards.SelectMany(card => card.Profile?.Matches ?? []).Where(match => !LolStats.IsRemake(match)).DistinctBy(match => match.MatchId)
+                .Select(match => FromLol(new LolTogether(match.MatchId, match.StartedAt, match.DurationSeconds, match.QueueId, [(user, match)]), stats, version))
+            : saved.Where(match => match.Game == game).DistinctBy(match => match.MatchId)
+                .Select(match => FromRecap(new GroupRecap(Guid.Empty, game, match.MatchId, match.StartedAt, match.DurationSeconds, [match])));
+        return new MyStatsPages(true, accounts, games.Select(game => new MyStatsPage(game,
+            game == StatsGame.Lol ? stats.LolCards.Select(card => Card(card, stats, [], version)).ToArray() : stats.Cards.Select(card => Card(card, game, stats, [])).ToArray(),
+            Matches(game).OrderByDescending(match => match.StartedAt).Take(OwnMatches).ToArray())).ToArray());
     }
 
     private static GroupStatsPage Page(GroupStats stats, StatsGame game)

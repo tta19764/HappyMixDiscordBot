@@ -20,7 +20,8 @@ public sealed class ApiPermissionTests
         "home/voice", "home/soundpad", "home/free", "home/clips",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
-        "members", "members/games", "members/birthdays", "leaderboard"
+        "members", "members/games", "members/birthdays", "leaderboard",
+        "me/games", "me/play", "me/game-accounts", "me/stats"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -56,6 +57,23 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "me/birthday-alerts", new { days = new[] { 1 } }, false),
         (HttpMethod.Put, "me/episode-notices", new { mode = "off" }, false),
         (HttpMethod.Put, "me/stats", new { shares = false }, false),
+        (HttpMethod.Post, "me/games", new { name = "x", preference = "want" }, false),
+        (HttpMethod.Put, "me/games/mark", new { key = "name:x", preference = "can" }, false),
+        (HttpMethod.Post, "me/games/remove", new { key = "name:x" }, false),
+        (HttpMethod.Post, "me/games/restore", new { key = "name:x" }, false),
+        (HttpMethod.Post, "me/games/import", null, false),
+        (HttpMethod.Put, "me/play", new { shares = true, usesSteam = true, usesDiscord = true }, false),
+        (HttpMethod.Put, "me/play/games", new { game = "x", counts = true }, false),
+        (HttpMethod.Post, "me/game-accounts/steam", new { profile = "" }, false),
+        (HttpMethod.Post, "me/game-accounts/steam/from-discord", null, false),
+        (HttpMethod.Put, "me/game-accounts/steam/1/main", null, false),
+        (HttpMethod.Put, "me/game-accounts/steam/1/label", new { label = "x" }, false),
+        (HttpMethod.Delete, "me/game-accounts/steam/1", null, false),
+        (HttpMethod.Post, "me/game-accounts/riot", new { riotId = "", region = "euw1" }, false),
+        (HttpMethod.Put, "me/game-accounts/riot/1/main", null, false),
+        (HttpMethod.Delete, "me/game-accounts/riot/1", null, false),
+        (HttpMethod.Put, "me/stats/accounts/1", new { shows = true }, false),
+        (HttpMethod.Post, "me/stats/refresh", null, false),
         (HttpMethod.Post, "me/accounts/requests", null, false),
         (HttpMethod.Delete, $"me/accounts/requests/{Guid.Empty}", null, false),
         (HttpMethod.Delete, "me/accounts/1", null, false),

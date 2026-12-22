@@ -22,6 +22,7 @@ import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
+import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
 import { GroupPage } from './groups/GroupPage';
 import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
 import { HomePage } from './home/HomePage';
@@ -195,6 +196,14 @@ const me = createRoute({
   path: 'me/{-$tab}',
   component: () => <MyProfilePage tab={me.useParams().tab} />,
 });
+const myGames = createRoute({
+  getParentRoute: () => server,
+  path: 'my-games/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): { steam?: SteamOutcome } => ({
+    steam: Object.hasOwn(steamOutcomes, String(search.steam)) ? (search.steam as SteamOutcome) : undefined,
+  }),
+  component: () => <MyGamesPage tab={myGames.useParams().tab} steam={myGames.useSearch().steam} />,
+});
 const availability = createRoute({
   getParentRoute: () => server,
   path: 'availability',
@@ -281,6 +290,7 @@ export const createAppRouter = (queries: QueryClient) =>
         everyone,
         leaderboard,
         me,
+        myGames,
       ]),
     ]),
     basepath: '/app',

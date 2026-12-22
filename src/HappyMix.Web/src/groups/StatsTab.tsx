@@ -25,7 +25,11 @@ import { MatchRow, Pick, useNumbers } from './MatchRow';
 import { Block, useGroupChange } from './parts';
 import { together } from './stats';
 
-const gameNames: Record<StatsGame, string> = { dota2: 'Dota 2', cs2: 'Counter-Strike 2', lol: 'League of Legends' };
+export const gameNames: Record<StatsGame, string> = {
+  dota2: 'Dota 2',
+  cs2: 'Counter-Strike 2',
+  lol: 'League of Legends',
+};
 const rate = (won: number, games: number) => (games === 0 ? 0 : (won / games) * 100);
 
 export function StatsTab({ group }: { group: Group }) {
@@ -81,7 +85,7 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
       </div>
       {needsLink ? (
         <Hint text={t(page.game === 'lol' ? 'Stat_LinkRiot' : 'Stat_LinkSteam')}>
-          <LinkButton href={`/games/${server.id}`}>{t('Games_Title')}</LinkButton>
+          <LinkButton href={`/app/servers/${server.id}/my-games/accounts`}>{t('Games_Title')}</LinkButton>
         </Hint>
       ) : (
         stats.isMember && !stats.youShare && <Hint text={t('Stat_NotSharing')} />
@@ -127,7 +131,7 @@ function Summary({ matches }: { matches: GroupStatsPage['matches'] }) {
   );
 }
 
-const states: Record<Exclude<StatCardState, 'ready' | 'notShared'>, TextKey> = {
+export const states: Record<Exclude<StatCardState, 'ready' | 'notShared'>, TextKey> = {
   noAccount: 'Stat_NoAccount',
   private: 'Stat_Private',
   waiting: 'Stat_WaitingState',
@@ -245,7 +249,7 @@ function Form({ value }: { value: string }) {
   );
 }
 
-function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCard }) {
+export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCard }) {
   const t = useText();
   const { session, person, format } = useServer();
   const { name: nameOf, value } = useNumbers();

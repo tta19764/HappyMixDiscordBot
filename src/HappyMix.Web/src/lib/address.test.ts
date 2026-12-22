@@ -25,6 +25,15 @@ test('old addresses of groups open the right tab', () => {
   expect(newAddress(`/groups/1/${id}/image?v=5`)).toBe(`/groups/1/${id}/image?v=5`);
 });
 
+test('old addresses of my games open the right tab', () => {
+  expect(newAddress('/games/1')).toBe('/app/servers/1/my-games');
+  expect(newAddress('/games/1?filter=want&sort=name')).toBe('/app/servers/1/my-games');
+  expect(newAddress('/games/1#playing')).toBe('/app/servers/1/my-games/play');
+  expect(newAddress('/games/1?platform=riot#accounts')).toBe('/app/servers/1/my-games/accounts');
+  expect(newAddress('/games/1?platform=steam')).toBe('/app/servers/1/my-games/accounts');
+  expect(newAddress('/games/1/steam/signin?app=true')).toBe('/games/1/steam/signin?app=true');
+});
+
 test('old addresses of profiles open the new pages', () => {
   expect(newAddress('/profile/1')).toBe('/app/servers/1/me');
   expect(newAddress('/profile/1#birthday')).toBe('/app/servers/1/me');

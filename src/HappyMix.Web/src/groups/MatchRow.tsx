@@ -72,8 +72,8 @@ const kinds: Record<string, TextKey> = {
   arena: 'Stat_Arena',
 };
 
-/** One game together; it opens to the whole scoreboard. */
-export function MatchRow({ groupId, match, league }: { groupId: string; match: GroupMatch; league?: boolean }) {
+/** One game together, or one's own without a group; it opens to the scoreboard. */
+export function MatchRow({ groupId, match, league }: { groupId?: string; match: GroupMatch; league?: boolean }) {
   const t = useText();
   const { person, format } = useServer();
   const ours = match.players.filter((player) => player.userId);
@@ -104,7 +104,11 @@ export function MatchRow({ groupId, match, league }: { groupId: string; match: G
           {ours.slice(0, 5).map((player) => (
             <span key={`${player.userId}-${player.pick}`} className="flex min-w-0 items-center gap-1.5">
               <Pick name={player.pick ?? ''} url={player.imageUrl} />
-              <span className="truncate">{person(player.userId ?? '').name.split(' ')[0]}</span>
+              <span className="truncate">
+                {groupId
+                  ? person(player.userId ?? '').name.split(' ')[0]
+                  : [player.pick, `${player.kills}/${player.deaths}/${player.assists}`].filter(Boolean).join(' · ')}
+              </span>
             </span>
           ))}
         </span>
@@ -126,7 +130,7 @@ export function MatchRow({ groupId, match, league }: { groupId: string; match: G
       <div className="space-y-4 bg-sunken px-4 py-4">
         <Side players={match.players.filter((player) => player.ours)} title={t('Stat_OurTeam')} />
         <Side players={match.players.filter((player) => !player.ours)} title={t('Stat_TheirTeam')} />
-        {league && match.whole && <FindAram groupId={groupId} matchId={match.id} />}
+        {league && match.whole && groupId && <FindAram groupId={groupId} matchId={match.id} />}
       </div>
     </details>
   );

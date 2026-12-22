@@ -163,6 +163,8 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
         }
     }
 
+    public Task SyncBuyVotesAsync(ulong userId, CancellationToken cancellationToken = default) => polls.SyncBuyVotesAsync(userId, cancellationToken);
+
     public async Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, userId, false, cancellationToken) is { } member ? [.. member.RoleIds] : [];
 

@@ -344,7 +344,7 @@ function Games({ mine }: { mine: MyProfile }) {
         onChange={(shares) => (shares ? share.mutate(true) : setAsking(true))}
       />
       <div className="mt-3 space-y-2">
-        <Row href={`/games/${server.id}`} icon="games">
+        <Row href={`/app/servers/${server.id}/my-games`} icon="games">
           <span className="min-w-0 flex-1">
             {t('Games_Title')}
             <span className="block text-small font-normal text-text-subtle">

@@ -72,7 +72,7 @@ export const areas = (server: string): Area[] => [
     icon: 'me',
     pages: [
       { label: 'Profile_Title', icon: 'me', href: `${homeHref(server)}/me` },
-      { label: 'Games_Title', icon: 'games', href: `/games/${server}` },
+      { label: 'Games_Title', icon: 'games', href: `${homeHref(server)}/my-games` },
       { label: 'Inv_Title', icon: 'backpack', href: `/inventory/${server}` },
       { label: 'Page_Accounts', icon: 'links', href: `${homeHref(server)}/me/accounts` },
     ],

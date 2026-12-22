@@ -1872,6 +1872,114 @@
   <data name="App_Rank_Winners" xml:space="preserve"><value>Titles of past weeks</value></data>
   <data name="App_Rank_WeekOf" xml:space="preserve"><value>{0} – {1}</value></data>
   <data name="App_Ppl_NoGamesYet" xml:space="preserve"><value>No games here yet</value></data>
+  <data name="App_Mg_Lead" xml:space="preserve"><value>Mark what you want to play. Your groups use the marks when they choose a game.</value></data>
+  <data name="App_Mg_List" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Mg_Play" xml:space="preserve"><value>What I play</value></data>
+  <data name="App_Mg_Accounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="App_Mg_Stats" xml:space="preserve"><value>Stats</value></data>
+  <data name="App_Mg_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Mg_Import" xml:space="preserve"><value>Read my Steam library</value></data>
+  <data name="App_Mg_Importing" xml:space="preserve"><value>Reading…</value></data>
+  <data name="App_Mg_Imported" xml:space="preserve"><value>Your library is read. New games: {0}, updated: {1}.</value></data>
+  <data name="App_Mg_LinkTitle" xml:space="preserve"><value>Bring your games from Steam</value></data>
+  <data name="App_Mg_LinkBody" xml:space="preserve"><value>Link your Steam account and HappyMix reads your library with the hours played.</value></data>
+  <data name="App_Mg_LinkSteam" xml:space="preserve"><value>Link Steam</value></data>
+  <data name="App_Mg_Sort" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Mg_Sort_mark" xml:space="preserve"><value>Wanted first</value></data>
+  <data name="App_Mg_Sort_hours" xml:space="preserve"><value>Most hours</value></data>
+  <data name="App_Mg_Sort_recent" xml:space="preserve"><value>Played lately</value></data>
+  <data name="App_Mg_Sort_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Mg_Played" xml:space="preserve"><value>{0} played</value></data>
+  <data name="App_Mg_Recent" xml:space="preserve"><value>{0} in the last two weeks</value></data>
+  <data name="App_Mg_NotPlayed" xml:space="preserve"><value>Not played yet</value></data>
+  <data name="App_Mg_ByHand" xml:space="preserve"><value>Added by hand</value></data>
+  <data name="App_Mg_Mark" xml:space="preserve"><value>Do you want to play {0}?</value></data>
+  <data name="App_Mg_Marked" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="App_Mg_Remove" xml:space="preserve"><value>Remove {0} from the list</value></data>
+  <data name="App_Mg_Removed" xml:space="preserve"><value>{0} is off your list.</value></data>
+  <data name="App_Mg_More" xml:space="preserve"><value>Show more</value></data>
+  <data name="App_Mg_EmptyTitle" xml:space="preserve"><value>Your list is empty</value></data>
+  <data name="App_Mg_EmptyBody" xml:space="preserve"><value>Add the games you play or would like to play. Your groups see them when choosing what to play.</value></data>
+  <data name="App_Mg_NoneFound" xml:space="preserve"><value>No such games on your list</value></data>
+  <data name="App_Mg_AddTitle" xml:space="preserve"><value>Add a game</value></data>
+  <data name="App_Mg_AddLead" xml:space="preserve"><value>A game that is on your list already only gets the new mark.</value></data>
+  <data name="App_Mg_AddMark" xml:space="preserve"><value>Mark it as</value></data>
+  <data name="App_Mg_Added" xml:space="preserve"><value>{0} is on your list.</value></data>
+  <data name="App_Mg_NowPlaying" xml:space="preserve"><value>Playing now</value></data>
+  <data name="App_Mg_Since" xml:space="preserve"><value>for {0}</value></data>
+  <data name="App_Mg_PlayTime" xml:space="preserve"><value>Time in games</value></data>
+  <data name="App_Mg_Week" xml:space="preserve"><value>This week</value></data>
+  <data name="App_Mg_AllTime" xml:space="preserve"><value>All time</value></data>
+  <data name="App_Mg_LastPlayed" xml:space="preserve"><value>last played {0}</value></data>
+  <data name="App_Mg_NoPlayTitle" xml:space="preserve"><value>Nothing recorded yet</value></data>
+  <data name="App_Mg_NoPlayBody" xml:space="preserve"><value>Start a game with Steam or Discord open and it appears here.</value></data>
+  <data name="App_Mg_PlayOffBody" xml:space="preserve"><value>You don’t show what you play, so nothing is recorded.</value></data>
+  <data name="App_Mg_DontCount" xml:space="preserve"><value>Don’t count</value></data>
+  <data name="App_Mg_DontCountTitle" xml:space="preserve"><value>Stop counting {0}?</value></data>
+  <data name="App_Mg_DontCountBody" xml:space="preserve"><value>Its recorded time is deleted for good, and it isn’t counted any more. Good for programs that aren’t games, or games you’d rather keep private.</value></data>
+  <data name="App_Mg_DontCountDo" xml:space="preserve"><value>Delete and don’t count</value></data>
+  <data name="App_Mg_DontCountDone" xml:space="preserve"><value>{0} isn’t counted any more.</value></data>
+  <data name="App_Mg_NotCounted" xml:space="preserve"><value>Not counted</value></data>
+  <data name="App_Mg_CountAgain" xml:space="preserve"><value>Count again</value></data>
+  <data name="App_Mg_WhatShows" xml:space="preserve"><value>What HappyMix may see</value></data>
+  <data name="App_Mg_ShowPlay" xml:space="preserve"><value>Show what I play</value></data>
+  <data name="App_Mg_ShowPlayHint" xml:space="preserve"><value>For the leaderboard, your card and your groups. Off: nothing is recorded and nobody sees it.</value></data>
+  <data name="App_Mg_UseSteam" xml:space="preserve"><value>From Steam</value></data>
+  <data name="App_Mg_UseSteamHint" xml:space="preserve"><value>Checked every two minutes. Game details on Steam must be public.</value></data>
+  <data name="App_Mg_UseSteamNone" xml:space="preserve"><value>Needs a Steam account you signed in with.</value></data>
+  <data name="App_Mg_UseDiscord" xml:space="preserve"><value>From my Discord status</value></data>
+  <data name="App_Mg_UseDiscordHint" xml:space="preserve"><value>For games outside Steam.</value></data>
+  <data name="App_Mg_UseDiscordOff" xml:space="preserve"><value>HappyMix can’t read Discord statuses here yet.</value></data>
+  <data name="App_Mg_SteamLead" xml:space="preserve"><value>For your library, the games you play now, Dota 2 and CS2 stats and your inventory.</value></data>
+  <data name="App_Mg_RiotLead" xml:space="preserve"><value>For League of Legends ranks and matches.</value></data>
+  <data name="App_Mg_DiscordLead" xml:space="preserve"><value>Your name, your picture and the Steam account on your Discord profile come from Discord.</value></data>
+  <data name="App_Mg_SignInSteam" xml:space="preserve"><value>Sign in with Steam</value></data>
+  <data name="App_Mg_SignInHint" xml:space="preserve"><value>Proves that the account is yours. HappyMix gets only its number, never the password.</value></data>
+  <data name="App_Mg_PasteSteam" xml:space="preserve"><value>Or paste the address of your profile</value></data>
+  <data name="App_Mg_PasteSteamHint" xml:space="preserve"><value>Enough to read a public library. The account stays “not verified” until you sign in.</value></data>
+  <data name="App_Mg_LinkIt" xml:space="preserve"><value>Link</value></data>
+  <data name="App_Mg_AddAccount" xml:space="preserve"><value>Add an account</value></data>
+  <data name="App_Mg_Verify" xml:space="preserve"><value>Verify</value></data>
+  <data name="App_Mg_MakeMain" xml:space="preserve"><value>Make it the main one</value></data>
+  <data name="App_Mg_Rename" xml:space="preserve"><value>Give it a name</value></data>
+  <data name="App_Mg_RenameLabel" xml:space="preserve"><value>Name for this account</value></data>
+  <data name="App_Mg_RenameHint" xml:space="preserve"><value>Only a hint for telling your accounts apart. Leave it empty to use the name on Steam.</value></data>
+  <data name="App_Mg_Unlink" xml:space="preserve"><value>Unlink</value></data>
+  <data name="App_Mg_UnlinkTitle" xml:space="preserve"><value>Unlink {0}?</value></data>
+  <data name="App_Mg_UnlinkLast" xml:space="preserve"><value>The games read from Steam leave your list, with their marks. Games you added by hand stay.</value></data>
+  <data name="App_Mg_UnlinkOne" xml:space="preserve"><value>Its stats are deleted. Your other accounts and your games stay.</value></data>
+  <data name="App_Mg_Unlinked" xml:space="preserve"><value>The account is unlinked.</value></data>
+  <data name="App_Mg_LinkedDone" xml:space="preserve"><value>The account is linked.</value></data>
+  <data name="App_Mg_MainDone" xml:space="preserve"><value>This is your main account now.</value></data>
+  <data name="App_Mg_NameDone" xml:space="preserve"><value>The name is saved.</value></data>
+  <data name="App_Mg_SteamFailed" xml:space="preserve"><value>Steam didn’t confirm the sign-in. Try again.</value></data>
+  <data name="App_Mg_SteamTaken" xml:space="preserve"><value>Another Discord account has verified this Steam account already.</value></data>
+  <data name="App_Mg_SteamFull" xml:space="preserve"><value>You have linked as many Steam accounts as you can. Unlink one first.</value></data>
+  <data name="App_Mg_FromDiscord" xml:space="preserve"><value>Steam on your Discord profile: {0}</value></data>
+  <data name="App_Mg_FromDiscordLinked" xml:space="preserve"><value>Linked here</value></data>
+  <data name="App_Mg_DiscordNone" xml:space="preserve"><value>No Steam account on your Discord profile.</value></data>
+  <data name="App_Mg_DiscordUnknown" xml:space="preserve"><value>HappyMix hasn’t read your Discord profile yet.</value></data>
+  <data name="App_Mg_DiscordSynced" xml:space="preserve"><value>Read from Discord {0}</value></data>
+  <data name="App_Mg_DiscordSync" xml:space="preserve"><value>Read Discord again</value></data>
+  <data name="App_Mg_DiscordSyncHint" xml:space="preserve"><value>Changed your name, picture or connections? This opens Discord for a moment and comes back.</value></data>
+  <data name="App_Mg_RiotId" xml:space="preserve"><value>Riot ID</value></data>
+  <data name="App_Mg_RiotIdHint" xml:space="preserve"><value>Name and tag, like Faker#KR1. The Riot client shows it under your profile.</value></data>
+  <data name="App_Mg_RiotRegion" xml:space="preserve"><value>Game server</value></data>
+  <data name="App_Mg_RiotOff" xml:space="preserve"><value>Riot accounts can’t be linked yet: the bot’s owner hasn’t set up the connection to Riot.</value></data>
+  <data name="App_Mg_NoAccount" xml:space="preserve"><value>No account linked yet.</value></data>
+  <data name="App_Mg_Limit" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="App_Mg_ShareOffTitle" xml:space="preserve"><value>See your ranks and matches here</value></data>
+  <data name="App_Mg_ShareOffBody" xml:space="preserve"><value>Turn sharing on and HappyMix reads your medal, win rate, best heroes and latest matches. Your groups see them too.</value></data>
+  <data name="App_Mg_ShareAccounts" xml:space="preserve"><value>Accounts that others see</value></data>
+  <data name="App_Mg_NeedAccount" xml:space="preserve"><value>Link a Steam or Riot account to get stats.</value></data>
+  <data name="App_Mg_ToAccounts" xml:space="preserve"><value>Open accounts</value></data>
+  <data name="App_Mg_Matches" xml:space="preserve"><value>Latest matches</value></data>
+  <data name="App_Mg_NoMatches" xml:space="preserve"><value>No matches in the last 30 days.</value></data>
+  <data name="App_Mg_NoCards" xml:space="preserve"><value>No stats for the accounts you show yet.</value></data>
+  <data name="App_Mg_ImportedAt" xml:space="preserve"><value>Library read {0}</value></data>
+  <data name="App_Mg_Updated" xml:space="preserve"><value>Updated {0}</value></data>
+  <data name="App_Mg_Sharing" xml:space="preserve"><value>Sharing</value></data>
+  <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>

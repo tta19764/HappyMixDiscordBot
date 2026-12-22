@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import { menuItem, menuLabel, menuPopup } from '@/components/menu';
 import { cn } from '@/lib/cn';
 import { type Language, languages, switchTexts } from '@/lib/i18n';
+import { postForm } from '@/lib/postForm';
 import { type Scheme, schemes, setTheme, useTheme } from '@/lib/theme';
 import { useText } from '@/lib/useText';
 import { editMyCard } from '@/people/PersonCard';
@@ -36,19 +37,6 @@ export function useLanguage() {
 }
 
 /** The old site signs out with a form that carries its own antiforgery field. */
-function signOut(token: string) {
-  const form = document.createElement('form');
-  form.method = 'post';
-  form.action = '/logout';
-  const field = document.createElement('input');
-  field.type = 'hidden';
-  field.name = '__RequestVerificationToken';
-  field.value = token;
-  form.append(field);
-  document.body.append(form);
-  form.submit();
-}
-
 /** Theme, language, the current site and signing out. */
 export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; side?: 'top' | 'bottom' }) {
   const t = useText();
@@ -115,7 +103,7 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
               <Icon name="external" />
               {t('OldSite')}
             </Menu.LinkItem>
-            <Menu.Item className={menuItem} onClick={() => signOut(session.csrfToken)}>
+            <Menu.Item className={menuItem} onClick={() => postForm('/logout', session.csrfToken)}>
               <Icon name="logout" />
               {t('SignOut')}
             </Menu.Item>

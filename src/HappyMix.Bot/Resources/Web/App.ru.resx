@@ -1872,6 +1872,114 @@
   <data name="App_Rank_Winners" xml:space="preserve"><value>Титулы прошлых недель</value></data>
   <data name="App_Rank_WeekOf" xml:space="preserve"><value>{0} – {1}</value></data>
   <data name="App_Ppl_NoGamesYet" xml:space="preserve"><value>Здесь ещё нет игр</value></data>
+  <data name="App_Mg_Lead" xml:space="preserve"><value>Отметьте, во что хотите играть. Ваши группы смотрят на это, когда выбирают игру.</value></data>
+  <data name="App_Mg_List" xml:space="preserve"><value>Игры</value></data>
+  <data name="App_Mg_Play" xml:space="preserve"><value>Во что я играю</value></data>
+  <data name="App_Mg_Accounts" xml:space="preserve"><value>Аккаунты</value></data>
+  <data name="App_Mg_Stats" xml:space="preserve"><value>Статистика</value></data>
+  <data name="App_Mg_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Mg_Import" xml:space="preserve"><value>Прочитать мою библиотеку Steam</value></data>
+  <data name="App_Mg_Importing" xml:space="preserve"><value>Читаю…</value></data>
+  <data name="App_Mg_Imported" xml:space="preserve"><value>Библиотека прочитана. Новых игр: {0}, обновлено: {1}.</value></data>
+  <data name="App_Mg_LinkTitle" xml:space="preserve"><value>Перенесите свои игры из Steam</value></data>
+  <data name="App_Mg_LinkBody" xml:space="preserve"><value>Привяжите аккаунт Steam, и HappyMix прочитает вашу библиотеку вместе с наигранными часами.</value></data>
+  <data name="App_Mg_LinkSteam" xml:space="preserve"><value>Привязать Steam</value></data>
+  <data name="App_Mg_Sort" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Mg_Sort_mark" xml:space="preserve"><value>Сначала желанные</value></data>
+  <data name="App_Mg_Sort_hours" xml:space="preserve"><value>Больше всего часов</value></data>
+  <data name="App_Mg_Sort_recent" xml:space="preserve"><value>Недавно сыгранные</value></data>
+  <data name="App_Mg_Sort_name" xml:space="preserve"><value>По названию</value></data>
+  <data name="App_Mg_Played" xml:space="preserve"><value>Сыграно: {0}</value></data>
+  <data name="App_Mg_Recent" xml:space="preserve"><value>{0} за последние две недели</value></data>
+  <data name="App_Mg_NotPlayed" xml:space="preserve"><value>Ещё не играли</value></data>
+  <data name="App_Mg_ByHand" xml:space="preserve"><value>Добавлено вручную</value></data>
+  <data name="App_Mg_Mark" xml:space="preserve"><value>Хотите играть в {0}?</value></data>
+  <data name="App_Mg_Marked" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="App_Mg_Remove" xml:space="preserve"><value>Убрать {0} из списка</value></data>
+  <data name="App_Mg_Removed" xml:space="preserve"><value>{0} больше нет в вашем списке.</value></data>
+  <data name="App_Mg_More" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="App_Mg_EmptyTitle" xml:space="preserve"><value>Ваш список пуст</value></data>
+  <data name="App_Mg_EmptyBody" xml:space="preserve"><value>Добавьте игры, в которые играете или хотели бы поиграть. Группы увидят их, когда будут выбирать игру.</value></data>
+  <data name="App_Mg_NoneFound" xml:space="preserve"><value>В вашем списке таких игр нет</value></data>
+  <data name="App_Mg_AddTitle" xml:space="preserve"><value>Добавить игру</value></data>
+  <data name="App_Mg_AddLead" xml:space="preserve"><value>Если игра уже в списке, изменится только отметка.</value></data>
+  <data name="App_Mg_AddMark" xml:space="preserve"><value>Отметка</value></data>
+  <data name="App_Mg_Added" xml:space="preserve"><value>{0} в вашем списке.</value></data>
+  <data name="App_Mg_NowPlaying" xml:space="preserve"><value>Играете сейчас</value></data>
+  <data name="App_Mg_Since" xml:space="preserve"><value>уже {0}</value></data>
+  <data name="App_Mg_PlayTime" xml:space="preserve"><value>Время в играх</value></data>
+  <data name="App_Mg_Week" xml:space="preserve"><value>На этой неделе</value></data>
+  <data name="App_Mg_AllTime" xml:space="preserve"><value>За всё время</value></data>
+  <data name="App_Mg_LastPlayed" xml:space="preserve"><value>в последний раз: {0}</value></data>
+  <data name="App_Mg_NoPlayTitle" xml:space="preserve"><value>Пока ничего не записано</value></data>
+  <data name="App_Mg_NoPlayBody" xml:space="preserve"><value>Запустите игру с открытым Steam или Discord, и она появится здесь.</value></data>
+  <data name="App_Mg_PlayOffBody" xml:space="preserve"><value>Вы не показываете, во что играете, поэтому ничего не записывается.</value></data>
+  <data name="App_Mg_DontCount" xml:space="preserve"><value>Не считать</value></data>
+  <data name="App_Mg_DontCountTitle" xml:space="preserve"><value>Не считать {0}?</value></data>
+  <data name="App_Mg_DontCountBody" xml:space="preserve"><value>Записанное время удалится навсегда и больше не будет считаться. Подходит для программ, которые не игры, или игр, которые вы не хотите показывать.</value></data>
+  <data name="App_Mg_DontCountDo" xml:space="preserve"><value>Удалить и не считать</value></data>
+  <data name="App_Mg_DontCountDone" xml:space="preserve"><value>{0} больше не считается.</value></data>
+  <data name="App_Mg_NotCounted" xml:space="preserve"><value>Не считаются</value></data>
+  <data name="App_Mg_CountAgain" xml:space="preserve"><value>Считать снова</value></data>
+  <data name="App_Mg_WhatShows" xml:space="preserve"><value>Что может видеть HappyMix</value></data>
+  <data name="App_Mg_ShowPlay" xml:space="preserve"><value>Показывать, во что я играю</value></data>
+  <data name="App_Mg_ShowPlayHint" xml:space="preserve"><value>Для рейтинга, вашей карточки и групп. Выключено: ничего не записывается и никто этого не видит.</value></data>
+  <data name="App_Mg_UseSteam" xml:space="preserve"><value>Из Steam</value></data>
+  <data name="App_Mg_UseSteamHint" xml:space="preserve"><value>Проверяется каждые две минуты. Сведения об играх в Steam должны быть открыты.</value></data>
+  <data name="App_Mg_UseSteamNone" xml:space="preserve"><value>Нужен аккаунт Steam, подтверждённый входом.</value></data>
+  <data name="App_Mg_UseDiscord" xml:space="preserve"><value>Из моего статуса в Discord</value></data>
+  <data name="App_Mg_UseDiscordHint" xml:space="preserve"><value>Для игр вне Steam.</value></data>
+  <data name="App_Mg_UseDiscordOff" xml:space="preserve"><value>HappyMix пока не может читать статусы Discord здесь.</value></data>
+  <data name="App_Mg_SteamLead" xml:space="preserve"><value>Для библиотеки, текущей игры, статистики Dota 2 и CS2 и инвентаря.</value></data>
+  <data name="App_Mg_RiotLead" xml:space="preserve"><value>Для рангов и матчей League of Legends.</value></data>
+  <data name="App_Mg_DiscordLead" xml:space="preserve"><value>Имя, картинка и аккаунт Steam из вашего профиля берутся из Discord.</value></data>
+  <data name="App_Mg_SignInSteam" xml:space="preserve"><value>Войти через Steam</value></data>
+  <data name="App_Mg_SignInHint" xml:space="preserve"><value>Подтверждает, что аккаунт ваш. HappyMix получает только его номер и никогда пароль.</value></data>
+  <data name="App_Mg_PasteSteam" xml:space="preserve"><value>Или вставьте адрес своего профиля</value></data>
+  <data name="App_Mg_PasteSteamHint" xml:space="preserve"><value>Достаточно, чтобы прочитать открытую библиотеку. Аккаунт останется «не подтверждённым», пока вы не войдёте.</value></data>
+  <data name="App_Mg_LinkIt" xml:space="preserve"><value>Привязать</value></data>
+  <data name="App_Mg_AddAccount" xml:space="preserve"><value>Добавить аккаунт</value></data>
+  <data name="App_Mg_Verify" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="App_Mg_MakeMain" xml:space="preserve"><value>Сделать основным</value></data>
+  <data name="App_Mg_Rename" xml:space="preserve"><value>Дать название</value></data>
+  <data name="App_Mg_RenameLabel" xml:space="preserve"><value>Название этого аккаунта</value></data>
+  <data name="App_Mg_RenameHint" xml:space="preserve"><value>Чтобы различать свои аккаунты. Оставьте пустым, чтобы было имя из Steam.</value></data>
+  <data name="App_Mg_Unlink" xml:space="preserve"><value>Отвязать</value></data>
+  <data name="App_Mg_UnlinkTitle" xml:space="preserve"><value>Отвязать {0}?</value></data>
+  <data name="App_Mg_UnlinkLast" xml:space="preserve"><value>Игры, прочитанные из Steam, исчезнут из списка вместе с отметками. Добавленные вручную останутся.</value></data>
+  <data name="App_Mg_UnlinkOne" xml:space="preserve"><value>Его статистика удалится. Другие аккаунты и игры останутся.</value></data>
+  <data name="App_Mg_Unlinked" xml:space="preserve"><value>Аккаунт отвязан.</value></data>
+  <data name="App_Mg_LinkedDone" xml:space="preserve"><value>Аккаунт привязан.</value></data>
+  <data name="App_Mg_MainDone" xml:space="preserve"><value>Теперь это ваш основной аккаунт.</value></data>
+  <data name="App_Mg_NameDone" xml:space="preserve"><value>Название сохранено.</value></data>
+  <data name="App_Mg_SteamFailed" xml:space="preserve"><value>Steam не подтвердил вход. Попробуйте ещё раз.</value></data>
+  <data name="App_Mg_SteamTaken" xml:space="preserve"><value>Другой аккаунт Discord уже подтвердил этот аккаунт Steam.</value></data>
+  <data name="App_Mg_SteamFull" xml:space="preserve"><value>Вы привязали максимум аккаунтов Steam. Сначала отвяжите один.</value></data>
+  <data name="App_Mg_FromDiscord" xml:space="preserve"><value>Steam в вашем профиле Discord: {0}</value></data>
+  <data name="App_Mg_FromDiscordLinked" xml:space="preserve"><value>Привязан здесь</value></data>
+  <data name="App_Mg_DiscordNone" xml:space="preserve"><value>В вашем профиле Discord нет аккаунта Steam.</value></data>
+  <data name="App_Mg_DiscordUnknown" xml:space="preserve"><value>HappyMix ещё не читал ваш профиль Discord.</value></data>
+  <data name="App_Mg_DiscordSynced" xml:space="preserve"><value>Прочитано из Discord: {0}</value></data>
+  <data name="App_Mg_DiscordSync" xml:space="preserve"><value>Прочитать Discord снова</value></data>
+  <data name="App_Mg_DiscordSyncHint" xml:space="preserve"><value>Изменили имя, картинку или подключения? На миг откроется Discord, а потом вы вернётесь сюда.</value></data>
+  <data name="App_Mg_RiotId" xml:space="preserve"><value>Riot ID</value></data>
+  <data name="App_Mg_RiotIdHint" xml:space="preserve"><value>Имя и тег, например Faker#KR1. Клиент Riot показывает их в вашем профиле.</value></data>
+  <data name="App_Mg_RiotRegion" xml:space="preserve"><value>Игровой сервер</value></data>
+  <data name="App_Mg_RiotOff" xml:space="preserve"><value>Аккаунты Riot пока нельзя привязать: владелец бота ещё не настроил связь с Riot.</value></data>
+  <data name="App_Mg_NoAccount" xml:space="preserve"><value>Аккаунт ещё не привязан.</value></data>
+  <data name="App_Mg_Limit" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="App_Mg_ShareOffTitle" xml:space="preserve"><value>Ваши ранги и матчи — здесь</value></data>
+  <data name="App_Mg_ShareOffBody" xml:space="preserve"><value>Включите показ, и HappyMix прочитает вашу медаль, процент побед, лучших героев и последние матчи. Группы тоже их увидят.</value></data>
+  <data name="App_Mg_ShareAccounts" xml:space="preserve"><value>Аккаунты, которые видят другие</value></data>
+  <data name="App_Mg_NeedAccount" xml:space="preserve"><value>Привяжите аккаунт Steam или Riot, чтобы получить статистику.</value></data>
+  <data name="App_Mg_ToAccounts" xml:space="preserve"><value>Открыть аккаунты</value></data>
+  <data name="App_Mg_Matches" xml:space="preserve"><value>Последние матчи</value></data>
+  <data name="App_Mg_NoMatches" xml:space="preserve"><value>За последние 30 дней матчей нет.</value></data>
+  <data name="App_Mg_NoCards" xml:space="preserve"><value>Для показанных аккаунтов ещё нет статистики.</value></data>
+  <data name="App_Mg_ImportedAt" xml:space="preserve"><value>Библиотека прочитана: {0}</value></data>
+  <data name="App_Mg_Updated" xml:space="preserve"><value>Обновлено: {0}</value></data>
+  <data name="App_Mg_Sharing" xml:space="preserve"><value>Показ другим</value></data>
+  <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>

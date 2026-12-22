@@ -1172,6 +1172,64 @@ export type MyDays = {
     quiet: Array<QuietPeriod>;
 };
 
+export type MyDiscord = {
+    syncedAt: null | string;
+    checked: boolean;
+    steamName: null | string;
+    steamVerified: boolean;
+    steamLinked: boolean;
+};
+
+export type MyGame = {
+    key: string;
+    name: string;
+    source: null | string;
+    appId: null | string;
+    url: null | string;
+    imageUrl: null | string;
+    preference: GamePreference;
+    fromSteam: boolean;
+    playedMinutes: null | number;
+    recentMinutes: null | number;
+};
+
+export type MyGameAccounts = {
+    steam: Array<MySteam>;
+    steamLimit: number;
+    canImport: boolean;
+    riot: Array<MyRiot>;
+    riotLimit: number;
+    riotEnabled: boolean;
+    regions: Array<RiotRegion>;
+    discord: MyDiscord;
+};
+
+export type MyGameKey = {
+    key: string;
+};
+
+export type MyGameList = {
+    games: Array<MyGame>;
+    steamLinked: boolean;
+    canImport: boolean;
+    importedAt: null | string;
+};
+
+export type MyGameMark = {
+    key: string;
+    preference: GamePreference;
+};
+
+export type MyPlay = {
+    sharing: PlaySharing;
+    steamVerified: boolean;
+    readsStatuses: boolean;
+    now: null | PlayingGame;
+    week: Array<PlayedGame>;
+    allTime: Array<PlayedGame>;
+    notCounted: Array<string>;
+};
+
 export type MyProfile = {
     birthdayAlerts: Array<number>;
     watchlistId: string;
@@ -1180,6 +1238,44 @@ export type MyProfile = {
     sharesStats: boolean;
     wantedGames: number;
     games: number;
+};
+
+export type MyRiot = {
+    id: string;
+    name: string;
+    region: string;
+    isMain: boolean;
+};
+
+export type MyStatsAccount = {
+    id: string;
+    onSteam: boolean;
+    name: string;
+    isMain: boolean;
+    shown: boolean;
+};
+
+export type MyStatsPage = {
+    game: StatsGame;
+    cards: Array<GroupStatsCard>;
+    matches: Array<GroupMatch>;
+};
+
+export type MyStatsPages = {
+    shares: boolean;
+    accounts: Array<MyStatsAccount>;
+    games: Array<MyStatsPage>;
+};
+
+export type MySteam = {
+    id: string;
+    name: string;
+    label: null | string;
+    url: string;
+    avatarUrl: null | string;
+    isMain: boolean;
+    verified: boolean;
+    importedAt: null | string;
 };
 
 export type MyWeek = {
@@ -1235,6 +1331,23 @@ export type NewGroup = {
     game: null | string;
     steam: null | string;
     open: boolean;
+};
+
+export type NewMyGame = {
+    name: string;
+    preference: GamePreference;
+    steam?: null | string;
+    source?: null | string;
+    externalId?: null | string;
+};
+
+export type NewRiot = {
+    riotId: string;
+    region: string;
+};
+
+export type NewSteam = {
+    profile: string;
 };
 
 export type NewVote = {
@@ -1417,11 +1530,39 @@ export type PlayChoice = {
     usesDiscord: boolean;
 };
 
+export type PlayCounting = {
+    game: string;
+    counts: boolean;
+};
+
+export type PlayedGame = {
+    name: string;
+    imageUrl: null | string;
+    seconds: number;
+    onSteam: boolean;
+    onDiscord: boolean;
+    lastDay: string;
+};
+
+export type PlayingGame = {
+    name: string;
+    imageUrl: null | string;
+    onSteam: boolean;
+    onDiscord: boolean;
+    since: string;
+};
+
 export type PlayRecord = {
     game: string;
     source: string;
     startedAt: string;
     endedAt: null | string;
+};
+
+export type PlaySharing = {
+    shares: boolean;
+    usesSteam: boolean;
+    usesDiscord: boolean;
 };
 
 export type PollPurpose = 'choice' | 'buy' | 'play' | 'appeal';
@@ -1523,6 +1664,11 @@ export type RiotRecord = {
     main: boolean;
     shown: boolean;
     linkedAt: string;
+};
+
+export type RiotRegion = {
+    code: string;
+    name: string;
 };
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
@@ -1709,6 +1855,10 @@ export type StatPick = {
     mostBy?: null | string;
 };
 
+export type StatsAccountChoice = {
+    shows: boolean;
+};
+
 export type StatsChoice = {
     shares: boolean;
 };
@@ -1730,6 +1880,17 @@ export type StatsStatus = 'ok' | 'noPublicData' | 'noAccount' | 'error';
 export type StatValue = {
     kind: StatNumber;
     value: number;
+};
+
+export type SteamImport = {
+    added: number;
+    updated: number;
+    total: number;
+    skipped?: number;
+};
+
+export type SteamLabel = {
+    label: null | string;
 };
 
 export type SteamRecord = {
@@ -5239,6 +5400,580 @@ export type UnlinkAccountResponses = {
 
 export type UnlinkAccountResponse = UnlinkAccountResponses[keyof UnlinkAccountResponses];
 
+export type GetMyGamesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games';
+};
+
+export type GetMyGamesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyGamesError = GetMyGamesErrors[keyof GetMyGamesErrors];
+
+export type GetMyGamesResponses = {
+    /**
+     * OK
+     */
+    200: MyGameList;
+};
+
+export type GetMyGamesResponse = GetMyGamesResponses[keyof GetMyGamesResponses];
+
+export type AddMyGameData = {
+    body: NewMyGame;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games';
+};
+
+export type AddMyGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddMyGameError = AddMyGameErrors[keyof AddMyGameErrors];
+
+export type AddMyGameResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type MarkMyGameData = {
+    body: MyGameMark;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games/mark';
+};
+
+export type MarkMyGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type MarkMyGameError = MarkMyGameErrors[keyof MarkMyGameErrors];
+
+export type MarkMyGameResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveMyGameData = {
+    body: MyGameKey;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games/remove';
+};
+
+export type RemoveMyGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveMyGameError = RemoveMyGameErrors[keyof RemoveMyGameErrors];
+
+export type RemoveMyGameResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RestoreMyGameData = {
+    body: MyGameKey;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games/restore';
+};
+
+export type RestoreMyGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RestoreMyGameError = RestoreMyGameErrors[keyof RestoreMyGameErrors];
+
+export type RestoreMyGameResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ImportMyGamesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/games/import';
+};
+
+export type ImportMyGamesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ImportMyGamesError = ImportMyGamesErrors[keyof ImportMyGamesErrors];
+
+export type ImportMyGamesResponses = {
+    /**
+     * OK
+     */
+    200: SteamImport;
+};
+
+export type ImportMyGamesResponse = ImportMyGamesResponses[keyof ImportMyGamesResponses];
+
+export type GetMyPlayData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/play';
+};
+
+export type GetMyPlayErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyPlayError = GetMyPlayErrors[keyof GetMyPlayErrors];
+
+export type GetMyPlayResponses = {
+    /**
+     * OK
+     */
+    200: MyPlay;
+};
+
+export type GetMyPlayResponse = GetMyPlayResponses[keyof GetMyPlayResponses];
+
+export type SaveMyPlayData = {
+    body: PlaySharing;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/play';
+};
+
+export type SaveMyPlayErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyPlayError = SaveMyPlayErrors[keyof SaveMyPlayErrors];
+
+export type SaveMyPlayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type CountMyPlayData = {
+    body: PlayCounting;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/play/games';
+};
+
+export type CountMyPlayErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CountMyPlayError = CountMyPlayErrors[keyof CountMyPlayErrors];
+
+export type CountMyPlayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetMyGameAccountsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts';
+};
+
+export type GetMyGameAccountsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyGameAccountsError = GetMyGameAccountsErrors[keyof GetMyGameAccountsErrors];
+
+export type GetMyGameAccountsResponses = {
+    /**
+     * OK
+     */
+    200: MyGameAccounts;
+};
+
+export type GetMyGameAccountsResponse = GetMyGameAccountsResponses[keyof GetMyGameAccountsResponses];
+
+export type LinkMySteamData = {
+    body: NewSteam;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/steam';
+};
+
+export type LinkMySteamErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type LinkMySteamError = LinkMySteamErrors[keyof LinkMySteamErrors];
+
+export type LinkMySteamResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type LinkMyDiscordSteamData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/steam/from-discord';
+};
+
+export type LinkMyDiscordSteamErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type LinkMyDiscordSteamError = LinkMyDiscordSteamErrors[keyof LinkMyDiscordSteamErrors];
+
+export type LinkMyDiscordSteamResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetMyMainSteamData = {
+    body?: never;
+    path: {
+        guildId: string;
+        steamId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/steam/{steamId}/main';
+};
+
+export type SetMyMainSteamErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyMainSteamError = SetMyMainSteamErrors[keyof SetMyMainSteamErrors];
+
+export type SetMyMainSteamResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type NameMySteamData = {
+    body: SteamLabel;
+    path: {
+        guildId: string;
+        steamId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/steam/{steamId}/label';
+};
+
+export type NameMySteamErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type NameMySteamError = NameMySteamErrors[keyof NameMySteamErrors];
+
+export type NameMySteamResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type UnlinkMySteamData = {
+    body?: never;
+    path: {
+        guildId: string;
+        steamId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/steam/{steamId}';
+};
+
+export type UnlinkMySteamErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UnlinkMySteamError = UnlinkMySteamErrors[keyof UnlinkMySteamErrors];
+
+export type UnlinkMySteamResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type LinkMyRiotData = {
+    body: NewRiot;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/riot';
+};
+
+export type LinkMyRiotErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type LinkMyRiotError = LinkMyRiotErrors[keyof LinkMyRiotErrors];
+
+export type LinkMyRiotResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetMyMainRiotData = {
+    body?: never;
+    path: {
+        guildId: string;
+        riotId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/riot/{riotId}/main';
+};
+
+export type SetMyMainRiotErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyMainRiotError = SetMyMainRiotErrors[keyof SetMyMainRiotErrors];
+
+export type SetMyMainRiotResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type UnlinkMyRiotData = {
+    body?: never;
+    path: {
+        guildId: string;
+        riotId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/game-accounts/riot/{riotId}';
+};
+
+export type UnlinkMyRiotErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UnlinkMyRiotError = UnlinkMyRiotErrors[keyof UnlinkMyRiotErrors];
+
+export type UnlinkMyRiotResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetMyStatsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/stats';
+};
+
+export type GetMyStatsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyStatsError = GetMyStatsErrors[keyof GetMyStatsErrors];
+
+export type GetMyStatsResponses = {
+    /**
+     * OK
+     */
+    200: MyStatsPages;
+};
+
+export type GetMyStatsResponse = GetMyStatsResponses[keyof GetMyStatsResponses];
+
+export type SaveMyStatsSharingData = {
+    body: StatsChoice;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/stats';
+};
+
+export type SaveMyStatsSharingErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveMyStatsSharingError = SaveMyStatsSharingErrors[keyof SaveMyStatsSharingErrors];
+
+export type SaveMyStatsSharingResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ShowMyStatsAccountData = {
+    body: StatsAccountChoice;
+    path: {
+        guildId: string;
+        accountId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/stats/accounts/{accountId}';
+};
+
+export type ShowMyStatsAccountErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ShowMyStatsAccountError = ShowMyStatsAccountErrors[keyof ShowMyStatsAccountErrors];
+
+export type ShowMyStatsAccountResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ReadMyStatsAgainData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/stats/refresh';
+};
+
+export type ReadMyStatsAgainErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ReadMyStatsAgainError = ReadMyStatsAgainErrors[keyof ReadMyStatsAgainErrors];
+
+export type ReadMyStatsAgainResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
 export type GetMemberProfileData = {
     body?: never;
     path: {
@@ -5446,39 +6181,6 @@ export type SaveMyEpisodeNoticesErrors = {
 export type SaveMyEpisodeNoticesError = SaveMyEpisodeNoticesErrors[keyof SaveMyEpisodeNoticesErrors];
 
 export type SaveMyEpisodeNoticesResponses = {
-    /**
-     * No Content
-     */
-    204: unknown;
-};
-
-export type SaveMyStatsSharingData = {
-    body: StatsChoice;
-    path: {
-        guildId: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/me/stats';
-};
-
-export type SaveMyStatsSharingErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-};
-
-export type SaveMyStatsSharingError = SaveMyStatsSharingErrors[keyof SaveMyStatsSharingErrors];
-
-export type SaveMyStatsSharingResponses = {
     /**
      * No Content
      */

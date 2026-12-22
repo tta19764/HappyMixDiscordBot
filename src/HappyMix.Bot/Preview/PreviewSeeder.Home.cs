@@ -83,6 +83,31 @@ internal sealed partial class PreviewSeeder
         static IEnumerable<(int Person, GamePreference Preference)> Answers(int[] who, GamePreference preference) => who.Select(person => (person, preference));
     }
 
+    /// <summary>The sample admin's Steam library with marks, and time in games. Added once, so that removed games stay removed.</summary>
+    private async Task<bool> SeedLibraryAsync(ulong user, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var games = services.GetRequiredService<IPlayerGameStore>();
+        if (await games.GetSteamAsync(user) is not { ImportedAt: null } account || (await games.ListAsync(user)).Any(game => game.FromSteam))
+            return false;
+        (string Name, string App, GamePreference Mark, int Hours, int Recent)[] library =
+        [
+            ("Dota 2", "570", GamePreference.Want, 1840, 960), ("Counter-Strike 2", "730", GamePreference.Want, 1215, 410), ("Baldur's Gate 3", "1086940", GamePreference.Want, 164, 300),
+            ("Deep Rock Galactic", "548430", GamePreference.Want, 92, 0), ("Helldivers 2", "553850", GamePreference.Can, 58, 45), ("Rust", "252490", GamePreference.Wont, 310, 0),
+            ("Stardew Valley", "413150", GamePreference.Can, 76, 0), ("Portal 2", "620", GamePreference.Can, 19, 0), ("Factorio", "427520", GamePreference.Want, 233, 0),
+            ("Terraria", "105600", GamePreference.Can, 141, 0), ("Left 4 Dead 2", "550", GamePreference.Can, 67, 0), ("Hades", "1145360", GamePreference.Can, 48, 0),
+            ("The Witcher 3: Wild Hunt", "292030", GamePreference.Can, 112, 0), ("PUBG: BATTLEGROUNDS", "578080", GamePreference.Wont, 204, 0), ("Valheim", "892970", GamePreference.Can, 0, 0)
+        ];
+        await games.SaveManyAsync([.. library.Select(game => new PlayerGame(user, $"steam:{game.App}", game.Name, "steam", game.App, game.Mark, true, game.Hours * 60, game.Recent, now)),
+            new PlayerGame(user, "name:board games on friday", "Board games on Friday", null, null, GamePreference.Want, false, null, null, now)]);
+        await games.SaveSteamAsync(account with { ImportedAt = now });
+        var leaderboard = services.GetRequiredService<ILeaderboardStore>();
+        foreach (var (name, daysAgo, minutes, sources) in new[] { ("Dota 2", 0, 130, 3), ("Dota 2", 3, 260, 3), ("Counter-Strike 2", 1, 95, 1), ("Baldur's Gate 3", 9, 240, 1), ("Minecraft", 12, 75, 2) })
+            await leaderboard.AddGameTimeAsync(user, name, now.AddDays(-daysAgo).AddMinutes(-minutes), now.AddDays(-daysAgo), sources, cancellationToken);
+        await services.GetRequiredService<HappyMix.Application.Abstractions.Live.IPlayTimelineStore>().SaveNowAsync(new(user, "Dota 2",
+            HappyMix.Application.Abstractions.Live.PlaySources.Steam | HappyMix.Application.Abstractions.Live.PlaySources.Discord, now.AddMinutes(-48), now));
+        return true;
+    }
+
     /// <summary>
     /// What Home shows and what runs out with time. Every start adds it again when nothing waits for the sample admin's answer:
     /// an invitation for this evening, two votes and a join request; free hours for tonight and clips.

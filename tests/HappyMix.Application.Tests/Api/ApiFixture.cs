@@ -185,6 +185,14 @@ internal sealed class ApiFixture : IAsyncDisposable
             return Task.FromResult<string?>(null);
         }
 
+        public List<ulong> SyncedBuyVotes { get; } = [];
+
+        public Task SyncBuyVotesAsync(ulong userId, CancellationToken cancellationToken = default)
+        {
+            SyncedBuyVotes.Add(userId);
+            return Task.CompletedTask;
+        }
+
         public Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default)
         {
             RefreshedPolls.Add(pollId);

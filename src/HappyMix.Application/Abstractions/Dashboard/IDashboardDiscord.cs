@@ -95,6 +95,9 @@ public interface IDashboardDiscord
     /// <summary>Brings a vote's Discord message up to date. A failure is left to the catch-up job.</summary>
     Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default);
 
+    /// <summary>After a Steam import: games the person now has count as "Already have" in open buy votes, also in Discord.</summary>
+    Task SyncBuyVotesAsync(ulong userId, CancellationToken cancellationToken = default);
+
     /// <summary>The channels and roles an administrator can choose in the settings.</summary>
     Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default);
 

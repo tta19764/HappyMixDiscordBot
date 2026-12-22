@@ -143,6 +143,25 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getLeaderboard({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    myGames: queryOptions({
+      queryKey: [...key, 'my-games', 'list'],
+      queryFn: async () => (await api.getMyGames({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    myPlay: queryOptions({
+      queryKey: [...key, 'my-games', 'play'],
+      queryFn: async () => (await api.getMyPlay({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
+    myGameAccounts: queryOptions({
+      queryKey: [...key, 'my-games', 'accounts'],
+      queryFn: async () => (await api.getMyGameAccounts({ path, throwOnError: true })).data,
+    }),
+    myStats: queryOptions({
+      queryKey: [...key, 'my-games', 'stats'],
+      queryFn: async () => (await api.getMyStats({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     profile: (memberId: string) =>
       queryOptions({
         queryKey: [...key, 'profiles', memberId],

@@ -86,6 +86,8 @@ public sealed partial class DashboardController
 {
     private const string SteamStateCookie = "hm_steam_state";
     private const string TwinkMarker = ".twink";
+    /// <summary>The sign-in was started on the new site, which adds the account and is shown again afterwards.</summary>
+    private const string NewSiteMarker = ".app";
 
     /// <summary>
     /// The picture of a Steam game whose fixed header address failed (newer games): a redirect to the address Steam's
@@ -203,13 +205,13 @@ public sealed partial class DashboardController
 
     /// <summary>Starts Steam sign-in. A one-time state value in a cookie ties the answer to this browser.</summary>
     [HttpGet("/games/{guildId}/steam/signin")]
-    public async Task<IActionResult> SteamSignIn(ulong guildId, bool twink)
+    public async Task<IActionResult> SteamSignIn(ulong guildId, bool twink, bool app)
     {
         if (await GetDiscordMemberAsync(guildId) is null)
             return NotMember();
         string state = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-        // Whether the account is added as a twink rides along in the cookie, so Steam's return address stays as it was.
-        Response.Cookies.Append(SteamStateCookie, twink ? state + TwinkMarker : state, new CookieOptions
+        // Where it started and whether the account is added as a twink rides along in the cookie, so Steam's return address stays as it was.
+        Response.Cookies.Append(SteamStateCookie, app ? state + NewSiteMarker : twink ? state + TwinkMarker : state, new CookieOptions
         {
             HttpOnly = true, SameSite = SameSiteMode.Lax, Secure = Request.IsHttps, MaxAge = TimeSpan.FromMinutes(10), Path = $"/games/{guildId}"
         });
@@ -224,22 +226,35 @@ public sealed partial class DashboardController
             return NotMember();
         string? expected = Request.Cookies[SteamStateCookie];
         bool twink = expected?.EndsWith(TwinkMarker, StringComparison.Ordinal) == true;
-        if (twink)
-            expected = expected![..^TwinkMarker.Length];
+        bool app = expected?.EndsWith(NewSiteMarker, StringComparison.Ordinal) == true;
+        if (twink || app)
+            expected = expected![..^(app ? NewSiteMarker : TwinkMarker).Length];
         Response.Cookies.Delete(SteamStateCookie, new CookieOptions { Path = $"/games/{guildId}" });
         if (expected is null || state is null || !CryptographicOperations.FixedTimeEquals(System.Text.Encoding.ASCII.GetBytes(expected), System.Text.Encoding.ASCII.GetBytes(state)))
         {
+            if (app)
+                return Redirect(AppAccounts(guildId, "failed"));
             SetGamesBanner("error", text["That_didn_t_work"].Value, text.Message("Steam didn't confirm the sign-in. Try again.").Value);
             return Redirect($"/games/{guildId}");
         }
         var response = Request.Query.Where(pair => pair.Key.StartsWith("openid.", StringComparison.Ordinal))
             .ToDictionary(pair => pair.Key, pair => pair.Value.ToString(), StringComparer.Ordinal);
         string returnTo = $"{Request.Scheme}://{Request.Host}/games/{guildId}/steam/return";
-        var result = await sender.Send(new VerifySteamCommand(member.Id, response, returnTo, twink), HttpContext.RequestAborted);
+        var result = await sender.Send(new VerifySteamCommand(member.Id, response, returnTo, twink || app), HttpContext.RequestAborted);
+        if (app)
+            return Redirect(AppAccounts(guildId, result.IsSuccess ? "linked" : result.Error.Code switch
+            {
+                "Players.SteamVerifiedElsewhere" => "taken",
+                "Players.SteamTooMany" => "full",
+                _ => "failed"
+            }));
         SetGamesBanner(result.IsSuccess ? "success" : "error", result.IsSuccess ? text["Games_SteamVerified"].Value : text["That_didn_t_work"].Value,
             result.IsFailure ? text.Message(result.Error.Description).Value : null);
         return Redirect($"/games/{guildId}");
     }
+
+    /// <summary>The new site's accounts, which say how the sign-in went.</summary>
+    private static string AppAccounts(ulong guildId, string outcome) => $"/app/servers/{guildId}/my-games/accounts?steam={outcome}";
 
     [HttpPost("/games/{guildId}/steam/unlink")]
     public Task<IActionResult> UnlinkSteam(ulong guildId) =>
