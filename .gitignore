@@ -82,3 +82,9 @@ bot.env
 
 # Python validation helpers
 __pycache__/
+
+# The new site (src/HappyMix.Web) and its build, which the bot serves at /app
+node_modules/
+src/HappyMix.Bot/spa/
+src/HappyMix.Web/test-results/
+src/HappyMix.Web/playwright-report/

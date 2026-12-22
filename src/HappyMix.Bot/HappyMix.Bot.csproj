@@ -25,6 +25,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The new site, built by src/HappyMix.Web (npm run build). -->
+    <Content Include="spa\**" CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="..\HappyMix.Api\HappyMix.Api.csproj" />
     <ProjectReference Include="..\HappyMix.Application\HappyMix.Application.csproj" />
     <ProjectReference Include="..\HappyMix.Infrastructure\HappyMix.Infrastructure.csproj" />
   </ItemGroup>

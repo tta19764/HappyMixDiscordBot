@@ -22,3 +22,7 @@ data
 .github
 deploy
 tests
+**/node_modules
+src/HappyMix.Bot/spa
+**/test-results
+**/playwright-report

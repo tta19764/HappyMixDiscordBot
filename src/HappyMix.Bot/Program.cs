@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using HappyMix.Api;
 using HappyMix.Application;
 using HappyMix.Bot.Configuration;
 using HappyMix.Bot.Web;
@@ -24,7 +25,9 @@ if (enabled)
             .SetApplicationName("HappyMix.Dashboard")
             .PersistKeysToFileSystem(new DirectoryInfo(keyDirectory));
 
-    builder.Services.AddControllersWithViews();
+    builder.Services.AddControllersWithViews().AddHappyMixApi();
+    builder.Services.AddSingleton<IApiHost, DashboardApiHost>();
+    builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {
@@ -38,6 +41,7 @@ if (enabled)
             options.Events.OnValidatePrincipal = HappyMix.Bot.Web.DiscordProfileClaims.ValidateAsync;
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
                 ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+            options.AnswerApiCallsWithStatusCodes();
         })
         .AddOAuth("Discord", options =>
         {
@@ -90,10 +94,14 @@ if (enabled)
                 context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         }
     });
+    app.UseNewSiteFiles(app.Environment.ContentRootPath);
+    app.UseHappyMixApiErrors();
     app.UseRouting();
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers();
+    app.MapHappyMixApiDocument();
+    app.MapNewSite(app.Environment.ContentRootPath);
 }
 
 await app.Services.InitializeDatabaseAsync();

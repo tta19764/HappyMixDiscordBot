@@ -1,0 +1,179 @@
+# Dashboard migration: ASP.NET Core Web API + React SPA
+
+Status: proposed, 2026-12-22. Nothing is implemented yet.
+
+## What we have now
+
+- One process: Discord bot, jobs and a Razor dashboard with a single partial `DashboardController`.
+- About 190 routes, 108 view files, 3,900 lines of CSS, 3,000 lines of JavaScript.
+- About 3,300 texts in each of English, Ukrainian and Russian.
+- Business logic is mostly in `HappyMix.Application` behind MediatR, so it stays. Some page logic (Home, Activity, Settings) sits in the controller and has to move.
+
+## Target
+
+| Part | Decision |
+| --- | --- |
+| `src/HappyMix.Api` (new) | JSON endpoints under `/api/v1`, request/response types, OpenAPI. No HTML. |
+| `src/HappyMix.Web` (new) | React SPA. Talks only to the API. |
+| `src/HappyMix.Bot` | Discord, jobs, and the host that runs the API and serves the built SPA. |
+| Application, Domain, Infrastructure | Stay; page logic from the controller moves into Application. |
+
+**Still one process and one container.** The API needs the live Discord connection (members, voice, soundpad), and SQLite and the server setup stay simple. The code is split, so a separate API process remains possible later.
+
+Rules for the API:
+
+- Discord IDs are sent as strings: JavaScript numbers lose digits on them.
+- Discord sign-in and the secure cookie stay. The API answers 401/403 instead of redirecting; writes need an antiforgery header. No tokens in the browser.
+- Every endpoint checks membership/admin rights itself; hiding a button is not protection.
+- Errors use ProblemDetails with field errors, so forms can show them next to the field.
+- Live updates keep the current server-sent events; SignalR is not needed.
+
+## Tools
+
+npm versions checked on 2026-12-22.
+
+| Need | Choice |
+| --- | --- |
+| Backend | .NET 10 LTS (current), built-in OpenAPI. Moving to .NET 11 is not part of this work. |
+| UI | React 19.3, TypeScript 7.1, Vite 8.4 |
+| Pages and data | TanStack Router 1.171, TanStack Query 5.108 |
+| API client | Generated from OpenAPI with `@hey-api/openapi-ts` 0.99 |
+| Styling and components | Tailwind CSS 4.3, shadcn/ui on Base UI 1.10, Lucide icons |
+| Animation | Motion 15, plus CSS view transitions |
+| Forms | React Hook Form 7.94, Zod 4.6 |
+| Charts, drag, search, toasts | Recharts 3.11, dnd-kit, cmdk, Sonner |
+| Languages | i18next 27; texts converted from the current `.resx` files by a script |
+| Quality | Biome 2.6, Vitest 5.1, Playwright 1.66 against the existing Preview mode |
+
+To check in phase 1: TypeScript 7 and the client generator working together. Fallback: the newest TypeScript version the generator supports.
+
+## Design
+
+Keep: Night and Sand themes, warm neutral colours, IBM Plex Sans (headings too: the condensed font has no Cyrillic in Figma), flat surfaces.
+
+Change:
+
+1. **Fewer menu choices.** Today admins see 22 links. New menu, with pages inside each area as tabs:
+
+   | Area | Contains |
+   | --- | --- |
+   | Home | What needs me now: invitations, open votes, next event, who is in voice |
+   | Plan | Events, Votes, Availability |
+   | Groups | Groups and their tabs |
+   | Games | Game features, Esports, News, Clips |
+   | Server | Members, Leaderboard, Coins, Soundpad |
+   | Me | Profile, My games, Inventory |
+   | Admin | Settings, Activity, Newcomers, Linked accounts, Logs, Developer |
+
+2. **Search everything with Ctrl+K**: pages, groups, members, settings and actions such as "New event".
+3. **Pinned pages** replace reordering the whole menu.
+4. **Phone:** a bottom bar with Home, Plan, Groups, Games and More.
+5. **Side sheets** for quick edits, so people don't lose their place. Long forms become short steps.
+6. **Instant answers:** votes, RSVPs and favourites change at once and roll back on an error. Harmless actions offer Undo; only destructive ones ask first.
+7. **Useful empty, loading and error states** that say what to do next.
+
+Animation: 120–250 ms, only to explain a change (tab indicator, cards entering or reordering, vote bars growing, sheets, page transitions). It respects the system "reduce motion" setting, and nothing waits for an animation.
+
+### Home
+
+Blocks in order: Needs your answer, Happening now (slider), Next up, Your groups, This week (leaders), In voice now, Free tonight, Yours, Fresh clips (slider).
+
+- **Edit Home** lets each member hide and reorder blocks. Admins set the default for the server. A block with nothing to show, or whose feature is off, hides itself.
+- **Sliders** never move by themselves. They work with arrows, swipe, scroll and keyboard, and the next card peeks in. Built with Embla Carousel or plain CSS scroll snapping, decided in phase 1.
+- Blocks load separately, so a slow source (clips, stats) doesn't hold up the page.
+
+### Icons
+
+Our own icons stay and become React components with Motion. Each has one short hover movement (about 450 ms) that fits its meaning: the bell rings, vote bars grow, the flag waves, the coin turns. They play once on hover or keyboard focus, on menu items and cards when the whole item is hovered, never in a loop, and not at all with "reduce motion".
+
+### Figma
+
+Each phase starts in Figma: I draw its main screens, you review them, and coding starts after your OK. One file, "HappyMix dashboard":
+
+- **Foundations:** colours for Night and Sand, type, spacing, icons.
+- **Components:** buttons, cards, menu, forms, setting row, tables, with their states.
+- **One page per phase:** desktop and phone screens, with notes on what animates.
+
+Leave comments in Figma or tell me in chat. Figma settles layout and look; animations are judged in the working preview. After approval the code is the final reference, and Figma is updated only for larger changes.
+
+Needs the Figma plugin and your Figma sign-in. Figma's documentation says a Full seat is needed to write outside your drafts (a Dev seat can write only to drafts), and a View seat gets only 20 reads a month. Writing is free during its beta and will become paid later.
+
+If Figma is unavailable, I show the same screens as a clickable page instead.
+
+## Settings
+
+One Settings centre with search, split by feature instead of by technical source. Each setting shows:
+
+- a plain name and one sentence on what members will notice;
+- its default, a "Changed" mark and Reset;
+- a preview where it helps (for example the Discord message, or "10 coins/hour = 40 coins for a 4-hour evening");
+- units and allowed range, and options that stay disabled with a reason until their parent is on.
+
+A bar shows unsaved changes before saving. Changes go to Logs with old and new values.
+
+Settings are described once on the server (type, default, range, group, who may change it); the page and validation both use that description. Defaults equal today's values, so nothing changes until an admin edits it.
+
+Who can change what:
+
+| Level | Settings |
+| --- | --- |
+| Server admin, already exist | Channels, time zone, esports, coins and shop, soundpad, membership, meta posts |
+| Server admin, new | Turn whole features on or off; newcomer queue; activity tracking; clip and utility channel watching; leaderboard minimum matches (5 week / 10 all time), top games (10) and title hour (23:00); birthday hour (09:00); invite lead (3 days); invitee limit (50); cancelled event clean-up (15 min); appeal period (7 days) and vote time (24 h); clip repost gap (10 min) and missed checks before hiding (2); linked account limit (5) |
+| Bot owner only | Log retention (14 days / 50,000 rows), default reminder, community defaults, release posts, job intervals within safe limits |
+| Not on the site | Tokens and API keys (the page only shows "connected" or "missing"), database path, proxy, Discord and provider hard limits |
+
+Discord presence needs a privileged Discord permission and a restart, so the site shows its state but does not switch it.
+
+## Order of work
+
+The new site lives at `/app`, visible only to bot owners at first through a config switch. The old site keeps working, and pages not moved yet open in it. Each phase is its own `feature/...` branch, ends with a working preview and screenshots, and **stops for your review**.
+
+| # | Phase | You check | Output tokens | My time |
+| --- | --- | --- | --- | --- |
+| 0 | **Figma**: foundations, main components, menu, Home and one settings page | Overall direction, before any code | 30–50k | 15–30 min |
+| 1 | Foundation: both projects, sign-in, API client, languages, themes, menu, Ctrl+K, **Home** | Look, menu, animations | 60–90k | 25–45 min |
+| 2 | **Plan**: Events, Votes, Availability | Forms, calendar, phone use | 90–130k | 35–60 min |
+| 3 | **Groups**: list, all group tabs, watchlists, stats | Tabs and dense pages | 80–120k | 30–55 min |
+| 4 | **Settings centre**: existing settings, then new ones | Is each setting clear to an admin? | 80–120k | 35–60 min |
+| 5 | **Server** and **Me**: Members, Leaderboard, Coins, Soundpad, Profile, My games, Inventory | Tables, filters, item browser | 100–150k | 40–70 min |
+| 6 | **Games**: features, Dota 2, CS2 maps, LoL, Phasmophobia, Esports, News, Clips | Maps, bracket, evidence finder | 110–160k | 45–75 min |
+| 7 | **Rest of Admin**: Activity, Newcomers, Links, Logs, Developer | Destructive actions | 50–70k | 20–35 min |
+| 8 | **Switch over**: SPA takes the old addresses, Razor/CSS/JS removed, full checks, docs | Final walkthrough | 30–50k | 20–35 min |
+
+Phases 2–7 also start with Figma screens: about 10–20k tokens and 5–10 minutes more for each.
+
+Total: about 690k–1.06M output tokens and 5–9 hours of my working time, without your review time. These are rough figures based on the amount of code to replace.
+
+Settings come fourth so later pages can use the new switches. Phase 5 or 6 can be split in two if it runs large.
+
+## Usage limits
+
+At the time of writing: 8% of the 5-hour limit, 11% of the weekly limit, no extra usage enabled.
+
+Tokens can't be converted into limit percentages reliably in advance: re-reading context counts too. So:
+
+- I note both percentages at the start and end of each phase. Phase 1 gives the real cost and I re-estimate the rest from it.
+- I pause at a working, committed point if the 5-hour limit reaches 70%, or if a phase uses over 15% of the weekly limit.
+- One fresh session per phase, with this file as the brief, keeps re-reading cheap.
+- No parallel agents unless you ask.
+- Expect the work to span several 5-hour windows, and possibly more than one week.
+
+## Checks in every phase
+
+- .NET build and tests; type check, lint and frontend tests; Playwright for the main flow.
+- Preview on desktop and phone, both themes, all three languages, keyboard and reduced motion.
+- Permission tests for new endpoints: outsider, member, admin, owner.
+- Release notes, feature guide and roadmap updated when a phase is released.
+
+CI gets a Node job and Docker a Node build stage; Node is not needed in the final image. The server deployment stays the same.
+
+## Main risks
+
+| Risk | Answer |
+| --- | --- |
+| Links already posted in Discord break | Old addresses keep working after the switch-over, with tests for them |
+| A feature gets lost | Route checklist made in phase 1; Razor pages are deleted only in phase 8 |
+| Two sites to maintain meanwhile | Freeze new features on old pages; fix only bugs there |
+| Texts drift apart | `.resx` stays the source until phase 8; the script regenerates the SPA texts |
+| New settings change behaviour | Defaults equal current values; database changes only add |
+| Rollback | Until phase 8, turn `/app` off; for phase 8, redeploy the previous image |

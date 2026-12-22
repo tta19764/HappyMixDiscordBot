@@ -1,0 +1,253 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Reflection;
+using System.Text.Json;
+using HappyMix.Api;
+using HappyMix.Application.Events;
+using HappyMix.Application.Abstractions.Events;
+using HappyMix.Application.Guilds;
+using HappyMix.Application.Polls;
+using Microsoft.AspNetCore.Mvc;
+using static HappyMix.Application.Tests.Api.ApiFixture;
+
+namespace HappyMix.Application.Tests.Api;
+
+public sealed class ApiPermissionTests
+{
+    private static readonly string[] Reads =
+    [
+        "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
+        "home/voice", "home/free", "home/clips"
+    ];
+
+    private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
+    [
+        (HttpMethod.Put, "pins", Array.Empty<object>(), false),
+        (HttpMethod.Post, "notices/read", null, false),
+        (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
+        (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
+        (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
+        (HttpMethod.Put, $"votes/{Guid.Empty}/answer", new { positions = new[] { 0 } }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false)
+    ];
+
+    private static T[] List<T>(params T[] items) => items;
+
+    private static string Url(string path) => (Base + path).TrimEnd('/');
+
+    private static Task<HttpResponseMessage> SendAsync(HttpClient client, HttpMethod method, string path, object? body) =>
+        client.SendAsync(new HttpRequestMessage(method, Url(path)) { Content = body is null ? null : JsonContent.Create(body) });
+
+    private static async Task<string?> CodeAsync(HttpResponseMessage response) =>
+        (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString();
+
+    [Fact]
+    public void EveryEndpointIsInTheseTests()
+    {
+        var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
+            .Where(type => type.Name != "SessionController")
+            .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
+        Assert.Equal(actions.Length, Reads.Length + Writes.Length);
+        Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));
+    }
+
+    [Fact]
+    public async Task SignedOutCallersGet401AndNeverALoginPage()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(null);
+        foreach (string path in Reads.Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
+            Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(path)).StatusCode);
+        foreach (var (method, path, body, _) in Writes)
+            Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(client, method, path, body)).StatusCode);
+    }
+
+    [Fact]
+    public async Task OutsidersGet403Everywhere()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Outsider);
+        foreach (string path in Reads)
+        {
+            var response = await client.GetAsync(Url(path));
+            Assert.Equal((path, HttpStatusCode.Forbidden), (path, response.StatusCode));
+            Assert.Equal("not-a-member", await CodeAsync(response));
+        }
+        foreach (var (method, path, body, _) in Writes)
+            Assert.Equal((path, HttpStatusCode.Forbidden), (path, (await SendAsync(client, method, path, body)).StatusCode));
+        Assert.Equal(0, (await client.GetFromJsonAsync<JsonElement>("/api/v1/servers")).GetArrayLength());
+    }
+
+    [Theory]
+    [InlineData(Member)]
+    [InlineData(Admin)]
+    [InlineData(Owner)]
+    public async Task MembersReadEverythingInTheirServerOnly(ulong user)
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(user);
+        foreach (string path in Reads)
+        {
+            var response = await client.GetAsync(Url(path));
+            Assert.True(response.IsSuccessStatusCode, $"{path}: {response.StatusCode} {await response.Content.ReadAsStringAsync()}");
+        }
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync($"/api/v1/servers/{OtherServer}/home/needs")).StatusCode);
+    }
+
+    [Theory]
+    [InlineData(Member, false)]
+    [InlineData(Owner, false)] // owning the bot gives no rights in a server
+    [InlineData(Admin, true)]
+    public async Task OnlyAdministratorsChangeTheServersDefault(ulong user, bool allowed)
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(user);
+        foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
+        {
+            var response = await SendAsync(client, method, path, body);
+            Assert.Equal(allowed ? HttpStatusCode.OK : HttpStatusCode.Forbidden, response.StatusCode);
+            if (!allowed)
+                Assert.Equal("not-an-administrator", await CodeAsync(response));
+        }
+    }
+
+    [Fact]
+    public async Task WritesNeedTheAntiforgeryHeaderAndAskDiscordAgain()
+    {
+        await using var fixture = await CreateAsync();
+        var without = await fixture.SignInAsync(Admin, token: false);
+        foreach (var (method, path, body, _) in Writes)
+        {
+            var response = await SendAsync(without, method, path, body);
+            Assert.Equal((path, HttpStatusCode.BadRequest), (path, response.StatusCode));
+            Assert.Equal("antiforgery", await CodeAsync(response));
+        }
+        var client = await fixture.SignInAsync(Admin);
+        fixture.Discord.Lookups.Clear();
+        await SendAsync(client, HttpMethod.Post, "notices/read", null);
+        await client.GetAsync(Url("pins"));
+        Assert.Equal([(Admin, true), (Admin, false)], fixture.Discord.Lookups);
+    }
+
+    [Theory]
+    [InlineData("Off", Owner, false)]
+    [InlineData("Owners", Admin, false)]
+    [InlineData("Owners", Owner, true)]
+    [InlineData("Everyone", Member, true)]
+    public async Task TheSwitchDecidesWhoSeesTheNewSite(string newSite, ulong user, bool open)
+    {
+        await using var fixture = await CreateAsync(newSite);
+        var client = await fixture.SignInAsync(user);
+        Assert.Equal(open ? HttpStatusCode.OK : HttpStatusCode.NotFound, (await client.GetAsync(Url("home/layout"))).StatusCode);
+        var page = await client.GetAsync("/app/servers/100");
+        Assert.Equal(open ? HttpStatusCode.OK : HttpStatusCode.Redirect, page.StatusCode);
+        if (!open)
+            Assert.Equal("/", page.Headers.Location?.ToString());
+        var signedOut = await (await fixture.SignInAsync(null)).GetAsync("/app/servers/100");
+        Assert.Contains("/login?ReturnUrl=%2Fapp%2Fservers%2F100", signedOut.Headers.Location?.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ThePageGetsTheLanguageAndTheme()
+    {
+        const string html = "<html lang=\"en\">";
+        Assert.Equal("<html lang=\"uk\" data-theme=\"light\">", NewSitePages.Personalize(html, "uk", "light"));
+        Assert.Equal("<html lang=\"en\">", NewSitePages.Personalize(html, "de", "\"><script>"));
+    }
+
+    [Fact]
+    public async Task AnswersFollowTheSameRulesAsTheOldPages()
+    {
+        await using var fixture = await CreateAsync();
+        var organizer = Actor(Organizer);
+        var group = (await fixture.Sender.Send(new CreateGroupCommand(organizer, "Raid", null, []))).Value.GroupId!.Value;
+        await fixture.Sender.Send(new SetGroupOpenCommand(organizer, group, true));
+        Assert.True((await fixture.Sender.Send(new RequestToJoinGroupCommand(Actor(Member), group))).IsSuccess);
+        var poll = (await fixture.Sender.Send(new CreatePollCommand(organizer, null, "Pizza?", ["Yes", "No"], false, TimeSpan.FromHours(1), [], true, Guid.NewGuid()))).Value;
+        var day = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(2);
+        var created = await fixture.Sender.Send(new CreateEventCommand(Server, Organizer, Guid.NewGuid(), null, [Member], "Raid night", null, day, "19:00", "21:00",
+            "Europe/Kyiv", "Europe/Kyiv", EventRecurrence.Once, [], null));
+        Assert.True(created.IsSuccess, created.IsFailure ? created.Error.Description : "");
+
+        var member = await fixture.SignInAsync(Member);
+        var needs = await member.GetFromJsonAsync<JsonElement>(Url("home/needs"));
+        Assert.Equal("Raid night", needs.GetProperty("invitations")[0].GetProperty("title").GetString());
+        Assert.Equal("5", needs.GetProperty("invitations")[0].GetProperty("organizerId").GetString()); // ids are text
+        Assert.Equal(1, needs.GetProperty("votes").GetArrayLength());
+
+        // Only the organizer lets people in.
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await SendAsync(member, HttpMethod.Put, $"groups/{group}/requests/{Member}", new { approve = true })).StatusCode);
+        // Someone who wasn't invited can't answer.
+        var admin = await fixture.SignInAsync(Admin);
+        string answer = $"events/{created.Value.EventId}/dates/{day:yyyy-MM-dd}/answer";
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await SendAsync(admin, HttpMethod.Put, answer, new { going = true })).StatusCode);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await SendAsync(member, HttpMethod.Put, answer, new { going = true })).StatusCode);
+        var voted = await SendAsync(member, HttpMethod.Put, $"votes/{poll}/answer", new { positions = List(1) });
+        Assert.Equal(1, (await voted.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("options")[1].GetProperty("votes").GetInt32());
+        Assert.Equal([poll], fixture.Discord.RefreshedPolls);
+        needs = await member.GetFromJsonAsync<JsonElement>(Url("home/needs"));
+        Assert.Equal(0, needs.GetProperty("invitations").GetArrayLength() + needs.GetProperty("votes").GetArrayLength());
+
+        var owner = await fixture.SignInAsync(Organizer);
+        Assert.Equal(1, (await owner.GetFromJsonAsync<JsonElement>(Url("navigation"))).GetProperty("groups").GetInt32());
+        Assert.Equal(HttpStatusCode.NoContent, (await SendAsync(owner, HttpMethod.Put, $"groups/{group}/requests/{Member}", new { approve = true })).StatusCode);
+        Assert.Equal(1, (await member.GetFromJsonAsync<JsonElement>(Url("home/groups"))).GetArrayLength());
+        // Missing values are a bad request, never a "no".
+        Assert.Equal(HttpStatusCode.BadRequest, (await SendAsync(member, HttpMethod.Put, answer, new { })).StatusCode);
+    }
+
+    [Fact]
+    public async Task HomeLayoutsArePersonalWithAServerDefault()
+    {
+        await using var fixture = await CreateAsync();
+        var member = await fixture.SignInAsync(Member);
+        var admin = await fixture.SignInAsync(Admin);
+        async Task<(string? First, string? Source)> ReadAsync(HttpClient client)
+        {
+            var layout = await client.GetFromJsonAsync<JsonElement>(Url("home/layout"));
+            return (layout.GetProperty("order")[0].GetString(), layout.GetProperty("source").GetString());
+        }
+        Assert.Equal(("yours", "builtIn"), await ReadAsync(member));
+        await SendAsync(admin, HttpMethod.Put, "home/layout/default", new { order = List("clips"), hidden = List("week") });
+        Assert.Equal(("clips", "server"), await ReadAsync(member));
+        await SendAsync(member, HttpMethod.Put, "home/layout", new { order = List("voice"), hidden = List("yours:coins", "free") });
+        Assert.Equal(("voice", "member"), await ReadAsync(member));
+        Assert.Equal(("clips", "server"), await ReadAsync(admin));
+        await SendAsync(member, HttpMethod.Put, "home/layout", new { });
+        Assert.Equal(("clips", "server"), await ReadAsync(member));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity,
+            (await SendAsync(member, HttpMethod.Put, "home/layout", new { order = List("yours:coins"), hidden = Array.Empty<string>() })).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("/votes/100", true)]
+    [InlineData("//evil.example", false)]
+    [InlineData("https://evil.example", false)]
+    [InlineData("/\\evil.example", false)]
+    public async Task PinsStayOnThisSite(string path, bool allowed)
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var response = await SendAsync(client, HttpMethod.Put, "pins", new[] { new { path, label = "Votes" } });
+        Assert.Equal(allowed ? HttpStatusCode.OK : HttpStatusCode.UnprocessableEntity, response.StatusCode);
+    }
+
+    /// <summary>
+    /// The TypeScript client is generated from src/HappyMix.Web/openapi.json. After changing the API, run this test with
+    /// UPDATE_OPENAPI=1 and then "npm run api" there.
+    /// </summary>
+    [Fact]
+    public async Task TheCommittedApiDescriptionIsCurrent()
+    {
+        await using var fixture = await CreateAsync();
+        string current = (await (await fixture.SignInAsync(null)).GetStringAsync("/api/openapi/v1.json")).ReplaceLineEndings("\n").TrimEnd() + "\n";
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(folder.FullName, "global.json")))
+            folder = folder.Parent!;
+        string file = Path.Combine(folder.FullName, "src", "HappyMix.Web", "openapi.json");
+        if (Environment.GetEnvironmentVariable("UPDATE_OPENAPI") == "1")
+            await File.WriteAllTextAsync(file, current);
+        Assert.Equal((await File.ReadAllTextAsync(file)).ReplaceLineEndings("\n"), current);
+    }
+}

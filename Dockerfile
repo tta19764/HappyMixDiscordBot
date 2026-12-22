@@ -5,6 +5,7 @@ WORKDIR /source
 COPY Directory.Build.props global.json nuget.config ./
 COPY vendor/discord-net/packages/ vendor/discord-net/packages/
 COPY src/HappyMix.Bot/HappyMix.Bot.csproj src/HappyMix.Bot/
+COPY src/HappyMix.Api/HappyMix.Api.csproj src/HappyMix.Api/
 COPY src/HappyMix.Application/HappyMix.Application.csproj src/HappyMix.Application/
 COPY src/HappyMix.Domain/HappyMix.Domain.csproj src/HappyMix.Domain/
 COPY src/HappyMix.Infrastructure/HappyMix.Infrastructure.csproj src/HappyMix.Infrastructure/

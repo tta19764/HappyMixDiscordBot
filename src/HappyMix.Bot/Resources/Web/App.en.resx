@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="App_SiteName" xml:space="preserve"><value>HappyMix</value></data>
+  <data name="App_SkipToContent" xml:space="preserve"><value>Skip to the page</value></data>
+  <data name="App_Area_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="App_Area_Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="App_Area_Groups" xml:space="preserve"><value>Groups</value></data>
+  <data name="App_Area_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Area_Server" xml:space="preserve"><value>Server</value></data>
+  <data name="App_Area_Me" xml:space="preserve"><value>Me</value></data>
+  <data name="App_Area_Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="App_Area_More" xml:space="preserve"><value>More</value></data>
+  <data name="App_Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="App_Page_Accounts" xml:space="preserve"><value>My accounts</value></data>
+  <data name="App_Page_LinkedAccounts" xml:space="preserve"><value>Linked accounts</value></data>
+  <data name="App_OpensOldSite" xml:space="preserve"><value>opens in the current site</value></data>
+  <data name="App_WaitingCount_one" xml:space="preserve"><value>{0} waiting</value></data>
+  <data name="App_WaitingCount_few" xml:space="preserve"><value>{0} waiting</value></data>
+  <data name="App_WaitingCount_many" xml:space="preserve"><value>{0} waiting</value></data>
+  <data name="App_WaitingCount_other" xml:space="preserve"><value>{0} waiting</value></data>
+  <data name="App_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="App_Pin" xml:space="preserve"><value>Pin to the menu</value></data>
+  <data name="App_Unpin" xml:space="preserve"><value>Remove from the menu</value></data>
+  <data name="App_Pins_Hint" xml:space="preserve"><value>Pin pages you open often: find them with search.</value></data>
+  <data name="App_SwitchServer" xml:space="preserve"><value>Switch server</value></data>
+  <data name="App_Members_one" xml:space="preserve"><value>{0} member</value></data>
+  <data name="App_Members_few" xml:space="preserve"><value>{0} members</value></data>
+  <data name="App_Members_many" xml:space="preserve"><value>{0} members</value></data>
+  <data name="App_Members_other" xml:space="preserve"><value>{0} members</value></data>
+  <data name="App_Coins_one" xml:space="preserve"><value>{0} coin</value></data>
+  <data name="App_Coins_few" xml:space="preserve"><value>{0} coins</value></data>
+  <data name="App_Coins_many" xml:space="preserve"><value>{0} coins</value></data>
+  <data name="App_Coins_other" xml:space="preserve"><value>{0} coins</value></data>
+  <data name="App_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="App_Search_Placeholder" xml:space="preserve"><value>Pages, groups, members, actions</value></data>
+  <data name="App_Search_None" xml:space="preserve"><value>Nothing found. Try a shorter word.</value></data>
+  <data name="App_Search_Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="App_Search_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="App_Search_Groups" xml:space="preserve"><value>Your groups</value></data>
+  <data name="App_Search_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="App_Search_PinHint" xml:space="preserve"><value>Pin or unpin</value></data>
+  <data name="App_Action_NewEvent" xml:space="preserve"><value>New event</value></data>
+  <data name="App_Action_NewVote" xml:space="preserve"><value>New vote</value></data>
+  <data name="App_Action_NewGroup" xml:space="preserve"><value>New group</value></data>
+  <data name="App_Action_Theme" xml:space="preserve"><value>Switch theme</value></data>
+  <data name="App_Account" xml:space="preserve"><value>Your account and settings</value></data>
+  <data name="App_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="App_Theme_System" xml:space="preserve"><value>As on the device</value></data>
+  <data name="App_Theme_Light" xml:space="preserve"><value>Sand</value></data>
+  <data name="App_Theme_Dark" xml:space="preserve"><value>Night</value></data>
+  <data name="App_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="App_OldSite" xml:space="preserve"><value>Open the current site</value></data>
+  <data name="App_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="App_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="App_Notices" xml:space="preserve"><value>Notices</value></data>
+  <data name="App_Notices_New_one" xml:space="preserve"><value>Notices, {0} new</value></data>
+  <data name="App_Notices_New_few" xml:space="preserve"><value>Notices, {0} new</value></data>
+  <data name="App_Notices_New_many" xml:space="preserve"><value>Notices, {0} new</value></data>
+  <data name="App_Notices_New_other" xml:space="preserve"><value>Notices, {0} new</value></data>
+  <data name="App_Notices_None" xml:space="preserve"><value>Nothing yet. Events, votes and group news will show up here.</value></data>
+  <data name="App_Greeting_Morning" xml:space="preserve"><value>Good morning, {0}</value></data>
+  <data name="App_Greeting_Day" xml:space="preserve"><value>Good afternoon, {0}</value></data>
+  <data name="App_Greeting_Evening" xml:space="preserve"><value>Good evening, {0}</value></data>
+  <data name="App_Waiting_zero" xml:space="preserve"><value>Nothing is waiting for you.</value></data>
+  <data name="App_Waiting_one" xml:space="preserve"><value>{0} thing is waiting for your answer.</value></data>
+  <data name="App_Waiting_few" xml:space="preserve"><value>{0} things are waiting for your answer.</value></data>
+  <data name="App_Waiting_many" xml:space="preserve"><value>{0} things are waiting for your answer.</value></data>
+  <data name="App_Waiting_other" xml:space="preserve"><value>{0} things are waiting for your answer.</value></data>
+  <data name="App_EditHome" xml:space="preserve"><value>Edit Home</value></data>
+  <data name="App_EditHome_Lead" xml:space="preserve"><value>Hide what you don’t need. Drag a row, or use its arrows, to change the order.</value></data>
+  <data name="App_EditHome_Default" xml:space="preserve"><value>You see the server’s default order.</value></data>
+  <data name="App_EditHome_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="App_EditHome_Reset" xml:space="preserve"><value>Back to default</value></data>
+  <data name="App_EditHome_ForServer" xml:space="preserve"><value>Make it the default for everyone</value></data>
+  <data name="App_EditHome_ForServerHelp" xml:space="preserve"><value>Members who arranged Home themselves keep their own order.</value></data>
+  <data name="App_EditHome_Saved" xml:space="preserve"><value>Home saved</value></data>
+  <data name="App_EditHome_SavedForServer" xml:space="preserve"><value>Default saved for the server</value></data>
+  <data name="App_EditHome_Show" xml:space="preserve"><value>Show {0}</value></data>
+  <data name="App_EditHome_Up" xml:space="preserve"><value>Move {0} up</value></data>
+  <data name="App_EditHome_Down" xml:space="preserve"><value>Move {0} down</value></data>
+  <data name="App_EditHome_Drag" xml:space="preserve"><value>Drag {0}</value></data>
+  <data name="App_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="App_Block_yours" xml:space="preserve"><value>About you</value></data>
+  <data name="App_Block_needs" xml:space="preserve"><value>Needs your answer</value></data>
+  <data name="App_Block_happening" xml:space="preserve"><value>Happening now</value></data>
+  <data name="App_Block_next" xml:space="preserve"><value>Next up</value></data>
+  <data name="App_Block_groups" xml:space="preserve"><value>Your groups</value></data>
+  <data name="App_Block_week" xml:space="preserve"><value>This week</value></data>
+  <data name="App_Block_voice" xml:space="preserve"><value>In voice now</value></data>
+  <data name="App_Block_free" xml:space="preserve"><value>Free tonight</value></data>
+  <data name="App_Block_clips" xml:space="preserve"><value>Fresh clips</value></data>
+  <data name="App_Item_coins" xml:space="preserve"><value>Coins</value></data>
+  <data name="App_Item_items" xml:space="preserve"><value>Steam items</value></data>
+  <data name="App_Item_dota" xml:space="preserve"><value>Dota 2</value></data>
+  <data name="App_Item_cs2" xml:space="preserve"><value>CS2</value></data>
+  <data name="App_Item_lol" xml:space="preserve"><value>League of Legends</value></data>
+  <data name="App_Yours_CoinsToday" xml:space="preserve"><value>{0} today</value></data>
+  <data name="App_Yours_CoinsNone" xml:space="preserve"><value>No change today</value></data>
+  <data name="App_Yours_ItemsChange" xml:space="preserve"><value>{0} since yesterday</value></data>
+  <data name="App_Yours_ItemsSame" xml:space="preserve"><value>Same as yesterday</value></data>
+  <data name="App_Yours_Unranked" xml:space="preserve"><value>No rank</value></data>
+  <data name="App_Yours_Month" xml:space="preserve"><value>{0} W, {1} L in 30 days</value></data>
+  <data name="App_Yours_Season" xml:space="preserve"><value>{0} W, {1} L this season</value></data>
+  <data name="App_Yours_NoGames" xml:space="preserve"><value>No matches in 30 days</value></data>
+  <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="App_Yours_FaceitNone" xml:space="preserve"><value>No level</value></data>
+  <data name="App_Yours_Elo" xml:space="preserve"><value>FACEIT, {0} Elo</value></data>
+  <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} wins</value></data>
+  <data name="App_Yours_LastResults" xml:space="preserve"><value>Last matches: {0}</value></data>
+  <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
+  <data name="App_Lol_IRON" xml:space="preserve"><value>Iron</value></data>
+  <data name="App_Lol_BRONZE" xml:space="preserve"><value>Bronze</value></data>
+  <data name="App_Lol_SILVER" xml:space="preserve"><value>Silver</value></data>
+  <data name="App_Lol_GOLD" xml:space="preserve"><value>Gold</value></data>
+  <data name="App_Lol_PLATINUM" xml:space="preserve"><value>Platinum</value></data>
+  <data name="App_Lol_EMERALD" xml:space="preserve"><value>Emerald</value></data>
+  <data name="App_Lol_DIAMOND" xml:space="preserve"><value>Diamond</value></data>
+  <data name="App_Lol_MASTER" xml:space="preserve"><value>Master</value></data>
+  <data name="App_Lol_GRANDMASTER" xml:space="preserve"><value>Grandmaster</value></data>
+  <data name="App_Lol_CHALLENGER" xml:space="preserve"><value>Challenger</value></data>
+  <data name="App_Needs_Event" xml:space="preserve"><value>Event invitation</value></data>
+  <data name="App_Needs_Vote" xml:space="preserve"><value>Vote</value></data>
+  <data name="App_Needs_Join" xml:space="preserve"><value>Join request</value></data>
+  <data name="App_Needs_Of" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="App_Needs_Going" xml:space="preserve"><value>Going</value></data>
+  <data name="App_Needs_Cant" xml:space="preserve"><value>Can’t</value></data>
+  <data name="App_Needs_Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="App_Needs_Decline" xml:space="preserve"><value>Decline</value></data>
+  <data name="App_Needs_Send" xml:space="preserve"><value>Vote</value></data>
+  <data name="App_Needs_InDiscord" xml:space="preserve"><value>This vote is taken in Discord.</value></data>
+  <data name="App_Needs_OpenVote" xml:space="preserve"><value>Open the vote</value></data>
+  <data name="App_Needs_WantsToJoin" xml:space="preserve"><value>{0} wants to join {1}</value></data>
+  <data name="App_Needs_YouOrganize" xml:space="preserve"><value>You organize this group.</value></data>
+  <data name="App_Needs_GoingOne" xml:space="preserve"><value>{0} is going.</value></data>
+  <data name="App_Needs_GoingMany" xml:space="preserve"><value>{0} are going.</value></data>
+  <data name="App_Needs_AndMore_one" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="App_Needs_AndMore_few" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="App_Needs_AndMore_many" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="App_Needs_AndMore_other" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="App_Needs_Repeats" xml:space="preserve"><value>Repeats: you answer for this date only.</value></data>
+  <data name="App_Needs_Voted_one" xml:space="preserve"><value>{0} person voted</value></data>
+  <data name="App_Needs_Voted_few" xml:space="preserve"><value>{0} people voted</value></data>
+  <data name="App_Needs_Voted_many" xml:space="preserve"><value>{0} people voted</value></data>
+  <data name="App_Needs_Voted_other" xml:space="preserve"><value>{0} people voted</value></data>
+  <data name="App_Needs_VotedOf" xml:space="preserve"><value>{0} of {1} voted</value></data>
+  <data name="App_Needs_Several" xml:space="preserve"><value>You can choose several.</value></data>
+  <data name="App_Needs_Tonight" xml:space="preserve"><value>Tonight</value></data>
+  <data name="App_Needs_New" xml:space="preserve"><value>New</value></data>
+  <data name="App_Needs_HoursLeft" xml:space="preserve"><value>{0} h left</value></data>
+  <data name="App_Needs_MinutesLeft" xml:space="preserve"><value>{0} min left</value></data>
+  <data name="App_Needs_DaysLeft" xml:space="preserve"><value>{0} d left</value></data>
+  <data name="App_Needs_DoneGoing" xml:space="preserve"><value>You’re going</value></data>
+  <data name="App_Needs_DoneCant" xml:space="preserve"><value>You declined</value></data>
+  <data name="App_Needs_DoneVote" xml:space="preserve"><value>Vote counted</value></data>
+  <data name="App_Needs_DoneAccept" xml:space="preserve"><value>{0} is in the group</value></data>
+  <data name="App_Needs_DoneDecline" xml:space="preserve"><value>Request declined</value></data>
+  <data name="App_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="App_Happening_Match" xml:space="preserve"><value>{0} match</value></data>
+  <data name="App_Happening_Live" xml:space="preserve"><value>Live</value></data>
+  <data name="App_Happening_Map" xml:space="preserve"><value>Map {0}</value></data>
+  <data name="App_Happening_Bet" xml:space="preserve"><value>You bet {0} on {1}.</value></data>
+  <data name="App_Happening_Episode" xml:space="preserve"><value>New episode</value></data>
+  <data name="App_Happening_EpisodeOut" xml:space="preserve"><value>{0}, S{1} E{2} is out</value></data>
+  <data name="App_Happening_StoppedAt" xml:space="preserve"><value>{0} stopped at S{1} E{2}.</value></data>
+  <data name="App_Happening_Watchlist" xml:space="preserve"><value>Open the watchlist</value></data>
+  <data name="App_Happening_Title" xml:space="preserve"><value>Weekly title</value></data>
+  <data name="App_Happening_VoiceLine" xml:space="preserve"><value>{0} in voice last week</value></data>
+  <data name="App_Happening_GamesLine" xml:space="preserve"><value>{0} in games last week</value></data>
+  <data name="App_Happening_MessagesLine_one" xml:space="preserve"><value>{0} message last week</value></data>
+  <data name="App_Happening_MessagesLine_few" xml:space="preserve"><value>{0} messages last week</value></data>
+  <data name="App_Happening_MessagesLine_many" xml:space="preserve"><value>{0} messages last week</value></data>
+  <data name="App_Happening_MessagesLine_other" xml:space="preserve"><value>{0} messages last week</value></data>
+  <data name="App_Happening_WinrateLine" xml:space="preserve"><value>{0} of {1} matches won</value></data>
+  <data name="App_Happening_Birthday" xml:space="preserve"><value>Birthday</value></data>
+  <data name="App_Happening_BirthdayToday" xml:space="preserve"><value>{0} has a birthday today</value></data>
+  <data name="App_Happening_BirthdayTomorrow" xml:space="preserve"><value>{0} has a birthday tomorrow</value></data>
+  <data name="App_Happening_BirthdaySoon" xml:space="preserve"><value>{0} has a birthday on {1}</value></data>
+  <data name="App_Happening_BirthdayHelp" xml:space="preserve"><value>Don’t forget to congratulate them.</value></data>
+  <data name="App_Slider_Position" xml:space="preserve"><value>{0} to {1} of {2}</value></data>
+  <data name="App_Slider_Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="App_Slider_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="App_Slider_GoTo" xml:space="preserve"><value>Go to {0}</value></data>
+  <data name="App_Next_Calendar" xml:space="preserve"><value>Open calendar</value></data>
+  <data name="App_Next_Waiting" xml:space="preserve"><value>You have not answered</value></data>
+  <data name="App_Next_Going" xml:space="preserve"><value>Going</value></data>
+  <data name="App_Next_Organizer" xml:space="preserve"><value>You organize</value></data>
+  <data name="App_Next_PeopleGoing_one" xml:space="preserve"><value>{0} going</value></data>
+  <data name="App_Next_PeopleGoing_few" xml:space="preserve"><value>{0} going</value></data>
+  <data name="App_Next_PeopleGoing_many" xml:space="preserve"><value>{0} going</value></data>
+  <data name="App_Next_PeopleGoing_other" xml:space="preserve"><value>{0} going</value></data>
+  <data name="App_Next_BestOf" xml:space="preserve"><value>best of {0}</value></data>
+  <data name="App_Next_BetOn" xml:space="preserve"><value>{0} on {1}</value></data>
+  <data name="App_Next_Empty" xml:space="preserve"><value>Nothing is planned.</value></data>
+  <data name="App_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="App_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="App_Groups_All" xml:space="preserve"><value>All groups</value></data>
+  <data name="App_Groups_InVoice_one" xml:space="preserve"><value>{0} in voice</value></data>
+  <data name="App_Groups_InVoice_few" xml:space="preserve"><value>{0} in voice</value></data>
+  <data name="App_Groups_InVoice_many" xml:space="preserve"><value>{0} in voice</value></data>
+  <data name="App_Groups_InVoice_other" xml:space="preserve"><value>{0} in voice</value></data>
+  <data name="App_Groups_Quiet" xml:space="preserve"><value>Quiet now</value></data>
+  <data name="App_Groups_Watching" xml:space="preserve"><value>Watching {0}</value></data>
+  <data name="App_Groups_Empty" xml:space="preserve"><value>You aren’t in a group yet.</value></data>
+  <data name="App_Groups_Find" xml:space="preserve"><value>Find or start one</value></data>
+  <data name="App_Week_Leaderboard" xml:space="preserve"><value>Leaderboard</value></data>
+  <data name="App_Week_Voice" xml:space="preserve"><value>Voice, hours</value></data>
+  <data name="App_Week_Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Week_Games" xml:space="preserve"><value>Games, hours</value></data>
+  <data name="App_Week_DotaWinrate" xml:space="preserve"><value>Dota 2 wins, %</value></data>
+  <data name="App_Week_Place" xml:space="preserve"><value>place {0}</value></data>
+  <data name="App_You" xml:space="preserve"><value>You</value></data>
+  <data name="App_Voice_Talking" xml:space="preserve"><value>Just talking</value></data>
+  <data name="App_Voice_People_one" xml:space="preserve"><value>{0} person in voice</value></data>
+  <data name="App_Voice_People_few" xml:space="preserve"><value>{0} people in voice</value></data>
+  <data name="App_Voice_People_many" xml:space="preserve"><value>{0} people in voice</value></data>
+  <data name="App_Voice_People_other" xml:space="preserve"><value>{0} people in voice</value></data>
+  <data name="App_Free_Range" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="App_Free_Best_one" xml:space="preserve"><value>Best time: {0} to {1}, {2} free</value></data>
+  <data name="App_Free_Best_few" xml:space="preserve"><value>Best time: {0} to {1}, {2} free</value></data>
+  <data name="App_Free_Best_many" xml:space="preserve"><value>Best time: {0} to {1}, {2} free</value></data>
+  <data name="App_Free_Best_other" xml:space="preserve"><value>Best time: {0} to {1}, {2} free</value></data>
+  <data name="App_Free_More_one" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="App_Free_More_few" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="App_Free_More_many" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="App_Free_More_other" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="App_Clips_All" xml:space="preserve"><value>All clips</value></data>
+  <data name="App_Clips_Open" xml:space="preserve"><value>{0} clip by {1}</value></data>
+  <data name="App_Clips_Favorite" xml:space="preserve"><value>In your favourites</value></data>
+  <data name="App_Ago_Now" xml:space="preserve"><value>just now</value></data>
+  <data name="App_Ago_Minutes" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="App_Ago_Hours" xml:space="preserve"><value>{0} h ago</value></data>
+  <data name="App_Ago_Yesterday" xml:space="preserve"><value>yesterday</value></data>
+  <data name="App_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="App_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="App_HoursMinutes" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="App_SomeoneWhoLeft" xml:space="preserve"><value>Someone who left</value></data>
+  <data name="App_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="App_Error_Block" xml:space="preserve"><value>Couldn’t load this part.</value></data>
+  <data name="App_Error_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="App_Error_Save" xml:space="preserve"><value>Couldn’t save. Try again.</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>No connection to HappyMix. Trying again…</value></data>
+  <data name="App_NoServer_Title" xml:space="preserve"><value>This server isn’t available</value></data>
+  <data name="App_NoServer_Body" xml:space="preserve"><value>You and HappyMix both need to be members of it.</value></data>
+  <data name="App_NoServers_Title" xml:space="preserve"><value>No servers yet</value></data>
+  <data name="App_NoServers_Body" xml:space="preserve"><value>Join a Discord server that uses HappyMix, then come back.</value></data>
+  <data name="App_NotFound_Title" xml:space="preserve"><value>This page doesn’t exist</value></data>
+  <data name="App_BackHome" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="App_Home_Empty" xml:space="preserve"><value>Everything on Home is hidden.</value></data>
+  <data name="App_Home_Quiet" xml:space="preserve"><value>It’s quiet here. Plan something for the evening?</value></data>
+  <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>
+  <data name="Pins_TooMany" xml:space="preserve"><value>You can pin up to 8 pages. Remove one first.</value></data>
+  <data name="Pins_Invalid" xml:space="preserve"><value>This page can’t be pinned.</value></data>
+</root>

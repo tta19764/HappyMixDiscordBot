@@ -1,0 +1,181 @@
+using System.Globalization;
+using System.Net.Http.Json;
+using System.Security.Claims;
+using System.Text.Json;
+using HappyMix.Api;
+using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Events;
+using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Guilds;
+using HappyMix.Infrastructure;
+using MediatR;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace HappyMix.Application.Tests.Api;
+
+/// <summary>The API in a test server with a temporary database and a made-up Discord: one server and four kinds of people.</summary>
+internal sealed class ApiFixture : IAsyncDisposable
+{
+    public const ulong Server = 100, OtherServer = 101, Member = 1, Admin = 2, Owner = 3, Outsider = 4, Organizer = 5;
+    public const string Base = "/api/v1/servers/100/";
+
+    private readonly string folder = Path.Combine(Path.GetTempPath(), "HappyMix-tests", Guid.NewGuid().ToString("N"));
+    private readonly List<HttpClient> clients = [];
+    private WebApplication app = null!;
+
+    public FakeDiscord Discord { get; } = new();
+    public ISender Sender => app.Services.GetRequiredService<ISender>();
+    public IServiceProvider Services => app.Services;
+    public string ContentRoot => folder;
+
+    public static GroupActor Actor(ulong user) => new(Server, user, false);
+
+    public static async Task<ApiFixture> CreateAsync(string newSite = "Everyone")
+    {
+        var fixture = new ApiFixture();
+        Directory.CreateDirectory(Path.Combine(fixture.folder, "spa"));
+        await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "index.html"), "<!doctype html><html lang=\"en\"><body>new site</body></html>");
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Testing", ContentRootPath = fixture.folder });
+        builder.WebHost.UseTestServer();
+        builder.Logging.ClearProviders();
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["Storage:DatabasePath"] = Path.Combine(fixture.folder, "test.db"),
+            ["Dashboard:NewSite"] = newSite,
+            ["Dashboard:OwnerIds:0"] = Owner.ToString(CultureInfo.InvariantCulture)
+        });
+        builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
+        builder.Services.AddControllersWithViews().AddHappyMixApi();
+        builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
+            .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
+            .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>();
+        builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+        {
+            options.LoginPath = "/login";
+            options.AnswerApiCallsWithStatusCodes();
+        });
+        var app = fixture.app = builder.Build();
+        app.UseHappyMixApiErrors();
+        app.UseRouting();
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapControllers();
+        app.MapHappyMixApiDocument();
+        app.MapNewSite(fixture.folder);
+        app.MapGet("/test/signin/{id}", (HttpContext http, string id) => http.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(
+            [new Claim(ClaimTypes.NameIdentifier, id), new Claim(ClaimTypes.Name, "user" + id)], CookieAuthenticationDefaults.AuthenticationScheme))));
+        await app.Services.InitializeDatabaseAsync();
+        await app.StartAsync();
+        return fixture;
+    }
+
+    /// <summary>A browser: it keeps cookies and doesn't follow redirects. With <paramref name="token"/> it sends the antiforgery header.</summary>
+    public async Task<HttpClient> SignInAsync(ulong? user, bool token = true)
+    {
+        var client = new HttpClient(new CookieJar(app.GetTestServer().CreateHandler())) { BaseAddress = new Uri("http://localhost") };
+        clients.Add(client);
+        if (user is not { } id)
+            return client;
+        (await client.GetAsync($"/test/signin/{id}")).EnsureSuccessStatusCode();
+        if (token && await client.GetAsync("/api/v1/session") is { IsSuccessStatusCode: true } session)
+            client.DefaultRequestHeaders.Add("RequestVerificationToken", (await session.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("csrfToken").GetString());
+        return client;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        clients.ForEach(client => client.Dispose());
+        await app.DisposeAsync();
+        // Only this fixture's own temporary folder.
+        if (Directory.Exists(folder))
+            Directory.Delete(folder, recursive: true);
+    }
+
+    internal sealed class FakeDiscord : IDashboardDiscord
+    {
+        private static readonly DashboardServerInfo Info = new(Server, "Test server", null, 4);
+        public List<(ulong User, bool Fresh)> Lookups { get; } = [];
+        public List<Guid> RefreshedPolls { get; } = [];
+
+        public Task<DashboardMember?> FindMemberAsync(ulong guildId, ulong userId, bool fresh = false, CancellationToken cancellationToken = default)
+        {
+            lock (Lookups)
+                Lookups.Add((userId, fresh));
+            return Task.FromResult(guildId != Server || userId == Outsider ? null : new DashboardMember(Info, userId, userId == Admin, userId == Admin));
+        }
+
+        public async Task<IReadOnlyList<DashboardMember>> ListServersAsync(ulong userId, CancellationToken cancellationToken = default) =>
+            await FindMemberAsync(Server, userId, false, cancellationToken) is { } member ? [member] : [];
+
+        public Task<IReadOnlyDictionary<ulong, DashboardPerson>> PeopleAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyDictionary<ulong, DashboardPerson>>(new[] { Member, Admin, Owner, Organizer }.ToDictionary(id => id,
+                id => new DashboardPerson(id, "User " + id, null, true, false)));
+
+        public Task<IReadOnlyCollection<ulong>> RankedPeopleAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<ulong>>([Member, Admin, Owner, Organizer]);
+
+        public Task<IReadOnlyList<VoiceRoom>> VoiceRoomsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<VoiceRoom>>([new VoiceRoom(9_007_199_254_740_993, "Lobby", [Organizer])]);
+
+        public Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<ulong>?>([]);
+
+        public Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default)
+        {
+            RefreshedPolls.Add(pollId);
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class CookieJar(HttpMessageHandler inner) : DelegatingHandler(inner)
+    {
+        private readonly System.Net.CookieContainer cookies = new();
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (cookies.GetCookieHeader(request.RequestUri!) is { Length: > 0 } header)
+                request.Headers.Add("Cookie", header);
+            var response = await base.SendAsync(request, cancellationToken);
+            foreach (string cookie in response.Headers.TryGetValues("Set-Cookie", out var values) ? values : [])
+                cookies.SetCookies(request.RequestUri!, cookie);
+            return response;
+        }
+    }
+
+    private sealed class EnglishHost : IApiHost
+    {
+        public string DefaultTimeZone => "Europe/Kyiv";
+        public string Translate(string messageOrKey, params object[] arguments) => messageOrKey;
+    }
+
+    private sealed class NoRoles : IGroupRoleGateway
+    {
+        public Task<IReadOnlyCollection<ulong>> GetRoleIdsAsync(ulong guildId) => Task.FromResult<IReadOnlyCollection<ulong>>([]);
+        public Task<ulong> CreateAsync(ulong guildId, string name) => Task.FromResult(1UL);
+        public Task DeleteAsync(ulong guildId, ulong roleId) => Task.CompletedTask;
+        public Task ApplyAsync(ulong guildId, ulong? userId, Func<ulong, IReadOnlyCollection<ulong>, GroupRoleDelta> getDelta) => Task.CompletedTask;
+    }
+
+    private sealed class EveryoneIsHere : IGuildMemberGateway
+    {
+        public Task<bool> IsAdministratorAsync(ulong guildId, ulong userId) => Task.FromResult(userId == Admin);
+        public Task<bool> IsMemberAsync(ulong guildId, ulong userId) => Task.FromResult(userId != Outsider);
+    }
+
+    private sealed class NoEvents : IEventNotifier
+    {
+        public Task<EventDeliveryOutcome> SendAsync(EventOutboxItem item, CancellationToken cancellationToken) => throw new NotSupportedException();
+    }
+
+    private sealed class NoGroups : IGroupNotifier
+    {
+        public Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+}
