@@ -8,6 +8,7 @@ import { Badge, Bar, Button, Card, LinkButton, type Tone } from '@/components/ui
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { optionLabel } from '@/plan/votes';
 import { useServer } from '@/shell/ServerContext';
 import { listNeeds, type Need, useAnswer } from './needs';
 import { Section } from './Section';
@@ -209,7 +210,7 @@ function VoteBody({ need, vote }: { need: Need; vote: HomeVote }) {
   const voted = vote.mine.length > 0;
   const total = Math.max(1, vote.voters);
   const lead = Math.max(...vote.options.map((option) => option.votes));
-  const href = vote.groupId ? `/groups/${server.id}/${vote.groupId}#votes` : `/votes/${server.id}`;
+  const href = `/app/servers/${server.id}/votes`;
   const outside = vote.inDiscord || vote.options.length > shownOptions;
   const send = (positions: number[]) => !voted && !isPending && mutate({ need, positions });
   return (
@@ -227,7 +228,7 @@ function VoteBody({ need, vote }: { need: Need; vote: HomeVote }) {
             <>
               <span className="mb-1 flex items-center gap-2 text-small">
                 {mine && <Icon name="check" className="size-4 text-mint" />}
-                <span className="min-w-0 flex-1 truncate text-left">{option.label}</span>
+                <span className="min-w-0 flex-1 truncate text-left">{optionLabel(t, vote, option)}</span>
                 <span className="text-text-muted">{option.votes}</span>
               </span>
               <Bar value={option.votes / total} tone={mine || (option.votes === lead && lead > 0) ? 'good' : 'plain'} />

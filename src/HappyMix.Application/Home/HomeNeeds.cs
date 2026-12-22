@@ -17,12 +17,13 @@ public sealed record HomeInvitation(Guid EventId, DateOnly Date, string Title, D
 public sealed record HomeVoteOption(int Position, string Label, int Votes);
 
 /// <summary>An open vote the member hasn't voted in. <see cref="InDiscord"/> marks Discord polls, which take votes only there.</summary>
+/// <param name="Purpose">Answers of buy and play votes are the same everywhere, so the page shows them in the reader's language.</param>
 public sealed record HomeVote(Guid PollId, Guid? GroupId, string? GroupName, string Question, bool Multiple, DateTimeOffset ClosesAt, int Voters,
-    int? Audience, bool InDiscord, IReadOnlyList<HomeVoteOption> Options, IReadOnlyList<int> Mine)
+    int? Audience, bool InDiscord, PollPurpose Purpose, IReadOnlyList<HomeVoteOption> Options, IReadOnlyList<int> Mine)
 {
     public static HomeVote From(Poll poll, string? groupName, ulong viewer) => new(poll.Id, poll.GroupId, groupName, poll.Question, poll.Multiple,
         poll.ClosesAt, poll.Votes.Select(vote => vote.UserId).Distinct().Count(), poll.Everyone || poll.Audience.Count == 0 ? null : poll.Audience.Count,
-        poll is { Native: true, MessageId: not null },
+        poll is { Native: true, MessageId: not null }, poll.Purpose,
         poll.Options.OrderBy(option => option.Position).Select(option => new HomeVoteOption(option.Position, option.Label, poll.Count(option.Position))).ToArray(),
         poll.Votes.Where(vote => vote.UserId == viewer).Select(vote => vote.Position).ToArray());
 }

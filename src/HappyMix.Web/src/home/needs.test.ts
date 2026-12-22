@@ -12,6 +12,7 @@ const vote: HomeVote = {
   voters: 3,
   audience: null,
   inDiscord: false,
+  purpose: 'choice',
   options: [
     { position: 0, label: 'Dune', votes: 2 },
     { position: 1, label: 'Alien', votes: 1 },
