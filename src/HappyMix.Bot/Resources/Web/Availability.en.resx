@@ -215,6 +215,7 @@
 <data name="Voice_WorkRemove" xml:space="preserve"><value>Remove</value></data>
 <data name="Voice_WorkSaved" xml:space="preserve"><value>Work hours saved</value></data>
 <data name="Voice_WorkRemoved" xml:space="preserve"><value>Work hours removed</value></data>
+<data name="Voice_WorkExists" xml:space="preserve"><value>You already have these work hours.</value></data>
 <data name="Voice_WorkInvalid" xml:space="preserve"><value>Pick at least one day and two different times (up to 21 ranges).</value></data>
 <data name="Voice_Hidden" xml:space="preserve"><value>This member's voice habits aren't shown yet.</value></data>
 <data name="Voice_NothingToSuggest" xml:space="preserve"><value>There are no steady voice hours to suggest yet.</value></data>

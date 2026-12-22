@@ -23,6 +23,7 @@ import { cn } from '@/lib/cn';
 import { noon } from '@/lib/format';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { CopyDaySheet } from './CopyDaySheet';
 import { DayRow, DayScale, kindNames, Legend, Swatch } from './DayRow';
 import { DaySheet, type EditedDay } from './DaySheet';
 import { Check, DayStrip, Empty, Field, inputClass, Loaded, PlanFrame, Segments, useChange } from './parts';
@@ -95,7 +96,7 @@ const edited = (name: string, short: string, note: ReactNode, onClick: () => voi
 );
 
 const Pencil = ({ label, onClick }: { label: string; onClick: () => void }) => (
-  <IconButton label={label} onClick={onClick}>
+  <IconButton label={label} onClick={onClick} className="max-md:border-transparent">
     <Icon name="pencil" />
   </IconButton>
 );
@@ -120,6 +121,8 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
   const cache = useQueryClient();
   const { server, queries, format } = useServer();
   const sheet = useDaySheet();
+  const [copied, setCopied] = useState<WeekdayHours & { turn: number }>();
+  const [copying, setCopying] = useState(false);
   const { queryKey } = queries.myWeek;
   const { mutate } = useMutation({
     scope: { id: 'week' },
@@ -180,7 +183,6 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
               title: t('Hours_Every', name),
               description: t('Hours_EveryHint'),
               spans,
-              weekday: day,
             });
           return (
             <DayRow
@@ -189,11 +191,26 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
               spans={spans}
               brush={brush}
               onPaint={(next) => save(new Map([[day, next]]))}
-              action={<Pencil label={`${t('Hours_Edit')}: ${name}`} onClick={edit} />}
+              action={
+                <>
+                  <Pencil label={`${t('Hours_Edit')}: ${name}`} onClick={edit} />
+                  <IconButton
+                    label={spans.length > 0 ? t('Hours_CopyTitle', name) : t('Hours_CopyEmpty')}
+                    disabled={spans.length === 0}
+                    onClick={() => {
+                      setCopied({ day, spans, turn: (copied?.turn ?? 0) + 1 });
+                      setCopying(true);
+                    }}
+                    className="max-md:border-transparent"
+                  >
+                    <Icon name="copy" />
+                  </IconButton>
+                </>
+              }
             />
           );
         })}
-        <DayScale />
+        <DayScale actions />
         <Legend kinds={['free', 'maybe', 'doNotDisturb']}>
           <span>{t('Hours_Zone', week.timeZone)}</span>
           <span className="max-md:hidden">{t('Hours_PaintHint')}</span>
@@ -208,9 +225,16 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
           day={sheet.day}
           open={sheet.open}
           close={sheet.close}
-          onSave={(spans, copyTo) =>
-            save(new Map([sheet.day?.key ?? '', ...copyTo].map((day) => [day, spans] as const)))
-          }
+          onSave={(spans) => save(new Map([[sheet.day?.key ?? '', spans]]))}
+        />
+      )}
+      {copied && (
+        <CopyDaySheet
+          key={copied.turn}
+          {...copied}
+          open={copying}
+          close={() => setCopying(false)}
+          onCopy={(days) => save(new Map(days.map((day) => [day, copied.spans] as const)))}
         />
       )}
     </>
@@ -298,18 +322,23 @@ function ThisWeek({ data, brush }: { data: MyDays; brush: Brush | null }) {
               brush={brush}
               onPaint={(next) => mutate({ date, spans: next, before: day })}
               action={
-                changed ? (
-                  <IconButton label={`${t('Hours_Reset')}: ${name}`} onClick={() => mutate({ date, before: day })}>
-                    <Icon name="refresh" />
-                  </IconButton>
-                ) : (
+                <>
+                  {changed && (
+                    <IconButton
+                      className="max-md:border-transparent"
+                      label={`${t('Hours_Reset')}: ${name}`}
+                      onClick={() => mutate({ date, before: day })}
+                    >
+                      <Icon name="refresh" />
+                    </IconButton>
+                  )}
                   <Pencil label={`${t('Hours_Edit')}: ${name}`} onClick={edit} />
-                )
+                </>
               }
             />
           );
         })}
-        <DayScale />
+        <DayScale actions />
         <Legend kinds={['free', 'maybe', 'doNotDisturb', 'event']}>
           <span>{t('Hours_Zone', data.timeZone)}</span>
         </Legend>

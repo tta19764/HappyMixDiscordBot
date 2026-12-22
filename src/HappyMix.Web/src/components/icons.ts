@@ -113,6 +113,7 @@ export const shapes = define({
   check: [['M5 12l5 5 9-10', 'draw']],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   plus: [['M12 5v14M5 12h14', 'pop']],
+  copy: ['M4 4h11v3M4 4v11h3', ['M9 9h11v11H9z', 'lift']],
   pencil: [['M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'tilt']],
   monitor: ['M3 5h18v11H3z', 'M8 20h8', 'M12 16v4'],
   sun: ['M9 9h6v6H9z', ['M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2', 'pop']],

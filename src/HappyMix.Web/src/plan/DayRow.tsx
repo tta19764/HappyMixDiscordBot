@@ -19,8 +19,12 @@ export const kindNames: Record<HourKind, TextKey> = {
   doNotDisturb: 'Hours_Quiet',
   voice: 'Hours_Guess',
 };
-const columns =
-  'grid grid-cols-[4.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 md:grid-cols-[9rem_minmax(0,1fr)_2.5rem] md:gap-3';
+const columns = 'grid items-center gap-2 md:gap-3';
+const widths = {
+  plain: 'grid-cols-[4.75rem_minmax(0,1fr)] md:grid-cols-[9rem_minmax(0,1fr)]',
+  /** With room for two buttons at the end. */
+  actions: 'grid-cols-[4.5rem_minmax(0,1fr)_5.5rem] md:grid-cols-[7rem_minmax(0,1fr)_5rem]',
+};
 
 export const Swatch = ({ kind }: { kind: HourKind | 'event' }) => (
   <span className={cn('size-3.5 shrink-0 rounded-[3px]', kind === 'event' ? 'bg-c-violet' : looks[kind])} />
@@ -41,11 +45,10 @@ export const Legend = ({ kinds, children }: { kinds: (HourKind | 'event')[]; chi
   );
 };
 
-export const DayScale = () => (
-  <div className={columns}>
+export const DayScale = ({ actions }: { actions?: boolean }) => (
+  <div className={cn(columns, widths[actions ? 'actions' : 'plain'])}>
     <span />
     <HourScale />
-    <span />
   </div>
 );
 
@@ -83,7 +86,7 @@ export function DayRow({
     width: `${((span.to - span.from) / dayEnd) * 100}%`,
   });
   return (
-    <div className={cn(columns, 'py-1')}>
+    <div className={cn(columns, widths[action ? 'actions' : 'plain'], 'py-1')}>
       {label}
       {/* The pencil next to the row does the same by keyboard and touch. */}
       {/* biome-ignore lint/a11y/noStaticElementInteractions: as above. */}
@@ -140,7 +143,7 @@ export function DayRow({
           />
         ))}
       </div>
-      {action ?? <span />}
+      {action && <div className="flex justify-end md:gap-1">{action}</div>}
     </div>
   );
 }

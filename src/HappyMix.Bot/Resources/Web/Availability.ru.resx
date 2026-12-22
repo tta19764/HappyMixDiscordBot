@@ -215,6 +215,7 @@
 <data name="Voice_WorkRemove" xml:space="preserve"><value>Удалить</value></data>
 <data name="Voice_WorkSaved" xml:space="preserve"><value>Рабочие часы сохранены</value></data>
 <data name="Voice_WorkRemoved" xml:space="preserve"><value>Рабочие часы удалены</value></data>
+<data name="Voice_WorkExists" xml:space="preserve"><value>Эти рабочие часы уже добавлены.</value></data>
 <data name="Voice_WorkInvalid" xml:space="preserve"><value>Выберите хотя бы один день и два разных времени (до 21 промежутка).</value></data>
 <data name="Voice_Hidden" xml:space="preserve"><value>Привычки этого участника в голосовом ещё не показываются.</value></data>
 <data name="Voice_NothingToSuggest" xml:space="preserve"><value>Ещё нет устойчивых часов в голосовом, чтобы их предложить.</value></data>

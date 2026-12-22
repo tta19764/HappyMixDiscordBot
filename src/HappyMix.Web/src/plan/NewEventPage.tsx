@@ -13,6 +13,7 @@ import { HourPicker } from './HourPicker';
 import { PeoplePicker } from './PeoplePicker';
 import { Avatars, BackLink, Choice, DayStrip, Field, inputClass, Loaded, More, Segments, useChange } from './parts';
 import { dayEnd, freeByHour, isFreeAll, toMinutes, toTime } from './spans';
+import { WeekdayPicker } from './WeekdayPicker';
 
 export interface NewEventStart {
   date?: string;
@@ -254,24 +255,7 @@ export function NewEventPage({ start }: { start: NewEventStart }) {
                   )}
                 </div>
                 {repeat === 'weekly' && (
-                  <fieldset aria-label={t('New_Weekdays')} className="flex flex-wrap gap-1.5">
-                    {weekdays.map((day) => {
-                      const on = chosenDays.includes(day);
-                      return (
-                        <Button
-                          key={day}
-                          aria-pressed={on}
-                          onClick={() => {
-                            const next = on ? chosenDays.filter((item) => item !== day) : [...chosenDays, day];
-                            if (next.length > 0) setDays(next);
-                          }}
-                          className="px-3 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
-                        >
-                          {format.weekday(day, 'short')}
-                        </Button>
-                      );
-                    })}
-                  </fieldset>
+                  <WeekdayPicker value={chosenDays} onChange={(next) => next.length > 0 && setDays(next)} />
                 )}
               </div>
               <More>

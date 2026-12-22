@@ -520,6 +520,13 @@
   <data name="App_Hours_Add" xml:space="preserve"><value>Add hours</value></data>
   <data name="App_Hours_MidnightHint" xml:space="preserve"><value>00:00 at the end means midnight. Add hours after midnight to the next day.</value></data>
   <data name="App_Hours_CopyTo" xml:space="preserve"><value>Copy to</value></data>
+  <data name="App_Hours_CopyTitle" xml:space="preserve"><value>Copy {0}</value></data>
+  <data name="App_Hours_CopyHint" xml:space="preserve"><value>The hours of the days you pick are replaced.</value></data>
+  <data name="App_Hours_CopyGo" xml:space="preserve"><value>Copy</value></data>
+  <data name="App_Hours_CopyWorkdays" xml:space="preserve"><value>Monday to Friday</value></data>
+  <data name="App_Hours_CopyAll" xml:space="preserve"><value>Every day</value></data>
+  <data name="App_Hours_CopyEmpty" xml:space="preserve"><value>No hours to copy</value></data>
+  <data name="App_Work_Covered" xml:space="preserve"><value>Greyed-out days already have these hours.</value></data>
   <data name="App_Quiet_Title" xml:space="preserve"><value>Do not disturb for longer</value></data>
   <data name="App_Quiet_Hint" xml:space="preserve"><value>For a trip or exams. HappyMix keeps messages for you until it ends. It counts on every server.</value></data>
   <data name="App_Quiet_First" xml:space="preserve"><value>First day</value></data>

@@ -3,6 +3,32 @@ import { expect, type Page, test } from '@playwright/test';
 const server = '900000000000000001';
 const people = { oleh: '900000000000000101', anna: '900000000000000102' };
 
+/** A vote of the test's own: the sample ones may be answered already. */
+async function startVote(page: Page) {
+  const session = await (await page.request.get('/api/v1/session')).json();
+  const headers = { RequestVerificationToken: session.csrfToken };
+  const votes = `/api/v1/servers/${server}/votes`;
+  const question = `Test ${crypto.randomUUID()}?`;
+  const started = await page.request.post(votes, {
+    headers,
+    data: {
+      requestId: crypto.randomUUID(),
+      purpose: 'choice',
+      everyone: true,
+      question,
+      options: ['Dune', 'Spirited Away'],
+      multiple: false,
+      coinVotes: false,
+      minutes: 60,
+      postToGroupChannel: false,
+    },
+  });
+  expect(started.ok()).toBe(true);
+  const { open } = await (await page.request.get(votes)).json();
+  const { pollId } = open.find((vote: { question: string }) => vote.question === question);
+  return { question, end: () => page.request.post(`${votes}/${pollId}/end`, { headers }) };
+}
+
 async function openHome(page: Page, user: keyof typeof people = 'oleh', language = 'en') {
   await page.request.post('/preview/signin', { form: { userId: people[user] } });
   const session = await (await page.request.get('/api/v1/session')).json();
@@ -73,12 +99,15 @@ test.describe('on a computer', () => {
 
   test('I vote and undo it', async ({ page }) => {
     await openHome(page);
+    const { question, end } = await startVote(page);
+    await page.reload();
     const needs = block(page, 'Needs your answer');
-    const vote = needs.getByRole('listitem').filter({ hasText: 'What do we watch on Friday?' });
+    const vote = needs.getByRole('listitem').filter({ hasText: question });
     await vote.getByRole('button', { name: /Spirited Away/ }).click();
     await expect(vote).toHaveCount(0);
     await page.getByRole('button', { name: 'Undo' }).click();
     await expect(vote.first()).toBeVisible();
+    await end();
   });
 
   test('search opens with the keyboard, finds pages and pins them', async ({ page }) => {
@@ -220,10 +249,17 @@ test.describe('on a phone', () => {
 
   test('a waiting row opens in place of the first card', async ({ page }) => {
     await openHome(page);
+    // Two, so that one of them is a row whatever else waits.
+    const votes = [await startVote(page), await startVote(page)];
+    await page.reload();
     const needs = block(page, 'Needs your answer');
-    await needs.getByRole('button', { name: /Which maps should we practise/ }).click();
-    await expect(needs.getByRole('heading', { name: 'Which maps should we practise?' })).toBeVisible();
-    await expect(needs.getByRole('button', { name: /Mirage/ })).toBeVisible();
+    const row = needs.getByRole('button', { name: /^Test / }).last();
+    const text = await row.innerText();
+    const question = votes.map((vote) => vote.question).find((item) => text.includes(item));
+    await row.click();
+    await expect(needs.getByRole('heading', { name: question })).toBeVisible();
+    await expect(needs.getByRole('button', { name: /Spirited Away/ })).toBeVisible();
+    for (const vote of votes) await vote.end();
   });
 
   for (const language of ['uk', 'ru'])

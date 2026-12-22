@@ -25,7 +25,10 @@ public sealed record ApplyVoiceSuggestionCommand(ulong GuildId, ulong UserId, st
 /// <summary>"Not now" on the suggestion card: it's asked again after <see cref="VoiceHabits.AskAgainAfter"/>.</summary>
 public sealed record DismissVoiceSuggestionCommand(ulong GuildId, ulong UserId) : ICommand;
 
-/// <summary>Hours a member works in voice, on the chosen days, as "HH:mm".</summary>
+/// <summary>
+/// Hours a member works in voice, on the chosen days, as "HH:mm". Hours of the same day that overlap or touch become one
+/// range, and days that already have them are left alone.
+/// </summary>
 public sealed record AddVoiceWorkHoursCommand(ulong GuildId, ulong UserId, IReadOnlyList<DayOfWeek> Days, string Start, string End, string TimeZone) : ICommand<int>;
 
 public sealed record RemoveVoiceWorkHoursCommand(ulong GuildId, ulong UserId, Guid Id) : ICommand;
@@ -46,6 +49,7 @@ internal sealed class VoiceHabitHandlers(IVoiceHabitStore store, IAvailabilitySt
     private static readonly ErrorDescriptor NothingToSuggest = new("Voice.Nothing", "Voice_NothingToSuggest");
     private static readonly ErrorDescriptor BadZone = new("Voice.Zone", "Choose a time zone.");
     private static readonly ErrorDescriptor BadHours = new("Voice.Hours", "Voice_WorkInvalid");
+    private static readonly ErrorDescriptor SameHours = new("Voice.SameHours", "Voice_WorkExists");
 
     private async Task<(ulong Member, VoicePattern Pattern)> PatternAsync(ulong guildId, ulong account, MemberLinks? links = null)
     {
@@ -109,12 +113,47 @@ internal sealed class VoiceHabitHandlers(IVoiceHabitStore store, IAvailabilitySt
             return Result.Failure<int>(BadHours);
         ulong member = (await accountLinks.LoadAsync(command.GuildId)).Member(command.UserId);
         var saved = await store.WorkHoursAsync(command.GuildId, member, cancellationToken);
-        var days = command.Days.Distinct().ToArray();
-        if (saved.Count + days.Length > MaxWorkHours)
+        var changes = command.Days.Distinct()
+            .Select(day => Merge(new VoiceWorkHours(Guid.NewGuid(), command.GuildId, member, day, start, end, command.TimeZone), saved))
+            .OfType<(VoiceWorkHours Merged, VoiceWorkHours[] Replaced)>().ToArray();
+        if (changes.Length == 0)
+            return Result.Failure<int>(SameHours);
+        if (saved.Count + changes.Length - changes.Sum(change => change.Replaced.Length) > MaxWorkHours)
             return Result.Failure<int>(BadHours);
-        foreach (var day in days)
-            await store.AddWorkHoursAsync(new VoiceWorkHours(Guid.NewGuid(), command.GuildId, member, day, start, end, command.TimeZone), cancellationToken);
-        return Result.Success(days.Length);
+        foreach (var (merged, replaced) in changes)
+        {
+            await store.AddWorkHoursAsync(merged, cancellationToken);
+            foreach (var old in replaced)
+                await store.RemoveWorkHoursAsync(command.GuildId, member, old.Id, cancellationToken);
+        }
+        return Result.Success(changes.Length);
+    }
+
+    /// <summary>The new range joined with the day's ranges it meets; null when one of them already covers it.</summary>
+    private static (VoiceWorkHours Merged, VoiceWorkHours[] Replaced)? Merge(VoiceWorkHours added, IReadOnlyList<VoiceWorkHours> saved)
+    {
+        var (from, to) = Minutes(added);
+        var sameDay = saved.Where(hours => hours.Day == added.Day && hours.TimeZone == added.TimeZone).ToList();
+        if (sameDay.Any(hours => Minutes(hours) is var (first, last) && first <= from && last >= to))
+            return null;
+        var replaced = new List<VoiceWorkHours>();
+        while (sameDay.Find(hours => Minutes(hours) is var (first, last) && first <= to && last >= from) is { } met)
+        {
+            var (first, last) = Minutes(met);
+            (from, to) = (Math.Min(from, first), Math.Max(to, last));
+            sameDay.Remove(met);
+            replaced.Add(met);
+        }
+        // A range can't be a whole day or longer, so such hours stay side by side.
+        return to - from >= 1440
+            ? (added, [])
+            : (added with { Start = TimeOnly.MinValue.AddMinutes(from), End = TimeOnly.MinValue.AddMinutes(to) }, replaced.ToArray());
+
+        static (int From, int To) Minutes(VoiceWorkHours hours)
+        {
+            int from = (hours.Start.Hour * 60) + hours.Start.Minute, to = (hours.End.Hour * 60) + hours.End.Minute;
+            return (from, to > from ? to : to + 1440);
+        }
     }
 
     public async Task<Result> Handle(RemoveVoiceWorkHoursCommand command, CancellationToken cancellationToken)

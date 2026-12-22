@@ -520,6 +520,13 @@
   <data name="App_Hours_Add" xml:space="preserve"><value>Добавить часы</value></data>
   <data name="App_Hours_MidnightHint" xml:space="preserve"><value>00:00 в конце означает полночь. Часы после полуночи добавьте к следующему дню.</value></data>
   <data name="App_Hours_CopyTo" xml:space="preserve"><value>Скопировать на</value></data>
+  <data name="App_Hours_CopyTitle" xml:space="preserve"><value>Скопировать: {0}</value></data>
+  <data name="App_Hours_CopyHint" xml:space="preserve"><value>Часы выбранных дней будут заменены.</value></data>
+  <data name="App_Hours_CopyGo" xml:space="preserve"><value>Скопировать</value></data>
+  <data name="App_Hours_CopyWorkdays" xml:space="preserve"><value>С понедельника по пятницу</value></data>
+  <data name="App_Hours_CopyAll" xml:space="preserve"><value>Каждый день</value></data>
+  <data name="App_Hours_CopyEmpty" xml:space="preserve"><value>Нет часов для копирования</value></data>
+  <data name="App_Work_Covered" xml:space="preserve"><value>У серых дней уже есть эти часы.</value></data>
   <data name="App_Quiet_Title" xml:space="preserve"><value>Не беспокоить дольше</value></data>
   <data name="App_Quiet_Hint" xml:space="preserve"><value>Для поездки или экзаменов. HappyMix придержит сообщения до конца. Действует на всех серверах.</value></data>
   <data name="App_Quiet_First" xml:space="preserve"><value>Первый день</value></data>

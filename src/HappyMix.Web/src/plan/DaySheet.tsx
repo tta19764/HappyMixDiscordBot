@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import type { DayOfWeek, HourSpan } from '@/api/generated';
+import type { HourSpan } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { weekdays } from '@/lib/format';
 import { useText } from '@/lib/useText';
-import { useServer } from '@/shell/ServerContext';
 import { kindNames, Swatch } from './DayRow';
 import { inputClass, Segments } from './parts';
 import { type Brush, paint, toMinutes, toTime } from './spans';
@@ -17,8 +15,6 @@ export interface EditedDay {
   title: string;
   description: string;
   spans: HourSpan[];
-  /** A day of the usual week, which can be copied to other days. */
-  weekday?: DayOfWeek;
 }
 
 /** The exact times of one day. */
@@ -31,24 +27,19 @@ export function DaySheet({
   day: EditedDay;
   open: boolean;
   close: () => void;
-  onSave: (spans: HourSpan[], copyTo: DayOfWeek[]) => void;
+  onSave: (spans: HourSpan[]) => void;
 }) {
   const t = useText();
-  const { format } = useServer();
   const [rows, setRows] = useState(() =>
     day.spans.map((span, index) => ({ id: index, from: toTime(span.from), to: toTime(span.to), kind: span.kind })),
   );
-  const [copyTo, setCopyTo] = useState<DayOfWeek[]>([]);
   const change = (id: number, next: Partial<(typeof rows)[number]>) =>
     setRows(rows.map((row) => (row.id === id ? { ...row, ...next } : row)));
   const minutes = rows.map((row) => ({ ...row, first: toMinutes(row.from), last: toMinutes(row.to, true) }));
   const wrong = minutes.some((row) => !row.from || !row.to || row.last <= row.first);
   const save = () => {
     // Later rows win where two overlap.
-    onSave(
-      minutes.reduce<HourSpan[]>((spans, row) => paint(spans, row.first, row.last, row.kind as Brush), []),
-      copyTo,
-    );
+    onSave(minutes.reduce<HourSpan[]>((spans, row) => paint(spans, row.first, row.last, row.kind as Brush), []));
     close();
   };
   return (
@@ -124,28 +115,6 @@ export function DaySheet({
         </Button>
       )}
       <p className={cn('mt-3 text-small', wrong ? 'text-danger' : 'text-text-subtle')}>{t('Hours_MidnightHint')}</p>
-      {day.weekday && (
-        <fieldset className="mt-6">
-          <legend className="mb-2 font-semibold">{t('Hours_CopyTo')}</legend>
-          <div className="flex flex-wrap gap-1.5">
-            {weekdays
-              .filter((item) => item !== day.weekday)
-              .map((item) => {
-                const on = copyTo.includes(item);
-                return (
-                  <Button
-                    key={item}
-                    aria-pressed={on}
-                    onClick={() => setCopyTo(on ? copyTo.filter((other) => other !== item) : [...copyTo, item])}
-                    className="px-3 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
-                  >
-                    {format.weekday(item, 'short')}
-                  </Button>
-                );
-              })}
-          </div>
-        </fieldset>
-      )}
     </Sheet>
   );
 }

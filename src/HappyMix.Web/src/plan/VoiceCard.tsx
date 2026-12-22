@@ -2,23 +2,21 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import {
   acceptVoiceSuggestion,
-  addWorkHours,
   type DayOfWeek,
   dismissVoiceSuggestion,
   type MyWeek,
-  removeWorkHours,
   saveMyWeek,
   type VoiceMap,
 } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
-import { Button, Card, IconButton } from '@/components/ui';
+import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { weekdays } from '@/lib/format';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { HourScale } from './HourPicker';
-import { inputClass, Loaded, More, useChange } from './parts';
+import { Loaded, useChange } from './parts';
+import { WorkHours } from './WorkHours';
 
 const hoursRefresh = [
   ['plan', 'voice'],
@@ -110,20 +108,18 @@ export function VoiceCard() {
   return (
     <Loaded query={useQuery(queries.voiceMap())} skeleton="h-72">
       {(map) => (
-        <Card className="p-5">
-          <h2 className="text-heading font-semibold">{t('Voice_Title')}</h2>
-          <p className="mt-0.5 mb-3.5 text-small text-text-subtle">
-            {!map.hasData
-              ? t('Voice_NotEnough', map.daysNeeded, map.hoursNeeded, map.daysCollected, map.hoursCollected)
-              : `${t('Voice_Collected', map.daysCollected, map.hoursCollected)} ${t(map.steady ? 'Voice_Steady' : 'Voice_NotSteady')}`}
-          </p>
-          <HeatMap map={map} />
-          <div className="mt-4">
-            <More label={t('Work_Title')}>
-              <WorkHours map={map} />
-            </More>
-          </div>
-        </Card>
+        <div className="space-y-4">
+          <Card className="p-5">
+            <h2 className="text-heading font-semibold">{t('Voice_Title')}</h2>
+            <p className="mt-0.5 mb-3.5 text-small text-text-subtle">
+              {!map.hasData
+                ? t('Voice_NotEnough', map.daysNeeded, map.hoursNeeded, map.daysCollected, map.hoursCollected)
+                : `${t('Voice_Collected', map.daysCollected, map.hoursCollected)} ${t(map.steady ? 'Voice_Steady' : 'Voice_NotSteady')}`}
+            </p>
+            <HeatMap map={map} />
+          </Card>
+          <WorkHours map={map} />
+        </div>
       )}
     </Loaded>
   );
@@ -167,85 +163,6 @@ export function VoiceSuggestion({ week }: { week: MyWeek }) {
         </Button>
       </div>
     </Card>
-  );
-}
-
-function WorkHours({ map }: { map: VoiceMap }) {
-  const t = useText();
-  const { server, format } = useServer();
-  const path = { guildId: server.id };
-  const [days, setDays] = useState<DayOfWeek[]>(weekdays.slice(0, 5));
-  const [start, setStart] = useState('09:00');
-  const [end, setEnd] = useState('18:00');
-  const add = useChange({
-    send: () => addWorkHours({ path, body: { days, start, end }, throwOnError: true }),
-    done: 'Plan_Saved',
-    refresh: hoursRefresh,
-  });
-  const remove = useChange<string>({
-    send: (id) => removeWorkHours({ path: { ...path, id }, throwOnError: true }),
-    done: 'Work_Removed',
-    refresh: hoursRefresh,
-  });
-  return (
-    <>
-      <p className="text-small text-text-subtle">{t('Work_Hint')}</p>
-      {map.workHours.length > 0 && (
-        <ul className="divide-y divide-border">
-          {map.workHours.map((range) => (
-            <li key={range.id} className="flex items-center gap-3 py-1">
-              <span className="w-28 font-medium">{format.weekday(range.day)}</span>
-              <span className="flex-1">
-                {range.start}–{range.end}
-              </span>
-              <IconButton
-                label={`${t('Hours_Remove')}: ${format.weekday(range.day)}`}
-                disabled={remove.isPending}
-                onClick={() => remove.mutate(range.id)}
-                className="border-transparent"
-              >
-                <Icon name="close" />
-              </IconButton>
-            </li>
-          ))}
-        </ul>
-      )}
-      <fieldset aria-label={t('New_Weekdays')} className="flex flex-wrap gap-1.5">
-        {weekdays.map((day) => {
-          const on = days.includes(day);
-          return (
-            <Button
-              key={day}
-              aria-pressed={on}
-              onClick={() => setDays(on ? days.filter((item) => item !== day) : [...days, day])}
-              className="px-3 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
-            >
-              {format.weekday(day, 'short')}
-            </Button>
-          );
-        })}
-      </fieldset>
-      <div className="flex flex-wrap items-center gap-2">
-        <input
-          type="time"
-          aria-label={t('Plan_From')}
-          value={start}
-          onChange={(event) => setStart(event.target.value)}
-          className={cn(inputClass, 'w-32')}
-        />
-        <span aria-hidden="true">–</span>
-        <input
-          type="time"
-          aria-label={t('Plan_To')}
-          value={end}
-          onChange={(event) => setEnd(event.target.value)}
-          className={cn(inputClass, 'w-32')}
-        />
-        <Button disabled={days.length === 0 || !start || !end || add.isPending} onClick={() => add.mutate()}>
-          {t('Work_Add')}
-        </Button>
-      </div>
-    </>
   );
 }
 

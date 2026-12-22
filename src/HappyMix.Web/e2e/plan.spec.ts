@@ -85,24 +85,61 @@ test('exact times are typed for a day and copied', async ({ page }) => {
   const headers = await signIn(page, 'anna');
   const url = `/api/v1/servers/${server}/availability/week`;
   const before = await (await page.request.get(url)).json();
+  const empty = before.days.map(({ day }: { day: string }) => ({ day, spans: [] }));
+  await page.request.put(url, { headers, data: { days: empty } });
   await page.goto(`${app}/availability`);
   await page.getByRole('button', { name: 'Edit the times: Monday' }).click();
   const sheet = page.getByRole('dialog');
   await expect(sheet).toBeVisible();
-  while ((await sheet.getByRole('button', { name: 'Remove' }).count()) > 0)
-    await sheet.getByRole('button', { name: 'Remove' }).first().click();
   await sheet.getByRole('button', { name: 'Add hours' }).click();
   await sheet.getByLabel('From').fill('18:30');
   await sheet.getByLabel('To', { exact: true }).fill('00:00');
   await sheet.getByRole('button', { name: 'Maybe' }).click();
-  await sheet.getByRole('button', { name: 'Wed' }).click();
   await sheet.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('18:30–24', { exact: true })).toHaveCount(1);
+  await expect(sheet).toBeHidden();
+  await page.getByRole('button', { name: 'Copy Monday' }).click();
+  await expect(sheet.getByRole('button', { name: 'Monday', exact: true })).toBeDisabled();
+  await sheet.getByRole('button', { name: 'Wednesday' }).click();
+  await sheet.getByRole('button', { name: 'Copy', exact: true }).click();
   await expect(page.getByText('18:30–24', { exact: true })).toHaveCount(2);
-  await expect(page.getByText('Saved.')).toBeVisible();
   expect(await fits(page)).toBe(true);
+  // Undo takes back the last step only: the copy.
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect.poll(async () => (await (await page.request.get(url)).json()).days).toEqual(before.days);
+  await expect(page.getByText('18:30–24', { exact: true })).toHaveCount(1);
   await page.request.put(url, { headers, data: { days: before.days } });
+});
+
+test('the same work hours are not added twice, and their days switch on and off', async ({ page }) => {
+  const headers = await signIn(page, 'anna');
+  const voice = `/api/v1/servers/${server}/availability/voice`;
+  const clear = async () => {
+    for (const { id } of (await (await page.request.get(voice)).json()).workHours)
+      await page.request.delete(`${voice}/work/${id}`, { headers });
+  };
+  await clear();
+  await page.goto(`${app}/availability`);
+  const add = page.getByRole('button', { name: 'Add work hours' });
+  await add.click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('button', { name: 'Save' }).click();
+  const row = page.getByRole('listitem').filter({ hasText: '09:00–18:00' });
+  await expect(row).toHaveCount(1);
+  await expect(row.getByRole('button', { pressed: true })).toHaveCount(5);
+
+  await add.click();
+  await expect(sheet.getByRole('button', { name: 'Monday' })).toBeDisabled();
+  await expect(sheet.getByRole('button', { name: 'Save' })).toBeDisabled();
+  await page.keyboard.press('Escape');
+  const again = { days: ['monday'], start: '10:00', end: '12:00' };
+  expect((await page.request.post(`${voice}/work`, { headers, data: again })).status()).toBe(422);
+
+  await row.getByRole('button', { name: 'Friday' }).click();
+  await expect(row.getByRole('button', { pressed: true })).toHaveCount(4);
+  await row.getByRole('button', { name: 'Saturday' }).click();
+  await expect(row.getByRole('button', { name: 'Saturday' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await fits(page)).toBe(true);
+  await clear();
 });
 
 test('one date changes without the usual week, and everyone sees it', async ({ page }) => {
@@ -117,7 +154,7 @@ test('one date changes without the usual week, and everyone sees it', async ({ p
   await sheet.getByRole('button', { name: 'Save' }).click();
   // Sample members have other changed dates too.
   const changed = page.getByText('Changed', { exact: true });
-  await expect(page.getByRole('button', { name: /^Edit the times/ }).last()).not.toHaveAccessibleName(name);
+  await expect(page.getByRole('button', { name: `Back to the usual day: ${name.split(': ')[1]}` })).toBeVisible();
   const count = await changed.count();
   await page.getByRole('button', { name: `Back to the usual day: ${name.split(': ')[1]}` }).click();
   await expect(changed).toHaveCount(count - 1);
@@ -139,7 +176,7 @@ test.describe('on a computer', () => {
   test('hours are painted with the mouse and undone', async ({ page }) => {
     await signIn(page, 'anna');
     await page.goto(`${app}/availability`);
-    const row = page.getByRole('button', { name: 'Edit the times: Sunday' }).locator('xpath=../div').first();
+    const row = page.getByRole('button', { name: 'Edit the times: Sunday' }).locator('xpath=../../div').first();
     const box = await row.boundingBox();
     if (!box) throw new Error('no row');
     const before = await row.innerText();
