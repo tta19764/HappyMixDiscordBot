@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test';
+import { app, fits, signIn } from './helpers';
+
+const settings = `${app}/settings`;
+
+test('a setting is found, changed, saved and undone', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  await page.getByRole('searchbox', { name: 'Find a setting' }).fill('hour voice');
+  const field = page.getByRole('textbox', { name: 'Coins for an hour in voice' });
+  const before = await field.inputValue();
+  const next = before === '15' ? '16' : '15';
+  await field.fill('9999999');
+  await expect(page.getByRole('alert')).toContainText('Enter a whole number');
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
+  await field.fill(next);
+  await expect(page.getByText(`A 4-hour evening brings ${Number(next) * 4} coins.`)).toBeVisible();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('You have unsaved changes.')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(field).toHaveValue(before);
+  await page.reload();
+  await expect(field).toHaveValue(before);
+});
+
+test('leaving with unsaved changes asks first, and discarding brings the old value back', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  const toggle = page.getByRole('switch', { name: /^Map results/ });
+  const before = await toggle.isChecked();
+  await toggle.click();
+  await page.getByRole('link', { name: 'Home', exact: true }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Leave' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Discard' }).click();
+  await expect(toggle).toBeChecked({ checked: before });
+});
+
+for (const language of ['en', 'uk', 'ru'])
+  test(`settings fit in ${language}`, async ({ page }) => {
+    await signIn(page, 'oleh', language);
+    await page.goto(settings);
+    await expect(page.getByRole('switch').first()).toBeVisible();
+    expect(await fits(page)).toBe(true);
+    expect(await page.getByText(/Cfg_/).count()).toBe(0);
+  });

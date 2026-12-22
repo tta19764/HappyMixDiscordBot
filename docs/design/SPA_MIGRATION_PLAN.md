@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Phase 4 (Settings) has begun: the general, members, coins, soundpad and esports post settings are at `/app/servers/{id}/settings`; the shop, sounds, bans, teams, streams, game channels and per-member settings are still on the old pages, and the new settings aren't made. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
@@ -131,7 +131,7 @@ One Settings centre with search, split by feature instead of by technical source
 
 A bar shows unsaved changes before saving. Changes go to Logs with old and new values.
 
-Settings are described once on the server (type, default, range, group, who may change it); the page and validation both use that description. Defaults equal today's values, so nothing changes until an admin edits it.
+Settings are described once on the server, in `ServerSettings.cs` (type, default, range, group); the page and validation both use that description. Defaults equal today's values, so nothing changes until an admin edits it.
 
 Who can change what:
 

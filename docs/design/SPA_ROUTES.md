@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 66 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 67 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -241,7 +241,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/settings/{guildId}/esports-week` | POST | `DashboardSettings.PostEsportsWeekNow` |  |
 | [ ] | `/settings/{guildId}/members` | GET | `DashboardMemberSettings.MemberSettings` |  |
 | [ ] | `/settings/{guildId}/members/{userId}` | GET | `DashboardMemberDebug.MemberDebug` |  |
-| [ ] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` |  |
+| [x] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` | `PATCH settings` |
 | [ ] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` |  |
 | [ ] | `/settings/{guildId}/soundpad` | POST | `DashboardSoundpad.SaveSoundpadSettings` |  |
 | [ ] | `/settings/{guildId}/soundpad/bans` | POST | `DashboardSoundpad.BanFromSoundpad` |  |

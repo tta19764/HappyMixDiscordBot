@@ -31,6 +31,13 @@ public sealed record GroupChannelPosts(bool Enabled, ulong? ChannelId, string La
 public sealed record GroupChannelState(GroupChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
 
 /// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
+public sealed record ServerRole(ulong Id, string Name, string? Color);
+
+/// <param name="Channels">Text channels HappyMix can post in.</param>
+/// <param name="Roles">Every role except @everyone, highest first.</param>
+/// <param name="DefaultChannel">The bot's own announcement channel, when it is in this server.</param>
+public sealed record ServerPlaces(IReadOnlyList<TextChannel> Channels, IReadOnlyList<ServerRole> Roles, string? DefaultChannel);
+
 public interface IDashboardDiscord
 {
     /// <summary>Servers where both HappyMix and the person are members, by name.</summary>
@@ -61,6 +68,9 @@ public interface IDashboardDiscord
 
     /// <summary>Brings a vote's Discord message up to date. A failure is left to the catch-up job.</summary>
     Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default);
+
+    /// <summary>The channels and roles an administrator can choose in the settings.</summary>
+    Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default);
 
     /// <summary>The person's Discord roles in the server.</summary>
     Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);

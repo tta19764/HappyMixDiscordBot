@@ -26,6 +26,10 @@ export const serverQueries = (guildId: string) => {
   const key = ['server', guildId] as const;
   return {
     key,
+    settings: queryOptions({
+      queryKey: [...key, 'settings'],
+      queryFn: async () => (await api.getSettings({ path, throwOnError: true })).data,
+    }),
     details: queryOptions({
       queryKey: [...key, 'details'],
       queryFn: async () => (await api.getServer({ path, throwOnError: true })).data,

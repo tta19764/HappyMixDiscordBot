@@ -134,6 +134,9 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
             Task.FromResult<TextChannel?>(new TextChannel(901, "group"));
 
+        public Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ServerPlaces([new(50, "general")], [new(60, "Captain", "#ff0000")], "general"));
+
         public Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>>([]);
 

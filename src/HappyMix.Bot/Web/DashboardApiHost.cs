@@ -1,3 +1,4 @@
+using HappyMix.Bot.Configuration;
 using System.Collections.Concurrent;
 using Discord;
 using Discord.WebSocket;
@@ -21,7 +22,8 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 
 /// <summary>Answers the API's questions about Discord from the live connection.</summary>
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
-    PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock) : IDashboardDiscord
+    PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock,
+    IOptions<DiscordOptions> discordOptions) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -70,6 +72,20 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
         return guild.TextChannels.Where(channel => channel.GetChannelType() == ChannelType.Text && viewer.GetPermissions(channel).ViewChannel
                 && guild.CurrentUser.GetPermissions(channel) is { ViewChannel: true, SendMessages: true, EmbedLinks: true })
             .OrderBy(channel => channel.Position).Select(channel => new TextChannel(channel.Id, channel.Name)).ToArray();
+    }
+
+    public Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        if (discord.GetGuild(guildId) is not { } guild)
+            return Task.FromResult(new ServerPlaces([], [], null));
+        return Task.FromResult(new ServerPlaces(
+            guild.TextChannels.Where(channel => channel.GetChannelType() == ChannelType.Text
+                    && guild.CurrentUser.GetPermissions(channel) is { ViewChannel: true, SendMessages: true, EmbedLinks: true })
+                .OrderBy(channel => channel.Position).Select(channel => new TextChannel(channel.Id, channel.Name)).ToArray(),
+            guild.Roles.Where(role => role.Id != guild.Id).OrderByDescending(role => role.Position)
+                .Select(role => new ServerRole(role.Id, role.Name, role.Colors.PrimaryColor.RawValue == 0 ? null
+                    : "#" + role.Colors.PrimaryColor.RawValue.ToString("x6", System.Globalization.CultureInfo.InvariantCulture))).ToArray(),
+            guild.GetTextChannel(discordOptions.Value.AnnouncementChannelId)?.Name));
     }
 
     public async Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>

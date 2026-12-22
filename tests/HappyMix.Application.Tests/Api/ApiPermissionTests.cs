@@ -26,12 +26,16 @@ public sealed class ApiPermissionTests
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
         $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
 
+    /// <summary>Reads for administrators only.</summary>
+    private static readonly string[] AdminReads = ["settings"];
+
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
         (HttpMethod.Put, "pins", Array.Empty<object>(), false),
         (HttpMethod.Post, "notices/read", null, false),
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
+        (HttpMethod.Patch, "settings", new { changes = new Dictionary<string, string>() }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
         (HttpMethod.Post, "events", new { requestId = Guid.NewGuid(), people = new[] { "2" }, title = "", date = "2027-01-04", start = "20:00", end = "22:00", recurrence = "once" }, false),
         (HttpMethod.Post, $"events/{Guid.Empty}/dates/2026-12-24/confirm", null, false),
@@ -100,7 +104,7 @@ public sealed class ApiPermissionTests
         var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
             .Where(type => type.Name != "SessionController")
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
-        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + Writes.Length);
+        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));
     }
 
@@ -109,7 +113,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(null);
-        foreach (string path in Reads.Concat(ReadsOfOne).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(path)).StatusCode);
         foreach (var (method, path, body, _) in Writes)
             Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(client, method, path, body)).StatusCode);
@@ -120,7 +124,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(Outsider);
-        foreach (string path in Reads.Concat(ReadsOfOne))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads))
         {
             var response = await client.GetAsync(Url(path));
             Assert.Equal((path, HttpStatusCode.Forbidden), (path, response.StatusCode));
@@ -155,6 +159,8 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(user);
+        foreach (string path in AdminReads)
+            Assert.Equal(allowed ? HttpStatusCode.OK : HttpStatusCode.Forbidden, (await client.GetAsync(Url(path))).StatusCode);
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);

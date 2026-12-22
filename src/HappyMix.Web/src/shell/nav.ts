@@ -82,7 +82,7 @@ export const areas = (server: string): Area[] => [
     label: 'Area_Admin',
     icon: 'admin',
     pages: [
-      { label: 'Settings', icon: 'settings', href: `/settings/${server}` },
+      { label: 'Settings', icon: 'settings', href: `/app/servers/${server}/settings` },
       { label: 'Activity_Title', icon: 'activity', href: `/activity/${server}` },
       { label: 'Newcomers_Title', icon: 'newcomer', href: `/newcomers/${server}` },
       { label: 'Page_LinkedAccounts', icon: 'links', href: `/links/${server}/admin` },

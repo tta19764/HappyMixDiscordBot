@@ -9,6 +9,7 @@ import {
   redirect,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { SettingsPage } from '@/settings/SettingsPage';
 import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
 import { Icon } from './components/Icon';
@@ -126,6 +127,7 @@ const group = createRoute({
     return <GroupPage key={groupId} groupId={groupId} tab={tab} />;
   },
 });
+const settings = createRoute({ getParentRoute: () => server, path: 'settings', component: SettingsPage });
 const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
 
 function Message({
@@ -183,7 +185,7 @@ export const createAppRouter = (queries: QueryClient) =>
   createRouter({
     routeTree: root.addChildren([
       start,
-      server.addChildren([home, events, newEvent, event, votes, availability, groups, group]),
+      server.addChildren([home, events, newEvent, event, votes, availability, groups, group, settings]),
     ]),
     basepath: '/app',
     context: { queries },

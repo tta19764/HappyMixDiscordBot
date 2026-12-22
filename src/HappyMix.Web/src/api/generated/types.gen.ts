@@ -880,6 +880,25 @@ export type ServerDetails = {
     timeZone: string;
 };
 
+export type ServerRole = {
+    id: string;
+    name: string;
+    color: null | string;
+};
+
+export type ServerSetting = {
+    key: string;
+    section: string;
+    kind: SettingKind;
+    value: string;
+    default: string;
+    min: null | number;
+    max: null | number;
+    unit: null | string;
+    choices: null | Array<string>;
+    parent: null | string;
+};
+
 export type ServerSummary = {
     id: string;
     name: string;
@@ -894,6 +913,21 @@ export type Session = {
     language: string;
     csrfToken: string;
     lastServerId: null | string;
+};
+
+export type SettingKind = 'toggle' | 'number' | 'choice' | 'channel' | 'roles' | 'timeZone';
+
+export type SettingsChange = {
+    changes: {
+        [key: string]: string;
+    };
+};
+
+export type SettingsPage = {
+    settings: Array<ServerSetting>;
+    channels: Array<TextChannel>;
+    roles: Array<ServerRole>;
+    defaultChannel: null | string;
 };
 
 export type SoundpadJoined = {
@@ -3367,6 +3401,80 @@ export type GetServersResponses = {
 };
 
 export type GetServersResponse = GetServersResponses[keyof GetServersResponses];
+
+export type GetSettingsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings';
+};
+
+export type GetSettingsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetSettingsError = GetSettingsErrors[keyof GetSettingsErrors];
+
+export type GetSettingsResponses = {
+    /**
+     * OK
+     */
+    200: SettingsPage;
+};
+
+export type GetSettingsResponse = GetSettingsResponses[keyof GetSettingsResponses];
+
+export type SaveSettingsData = {
+    body: SettingsChange;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings';
+};
+
+export type SaveSettingsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveSettingsError = SaveSettingsErrors[keyof SaveSettingsErrors];
+
+export type SaveSettingsResponses = {
+    /**
+     * OK
+     */
+    200: SettingsPage;
+};
+
+export type SaveSettingsResponse = SaveSettingsResponses[keyof SaveSettingsResponses];
 
 export type GetHomeSoundpadData = {
     body?: never;

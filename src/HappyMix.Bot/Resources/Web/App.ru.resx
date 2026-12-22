@@ -905,6 +905,119 @@
   <data name="App_Set_CloseTitle" xml:space="preserve"><value>Закрыть {0}?</value></data>
   <data name="App_Set_CloseType" xml:space="preserve"><value>Введите {0} для подтверждения</value></data>
   <data name="App_Set_DoneClosed" xml:space="preserve"><value>Группа {0} закрыта.</value></data>
+  <data name="App_Cfg_Title" xml:space="preserve"><value>Настройки</value></data>
+  <data name="App_Cfg_Lead" xml:space="preserve"><value>Что HappyMix делает на этом сервере. Эту страницу видят только администраторы.</value></data>
+  <data name="App_Cfg_Search" xml:space="preserve"><value>Найти настройку</value></data>
+  <data name="App_Cfg_None" xml:space="preserve"><value>Нет настроек по запросу «{0}».</value></data>
+  <data name="App_Cfg_NoneBody" xml:space="preserve"><value>Попробуйте слово короче, например «монеты» или «канал».</value></data>
+  <data name="App_Cfg_Changed" xml:space="preserve"><value>Изменено</value></data>
+  <data name="App_Cfg_Reset" xml:space="preserve"><value>Вернуть: {0}</value></data>
+  <data name="App_Cfg_NeedsParent" xml:space="preserve"><value>Сначала включите «{0}».</value></data>
+  <data name="App_Cfg_Range" xml:space="preserve"><value>От {0} до {1}</value></data>
+  <data name="App_Cfg_On" xml:space="preserve"><value>включено</value></data>
+  <data name="App_Cfg_Off" xml:space="preserve"><value>выключено</value></data>
+  <data name="App_Cfg_NoRoles" xml:space="preserve"><value>все</value></data>
+  <data name="App_Cfg_BotDefault" xml:space="preserve"><value>Канал бота по умолчанию</value></data>
+  <data name="App_Cfg_BotDefaultNamed" xml:space="preserve"><value>Канал бота по умолчанию: #{0}</value></data>
+  <data name="App_Cfg_AnnouncementChannel" xml:space="preserve"><value>Там же, где объявления каждой игры</value></data>
+  <data name="App_Cfg_NoChannel" xml:space="preserve"><value>Не публиковать</value></data>
+  <data name="App_Cfg_ChannelGone" xml:space="preserve"><value>Канал, в котором HappyMix не может писать</value></data>
+  <data name="App_Cfg_AddRole" xml:space="preserve"><value>Добавить роль</value></data>
+  <data name="App_Cfg_RemoveRole" xml:space="preserve"><value>Убрать {0}</value></data>
+  <data name="App_Cfg_LeaveBody" xml:space="preserve"><value>Ваши изменения настроек будут потеряны.</value></data>
+  <data name="App_Cfg_WrongNumber" xml:space="preserve"><value>Введите целое число от {0} до {1}.</value></data>
+  <data name="App_Cfg_Old" xml:space="preserve"><value>Пока на старой странице</value></data>
+  <data name="App_Cfg_Unit_coins" xml:space="preserve"><value>монет</value></data>
+  <data name="App_Cfg_Unit_messages" xml:space="preserve"><value>сообщений</value></data>
+  <data name="App_Cfg_Unit_minutes" xml:space="preserve"><value>минут</value></data>
+  <data name="App_Cfg_Unit_seconds" xml:space="preserve"><value>секунд</value></data>
+  <data name="App_Cfg_Unit_sounds" xml:space="preserve"><value>звуков</value></data>
+  <data name="App_Cfg_Unit_percent" xml:space="preserve"><value>%</value></data>
+  <data name="App_Cfg_Unit_hour" xml:space="preserve"><value>:00</value></data>
+  <data name="App_Cfg_general" xml:space="preserve"><value>Общие</value></data>
+  <data name="App_Cfg_members" xml:space="preserve"><value>Участники</value></data>
+  <data name="App_Cfg_coins" xml:space="preserve"><value>Монеты</value></data>
+  <data name="App_Cfg_soundpad" xml:space="preserve"><value>Саундпад</value></data>
+  <data name="App_Cfg_esports" xml:space="preserve"><value>Публикации о киберспорте</value></data>
+  <data name="App_Cfg_general_channel" xml:space="preserve"><value>Канал объявлений</value></data>
+  <data name="App_Cfg_general_channel_Hint" xml:space="preserve"><value>Сюда приходят матчи и новости сервера. У игры может быть свой канал.</value></data>
+  <data name="App_Cfg_general_timeZone" xml:space="preserve"><value>Часовой пояс</value></data>
+  <data name="App_Cfg_general_timeZone_Hint" xml:space="preserve"><value>По нему показано время на сайте и в публикациях.</value></data>
+  <data name="App_Cfg_general_organizers" xml:space="preserve"><value>Кто может создавать группы</value></data>
+  <data name="App_Cfg_general_organizers_Hint" xml:space="preserve"><value>Все, пока не выбраны роли. Администраторы и те, кто управляет сервером, могут всегда.</value></data>
+  <data name="App_Cfg_members_regularsOnly" xml:space="preserve"><value>В таблице лидеров только постоянные участники</value></data>
+  <data name="App_Cfg_members_regularsOnly_Hint" xml:space="preserve"><value>Результаты остальных сохраняются, но не показаны.</value></data>
+  <data name="App_Cfg_members_regularsFirst" xml:space="preserve"><value>Постоянные участники первыми в списках</value></data>
+  <data name="App_Cfg_members_regularsFirst_Hint" xml:space="preserve"><value>Списки участников начинаются с постоянных.</value></data>
+  <data name="App_Cfg_coins_enabled" xml:space="preserve"><value>Участники зарабатывают монеты</value></data>
+  <data name="App_Cfg_coins_enabled_Hint" xml:space="preserve"><value>Монеты дают за общение голосом и в чатах, а тратят на роли, голосования и звуки.</value></data>
+  <data name="App_Cfg_coins_voice" xml:space="preserve"><value>Монет за час в голосовом канале</value></data>
+  <data name="App_Cfg_coins_voice_Hint" xml:space="preserve"><value>Вечер на 4 часа приносит монет: {0}.</value></data>
+  <data name="App_Cfg_coins_message" xml:space="preserve"><value>Монет за сообщение</value></data>
+  <data name="App_Cfg_coins_message_Hint" xml:space="preserve"><value>С лимитом ниже в день не больше монет: {0}.</value></data>
+  <data name="App_Cfg_coins_messagesPerDay" xml:space="preserve"><value>Оплачиваемых сообщений в день</value></data>
+  <data name="App_Cfg_coins_messagesPerDay_Hint" xml:space="preserve"><value>Следующие сообщения в этот день ничего не приносят.</value></data>
+  <data name="App_Cfg_coins_penaltyChannel" xml:space="preserve"><value>Канал для штрафов</value></data>
+  <data name="App_Cfg_coins_penaltyChannel_Hint" xml:space="preserve"><value>Сюда публикуются штрафы и голосования по апелляциям.</value></data>
+  <data name="App_Cfg_soundpad_enabled" xml:space="preserve"><value>Саундпад</value></data>
+  <data name="App_Cfg_soundpad_enabled_Hint" xml:space="preserve"><value>Участники зовут бота в голосовой канал и включают звуки.</value></data>
+  <data name="App_Cfg_soundpad_callers" xml:space="preserve"><value>Кто может звать бота</value></data>
+  <data name="App_Cfg_soundpad_callers_Hint" xml:space="preserve"><value>В голосовой канал, в котором они сейчас.</value></data>
+  <data name="App_Cfg_soundpad_callers_everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Cfg_soundpad_callers_admins" xml:space="preserve"><value>Администраторы</value></data>
+  <data name="App_Cfg_soundpad_callPrice" xml:space="preserve"><value>Цена вызова</value></data>
+  <data name="App_Cfg_soundpad_callPrice_Hint" xml:space="preserve"><value>0 — бесплатно. У каждого звука своя цена.</value></data>
+  <data name="App_Cfg_soundpad_adminsFree" xml:space="preserve"><value>Бесплатно для администраторов</value></data>
+  <data name="App_Cfg_soundpad_adminsFree_Hint" xml:space="preserve"><value>Они включают звуки и зовут бота без оплаты.</value></data>
+  <data name="App_Cfg_soundpad_mustBeInChannel" xml:space="preserve"><value>Звуки включают только люди в канале</value></data>
+  <data name="App_Cfg_soundpad_mustBeInChannel_Hint" xml:space="preserve"><value>Если выключено, звуки может включать кто угодно и откуда угодно.</value></data>
+  <data name="App_Cfg_soundpad_moveBusy" xml:space="preserve"><value>Бота можно перезвать</value></data>
+  <data name="App_Cfg_soundpad_moveBusy_Hint" xml:space="preserve"><value>Вызов из другого канала забирает его, даже если с ним есть люди.</value></data>
+  <data name="App_Cfg_soundpad_stay" xml:space="preserve"><value>Бот остаётся в канале</value></data>
+  <data name="App_Cfg_soundpad_stay_Hint" xml:space="preserve"><value>Пока его не отправят. После перезапуска он возвращается.</value></data>
+  <data name="App_Cfg_soundpad_idle" xml:space="preserve"><value>Уходит после тишины</value></data>
+  <data name="App_Cfg_soundpad_idle_Hint" xml:space="preserve"><value>Не действует, если бот остаётся в канале.</value></data>
+  <data name="App_Cfg_soundpad_leaveAlone" xml:space="preserve"><value>Уходит, когда остался один</value></data>
+  <data name="App_Cfg_soundpad_leaveAlone_Hint" xml:space="preserve"><value>Как только канал покинет последний человек.</value></data>
+  <data name="App_Cfg_soundpad_cooldown" xml:space="preserve"><value>Пауза между звуками одного человека</value></data>
+  <data name="App_Cfg_soundpad_cooldown_Hint" xml:space="preserve"><value>0 — без паузы.</value></data>
+  <data name="App_Cfg_soundpad_perMinute" xml:space="preserve"><value>Звуков в минуту для всех</value></data>
+  <data name="App_Cfg_soundpad_perMinute_Hint" xml:space="preserve"><value>0 — без ограничения.</value></data>
+  <data name="App_Cfg_soundpad_length" xml:space="preserve"><value>Самый длинный звук</value></data>
+  <data name="App_Cfg_soundpad_length_Hint" xml:space="preserve"><value>Более длинные звуки обрезаются при добавлении.</value></data>
+  <data name="App_Cfg_soundpad_queue" xml:space="preserve"><value>Звуков в очереди</value></data>
+  <data name="App_Cfg_soundpad_queue_Hint" xml:space="preserve"><value>Когда очередь полна, новые звуки не принимаются.</value></data>
+  <data name="App_Cfg_soundpad_volume" xml:space="preserve"><value>Громкость всех звуков</value></data>
+  <data name="App_Cfg_soundpad_volume_Hint" xml:space="preserve"><value>100% — без изменений.</value></data>
+  <data name="App_Cfg_esports_schedule" xml:space="preserve"><value>Расписание матчей</value></data>
+  <data name="App_Cfg_esports_schedule_Hint" xml:space="preserve"><value>Публикация, когда назначен матч команды, за которой вы следите.</value></data>
+  <data name="App_Cfg_esports_reminders" xml:space="preserve"><value>Напоминания перед матчем</value></data>
+  <data name="App_Cfg_esports_reminders_Hint" xml:space="preserve"><value>Публикация незадолго до начала.</value></data>
+  <data name="App_Cfg_esports_lead" xml:space="preserve"><value>За сколько до матча</value></data>
+  <data name="App_Cfg_esports_lead_Hint" xml:space="preserve"><value>О матче в 20:00 напомнят в {0}.</value></data>
+  <data name="App_Cfg_esports_starts" xml:space="preserve"><value>Матч начался</value></data>
+  <data name="App_Cfg_esports_starts_Hint" xml:space="preserve"><value>Публикация с трансляциями, когда матч начинается.</value></data>
+  <data name="App_Cfg_esports_maps" xml:space="preserve"><value>Результаты карт</value></data>
+  <data name="App_Cfg_esports_maps_Hint" xml:space="preserve"><value>Публикация после каждой карты или игры серии.</value></data>
+  <data name="App_Cfg_esports_results" xml:space="preserve"><value>Результаты матчей</value></data>
+  <data name="App_Cfg_esports_results_Hint" xml:space="preserve"><value>Публикация с итоговым счётом.</value></data>
+  <data name="App_Cfg_esports_weekly" xml:space="preserve"><value>Матчи недели</value></data>
+  <data name="App_Cfg_esports_weekly_Hint" xml:space="preserve"><value>Одна публикация со всей неделей в её первый день.</value></data>
+  <data name="App_Cfg_esports_weekStart" xml:space="preserve"><value>Неделя начинается</value></data>
+  <data name="App_Cfg_esports_weekStart_Hint" xml:space="preserve"><value>Действует и на странице «Киберспорт».</value></data>
+  <data name="App_Cfg_esports_weeklyHour" xml:space="preserve"><value>Время еженедельной публикации</value></data>
+  <data name="App_Cfg_esports_weeklyHour_Hint" xml:space="preserve"><value>По часовому поясу сервера.</value></data>
+  <data name="App_Cfg_esports_weeklyChannel" xml:space="preserve"><value>Канал еженедельной публикации</value></data>
+  <data name="App_Cfg_esports_weeklyChannel_Hint" xml:space="preserve"><value>Один канал для всех игр или каждая игра в своём.</value></data>
+  <data name="App_Cfg_esports_weeklyCs" xml:space="preserve"><value>Counter-Strike 2 в еженедельной публикации</value></data>
+  <data name="App_Cfg_esports_weeklyCs_Hint" xml:space="preserve"><value>Матчи команд, за которыми вы следите.</value></data>
+  <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 в еженедельной публикации</value></data>
+  <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчи команд, за которыми вы следите.</value></data>
+  <data name="App_Cfg_OldTeams" xml:space="preserve"><value>Команды, трансляции и каналы игр</value></data>
+  <data name="App_Cfg_OldShop" xml:space="preserve"><value>Роли в магазине</value></data>
+  <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Звуки и блокировки</value></data>
+  <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Настройки каждого участника</value></data>
+  <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одно из значений недопустимо. Ничего не сохранено. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>

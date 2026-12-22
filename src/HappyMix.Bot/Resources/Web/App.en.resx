@@ -905,6 +905,119 @@
   <data name="App_Set_CloseTitle" xml:space="preserve"><value>Close {0}?</value></data>
   <data name="App_Set_CloseType" xml:space="preserve"><value>Type {0} to confirm</value></data>
   <data name="App_Set_DoneClosed" xml:space="preserve"><value>{0} is closed.</value></data>
+  <data name="App_Cfg_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="App_Cfg_Lead" xml:space="preserve"><value>What HappyMix does in this server. Only administrators see this page.</value></data>
+  <data name="App_Cfg_Search" xml:space="preserve"><value>Find a setting</value></data>
+  <data name="App_Cfg_None" xml:space="preserve"><value>No setting matches “{0}”.</value></data>
+  <data name="App_Cfg_NoneBody" xml:space="preserve"><value>Try a shorter word, like “coins” or “channel”.</value></data>
+  <data name="App_Cfg_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="App_Cfg_Reset" xml:space="preserve"><value>Reset to {0}</value></data>
+  <data name="App_Cfg_NeedsParent" xml:space="preserve"><value>Turn on “{0}” first.</value></data>
+  <data name="App_Cfg_Range" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="App_Cfg_On" xml:space="preserve"><value>on</value></data>
+  <data name="App_Cfg_Off" xml:space="preserve"><value>off</value></data>
+  <data name="App_Cfg_NoRoles" xml:space="preserve"><value>everyone</value></data>
+  <data name="App_Cfg_BotDefault" xml:space="preserve"><value>Bot’s default channel</value></data>
+  <data name="App_Cfg_BotDefaultNamed" xml:space="preserve"><value>Bot’s default: #{0}</value></data>
+  <data name="App_Cfg_AnnouncementChannel" xml:space="preserve"><value>Same as each game’s announcements</value></data>
+  <data name="App_Cfg_NoChannel" xml:space="preserve"><value>Not posted</value></data>
+  <data name="App_Cfg_ChannelGone" xml:space="preserve"><value>A channel HappyMix can’t post in</value></data>
+  <data name="App_Cfg_AddRole" xml:space="preserve"><value>Add a role</value></data>
+  <data name="App_Cfg_RemoveRole" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="App_Cfg_LeaveBody" xml:space="preserve"><value>Your changes to the settings will be lost.</value></data>
+  <data name="App_Cfg_WrongNumber" xml:space="preserve"><value>Enter a whole number from {0} to {1}.</value></data>
+  <data name="App_Cfg_Old" xml:space="preserve"><value>Still on the old page</value></data>
+  <data name="App_Cfg_Unit_coins" xml:space="preserve"><value>coins</value></data>
+  <data name="App_Cfg_Unit_messages" xml:space="preserve"><value>messages</value></data>
+  <data name="App_Cfg_Unit_minutes" xml:space="preserve"><value>minutes</value></data>
+  <data name="App_Cfg_Unit_seconds" xml:space="preserve"><value>seconds</value></data>
+  <data name="App_Cfg_Unit_sounds" xml:space="preserve"><value>sounds</value></data>
+  <data name="App_Cfg_Unit_percent" xml:space="preserve"><value>%</value></data>
+  <data name="App_Cfg_Unit_hour" xml:space="preserve"><value>:00</value></data>
+  <data name="App_Cfg_general" xml:space="preserve"><value>General</value></data>
+  <data name="App_Cfg_members" xml:space="preserve"><value>Members</value></data>
+  <data name="App_Cfg_coins" xml:space="preserve"><value>Coins</value></data>
+  <data name="App_Cfg_soundpad" xml:space="preserve"><value>Soundpad</value></data>
+  <data name="App_Cfg_esports" xml:space="preserve"><value>Esports posts</value></data>
+  <data name="App_Cfg_general_channel" xml:space="preserve"><value>Announcement channel</value></data>
+  <data name="App_Cfg_general_channel_Hint" xml:space="preserve"><value>Where matches and server news are posted. A game can have its own channel.</value></data>
+  <data name="App_Cfg_general_timeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="App_Cfg_general_timeZone_Hint" xml:space="preserve"><value>Times on the site and in posts use it.</value></data>
+  <data name="App_Cfg_general_organizers" xml:space="preserve"><value>Who can start groups</value></data>
+  <data name="App_Cfg_general_organizers_Hint" xml:space="preserve"><value>Everyone, until you choose roles. Administrators and people who manage the server always can.</value></data>
+  <data name="App_Cfg_members_regularsOnly" xml:space="preserve"><value>Only regulars on the leaderboard</value></data>
+  <data name="App_Cfg_members_regularsOnly_Hint" xml:space="preserve"><value>Others keep their numbers but aren’t listed.</value></data>
+  <data name="App_Cfg_members_regularsFirst" xml:space="preserve"><value>Regulars first in lists</value></data>
+  <data name="App_Cfg_members_regularsFirst_Hint" xml:space="preserve"><value>Lists of members start with the server’s regulars.</value></data>
+  <data name="App_Cfg_coins_enabled" xml:space="preserve"><value>Members earn coins</value></data>
+  <data name="App_Cfg_coins_enabled_Hint" xml:space="preserve"><value>Coins are earned by talking and writing, and spent on roles, votes and sounds.</value></data>
+  <data name="App_Cfg_coins_voice" xml:space="preserve"><value>Coins for an hour in voice</value></data>
+  <data name="App_Cfg_coins_voice_Hint" xml:space="preserve"><value>A 4-hour evening brings {0} coins.</value></data>
+  <data name="App_Cfg_coins_message" xml:space="preserve"><value>Coins for a message</value></data>
+  <data name="App_Cfg_coins_message_Hint" xml:space="preserve"><value>At most {0} coins a day with the limit below.</value></data>
+  <data name="App_Cfg_coins_messagesPerDay" xml:space="preserve"><value>Paid messages a day</value></data>
+  <data name="App_Cfg_coins_messagesPerDay_Hint" xml:space="preserve"><value>Later messages that day bring nothing.</value></data>
+  <data name="App_Cfg_coins_penaltyChannel" xml:space="preserve"><value>Channel for penalties</value></data>
+  <data name="App_Cfg_coins_penaltyChannel_Hint" xml:space="preserve"><value>Penalties and votes on appeals are posted here.</value></data>
+  <data name="App_Cfg_soundpad_enabled" xml:space="preserve"><value>Soundpad</value></data>
+  <data name="App_Cfg_soundpad_enabled_Hint" xml:space="preserve"><value>Members call the bot into a voice channel and play sounds.</value></data>
+  <data name="App_Cfg_soundpad_callers" xml:space="preserve"><value>Who can call the bot</value></data>
+  <data name="App_Cfg_soundpad_callers_Hint" xml:space="preserve"><value>Into the voice channel they are in.</value></data>
+  <data name="App_Cfg_soundpad_callers_everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Cfg_soundpad_callers_admins" xml:space="preserve"><value>Administrators</value></data>
+  <data name="App_Cfg_soundpad_callPrice" xml:space="preserve"><value>Price of a call</value></data>
+  <data name="App_Cfg_soundpad_callPrice_Hint" xml:space="preserve"><value>0 makes it free. Each sound has its own price.</value></data>
+  <data name="App_Cfg_soundpad_adminsFree" xml:space="preserve"><value>Free for administrators</value></data>
+  <data name="App_Cfg_soundpad_adminsFree_Hint" xml:space="preserve"><value>They play sounds and call the bot without paying.</value></data>
+  <data name="App_Cfg_soundpad_mustBeInChannel" xml:space="preserve"><value>Only people in the channel play sounds</value></data>
+  <data name="App_Cfg_soundpad_mustBeInChannel_Hint" xml:space="preserve"><value>When off, anyone can play sounds from anywhere.</value></data>
+  <data name="App_Cfg_soundpad_moveBusy" xml:space="preserve"><value>Bot can be called away</value></data>
+  <data name="App_Cfg_soundpad_moveBusy_Hint" xml:space="preserve"><value>A call from another channel moves it even while people are with it.</value></data>
+  <data name="App_Cfg_soundpad_stay" xml:space="preserve"><value>Bot stays in the channel</value></data>
+  <data name="App_Cfg_soundpad_stay_Hint" xml:space="preserve"><value>Until someone sends it away. It comes back after a restart.</value></data>
+  <data name="App_Cfg_soundpad_idle" xml:space="preserve"><value>Leaves after silence</value></data>
+  <data name="App_Cfg_soundpad_idle_Hint" xml:space="preserve"><value>Not used when the bot stays in the channel.</value></data>
+  <data name="App_Cfg_soundpad_leaveAlone" xml:space="preserve"><value>Leaves when alone</value></data>
+  <data name="App_Cfg_soundpad_leaveAlone_Hint" xml:space="preserve"><value>As soon as the last person leaves the channel.</value></data>
+  <data name="App_Cfg_soundpad_cooldown" xml:space="preserve"><value>Pause between one person’s sounds</value></data>
+  <data name="App_Cfg_soundpad_cooldown_Hint" xml:space="preserve"><value>0 means no pause.</value></data>
+  <data name="App_Cfg_soundpad_perMinute" xml:space="preserve"><value>Sounds a minute for everyone</value></data>
+  <data name="App_Cfg_soundpad_perMinute_Hint" xml:space="preserve"><value>0 means no limit.</value></data>
+  <data name="App_Cfg_soundpad_length" xml:space="preserve"><value>Longest sound</value></data>
+  <data name="App_Cfg_soundpad_length_Hint" xml:space="preserve"><value>Longer sounds are cut when they are added.</value></data>
+  <data name="App_Cfg_soundpad_queue" xml:space="preserve"><value>Sounds waiting in line</value></data>
+  <data name="App_Cfg_soundpad_queue_Hint" xml:space="preserve"><value>When the line is full, new sounds aren’t taken.</value></data>
+  <data name="App_Cfg_soundpad_volume" xml:space="preserve"><value>Volume of all sounds</value></data>
+  <data name="App_Cfg_soundpad_volume_Hint" xml:space="preserve"><value>100% plays them as they are.</value></data>
+  <data name="App_Cfg_esports_schedule" xml:space="preserve"><value>Match schedule</value></data>
+  <data name="App_Cfg_esports_schedule_Hint" xml:space="preserve"><value>A post when a match of a followed team is set.</value></data>
+  <data name="App_Cfg_esports_reminders" xml:space="preserve"><value>Reminders before a match</value></data>
+  <data name="App_Cfg_esports_reminders_Hint" xml:space="preserve"><value>A post shortly before the start.</value></data>
+  <data name="App_Cfg_esports_lead" xml:space="preserve"><value>How long before</value></data>
+  <data name="App_Cfg_esports_lead_Hint" xml:space="preserve"><value>A match at 20:00 is announced at {0}.</value></data>
+  <data name="App_Cfg_esports_starts" xml:space="preserve"><value>Match started</value></data>
+  <data name="App_Cfg_esports_starts_Hint" xml:space="preserve"><value>A post with streams when it goes live.</value></data>
+  <data name="App_Cfg_esports_maps" xml:space="preserve"><value>Map results</value></data>
+  <data name="App_Cfg_esports_maps_Hint" xml:space="preserve"><value>A post after each map or game of a series.</value></data>
+  <data name="App_Cfg_esports_results" xml:space="preserve"><value>Match results</value></data>
+  <data name="App_Cfg_esports_results_Hint" xml:space="preserve"><value>A post with the final score.</value></data>
+  <data name="App_Cfg_esports_weekly" xml:space="preserve"><value>Matches of the week</value></data>
+  <data name="App_Cfg_esports_weekly_Hint" xml:space="preserve"><value>One post with the whole week, on the first day of the week.</value></data>
+  <data name="App_Cfg_esports_weekStart" xml:space="preserve"><value>Week starts on</value></data>
+  <data name="App_Cfg_esports_weekStart_Hint" xml:space="preserve"><value>Also used on the Esports page.</value></data>
+  <data name="App_Cfg_esports_weeklyHour" xml:space="preserve"><value>Time of the weekly post</value></data>
+  <data name="App_Cfg_esports_weeklyHour_Hint" xml:space="preserve"><value>In the server’s time zone.</value></data>
+  <data name="App_Cfg_esports_weeklyChannel" xml:space="preserve"><value>Channel of the weekly post</value></data>
+  <data name="App_Cfg_esports_weeklyChannel_Hint" xml:space="preserve"><value>One channel for all games, or each game in its own.</value></data>
+  <data name="App_Cfg_esports_weeklyCs" xml:space="preserve"><value>Counter-Strike 2 in the weekly post</value></data>
+  <data name="App_Cfg_esports_weeklyCs_Hint" xml:space="preserve"><value>Matches of the followed teams.</value></data>
+  <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 in the weekly post</value></data>
+  <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Matches of the followed teams.</value></data>
+  <data name="App_Cfg_OldTeams" xml:space="preserve"><value>Teams, streams and game channels</value></data>
+  <data name="App_Cfg_OldShop" xml:space="preserve"><value>Roles in the shop</value></data>
+  <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Sounds and bans</value></data>
+  <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Settings of each member</value></data>
+  <data name="App_Cfg_Invalid" xml:space="preserve"><value>One of the values isn’t allowed. Nothing was saved. Reload the page and try again.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>
