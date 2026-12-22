@@ -2907,6 +2907,16 @@
   <data name="App_Help_Optional" xml:space="preserve"><value>Необязательно</value></data>
   <data name="App_Help_NoOptions" xml:space="preserve"><value>Ничего заполнять не нужно.</value></data>
   <data name="App_Apr_Changes" xml:space="preserve"><value>Что изменится</value></data>
+  <data name="App_Snd_Cut" xml:space="preserve"><value>Часть, которую играть</value></data>
+  <data name="App_Snd_CutStart" xml:space="preserve"><value>Начало части</value></data>
+  <data name="App_Snd_CutEnd" xml:space="preserve"><value>Конец части</value></data>
+  <data name="App_Snd_CutListen" xml:space="preserve"><value>Прослушать</value></data>
+  <data name="App_Snd_CutStop" xml:space="preserve"><value>Остановить</value></data>
+  <data name="App_Snd_CutHint" xml:space="preserve"><value>Перетаскивайте края или саму часть. Не больше {0} с.</value></data>
+  <data name="App_Snd_CutTimes" xml:space="preserve"><value>{0}–{1} с, длится {2} с</value></data>
+  <data name="App_Snd_CutNoPreview" xml:space="preserve"><value>Этот файл не удаётся показать здесь. Он всё равно будет добавлен, обрезанным до первых {0} с.</value></data>
+  <data name="App_Snd_CutUnknown" xml:space="preserve"><value>Этот звук не удаётся показать здесь, поэтому обрезать его нельзя.</value></data>
+  <data name="App_Snd_CutOpen" xml:space="preserve"><value>Обрезать</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

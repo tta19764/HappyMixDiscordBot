@@ -50,6 +50,20 @@ public sealed class SoundsAndMembersTests
     }
 
     [Fact]
+    public async Task OnlyTheChosenPartOfASoundIsKept()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Admin);
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsync(Sounds, Form([1], null, ("cutStart", "3000"), ("cutEnd", "8000")))).StatusCode);
+        var sound = Assert.Single((await ListAsync(client)).Sounds);
+        Assert.Equal(5000, sound.DurationMs);
+
+        Assert.Equal(HttpStatusCode.OK, (await client.PutAsync($"{Sounds}/{sound.Id}", Form(null, null, ("name", "Horn"), ("cutStart", "1000"), ("cutEnd", "3000")))).StatusCode);
+        Assert.Equal(2000, Assert.Single((await ListAsync(client)).Sounds).DurationMs);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsync($"{Sounds}/{sound.Id}", Form(null, null, ("name", "Horn"), ("cutStart", "-1")))).StatusCode);
+    }
+
+    [Fact]
     public async Task WrongFilesAndValuesAreRefused()
     {
         await using var fixture = await CreateAsync();

@@ -10443,6 +10443,8 @@ export type AddSoundData = {
         Volume?: number;
         Emoji?: string;
         Picture?: IFormFile;
+        CutStart?: number;
+        CutEnd?: number;
     };
     path: {
         guildId: string;
@@ -10523,6 +10525,8 @@ export type SaveSoundData = {
         Enabled?: boolean;
         Emoji?: string;
         Picture?: IFormFile;
+        CutStart?: number;
+        CutEnd?: number;
         RemovePicture?: boolean;
     };
     path: {

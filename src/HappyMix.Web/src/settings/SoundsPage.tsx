@@ -20,6 +20,8 @@ import { useText } from '@/lib/useText';
 import { BackLink, Empty, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { usePlayer } from '@/soundpad/usePlayer';
+import { CutEditor } from './CutEditor';
+import { cutFields } from './cut';
 import { EmojiPicker } from './EmojiPicker';
 
 const refresh = [['settings'], ['home']];
@@ -154,6 +156,8 @@ function SoundSheet({
   const [picture, setPicture] = useState<File>();
   const [removePicture, setRemovePicture] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [cutting, setCutting] = useState(false);
+  const [cut, setCut] = useState<ReturnType<typeof cutFields>>();
   const priceOk = /^\d{1,6}$/.test(price) && Number(price) <= 100_000;
   const fields = {
     Name: name.trim() || undefined,
@@ -161,6 +165,7 @@ function SoundSheet({
     Volume: volume,
     Emoji: emoji || undefined,
     Picture: picture,
+    ...cut,
   };
   const save = useChange({
     send: () =>
@@ -230,13 +235,20 @@ function SoundSheet({
           <FilePick
             label={t('Snd_File')}
             hint={t('Snd_FileHint', maxSeconds)}
-            accept="audio/*,video/*,.ogg,.mp3,.wav,.m4a,.webm"
+            accept="audio/*,video/*,.ogg,.mp3,.wav,.m4a,.webm,.mp4,.mov"
             most={8}
             file={file}
             onChange={(next) => {
               setFile(next);
               if (next && !name) setName(next.name.replace(/\.[^.]+$/, '').slice(0, 40));
             }}
+          />
+        )}
+        {file && (
+          <CutEditor
+            source={file}
+            most={maxSeconds}
+            onChange={(part, length) => setCut(part && cutFields(part, length))}
           />
         )}
         <Field label={t('Snd_Name')}>
@@ -265,6 +277,19 @@ function SoundSheet({
             className="h-10 w-full accent-brand"
           />
         </Field>
+        {sound &&
+          (cutting ? (
+            <CutEditor
+              source={`/api/v1/servers/${server.id}/soundpad/sounds/${sound.id}/audio`}
+              most={maxSeconds}
+              onChange={(part, length) => setCut(part && cutFields(part, length))}
+            />
+          ) : (
+            <Button className="w-full" onClick={() => setCutting(true)}>
+              <Icon name="cut" />
+              {t('Snd_CutOpen')}
+            </Button>
+          ))}
         <EmojiPicker value={emoji} onChange={setEmoji} own={emojis} />
         <FilePick
           label={t('Snd_Picture')}

@@ -14999,6 +14999,18 @@
                   },
                   "Picture": {
                     "$ref": "#/components/schemas/IFormFile"
+                  },
+                  "CutStart": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "CutEnd": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
                   }
                 }
               }
@@ -15119,6 +15131,18 @@
                   },
                   "Picture": {
                     "$ref": "#/components/schemas/IFormFile"
+                  },
+                  "CutStart": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "CutEnd": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                    "format": "int32"
                   },
                   "RemovePicture": {
                     "type": "boolean"

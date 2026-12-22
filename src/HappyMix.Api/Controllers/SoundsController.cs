@@ -22,6 +22,9 @@ public sealed class NewSound
     [Range(SoundpadRules.MinVolume, SoundpadRules.MaxVolume)] public int Volume { get; init; } = 100;
     [StringLength(SoundpadRules.MaxEmojiLength)] public string? Emoji { get; init; }
     public IFormFile? Picture { get; init; }
+    /// <summary>The part to keep, in milliseconds; an end of 0 keeps everything after the start.</summary>
+    [Range(0, int.MaxValue)] public int CutStart { get; init; }
+    [Range(0, int.MaxValue)] public int CutEnd { get; init; }
 }
 
 public sealed class SoundEdit
@@ -32,6 +35,9 @@ public sealed class SoundEdit
     public bool Enabled { get; init; }
     [StringLength(SoundpadRules.MaxEmojiLength)] public string? Emoji { get; init; }
     public IFormFile? Picture { get; init; }
+    /// <summary>The part to keep, in milliseconds; an end of 0 keeps everything after the start.</summary>
+    [Range(0, int.MaxValue)] public int CutStart { get; init; }
+    [Range(0, int.MaxValue)] public int CutEnd { get; init; }
     public bool RemovePicture { get; init; }
 }
 
@@ -64,7 +70,7 @@ public sealed class SoundsController(ISender sender, IDashboardDiscord discord, 
             return Refused(problem);
         string name = string.IsNullOrWhiteSpace(input.Name) ? Path.GetFileNameWithoutExtension(input.File.FileName) : input.Name;
         return Answer(await sender.Send(new AddSoundCommand(guildId, name, input.Price, input.Volume, (await ReadAsync(input.File, cancellationToken))!, UserId, input.Emoji,
-            await ReadAsync(input.Picture, cancellationToken)), cancellationToken));
+            await ReadAsync(input.Picture, cancellationToken), SoundCut.From(input.CutStart, input.CutEnd)), cancellationToken));
     }
 
     [HttpPut("sounds/{soundId:guid}", Name = "saveSound")]
@@ -74,7 +80,7 @@ public sealed class SoundsController(ISender sender, IDashboardDiscord discord, 
     public async Task<ActionResult<Sound>> Save(ulong guildId, Guid soundId, [FromForm] SoundEdit input, CancellationToken cancellationToken) =>
         Problem(input.Emoji, input.Picture) is { } problem ? Refused(problem)
             : Answer(await sender.Send(new UpdateSoundCommand(guildId, soundId, input.Name, input.Price, input.Volume, input.Enabled, input.Emoji,
-                await ReadAsync(input.Picture, cancellationToken), input.RemovePicture), cancellationToken));
+                await ReadAsync(input.Picture, cancellationToken), input.RemovePicture, SoundCut.From(input.CutStart, input.CutEnd)), cancellationToken));
 
     [HttpDelete("sounds/{soundId:guid}", Name = "deleteSound")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

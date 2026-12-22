@@ -276,14 +276,14 @@ public sealed class SoundpadTests
 
         public Task<bool> AvailableAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
 
-        /// <summary>A file starting with 0 isn't audio; anything else becomes 9 followed by its bytes, 1.5 seconds long.</summary>
+        /// <summary>A file starting with 0 isn't audio; anything else becomes 9 followed by its bytes, as long as the cut or 1.5 seconds.</summary>
         public SoundCut? LastCut { get; private set; }
 
         public Task<ConvertedSound?> ConvertAsync(byte[] file, int maxSeconds, SoundCut? cut = null, CancellationToken cancellationToken = default)
         {
             LastMaxSeconds = maxSeconds;
             LastCut = cut;
-            return Task.FromResult(file[0] == 0 ? null : new ConvertedSound([9, .. file], 1500));
+            return Task.FromResult(file[0] == 0 ? null : new ConvertedSound([9, .. file], cut is { EndMs: > 0 } ? cut.EndMs - cut.StartMs : 1500));
         }
 
         public Task<byte[]> DecodeAsync(byte[] audio, CancellationToken cancellationToken = default) => Task.FromResult(audio);
