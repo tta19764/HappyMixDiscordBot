@@ -32,5 +32,7 @@ test('the sign-in page works in three languages', async ({ page }) => {
   await page.getByRole('button', { name: 'Українська' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
   await expect(page.getByRole('button', { name: 'Українська' })).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByRole('button', { name: 'English' })).not.toHaveCSS('font-weight', '600');
+  await page.waitForTimeout(process.env.SHOTS ? 400 : 0);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/login-${test.info().project.name}.png` });
 });

@@ -64,7 +64,7 @@ form { display: grid; gap: 1rem; }
   background: var(--surface); color: var(--muted); font: inherit; font-size: 0.8125rem; cursor: pointer; transition: background-color 120ms;
 }
 .languages button:hover { background: var(--hover); color: var(--text); }
-.languages [aria-current] { border-color: var(--text); color: var(--text); font-weight: 600; }
+.languages [aria-current="true"] { border-color: var(--text); color: var(--text); font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
   .login { animation: arrive 220ms ease-out; }
