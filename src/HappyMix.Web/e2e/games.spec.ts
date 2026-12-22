@@ -21,6 +21,24 @@ test('games are found, marked and removed, and a removal can be undone', async (
   expect(await fits(page)).toBe(true);
 });
 
+test('a game stays in its place when it is marked, until the order is chosen again', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/my-games`);
+  const main = page.getByRole('main');
+  const names = main.locator('li h2');
+  await expect(names.first()).toBeVisible();
+  const before = await names.allTextContents();
+  const marks = main.locator('li', { has: page.getByRole('heading', { name: before[0] ?? '', exact: true }) });
+  await marks.getByRole('button', { name: 'No', exact: true }).click();
+  await expect(marks.getByRole('button', { name: 'No', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await names.allTextContents()).toEqual(before);
+  await page.reload();
+  await expect(names.first()).toBeVisible();
+  await expect(names.first()).not.toHaveText(before[0] ?? '');
+  await marks.getByRole('button', { name: 'Want' }).click();
+  await expect(marks.getByRole('button', { name: 'Want' })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('a game can be added by its name', async ({ page }) => {
   await signIn(page);
   await page.goto(`${app}/my-games`);

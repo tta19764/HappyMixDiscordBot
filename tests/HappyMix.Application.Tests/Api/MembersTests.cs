@@ -3,6 +3,7 @@ using HappyMix.Api;
 using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Live;
 using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Home;
@@ -24,6 +25,26 @@ public sealed class MembersTests
         Assert.Equal((Member, PresenceState.Online), (page.Members[0].UserId, page.Members[0].Presence));
         Assert.True(page.Members.Single(member => member.UserId == Admin).Administrator);
         Assert.DoesNotContain(page.Members, member => member.UserId == Outsider);
+    }
+
+    [Fact]
+    public async Task ACardHasTheMostPlayedGameUnlessItIsKeptPrivateAndRecentActivity()
+    {
+        await using var fixture = await CreateAsync();
+        var played = fixture.Services.GetRequiredService<ILeaderboardStore>();
+        var now = DateTimeOffset.UtcNow;
+        foreach (ulong user in new[] { Member, Organizer })
+        {
+            await played.AddGameTimeAsync(user, "Dota 2", now.AddDays(-90), now.AddDays(-90).AddHours(3));
+            await played.AddGameTimeAsync(user, "Rust", now.AddDays(-1), now.AddDays(-1).AddHours(1));
+        }
+        await fixture.Services.GetRequiredService<IPlayTimelineStore>().SaveSettingsAsync(new PlaySettings(Organizer, Share: false));
+        await fixture.Services.GetRequiredService<IActivityStore>().AddMessageAsync(Server, Member, 50, now);
+
+        var members = (await GetAsync<ServerMembers>(await fixture.SignInAsync(Admin), "members")).Members;
+        var one = members.Single(member => member.UserId == Member);
+        Assert.Equal(("Dota 2", 10800, 1), (one.Favorite!.Name, one.Favorite.Seconds, one.Messages));
+        Assert.Null(members.Single(member => member.UserId == Organizer).Favorite);
     }
 
     [Fact]

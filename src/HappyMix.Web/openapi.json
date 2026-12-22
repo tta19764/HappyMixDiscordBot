@@ -12163,6 +12163,29 @@
           }
         }
       },
+      "FavoriteGame": {
+        "required": [
+          "name",
+          "imageUrl",
+          "seconds"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "GameMark": {
         "required": [
           "mark"
@@ -19317,7 +19340,13 @@
           "titles",
           "game",
           "voice",
-          "presence"
+          "presence",
+          "favorite",
+          "voiceSeconds",
+          "messages",
+          "dota",
+          "cs2",
+          "lol"
         ],
         "type": "object",
         "properties": {
@@ -19359,18 +19388,71 @@
           },
           "presence": {
             "$ref": "#/components/schemas/PresenceState"
+          },
+          "favorite": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FavoriteGame"
+              }
+            ]
+          },
+          "voiceSeconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dota": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeDota"
+              }
+            ]
+          },
+          "cs2": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeCs2"
+              }
+            ]
+          },
+          "lol": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HomeLol"
+              }
+            ]
           }
         }
       },
       "ServerMembers": {
         "required": [
           "readsPresence",
+          "days",
           "members"
         ],
         "type": "object",
         "properties": {
           "readsPresence": {
             "type": "boolean"
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
           },
           "members": {
             "type": "array",

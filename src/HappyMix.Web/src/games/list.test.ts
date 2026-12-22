@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { MyGame } from '@/api/generated';
-import { pick } from './list';
+import { pick, places } from './list';
 
 const game = (name: string, preference: MyGame['preference'], playedMinutes = 0, recentMinutes = 0): MyGame => ({
   key: name,
@@ -28,6 +28,18 @@ test('wanted games come first, and each order has its own', () => {
   expect(names('all', '', 'hours')).toEqual(['Rust', 'Dota 2', 'Factorio', 'Portal']);
   expect(names('all', '', 'recent')[0]).toBe('Dota 2');
   expect(names('all', '', 'name')).toEqual(['Dota 2', 'Factorio', 'Portal', 'Rust']);
+});
+
+test('a game marked since the list was put in order stays where it was', () => {
+  const placed = places(games);
+  const marked = games.map((game) => (game.name === 'Portal' ? { ...game, preference: 'wont' as const } : game));
+  expect(pick(marked, 'all', '', 'mark', placed).map(({ name }) => name)).toEqual(names('all', '', 'mark'));
+  const wanted = pick(marked, 'want', '', 'mark', placed);
+  expect(wanted.map(({ name, preference }) => [name, preference])).toEqual([
+    ['Factorio', 'want'],
+    ['Portal', 'wont'],
+  ]);
+  expect(pick(marked, 'want', '', 'mark').map(({ name }) => name)).toEqual(['Factorio']);
 });
 
 test('a mark and a part of the name narrow the list', () => {

@@ -3,8 +3,10 @@ import { useState } from 'react';
 import { PageHead, Tabs } from '@/admin/parts';
 import type { MembersGame, PresenceState, ServerMember, ServerMembers } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
+import { RankPicture, RiotNotice, rankName, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Badge, Card, LinkButton } from '@/components/ui';
+import { GamePicture } from '@/games/GamePicture';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useDebounced } from '@/lib/useDebounced';
@@ -109,11 +111,12 @@ function MemberList({ page }: { page: ServerMembers }) {
         <ul className={grid}>
           {found.map((member) => (
             <li key={member.userId} className="flex min-w-0">
-              <MemberTile member={member} presence={page.readsPresence} />
+              <MemberTile member={member} presence={page.readsPresence} days={page.days} />
             </li>
           ))}
         </ul>
       )}
+      {found.some((member) => rankPictures('lol', member).length > 0) && <RiotNotice />}
     </>
   );
 }
@@ -125,9 +128,15 @@ const dots: Record<PresenceState, string> = {
   offline: 'bg-border-strong',
 };
 
-function MemberTile({ member, presence }: { member: ServerMember; presence: boolean }) {
+function MemberTile({ member, presence, days }: { member: ServerMember; presence: boolean; days: number }) {
   const t = useText();
-  const { session, person } = useServer();
+  const { session, person, format } = useServer();
+  const { favorite, voiceSeconds, messages } = member;
+  const ranks = (['dota', 'cs2', 'lol'] as const).filter((game) => rankPictures(game, member).length > 0);
+  const active = [
+    voiceSeconds >= 60 && t('Ppl_VoiceTime', format.played(voiceSeconds / 60)),
+    messages > 0 && t.count('Ppl_Messages', messages),
+  ].filter(Boolean);
   const { name, avatarUrl } = person(member.userId);
   return (
     <PersonButton
@@ -160,6 +169,32 @@ function MemberTile({ member, presence }: { member: ServerMember; presence: bool
       ) : (
         <span className="text-small text-text-subtle">{t('Ppl_NeverInVoice')}</span>
       )}
+      {favorite && (
+        <span className="flex w-full items-center gap-3 rounded-control bg-surface-2 p-2">
+          <GamePicture url={favorite.imageUrl} className="w-24 rounded-control bg-surface" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-caption text-text-subtle">{t('Ppl_MostPlayed')}</span>
+            <span className="block truncate text-small font-medium">{favorite.name}</span>
+            <span className="block text-caption text-text-muted">{format.played(favorite.seconds / 60)}</span>
+          </span>
+        </span>
+      )}
+      {ranks.length > 0 && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-small">
+          {ranks.map((game) => (
+            <li key={game} className="flex items-center gap-2">
+              <RankPicture pictures={rankPictures(game, member)} className="size-7" />
+              <span>
+                <span className="sr-only">{t(`Item_${game}` as TextKey)}: </span>
+                {rankName(t, format, game, member)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <span className="mt-auto w-full border-t border-border pt-3 text-caption text-text-subtle">
+        {active.length > 0 ? `${t('Ppl_Days', days)}: ${active.join(' · ')}` : t('Ppl_QuietDays', days)}
+      </span>
     </PersonButton>
   );
 }

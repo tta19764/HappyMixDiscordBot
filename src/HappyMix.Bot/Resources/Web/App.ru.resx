@@ -1893,7 +1893,6 @@
   <data name="App_Mg_NotPlayed" xml:space="preserve"><value>Ещё не играли</value></data>
   <data name="App_Mg_ByHand" xml:space="preserve"><value>Добавлено вручную</value></data>
   <data name="App_Mg_Mark" xml:space="preserve"><value>Хотите играть в {0}?</value></data>
-  <data name="App_Mg_Marked" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="App_Mg_Remove" xml:space="preserve"><value>Убрать {0} из списка</value></data>
   <data name="App_Mg_Removed" xml:space="preserve"><value>{0} больше нет в вашем списке.</value></data>
   <data name="App_Mg_More" xml:space="preserve"><value>Показать ещё</value></data>
@@ -2098,6 +2097,14 @@
   <data name="App_Inv_PickTab" xml:space="preserve"><value>На вкладках CS2 и Dota 2 есть фильтры по типу, редкости, герою и не только.</value></data>
   <data name="App_Inv_AllOf" xml:space="preserve"><value>Показать все {0}</value></data>
   <data name="App_Inv_Fewer" xml:space="preserve"><value>Показать меньше</value></data>
+  <data name="App_Ppl_MostPlayed" xml:space="preserve"><value>Больше всего играет</value></data>
+  <data name="App_Ppl_Days" xml:space="preserve"><value>Последние {0} дней</value></data>
+  <data name="App_Ppl_VoiceTime" xml:space="preserve"><value>{0} в голосовых</value></data>
+  <data name="App_Ppl_QuietDays" xml:space="preserve"><value>Не было активности последние {0} дней</value></data>
+  <data name="App_Ppl_Messages_one" xml:space="preserve"><value>{0} сообщение</value></data>
+  <data name="App_Ppl_Messages_few" xml:space="preserve"><value>{0} сообщения</value></data>
+  <data name="App_Ppl_Messages_many" xml:space="preserve"><value>{0} сообщений</value></data>
+  <data name="App_Ppl_Messages_other" xml:space="preserve"><value>{0} сообщения</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

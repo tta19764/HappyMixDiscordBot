@@ -21,7 +21,7 @@ import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { GamePicture } from './GamePicture';
-import { marks, pick, type Sort, sorts } from './list';
+import { marks, pick, places, type Sort, sorts } from './list';
 
 const markNames = { want: 'Grp_Want', can: 'Grp_Can', wont: 'Grp_Wont' } as const;
 const pressed: Record<GamePreference, string> = {
@@ -49,6 +49,8 @@ function List({ list }: { list: MyGameList }) {
   const [sort, setSort] = useState<Sort>('mark');
   const [text, setText] = useState('');
   const [shown, setShown] = useState(page);
+  const [placed, setPlaced] = useState(() => places(list.games));
+  const reorder = () => setPlaced(places(list.games));
   const [adding, setAdding] = useState(false);
   const path = { guildId: server.id };
   const send = (key: string, preference: GamePreference) =>
@@ -61,12 +63,6 @@ function List({ list }: { list: MyGameList }) {
         ...all,
         games: all.games.map((item) => (item.key === game.key ? { ...item, preference } : item)),
       })),
-    // Under a filter the game leaves the page, so it says where it went.
-    done: mark === 'all' ? undefined : ({ game, preference }) => t('Mg_Marked', game.name, t(markNames[preference])),
-    undo:
-      ({ game }) =>
-      () =>
-        send(game.key, game.preference),
   });
   const remove = useChange<MyGame>({
     refresh: touched,
@@ -86,7 +82,7 @@ function List({ list }: { list: MyGameList }) {
       toast.success(t('Mg_Imported', data.added, data.updated));
     },
   });
-  const found = pick(list.games, mark, text, sort);
+  const found = pick(list.games, mark, text, sort, placed);
   const add = (
     <Button variant="primary" onClick={() => setAdding(true)}>
       <Icon name="plus" />
@@ -130,6 +126,7 @@ function List({ list }: { list: MyGameList }) {
               value={mark}
               onChange={(next) => {
                 setMark(next);
+                reorder();
                 setShown(page);
               }}
               options={(['all', ...marks] as const).map((value) => ({
@@ -150,6 +147,7 @@ function List({ list }: { list: MyGameList }) {
                 value={text}
                 onChange={(event) => {
                   setText(event.target.value);
+                  reorder();
                   setShown(page);
                 }}
                 aria-label={t('Ppl_FindGame')}
@@ -158,7 +156,10 @@ function List({ list }: { list: MyGameList }) {
               />
               <select
                 value={sort}
-                onChange={(event) => setSort(event.target.value as Sort)}
+                onChange={(event) => {
+                  setSort(event.target.value as Sort);
+                  reorder();
+                }}
                 aria-label={t('Mg_Sort')}
                 className={cn(inputClass, 'w-auto max-w-44 shrink-0')}
               >

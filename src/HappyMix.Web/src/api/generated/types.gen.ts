@@ -222,6 +222,12 @@ export type ExtraVotes = {
     extra: number;
 };
 
+export type FavoriteGame = {
+    name: string;
+    imageUrl: null | string;
+    seconds: number;
+};
+
 export type GameMark = {
     mark: GamePreference;
 };
@@ -1841,10 +1847,17 @@ export type ServerMember = {
     game: null | MemberCardGame;
     voice: null | MemberCardVoice;
     presence: PresenceState;
+    favorite: null | FavoriteGame;
+    voiceSeconds: number;
+    messages: number;
+    dota: null | HomeDota;
+    cs2: null | HomeCs2;
+    lol: null | HomeLol;
 };
 
 export type ServerMembers = {
     readsPresence: boolean;
+    days: number;
     members: Array<ServerMember>;
 };
 

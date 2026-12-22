@@ -23,6 +23,8 @@ public interface IPlayTimelineStore
 {
     /// <summary>The member's settings; the defaults when they never changed them.</summary>
     Task<PlaySettings> GetSettingsAsync(ulong userId);
+    /// <summary>Members who chose not to show what they play.</summary>
+    Task<IReadOnlySet<ulong>> ListNotSharingAsync();
     Task SaveSettingsAsync(PlaySettings settings);
     Task<PlayingNow?> GetNowAsync(ulong userId);
     /// <summary>Everyone playing now, or only these members.</summary>
