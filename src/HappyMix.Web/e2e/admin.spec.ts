@@ -147,12 +147,16 @@ test('the account stays at the bottom of the screen on a low window', async ({ p
   const menu = page.getByRole('navigation', { name: 'Menu' });
   const account = menu.getByRole('button', { name: 'Account' });
   await expect(account).toBeInViewport({ ratio: 1 });
-  const top = async () => (await account.boundingBox())?.y;
-  const before = await top();
+  // The row grows a little when the coins load, so its lower edge is what stays.
+  const gap = async () => {
+    const box = await account.boundingBox();
+    return box ? 520 - box.y - box.height : Number.NaN;
+  };
+  expect(await gap()).toBeLessThan(24);
   await menu.getByRole('link', { name: 'Help' }).scrollIntoViewIfNeeded();
   await page.mouse.move(900, 300);
   await page.mouse.wheel(0, 2000);
   await expect(account).toBeInViewport({ ratio: 1 });
-  expect(await top()).toBe(before);
+  expect(await gap()).toBeLessThan(24);
   await shot(page, 'sidebar');
 });
