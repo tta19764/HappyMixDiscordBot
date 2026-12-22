@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 141 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 154 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -179,19 +179,19 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/games/{guildId}/steam/return` | GET | `DashboardMyGames.SteamSignInReturn` | `stays: returns to the page it started from` |
 | [x] | `/games/{guildId}/steam/signin` | GET | `DashboardMyGames.SteamSignIn` | `stays: `?app=true` from the new site` |
 | [x] | `/games/{guildId}/steam/unlink` | POST | `DashboardMyGames.UnlinkSteam` | ``DELETE me/game-accounts/steam/{id}` of the last one` |
-| [ ] | `/inventory/{guildId}` | GET | `DashboardInventory.Inventory` |  |
-| [ ] | `/inventory/{guildId}/accounts` | GET | `DashboardInventory.InventoryAccounts` |  |
-| [ ] | `/inventory/{guildId}/alerts/{game?}` | GET | `DashboardInventory.InventoryAlerts` |  |
-| [ ] | `/inventory/{guildId}/board` | GET | `DashboardInventory.InventoryBoard` |  |
-| [ ] | `/inventory/{guildId}/currency` | POST | `DashboardInventory.InventoryCurrency` |  |
-| [ ] | `/inventory/{guildId}/items/{game?}` | GET | `DashboardInventory.InventoryItems` |  |
-| [ ] | `/inventory/{guildId}/queue` | GET | `DashboardInventory.InventoryQueue` |  |
-| [ ] | `/inventory/{guildId}/share` | POST | `DashboardInventory.ShareInventory` |  |
-| [ ] | `/inventory/{guildId}/watch` | POST | `DashboardInventory.WatchPrice` |  |
-| [ ] | `/inventory/{guildId}/watch/remove` | POST | `DashboardInventory.RemovePriceWatch` |  |
-| [ ] | `/inventory/{guildId}/{memberId:long}` | GET | `DashboardInventory.MemberInventory` |  |
-| [ ] | `/inventory/{guildId}/{memberId:long}/accounts` | GET | `DashboardInventory.MemberInventoryAccounts` |  |
-| [ ] | `/inventory/{guildId}/{memberId:long}/items/{game?}` | GET | `DashboardInventory.MemberInventoryItems` |  |
+| [x] | `/inventory/{guildId}` | GET | `DashboardInventory.Inventory` | `/app/servers/{id}/inventory` |
+| [x] | `/inventory/{guildId}/accounts` | GET | `DashboardInventory.InventoryAccounts` | `/app/servers/{id}/inventory/accounts` |
+| [x] | `/inventory/{guildId}/alerts/{game?}` | GET | `DashboardInventory.InventoryAlerts` | `/app/servers/{id}/inventory/alerts` |
+| [x] | `/inventory/{guildId}/board` | GET | `DashboardInventory.InventoryBoard` | `/app/servers/{id}/inventory/board` |
+| [x] | `/inventory/{guildId}/currency` | POST | `DashboardInventory.InventoryCurrency` | `PUT inventory/currency` |
+| [x] | `/inventory/{guildId}/items/{game?}` | GET | `DashboardInventory.InventoryItems` | `/app/servers/{id}/inventory/items`, `cs2`, `dota2` |
+| [x] | `/inventory/{guildId}/queue` | GET | `DashboardInventory.InventoryQueue` | `/app/servers/{id}/inventory/accounts` |
+| [x] | `/inventory/{guildId}/share` | POST | `DashboardInventory.ShareInventory` | `PUT inventory/sharing` |
+| [x] | `/inventory/{guildId}/watch` | POST | `DashboardInventory.WatchPrice` | `PUT inventory/alerts` |
+| [x] | `/inventory/{guildId}/watch/remove` | POST | `DashboardInventory.RemovePriceWatch` | `DELETE inventory/alerts/{alertId}` |
+| [x] | `/inventory/{guildId}/{memberId:long}` | GET | `DashboardInventory.MemberInventory` | `/app/servers/{id}/people/{memberId}/inventory` |
+| [x] | `/inventory/{guildId}/{memberId:long}/accounts` | GET | `DashboardInventory.MemberInventoryAccounts` | `/app/servers/{id}/people/{memberId}/inventory` |
+| [x] | `/inventory/{guildId}/{memberId:long}/items/{game?}` | GET | `DashboardInventory.MemberInventoryItems` | `/app/servers/{id}/people/{memberId}/inventory/items`, `cs2`, `dota2` |
 | [x] | `/links/{guildId}` | GET | `DashboardLinks.LinksMoved` | `/app/servers/{id}/me/accounts` |
 | [ ] | `/links/{guildId}/approve/{requestId:guid}` | GET | `DashboardLinks.ApproveLink` |  |
 | [ ] | `/links/{guildId}/approve/{requestId:guid}` | POST | `DashboardLinks.ConfirmLink` |  |

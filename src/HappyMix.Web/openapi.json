@@ -5053,6 +5053,690 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/inventory": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getInventory",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "member",
+            "in": "query",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": [
+                "null",
+                "string"
+              ],
+              "items": {
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventorySummary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/items": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getInventoryItems",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "member",
+            "in": "query",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": [
+                "null",
+                "string"
+              ],
+              "items": {
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "game",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InventoryGame"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ItemState"
+            }
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "schema": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ItemOrder"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/market": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getMarketItems",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "game",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InventoryGame"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ItemState"
+            }
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "schema": {
+              "maximum": 1000000000,
+              "minimum": 0,
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ItemOrder"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/alerts": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getItemAlerts",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemAlerts"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "saveItemAlert",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewItemAlert"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewItemAlert"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewItemAlert"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/alerts/{id}": {
+      "delete": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "removeItemAlert",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/alerts/{id}/restore": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "restoreItemAlert",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/sharing": {
+      "put": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "shareInventory",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventorySharing"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventorySharing"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventorySharing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/currency": {
+      "put": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "saveCurrency",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyChoice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyChoice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurrencyChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/board": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getInventoryBoard",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryBoard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/queue": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getInventoryQueue",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "mine",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryLine"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/logs": {
       "get": {
         "tags": [
@@ -10583,6 +11267,41 @@
   },
   "components": {
     "schemas": {
+      "AccountCheck": {
+        "required": [
+          "game",
+          "status",
+          "items",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/InventoryStatus"
+              }
+            ]
+          },
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "checkedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "AccountLink": {
         "required": [
           "primaryId",
@@ -11171,6 +11890,17 @@
           "skipped": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "CurrencyChoice": {
+        "required": [
+          "currency"
+        ],
+        "type": "object",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/InventoryCurrency"
           }
         }
       },
@@ -14169,6 +14899,28 @@
         "type": "string",
         "format": "binary"
       },
+      "InventoryBoard": {
+        "required": [
+          "money",
+          "shares",
+          "people"
+        ],
+        "type": "object",
+        "properties": {
+          "money": {
+            "$ref": "#/components/schemas/MoneyIn"
+          },
+          "shares": {
+            "type": "boolean"
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryOwner"
+            }
+          }
+        }
+      },
       "InventoryChoice": {
         "required": [
           "currency",
@@ -14196,6 +14948,90 @@
           "dota2",
           "cs2"
         ]
+      },
+      "InventoryLine": {
+        "required": [
+          "everyMinutes",
+          "pricesPerRun",
+          "inventoriesPerRun",
+          "prices",
+          "inventories",
+          "priced",
+          "mine",
+          "first"
+        ],
+        "type": "object",
+        "properties": {
+          "everyMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pricesPerRun": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inventoriesPerRun": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "prices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inventories": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priced": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mine": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "first": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceInLine"
+            }
+          }
+        }
+      },
+      "InventoryOwner": {
+        "required": [
+          "userId",
+          "total",
+          "cs2",
+          "dota2",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "cs2": {
+            "type": "number",
+            "format": "double"
+          },
+          "dota2": {
+            "type": "number",
+            "format": "double"
+          },
+          "week": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
       },
       "InventoryRecord": {
         "required": [
@@ -14226,6 +15062,17 @@
           }
         }
       },
+      "InventorySharing": {
+        "required": [
+          "shares"
+        ],
+        "type": "object",
+        "properties": {
+          "shares": {
+            "type": "boolean"
+          }
+        }
+      },
       "InventoryStatus": {
         "enum": [
           "ok",
@@ -14233,6 +15080,120 @@
           "failed",
           null
         ]
+      },
+      "InventorySteamAccount": {
+        "required": [
+          "id",
+          "name",
+          "isMain",
+          "counted",
+          "checks"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isMain": {
+            "type": "boolean"
+          },
+          "counted": {
+            "type": "boolean"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountCheck"
+            }
+          }
+        }
+      },
+      "InventorySummary": {
+        "required": [
+          "userId",
+          "isMine",
+          "sharesValue",
+          "money",
+          "total",
+          "cs2",
+          "dota2",
+          "cs2Items",
+          "dota2Items",
+          "unpriced",
+          "changes",
+          "history",
+          "best",
+          "accounts",
+          "alerts"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "isMine": {
+            "type": "boolean"
+          },
+          "sharesValue": {
+            "type": "boolean"
+          },
+          "money": {
+            "$ref": "#/components/schemas/MoneyIn"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "cs2": {
+            "type": "number",
+            "format": "double"
+          },
+          "dota2": {
+            "type": "number",
+            "format": "double"
+          },
+          "cs2Items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dota2Items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unpriced": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "changes": {
+            "$ref": "#/components/schemas/ValueChanges"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValueDay"
+            }
+          },
+          "best": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SteamItem"
+            }
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventorySteamAccount"
+            }
+          },
+          "alerts": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "InviteChannel": {
         "required": [
@@ -14253,6 +15214,220 @@
             "type": "boolean"
           }
         }
+      },
+      "ItemAlert": {
+        "required": [
+          "id",
+          "game",
+          "marketName",
+          "name",
+          "url",
+          "imageUrl",
+          "target",
+          "currency",
+          "price",
+          "known",
+          "reached",
+          "toldAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "marketName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/InventoryCurrency"
+          },
+          "price": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "known": {
+            "type": "boolean"
+          },
+          "reached": {
+            "type": "boolean"
+          },
+          "toldAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ItemAlerts": {
+        "required": [
+          "alerts",
+          "limit",
+          "money"
+        ],
+        "type": "object",
+        "properties": {
+          "alerts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemAlert"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "money": {
+            "$ref": "#/components/schemas/MoneyIn"
+          }
+        }
+      },
+      "ItemFacet": {
+        "required": [
+          "category",
+          "label",
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemFacetValue"
+            }
+          }
+        }
+      },
+      "ItemFacetValue": {
+        "required": [
+          "value",
+          "label",
+          "count",
+          "color",
+          "total",
+          "imageUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ItemOrder": {
+        "enum": [
+          "value",
+          "price",
+          "count",
+          "name",
+          "cheap"
+        ]
+      },
+      "ItemPage": {
+        "required": [
+          "money",
+          "items",
+          "kinds",
+          "pieces",
+          "total",
+          "hasMore",
+          "facets"
+        ],
+        "type": "object",
+        "properties": {
+          "money": {
+            "$ref": "#/components/schemas/MoneyIn"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SteamItem"
+            }
+          },
+          "kinds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pieces": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemFacet"
+            }
+          }
+        }
+      },
+      "ItemState": {
+        "enum": [
+          "all",
+          "sellable",
+          "priced",
+          "unpriced",
+          "unsellable"
+        ]
       },
       "Job": {
         "required": [
@@ -15661,6 +16836,29 @@
           "temporary"
         ]
       },
+      "MoneyIn": {
+        "required": [
+          "chosen",
+          "shown",
+          "ratesAt"
+        ],
+        "type": "object",
+        "properties": {
+          "chosen": {
+            "$ref": "#/components/schemas/InventoryCurrency"
+          },
+          "shown": {
+            "$ref": "#/components/schemas/InventoryCurrency"
+          },
+          "ratesAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "MyAccounts": {
         "required": [
           "primaryId",
@@ -16516,6 +17714,25 @@
           },
           "open": {
             "type": "boolean"
+          }
+        }
+      },
+      "NewItemAlert": {
+        "required": [
+          "game",
+          "marketName",
+          "target"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "marketName": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
           }
         }
       },
@@ -17585,6 +18802,43 @@
           "away",
           "busy"
         ]
+      },
+      "PriceInLine": {
+        "required": [
+          "place",
+          "minutes",
+          "name",
+          "game",
+          "reason",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PriceReason"
+          },
+          "checkedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
       },
       "PriceReason": {
         "enum": [
@@ -18880,6 +20134,95 @@
           }
         }
       },
+      "SteamItem": {
+        "required": [
+          "game",
+          "marketName",
+          "name",
+          "url",
+          "imageUrl",
+          "count",
+          "sellable",
+          "price",
+          "total",
+          "color",
+          "tags",
+          "hasAlert"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "$ref": "#/components/schemas/InventoryGame"
+          },
+          "marketName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellable": {
+            "type": "boolean"
+          },
+          "price": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SteamItemTag"
+            }
+          },
+          "hasAlert": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SteamItemTag": {
+        "required": [
+          "category",
+          "value",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
       "SteamLabel": {
         "required": [
           "label"
@@ -19077,6 +20420,64 @@
           "weeklyDaysRestored": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ValueChanges": {
+        "required": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "week": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "month": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "ValueDay": {
+        "required": [
+          "day",
+          "total",
+          "cs2",
+          "dota2"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "cs2": {
+            "type": "number",
+            "format": "double"
+          },
+          "dota2": {
+            "type": "number",
+            "format": "double"
           }
         }
       },
@@ -19952,6 +21353,9 @@
     },
     {
       "name": "Home"
+    },
+    {
+      "name": "Inventory"
     },
     {
       "name": "Logs"

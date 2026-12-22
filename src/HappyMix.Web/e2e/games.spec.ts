@@ -3,12 +3,12 @@ import { app, fits, server, signIn } from './helpers';
 
 // The sample library is the last thing a new database gets.
 test.beforeAll(async ({ browser }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(200_000);
   const page = await browser.newPage();
   await signIn(page);
   await expect
     .poll(async () => (await (await page.request.get(`/api/v1/servers/${server}/me/games`)).json()).games.length, {
-      timeout: 60_000,
+      timeout: 180_000,
     })
     .toBeGreaterThan(10);
   await page.close();

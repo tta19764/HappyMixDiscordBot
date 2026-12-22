@@ -4,6 +4,13 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type AccountCheck = {
+    game: InventoryGame;
+    status: null | InventoryStatus;
+    items: number;
+    checkedAt: null | string;
+};
+
 export type AccountLink = {
     primaryId: string;
     alternateId: string;
@@ -142,6 +149,10 @@ export type CleanUp = {
 export type CleanupResult = {
     removed: number;
     skipped: number;
+};
+
+export type CurrencyChoice = {
+    currency: InventoryCurrency;
 };
 
 export type DatesRecord = {
@@ -812,6 +823,12 @@ export type IdleMember = {
 
 export type IFormFile = Blob | File;
 
+export type InventoryBoard = {
+    money: MoneyIn;
+    shares: boolean;
+    people: Array<InventoryOwner>;
+};
+
 export type InventoryChoice = {
     currency: InventoryCurrency;
     sharesValue: boolean;
@@ -821,6 +838,25 @@ export type InventoryCurrency = 'usd' | 'eur' | 'uah';
 
 export type InventoryGame = 'dota2' | 'cs2';
 
+export type InventoryLine = {
+    everyMinutes: number;
+    pricesPerRun: number;
+    inventoriesPerRun: number;
+    prices: number;
+    inventories: number;
+    priced: number;
+    mine: number;
+    first: Array<PriceInLine>;
+};
+
+export type InventoryOwner = {
+    userId: string;
+    total: number;
+    cs2: number;
+    dota2: number;
+    week: null | number;
+};
+
 export type InventoryRecord = {
     steamId: string;
     game: InventoryGame;
@@ -829,13 +865,93 @@ export type InventoryRecord = {
     checkedAt: string;
 };
 
+export type InventorySharing = {
+    shares: boolean;
+};
+
 export type InventoryStatus = 'ok' | 'private' | 'failed';
+
+export type InventorySteamAccount = {
+    id: string;
+    name: string;
+    isMain: boolean;
+    counted: boolean;
+    checks: Array<AccountCheck>;
+};
+
+export type InventorySummary = {
+    userId: string;
+    isMine: boolean;
+    sharesValue: boolean;
+    money: MoneyIn;
+    total: number;
+    cs2: number;
+    dota2: number;
+    cs2Items: number;
+    dota2Items: number;
+    unpriced: number;
+    changes: ValueChanges;
+    history: Array<ValueDay>;
+    best: Array<SteamItem>;
+    accounts: Array<InventorySteamAccount>;
+    alerts: number;
+};
 
 export type InviteChannel = {
     id: string;
     name: string;
     voice: boolean;
 };
+
+export type ItemAlert = {
+    id: string;
+    game: InventoryGame;
+    marketName: string;
+    name: string;
+    url: string;
+    imageUrl: null | string;
+    target: number;
+    currency: InventoryCurrency;
+    price: null | number;
+    known: boolean;
+    reached: boolean;
+    toldAt: null | string;
+};
+
+export type ItemAlerts = {
+    alerts: Array<ItemAlert>;
+    limit: number;
+    money: MoneyIn;
+};
+
+export type ItemFacet = {
+    category: string;
+    label: string;
+    values: Array<ItemFacetValue>;
+};
+
+export type ItemFacetValue = {
+    value: string;
+    label: string;
+    count: number;
+    color: null | string;
+    total: number;
+    imageUrl: null | string;
+};
+
+export type ItemOrder = 'value' | 'price' | 'count' | 'name' | 'cheap';
+
+export type ItemPage = {
+    money: MoneyIn;
+    items: Array<SteamItem>;
+    kinds: number;
+    pieces: number;
+    total: number;
+    hasMore: boolean;
+    facets: Array<ItemFacet>;
+};
+
+export type ItemState = 'all' | 'sellable' | 'priced' | 'unpriced' | 'unsellable';
 
 export type Job = {
     name: string;
@@ -1138,6 +1254,12 @@ export type MembershipBoard = {
 
 export type MemberTier = 'regular' | 'member' | 'temporary';
 
+export type MoneyIn = {
+    chosen: InventoryCurrency;
+    shown: InventoryCurrency;
+    ratesAt: null | string;
+};
+
 export type MyAccounts = {
     primaryId: string;
     alternates: Array<AccountLink>;
@@ -1331,6 +1453,12 @@ export type NewGroup = {
     game: null | string;
     steam: null | string;
     open: boolean;
+};
+
+export type NewItemAlert = {
+    game: InventoryGame;
+    marketName: string;
+    target: string;
 };
 
 export type NewMyGame = {
@@ -1579,6 +1707,15 @@ export type PollSuggestion = {
 };
 
 export type PresenceState = 'offline' | 'online' | 'away' | 'busy';
+
+export type PriceInLine = {
+    place: number;
+    minutes: number;
+    name: string;
+    game: InventoryGame;
+    reason: PriceReason;
+    checkedAt: null | string;
+};
 
 export type PriceReason = 'alert' | 'new' | 'old';
 
@@ -1889,6 +2026,27 @@ export type SteamImport = {
     skipped?: number;
 };
 
+export type SteamItem = {
+    game: InventoryGame;
+    marketName: string;
+    name: string;
+    url: string;
+    imageUrl: null | string;
+    count: number;
+    sellable: boolean;
+    price: null | number;
+    total: number;
+    color: null | string;
+    tags: Array<SteamItemTag>;
+    hasAlert: boolean;
+};
+
+export type SteamItemTag = {
+    category: string;
+    value: string;
+    label: string;
+};
+
 export type SteamLabel = {
     label: null | string;
 };
@@ -1930,6 +2088,19 @@ export type UnlinkPreview = {
     alternateStillOrganizes: Array<string>;
     windowsRestored: number;
     weeklyDaysRestored: number;
+};
+
+export type ValueChanges = {
+    day: null | number;
+    week: null | number;
+    month: null | number;
+};
+
+export type ValueDay = {
+    day: string;
+    total: number;
+    cs2: number;
+    dota2: number;
 };
 
 export type VoiceCheck = {
@@ -4611,6 +4782,324 @@ export type AnswerJoinRequestResponses = {
      */
     204: unknown;
 };
+
+export type GetInventoryData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        member?: null | string;
+    };
+    url: '/api/v1/servers/{guildId}/inventory';
+};
+
+export type GetInventoryErrors = {
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetInventoryError = GetInventoryErrors[keyof GetInventoryErrors];
+
+export type GetInventoryResponses = {
+    /**
+     * OK
+     */
+    200: InventorySummary;
+};
+
+export type GetInventoryResponse = GetInventoryResponses[keyof GetInventoryResponses];
+
+export type GetInventoryItemsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        member?: null | string;
+        game?: InventoryGame;
+        search?: string;
+        show?: ItemState;
+        min?: number;
+        sort?: ItemOrder;
+        tags?: Array<string>;
+        page?: number;
+    };
+    url: '/api/v1/servers/{guildId}/inventory/items';
+};
+
+export type GetInventoryItemsErrors = {
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetInventoryItemsError = GetInventoryItemsErrors[keyof GetInventoryItemsErrors];
+
+export type GetInventoryItemsResponses = {
+    /**
+     * OK
+     */
+    200: ItemPage;
+};
+
+export type GetInventoryItemsResponse = GetInventoryItemsResponses[keyof GetInventoryItemsResponses];
+
+export type GetMarketItemsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        game?: InventoryGame;
+        search?: string;
+        show?: ItemState;
+        min?: number;
+        sort?: ItemOrder;
+        tags?: Array<string>;
+        page?: number;
+    };
+    url: '/api/v1/servers/{guildId}/inventory/market';
+};
+
+export type GetMarketItemsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMarketItemsError = GetMarketItemsErrors[keyof GetMarketItemsErrors];
+
+export type GetMarketItemsResponses = {
+    /**
+     * OK
+     */
+    200: ItemPage;
+};
+
+export type GetMarketItemsResponse = GetMarketItemsResponses[keyof GetMarketItemsResponses];
+
+export type GetItemAlertsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/alerts';
+};
+
+export type GetItemAlertsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetItemAlertsError = GetItemAlertsErrors[keyof GetItemAlertsErrors];
+
+export type GetItemAlertsResponses = {
+    /**
+     * OK
+     */
+    200: ItemAlerts;
+};
+
+export type GetItemAlertsResponse = GetItemAlertsResponses[keyof GetItemAlertsResponses];
+
+export type SaveItemAlertData = {
+    body: NewItemAlert;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/alerts';
+};
+
+export type SaveItemAlertErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveItemAlertError = SaveItemAlertErrors[keyof SaveItemAlertErrors];
+
+export type SaveItemAlertResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveItemAlertData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/alerts/{id}';
+};
+
+export type RemoveItemAlertErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveItemAlertError = RemoveItemAlertErrors[keyof RemoveItemAlertErrors];
+
+export type RemoveItemAlertResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RestoreItemAlertData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/alerts/{id}/restore';
+};
+
+export type RestoreItemAlertErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RestoreItemAlertError = RestoreItemAlertErrors[keyof RestoreItemAlertErrors];
+
+export type RestoreItemAlertResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ShareInventoryData = {
+    body: InventorySharing;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/sharing';
+};
+
+export type ShareInventoryErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ShareInventoryError = ShareInventoryErrors[keyof ShareInventoryErrors];
+
+export type ShareInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveCurrencyData = {
+    body: CurrencyChoice;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/currency';
+};
+
+export type SaveCurrencyErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveCurrencyError = SaveCurrencyErrors[keyof SaveCurrencyErrors];
+
+export type SaveCurrencyResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetInventoryBoardData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/board';
+};
+
+export type GetInventoryBoardErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetInventoryBoardError = GetInventoryBoardErrors[keyof GetInventoryBoardErrors];
+
+export type GetInventoryBoardResponses = {
+    /**
+     * OK
+     */
+    200: InventoryBoard;
+};
+
+export type GetInventoryBoardResponse = GetInventoryBoardResponses[keyof GetInventoryBoardResponses];
+
+export type GetInventoryQueueData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        mine?: boolean;
+    };
+    url: '/api/v1/servers/{guildId}/inventory/queue';
+};
+
+export type GetInventoryQueueErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetInventoryQueueError = GetInventoryQueueErrors[keyof GetInventoryQueueErrors];
+
+export type GetInventoryQueueResponses = {
+    /**
+     * OK
+     */
+    200: InventoryLine;
+};
+
+export type GetInventoryQueueResponse = GetInventoryQueueResponses[keyof GetInventoryQueueResponses];
 
 export type GetLogsData = {
     body?: never;

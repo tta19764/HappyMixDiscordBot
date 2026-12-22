@@ -29,6 +29,40 @@ const gamesTabs: Record<string, string> = {
 
 const profileTabs: Record<string, string> = { watch: 'watchlist', links: 'accounts' };
 
+const inventoryTabs: Record<string, string> = {
+  items: 'items',
+  alerts: 'alerts',
+  accounts: 'accounts',
+  // What is read next is told beside the accounts.
+  queue: 'accounts',
+  board: 'board',
+};
+
+/** The old Inventory, one's own or a member's, with its filters. */
+function inventoryAddress(server: string, member: string | undefined, rest: string[], search: string, hash: string) {
+  const [part = hash, game] = rest;
+  const tab = inventoryTabs[part];
+  const old = new URLSearchParams(search);
+  const next = new URLSearchParams();
+  let open = tab;
+  if (tab === 'items') {
+    const name = game === 'cs2' ? 'cs2' : game === 'dota2' || game === 'dota-2' ? 'dota2' : undefined;
+    const show = old.get('show') ?? (old.has('hide') ? 'sellable' : null);
+    open = name ?? tab;
+    const tags = name ? old.getAll('t').join(',') : '';
+    for (const [key, value] of [
+      ['q', old.get('q')],
+      ['show', show],
+      ['min', old.get('min')],
+      ['sort', old.get('sort')],
+      ['tags', tags],
+    ] as const)
+      if (value) next.set(key, value);
+  }
+  const query = next.size > 0 ? `?${next}` : '';
+  return `/app/servers/${server}/${member ? `people/${member}/` : ''}inventory${open ? `/${open}` : ''}${query}`;
+}
+
 /** Addresses of pages that moved to the new site, for links saved earlier: Discord messages, notices and pins. */
 export function newAddress(href: string) {
   const group = /^\/groups\/(\d+)(?:\/(new|[0-9a-f-]{36}))?\/?(\?[^#]*)?(?:#([\w-]+))?$/.exec(href);
@@ -58,6 +92,11 @@ export function newAddress(href: string) {
     const [, server, search, hash = ''] = games;
     const tab = gamesTabs[hash] ?? (new URLSearchParams(search).has('platform') ? 'accounts' : undefined);
     return `/app/servers/${server}/my-games${tab ? `/${tab}` : ''}`;
+  }
+  const inventory = /^\/inventory\/(\d+)(?:\/(\d+))?((?:\/[\w-]+)*)\/?(\?[^#]*)?(?:#([\w-]+))?$/.exec(href);
+  if (inventory) {
+    const [, server = '', member, rest = '', search = '', hash = ''] = inventory;
+    return inventoryAddress(server, member, rest.split('/').filter(Boolean), search, hash);
   }
   const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);
   if (!match) return href;

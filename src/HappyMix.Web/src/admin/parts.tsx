@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import { cn } from '@/lib/cn';
@@ -34,10 +34,18 @@ export function Tabs({
   items: TabItem[];
 }) {
   const { server, format } = useServer();
+  const nav = useRef<HTMLElement>(null);
+  // On a phone the open tab may stand outside the screen.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: looks for the open tab again when another one opens.
+  useEffect(() => {
+    const tab = nav.current?.querySelector<HTMLElement>('[aria-current]');
+    if (nav.current && tab) nav.current.scrollLeft = tab.offsetLeft - (nav.current.clientWidth - tab.offsetWidth) / 2;
+  }, [open]);
   return (
     <nav
+      ref={nav}
       aria-label={label}
-      className="no-scrollbar mb-5 flex overflow-x-auto border-b border-border max-md:-mx-4 max-md:px-2"
+      className="no-scrollbar relative mb-5 flex overflow-x-auto border-b border-border max-md:-mx-4 max-md:px-2"
     >
       {items.map((item) => (
         <AppLink

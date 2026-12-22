@@ -26,6 +26,8 @@ import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPa
 import { GroupPage } from './groups/GroupPage';
 import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
 import { HomePage } from './home/HomePage';
+import { type ItemChoice, readChoice } from './inventory/filter';
+import { InventoryPage } from './inventory/InventoryPage';
 import { useText } from './lib/useText';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
@@ -204,6 +206,21 @@ const myGames = createRoute({
   }),
   component: () => <MyGamesPage tab={myGames.useParams().tab} steam={myGames.useSearch().steam} />,
 });
+const inventory = createRoute({
+  getParentRoute: () => server,
+  path: 'inventory/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
+  component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
+});
+const theirInventory = createRoute({
+  getParentRoute: () => server,
+  path: 'people/$memberId/inventory/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
+  component: () => {
+    const { memberId, tab } = theirInventory.useParams();
+    return <InventoryPage key={memberId} memberId={memberId} tab={tab} choice={theirInventory.useSearch()} />;
+  },
+});
 const availability = createRoute({
   getParentRoute: () => server,
   path: 'availability',
@@ -291,6 +308,8 @@ export const createAppRouter = (queries: QueryClient) =>
         leaderboard,
         me,
         myGames,
+        inventory,
+        theirInventory,
       ]),
     ]),
     basepath: '/app',

@@ -67,7 +67,7 @@ export function YoursStrip({
       };
     if (item === 'items' && items !== null)
       return {
-        href: `/inventory/${server.id}`,
+        href: `/app/servers/${server.id}/inventory`,
         value: format.money(items, currency),
         note: itemsChange ? t('Yours_ItemsChange', format.money(itemsChange, currency, true)) : t('Yours_ItemsSame'),
         trend: itemsChange ?? 0,

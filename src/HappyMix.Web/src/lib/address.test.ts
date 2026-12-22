@@ -34,6 +34,18 @@ test('old addresses of my games open the right tab', () => {
   expect(newAddress('/games/1/steam/signin?app=true')).toBe('/games/1/steam/signin?app=true');
 });
 
+test('old addresses of the inventory keep the tab, the member and the filters', () => {
+  expect(newAddress('/inventory/1')).toBe('/app/servers/1/inventory');
+  expect(newAddress('/inventory/1#alerts')).toBe('/app/servers/1/inventory/alerts');
+  expect(newAddress('/inventory/1#share')).toBe('/app/servers/1/inventory');
+  expect(newAddress('/inventory/1/queue?mine=true')).toBe('/app/servers/1/inventory/accounts');
+  expect(newAddress('/inventory/1/2/items/dota-2')).toBe('/app/servers/1/people/2/inventory/dota2');
+  expect(routeOf('/inventory/1/items/cs2?q=red&hide=true&t=Type:Rifle&t=Rarity:Rare&page=3')).toEqual({
+    to: '/servers/1/inventory/cs2',
+    search: { q: 'red', show: 'sellable', tags: 'Type:Rifle,Rarity:Rare' },
+  });
+});
+
 test('old addresses of profiles open the new pages', () => {
   expect(newAddress('/profile/1')).toBe('/app/servers/1/me');
   expect(newAddress('/profile/1#birthday')).toBe('/app/servers/1/me');

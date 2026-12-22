@@ -21,7 +21,8 @@ public sealed class ApiPermissionTests
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
-        "me/games", "me/play", "me/game-accounts", "me/stats"
+        "me/games", "me/play", "me/game-accounts", "me/stats",
+        "inventory", "inventory/items", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -57,6 +58,11 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "me/birthday-alerts", new { days = new[] { 1 } }, false),
         (HttpMethod.Put, "me/episode-notices", new { mode = "off" }, false),
         (HttpMethod.Put, "me/stats", new { shares = false }, false),
+        (HttpMethod.Put, "inventory/alerts", new { game = "cs2", marketName = "x", target = "1" }, false),
+        (HttpMethod.Delete, "inventory/alerts/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "inventory/alerts/00000000-0000-0000-0000-000000000001/restore", null, false),
+        (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
+        (HttpMethod.Put, "inventory/currency", new { currency = "eur" }, false),
         (HttpMethod.Post, "me/games", new { name = "x", preference = "want" }, false),
         (HttpMethod.Put, "me/games/mark", new { key = "name:x", preference = "can" }, false),
         (HttpMethod.Post, "me/games/remove", new { key = "name:x" }, false),

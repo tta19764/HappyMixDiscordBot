@@ -1979,6 +1979,127 @@
   <data name="App_Mg_ImportedAt" xml:space="preserve"><value>Library read {0}</value></data>
   <data name="App_Mg_Updated" xml:space="preserve"><value>Updated {0}</value></data>
   <data name="App_Mg_Sharing" xml:space="preserve"><value>Sharing</value></data>
+  <data name="App_Inv_Lead" xml:space="preserve"><value>What your CS2 and Dota 2 items are worth on the Steam Community Market, day by day, plus price alerts.</value></data>
+  <data name="App_Inv_Mine" xml:space="preserve"><value>Back to my inventory</value></data>
+  <data name="App_Inv_Of" xml:space="preserve"><value>{0}’s inventory</value></data>
+  <data name="App_Inv_Items" xml:space="preserve"><value>Items</value></data>
+  <data name="App_Inv_Alerts" xml:space="preserve"><value>Price alerts</value></data>
+  <data name="App_Inv_Board" xml:space="preserve"><value>Server board</value></data>
+  <data name="App_Inv_Checks" xml:space="preserve"><value>Checks</value></data>
+  <data name="App_Inv_Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="App_Inv_NoSteam" xml:space="preserve"><value>No Steam account linked</value></data>
+  <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Link your Steam account and prove it’s yours by signing in through Steam. Then your public CS2 and Dota 2 items are counted here.</value></data>
+  <data name="App_Inv_PriceNote" xml:space="preserve"><value>Prices are the lowest Steam Community Market listing, read in US dollars and refreshed about once a day. Items that can’t be sold on the market count as 0.</value></data>
+  <data name="App_Inv_RatesNote" xml:space="preserve"><value>Euros and hryvnias are converted from US dollars at the National Bank of Ukraine rate of {0}.</value></data>
+  <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Exchange rates aren’t loaded yet, so values are in US dollars for now.</value></data>
+  <data name="App_Inv_Total" xml:space="preserve"><value>Total value</value></data>
+  <data name="App_Inv_Day" xml:space="preserve"><value>1 day</value></data>
+  <data name="App_Inv_Week" xml:space="preserve"><value>7 days</value></data>
+  <data name="App_Inv_Month" xml:space="preserve"><value>30 days</value></data>
+  <data name="App_Inv_WeekChange" xml:space="preserve"><value>{0} in 7 days</value></data>
+  <data name="App_Inv_Pieces_one" xml:space="preserve"><value>{0} item</value></data>
+  <data name="App_Inv_Pieces_few" xml:space="preserve"><value>{0} items</value></data>
+  <data name="App_Inv_Pieces_many" xml:space="preserve"><value>{0} items</value></data>
+  <data name="App_Inv_Pieces_other" xml:space="preserve"><value>{0} items</value></data>
+  <data name="App_Inv_Kinds_one" xml:space="preserve"><value>{0} kind</value></data>
+  <data name="App_Inv_Kinds_few" xml:space="preserve"><value>{0} kinds</value></data>
+  <data name="App_Inv_Kinds_many" xml:space="preserve"><value>{0} kinds</value></data>
+  <data name="App_Inv_Kinds_other" xml:space="preserve"><value>{0} kinds</value></data>
+  <data name="App_Inv_ShowKinds_one" xml:space="preserve"><value>Show {0} kind</value></data>
+  <data name="App_Inv_ShowKinds_few" xml:space="preserve"><value>Show {0} kinds</value></data>
+  <data name="App_Inv_ShowKinds_many" xml:space="preserve"><value>Show {0} kinds</value></data>
+  <data name="App_Inv_ShowKinds_other" xml:space="preserve"><value>Show {0} kinds</value></data>
+  <data name="App_Inv_Unpriced_one" xml:space="preserve"><value>{0} item has no price yet. Prices come slowly because Steam limits how often they can be read, so the total will still grow.</value></data>
+  <data name="App_Inv_Unpriced_few" xml:space="preserve"><value>{0} items have no price yet. Prices come slowly because Steam limits how often they can be read, so the total will still grow.</value></data>
+  <data name="App_Inv_Unpriced_many" xml:space="preserve"><value>{0} items have no price yet. Prices come slowly because Steam limits how often they can be read, so the total will still grow.</value></data>
+  <data name="App_Inv_Unpriced_other" xml:space="preserve"><value>{0} items have no price yet. Prices come slowly because Steam limits how often they can be read, so the total will still grow.</value></data>
+  <data name="App_Inv_WhenPriced" xml:space="preserve"><value>When they get a price</value></data>
+  <data name="App_Inv_History" xml:space="preserve"><value>Value over time</value></data>
+  <data name="App_Inv_HistoryOf" xml:space="preserve"><value>What the chart shows</value></data>
+  <data name="App_Inv_HistoryEmpty" xml:space="preserve"><value>The value is saved once a day after the first inventory check. Come back tomorrow for the chart.</value></data>
+  <data name="App_Inv_Best" xml:space="preserve"><value>Most valuable</value></data>
+  <data name="App_Inv_AllItems" xml:space="preserve"><value>All items</value></data>
+  <data name="App_Inv_Who" xml:space="preserve"><value>Who sees your value</value></data>
+  <data name="App_Inv_Share" xml:space="preserve"><value>Show my inventory value to this server’s members</value></data>
+  <data name="App_Inv_ShareHint" xml:space="preserve"><value>On: members see your value, items and chart, and you’re on the server board. Price alerts always stay private.</value></data>
+  <data name="App_Inv_ShareMine" xml:space="preserve"><value>Share mine</value></data>
+  <data name="App_Inv_BoardJoin" xml:space="preserve"><value>Members here share what their items are worth. You’re not on the board, because yours is private.</value></data>
+  <data name="App_Inv_BoardEmpty" xml:space="preserve"><value>Nobody shares their inventory value yet.</value></data>
+  <data name="App_Inv_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Inv_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="App_Inv_Find" xml:space="preserve"><value>Find an item</value></data>
+  <data name="App_Inv_FindIn" xml:space="preserve"><value>Find: {0}</value></data>
+  <data name="App_Inv_Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="App_Inv_Active" xml:space="preserve"><value>Chosen filters</value></data>
+  <data name="App_Inv_Without" xml:space="preserve"><value>Remove the filter {0}</value></data>
+  <data name="App_Inv_Clear" xml:space="preserve"><value>Clear all</value></data>
+  <data name="App_Inv_Only" xml:space="preserve"><value>Only {0}</value></data>
+  <data name="App_Inv_Min" xml:space="preserve"><value>Lowest price of one</value></data>
+  <data name="App_Inv_PickGame" xml:space="preserve"><value>Pick a game to filter by type, rarity, hero and more.</value></data>
+  <data name="App_Inv_Show_all" xml:space="preserve"><value>All items</value></data>
+  <data name="App_Inv_Show_sellable" xml:space="preserve"><value>Sellable</value></data>
+  <data name="App_Inv_Show_priced" xml:space="preserve"><value>With a price</value></data>
+  <data name="App_Inv_Show_unpriced" xml:space="preserve"><value>No price yet</value></data>
+  <data name="App_Inv_Show_unsellable" xml:space="preserve"><value>Not sellable</value></data>
+  <data name="App_Inv_Sort_value" xml:space="preserve"><value>Total value</value></data>
+  <data name="App_Inv_Sort_price" xml:space="preserve"><value>Highest price</value></data>
+  <data name="App_Inv_Sort_count" xml:space="preserve"><value>Most copies</value></data>
+  <data name="App_Inv_Sort_name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Inv_Sort_cheap" xml:space="preserve"><value>Lowest price</value></data>
+  <data name="App_Inv_NoMatch" xml:space="preserve"><value>No items match these filters</value></data>
+  <data name="App_Inv_ItemsEmpty" xml:space="preserve"><value>No items here yet</value></data>
+  <data name="App_Inv_ItemsEmptyBody" xml:space="preserve"><value>The inventory may be empty, private in Steam, or not checked yet.</value></data>
+  <data name="App_Inv_PickEmpty" xml:space="preserve"><value>No items known yet</value></data>
+  <data name="App_Inv_PickEmptyBody" xml:space="preserve"><value>Items appear here after the first inventories are read. You can already set an alert by the item’s market name below.</value></data>
+  <data name="App_Inv_Each" xml:space="preserve"><value>{0} each</value></data>
+  <data name="App_Inv_NoPrice" xml:space="preserve"><value>No price yet</value></data>
+  <data name="App_Inv_NotSellable" xml:space="preserve"><value>Not sellable</value></data>
+  <data name="App_Inv_NoListing" xml:space="preserve"><value>No listings</value></data>
+  <data name="App_Inv_AlertFor" xml:space="preserve"><value>Price alert for {0}</value></data>
+  <data name="App_Inv_ChangeAlertFor" xml:space="preserve"><value>Change the price alert for {0}</value></data>
+  <data name="App_Inv_RemoveAlertFor" xml:space="preserve"><value>Remove the price alert for {0}</value></data>
+  <data name="App_Inv_AlertTitle" xml:space="preserve"><value>Price alert</value></data>
+  <data name="App_Inv_AlertLead" xml:space="preserve"><value>You get a Discord message when it sells for this price or less.</value></data>
+  <data name="App_Inv_AlertSaved" xml:space="preserve"><value>Price alert saved</value></data>
+  <data name="App_Inv_AlertRemoved" xml:space="preserve"><value>Removed the alert for {0}</value></data>
+  <data name="App_Inv_Target" xml:space="preserve"><value>Target price, {0}</value></data>
+  <data name="App_Inv_PriceNow" xml:space="preserve"><value>now {0}</value></data>
+  <data name="App_Inv_AlertsLead" xml:space="preserve"><value>You get a Discord message with the item’s picture when it sells for your price or less, once each time it drops. Prices are checked about every hour.</value></data>
+  <data name="App_Inv_AlertsEmpty" xml:space="preserve"><value>No price alerts yet. Pick an item below.</value></data>
+  <data name="App_Inv_AlertsFull" xml:space="preserve"><value>You have the most price alerts already. Remove one first.</value></data>
+  <data name="App_Inv_AddAlert" xml:space="preserve"><value>Add an alert</value></data>
+  <data name="App_Inv_AddAlertLead" xml:space="preserve"><value>Press the bell on an item and choose a price. These are all sellable items HappyMix has seen so far.</value></data>
+  <data name="App_Inv_ByName" xml:space="preserve"><value>The item isn’t here?</value></data>
+  <data name="App_Inv_ByNameHint" xml:space="preserve"><value>Type its exact English name from the Steam Market</value></data>
+  <data name="App_Inv_MarketName" xml:space="preserve"><value>Item’s market name</value></data>
+  <data name="App_Inv_SetPrice" xml:space="preserve"><value>Choose a price</value></data>
+  <data name="App_Inv_Told" xml:space="preserve"><value>told {0}</value></data>
+  <data name="App_Inv_TargetIs" xml:space="preserve"><value>Your price</value></data>
+  <data name="App_Inv_NowIs" xml:space="preserve"><value>Now</value></data>
+  <data name="App_Inv_Reached" xml:space="preserve"><value>Reached</value></data>
+  <data name="App_Inv_Accounts" xml:space="preserve"><value>Steam accounts</value></data>
+  <data name="App_Inv_AccountsLead" xml:space="preserve"><value>Inventories are checked every 12 hours. Set your Steam inventory to Public in Steam’s privacy settings so it can be read.</value></data>
+  <data name="App_Inv_ToAccounts" xml:space="preserve"><value>Manage game accounts</value></data>
+  <data name="App_Inv_NotCounted" xml:space="preserve"><value>Not counted</value></data>
+  <data name="App_Inv_NotCountedWhy" xml:space="preserve"><value>Sign in through Steam under game accounts to prove it’s yours.</value></data>
+  <data name="App_Inv_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="App_Inv_PrivateHelp" xml:space="preserve"><value>Set your Steam inventory to Public so it can be read.</value></data>
+  <data name="App_Inv_FailedHelp" xml:space="preserve"><value>Steam didn’t answer; trying again soon</value></data>
+  <data name="App_Inv_Next" xml:space="preserve"><value>What is checked next</value></data>
+  <data name="App_Inv_NextLead" xml:space="preserve"><value>Every {0}, HappyMix reads up to {1} prices and {2} inventories. More would break Steam’s limits.</value></data>
+  <data name="App_Inv_LineMine" xml:space="preserve"><value>Mine</value></data>
+  <data name="App_Inv_LinePrices" xml:space="preserve"><value>Prices waiting</value></data>
+  <data name="App_Inv_LineYours" xml:space="preserve"><value>Yours of them</value></data>
+  <data name="App_Inv_LineInventories" xml:space="preserve"><value>Inventories waiting</value></data>
+  <data name="App_Inv_LineNone" xml:space="preserve"><value>Nothing is waiting. All prices are fresh.</value></data>
+  <data name="App_Inv_LineNoneMine" xml:space="preserve"><value>None of your items are waiting.</value></data>
+  <data name="App_Inv_Within" xml:space="preserve"><value>within {0}</value></data>
+  <data name="App_Inv_Cs2" xml:space="preserve"><value>CS2 items</value></data>
+  <data name="App_Inv_Dota2" xml:space="preserve"><value>Dota 2 items</value></data>
+  <data name="App_Inv_PickTab" xml:space="preserve"><value>The CS2 and Dota 2 tabs have filters by type, rarity, hero and more.</value></data>
+  <data name="App_Inv_AllOf" xml:space="preserve"><value>Show all {0}</value></data>
+  <data name="App_Inv_Fewer" xml:space="preserve"><value>Show fewer</value></data>
+  <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>

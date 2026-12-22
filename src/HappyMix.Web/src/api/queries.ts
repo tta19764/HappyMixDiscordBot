@@ -4,6 +4,10 @@ import * as api from './generated';
 
 const seconds = 1000;
 
+type ItemQuery = Omit<NonNullable<api.GetInventoryItemsData['query']>, 'member' | 'page' | 'search' | 'tags'>;
+type ItemSearch = ItemQuery & { q?: string; tags?: string };
+const itemQuery = ({ q, tags, ...rest }: ItemSearch) => ({ ...rest, search: q, tags: tags?.split(',') });
+
 export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
 
 export const sessionQuery = queryOptions({
@@ -351,6 +355,47 @@ export const serverQueries = (guildId: string) => {
         queryKey: [...key, 'plan', 'voice', memberId ?? ''],
         queryFn: async () => (await api.getVoiceMap({ path, query: { memberId }, throwOnError: true })).data,
         staleTime: 60 * seconds,
+      }),
+    inventory: (member?: string) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'of', member ?? ''],
+        queryFn: async () => (await api.getInventory({ path, query: { member }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    inventoryItems: (member: string | undefined, choice: ItemSearch) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'inventory', 'items', member ?? '', choice],
+        queryFn: async ({ pageParam: page }) =>
+          (await api.getInventoryItems({ path, query: { ...itemQuery(choice), member, page }, throwOnError: true }))
+            .data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        staleTime: 60 * seconds,
+      }),
+    marketItems: (choice: ItemSearch) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'inventory', 'market', choice],
+        queryFn: async ({ pageParam: page }) =>
+          (await api.getMarketItems({ path, query: { ...itemQuery(choice), page }, throwOnError: true })).data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        staleTime: 60 * seconds,
+      }),
+    itemAlerts: queryOptions({
+      queryKey: [...key, 'inventory', 'alerts'],
+      queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,
+    }),
+    inventoryBoard: queryOptions({
+      queryKey: [...key, 'inventory', 'board'],
+      queryFn: async () => (await api.getInventoryBoard({ path, throwOnError: true })).data,
+    }),
+    inventoryQueue: (mine: boolean) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'queue', mine],
+        queryFn: async () => (await api.getInventoryQueue({ path, query: { mine }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
       }),
   };
 };

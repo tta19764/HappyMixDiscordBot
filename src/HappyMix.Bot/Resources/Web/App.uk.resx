@@ -1979,6 +1979,127 @@
   <data name="App_Mg_ImportedAt" xml:space="preserve"><value>Бібліотеку прочитано: {0}</value></data>
   <data name="App_Mg_Updated" xml:space="preserve"><value>Оновлено: {0}</value></data>
   <data name="App_Mg_Sharing" xml:space="preserve"><value>Показ іншим</value></data>
+  <data name="App_Inv_Lead" xml:space="preserve"><value>Скільки коштують ваші предмети CS2 і Dota 2 на Торговому майданчику Steam, день за днем, а також сповіщення про ціни.</value></data>
+  <data name="App_Inv_Mine" xml:space="preserve"><value>Назад до мого інвентаря</value></data>
+  <data name="App_Inv_Of" xml:space="preserve"><value>Інвентар: {0}</value></data>
+  <data name="App_Inv_Items" xml:space="preserve"><value>Предмети</value></data>
+  <data name="App_Inv_Alerts" xml:space="preserve"><value>Сповіщення про ціни</value></data>
+  <data name="App_Inv_Board" xml:space="preserve"><value>Рейтинг сервера</value></data>
+  <data name="App_Inv_Checks" xml:space="preserve"><value>Перевірки</value></data>
+  <data name="App_Inv_Currency" xml:space="preserve"><value>Валюта</value></data>
+  <data name="App_Inv_NoSteam" xml:space="preserve"><value>Steam не прив’язано</value></data>
+  <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Прив’яжіть свій акаунт Steam і підтвердьте його входом через Steam. Тоді тут рахуватимуться ваші відкриті предмети CS2 і Dota 2.</value></data>
+  <data name="App_Inv_PriceNote" xml:space="preserve"><value>Ціни — найдешевший лот на Торговому майданчику Steam, читаються в доларах США й оновлюються приблизно раз на день. Предмети, які не можна продати, рахуються як 0.</value></data>
+  <data name="App_Inv_RatesNote" xml:space="preserve"><value>Євро та гривні перераховано з доларів США за курсом НБУ на {0}.</value></data>
+  <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Курси валют ще не завантажено, тому поки що суми в доларах США.</value></data>
+  <data name="App_Inv_Total" xml:space="preserve"><value>Загальна вартість</value></data>
+  <data name="App_Inv_Day" xml:space="preserve"><value>1 день</value></data>
+  <data name="App_Inv_Week" xml:space="preserve"><value>7 днів</value></data>
+  <data name="App_Inv_Month" xml:space="preserve"><value>30 днів</value></data>
+  <data name="App_Inv_WeekChange" xml:space="preserve"><value>{0} за 7 днів</value></data>
+  <data name="App_Inv_Pieces_one" xml:space="preserve"><value>{0} предмет</value></data>
+  <data name="App_Inv_Pieces_few" xml:space="preserve"><value>{0} предмети</value></data>
+  <data name="App_Inv_Pieces_many" xml:space="preserve"><value>{0} предметів</value></data>
+  <data name="App_Inv_Pieces_other" xml:space="preserve"><value>{0} предмета</value></data>
+  <data name="App_Inv_Kinds_one" xml:space="preserve"><value>{0} вид</value></data>
+  <data name="App_Inv_Kinds_few" xml:space="preserve"><value>{0} види</value></data>
+  <data name="App_Inv_Kinds_many" xml:space="preserve"><value>{0} видів</value></data>
+  <data name="App_Inv_Kinds_other" xml:space="preserve"><value>{0} виду</value></data>
+  <data name="App_Inv_ShowKinds_one" xml:space="preserve"><value>Показати {0} вид</value></data>
+  <data name="App_Inv_ShowKinds_few" xml:space="preserve"><value>Показати {0} види</value></data>
+  <data name="App_Inv_ShowKinds_many" xml:space="preserve"><value>Показати {0} видів</value></data>
+  <data name="App_Inv_ShowKinds_other" xml:space="preserve"><value>Показати {0} виду</value></data>
+  <data name="App_Inv_Unpriced_one" xml:space="preserve"><value>{0} предмет ще без ціни. Ціни надходять повільно, бо Steam обмежує частоту запитів, тож сума ще зросте.</value></data>
+  <data name="App_Inv_Unpriced_few" xml:space="preserve"><value>{0} предмети ще без ціни. Ціни надходять повільно, бо Steam обмежує частоту запитів, тож сума ще зросте.</value></data>
+  <data name="App_Inv_Unpriced_many" xml:space="preserve"><value>{0} предметів ще без ціни. Ціни надходять повільно, бо Steam обмежує частоту запитів, тож сума ще зросте.</value></data>
+  <data name="App_Inv_Unpriced_other" xml:space="preserve"><value>{0} предмета ще без ціни. Ціни надходять повільно, бо Steam обмежує частоту запитів, тож сума ще зросте.</value></data>
+  <data name="App_Inv_WhenPriced" xml:space="preserve"><value>Коли з’явиться ціна</value></data>
+  <data name="App_Inv_History" xml:space="preserve"><value>Вартість у часі</value></data>
+  <data name="App_Inv_HistoryOf" xml:space="preserve"><value>Що показує графік</value></data>
+  <data name="App_Inv_HistoryEmpty" xml:space="preserve"><value>Вартість зберігається раз на день після першої перевірки інвентаря. Поверніться завтра, щоб побачити графік.</value></data>
+  <data name="App_Inv_Best" xml:space="preserve"><value>Найдорожчі</value></data>
+  <data name="App_Inv_AllItems" xml:space="preserve"><value>Усі предмети</value></data>
+  <data name="App_Inv_Who" xml:space="preserve"><value>Хто бачить вашу вартість</value></data>
+  <data name="App_Inv_Share" xml:space="preserve"><value>Показувати вартість мого інвентаря учасникам сервера</value></data>
+  <data name="App_Inv_ShareHint" xml:space="preserve"><value>Увімкнено: учасники бачать вартість, предмети й графік, а ви є в рейтингу сервера. Сповіщення про ціни завжди приватні.</value></data>
+  <data name="App_Inv_ShareMine" xml:space="preserve"><value>Показати мою</value></data>
+  <data name="App_Inv_BoardJoin" xml:space="preserve"><value>Тут учасники діляться вартістю своїх предметів. Вас немає в рейтингу, бо ваша вартість прихована.</value></data>
+  <data name="App_Inv_BoardEmpty" xml:space="preserve"><value>Поки ніхто не показує вартість інвентаря.</value></data>
+  <data name="App_Inv_All" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Inv_Game" xml:space="preserve"><value>Гра</value></data>
+  <data name="App_Inv_Find" xml:space="preserve"><value>Знайти предмет</value></data>
+  <data name="App_Inv_FindIn" xml:space="preserve"><value>Знайти: {0}</value></data>
+  <data name="App_Inv_Filters" xml:space="preserve"><value>Фільтри</value></data>
+  <data name="App_Inv_Active" xml:space="preserve"><value>Вибрані фільтри</value></data>
+  <data name="App_Inv_Without" xml:space="preserve"><value>Прибрати фільтр {0}</value></data>
+  <data name="App_Inv_Clear" xml:space="preserve"><value>Очистити все</value></data>
+  <data name="App_Inv_Only" xml:space="preserve"><value>Лише {0}</value></data>
+  <data name="App_Inv_Min" xml:space="preserve"><value>Найнижча ціна за штуку</value></data>
+  <data name="App_Inv_PickGame" xml:space="preserve"><value>Виберіть гру, щоб фільтрувати за типом, рідкістю, героєм тощо.</value></data>
+  <data name="App_Inv_Show_all" xml:space="preserve"><value>Усі предмети</value></data>
+  <data name="App_Inv_Show_sellable" xml:space="preserve"><value>Можна продати</value></data>
+  <data name="App_Inv_Show_priced" xml:space="preserve"><value>З ціною</value></data>
+  <data name="App_Inv_Show_unpriced" xml:space="preserve"><value>Ще без ціни</value></data>
+  <data name="App_Inv_Show_unsellable" xml:space="preserve"><value>Не можна продати</value></data>
+  <data name="App_Inv_Sort_value" xml:space="preserve"><value>За вартістю</value></data>
+  <data name="App_Inv_Sort_price" xml:space="preserve"><value>Спершу дорогі</value></data>
+  <data name="App_Inv_Sort_count" xml:space="preserve"><value>За кількістю</value></data>
+  <data name="App_Inv_Sort_name" xml:space="preserve"><value>За назвою</value></data>
+  <data name="App_Inv_Sort_cheap" xml:space="preserve"><value>Спершу дешеві</value></data>
+  <data name="App_Inv_NoMatch" xml:space="preserve"><value>Немає предметів за цими фільтрами</value></data>
+  <data name="App_Inv_ItemsEmpty" xml:space="preserve"><value>Тут ще немає предметів</value></data>
+  <data name="App_Inv_ItemsEmptyBody" xml:space="preserve"><value>Інвентар може бути порожнім, прихованим у Steam або ще не перевіреним.</value></data>
+  <data name="App_Inv_PickEmpty" xml:space="preserve"><value>Ще немає відомих предметів</value></data>
+  <data name="App_Inv_PickEmptyBody" xml:space="preserve"><value>Предмети з’являться тут після читання перших інвентарів. Сповіщення вже можна додати за назвою на маркеті нижче.</value></data>
+  <data name="App_Inv_Each" xml:space="preserve"><value>{0} за штуку</value></data>
+  <data name="App_Inv_NoPrice" xml:space="preserve"><value>Ціни ще немає</value></data>
+  <data name="App_Inv_NotSellable" xml:space="preserve"><value>Не продається</value></data>
+  <data name="App_Inv_NoListing" xml:space="preserve"><value>Немає лотів</value></data>
+  <data name="App_Inv_AlertFor" xml:space="preserve"><value>Сповіщення про ціну: {0}</value></data>
+  <data name="App_Inv_ChangeAlertFor" xml:space="preserve"><value>Змінити сповіщення про ціну: {0}</value></data>
+  <data name="App_Inv_RemoveAlertFor" xml:space="preserve"><value>Прибрати сповіщення про ціну: {0}</value></data>
+  <data name="App_Inv_AlertTitle" xml:space="preserve"><value>Сповіщення про ціну</value></data>
+  <data name="App_Inv_AlertLead" xml:space="preserve"><value>Ви отримаєте повідомлення в Discord, коли він продаватиметься за цю ціну або дешевше.</value></data>
+  <data name="App_Inv_AlertSaved" xml:space="preserve"><value>Сповіщення збережено</value></data>
+  <data name="App_Inv_AlertRemoved" xml:space="preserve"><value>Прибрано сповіщення: {0}</value></data>
+  <data name="App_Inv_Target" xml:space="preserve"><value>Бажана ціна, {0}</value></data>
+  <data name="App_Inv_PriceNow" xml:space="preserve"><value>зараз {0}</value></data>
+  <data name="App_Inv_AlertsLead" xml:space="preserve"><value>Ви отримаєте повідомлення в Discord із зображенням предмета, коли він продаватиметься за вашу ціну або дешевше, один раз за кожне зниження. Ціни перевіряються приблизно щогодини.</value></data>
+  <data name="App_Inv_AlertsEmpty" xml:space="preserve"><value>Сповіщень про ціни ще немає. Виберіть предмет нижче.</value></data>
+  <data name="App_Inv_AlertsFull" xml:space="preserve"><value>У вас уже максимум сповіщень. Спершу видаліть одне.</value></data>
+  <data name="App_Inv_AddAlert" xml:space="preserve"><value>Додати сповіщення</value></data>
+  <data name="App_Inv_AddAlertLead" xml:space="preserve"><value>Натисніть дзвіночок на предметі й виберіть ціну. Це всі предмети на продаж, які HappyMix уже бачив.</value></data>
+  <data name="App_Inv_ByName" xml:space="preserve"><value>Предмета тут немає?</value></data>
+  <data name="App_Inv_ByNameHint" xml:space="preserve"><value>Введіть його точну англійську назву зі Steam Market</value></data>
+  <data name="App_Inv_MarketName" xml:space="preserve"><value>Назва предмета на майданчику</value></data>
+  <data name="App_Inv_SetPrice" xml:space="preserve"><value>Вибрати ціну</value></data>
+  <data name="App_Inv_Told" xml:space="preserve"><value>повідомлено {0}</value></data>
+  <data name="App_Inv_TargetIs" xml:space="preserve"><value>Ваша ціна</value></data>
+  <data name="App_Inv_NowIs" xml:space="preserve"><value>Зараз</value></data>
+  <data name="App_Inv_Reached" xml:space="preserve"><value>Досягнуто</value></data>
+  <data name="App_Inv_Accounts" xml:space="preserve"><value>Акаунти Steam</value></data>
+  <data name="App_Inv_AccountsLead" xml:space="preserve"><value>Інвентарі перевіряються кожні 12 годин. Зробіть інвентар публічним у налаштуваннях приватності Steam, щоб його можна було прочитати.</value></data>
+  <data name="App_Inv_ToAccounts" xml:space="preserve"><value>Керувати ігровими акаунтами</value></data>
+  <data name="App_Inv_NotCounted" xml:space="preserve"><value>Не рахується</value></data>
+  <data name="App_Inv_NotCountedWhy" xml:space="preserve"><value>Увійдіть через Steam у розділі ігрових акаунтів, щоб підтвердити, що він ваш.</value></data>
+  <data name="App_Inv_Waiting" xml:space="preserve"><value>Чекає</value></data>
+  <data name="App_Inv_PrivateHelp" xml:space="preserve"><value>Відкрийте інвентар для всіх у Steam, щоб його можна було прочитати.</value></data>
+  <data name="App_Inv_FailedHelp" xml:space="preserve"><value>Steam не відповів; спробуємо ще раз згодом</value></data>
+  <data name="App_Inv_Next" xml:space="preserve"><value>Що перевіряється далі</value></data>
+  <data name="App_Inv_NextLead" xml:space="preserve"><value>Раз на {0} HappyMix читає до {1} цін і {2} інвентарів. Більше не дозволяють обмеження Steam.</value></data>
+  <data name="App_Inv_LineMine" xml:space="preserve"><value>Мої</value></data>
+  <data name="App_Inv_LinePrices" xml:space="preserve"><value>Цін у черзі</value></data>
+  <data name="App_Inv_LineYours" xml:space="preserve"><value>З них ваших</value></data>
+  <data name="App_Inv_LineInventories" xml:space="preserve"><value>Інвентарів у черзі</value></data>
+  <data name="App_Inv_LineNone" xml:space="preserve"><value>Черга порожня. Усі ціни свіжі.</value></data>
+  <data name="App_Inv_LineNoneMine" xml:space="preserve"><value>Ваших предметів у черзі немає.</value></data>
+  <data name="App_Inv_Within" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Inv_Cs2" xml:space="preserve"><value>Предмети CS2</value></data>
+  <data name="App_Inv_Dota2" xml:space="preserve"><value>Предмети Dota 2</value></data>
+  <data name="App_Inv_PickTab" xml:space="preserve"><value>На вкладках CS2 і Dota 2 є фільтри за типом, рідкістю, героєм тощо.</value></data>
+  <data name="App_Inv_AllOf" xml:space="preserve"><value>Показати всі {0}</value></data>
+  <data name="App_Inv_Fewer" xml:space="preserve"><value>Показати менше</value></data>
+  <data name="Inventory_TooLate" xml:space="preserve"><value>Це сповіщення вже не можна повернути. Додайте його ще раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Скасувати вже не можна. Додайте гру ще раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
