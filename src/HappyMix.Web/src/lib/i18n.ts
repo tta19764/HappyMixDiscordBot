@@ -16,7 +16,7 @@ const load: Record<Language, () => Promise<{ default: Record<string, string> }>>
 
 export const isLanguage = (value: string): value is Language => value in languages;
 
-/** Starts with the page's language, which the server sets from the same cookie as the old site. */
+/** Starts with the page's language, which the server sets from a cookie. */
 export async function startTexts(language = document.documentElement.lang) {
   const lng = isLanguage(language) ? language : 'en';
   await i18next.use(initReactI18next).init({

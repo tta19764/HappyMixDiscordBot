@@ -40,7 +40,7 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
     [HttpGet(Name = "getServer")]
     public async Task<ActionResult<ServerDetails>> Get(ulong guildId, CancellationToken cancellationToken)
     {
-        // The start page and the old site open the server used last.
+        // The start page opens the server used last.
         Response.Cookies.Append(SessionController.LastServerCookie, guildId.ToString(CultureInfo.InvariantCulture), new CookieOptions
         {
             HttpOnly = true, IsEssential = true, SameSite = SameSiteMode.Lax, Secure = Request.IsHttps, MaxAge = TimeSpan.FromDays(180)

@@ -11,8 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace HappyMix.Api;
 
 /// <summary>
-/// Applied to every API controller: hides the API while the new site is off or not open to this person, asks for the
-/// antiforgery header on writes, and reads and writes <see cref="ApiJson"/> without touching the old pages' JSON.
+/// Applied to every API controller: asks for the antiforgery header on writes, and writes <see cref="ApiJson"/>.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class)]
 internal sealed class ApiRulesAttribute : Attribute, IAsyncAuthorizationFilter, IResultFilter
@@ -23,12 +22,6 @@ internal sealed class ApiRulesAttribute : Attribute, IAsyncAuthorizationFilter, 
         // Signed-out callers are answered 401 by [Authorize].
         if (context.Result is not null || http.User.Identity?.IsAuthenticated != true)
             return;
-        var configuration = http.RequestServices.GetRequiredService<IConfiguration>();
-        if (!NewSiteAccess.Allows(http.User, configuration))
-        {
-            context.Result = Problem(http, StatusCodes.Status404NotFound, "new-site-closed");
-            return;
-        }
         if (HttpMethods.IsGet(http.Request.Method) || HttpMethods.IsHead(http.Request.Method))
             return;
         if (!await http.RequestServices.GetRequiredService<IAntiforgery>().IsRequestValidAsync(http))
@@ -65,7 +58,7 @@ internal sealed class BotOwnerAttribute : Attribute, IAsyncActionFilter, IOrdere
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
         var http = context.HttpContext;
-        if (NewSiteAccess.IsOwner(http.User, http.RequestServices.GetRequiredService<IConfiguration>()))
+        if (SiteUser.IsOwner(http.User, http.RequestServices.GetRequiredService<IConfiguration>()))
             await next();
         else
             context.Result = ApiRulesAttribute.Problem(http, StatusCodes.Status403Forbidden, "not-the-bots-owner");
@@ -86,7 +79,7 @@ internal sealed class ServerMemberAttribute : Attribute, IAsyncActionFilter
     {
         var http = context.HttpContext;
         bool write = !HttpMethods.IsGet(http.Request.Method);
-        var member = NewSiteAccess.UserId(http.User) is { } userId && context.ActionArguments.TryGetValue("guildId", out object? value) && value is ulong guildId
+        var member = SiteUser.Id(http.User) is { } userId && context.ActionArguments.TryGetValue("guildId", out object? value) && value is ulong guildId
             ? await http.RequestServices.GetRequiredService<IDashboardDiscord>().FindMemberAsync(guildId, userId, write, http.RequestAborted) : null;
         if (member is null)
             context.Result = ApiRulesAttribute.Problem(http, StatusCodes.Status403Forbidden, "not-a-member");

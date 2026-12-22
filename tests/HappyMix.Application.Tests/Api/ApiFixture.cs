@@ -46,23 +46,22 @@ internal sealed class ApiFixture : IAsyncDisposable
 
     public static GroupActor Actor(ulong user) => new(Server, user, false);
 
-    public static async Task<ApiFixture> CreateAsync(string newSite = "Everyone")
+    public static async Task<ApiFixture> CreateAsync()
     {
         var fixture = new ApiFixture();
         Directory.CreateDirectory(Path.Combine(fixture.folder, "spa"));
-        await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "index.html"), "<!doctype html><html lang=\"en\"><body>new site</body></html>");
+        await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "index.html"), "<!doctype html><html lang=\"en\"><body>the site</body></html>");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Testing", ContentRootPath = fixture.folder });
         builder.WebHost.UseTestServer();
         builder.Logging.ClearProviders();
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["Storage:DatabasePath"] = Path.Combine(fixture.folder, "test.db"),
-            ["Dashboard:NewSite"] = newSite,
             ["Dashboard:OwnerIds:0"] = Owner.ToString(CultureInfo.InvariantCulture),
             ["Dashboard:OwnerIds:1"] = OwnerAndAdmin.ToString(CultureInfo.InvariantCulture)
         });
         builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
-        builder.Services.AddControllersWithViews().AddHappyMixApi();
+        builder.Services.AddControllers().AddHappyMixApi();
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
@@ -82,9 +81,10 @@ internal sealed class ApiFixture : IAsyncDisposable
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseOldAddresses();
         app.MapControllers();
         app.MapHappyMixApiDocument();
-        app.MapNewSite(fixture.folder);
+        app.MapSite(fixture.folder);
         app.MapGet("/test/signin/{id}", (HttpContext http, string id) => http.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, id), new Claim(ClaimTypes.Name, "user" + id)], CookieAuthenticationDefaults.AuthenticationScheme))));
         await app.Services.InitializeDatabaseAsync();

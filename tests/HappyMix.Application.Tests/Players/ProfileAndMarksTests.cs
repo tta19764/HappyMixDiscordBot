@@ -72,22 +72,6 @@ public sealed class ProfileAndMarksTests
     }
 
     [Fact]
-    public void GamesSortByHoursNameOrMarkAndSteamGamesHaveArt()
-    {
-        var now = DateTimeOffset.UnixEpoch;
-        PlayerGame Game(string name, GamePreference mark, int? hours, int? recent = null, string? appId = null) =>
-            new(Kai, "name:" + name, name, appId is null ? null : "steam", appId, mark, appId is not null, hours * 60, recent, now);
-        PlayerGame[] games = [Game("b", GamePreference.Wont, 300), Game("a", GamePreference.Can, 5, appId: "570"), Game("c", GamePreference.Want, null, 30)];
-
-        Assert.Equal(["b", "a", "c"], games.Sorted("hours").Select(game => game.Name));
-        Assert.Equal(["a", "b", "c"], games.Sorted("name").Select(game => game.Name));
-        Assert.Equal(["c", "a", "b"], games.Sorted("mark").Select(game => game.Name));
-        Assert.Equal("c", games.Sorted("recent").First().Name);
-        Assert.Equal("https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg", MyGamesPage.Art(games[1]));
-        Assert.Null(MyGamesPage.Art(games[0]));
-    }
-
-    [Fact]
     public async Task ImportTurnsAGameFromTheSearchIntoTheSteamGameKeepingItsMark()
     {
         using var fixture = await Fixture.CreateAsync();

@@ -7,16 +7,7 @@
     <value>2.0</value>
   </resheader>
     <data name="Home_Title" xml:space="preserve"><value>Главная</value></data>
-<data name="Home_Lead" xml:space="preserve"><value>Ваши группы, ближайшие матчи и всё остальное на этом сервере — в одном месте.</value></data>
-<data name="Home_Groups" xml:space="preserve"><value>Мои группы</value></data>
-<data name="Home_AllGroups" xml:space="preserve"><value>Все группы</value></data>
-<data name="Home_NoGroups" xml:space="preserve"><value>Вы пока не состоите ни в одной группе.</value></data>
-<data name="Home_FindGroup" xml:space="preserve"><value>Найдите или создайте</value></data>
 <data name="Home_Members" xml:space="preserve"><value>Участников: {0}</value></data>
-<data name="Home_InVoiceCount" xml:space="preserve"><value>{0} в голосовом</value></data>
-<data name="Home_NobodyInVoice" xml:space="preserve"><value>Никого в голосовом</value></data>
-<data name="Home_NoEvent" xml:space="preserve"><value>Событий не запланировано</value></data>
-<data name="Home_NothingWatched" xml:space="preserve"><value>Список просмотра пуст</value></data>
 <data name="Home_GroupOverview" xml:space="preserve"><value>Обзор</value></data>
 <data name="Home_GroupLive" xml:space="preserve"><value>Сейчас</value></data>
 <data name="Home_GroupStats" xml:space="preserve"><value>Статистика</value></data>
@@ -26,24 +17,7 @@
 <data name="Home_GroupGames" xml:space="preserve"><value>Игры</value></data>
 <data name="Home_GroupAvailability" xml:space="preserve"><value>Доступность</value></data>
 <data name="Home_Esports" xml:space="preserve"><value>Киберспорт</value></data>
-<data name="Home_NoMatches" xml:space="preserve"><value>На этой неделе матчей отслеживаемых команд нет.</value></data>
-<data name="Home_Live" xml:space="preserve"><value>В эфире</value></data>
 <data name="Home_Today" xml:space="preserve"><value>Сегодня</value></data>
 <data name="Home_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
-<data name="Home_InVoice" xml:space="preserve"><value>Сейчас в голосовом</value></data>
 <data name="Home_More" xml:space="preserve"><value>и ещё {0}</value></data>
-<data name="Home_MyEvents" xml:space="preserve"><value>Мои ближайшие события</value></data>
-<data name="Home_NoMyEvents" xml:space="preserve"><value>Ближайших событий нет.</value></data>
-<data name="Home_PlanEvent" xml:space="preserve"><value>Запланировать</value></data>
-<data name="Home_Pages" xml:space="preserve"><value>Все страницы</value></data>
-<data name="Home_Glance" xml:space="preserve"><value>Коротко</value></data>
-<data name="Home_NextEvent" xml:space="preserve"><value>Моё ближайшее событие</value></data>
-<data name="Home_Inventory" xml:space="preserve"><value>Мои предметы Steam</value></data>
-<data name="Home_InventoryChange" xml:space="preserve"><value>{0} со вчера</value></data>
-<data name="Home_InventoryNote" xml:space="preserve"><value>CS2 и Dota 2, цены Торговой площадки</value></data>
-<data name="Home_InventoryLink" xml:space="preserve"><value>Привяжите Steam, чтобы видеть стоимость</value></data>
-<data name="Home_GroupsLead" xml:space="preserve"><value>Группы, в которых вы состоите: кто в голосовом канале, ближайшее событие и быстрые ссылки на вкладки группы.</value></data>
-<data name="Home_EsportsLead" xml:space="preserve"><value>Текущие и ближайшие матчи команд, за которыми следит сервер.</value></data>
-<data name="Home_EventsLead" xml:space="preserve"><value>События, к которым вы присоединились, и кто сейчас в голосовом канале.</value></data>
-<data name="Home_PagesLead" xml:space="preserve"><value>Все страницы панели, сгруппированные как в боковом меню.</value></data>
 </root>

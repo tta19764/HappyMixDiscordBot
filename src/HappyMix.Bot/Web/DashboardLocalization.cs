@@ -24,7 +24,7 @@ public static class DashboardLocalization
         var english = DashboardText.For(CultureInfo.GetCultureInfo("en"));
         if (english.Count == 0)
             throw new InvalidOperationException("The English dashboard resource catalog is missing.");
-        // The new site's texts (App_) never stand in for a message: the old pages keep their own wording.
+        // The site's own texts (App_) never stand in for a message: messages keep their own wording.
         return english
             .Where(entry => !entry.Key.StartsWith("App_", StringComparison.Ordinal))
             .OrderBy(entry => entry.Key, StringComparer.Ordinal)

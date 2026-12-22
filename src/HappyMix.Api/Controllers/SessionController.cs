@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace HappyMix.Api.Controllers;
 
 /// <param name="CsrfToken">Send it in the <c>RequestVerificationToken</c> header of every request that changes something.</param>
-/// <param name="LastServerId">The server opened last on this device, on the old site too.</param>
+/// <param name="LastServerId">The server opened last on this device.</param>
 public sealed record Session(ulong UserId, bool BotOwner, string Language, string CsrfToken, ulong? LastServerId);
 
 public sealed record LanguageChoice([Required, RegularExpression("^(en|uk|ru)$")] string Language);
@@ -25,7 +25,7 @@ public sealed class SessionController(IDashboardDiscord discord, IAntiforgery an
     [HttpGet("session", Name = "getSession")]
     public ActionResult<Session> Get() => Current(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 
-    /// <summary>Changes the language for this browser, on the old pages as well.</summary>
+    /// <summary>Changes the language for this browser.</summary>
     [HttpPut("session/language", Name = "setLanguage")]
     public ActionResult<Session> SetLanguage(LanguageChoice choice)
     {
@@ -41,7 +41,7 @@ public sealed class SessionController(IDashboardDiscord discord, IAntiforgery an
         Ok((await discord.ListServersAsync(UserId, cancellationToken))
             .Select(member => new ServerSummary(member.Server.Id, member.Server.Name, member.Server.IconUrl, member.Server.MemberCount, member.Administrator)).ToArray());
 
-    private Session Current(string language) => new(UserId, NewSiteAccess.IsOwner(User, configuration), language,
+    private Session Current(string language) => new(UserId, SiteUser.IsOwner(User, configuration), language,
         antiforgery.GetAndStoreTokens(HttpContext).RequestToken!,
         ulong.TryParse(Request.Cookies[LastServerCookie], NumberStyles.None, CultureInfo.InvariantCulture, out ulong last) ? last : null);
 }

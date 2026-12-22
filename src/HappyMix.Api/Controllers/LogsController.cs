@@ -49,7 +49,7 @@ public sealed class LogsController(ILogStore logs, IClock clock, IConfiguration 
         File(await LogCsv.WriteAsync(logs, Filter(guildId, choice), cancellationToken), "text/csv",
             string.Create(CultureInfo.InvariantCulture, $"happymix-logs-{guildId}-{clock.UtcNow:yyyyMMdd-HHmm}.csv"));
 
-    private bool IsOwner => NewSiteAccess.IsOwner(User, configuration);
+    private bool IsOwner => SiteUser.IsOwner(User, configuration);
 
     private LogFilter Filter(ulong guildId, LogChoice choice) => new(guildId, choice.BotWide && IsOwner, choice.Level, string.IsNullOrWhiteSpace(choice.Area) ? null : choice.Area,
         string.IsNullOrWhiteSpace(choice.Text) ? null : choice.Text.Trim(), choice.Period switch

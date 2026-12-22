@@ -69,7 +69,7 @@ describe('colour schemes', () => {
 describe('choosing one', () => {
   afterEach(() => setTheme('system'));
 
-  it('keeps light or dark for the old site next to the scheme', () => {
+  it('keeps light or dark for the sign-in page next to the scheme', () => {
     setTheme('dracula');
     expect(readTheme()).toBe('dracula');
     expect(document.cookie).toContain('hm_theme=dark');
@@ -79,7 +79,7 @@ describe('choosing one', () => {
     expect(document.cookie).not.toContain('hm_scheme');
   });
 
-  it('follows the old site when it switched to the other side', () => {
+  it('ignores a scheme of the other side', () => {
     setTheme('dracula');
     document.documentElement.dataset.theme = 'light';
     expect(readTheme()).toBe('light');

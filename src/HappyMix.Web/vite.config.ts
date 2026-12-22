@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-// The bot serves the build at /app (see NewSitePages.cs). "npm run dev" sends API calls to a running preview.
+// The bot serves the build at /app (see SitePages.cs). "npm run dev" sends API calls to a running preview.
 const bot = process.env.HAPPYMIX_URL ?? 'http://localhost:5190';
 
 export default defineConfig({

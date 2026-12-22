@@ -146,7 +146,7 @@ Discord presence needs a privileged Discord permission and a restart, so the sit
 
 ## Order of work
 
-The new site lives at `/app`, visible only to bot owners at first through a config switch (`Dashboard__NewSite`: `Off`, `Owners` or `Everyone`). The old site keeps working, and pages not moved yet open in it. Each phase is its own `feature/...` branch, ends with a working preview and screenshots, and **stops for your review**.
+**All phases are built (2026-12-22, v0.3.1).** The site is at `/app`, the MVC pages are removed, and their addresses lead to the new pages. While pages were moving, a `Dashboard__NewSite` switch chose who saw the new site; it went away with the old one. Each phase is its own `feature/...` branch, ends with a working preview and screenshots, and **stops for your review**.
 
 | # | Phase | You check | Output tokens | My time |
 | --- | --- | --- | --- | --- |
@@ -196,4 +196,4 @@ CI gets a Node job and Docker a Node build stage; Node is not needed in the fina
 | Two sites to maintain meanwhile | Freeze new features on old pages; fix only bugs there |
 | Texts drift apart | `.resx` stays the source until phase 8; the script regenerates the SPA texts |
 | New settings change behaviour | Defaults equal current values; database changes only add |
-| Rollback | Until phase 8, turn `/app` off; for phase 8, redeploy the previous image |
+| Rollback | Redeploy the previous image; the database changes only add |

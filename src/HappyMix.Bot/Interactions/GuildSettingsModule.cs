@@ -74,7 +74,7 @@ public sealed class GuildSettingsModule(ISender sender, IOptions<PandaScoreOptio
         string source = discovery.CommunityLists ? " (community default)" : "";
         return $"""
             **{game.DisplayName()}**
-            Language: {Web.DashboardController.LanguageName(preferences.LanguageFor(game, defaults))}{(ownLanguage ? "" : " (community default)")}
+            Language: {Services.NotificationText.LanguageName(preferences.LanguageFor(game, defaults))}{(ownLanguage ? "" : " (community default)")}
             Stream discovery: {(discovery.Enabled ? "on" : "off")}
             Stream languages: {List(discovery.Languages)}{source}
             Country tags: {List(discovery.Countries)}{source}
@@ -94,8 +94,8 @@ public sealed class GuildSettingsModule(ISender sender, IOptions<PandaScoreOptio
                 (roles.Length > 20 ? $" (+{roles.Length - 20} more)" : "") : "None";
         await RespondAsync($"""
             Default esports channel: {channel}
-            CS2 channel: {FormatChannel(preferences.CounterStrikeChannelId)} · language {Web.DashboardController.LanguageName(preferences.LanguageFor(Esport.CounterStrike2, community.Value))}
-            Dota 2 channel: {FormatChannel(preferences.Dota2ChannelId)} · language {Web.DashboardController.LanguageName(preferences.LanguageFor(Esport.Dota2, community.Value))}
+            CS2 channel: {FormatChannel(preferences.CounterStrikeChannelId)} · language {Services.NotificationText.LanguageName(preferences.LanguageFor(Esport.CounterStrike2, community.Value))}
+            Dota 2 channel: {FormatChannel(preferences.Dota2ChannelId)} · language {Services.NotificationText.LanguageName(preferences.LanguageFor(Esport.Dota2, community.Value))}
             CS2 stream discovery: {(preferences.DiscoveryFor(Esport.CounterStrike2, community.Value).Enabled ? "on" : "off")} · Dota 2 stream discovery: {(preferences.DiscoveryFor(Esport.Dota2, community.Value).Enabled ? "on" : "off")}
             Time zone: {settings?.TimeZoneId ?? pandaScore.Value.TimeZoneId}
             CS2 teams: {FormatTeams(preferences.CounterStrikeTeamIds, GetCatalog(preferences, Esport.CounterStrike2))}

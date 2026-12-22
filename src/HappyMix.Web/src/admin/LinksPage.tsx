@@ -13,10 +13,10 @@ import { LinkChanges } from './LinkChanges';
 import { Note, PageHead } from './parts';
 
 /** Accounts of one person, linked by an administrator. */
-export function LinksPage() {
+export function LinksPage({ primary, alternate }: { primary?: string; alternate?: string }) {
   const t = useText();
   const { queries, format } = useServer();
-  const [linking, setLinking] = useState(false);
+  const [linking, setLinking] = useState(!!primary && !!alternate);
   return (
     <>
       <PageHead
@@ -31,7 +31,7 @@ export function LinksPage() {
           )
         }
       />
-      {linking && <Link close={() => setLinking(false)} />}
+      {linking && <Link first={{ primary, alternate }} close={() => setLinking(false)} />}
       <Loaded query={useQuery(queries.accountLinks)}>
         {(families) =>
           families.length === 0 ? (
@@ -75,12 +75,12 @@ function Account({ id, hint }: { id: string; hint: string }) {
 }
 
 /** First the two accounts, then what changes. */
-function Link({ close }: { close: () => void }) {
+function Link({ first, close }: { first: { primary?: string; alternate?: string }; close: () => void }) {
   const t = useText();
   const { queries, person } = useServer();
   const { data: people } = useQuery(queries.people);
-  const [primary, setPrimary] = useState('');
-  const [alternate, setAlternate] = useState('');
+  const [primary, setPrimary] = useState(first.primary ?? '');
+  const [alternate, setAlternate] = useState(first.alternate ?? '');
   const [checking, setChecking] = useState(false);
   const everyone = [...(people?.values() ?? [])].sort((one, other) => one.name.localeCompare(other.name));
   const select = (value: string, change: (id: string) => void, without: string) => (

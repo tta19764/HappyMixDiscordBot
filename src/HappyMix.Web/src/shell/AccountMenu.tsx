@@ -44,7 +44,7 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
   const schemeName = useSchemeName();
   const language = useLanguage();
   const others = useOthersLooks();
-  const { server, session } = useServer();
+  const { session } = useServer();
   return (
     <Menu.Root>
       <Menu.Trigger render={trigger} />
@@ -115,10 +115,6 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
               <Icon name="me" />
               {t('Card_Mine')}
             </Menu.Item>
-            <Menu.LinkItem href={`/home/${server.id}`} className={menuItem}>
-              <Icon name="external" />
-              {t('OldSite')}
-            </Menu.LinkItem>
             <Menu.Item className={menuItem} onClick={() => postForm('/logout', session.csrfToken)}>
               <Icon name="logout" />
               {t('SignOut')}

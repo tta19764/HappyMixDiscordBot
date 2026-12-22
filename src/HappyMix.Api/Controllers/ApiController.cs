@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace HappyMix.Api.Controllers;
 
-/// <summary>Shared by the API controllers: signed-in only, the new site's rules, ProblemDetails errors.</summary>
+/// <summary>Shared by the API controllers: signed-in only, the API's rules, ProblemDetails errors.</summary>
 [ApiController]
 [Authorize]
 [ApiRules]
@@ -21,7 +21,7 @@ public abstract class ApiController : ControllerBase
     /// <summary>The signed-in person in the addressed server; set by <see cref="ServerMemberAttribute"/>.</summary>
     private protected DashboardMember Member => (DashboardMember)HttpContext.Items[typeof(DashboardMember)]!;
 
-    private protected ulong UserId => NewSiteAccess.UserId(User) ?? throw new InvalidOperationException("The sign-in has no Discord id.");
+    private protected ulong UserId => SiteUser.Id(User) ?? throw new InvalidOperationException("The sign-in has no Discord id.");
 
     private protected IApiHost Host => HttpContext.RequestServices.GetRequiredService<IApiHost>();
 

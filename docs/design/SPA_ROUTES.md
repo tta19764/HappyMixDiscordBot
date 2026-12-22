@@ -1,7 +1,7 @@
-# Routes to migrate
+# Routes that were migrated
 
-Every route of the current site on 2026-12-22, by area of the new menu: 209 of 209 have a replacement in the new dashboard.
-Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
+Every route of the old site on 2026-12-22, by area of the new menu: 209 of 209 have a replacement in the new dashboard.
+The old pages were removed in v0.3.1. Addresses of pages lead to the new ones (`SitePages.UseOldAddresses`, `src/lib/address.ts`); addresses of actions are gone, apart from those that stay on the server.
 
 ## Sign-in and shell
 

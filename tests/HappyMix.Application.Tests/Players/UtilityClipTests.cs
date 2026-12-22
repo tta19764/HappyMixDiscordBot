@@ -185,7 +185,5 @@ public sealed class UtilityClipTests
         Assert.True((await store.MapImagesAsync(7, CancellationToken.None)).ContainsKey("mirage"));
         await store.SetMapImageAsync(7, "mirage", null, null, CancellationToken.None);
         Assert.Null(await store.MapImageAsync(7, "mirage", CancellationToken.None));
-        Assert.Equal("image/png", HappyMix.Bot.Web.DashboardController.ImageType(png));
-        Assert.Null(HappyMix.Bot.Web.DashboardController.ImageType("<svg></svg>"u8));
     }
 }

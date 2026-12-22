@@ -4,7 +4,7 @@
 .DESCRIPTION
     Uses the Preview environment: an in-process fake Discord server and PandaScore, its own database
     (src/HappyMix.Bot/data/preview.db) and no Discord sign-in. Nothing is sent to Discord or production.
-    The new dashboard (src/HappyMix.Web) is at /app when Node is installed; "npm run dev" there reloads it while you edit.
+    The dashboard (src/HappyMix.Web) is at /app and needs Node to build; "npm run dev" there reloads it while you edit.
     -Reset starts from fresh sample data; -NoBuild skips the builds. -Database names another database next to it: the
     browser tests use their own, so they never touch yours.
 #>
@@ -22,7 +22,7 @@ if (-not $NoBuild) {
         npm --prefix $web run build
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
-    else { Write-Warning 'Node.js is not installed, so the new dashboard at /app is not built.' }
+    else { Write-Warning 'Node.js is not installed, so the dashboard at /app is not built.' }
 }
 
 # Real tokens from the environment are never needed here; drop them so they can't reach this process.

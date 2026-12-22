@@ -1,4 +1,4 @@
-// Writes src/texts/{en,uk,ru}.json from the bot's .resx files, so both sites share one set of texts.
+// Writes src/texts/{en,uk,ru}.json from the bot's .resx files, so the bot and the site share one set of texts.
 // "npm run texts" writes them; "npm run texts:check" fails when they are out of date.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +7,7 @@ const resources = join(import.meta.dirname, '../../HappyMix.Bot/Resources/Web');
 const output = join(import.meta.dirname, '../src/texts');
 const check = process.argv.includes('--check');
 
-/** Texts of the old site that the new one uses too. The new site's own are in App.*.resx and lose their "App_". */
+/** Texts of the bot that the site uses too. The site's own are in App.*.resx and lose their "App_". */
 const shared = new Set([
   'Activity_Title',
   'Availability',

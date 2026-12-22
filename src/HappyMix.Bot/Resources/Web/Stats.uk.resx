@@ -6,8 +6,6 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="Stats_StaleDota" xml:space="preserve"><value>OpenDota не відповів, старіші дані</value></data>
-<data name="Stats_StaleCs2" xml:space="preserve"><value>FACEIT не відповів, старіші дані</value></data>
 <data name="Dota_Medal_1" xml:space="preserve"><value>Вісник</value></data>
 <data name="Dota_Medal_2" xml:space="preserve"><value>Вартовий</value></data>
 <data name="Dota_Medal_3" xml:space="preserve"><value>Лицар</value></data>
@@ -17,33 +15,12 @@
 <data name="Dota_Medal_7" xml:space="preserve"><value>Божество</value></data>
 <data name="Dota_Medal_8" xml:space="preserve"><value>Титан</value></data>
 <data name="Recap_Result_lost" xml:space="preserve"><value>Поразка</value></data>
-<data name="Recap_Result_split" xml:space="preserve"><value>По різні боки</value></data>
 <data name="Stats_RefreshMine" xml:space="preserve"><value>Оновити мою статистику</value></data>
 <data name="Meta_Lane_Safe" xml:space="preserve"><value>Безпечна лінія</value></data>
 <data name="Meta_Lane_Mid" xml:space="preserve"><value>Середня лінія</value></data>
 <data name="Meta_Lane_Off" xml:space="preserve"><value>Складна лінія</value></data>
 <data name="Dota_Lane_Jungle" xml:space="preserve"><value>Ліс</value></data>
-<data name="Dota_Lane_Roam" xml:space="preserve"><value>Роумінг</value></data>
-<data name="Dota_MostPlayed" xml:space="preserve"><value>Найчастіше грає</value></data>
-<data name="Dota_RoleTitle" xml:space="preserve"><value>{0}: {1} ігор · {2} перемог</value></data>
-<data name="Dota_RolesStratz" xml:space="preserve"><value>Позиції за останні {0} рейтингових матчів, дані STRATZ.</value></data>
-<data name="Dota_RolesOpenDota" xml:space="preserve"><value>Лінії за останні {0} рейтингових матчів, дані OpenDota (вона не розрізняє позиції 4 і 5).</value></data>
-<data name="Dota_RankChange" xml:space="preserve"><value>{0} ★ з {1}</value></data>
-<data name="Dota_RankChangeHelp" xml:space="preserve"><value>Зміна медалі: бот зберігає медаль раз на день, бо OpenDota показує лише поточну. У кожній медалі 5 зірок.</value></data>
-<data name="Dota_Mmr" xml:space="preserve"><value>≈ {0} MMR · {1} рейтингових</value></data>
-<data name="Dota_MmrHelp" xml:space="preserve"><value>Оцінка: близько {0} MMR за кожну рейтингову перемогу чи поразку в останніх матчах. Dota 2 не робить справжній MMR публічним.</value></data>
-<data name="Dota_LastN" xml:space="preserve"><value>Останні {0} рейтингових</value></data>
-<data name="Dota_WinStreak" xml:space="preserve"><value>{0} перемог поспіль</value></data>
-<data name="Dota_LossStreak" xml:space="preserve"><value>{0} поразок поспіль</value></data>
-<data name="Dota_FormLabel" xml:space="preserve"><value>Останні {0} рейтингових матчів, від найстарішого: {1} виграно, {2} програно</value></data>
-<data name="Dota_MoreStats" xml:space="preserve"><value>Більше статистики</value></data>
-<data name="Dota_Kda" xml:space="preserve"><value>Сер. K / D / A</value></data>
-<data name="Dota_GpmXpm" xml:space="preserve"><value>GPM / XPM</value></data>
 <data name="Dota_Solo" xml:space="preserve"><value>Соло</value></data>
-<data name="Dota_Party" xml:space="preserve"><value>У паті</value></data>
-<data name="Dota_BestWith" xml:space="preserve"><value>Найбільше ігор разом з</value></data>
-<data name="Stats_ShowAccounts" xml:space="preserve"><value>Показувати статистику для</value></data>
-<data name="Stats_ShowAccountsHelp" xml:space="preserve"><value>Ваші групи бачать картку для кожного позначеного акаунта. Зніміть усі позначки, щоб припинити поширення; збережену статистику буде видалено.</value></data>
 <data name="Recap_Side_Radiant" xml:space="preserve"><value>Сили Світла</value></data>
 <data name="Recap_Side_Dire" xml:space="preserve"><value>Сили Темряви</value></data>
 <data name="Recap_Mode_all_pick" xml:space="preserve"><value>All Pick</value></data>
@@ -54,8 +31,6 @@
 <data name="Recap_Mode_random_draft" xml:space="preserve"><value>Random Draft</value></data>
 <data name="Recap_Mode_all_random" xml:space="preserve"><value>All Random</value></data>
 <data name="Recap_Mode_ability_draft" xml:space="preserve"><value>Ability Draft</value></data>
-<data name="Stats_LastRefreshFailed" xml:space="preserve"><value>Останнє оновлення не вдалося; це попередні дані.</value></data>
-<data name="Dota_Games" xml:space="preserve"><value>Останні {0} ігор</value></data>
 <data name="Dota_Games_all" xml:space="preserve"><value>Усі</value></data>
 <data name="Dota_Games_ranked" xml:space="preserve"><value>Рейтингові</value></data>
 <data name="Dota_Games_normal" xml:space="preserve"><value>Звичайні</value></data>
@@ -63,93 +38,40 @@
 <data name="Dota_Games_other" xml:space="preserve"><value>Інші</value></data>
 <data name="Dota_GameWon" xml:space="preserve"><value>Перемога</value></data>
 <data name="Dota_GameLost" xml:space="preserve"><value>Поразка</value></data>
-<data name="Dota_GameOpen" xml:space="preserve"><value>Відкрити матч на OpenDota</value></data>
-<data name="Lol_Tier_IRON" xml:space="preserve"><value>Залізо</value></data>
-<data name="Lol_Tier_BRONZE" xml:space="preserve"><value>Бронза</value></data>
-<data name="Lol_Tier_SILVER" xml:space="preserve"><value>Срібло</value></data>
 <data name="Lol_Tier_GOLD" xml:space="preserve"><value>Золото</value></data>
-<data name="Lol_Tier_PLATINUM" xml:space="preserve"><value>Платина</value></data>
 <data name="Lol_Tier_EMERALD" xml:space="preserve"><value>Смарагд</value></data>
-<data name="Lol_Tier_DIAMOND" xml:space="preserve"><value>Діамант</value></data>
 <data name="Lol_Tier_MASTER" xml:space="preserve"><value>Майстер</value></data>
-<data name="Lol_Tier_GRANDMASTER" xml:space="preserve"><value>Грандмайстер</value></data>
-<data name="Lol_Tier_CHALLENGER" xml:space="preserve"><value>Претендент</value></data>
-<data name="Lol_LP" xml:space="preserve"><value>{0} LP</value></data>
 <data name="Lol_Unranked" xml:space="preserve"><value>Без рангу</value></data>
 <data name="Lol_Ranked" xml:space="preserve"><value>Рейтингові</value></data>
 <data name="Lol_Queue_Solo" xml:space="preserve"><value>Соло/дуо</value></data>
 <data name="Lol_Queue_Flex" xml:space="preserve"><value>Флекс</value></data>
-<data name="Lol_Hot" xml:space="preserve"><value>Серія перемог</value></data>
-<data name="Lol_LastGames" xml:space="preserve"><value>Останні ігри: {0}</value></data>
-<data name="Lol_CsMin" xml:space="preserve"><value>CS/хв</value></data>
-<data name="Lol_VisionMin" xml:space="preserve"><value>Огляд/хв</value></data>
-<data name="Lol_DamageMin" xml:space="preserve"><value>Шкода/хв</value></data>
-<data name="Lol_MainRole" xml:space="preserve"><value>Основна роль: {0} ({1} з {2} ігор)</value></data>
 <data name="Lol_Role_TOP" xml:space="preserve"><value>Топ</value></data>
 <data name="Lol_Role_JUNGLE" xml:space="preserve"><value>Ліс</value></data>
 <data name="Lol_Role_MIDDLE" xml:space="preserve"><value>Мід</value></data>
 <data name="Lol_Role_BOTTOM" xml:space="preserve"><value>Бот</value></data>
 <data name="Lol_Role_UTILITY" xml:space="preserve"><value>Підтримка</value></data>
-<data name="Lol_TopChampions" xml:space="preserve"><value>Найчастіші чемпіони</value></data>
-<data name="Lol_Mastery" xml:space="preserve"><value>Майстерність чемпіонів</value></data>
-<data name="Lol_MasteryLine" xml:space="preserve"><value>Рівень {0} · {1} очок</value></data>
 <data name="Lol_Level" xml:space="preserve"><value>Рівень {0}</value></data>
-<data name="Lol_Points" xml:space="preserve"><value>{0} очок</value></data>
-<data name="Lol_LastPlayed" xml:space="preserve"><value>Востаннє: {0}</value></data>
-<data name="Lol_WithGroup" xml:space="preserve"><value>З групою</value></data>
 <data name="Lol_Items" xml:space="preserve"><value>Предмети</value></data>
-<data name="Lol_CsLine" xml:space="preserve"><value>{0} CS ({1}/хв)</value></data>
-<data name="Lol_VisionLine" xml:space="preserve"><value>огляд {0}</value></data>
 <data name="Lol_Remake" xml:space="preserve"><value>Перегра</value></data>
 <data name="Lol_Games_all" xml:space="preserve"><value>Усі</value></data>
 <data name="Lol_Games_ranked" xml:space="preserve"><value>Рейтингові</value></data>
 <data name="Lol_Games_normal" xml:space="preserve"><value>Звичайні</value></data>
 <data name="Lol_Games_aram" xml:space="preserve"><value>ARAM</value></data>
-<data name="Lol_Games_arena" xml:space="preserve"><value>Арена</value></data>
 <data name="Lol_Games_other" xml:space="preserve"><value>Інші</value></data>
-<data name="Lol_Queue_420" xml:space="preserve"><value>Рейтингова соло/дуо</value></data>
 <data name="Lol_Queue_440" xml:space="preserve"><value>Рейтингова флекс</value></data>
-<data name="Lol_Queue_400" xml:space="preserve"><value>Звичайна (драфт)</value></data>
-<data name="Lol_Queue_430" xml:space="preserve"><value>Звичайна (наосліп)</value></data>
-<data name="Lol_Queue_490" xml:space="preserve"><value>Швидка гра</value></data>
 <data name="Lol_Queue_450" xml:space="preserve"><value>ARAM</value></data>
-<data name="Lol_Queue_1700" xml:space="preserve"><value>Арена</value></data>
-<data name="Lol_Queue_1900" xml:space="preserve"><value>URF</value></data>
-<data name="Lol_Queue_900" xml:space="preserve"><value>ARURF</value></data>
-<data name="Lol_Queue_0" xml:space="preserve"><value>Користувацька гра</value></data>
 <data name="Lol_TogetherTitle" xml:space="preserve"><value>Спільні ігри</value></data>
-<data name="Lol_TogetherNone" xml:space="preserve"><value>За останні два тижні спільних ігор немає. Матч з’являється тут, коли його зіграють двоє чи більше учасників, які діляться статистикою.</value></data>
 <data name="Lol_MatchesTab" xml:space="preserve"><value>Матчі</value></data>
 <data name="Lol_MasteryTab" xml:space="preserve"><value>Майстерність</value></data>
-<data name="Lol_Lead" xml:space="preserve"><value>Ваші акаунти Riot: ранг у кожній черзі, форма, середні показники, найчастіші чемпіони й майстерність. Групи бачать акаунти, які ви показуєте.</value></data>
-<data name="Lol_ManageAccounts" xml:space="preserve"><value>Керувати акаунтами</value></data>
-<data name="Lol_NoAccounts" xml:space="preserve"><value>Прив'яжіть акаунт Riot на сторінці «Мої ігри», щоб бачити тут статистику League of Legends.</value></data>
-<data name="Lol_ShareFirst" xml:space="preserve"><value>Увімкніть показ статистики вище: картки завантажуються, лише поки ви нею ділитеся.</value></data>
-<data name="Lol_MatchesTitle" xml:space="preserve"><value>Останні матчі</value></data>
-<data name="Lol_MatchesLead" xml:space="preserve"><value>До 20 останніх матчів кожного показаного акаунта: чемпіон, KDA, CS, огляд і предмети.</value></data>
-<data name="Lol_MatchesEmpty" xml:space="preserve"><value>Матчів ще немає. Прив'яжіть акаунт Riot, увімкніть показ статистики й оновіть.</value></data>
-<data name="Lol_MasteryLead" xml:space="preserve"><value>Найвища майстерність чемпіонів на кожному показаному акаунті.</value></data>
-<data name="Lol_MasteryEmpty" xml:space="preserve"><value>Майстерності ще немає.</value></data>
 <data name="Lol_AramPlayer" xml:space="preserve"><value>Гравець ARAM</value></data>
-<data name="Lol_AramPlayer_Help" xml:space="preserve"><value>ARAM у {0} з останніх {1} матчів.</value></data>
-<data name="Lol_AllPlayers" xml:space="preserve"><value>Усі гравці ({0})</value></data>
-<data name="Lol_NoPlayers" xml:space="preserve"><value>Гравців цього матчу не збережено. Новіші матчі показують усіх.</value></data>
-<data name="Lol_Team_100" xml:space="preserve"><value>Синя сторона</value></data>
-<data name="Lol_Team_200" xml:space="preserve"><value>Червона сторона</value></data>
 <data name="Lol_Player" xml:space="preserve"><value>Гравець</value></data>
-<data name="Lol_KdaShort" xml:space="preserve"><value>K/D/A</value></data>
 <data name="Lol_CsShort" xml:space="preserve"><value>CS</value></data>
 <data name="Lol_Damage" xml:space="preserve"><value>Шкода</value></data>
 <data name="Lol_Gold" xml:space="preserve"><value>Золото</value></data>
 <data name="Lol_Vision" xml:space="preserve"><value>Огляд</value></data>
 <data name="Lol_You" xml:space="preserve"><value>ви</value></data>
 <data name="Lol_Member" xml:space="preserve"><value>учасник</value></data>
-<data name="Lol_UnknownPlayer" xml:space="preserve"><value>Невідомий гравець</value></data>
 <data name="Lol_AramFind" xml:space="preserve"><value>Знайти гравців ARAM</value></data>
-<data name="Lol_AramFindHelp" xml:space="preserve"><value>Запитує Riot про інших гравців цього матчу: хто грав ARAM в останніх {0} матчах. Зберігається на добу.</value></data>
-<data name="Lol_AramFound" xml:space="preserve"><value>Перевірено гравців: {0}. Грали ARAM останнім часом: {1}.</value></data>
-<data name="Lol_AramAlreadyChecked" xml:space="preserve"><value>Усіх гравців цього матчу сьогодні вже перевірено: ARAM грали {0}.</value></data>
-<data name="Lol_AramMore" xml:space="preserve"><value>Ще {0} — після скидання ліміту Riot: натисніть кнопку знову за кілька хвилин.</value></data>
 <data name="Lol_Err_AramOff" xml:space="preserve"><value>Гравців ARAM не вдається знайти: у бота немає ключа Riot API.</value></data>
 <data name="Lol_Err_AramMatch" xml:space="preserve"><value>Цього матчу немає в жодній відкритій картці League of Legends.</value></data>
 <data name="Lol_Err_AramBusy" xml:space="preserve"><value>Пошуки ARAM поки вичерпали запити до Riot API. Спробуйте за кілька хвилин.</value></data>

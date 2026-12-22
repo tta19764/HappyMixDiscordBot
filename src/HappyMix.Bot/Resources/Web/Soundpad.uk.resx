@@ -9,109 +9,27 @@
 <data name="Soundpad_Title" xml:space="preserve"><value>Саундпад</value></data>
 <data name="Soundpad_Lead" xml:space="preserve"><value>Покличте бота у свій голосовий канал і вмикайте звуки сервера за монети.</value></data>
 <data name="Soundpad_Free" xml:space="preserve"><value>Безкоштовно</value></data>
-<data name="Soundpad_Price" xml:space="preserve"><value>{0} монет</value></data>
 <data name="Soundpad_Seconds" xml:space="preserve"><value> с</value></data>
 <data name="Soundpad_Off" xml:space="preserve"><value>Саундпад на цьому сервері вимкнено.</value></data>
-<data name="Soundpad_TurnOn" xml:space="preserve"><value>Увімкнути в налаштуваннях</value></data>
 <data name="Soundpad_YouAreBanned" xml:space="preserve"><value>Адміністратори вимкнули саундпад для вас.</value></data>
-<data name="Soundpad_Reason" xml:space="preserve"><value>Причина: {0}</value></data>
-<data name="Soundpad_Voice" xml:space="preserve"><value>Бот у голосовому</value></data>
 <data name="Soundpad_BotAway" xml:space="preserve"><value>Бот не в голосовому каналі</value></data>
-<data name="Soundpad_StaysHelp" xml:space="preserve"><value>Після виклику він залишається, доки хтось його не відправить.</value></data>
-<data name="Soundpad_IdleHelp" xml:space="preserve"><value>Після виклику він іде через {0} хв без звуків.</value></data>
 <data name="Soundpad_BotIn" xml:space="preserve"><value>Бот у каналі {0}</value></data>
-<data name="Soundpad_Listeners" xml:space="preserve"><value>людей там: {0}</value></data>
 <data name="Soundpad_Playing" xml:space="preserve"><value>грає {0}</value></data>
-<data name="Soundpad_InQueue" xml:space="preserve"><value>у черзі: {0}</value></data>
-<data name="Soundpad_YouIn" xml:space="preserve"><value>Ви в каналі {0}</value></data>
-<data name="Soundpad_YouNotInVoice" xml:space="preserve"><value>Ви не в голосовому каналі</value></data>
 <data name="Soundpad_Call" xml:space="preserve"><value>Покликати в мій канал</value></data>
 <data name="Soundpad_SendAway" xml:space="preserve"><value>Відправити геть</value></data>
 <data name="Soundpad_Sounds" xml:space="preserve"><value>Звуки</value></data>
-<data name="Soundpad_Balance" xml:space="preserve"><value>Ваші монети: {0}</value></data>
-<data name="Soundpad_CooldownRule" xml:space="preserve"><value>один звук раз на {0} с</value></data>
-<data name="Soundpad_InChannelRule" xml:space="preserve"><value>треба бути в каналі бота</value></data>
-<data name="Soundpad_WaitSeconds" xml:space="preserve"><value>Наступний звук можна ввімкнути через {0} с.</value></data>
 <data name="Soundpad_NoSounds" xml:space="preserve"><value>Звуків ще немає.</value></data>
-<data name="Soundpad_CallFirst" xml:space="preserve"><value>Покличте бота у свій голосовий канал, щоб вмикати звуки.</value></data>
 <data name="Soundpad_JoinBot" xml:space="preserve"><value>Зайдіть у голосовий канал бота, щоб вмикати звуки.</value></data>
-<data name="Soundpad_Recent" xml:space="preserve"><value>Сьогодні грало</value></data>
-<data name="Soundpad_CalledBot" xml:space="preserve"><value>Покликав бота</value></data>
-<data name="Soundpad_Refunded" xml:space="preserve"><value>не зіграно, монети повернуто</value></data>
-<data name="Soundpad_Queued" xml:space="preserve"><value>Ваш звук у черзі.</value></data>
 <data name="Soundpad_Joined" xml:space="preserve"><value>Бот зайшов у {0}.</value></data>
 <data name="Soundpad_Left" xml:space="preserve"><value>Бот вийшов з голосового каналу.</value></data>
-<data name="Soundpad_Saved" xml:space="preserve"><value>Налаштування саундпада збережено.</value></data>
-<data name="Soundpad_ChooseFile" xml:space="preserve"><value>Виберіть файл зі звуком.</value></data>
-<data name="Soundpad_Added" xml:space="preserve"><value>Додано {0}.</value></data>
-<data name="Soundpad_SoundSaved" xml:space="preserve"><value>Збережено {0}.</value></data>
-<data name="Soundpad_Deleted" xml:space="preserve"><value>Звук видалено.</value></data>
-<data name="Soundpad_PickMember" xml:space="preserve"><value>Виберіть учасника</value></data>
-<data name="Soundpad_Banned" xml:space="preserve"><value>Тепер саундпад для цього учасника вимкнено.</value></data>
-<data name="Soundpad_Unbanned" xml:space="preserve"><value>Цей учасник знову може користуватися саундпадом.</value></data>
-<data name="Soundpad_TestOk" xml:space="preserve"><value>Перевірку голосу пройдено: ви мали почути короткий сигнал.</value></data>
-<data name="Soundpad_TestFailed" xml:space="preserve"><value>Перевірка голосу знайшла проблему. Дивіться пункти нижче.</value></data>
-<data name="Soundpad_VoiceLead" xml:space="preserve"><value>Де бот зараз. Перевірка голосу перевіряє аудіобібліотеки, заходить у ваш голосовий канал і грає короткий сигнал.</value></data>
-<data name="Soundpad_OpenPage" xml:space="preserve"><value>Відкрити саундпад</value></data>
-<data name="Soundpad_NoFfmpeg" xml:space="preserve"><value>ffmpeg тут недоступний, тож звуки не можна завантажувати чи вмикати.</value></data>
-<data name="Soundpad_Test" xml:space="preserve"><value>Перевірити голос</value></data>
-<data name="Soundpad_TestHelp" xml:space="preserve"><value>Спершу зайдіть у голосовий канал. Після перевірки бот вийде, якщо його там не було раніше.</value></data>
 <data name="Soundpad_SettingsTitle" xml:space="preserve"><value>Саундпад</value></data>
-<data name="Soundpad_SettingsLead" xml:space="preserve"><value>Учасники кличуть бота в голосовий канал і платять монети за кожен звук. Кожне обмеження тут можна змінити.</value></data>
-<data name="Soundpad_Enabled" xml:space="preserve"><value>Саундпад увімкнено</value></data>
-<data name="Soundpad_EnabledHelp" xml:space="preserve"><value>Показує сторінку «Саундпад» учасникам. Вимкнення виводить бота з голосового каналу.</value></data>
-<data name="Soundpad_CoinsOffHelp" xml:space="preserve"><value>Монети на цьому сервері вимкнено, тож можна вмикати лише безкоштовні звуки.</value></data>
-<data name="Soundpad_CallingTitle" xml:space="preserve"><value>Виклик бота</value></data>
-<data name="Soundpad_WhoCanCall" xml:space="preserve"><value>Хто може кликати бота</value></data>
 <data name="Soundpad_Everyone" xml:space="preserve"><value>Усі</value></data>
-<data name="Soundpad_AdminsOnly" xml:space="preserve"><value>Лише адміністратори</value></data>
-<data name="Soundpad_CallPrice" xml:space="preserve"><value>Ціна виклику бота</value></data>
-<data name="Soundpad_CallPriceHelp" xml:space="preserve"><value>0 — виклик безкоштовний.</value></data>
-<data name="Soundpad_IdleMinutes" xml:space="preserve"><value>Іти після хвилин без звуку</value></data>
-<data name="Soundpad_IdleMinutesHelp" xml:space="preserve"><value>Не діє, коли бот залишається в каналі.</value></data>
-<data name="Soundpad_Stay" xml:space="preserve"><value>Залишатися в каналі</value></data>
-<data name="Soundpad_StayHelp" xml:space="preserve"><value>Бот залишається, доки його не відправлять, і повертається в той самий канал після перезапуску.</value></data>
-<data name="Soundpad_LeaveAlone" xml:space="preserve"><value>Іти, коли нікого не лишилось</value></data>
-<data name="Soundpad_LeaveAloneHelp" xml:space="preserve"><value>Перевіряється кожні 30 секунд.</value></data>
-<data name="Soundpad_MoveBusy" xml:space="preserve"><value>Учасники можуть забрати бота з каналу, де є люди</value></data>
-<data name="Soundpad_MoveBusyHelp" xml:space="preserve"><value>Інакше лише адміністратори можуть його перемістити, поки інші слухають.</value></data>
-<data name="Soundpad_PlayingTitle" xml:space="preserve"><value>Звуки</value></data>
-<data name="Soundpad_Cooldown" xml:space="preserve"><value>Секунд між звуками одного учасника</value></data>
-<data name="Soundpad_CooldownHelp" xml:space="preserve"><value>0 — без очікування.</value></data>
-<data name="Soundpad_MaxPerMinute" xml:space="preserve"><value>Звуків за хвилину на сервері</value></data>
-<data name="Soundpad_MaxPerMinuteHelp" xml:space="preserve"><value>Для всіх разом. 0 — без обмеження.</value></data>
-<data name="Soundpad_QueueSize" xml:space="preserve"><value>Найбільше звуків у черзі</value></data>
-<data name="Soundpad_MaxSeconds" xml:space="preserve"><value>Найдовший звук, секунд</value></data>
-<data name="Soundpad_MaxSecondsHelp" xml:space="preserve"><value>Нові файли обрізаються до цієї довжини.</value></data>
-<data name="Soundpad_Volume" xml:space="preserve"><value>Гучність, %</value></data>
-<data name="Soundpad_VolumeHelp" xml:space="preserve"><value>Для всіх звуків. У кожного звуку є ще й своя.</value></data>
-<data name="Soundpad_MustBeIn" xml:space="preserve"><value>Щоб вмикати звуки, треба бути в каналі бота</value></data>
-<data name="Soundpad_MustBeInHelp" xml:space="preserve"><value>Інакше будь-хто може вмикати звуки в канал із сайту.</value></data>
-<data name="Soundpad_AdminsFree" xml:space="preserve"><value>Безкоштовно для адміністраторів</value></data>
-<data name="Soundpad_AdminsFreeHelp" xml:space="preserve"><value>Адміністратори нічого не платять за звуки та виклик бота.</value></data>
-<data name="Soundpad_SoundsLead" xml:space="preserve"><value>Завантажуйте аудіо чи відео (MP3, WAV, OGG, M4A, WebM…). До {0} звуків.</value></data>
 <data name="Soundpad_File" xml:space="preserve"><value>Файл</value></data>
-<data name="Soundpad_FileHelp" xml:space="preserve"><value>Не більше 8 МБ. Обрізається до {0} с, гучність вирівнюється.</value></data>
 <data name="Soundpad_Name" xml:space="preserve"><value>Назва</value></data>
-<data name="Soundpad_NameFromFile" xml:space="preserve"><value>З назви файлу</value></data>
-<data name="Soundpad_PriceLabel" xml:space="preserve"><value>Ціна, монет</value></data>
-<data name="Soundpad_SoundVolume" xml:space="preserve"><value>Гучність, %</value></data>
 <data name="Soundpad_Upload" xml:space="preserve"><value>Завантажити</value></data>
 <data name="Soundpad_SoundOn" xml:space="preserve"><value>Увімкнено</value></data>
-<data name="Soundpad_SoundFacts" xml:space="preserve"><value>{0} с · зіграно {1} раз · додав {2}, {3}</value></data>
-<data name="Soundpad_DeleteConfirm" xml:space="preserve"><value>Видалити {0}?</value></data>
 <data name="Soundpad_Delete" xml:space="preserve"><value>Видалити</value></data>
-<data name="Soundpad_BansTitle" xml:space="preserve"><value>Кому заборонено</value></data>
-<data name="Soundpad_BansLead" xml:space="preserve"><value>Ці учасники не можуть кликати бота чи вмикати звуки.</value></data>
 <data name="Soundpad_BanMember" xml:space="preserve"><value>Учасник</value></data>
-<data name="Soundpad_BanReason" xml:space="preserve"><value>Причина (необов'язково, учасник її бачить)</value></data>
-<data name="Soundpad_Ban" xml:space="preserve"><value>Вимкнути для нього</value></data>
-<data name="Soundpad_NoBans" xml:space="preserve"><value>Усі можуть користуватися саундпадом.</value></data>
-<data name="Soundpad_BannedBy" xml:space="preserve"><value>додав {0}, {1}</value></data>
-<data name="Soundpad_Unban" xml:space="preserve"><value>Дозволити знову</value></data>
-<data name="Soundpad_PlaysTitle" xml:space="preserve"><value>Що грало</value></data>
-<data name="Soundpad_PlaysLead" xml:space="preserve"><value>Останні 50 звуків і викликів за 30 днів.</value></data>
-<data name="Soundpad_NoPlays" xml:space="preserve"><value>Ще нічого не грало.</value></data>
 <data name="Soundpad_Err_Off" xml:space="preserve"><value>Саундпад на цьому сервері вимкнено.</value></data>
 <data name="Soundpad_Err_Banned" xml:space="preserve"><value>Адміністратори вимкнули саундпад для вас.</value></data>
 <data name="Soundpad_Err_NotInVoice" xml:space="preserve"><value>Спершу зайдіть у голосовий канал.</value></data>
@@ -134,27 +52,11 @@
 <data name="Soundpad_Err_TooManySounds" xml:space="preserve"><value>Саундпад заповнений (не більше 60 звуків).</value></data>
 <data name="Soundpad_Err_NotYou" xml:space="preserve"><value>Відправити бота можуть лише ті, хто в його каналі, або адміністратори.</value></data>
 <data name="Soundpad_Live" xml:space="preserve"><value>В ефірі</value></data>
-<data name="Soundpad_NotLive" xml:space="preserve"><value>Не в голосовому</value></data>
-<data name="Soundpad_ChatHint" xml:space="preserve"><value>Також у Discord: /soundpad</value></data>
-<data name="Soundpad_AddFirst" xml:space="preserve"><value>Додати перший звук</value></data>
 <data name="Soundpad_StatusOn" xml:space="preserve"><value>Увімкнено</value></data>
 <data name="Soundpad_StatusOff" xml:space="preserve"><value>Вимкнено</value></data>
-<data name="Soundpad_TotalPlays" xml:space="preserve"><value>зіграно {0} раз загалом</value></data>
-<data name="Soundpad_Spent" xml:space="preserve"><value>Витрачено монет</value></data>
-<data name="Soundpad_SpentHelp" xml:space="preserve"><value>за останні 50 разів</value></data>
-<data name="Soundpad_VoiceTest" xml:space="preserve"><value>Перевірка голосу</value></data>
-<data name="Soundpad_DropTitle" xml:space="preserve"><value>Перетягніть файл зі звуком сюди або натисніть, щоб вибрати</value></data>
 <data name="Soundpad_Picture" xml:space="preserve"><value>Картинка</value></data>
-<data name="Soundpad_PictureHelp" xml:space="preserve"><value>PNG, JPEG, GIF або WebP, до 1 МБ. Показується на кнопках.</value></data>
-<data name="Soundpad_Emoji" xml:space="preserve"><value>Емодзі для Discord</value></data>
-<data name="Soundpad_EmojiHelp" xml:space="preserve"><value>Показується на кнопці звуку в Discord: вставте емодзі або емодзі сервера на кшталт &lt;:name:id&gt;.</value></data>
-<data name="Soundpad_PlayedTimes" xml:space="preserve"><value>зіграно {0} раз</value></data>
 <data name="Soundpad_SoundOffBadge" xml:space="preserve"><value>Вимкнено</value></data>
 <data name="Soundpad_Edit" xml:space="preserve"><value>Змінити</value></data>
-<data name="Soundpad_ReplacePicture" xml:space="preserve"><value>Нова картинка</value></data>
-<data name="Soundpad_RemovePicture" xml:space="preserve"><value>Прибрати картинку</value></data>
-<data name="Soundpad_AddedBy" xml:space="preserve"><value>Додав {0}, {1}</value></data>
-<data name="Soundpad_StayingTitle" xml:space="preserve"><value>Перебування в голосовому</value></data>
 <data name="Soundpad_LimitsTitle" xml:space="preserve"><value>Обмеження</value></data>
 <data name="Soundpad_BadEmoji" xml:space="preserve"><value>Це не емодзі, яке Discord може показати. Вставте емодзі або емодзі сервера на кшталт &lt;:name:id&gt;.</value></data>
 <data name="Soundpad_Err_BadPicture" xml:space="preserve"><value>Картинка має бути PNG, JPEG, GIF або WebP до 1 МБ.</value></data>
@@ -162,20 +64,8 @@
 <data name="Soundpad_BalanceNow" xml:space="preserve"><value>Залишилось монет: {0}.</value></data>
 <data name="Soundpad_PanelHelp" xml:space="preserve"><value>Натисніть звук, щоб увімкнути його в каналі бота. Ціна — після назви.</value></data>
 <data name="Soundpad_PanelPage" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
-<data name="Soundpad_TrimTitle" xml:space="preserve"><value>Частина, яку грати</value></data>
-<data name="Soundpad_TrimNoPreview" xml:space="preserve"><value>Цей файл не вдається показати тут. Його буде завантажено й обрізано до перших {0} с.</value></data>
-<data name="Soundpad_TrimLoading" xml:space="preserve"><value>Завантаження звуку…</value></data>
-<data name="Soundpad_ChangeFile" xml:space="preserve"><value>Вибрати інший файл</value></data>
-<data name="Soundpad_TrimStart" xml:space="preserve"><value>Початок частини</value></data>
-<data name="Soundpad_TrimEnd" xml:space="preserve"><value>Кінець частини</value></data>
 <data name="Soundpad_TrimPlay" xml:space="preserve"><value>Прослухати</value></data>
-<data name="Soundpad_TrimHelp" xml:space="preserve"><value>Перетягуйте зелені краї або саму частину. Не більше {0} с.</value></data>
-<data name="Soundpad_ChoosePicture" xml:space="preserve"><value>Вибрати картинку</value></data>
 <data name="Soundpad_EmojiServer" xml:space="preserve"><value>Цей сервер</value></data>
 <data name="Soundpad_EmojiCommon" xml:space="preserve"><value>Популярні</value></data>
-<data name="Soundpad_EmojiNone" xml:space="preserve"><value>Без емодзі</value></data>
-<data name="Soundpad_EmojiNoMatch" xml:space="preserve"><value>Нічого не знайдено.</value></data>
-<data name="Soundpad_PickEmoji" xml:space="preserve"><value>Вибрати емодзі</value></data>
-<data name="Soundpad_EmojiSearch" xml:space="preserve"><value>Пошук емодзі сервера</value></data>
 <data name="Soundpad_Cut" xml:space="preserve"><value>Обрізати</value></data>
 </root>

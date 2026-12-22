@@ -1,5 +1,4 @@
 using HappyMix.Application.Abstractions.Activity;
-using HappyMix.Bot.Web;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HappyMix.Application.Tests.Persistence;
@@ -83,11 +82,6 @@ public sealed class SqliteActivityStoreTests
         Assert.Equal((7200L, 1800L, 3, 2), (day.VoiceSeconds, day.MutedSeconds, day.Messages, day.BotMessages));
         Assert.Equal(0, Assert.Single(await store.DaysAsync(1, Noon.AddDays(-1))).BotMessages);
         Assert.Equal(1800, Assert.Single(await store.MemberDaysAsync(1, 10, Noon.AddDays(-1))).MutedSeconds);
-
-        var voice = new ActivityChart("v", "Voice", true, [day]);
-        Assert.Equal((5400L, 1800L), (voice.Lower(day), voice.Upper(day)));
-        var messages = new ActivityChart("m", "Messages", false, [day], Split: false);
-        Assert.Equal((3L, 0L), (messages.Lower(day), messages.Upper(day)));
     }
 
     [Fact]
@@ -120,26 +114,5 @@ public sealed class SqliteActivityStoreTests
         Assert.Equal((7200L, 1, 2), (day.VoiceSeconds, day.Messages, day.People));
         Assert.Equal(3600, Assert.Single(await store.MemberChannelsAsync(1, 11, null)).VoiceSeconds);
         Assert.Equal(3600, Assert.Single(await store.MemberDaysAsync(1, 10, Noon.AddDays(-1))).VoiceSeconds);
-        Assert.Equal(2, ProfilePage.Rank([3600, 7200, 0], 3600));
-        Assert.Null(ProfilePage.Rank([3600], 0));
-    }
-
-    [Fact]
-    public void CleanupSkipsNewcomersProtectedBotsAndBusyChannels()
-    {
-        var old = Noon.AddDays(-100);
-        MemberActivityRow Member(ulong id, DateTimeOffset? seen, DateTimeOffset? joined = null, bool bot = false, bool keep = false) =>
-            new(id, "m" + id, null, null, joined ?? old, 0, 0, seen, bot, keep);
-        ChannelActivityRow Channel(ulong id, DateTimeOffset? seen, int inVoice = 0, bool keep = false) =>
-            new(id, "c" + id, "voice", null, old, 0, 0, seen, inVoice, keep);
-        var page = new ActivityPage(1, "s", "cleanup", "30d", 30, old, Noon,
-            [Member(1, null), Member(2, Noon.AddDays(-5)), Member(3, null, joined: Noon.AddDays(-3)), Member(4, null, bot: true),
-                Member(5, null, keep: true), Member(6, Noon.AddDays(-50)), Member(7, null) with { LinkedActive = true }],
-            [Channel(10, null), Channel(11, null, inVoice: 2), Channel(12, null, keep: true), Channel(13, Noon.AddDays(-1))],
-            [], true, null);
-
-        Assert.Equal([1UL, 6UL], page.InactiveMembers.Select(member => member.Id));
-        Assert.Equal([10UL], page.InactiveChannels.Select(channel => channel.Id));
-        Assert.False(page.TrackingTooShort);
     }
 }

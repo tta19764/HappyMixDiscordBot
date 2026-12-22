@@ -38,6 +38,20 @@ const inventoryTabs: Record<string, string> = {
   board: 'board',
 };
 
+/** Pages for administrators, and the few others whose old address had no parts to carry over. */
+const plainPages: Record<string, string> = {
+  home: '',
+  activity: '/activity',
+  logs: '/logs',
+  newcomers: '/membership',
+  dev: '/developer',
+  settings: '/settings',
+  'settings/soundpad': '/settings/sounds',
+  'settings/coins': '/settings',
+  'settings/members': '/settings/members',
+  'member-settings': '/settings/members',
+};
+
 /** The lists of the old Clips. */
 const clipViews: Record<string, string> = {
   '': '',
@@ -71,8 +85,18 @@ function inventoryAddress(server: string, member: string | undefined, rest: stri
   return `/app/servers/${server}/${member ? `people/${member}/` : ''}inventory${open ? `/${open}` : ''}${query}`;
 }
 
-/** Addresses of pages that moved to the new site, for links saved earlier: Discord messages, notices and pins. */
+/** Turns the addresses pages had before /app into theirs now: Discord messages, notices, pins and bookmarks use them. */
 export function newAddress(href: string) {
+  const plain = /^\/([a-z-]+)\/(\d+)(?:\/([a-z]+))?\/?(?:[?#].*)?$/.exec(href);
+  const plainPage = plain && plainPages[plain[3] ? `${plain[1]}/${plain[3]}` : (plain[1] ?? '')];
+  if (plain && plainPage != null) return `/app/servers/${plain[2]}${plainPage}`;
+  const record = /^\/settings\/(\d+)\/members\/(\d+)\/?(?:[?#].*)?$/.exec(href);
+  if (record) return `/app/servers/${record[1]}/settings/members/${record[2]}`;
+  const accounts = /^\/links\/(\d+)\/(?:admin\/?(\?[^#]*)?|unlink\/\d+\/?)$/.exec(href);
+  if (accounts)
+    return `/app/servers/${accounts[1]}/${href.includes('/admin') ? `account-links${accounts[2] ?? ''}` : 'me/accounts'}`;
+  const info = /^\/info\/?\?(?:.*&)?guildId=(\d+)/.exec(href);
+  if (info) return `/app/servers/${info[1]}/help`;
   const group = /^\/groups\/(\d+)(?:\/(new|[0-9a-f-]{36}))?\/?(\?[^#]*)?(?:#([\w-]+))?$/.exec(href);
   if (group) {
     const [, server, id, search, hash = ''] = group;
@@ -165,7 +189,7 @@ export function newAddress(href: string) {
   return `/app/servers/${server}/${pages[page]}${rest}${page === 'votes' && hash === '#votes-server-new' ? '?start=1' : search}`;
 }
 
-/** A path and search of the new site's router, or nothing for other pages. */
+/** A path and search of the router, or nothing for other pages. */
 export function routeOf(href: string) {
   const address = newAddress(href);
   if (address !== '/app' && !address.startsWith('/app/')) return undefined;

@@ -70,7 +70,7 @@ public sealed partial class MemberChoicesController(ISender sender, IDashboardDi
         return saved.IsSuccess ? NoContent() : Refused(saved.Error);
     }
 
-    private bool IsOwner => NewSiteAccess.IsOwner(User, configuration);
+    private bool IsOwner => SiteUser.IsOwner(User, configuration);
 
     private async Task<ObjectResult?> RefusalAsync(ulong guildId, ulong memberId, CancellationToken cancellationToken)
     {

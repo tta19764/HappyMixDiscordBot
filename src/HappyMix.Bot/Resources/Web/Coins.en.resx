@@ -7,117 +7,44 @@
     <value>2.0</value>
   </resheader>
     <data name="Coins_Title" xml:space="preserve"><value>Coins</value></data>
-<data name="Coins_Lead" xml:space="preserve"><value>Earn coins for time in voice and for messages, rent roles in the shop and bet on esports series.</value></data>
 <data name="Coins_Off" xml:space="preserve"><value>Coins are off on this server.</value></data>
-<data name="Coins_TurnOn" xml:space="preserve"><value>Turn them on in Settings → Coins.</value></data>
-<data name="Coins_Balance" xml:space="preserve"><value>Your coins</value></data>
-<data name="Coins_HowToEarn" xml:space="preserve"><value>{0} an hour in voice with the mic on, {1} a message (up to {2} messages a day).</value></data>
 <data name="Coins_Tab_overview" xml:space="preserve"><value>History</value></data>
 <data name="Coins_Tab_shop" xml:space="preserve"><value>Shop</value></data>
 <data name="Coins_Tab_board" xml:space="preserve"><value>Leaderboard</value></data>
 <data name="Coins_Tab_bets" xml:space="preserve"><value>Bets</value></data>
 <data name="Coins_Tab_penalties" xml:space="preserve"><value>Penalties</value></data>
-<data name="Coins_HistoryTitle" xml:space="preserve"><value>Your coins, change by change</value></data>
-<data name="Coins_HistoryNone" xml:space="preserve"><value>Nothing yet. Coins come for time in voice and for messages.</value></data>
 <data name="Coins_Kind_activity" xml:space="preserve"><value>Activity</value></data>
-<data name="Coins_Kind_rent" xml:space="preserve"><value>Role rent</value></data>
 <data name="Coins_Kind_penalty" xml:space="preserve"><value>Penalty</value></data>
 <data name="Coins_Kind_bet" xml:space="preserve"><value>Bet</value></data>
-<data name="Coins_Kind_bet-win" xml:space="preserve"><value>Bet won</value></data>
-<data name="Coins_Kind_bet-refund" xml:space="preserve"><value>Coins back</value></data>
-<data name="Coins_ShopTitle" xml:space="preserve"><value>Rent a role</value></data>
-<data name="Coins_ShopLead" xml:space="preserve"><value>A rented role costs its price every hour: the first hour when you rent it, then each hour until you stop it or your coins run out.</value></data>
-<data name="Coins_ShopEmpty" xml:space="preserve"><value>The shop is empty: administrators add roles in Settings → Coins.</value></data>
-<data name="Coins_PerHour" xml:space="preserve"><value>{0} coins an hour</value></data>
 <data name="Coins_Rent" xml:space="preserve"><value>Rent</value></data>
 <data name="Coins_Renting" xml:space="preserve"><value>Rented</value></data>
-<data name="Coins_RentedSince" xml:space="preserve"><value>Since {0} · paid until {1} · {2} an hour</value></data>
 <data name="Coins_Stop" xml:space="preserve"><value>Stop</value></data>
-<data name="Coins_Rented" xml:space="preserve"><value>You rent {0}. It costs its price every hour until you stop it.</value></data>
-<data name="Coins_Stopped" xml:space="preserve"><value>The rental is stopped and the role taken back.</value></data>
 <data name="Coins_CantGive" xml:space="preserve"><value>HappyMix can't give that role: it needs Manage Roles, and the role must be below HappyMix's own role.</value></data>
-<data name="Coins_CantGiveShort" xml:space="preserve"><value>Can't be given</value></data>
-<data name="Coins_BoardTitle" xml:space="preserve"><value>Most coins</value></data>
-<data name="Coins_BoardWeek" xml:space="preserve"><value>Earned in 7 days</value></data>
 <data name="Coins_BoardAll" xml:space="preserve"><value>Balance</value></data>
-<data name="Coins_BoardEmpty" xml:space="preserve"><value>Nobody has coins yet.</value></data>
-<data name="Coins_BetsTitle" xml:space="preserve"><value>Your bets</value></data>
-<data name="Coins_BetsLead" xml:space="preserve"><value>Bet on series of the server's esports week. Everything staked on a series goes to those who backed the winner, in proportion to their stakes; if nobody backed one side, everyone gets their coins back.</value></data>
-<data name="Coins_BetsLink" xml:space="preserve"><value>Go to Esports</value></data>
-<data name="Coins_BetsNone" xml:space="preserve"><value>No bets yet.</value></data>
-<data name="Coins_BetOpen" xml:space="preserve"><value>Waiting for the result</value></data>
-<data name="Coins_BetWon" xml:space="preserve"><value>Won {0}</value></data>
 <data name="Coins_BetLost" xml:space="preserve"><value>Lost</value></data>
-<data name="Coins_BetRefunded" xml:space="preserve"><value>Coins back</value></data>
-<data name="Coins_BetOn" xml:space="preserve"><value>{0} on {1}</value></data>
-<data name="Coins_Pools" xml:space="preserve"><value>{0}: {1} · {2}: {3}</value></data>
 <data name="Coins_BetTeam" xml:space="preserve"><value>Team</value></data>
 <data name="Coins_BetAmount" xml:space="preserve"><value>Coins</value></data>
 <data name="Coins_BetPlace" xml:space="preserve"><value>Bet</value></data>
-<data name="Coins_BetPlaced" xml:space="preserve"><value>You bet {0} on {1}.</value></data>
 <data name="Coins_BetsClosed" xml:space="preserve"><value>Bets on this series are closed.</value></data>
-<data name="Coins_PenaltyTitle" xml:space="preserve"><value>Give a penalty</value></data>
-<data name="Coins_PenaltyLead" xml:space="preserve"><value>The coins are taken (the balance can go below zero) and the penalty is posted in the penalty channel.</value></data>
-<data name="Coins_PenaltyNoChannel" xml:space="preserve"><value>The coins are taken (the balance can go below zero). No penalty channel is chosen, so nothing is posted.</value></data>
-<data name="Coins_SettingsLink" xml:space="preserve"><value>Coin settings</value></data>
 <data name="Coins_PenaltyMember" xml:space="preserve"><value>Member</value></data>
 <data name="Coins_PickMember" xml:space="preserve"><value>Choose a member</value></data>
-<data name="Coins_PenaltyAmount" xml:space="preserve"><value>Coins to take</value></data>
 <data name="Coins_PenaltyReason" xml:space="preserve"><value>Reason</value></data>
-<data name="Coins_PenaltyApply" xml:space="preserve"><value>Give the penalty</value></data>
-<data name="Coins_PenaltiesRecent" xml:space="preserve"><value>Recent penalties</value></data>
-<data name="Coins_PenaltiesNone" xml:space="preserve"><value>No penalties yet.</value></data>
-<data name="Coins_PenaltyBy" xml:space="preserve"><value>by {0}, {1}</value></data>
-<data name="Coins_PenaltyPosted" xml:space="preserve"><value>{0} got a penalty of {1} coins; it's posted in the penalty channel.</value></data>
-<data name="Coins_PenaltyNotPosted" xml:space="preserve"><value>{0} got a penalty of {1} coins. It wasn't posted: choose a penalty channel HappyMix can write in.</value></data>
 <data name="Coins_PenaltyPostTitle" xml:space="preserve"><value>Penalty</value></data>
 <data name="Coins_PenaltyPost" xml:space="preserve"><value>{0} loses **{1}** coins.
 Reason: {2}</value></data>
 <data name="Coins_PenaltyPostFooter" xml:space="preserve"><value>Balance now: {0}</value></data>
 <data name="Coins_SettingsTitle" xml:space="preserve"><value>Coins</value></data>
-<data name="Coins_SettingsLead" xml:space="preserve"><value>What members earn, and where penalties are posted.</value></data>
-<data name="Coins_Enabled" xml:space="preserve"><value>Coins on</value></data>
-<data name="Coins_EnabledHelp" xml:space="preserve"><value>Members earn coins, can rent roles and bet. Bots and temporary members earn nothing.</value></data>
-<data name="Coins_VoicePerHour" xml:space="preserve"><value>Coins an hour in voice</value></data>
-<data name="Coins_VoicePerHourHelp" xml:space="preserve"><value>Counted by the minute, with the mic on; the AFK channel doesn't count.</value></data>
-<data name="Coins_PerMessage" xml:space="preserve"><value>Coins a message</value></data>
-<data name="Coins_MessagesPerDay" xml:space="preserve"><value>Paid messages a day</value></data>
-<data name="Coins_MessagesPerDayHelp" xml:space="preserve"><value>Messages above this number earn nothing that day, so spamming doesn't pay.</value></data>
-<data name="Coins_PenaltyChannel" xml:space="preserve"><value>Penalty channel</value></data>
-<data name="Coins_PenaltyChannelNone" xml:space="preserve"><value>Don't post penalties</value></data>
-<data name="Coins_PenaltyChannelHelp" xml:space="preserve"><value>Each penalty is posted here with the member, the reason and the coins taken.</value></data>
-<data name="Coins_SettingsSaved" xml:space="preserve"><value>Coin settings saved.</value></data>
-<data name="Coins_ShopRoles" xml:space="preserve"><value>Shop roles</value></data>
-<data name="Coins_ShopRolesLead" xml:space="preserve"><value>Roles members can rent by the hour. Taking a role out of the shop ends its rentals at their next hour.</value></data>
-<data name="Coins_NoManageRoles" xml:space="preserve"><value>HappyMix doesn't have the Manage Roles permission, so it can't give rented roles.</value></data>
-<data name="Coins_PricePerHour" xml:space="preserve"><value>Price an hour</value></data>
 <data name="Coins_RemoveFromShop" xml:space="preserve"><value>Remove</value></data>
 <data name="Coins_AddRole" xml:space="preserve"><value>Role</value></data>
 <data name="Coins_PickRole" xml:space="preserve"><value>Choose a role</value></data>
-<data name="Coins_AddRoleHelp" xml:space="preserve"><value>Only roles below HappyMix's own role can be given.</value></data>
-<data name="Coins_AddToShop" xml:space="preserve"><value>Add to the shop</value></data>
-<data name="Coins_ShopSaved" xml:space="preserve"><value>{0} is in the shop.</value></data>
-<data name="Coins_ShopRemoved" xml:space="preserve"><value>{0} left the shop.</value></data>
 <data name="Coins_Err_TooPoor" xml:space="preserve"><value>You don't have enough coins.</value></data>
 <data name="Coins_Err_NotInShop" xml:space="preserve"><value>That role isn't in the shop.</value></data>
 <data name="Coins_Err_AlreadyRented" xml:space="preserve"><value>You already rent that role.</value></data>
 <data name="Coins_Err_NoRental" xml:space="preserve"><value>That rental has already ended.</value></data>
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Enter a number of coins above zero.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Write a reason for the penalty.</value></data>
-<data name="Coins_PenaltyCapped" xml:space="preserve"><value>They had less than {0}, so {1} was taken and their balance is now 0.</value></data>
-<data name="Coins_Kind_adjust" xml:space="preserve"><value>Balance set to 0</value></data>
-<data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
-<data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} on {1} · {2}</value></data>
-<data name="Coins_OddsHelp" xml:space="preserve"><value>The coefficient (×) is what each coin pays back if that team wins: everything staked on the series divided by what is staked on the team. It changes as people bet.</value></data>
 <data name="Coins_Kind_vote" xml:space="preserve"><value>Extra votes</value></data>
 <data name="Coins_AppealButton" xml:space="preserve"><value>Appeal</value></data>
-<data name="Coins_AppealHelp" xml:space="preserve"><value>Administrators (not you, not who gave the penalty) vote. Wrong: you get the coins back and who gave it loses as much. Fair: you lose as much again. A split vote changes nothing.</value></data>
-<data name="Coins_AppealConfirm" xml:space="preserve"><value>Appeal this penalty? If the administrators find it fair, you lose {0} more coins.</value></data>
-<data name="Coins_Appealed" xml:space="preserve"><value>Appeal sent: the administrators vote on the penalty of {0} coins.</value></data>
-<data name="Coins_Appeal_Open" xml:space="preserve"><value>Appeal: voting</value></data>
-<data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Appeal: penalty wrong</value></data>
-<data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Appeal: penalty fair</value></data>
-<data name="Coins_Appeal_Split" xml:space="preserve"><value>Appeal: split vote</value></data>
 <data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Only your own penalties from an administrator can be appealed, and only for a limited time.</value></data>
 <data name="Coins_AppealTwice" xml:space="preserve"><value>This penalty was already appealed.</value></data>
 <data name="Coins_AppealNoAdmins" xml:space="preserve"><value>There's no other administrator to decide the appeal.</value></data>
@@ -133,6 +60,5 @@ Reason: {2}</value></data>
 <data name="Coins_AppealVotes" xml:space="preserve"><value>Fair: {0} · Wrong: {1}</value></data>
 <data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Groundless appeal: {0}</value></data>
 <data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Wrong penalty, overturned on appeal: {0}</value></data>
-<data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Penalty returned</value></data>
 <data name="Coins_Kind_sound" xml:space="preserve"><value>Soundpad</value></data>
 </root>

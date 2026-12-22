@@ -6,9 +6,6 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="Pick_a_server" xml:space="preserve">
-    <value>Выберите сервер</value>
-  </data>
   <data name="Servers" xml:space="preserve">
     <value>Серверы</value>
   </data>
@@ -18,15 +15,6 @@
   <data name="Settings" xml:space="preserve">
     <value>Настройки</value>
   </data>
-  <data name="Sign_out" xml:space="preserve">
-    <value>Выйти</value>
-  </data>
-  <data name="No_servers_yet" xml:space="preserve">
-    <value>Пока нет серверов</value>
-  </data>
-  <data name="Last_used" xml:space="preserve">
-    <value>Последний сервер</value>
-  </data>
   <data name="Admin" xml:space="preserve">
     <value>Администратор</value>
   </data>
@@ -35,9 +23,6 @@
   </data>
   <data name="Tomorrow" xml:space="preserve">
     <value>Завтра</value>
-  </data>
-  <data name="Availability_today" xml:space="preserve">
-    <value>Когда могу играть сегодня</value>
   </data>
   <data name="From" xml:space="preserve">
     <value>С</value>
@@ -51,9 +36,6 @@
   <data name="Optional" xml:space="preserve">
     <value>необязательно</value>
   </data>
-  <data name="No_weekly_hours_yet" xml:space="preserve">
-    <value>Недельное расписание пока пусто</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
@@ -63,26 +45,14 @@
   <data name="Clear" xml:space="preserve">
     <value>Очистить</value>
   </data>
-  <data name="Add_hours" xml:space="preserve">
-    <value>Указать время</value>
-  </data>
   <data name="Available" xml:space="preserve">
     <value>Доступное время</value>
-  </data>
-  <data name="Announcement_channel" xml:space="preserve">
-    <value>Канал объявлений</value>
   </data>
   <data name="Team_catalog" xml:space="preserve">
     <value>Каталог команд</value>
   </data>
   <data name="Minutes" xml:space="preserve">
     <value>минут</value>
-  </data>
-  <data name="Save_today" xml:space="preserve">
-    <value>Сохранить на сегодня</value>
-  </data>
-  <data name="Save_day" xml:space="preserve">
-    <value>Сохранить день</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Удалить</value>
@@ -92,18 +62,6 @@
   </data>
   <data name="Off" xml:space="preserve">
     <value>Выключено</value>
-  </data>
-  <data name="Servers_you_share_with_HappyMix_Set_when_you_can_play_or_manage" xml:space="preserve">
-    <value>Ваши общие серверы с HappyMix. Укажите, когда можете играть, или настройте объявления на серверах, где вы администратор.</value>
-  </data>
-  <data name="HappyMix_shows_servers_where_you_and_the_bot_are_both_members_Ask" xml:space="preserve">
-    <value>Здесь показаны серверы, где есть вы и бот. Попросите администратора добавить HappyMix и обновите страницу.</value>
-  </data>
-  <data name="Repeats_every_week_until_you_clear_a_day" xml:space="preserve">
-    <value>Повторяется каждую неделю, пока вы не очистите день.</value>
-  </data>
-  <data name="Time_zone_for_this_window" xml:space="preserve">
-    <value>Часовой пояс этого интервала</value>
   </data>
   <data name="Groups" xml:space="preserve">
     <value>Группы</value>
@@ -135,17 +93,11 @@
   <data name="Next" xml:space="preserve">
     <value>Далее</value>
   </data>
-  <data name="Breadcrumb" xml:space="preserve">
-    <value>Навигация</value>
-  </data>
   <data name="Members" xml:space="preserve">
     <value>Участники</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>Описание</value>
-  </data>
-  <data name="Remove_Arg0" xml:space="preserve">
-    <value>Удалить {0}</value>
   </data>
   <data name="You" xml:space="preserve">
     <value>Вы</value>
@@ -153,26 +105,14 @@
   <data name="Revoke" xml:space="preserve">
     <value>Отозвать</value>
   </data>
-  <data name="No_Steam_link" xml:space="preserve">
-    <value>Без ссылки на Steam</value>
-  </data>
   <data name="Game_name" xml:space="preserve">
     <value>Название игры</value>
-  </data>
-  <data name="Steam_App_ID_or_link" xml:space="preserve">
-    <value>Steam App ID или ссылка</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Сохранить</value>
   </data>
-  <data name="Paste_a_number_like_730_or_a_store_link_like_store_steampowered" xml:space="preserve">
-    <value>Вставьте число, например 730, или ссылку на магазин вроде store.steampowered.com/app/730. Для игр не из Steam оставьте поле пустым.</value>
-  </data>
   <data name="Member" xml:space="preserve">
     <value>Участник</value>
-  </data>
-  <data name="Former_member" xml:space="preserve">
-    <value>Бывший участник</value>
   </data>
   <data name="You_joined_the_group" xml:space="preserve">
     <value>Вы вступили в группу</value>
@@ -182,21 +122,6 @@
   </data>
   <data name="You_left_the_group" xml:space="preserve">
     <value>Вы вышли из группы</value>
-  </data>
-  <data name="Description_saved" xml:space="preserve">
-    <value>Описание сохранено</value>
-  </data>
-  <data name="Invitation_revoked" xml:space="preserve">
-    <value>Приглашение отозвано</value>
-  </data>
-  <data name="Member_removed" xml:space="preserve">
-    <value>Участник удалён</value>
-  </data>
-  <data name="Roles_repaired_for_this_member" xml:space="preserve">
-    <value>Роли этого участника восстановлены</value>
-  </data>
-  <data name="Game_updated" xml:space="preserve">
-    <value>Игра обновлена</value>
   </data>
   <data name="Game_removed" xml:space="preserve">
     <value>Игра удалена</value>
@@ -255,65 +180,17 @@
   <data name="Enter_a_Steam_App_ID_like_730_or_a_Steam_store_link" xml:space="preserve">
     <value>Введите Steam App ID, например 730, или ссылку на магазин Steam вроде https://store.steampowered.com/app/730/.</value>
   </data>
-  <data name="Manage_members" xml:space="preserve">
-    <value>Управлять участниками</value>
-  </data>
   <data name="All_day" xml:space="preserve">
     <value>Весь день</value>
-  </data>
-  <data name="From_the_previous_day" xml:space="preserve">
-    <value>с предыдущего дня</value>
   </data>
   <data name="To" xml:space="preserve">
     <value>до</value>
   </data>
-  <data name="Continues_the_next_day" xml:space="preserve">
-    <value>продолжается на следующий день</value>
-  </data>
   <data name="Weekly" xml:space="preserve">
     <value>Еженедельно</value>
   </data>
-  <data name="Saved_for_this_date" xml:space="preserve">
-    <value>сохранено на эту дату</value>
-  </data>
-  <data name="Usual_hours_not_confirmed_for_this_date" xml:space="preserve">
-    <value>обычные часы, не подтверждены на эту дату</value>
-  </data>
   <data name="Hour" xml:space="preserve">
     <value>час</value>
-  </data>
-  <data name="Couldn_t_save_today" xml:space="preserve">
-    <value>Не удалось сохранить время на сегодня</value>
-  </data>
-  <data name="Pick_a_start_and_end_time_or_choose_Free_all_day" xml:space="preserve">
-    <value>Выберите время начала и окончания или «Свободен весь день».</value>
-  </data>
-  <data name="Couldn_t_save_Arg0" xml:space="preserve">
-    <value>Не удалось сохранить: {0}</value>
-  </data>
-  <data name="You_re_available_all_day_today" xml:space="preserve">
-    <value>Сегодня вы свободны весь день.</value>
-  </data>
-  <data name="All_day_every_Arg0" xml:space="preserve">
-    <value>Весь день, каждую неделю: {0}.</value>
-  </data>
-  <data name="Today_all_day" xml:space="preserve">
-    <value>Сегодня · весь день</value>
-  </data>
-  <data name="Roster_invites" xml:space="preserve">
-    <value>Состав и приглашения</value>
-  </data>
-  <data name="Usual_weekly_hours_not_confirmed" xml:space="preserve">
-    <value>обычные еженедельные часы, не подтверждено</value>
-  </data>
-  <data name="One_off_for_this_date" xml:space="preserve">
-    <value>разово на эту дату</value>
-  </data>
-  <data name="Arg0_of_Arg1_free_at_Arg2_00" xml:space="preserve">
-    <value>В {2}:00 свободны {0} из {1}</value>
-  </data>
-  <data name="Free_usual_weekly_hours_not_confirmed" xml:space="preserve">
-    <value>Свободен · обычные еженедельные часы, не подтверждено</value>
   </data>
   <data name="Linked_accounts" xml:space="preserve">
     <value>Связанные аккаунты</value>
@@ -329,9 +206,6 @@
   </data>
   <data name="Schedule" xml:space="preserve">
     <value>Расписание</value>
-  </data>
-  <data name="Use_this_account_s" xml:space="preserve">
-    <value>Взять время этого аккаунта</value>
   </data>
   <data name="An_account_can_have_up_to_5_linked_alternates" xml:space="preserve">
     <value>У этого аккаунта уже столько связанных аккаунтов, сколько разрешает сервер.</value>
@@ -396,38 +270,14 @@
   <data name="Tentative" xml:space="preserve">
     <value>Возможно</value>
   </data>
-  <data name="The_same_start_time_and_time_zone_updates_an_existing_weekly_range" xml:space="preserve">
-    <value>Если время начала и часовой пояс совпадают с сохранённым промежутком, он будет обновлён.</value>
-  </data>
-  <data name="Save_range" xml:space="preserve">
-    <value>Сохранить интервал</value>
-  </data>
-  <data name="Clear_day" xml:space="preserve">
-    <value>Очистить день</value>
-  </data>
-  <data name="Clear_existing_ranges_before_saving_a_full_day" xml:space="preserve">
-    <value>Очистите существующие интервалы, прежде чем сохранить целый день.</value>
-  </data>
-  <data name="Arg0_cleared" xml:space="preserve">
-    <value>{0}: очищено</value>
-  </data>
   <data name="Arg0_saved" xml:space="preserve">
     <value>{0}: сохранено</value>
-  </data>
-  <data name="Arg0_ranges" xml:space="preserve">
-    <value>Промежутков: {0}</value>
   </data>
   <data name="Start" xml:space="preserve">
     <value>Начало</value>
   </data>
   <data name="End" xml:space="preserve">
     <value>Конец</value>
-  </data>
-  <data name="Add_time_range" xml:space="preserve">
-    <value>Добавить промежуток времени</value>
-  </data>
-  <data name="Add_a_range_pick_From_and_Until_00_00_to_00_00" xml:space="preserve">
-    <value>Добавьте промежуток: выберите «С» и «До». 00:00–00:00 означает весь день. Очистите оба поля, чтобы удалить промежуток.</value>
   </data>
   <data name="Choose_a_valid_day_of_the_week" xml:space="preserve">
     <value>Выберите правильный день недели.</value>
@@ -458,48 +308,6 @@
   <data name="Language" xml:space="preserve">
     <value>Язык</value>
   </data>
-  <data name="Command_guide" xml:space="preserve">
-    <value>Справочник команд</value>
-  </data>
-  <data name="Game_sections_inherit_from_Server_defaults_unless_you_override_a_value" xml:space="preserve">
-    <value>Разделы игр наследуют значения сервера, пока вы их не измените.</value>
-  </data>
-  <data name="Find_a_channel" xml:space="preserve">
-    <value>Найти канал</value>
-  </data>
-  <data name="No_channels_match" xml:space="preserve">
-    <value>Нет подходящих каналов.</value>
-  </data>
-  <data name="One_Twitch_handle_or_twitch_tv_link_per_line_up_to_five" xml:space="preserve">
-    <value>Один ник Twitch или ссылка twitch.tv на строку, до пяти.</value>
-  </data>
-  <data name="Edit_as_text" xml:space="preserve">
-    <value>Редактировать как текст</value>
-  </data>
-  <data name="Show_as_list" xml:space="preserve">
-    <value>Показать списком</value>
-  </data>
-  <data name="No_matches_Press_Enter_to_add_it_as_typed_it_s_checked" xml:space="preserve">
-    <value>Ничего не найдено. Нажмите Enter, чтобы добавить как есть; проверка будет при сохранении.</value>
-  </data>
-  <data name="Search_isn_t_available_right_now_Press_Enter_to_add_it_as" xml:space="preserve">
-    <value>Поиск сейчас недоступен. Нажмите Enter, чтобы добавить как есть.</value>
-  </data>
-  <data name="Searching" xml:space="preserve">
-    <value>Поиск…</value>
-  </data>
-  <data name="That_isn_t_a_Twitch_handle_or_twitch_tv_link" xml:space="preserve">
-    <value>Это не ник Twitch и не ссылка twitch.tv.</value>
-  </data>
-  <data name="Already_in_the_list" xml:space="preserve">
-    <value>Уже есть в списке.</value>
-  </data>
-  <data name="The_list_is_full" xml:space="preserve">
-    <value>Список заполнен.</value>
-  </data>
-  <data name="Checked_when_you_save" xml:space="preserve">
-    <value>Проверится при сохранении</value>
-  </data>
   <data name="Removed_Arg0" xml:space="preserve">
     <value>Удалено: {0}</value>
   </data>
@@ -512,32 +320,14 @@
   <data name="Arg0_more" xml:space="preserve">
     <value>и ещё {0}</value>
   </data>
-  <data name="Add_one_to_five_Twitch_channels_or_choose_None" xml:space="preserve">
-    <value>Добавьте от одного до пяти каналов Twitch или выберите «Нет».</value>
-  </data>
-  <data name="Add_1_to_20_teams_or_choose_None" xml:space="preserve">
-    <value>Добавьте от 1 до 20 команд или выберите «Нет».</value>
-  </data>
   <data name="Inherited" xml:space="preserve">
     <value>По умолчанию</value>
   </data>
   <data name="Team_search_isn_t_available_right_now_Add_the_team_s_number" xml:space="preserve">
     <value>Поиск команд сейчас недоступен. Добавьте номер команды, например «Название #123», или попробуйте позже.</value>
   </data>
-  <data name="Find_a_member" xml:space="preserve">
-    <value>Найти участника</value>
-  </data>
   <data name="Events" xml:space="preserve">
     <value>События</value>
-  </data>
-  <data name="My_events" xml:space="preserve">
-    <value>Мои события</value>
-  </data>
-  <data name="Dates_you_accepted_Pending_plans_may_still_change_confirmed_ones_are_on" xml:space="preserve">
-    <value>События, в которых вы согласились участвовать. Организатор ещё может изменить предварительные планы или подтвердить, что событие состоится.</value>
-  </data>
-  <data name="All_events" xml:space="preserve">
-    <value>Все события</value>
   </data>
   <data name="Group" xml:space="preserve">
     <value>Группа</value>
@@ -556,9 +346,6 @@
   </data>
   <data name="Withdraw" xml:space="preserve">
     <value>Отказаться</value>
-  </data>
-  <data name="That_didn_t_work" xml:space="preserve">
-    <value>Не получилось</value>
   </data>
   <data name="A_repeating_event_can_run_for_up_to_26_weeks" xml:space="preserve">
     <value>Повторяющееся событие может длиться до 26 недель.</value>
@@ -629,23 +416,10 @@
   <data name="GameNews_Title" xml:space="preserve">
     <value>Новости игр</value>
   </data>
-<data name="Week_CopyLabel" xml:space="preserve"><value>Скопируйте часы и часовой пояс дня и вставьте текст в редактор другого дня.</value></data>
-<data name="Week_Copy" xml:space="preserve"><value>Копировать день</value></data>
-<data name="Week_Paste" xml:space="preserve"><value>Применить вставленное расписание</value></data>
-<data name="Week_Invalid" xml:space="preserve"><value>Вставьте скопированное расписание.</value></data>
-<data name="Week_Ready" xml:space="preserve"><value>Применено. Сохраните день.</value></data>
 <data name="Calendar_Date" xml:space="preserve"><value>Начальная дата</value></data>
-<data name="Calendar_Through" xml:space="preserve"><value>Повторять до (необязательно)</value></data>
-<data name="Couldn_t_copy_Arg0" xml:space="preserve"><value>Не удалось скопировать: {0}</value></data>
-<data name="Copied_Arg0" xml:space="preserve"><value>Скопировано: {0}</value></data>
-<data name="Now_also_on_Arg0" xml:space="preserve"><value>Те же часы теперь также: {0}.</value></data>
 <data name="Weekdays" xml:space="preserve"><value>Будни</value></data>
-<data name="Repeat_on_the_following_days" xml:space="preserve"><value>Повторять в следующие дни</value></data>
-<data name="Repeat_through" xml:space="preserve"><value>Повторять до</value></data>
-<data name="Members_availability" xml:space="preserve"><value>Доступность участников</value></data>
 <data name="Pick_someone_who_is_invited_to_this_event" xml:space="preserve"><value>Выберите кого-то из приглашённых на это событие.</value></data>
 <data name="The_organizer_changed_in_the_meantime_Reload_and_try_again" xml:space="preserve"><value>Тем временем организатора сменили. Обновите страницу и попробуйте ещё раз.</value></data>
-<data name="Guide_PageHelp" xml:space="preserve"><value>Справка по этой странице</value></data>
 <data name="Notifications_ChannelError" xml:space="preserve"><value>Не удалось создать канал. Проверьте право бота управлять каналами.</value></data>
 <data name="Notifications_Language" xml:space="preserve"><value>Язык уведомлений</value></data>
 <data name="Notifications_Settings" xml:space="preserve"><value>Уведомления в канале</value></data>
@@ -653,8 +427,6 @@
 <data name="Notifications_On" xml:space="preserve"><value>Включено</value></data>
 <data name="Notifications_Off" xml:space="preserve"><value>Выключено</value></data>
 <data name="Notifications_Saved" xml:space="preserve"><value>Настройки уведомлений сохранены.</value></data>
-<data name="Notifications_LeadTime" xml:space="preserve"><value>Напоминать за</value></data>
-<data name="Notifications_Updates" xml:space="preserve"><value>Обновления событий</value></data>
 <data name="Notify_EventReminderTitle" xml:space="preserve"><value>{0} скоро начнётся</value></data>
 <data name="Notify_EventGoing" xml:space="preserve"><value>Идут</value></data>
 <data name="Notify_EventFooter" xml:space="preserve"><value>Напоминание HappyMix</value></data>
@@ -669,39 +441,24 @@
 <data name="Tag_series" xml:space="preserve"><value>Сериалы</value></data>
 <data name="Tag_films" xml:space="preserve"><value>Фильмы</value></data>
 <data name="Tag_anime" xml:space="preserve"><value>Аниме</value></data>
-<data name="Media_NoResults" xml:space="preserve"><value>Ничего не найдено. Попробуйте другое написание или вставьте ссылку.</value></data>
-<data name="Media_SearchFailed" xml:space="preserve"><value>Поиск сейчас недоступен. Вставьте ссылку.</value></data>
-<data name="Media_FindTitle" xml:space="preserve"><value>Найти название</value></data>
 <data name="Media_Kind" xml:space="preserve"><value>Тип</value></data>
-<data name="Media_SearchPlaceholder" xml:space="preserve"><value>Начните вводить название…</value></data>
 <data name="Watch_Title" xml:space="preserve"><value>Список просмотра</value></data>
 <data name="Watch_StoppedAt" xml:space="preserve"><value>остановились на {0}</value></data>
 <data name="Logs_Title" xml:space="preserve"><value>Журнал</value></data>
-<data name="Logs_AdminsOnly" xml:space="preserve"><value>Только для администраторов</value></data>
-<data name="Logs_BackToAvailability" xml:space="preserve"><value>К доступности</value></data>
 <data name="Groups_Approve" xml:space="preserve"><value>Принять</value></data>
 <data name="Groups_AddSuggested" xml:space="preserve"><value>Добавить в группу</value></data>
 <data name="Groups_Dismiss" xml:space="preserve"><value>Отклонить</value></data>
 <data name="Groups_PickGame" xml:space="preserve"><value>Выбрать</value></data>
-<data name="Groups_FindGame" xml:space="preserve"><value>Найдите игру на любой платформе</value></data>
-<data name="Signed_in" xml:space="preserve"><value>Вы вошли</value></data>
-<data name="HappyMix_home" xml:space="preserve"><value>Главная HappyMix</value></data>
 <data name="Side_Menu" xml:space="preserve"><value>Меню</value></data>
-<data name="Side_SwitchServer" xml:space="preserve"><value>Сменить сервер</value></data>
 <data name="Side_Server" xml:space="preserve"><value>Сервер</value></data>
 <data name="Side_Admin" xml:space="preserve"><value>Администрирование</value></data>
-<data name="Side_Collapse" xml:space="preserve"><value>Свернуть меню</value></data>
-<data name="Side_Expand" xml:space="preserve"><value>Развернуть меню</value></data>
-<data name="Refresh_list" xml:space="preserve"><value>Обновить список</value></data>
 <data name="Set_availability" xml:space="preserve"><value>Указать своё время</value></data>
-<data name="No_hours_set_for_today" xml:space="preserve"><value>На сегодня время не указано</value></data>
 <data name="This_series_was_canceled" xml:space="preserve"><value>Эта серия отменена.</value></data>
 <data name="Games_Title" xml:space="preserve"><value>Мои игры</value></data>
 <data name="Games_Want" xml:space="preserve"><value>Хочу играть</value></data>
 <data name="Games_Can" xml:space="preserve"><value>Могу играть</value></data>
 <data name="Games_Wont" xml:space="preserve"><value>Не буду играть</value></data>
 <data name="Games_Verified" xml:space="preserve"><value>Подтверждён</value></data>
-<data name="Games_GroupWant" xml:space="preserve"><value>Хотят: {0}</value></data>
 <data name="Live_Minutes" xml:space="preserve"><value>{0} мин</value></data>
 <data name="Login_Title" xml:space="preserve"><value>Вход в HappyMix</value></data>
 <data name="Login_Lead" xml:space="preserve"><value>HappyMix использует ваш аккаунт Discord, поэтому отдельный пароль не нужен. После того как вы разрешите доступ HappyMix, Discord сразу вернёт вас сюда.</value></data>
@@ -712,48 +469,23 @@
 <data name="Login_SignedOut" xml:space="preserve"><value>Вы вышли из аккаунта.</value></data>
 <data name="Sync_Discord" xml:space="preserve"><value>Синхронизировать с Discord</value></data>
 <data name="Dnd_Title" xml:space="preserve"><value>Не беспокоить</value></data>
-<data name="Dnd_Saved" xml:space="preserve"><value>Режим «Не беспокоить» сохранён</value></data>
-<data name="Dnd_Removed" xml:space="preserve"><value>Режим «Не беспокоить» удалён</value></data>
 <data name="Stats_Title" xml:space="preserve"><value>Статистика</value></data>
-<data name="Stats_Share" xml:space="preserve"><value>Показывать мою игровую статистику моим группам и серверу</value></data>
-<data name="Stats_Share_Help" xml:space="preserve"><value>Использует открытые данные OpenDota и FACEIT для аккаунтов Steam и Riot API для аккаунтов Riot со страницы «Мои игры». Ваши группы видят её на вкладке «Статистика», а все на сервере — на вкладке «Участники» каждой игры. Если выключить, сохранённая статистика удалится.</value></data>
-<data name="Stats_LinkSteam" xml:space="preserve"><value>Сначала подключите аккаунт Steam на странице</value></data>
-<data name="Stats_Cs2Off" xml:space="preserve"><value>Статистика CS2 у этого бота ещё не настроена (нужен ключ FACEIT). Карточки показывают только ссылки на профили.</value></data>
-<data name="Stats_NoSteam" xml:space="preserve"><value>Аккаунт Steam ещё не подключён.</value></data>
-<data name="Stats_NoPublicData" xml:space="preserve"><value>Нет открытых данных о матчах.</value></data>
-<data name="Stats_NoPublicDataMine" xml:space="preserve"><value>Нет открытых данных о матчах. В Dota 2 откройте «Настройки» → «Параметры» → «Социальное» и включите «Открывать данные о матчах»; статистика появится после следующего матча. Если это уже включено: карточка учитывает только рейтинговые матчи, поэтому она заполнится после рейтинговой игры.</value></data>
-<data name="Stats_NoFaceit" xml:space="preserve"><value>Нет аккаунта FACEIT.</value></data>
-<data name="Stats_NoFaceitMine" xml:space="preserve"><value>Для этого аккаунта Steam нет аккаунта FACEIT. Подключите Steam на faceit.com, чтобы здесь появился ваш уровень.</value></data>
-<data name="Stats_ErrorDota" xml:space="preserve"><value>Не удалось связаться с OpenDota. Попробуем снова в ближайшее время.</value></data>
-<data name="Stats_ErrorCs2" xml:space="preserve"><value>Не удалось связаться с FACEIT. Попробуем снова в ближайшее время.</value></data>
-<data name="Stats_UpdatedMinutes" xml:space="preserve"><value>обновлено {0} мин назад</value></data>
-<data name="Stats_UpdatedHours" xml:space="preserve"><value>обновлено {0} ч назад</value></data>
-<data name="Stats_UpdatedDays" xml:space="preserve"><value>обновлено {0} дн. назад</value></data>
 <data name="Stats_Unranked" xml:space="preserve"><value>Без ранга</value></data>
 <data name="Stats_FaceitLevel" xml:space="preserve"><value>Уровень {0}</value></data>
 <data name="Stats_Last30" xml:space="preserve"><value>30 дней</value></data>
 <data name="Stats_WinsLosses" xml:space="preserve"><value>{0} побед, {1} поражений</value></data>
 <data name="Stats_WinRateShort" xml:space="preserve"><value>Победы</value></data>
 <data name="Stats_TopHeroes" xml:space="preserve"><value>Самые частые герои</value></data>
-<data name="Stats_GamesRate" xml:space="preserve"><value>{0} игр · {1}</value></data>
 <data name="Stats_Matches" xml:space="preserve"><value>Матчи</value></data>
 <data name="Stats_Headshots" xml:space="preserve"><value>Хедшоты</value></data>
-<data name="Stats_Shared" xml:space="preserve"><value>Ваша статистика теперь видна вашим группам и серверу</value></data>
-<data name="Stats_Unshared" xml:space="preserve"><value>Ваша статистика больше не показывается</value></data>
 <data name="Recap_Headshots" xml:space="preserve"><value>{0}% HS</value></data>
 <data name="Digest_Games" xml:space="preserve"><value>совместных игр: {0} · побед {1}, поражений {2}</value></data>
 <data name="Features_Title" xml:space="preserve"><value>Игровые функции</value></data>
-<data name="Stats_Refreshed" xml:space="preserve"><value>Статистика обновлена</value></data>
 <data name="Stats_Why" xml:space="preserve"><value>Почему?</value></data>
 <data name="Meta_Title" xml:space="preserve"><value>Dota 2 · Мета-герои по линиям</value></data>
 <data name="Meta_Patch" xml:space="preserve"><value>Патч {0}</value></data>
 <data name="Meta_Patch_LastWeek" xml:space="preserve"><value>Последние 7 дней</value></data>
-<data name="Nav_Reorder" xml:space="preserve"><value>Порядок</value></data>
 <data name="Nav_Done" xml:space="preserve"><value>Готово</value></data>
-<data name="Nav_Reorder_Help" xml:space="preserve"><value>Перетаскивайте пункты или используйте стрелки, чтобы изменить порядок меню. Он сохраняется в этом браузере.</value></data>
-<data name="Nav_MoveUp" xml:space="preserve"><value>Переместить «{0}» выше</value></data>
-<data name="Nav_MoveDown" xml:space="preserve"><value>Переместить «{0}» ниже</value></data>
-<data name="Nav_Reset" xml:space="preserve"><value>Порядок по умолчанию</value></data>
 <data name="Buy_Question" xml:space="preserve"><value>Будете покупать {0}?</value></data>
 <data name="Buy_SteamNote" xml:space="preserve"><value>Владельцы в Steam учтены автоматически</value></data>
 <data name="Games_MainAccount" xml:space="preserve"><value>Основной</value></data>
@@ -772,39 +504,22 @@
 <data name="Util_Remove" xml:space="preserve"><value>Убрать</value></data>
 <data name="Activity_Title" xml:space="preserve"><value>Активность</value></data>
 <data name="Activity_Period" xml:space="preserve"><value>Период</value></data>
-<data name="Activity_TrackingSince" xml:space="preserve"><value>Считаем с {0}.</value></data>
-<data name="Activity_VoiceTime" xml:space="preserve"><value>Время в голосе</value></data>
 <data name="Activity_Messages" xml:space="preserve"><value>Сообщения</value></data>
-<data name="Activity_NoData" xml:space="preserve"><value>Пока нет активности за этот период.</value></data>
 <data name="Activity_Search" xml:space="preserve"><value>Поиск</value></data>
-<data name="Activity_LastSeen" xml:space="preserve"><value>Последний раз</value></data>
 <data name="Activity_Never" xml:space="preserve"><value>Никогда</value></data>
 <data name="Activity_Minutes" xml:space="preserve"><value>{0} мин</value></data>
-<data name="Activity_Hours" xml:space="preserve"><value>{0} ч {1} мин</value></data>
-<data name="Activity_MessagesCount" xml:space="preserve"><value>{0} сообщ.</value></data>
 <data name="Members_Title" xml:space="preserve"><value>Участники</value></data>
 <data name="Profile_Title" xml:space="preserve"><value>Профиль</value></data>
-<data name="Profile_Lead" xml:space="preserve"><value>Ваша активность на сервере и ваши настройки: Steam, показ статистики, «Не беспокоить», группы, связанные аккаунты, день рождения и список просмотра.</value></data>
-<data name="Profile_NoGroups" xml:space="preserve"><value>Вы пока не в группе.</value></data>
-<data name="Profile_WatchTab" xml:space="preserve"><value>Мой список просмотра</value></data>
 <data name="Activity_Muted" xml:space="preserve"><value>Без микрофона</value></data>
-<data name="Activity_MutedHelp" xml:space="preserve"><value>Время в голосе с выключенным микрофоном (выключил сам, модератор или выключен звук). Считается с этого обновления.</value></data>
-<data name="Dota_GamesFilter" xml:space="preserve"><value>Тип игры</value></data>
 <data name="Esports_Title" xml:space="preserve"><value>Киберспорт</value></data>
 <data name="Clips_Title" xml:space="preserve"><value>Клипы</value></data>
 <data name="Newcomers_Title" xml:space="preserve"><value>Состав сервера</value></data>
-<data name="Newcomers_Waiting" xml:space="preserve"><value>{0} ждут решения</value></data>
-<data name="Live_Updated" xml:space="preserve"><value>HappyMix обновлён. Перезагрузите страницу, чтобы получить новую версию (сначала сохраните введённое).</value></data>
 <data name="Live_Reload" xml:space="preserve"><value>Перезагрузить</value></data>
 <data name="Lb_Title" xml:space="preserve"><value>Рейтинг</value></data>
 <data name="Lb_Week" xml:space="preserve"><value>Эта неделя</value></data>
-<data name="Lb_AllTime" xml:space="preserve"><value>Всё время</value></data>
 <data name="Card_Member" xml:space="preserve"><value>Участник</value></data>
 <data name="Card_Admin" xml:space="preserve"><value>Администратор</value></data>
-<data name="MyPlay_Share" xml:space="preserve"><value>Показывать серверу, во что я играю</value></data>
 <data name="MyPlay_Discord" xml:space="preserve"><value>Статус в Discord</value></data>
-<data name="MemberSettings_Search" xml:space="preserve"><value>Найти участника</value></data>
-<data name="MemberSettings_None" xml:space="preserve"><value>Нет таких участников.</value></data>
 <data name="Side_Community" xml:space="preserve"><value>Сообщество</value></data>
 <data name="Side_Games" xml:space="preserve"><value>Игры</value></data>
 <data name="Side_Me" xml:space="preserve"><value>Я</value></data>
@@ -812,33 +527,17 @@
 <data name="Notice_MinutesAgo" xml:space="preserve"><value>{0} мин назад</value></data>
 <data name="Notice_HoursAgo" xml:space="preserve"><value>{0} ч назад</value></data>
 <data name="Notice_DaysAgo" xml:space="preserve"><value>{0} дн. назад</value></data>
-<data name="Stats_LinkRiot" xml:space="preserve"><value>Привяжите аккаунт Riot для статистики League of Legends на странице</value></data>
   <data name="Tz_ServerDefault" xml:space="preserve">
     <value>по умолчанию сервера</value>
-  </data>
-  <data name="Tz_ForWindow" xml:space="preserve">
-    <value>для этого промежутка</value>
-  </data>
-  <data name="Tz_WindowLabel" xml:space="preserve">
-    <value>Часовой пояс для этого промежутка</value>
   </data>
   <data name="Tz_Overnight" xml:space="preserve">
     <value>Через ночь</value>
   </data>
-  <data name="Tz_SameTime" xml:space="preserve">
-    <value>«С» и «До» совпадают. Выберите другое время окончания.</value>
-  </data>
   <data name="Dev_Title" xml:space="preserve">
     <value>Разработчик</value>
   </data>
-  <data name="Dev_Lead" xml:space="preserve">
-    <value>Для владельцев бота: запланированные задачи, очереди, ограничения бота и настройки участников.</value>
-  </data>
   <data name="Dev_Jobs" xml:space="preserve">
     <value>Задачи</value>
-  </data>
-  <data name="Dev_JobsLead" xml:space="preserve">
-    <value>Все запланированные задачи: как часто и когда запускаются. «Запустить» выполняет задачу сразу, вне расписания.</value>
   </data>
   <data name="Dev_Job" xml:space="preserve">
     <value>Задача</value>
@@ -846,17 +545,8 @@
   <data name="Dev_Every" xml:space="preserve">
     <value>Каждые</value>
   </data>
-  <data name="Dev_LastRun" xml:space="preserve">
-    <value>Последний запуск</value>
-  </data>
-  <data name="Dev_NextRun" xml:space="preserve">
-    <value>Следующий запуск</value>
-  </data>
   <data name="Dev_State" xml:space="preserve">
     <value>Состояние</value>
-  </data>
-  <data name="Dev_RunNow" xml:space="preserve">
-    <value>Запустить</value>
   </data>
   <data name="Dev_Running" xml:space="preserve">
     <value>выполняется</value>
@@ -867,20 +557,8 @@
   <data name="Dev_Waiting" xml:space="preserve">
     <value>ожидает</value>
   </data>
-  <data name="Dev_JobStarted" xml:space="preserve">
-    <value>Запущено {0}</value>
-  </data>
   <data name="Dev_Queues" xml:space="preserve">
     <value>Очереди</value>
-  </data>
-  <data name="Dev_Bets" xml:space="preserve">
-    <value>Ставки, ожидающие расчёта</value>
-  </data>
-  <data name="Dev_BetsLead" xml:space="preserve">
-    <value>Открытые ставки по сериям. Серию рассчитывают, когда она завершается; возвращают, если отменена или не завершилась через 3 дня после начала.</value>
-  </data>
-  <data name="Dev_NoBets" xml:space="preserve">
-    <value>Открытых ставок нет.</value>
   </data>
   <data name="Dev_Series" xml:space="preserve">
     <value>Серия</value>
@@ -891,17 +569,8 @@
   <data name="Dev_Started" xml:space="preserve">
     <value>началась</value>
   </data>
-  <data name="Dev_Bettors" xml:space="preserve">
-    <value>Участников</value>
-  </data>
   <data name="Dev_Staked" xml:space="preserve">
     <value>Поставлено</value>
-  </data>
-  <data name="Dev_Limits" xml:space="preserve">
-    <value>Ограничения API</value>
-  </data>
-  <data name="Dev_LimitsLead" xml:space="preserve">
-    <value>Сколько и как часто бот обращается к внешним сервисам, чтобы не превышать их ограничений.</value>
   </data>
   <data name="Dev_Area" xml:space="preserve">
     <value>Сервис</value>
@@ -918,28 +587,13 @@
   <data name="Dev_Members" xml:space="preserve">
     <value>Участники</value>
   </data>
-  <data name="Dev_MembersLead" xml:space="preserve">
-    <value>Измените настройки инвентаря участника за него: валюту и показ стоимости. Что участник показывает о своей игре — на странице</value>
-  </data>
-  <data name="Dev_PlaySettings" xml:space="preserve">
-    <value>Настройки участников</value>
-  </data>
-  <data name="Dev_FindMember" xml:space="preserve">
-    <value>Найти участника</value>
-  </data>
   <data name="Dev_Find" xml:space="preserve">
     <value>Найти</value>
   </data>
   <data name="Dev_Currency" xml:space="preserve">
     <value>Валюта</value>
   </data>
-  <data name="Dev_Shared" xml:space="preserve">
-    <value>Стоимость показана</value>
-  </data>
   <data name="Dev_OpenInventory" xml:space="preserve">
     <value>Инвентарь</value>
-  </data>
-  <data name="Dev_MemberSaved" xml:space="preserve">
-    <value>Настройки участника сохранены</value>
   </data>
 </root>

@@ -33,6 +33,7 @@ import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
 import { HomePage } from './home/HomePage';
 import { type ItemChoice, readChoice } from './inventory/filter';
 import { InventoryPage } from './inventory/InventoryPage';
+import { routeOf } from './lib/address';
 import { useText } from './lib/useText';
 import { NewsPage } from './news/NewsPage';
 import { ApproveAccountPage } from './people/ApproveAccountPage';
@@ -58,16 +59,40 @@ const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   errorComponent: ({ reset }) => <Failed retry={reset} />,
 });
 
+/** Old pages are sent here by the server, with their address; the browser keeps what followed its #. */
+const oldPage = createRoute({
+  getParentRoute: () => root,
+  path: '/open',
+  validateSearch: (search: Record<string, unknown>) => ({ page: typeof search.page === 'string' ? search.page : '' }),
+  loaderDeps: ({ search }) => search,
+  loader: async ({ context, deps: { page } }) => {
+    if (/^\/info\/?$/.test(page)) {
+      const server = await lastServer(context.queries);
+      if (server)
+        throw redirect({ to: '/servers/$serverId/help/{-$tab}', params: { serverId: server.id }, replace: true });
+    }
+    const route = routeOf(page + window.location.hash);
+    throw redirect({
+      ...(route ? { to: route.to as '/', search: route.search as never } : { to: '/' }),
+      replace: true,
+    });
+  },
+});
+
+async function lastServer(queries: QueryClient) {
+  const [session, servers] = await Promise.all([
+    queries.ensureQueryData(sessionQuery),
+    queries.ensureQueryData(serversQuery),
+  ]);
+  return servers.find((item) => item.id === session.lastServerId) ?? servers[0];
+}
+
 /** /app opens the server used last. */
 const start = createRoute({
   getParentRoute: () => root,
   path: '/',
   loader: async ({ context }) => {
-    const [session, servers] = await Promise.all([
-      context.queries.ensureQueryData(sessionQuery),
-      context.queries.ensureQueryData(serversQuery),
-    ]);
-    const server = servers.find((item) => item.id === session.lastServerId) ?? servers[0];
+    const server = await lastServer(context.queries);
     if (server) throw redirect({ to: '/servers/$serverId', params: { serverId: server.id }, replace: true });
   },
   component: () => <Message title="NoServers_Title" body="NoServers_Body" />,
@@ -102,6 +127,8 @@ function ServerPage() {
 }
 
 const home = createRoute({ getParentRoute: () => server, path: '/', component: HomePage });
+
+const memberId = (value: unknown) => (/^\d{17,20}$/.test(String(value)) ? String(value) : undefined);
 
 const date = (value: unknown) => (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined);
 
@@ -172,7 +199,16 @@ const membership = createRoute({
   path: 'membership/{-$tab}',
   component: () => <MembershipPage tab={membership.useParams().tab} />,
 });
-const accountLinks = createRoute({ getParentRoute: () => server, path: 'account-links', component: LinksPage });
+const accountLinks = createRoute({
+  getParentRoute: () => server,
+  path: 'account-links',
+  // The bot's /links manage opens it with both accounts chosen.
+  validateSearch: (search: Record<string, unknown>): { primary?: string; alternate?: string } => ({
+    primary: memberId(search.primary),
+    alternate: memberId(search.alternate),
+  }),
+  component: () => <LinksPage {...accountLinks.useSearch()} />,
+});
 const logs = createRoute({ getParentRoute: () => server, path: 'logs', component: LogsPage });
 const developer = createRoute({
   getParentRoute: () => server,
@@ -349,6 +385,7 @@ export const createAppRouter = (queries: QueryClient) =>
   createRouter({
     routeTree: root.addChildren([
       start,
+      oldPage,
       server.addChildren([
         home,
         events,

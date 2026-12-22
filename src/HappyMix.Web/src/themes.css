@@ -1,4 +1,4 @@
-/* Night and Sand: the same colours and names as the old site's dashboard.css. */
+/* Night and Sand. The sign-in page has the same colours (login.css). */
 :root,
 [data-scheme="night"] {
   color-scheme: dark;
@@ -143,7 +143,7 @@
 
 /*
  * Popular editor themes. Their own colours, moved lighter or darker only where text would be hard to read (lib/theme.test.ts
- * checks that). data-theme says light or dark, for the old site too; a scheme that doesn't match it is ignored.
+ * checks that). data-theme says light or dark, for the sign-in page too; a scheme that doesn't match it is ignored.
  * Any element with both attributes shows the scheme, so the picker's swatches use the real colours.
  */
 [data-theme="dark"][data-scheme="dracula"] {

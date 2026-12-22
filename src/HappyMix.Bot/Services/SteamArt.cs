@@ -7,7 +7,7 @@ namespace HappyMix.Bot.Services;
 /// <summary>
 /// Steam game pictures. Older games have their header at a fixed address (<see cref="Header"/>); games released from
 /// about 2025 only have it under a per-game path that Steam's store data names. Pages try the fixed address first and,
-/// when it fails, ask <c>/steam-art/{appId}</c>, which looks the real address up here once and remembers it.
+/// when it fails, ask the API, which looks the real address up here once and remembers it.
 /// </summary>
 public sealed partial class SteamArt(IHttpClientFactory clients, ILogger<SteamArt> logger)
 {
@@ -18,8 +18,6 @@ public sealed partial class SteamArt(IHttpClientFactory clients, ILogger<SteamAr
 
     /// <summary>The fixed header address, which works for most games released before 2025.</summary>
     public static string Header(string appId) => $"https://cdn.akamai.steamstatic.com/steam/apps/{appId}/header.jpg";
-
-    public static string Fallback(string appId) => $"/steam-art/{appId}";
 
     /// <summary>The header picture Steam's store lists for the game, or null when it has none (tools, removed games).</summary>
     public async Task<string?> HeaderAsync(string appId, CancellationToken cancellationToken)

@@ -104,7 +104,7 @@ public sealed partial class MemberRecordController(ISender sender, IDashboardDis
             new(kept.Coins, kept.OpenBets.Select(bet => new BetRecord(bet.TeamName, bet.MatchName, bet.Amount, bet.At)).ToArray(), kept.InventoryShared,
                 await inventory.CurrencyAsync(memberId, cancellationToken),
                 kept.InventoryScans.Select(scan => new InventoryRecord(scan.SteamId, scan.Game, scan.Status, scan.ItemCount, scan.CheckedAt)).ToArray()),
-            NewSiteAccess.IsOwner(User, configuration));
+            SiteUser.IsOwner(User, configuration));
     }
 
     /// <summary>The currency a member sees prices in, and whether others see what their inventory is worth.</summary>

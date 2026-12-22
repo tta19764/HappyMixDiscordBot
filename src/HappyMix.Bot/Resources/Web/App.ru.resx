@@ -6,7 +6,6 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="App_SiteName" xml:space="preserve"><value>HappyMix</value></data>
   <data name="App_SkipToContent" xml:space="preserve"><value>Перейти к содержимому</value></data>
   <data name="App_Area_Home" xml:space="preserve"><value>Главная</value></data>
   <data name="App_Area_Plan" xml:space="preserve"><value>Планы</value></data>
@@ -19,7 +18,6 @@
   <data name="App_Menu" xml:space="preserve"><value>Меню</value></data>
   <data name="App_Page_Accounts" xml:space="preserve"><value>Мои аккаунты</value></data>
   <data name="App_Page_LinkedAccounts" xml:space="preserve"><value>Связанные аккаунты</value></data>
-  <data name="App_OpensOldSite" xml:space="preserve"><value>откроется на текущем сайте</value></data>
   <data name="App_WaitingCount_one" xml:space="preserve"><value>{0} ждёт</value></data>
   <data name="App_WaitingCount_few" xml:space="preserve"><value>{0} ждут</value></data>
   <data name="App_WaitingCount_many" xml:space="preserve"><value>{0} ждут</value></data>
@@ -27,7 +25,6 @@
   <data name="App_Pinned" xml:space="preserve"><value>Закреплённое</value></data>
   <data name="App_Pin" xml:space="preserve"><value>Закрепить в меню</value></data>
   <data name="App_Unpin" xml:space="preserve"><value>Убрать из меню</value></data>
-  <data name="App_Pins_Hint" xml:space="preserve"><value>Закрепите страницы, которые часто открываете: найдите их в поиске.</value></data>
   <data name="App_SwitchServer" xml:space="preserve"><value>Сменить сервер</value></data>
   <data name="App_Members_one" xml:space="preserve"><value>{0} участник</value></data>
   <data name="App_Members_few" xml:space="preserve"><value>{0} участника</value></data>
@@ -65,7 +62,6 @@
   <data name="App_Theme_github-light" xml:space="preserve"><value>Светлый GitHub</value></data>
   <data name="App_Theme_solarized-light" xml:space="preserve"><value>Солнечный свет</value></data>
   <data name="App_Language" xml:space="preserve"><value>Язык</value></data>
-  <data name="App_OldSite" xml:space="preserve"><value>Открыть текущий сайт</value></data>
   <data name="App_SignOut" xml:space="preserve"><value>Выйти</value></data>
   <data name="App_Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="App_Notices" xml:space="preserve"><value>Уведомления</value></data>
@@ -84,7 +80,6 @@
   <data name="App_Waiting_other" xml:space="preserve"><value>{0} дела ждут вашего ответа.</value></data>
   <data name="App_EditHome" xml:space="preserve"><value>Настроить главную</value></data>
   <data name="App_EditHome_Lead" xml:space="preserve"><value>Скройте лишнее. Перетащите строку или нажимайте стрелки, чтобы изменить порядок.</value></data>
-  <data name="App_EditHome_Default" xml:space="preserve"><value>Сейчас порядок по умолчанию для сервера.</value></data>
   <data name="App_EditHome_Sliders" xml:space="preserve"><value>Слайдеры двигаются сами</value></data>
   <data name="App_EditHome_SlidersHelp" xml:space="preserve"><value>Они ждут, пока на них наведён курсор, и не двигаются, если на устройстве уменьшено движение.</value></data>
   <data name="App_EditHome_Save" xml:space="preserve"><value>Сохранить</value></data>
@@ -139,7 +134,6 @@
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>Без уровня</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} побед</value></data>
-  <data name="App_Yours_LastResults" xml:space="preserve"><value>Последние матчи: {0}</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Железо</value></data>
   <data name="App_Lol_BRONZE" xml:space="preserve"><value>Бронза</value></data>
@@ -924,7 +918,6 @@
   <data name="App_Cfg_RemoveRole" xml:space="preserve"><value>Убрать {0}</value></data>
   <data name="App_Cfg_LeaveBody" xml:space="preserve"><value>Ваши изменения настроек будут потеряны.</value></data>
   <data name="App_Cfg_WrongNumber" xml:space="preserve"><value>Введите целое число от {0} до {1}.</value></data>
-  <data name="App_Cfg_Old" xml:space="preserve"><value>Пока на старой странице</value></data>
   <data name="App_Cfg_Unit_coins" xml:space="preserve"><value>монет</value></data>
   <data name="App_Cfg_Unit_messages" xml:space="preserve"><value>сообщений</value></data>
   <data name="App_Cfg_Unit_minutes" xml:space="preserve"><value>минут</value></data>
@@ -1119,7 +1112,6 @@
   <data name="App_Snd_Off" xml:space="preserve"><value>Выключен</value></data>
   <data name="App_Snd_Free" xml:space="preserve"><value>Бесплатно</value></data>
   <data name="App_Snd_Seconds" xml:space="preserve"><value>{0} с</value></data>
-  <data name="App_Snd_Plays" xml:space="preserve"><value>проигрываний: {0}</value></data>
   <data name="App_Snd_Listen" xml:space="preserve"><value>Прослушать: {0}</value></data>
   <data name="App_Snd_Stop" xml:space="preserve"><value>Остановить: {0}</value></data>
   <data name="App_Snd_Edit" xml:space="preserve"><value>Изменить: {0}</value></data>
@@ -1226,7 +1218,6 @@
   <data name="App_Cfg_Unit_games" xml:space="preserve"><value>игр</value></data>
   <data name="App_Cfg_Unit_people" xml:space="preserve"><value>человек</value></data>
   <data name="App_Cfg_Unit_checks" xml:space="preserve"><value>проверок</value></data>
-  <data name="App_Snd_EmojiNone" xml:space="preserve"><value>Без эмодзи</value></data>
   <data name="App_Snd_EmojiPick" xml:space="preserve"><value>Выбрать эмодзи</value></data>
   <data name="App_Snd_EmojiClear" xml:space="preserve"><value>Убрать эмодзи</value></data>
   <data name="App_Snd_EmojiSearch" xml:space="preserve"><value>Ищите или вставьте эмодзи</value></data>
@@ -1979,7 +1970,6 @@
   <data name="App_Inv_Lead" xml:space="preserve"><value>Сколько стоят ваши предметы CS2 и Dota 2 на Торговой площадке Steam, день за днём, а также оповещения о ценах.</value></data>
   <data name="App_Inv_Mine" xml:space="preserve"><value>Назад к моему инвентарю</value></data>
   <data name="App_Inv_Of" xml:space="preserve"><value>Инвентарь: {0}</value></data>
-  <data name="App_Inv_Items" xml:space="preserve"><value>Предметы</value></data>
   <data name="App_Inv_Alerts" xml:space="preserve"><value>Оповещения о ценах</value></data>
   <data name="App_Inv_Board" xml:space="preserve"><value>Рейтинг сервера</value></data>
   <data name="App_Inv_Checks" xml:space="preserve"><value>Проверки</value></data>

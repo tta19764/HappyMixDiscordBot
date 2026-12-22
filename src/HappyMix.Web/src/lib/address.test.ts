@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { newAddress, routeOf } from './address';
 
-test('links to moved pages open in the new site', () => {
+test('old addresses of events, votes and hours open the new pages', () => {
   expect(newAddress('/events/1/abc?date=2026-12-24')).toBe('/app/servers/1/events/abc?date=2026-12-24');
   expect(newAddress('/votes/1#votes-server-new')).toBe('/app/servers/1/votes?start=1');
   expect(newAddress('/availability/1#weekly')).toBe('/app/servers/1/availability');
@@ -53,7 +53,6 @@ test('old addresses of profiles open the new pages', () => {
   expect(newAddress('/profile/1/links')).toBe('/app/servers/1/me/accounts');
   expect(newAddress('/links/1')).toBe('/app/servers/1/me/accounts');
   expect(newAddress('/links/1/approve/x?t=y')).toBe('/links/1/approve/x?t=y');
-  expect(newAddress('/links/1/admin')).toBe('/links/1/admin');
   expect(newAddress('/members/1/2')).toBe('/app/servers/1/people/2');
   expect(newAddress('/members/1')).toBe('/app/servers/1/people');
   expect(newAddress('/members/1?tab=birthdays')).toBe('/app/servers/1/people/birthdays');
@@ -110,4 +109,21 @@ test('opens the settings of an event or group and links to approve', () => {
   expect(newAddress(`/notifications/1/group/${id}`)).toBe(`/app/servers/1/groups/${id}/notifications`);
   expect(newAddress(`/notifications/1/event/${id}`)).toBe(`/app/servers/1/events/${id}`);
   expect(newAddress(`/links/1/approve/${id}?t=a%2Bb`)).toBe(`/app/servers/1/me/accounts/approve/${id}?t=a%2Bb`);
+});
+
+test('old admin pages, Home and the guide open their new pages', () => {
+  expect(newAddress('/home/1')).toBe('/app/servers/1');
+  expect(newAddress('/activity/1?days=30')).toBe('/app/servers/1/activity');
+  expect(newAddress('/newcomers/1#queue')).toBe('/app/servers/1/membership');
+  expect(newAddress('/settings/1')).toBe('/app/servers/1/settings');
+  expect(newAddress('/settings/1/soundpad')).toBe('/app/servers/1/settings/sounds');
+  expect(newAddress('/settings/1/members/2')).toBe('/app/servers/1/settings/members/2');
+  expect(newAddress('/links/1/admin')).toBe('/app/servers/1/account-links');
+  expect(newAddress('/info?guildId=1#feature-events')).toBe('/app/servers/1/help');
+  expect(newAddress('/settings/1/teams?q=navi')).toBe('/settings/1/teams?q=navi');
+});
+
+test('links of the bot about linked accounts open where they are managed', () => {
+  expect(newAddress('/links/1/admin?primary=2&alternate=3')).toBe('/app/servers/1/account-links?primary=2&alternate=3');
+  expect(newAddress('/links/1/unlink/3')).toBe('/app/servers/1/me/accounts');
 });

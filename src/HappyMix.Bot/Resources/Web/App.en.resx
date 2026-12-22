@@ -6,7 +6,6 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="App_SiteName" xml:space="preserve"><value>HappyMix</value></data>
   <data name="App_SkipToContent" xml:space="preserve"><value>Skip to the page</value></data>
   <data name="App_Area_Home" xml:space="preserve"><value>Home</value></data>
   <data name="App_Area_Plan" xml:space="preserve"><value>Plan</value></data>
@@ -19,7 +18,6 @@
   <data name="App_Menu" xml:space="preserve"><value>Menu</value></data>
   <data name="App_Page_Accounts" xml:space="preserve"><value>My accounts</value></data>
   <data name="App_Page_LinkedAccounts" xml:space="preserve"><value>Linked accounts</value></data>
-  <data name="App_OpensOldSite" xml:space="preserve"><value>opens in the current site</value></data>
   <data name="App_WaitingCount_one" xml:space="preserve"><value>{0} waiting</value></data>
   <data name="App_WaitingCount_few" xml:space="preserve"><value>{0} waiting</value></data>
   <data name="App_WaitingCount_many" xml:space="preserve"><value>{0} waiting</value></data>
@@ -27,7 +25,6 @@
   <data name="App_Pinned" xml:space="preserve"><value>Pinned</value></data>
   <data name="App_Pin" xml:space="preserve"><value>Pin to the menu</value></data>
   <data name="App_Unpin" xml:space="preserve"><value>Remove from the menu</value></data>
-  <data name="App_Pins_Hint" xml:space="preserve"><value>Pin pages you open often: find them with search.</value></data>
   <data name="App_SwitchServer" xml:space="preserve"><value>Switch server</value></data>
   <data name="App_Members_one" xml:space="preserve"><value>{0} member</value></data>
   <data name="App_Members_few" xml:space="preserve"><value>{0} members</value></data>
@@ -65,7 +62,6 @@
   <data name="App_Theme_github-light" xml:space="preserve"><value>GitHub Light</value></data>
   <data name="App_Theme_solarized-light" xml:space="preserve"><value>Solarized Light</value></data>
   <data name="App_Language" xml:space="preserve"><value>Language</value></data>
-  <data name="App_OldSite" xml:space="preserve"><value>Open the current site</value></data>
   <data name="App_SignOut" xml:space="preserve"><value>Sign out</value></data>
   <data name="App_Close" xml:space="preserve"><value>Close</value></data>
   <data name="App_Notices" xml:space="preserve"><value>Notices</value></data>
@@ -84,7 +80,6 @@
   <data name="App_Waiting_other" xml:space="preserve"><value>{0} things are waiting for your answer.</value></data>
   <data name="App_EditHome" xml:space="preserve"><value>Edit Home</value></data>
   <data name="App_EditHome_Lead" xml:space="preserve"><value>Hide what you don’t need. Drag a row, or use its arrows, to change the order.</value></data>
-  <data name="App_EditHome_Default" xml:space="preserve"><value>You see the server’s default order.</value></data>
   <data name="App_EditHome_Sliders" xml:space="preserve"><value>Sliders move on their own</value></data>
   <data name="App_EditHome_SlidersHelp" xml:space="preserve"><value>They wait while you point at them, and stay still if your device is set to reduce motion.</value></data>
   <data name="App_EditHome_Save" xml:space="preserve"><value>Save</value></data>
@@ -139,7 +134,6 @@
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>No level</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} wins</value></data>
-  <data name="App_Yours_LastResults" xml:space="preserve"><value>Last matches: {0}</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Iron</value></data>
   <data name="App_Lol_BRONZE" xml:space="preserve"><value>Bronze</value></data>
@@ -924,7 +918,6 @@
   <data name="App_Cfg_RemoveRole" xml:space="preserve"><value>Remove {0}</value></data>
   <data name="App_Cfg_LeaveBody" xml:space="preserve"><value>Your changes to the settings will be lost.</value></data>
   <data name="App_Cfg_WrongNumber" xml:space="preserve"><value>Enter a whole number from {0} to {1}.</value></data>
-  <data name="App_Cfg_Old" xml:space="preserve"><value>Still on the old page</value></data>
   <data name="App_Cfg_Unit_coins" xml:space="preserve"><value>coins</value></data>
   <data name="App_Cfg_Unit_messages" xml:space="preserve"><value>messages</value></data>
   <data name="App_Cfg_Unit_minutes" xml:space="preserve"><value>minutes</value></data>
@@ -1119,7 +1112,6 @@
   <data name="App_Snd_Off" xml:space="preserve"><value>Off</value></data>
   <data name="App_Snd_Free" xml:space="preserve"><value>Free</value></data>
   <data name="App_Snd_Seconds" xml:space="preserve"><value>{0} s</value></data>
-  <data name="App_Snd_Plays" xml:space="preserve"><value>played: {0}</value></data>
   <data name="App_Snd_Listen" xml:space="preserve"><value>Listen to {0}</value></data>
   <data name="App_Snd_Stop" xml:space="preserve"><value>Stop {0}</value></data>
   <data name="App_Snd_Edit" xml:space="preserve"><value>Change {0}</value></data>
@@ -1226,7 +1218,6 @@
   <data name="App_Cfg_Unit_games" xml:space="preserve"><value>games</value></data>
   <data name="App_Cfg_Unit_people" xml:space="preserve"><value>people</value></data>
   <data name="App_Cfg_Unit_checks" xml:space="preserve"><value>checks</value></data>
-  <data name="App_Snd_EmojiNone" xml:space="preserve"><value>No emoji</value></data>
   <data name="App_Snd_EmojiPick" xml:space="preserve"><value>Choose an emoji</value></data>
   <data name="App_Snd_EmojiClear" xml:space="preserve"><value>Remove the emoji</value></data>
   <data name="App_Snd_EmojiSearch" xml:space="preserve"><value>Search, or paste an emoji</value></data>
@@ -1979,7 +1970,6 @@
   <data name="App_Inv_Lead" xml:space="preserve"><value>What your CS2 and Dota 2 items are worth on the Steam Community Market, day by day, plus price alerts.</value></data>
   <data name="App_Inv_Mine" xml:space="preserve"><value>Back to my inventory</value></data>
   <data name="App_Inv_Of" xml:space="preserve"><value>{0}’s inventory</value></data>
-  <data name="App_Inv_Items" xml:space="preserve"><value>Items</value></data>
   <data name="App_Inv_Alerts" xml:space="preserve"><value>Price alerts</value></data>
   <data name="App_Inv_Board" xml:space="preserve"><value>Server board</value></data>
   <data name="App_Inv_Checks" xml:space="preserve"><value>Checks</value></data>

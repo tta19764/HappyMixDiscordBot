@@ -25,7 +25,7 @@ if (enabled)
             .SetApplicationName("HappyMix.Dashboard")
             .PersistKeysToFileSystem(new DirectoryInfo(keyDirectory));
 
-    builder.Services.AddControllersWithViews().AddHappyMixApi();
+    builder.Services.AddControllers().AddHappyMixApi();
     builder.Services.AddSingleton<IApiHost, DashboardApiHost>();
     builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
     builder.Services.AddTransient(DashboardApiHost.EsportsSetup);
@@ -88,7 +88,7 @@ if (enabled)
         .SetDefaultCulture("en")
         .AddSupportedCultures("en", "uk", "ru")
         .AddSupportedUICultures("en", "uk", "ru"));
-    // Versioned files (asp-append-version adds ?v=<hash>) never change under the same address: browsers keep them a year.
+    // Files asked for with a version (?v=) never change under the same address: browsers keep them a year.
     app.UseStaticFiles(new StaticFileOptions
     {
         OnPrepareResponse = context =>
@@ -97,14 +97,15 @@ if (enabled)
                 context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         }
     });
-    app.UseNewSiteFiles(app.Environment.ContentRootPath);
+    app.UseSiteFiles(app.Environment.ContentRootPath);
     app.UseHappyMixApiErrors();
     app.UseRouting();
     app.UseAuthentication();
     app.UseAuthorization();
+    app.UseOldAddresses();
     app.MapControllers();
     app.MapHappyMixApiDocument();
-    app.MapNewSite(app.Environment.ContentRootPath);
+    app.MapSite(app.Environment.ContentRootPath);
 }
 
 await app.Services.InitializeDatabaseAsync();

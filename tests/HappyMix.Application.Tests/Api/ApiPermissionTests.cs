@@ -326,36 +326,33 @@ public sealed class ApiPermissionTests
         Assert.Equal([(Admin, true), (Admin, false)], fixture.Discord.Lookups);
     }
 
-    [Theory]
-    [InlineData("Off", Owner, false)]
-    [InlineData("Owners", Admin, false)]
-    [InlineData("Owners", Owner, true)]
-    [InlineData("Everyone", Member, true)]
-    public async Task TheSwitchDecidesWhoSeesTheNewSite(string newSite, ulong user, bool open)
+    [Fact]
+    public async Task OldAddressesLeadToTheSiteOnceSignedIn()
     {
-        await using var fixture = await CreateAsync(newSite);
-        var client = await fixture.SignInAsync(user);
-        Assert.Equal(open ? HttpStatusCode.OK : HttpStatusCode.NotFound, (await client.GetAsync(Url("home/layout"))).StatusCode);
-        var page = await client.GetAsync("/app/servers/100");
-        Assert.Equal(open ? HttpStatusCode.OK : HttpStatusCode.Redirect, page.StatusCode);
-        if (!open)
-            Assert.Equal("/", page.Headers.Location?.ToString());
-        var signedOut = await (await fixture.SignInAsync(null)).GetAsync("/app/servers/100");
-        Assert.Contains("/login?ReturnUrl=%2Fapp%2Fservers%2F100", signedOut.Headers.Location?.ToString(), StringComparison.Ordinal);
+        await using var fixture = await CreateAsync();
+        string Location(HttpResponseMessage answer) => answer.Headers.Location!.ToString();
+        var client = await fixture.SignInAsync(Member);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/app/servers/100")).StatusCode);
+        Assert.Equal("/app", Location(await client.GetAsync("/")));
+        Assert.Equal("/app/open?page=%2Fvotes%2F100%3Fa%3D1", Location(await client.GetAsync("/votes/100?a=1")));
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/votes/100/other")).StatusCode);
+        var signedOut = await fixture.SignInAsync(null);
+        Assert.Contains("/login?ReturnUrl=%2Fapp%2Fservers%2F100", Location(await signedOut.GetAsync("/app/servers/100")), StringComparison.Ordinal);
+        Assert.Contains("/login?ReturnUrl=%2Fvotes%2F100", Location(await signedOut.GetAsync("/votes/100")), StringComparison.Ordinal);
     }
 
     [Fact]
     public void ThePageGetsTheLanguageAndTheme()
     {
         const string html = "<html lang=\"en\">";
-        Assert.Equal("<html lang=\"uk\" data-theme=\"light\">", NewSitePages.Personalize(html, "uk", "light", null));
-        Assert.Equal("<html lang=\"en\" data-theme=\"dark\" data-scheme=\"tokyo-night\">", NewSitePages.Personalize(html, "en", "dark", "tokyo-night"));
-        Assert.Equal("<html lang=\"en\" data-theme=\"dark\">", NewSitePages.Personalize(html, "en", "dark", "\"><script>"));
-        Assert.Equal("<html lang=\"en\">", NewSitePages.Personalize(html, "de", "\"><script>", "nord"));
+        Assert.Equal("<html lang=\"uk\" data-theme=\"light\">", SitePages.Personalize(html, "uk", "light", null));
+        Assert.Equal("<html lang=\"en\" data-theme=\"dark\" data-scheme=\"tokyo-night\">", SitePages.Personalize(html, "en", "dark", "tokyo-night"));
+        Assert.Equal("<html lang=\"en\" data-theme=\"dark\">", SitePages.Personalize(html, "en", "dark", "\"><script>"));
+        Assert.Equal("<html lang=\"en\">", SitePages.Personalize(html, "de", "\"><script>", "nord"));
     }
 
     [Fact]
-    public async Task AnswersFollowTheSameRulesAsTheOldPages()
+    public async Task AnswersFollowTheRules()
     {
         await using var fixture = await CreateAsync();
         var organizer = Actor(Organizer);
@@ -454,4 +451,29 @@ public sealed class ApiPermissionTests
             await File.WriteAllTextAsync(file, current);
         Assert.Equal((await File.ReadAllTextAsync(file)).ReplaceLineEndings("\n"), current);
     }
+
+    [Theory]
+    [InlineData("/", true)]
+    [InlineData("/info", true)]
+    [InlineData("/home/1", true)]
+    [InlineData("/groups/1/0a1b2c3d-0000-4000-8000-000000000001", true)]
+    [InlineData("/groups/1/0a1b2c3d-0000-4000-8000-000000000001/image", false)]
+    [InlineData("/members/1/2", true)]
+    [InlineData("/members/1/2/card", false)]
+    [InlineData("/settings/1/members/2", true)]
+    [InlineData("/settings/1/teams", false)]
+    [InlineData("/links/1/approve/0a1b2c3d-0000-4000-8000-000000000001", true)]
+    [InlineData("/links/1/unlink/2", true)]
+    [InlineData("/inventory/1/2/items/cs2", true)]
+    [InlineData("/game-features/1/cs2/utility", true)]
+    [InlineData("/game-features/1/cs2/utility/maps/mirage/image", false)]
+    [InlineData("/soundpad/1", true)]
+    [InlineData("/soundpad/1/sounds/0a1b2c3d-0000-4000-8000-000000000001.ogg", false)]
+    [InlineData("/games/1/steam/return", false)]
+    [InlineData("/logs/1/export", false)]
+    [InlineData("/live/1", false)]
+    [InlineData("/login", false)]
+    [InlineData("/app/servers/1", false)]
+    [InlineData("/signin-discord", false)]
+    public void OnlyOldPagesLeadOn(string path, bool page) => Assert.Equal(page, SitePages.IsOldPage(path));
 }

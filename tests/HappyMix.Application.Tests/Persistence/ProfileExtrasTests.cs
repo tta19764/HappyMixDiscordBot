@@ -7,7 +7,6 @@ using HappyMix.Application.Guilds;
 using HappyMix.Application.Tests.Polls;
 using HappyMix.Application.Watch;
 using HappyMix.Bot.Jobs;
-using HappyMix.Bot.Web;
 using HappyMix.Infrastructure.Steam;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,28 +15,6 @@ namespace HappyMix.Application.Tests.Persistence;
 /// <summary>v0.1.23: charts with grid lines, Steam names, group pictures, a personal watch list and birthday messages.</summary>
 public sealed class ProfileExtrasTests
 {
-    [Theory]
-    [InlineData(0, 1)]
-    [InlineData(3, 1)]
-    [InlineData(7, 2)]
-    [InlineData(37, 10)]
-    [InlineData(1234, 500)]
-    public void ChartStepsAreTidy(double max, double step) => Assert.Equal(step, ActivityChart.NiceStep(max, ActivityChart.Lines));
-
-    [Fact]
-    public void VoiceChartUsesHoursOrMinutesAndBarsFitUnderTheTop()
-    {
-        var day = new DateOnly(2026, 12, 1);
-        var hours = new ActivityChart("v", "Voice", true, [new ActivityDay(day, 5 * 3600, 3, 1), new ActivityDay(day.AddDays(1), 1800, 0, 1)]);
-        Assert.Equal((3600, 2d, 8d), (hours.Unit, hours.Step, hours.Top));
-        Assert.Equal(62.5, hours.Height(hours.Days[0]));
-        var minutes = new ActivityChart("v", "Voice", true, [new ActivityDay(day, 1800, 0, 1)]);
-        Assert.Equal(60, minutes.Unit);
-        var messages = new ActivityChart("m", "Messages", false, Enumerable.Range(0, 30).Select(index => new ActivityDay(day.AddDays(index), 0, index, 1)).ToArray());
-        Assert.Equal((1, 10d), (messages.Unit, messages.Step));
-        Assert.Equal(5, messages.LabelEvery);
-    }
-
     [Fact]
     public void SteamNamesAndPicturesAreRead()
     {
@@ -116,10 +93,5 @@ public sealed class ProfileExtrasTests
         Assert.True((await fixture.Sender.Send(new GetWatchlistQuery(organizer, mine))).IsFailure);
         Assert.True((await fixture.Sender.Send(new RemoveWatchItemCommand(organizer, mine, item.Id))).IsFailure);
         Assert.True((await fixture.Sender.Send(new RemoveWatchItemCommand(kai, mine, item.Id))).Value);
-
-        var key = ProfileWatchPage.Key(item);
-        Assert.Equal("tvmaze:82", key);
-        Assert.Equal(ProfileWatchPage.Key(item with { Source = null, ExternalId = null, Title = " arcane" }),
-            ProfileWatchPage.Key(item with { Source = null, ExternalId = null, Title = "ARCANE" }));
     }
 }

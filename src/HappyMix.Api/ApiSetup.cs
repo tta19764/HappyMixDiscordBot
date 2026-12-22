@@ -102,7 +102,7 @@ public static class ApiSetup
     }
 }
 
-/// <summary>Reads request bodies of the API with <see cref="ApiJson"/>; the old pages keep MVC's own settings.</summary>
+/// <summary>Reads request bodies of the API with <see cref="ApiJson"/>.</summary>
 internal sealed class ApiInputFormatter(ILogger<ApiInputFormatter> logger) : SystemTextJsonInputFormatter(Json(), logger)
 {
     public override bool CanRead(InputFormatterContext context) => ApiSetup.IsApi(context.HttpContext.Request) && base.CanRead(context);

@@ -8,7 +8,7 @@ using static HappyMix.Application.Tests.Api.ApiFixture;
 
 namespace HappyMix.Application.Tests.Api;
 
-/// <summary>The soundpad's sounds and members' own choices, as administrators see them on the new site.</summary>
+/// <summary>The soundpad's sounds and members' own choices, as administrators see them.</summary>
 public sealed class SoundsAndMembersTests
 {
     private const string Sounds = Base + "settings/soundpad/sounds", Members = Base + "settings/members";

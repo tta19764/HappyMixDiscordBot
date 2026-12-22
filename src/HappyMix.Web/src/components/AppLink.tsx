@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import type { ComponentProps } from 'react';
 import { routeOf } from '@/lib/address';
 
-/** A link by address: within the new site without loading the page, and a normal one for the pages that haven't moved. */
+/** A link by address: within the site without loading the page, and a normal one for everything else. */
 export function AppLink({ href = '', ...props }: ComponentProps<'a'>) {
   const route = routeOf(href);
   if (!route) return <a href={href} {...props} />;

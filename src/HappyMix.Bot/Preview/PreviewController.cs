@@ -1,7 +1,9 @@
 using System.Security.Claims;
+using HappyMix.Api;
 using HappyMix.Application.Profiles;
 using HappyMix.Bot.Web;
 using MediatR;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -11,12 +13,17 @@ namespace HappyMix.Bot.Preview;
 
 /// <summary>The preview's own page: sign in as any pretend member, and read what HappyMix posted or sent. Missing outside preview.</summary>
 [AllowAnonymous]
-public sealed class PreviewController(IConfiguration configuration, ISender sender, PreviewOutbox? outbox = null) : Controller
+[ApiExplorerSettings(IgnoreApi = true)]
+public sealed class PreviewController(IConfiguration configuration, ISender sender, IAntiforgery antiforgery, PreviewOutbox? outbox = null) : ControllerBase
 {
     [HttpGet("/preview")]
-    public IActionResult Index() => PreviewMode.Enabled(configuration) && outbox is not null
-        ? View("~/Views/Preview/Index.cshtml", outbox.All)
-        : NotFound();
+    public IActionResult Index(string? returnUrl)
+    {
+        if (!PreviewMode.Enabled(configuration) || outbox is null)
+            return NotFound();
+        var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+        return Content(PreviewPage.Render(outbox.All, SiteUser.Id(User), returnUrl, (tokens.FormFieldName, tokens.RequestToken!)), "text/html; charset=utf-8");
+    }
 
     /// <summary>A made-up Steam item picture for the inventory page.</summary>
     [HttpGet("/preview/items/{index:int}.svg")]
@@ -24,11 +31,8 @@ public sealed class PreviewController(IConfiguration configuration, ISender send
         ? Content(PreviewSteamMarket.Picture(index), "image/svg+xml")
         : NotFound();
 
-    /// <summary>The new dashboard opens when its files are built (see tools/preview.ps1).</summary>
-    private static bool NewSiteBuilt => System.IO.File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "spa", "index.html"));
-
     [HttpPost("/preview/signin")]
-    public async Task<IActionResult> SignIn(ulong userId, string? returnUrl)
+    public async Task<IActionResult> SignIn([FromForm] ulong userId, [FromForm] string? returnUrl)
     {
         if (!PreviewMode.Enabled(configuration) || PreviewWorld.People.All(person => person.Id != userId))
             return NotFound();
@@ -41,6 +45,6 @@ public sealed class PreviewController(IConfiguration configuration, ISender send
             DiscordProfileClaims.Apply(identity, saved.Value);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity),
             new AuthenticationProperties { IsPersistent = true });
-        return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : NewSiteBuilt ? "/app" : $"/home/{PreviewWorld.GuildId}");
+        return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : SitePages.Path);
     }
 }

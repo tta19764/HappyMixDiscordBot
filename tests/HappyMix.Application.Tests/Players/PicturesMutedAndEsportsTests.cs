@@ -1,7 +1,6 @@
 using System.Text.Json;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Tests.Persistence;
-using HappyMix.Bot.Web;
 using HappyMix.Domain.Esports;
 using HappyMix.Infrastructure.PandaScore;
 using HappyMix.Infrastructure.Stats;
@@ -12,18 +11,6 @@ namespace HappyMix.Application.Tests.Players;
 /// <summary>Picture file checks, muted voice time, a Dota 2 card's last games and a team's esports series.</summary>
 public sealed class PicturesMutedAndEsportsTests
 {
-    [Theory]
-    [InlineData("team.png", true)]
-    [InlineData("Team.JPG", true)]
-    [InlineData("photo.jpeg", true)]
-    [InlineData("crop.webp", true)]
-    [InlineData("anim.gif", false)]
-    [InlineData("picture.png.exe", false)]
-    [InlineData("noextension", false)]
-    [InlineData(null, false)]
-    public void OnlyPngJpegAndWebpFileNamesAreTaken(string? name, bool allowed) =>
-        Assert.Equal(allowed, DashboardController.ImageNameAllowed(name));
-
     [Fact]
     public async Task MutedTimeIsPartOfAMembersTotalsAndSplitByDay()
     {

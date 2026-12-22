@@ -38,7 +38,7 @@ function remember(name: string, value: string | undefined) {
   document.cookie = `${name}=${value ?? ''}; path=/; max-age=${value ? 31536000 : 0}; samesite=lax${secure}`;
 }
 
-/** The old site knows only light and dark, so that goes in the cookie it reads and the scheme in one of its own. */
+/** The sign-in page knows only light and dark, so that goes in one cookie and the scheme in another. */
 export function setTheme(theme: Theme) {
   const { dataset } = document.documentElement;
   const base = schemes.find((item) => item.value === theme)?.base;

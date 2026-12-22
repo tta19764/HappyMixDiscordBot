@@ -201,10 +201,6 @@ test.describe('on a computer', () => {
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dracula');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
     await expect(page.getByRole('heading', { name: 'Чекає на відповідь' })).toBeVisible();
-    // The current site follows, as it reads the same cookies.
-    await page.goto(`/home/${server}`);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
   test('a member without the right sees no admin pages', async ({ page }) => {
