@@ -104,3 +104,10 @@ test('old game features open the same game', () => {
   expect(newAddress('/game-features/1/cs2/positions')).toBe('/app/servers/1/games/cs2/positions');
   expect(newAddress('/game-features/1/phasmophobia#maps')).toBe('/app/servers/1/games/phasmophobia/maps');
 });
+
+test('opens the settings of an event or group and links to approve', () => {
+  const id = '0a1b2c3d-0000-4000-8000-000000000001';
+  expect(newAddress(`/notifications/1/group/${id}`)).toBe(`/app/servers/1/groups/${id}/notifications`);
+  expect(newAddress(`/notifications/1/event/${id}`)).toBe(`/app/servers/1/events/${id}`);
+  expect(newAddress(`/links/1/approve/${id}?t=a%2Bb`)).toBe(`/app/servers/1/me/accounts/approve/${id}?t=a%2Bb`);
+});

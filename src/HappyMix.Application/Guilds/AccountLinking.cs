@@ -84,6 +84,7 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
     internal static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(15);
     internal const int MaxOpenRequests = 3;
     internal const string TooManyLinked = "This account already has as many linked accounts as the server allows.";
+    private const string SameAccount = "You're signed in with the account that created this request. Sign in with your alternate account (twink) to approve it.";
     internal const string Unavailable = "This link request has expired, was revoked or was already used. Ask for a new one.";
 
     public async Task<Result<CreatedLinkRequest>> Handle(CreateAccountLinkRequestCommand command, CancellationToken cancellationToken)
@@ -112,7 +113,7 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
     {
         var (request, map, error) = await ValidateAsync(query.GuildId, query.UserId, query.RequestId, query.Token);
         if (error is not null)
-            return Result.Failure<LinkPreview>(new("Link.Rule", error));
+            return Result.Failure<LinkPreview>(new(error == SameAccount ? "Link.SameAccount" : "Link.Rule", error));
         return Result.Success(await PlanAsync(query.GuildId, request!, query.UserId, map!));
     }
 
@@ -278,7 +279,7 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
         if (!request.IsPending(clock.UtcNow))
             return (null, null, Unavailable);
         if (alternate == request.PrimaryId)
-            return (null, null, "You're signed in with the account that created this request. Sign in with your alternate account (twink) to approve it.");
+            return (null, null, SameAccount);
         if (map.Member(request.PrimaryId) != request.PrimaryId)
             return (null, null, "The account that created this request is now linked as an alternate itself.");
         if (map.IsLinked(alternate))

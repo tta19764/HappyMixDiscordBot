@@ -50,10 +50,10 @@ public sealed class GroupNotificationsController(ISender sender, IDashboardDisco
 
     [HttpPut("posts", Name = "saveGroupPosts")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> SavePosts(ulong guildId, Guid groupId, GroupPosts posts, CancellationToken cancellationToken)
+    public async Task<IActionResult> SavePosts(ulong guildId, Guid groupId, GroupPosts posts, bool create, CancellationToken cancellationToken)
     {
         // The channel first: it checks who asks and what the bot may do there.
-        if (await discord.SaveGroupPostsAsync(guildId, UserId, groupId, posts.Channel, cancellationToken) is { } problem)
+        if (await discord.SaveGroupPostsAsync(guildId, UserId, groupId, posts.Channel, create, cancellationToken) is { } problem)
             return Refused(new ErrorDescriptor("Group.Channel", problem));
         if (await sender.Send(new SetLiveChannelCommand(Member.Actor, groupId, posts.Playing), cancellationToken) is { IsFailure: true } live)
             return Refused(live.Error);

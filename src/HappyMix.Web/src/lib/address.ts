@@ -149,6 +149,13 @@ export function newAddress(href: string) {
   }
   const news = /^\/game-news\/(\d+)\/?(?:\?[^#]*)?(#.*)?$/.exec(href);
   if (news) return `/app/servers/${news[1]}/news${news[2] ? '/games' : ''}`;
+  const notifications = /^\/notifications\/(\d+)\/(group|event)\/([0-9a-f-]{36})\/?(?:[?#].*)?$/.exec(href);
+  if (notifications) {
+    const [, server, scope, id] = notifications;
+    return `/app/servers/${server}/${scope === 'group' ? `groups/${id}/notifications` : `events/${id}`}`;
+  }
+  const approve = /^\/links\/(\d+)\/approve\/([0-9a-f-]{36})\/?(\?[^#]*)?$/.exec(href);
+  if (approve) return `/app/servers/${approve[1]}/me/accounts/approve/${approve[2]}${approve[3] ?? ''}`;
   const soundpad = /^\/soundpad\/(\d+)\/?(?:[?#].*)?$/.exec(href);
   if (soundpad) return `/app/servers/${soundpad[1]}/soundpad`;
   const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);

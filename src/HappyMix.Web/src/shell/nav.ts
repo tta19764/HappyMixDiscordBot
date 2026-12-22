@@ -6,6 +6,8 @@ export interface Page {
   icon: IconName;
   /** An address on this site. Pages that haven't moved to /app yet open in the current site. */
   href: string;
+  /** What one does there, for the Help page. */
+  help: TextKey;
   ownerOnly?: boolean;
 }
 
@@ -26,33 +28,38 @@ export const areas = (server: string): Area[] => [
     key: 'home',
     label: 'Area_Home',
     icon: 'home',
-    pages: [{ label: 'Area_Home', icon: 'home', href: homeHref(server) }],
+    pages: [{ label: 'Area_Home', icon: 'home', href: homeHref(server), help: 'Help_Home' }],
   },
   {
     key: 'plan',
     label: 'Area_Plan',
     icon: 'plan',
     pages: [
-      { label: 'Events', icon: 'events', href: `${homeHref(server)}/events` },
-      { label: 'Polls_Title', icon: 'votes', href: `${homeHref(server)}/votes` },
-      { label: 'Availability', icon: 'availability', href: `${homeHref(server)}/availability` },
+      { label: 'Events', icon: 'events', href: `${homeHref(server)}/events`, help: 'Help_Events' },
+      { label: 'Polls_Title', icon: 'votes', href: `${homeHref(server)}/votes`, help: 'Help_Votes' },
+      {
+        label: 'Availability',
+        icon: 'availability',
+        href: `${homeHref(server)}/availability`,
+        help: 'Help_Availability',
+      },
     ],
   },
   {
     key: 'groups',
     label: 'Area_Groups',
     icon: 'groups',
-    pages: [{ label: 'Area_Groups', icon: 'groups', href: `${homeHref(server)}/groups` }],
+    pages: [{ label: 'Area_Groups', icon: 'groups', href: `${homeHref(server)}/groups`, help: 'Help_Groups' }],
   },
   {
     key: 'games',
     label: 'Area_Games',
     icon: 'games',
     pages: [
-      { label: 'Features_Title', icon: 'trophy', href: `${homeHref(server)}/games` },
-      { label: 'Esports_Title', icon: 'shield', href: `${homeHref(server)}/esports` },
-      { label: 'GameNews_Title', icon: 'news', href: `${homeHref(server)}/news` },
-      { label: 'Clips_Title', icon: 'clips', href: `${homeHref(server)}/clips` },
+      { label: 'Features_Title', icon: 'trophy', href: `${homeHref(server)}/games`, help: 'Help_Games' },
+      { label: 'Esports_Title', icon: 'shield', href: `${homeHref(server)}/esports`, help: 'Help_Esports' },
+      { label: 'GameNews_Title', icon: 'news', href: `${homeHref(server)}/news`, help: 'Help_News' },
+      { label: 'Clips_Title', icon: 'clips', href: `${homeHref(server)}/clips`, help: 'Help_Clips' },
     ],
   },
   {
@@ -60,10 +67,10 @@ export const areas = (server: string): Area[] => [
     label: 'Area_Server',
     icon: 'server',
     pages: [
-      { label: 'Members_Title', icon: 'server', href: `${homeHref(server)}/people` },
-      { label: 'Lb_Title', icon: 'leaderboard', href: `${homeHref(server)}/leaderboard` },
-      { label: 'Coins_Title', icon: 'coin', href: `${homeHref(server)}/coins` },
-      { label: 'Soundpad_Title', icon: 'sound', href: `${homeHref(server)}/soundpad` },
+      { label: 'Members_Title', icon: 'server', href: `${homeHref(server)}/people`, help: 'Help_Members' },
+      { label: 'Lb_Title', icon: 'leaderboard', href: `${homeHref(server)}/leaderboard`, help: 'Help_Leaderboard' },
+      { label: 'Coins_Title', icon: 'coin', href: `${homeHref(server)}/coins`, help: 'Help_Coins' },
+      { label: 'Soundpad_Title', icon: 'sound', href: `${homeHref(server)}/soundpad`, help: 'Help_Soundpad' },
     ],
   },
   {
@@ -71,10 +78,10 @@ export const areas = (server: string): Area[] => [
     label: 'Area_Me',
     icon: 'me',
     pages: [
-      { label: 'Profile_Title', icon: 'me', href: `${homeHref(server)}/me` },
-      { label: 'Games_Title', icon: 'games', href: `${homeHref(server)}/my-games` },
-      { label: 'Inv_Title', icon: 'backpack', href: `${homeHref(server)}/inventory` },
-      { label: 'Page_Accounts', icon: 'links', href: `${homeHref(server)}/me/accounts` },
+      { label: 'Profile_Title', icon: 'me', href: `${homeHref(server)}/me`, help: 'Help_Profile' },
+      { label: 'Games_Title', icon: 'games', href: `${homeHref(server)}/my-games`, help: 'Help_MyGames' },
+      { label: 'Inv_Title', icon: 'backpack', href: `${homeHref(server)}/inventory`, help: 'Help_Inventory' },
+      { label: 'Page_Accounts', icon: 'links', href: `${homeHref(server)}/me/accounts`, help: 'Help_Accounts' },
     ],
   },
   {
@@ -82,12 +89,18 @@ export const areas = (server: string): Area[] => [
     label: 'Area_Admin',
     icon: 'admin',
     pages: [
-      { label: 'Settings', icon: 'settings', href: `/app/servers/${server}/settings` },
-      { label: 'Activity_Title', icon: 'activity', href: `${homeHref(server)}/activity` },
-      { label: 'Newcomers_Title', icon: 'newcomer', href: `${homeHref(server)}/membership` },
-      { label: 'Page_LinkedAccounts', icon: 'links', href: `${homeHref(server)}/account-links` },
-      { label: 'Logs_Title', icon: 'logs', href: `${homeHref(server)}/logs` },
-      { label: 'Dev_Title', icon: 'code', href: `${homeHref(server)}/developer`, ownerOnly: true },
+      { label: 'Settings', icon: 'settings', href: `/app/servers/${server}/settings`, help: 'Help_Settings' },
+      { label: 'Activity_Title', icon: 'activity', href: `${homeHref(server)}/activity`, help: 'Help_Activity' },
+      { label: 'Newcomers_Title', icon: 'newcomer', href: `${homeHref(server)}/membership`, help: 'Help_Newcomers' },
+      { label: 'Page_LinkedAccounts', icon: 'links', href: `${homeHref(server)}/account-links`, help: 'Help_Links' },
+      { label: 'Logs_Title', icon: 'logs', href: `${homeHref(server)}/logs`, help: 'Help_Logs' },
+      {
+        label: 'Dev_Title',
+        icon: 'code',
+        href: `${homeHref(server)}/developer`,
+        help: 'Help_Developer',
+        ownerOnly: true,
+      },
     ],
   },
 ];

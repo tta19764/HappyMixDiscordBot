@@ -17,6 +17,10 @@ export type AccountLink = {
     linkedAt: string;
 };
 
+export type AccountRequestToken = {
+    token: string;
+};
+
 export type AccountsLinked = {
     rolesFailed: boolean;
 };
@@ -71,6 +75,17 @@ export type AppealInput = {
 };
 
 export type AppealState = 'possible' | 'open' | 'overturned' | 'upheld' | 'split';
+
+export type ApproveAccountRequest = {
+    token: string;
+    weekly?: null | {
+        [key: string]: ScheduleChoice;
+    };
+    windows?: null | {
+        [key: string]: ScheduleChoice;
+    };
+    acknowledge?: boolean;
+};
 
 export type AramSearch = {
     checked: number;
@@ -284,6 +299,18 @@ export type CoinsPage = {
     bets: Array<MyBet>;
 };
 
+export type CommandGroup = {
+    name: string;
+    about: string;
+    commands: Array<SlashCommand>;
+};
+
+export type CommandOption = {
+    name: string;
+    description: string;
+    required: boolean;
+};
+
 export type CurrencyChoice = {
     currency: InventoryCurrency;
 };
@@ -406,6 +433,22 @@ export type EventAnswerInput = {
     allDates?: boolean;
 };
 
+export type EventChannelPosts = {
+    enabled: boolean;
+    channelId: null | string;
+    language: string;
+    reminderMinutes: null | number;
+    updates: boolean;
+};
+
+export type EventChannelState = {
+    own: boolean;
+    hasGroup: boolean;
+    posts: EventChannelPosts;
+    channelName: null | string;
+    defaultReminderMinutes: number;
+};
+
 export type EventCreated = {
     eventId: string;
     invited: number;
@@ -418,6 +461,11 @@ export type EventGroupOption = {
     name: string;
     members: number;
     memberIds?: Array<string>;
+};
+
+export type EventNotifications = {
+    state: EventChannelState;
+    channels: Array<TextChannel>;
 };
 
 export type EventOrganizer = {
@@ -2609,6 +2657,13 @@ export type ShopShelf = {
     canGive: boolean;
     renters: number;
     mine: null | MyRental;
+};
+
+export type SlashCommand = {
+    path: string;
+    description: string;
+    details: string;
+    options: Array<CommandOption>;
 };
 
 export type Sound = {
@@ -4875,6 +4930,88 @@ export type SetEventOrganizerResponses = {
     204: unknown;
 };
 
+export type ResetEventNotificationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/notifications';
+};
+
+export type ResetEventNotificationsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ResetEventNotificationsError = ResetEventNotificationsErrors[keyof ResetEventNotificationsErrors];
+
+export type ResetEventNotificationsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetEventNotificationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/notifications';
+};
+
+export type GetEventNotificationsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetEventNotificationsError = GetEventNotificationsErrors[keyof GetEventNotificationsErrors];
+
+export type GetEventNotificationsResponses = {
+    /**
+     * OK
+     */
+    200: EventNotifications;
+};
+
+export type GetEventNotificationsResponse = GetEventNotificationsResponses[keyof GetEventNotificationsResponses];
+
+export type SaveEventNotificationsData = {
+    body: EventChannelPosts;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: {
+        create?: boolean;
+    };
+    url: '/api/v1/servers/{guildId}/events/{eventId}/notifications';
+};
+
+export type SaveEventNotificationsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveEventNotificationsError = SaveEventNotificationsErrors[keyof SaveEventNotificationsErrors];
+
+export type SaveEventNotificationsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
 export type GetServerStatsData = {
     body?: never;
     path: {
@@ -5270,7 +5407,9 @@ export type SaveGroupPostsData = {
         guildId: string;
         groupId: string;
     };
-    query?: never;
+    query?: {
+        create?: boolean;
+    };
     url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/posts';
 };
 
@@ -6096,6 +6235,41 @@ export type UpdateWatchTitleResponses = {
 };
 
 export type UpdateWatchTitleResponse = UpdateWatchTitleResponses[keyof UpdateWatchTitleResponses];
+
+export type GetCommandsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/commands';
+};
+
+export type GetCommandsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCommandsError = GetCommandsErrors[keyof GetCommandsErrors];
+
+export type GetCommandsResponses = {
+    /**
+     * OK
+     */
+    200: Array<CommandGroup>;
+};
+
+export type GetCommandsResponse = GetCommandsResponses[keyof GetCommandsResponses];
 
 export type GetHomeLayoutData = {
     body?: never;
@@ -8272,6 +8446,62 @@ export type RevokeAccountRequestResponses = {
      */
     204: unknown;
 };
+
+export type PreviewAccountRequestData = {
+    body: AccountRequestToken;
+    path: {
+        guildId: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/accounts/requests/{requestId}/preview';
+};
+
+export type PreviewAccountRequestErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PreviewAccountRequestError = PreviewAccountRequestErrors[keyof PreviewAccountRequestErrors];
+
+export type PreviewAccountRequestResponses = {
+    /**
+     * OK
+     */
+    200: LinkPreview;
+};
+
+export type PreviewAccountRequestResponse = PreviewAccountRequestResponses[keyof PreviewAccountRequestResponses];
+
+export type ApproveAccountRequestData = {
+    body: ApproveAccountRequest;
+    path: {
+        guildId: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/accounts/requests/{requestId}/approve';
+};
+
+export type ApproveAccountRequestErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ApproveAccountRequestError = ApproveAccountRequestErrors[keyof ApproveAccountRequestErrors];
+
+export type ApproveAccountRequestResponses = {
+    /**
+     * OK
+     */
+    200: AccountsLinked;
+};
+
+export type ApproveAccountRequestResponse = ApproveAccountRequestResponses[keyof ApproveAccountRequestResponses];
 
 export type PreviewUnlinkData = {
     body?: never;

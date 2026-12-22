@@ -35,6 +35,7 @@ import { type ItemChoice, readChoice } from './inventory/filter';
 import { InventoryPage } from './inventory/InventoryPage';
 import { useText } from './lib/useText';
 import { NewsPage } from './news/NewsPage';
+import { ApproveAccountPage } from './people/ApproveAccountPage';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
 import { EventPage } from './plan/EventPage';
@@ -44,6 +45,7 @@ import { VotesPage } from './plan/VotesPage';
 import { LeaderboardPage, type LeaderboardSearch } from './server/LeaderboardPage';
 import { MembersPage } from './server/MembersPage';
 import { type Board, boards } from './server/ranking';
+import { HelpPage } from './shell/HelpPage';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 import { SoundpadPage } from './soundpad/SoundpadPage';
@@ -205,6 +207,21 @@ const me = createRoute({
   path: 'me/{-$tab}',
   component: () => <MyProfilePage tab={me.useParams().tab} />,
 });
+const approveAccount = createRoute({
+  getParentRoute: () => server,
+  path: 'me/accounts/approve/$requestId',
+  validateSearch: (search: Record<string, unknown>): { t?: string } => ({
+    t: search.t === undefined ? undefined : String(search.t),
+  }),
+  component: () => (
+    <ApproveAccountPage requestId={approveAccount.useParams().requestId} token={approveAccount.useSearch().t ?? ''} />
+  ),
+});
+const help = createRoute({
+  getParentRoute: () => server,
+  path: 'help/{-$tab}',
+  component: () => <HelpPage tab={help.useParams().tab} />,
+});
 const myGames = createRoute({
   getParentRoute: () => server,
   path: 'my-games/{-$tab}',
@@ -354,6 +371,8 @@ export const createAppRouter = (queries: QueryClient) =>
         everyone,
         leaderboard,
         me,
+        approveAccount,
+        help,
         myGames,
         inventory,
         clips,

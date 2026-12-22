@@ -32,7 +32,7 @@ public sealed record SoundpadPage(bool Enabled, bool Banned, string? BanReason, 
 /// <summary>Playing the server's sounds through the bot. Prices, waiting times and bans are checked by the commands.</summary>
 [Route("api/v1/servers/{guildId}")]
 [ServerMember]
-public sealed class SoundpadController(ISender sender, ISoundpadVoice voice) : ApiController
+public sealed class SoundpadController(ISender sender, ISoundpadVoice voice, ISoundpadStore sounds) : ApiController
 {
     [HttpGet("soundpad", Name = "getSoundpad")]
     public async Task<ActionResult<SoundpadPage>> Page(ulong guildId, CancellationToken cancellationToken)
@@ -57,6 +57,22 @@ public sealed class SoundpadController(ISender sender, ISoundpadVoice voice) : A
     public async Task<ActionResult> Leave(ulong guildId, CancellationToken cancellationToken) =>
         await sender.Send(new SendSoundpadBotAwayCommand(guildId, UserId, Member.Administrator), cancellationToken) is { IsFailure: true } refused
             ? Refused(refused.Error) : NoContent();
+
+    /// <summary>A sound's audio, for listening in the browser.</summary>
+    [HttpGet("soundpad/sounds/{soundId:guid}/audio")]
+    [ApiExplorerSettings(IgnoreApi = true)]
+    public async Task<IActionResult> Audio(ulong guildId, Guid soundId, CancellationToken cancellationToken) =>
+        await sounds.AudioAsync(guildId, soundId, cancellationToken) is { } audio ? File(audio, "audio/ogg") : NotFound();
+
+    [HttpGet("soundpad/sounds/{soundId:guid}/picture")]
+    [ApiExplorerSettings(IgnoreApi = true)]
+    public async Task<IActionResult> Picture(ulong guildId, Guid soundId, CancellationToken cancellationToken)
+    {
+        if (await sounds.PictureAsync(guildId, soundId, cancellationToken) is not { } picture)
+            return NotFound();
+        Response.Headers.CacheControl = "private, max-age=86400";
+        return File(picture.Data, picture.ContentType);
+    }
 
     [HttpGet("home/soundpad", Name = "getHomeSoundpad")]
     public async Task<ActionResult<HomeSoundpad>> Home(ulong guildId, CancellationToken cancellationToken) =>

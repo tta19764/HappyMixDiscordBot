@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { cn } from '@/lib/cn';
+import { useServer } from '@/shell/ServerContext';
 
 /** A game's wide picture from Steam, in a frame of the same shape. New games keep theirs elsewhere, which the server knows. */
 export function GamePicture({
@@ -12,7 +13,10 @@ export function GamePicture({
   appId?: string | null;
   className?: string;
 }) {
-  const sources = [url, appId && `/steam-art/${appId}`].filter((source) => typeof source === 'string' && source !== '');
+  const { server } = useServer();
+  const sources = [url, appId && `/api/v1/servers/${server.id}/game-pictures/${appId}`].filter(
+    (source) => typeof source === 'string' && source !== '',
+  );
   const [failed, setFailed] = useState(0);
   const source = sources[failed];
   return (

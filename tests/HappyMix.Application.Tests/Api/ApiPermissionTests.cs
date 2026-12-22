@@ -16,7 +16,7 @@ public sealed class ApiPermissionTests
 {
     private static readonly string[] Reads =
     [
-        "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
+        "", "people", "commands", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
         "games/stats/cs2", "games/dota2/meta", "games/phasmophobia", "games/cs2/lineups",
@@ -29,7 +29,8 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", "clips/none", "games/cs2/lineups/maps/mirage/image"];
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
+        $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
@@ -84,6 +85,10 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, "me/stats/refresh", null, false),
         (HttpMethod.Post, "me/accounts/requests", null, false),
         (HttpMethod.Delete, $"me/accounts/requests/{Guid.Empty}", null, false),
+        (HttpMethod.Post, $"me/accounts/requests/{Guid.Empty}/preview", new { token = "x" }, false),
+        (HttpMethod.Post, $"me/accounts/requests/{Guid.Empty}/approve", new { token = "x" }, false),
+        (HttpMethod.Put, $"events/{Guid.Empty}/notifications", new { enabled = false, language = "en", updates = true }, false),
+        (HttpMethod.Delete, $"events/{Guid.Empty}/notifications", null, false),
         (HttpMethod.Delete, "me/accounts/1", null, false),
         (HttpMethod.Put, "card/picture", null, false),
         (HttpMethod.Delete, "card/picture", null, false),

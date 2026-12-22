@@ -1,3 +1,4 @@
+using HappyMix.Application.Guilds;
 using System.Net;
 using System.Net.Http.Json;
 using HappyMix.Api;
@@ -75,6 +76,28 @@ public sealed class ProfileTests
         var ranking = Assert.Single((await GetAsync<MemberProfilePage>(await fixture.SignInAsync(Organizer), $"members/{Member}/profile")).Rankings);
         Assert.Equal((LeaderboardKind.Messages, new ProfilePlace(2, 2, 0)), (ranking.Kind, ranking.AllTime));
         Assert.Equal(1, (await GetAsync<MyActivity>(await fixture.SignInAsync(Organizer), "me/activity")).MessagePlace);
+    }
+
+    [Fact]
+    public async Task ARequestIsApprovedByTheOtherAccountWithItsToken()
+    {
+        await using var fixture = await CreateAsync();
+        var main = await fixture.SignInAsync(Organizer);
+        var made = (await (await main.PostAsync(Base + "me/accounts/requests", null)).Content.ReadFromJsonAsync<NewAccountRequest>(ApiJson.Options))!;
+        string request = Base + $"me/accounts/requests/{made.Id}/";
+
+        // The account that made it is told to switch, by a code the page knows.
+        var same = await main.PostAsJsonAsync(request + "preview", new AccountRequestToken(made.Token), ApiJson.Options);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, same.StatusCode);
+        Assert.Contains("Link.SameAccount", await same.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+
+        var other = await fixture.SignInAsync(Member);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await other.PostAsJsonAsync(request + "preview", new AccountRequestToken("guess"), ApiJson.Options)).StatusCode);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await other.PostAsJsonAsync(request + "approve", new ApproveAccountRequest("guess"), ApiJson.Options)).StatusCode);
+        var preview = (await (await other.PostAsJsonAsync(request + "preview", new AccountRequestToken(made.Token), ApiJson.Options)).Content.ReadFromJsonAsync<LinkPreview>(ApiJson.Options))!;
+        Assert.Equal((Organizer, Member), (preview.PrimaryId, preview.AlternateId));
+        Assert.True((await other.PostAsJsonAsync(request + "approve", new ApproveAccountRequest(made.Token, Acknowledge: true), ApiJson.Options)).IsSuccessStatusCode);
+        Assert.Equal(Member, Assert.Single((await GetAsync<MyAccounts>(main, "me/accounts")).Alternates).AlternateId);
     }
 
     [Fact]

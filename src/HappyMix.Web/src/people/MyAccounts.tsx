@@ -96,7 +96,7 @@ function Requests({ accounts }: { accounts: Accounts }) {
   const { server, format } = useServer();
   const [made, setMade] = useState<NewAccountRequest>();
   const path = { guildId: server.id };
-  // The other account may not have the new site yet, so it approves on the page that everyone has.
+  // The address everyone can open: it goes on to the new site for accounts that have it.
   const address =
     made && `${location.origin}/links/${server.id}/approve/${made.id}?t=${encodeURIComponent(made.token)}`;
   const create = useChange({

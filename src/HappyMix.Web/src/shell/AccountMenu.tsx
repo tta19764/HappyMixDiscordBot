@@ -37,7 +37,6 @@ export function useLanguage() {
   });
 }
 
-/** The old site signs out with a form that carries its own antiforgery field. */
 /** Theme, language, the current site and signing out. */
 export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; side?: 'top' | 'bottom' }) {
   const t = useText();

@@ -207,11 +207,27 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<GroupChannelState> GroupPostsAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
             Task.FromResult(new GroupChannelState(Posts, Posts.ChannelId is null ? null : "votes", 15));
 
-        public Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default)
+        public Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, bool create, CancellationToken cancellationToken = default)
         {
+            if (create)
+                posts = posts with { Enabled = true, ChannelId = 60 };
             if (posts is { Enabled: true, ChannelId: null })
                 return Task.FromResult<string?>("Notifications_ChooseChannel");
             Posts = posts;
+            return Task.FromResult<string?>(null);
+        }
+
+        public EventChannelPosts? EventPosts { get; private set; }
+
+        public Task<EventChannelState?> EventPostsAsync(ulong guildId, ulong userId, Guid eventId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(eventId == Guid.Empty ? null : new EventChannelState(EventPosts is not null, true,
+                EventPosts ?? new EventChannelPosts(Posts.Enabled, Posts.ChannelId, Posts.Language, Posts.ReminderMinutes, Posts.Updates), "votes", 15));
+
+        public Task<string?> SaveEventPostsAsync(ulong guildId, ulong userId, Guid eventId, EventChannelPosts? posts, bool create, CancellationToken cancellationToken = default)
+        {
+            if (posts is { Enabled: true, ChannelId: null } && !create)
+                return Task.FromResult<string?>("Notifications_ChooseChannel");
+            EventPosts = create ? posts! with { Enabled = true, ChannelId = 60 } : posts;
             return Task.FromResult<string?>(null);
         }
 
@@ -308,6 +324,8 @@ internal sealed class ApiFixture : IAsyncDisposable
     {
         public string DefaultTimeZone => "Europe/Kyiv";
         public string Translate(string messageOrKey, params object[] arguments) => messageOrKey;
+        public IReadOnlyList<CommandGroup> Commands() => [new("general", "Basics", [new("ping", "Checks the bot", "", [])])];
+        public Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken) => Task.FromResult(appId == "730" ? "https://shared.akamai.steamstatic.com/730.jpg" : null);
     }
 
     private sealed class NoRoles : IGroupRoleGateway

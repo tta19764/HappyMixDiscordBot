@@ -286,6 +286,7 @@ export function useChange<Input = void>({
   after,
   refresh = [['plan'], ['home'], ['navigation']],
   show,
+  inOrder = Boolean(show),
 }: {
   send: (input: Input) => Promise<unknown>;
   done?: TextKey | ((input: Input) => string);
@@ -297,14 +298,18 @@ export function useChange<Input = void>({
     input: Input,
     set: <Data>(options: { queryKey: DataTag<QueryKey, Data, Error> }, next: (data: Data) => Data) => void,
   ) => void;
+  /** Changes of the same data are sent one after another, so the last one made is the one that stays. */
+  inOrder?: boolean;
 }) {
   const t = useText();
   const cache = useQueryClient();
   const { queries } = useServer();
   const renewAll = () => Promise.all(refresh.map((part) => renew(cache, [...queries.key, ...part])));
   const failed = (error: Error) => void toast.error(error.message || t('Error_Save'));
+  const line = [...queries.key, 'change', refresh];
   return useMutation({
     mutationFn: send,
+    ...(inOrder && { mutationKey: line, scope: { id: JSON.stringify(line) } }),
     onMutate: async (input) => {
       const before: [QueryKey, unknown][] = [];
       if (show) {
@@ -331,6 +336,9 @@ export function useChange<Input = void>({
         });
       after?.(input);
     },
-    onSettled: () => void renewAll(),
+    // A change still waiting refreshes the page itself; doing it now would show the old choice for a moment.
+    onSettled: () => {
+      if (!inOrder || cache.isMutating({ mutationKey: line }) <= 1) void renewAll();
+    },
   });
 }

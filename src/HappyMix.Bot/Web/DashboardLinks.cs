@@ -55,6 +55,9 @@ public sealed partial class DashboardController
     [HttpGet("/links/{guildId}/approve/{requestId:guid}")]
     public async Task<IActionResult> ApproveLink(ulong guildId, Guid requestId, string? t)
     {
+        if (HappyMix.Api.NewSiteAccess.Allows(User, HttpContext.RequestServices.GetRequiredService<IConfiguration>()))
+            return Redirect($"/app/servers/{guildId}/me/accounts/approve/{requestId}?t={Uri.EscapeDataString(t ?? "")}");
+
         // The signed-in account is the one that would become the alternate.
         if (await GetGroupActorAsync(guildId) is not ({ } actor, { } viewer, _))
             return NotMember();

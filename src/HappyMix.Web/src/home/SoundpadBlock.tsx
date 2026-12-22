@@ -125,7 +125,14 @@ export function SoundPicture({
   const { server } = useServer();
   const image = 'size-6 shrink-0 rounded-control object-cover';
   if (sound.hasPicture)
-    return <img src={`/soundpad/${server.id}/sounds/${sound.id}/picture`} alt="" loading="lazy" className={image} />;
+    return (
+      <img
+        src={`/api/v1/servers/${server.id}/soundpad/sounds/${sound.id}/picture`}
+        alt=""
+        loading="lazy"
+        className={image}
+      />
+    );
   if (sound.emoji) return <Emoji text={sound.emoji} />;
   return <Icon name="sound" className="shrink-0 text-text-subtle" />;
 }

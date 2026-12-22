@@ -325,7 +325,6 @@
   <data name="App_Ev_Withdrew" xml:space="preserve"><value>Согласие, затем отказ</value></data>
   <data name="App_Ev_WithdrewLate" xml:space="preserve"><value>Отказ после подтверждения</value></data>
   <data name="App_Ev_NotDelivered" xml:space="preserve"><value>Discord не доставил приглашение</value></data>
-  <data name="App_Ev_Notifications" xml:space="preserve"><value>Уведомления для этого события</value></data>
   <data name="App_Ev_Dates" xml:space="preserve"><value>Даты</value></data>
   <data name="App_Ev_Until" xml:space="preserve"><value>до {0}</value></data>
   <data name="App_Ev_AllDates" xml:space="preserve"><value>Показать все даты ({0})</value></data>
@@ -2849,6 +2848,65 @@
   <data name="App_Es_StageFailed" xml:space="preserve"><value>Не удалось прочитать эту часть. Скоро будет ещё попытка.</value></data>
   <data name="App_Es_Place" xml:space="preserve"><value>Место</value></data>
   <data name="App_Es_Team" xml:space="preserve"><value>Команда</value></data>
+  <data name="App_Note_NewChannel" xml:space="preserve"><value>Новый канал…</value></data>
+  <data name="App_Ev_Posts" xml:space="preserve"><value>Сообщения в Discord</value></data>
+  <data name="App_Ev_PostsLead" xml:space="preserve"><value>Что HappyMix пишет в канале об этом событии.</value></data>
+  <data name="App_Ev_PostsGroup" xml:space="preserve"><value>Как у группы</value></data>
+  <data name="App_Ev_PostsOwn" xml:space="preserve"><value>Отдельные</value></data>
+  <data name="App_Ev_PostsFollow" xml:space="preserve"><value>Сообщения приходят в #{0} на языке группы и с её напоминаниями.</value></data>
+  <data name="App_Ev_PostsFollowNone" xml:space="preserve"><value>Группа ничего не публикует в Discord, поэтому и это событие тоже.</value></data>
+  <data name="App_Apr_Title" xml:space="preserve"><value>Связать ваши аккаунты</value></data>
+  <data name="App_Apr_Lead" xml:space="preserve"><value>На {0} они будут считаться одним участником.</value></data>
+  <data name="App_Apr_Cant" xml:space="preserve"><value>Этой ссылкой нельзя воспользоваться</value></data>
+  <data name="App_Apr_MyAccounts" xml:space="preserve"><value>Мои аккаунты</value></data>
+  <data name="App_Apr_ThisAccount" xml:space="preserve"><value>Вы, сейчас вошли</value></data>
+  <data name="App_Apr_Switch" xml:space="preserve"><value>Войдите с другого аккаунта</value></data>
+  <data name="App_Apr_SwitchBody" xml:space="preserve"><value>Вы {0}, и именно этот аккаунт создал ссылку. Открыть её должен другой.</value></data>
+  <data name="App_Apr_Switch1" xml:space="preserve"><value>Войдите в Discord в этом браузере с другого аккаунта.</value></data>
+  <data name="App_Apr_Switch2" xml:space="preserve"><value>Выйдите из HappyMix кнопкой ниже.</value></data>
+  <data name="App_Apr_Switch3" xml:space="preserve"><value>Войдите снова. Эта страница откроется сама.</value></data>
+  <data name="App_Help" xml:space="preserve"><value>Справка</value></data>
+  <data name="App_Help_Lead" xml:space="preserve"><value>Для чего каждая страница и что бот умеет в Discord.</value></data>
+  <data name="App_Help_Pages" xml:space="preserve"><value>Страницы</value></data>
+  <data name="App_Help_Commands" xml:space="preserve"><value>Команды Discord</value></data>
+  <data name="App_Help_Start" xml:space="preserve"><value>Начните отсюда</value></data>
+  <data name="App_Help_Start1" xml:space="preserve"><value>Укажите, когда вы свободны</value></data>
+  <data name="App_Help_Start1Body" xml:space="preserve"><value>Тогда друзья увидят, когда вы можете играть.</value></data>
+  <data name="App_Help_Start2" xml:space="preserve"><value>Вступите в группу</value></data>
+  <data name="App_Help_Start2Body" xml:space="preserve"><value>Или создайте свою для тех, с кем играете.</value></data>
+  <data name="App_Help_Start3" xml:space="preserve"><value>Добавьте свои игры</value></data>
+  <data name="App_Help_Start3Body" xml:space="preserve"><value>Подключите Steam или найдите их по названию.</value></data>
+  <data name="App_Help_Home" xml:space="preserve"><value>Ваши монеты, статистика и инвентарь, что ждёт вашего ответа и что будет на этой неделе. Блоки и их порядок выбираете вы.</value></data>
+  <data name="App_Help_Events" xml:space="preserve"><value>Запланируйте вечер один раз или каждую неделю, пригласите группу или людей и смотрите, кто идёт. Организатор подтверждает или отменяет каждую дату.</value></data>
+  <data name="App_Help_Votes" xml:space="preserve"><value>Спросите, во что играть, что купить или посмотреть. Ответить можно и в Discord.</value></data>
+  <data name="App_Help_Availability" xml:space="preserve"><value>Задайте обычную неделю и меняйте отдельные дни. Отметьте часы, когда вас не беспокоить.</value></data>
+  <data name="App_Help_Groups" xml:space="preserve"><value>Люди, с которыми вы играете или смотрите: общее свободное время, игры, список просмотра, статистика, голосования и события. Уведомления каждая группа настраивает сама.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Инструменты для Dota 2, CS2, League of Legends и Phasmophobia: ранги, матчи, сильные герои, раскидки гранат и поиск призрака.</value></data>
+  <data name="App_Help_Esports" xml:space="preserve"><value>Матчи, форма, плей-офф и групповые таблицы команд, за которыми следит сервер.</value></data>
+  <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
+  <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
+  <data name="App_Help_Members" xml:space="preserve"><value>Все на сервере: кто свободен, во что играет и когда день рождения. Откройте карточку, чтобы узнать больше.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю, месяц или всё время.</value></data>
+  <data name="App_Help_Coins" xml:space="preserve"><value>Монеты вы зарабатываете активностью. Тратьте их на роли, облик и звуки и смотрите, куда они ушли. Штраф можно обжаловать.</value></data>
+  <data name="App_Help_Soundpad" xml:space="preserve"><value>Позовите бота в свой голосовой канал и включайте звуки за монеты. Послушать их здесь сначала можно бесплатно.</value></data>
+  <data name="App_Help_Profile" xml:space="preserve"><value>Что видят о вас другие, ваша активность и настройки. Меняйте свой мини-профиль и его вид.</value></data>
+  <data name="App_Help_MyGames" xml:space="preserve"><value>Отмечайте, во что хотите играть, и подключайте Steam, Riot и другие аккаунты. Показывать ли статистику, решаете вы.</value></data>
+  <data name="App_Help_Inventory" xml:space="preserve"><value>Сколько стоят ваши предметы CS2 и Dota 2, как это меняется, и уведомление об изменении цены.</value></data>
+  <data name="App_Help_Accounts" xml:space="preserve"><value>Присоедините второй аккаунт Discord к первому, чтобы оба считались одним участником.</value></data>
+  <data name="App_Help_Settings" xml:space="preserve"><value>Каналы, язык, команды, монеты, звуки и правила этого сервера. У каждого параметра сказано, что он меняет.</value></data>
+  <data name="App_Help_Activity" xml:space="preserve"><value>Время в голосовых каналах и сообщения по участникам и каналам и кто давно не появлялся. Хранятся только числа, не тексты.</value></data>
+  <data name="App_Help_Newcomers" xml:space="preserve"><value>Принимайте новых людей, создавайте приглашения и смотрите, кто здесь только на время.</value></data>
+  <data name="App_Help_Links" xml:space="preserve"><value>Свяжите два аккаунта одного человека сами, если он не может.</value></data>
+  <data name="App_Help_Logs" xml:space="preserve"><value>Что HappyMix и администраторы делали здесь и что пошло не так.</value></data>
+  <data name="App_Help_Developer" xml:space="preserve"><value>Фоновые задачи, очереди, ограничения и настройки всего бота. Только для владельцев.</value></data>
+  <data name="App_Help_FindCommand" xml:space="preserve"><value>Найти команду</value></data>
+  <data name="App_Help_NoCommand" xml:space="preserve"><value>Такой команды нет</value></data>
+  <data name="App_Help_NoCommandBody" xml:space="preserve"><value>Попробуйте слово короче, например «group».</value></data>
+  <data name="App_Help_General" xml:space="preserve"><value>Основное</value></data>
+  <data name="App_Help_Required" xml:space="preserve"><value>Обязательно</value></data>
+  <data name="App_Help_Optional" xml:space="preserve"><value>Необязательно</value></data>
+  <data name="App_Help_NoOptions" xml:space="preserve"><value>Ничего заполнять не нужно.</value></data>
+  <data name="App_Apr_Changes" xml:space="preserve"><value>Что изменится</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

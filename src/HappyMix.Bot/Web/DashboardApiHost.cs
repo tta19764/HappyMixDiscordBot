@@ -2,6 +2,7 @@ using HappyMix.Bot.Configuration;
 using System.Collections.Concurrent;
 using System.Globalization;
 using Discord;
+using Discord.Interactions;
 using Discord.WebSocket;
 using HappyMix.Api;
 using HappyMix.Application.Abstractions.Clips;
@@ -12,6 +13,7 @@ using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Polls;
 using HappyMix.Application.Coins;
 using HappyMix.Domain.Abstractions;
+using HappyMix.Bot.Interactions;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
 using MediatR;
@@ -21,11 +23,20 @@ using Microsoft.Extensions.Options;
 namespace HappyMix.Bot.Web;
 
 /// <summary>Gives the API the dashboard's texts and the bot's default time zone.</summary>
-internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text, IOptions<PandaScoreOptions> options) : IApiHost
+internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text, IOptions<PandaScoreOptions> options, InteractionService interactions, SteamArt art) : IApiHost
 {
     public string DefaultTimeZone => options.Value.TimeZoneId;
 
     public string Translate(string messageOrKey, params object[] arguments) => text.Message(messageOrKey, arguments).Value;
+
+    public IReadOnlyList<CommandGroup> Commands() => CommandHelp.Read(interactions)
+        .GroupBy(command => command.Path.Contains(' ', StringComparison.Ordinal) ? command.Path.Split(' ')[0] : "general")
+        .Select(group => new CommandGroup(group.Key, Translate(CommandHelp.Flow(group.Key)), group.Select(command => new SlashCommand(command.Path, Translate(command.Description),
+            command.Flow.Length > 0 ? Translate(command.Flow) : "", command.Options.Select(option => new CommandOption(option.Name, Translate(option.Description), option.IsRequired)).ToArray()))
+            .ToArray())).ToArray();
+
+    public async Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken) =>
+        SteamArt.IsAppId(appId) ? await art.HeaderAsync(appId, cancellationToken) : null;
 
     /// <summary>What this deployment gives servers that haven't chosen their own teams and streams.</summary>
     public static EsportsSetup EsportsSetup(IServiceProvider services)
@@ -258,14 +269,32 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
             route?.Votes ?? true, route?.Episodes ?? true), channel?.Name, notifications.DefaultReminderMinutes);
     }
 
-    public async Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default)
+    public Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, bool create, CancellationToken cancellationToken = default) =>
+        SavePostsAsync(guildId, userId, "group", groupId, new NotificationChange(posts.Enabled, create ? null : posts.ChannelId, create, Language: posts.Language,
+            ReminderMinutes: posts.ReminderMinutes, ResetReminder: posts.ReminderMinutes is null, Updates: posts.Updates, Votes: posts.Votes, Episodes: posts.Episodes), cancellationToken);
+
+    public async Task<EventChannelState?> EventPostsAsync(ulong guildId, ulong userId, Guid eventId, CancellationToken cancellationToken = default)
+    {
+        if (await MemberAsync(guildId, userId, false, cancellationToken) is not { } member || !await notifications.CanManageAsync(member, "event", eventId)
+            || await notifications.GetEffectiveAsync(guildId, "event", eventId) is not { } effective)
+            return null;
+        var route = effective.Route;
+        var channel = discord.GetGuild(guildId)?.GetTextChannel(route.Channel());
+        return new EventChannelState(effective.Source == NotificationRouteSource.Own, effective.Target.GroupId is not null,
+            new EventChannelPosts(route.Enabled && channel is not null, channel?.Id, route.Language, route.ReminderMinutes, route.Updates), channel?.Name, notifications.DefaultReminderMinutes);
+    }
+
+    public Task<string?> SaveEventPostsAsync(ulong guildId, ulong userId, Guid eventId, EventChannelPosts? posts, bool create, CancellationToken cancellationToken = default) =>
+        SavePostsAsync(guildId, userId, "event", eventId, posts is null ? new NotificationChange(Inherit: true) : new NotificationChange(posts.Enabled, create ? null : posts.ChannelId, create,
+            Language: posts.Language, ReminderMinutes: posts.ReminderMinutes, ResetReminder: posts.ReminderMinutes is null, Updates: posts.Updates), cancellationToken);
+
+    private async Task<string?> SavePostsAsync(ulong guildId, ulong userId, string scope, Guid target, NotificationChange change, CancellationToken cancellationToken)
     {
         if (discord.GetGuild(guildId) is not { } guild || await MemberAsync(guildId, userId, true, cancellationToken) is not { } member)
             return "Notifications_Forbidden";
         try
         {
-            await notifications.SaveAsync(guild, member, "group", groupId, new NotificationChange(posts.Enabled, posts.ChannelId, Language: posts.Language,
-                ReminderMinutes: posts.ReminderMinutes, ResetReminder: posts.ReminderMinutes is null, Updates: posts.Updates, Votes: posts.Votes, Episodes: posts.Episodes));
+            await notifications.SaveAsync(guild, member, scope, target, change);
             return null;
         }
         catch (InvalidOperationException error)

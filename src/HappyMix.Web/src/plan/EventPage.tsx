@@ -20,6 +20,7 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
+import { EventPosts } from './EventPosts';
 import { GoingButtons } from './EventsPage';
 import { BackLink, Choice, Loaded, useChange } from './parts';
 import { useEventAnswer } from './useEventAnswer';
@@ -134,15 +135,7 @@ function Details({ event }: { event: PlanEventDetails }) {
         <aside className="space-y-4">
           {event.isOrganizer && open && <Organizer event={event} />}
           {event.dates.length > 1 && <Dates event={event} />}
-          {event.isOrganizer && (
-            <AppLink
-              href={`/notifications/${server.id}/event/${eventId}`}
-              className="icon-host flex items-center gap-2 px-1 text-small text-text-muted hover:text-text"
-            >
-              <Icon name="bell" className="size-4.5" />
-              {t('Ev_Notifications')}
-            </AppLink>
-          )}
+          {(event.isOrganizer || server.administrator) && <EventPosts eventId={eventId} />}
         </aside>
       </div>
     </>

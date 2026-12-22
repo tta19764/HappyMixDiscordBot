@@ -185,6 +185,15 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'my-accounts', 'list'],
       queryFn: async () => (await api.getMyAccounts({ path, throwOnError: true })).data,
     }),
+    /** A link made by another account; it can't be used twice, so nothing asks again. */
+    accountRequest: (requestId: string, token: string) =>
+      queryOptions({
+        queryKey: [...key, 'my-accounts', 'request', requestId],
+        queryFn: async () =>
+          (await api.previewAccountRequest({ path: { ...path, requestId }, body: { token }, throwOnError: true })).data,
+        retry: false,
+        staleTime: Number.POSITIVE_INFINITY,
+      }),
     unlinkPreview: (accountId: string) =>
       queryOptions({
         queryKey: [...key, 'my-accounts', 'unlink', accountId],
@@ -267,6 +276,16 @@ export const serverQueries = (guildId: string) => {
         queryFn: async () =>
           (await api.getEvent({ path: { ...path, eventId }, query: { date }, throwOnError: true })).data,
       }),
+    eventNotifications: (eventId: string) =>
+      queryOptions({
+        queryKey: [...key, 'event-notifications', eventId],
+        queryFn: async () => (await api.getEventNotifications({ path: { ...path, eventId }, throwOnError: true })).data,
+      }),
+    commands: queryOptions({
+      queryKey: [...key, 'commands'],
+      queryFn: async () => (await api.getCommands({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
     eventGroups: queryOptions({
       queryKey: [...key, 'plan', 'groups'],
       queryFn: async () => (await api.getEventGroups({ path, throwOnError: true })).data,

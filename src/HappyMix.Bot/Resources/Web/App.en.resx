@@ -325,7 +325,6 @@
   <data name="App_Ev_Withdrew" xml:space="preserve"><value>Said yes, then no</value></data>
   <data name="App_Ev_WithdrewLate" xml:space="preserve"><value>Cancelled after it was confirmed</value></data>
   <data name="App_Ev_NotDelivered" xml:space="preserve"><value>Discord didn’t deliver the invitation</value></data>
-  <data name="App_Ev_Notifications" xml:space="preserve"><value>Notifications for this event</value></data>
   <data name="App_Ev_Dates" xml:space="preserve"><value>Dates</value></data>
   <data name="App_Ev_Until" xml:space="preserve"><value>until {0}</value></data>
   <data name="App_Ev_AllDates" xml:space="preserve"><value>Show all {0} dates</value></data>
@@ -2849,6 +2848,65 @@
   <data name="App_Es_StageFailed" xml:space="preserve"><value>This part couldn’t be read. It is tried again in a while.</value></data>
   <data name="App_Es_Place" xml:space="preserve"><value>Place</value></data>
   <data name="App_Es_Team" xml:space="preserve"><value>Team</value></data>
+  <data name="App_Note_NewChannel" xml:space="preserve"><value>A new channel…</value></data>
+  <data name="App_Ev_Posts" xml:space="preserve"><value>Posts in Discord</value></data>
+  <data name="App_Ev_PostsLead" xml:space="preserve"><value>What HappyMix writes in a channel about this event.</value></data>
+  <data name="App_Ev_PostsGroup" xml:space="preserve"><value>Same as the group</value></data>
+  <data name="App_Ev_PostsOwn" xml:space="preserve"><value>Its own</value></data>
+  <data name="App_Ev_PostsFollow" xml:space="preserve"><value>Posts go to #{0}, with the group’s language and reminders.</value></data>
+  <data name="App_Ev_PostsFollowNone" xml:space="preserve"><value>The group doesn’t post anything in Discord, so this event doesn’t either.</value></data>
+  <data name="App_Apr_Title" xml:space="preserve"><value>Link your accounts</value></data>
+  <data name="App_Apr_Lead" xml:space="preserve"><value>On {0} they will count as one member.</value></data>
+  <data name="App_Apr_Cant" xml:space="preserve"><value>This link can’t be used</value></data>
+  <data name="App_Apr_MyAccounts" xml:space="preserve"><value>My accounts</value></data>
+  <data name="App_Apr_ThisAccount" xml:space="preserve"><value>You, signed in now</value></data>
+  <data name="App_Apr_Switch" xml:space="preserve"><value>Sign in as your other account</value></data>
+  <data name="App_Apr_SwitchBody" xml:space="preserve"><value>You are {0}, the account that made this link. The other one has to open it.</value></data>
+  <data name="App_Apr_Switch1" xml:space="preserve"><value>Sign in to Discord in this browser as your other account.</value></data>
+  <data name="App_Apr_Switch2" xml:space="preserve"><value>Sign out of HappyMix with the button below.</value></data>
+  <data name="App_Apr_Switch3" xml:space="preserve"><value>Sign in again. This page will open by itself.</value></data>
+  <data name="App_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="App_Help_Lead" xml:space="preserve"><value>What each page is for, and what the bot can do in Discord.</value></data>
+  <data name="App_Help_Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="App_Help_Commands" xml:space="preserve"><value>Discord commands</value></data>
+  <data name="App_Help_Start" xml:space="preserve"><value>Start here</value></data>
+  <data name="App_Help_Start1" xml:space="preserve"><value>Say when you are free</value></data>
+  <data name="App_Help_Start1Body" xml:space="preserve"><value>Then friends see when you can play.</value></data>
+  <data name="App_Help_Start2" xml:space="preserve"><value>Join a group</value></data>
+  <data name="App_Help_Start2Body" xml:space="preserve"><value>Or make one for the people you play with.</value></data>
+  <data name="App_Help_Start3" xml:space="preserve"><value>Add your games</value></data>
+  <data name="App_Help_Start3Body" xml:space="preserve"><value>Link Steam, or find them by name.</value></data>
+  <data name="App_Help_Home" xml:space="preserve"><value>Your coins, stats and inventory, what needs your answer, and what is on this week. You choose the blocks and their order.</value></data>
+  <data name="App_Help_Events" xml:space="preserve"><value>Plan an evening once or every week, invite a group or people, and see who is going. The organizer confirms or cancels each date.</value></data>
+  <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
+  <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
+  <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
+  <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
+  <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
+  <data name="App_Help_Members" xml:space="preserve"><value>Everyone on the server: who is free, what they play and when their birthday is. Open a card to see more.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Who leads by time in voice, messages, wins and more, for the week, the month or all time.</value></data>
+  <data name="App_Help_Coins" xml:space="preserve"><value>You earn coins by being active. Spend them on roles, looks and sounds, and see where they went. A penalty can be appealed.</value></data>
+  <data name="App_Help_Soundpad" xml:space="preserve"><value>Call the bot to your voice channel and play sounds for coins. Listening here first is free.</value></data>
+  <data name="App_Help_Profile" xml:space="preserve"><value>What others see about you, your activity and your settings. Change your mini profile and how it looks.</value></data>
+  <data name="App_Help_MyGames" xml:space="preserve"><value>Mark what you want to play, and link Steam, Riot and other accounts. Sharing your stats is your choice.</value></data>
+  <data name="App_Help_Inventory" xml:space="preserve"><value>What your CS2 and Dota 2 items are worth, how that changes, and an alert when a price moves.</value></data>
+  <data name="App_Help_Accounts" xml:space="preserve"><value>Join your second Discord account to the first, so both count as one member.</value></data>
+  <data name="App_Help_Settings" xml:space="preserve"><value>Channels, language, teams, coins, sounds and rules of this server. Each option says what it changes.</value></data>
+  <data name="App_Help_Activity" xml:space="preserve"><value>Time in voice and messages by member and channel, and who has been away for long. Only counts are kept, never the text.</value></data>
+  <data name="App_Help_Newcomers" xml:space="preserve"><value>Let new people in, make invitations and see who is here for a while only.</value></data>
+  <data name="App_Help_Links" xml:space="preserve"><value>Link two accounts of one person yourself, when they can’t.</value></data>
+  <data name="App_Help_Logs" xml:space="preserve"><value>What HappyMix and administrators did here, and what went wrong.</value></data>
+  <data name="App_Help_Developer" xml:space="preserve"><value>Background jobs, queues, limits and settings of the whole bot. Only for its owners.</value></data>
+  <data name="App_Help_FindCommand" xml:space="preserve"><value>Find a command</value></data>
+  <data name="App_Help_NoCommand" xml:space="preserve"><value>No such command</value></data>
+  <data name="App_Help_NoCommandBody" xml:space="preserve"><value>Try a shorter word, for example “group”.</value></data>
+  <data name="App_Help_General" xml:space="preserve"><value>Basics</value></data>
+  <data name="App_Help_Required" xml:space="preserve"><value>Required</value></data>
+  <data name="App_Help_Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="App_Help_NoOptions" xml:space="preserve"><value>Nothing to fill in.</value></data>
+  <data name="App_Apr_Changes" xml:space="preserve"><value>What will change</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>

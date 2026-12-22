@@ -36,6 +36,15 @@ public sealed record GroupChannelPosts(bool Enabled, ulong? ChannelId, string La
 
 public sealed record GroupChannelState(GroupChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
 
+/// <summary>What the bot posts about one event.</summary>
+/// <param name="ReminderMinutes">Before a confirmed date; zero for no reminders, null for the server's usual time.</param>
+/// <param name="Updates">A date is planned, confirmed or cancelled.</param>
+public sealed record EventChannelPosts(bool Enabled, ulong? ChannelId, string Language, int? ReminderMinutes, bool Updates);
+
+/// <param name="Own">The event has its own settings; otherwise it follows its group.</param>
+/// <param name="HasGroup">There is a group to follow.</param>
+public sealed record EventChannelState(bool Own, bool HasGroup, EventChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
+
 /// <param name="CanGive">HappyMix may give it to people: it is below HappyMix's own role and no app manages it.</param>
 public sealed record ServerRole(ulong Id, string Name, string? Color, bool CanGive);
 
@@ -160,7 +169,15 @@ public interface IDashboardDiscord
     Task<GroupChannelState> GroupPostsAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default);
 
     /// <summary>Saves it for someone who manages the group. Returns the problem as a text key, or null.</summary>
-    Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default);
+    /// <param name="create">Post in a new channel named after the group.</param>
+    Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, bool create, CancellationToken cancellationToken = default);
+
+    /// <summary>What the bot posts about the event and where; null for someone who doesn't manage it.</summary>
+    Task<EventChannelState?> EventPostsAsync(ulong guildId, ulong userId, Guid eventId, CancellationToken cancellationToken = default);
+
+    /// <summary>Saves the event's own settings, or with null makes it follow its group. Returns the problem as a text key, or null.</summary>
+    /// <param name="create">Post in a new channel named after the event.</param>
+    Task<string?> SaveEventPostsAsync(ulong guildId, ulong userId, Guid eventId, EventChannelPosts? posts, bool create, CancellationToken cancellationToken = default);
 
     /// <summary>Posts a test message in the group's channel. Returns the problem as a text key, or null.</summary>
     Task<string?> TestGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, CancellationToken cancellationToken = default);

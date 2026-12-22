@@ -107,7 +107,10 @@ public sealed partial class DashboardController(ISender sender, DiscordSocketCli
     }
 
     [HttpPost("/logout")]
-    public IActionResult Logout() => SignOut(new AuthenticationProperties { RedirectUri = "/login?signedOut=true" });
+    public IActionResult Logout(string? returnUrl = null) => SignOut(new AuthenticationProperties
+    {
+        RedirectUri = "/login?signedOut=true" + (Url.IsLocalUrl(returnUrl) ? "&returnUrl=" + Uri.EscapeDataString(returnUrl) : "")
+    });
 
     [AllowAnonymous]
     [HttpGet("/signed-out")]

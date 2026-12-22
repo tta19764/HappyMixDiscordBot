@@ -1952,20 +1952,7 @@ a:hover { color: var(--hm-text); text-decoration-color: var(--hm-text); }
 }
 
 /* Sign-in page --------------------------------------------------------------------------------------------- */
-.hm-login { display: grid; gap: var(--hm-space-4); max-width: 28rem; margin: clamp(1rem, 8vh, 5rem) auto 0; padding: var(--hm-space-6); text-align: left; }
-.hm-login h1 { margin: 0; font-size: var(--hm-fs-2xl, 1.75rem); }
-.hm-login__lead { margin: 0; color: var(--hm-text-muted); }
-.hm-login__mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--hm-radius-md); background: #3c3566; color: #e4defe;
     font-family: var(--hm-font-mono); font-weight: 700; }
-.hm-login__remember { align-items: flex-start; padding: var(--hm-space-3); border: 1px solid var(--hm-border); }
-.hm-login__remember input { margin-top: 2px; }
-.hm-login__remember span { display: grid; gap: 2px; }
-.hm-login__remember small { color: var(--hm-text-subtle); font-size: var(--hm-fs-xs); font-weight: 400; }
-.hm-login__discord { justify-content: center; gap: var(--hm-space-2); min-height: 3rem; background: #5865f2; border-color: #5865f2; color: #fff; }
-.hm-login__discord:hover { background: #4752c4; border-color: #4752c4; color: #fff; }
-.hm-login__lang { display: flex; flex-wrap: wrap; gap: var(--hm-space-1); }
-.hm-login__lang [aria-current="true"] { color: var(--hm-text); font-weight: 600; }
-@media (max-width: 30rem) { .hm-login { padding: var(--hm-space-4); } }
 
 /* Do not disturb: a hatched band along the bottom of a member's row, so free time above it stays readable ---- */
 :root { --hm-dnd: #9b8cf5; --hm-dnd-stripe: #5b4fb0; }

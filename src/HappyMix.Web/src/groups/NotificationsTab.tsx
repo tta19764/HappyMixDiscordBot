@@ -10,11 +10,11 @@ import {
   testGroupChannel,
 } from '@/api/generated';
 import { Button, Card } from '@/components/ui';
-import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-import { Field, inputClass, Loaded } from '@/plan/parts';
+import { Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { ChannelField, Choose, type Option, ReminderField, withOwn } from './ChannelField';
 import { Block, Toggle, useGroupChange } from './parts';
 
 export function NotificationsTab({ group }: { group: Group }) {
@@ -38,8 +38,6 @@ export function NotificationsTab({ group }: { group: Group }) {
     </Loaded>
   );
 }
-
-const reminders = [15, 30, 60];
 
 /** Every choice is saved at once, and shown before the server answers. */
 function Messages({ group, page, mine }: { group: Group; page: GroupNotifications; mine: GroupMessages }) {
@@ -116,10 +114,11 @@ function Posts({ group, page, posts }: { group: Group; page: GroupNotifications;
   const { server, queries } = useServer();
   const { queryKey } = queries.groupNotifications(group.id);
   const path = { guildId: server.id, groupId: group.id };
-  const change = useGroupChange<GroupPosts>({
+  const change = useGroupChange<{ next: GroupPosts; create?: boolean }>({
     refresh: [['groups', group.id, 'notifications']],
-    send: (body) => saveGroupPosts({ path, body, throwOnError: true }),
-    show: (next, set) => set({ queryKey }, (now: GroupNotifications) => ({ ...now, posts: next })),
+    send: ({ next, create }) => saveGroupPosts({ path, query: { create }, body: next, throwOnError: true }),
+    show: ({ next, create }, set) =>
+      !create && set({ queryKey }, (now: GroupNotifications) => ({ ...now, posts: next })),
   });
   const test = useGroupChange({
     refresh: [],
@@ -127,45 +126,11 @@ function Posts({ group, page, posts }: { group: Group; page: GroupNotifications;
     done: 'Note_DoneTest',
   });
   const { channel } = posts;
-  const set = (part: Partial<GroupPosts['channel']>) => change.mutate({ ...posts, channel: { ...channel, ...part } });
-  const known = page.channels.some((item) => item.id === channel.channelId);
+  const set = (part: Partial<GroupPosts['channel']>, create = false) =>
+    change.mutate({ next: { ...posts, channel: { ...channel, ...part } }, create });
   return (
     <Block title={t('Note_Posts')}>
-      <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-        <Field label={t('Note_Channel')} hint={t('Note_ChannelHint')}>
-          <select
-            value={channel.enabled ? (channel.channelId ?? '') : ''}
-            onChange={(event) =>
-              set(event.target.value ? { enabled: true, channelId: event.target.value } : { enabled: false })
-            }
-            className={inputClass}
-          >
-            <option value="">{t('Note_DontPost')}</option>
-            {channel.enabled && channel.channelId && !known && (
-              <option value={channel.channelId}>
-                {page.channelName ? `#${page.channelName}` : t('Note_LostChannel')}
-              </option>
-            )}
-            {page.channels.map((item) => (
-              <option key={item.id} value={item.id}>
-                #{item.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={t('Note_Language')}>
-          <select
-            value={channel.language}
-            disabled={!channel.enabled}
-            onChange={(event) => set({ language: event.target.value })}
-            className={inputClass}
-          >
-            <option value="en">English</option>
-            <option value="uk">Українська</option>
-            <option value="ru">Русский</option>
-          </select>
-        </Field>
-      </div>
+      <ChannelField value={channel} channels={page.channels} channelName={page.channelName} onChange={set} />
       <Button
         className="mt-3"
         disabled={!channel.enabled || change.isPending || test.isPending}
@@ -175,17 +140,11 @@ function Posts({ group, page, posts }: { group: Group; page: GroupNotifications;
       </Button>
       <fieldset disabled={!channel.enabled} className="mt-4 divide-y divide-border border-t border-border">
         <legend className="sr-only">{t('Note_Posts')}</legend>
-        <Choose
-          label={t('Note_Reminders')}
-          hint={t('Note_PostRemindersHint')}
-          value={channel.reminderMinutes === null ? '' : String(channel.reminderMinutes)}
+        <ReminderField
+          minutes={channel.reminderMinutes}
+          usual={page.defaultReminderMinutes}
           disabled={!channel.enabled}
-          onChange={(value) => set({ reminderMinutes: value === '' ? null : Number(value) })}
-          options={[
-            ['', t('Note_Default', page.defaultReminderMinutes)],
-            ...withOwn(channel.reminderMinutes).map((minutes): Option => [String(minutes), t('Note_Before', minutes)]),
-            ['0', t('Note_Off')],
-          ]}
+          onChange={(reminderMinutes) => set({ reminderMinutes })}
         />
         {(
           [
@@ -216,53 +175,10 @@ function Posts({ group, page, posts }: { group: Group; page: GroupNotifications;
             hint={t(hint)}
             checked={posts[key]}
             disabled={!channel.enabled}
-            onChange={(on) => change.mutate({ ...posts, [key]: on })}
+            onChange={(on) => change.mutate({ next: { ...posts, [key]: on } })}
           />
         ))}
       </fieldset>
     </Block>
-  );
-}
-
-type Option = [value: string, label: string];
-
-/** The usual times, with the saved one when it is something else. */
-const withOwn = (minutes: number | null | undefined) =>
-  [...new Set([...reminders, ...(minutes ? [minutes] : [])])].toSorted((a, b) => a - b);
-
-function Choose({
-  label,
-  hint,
-  value,
-  options,
-  disabled,
-  onChange,
-}: {
-  label: string;
-  hint: string;
-  value: string;
-  options: Option[];
-  disabled?: boolean;
-  onChange: (value: string) => void;
-}) {
-  return (
-    <label className={cn('flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2 py-2', disabled && 'opacity-45')}>
-      <span className="min-w-0 flex-1 basis-48">
-        <span className="block font-medium">{label}</span>
-        <span className="block text-small text-text-subtle">{hint}</span>
-      </span>
-      <select
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(inputClass, 'w-auto max-w-full')}
-      >
-        {options.map(([key, text]) => (
-          <option key={key} value={key}>
-            {text}
-          </option>
-        ))}
-      </select>
-    </label>
   );
 }

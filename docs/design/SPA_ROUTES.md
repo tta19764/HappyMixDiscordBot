@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 196 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 209 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -8,16 +8,16 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
 | [x] | `/` | GET | `DashboardController.Index` | `/app` |
-| [ ] | `/info` | GET | `DashboardInfo.Info` |  |
+| [x] | `/info` | GET | `DashboardInfo.Info` | `/app/servers/{id}/help and GET /api/v1/servers/{id}/commands` |
 | [x] | `/language` | POST | `DashboardController.SetLanguage` | `PUT /api/v1/session/language` |
 | [x] | `/live/{guildId}` | GET | `DashboardLive.Live` | reused as it is |
-| [ ] | `/login` | GET | `DashboardController.Login` |  |
-| [ ] | `/login` | POST | `DashboardController.LoginWithDiscord` |  |
+| [x] | `/login` | GET | `DashboardController.Login` | `stays on the server, redrawn without the old layout` |
+| [x] | `/login` | POST | `DashboardController.LoginWithDiscord` | `stays on the server: it goes on to Discord` |
 | [x] | `/logout` | POST | `DashboardController.Logout` | reused as it is |
 | [x] | `/nav-order` | POST | `DashboardController.SetNavOrder` | `/api/v1/servers/{id}/pins` |
 | [x] | `/notices/{guildId}` | GET | `DashboardLive.Notices` | `/api/v1/servers/{id}/notices` |
 | [x] | `/notices/{guildId}/read` | POST | `DashboardLive.ReadNotices` | `/api/v1/servers/{id}/notices` |
-| [ ] | `/signed-out` | GET | `DashboardController.SignedOut` |  |
+| [x] | `/signed-out` | GET | `DashboardController.SignedOut` | `stays on the server: /login?signedOut=true` |
 | [x] | `/theme` | POST | `DashboardController.SetTheme` | cookie set in the browser |
 
 ## Home
@@ -130,7 +130,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/game-features/{guildId}/{game}/stats/share` | POST | `DashboardGameFeatures.ShareStatsFromFeatures` | `My stats (my-games/stats)` |
 | [x] | `/game-news/{guildId}` | GET | `DashboardGameNews.GameNews` | `/app/servers/{id}/news` |
 | [x] | `/game-news/{guildId}` | POST | `DashboardGameNews.ChangeGameNews` | `/api/v1/servers/{guildId}/news` |
-| [ ] | `/media/{guildId}/search` | GET | `DashboardWatchlist.SearchMedia` |  |
+| [x] | `/media/{guildId}/search` | GET | `DashboardWatchlist.SearchMedia` | `GET /api/v1/servers/{id}/media` |
 
 ## Server
 
@@ -150,8 +150,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/soundpad/{guildId}/call` | POST | `DashboardSoundpad.CallSoundpadBot` | `POST soundpad/call` |
 | [x] | `/soundpad/{guildId}/leave` | POST | `DashboardSoundpad.SendSoundpadBotAway` | `POST soundpad/leave` |
 | [x] | `/soundpad/{guildId}/play/{soundId:guid}` | POST | `DashboardSoundpad.PlaySound` | `POST soundpad/sounds/{soundId}/play` |
-| [ ] | `/soundpad/{guildId}/sounds/{soundId:guid}.ogg` | GET | `DashboardSoundpad.SoundAudio` |  |
-| [ ] | `/soundpad/{guildId}/sounds/{soundId:guid}/picture` | GET | `DashboardSoundpad.SoundPicture` |  |
+| [x] | `/soundpad/{guildId}/sounds/{soundId:guid}.ogg` | GET | `DashboardSoundpad.SoundAudio` | `GET /api/v1/servers/{id}/soundpad/sounds/{soundId}/audio` |
+| [x] | `/soundpad/{guildId}/sounds/{soundId:guid}/picture` | GET | `DashboardSoundpad.SoundPicture` | `GET /api/v1/servers/{id}/soundpad/sounds/{soundId}/picture` |
 
 ## Me
 
@@ -193,14 +193,14 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/inventory/{guildId}/{memberId:long}/accounts` | GET | `DashboardInventory.MemberInventoryAccounts` | `/app/servers/{id}/people/{memberId}/inventory` |
 | [x] | `/inventory/{guildId}/{memberId:long}/items/{game?}` | GET | `DashboardInventory.MemberInventoryItems` | `/app/servers/{id}/people/{memberId}/inventory/items`, `cs2`, `dota2` |
 | [x] | `/links/{guildId}` | GET | `DashboardLinks.LinksMoved` | `/app/servers/{id}/me/accounts` |
-| [ ] | `/links/{guildId}/approve/{requestId:guid}` | GET | `DashboardLinks.ApproveLink` |  |
-| [ ] | `/links/{guildId}/approve/{requestId:guid}` | POST | `DashboardLinks.ConfirmLink` |  |
+| [x] | `/links/{guildId}/approve/{requestId:guid}` | GET | `DashboardLinks.ApproveLink` | `/app/servers/{id}/me/accounts/approve/{requestId}` |
+| [x] | `/links/{guildId}/approve/{requestId:guid}` | POST | `DashboardLinks.ConfirmLink` | `POST /api/v1/servers/{id}/me/accounts/requests/{requestId}/approve` |
 | [x] | `/links/{guildId}/requests` | POST | `DashboardLinks.CreateLinkRequest` | `POST /api/v1/servers/{id}/me/accounts/requests` |
 | [x] | `/links/{guildId}/requests/{requestId:guid}/revoke` | POST | `DashboardLinks.RevokeLinkRequest` | `DELETE /api/v1/servers/{id}/me/accounts/requests/{requestId}` |
 | [x] | `/links/{guildId}/unlink/{alternateId}` | GET | `DashboardLinks.UnlinkPreview` | `GET /api/v1/servers/{id}/me/accounts/{accountId}/unlink` |
 | [x] | `/links/{guildId}/unlink/{alternateId}` | POST | `DashboardLinks.Unlink` | `DELETE /api/v1/servers/{id}/me/accounts/{accountId}` |
-| [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | GET | `DashboardNotificationSettings.NotificationSettings` |  |
-| [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | POST | `DashboardNotificationSettings.SaveNotificationSettings` |  |
+| [x] | `/notifications/{guildId}/{scope}/{target:guid}` | GET | `DashboardNotificationSettings.NotificationSettings` | `/app/servers/{id}/events/{eventId} and groups/{groupId}/notifications` |
+| [x] | `/notifications/{guildId}/{scope}/{target:guid}` | POST | `DashboardNotificationSettings.SaveNotificationSettings` | `PUT /api/v1/servers/{id}/events/{eventId}/notifications` |
 | [x] | `/profile/{guildId}` | GET | `DashboardMembers.Profile` | `/app/servers/{id}/me` |
 | [x] | `/profile/{guildId}/birthday` | POST | `DashboardMembers.SaveBirthday` | `PUT /api/v1/servers/{id}/me/birthday` |
 | [x] | `/profile/{guildId}/birthday-alerts` | POST | `DashboardMembers.SaveBirthdayAlerts` | `PUT /api/v1/servers/{id}/me/birthday-alerts` |
@@ -210,7 +210,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/profile/{guildId}/watch` | GET | `DashboardWatchlist.ProfileWatch` | `/app/servers/{id}/me/watchlist` |
 | [x] | `/profile/{guildId}/watch` | POST | `DashboardWatchlist.AddMyWatchItem` | `POST /api/v1/servers/{id}/groups/{myListId}/watchlist` |
 | [x] | `/profile/{guildId}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateMyWatchItem` | `PUT /api/v1/servers/{id}/groups/{myListId}/watchlist/{itemId}` |
-| [ ] | `/steam-art/{appId}` | GET | `DashboardMyGames.SteamArtImage` |  |
+| [x] | `/steam-art/{appId}` | GET | `DashboardMyGames.SteamArtImage` | `GET /api/v1/servers/{id}/game-pictures/{appId}` |
 
 ## Admin
 
@@ -227,7 +227,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/logs/{guildId}` | GET | `DashboardLogs.Logs` | `/app/servers/{id}/logs` |
 | [x] | `/logs/{guildId}/export` | GET | `DashboardLogs.ExportLogs` | `GET /api/v1/servers/{id}/logs/file` |
 | [x] | `/logs/{guildId}/rows` | GET | `DashboardLogs.LogRows` | `GET /api/v1/servers/{id}/logs` |
-| [ ] | `/member-settings/{guildId}` | GET | `DashboardMemberSettings.OldMemberSettings` |  |
+| [x] | `/member-settings/{guildId}` | GET | `DashboardMemberSettings.OldMemberSettings` | `/app/servers/{id}/settings/members` |
 | [x] | `/member-settings/{guildId}/{userId}/play` | POST | `DashboardMemberSettings.SetMemberPlay` | `PUT settings/members/{memberId}/play` |
 | [x] | `/member-settings/{guildId}/{userId}/stats` | POST | `DashboardMemberSettings.SetMemberStats` | `PUT settings/members/{memberId}/stats` |
 | [x] | `/newcomers/{guildId}` | GET | `DashboardNewcomers.Newcomers` | `/app/servers/{id}/membership` |

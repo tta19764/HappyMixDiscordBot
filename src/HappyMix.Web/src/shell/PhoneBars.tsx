@@ -10,7 +10,7 @@ import { PersonInSheet } from '@/people/PersonCard';
 import { AccountMenu } from './AccountMenu';
 import { NavLink, useIsOpen } from './NavLink';
 import { NoticeBell } from './NoticeBell';
-import { type Area, areasFor } from './nav';
+import { type Area, areasFor, homeHref } from './nav';
 import { usePins } from './pins';
 import { useServer } from './ServerContext';
 import { ServerSwitcher } from './ServerSwitcher';
@@ -149,7 +149,7 @@ const Pages = ({ area, close }: { area: Area | undefined; close: () => void }) =
 
 function More({ areas, close }: { areas: Area[]; close: () => void }) {
   const t = useText();
-  const { session, person } = useServer();
+  const { server, session, person } = useServer();
   const { coins } = useCounts();
   const { pins } = usePins();
   const me = person(session.userId);
@@ -171,6 +171,15 @@ function More({ areas, close }: { areas: Area[]; close: () => void }) {
           }
         />
       </div>
+      <NavLink
+        href={`${homeHref(server.id)}/help`}
+        className={cn(sheetRow, 'border border-border-strong px-3')}
+        activeClassName="bg-surface-2"
+        onClick={close}
+      >
+        <Icon name="help" className="text-text-muted" />
+        {t('Help')}
+      </NavLink>
       {pins.length > 0 && (
         <section>
           <h3 className="mb-1 text-caption text-text-subtle">{t('Pinned')}</h3>

@@ -1,3 +1,4 @@
+using HappyMix.Domain.Abstractions;
 using HappyMix.Application.Abstractions.Guilds;
 using System.ComponentModel.DataAnnotations;
 using HappyMix.Application.Abstractions.Dashboard;
@@ -25,6 +26,9 @@ public sealed record EventOrganizer([Required] ulong? UserId);
 
 /// <summary>How many dates changed.</summary>
 public sealed record ChangedDates(int Dates);
+
+/// <param name="Channels">The channels to choose from.</param>
+public sealed record EventNotifications(EventChannelState State, IReadOnlyList<TextChannel> Channels);
 
 /// <summary>The Events page: the list, one event, a new event, and what its organizer can do.</summary>
 [Route("api/v1/servers/{guildId}/events")]
@@ -92,4 +96,22 @@ public sealed class EventsController(ISender sender, IDashboardDiscord discord) 
         var result = await sender.Send(new TransferEventCommand(guildId, UserId, eventId, organizer.UserId!.Value), cancellationToken);
         return result.IsSuccess ? NoContent() : Refused(result.Error);
     }
+
+    /// <summary>What HappyMix posts about the event, for whoever manages it.</summary>
+    [HttpGet("{eventId:guid}/notifications", Name = "getEventNotifications")]
+    public async Task<ActionResult<EventNotifications>> Notifications(ulong guildId, Guid eventId, CancellationToken cancellationToken) =>
+        await discord.EventPostsAsync(guildId, UserId, eventId, cancellationToken) is { } state
+            ? new EventNotifications(state, await discord.VoteChannelsAsync(guildId, UserId, cancellationToken))
+            : ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status404NotFound, "no-such-event");
+
+    [HttpPut("{eventId:guid}/notifications", Name = "saveEventNotifications")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> SaveNotifications(ulong guildId, Guid eventId, EventChannelPosts posts, bool create, CancellationToken cancellationToken) =>
+        await discord.SaveEventPostsAsync(guildId, UserId, eventId, posts, create, cancellationToken) is { } problem ? Refused(new ErrorDescriptor("Event.Channel", problem)) : NoContent();
+
+    /// <summary>The event follows its group again.</summary>
+    [HttpDelete("{eventId:guid}/notifications", Name = "resetEventNotifications")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> ResetNotifications(ulong guildId, Guid eventId, CancellationToken cancellationToken) =>
+        await discord.SaveEventPostsAsync(guildId, UserId, eventId, null, false, cancellationToken) is { } problem ? Refused(new ErrorDescriptor("Event.Channel", problem)) : NoContent();
 }

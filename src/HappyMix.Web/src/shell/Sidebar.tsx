@@ -9,7 +9,7 @@ import { useText } from '@/lib/useText';
 import { PersonButton } from '@/people/PersonCard';
 import { AccountMenu } from './AccountMenu';
 import { NavLink, useIsOpen } from './NavLink';
-import { type Area, type AreaKey, areasFor, type Page } from './nav';
+import { type Area, type AreaKey, areasFor, homeHref, type Page } from './nav';
 import { usePins } from './pins';
 import { useServer } from './ServerContext';
 import { ServerSwitcher } from './ServerSwitcher';
@@ -86,6 +86,10 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
           .map((area) => (
             <AreaRow key={area.key} area={area} />
           ))}
+        <NavLink href={`${homeHref(server.id)}/help`} className={row} activeClassName="bg-side-active text-side-ink">
+          <Icon name="help" />
+          {t('Help')}
+        </NavLink>
         <div className="flex items-center gap-1">
           <PersonButton
             id={me.id}

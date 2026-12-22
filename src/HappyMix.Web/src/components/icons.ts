@@ -112,6 +112,11 @@ export const shapes = define({
   orb: [['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'pop'], 'M4 12h1M19 12h1M12 4v1M12 19v1'],
   writing: ['M5 3h14v18H5z', ['M8.5 8h7M8.5 12h7M8.5 16h4', 'draw']],
   spiritbox: ['M4 8h16v12H4z', ['M8 8l8-5', 'ring'], 'M7 12h5M7 16h5M16.5 14h.01'],
+  help: [
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    ['M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7', 'bob'],
+    'M12 16.5h.01',
+  ],
   bin: [['M4 7h16M9 7V4h6v3', 'lift'], 'M6 7l1 14h10l1-14M10 11v6M14 11v6'],
   picture: ['M3 5h18v14H3z', ['M3 16l5-5 5 5 3-3 5 5', 'draw'], 'M15.5 9h.01'],
   bell: [['M6 17v-7a6 6 0 0 1 12 0v7M4 17h16', 'ring'], 'M10 20h4'],

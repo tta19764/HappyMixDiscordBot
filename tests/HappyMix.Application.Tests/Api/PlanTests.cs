@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Dashboard;
 using System.Net;
 using System.Net.Http.Json;
 using HappyMix.Api;
@@ -106,6 +107,22 @@ public sealed class PlanTests
         var details = await GetAsync<PlanEventDetails>(guest, $"events/{created.EventId}");
         Assert.Equal((Admin, true, OccurrenceStatus.Confirmed), (details.OrganizerId, details.IsOrganizer, details.Date.Status));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await (await fixture.SignInAsync(Organizer)).GetAsync(Base + $"events/{created.EventId}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task AnEventFollowsItsGroupUntilItHasItsOwnChannel()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        string path = $"events/{Guid.NewGuid()}/notifications";
+        Assert.False((await GetAsync<EventNotifications>(client, path)).State.Own);
+        var posts = new EventChannelPosts(true, null, "en", 0, true);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await client.PutAsJsonAsync(Base + path, posts, ApiJson.Options)).StatusCode);
+        await SendAsync<object>(client, HttpMethod.Put, path + "?create=true", posts);
+        var saved = (await GetAsync<EventNotifications>(client, path)).State;
+        Assert.Equal((true, posts with { ChannelId = 60 }), (saved.Own, saved.Posts));
+        await SendAsync<object>(client, HttpMethod.Delete, path);
+        Assert.False((await GetAsync<EventNotifications>(client, path)).State.Own);
     }
 
     [Fact]
