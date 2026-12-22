@@ -175,7 +175,7 @@ function Overview({
           </Card>
         ))}
       </dl>
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Chart
           title={t('Act_VoiceTime')}
           days={all}
@@ -197,7 +197,7 @@ function Overview({
           color="bg-c-violet"
         />
       </div>
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {top(people, 'Act_TopMembers', 'members', 'voice')}
         {top(people, 'Act_TopWriters', 'members', 'messages')}
         {top(channels, 'Act_TopVoice', 'channels', 'voice')}
@@ -326,7 +326,10 @@ function Chart({
                       index === days.length - 1 ? 'justify-end' : 'justify-center',
                     )}
                   >
-                    <span>{format.dayMonth(noon(item.day))}</span>
+                    {/* Every other one on a phone, so they don’t run into each other. */}
+                    <span className={cn(((days.length - 1 - index) / every) % 2 === 1 && 'max-sm:hidden')}>
+                      {format.dayShortMonth(noon(item.day))}
+                    </span>
                   </span>
                 )}
               </span>
@@ -459,7 +462,7 @@ function Cleanup() {
         {(idle: IdleList) => (
           <>
             {idle.tooShort && <Note tone="warn">{t('Act_TooShort', format.amount(Number(days) * 1440))}</Note>}
-            <div className="grid items-start gap-4 xl:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
               <Picker
                 key={`members-${days}`}
                 title={t('Act_IdleMembers')}

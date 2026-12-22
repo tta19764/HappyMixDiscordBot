@@ -22,6 +22,7 @@ export function createFormat(t: T, timeZone: string) {
   const time = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const weekday = part({ weekday: 'long' });
   const dayMonth = part({ day: 'numeric', month: 'long' });
+  const dayShortMonth = part({ day: 'numeric', month: 'short' });
   const fullDay = part({ weekday: 'long', day: 'numeric', month: 'long' });
   const isoDay = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
   const hour = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' });
@@ -70,6 +71,7 @@ export function createFormat(t: T, timeZone: string) {
     /** Seconds as 1 h 20 min. */
     seconds: (value: number) => span(Math.floor(value / 60)),
     dayMonth,
+    dayShortMonth,
     /** Thu, 24 Dec. */
     shortDate: (at: string | Date) => capital(shortDate(at)),
     /** The date in the server's time zone, as 2026-12-24. */
