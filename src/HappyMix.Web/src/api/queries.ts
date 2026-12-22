@@ -427,6 +427,14 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'coins', 'penalties'],
       queryFn: async () => (await api.getPenalties({ path, throwOnError: true })).data,
     }),
+    looks: queryOptions({
+      queryKey: [...key, 'looks', 'mine'],
+      queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,
+    }),
+    looksForAdmins: queryOptions({
+      queryKey: [...key, 'looks', 'manage'],
+      queryFn: async () => (await api.getLooksForAdmins({ path, throwOnError: true })).data,
+    }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,

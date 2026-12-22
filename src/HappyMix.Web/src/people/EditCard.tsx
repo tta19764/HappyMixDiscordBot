@@ -10,6 +10,7 @@ import { Button } from '@/components/ui';
 import { Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { Dressed } from '@/looks/Dressed';
 import { Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { CardView } from './CardView';
@@ -94,7 +95,10 @@ function Choices({
         <p aria-hidden="true" className="mb-2 text-caption text-text-subtle">
           {t('Card_Preview')}
         </p>
-        <div className="mx-auto max-w-80 overflow-hidden rounded-card border border-border-strong bg-surface pb-4 shadow-float">
+        <Dressed
+          id={card.userId}
+          className="mx-auto max-w-80 overflow-hidden rounded-card border border-border-strong bg-surface pb-4 shadow-float"
+        >
           <CardView
             card={{ ...asSeen(card, now), ...(picture === 'removed' && { pictureAt: null }) }}
             still
@@ -104,7 +108,7 @@ function Choices({
               ) : undefined
             }
           />
-        </div>
+        </Dressed>
       </section>
       <Field label={t('Card_About')} hint={t('Card_Left', maxAbout - about.length)}>
         <input

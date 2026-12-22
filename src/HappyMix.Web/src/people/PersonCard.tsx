@@ -6,6 +6,7 @@ import { menuPopup } from '@/components/menu';
 import { Button, LinkButton, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { Dressed } from '@/looks/Dressed';
 import { useServer } from '@/shell/ServerContext';
 import { CardView } from './CardView';
 import { asSeen, profileHref } from './card';
@@ -132,7 +133,7 @@ function Content({ id, leave }: { id: string; leave: () => void }) {
     );
   const mine = id === session.userId;
   return (
-    <>
+    <Dressed id={id} className="-mb-4 pb-4">
       {title}
       <CardView card={card.mine ? asSeen(card, card.mine) : card} />
       <div className="mt-4 flex flex-wrap gap-2 px-4">
@@ -164,6 +165,6 @@ function Content({ id, leave }: { id: string; leave: () => void }) {
           </LinkButton>
         )}
       </div>
-    </>
+    </Dressed>
   );
 }

@@ -3,6 +3,7 @@ using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Abstractions.Soundpad;
 using HappyMix.Application.Activity;
@@ -40,12 +41,12 @@ public sealed record SaveServerSettingsCommand(ulong GuildId, ulong UserId, stri
 internal static class ServerSettings
 {
     /// <summary>What is saved now, from all the places settings live in.</summary>
-    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members, ServerRules Rules, EsportsSetup Setup)
+    internal sealed record Saved(GuildSettings Server, CoinSettings Coins, SoundpadSettings Soundpad, MembershipSettings Members, ServerRules Rules, LookSettings Looks, EsportsSetup Setup)
     {
         public GuildEsportsPreferences Esports => Server.Preferences ?? GuildEsportsPreferences.Default;
         public Saved With(GuildEsportsPreferences esports) => this with { Server = Server with { Preferences = esports } };
         public static Saved Defaults(ulong guildId, string timeZone, EsportsSetup setup) =>
-            new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId), new(guildId), setup);
+            new(new(guildId, 0, timeZone), new(guildId), new(guildId), new(guildId), new(guildId), new(guildId), setup);
     }
 
     internal sealed record Definition(string Key, SettingKind Kind, Func<Saved, string> Read, Func<Saved, string, Saved> Write)
@@ -130,6 +131,14 @@ internal static class ServerSettings
         Amount("coins.appealDays", 1, AppealRules.MaxDays, "days", saved => saved.Coins.AppealDays, (saved, value) => saved with { Coins = saved.Coins with { AppealDays = value } }, "coins.enabled"),
         Amount("coins.appealHours", 1, AppealRules.MaxVoteHours, "hours", saved => saved.Coins.AppealVoteHours, (saved, value) => saved with { Coins = saved.Coins with { AppealVoteHours = value } }, "coins.enabled"),
 
+        Toggle("coins.looks", saved => saved.Looks.Enabled, (saved, on) => saved with { Looks = saved.Looks with { Enabled = on } }, "coins.enabled"),
+        Toggle("coins.looksFree", saved => saved.Looks.AdminsFree, (saved, on) => saved with { Looks = saved.Looks with { AdminsFree = on } }, "coins.looks"),
+        Amount("coins.lookBadge", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.BadgePrice, (saved, value) => saved with { Looks = saved.Looks with { BadgePrice = value } }, "coins.looks"),
+        Amount("coins.lookName", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.NamePrice, (saved, value) => saved with { Looks = saved.Looks with { NamePrice = value } }, "coins.looks"),
+        Amount("coins.lookFrame", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.FramePrice, (saved, value) => saved with { Looks = saved.Looks with { FramePrice = value } }, "coins.looks"),
+        Amount("coins.lookMoving", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.MovingFramePrice, (saved, value) => saved with { Looks = saved.Looks with { MovingFramePrice = value } }, "coins.looks"),
+        Amount("coins.lookEffect", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.EffectPrice, (saved, value) => saved with { Looks = saved.Looks with { EffectPrice = value } }, "coins.looks"),
+
         Toggle("soundpad.enabled", saved => saved.Soundpad.Enabled, (saved, on) => saved with { Soundpad = saved.Soundpad with { Enabled = on } }),
         new("soundpad.callers", SettingKind.Choice, saved => saved.Soundpad.WhoCanCall, (saved, value) => saved with { Soundpad = saved.Soundpad with { WhoCanCall = value } })
             { Choices = [SoundpadCallers.Everyone, SoundpadCallers.Admins], Parent = "soundpad.enabled" },
@@ -166,7 +175,7 @@ internal static class ServerSettings
 }
 
 internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSettingsStore server, ICoinStore coins, ISoundpadStore soundpad, IMembershipStore members,
-    IServerRulesStore rules, EsportsSetup setup, ILogger<ServerSettingsHandlers> logger) :
+    IServerRulesStore rules, ILookStore looks, EsportsSetup setup, ILogger<ServerSettingsHandlers> logger) :
     IQueryHandler<GetServerSettingsQuery, IReadOnlyList<ServerSetting>>, ICommandHandler<SaveServerSettingsCommand, IReadOnlyList<ServerSetting>>
 {
     public async Task<Result<IReadOnlyList<ServerSetting>>> Handle(GetServerSettingsQuery query, CancellationToken cancellationToken) =>
@@ -201,6 +210,8 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
             await sender.Send(new SaveMembershipSettingsCommand(command.GuildId, after.Members.LeaderboardRegularsOnly, after.Members.RegularsFirst), cancellationToken);
         if (after.Rules != before.Rules)
             await rules.SaveAsync(after.Rules, cancellationToken);
+        if (after.Looks != before.Looks)
+            await looks.SaveSettingsAsync(after.Looks, cancellationToken);
         foreach (var (setting, old, value) in valid)
             LogChanged(logger, setting.Key, old, value, command.UserId, command.GuildId);
         return Result.Success<IReadOnlyList<ServerSetting>>(Describe(await LoadAsync(command.GuildId, command.DefaultTimeZone, cancellationToken), command.DefaultTimeZone));
@@ -208,7 +219,8 @@ internal sealed partial class ServerSettingsHandlers(ISender sender, IGuildSetti
 
     private async Task<ServerSettings.Saved> LoadAsync(ulong guildId, string timeZone, CancellationToken cancellationToken) =>
         new(await server.GetAsync(guildId, cancellationToken) ?? new GuildSettings(guildId, 0, timeZone), await coins.GetSettingsAsync(guildId, cancellationToken),
-            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken), await rules.GetAsync(guildId, cancellationToken), setup);
+            await soundpad.GetSettingsAsync(guildId, cancellationToken), await members.GetSettingsAsync(guildId, cancellationToken), await rules.GetAsync(guildId, cancellationToken),
+            await looks.GetSettingsAsync(guildId, cancellationToken), setup);
 
     private static int Position(ServerSettings.Definition setting) => ServerSettings.All.TakeWhile(item => item != setting).Count();
 

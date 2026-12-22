@@ -2305,6 +2305,115 @@
   <data name="App_Coin_PenaltyGiven" xml:space="preserve"><value>{0}: забрано монет — {1}.</value></data>
   <data name="App_Coin_PenaltyCapped" xml:space="preserve"><value>Это всё, что было.</value></data>
   <data name="App_Coin_PenaltyNotPosted" xml:space="preserve"><value>В Discord не опубликовано.</value></data>
+  <data name="App_Look_frame_gold" xml:space="preserve"><value>Золотой ободок</value></data>
+  <data name="App_Look_frame_laurel" xml:space="preserve"><value>Лавровый венок</value></data>
+  <data name="App_Look_frame_pixel" xml:space="preserve"><value>Пиксели</value></data>
+  <data name="App_Look_frame_stitch" xml:space="preserve"><value>Шов</value></data>
+  <data name="App_Look_frame_glow" xml:space="preserve"><value>Сияние</value></data>
+  <data name="App_Look_frame_spectrum" xml:space="preserve"><value>Спектр</value></data>
+  <data name="App_Look_frame_fire" xml:space="preserve"><value>Пиксельный огонь</value></data>
+  <data name="App_Look_frame_orbit" xml:space="preserve"><value>Орбита</value></data>
+  <data name="App_Look_badge_crown" xml:space="preserve"><value>Корона</value></data>
+  <data name="App_Look_badge_star" xml:space="preserve"><value>Звезда</value></data>
+  <data name="App_Look_badge_flame" xml:space="preserve"><value>Пламя</value></data>
+  <data name="App_Look_badge_bolt" xml:space="preserve"><value>Молния</value></data>
+  <data name="App_Look_badge_heart" xml:space="preserve"><value>Сердце</value></data>
+  <data name="App_Look_badge_gem" xml:space="preserve"><value>Самоцвет</value></data>
+  <data name="App_Look_badge_moon" xml:space="preserve"><value>Луна</value></data>
+  <data name="App_Look_badge_skull" xml:space="preserve"><value>Череп</value></data>
+  <data name="App_Look_badge_paw" xml:space="preserve"><value>Лапка</value></data>
+  <data name="App_Look_badge_clover" xml:space="preserve"><value>Клевер</value></data>
+  <data name="App_Look_name_sunset" xml:space="preserve"><value>Закат</value></data>
+  <data name="App_Look_name_ocean" xml:space="preserve"><value>Океан</value></data>
+  <data name="App_Look_name_orchid" xml:space="preserve"><value>Орхидея</value></data>
+  <data name="App_Look_name_meadow" xml:space="preserve"><value>Луг</value></data>
+  <data name="App_Look_name_shine" xml:space="preserve"><value>Блеск</value></data>
+  <data name="App_Look_effect_snow" xml:space="preserve"><value>Снег</value></data>
+  <data name="App_Look_effect_stars" xml:space="preserve"><value>Звёзды</value></data>
+  <data name="App_Look_effect_embers" xml:space="preserve"><value>Угольки</value></data>
+  <data name="App_Look_effect_grid" xml:space="preserve"><value>Неоновая сетка</value></data>
+  <data name="App_Look_effect_waves" xml:space="preserve"><value>Волны</value></data>
+  <data name="App_Looks_Off" xml:space="preserve"><value>Сейчас на этом сервере нельзя арендовать украшения.</value></data>
+  <data name="App_Looks_NotThere" xml:space="preserve"><value>Этого украшения уже нет в магазине.</value></data>
+  <data name="App_Looks_Already" xml:space="preserve"><value>Это украшение у вас уже есть.</value></data>
+  <data name="App_Looks_TooPoor" xml:space="preserve"><value>Вам не хватает монет на неделю.</value></data>
+  <data name="App_Looks_Ended" xml:space="preserve"><value>Этого украшения у вас уже нет.</value></data>
+  <data name="App_Looks_HasIt" xml:space="preserve"><value>У этого участника уже есть такое украшение.</value></data>
+  <data name="App_Looks_Tab" xml:space="preserve"><value>Украшения</value></data>
+  <data name="App_Looks_Lead" xml:space="preserve"><value>Украсьте своё фото, имя и мини-профиль. Нажмите, чтобы примерить: платите только когда арендуете.</value></data>
+  <data name="App_Looks_Preview" xml:space="preserve"><value>Как вас видят другие</value></data>
+  <data name="App_Looks_Kind_frame" xml:space="preserve"><value>Рамки для фото</value></data>
+  <data name="App_Looks_Kind_frame_Hint" xml:space="preserve"><value>Вокруг вашего фото на всём сайте</value></data>
+  <data name="App_Looks_Kind_badge" xml:space="preserve"><value>Значки</value></data>
+  <data name="App_Looks_Kind_badge_Hint" xml:space="preserve"><value>Рядом с вашим именем</value></data>
+  <data name="App_Looks_Kind_name" xml:space="preserve"><value>Стили имени</value></data>
+  <data name="App_Looks_Kind_name_Hint" xml:space="preserve"><value>Цвета вашего имени</value></data>
+  <data name="App_Looks_Kind_effect" xml:space="preserve"><value>Эффекты карточки</value></data>
+  <data name="App_Looks_Kind_effect_Hint" xml:space="preserve"><value>За вашим мини-профилем и профилем</value></data>
+  <data name="App_Looks_AWeek" xml:space="preserve"><value>{0} в неделю</value></data>
+  <data name="App_Looks_FreeForYou" xml:space="preserve"><value>Для вас бесплатно</value></data>
+  <data name="App_Looks_Free" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="App_Looks_AdminsFree" xml:space="preserve"><value>Вы администратор, поэтому для вас всё это бесплатно.</value></data>
+  <data name="App_Looks_Moving" xml:space="preserve"><value>Движется</value></data>
+  <data name="App_Looks_Worn" xml:space="preserve"><value>Надето</value></data>
+  <data name="App_Looks_Yours" xml:space="preserve"><value>Ваше</value></data>
+  <data name="App_Looks_Rent" xml:space="preserve"><value>Арендовать за {0}</value></data>
+  <data name="App_Looks_TakeFree" xml:space="preserve"><value>Надеть бесплатно</value></data>
+  <data name="App_Looks_Rented" xml:space="preserve"><value>{0}: теперь это ваше.</value></data>
+  <data name="App_Looks_PutOn" xml:space="preserve"><value>Надеть</value></data>
+  <data name="App_Looks_TakeOff" xml:space="preserve"><value>Снять</value></data>
+  <data name="App_Looks_Renews" xml:space="preserve"><value>Продлевать каждую неделю</value></data>
+  <data name="App_Looks_RenewsOn" xml:space="preserve"><value>Следующая неделя будет оплачена {0}.</value></data>
+  <data name="App_Looks_RenewsFree" xml:space="preserve"><value>С {0} продлится бесплатно.</value></data>
+  <data name="App_Looks_EndsOn" xml:space="preserve"><value>Закончится {0}.</value></data>
+  <data name="App_Looks_ForGood" xml:space="preserve"><value>Ваше навсегда.</value></data>
+  <data name="App_Looks_Present" xml:space="preserve"><value>Подарок от {0}.</value></data>
+  <data name="App_Looks_Missing" xml:space="preserve"><value>Не хватает: {0}.</value></data>
+  <data name="App_Looks_StopTrying" xml:space="preserve"><value>Закончить примерку</value></data>
+  <data name="App_Looks_Others" xml:space="preserve"><value>Украшения других людей</value></data>
+  <data name="App_Looks_OthersHint" xml:space="preserve"><value>Рамки, значки и цвета, которые они арендовали</value></data>
+  <data name="App_Looks_OffAdmin" xml:space="preserve"><value>Включите их в настройках монет.</value></data>
+  <data name="App_Looks_OffTitle" xml:space="preserve"><value>Украшения выключены</value></data>
+  <data name="App_Looks_Manage" xml:space="preserve"><value>Каждое украшение</value></data>
+  <data name="App_Looks_ManageHint" xml:space="preserve"><value>Назначьте отдельную цену или скройте украшение из магазина. У кого оно есть, сохранит его до конца оплаченной недели. Изменения здесь сохраняются сразу.</value></data>
+  <data name="App_Looks_PriceOf" xml:space="preserve"><value>Цена «{0}» в неделю</value></data>
+  <data name="App_Looks_KindPrice" xml:space="preserve"><value>Как у вида</value></data>
+  <data name="App_Looks_InShop" xml:space="preserve"><value>«{0}» есть в магазине</value></data>
+  <data name="App_Looks_InShopShort" xml:space="preserve"><value>В магазине</value></data>
+  <data name="App_Looks_Saved" xml:space="preserve"><value>{0}: сохранено.</value></data>
+  <data name="App_Looks_Presents" xml:space="preserve"><value>Подарки</value></data>
+  <data name="App_Looks_PresentsHint" xml:space="preserve"><value>Подарите украшение, например как приз.</value></data>
+  <data name="App_Looks_Give" xml:space="preserve"><value>Сделать подарок</value></data>
+  <data name="App_Looks_GiveTo" xml:space="preserve"><value>Подарить: {0}</value></data>
+  <data name="App_Looks_GiveLook" xml:space="preserve"><value>Украшение</value></data>
+  <data name="App_Looks_GiveFor" xml:space="preserve"><value>На какое время</value></data>
+  <data name="App_Looks_Days_week" xml:space="preserve"><value>Неделя</value></data>
+  <data name="App_Looks_Days_month" xml:space="preserve"><value>Месяц</value></data>
+  <data name="App_Looks_Days_ever" xml:space="preserve"><value>Навсегда</value></data>
+  <data name="App_Looks_Given" xml:space="preserve"><value>{0}: подарок получен.</value></data>
+  <data name="App_Looks_TakeBack" xml:space="preserve"><value>Забрать назад</value></data>
+  <data name="App_Looks_TakeBackAsk" xml:space="preserve"><value>Забрать «{0}» назад?</value></data>
+  <data name="App_Looks_TakeBackBody" xml:space="preserve"><value>{0} больше не сможет это носить.</value></data>
+  <data name="App_Looks_TakenBack" xml:space="preserve"><value>Забрано назад.</value></data>
+  <data name="App_Looks_NoPresents" xml:space="preserve"><value>Подарков пока нет.</value></data>
+  <data name="App_Looks_Until" xml:space="preserve"><value>до {0}</value></data>
+  <data name="App_Coin_Kind_look" xml:space="preserve"><value>Украшение</value></data>
+  <data name="App_Coin_PenaltyWhere" xml:space="preserve"><value>Чтобы обжаловать штраф, участник открывает свои монеты и нажимает «Обжаловать» рядом со штрафом.</value></data>
+  <data name="App_Cfg_Looks" xml:space="preserve"><value>Украшения</value></data>
+  <data name="App_Cfg_coins_looks" xml:space="preserve"><value>Участники арендуют украшения</value></data>
+  <data name="App_Cfg_coins_looks_Hint" xml:space="preserve"><value>Рамки, значки, цвета имени и эффекты карточки на сайте с оплатой за неделю.</value></data>
+  <data name="App_Cfg_coins_looksFree" xml:space="preserve"><value>Бесплатно для администраторов</value></data>
+  <data name="App_Cfg_coins_looksFree_Hint" xml:space="preserve"><value>Если выключить, взятое бесплатно закончится вместе со своей неделей.</value></data>
+  <data name="App_Cfg_coins_lookBadge" xml:space="preserve"><value>Цена значка</value></data>
+  <data name="App_Cfg_coins_lookBadge_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookName" xml:space="preserve"><value>Цена стиля имени</value></data>
+  <data name="App_Cfg_coins_lookName_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookFrame" xml:space="preserve"><value>Цена неподвижной рамки</value></data>
+  <data name="App_Cfg_coins_lookFrame_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookMoving" xml:space="preserve"><value>Цена движущейся рамки</value></data>
+  <data name="App_Cfg_coins_lookMoving_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookEffect" xml:space="preserve"><value>Цена эффекта карточки</value></data>
+  <data name="App_Cfg_coins_lookEffect_Hint" xml:space="preserve"><value>За неделю.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

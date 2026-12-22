@@ -26,7 +26,7 @@ Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture
 | **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, price alerts by DM and the queue of prices being refreshed. |
 | **Game features** | Dota 2 meta builds, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
 | **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, brackets and team pages. |
-| **Coins** | Earn coins for activity, rent roles, bet on esports series, penalties with appeals decided by vote, and a coin leaderboard. |
+| **Coins** | Earn coins for activity, rent roles, picture frames, badges, name colors and card effects, bet on esports series, penalties with appeals decided by vote, and a coin leaderboard. |
 | **Soundpad** | Call the bot into your voice channel and play short sounds paid with coins, from the dashboard or `/soundpad`; admins upload the sounds and set prices, limits and who may use it. |
 | **Members and admin** | Profiles with birthdays, member cards, a join queue with temporary members, regulars, activity stats with cleanup, logs, clips from Outplayed, and a developer page for the bot's owners. |
 

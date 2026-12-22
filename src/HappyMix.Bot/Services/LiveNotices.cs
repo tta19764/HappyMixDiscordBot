@@ -9,6 +9,7 @@ using HappyMix.Application.Abstractions.Polls;
 using HappyMix.Application.Clips;
 using HappyMix.Application.Coins;
 using HappyMix.Application.Events;
+using HappyMix.Application.Looks;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Soundpad;
 using HappyMix.Domain.Abstractions;
@@ -86,6 +87,21 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
             case AppealPenaltyCommand appeal:
                 hub.Refresh(appeal.GuildId, "coins");
                 hub.Refresh(appeal.GuildId, "polls");
+                break;
+            case RentLookCommand rent:
+                hub.Refresh(rent.GuildId, "looks");
+                break;
+            case ChangeLookCommand change:
+                hub.Refresh(change.GuildId, "looks");
+                break;
+            case TakeLookBackCommand taken:
+                hub.Refresh(taken.GuildId, "looks");
+                break;
+            case GiveLookCommand given:
+                hub.Refresh(given.GuildId, "looks");
+                if (given.UserId != given.By)
+                    await notices.AddAsync(given.GuildId, given.UserId, "LookGiven", ["App_Look_" + given.LookId.Replace('-', '_')], $"/coins/{given.GuildId}?tab=looks",
+                        $"look-given:{Guid.NewGuid()}", cancellationToken);
                 break;
             case PlaySoundCommand played:
                 hub.Refresh(played.GuildId, "soundpad");

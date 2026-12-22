@@ -10,6 +10,7 @@ import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
 import { cardPicture, colorClass, has, parts } from './card';
 
@@ -41,7 +42,9 @@ export function CardView({ card, still, cover }: { card: MemberCard; still?: boo
           url={avatarUrl}
           className="relative -mt-8 size-16 text-heading ring-4 ring-surface"
         />
-        <p className="mt-2 text-heading font-semibold wrap-anywhere">{name}</p>
+        <p className="mt-2 text-heading font-semibold wrap-anywhere">
+          <PersonName id={card.userId} wrap />
+        </p>
         {card.about && <p className="mt-0.5 text-small text-text-muted wrap-anywhere">{card.about}</p>}
         <Badges card={card} className="mt-2.5" />
         <NowLines card={card} className="mt-3 border-t border-border pt-3" />

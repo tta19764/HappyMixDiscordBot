@@ -2,7 +2,9 @@ using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Notifications;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Looks;
 using HappyMix.Application.Home;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -15,7 +17,11 @@ namespace HappyMix.Api.Controllers;
 /// <param name="TimeZone">The server's time zone, like Europe/Kyiv: times on the page are in it.</param>
 public sealed record ServerDetails(ulong Id, string Name, string? IconUrl, int MemberCount, bool Administrator, bool CanModerate, string TimeZone);
 
-public sealed record Person(ulong Id, string Name, string? AvatarUrl);
+/// <param name="Looks">What they wear; null when nothing.</param>
+public sealed record Person(ulong Id, string Name, string? AvatarUrl, WornLooks? Looks);
+
+/// <summary>Ids of the looks rented for coins.</summary>
+public sealed record WornLooks(string? Frame, string? Badge, string? Name, string? Effect);
 
 /// <summary>A line in the bell, already in the reader's language. <see cref="Kind"/> picks its icon.</summary>
 public sealed record Notice(long Id, string Kind, string Text, string? Url, DateTimeOffset At, bool Unread);
@@ -50,9 +56,18 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
 
     /// <summary>Names and pictures of the server's members, for every place that has only an id.</summary>
     [HttpGet("people", Name = "getPeople")]
-    public async Task<ActionResult<IReadOnlyList<Person>>> People(ulong guildId, CancellationToken cancellationToken) =>
-        Ok((await discord.PeopleAsync(guildId, cancellationToken)).Values.Where(person => person.InServer)
-            .Select(person => new Person(person.Id, person.Name, person.AvatarUrl)).ToArray());
+    public async Task<ActionResult<IReadOnlyList<Person>>> People(ulong guildId, CancellationToken cancellationToken)
+    {
+        var worn = (await sender.Send(new GetWornLooksQuery(guildId), cancellationToken)).Value;
+        return Ok((await discord.PeopleAsync(guildId, cancellationToken)).Values.Where(person => person.InServer)
+            .Select(person => new Person(person.Id, person.Name, person.AvatarUrl, worn.TryGetValue(person.Id, out var looks) ? Worn(looks) : null)).ToArray());
+    }
+
+    private static WornLooks Worn(IReadOnlyList<Look> looks)
+    {
+        string? Of(LookKind kind) => looks.FirstOrDefault(look => look.Kind == kind)?.Id;
+        return new WornLooks(Of(LookKind.Frame), Of(LookKind.Badge), Of(LookKind.Name), Of(LookKind.Effect));
+    }
 
     [HttpGet("navigation", Name = "getNavigation")]
     public async Task<ActionResult<NavigationCounts>> Navigation(ulong guildId, CancellationToken cancellationToken) =>
@@ -86,5 +101,5 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
     /// <summary>Dates are kept as yyyy-MM-dd and titles as text keys.</summary>
     private object Argument(string value) =>
         DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ? day.ToString("d MMMM", CultureInfo.CurrentCulture)
-            : value.StartsWith("Title_", StringComparison.Ordinal) ? Host.Translate(value) : value;
+            : value.StartsWith("Title_", StringComparison.Ordinal) || value.StartsWith("App_Look_", StringComparison.Ordinal) ? Host.Translate(value) : value;
 }

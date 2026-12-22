@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { createContext, type ReactNode, use, useMemo } from 'react';
+import { createContext, type ReactNode, use, useCallback, useMemo } from 'react';
 import type { Person, ServerDetails, Session } from '@/api/generated';
 import { type ServerQueries, serverQueries } from '@/api/queries';
 import { type Format, useFormatIn } from '@/lib/format';
 import { useText } from '@/lib/useText';
+import { useOthersLooks, Worn } from '@/looks/worn';
 
 interface ServerValue {
   server: ServerDetails;
@@ -35,11 +36,20 @@ export function ServerProvider({
       session,
       queries,
       format,
-      person: (id) => people?.get(id) ?? { id, name: people ? t('SomeoneWhoLeft') : '…', avatarUrl: null },
+      person: (id) => people?.get(id) ?? { id, name: people ? t('SomeoneWhoLeft') : '…', avatarUrl: null, looks: null },
     }),
     [server, session, queries, format, people, t],
   );
-  return <Context value={value}>{children}</Context>;
+  const others = useOthersLooks();
+  const worn = useCallback(
+    (id: string) => (others || id === session.userId ? (people?.get(id)?.looks ?? null) : null),
+    [people, others, session.userId],
+  );
+  return (
+    <Context value={value}>
+      <Worn value={worn}>{children}</Worn>
+    </Context>
+  );
 }
 
 export function useServer() {

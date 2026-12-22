@@ -1194,6 +1194,64 @@ export type LogPeriod = 'hour' | 'day' | 'week' | 'all';
 
 export type LogSeverity = 'trace' | 'debug' | 'information' | 'warning' | 'error' | 'critical';
 
+export type LookChange = {
+    renews: boolean;
+    worn: boolean;
+};
+
+export type LookInput = {
+    lookId: string;
+};
+
+export type LookKind = 'frame' | 'badge' | 'name' | 'effect';
+
+export type LookOnSale = {
+    id: string;
+    kind: LookKind;
+    moving: boolean;
+    price: null | number;
+    hidden: boolean;
+};
+
+export type LookPresent = {
+    id: number;
+    userId: string;
+    lookId: string;
+    by: string;
+    until: null | string;
+};
+
+export type LookPresentInput = {
+    userId: string;
+    lookId: string;
+    days: null | number;
+};
+
+export type LookPriceInput = {
+    price: null | number;
+    hidden: boolean;
+};
+
+export type LooksForAdmins = {
+    looks: Array<LookOnSale>;
+    presents: Array<LookPresent>;
+};
+
+export type LooksPage = {
+    enabled: boolean;
+    free: boolean;
+    balance: number;
+    looks: Array<LookTile>;
+};
+
+export type LookTile = {
+    id: string;
+    kind: LookKind;
+    moving: boolean;
+    price: number;
+    mine: null | MyLook;
+};
+
 export type MediaMatch = {
     title: string;
     kind: string;
@@ -1463,6 +1521,14 @@ export type MyGameMark = {
     preference: GamePreference;
 };
 
+export type MyLook = {
+    id: number;
+    paidUntil: null | string;
+    renews: boolean;
+    worn: boolean;
+    givenBy: null | string;
+};
+
 export type MyPlay = {
     sharing: PlaySharing;
     steamVerified: boolean;
@@ -1692,6 +1758,7 @@ export type Person = {
     id: string;
     name: string;
     avatarUrl: null | string;
+    looks: null | WornLooks;
 };
 
 export type PersonalEpisodeMode = 'bell' | 'dmAndBell' | 'off';
@@ -2494,6 +2561,13 @@ export type WorkInput = {
     days: Array<DayOfWeek>;
     start: string;
     end: string;
+};
+
+export type WornLooks = {
+    frame: null | string;
+    badge: null | string;
+    name: null | string;
+    effect: null | string;
 };
 
 export type GetAccountLinksData = {
@@ -5893,6 +5967,264 @@ export type GetLogFileResponses = {
      * OK
      */
     200: unknown;
+};
+
+export type GetLooksData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks';
+};
+
+export type GetLooksErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLooksError = GetLooksErrors[keyof GetLooksErrors];
+
+export type GetLooksResponses = {
+    /**
+     * OK
+     */
+    200: LooksPage;
+};
+
+export type GetLooksResponse = GetLooksResponses[keyof GetLooksResponses];
+
+export type RentLookData = {
+    body: LookInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/rentals';
+};
+
+export type RentLookErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RentLookError = RentLookErrors[keyof RentLookErrors];
+
+export type RentLookResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ChangeLookData = {
+    body: LookChange;
+    path: {
+        guildId: string;
+        rentalId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/rentals/{rentalId}';
+};
+
+export type ChangeLookErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ChangeLookError = ChangeLookErrors[keyof ChangeLookErrors];
+
+export type ChangeLookResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetLooksForAdminsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/manage';
+};
+
+export type GetLooksForAdminsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLooksForAdminsError = GetLooksForAdminsErrors[keyof GetLooksForAdminsErrors];
+
+export type GetLooksForAdminsResponses = {
+    /**
+     * OK
+     */
+    200: LooksForAdmins;
+};
+
+export type GetLooksForAdminsResponse = GetLooksForAdminsResponses[keyof GetLooksForAdminsResponses];
+
+export type SetLookPriceData = {
+    body: LookPriceInput;
+    path: {
+        guildId: string;
+        lookId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/manage/{lookId}';
+};
+
+export type SetLookPriceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetLookPriceError = SetLookPriceErrors[keyof SetLookPriceErrors];
+
+export type SetLookPriceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GiveLookData = {
+    body: LookPresentInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/presents';
+};
+
+export type GiveLookErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GiveLookError = GiveLookErrors[keyof GiveLookErrors];
+
+export type GiveLookResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type TakeLookBackData = {
+    body?: never;
+    path: {
+        guildId: string;
+        rentalId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/looks/presents/{rentalId}';
+};
+
+export type TakeLookBackErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type TakeLookBackError = TakeLookBackErrors[keyof TakeLookBackErrors];
+
+export type TakeLookBackResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
 };
 
 export type GetMemberCardData = {

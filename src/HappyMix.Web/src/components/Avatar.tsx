@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { cn } from '@/lib/cn';
+import { Frame } from '@/looks/Frame';
+import { useWorn } from '@/looks/worn';
 
 const colors = ['bg-c-sky', 'bg-c-pink', 'bg-c-amber', 'bg-c-coral', 'bg-c-mint', 'bg-c-violet'];
 
@@ -19,7 +21,10 @@ const initials = (name: string) =>
     .join('')
     .toLocaleUpperCase() || '?';
 
-/** A picture, or initials on a colour when there is none or it doesn't load. The name is always next to it as text. */
+/**
+ * A picture, or initials on a colour when there is none or it doesn't load, in the frame the person rented. The name is
+ * always next to it as text.
+ */
 export function Avatar({
   id,
   name,
@@ -31,8 +36,19 @@ export function Avatar({
   url?: string | null;
   className?: string;
 }) {
+  const frame = useWorn(id)?.frame;
+  if (!frame) return <Picture id={id} name={name} url={url} className={cn('size-8', className)} />;
+  return (
+    <span className={cn('relative inline-block size-8 shrink-0 rounded-full', className)}>
+      <Picture id={id} name={name} url={url} className="size-full text-[length:inherit]" />
+      <Frame look={frame} />
+    </span>
+  );
+}
+
+function Picture({ id, name, url, className }: { id: string; name: string; url?: string | null; className: string }) {
   const [broken, setBroken] = useState(false);
-  const shape = cn('size-8 shrink-0 rounded-full', className);
+  const shape = cn('shrink-0 rounded-full', className);
   if (url && !broken)
     return (
       <img src={url} alt="" loading="lazy" className={cn(shape, 'object-cover')} onError={() => setBroken(true)} />
@@ -40,7 +56,7 @@ export function Avatar({
   return (
     <span
       aria-hidden="true"
-      className={cn(shape, colorOf(id), 'grid place-items-center text-caption font-semibold text-bg')}
+      className={cn('grid place-items-center text-caption font-semibold text-bg', colorOf(id), shape)}
     >
       {initials(name)}
     </span>

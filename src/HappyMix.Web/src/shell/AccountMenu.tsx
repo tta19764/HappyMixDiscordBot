@@ -10,6 +10,7 @@ import { type Language, languages, switchTexts } from '@/lib/i18n';
 import { postForm } from '@/lib/postForm';
 import { type Scheme, schemes, setTheme, useTheme } from '@/lib/theme';
 import { useText } from '@/lib/useText';
+import { showOthersLooks, useOthersLooks } from '@/looks/worn';
 import { editMyCard } from '@/people/PersonCard';
 import { useServer } from './ServerContext';
 import { ThemeSwatch } from './ThemeSwatch';
@@ -43,6 +44,7 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
   const theme = useTheme();
   const schemeName = useSchemeName();
   const language = useLanguage();
+  const others = useOthersLooks();
   const { server, session } = useServer();
   return (
     <Menu.Root>
@@ -82,6 +84,21 @@ export function AccountMenu({ trigger, side = 'top' }: { trigger: ReactElement; 
                 </div>
               ))}
             </Menu.RadioGroup>
+            <Menu.CheckboxItem
+              checked={others}
+              onCheckedChange={showOthersLooks}
+              closeOnClick={false}
+              className={cn(menuItem, 'mt-1.5')}
+            >
+              <Icon name="star" className="mx-2" />
+              <span className="flex-1">
+                {t('Looks_Others')}
+                <span className="block text-caption text-text-subtle">{t('Looks_OthersHint')}</span>
+              </span>
+              <Menu.CheckboxItemIndicator>
+                <Icon name="check" className="size-4" />
+              </Menu.CheckboxItemIndicator>
+            </Menu.CheckboxItem>
             <Menu.Separator className="my-1.5 h-px bg-border" />
             <Menu.RadioGroup value={t.language} onValueChange={(value: Language) => language.mutate(value)}>
               <Menu.GroupLabel className={menuLabel}>{t('Language')}</Menu.GroupLabel>

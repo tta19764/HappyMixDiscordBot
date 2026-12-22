@@ -15,6 +15,7 @@ import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { titleKeys } from '@/people/CardView';
 import { PersonButton } from '@/people/PersonCard';
 import { Loaded, Segments } from '@/plan/parts';
@@ -156,7 +157,7 @@ function Leader({
               className="size-11 max-sm:hidden"
             />
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-semibold">{person(leader.userId).name}</span>
+              <PersonName id={leader.userId} className="font-semibold" />
               <span className="block truncate text-small text-text-muted">
                 {score(kind, leader.score, leader.matches)}
                 {leader.game && ` · ${leader.game}`}
@@ -251,11 +252,13 @@ function Rank({
         <Avatar id={rank.userId} name={name} url={avatarUrl} />
         <span className="min-w-0 flex-1 space-y-1.5">
           <span className="flex items-baseline gap-3">
-            <span className="min-w-0 flex-1 truncate font-medium group-hover/person:underline">
-              {name}
-              {me && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
-              {rank.game && <span className="font-normal text-text-subtle"> · {rank.game}</span>}
-            </span>
+            <PersonName id={rank.userId} className="flex-1 font-medium group-hover/person:underline">
+              {(me || rank.game) && (
+                <span className="font-normal text-text-subtle">
+                  {[me && `(${t('Plan_You')})`, rank.game && `· ${rank.game}`].filter(Boolean).join(' ')}
+                </span>
+              )}
+            </PersonName>
             <span className="shrink-0 text-small text-text-muted tabular-nums">
               {score(kind, rank.score, rank.matches)}
             </span>
@@ -314,7 +317,7 @@ function TopGames({ games }: { games: LeaderboardGame[] }) {
 /** Who got the titles in the last weeks. */
 function Winners({ view }: { view: LeaderboardView }) {
   const t = useText();
-  const { person, format } = useServer();
+  const { format } = useServer();
   const score = useScore();
   return (
     <Block title={t('Rank_Winners')}>
@@ -330,7 +333,7 @@ function Winners({ view }: { view: LeaderboardView }) {
                   <Icon name={boardIcons[title.kind]} className="size-4.5 text-text-subtle" />
                   <span className="sr-only">{t(titleOf(title.kind, true))}: </span>
                   <PersonButton id={title.userId} className="flex-1 truncate font-medium hover:underline">
-                    {person(title.userId).name}
+                    <PersonName id={title.userId} />
                   </PersonButton>
                   <span className="text-text-muted tabular-nums">{score(title.kind, title.value)}</span>
                 </li>

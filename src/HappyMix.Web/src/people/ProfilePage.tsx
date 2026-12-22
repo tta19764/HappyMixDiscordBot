@@ -16,6 +16,8 @@ import { YoursStrip } from '@/home/YoursStrip';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { Dressed } from '@/looks/Dressed';
+import { PersonName } from '@/looks/PersonName';
 import { Loaded, useChange } from '@/plan/parts';
 import { boardIcons, useScore } from '@/server/ranking';
 import { useServer } from '@/shell/ServerContext';
@@ -103,50 +105,54 @@ function Head({ card }: { card: MemberCard }) {
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
     <Card className="page-in mb-5 overflow-hidden">
-      <div
-        className={cn(
-          colorClass[card.color ?? ''] ?? colorOf(card.userId),
-          picture ? 'aspect-3/1 max-h-64 w-full' : 'h-20 md:h-28',
-        )}
-      >
-        {picture && <img src={picture} alt="" className="size-full object-cover" />}
-      </div>
-      <div className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-4 md:px-6 md:pb-5">
-        <Avatar
-          id={card.userId}
-          name={name}
-          url={avatarUrl}
-          className="relative -mt-10 size-20 text-display ring-4 ring-surface md:-mt-12 md:size-28"
-        />
-        <div className="min-w-0 flex-1 basis-60 pt-3">
-          <h1 className="text-[1.375rem]/8 font-semibold wrap-anywhere md:text-[1.75rem]/9">{name}</h1>
-          {card.about && <p className="text-text-muted wrap-anywhere">{card.about}</p>}
-          <Badges card={card} className="mt-2" />
-          {hidden.length > 0 && (
-            <p className="mt-2 text-small text-text-subtle">
-              {t('Prof_Hidden', format.list(hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase())))}
-            </p>
+      <Dressed id={card.userId}>
+        <div
+          className={cn(
+            colorClass[card.color ?? ''] ?? colorOf(card.userId),
+            picture ? 'aspect-3/1 max-h-64 w-full' : 'h-20 md:h-28',
           )}
+        >
+          {picture && <img src={picture} alt="" className="size-full object-cover" />}
         </div>
-        <div className="flex gap-2 max-md:w-full">
-          {card.mine && (
-            <Button onClick={editMyCard} className="max-md:flex-1">
-              <Icon name="pencil" />
-              {t('Prof_Edit')}
-            </Button>
-          )}
-          {server.administrator && (
-            <LinkButton
-              href={`/app/servers/${server.id}/settings/members/${card.userId}`}
-              aria-label={t('Mem_Everything')}
-              title={t('Mem_Everything')}
-              className="px-3"
-            >
-              <Icon name="admin" />
-            </LinkButton>
-          )}
+        <div className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-4 md:px-6 md:pb-5">
+          <Avatar
+            id={card.userId}
+            name={name}
+            url={avatarUrl}
+            className="relative -mt-10 size-20 text-display ring-4 ring-surface md:-mt-12 md:size-28"
+          />
+          <div className="min-w-0 flex-1 basis-60 pt-3">
+            <h1 className="text-[1.375rem]/8 font-semibold wrap-anywhere md:text-[1.75rem]/9">
+              <PersonName id={card.userId} wrap />
+            </h1>
+            {card.about && <p className="text-text-muted wrap-anywhere">{card.about}</p>}
+            <Badges card={card} className="mt-2" />
+            {hidden.length > 0 && (
+              <p className="mt-2 text-small text-text-subtle">
+                {t('Prof_Hidden', format.list(hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase())))}
+              </p>
+            )}
+          </div>
+          <div className="flex gap-2 max-md:w-full">
+            {card.mine && (
+              <Button onClick={editMyCard} className="max-md:flex-1">
+                <Icon name="pencil" />
+                {t('Prof_Edit')}
+              </Button>
+            )}
+            {server.administrator && (
+              <LinkButton
+                href={`/app/servers/${server.id}/settings/members/${card.userId}`}
+                aria-label={t('Mem_Everything')}
+                title={t('Mem_Everything')}
+                className="px-3"
+              >
+                <Icon name="admin" />
+              </LinkButton>
+            )}
+          </div>
         </div>
-      </div>
+      </Dressed>
     </Card>
   );
 }

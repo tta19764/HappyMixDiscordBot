@@ -1,6 +1,6 @@
 # Looks rented with coins
 
-Status: a plan, 2026-12-22. Nothing is built yet.
+Status: built, 2026-12-22. It waits for review.
 
 Members rent decorations for their picture, name and mini profile with the coins they earn. Everyone on the server sees them on the site. Discord itself doesn't change: bots can't add frames or badges there.
 
@@ -46,9 +46,8 @@ In Settings > Coins, under a heading **Looks**:
 3. **Shop and settings.** The Looks tab, the settings, giving a look away.
 4. **Tests.** Paying, renewing, running out, free for administrators, a hidden look, two servers apart, reduced motion.
 
-The Coins page is still the old one, so it is moved first; Looks is then a tab on it.
+Someone can have several looks of a kind and switch between them. When "Free for administrators" is turned off, what an administrator took for free ends with its week instead of starting to cost coins.
 
-## To decide
+## Still open
 
-- By the week (planned) or by the hour, like the rented roles.
 - Whether members may also buy a look for good, at about ten times the weekly price.

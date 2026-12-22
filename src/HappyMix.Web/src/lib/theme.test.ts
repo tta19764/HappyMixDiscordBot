@@ -49,6 +49,18 @@ describe('colour schemes', () => {
       .map(([ink, ground]) => ({ ink, ground, ratio: contrast(own[ink] ?? '', own[ground] ?? '') }))
       .filter(({ ratio }) => !(ratio >= 4.5));
     expect(poor).toEqual([]);
+    // Names in rented colors (looks.css mixes 70% of the color into the text color).
+    const mix = (name: string) => {
+      const part = (color: string, at: number) => Number.parseInt(color.slice(at, at + 2), 16);
+      const parts = [1, 3, 5].map((at) => part(own[`c-${name}`] ?? '', at) * 0.7 + part(own.text ?? '', at) * 0.3);
+      return `#${parts.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
+    };
+    const faint = ['sky', 'pink', 'amber', 'coral', 'mint', 'violet'].flatMap((name) =>
+      grounds
+        .map((ground) => ({ name, ground, ratio: contrast(mix(name), own[ground] ?? '') }))
+        .filter(({ ratio }) => ratio < 4.5),
+    );
+    expect(faint).toEqual([]);
     // The keyboard's focus ring needs less.
     for (const ground of ['bg', 'surface']) expect(contrast(own.focus ?? '', own[ground] ?? '')).toBeGreaterThan(3);
   });

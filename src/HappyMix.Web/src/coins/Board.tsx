@@ -5,6 +5,7 @@ import { Avatar } from '@/components/Avatar';
 import { Bar, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { Empty, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -59,7 +60,7 @@ function Places({ places }: { places: CoinPlace[] }) {
                   {index + 1}
                 </span>
                 <Avatar id={userId} name={name} url={avatarUrl} className="size-9" />
-                <span className="min-w-0 flex-1 truncate font-medium md:max-w-60">{name}</span>
+                <PersonName id={userId} className="flex-1 font-medium md:max-w-60" />
                 <span className="flex-1 max-md:hidden">
                   <Bar value={coins / most} />
                 </span>

@@ -13,19 +13,24 @@ import { PersonButton } from '@/people/PersonCard';
 import { PeoplePicker } from '@/plan/PeoplePicker';
 import { Empty, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { AppealBadge } from './parts';
+import { AppealBadge, refresh, useAppeal } from './parts';
 
 /** Everyone's penalties, for administrators. */
 export function Penalties() {
   const t = useText();
   const { server, queries, person, format } = useServer();
   const [giving, setGiving] = useState(false);
+  const { data: coins } = useQuery(queries.coins);
+  const appeal = useAppeal(coins?.appealDays ?? 0);
   return (
     <Loaded query={useQuery(queries.penalties)} skeleton="h-80">
       {({ channelId, penalties }) => (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-prose text-text-muted">{t('Coin_PenaltyLead')}</p>
+            <div className="max-w-prose">
+              <p className="text-text-muted">{t('Coin_PenaltyLead')}</p>
+              <p className="mt-1 text-small text-text-subtle">{t('Coin_PenaltyWhere')}</p>
+            </div>
             <Button variant="primary" onClick={() => setGiving(true)}>
               <Icon name="plus" />
               {t('Coin_PenaltyGive')}
@@ -60,6 +65,9 @@ export function Penalties() {
                         </span>
                       </span>
                       <AppealBadge state={line.appeal} />
+                      {line.appeal === 'possible' && (
+                        <Button onClick={() => appeal.ask(line)}>{t('Coin_Appeal')}</Button>
+                      )}
                       <b className="min-w-14 text-right font-semibold tabular-nums">{format.signed(line.amount)}</b>
                     </li>
                   );
@@ -67,6 +75,7 @@ export function Penalties() {
               </ul>
             </Card>
           )}
+          {appeal.dialog}
           {giving && <PenaltySheet close={() => setGiving(false)} />}
         </div>
       )}
@@ -85,7 +94,7 @@ function PenaltySheet({ close }: { close: () => void }) {
   const ready =
     userId !== undefined && Number.isInteger(coins) && coins > 0 && coins <= 1_000_000 && reason.trim() !== '';
   const give = useChange<void>({
-    refresh: [['coins'], ['home', 'yours'], ['navigation']],
+    refresh,
     send: async () => {
       const { data } = await givePenalty({
         path: { guildId: server.id },

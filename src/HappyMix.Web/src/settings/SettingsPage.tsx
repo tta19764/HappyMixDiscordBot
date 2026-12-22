@@ -22,6 +22,7 @@ import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Bans } from './Bans';
 import { OrderList, TeamList, TwitchList } from './GameLists';
+import { LooksForAdmins } from './LooksForAdmins';
 import { Shop } from './Shop';
 import {
   beforeSave,
@@ -194,6 +195,7 @@ export function Settings({
             <ul className="divide-y divide-border">
               {items.map((setting) => (
                 <li key={setting.key} className="py-3">
+                  {setting.key === 'coins.looks' && <h3 className="pt-1 pb-3 font-semibold">{t('Cfg_Looks')}</h3>}
                   <Row
                     page={page}
                     setting={setting}
@@ -204,7 +206,12 @@ export function Settings({
               ))}
             </ul>
             {section === 'esports' && !search.trim() && <PostWeek unsaved={changed.length > 0} />}
-            {section === 'coins' && !search.trim() && <Shop page={page} />}
+            {section === 'coins' && !search.trim() && (
+              <>
+                <LooksForAdmins values={values} />
+                <Shop page={page} />
+              </>
+            )}
             {section === 'soundpad' && !search.trim() && <Bans page={page} />}
             {more[section] && !search.trim() && (
               <AppLink

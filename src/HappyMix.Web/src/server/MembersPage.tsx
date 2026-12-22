@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { birthdayDate, InDays } from '@/people/Birthday';
 import { Badges, NowLines } from '@/people/CardView';
 import { profileHref } from '@/people/card';
@@ -154,10 +155,9 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
           )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">
-            {name}
-            {member.userId === session.userId && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
-          </span>
+          <PersonName id={member.userId} className="font-medium">
+            {member.userId === session.userId && <span className="text-text-subtle">({t('Plan_You')})</span>}
+          </PersonName>
           {presence && (
             <span className="block text-small text-text-subtle">{t(`Ppl_Presence_${member.presence}`)}</span>
           )}
@@ -343,7 +343,7 @@ function Birthdays() {
                     >
                       <Avatar id={userId} name={name} url={avatarUrl} className="size-10" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{name}</span>
+                        <PersonName id={userId} className="font-medium" />
                         <span className="block text-small text-text-subtle">
                           {format.dayMonth(birthdayDate(birthday))}
                         </span>

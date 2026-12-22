@@ -2,6 +2,7 @@ using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Coins;
+using HappyMix.Application.Looks;
 using HappyMix.Bot.Services;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -11,13 +12,13 @@ namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 5 minutes: pays each server's activity in coins, charges rented roles for their next hour (taking the role
-/// when the coins ran out), gives back rented roles that went missing, decides appeals, and pays out bets on finished
+/// when the coins ran out) and rented looks for their next week, gives back rented roles that went missing, decides appeals, and pays out bets on finished
 /// series. Each step runs on its own: one that fails is logged and the others still run (a failing appeal step once kept
 /// every bet from being paid).
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed partial class CoinsJob(ISender sender, ICoinStore store, DiscordSocketClient discord, NewcomerWatcher newcomers, CoinRoles roles,
-    DashboardNotices notices, PollMessages pollMessages, ILogger<CoinsJob> logger) : IJob
+    DashboardNotices notices, PollMessages pollMessages, LiveHub hub, ILogger<CoinsJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {
@@ -44,6 +45,16 @@ internal sealed partial class CoinsJob(ISender sender, ICoinStore store, Discord
                     $"rent-ended:{rental.Id}", cancel);
             }
             await roles.RepairAsync(await store.RentalsAsync(null, true, cancel));
+        });
+        await StepAsync("looks", async () =>
+        {
+            var ended = await sender.Send(new ChargeLooksCommand((guild, user) => discord.GetGuild(guild)?.GetUser(user)?.GuildPermissions.Administrator == true), cancel);
+            foreach (var look in ended.IsSuccess ? ended.Value : [])
+            {
+                hub.Refresh(look.GuildId, "looks");
+                await notices.AddAsync(look.GuildId, look.UserId, "LookEnded", ["App_Look_" + look.LookId.Replace('-', '_')], $"/coins/{look.GuildId}?tab=looks",
+                    $"look-ended:{look.Id}", cancel);
+            }
         });
         await StepAsync("appeals", async () =>
         {

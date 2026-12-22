@@ -1,14 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 import { PageHead, Tabs } from '@/admin/parts';
-import {
-  appealPenalty,
-  type CoinLine,
-  type CoinsPage as Coins,
-  rentRole,
-  type ShopShelf,
-  stopRental,
-} from '@/api/generated';
+import { type CoinLine, type CoinsPage as Coins, rentRole, type ShopShelf, stopRental } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
@@ -17,18 +10,19 @@ import { Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { lookText } from '@/looks/worn';
 import { Empty, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Bets } from './Bets';
 import { Board } from './Board';
+import { Looks } from './Looks';
 import { Penalties } from './Penalties';
-import { AppealBadge } from './parts';
-
-export const refresh = [['coins'], ['home', 'yours'], ['navigation']];
+import { AppealBadge, refresh, useAppeal } from './parts';
 
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Coin_Tab_mine'],
   ['shop', 'Coin_Tab_shop'],
+  ['looks', 'Looks_Tab'],
   ['bets', 'Coin_Tab_bets'],
   ['board', 'Coin_Tab_board'],
   ['penalties', 'Coin_Tab_penalties'],
@@ -77,6 +71,8 @@ export function CoinsPage({ tab }: { tab: string | undefined }) {
               />
               {open === 'shop' ? (
                 <Shop coins={coins} />
+              ) : open === 'looks' ? (
+                <Looks />
               ) : open === 'bets' ? (
                 <Bets bets={coins.bets} />
               ) : open === 'board' ? (
@@ -180,6 +176,7 @@ const icons: Record<string, IconName> = {
   rent: 'shield',
   penalty: 'close',
   'appeal-refund': 'check',
+  look: 'star',
   sound: 'sound',
   vote: 'votes',
   bet: 'trophy',
@@ -191,6 +188,7 @@ const kinds = {
   rent: 'Coin_Kind_rent',
   penalty: 'Coin_Kind_penalty',
   'appeal-refund': 'Coin_Kind_appealRefund',
+  look: 'Coin_Kind_look',
   sound: 'Coin_Kind_sound',
   vote: 'Coin_Kind_vote',
   bet: 'Coin_Kind_bet',
@@ -201,15 +199,9 @@ const step = 25;
 
 function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number }) {
   const t = useText();
-  const { server, format, person } = useServer();
+  const { format, person } = useServer();
   const [shown, setShown] = useState(step);
-  const [asked, setAsked] = useState<CoinLine>();
-  const appeal = useChange<CoinLine>({
-    refresh: [...refresh, ['plan', 'votes']],
-    send: ({ id }) => appealPenalty({ path: { guildId: server.id }, body: { entryId: id }, throwOnError: true }),
-    done: 'Coin_Appealed',
-    after: () => setAsked(undefined),
-  });
+  const appeal = useAppeal(appealDays);
   if (lines.length === 0) return <Empty title={t('Coin_NoHistory')} body={t('Coin_NoHistoryBody')} />;
   return (
     <Block title={t('Coin_History')}>
@@ -224,13 +216,17 @@ function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number 
                 {t(kinds[line.kind as keyof typeof kinds] ?? 'Coin_Kind_adjust')}
               </span>
               <span className="block text-small wrap-anywhere text-text-subtle">
-                {[line.note, line.by && t('Coin_By', person(line.by).name), format.ago(line.at)]
+                {[
+                  line.kind === 'look' && line.note ? t(lookText(line.note)) : line.note,
+                  line.by && t('Coin_By', person(line.by).name),
+                  format.ago(line.at),
+                ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>
             </span>
             <AppealBadge state={line.appeal} />
-            {line.appeal === 'possible' && <Button onClick={() => setAsked(line)}>{t('Coin_Appeal')}</Button>}
+            {line.appeal === 'possible' && <Button onClick={() => appeal.ask(line)}>{t('Coin_Appeal')}</Button>}
             <b
               className={cn(
                 'min-w-14 text-right font-semibold tabular-nums',
@@ -247,20 +243,7 @@ function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number 
           {t('Mg_More')}
         </Button>
       )}
-      {asked && (
-        <Confirm
-          open
-          close={() => setAsked(undefined)}
-          title={t('Coin_AppealAsk')}
-          action={t('Coin_Appeal')}
-          busy={appeal.isPending}
-          onConfirm={() => appeal.mutate(asked)}
-        >
-          <p>{t('Coin_AppealBody')}</p>
-          <p>{t('Coin_AppealRisk', t.count('Coins', -asked.amount))}</p>
-          <p className="text-small">{t('Coin_AppealOnce', appealDays)}</p>
-        </Confirm>
-      )}
+      {appeal.dialog}
     </Block>
   );
 }

@@ -1,6 +1,7 @@
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Watch;
@@ -102,6 +103,21 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 await coins.AddAsync(Guild, person, 100 + random.Next(1500), "activity", null, null, now.AddDays(-2), false, stoppingToken);
             await coins.TakeUpToAsync(Guild, P(7), 150, "penalty", "Spamming #general", P(0), now.AddDays(-1), stoppingToken);
         }
+
+        // A penalty of the signed-in person's own, to try an appeal.
+        if ((await coins.HistoryAsync(Guild, P(0), "penalty", 1, stoppingToken)).Count == 0)
+            await coins.TakeUpToAsync(Guild, P(0), 40, "penalty", "Late for the Friday stack", P(4), now.AddHours(-5), stoppingToken);
+
+        // Looks that some of them wear, as presents.
+        var looks = services.GetRequiredService<ILookStore>();
+        if ((await looks.ListAsync(Guild, stoppingToken)).Count == 0)
+            foreach (var (person, look) in new[]
+                     {
+                         (1, "frame-fire"), (1, "name-orchid"), (1, "badge-flame"), (1, "effect-embers"), (2, "frame-laurel"), (2, "badge-crown"), (3, "frame-pixel"),
+                         (3, "badge-skull"), (4, "frame-glow"), (4, "name-sunset"), (4, "effect-stars"), (5, "frame-orbit"), (5, "name-ocean"), (6, "frame-gold"),
+                         (6, "badge-clover"), (8, "frame-spectrum"), (8, "badge-moon"), (9, "name-shine"), (9, "badge-bolt"), (9, "effect-grid")
+                     })
+                await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
 
         // League of Legends: Riot accounts (answered by PreviewRiot), a LoL group, and Dota 2 with LoL on the Dota squad, so a
         // group with both games shows the game switch. Sharing is turned on first, so linking fetches each card.

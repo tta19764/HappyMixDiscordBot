@@ -123,7 +123,7 @@ export function newAddress(href: string) {
       if (value) next.set(key, value);
     return `/app/servers/${server}/clips${view}${next.size > 0 ? `?${next}` : ''}`;
   }
-  const coins = /^\/coins\/(\d+)\/?(?:\?(?:.*&)?tab=(shop|board|bets|penalties)\b.*|[?#].*)?$/.exec(href);
+  const coins = /^\/coins\/(\d+)\/?(?:\?(?:.*&)?tab=(shop|looks|board|bets|penalties)\b.*|[?#].*)?$/.exec(href);
   if (coins) return `/app/servers/${coins[1]}/coins${coins[2] ? `/${coins[2]}` : ''}`;
   const soundpad = /^\/soundpad\/(\d+)\/?(?:[?#].*)?$/.exec(href);
   if (soundpad) return `/app/servers/${soundpad[1]}/soundpad`;

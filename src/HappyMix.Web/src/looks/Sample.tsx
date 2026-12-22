@@ -1,0 +1,31 @@
+import type { LookKind } from '@/api/generated';
+import { Avatar } from '@/components/Avatar';
+import { useServer } from '@/shell/ServerContext';
+import { BadgeIcon } from './BadgeIcon';
+import { Effect } from './Dressed';
+import { PersonName } from './PersonName';
+import { nothing, Worn } from './worn';
+
+/** What a look is like, on one's own picture and name. It moves when its tile is pointed at. */
+export function Sample({ id, kind }: { id: string; kind: LookKind }) {
+  const { session, person } = useServer();
+  const { name, avatarUrl } = person(session.userId);
+  return (
+    <Worn value={() => ({ ...nothing, [kind]: id })}>
+      <span
+        aria-hidden="true"
+        className="relative isolate grid h-22 w-full place-items-center overflow-hidden rounded-control bg-surface-2 px-2"
+      >
+        {kind === 'frame' ? (
+          <Avatar id={session.userId} name={name} url={avatarUrl} className="size-13 text-body" />
+        ) : kind === 'badge' ? (
+          <BadgeIcon look={id} className="size-9" />
+        ) : kind === 'name' ? (
+          <PersonName id={session.userId} className="max-w-full text-heading font-semibold" />
+        ) : (
+          <Effect look={id} />
+        )}
+      </span>
+    </Worn>
+  );
+}
