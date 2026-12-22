@@ -212,7 +212,7 @@ function Sounds({ sounds, ready, play }: { sounds: PadSound[]; ready: boolean; p
       {shown.length === 0 ? (
         <Empty title={t('Pad_NoMatch')} />
       ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]">
+        <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]">
           {shown.map((sound) => {
             const price = sound.price > 0 ? t.count('Coins', sound.price) : t('Sound_Free');
             const heard = player.playing === sound.id;
@@ -237,11 +237,9 @@ function Sounds({ sounds, ready, play }: { sounds: PadSound[]; ready: boolean; p
                     <span className="block truncate text-small text-text-muted">
                       {price} · {t('Pad_Seconds', Math.max(1, Math.round(sound.durationMs / 1000)))}
                     </span>
-                    {sound.plays > 0 && (
-                      <span className="block truncate text-caption text-text-subtle">
-                        {t.count('Pad_Plays', sound.plays)}
-                      </span>
-                    )}
+                    <span className="block truncate text-caption text-text-subtle">
+                      {t.count('Pad_Plays', sound.plays)}
+                    </span>
                   </span>
                 </button>
                 <span className="flex items-center border-l border-border px-2">

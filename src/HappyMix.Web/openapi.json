@@ -2286,6 +2286,538 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/coins": {
+      "get": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "getCoins",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoinsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/coins/board": {
+      "get": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "getCoinBoard",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CoinPeriod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CoinPlace"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/coins/rentals": {
+      "post": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "rentRole",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/coins/rentals/{rentalId}": {
+      "delete": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "stopRental",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "rentalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/coins/appeals": {
+      "post": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "appealPenalty",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppealInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppealInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppealInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/coins/penalties": {
+      "get": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "getPenalties",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoinPenalties"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Coins"
+        ],
+        "operationId": "givePenalty",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PenaltyInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PenaltyInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PenaltyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PenaltyGiven"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/events": {
       "get": {
         "tags": [
@@ -12243,6 +12775,28 @@
           }
         }
       },
+      "AppealInput": {
+        "required": [
+          "entryId"
+        ],
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AppealState": {
+        "enum": [
+          "possible",
+          "open",
+          "overturned",
+          "upheld",
+          "split",
+          null
+        ]
+      },
       "AramSearch": {
         "required": [
           "checked",
@@ -12359,6 +12913,14 @@
             "format": "date-time"
           }
         }
+      },
+      "BetState": {
+        "enum": [
+          "open",
+          "won",
+          "lost",
+          "refunded"
+        ]
       },
       "BirthdayAlertsInput": {
         "required": [
@@ -12790,6 +13352,212 @@
           "mine",
           "myFavorites"
         ]
+      },
+      "CoinEarning": {
+        "required": [
+          "voicePerHour",
+          "perMessage",
+          "messagesPerDay",
+          "voiceSecondsToday",
+          "messagesToday"
+        ],
+        "type": "object",
+        "properties": {
+          "voicePerHour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "perMessage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "messagesPerDay": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "voiceSecondsToday": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "messagesToday": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CoinLine": {
+        "required": [
+          "id",
+          "userId",
+          "amount",
+          "kind",
+          "note",
+          "by",
+          "at",
+          "appeal"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "by": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "appeal": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AppealState"
+              }
+            ]
+          }
+        }
+      },
+      "CoinPenalties": {
+        "required": [
+          "channelId",
+          "penalties"
+        ],
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "penalties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoinLine"
+            }
+          }
+        }
+      },
+      "CoinPeriod": {
+        "enum": [
+          "week",
+          "all"
+        ]
+      },
+      "CoinPlace": {
+        "required": [
+          "userId",
+          "coins"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "coins": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CoinsPage": {
+        "required": [
+          "enabled",
+          "balance",
+          "earnedWeek",
+          "spentWeek",
+          "place",
+          "earning",
+          "appealDays",
+          "history",
+          "shop",
+          "bets"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "balance": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "earnedWeek": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "spentWeek": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "place": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "earning": {
+            "$ref": "#/components/schemas/CoinEarning"
+          },
+          "appealDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoinLine"
+            }
+          },
+          "shop": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopShelf"
+            }
+          },
+          "bets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyBet"
+            }
+          }
+        }
       },
       "CurrencyChoice": {
         "required": [
@@ -17885,6 +18653,56 @@
           }
         }
       },
+      "MyBet": {
+        "required": [
+          "id",
+          "match",
+          "team",
+          "amount",
+          "at",
+          "beginsAt",
+          "state",
+          "payout"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "match": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "beginsAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "state": {
+            "$ref": "#/components/schemas/BetState"
+          },
+          "payout": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
+          }
+        }
+      },
       "MyChannel": {
         "required": [
           "name",
@@ -18240,6 +19058,28 @@
           "games": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "MyRental": {
+        "required": [
+          "id",
+          "started",
+          "paidUntil"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "started": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paidUntil": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -19017,6 +19857,43 @@
           "plays": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "PenaltyGiven": {
+        "required": [
+          "taken",
+          "posted"
+        ],
+        "type": "object",
+        "properties": {
+          "taken": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "posted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PenaltyInput": {
+        "required": [
+          "userId",
+          "amount",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string"
           }
         }
       },
@@ -20185,6 +21062,18 @@
           }
         }
       },
+      "RentInput": {
+        "required": [
+          "roleId"
+        ],
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        }
+      },
       "RiotRecord": {
         "required": [
           "riotId",
@@ -20755,6 +21644,57 @@
           "pricePerHour": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ShopShelf": {
+        "required": [
+          "roleId",
+          "name",
+          "color",
+          "pricePerHour",
+          "canGive",
+          "renters",
+          "mine"
+        ],
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pricePerHour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "canGive": {
+            "type": "boolean"
+          },
+          "renters": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mine": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MyRental"
+              }
+            ]
           }
         }
       },
@@ -22510,6 +23450,9 @@
     },
     {
       "name": "Clips"
+    },
+    {
+      "name": "Coins"
     },
     {
       "name": "Events"

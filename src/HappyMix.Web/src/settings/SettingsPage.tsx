@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useBlocker } from '@tanstack/react-router';
-import { type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useEffect, useId, useState } from 'react';
 import {
   createGameChannel,
   postEsportsWeek,
@@ -114,6 +114,8 @@ export function Settings({
   const { server } = useServer();
   const [edits, setEdits] = useState<Values>({});
   const [search, setSearch] = useState('');
+  // A link may name a section, which is on the page only now.
+  useEffect(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), []);
   const { settings } = page;
   const values = current(settings, edits);
   const changed = settings.filter((setting) => setting.key in edits);

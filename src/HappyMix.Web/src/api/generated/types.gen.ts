@@ -66,6 +66,12 @@ export type ActivitySum = {
     messages: number;
 };
 
+export type AppealInput = {
+    entryId: number;
+};
+
+export type AppealState = 'possible' | 'open' | 'overturned' | 'upheld' | 'split';
+
 export type AramSearch = {
     checked: number;
     aram: number;
@@ -94,6 +100,8 @@ export type BetRecord = {
     amount: number;
     at: string;
 };
+
+export type BetState = 'open' | 'won' | 'lost' | 'refunded';
 
 export type BirthdayAlertsInput = {
     days: Array<number>;
@@ -202,6 +210,50 @@ export type ClipRemoved = {
 };
 
 export type ClipView = 'all' | 'favorites' | 'mine' | 'myFavorites';
+
+export type CoinEarning = {
+    voicePerHour: number;
+    perMessage: number;
+    messagesPerDay: number;
+    voiceSecondsToday: number;
+    messagesToday: number;
+};
+
+export type CoinLine = {
+    id: number;
+    userId: string;
+    amount: number;
+    kind: string;
+    note: null | string;
+    by: null | string;
+    at: string;
+    appeal: null | AppealState;
+};
+
+export type CoinPenalties = {
+    channelId: null | string;
+    penalties: Array<CoinLine>;
+};
+
+export type CoinPeriod = 'week' | 'all';
+
+export type CoinPlace = {
+    userId: string;
+    coins: number;
+};
+
+export type CoinsPage = {
+    enabled: boolean;
+    balance: number;
+    earnedWeek: number;
+    spentWeek: number;
+    place: null | number;
+    earning: CoinEarning;
+    appealDays: number;
+    history: Array<CoinLine>;
+    shop: Array<ShopShelf>;
+    bets: Array<MyBet>;
+};
 
 export type CurrencyChoice = {
     currency: InventoryCurrency;
@@ -1338,6 +1390,17 @@ export type MyActivity = {
     channels: Array<MyChannel>;
 };
 
+export type MyBet = {
+    id: number;
+    match: string;
+    team: string;
+    amount: number;
+    at: string;
+    beginsAt: null | string;
+    state: BetState;
+    payout: null | number;
+};
+
 export type MyChannel = {
     name: string;
     voice: boolean;
@@ -1418,6 +1481,12 @@ export type MyProfile = {
     sharesStats: boolean;
     wantedGames: number;
     games: number;
+};
+
+export type MyRental = {
+    id: number;
+    started: string;
+    paidUntil: string;
 };
 
 export type MyRiot = {
@@ -1600,6 +1669,17 @@ export type PadSound = {
     hasPicture: boolean;
     durationMs: number;
     plays: number;
+};
+
+export type PenaltyGiven = {
+    taken: number;
+    posted: boolean;
+};
+
+export type PenaltyInput = {
+    userId: string;
+    amount: number;
+    reason: string;
 };
 
 export type PendingLinkRequest = {
@@ -1877,6 +1957,10 @@ export type RegularMark = {
     markedAt: string;
 };
 
+export type RentInput = {
+    roleId: string;
+};
+
 export type RiotRecord = {
     riotId: string;
     region: string;
@@ -2004,6 +2088,16 @@ export type ShopPrice = {
 export type ShopRole = {
     roleId: string;
     pricePerHour: number;
+};
+
+export type ShopShelf = {
+    roleId: string;
+    name: null | string;
+    color: null | string;
+    pricePerHour: number;
+    canGive: boolean;
+    renters: number;
+    mine: null | MyRental;
 };
 
 export type Sound = {
@@ -3518,6 +3612,264 @@ export type ScanClipsResponses = {
      */
     204: unknown;
 };
+
+export type GetCoinsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins';
+};
+
+export type GetCoinsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCoinsError = GetCoinsErrors[keyof GetCoinsErrors];
+
+export type GetCoinsResponses = {
+    /**
+     * OK
+     */
+    200: CoinsPage;
+};
+
+export type GetCoinsResponse = GetCoinsResponses[keyof GetCoinsResponses];
+
+export type GetCoinBoardData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        period?: CoinPeriod;
+    };
+    url: '/api/v1/servers/{guildId}/coins/board';
+};
+
+export type GetCoinBoardErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCoinBoardError = GetCoinBoardErrors[keyof GetCoinBoardErrors];
+
+export type GetCoinBoardResponses = {
+    /**
+     * OK
+     */
+    200: Array<CoinPlace>;
+};
+
+export type GetCoinBoardResponse = GetCoinBoardResponses[keyof GetCoinBoardResponses];
+
+export type RentRoleData = {
+    body: RentInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins/rentals';
+};
+
+export type RentRoleErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RentRoleError = RentRoleErrors[keyof RentRoleErrors];
+
+export type RentRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type StopRentalData = {
+    body?: never;
+    path: {
+        guildId: string;
+        rentalId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins/rentals/{rentalId}';
+};
+
+export type StopRentalErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type StopRentalError = StopRentalErrors[keyof StopRentalErrors];
+
+export type StopRentalResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AppealPenaltyData = {
+    body: AppealInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins/appeals';
+};
+
+export type AppealPenaltyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AppealPenaltyError = AppealPenaltyErrors[keyof AppealPenaltyErrors];
+
+export type AppealPenaltyResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetPenaltiesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins/penalties';
+};
+
+export type GetPenaltiesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPenaltiesError = GetPenaltiesErrors[keyof GetPenaltiesErrors];
+
+export type GetPenaltiesResponses = {
+    /**
+     * OK
+     */
+    200: CoinPenalties;
+};
+
+export type GetPenaltiesResponse = GetPenaltiesResponses[keyof GetPenaltiesResponses];
+
+export type GivePenaltyData = {
+    body: PenaltyInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/coins/penalties';
+};
+
+export type GivePenaltyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GivePenaltyError = GivePenaltyErrors[keyof GivePenaltyErrors];
+
+export type GivePenaltyResponses = {
+    /**
+     * OK
+     */
+    200: PenaltyGiven;
+};
+
+export type GivePenaltyResponse = GivePenaltyResponses[keyof GivePenaltyResponses];
 
 export type GetEventsData = {
     body?: never;

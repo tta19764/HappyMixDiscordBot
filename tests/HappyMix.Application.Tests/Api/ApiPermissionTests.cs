@@ -17,7 +17,7 @@ public sealed class ApiPermissionTests
     private static readonly string[] Reads =
     [
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
-        "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad",
+        "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "coins/board?period=week",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
@@ -31,7 +31,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
-        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links"];
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
@@ -131,6 +131,10 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, $"soundpad/sounds/{Guid.Empty}/play", null, false),
         (HttpMethod.Post, "soundpad/call", null, false),
         (HttpMethod.Post, "soundpad/leave", null, false),
+        (HttpMethod.Post, "coins/rentals", new { roleId = "60" }, false),
+        (HttpMethod.Delete, "coins/rentals/1", null, false),
+        (HttpMethod.Post, "coins/appeals", new { entryId = 1 }, false),
+        (HttpMethod.Post, "coins/penalties", new { userId = "1", amount = 5, reason = "Spam" }, true),
         (HttpMethod.Put, "clips/none/favorite", new { server = false, favorite = true }, false),
         (HttpMethod.Post, "clips/none/posts", new { channelId = "50" }, false),
         (HttpMethod.Delete, "clips/none", null, true),

@@ -414,6 +414,19 @@ export const serverQueries = (guildId: string) => {
       // The end of a sound isn't told, so it is asked for while something plays.
       refetchInterval: ({ state }) => (state.data?.playing ? 4 : 60) * seconds,
     }),
+    coins: queryOptions({
+      queryKey: [...key, 'coins', 'mine'],
+      queryFn: async () => (await api.getCoins({ path, throwOnError: true })).data,
+    }),
+    coinBoard: (period: api.CoinPeriod) =>
+      queryOptions({
+        queryKey: [...key, 'coins', 'board', period],
+        queryFn: async () => (await api.getCoinBoard({ path, query: { period }, throwOnError: true })).data,
+      }),
+    penalties: queryOptions({
+      queryKey: [...key, 'coins', 'penalties'],
+      queryFn: async () => (await api.getPenalties({ path, throwOnError: true })).data,
+    }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,

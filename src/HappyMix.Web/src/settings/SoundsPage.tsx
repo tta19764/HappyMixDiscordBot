@@ -64,9 +64,9 @@ function Sounds({ data }: { data: SoundList }) {
         {data.sounds.length === 0 ? (
           <Empty title={t('Snd_Empty')} body={t('Snd_EmptyBody')} />
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {data.sounds.map((sound) => (
-              <li key={sound.id}>
+              <li key={sound.id} className="flex min-w-0">
                 <SoundCard
                   sound={sound}
                   playing={player.playing === sound.id}
@@ -105,7 +105,7 @@ function SoundCard({
   const t = useText();
   const { format } = useServer();
   return (
-    <Card className="page-in flex items-center gap-3 p-3">
+    <Card className="page-in flex w-full min-w-0 items-center gap-3 p-3">
       <span className={cn('flex size-10 shrink-0 items-center justify-center', !sound.enabled && 'opacity-45')}>
         <SoundPicture sound={sound} />
       </span>
@@ -114,10 +114,11 @@ function SoundCard({
           <span className="truncate font-medium">{sound.name}</span>
           {!sound.enabled && <Badge>{t('Snd_Off')}</Badge>}
         </p>
-        <p className="text-small text-text-subtle">
+        <p className="truncate text-small text-text-muted">
           {sound.price ? t.count('Coins', sound.price) : t('Snd_Free')} ·{' '}
-          {t('Snd_Seconds', format.number(sound.durationMs / 1000, 1))} · {t('Snd_Plays', sound.plays)}
+          {t('Snd_Seconds', format.number(sound.durationMs / 1000, 1))}
         </p>
+        <p className="truncate text-caption text-text-subtle">{t.count('Pad_Plays', sound.plays)}</p>
       </div>
       <IconButton label={t(playing ? 'Snd_Stop' : 'Snd_Listen', sound.name)} onClick={play}>
         <Icon name={playing ? 'pause' : 'play'} />

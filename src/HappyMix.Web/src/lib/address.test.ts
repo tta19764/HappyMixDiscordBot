@@ -11,7 +11,7 @@ test('links to moved pages open in the new site', () => {
     search: { date: '2026-12-24' },
   });
   expect(routeOf('/app')).toEqual({ to: '/', search: {} });
-  expect(routeOf('/coins/1')).toBeUndefined();
+  expect(routeOf('/esports/1')).toBeUndefined();
 });
 
 test('old addresses of groups open the right tab', () => {
@@ -76,4 +76,11 @@ test('old addresses of clips keep the list, the filters and the clip', () => {
 test('the old soundpad opens the new one, its files stay', () => {
   expect(newAddress('/soundpad/1')).toBe('/app/servers/1/soundpad');
   expect(newAddress('/soundpad/1/sounds/2.ogg')).toBe('/soundpad/1/sounds/2.ogg');
+});
+
+test('the old coins open the same tab', () => {
+  expect(newAddress('/coins/1')).toBe('/app/servers/1/coins');
+  expect(newAddress('/coins/1?tab=shop')).toBe('/app/servers/1/coins/shop');
+  expect(newAddress('/coins/1?tab=board&board=all')).toBe('/app/servers/1/coins/board');
+  expect(newAddress('/coins/1?tab=overview')).toBe('/app/servers/1/coins');
 });

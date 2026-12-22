@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 166 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 171 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -136,11 +136,11 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
-| [ ] | `/coins/{guildId}` | GET | `DashboardCoins.Coins` |  |
-| [ ] | `/coins/{guildId}/appeal` | POST | `DashboardCoins.Appeal` |  |
-| [ ] | `/coins/{guildId}/penalty` | POST | `DashboardCoins.Penalize` |  |
-| [ ] | `/coins/{guildId}/rent` | POST | `DashboardCoins.RentRole` |  |
-| [ ] | `/coins/{guildId}/rentals/{rentalId}/stop` | POST | `DashboardCoins.StopRental` |  |
+| [x] | `/coins/{guildId}` | GET | `DashboardCoins.Coins` | `GET coins` |
+| [x] | `/coins/{guildId}/appeal` | POST | `DashboardCoins.Appeal` | `POST coins/appeals` |
+| [x] | `/coins/{guildId}/penalty` | POST | `DashboardCoins.Penalize` | `POST coins/penalties` |
+| [x] | `/coins/{guildId}/rent` | POST | `DashboardCoins.RentRole` | `POST coins/rentals` |
+| [x] | `/coins/{guildId}/rentals/{rentalId}/stop` | POST | `DashboardCoins.StopRental` | `DELETE coins/rentals/{rentalId}` |
 | [x] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` | `/app/servers/{id}/leaderboard` |
 | [x] | `/members/{guildId}` | GET | `DashboardMembers.Members` | `/app/servers/{id}/people` |
 | [x] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` | `/app/servers/{id}/people/{memberId}` |

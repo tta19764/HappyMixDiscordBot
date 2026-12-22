@@ -1,12 +1,17 @@
 using HappyMix.Bot.Configuration;
 using System.Collections.Concurrent;
+using System.Globalization;
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Api;
 using HappyMix.Application.Abstractions.Clips;
+using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Polls;
+using HappyMix.Application.Coins;
+using HappyMix.Domain.Abstractions;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
 using MediatR;
@@ -37,7 +42,7 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
     PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock,
     IOptions<DiscordOptions> discordOptions, NotificationChannels channels, IConfiguration configuration,
-    DashboardNotices notices) : IDashboardDiscord
+    DashboardNotices notices, CoinRoles coinRoles, ICoinStore coins, IPollStore pollStore) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -86,6 +91,36 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     public async Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer ? []
             : viewer.GuildPermissions.Administrator ? null : clips.VisibleChannels(guildId, viewer);
+
+    public Task<bool> ChangeRentedRoleAsync(RoleRental rental, bool give) => give ? coinRoles.GiveAsync(rental) : coinRoles.TakeAsync(rental);
+
+    public async Task<bool> PostPenaltyAsync(ulong guildId, ulong userId, CoinPenalty penalty, string reason, ulong by, CancellationToken cancellationToken = default) =>
+        await coinRoles.PostPenaltyAsync(await coins.GetSettingsAsync(guildId, cancellationToken), userId, penalty.Taken, reason, by, penalty.Balance);
+
+    public async Task<Result> AppealPenaltyAsync(ulong guildId, ulong userId, long entryId, string site, CancellationToken cancellationToken = default)
+    {
+        ulong[] admins = discord.GetGuild(guildId)?.Users.Where(user => !user.IsBot && user.GuildPermissions.Administrator).Select(user => user.Id).ToArray() ?? [];
+        var entry = await coins.EntryAsync(guildId, entryId, cancellationToken);
+        var people = await PeopleAsync(guildId, cancellationToken);
+        string Name(ulong id) => people.GetValueOrDefault(id)?.Name ?? id.ToString(CultureInfo.InvariantCulture);
+        string language = coinRoles.Language;
+        string question = entry is null ? "" : NotificationText.Get(language, "Coins_AppealQuestion", Name(userId), -entry.Amount, entry.By is { } by ? Name(by) : "—",
+            entry.Note ?? "");
+        var settings = await coins.GetSettingsAsync(guildId, cancellationToken);
+        // The vote goes to the penalty channel too, as a card only the deciding administrators can use.
+        var result = await sender.Send(new AppealPenaltyCommand(guildId, userId, entryId, admins, question.Length > 300 ? question[..300] : question,
+            NotificationText.Get(language, "Coins_AppealFair"), NotificationText.Get(language, "Coins_AppealWrong"),
+            settings.PenaltyChannelId == 0 ? null : settings.PenaltyChannelId), cancellationToken);
+        if (result.IsFailure)
+            return Result.Failure(result.Error);
+        var appeal = result.Value;
+        string votes = $"/votes/{guildId}#active";
+        await coinRoles.PostAppealAsync(settings, appeal, site + votes);
+        await polls.SyncAsync(appeal.PollId, guildId, cancellationToken);
+        await notices.AddAsync(guildId, (await pollStore.GetAsync(guildId, appeal.PollId))?.Audience ?? [], "AppealVote",
+            [Name(userId), appeal.Amount.ToString(CultureInfo.InvariantCulture)], votes, cancellationToken);
+        return Result.Success();
+    }
 
     public async Task<IReadOnlyList<TextChannel>> ClipPostChannelsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, userId, false, cancellationToken) is { } member

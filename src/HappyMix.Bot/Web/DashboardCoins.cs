@@ -94,33 +94,15 @@ public sealed partial class DashboardController
     /// penalty channel hears about it.
     /// </summary>
     [HttpPost("/coins/{guildId}/appeal")]
-    public async Task<IActionResult> Appeal(ulong guildId, long entryId, [FromServices] CoinRoles roles, [FromServices] DashboardNotices notices,
-        [FromServices] PollMessages pollMessages)
+    public async Task<IActionResult> Appeal(ulong guildId, long entryId, [FromServices] HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord dashboard)
     {
         if (await GetDiscordMemberAsync(guildId) is not { } member)
             return NotMember();
-        var cancel = HttpContext.RequestAborted;
-        var admins = discord.GetGuild(guildId)?.Users.Where(user => !user.IsBot && user.GuildPermissions.Administrator).Select(user => user.Id).ToArray() ?? [];
-        var entry = await coinStore.EntryAsync(guildId, entryId, cancel);
-        var (profiles, _) = await memberDirectory.GetMembersAsync(guildId, cancel);
-        string Name(ulong id) => profiles.TryGetValue(id, out var profile) ? profile.DisplayName : id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        string language = roles.Language;
-        string question = entry is null ? "" : NotificationText.Get(language, "Coins_AppealQuestion", Name(member.Id), -entry.Amount,
-            entry.By is { } by ? Name(by) : "—", entry.Note ?? "");
-        var settings = await coinStore.GetSettingsAsync(guildId, cancel);
-        // The vote itself goes to the penalty channel as a card only the deciding administrators can use.
-        var result = await sender.Send(new AppealPenaltyCommand(guildId, member.Id, entryId, admins, question.Length > 300 ? question[..300] : question,
-            NotificationText.Get(language, "Coins_AppealFair"), NotificationText.Get(language, "Coins_AppealWrong"),
-            settings.PenaltyChannelId == 0 ? null : settings.PenaltyChannelId), cancel);
+        var result = await dashboard.AppealPenaltyAsync(guildId, member.Id, entryId, $"{Request.Scheme}://{Request.Host}", HttpContext.RequestAborted);
         if (result.IsFailure)
             return CoinsBack(guildId, "overview", "error", text.Message(result.Error.Description).Value);
-        var appeal = result.Value;
-        string votes = $"/votes/{guildId}#active";
-        await roles.PostAppealAsync(settings, appeal, $"{Request.Scheme}://{Request.Host}{votes}");
-        await pollMessages.SyncAsync(appeal.PollId, guildId, cancel);
-        var poll = await HttpContext.RequestServices.GetRequiredService<HappyMix.Application.Abstractions.Polls.IPollStore>().GetAsync(guildId, appeal.PollId);
-        await notices.AddAsync(guildId, poll?.Audience ?? [], "AppealVote", [Name(member.Id), appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)], votes, cancel);
-        return CoinsBack(guildId, "overview", "success", text["Coins_Appealed", appeal.Amount].Value);
+        long amount = -(await coinStore.EntryAsync(guildId, entryId, HttpContext.RequestAborted))!.Amount;
+        return CoinsBack(guildId, "overview", "success", text["Coins_Appealed", amount].Value);
     }
 
     /// <summary>An administrator's penalty: coins taken with a reason, posted to the server's penalty channel.</summary>

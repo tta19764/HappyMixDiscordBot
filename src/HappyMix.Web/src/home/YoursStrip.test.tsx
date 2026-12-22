@@ -18,7 +18,7 @@ const yours: HomeYours = {
 test('shows coins and only the games I have', async () => {
   await renderInServer(<YoursStrip data={yours} hidden={new Set()} />);
   const links = screen.getAllByRole('link');
-  expect(links.map((link) => link.getAttribute('href'))).toEqual(['/coins/1', '/game-features/1/dota-2']);
+  expect(links.map((link) => link.getAttribute('href'))).toEqual(['/app/servers/1/coins', '/game-features/1/dota-2']);
   expect(links[0]).toHaveTextContent('584');
   expect(links[1]).toHaveTextContent('Ancient 2');
 });

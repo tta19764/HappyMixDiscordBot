@@ -1,4 +1,7 @@
 using HappyMix.Application.Abstractions.Clips;
+using HappyMix.Application.Abstractions.Coins;
+using HappyMix.Application.Coins;
+using HappyMix.Domain.Abstractions;
 using HappyMix.Application.Guilds;
 
 namespace HappyMix.Application.Abstractions.Dashboard;
@@ -86,6 +89,18 @@ public interface IDashboardDiscord
 
     /// <summary>Text channels whose clips the person may see; null means all of them (administrators).</summary>
     Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
+
+    /// <summary>Gives the member a rented role or takes it away; false when HappyMix can't.</summary>
+    Task<bool> ChangeRentedRoleAsync(RoleRental rental, bool give);
+
+    /// <summary>Posts a penalty in the server's penalty channel; false when there is none or it can't be posted.</summary>
+    Task<bool> PostPenaltyAsync(ulong guildId, ulong userId, CoinPenalty penalty, string reason, ulong by, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Appeals a member's penalty: the other administrators get a "fair or wrong" vote and a notice, and the penalty channel hears about it.
+    /// </summary>
+    /// <param name="site">The dashboard's address, for the link in Discord.</param>
+    Task<Result> AppealPenaltyAsync(ulong guildId, ulong userId, long entryId, string site, CancellationToken cancellationToken = default);
 
     /// <summary>Text channels where both the person and HappyMix may post a clip.</summary>
     Task<IReadOnlyList<TextChannel>> ClipPostChannelsAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);

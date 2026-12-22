@@ -134,6 +134,16 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<IReadOnlyList<VisibleChannel>> ChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<VisibleChannel>>([new(50, "general", false), new(70, "Lobby", true)]);
 
+        public Task<bool> ChangeRentedRoleAsync(HappyMix.Application.Abstractions.Coins.RoleRental rental, bool give) => Task.FromResult(GivesRoles);
+
+        public bool GivesRoles { get; set; } = true;
+
+        public Task<bool> PostPenaltyAsync(ulong guildId, ulong userId, HappyMix.Application.Coins.CoinPenalty penalty, string reason, ulong by,
+            CancellationToken cancellationToken = default) => Task.FromResult(false);
+
+        public Task<HappyMix.Domain.Abstractions.Result> AppealPenaltyAsync(ulong guildId, ulong userId, long entryId, string site, CancellationToken cancellationToken = default) =>
+            Task.FromResult(HappyMix.Domain.Abstractions.Result.Failure(new HappyMix.Domain.Abstractions.ErrorDescriptor("Coins.Appeal", "Coins_AppealNotAllowed")));
+
         /// <summary>Administrators see clips of every channel, the others of channel 50.</summary>
         public Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>?>(viewerId == Admin ? null : [50]);

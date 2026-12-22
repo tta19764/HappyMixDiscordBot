@@ -22,6 +22,7 @@ import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
 import { ClipsPage } from './clips/ClipsPage';
 import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
+import { CoinsPage } from './coins/CoinsPage';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
 import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
@@ -221,6 +222,11 @@ const clips = createRoute({
   validateSearch: (search: Record<string, unknown>): ClipChoice => readClipChoice(search),
   component: () => <ClipsPage tab={clips.useParams().tab} choice={clips.useSearch()} />,
 });
+const coins = createRoute({
+  getParentRoute: () => server,
+  path: 'coins/{-$tab}',
+  component: () => <CoinsPage tab={coins.useParams().tab} />,
+});
 const soundpad = createRoute({ getParentRoute: () => server, path: 'soundpad', component: SoundpadPage });
 const theirInventory = createRoute({
   getParentRoute: () => server,
@@ -320,6 +326,7 @@ export const createAppRouter = (queries: QueryClient) =>
         myGames,
         inventory,
         clips,
+        coins,
         soundpad,
         theirInventory,
       ]),

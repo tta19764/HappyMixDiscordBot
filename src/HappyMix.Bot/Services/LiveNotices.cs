@@ -7,6 +7,7 @@ using HappyMix.Application.Guilds;
 using HappyMix.Application.Abstractions.Notifications;
 using HappyMix.Application.Abstractions.Polls;
 using HappyMix.Application.Clips;
+using HappyMix.Application.Coins;
 using HappyMix.Application.Events;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Soundpad;
@@ -75,6 +76,16 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
                 break;
             case HappyMix.Application.Activity.AddVoiceWorkHoursCommand or HappyMix.Application.Activity.RemoveVoiceWorkHoursCommand:
                 services.GetRequiredService<VoiceHabitTracker>().WorkHoursChanged();
+                break;
+            case PenalizeCommand penalty:
+                hub.Refresh(penalty.GuildId, "coins");
+                break;
+            case RentRoleCommand rent:
+                hub.Refresh(rent.GuildId, "coins");
+                break;
+            case AppealPenaltyCommand appeal:
+                hub.Refresh(appeal.GuildId, "coins");
+                hub.Refresh(appeal.GuildId, "polls");
                 break;
             case PlaySoundCommand played:
                 hub.Refresh(played.GuildId, "soundpad");

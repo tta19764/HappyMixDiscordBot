@@ -60,7 +60,7 @@ export function YoursStrip({
     const { coins, coinsToday, items, itemsChange, currency, dota, cs2, lol } = data;
     if (item === 'coins' && coins !== null)
       return {
-        href: `/coins/${server.id}`,
+        href: `/app/servers/${server.id}/coins`,
         value: format.number(coins),
         note: coinsToday === 0 ? t('Yours_CoinsNone') : t('Yours_CoinsToday', format.signed(coinsToday)),
         trend: coinsToday,

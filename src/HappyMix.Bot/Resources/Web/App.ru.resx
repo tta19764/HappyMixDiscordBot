@@ -2210,6 +2210,101 @@
   <data name="App_Pad_RuleStays" xml:space="preserve"><value>Бот остаётся, пока его не отпустят.</value></data>
   <data name="App_Pad_RuleIdle" xml:space="preserve"><value>Бот выходит после {0} мин без звуков.</value></data>
   <data name="App_Pad_RuleCall" xml:space="preserve"><value>Вызов бота стоит {0}.</value></data>
+  <data name="App_Coin_Lead" xml:space="preserve"><value>Вы получаете монеты за разговоры и сообщения на сервере. Тратьте их на роли, звуки, голоса и ставки.</value></data>
+  <data name="App_Coin_Settings" xml:space="preserve"><value>Настройки монет</value></data>
+  <data name="App_Coin_Tab_mine" xml:space="preserve"><value>Мои монеты</value></data>
+  <data name="App_Coin_Tab_shop" xml:space="preserve"><value>Магазин</value></data>
+  <data name="App_Coin_Tab_bets" xml:space="preserve"><value>Мои ставки</value></data>
+  <data name="App_Coin_Tab_board" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="App_Coin_Tab_penalties" xml:space="preserve"><value>Штрафы</value></data>
+  <data name="App_Coin_Off" xml:space="preserve"><value>Монеты выключены</value></data>
+  <data name="App_Coin_OffAdmin" xml:space="preserve"><value>Включите их в настройках монет.</value></data>
+  <data name="App_Coin_OffBody" xml:space="preserve"><value>Их может включить администратор.</value></data>
+  <data name="App_Coin_Balance" xml:space="preserve"><value>У вас есть</value></data>
+  <data name="App_Coin_EarnedWeek" xml:space="preserve"><value>Заработано за 7 дней</value></data>
+  <data name="App_Coin_SpentWeek" xml:space="preserve"><value>Потрачено за 7 дней</value></data>
+  <data name="App_Coin_Place" xml:space="preserve"><value>Место за неделю</value></data>
+  <data name="App_Coin_Earn" xml:space="preserve"><value>Как заработать</value></data>
+  <data name="App_Coin_EarnNothing" xml:space="preserve"><value>Сейчас активность на этом сервере ничего не приносит.</value></data>
+  <data name="App_Coin_EarnVoice" xml:space="preserve"><value>{0} за час в голосовом канале</value></data>
+  <data name="App_Coin_EarnMessage" xml:space="preserve"><value>{0} за сообщение</value></data>
+  <data name="App_Coin_TodayVoice" xml:space="preserve"><value>Сегодня: {0}</value></data>
+  <data name="App_Coin_TodayMessages" xml:space="preserve"><value>Сегодня: {0} из {1}, которые засчитываются</value></data>
+  <data name="App_Coin_EarnHint" xml:space="preserve"><value>Голос засчитывается с включённым микрофоном. Монеты приходят каждые несколько минут; день меняется в полночь по UTC.</value></data>
+  <data name="App_Coin_History" xml:space="preserve"><value>Откуда пришли и куда ушли</value></data>
+  <data name="App_Coin_NoHistory" xml:space="preserve"><value>Здесь пока ничего нет</value></data>
+  <data name="App_Coin_NoHistoryBody" xml:space="preserve"><value>Поговорите в голосовом канале или напишите сообщение, и здесь появятся первые монеты.</value></data>
+  <data name="App_Coin_By" xml:space="preserve"><value>от {0}</value></data>
+  <data name="App_Coin_Kind_activity" xml:space="preserve"><value>Активность</value></data>
+  <data name="App_Coin_Kind_rent" xml:space="preserve"><value>Аренда роли</value></data>
+  <data name="App_Coin_Kind_penalty" xml:space="preserve"><value>Штраф</value></data>
+  <data name="App_Coin_Kind_appealRefund" xml:space="preserve"><value>Штраф отменён</value></data>
+  <data name="App_Coin_Kind_sound" xml:space="preserve"><value>Саундпад</value></data>
+  <data name="App_Coin_Kind_vote" xml:space="preserve"><value>Дополнительные голоса</value></data>
+  <data name="App_Coin_Kind_bet" xml:space="preserve"><value>Ставка</value></data>
+  <data name="App_Coin_Kind_betWin" xml:space="preserve"><value>Выигранная ставка</value></data>
+  <data name="App_Coin_Kind_betRefund" xml:space="preserve"><value>Ставка возвращена</value></data>
+  <data name="App_Coin_Kind_adjust" xml:space="preserve"><value>Другое изменение</value></data>
+  <data name="App_Coin_Appeal" xml:space="preserve"><value>Обжаловать</value></data>
+  <data name="App_Coin_Appeal_open" xml:space="preserve"><value>Администраторы голосуют</value></data>
+  <data name="App_Coin_Appeal_overturned" xml:space="preserve"><value>Штраф был несправедливым</value></data>
+  <data name="App_Coin_Appeal_upheld" xml:space="preserve"><value>Штраф был справедливым</value></data>
+  <data name="App_Coin_Appeal_split" xml:space="preserve"><value>Голосов поровну</value></data>
+  <data name="App_Coin_AppealAsk" xml:space="preserve"><value>Обжаловать этот штраф?</value></data>
+  <data name="App_Coin_AppealBody" xml:space="preserve"><value>Другие администраторы проголосуют, был ли он справедливым. Если большинство решит, что нет, вы получите монеты назад, а тот, кто его назначил, заплатит столько же.</value></data>
+  <data name="App_Coin_AppealRisk" xml:space="preserve"><value>Если большинство решит, что он справедливый, вы заплатите ещё раз: {0}.</value></data>
+  <data name="App_Coin_AppealOnce" xml:space="preserve"><value>Штраф можно обжаловать один раз, в течение стольких дней: {0}.</value></data>
+  <data name="App_Coin_Appealed" xml:space="preserve"><value>Жалоба отправлена. Администраторы голосуют.</value></data>
+  <data name="App_Coin_ShopLead" xml:space="preserve"><value>Арендуйте роль и носите её в Discord. Оплата каждый час, пока вы не остановите аренду или не кончатся монеты.</value></data>
+  <data name="App_Coin_ShopEmpty" xml:space="preserve"><value>Магазин пуст</value></data>
+  <data name="App_Coin_ShopEmptyAdmin" xml:space="preserve"><value>Добавьте роли в настройках монет.</value></data>
+  <data name="App_Coin_ShopEmptyBody" xml:space="preserve"><value>Администратор может добавить роли для аренды.</value></data>
+  <data name="App_Coin_GoneRole" xml:space="preserve"><value>Удалённая роль</value></data>
+  <data name="App_Coin_AnHour" xml:space="preserve"><value>{0} в час</value></data>
+  <data name="App_Coin_Renters_one" xml:space="preserve"><value>{0} участник арендует</value></data>
+  <data name="App_Coin_Renters_few" xml:space="preserve"><value>{0} участника арендуют</value></data>
+  <data name="App_Coin_Renters_many" xml:space="preserve"><value>{0} участников арендуют</value></data>
+  <data name="App_Coin_Renters_other" xml:space="preserve"><value>{0} участника арендуют</value></data>
+  <data name="App_Coin_Yours" xml:space="preserve"><value>Сейчас ваша</value></data>
+  <data name="App_Coin_NextHour" xml:space="preserve"><value>Следующий час будет оплачен в {0}.</value></data>
+  <data name="App_Coin_CantGive" xml:space="preserve"><value>HappyMix сейчас не может выдать эту роль. Администратор может поднять роль бота выше.</value></data>
+  <data name="App_Coin_Lasts_one" xml:space="preserve"><value>Ваших монет хватит на {0} час.</value></data>
+  <data name="App_Coin_Lasts_few" xml:space="preserve"><value>Ваших монет хватит на {0} часа.</value></data>
+  <data name="App_Coin_Lasts_many" xml:space="preserve"><value>Ваших монет хватит на {0} часов.</value></data>
+  <data name="App_Coin_Lasts_other" xml:space="preserve"><value>Ваших монет хватит на {0} часа.</value></data>
+  <data name="App_Coin_Missing" xml:space="preserve"><value>Не хватает: {0}.</value></data>
+  <data name="App_Coin_RentFor" xml:space="preserve"><value>Арендовать за {0}</value></data>
+  <data name="App_Coin_Rented" xml:space="preserve"><value>Теперь у вас роль {0}.</value></data>
+  <data name="App_Coin_Stop" xml:space="preserve"><value>Остановить аренду</value></data>
+  <data name="App_Coin_StopAsk" xml:space="preserve"><value>Остановить аренду {0}?</value></data>
+  <data name="App_Coin_StopBody" xml:space="preserve"><value>Роль исчезнет сразу. Уже оплаченный час не возвращается.</value></data>
+  <data name="App_Coin_Stopped" xml:space="preserve"><value>Аренда остановлена.</value></data>
+  <data name="App_Coin_BetsLead" xml:space="preserve"><value>Ставьте монеты на киберспортивные матчи до их начала. Те, кто угадал победителя, делят все ставки.</value></data>
+  <data name="App_Coin_BetsLink" xml:space="preserve"><value>Открыть «Киберспорт»</value></data>
+  <data name="App_Coin_NoBets" xml:space="preserve"><value>У вас пока нет ставок</value></data>
+  <data name="App_Coin_BetOn" xml:space="preserve"><value>{0} на {1}</value></data>
+  <data name="App_Coin_Bet_open" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="App_Coin_Bet_won" xml:space="preserve"><value>Выиграно</value></data>
+  <data name="App_Coin_Bet_lost" xml:space="preserve"><value>Проиграно</value></data>
+  <data name="App_Coin_Bet_refunded" xml:space="preserve"><value>Возвращено</value></data>
+  <data name="App_Coin_BetWouldPay" xml:space="preserve"><value>Сейчас даст {0}</value></data>
+  <data name="App_Coin_BoardWeek" xml:space="preserve"><value>Заработано за 7 дней</value></data>
+  <data name="App_Coin_BoardAll" xml:space="preserve"><value>Больше всего монет</value></data>
+  <data name="App_Coin_BoardEmpty" xml:space="preserve"><value>Монет пока ни у кого нет</value></data>
+  <data name="App_Coin_PenaltyLead" xml:space="preserve"><value>Штраф забирает монеты по какой-то причине. Участник может его обжаловать, и тогда решают другие администраторы.</value></data>
+  <data name="App_Coin_PenaltyGive" xml:space="preserve"><value>Назначить штраф</value></data>
+  <data name="App_Coin_PenaltySheet" xml:space="preserve"><value>Он никогда не забирает больше, чем есть у участника.</value></data>
+  <data name="App_Coin_PenaltyNoChannel" xml:space="preserve"><value>Штрафы не публикуются в Discord: канал не выбран.</value></data>
+  <data name="App_Coin_NoPenalties" xml:space="preserve"><value>Штрафов пока нет</value></data>
+  <data name="App_Coin_PenaltyMember" xml:space="preserve"><value>Участник</value></data>
+  <data name="App_Coin_PenaltyPick" xml:space="preserve"><value>Выберите участника</value></data>
+  <data name="App_Coin_PenaltyAmount" xml:space="preserve"><value>Сколько монет забрать</value></data>
+  <data name="App_Coin_PenaltyReason" xml:space="preserve"><value>Причина</value></data>
+  <data name="App_Coin_PenaltyReasonHint" xml:space="preserve"><value>Её увидит участник.</value></data>
+  <data name="App_Coin_PenaltyTake" xml:space="preserve"><value>Забрать монеты: {0}</value></data>
+  <data name="App_Coin_PenaltyGiven" xml:space="preserve"><value>{0}: забрано монет — {1}.</value></data>
+  <data name="App_Coin_PenaltyCapped" xml:space="preserve"><value>Это всё, что было.</value></data>
+  <data name="App_Coin_PenaltyNotPosted" xml:space="preserve"><value>В Discord не опубликовано.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

@@ -21,6 +21,7 @@ const topics: Record<string, string[][]> = {
     ['home', 'clips'],
     ['clips', 'list'],
   ],
+  coins: [['coins'], ['home', 'yours'], ['navigation']],
   soundpad: [['home', 'soundpad'], ['soundpad']],
   voice: [['home', 'voice'], ['home', 'soundpad'], ['soundpad'], ['members', 'all'], ['home', 'groups']],
   newcomers: [['navigation'], ['membership']],
@@ -44,7 +45,9 @@ export function useLive(serverId: string) {
         document.addEventListener('visibilitychange', () => document.hidden && location.reload(), { once: true });
       version = event.data;
     });
-    source.addEventListener('notify', () => refresh([['notices'], ['navigation'], ['home', 'needs'], ['groups']]));
+    source.addEventListener('notify', () =>
+      refresh([['notices'], ['navigation'], ['home', 'needs'], ['groups'], ['coins']]),
+    );
     source.addEventListener('refresh', (event) => refresh(topics[event.data] ?? []));
     return () => source.close();
   }, [cache, serverId]);
