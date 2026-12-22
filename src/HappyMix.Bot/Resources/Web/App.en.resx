@@ -576,6 +576,120 @@
   <data name="App_Work_Hint" xml:space="preserve"><value>In these hours, quiet time alone in voice doesn’t count as free time.</value></data>
   <data name="App_Work_Add" xml:space="preserve"><value>Add work hours</value></data>
   <data name="App_Work_Removed" xml:space="preserve"><value>Work hours removed.</value></data>
+  <data name="App_Grp_Mine" xml:space="preserve"><value>My groups</value></data>
+  <data name="App_Grp_OpenOnes" xml:space="preserve"><value>Open to join</value></data>
+  <data name="App_Grp_Find" xml:space="preserve"><value>Find a group or a game</value></data>
+  <data name="App_Grp_NoneTitle" xml:space="preserve"><value>No groups here</value></data>
+  <data name="App_Grp_NoneBody" xml:space="preserve"><value>Clear the search, or start a group of your own.</value></data>
+  <data name="App_Grp_InvitesYou" xml:space="preserve"><value>{0} invites you to {1}</value></data>
+  <data name="App_Grp_DoneJoined" xml:space="preserve"><value>You joined {0}.</value></data>
+  <data name="App_Grp_DoneDeclined" xml:space="preserve"><value>Invitation to {0} declined. The organizer can invite you again.</value></data>
+  <data name="App_Grp_Playing_one" xml:space="preserve"><value>{0} member is playing now</value></data>
+  <data name="App_Grp_Playing_few" xml:space="preserve"><value>{0} members are playing now</value></data>
+  <data name="App_Grp_Playing_many" xml:space="preserve"><value>{0} members are playing now</value></data>
+  <data name="App_Grp_Playing_other" xml:space="preserve"><value>{0} members are playing now</value></data>
+  <data name="App_Grp_Asking_one" xml:space="preserve"><value>{0} asks to join</value></data>
+  <data name="App_Grp_Asking_few" xml:space="preserve"><value>{0} ask to join</value></data>
+  <data name="App_Grp_Asking_many" xml:space="preserve"><value>{0} ask to join</value></data>
+  <data name="App_Grp_Asking_other" xml:space="preserve"><value>{0} ask to join</value></data>
+  <data name="App_Grp_ByInvitation" xml:space="preserve"><value>By invitation</value></data>
+  <data name="App_Grp_Open" xml:space="preserve"><value>Open: people can ask to join</value></data>
+  <data name="App_Grp_AskToJoin" xml:space="preserve"><value>Ask to join</value></data>
+  <data name="App_Grp_TakeBackRequest" xml:space="preserve"><value>Take back request</value></data>
+  <data name="App_Grp_DoneAsked" xml:space="preserve"><value>Request sent. The organizer answers it.</value></data>
+  <data name="App_Grp_DoneTakenBack" xml:space="preserve"><value>Request taken back.</value></data>
+  <data name="App_Grp_RepairAll" xml:space="preserve"><value>Give everyone their group roles again</value></data>
+  <data name="App_Grp_DoneRepairAll" xml:space="preserve"><value>Group roles are repaired for everyone.</value></data>
+  <data name="App_Grp_RoleFailed" xml:space="preserve"><value>Saved, but Discord didn’t change the role. A moderator can repair it.</value></data>
+  <data name="App_Grp_Create" xml:space="preserve"><value>Create the group</value></data>
+  <data name="App_Grp_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Grp_NameHint" xml:space="preserve"><value>Also the name of its Discord role. Up to 40 letters, numbers, spaces and hyphens. It can’t be changed later.</value></data>
+  <data name="App_Grp_NameExample" xml:space="preserve"><value>CS Friday stack</value></data>
+  <data name="App_Grp_About" xml:space="preserve"><value>What is it about?</value></data>
+  <data name="App_Grp_FirstGame" xml:space="preserve"><value>First game (optional)</value></data>
+  <data name="App_Grp_CanAsk" xml:space="preserve"><value>People can ask to join</value></data>
+  <data name="App_Grp_CanAskNew" xml:space="preserve"><value>Off: only the people you invite get in.</value></data>
+  <data name="App_Grp_CanAskHint" xml:space="preserve"><value>Shown under “Open to join”. You approve each request.</value></data>
+  <data name="App_Grp_DoneCreated" xml:space="preserve"><value>Group created. Now invite people.</value></data>
+  <data name="App_Grp_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="App_Grp_Outside_one" xml:space="preserve"><value>{0} member. Join to see who is in, their plans and stats.</value></data>
+  <data name="App_Grp_Outside_few" xml:space="preserve"><value>{0} members. Join to see who is in, their plans and stats.</value></data>
+  <data name="App_Grp_Outside_many" xml:space="preserve"><value>{0} members. Join to see who is in, their plans and stats.</value></data>
+  <data name="App_Grp_Outside_other" xml:space="preserve"><value>{0} members. Join to see who is in, their plans and stats.</value></data>
+  <data name="App_Grp_PlanEvent" xml:space="preserve"><value>Plan an event</value></data>
+  <data name="App_Grp_Share" xml:space="preserve"><value>What I share</value></data>
+  <data name="App_Grp_ShareLead" xml:space="preserve"><value>Changes are saved at once.</value></data>
+  <data name="App_Grp_SharePlaying" xml:space="preserve"><value>What I’m playing now</value></data>
+  <data name="App_Grp_SharePlayingHint" xml:space="preserve"><value>Only this group sees your game while you play.</value></data>
+  <data name="App_Grp_ShareStats" xml:space="preserve"><value>My game stats</value></data>
+  <data name="App_Grp_ShareStatsHint" xml:space="preserve"><value>Rank, wins and matches from Steam, FACEIT and Riot. All your groups see them.</value></data>
+  <data name="App_Grp_ShareAccounts" xml:space="preserve"><value>Stats need a linked Steam or Riot account:</value></data>
+  <data name="App_Grp_AskingTitle" xml:space="preserve"><value>Asking to join</value></data>
+  <data name="App_Grp_LetIn" xml:space="preserve"><value>Let in</value></data>
+  <data name="App_Grp_DoneLetIn" xml:space="preserve"><value>{0} is in.</value></data>
+  <data name="App_Grp_DoneRefused" xml:space="preserve"><value>{0}: request declined.</value></data>
+  <data name="App_Grp_Invite" xml:space="preserve"><value>Invite someone</value></data>
+  <data name="App_Grp_InviteLead" xml:space="preserve"><value>They get a Discord message and choose for themselves.</value></data>
+  <data name="App_Grp_InviteGo" xml:space="preserve"><value>Invite</value></data>
+  <data name="App_Grp_InviteNobody" xml:space="preserve"><value>Everyone found is here or already invited.</value></data>
+  <data name="App_Grp_DoneInvited" xml:space="preserve"><value>{0} is invited.</value></data>
+  <data name="App_Grp_Invited" xml:space="preserve"><value>Invited</value></data>
+  <data name="App_Grp_TakeBack" xml:space="preserve"><value>Take back</value></data>
+  <data name="App_Grp_DoneInviteBack" xml:space="preserve"><value>Invitation taken back.</value></data>
+  <data name="App_Grp_PlayingGame" xml:space="preserve"><value>playing {0}</value></data>
+  <data name="App_Grp_AlsoAs" xml:space="preserve"><value>also {0}</value></data>
+  <data name="App_Grp_ActionsFor" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="App_Grp_RoleAgain" xml:space="preserve"><value>Give the Discord role again</value></data>
+  <data name="App_Grp_DoneRepair" xml:space="preserve"><value>The Discord role is in place.</value></data>
+  <data name="App_Grp_Remove" xml:space="preserve"><value>Remove from the group</value></data>
+  <data name="App_Grp_RemoveTitle" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="App_Grp_RemoveBody" xml:space="preserve"><value>They lose the group’s Discord role and its pages. You can invite them again.</value></data>
+  <data name="App_Grp_DoneRemoved" xml:space="preserve"><value>{0} is no longer in the group.</value></data>
+  <data name="App_Grp_Leave" xml:space="preserve"><value>Leave the group</value></data>
+  <data name="App_Grp_LeaveTitle" xml:space="preserve"><value>Leave {0}?</value></data>
+  <data name="App_Grp_LeaveBody" xml:space="preserve"><value>You need a new invitation to come back.</value></data>
+  <data name="App_Grp_LeaveBodyOpen" xml:space="preserve"><value>To come back, you ask to join again.</value></data>
+  <data name="App_Grp_DoneLeft" xml:space="preserve"><value>You left {0}.</value></data>
+  <data name="App_Grp_Want" xml:space="preserve"><value>Want</value></data>
+  <data name="App_Grp_Can" xml:space="preserve"><value>Maybe</value></data>
+  <data name="App_Grp_Wont" xml:space="preserve"><value>No</value></data>
+  <data name="App_Grp_Suggested" xml:space="preserve"><value>Suggested</value></data>
+  <data name="App_Grp_SuggestedBy" xml:space="preserve"><value>by {0}</value></data>
+  <data name="App_Grp_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="App_Grp_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="App_Grp_Suggest" xml:space="preserve"><value>Suggest</value></data>
+  <data name="App_Grp_WePlay" xml:space="preserve"><value>What we play</value></data>
+  <data name="App_Grp_AddGame" xml:space="preserve"><value>Add a game</value></data>
+  <data name="App_Grp_SuggestGame" xml:space="preserve"><value>Suggest a game</value></data>
+  <data name="App_Grp_SuggestLead" xml:space="preserve"><value>The organizer decides whether to add it.</value></data>
+  <data name="App_Grp_FindGame" xml:space="preserve"><value>Search, or paste a Steam link</value></data>
+  <data name="App_Grp_AddAs" xml:space="preserve"><value>Use “{0}” as typed</value></data>
+  <data name="App_Grp_NoGamesTitle" xml:space="preserve"><value>No games yet</value></data>
+  <data name="App_Grp_NoGamesBody" xml:space="preserve"><value>Add what you play together. Everyone can then say if they want to play it.</value></data>
+  <data name="App_Grp_AlsoWanted" xml:space="preserve"><value>Members also want to play</value></data>
+  <data name="App_Grp_WantIt" xml:space="preserve"><value>Want to play: {0}</value></data>
+  <data name="App_Grp_NobodyWants" xml:space="preserve"><value>Nobody wants to play it yet.</value></data>
+  <data name="App_Grp_NobodyAnswered" xml:space="preserve"><value>Nobody has answered yet.</value></data>
+  <data name="App_Grp_EditGame" xml:space="preserve"><value>Edit the game</value></data>
+  <data name="App_Grp_Steam" xml:space="preserve"><value>Steam link or number</value></data>
+  <data name="App_Grp_SteamHint" xml:space="preserve"><value>Adds the picture and the link to the store.</value></data>
+  <data name="App_Grp_DoneGameAdded" xml:space="preserve"><value>Game added.</value></data>
+  <data name="App_Grp_DoneSuggested" xml:space="preserve"><value>Suggested to the organizer.</value></data>
+  <data name="App_Grp_DoneDismissed" xml:space="preserve"><value>Suggestion dismissed.</value></data>
+  <data name="App_Grp_DoneGameRemoved" xml:space="preserve"><value>{0} removed.</value></data>
+  <data name="App_Grp_FreeOf" xml:space="preserve"><value>{0} of {1} free</value></data>
+  <data name="App_Grp_PlanAt" xml:space="preserve"><value>Plan at {0}</value></data>
+  <data name="App_Grp_Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="App_Grp_MostFree" xml:space="preserve"><value>Most are free from {0}: {1} of {2}.</value></data>
+  <data name="App_Grp_ComingUp" xml:space="preserve"><value>Coming up</value></data>
+  <data name="App_Grp_BestTimes" xml:space="preserve"><value>Best times this week</value></data>
+  <data name="App_Grp_NextEvent" xml:space="preserve"><value>Next event</value></data>
+  <data name="App_Grp_AllEvents" xml:space="preserve"><value>All events</value></data>
+  <data name="App_Grp_OpenIt" xml:space="preserve"><value>Open</value></data>
+  <data name="App_Grp_FreeToday" xml:space="preserve"><value>Free today</value></data>
+  <data name="App_Grp_AllDays" xml:space="preserve"><value>All days</value></data>
+  <data name="App_Grp_PlayingNow" xml:space="preserve"><value>Playing now</value></data>
+  <data name="App_Grp_NobodyPlays" xml:space="preserve"><value>Nobody is playing right now.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

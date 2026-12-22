@@ -150,7 +150,7 @@ function Results({ close }: { close: () => void }) {
         <Command.Group heading={t('Search_Actions')} className={group}>
           {item(`/events/${server.id}/new`, [t('Action_NewEvent')], icon('plus'), t('Action_NewEvent'))}
           {item(`/votes/${server.id}#votes-server-new`, [t('Action_NewVote')], icon('plus'), t('Action_NewVote'))}
-          {item(`/groups/${server.id}/new`, [t('Action_NewGroup')], icon('plus'), t('Action_NewGroup'))}
+          {item(`/app/servers/${server.id}/groups?new=1`, [t('Action_NewGroup')], icon('plus'), t('Action_NewGroup'))}
           {item('theme', [t('Action_Theme'), t('Theme')], icon('moon'), t('Action_Theme'), undefined, () =>
             setTheme(shownBase() === 'light' ? 'dark' : 'light'),
           )}

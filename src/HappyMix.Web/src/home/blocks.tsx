@@ -184,7 +184,7 @@ function GroupCard({ group }: { group: HomeGroupCard }) {
     .slice(0, 2);
   return (
     <Card className="flex w-full transition-colors duration-120 hover:border-border-hover">
-      <a href={href} className="min-w-0 flex-1 rounded-card p-4">
+      <AppLink href={href} className="min-w-0 flex-1 rounded-card p-4">
         <span className="mb-3 flex items-center gap-3">
           <Avatar id={group.id} name={group.name} url={image} />
           <span className="min-w-0">
@@ -199,7 +199,7 @@ function GroupCard({ group }: { group: HomeGroupCard }) {
             {line}
           </span>
         ))}
-      </a>
+      </AppLink>
     </Card>
   );
 }

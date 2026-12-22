@@ -4,8 +4,9 @@ import { serverQueries } from '@/api/queries';
 
 /** Which parts of the page a live message from the bot makes old. */
 const topics: Record<string, string[][]> = {
-  polls: [['home', 'needs'], ['navigation'], ['plan', 'votes']],
+  polls: [['groups'], ['home', 'needs'], ['navigation'], ['plan', 'votes']],
   events: [
+    ['groups'],
     ['home', 'needs'],
     ['home', 'next'],
     ['home', 'groups'],
@@ -14,10 +15,7 @@ const topics: Record<string, string[][]> = {
     ['plan', 'event'],
     ['plan', 'hours'],
   ],
-  availability: [
-    ['home', 'free'],
-    ['plan', 'hours'],
-  ],
+  availability: [['groups'], ['home', 'free'], ['plan', 'hours']],
   clips: [['home', 'clips']],
   voice: [
     ['home', 'voice'],
@@ -45,7 +43,7 @@ export function useLive(serverId: string) {
         document.addEventListener('visibilitychange', () => document.hidden && location.reload(), { once: true });
       version = event.data;
     });
-    source.addEventListener('notify', () => refresh([['notices'], ['navigation'], ['home', 'needs']]));
+    source.addEventListener('notify', () => refresh([['notices'], ['navigation'], ['home', 'needs'], ['groups']]));
     source.addEventListener('refresh', (event) => refresh(topics[event.data] ?? []));
     return () => source.close();
   }, [cache, serverId]);

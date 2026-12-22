@@ -1,4 +1,4 @@
-import { type UseQueryResult, useMutation, useQueryClient } from '@tanstack/react-query';
+import { type DataTag, type QueryKey, type UseQueryResult, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ComponentProps, ReactNode } from 'react';
 import { toast } from 'sonner';
 import { AppLink } from '@/components/AppLink';
@@ -284,12 +284,18 @@ export function useChange<Input = void>({
   undo,
   after,
   refresh = [['plan'], ['home'], ['navigation']],
+  show,
 }: {
   send: (input: Input) => Promise<unknown>;
   done?: TextKey | ((input: Input) => string);
   undo?: (input: Input) => (() => Promise<unknown>) | undefined;
   after?: (input: Input) => void;
   refresh?: string[][];
+  /** Changes what the page shows at once; it goes back when the server refuses. */
+  show?: (
+    input: Input,
+    set: <Data>(options: { queryKey: DataTag<QueryKey, Data, Error> }, next: (data: Data) => Data) => void,
+  ) => void;
 }) {
   const t = useText();
   const cache = useQueryClient();
@@ -299,7 +305,21 @@ export function useChange<Input = void>({
   const failed = (error: Error) => void toast.error(error.message || t('Error_Save'));
   return useMutation({
     mutationFn: send,
-    onError: failed,
+    onMutate: async (input) => {
+      const before: [QueryKey, unknown][] = [];
+      if (show) {
+        await Promise.all(refresh.map((part) => cache.cancelQueries({ queryKey: [...queries.key, ...part] })));
+        show(input, ({ queryKey }, next) => {
+          before.push([queryKey, cache.getQueryData(queryKey)]);
+          cache.setQueryData(queryKey, (data) => (data === undefined ? data : (next(data as never) as never)));
+        });
+      }
+      return before;
+    },
+    onError: (error, _, before) => {
+      for (const [key, data] of before ?? []) cache.setQueryData(key, data);
+      failed(error);
+    },
     onSuccess: (_, input) => {
       const back = undo?.(input);
       if (done)

@@ -83,7 +83,7 @@ export function VotesPage({ start }: { start: boolean }) {
   );
 }
 
-function OpenVote({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins | null }) {
+export function OpenVote({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins | null }) {
   const t = useText();
   const { person, session, format } = useServer();
   const choose = useVote();
@@ -272,7 +272,7 @@ function Extra({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins }) {
   );
 }
 
-function EndedVote({ vote }: { vote: PlanVote }) {
+export function EndedVote({ vote }: { vote: PlanVote }) {
   const t = useText();
   const { person, format } = useServer();
   const won = winners(vote);

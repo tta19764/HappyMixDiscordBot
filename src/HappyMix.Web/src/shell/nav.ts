@@ -42,7 +42,7 @@ export const areas = (server: string): Area[] => [
     key: 'groups',
     label: 'Area_Groups',
     icon: 'groups',
-    pages: [{ label: 'Area_Groups', icon: 'groups', href: `/groups/${server}` }],
+    pages: [{ label: 'Area_Groups', icon: 'groups', href: `${homeHref(server)}/groups` }],
   },
   {
     key: 'games',

@@ -33,16 +33,19 @@ interface StartVoteProps {
   open: boolean;
   close: () => void;
   onStarted: () => void;
+  /** The group the vote is for, unless another is picked. */
+  forGroup?: string;
 }
 
 /** The form at the side, so the running votes stay in view. It keeps what was typed until a vote starts. */
-export function StartVote({ open, close, onStarted }: StartVoteProps) {
+export function StartVote({ open, close, onStarted, forGroup }: StartVoteProps) {
   const [attempt, setAttempt] = useState(0);
   return (
     <Form
       key={attempt}
       open={open}
       close={close}
+      forGroup={forGroup}
       onStarted={() => {
         onStarted();
         close();
@@ -53,7 +56,7 @@ export function StartVote({ open, close, onStarted }: StartVoteProps) {
   );
 }
 
-function Form({ open, close, onStarted }: StartVoteProps) {
+function Form({ open, close, onStarted, forGroup }: StartVoteProps) {
   const t = useText();
   const { server, queries } = useServer();
   const [requestId] = useState(uuid);
@@ -72,7 +75,7 @@ function Form({ open, close, onStarted }: StartVoteProps) {
   const [channel, setChannel] = useState<string>();
 
   const { data: groups = [] } = useQuery({ ...queries.eventGroups, enabled: open });
-  const audience = who ?? groups[0]?.id ?? 'everyone';
+  const audience = who ?? forGroup ?? groups[0]?.id ?? 'everyone';
   const groupId = audience === 'everyone' || audience === 'chosen' ? undefined : audience;
   const { data: form } = useQuery({ ...queries.voteForm(groupId), enabled: open });
   const coins = useQuery(queries.votes).data?.coins;

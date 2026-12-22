@@ -160,6 +160,38 @@ export const serverQueries = (guildId: string) => {
         ],
         queryFn: async () => (await api.getPlanBoard({ path, query: { ...who, date }, throwOnError: true })).data,
       }),
+    groupList: queryOptions({
+      queryKey: [...key, 'groups', 'list'],
+      queryFn: async () => (await api.getGroups({ path, throwOnError: true })).data,
+    }),
+    group: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'page'],
+        queryFn: async () => (await api.getGroup({ path: { ...path, groupId }, throwOnError: true })).data,
+        // Who is playing changes without a message to the page.
+        refetchInterval: 60 * seconds,
+      }),
+    groupWeek: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'week'],
+        queryFn: async () => (await api.getGroupWeek({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
+    groupStats: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'stats'],
+        queryFn: async () => (await api.getGroupStats({ path: { ...path, groupId }, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+      }),
+    watchlist: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'watchlist'],
+        queryFn: async () => (await api.getGroupWatchlist({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
+    groupNotifications: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'notifications'],
+        queryFn: async () => (await api.getGroupNotifications({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
     voiceMap: (memberId?: string) =>
       queryOptions({
         queryKey: [...key, 'plan', 'voice', memberId ?? ''],

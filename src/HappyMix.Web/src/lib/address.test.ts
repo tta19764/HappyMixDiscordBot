@@ -11,5 +11,16 @@ test('links to moved pages open in the new site', () => {
     search: { date: '2026-12-24' },
   });
   expect(routeOf('/app')).toEqual({ to: '/', search: {} });
-  expect(routeOf('/groups/1')).toBeUndefined();
+  expect(routeOf('/members/1')).toBeUndefined();
+});
+
+test('old addresses of groups open the right tab', () => {
+  const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
+  expect(newAddress('/groups/1')).toBe('/app/servers/1/groups');
+  expect(newAddress('/groups/1?filter=all')).toBe('/app/servers/1/groups?view=all');
+  expect(newAddress('/groups/1/new')).toBe('/app/servers/1/groups?new=1');
+  expect(newAddress(`/groups/1/${id}`)).toBe(`/app/servers/1/groups/${id}`);
+  expect(newAddress(`/groups/1/${id}#watchlist`)).toBe(`/app/servers/1/groups/${id}/watchlist`);
+  expect(newAddress(`/groups/1/${id}?tab=roster#members`)).toBe(`/app/servers/1/groups/${id}/members`);
+  expect(newAddress(`/groups/1/${id}/image?v=5`)).toBe(`/groups/1/${id}/image?v=5`);
 });

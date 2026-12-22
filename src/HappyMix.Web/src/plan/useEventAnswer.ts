@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { type Query, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { answerEvent, type PlanEvent, type PlanEventDetails } from '@/api/generated';
+import { answerEvent, type GroupWeek, type PlanEvent, type PlanEventDetails } from '@/api/generated';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 
@@ -40,6 +40,8 @@ export const answeredDetails = (event: PlanEventDetails, answer: EventAnswer, me
   };
 };
 
+const isWeek = ({ queryKey }: Query) => queryKey.at(-1) === 'week';
+
 /** Answers a date of an event: the page changes at once and goes back when the server refuses. */
 export function useEventAnswer() {
   const t = useText();
@@ -63,7 +65,20 @@ export function useEventAnswer() {
         { queryKey: event },
         (old) => old && answeredDetails(old, answer, session.userId),
       );
+      const inGroups = { queryKey: [...queries.key, 'groups'], predicate: isWeek };
+      const weeks = cache.getQueriesData<GroupWeek>(inGroups);
+      cache.setQueriesData<GroupWeek>(
+        inGroups,
+        (week) =>
+          week && {
+            ...week,
+            events: week.events.map((item) =>
+              item.eventId === answer.eventId ? answeredDetails(item, answer, session.userId) : item,
+            ),
+          },
+      );
       return () => {
+        for (const [key, data] of weeks) cache.setQueryData(key, data);
         cache.setQueryData(events, list);
         for (const [key, data] of details) cache.setQueryData(key, data);
       };
@@ -82,7 +97,7 @@ export function useEventAnswer() {
       );
     },
     onSettled: () => {
-      for (const part of ['plan', 'home', 'navigation'])
+      for (const part of ['plan', 'groups', 'home', 'navigation'])
         void cache.invalidateQueries({ queryKey: [...queries.key, part] });
     },
   });

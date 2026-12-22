@@ -576,6 +576,120 @@
   <data name="App_Work_Hint" xml:space="preserve"><value>У ці години тиха присутність у голосовому не вважається вільним часом.</value></data>
   <data name="App_Work_Add" xml:space="preserve"><value>Додати робочі години</value></data>
   <data name="App_Work_Removed" xml:space="preserve"><value>Робочі години прибрано.</value></data>
+  <data name="App_Grp_Mine" xml:space="preserve"><value>Мої групи</value></data>
+  <data name="App_Grp_OpenOnes" xml:space="preserve"><value>Можна приєднатися</value></data>
+  <data name="App_Grp_Find" xml:space="preserve"><value>Знайти групу або гру</value></data>
+  <data name="App_Grp_NoneTitle" xml:space="preserve"><value>Тут немає груп</value></data>
+  <data name="App_Grp_NoneBody" xml:space="preserve"><value>Очистьте пошук або створіть власну групу.</value></data>
+  <data name="App_Grp_InvitesYou" xml:space="preserve"><value>{0} запрошує вас до групи {1}</value></data>
+  <data name="App_Grp_DoneJoined" xml:space="preserve"><value>Ви приєдналися до групи {0}.</value></data>
+  <data name="App_Grp_DoneDeclined" xml:space="preserve"><value>Запрошення до {0} відхилено. Організатор може запросити ще раз.</value></data>
+  <data name="App_Grp_Playing_one" xml:space="preserve"><value>Зараз грає {0} учасник</value></data>
+  <data name="App_Grp_Playing_few" xml:space="preserve"><value>Зараз грають {0} учасники</value></data>
+  <data name="App_Grp_Playing_many" xml:space="preserve"><value>Зараз грають {0} учасників</value></data>
+  <data name="App_Grp_Playing_other" xml:space="preserve"><value>Зараз грають {0} учасника</value></data>
+  <data name="App_Grp_Asking_one" xml:space="preserve"><value>{0} просить прийняти</value></data>
+  <data name="App_Grp_Asking_few" xml:space="preserve"><value>{0} просять прийняти</value></data>
+  <data name="App_Grp_Asking_many" xml:space="preserve"><value>{0} просять прийняти</value></data>
+  <data name="App_Grp_Asking_other" xml:space="preserve"><value>{0} просять прийняти</value></data>
+  <data name="App_Grp_ByInvitation" xml:space="preserve"><value>За запрошенням</value></data>
+  <data name="App_Grp_Open" xml:space="preserve"><value>Відкрита: можна попроситися</value></data>
+  <data name="App_Grp_AskToJoin" xml:space="preserve"><value>Попроситися до групи</value></data>
+  <data name="App_Grp_TakeBackRequest" xml:space="preserve"><value>Відкликати запит</value></data>
+  <data name="App_Grp_DoneAsked" xml:space="preserve"><value>Запит надіслано. Відповість організатор.</value></data>
+  <data name="App_Grp_DoneTakenBack" xml:space="preserve"><value>Запит відкликано.</value></data>
+  <data name="App_Grp_RepairAll" xml:space="preserve"><value>Видати всім ролі груп ще раз</value></data>
+  <data name="App_Grp_DoneRepairAll" xml:space="preserve"><value>Ролі груп відновлено для всіх.</value></data>
+  <data name="App_Grp_RoleFailed" xml:space="preserve"><value>Збережено, але Discord не змінив роль. Модератор може це виправити.</value></data>
+  <data name="App_Grp_Create" xml:space="preserve"><value>Створити групу</value></data>
+  <data name="App_Grp_Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="App_Grp_NameHint" xml:space="preserve"><value>Це також назва ролі в Discord. До 40 літер, цифр, пробілів і дефісів. Потім її не змінити.</value></data>
+  <data name="App_Grp_NameExample" xml:space="preserve"><value>П’ятничний CS</value></data>
+  <data name="App_Grp_About" xml:space="preserve"><value>Про що вона?</value></data>
+  <data name="App_Grp_FirstGame" xml:space="preserve"><value>Перша гра (необов’язково)</value></data>
+  <data name="App_Grp_CanAsk" xml:space="preserve"><value>Люди можуть попроситися</value></data>
+  <data name="App_Grp_CanAskNew" xml:space="preserve"><value>Вимкнено: потрапляють лише ті, кого ви запросили.</value></data>
+  <data name="App_Grp_CanAskHint" xml:space="preserve"><value>Група видима в «Можна приєднатися». Кожен запит схвалюєте ви.</value></data>
+  <data name="App_Grp_DoneCreated" xml:space="preserve"><value>Групу створено. Тепер запросіть людей.</value></data>
+  <data name="App_Grp_Overview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="App_Grp_Outside_one" xml:space="preserve"><value>{0} учасник. Приєднайтеся, щоб бачити склад, плани й статистику.</value></data>
+  <data name="App_Grp_Outside_few" xml:space="preserve"><value>{0} учасники. Приєднайтеся, щоб бачити склад, плани й статистику.</value></data>
+  <data name="App_Grp_Outside_many" xml:space="preserve"><value>{0} учасників. Приєднайтеся, щоб бачити склад, плани й статистику.</value></data>
+  <data name="App_Grp_Outside_other" xml:space="preserve"><value>{0} учасника. Приєднайтеся, щоб бачити склад, плани й статистику.</value></data>
+  <data name="App_Grp_PlanEvent" xml:space="preserve"><value>Запланувати подію</value></data>
+  <data name="App_Grp_Share" xml:space="preserve"><value>Чим я ділюся</value></data>
+  <data name="App_Grp_ShareLead" xml:space="preserve"><value>Зміни зберігаються одразу.</value></data>
+  <data name="App_Grp_SharePlaying" xml:space="preserve"><value>У що я зараз граю</value></data>
+  <data name="App_Grp_SharePlayingHint" xml:space="preserve"><value>Лише ця група бачить вашу гру, поки ви граєте.</value></data>
+  <data name="App_Grp_ShareStats" xml:space="preserve"><value>Моя ігрова статистика</value></data>
+  <data name="App_Grp_ShareStatsHint" xml:space="preserve"><value>Ранг, перемоги й матчі зі Steam, FACEIT і Riot. Їх бачать усі ваші групи.</value></data>
+  <data name="App_Grp_ShareAccounts" xml:space="preserve"><value>Для статистики потрібен пов’язаний акаунт Steam або Riot:</value></data>
+  <data name="App_Grp_AskingTitle" xml:space="preserve"><value>Просяться до групи</value></data>
+  <data name="App_Grp_LetIn" xml:space="preserve"><value>Прийняти</value></data>
+  <data name="App_Grp_DoneLetIn" xml:space="preserve"><value>{0} тепер у групі.</value></data>
+  <data name="App_Grp_DoneRefused" xml:space="preserve"><value>{0}: запит відхилено.</value></data>
+  <data name="App_Grp_Invite" xml:space="preserve"><value>Запросити когось</value></data>
+  <data name="App_Grp_InviteLead" xml:space="preserve"><value>Людина отримає повідомлення в Discord і вирішить сама.</value></data>
+  <data name="App_Grp_InviteGo" xml:space="preserve"><value>Запросити</value></data>
+  <data name="App_Grp_InviteNobody" xml:space="preserve"><value>Усі знайдені вже тут або запрошені.</value></data>
+  <data name="App_Grp_DoneInvited" xml:space="preserve"><value>{0}: запрошення надіслано.</value></data>
+  <data name="App_Grp_Invited" xml:space="preserve"><value>Запрошені</value></data>
+  <data name="App_Grp_TakeBack" xml:space="preserve"><value>Відкликати</value></data>
+  <data name="App_Grp_DoneInviteBack" xml:space="preserve"><value>Запрошення відкликано.</value></data>
+  <data name="App_Grp_PlayingGame" xml:space="preserve"><value>грає в {0}</value></data>
+  <data name="App_Grp_AlsoAs" xml:space="preserve"><value>також {0}</value></data>
+  <data name="App_Grp_ActionsFor" xml:space="preserve"><value>Дії: {0}</value></data>
+  <data name="App_Grp_RoleAgain" xml:space="preserve"><value>Видати роль у Discord ще раз</value></data>
+  <data name="App_Grp_DoneRepair" xml:space="preserve"><value>Роль у Discord на місці.</value></data>
+  <data name="App_Grp_Remove" xml:space="preserve"><value>Прибрати з групи</value></data>
+  <data name="App_Grp_RemoveTitle" xml:space="preserve"><value>Прибрати {0}?</value></data>
+  <data name="App_Grp_RemoveBody" xml:space="preserve"><value>Людина втратить роль групи в Discord і її сторінки. Її можна запросити знову.</value></data>
+  <data name="App_Grp_DoneRemoved" xml:space="preserve"><value>{0} більше не в групі.</value></data>
+  <data name="App_Grp_Leave" xml:space="preserve"><value>Вийти з групи</value></data>
+  <data name="App_Grp_LeaveTitle" xml:space="preserve"><value>Вийти з {0}?</value></data>
+  <data name="App_Grp_LeaveBody" xml:space="preserve"><value>Щоб повернутися, знадобиться нове запрошення.</value></data>
+  <data name="App_Grp_LeaveBodyOpen" xml:space="preserve"><value>Щоб повернутися, треба буде знову попроситися.</value></data>
+  <data name="App_Grp_DoneLeft" xml:space="preserve"><value>Ви вийшли з групи {0}.</value></data>
+  <data name="App_Grp_Want" xml:space="preserve"><value>Хочу</value></data>
+  <data name="App_Grp_Can" xml:space="preserve"><value>Можливо</value></data>
+  <data name="App_Grp_Wont" xml:space="preserve"><value>Ні</value></data>
+  <data name="App_Grp_Suggested" xml:space="preserve"><value>Запропоновано</value></data>
+  <data name="App_Grp_SuggestedBy" xml:space="preserve"><value>від {0}</value></data>
+  <data name="App_Grp_Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="App_Grp_Dismiss" xml:space="preserve"><value>Відхилити</value></data>
+  <data name="App_Grp_Suggest" xml:space="preserve"><value>Запропонувати</value></data>
+  <data name="App_Grp_WePlay" xml:space="preserve"><value>У що ми граємо</value></data>
+  <data name="App_Grp_AddGame" xml:space="preserve"><value>Додати гру</value></data>
+  <data name="App_Grp_SuggestGame" xml:space="preserve"><value>Запропонувати гру</value></data>
+  <data name="App_Grp_SuggestLead" xml:space="preserve"><value>Чи додавати її, вирішує організатор.</value></data>
+  <data name="App_Grp_FindGame" xml:space="preserve"><value>Пошук або посилання Steam</value></data>
+  <data name="App_Grp_AddAs" xml:space="preserve"><value>Узяти «{0}», як написано</value></data>
+  <data name="App_Grp_NoGamesTitle" xml:space="preserve"><value>Ігор ще немає</value></data>
+  <data name="App_Grp_NoGamesBody" xml:space="preserve"><value>Додайте, у що граєте разом. Кожен зможе сказати, чи хоче грати.</value></data>
+  <data name="App_Grp_AlsoWanted" xml:space="preserve"><value>Учасники також хочуть пограти</value></data>
+  <data name="App_Grp_WantIt" xml:space="preserve"><value>Хочуть грати: {0}</value></data>
+  <data name="App_Grp_NobodyWants" xml:space="preserve"><value>Поки ніхто не хоче в неї грати.</value></data>
+  <data name="App_Grp_NobodyAnswered" xml:space="preserve"><value>Ніхто ще не відповів.</value></data>
+  <data name="App_Grp_EditGame" xml:space="preserve"><value>Змінити гру</value></data>
+  <data name="App_Grp_Steam" xml:space="preserve"><value>Посилання або номер Steam</value></data>
+  <data name="App_Grp_SteamHint" xml:space="preserve"><value>Додає картинку й посилання на магазин.</value></data>
+  <data name="App_Grp_DoneGameAdded" xml:space="preserve"><value>Гру додано.</value></data>
+  <data name="App_Grp_DoneSuggested" xml:space="preserve"><value>Запропоновано організатору.</value></data>
+  <data name="App_Grp_DoneDismissed" xml:space="preserve"><value>Пропозицію відхилено.</value></data>
+  <data name="App_Grp_DoneGameRemoved" xml:space="preserve"><value>{0} прибрано.</value></data>
+  <data name="App_Grp_FreeOf" xml:space="preserve"><value>вільні {0} з {1}</value></data>
+  <data name="App_Grp_PlanAt" xml:space="preserve"><value>Запланувати на {0}</value></data>
+  <data name="App_Grp_Plan" xml:space="preserve"><value>Запланувати</value></data>
+  <data name="App_Grp_MostFree" xml:space="preserve"><value>Найбільше вільних із {0}: {1} з {2}.</value></data>
+  <data name="App_Grp_ComingUp" xml:space="preserve"><value>Найближчі події</value></data>
+  <data name="App_Grp_BestTimes" xml:space="preserve"><value>Найкращий час цього тижня</value></data>
+  <data name="App_Grp_NextEvent" xml:space="preserve"><value>Наступна подія</value></data>
+  <data name="App_Grp_AllEvents" xml:space="preserve"><value>Усі події</value></data>
+  <data name="App_Grp_OpenIt" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="App_Grp_FreeToday" xml:space="preserve"><value>Вільні сьогодні</value></data>
+  <data name="App_Grp_AllDays" xml:space="preserve"><value>Усі дні</value></data>
+  <data name="App_Grp_PlayingNow" xml:space="preserve"><value>Грають зараз</value></data>
+  <data name="App_Grp_NobodyPlays" xml:space="preserve"><value>Зараз ніхто не грає.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>

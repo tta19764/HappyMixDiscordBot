@@ -13,6 +13,8 @@ import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
+import { GroupPage } from './groups/GroupPage';
+import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
 import { HomePage } from './home/HomePage';
 import { useText } from './lib/useText';
 import { AvailabilityPage } from './plan/AvailabilityPage';
@@ -104,6 +106,26 @@ const votes = createRoute({
   validateSearch: (search: Record<string, unknown>): { start?: number } => ({ start: search.start ? 1 : undefined }),
   component: () => <VotesPage start={votes.useSearch().start === 1} />,
 });
+const groups = createRoute({
+  getParentRoute: () => server,
+  path: 'groups',
+  validateSearch: (search: Record<string, unknown>): { view?: GroupView; new?: number } => ({
+    view: groupViews.find((view) => view === search.view),
+    new: search.new ? 1 : undefined,
+  }),
+  component: () => {
+    const { view, new: starting } = groups.useSearch();
+    return <GroupsPage view={view} starting={starting === 1} />;
+  },
+});
+const group = createRoute({
+  getParentRoute: () => server,
+  path: 'groups/$groupId/{-$tab}',
+  component: () => {
+    const { groupId, tab } = group.useParams();
+    return <GroupPage key={groupId} groupId={groupId} tab={tab} />;
+  },
+});
 const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
 
 function Message({
@@ -159,7 +181,10 @@ function Failed({ retry }: { retry: () => void }) {
 
 export const createAppRouter = (queries: QueryClient) =>
   createRouter({
-    routeTree: root.addChildren([start, server.addChildren([home, events, newEvent, event, votes, availability])]),
+    routeTree: root.addChildren([
+      start,
+      server.addChildren([home, events, newEvent, event, votes, availability, groups, group]),
+    ]),
     basepath: '/app',
     context: { queries },
     defaultPreload: 'intent',

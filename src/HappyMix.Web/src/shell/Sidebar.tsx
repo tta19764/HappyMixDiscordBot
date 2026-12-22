@@ -1,7 +1,9 @@
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
+import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { AccountMenu } from './AccountMenu';
@@ -130,9 +132,12 @@ function AreaRow({ area }: { area: Area }) {
   const [first] = area.pages;
   if (area.pages.length === 1 && first)
     return (
-      <NavLink href={first.href} className={row} activeClassName="bg-side-active text-side-ink">
-        {inside}
-      </NavLink>
+      <>
+        <NavLink href={first.href} className={row} activeClassName="bg-side-active text-side-ink">
+          {inside}
+        </NavLink>
+        {area.key === 'groups' && <MyGroups />}
+      </>
     );
   return (
     <>
@@ -170,6 +175,29 @@ function AreaRow({ area }: { area: Area }) {
         </ul>
       </div>
     </>
+  );
+}
+
+/** The member's own groups under Groups. */
+function MyGroups() {
+  const { server, queries } = useServer();
+  const { data } = useQuery(queries.groups);
+  if (!data?.length) return null;
+  return (
+    <ul className="mt-1 ml-5 border-l border-side-line pl-2">
+      {data.slice(0, 8).map((group) => (
+        <li key={group.id}>
+          <NavLink
+            href={groupHref(server.id, group.id)}
+            className={cn(row, 'min-h-9 text-small')}
+            activeClassName="bg-side-active text-side-ink"
+          >
+            <GroupTile server={server.id} group={group} className="size-5 text-[0.5rem]" />
+            <span className="truncate">{group.name}</span>
+          </NavLink>
+        </li>
+      ))}
+    </ul>
   );
 }
 
