@@ -6,6 +6,12 @@
       "runtimeExecutable": "pwsh",
       "runtimeArgs": ["-NoProfile", "-File", "tools/preview.ps1", "-NoBuild"],
       "port": 5190
+    },
+    {
+      "name": "drafts",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5195", "--bind", "127.0.0.1", "--directory", "docs/design"],
+      "port": 5195
     }
   ]
 }
