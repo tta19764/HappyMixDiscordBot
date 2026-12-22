@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, signIn } from './helpers';
+import { app, fits, saved, signIn } from './helpers';
 
 test('games are found, marked and removed, and a removal can be undone', async ({ page }) => {
   await signIn(page);
@@ -16,7 +16,7 @@ test('games are found, marked and removed, and a removal can be undone', async (
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(main.getByRole('heading', { name: 'Terraria' })).toBeVisible();
   await expect(main.getByText('141 h played')).toBeVisible();
-  await marks.getByRole('button', { name: 'Maybe' }).click();
+  await saved(page, '/mark', () => marks.getByRole('button', { name: 'Maybe' }).click());
   await expect(marks.getByRole('button', { name: 'Maybe' })).toHaveAttribute('aria-pressed', 'true');
   expect(await fits(page)).toBe(true);
 });
@@ -29,13 +29,13 @@ test('a game stays in its place when it is marked, until the order is chosen aga
   await expect(names.first()).toBeVisible();
   const before = await names.allTextContents();
   const marks = main.locator('li', { has: page.getByRole('heading', { name: before[0] ?? '', exact: true }) });
-  await marks.getByRole('button', { name: 'No', exact: true }).click();
+  await saved(page, '/mark', () => marks.getByRole('button', { name: 'No', exact: true }).click());
   await expect(marks.getByRole('button', { name: 'No', exact: true })).toHaveAttribute('aria-pressed', 'true');
   expect(await names.allTextContents()).toEqual(before);
   await page.reload();
   await expect(names.first()).toBeVisible();
   await expect(names.first()).not.toHaveText(before[0] ?? '');
-  await marks.getByRole('button', { name: 'Want' }).click();
+  await saved(page, '/mark', () => marks.getByRole('button', { name: 'Want' }).click());
   await expect(marks.getByRole('button', { name: 'Want' })).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -67,13 +67,8 @@ test('what one plays can be hidden and shown again', async ({ page }) => {
   await show.click();
   await expect(show).not.toBeChecked();
   await expect(main.getByRole('switch', { name: /From Steam/ })).toBeDisabled();
-  // The switch turns at once; leaving before it is saved would keep it off for the next run.
-  const saved = page.waitForResponse(
-    (answer) => answer.request().method() === 'PUT' && answer.url().endsWith('/me/play'),
-  );
-  await show.click();
+  await saved(page, '/me/play', () => show.click());
   await expect(show).toBeChecked();
-  expect((await saved).ok()).toBe(true);
   expect(await fits(page)).toBe(true);
 });
 
