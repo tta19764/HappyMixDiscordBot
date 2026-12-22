@@ -53,7 +53,7 @@ export function together(matches: GroupMatch[]): Together {
     lost: decided.length - won,
     streak,
     seconds: average((match) => match.seconds),
-    members: average((match) => match.players.filter((player) => player.userId).length),
+    members: average((match) => new Set(match.players.flatMap((player) => player.userId ?? [])).size),
     picks: [...picks]
       .map(([name, { imageUrl, games, wins, by }]) => ({
         name,

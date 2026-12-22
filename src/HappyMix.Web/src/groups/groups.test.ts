@@ -46,6 +46,15 @@ test('games together are added up', () => {
       startedAt: `2026-12-0${day}T20:00:00Z`,
       players: players.map(([userId, pick]) => ({ userId, pick, imageUrl: null, ours: true })),
     }) as unknown as GroupMatch;
+  // Two accounts of one member are one member.
+  expect(
+    together([
+      match(1, true, [
+        ['1', 'Axe'],
+        ['1', 'Lion'],
+      ]),
+    ]).members,
+  ).toBe(1);
   const total = together([
     match(3, true, [
       ['2', 'Lion'],

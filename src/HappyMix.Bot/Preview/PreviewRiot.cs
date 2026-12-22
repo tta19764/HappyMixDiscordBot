@@ -15,8 +15,14 @@ internal sealed class PreviewRiot : DelegatingHandler
 {
     private const string Version = "14.24.1";
     private static readonly DateTimeOffset Start = DateTimeOffset.UtcNow;
-    /// <summary>Accounts asked about so far, puuid to Riot ID: a match lists every one of them that played it.</summary>
-    private static readonly ConcurrentDictionary<string, string> Known = new(StringComparer.Ordinal);
+    /// <summary>The accounts the preview links to its people (by index).</summary>
+    public static readonly IReadOnlyList<(int Person, string RiotId)> Linked =
+    [
+        (0, "HappyMid#EUW"), (0, "MixSmurf#EUW"), (2, "JungleDiff#EUW"), (5, "Supportive#EUW"), (6, "BotLaneKing#EUW"), (3, "Ancient#EUW"), (10, "Roshan#EUW")
+    ];
+    /// <summary>The linked accounts and those asked about so far, puuid to Riot ID: a match lists every one of them that played it.</summary>
+    private static readonly ConcurrentDictionary<string, string> Known = new(
+        Linked.Select(item => KeyValuePair.Create(PuuidOf(item.RiotId.Split('#')[0], item.RiotId.Split('#')[1]), item.RiotId)), StringComparer.Ordinal);
     /// <summary>Riot IDs of the strangers that fill each match up to five players a side.</summary>
     private static readonly string[] Strangers =
     [

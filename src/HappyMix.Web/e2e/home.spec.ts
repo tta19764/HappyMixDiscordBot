@@ -253,7 +253,8 @@ test.describe('on a phone', () => {
     const votes = [await startVote(page), await startVote(page)];
     await page.reload();
     const needs = block(page, 'Needs your answer');
-    const row = needs.getByRole('button', { name: /^Test / }).last();
+    const mine = new RegExp(votes.map((vote) => vote.question.slice(0, -1)).join('|'));
+    const row = needs.getByRole('button', { name: mine }).last();
     const text = await row.innerText();
     const question = votes.map((vote) => vote.question).find((item) => text.includes(item));
     await row.click();

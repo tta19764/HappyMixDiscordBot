@@ -41,25 +41,24 @@ export function useNumbers() {
   };
 }
 
-/** A hero's, a champion's or a map's picture with its name next to it. */
+/** A hero's or a champion's picture, for next to its name. Champions are drawn square, heroes wide. */
 export function Pick({ name, url, className }: { name: string; url: string | null; className?: string }) {
   const [broken, setBroken] = useState(false);
   if (!url) return null;
+  const square = url.includes('/champion/');
   return (
     <span
       title={name}
-      className={cn('grid h-6 w-10 shrink-0 place-items-center overflow-hidden rounded-[3px] bg-surface-2', className)}
+      className={cn(
+        'grid shrink-0 place-items-center overflow-hidden rounded-[3px] bg-surface-2',
+        square ? 'size-8' : 'h-6 w-10',
+        className,
+      )}
     >
       {broken ? (
         <span className="text-caption text-text-subtle">{name[0]}</span>
       ) : (
-        <img
-          src={url}
-          alt=""
-          loading="lazy"
-          className="size-full object-cover object-top"
-          onError={() => setBroken(true)}
-        />
+        <img src={url} alt="" loading="lazy" className="size-full object-cover" onError={() => setBroken(true)} />
       )}
     </span>
   );
@@ -103,7 +102,7 @@ export function MatchRow({ groupId, match, league }: { groupId: string; match: G
         </span>
         <span className="flex max-w-full items-center gap-2 text-small max-md:order-last max-md:w-full max-md:pl-5">
           {ours.slice(0, 5).map((player) => (
-            <span key={player.userId} className="flex min-w-0 items-center gap-1.5">
+            <span key={`${player.userId}-${player.pick}`} className="flex min-w-0 items-center gap-1.5">
               <Pick name={player.pick ?? ''} url={player.imageUrl} />
               <span className="truncate">{person(player.userId ?? '').name.split(' ')[0]}</span>
             </span>

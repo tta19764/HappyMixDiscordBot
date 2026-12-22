@@ -1,4 +1,5 @@
 using Discord.WebSocket;
+using HappyMix.Application.Abstractions.Media;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace HappyMix.Bot.Preview;
@@ -41,6 +42,12 @@ public static class PreviewMode
         // The same for the Riot API and Data Dragon's champion list: made-up League of Legends accounts and matches.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewRiot())));
+        // OpenDota: Dota 2 accounts and matches for the same Steam accounts.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewOpenDota())));
+        // The cover of League of Legends, for groups that play it.
+        if (services.LastOrDefault(service => service.ServiceType == typeof(IMediaCatalog)) is { ImplementationType: { } catalog })
+            services.AddSingleton<IMediaCatalog>(provider => new PreviewMedia((IMediaCatalog)ActivatorUtilities.CreateInstance(provider, catalog)));
         // FACEIT: a CS2 account for a few of the seeded Steam accounts, for the CS2 Members tab.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewFaceit())));

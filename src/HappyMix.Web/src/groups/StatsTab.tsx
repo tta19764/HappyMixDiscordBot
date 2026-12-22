@@ -139,8 +139,9 @@ function Players({ page }: { page: GroupStatsPage }) {
   const { person, format } = useServer();
   const [view, setView] = useState<'cards' | 'table'>('cards');
   const ready = page.cards.filter((card) => card.state === 'ready');
+  // Someone's second account isn't worth a line when their other one has a card.
   const missing = Map.groupBy(
-    page.cards.filter((card) => card.state !== 'ready'),
+    page.cards.filter((card) => card.state !== 'ready' && !ready.some((shown) => shown.userId === card.userId)),
     (card) => card.state,
   );
   return (
@@ -560,7 +561,7 @@ function Matches({ group, page, matches }: { group: Group; page: GroupStatsPage;
   const [shown, setShown] = useState(8);
   const filtered = matches.filter((match) => {
     const members = match.players.filter((player) => player.userId);
-    if (who === 'full') return members.length >= 5;
+    if (who === 'full') return new Set(members.map((player) => player.userId)).size >= 5;
     return !who || members.some((player) => player.userId === session.userId);
   });
   return (
