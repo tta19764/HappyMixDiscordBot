@@ -12,10 +12,10 @@ import { useText } from '@/lib/useText';
 import { useServer } from './ServerContext';
 import { ThemeSwatch } from './ThemeSwatch';
 
-/** Night and Sand are ours and have a name in each language. */
 export const useSchemeName = () => {
   const t = useText();
-  return (scheme: Scheme) => scheme.name ?? t(scheme.base === 'dark' ? 'Theme_Dark' : 'Theme_Light');
+  return (scheme: Scheme) =>
+    t(scheme.name ? `Theme_${scheme.value}` : scheme.base === 'dark' ? 'Theme_Dark' : 'Theme_Light');
 };
 
 /** Changes the language here and, through the same cookie, on the current site. */

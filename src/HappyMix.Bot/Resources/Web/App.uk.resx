@@ -54,6 +54,16 @@
   <data name="App_Theme_System" xml:space="preserve"><value>Як на пристрої</value></data>
   <data name="App_Theme_Light" xml:space="preserve"><value>Пісок</value></data>
   <data name="App_Theme_Dark" xml:space="preserve"><value>Ніч</value></data>
+  <data name="App_Theme_dracula" xml:space="preserve"><value>Дракула</value></data>
+  <data name="App_Theme_one-dark" xml:space="preserve"><value>Темний Atom</value></data>
+  <data name="App_Theme_tokyo-night" xml:space="preserve"><value>Токійська ніч</value></data>
+  <data name="App_Theme_mocha" xml:space="preserve"><value>Капучино мокко</value></data>
+  <data name="App_Theme_nord" xml:space="preserve"><value>Норд</value></data>
+  <data name="App_Theme_gruvbox" xml:space="preserve"><value>Ґрувбокс</value></data>
+  <data name="App_Theme_monokai" xml:space="preserve"><value>Монокай</value></data>
+  <data name="App_Theme_latte" xml:space="preserve"><value>Капучино лате</value></data>
+  <data name="App_Theme_github-light" xml:space="preserve"><value>Світлий GitHub</value></data>
+  <data name="App_Theme_solarized-light" xml:space="preserve"><value>Сонячне світло</value></data>
   <data name="App_Language" xml:space="preserve"><value>Мова</value></data>
   <data name="App_OldSite" xml:space="preserve"><value>Відкрити поточний сайт</value></data>
   <data name="App_SignOut" xml:space="preserve"><value>Вийти</value></data>

@@ -54,6 +54,16 @@
   <data name="App_Theme_System" xml:space="preserve"><value>As on the device</value></data>
   <data name="App_Theme_Light" xml:space="preserve"><value>Sand</value></data>
   <data name="App_Theme_Dark" xml:space="preserve"><value>Night</value></data>
+  <data name="App_Theme_dracula" xml:space="preserve"><value>Dracula</value></data>
+  <data name="App_Theme_one-dark" xml:space="preserve"><value>One Dark</value></data>
+  <data name="App_Theme_tokyo-night" xml:space="preserve"><value>Tokyo Night</value></data>
+  <data name="App_Theme_mocha" xml:space="preserve"><value>Catppuccin Mocha</value></data>
+  <data name="App_Theme_nord" xml:space="preserve"><value>Nord</value></data>
+  <data name="App_Theme_gruvbox" xml:space="preserve"><value>Gruvbox</value></data>
+  <data name="App_Theme_monokai" xml:space="preserve"><value>Monokai</value></data>
+  <data name="App_Theme_latte" xml:space="preserve"><value>Catppuccin Latte</value></data>
+  <data name="App_Theme_github-light" xml:space="preserve"><value>GitHub Light</value></data>
+  <data name="App_Theme_solarized-light" xml:space="preserve"><value>Solarized Light</value></data>
   <data name="App_Language" xml:space="preserve"><value>Language</value></data>
   <data name="App_OldSite" xml:space="preserve"><value>Open the current site</value></data>
   <data name="App_SignOut" xml:space="preserve"><value>Sign out</value></data>

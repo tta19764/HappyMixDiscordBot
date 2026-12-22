@@ -159,6 +159,7 @@ test.describe('on a computer', () => {
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');
     await page.getByRole('menuitemradio', { name: 'Українська' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
+    await expect(page.getByRole('menuitemradio', { name: 'Токійська ніч' })).toBeVisible();
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dracula');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(40, 42, 54)');

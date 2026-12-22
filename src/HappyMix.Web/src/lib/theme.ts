@@ -2,7 +2,10 @@ import { useSyncExternalStore } from 'react';
 
 type Base = 'light' | 'dark';
 
-/** The colour schemes in the order of the picker. Their colours are in themes.css; names of known themes aren't translated. */
+/**
+ * The colour schemes in the order of the picker. Their colours are in themes.css. `name` is a known theme's own name,
+ * which search finds in every language; the shown one is the text Theme_{value}.
+ */
 export const schemes = [
   { value: 'dark', base: 'dark', name: null },
   { value: 'dracula', base: 'dark', name: 'Dracula' },

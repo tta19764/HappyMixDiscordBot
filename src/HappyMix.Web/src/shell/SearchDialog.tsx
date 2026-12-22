@@ -164,7 +164,7 @@ function Results({ close }: { close: () => void }) {
             {schemes.map((scheme) =>
               item(
                 `theme:${scheme.value}`,
-                [schemeName(scheme), t('Theme')],
+                [schemeName(scheme), scheme.name ?? '', t('Theme')],
                 <ThemeSwatch scheme={scheme} />,
                 schemeName(scheme),
                 undefined,
