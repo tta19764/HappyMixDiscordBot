@@ -145,7 +145,7 @@ function Side({ players, title }: { players: GroupMatchPlayer[]; title: string }
         <thead className="text-left text-text-subtle">
           <tr>
             <th className="w-1/2 pb-2 font-medium">{title}</th>
-            <th className="px-3 pb-2 text-right font-medium whitespace-nowrap">{t('Stat_KDA')}</th>
+            <th className="px-3 pb-2 text-right font-medium whitespace-nowrap">{t('Stat_KillsDeaths')}</th>
             {columns.map((kind) => (
               <th key={kind} className="px-3 pb-2 text-right font-medium whitespace-nowrap">
                 {name(kind)}

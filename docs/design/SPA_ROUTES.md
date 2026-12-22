@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 34 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 66 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -60,38 +60,38 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 
 | Done | Route | Method | Now in | New |
 | --- | --- | --- | --- | --- |
-| [ ] | `/groups/{guildId}` | GET | `DashboardGroups.Groups` |  |
-| [ ] | `/groups/{guildId}/new` | GET | `DashboardGroups.NewGroup` |  |
-| [ ] | `/groups/{guildId}/new` | POST | `DashboardGroups.CreateGroup` |  |
-| [ ] | `/groups/{guildId}/repair-roles` | POST | `DashboardGroups.RepairAllGroupRoles` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}` | GET | `DashboardGroups.Group` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/close` | POST | `DashboardGroups.CloseGroup` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/description` | POST | `DashboardGroups.EditGroupDescription` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/games` | POST | `DashboardGroups.AddGroupGame` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}` | POST | `DashboardGroups.UpdateGroupGame` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}/remove` | POST | `DashboardGroups.RemoveGroupGame` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/image` | GET | `DashboardGroupImages.GroupImageFile` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/image` | POST | `DashboardGroupImages.SaveGroupImage` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/invitation` | POST | `DashboardGroups.RespondToInvitation` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/invite` | POST | `DashboardGroups.InviteToGroup` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/join` | POST | `DashboardGroupJoin.RequestToJoinGroup` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/join/cancel` | POST | `DashboardGroupJoin.CancelJoinRequest` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/leave` | POST | `DashboardGroups.LeaveGroup` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/live` | POST | `DashboardGroups.SetLiveSharing` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/live/channel` | POST | `DashboardGroups.SetLiveChannel` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/remove` | POST | `DashboardGroups.RemoveGroupMember` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/repair` | POST | `DashboardGroups.RepairMemberRoles` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/open` | POST | `DashboardGroupJoin.SetGroupOpen` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/requests/{memberId}` | POST | `DashboardGroupJoin.ResolveJoinRequest` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/stats/aram` | POST | `DashboardGroups.FindGroupAram` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/stats/recaps` | POST | `DashboardGroups.SetRecapChannel` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/stats/refresh` | POST | `DashboardGroups.RefreshGroupStats` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/stats/share` | POST | `DashboardGroups.SetStatsSharing` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/suggest` | POST | `DashboardGroupJoin.SuggestGroupGame` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/suggestions/{suggestionId:guid}` | POST | `DashboardGroupJoin.ResolveGameSuggestion` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/tags` | POST | `DashboardPolls.SetGroupTags` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/watch` | POST | `DashboardWatchlist.AddWatchItem` |  |
-| [ ] | `/groups/{guildId}/{groupId:guid}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateWatchItem` |  |
+| [x] | `/groups/{guildId}` | GET | `DashboardGroups.Groups` | `/app/servers/{id}/groups` |
+| [x] | `/groups/{guildId}/new` | GET | `DashboardGroups.NewGroup` | `/app/servers/{id}/groups?new=true` |
+| [x] | `/groups/{guildId}/new` | POST | `DashboardGroups.CreateGroup` | `POST /api/v1/servers/{id}/groups` |
+| [x] | `/groups/{guildId}/repair-roles` | POST | `DashboardGroups.RepairAllGroupRoles` | `POST /api/v1/servers/{id}/groups/repair-roles` |
+| [x] | `/groups/{guildId}/{groupId:guid}` | GET | `DashboardGroups.Group` | `/app/servers/{id}/groups/{groupId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/close` | POST | `DashboardGroups.CloseGroup` | `DELETE /api/v1/servers/{id}/groups/{groupId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/description` | POST | `DashboardGroups.EditGroupDescription` | `PUT /api/v1/servers/{id}/groups/{groupId}/about` |
+| [x] | `/groups/{guildId}/{groupId:guid}/games` | POST | `DashboardGroups.AddGroupGame` | `POST /api/v1/servers/{id}/groups/{groupId}/games` |
+| [x] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}` | POST | `DashboardGroups.UpdateGroupGame` | `PUT /api/v1/servers/{id}/groups/{groupId}/games/{gameId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/games/{gameId:guid}/remove` | POST | `DashboardGroups.RemoveGroupGame` | `DELETE /api/v1/servers/{id}/groups/{groupId}/games/{gameId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/image` | GET | `DashboardGroupImages.GroupImageFile` | reused as it is |
+| [x] | `/groups/{guildId}/{groupId:guid}/image` | POST | `DashboardGroupImages.SaveGroupImage` | `PUT /api/v1/servers/{id}/groups/{groupId}/image` |
+| [x] | `/groups/{guildId}/{groupId:guid}/invitation` | POST | `DashboardGroups.RespondToInvitation` | `PUT /api/v1/servers/{id}/groups/{groupId}/invitation` |
+| [x] | `/groups/{guildId}/{groupId:guid}/invite` | POST | `DashboardGroups.InviteToGroup` | `POST /api/v1/servers/{id}/groups/{groupId}/invites` |
+| [x] | `/groups/{guildId}/{groupId:guid}/join` | POST | `DashboardGroupJoin.RequestToJoinGroup` | `PUT /api/v1/servers/{id}/groups/{groupId}/request` |
+| [x] | `/groups/{guildId}/{groupId:guid}/join/cancel` | POST | `DashboardGroupJoin.CancelJoinRequest` | `DELETE /api/v1/servers/{id}/groups/{groupId}/request` |
+| [x] | `/groups/{guildId}/{groupId:guid}/leave` | POST | `DashboardGroups.LeaveGroup` | `POST /api/v1/servers/{id}/groups/{groupId}/leave` |
+| [x] | `/groups/{guildId}/{groupId:guid}/live` | POST | `DashboardGroups.SetLiveSharing` | `PUT /api/v1/servers/{id}/groups/{groupId}/sharing` |
+| [x] | `/groups/{guildId}/{groupId:guid}/live/channel` | POST | `DashboardGroups.SetLiveChannel` | `PUT /api/v1/servers/{id}/groups/{groupId}/notifications/posts` |
+| [x] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/remove` | POST | `DashboardGroups.RemoveGroupMember` | `DELETE /api/v1/servers/{id}/groups/{groupId}/members/{memberId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/members/{memberId}/repair` | POST | `DashboardGroups.RepairMemberRoles` | `POST /api/v1/servers/{id}/groups/{groupId}/members/{memberId}/repair` |
+| [x] | `/groups/{guildId}/{groupId:guid}/open` | POST | `DashboardGroupJoin.SetGroupOpen` | `PUT /api/v1/servers/{id}/groups/{groupId}/about` |
+| [x] | `/groups/{guildId}/{groupId:guid}/requests/{memberId}` | POST | `DashboardGroupJoin.ResolveJoinRequest` | `PUT /api/v1/servers/{id}/groups/{groupId}/requests/{memberId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/stats/aram` | POST | `DashboardGroups.FindGroupAram` | `POST /api/v1/servers/{id}/groups/{groupId}/stats/matches/{matchId}/aram` |
+| [x] | `/groups/{guildId}/{groupId:guid}/stats/recaps` | POST | `DashboardGroups.SetRecapChannel` | `PUT /api/v1/servers/{id}/groups/{groupId}/notifications/posts` |
+| [x] | `/groups/{guildId}/{groupId:guid}/stats/refresh` | POST | `DashboardGroups.RefreshGroupStats` | `POST /api/v1/servers/{id}/groups/{groupId}/stats/refresh` |
+| [x] | `/groups/{guildId}/{groupId:guid}/stats/share` | POST | `DashboardGroups.SetStatsSharing` | `PUT /api/v1/servers/{id}/groups/{groupId}/sharing` |
+| [x] | `/groups/{guildId}/{groupId:guid}/suggest` | POST | `DashboardGroupJoin.SuggestGroupGame` | `POST /api/v1/servers/{id}/groups/{groupId}/games` |
+| [x] | `/groups/{guildId}/{groupId:guid}/suggestions/{suggestionId:guid}` | POST | `DashboardGroupJoin.ResolveGameSuggestion` | `PUT /api/v1/servers/{id}/groups/{groupId}/suggestions/{suggestionId}` |
+| [x] | `/groups/{guildId}/{groupId:guid}/tags` | POST | `DashboardPolls.SetGroupTags` | `PUT /api/v1/servers/{id}/groups/{groupId}/about` |
+| [x] | `/groups/{guildId}/{groupId:guid}/watch` | POST | `DashboardWatchlist.AddWatchItem` | `POST /api/v1/servers/{id}/groups/{groupId}/watchlist` |
+| [x] | `/groups/{guildId}/{groupId:guid}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateWatchItem` | `PUT /api/v1/servers/{id}/groups/{groupId}/watchlist/{titleId}` |
 
 ## Games
 

@@ -704,7 +704,7 @@
   "Stat_Games_one": "{0} гра",
   "Stat_Games_other": "{0} гри",
   "Stat_Hidden": "Прихований гравець",
-  "Stat_KDA": "K / D / A",
+  "Stat_KillsDeaths": "K / D / A",
   "Stat_LastGame": "Остання спільна гра",
   "Stat_LastGames": "Останні ігри",
   "Stat_LastTen": "Останні ігри: перемог {0}, поразок {1}",

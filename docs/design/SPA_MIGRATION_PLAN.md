@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phases 1 (foundation, Home) and 2 (Plan) are built and wait for review, 2026-12-22. Phase 3 (Groups) waits for approval of its screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home), 2 (Plan) and 3 (Groups) are built and wait for review, 2026-12-22. Approved Groups screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
@@ -91,6 +91,16 @@ Approved screens: [plan-screens.html](plan-screens.html).
 - **Availability:** the usual week, single dates of the next 7 days, and everyone's hours. Hours are painted with a mouse; the pencil opens a sheet with exact times, which is also how it works on a phone. New: one date can differ from the usual week without changing it.
 - A copy button next to the pencil puts a day's hours on other days. "I work while in voice" shows the same hours of several days as one row; hours of a day that overlap become one range.
 - The voice map sits under the usual week. Other members see it only once the weeks look alike, as before; administrators pick any member there. Under Everyone, each row has a button for it.
+
+### Groups
+
+Approved screens: [groups-screens.html](groups-screens.html).
+
+- **List:** my groups, open ones and all, with search. Invitations are answered there.
+- **A group:** Overview, Plan, Members, Games, Watchlist (groups that watch things), Stats (groups with Dota 2, CS2 or LoL) and Notifications. Old addresses with a section lead to the matching tab.
+- **Stats:** cards or a sortable table for the members who share, picks and pairs, and games together that open to the whole scoreboard. 30 days of data; 7 days is counted from the same games.
+- **Notifications:** what HappyMix sends to me, and what it posts in the group's channel. Private event reminders and private messages about new votes are new and off until someone turns them on.
+- **Settings:** a page of its own for whoever manages the group, with one Save for everything. The picture is cut in the browser and only the chosen part is sent. Closing asks for the group's name.
 
 ### Icons
 

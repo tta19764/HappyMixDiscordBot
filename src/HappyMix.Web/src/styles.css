@@ -67,6 +67,12 @@
 }
 
 @layer base {
+  /* Controls that are scrolled to stop above the phone's bottom bar. */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
   html {
     scrollbar-color: var(--hm-border-strong) transparent;
     -webkit-tap-highlight-color: transparent;

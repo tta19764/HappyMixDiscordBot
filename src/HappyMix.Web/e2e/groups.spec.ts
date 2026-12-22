@@ -176,6 +176,9 @@ test('a group is made, set up and closed', async ({ page }) => {
   await expect(page.getByRole('main').locator('img[src*="/image?v="]').first()).toBeVisible();
   await expect(page.getByRole('main').getByText('co-op').first()).toBeVisible();
 
+  // The note covers the button on a phone, and stays while the mouse is over it.
+  await page.mouse.move(0, 0);
+  await expect(page.getByText('Saved.')).toHaveCount(0, { timeout: 10_000 });
   await page.getByRole('button', { name: 'Close the group' }).last().click();
   const sheet = page.getByRole('dialog');
   await expect(sheet.getByRole('button', { name: 'Close the group' })).toBeDisabled();

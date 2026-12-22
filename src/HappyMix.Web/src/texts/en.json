@@ -704,7 +704,7 @@
   "Stat_Games_one": "{0} game",
   "Stat_Games_other": "{0} games",
   "Stat_Hidden": "Hidden player",
-  "Stat_KDA": "K / D / A",
+  "Stat_KillsDeaths": "K / D / A",
   "Stat_LastGame": "Last game together",
   "Stat_LastGames": "Last games",
   "Stat_LastTen": "Last games: {0} won, {1} lost",

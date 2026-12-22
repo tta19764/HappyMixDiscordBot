@@ -706,7 +706,7 @@
   <data name="App_Stat_creeps" xml:space="preserve"><value>CS</value></data>
   <data name="App_Stat_gold" xml:space="preserve"><value>Золото</value></data>
   <data name="App_Stat_damage" xml:space="preserve"><value>Шкода</value></data>
-  <data name="App_Stat_KDA" xml:space="preserve"><value>K / D / A</value></data>
+  <data name="App_Stat_KillsDeaths" xml:space="preserve"><value>K / D / A</value></data>
   <data name="App_Stat_Ranked" xml:space="preserve"><value>Рейтингова</value></data>
   <data name="App_Stat_Normal" xml:space="preserve"><value>Звичайна</value></data>
   <data name="App_Stat_Turbo" xml:space="preserve"><value>Turbo</value></data>
