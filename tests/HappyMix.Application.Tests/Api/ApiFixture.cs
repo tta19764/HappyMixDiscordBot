@@ -135,7 +135,7 @@ internal sealed class ApiFixture : IAsyncDisposable
             Task.FromResult<TextChannel?>(new TextChannel(901, "group"));
 
         public Task<ServerPlaces> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(new ServerPlaces([new(50, "general")], [new(60, "Captain", "#ff0000")], "general"));
+            Task.FromResult(new ServerPlaces([new(50, "general")], [new(60, "Captain", "#ff0000", true), new(61, "Above the bot", null, false)], "general"));
 
         public Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>>([]);

@@ -84,7 +84,7 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
                 .OrderBy(channel => channel.Position).Select(channel => new TextChannel(channel.Id, channel.Name)).ToArray(),
             guild.Roles.Where(role => role.Id != guild.Id).OrderByDescending(role => role.Position)
                 .Select(role => new ServerRole(role.Id, role.Name, role.Colors.PrimaryColor.RawValue == 0 ? null
-                    : "#" + role.Colors.PrimaryColor.RawValue.ToString("x6", System.Globalization.CultureInfo.InvariantCulture))).ToArray(),
+                    : "#" + role.Colors.PrimaryColor.RawValue.ToString("x6", System.Globalization.CultureInfo.InvariantCulture), CoinRoles.CanGive(guild, role))).ToArray(),
             guild.GetTextChannel(discordOptions.Value.AnnouncementChannelId)?.Name));
     }
 

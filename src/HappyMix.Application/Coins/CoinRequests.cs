@@ -96,6 +96,9 @@ public sealed record GetCoinHistoryQuery(ulong GuildId, ulong? UserId, string? K
 
 public sealed record SaveCoinSettingsCommand(CoinSettings Settings) : ICommand<CoinSettings>;
 
+/// <summary>Roles members can rent, with their prices.</summary>
+public sealed record GetShopQuery(ulong GuildId) : IQuery<IReadOnlyList<ShopRole>>;
+
 public sealed record SetShopRoleCommand(ulong GuildId, ulong RoleId, int PricePerHour) : ICommand;
 
 /// <summary>An administrator takes coins from a member for a reason; the balance may go below zero. Returns the new balance.</summary>
@@ -132,7 +135,7 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, CoinPenalty>, ICommandHandler<RentRoleCommand, RoleRental>,
     ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
     ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
-    IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>
+    IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>, IQueryHandler<GetShopQuery, IReadOnlyList<ShopRole>>
 {
     private static readonly ErrorDescriptor Off = new("Coins.Off", "Coins are off on this server.");
     private static readonly ErrorDescriptor TooPoor = new("Coins.TooPoor", "You don't have enough coins.");
@@ -170,6 +173,9 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         await store.SaveSettingsAsync(settings, cancellationToken);
         return Result.Success(settings);
     }
+
+    public async Task<Result<IReadOnlyList<ShopRole>>> Handle(GetShopQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.ShopAsync(query.GuildId, cancellationToken));
 
     public async Task<Result> Handle(SetShopRoleCommand command, CancellationToken cancellationToken)
     {

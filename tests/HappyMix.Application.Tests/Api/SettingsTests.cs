@@ -57,12 +57,33 @@ public sealed class SettingsTests
         Assert.Equal((7L, "2026-12-21"), (Assert.Single(saved.CounterStrikeTeamIds!), saved.WeeklyPostedFor));
     }
 
+    [Fact]
+    public async Task RolesEnterAndLeaveTheShop()
+    {
+        await using var fixture = await CreateAsync();
+        var admin = await fixture.SignInAsync(Admin);
+        async Task<HttpStatusCode> PriceAsync(HttpClient client, ulong role, int price) =>
+            (await client.PutAsJsonAsync(Base + $"settings/shop/{role}", new ShopPrice(price), ApiJson.Options)).StatusCode;
+        async Task<(ulong, int)[]> ShopAsync() =>
+            (await admin.GetFromJsonAsync<SettingsPage>(Base + "settings", ApiJson.Options))!.Shop.Select(item => (item.RoleId, item.PricePerHour)).ToArray();
+
+        Assert.Equal(HttpStatusCode.Forbidden, await PriceAsync(await fixture.SignInAsync(Member), 60, 20));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PriceAsync(admin, 61, 20));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PriceAsync(admin, 999, 20));
+        Assert.Equal(HttpStatusCode.BadRequest, await PriceAsync(admin, 60, -1));
+        Assert.Empty(await ShopAsync());
+        Assert.Equal(HttpStatusCode.NoContent, await PriceAsync(admin, 60, 20));
+        Assert.Equal([(60UL, 20)], await ShopAsync());
+        Assert.Equal(HttpStatusCode.NoContent, await PriceAsync(admin, 60, 0));
+        Assert.Empty(await ShopAsync());
+    }
+
     [Theory]
     [InlineData("coins.voice", "-1")]
     [InlineData("esports.lead", "0")]
     [InlineData("esports.weekStart", "Someday")]
     [InlineData("general.channel", "51")]
-    [InlineData("general.organizers", "60,61")]
+    [InlineData("general.organizers", "60,62")]
     [InlineData("general.timeZone", "Mars/Base")]
     [InlineData("coins.enabled", "yes")]
     [InlineData("nothing", "1")]

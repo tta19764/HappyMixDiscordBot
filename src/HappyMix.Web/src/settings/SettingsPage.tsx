@@ -10,6 +10,7 @@ import type { TextKey } from '@/lib/i18n';
 import { type T, useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { Shop } from './Shop';
 import { current, edited, example, isValid, matches, type Values } from './values';
 
 /** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. */
@@ -18,7 +19,6 @@ const textKey = (key: string, end = '') => `Cfg_${key.replaceAll('.', '_')}${end
 /** Parts of a section that aren't here yet. */
 const older: Record<string, [TextKey, string]> = {
   members: ['Cfg_OldMembers', '/members'],
-  coins: ['Cfg_OldShop', '/coins#shop'],
   soundpad: ['Cfg_OldSounds', '/soundpad#sounds'],
   esports: ['Cfg_OldTeams', '?tab=esports'],
 };
@@ -115,6 +115,7 @@ function Settings({ page }: { page: Page }) {
                 </li>
               ))}
             </ul>
+            {section === 'coins' && !search.trim() && <Shop page={page} />}
             {older[section] && !search.trim() && (
               <a
                 href={`/settings/${server.id}${older[section][1]}`}

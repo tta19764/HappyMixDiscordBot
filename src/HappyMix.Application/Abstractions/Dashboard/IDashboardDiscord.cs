@@ -31,7 +31,8 @@ public sealed record GroupChannelPosts(bool Enabled, ulong? ChannelId, string La
 public sealed record GroupChannelState(GroupChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
 
 /// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
-public sealed record ServerRole(ulong Id, string Name, string? Color);
+/// <param name="CanGive">HappyMix may give it to people: it is below HappyMix's own role and no app manages it.</param>
+public sealed record ServerRole(ulong Id, string Name, string? Color, bool CanGive);
 
 /// <param name="Channels">Text channels HappyMix can post in.</param>
 /// <param name="Roles">Every role except @everyone, highest first.</param>

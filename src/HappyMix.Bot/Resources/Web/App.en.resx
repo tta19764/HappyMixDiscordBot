@@ -1014,10 +1014,21 @@
   <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 in the weekly post</value></data>
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Matches of the followed teams.</value></data>
   <data name="App_Cfg_OldTeams" xml:space="preserve"><value>Teams, streams and game channels</value></data>
-  <data name="App_Cfg_OldShop" xml:space="preserve"><value>Roles in the shop</value></data>
   <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Sounds and bans</value></data>
   <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Settings of each member</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>One of the values isn’t allowed. Nothing was saved. Reload the page and try again.</value></data>
+  <data name="App_Cfg_Shop" xml:space="preserve"><value>Roles in the shop</value></data>
+  <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Members rent them for coins by the hour. Changes here are saved at once.</value></data>
+  <data name="App_Cfg_ShopEmpty" xml:space="preserve"><value>No roles yet.</value></data>
+  <data name="App_Cfg_ShopPrice" xml:space="preserve"><value>Coins an hour for {0}</value></data>
+  <data name="App_Cfg_ShopPerHour" xml:space="preserve"><value>coins an hour</value></data>
+  <data name="App_Cfg_ShopRole" xml:space="preserve"><value>Role</value></data>
+  <data name="App_Cfg_ShopChoose" xml:space="preserve"><value>Choose a role</value></data>
+  <data name="App_Cfg_ShopAdd" xml:space="preserve"><value>Add to the shop</value></data>
+  <data name="App_Cfg_ShopRemove" xml:space="preserve"><value>Take {0} out of the shop</value></data>
+  <data name="App_Cfg_ShopRemoved" xml:space="preserve"><value>{0} is out of the shop. Running rentals end at their next hour.</value></data>
+  <data name="App_Cfg_ShopSaved" xml:space="preserve"><value>{0} is in the shop for {1} coins an hour.</value></data>
+  <data name="App_Cfg_ShopCant" xml:space="preserve"><value>HappyMix can’t give this role. Move its own role above it in Discord.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

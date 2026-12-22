@@ -884,6 +884,7 @@ export type ServerRole = {
     id: string;
     name: string;
     color: null | string;
+    canGive: boolean;
 };
 
 export type ServerSetting = {
@@ -928,6 +929,16 @@ export type SettingsPage = {
     channels: Array<TextChannel>;
     roles: Array<ServerRole>;
     defaultChannel: null | string;
+    shop: Array<ShopRole>;
+};
+
+export type ShopPrice = {
+    pricePerHour: number;
+};
+
+export type ShopRole = {
+    roleId: string;
+    pricePerHour: number;
 };
 
 export type SoundpadJoined = {
@@ -3475,6 +3486,44 @@ export type SaveSettingsResponses = {
 };
 
 export type SaveSettingsResponse = SaveSettingsResponses[keyof SaveSettingsResponses];
+
+export type SetShopRoleData = {
+    body: ShopPrice;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/shop/{roleId}';
+};
+
+export type SetShopRoleErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetShopRoleError = SetShopRoleErrors[keyof SetShopRoleErrors];
+
+export type SetShopRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetHomeSoundpadData = {
     body?: never;

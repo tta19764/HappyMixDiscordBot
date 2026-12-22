@@ -36,6 +36,7 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
         (HttpMethod.Patch, "settings", new { changes = new Dictionary<string, string>() }, true),
+        (HttpMethod.Put, "settings/shop/60", new { pricePerHour = 5 }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
         (HttpMethod.Post, "events", new { requestId = Guid.NewGuid(), people = new[] { "2" }, title = "", date = "2027-01-04", start = "20:00", end = "22:00", recurrence = "once" }, false),
         (HttpMethod.Post, $"events/{Guid.Empty}/dates/2026-12-24/confirm", null, false),
@@ -164,7 +165,7 @@ public sealed class ApiPermissionTests
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);
-            Assert.Equal(allowed ? HttpStatusCode.OK : HttpStatusCode.Forbidden, response.StatusCode);
+            Assert.Equal((path, allowed), (path, response.IsSuccessStatusCode));
             if (!allowed)
                 Assert.Equal("not-an-administrator", await CodeAsync(response));
         }

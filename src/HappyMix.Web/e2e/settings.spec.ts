@@ -36,6 +36,22 @@ test('leaving with unsaved changes asks first, and discarding brings the old val
   await expect(toggle).toBeChecked({ checked: before });
 });
 
+test('a role is put in the shop, gets a new price and is taken out', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  const choose = page.getByRole('combobox', { name: 'Role', exact: true });
+  const role = (await choose.getByRole('option').nth(1).innerText()).trim();
+  await choose.selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Add to the shop' }).click();
+  const price = page.getByRole('textbox', { name: `Coins an hour for ${role}`, exact: true });
+  await expect(price).toHaveValue('20');
+  await price.fill('35');
+  await price.press('Enter');
+  await expect(page.getByText(`${role} is in the shop for 35 coins an hour.`)).toBeVisible();
+  await page.getByRole('button', { name: `Take ${role} out of the shop` }).click();
+  await expect(price).toHaveCount(0);
+});
+
 for (const language of ['en', 'uk', 'ru'])
   test(`settings fit in ${language}`, async ({ page }) => {
     await signIn(page, 'oleh', language);

@@ -4784,6 +4784,102 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/settings/shop/{roleId}": {
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "setShopRole",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopPrice"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopPrice"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopPrice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/home/soundpad": {
       "get": {
         "tags": [
@@ -9376,7 +9472,8 @@
         "required": [
           "id",
           "name",
-          "color"
+          "color",
+          "canGive"
         ],
         "type": "object",
         "properties": {
@@ -9392,6 +9489,9 @@
               "null",
               "string"
             ]
+          },
+          "canGive": {
+            "type": "boolean"
           }
         }
       },
@@ -9559,7 +9659,8 @@
           "settings",
           "channels",
           "roles",
-          "defaultChannel"
+          "defaultChannel",
+          "shop"
         ],
         "type": "object",
         "properties": {
@@ -9586,6 +9687,41 @@
               "null",
               "string"
             ]
+          },
+          "shop": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopRole"
+            }
+          }
+        }
+      },
+      "ShopPrice": {
+        "required": [
+          "pricePerHour"
+        ],
+        "type": "object",
+        "properties": {
+          "pricePerHour": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ShopRole": {
+        "required": [
+          "roleId",
+          "pricePerHour"
+        ],
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "pricePerHour": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
