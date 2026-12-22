@@ -4,6 +4,15 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.2 price changes
+
+- Inventory > Price changes (`GET inventory/changes`, `GetPriceMovesQuery`): the last price of each item against the one 1, 7 or 30 days before, per item and for all copies. Prices are kept per item and UTC day for 100 days in `ItemPriceDays` (migration `AddItemPriceDays`, filled with the prices known at the upgrade), written by `SavePriceAsync`.
+- Fixed: `DashboardDiscord.ChannelsAsync` threw "Unknown channel type" on servers with a kind of channel Discord.Net doesn't know, which broke My activity and could break the channel names of News.
+- API errors are logged with the server from the address (`UseHappyMixApiErrors`), so they are on that server's Logs page; before, only bot owners who turned on bot-wide entries saw them.
+- The group week includes do-not-disturb and doesn't count those hours as free (`HourSpans.Of`, shared with Everyone's hours).
+- Bookmakers: `SeriesBets.NoCoefficient` tells when a series has none; "Natus Vincere"/"NAVI" and "Junior"/"Jr" are the same; every read is logged with the series it had.
+- The account stays at the bottom of the side menu, only the pages above it scroll. Clean-up lists have the same height.
+
 ## v0.3.1 new dashboard
 
 - The Razor (MVC) dashboard is gone. A React app (`src/HappyMix.Web`: React, TypeScript, Vite, TanStack Router and Query, Tailwind, Base UI) is built into the image and served at `/app`; `src/HappyMix.Api` is its JSON API (`/api/v1`, OpenAPI document in `src/HappyMix.Web/openapi.json`, typed client generated from it). Still one process and one container.

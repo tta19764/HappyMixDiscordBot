@@ -6,11 +6,20 @@ import { Block, Toggle } from '@/groups/parts';
 import { useText } from '@/lib/useText';
 import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { BiggestChanges } from './ChangesTab';
 import { gameNames, games } from './filter';
 import { Change, ItemPicture, marketLink, useMoney } from './parts';
 import { ValueChart } from './ValueChart';
 
-export function Overview({ summary, page }: { summary: InventorySummary; page: string }) {
+export function Overview({
+  summary,
+  page,
+  member,
+}: {
+  summary: InventorySummary;
+  page: string;
+  member: string | undefined;
+}) {
   const t = useText();
   const { server } = useServer();
   const money = useMoney(summary.money.shown);
@@ -58,7 +67,8 @@ export function Overview({ summary, page }: { summary: InventorySummary; page: s
         </Card>
       )}
       <ValueChart days={summary.history} currency={summary.money.shown} />
-      <div className={summary.isMine ? 'grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}>
+      <BiggestChanges member={member} href={`${base}/changes`} />
+      <div className={summary.isMine ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}>
         <Block
           title={t('Inv_Best')}
           aside={

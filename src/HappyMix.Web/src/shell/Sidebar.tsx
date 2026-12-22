@@ -29,7 +29,7 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
   return (
     <nav
       aria-label={t('Menu')}
-      className="sticky top-0 flex h-dvh w-60 shrink-0 flex-col gap-1 overflow-y-auto bg-side p-4 text-side-ink max-md:hidden"
+      className="sticky top-0 flex h-dvh w-60 shrink-0 flex-col bg-side p-4 text-side-ink max-md:hidden"
     >
       <ServerSwitcher />
       <button
@@ -42,78 +42,81 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
         <span className="flex-1 text-left">{t('Search')}</span>
         <kbd className="font-mono text-caption">Ctrl K</kbd>
       </button>
-      <ul className="space-y-1">
-        {all
-          .filter((area) => area.key !== 'admin')
-          .map((area) => (
-            <li key={area.key}>
-              <AreaRow area={area} />
-            </li>
-          ))}
-      </ul>
-      {pins.length > 0 && (
-        <>
-          <h2 className="px-3 pt-5 pb-1 text-caption font-medium text-side-muted">{t('Pinned')}</h2>
-          <ul className="space-y-1">
-            {pins.map((pin) => {
-              // A pinned page of the menu follows the language; other pins keep the name they had.
-              const page = all.flatMap((area) => area.pages).find((item) => item.href === pin.path);
-              const label = page ? t(page.label) : pin.label;
-              return (
-                <li key={pin.path} className="group relative">
-                  <AppLink href={pin.path} className={cn(row, 'pr-9')}>
-                    <Icon name="pin" />
-                    <span className="truncate">{label}</span>
-                  </AppLink>
-                  <button
-                    type="button"
-                    aria-label={`${t('Unpin')}: ${label}`}
-                    title={t('Unpin')}
-                    onClick={() => toggle(pin)}
-                    className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-control text-side-muted opacity-0 group-hover:opacity-100 hover:bg-side-active hover:text-side-ink focus-visible:opacity-100"
-                  >
-                    <Icon name="close" className="size-4" />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
-      <div className="mt-auto space-y-1 pt-6">
-        {all
-          .filter((area) => area.key === 'admin')
-          .map((area) => (
-            <AreaRow key={area.key} area={area} />
-          ))}
-        <NavLink href={`${homeHref(server.id)}/help`} className={row} activeClassName="bg-side-active text-side-ink">
-          <Icon name="help" />
-          {t('Help')}
-        </NavLink>
-        <div className="flex items-center gap-1">
-          <PersonButton
-            id={me.id}
-            className="flex flex-1 items-center gap-3 px-2 py-1.5 transition-colors duration-120 hover:bg-side-hover"
-          >
-            <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
-            <span className="min-w-0">
-              <span className="block truncate text-small font-medium">{me.name}</span>
-              {coins != null && <span className="block text-caption text-side-muted">{t.count('Coins', coins)}</span>}
-            </span>
-          </PersonButton>
-          <AccountMenu
-            trigger={
-              <button
-                type="button"
-                aria-label={t('Account')}
-                title={t('Account')}
-                className="grid size-9.5 place-items-center rounded-control text-side-muted hover:bg-side-hover hover:text-side-ink"
-              >
-                <Icon name="more" />
-              </button>
-            }
-          />
+      {/* Only the pages scroll, so the account stays at the bottom of the screen however many there are. */}
+      <div className="-mx-4 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 pb-3">
+        <ul className="space-y-1">
+          {all
+            .filter((area) => area.key !== 'admin')
+            .map((area) => (
+              <li key={area.key}>
+                <AreaRow area={area} />
+              </li>
+            ))}
+        </ul>
+        {pins.length > 0 && (
+          <>
+            <h2 className="px-3 pt-5 pb-1 text-caption font-medium text-side-muted">{t('Pinned')}</h2>
+            <ul className="space-y-1">
+              {pins.map((pin) => {
+                // A pinned page of the menu follows the language; other pins keep the name they had.
+                const page = all.flatMap((area) => area.pages).find((item) => item.href === pin.path);
+                const label = page ? t(page.label) : pin.label;
+                return (
+                  <li key={pin.path} className="group relative">
+                    <AppLink href={pin.path} className={cn(row, 'pr-9')}>
+                      <Icon name="pin" />
+                      <span className="truncate">{label}</span>
+                    </AppLink>
+                    <button
+                      type="button"
+                      aria-label={`${t('Unpin')}: ${label}`}
+                      title={t('Unpin')}
+                      onClick={() => toggle(pin)}
+                      className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-control text-side-muted opacity-0 group-hover:opacity-100 hover:bg-side-active hover:text-side-ink focus-visible:opacity-100"
+                    >
+                      <Icon name="close" className="size-4" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+        <div className="mt-auto space-y-1 pt-6">
+          {all
+            .filter((area) => area.key === 'admin')
+            .map((area) => (
+              <AreaRow key={area.key} area={area} />
+            ))}
+          <NavLink href={`${homeHref(server.id)}/help`} className={row} activeClassName="bg-side-active text-side-ink">
+            <Icon name="help" />
+            {t('Help')}
+          </NavLink>
         </div>
+      </div>
+      <div className="-mx-4 flex shrink-0 items-center gap-1 border-t border-side-line px-4 pt-3">
+        <PersonButton
+          id={me.id}
+          className="flex flex-1 items-center gap-3 px-2 py-1.5 transition-colors duration-120 hover:bg-side-hover"
+        >
+          <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
+          <span className="min-w-0">
+            <span className="block truncate text-small font-medium">{me.name}</span>
+            {coins != null && <span className="block text-caption text-side-muted">{t.count('Coins', coins)}</span>}
+          </span>
+        </PersonButton>
+        <AccountMenu
+          trigger={
+            <button
+              type="button"
+              aria-label={t('Account')}
+              title={t('Account')}
+              className="grid size-9.5 place-items-center rounded-control text-side-muted hover:bg-side-hover hover:text-side-ink"
+            >
+              <Icon name="more" />
+            </button>
+          }
+        />
       </div>
     </nav>
   );

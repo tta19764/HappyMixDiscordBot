@@ -12,6 +12,7 @@ import { useServer } from '@/shell/ServerContext';
 import { AccountsTab } from './AccountsTab';
 import { AlertsTab } from './AlertsTab';
 import { BoardTab } from './BoardTab';
+import { ChangesTab } from './ChangesTab';
 import { type ItemChoice, readChoice } from './filter';
 import { ItemBrowser } from './ItemBrowser';
 import { Overview } from './Overview';
@@ -21,6 +22,7 @@ const mineTabs: [string | undefined, TextKey][] = [
   ['items', 'Inv_AllItems'],
   ['cs2', 'Inv_Cs2'],
   ['dota2', 'Inv_Dota2'],
+  ['changes', 'Inv_Changes'],
   ['alerts', 'Inv_Alerts'],
   ['board', 'Inv_Board'],
   ['accounts', 'Inv_Checks'],
@@ -33,7 +35,7 @@ export function InventoryPage({ memberId, tab, choice }: { memberId?: string; ta
   const { server, session, queries, person } = useServer();
   const member = memberId === session.userId ? undefined : memberId;
   const inventory = useQuery(queries.inventory(member));
-  const tabs = member ? mineTabs.slice(0, 4) : mineTabs;
+  const tabs = member ? mineTabs.slice(0, 5) : mineTabs;
   const [open] = tabs.find(([key]) => key === tab) ?? [undefined];
   const { data } = inventory;
   const page = member ? `people/${member}/inventory` : 'inventory';
@@ -76,13 +78,15 @@ export function InventoryPage({ memberId, tab, choice }: { memberId?: string; ta
               <NoSteam mine={summary.isMine} />
             ) : open === 'accounts' ? (
               <AccountsTab accounts={summary.accounts} />
+            ) : open === 'changes' ? (
+              <ChangesTab member={member} />
             ) : open === 'items' ? (
               // Steam's tags belong to a game.
               <Items key={open} member={member} choice={{ ...choice, tags: undefined }} />
             ) : open === 'cs2' || open === 'dota2' ? (
               <Items key={open} member={member} choice={{ ...choice, game: open }} />
             ) : (
-              <Overview summary={summary} page={page} />
+              <Overview summary={summary} page={page} member={member} />
             )
           }
         </Loaded>

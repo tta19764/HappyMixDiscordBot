@@ -11,6 +11,7 @@ export function useMoney(currency: InventoryCurrency) {
     sum: (value: number) =>
       value < 100 && !Number.isInteger(value) ? format.price(value, code) : format.money(value, code),
     price: (value: number) => format.price(value, code),
+    priceChange: (value: number) => format.price(value, code, true),
     change: (value: number) => format.money(value, code, true),
   };
 }

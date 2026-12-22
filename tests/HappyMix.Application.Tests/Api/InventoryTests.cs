@@ -69,6 +69,41 @@ public sealed class InventoryTests
     }
 
     [Fact]
+    public async Task TellsWhichItemsBecameMoreOrLessExpensive()
+    {
+        var (fixture, client, store) = await StartAsync();
+        await using var _ = fixture;
+        // Only today's prices: nothing to compare yet.
+        var first = await GetAsync<ItemChanges>(client, "inventory/changes");
+        Assert.Equal((0, 0, 2), (first.Rose, first.Fell, first.Waiting));
+        Assert.Equal(DateOnly.FromDateTime(DateTime.UtcNow), first.KeptSince);
+
+        var now = DateTimeOffset.UtcNow;
+        async Task PricedAsync(string name, InventoryGame game, params (int Ago, decimal Price)[] prices)
+        {
+            foreach (var (ago, price) in prices)
+                await store.SavePriceAsync(new MarketPrice(game, name, price, now.AddDays(-ago)));
+        }
+        await PricedAsync(Rifle, InventoryGame.Cs2, (150, 1m), (30, 5m), (8, 8m), (3, 9m), (0, 10m));
+        await PricedAsync(Blade, InventoryGame.Dota2, (2, 5m), (0, 4m));
+
+        // The rifle a week ago is its price from eight days ago, for both of them; the blade isn't known that long.
+        var week = await GetAsync<ItemChanges>(client, "inventory/changes?days=7");
+        var rifle = Assert.Single(week.Risers);
+        Assert.Equal((Rifle, 8m, 10m, 4m, 25m), (rifle.Item.MarketName, rifle.Before, rifle.Now, rifle.Total, rifle.Percent));
+        var blade = Assert.Single(week.Fallers);
+        Assert.Equal((-1m, -20m, DateOnly.FromDateTime(now.UtcDateTime).AddDays(-2)), (blade.Total, blade.Percent, blade.Since));
+        Assert.Equal((4m, -1m, 0, null), (week.Up, week.Down, week.Waiting, week.KeptSince));
+
+        Assert.Equal(100m, Assert.Single((await GetAsync<ItemChanges>(client, "inventory/changes?days=30")).Risers).Percent);
+        Assert.Equal(9m, Assert.Single((await GetAsync<ItemChanges>(client, "inventory/changes?days=1")).Risers).Before);
+        Assert.Empty((await GetAsync<ItemChanges>(client, "inventory/changes?game=dota2")).Risers);
+        // Days from long ago aren't kept.
+        Assert.Equal(4, (await store.PriceDaysAsync([Rifle], DateOnly.MinValue)).Count);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "inventory/changes?days=0")).StatusCode);
+    }
+
+    [Fact]
     public async Task ItemsAreNarrowedByStateNameAndSteamsTags()
     {
         var (fixture, client, _) = await StartAsync();

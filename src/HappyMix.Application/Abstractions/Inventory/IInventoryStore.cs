@@ -76,6 +76,9 @@ public sealed record InventoryScan(string SteamId, InventoryGame Game, Inventory
 /// </summary>
 public sealed record MarketPrice(InventoryGame Game, string MarketHashName, decimal? Price, DateTimeOffset CheckedAt);
 
+/// <summary>The last price of an item on one UTC day, in US dollars.</summary>
+public sealed record ItemPriceDay(InventoryGame Game, string MarketHashName, DateOnly Day, decimal Price);
+
 /// <summary>A member's inventory value on one UTC day (the last value counted that day).</summary>
 public sealed record InventorySnapshot(ulong UserId, DateOnly Day, decimal Cs2, decimal Dota2)
 {
@@ -109,7 +112,11 @@ public interface IInventoryStore
 
     Task<IReadOnlyList<MarketPrice>> PricesAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Keeps the price as the item's current one and as that day's.</summary>
     Task SavePriceAsync(MarketPrice price, CancellationToken cancellationToken = default);
+
+    /// <summary>What these items (by market name) cost on each day since <paramref name="since"/>, oldest first.</summary>
+    Task<IReadOnlyList<ItemPriceDay>> PriceDaysAsync(IReadOnlyCollection<string> marketHashNames, DateOnly since, CancellationToken cancellationToken = default);
 
     Task SaveSnapshotAsync(InventorySnapshot snapshot, CancellationToken cancellationToken = default);
 

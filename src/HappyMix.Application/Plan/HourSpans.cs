@@ -39,6 +39,15 @@ public static class HourSpans
         return flat;
     }
 
+    /// <summary>A board row as spans: do-not-disturb covers whatever else is at that time.</summary>
+    public static IReadOnlyList<HourSpan> Of(BoardRow row)
+    {
+        static int Minutes(double hours) => (int)Math.Round(hours * 60);
+        return Flatten(row.Ranges.Select(range => (range, Kind: range.Source == AvailabilitySource.Voice ? HourKind.Voice : range.Tentative ? HourKind.Maybe : HourKind.Free))
+            .Concat(row.QuietRanges.Select(range => (range, Kind: HourKind.DoNotDisturb)))
+            .Select(item => new HourSpan(Minutes(GroupAvailabilityBoard.StartHours(item.range)), Minutes(GroupAvailabilityBoard.EndHours(item.range)), item.Kind)));
+    }
+
     /// <summary>The part of [start, end) on a local date; null when there is none.</summary>
     public static HourSpan? On(DateOnly date, DateTimeOffset start, DateTimeOffset end, HourKind kind, TimeZoneInfo zone)
     {

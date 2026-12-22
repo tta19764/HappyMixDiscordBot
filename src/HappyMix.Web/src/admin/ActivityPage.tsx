@@ -319,7 +319,7 @@ function Cleanup() {
         {(idle: IdleList) => (
           <>
             {idle.tooShort && <Note tone="warn">{t('Act_TooShort', format.amount(Number(days) * 1440))}</Note>}
-            <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               <Picker
                 key={`members-${days}`}
                 title={t('Act_IdleMembers')}
@@ -402,7 +402,7 @@ function Picker({
   });
   const all = items.slice(0, most).map((item) => item.id);
   return (
-    <Block title={title} aside={<Badge>{items.length}</Badge>}>
+    <Block title={title} aside={<Badge>{items.length}</Badge>} className="flex flex-col">
       <p className="-mt-2 mb-3 text-small text-text-subtle">{lead}</p>
       {result && (
         <p role="status" className="mb-3 rounded-card bg-mint-tint p-3 text-small text-mint">
@@ -422,7 +422,7 @@ function Picker({
             />
             {items.length > most ? t('Act_ChooseFirst', most) : t('Act_ChooseAll')}
           </label>
-          <ul className="max-h-120 divide-y divide-border overflow-y-auto">
+          <ul className="mb-3 max-h-120 divide-y divide-border overflow-y-auto">
             {items.map((item) => (
               <li key={item.id}>
                 <label className="flex min-h-14 cursor-pointer items-center gap-3 py-2 hover:bg-hover">
@@ -447,7 +447,7 @@ function Picker({
           <Button
             onClick={() => setAsking(true)}
             disabled={ids.length === 0 || clean.isPending}
-            className="mt-3 w-full border-danger-line bg-danger-tint text-danger hover:border-danger"
+            className="mt-auto w-full border-danger-line bg-danger-tint text-danger hover:border-danger"
           >
             {ids.length === 0 ? t('Act_NoneChosen') : action(ids.length)}
           </Button>

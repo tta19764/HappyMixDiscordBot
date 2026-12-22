@@ -177,6 +177,7 @@ export function SeriesCard({
           );
         })}
       </ul>
+      {bets?.noCoefficient && <p className="text-small text-text-subtle">{t('Es_NoCoefficient')}</p>}
       {series.maps.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
           {series.maps.map((map) => (

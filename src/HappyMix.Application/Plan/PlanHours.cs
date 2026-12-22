@@ -165,12 +165,8 @@ internal sealed class PlanHoursHandlers(IAvailabilityStore availability, IQuietS
         var zone = LocalTimes.FindZone(board.TimeZone) ?? TimeZoneInfo.Utc;
         var busy = (await sender.Send(new GetMembersEventsQuery(query.GuildId, query.ViewerId, board.Rows.Select(row => row.UserId).ToArray(),
             LocalTimes.StartOfDay(board.Date, zone), LocalTimes.StartOfDay(board.Date.AddDays(1), zone)), cancellationToken)).Value.ToLookup(item => item.UserId);
-        static int Minutes(double hours) => (int)Math.Round(hours * 60);
         return new PlanBoard(board.TimeZone, board.Today, board.Date, board.Rows.Select(row => new PlanBoardRow(row.UserId,
-            HourSpans.Flatten(row.Ranges.Select(range => (range, Kind: range.Source == AvailabilitySource.Voice ? HourKind.Voice
-                    : range.Tentative ? HourKind.Maybe : HourKind.Free))
-                .Concat(row.QuietRanges.Select(range => (range, Kind: HourKind.DoNotDisturb)))
-                .Select(item => new HourSpan(Minutes(GroupAvailabilityBoard.StartHours(item.range)), Minutes(GroupAvailabilityBoard.EndHours(item.range)), item.Kind))),
+            HourSpans.Of(row),
             busy[row.UserId].Select(item => Busy(board.Date, item.Start, item.End, item.Visible ? item.EventId : null, item.Date, item.Title, zone))
                 .OfType<BusySpan>().ToArray())).ToArray());
     }

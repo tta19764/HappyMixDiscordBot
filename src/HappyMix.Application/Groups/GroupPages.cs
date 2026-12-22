@@ -189,9 +189,10 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
         foreach (var date in first.Value.Days)
         {
             var board = date == first.Value.Date ? first.Value : (await sender.Send(new GetGroupAvailabilityBoardQuery(actor, groupId, date, zone), cancellationToken)).Value;
-            days.Add(new GroupDay(date, board.Rows.Select(row => new GroupDayHours(row.UserId, row.Ranges.Select(range =>
-                new HourSpan((int)Math.Round(GroupAvailabilityBoard.StartHours(range) * 60), (int)Math.Round(GroupAvailabilityBoard.EndHours(range) * 60),
-                    range.Source == AvailabilitySource.Voice ? HourKind.Voice : range.Tentative ? HourKind.Maybe : HourKind.Free)).ToArray())).ToArray(), board.FreeByHour));
+            var people = board.Rows.Select(row => new GroupDayHours(row.UserId, HourSpans.Of(row))).ToArray();
+            // Counted from the same stretches that are shown, so nobody is free during their do-not-disturb.
+            days.Add(new GroupDay(date, people, Enumerable.Range(0, 24).Select(hour => people.Count(person => person.Spans.Any(span =>
+                span.Kind == HourKind.Free && span.From < (hour + 1) * 60 && span.To > hour * 60))).ToArray()));
         }
         var now = clock.UtcNow;
         var coming = (await events.ListForGroupAsync(actor.GuildId, groupId, now)).Where(details => details.Event.CanceledAt is null)

@@ -95,7 +95,8 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     {
         if (discord.GetGuild(guildId) is not { } guild || await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer)
             return [];
-        return guild.Channels.Where(channel => channel is not SocketCategoryChannel && viewer.GetPermissions(channel).ViewChannel)
+        // Kinds of channels Discord.Net doesn't know are in this list too, and asking for permissions in one throws.
+        return guild.Channels.Where(channel => channel is INestedChannel && viewer.GetPermissions(channel).ViewChannel)
             .Select(channel => new VisibleChannel(channel.Id, channel.Name, channel is SocketVoiceChannel)).ToArray();
     }
 

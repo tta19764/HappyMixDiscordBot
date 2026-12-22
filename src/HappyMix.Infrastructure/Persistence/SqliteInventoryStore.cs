@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
 
-/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, MarketPrices, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons, PriceWatches and the item catalog (ItemTags, ItemTagNames, ItemNames, InventoryLanguageScans). Money is kept in cents.</summary>
+/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, MarketPrices, ItemPriceDays, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons, PriceWatches and the item catalog (ItemTags, ItemTagNames, ItemNames, InventoryLanguageScans). Money is kept in cents.</summary>
 internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> factory) : IInventoryStore
 {
     public async Task SaveScanAsync(InventoryScan scan, IReadOnlyCollection<InventoryItem>? items, CancellationToken cancellationToken = default)
@@ -82,6 +82,30 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
             INSERT INTO MarketPrices (AppId, MarketHashName, Cents, CheckedUtc) VALUES ({(int)price.Game}, {price.MarketHashName}, {Cents(price.Price)}, {price.CheckedAt.ToUnixTimeSeconds()})
             ON CONFLICT (AppId, MarketHashName) DO UPDATE SET Cents = excluded.Cents, CheckedUtc = excluded.CheckedUtc
             """, cancellationToken);
+        if (price.Price is not { } known)
+            return;
+        var day = DateOnly.FromDateTime(price.CheckedAt.UtcDateTime);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO ItemPriceDays (AppId, MarketHashName, Day, Cents) VALUES ({(int)price.Game}, {price.MarketHashName}, {Day(day)}, {Cents(known)})
+            ON CONFLICT (AppId, MarketHashName, Day) DO UPDATE SET Cents = excluded.Cents
+            """, cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            DELETE FROM ItemPriceDays WHERE AppId = {(int)price.Game} AND MarketHashName = {price.MarketHashName} AND Day < {Day(day.AddDays(-Application.Inventory.PriceHistory.KeepDays))}
+            """, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ItemPriceDay>> PriceDaysAsync(IReadOnlyCollection<string> marketHashNames, DateOnly since, CancellationToken cancellationToken = default)
+    {
+        if (marketHashNames.Count == 0)
+            return [];
+        string names = System.Text.Json.JsonSerializer.Serialize(marketHashNames);
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<PriceDayRow>($"""
+            SELECT AppId, MarketHashName, Day, Cents FROM ItemPriceDays
+            WHERE AppId IN (570, 730) AND MarketHashName IN (SELECT value FROM json_each({names})) AND Day >= {Day(since)} ORDER BY Day
+            """).ToListAsync(cancellationToken);
+        return rows.Select(row => new ItemPriceDay((InventoryGame)row.AppId, row.MarketHashName, DateOnly.ParseExact(row.Day, "yyyy-MM-dd", CultureInfo.InvariantCulture),
+            row.Cents / 100m)).ToArray();
     }
 
     public async Task SaveSnapshotAsync(InventorySnapshot snapshot, CancellationToken cancellationToken = default)
@@ -305,6 +329,8 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
 
     private sealed record ScanRow(string SteamId, long AppId, long Status, long CheckedUtc, long ItemCount);
     private sealed record ItemRow(string SteamId, long AppId, string MarketHashName, string Name, string? Icon, long Count, long Marketable);
+    private sealed record PriceDayRow(long AppId, string MarketHashName, string Day, long Cents);
+
     private sealed record PriceRow(long AppId, string MarketHashName, long? Cents, long CheckedUtc);
     private sealed record SnapshotRow(string UserId, string Day, long Cs2Cents, long Dota2Cents);
     private sealed record WatchRow(string Id, string UserId, string GuildId, long AppId, string MarketHashName, long TargetCents, long Currency, long CreatedUtc,

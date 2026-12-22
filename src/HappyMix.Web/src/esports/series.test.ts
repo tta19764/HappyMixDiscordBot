@@ -25,6 +25,7 @@ test('a bet pays its share of everything that is bet', () => {
   const bets = {
     open: true,
     left: null,
+    noCoefficient: false,
     teams: [
       { teamId: 1, staked: 100, pays: 3, mine: 0 },
       { teamId: 2, staked: 200, pays: 1.5, mine: 0 },
@@ -33,11 +34,21 @@ test('a bet pays its share of everything that is bet', () => {
   expect(wouldPay(bets, 1, 100)).toBe(200);
   expect(wouldPay(bets, 2, 50)).toBe(70);
   // The only one who bet gets the coins back.
-  expect(wouldPay({ open: true, left: null, teams: [{ teamId: 1, staked: 0, pays: null, mine: 0 }] }, 1, 10)).toBe(10);
+  expect(
+    wouldPay(
+      { open: true, left: null, noCoefficient: false, teams: [{ teamId: 1, staked: 0, pays: null, mine: 0 }] },
+      1,
+      10,
+    ),
+  ).toBe(10);
   // Bookmakers pay their coefficient, whatever others bet.
-  expect(wouldPay({ open: true, left: 500, teams: [{ teamId: 1, staked: 900, pays: 1.15, mine: 0 }] }, 1, 100)).toBe(
-    115,
-  );
+  expect(
+    wouldPay(
+      { open: true, left: 500, noCoefficient: false, teams: [{ teamId: 1, staked: 900, pays: 1.15, mine: 0 }] },
+      1,
+      100,
+    ),
+  ).toBe(115);
 });
 
 test('series are put under their days, without a time last', () => {

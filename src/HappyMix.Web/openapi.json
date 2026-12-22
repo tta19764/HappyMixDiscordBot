@@ -7529,6 +7529,97 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/inventory/changes": {
+      "get": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "getItemChanges",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "member",
+            "in": "query",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": [
+                "null",
+                "string"
+              ],
+              "items": {
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "game",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/InventoryGame"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ChangeOrder"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "maximum": 90,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 7
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemChanges"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/inventory/market": {
       "get": {
         "tags": [
@@ -16509,6 +16600,12 @@
           }
         }
       },
+      "ChangeOrder": {
+        "enum": [
+          "money",
+          "percent"
+        ]
+      },
       "CleanUp": {
         "required": [
           "ids",
@@ -21271,6 +21368,105 @@
           },
           "money": {
             "$ref": "#/components/schemas/MoneyIn"
+          }
+        }
+      },
+      "ItemChange": {
+        "required": [
+          "item",
+          "before",
+          "now",
+          "total",
+          "percent",
+          "since"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/SteamItem"
+          },
+          "before": {
+            "type": "number",
+            "format": "double"
+          },
+          "now": {
+            "type": "number",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "percent": {
+            "type": "number",
+            "format": "double"
+          },
+          "since": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ItemChanges": {
+        "required": [
+          "money",
+          "up",
+          "down",
+          "rose",
+          "fell",
+          "same",
+          "waiting",
+          "keptSince",
+          "risers",
+          "fallers"
+        ],
+        "type": "object",
+        "properties": {
+          "money": {
+            "$ref": "#/components/schemas/MoneyIn"
+          },
+          "up": {
+            "type": "number",
+            "format": "double"
+          },
+          "down": {
+            "type": "number",
+            "format": "double"
+          },
+          "rose": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fell": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "same": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "keptSince": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "risers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemChange"
+            }
+          },
+          "fallers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemChange"
+            }
           }
         }
       },
@@ -26768,7 +26964,8 @@
         "required": [
           "open",
           "teams",
-          "left"
+          "left",
+          "noCoefficient"
         ],
         "type": "object",
         "properties": {
@@ -26787,6 +26984,9 @@
               "integer"
             ],
             "format": "int64"
+          },
+          "noCoefficient": {
+            "type": "boolean"
           }
         }
       },

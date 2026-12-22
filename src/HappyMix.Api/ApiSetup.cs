@@ -87,6 +87,13 @@ public static class ApiSetup
     public static void UseHappyMixApiErrors(this IApplicationBuilder app) =>
         app.UseWhen(context => IsApi(context.Request), api =>
         {
+            // Outside the error handler, so that what it logs says which server it was about and is on that server's Logs page.
+            api.Use(async (context, next) =>
+            {
+                using (ServerOf(context.Request.Path) is { } server
+                    ? context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("HappyMix.Api").BeginScope(new Dictionary<string, object> { ["GuildId"] = server }) : null)
+                    await next(context);
+            });
             api.UseExceptionHandler();
             api.UseStatusCodePages();
         });
@@ -94,6 +101,10 @@ public static class ApiSetup
     public static void MapHappyMixApiDocument(this IEndpointRouteBuilder endpoints) => endpoints.MapOpenApi("/api/openapi/{documentName}.json");
 
     internal static bool IsApi(HttpRequest request) => request.Path.StartsWithSegments(PathPrefix, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The server's id in /api/v1/servers/{id}/…</summary>
+    internal static ulong? ServerOf(PathString path) => path.Value?.Split('/') is [_, _, _, "servers", var id, ..]
+        && ulong.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out ulong server) ? server : null;
 
     private static Task StatusAsync(HttpResponse response, int status)
     {

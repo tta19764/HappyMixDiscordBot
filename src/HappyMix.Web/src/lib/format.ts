@@ -109,8 +109,13 @@ export function createFormat(t: T, timeZone: string) {
     /** +35 or −20. */
     signed: (value: number) => new Intl.NumberFormat(locale, { signDisplay: 'exceptZero' }).format(value),
     /** The exact price of one thing; sums use money. */
-    price: (value: number, currency: string) =>
-      new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).format(value),
+    price: (value: number, currency: string, signed = false) =>
+      new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency,
+        currencyDisplay: 'narrowSymbol',
+        signDisplay: signed ? 'exceptZero' : 'auto',
+      }).format(value),
     money: (value: number, currency: string, signed = false) =>
       new Intl.NumberFormat(locale, {
         style: 'currency',

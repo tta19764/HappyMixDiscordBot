@@ -90,7 +90,8 @@ public sealed record GetRefreshPlanQuery(ulong ViewerId, string Language = "en")
 internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore players, ISteamMarket market, IExchangeRateSource exchange, IClock clock) :
     IQueryHandler<GetInventoryQuery, InventoryView>, IQueryHandler<GetInventoryBoardQuery, IReadOnlyList<InventoryBoardEntry>>, IQueryHandler<GetItemPickerQuery, ItemPicker>,
     ICommandHandler<SetInventorySharingCommand>, ICommandHandler<SetInventoryCurrencyCommand>, ICommandHandler<AddPriceWatchCommand>, ICommandHandler<RemovePriceWatchCommand>,
-    ICommandHandler<RefreshInventoriesCommand, IReadOnlyList<PriceAlert>>, IQueryHandler<GetRefreshPlanQuery, RefreshPlan>
+    ICommandHandler<RefreshInventoriesCommand, IReadOnlyList<PriceAlert>>, IQueryHandler<GetRefreshPlanQuery, RefreshPlan>,
+    IQueryHandler<GetPriceMovesQuery, PriceMoves>
 {
     private static readonly ErrorDescriptor Hidden = new("Inventory.Hidden", "Inv_Hidden");
     private static readonly ErrorDescriptor BadName = new("Inventory.Name", "Inv_WatchBadName");
@@ -123,6 +124,20 @@ internal sealed class InventoryHandlers(IInventoryStore store, IPlayerGameStore 
                 .Select(watch => new PriceWatchView(watch, priceOf.GetValueOrDefault((watch.Game, watch.MarketHashName)),
                     iconOf.GetValueOrDefault((watch.Game, watch.MarketHashName)))).ToArray(),
             await store.CurrencyAsync(query.ViewerId, cancellationToken), await store.RatesAsync(cancellationToken)) { Catalog = catalog });
+    }
+
+    public async Task<Result<PriceMoves>> Handle(GetPriceMovesQuery query, CancellationToken cancellationToken)
+    {
+        var found = await Handle(new GetInventoryQuery(query.ViewerId, query.MemberId, query.Language), cancellationToken);
+        if (found.IsFailure)
+            return Result.Failure<PriceMoves>(found.Error);
+        var today = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime);
+        var items = found.Value.Value.Items.Where(item => item.Unit is not null).ToArray();
+        var days = (await store.PriceDaysAsync(items.Select(item => item.MarketHashName).Distinct().ToArray(), today.AddDays(-PriceHistory.KeepDays), cancellationToken))
+            .ToLookup(day => (day.Game, day.MarketHashName));
+        var moves = items.Select(item => PriceHistory.Move(item, days[(item.Game, item.MarketHashName)], query.Days)).OfType<PriceMove>().ToArray();
+        DateOnly? first = days.Count == 0 ? null : days.Min(item => item.First().Day);
+        return Result.Success(new PriceMoves(found.Value, moves, items.Length - moves.Length, first > today.AddDays(-query.Days) ? first : null));
     }
 
     public async Task<Result<ItemPicker>> Handle(GetItemPickerQuery query, CancellationToken cancellationToken)

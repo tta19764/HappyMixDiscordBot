@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { app, fits, people, signIn } from './helpers';
+import { app, fits, people, shot, signIn } from './helpers';
 
 test('a job says what it does, gets another interval and is undone', async ({ page }) => {
   await signIn(page);
@@ -120,4 +120,39 @@ test('the admin pages fit the screen in Ukrainian, and members don’t get them'
   for (const path of ['logs', 'activity', 'membership', 'account-links', 'bot/jobs'])
     expect((await page.request.get(`/api/v1/servers/900000000000000001/${path}`)).status(), path).toBe(403);
   await signIn(page);
+});
+
+test('both clean-up lists are the same height', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'one below the other');
+  await page.setViewportSize({ width: 1500, height: 900 });
+  await signIn(page);
+  await page.goto(`${app}/activity/cleanup`);
+  const card = (name: string) =>
+    page.getByRole('heading', { name, exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded-card")][1]');
+  await expect(card('Quiet channels')).toBeVisible();
+  const [members, channels] = await Promise.all([
+    card('Inactive members').boundingBox(),
+    card('Quiet channels').boundingBox(),
+  ]);
+  expect(channels?.height).toBe(members?.height);
+  expect(channels?.y).toBe(members?.y);
+  await shot(page, 'cleanup');
+});
+
+test('the account stays at the bottom of the screen on a low window', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'phones have a bar instead');
+  await page.setViewportSize({ width: 1280, height: 520 });
+  await signIn(page);
+  await page.goto(`${app}/leaderboard`);
+  const menu = page.getByRole('navigation', { name: 'Menu' });
+  const account = menu.getByRole('button', { name: 'Account' });
+  await expect(account).toBeInViewport({ ratio: 1 });
+  const top = async () => (await account.boundingBox())?.y;
+  const before = await top();
+  await menu.getByRole('link', { name: 'Help' }).scrollIntoViewIfNeeded();
+  await page.mouse.move(900, 300);
+  await page.mouse.wheel(0, 2000);
+  await expect(account).toBeInViewport({ ratio: 1 });
+  expect(await top()).toBe(before);
+  await shot(page, 'sidebar');
 });

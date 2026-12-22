@@ -2959,4 +2959,28 @@
   <data name="App_Look_frame_sound" xml:space="preserve"><value>Sound waves</value></data>
   <data name="App_Look_name_legend" xml:space="preserve"><value>Legend</value></data>
   <data name="App_Look_effect_coins" xml:space="preserve"><value>Falling coins</value></data>
+  <data name="App_Inv_Changes" xml:space="preserve"><value>Price changes</value></data>
+  <data name="App_Inv_ChangesPeriod" xml:space="preserve"><value>Compare with</value></data>
+  <data name="App_Inv_ChangesAgo_1" xml:space="preserve"><value>1 day ago</value></data>
+  <data name="App_Inv_ChangesAgo_7" xml:space="preserve"><value>7 days ago</value></data>
+  <data name="App_Inv_ChangesAgo_30" xml:space="preserve"><value>30 days ago</value></data>
+  <data name="App_Inv_ChangesSort" xml:space="preserve"><value>Biggest first</value></data>
+  <data name="App_Inv_ChangesSort_money" xml:space="preserve"><value>In money</value></data>
+  <data name="App_Inv_ChangesSort_percent" xml:space="preserve"><value>In percent</value></data>
+  <data name="App_Inv_Rose" xml:space="preserve"><value>More expensive</value></data>
+  <data name="App_Inv_Fell" xml:space="preserve"><value>Less expensive</value></data>
+  <data name="App_Inv_NetChange" xml:space="preserve"><value>All together</value></data>
+  <data name="App_Inv_NoRose" xml:space="preserve"><value>Nothing became more expensive.</value></data>
+  <data name="App_Inv_NoFell" xml:space="preserve"><value>Nothing became less expensive.</value></data>
+  <data name="App_Inv_WasNow" xml:space="preserve"><value>{0} → {1} each</value></data>
+  <data name="App_Inv_SinceDay" xml:space="preserve"><value>since {0}</value></data>
+  <data name="App_Inv_AllChanges" xml:space="preserve"><value>All changes</value></data>
+  <data name="App_Inv_ChangesWeek" xml:space="preserve"><value>Price changes in 7 days</value></data>
+  <data name="App_Inv_KeptSince" xml:space="preserve"><value>Prices of single items are kept since {0}, so for now items are compared with that day.</value></data>
+  <data name="App_Inv_ChangesNone" xml:space="preserve"><value>Nothing to compare yet</value></data>
+  <data name="App_Inv_ChangesNoneBody" xml:space="preserve"><value>Each item needs prices from two different days. Come back tomorrow.</value></data>
+  <data name="App_Inv_ChangesTop" xml:space="preserve"><value>The {0} biggest of {1} are shown.</value></data>
+  <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Counted for every copy you see here, at today’s exchange rate. Prices are read about once a day, so a period may be a day longer.</value></data>
+  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>No bookmakers’ coefficient for this match yet, so the winners share the coins.</value></data>
+  <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Show more items</value></data>
 </root>
