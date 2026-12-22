@@ -227,6 +227,25 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     public async Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, userId, false, cancellationToken) is { } member ? [.. member.RoleIds] : [];
 
+    public async Task<IReadOnlyDictionary<ulong, IReadOnlyList<ulong>>> RoleHoldersAsync(ulong guildId, IReadOnlyCollection<ulong> roleIds, CancellationToken cancellationToken = default)
+    {
+        var holders = roleIds.Distinct().ToDictionary(role => role, _ => new List<ulong>());
+        try
+        {
+            if (await discord.Rest.GetGuildAsync(guildId) is { } guild)
+                await foreach (var page in guild.GetUsersAsync().WithCancellation(cancellationToken))
+                    foreach (var user in page.Where(user => !user.IsBot))
+                        foreach (ulong role in user.RoleIds)
+                            if (holders.TryGetValue(role, out var people))
+                                people.Add(user.Id);
+        }
+        catch (Discord.Net.HttpException)
+        {
+            // Without the member list nobody is shown.
+        }
+        return holders.ToDictionary(entry => entry.Key, entry => (IReadOnlyList<ulong>)entry.Value);
+    }
+
     public async Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default) =>
         discord.GetGuild(guildId) is { } guild && await MemberAsync(guildId, memberId, false, cancellationToken) is { } member
         && await GroupInviteMessages.SendAsync(sender, member, guildId, guild.Name, groupName, token);

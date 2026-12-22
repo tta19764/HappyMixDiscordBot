@@ -2424,6 +2424,115 @@
   <data name="App_Looks_AllOn" xml:space="preserve"><value>Всё уже на вас.</value></data>
   <data name="App_Looks_AllOff" xml:space="preserve"><value>Всё снято.</value></data>
   <data name="App_Looks_Leave" xml:space="preserve"><value>Не примерять: {0}</value></data>
+  <data name="App_Es_Lead" xml:space="preserve"><value>Матчи, результаты и плей-офф команд, за которыми следит сервер.</value></data>
+  <data name="App_Es_Game" xml:space="preserve"><value>Игра</value></data>
+  <data name="App_Es_ChooseTeams" xml:space="preserve"><value>Выбрать команды</value></data>
+  <data name="App_Es_Week" xml:space="preserve"><value>Эта неделя</value></data>
+  <data name="App_Es_Teams" xml:space="preserve"><value>Команды</value></data>
+  <data name="App_Es_Playoffs" xml:space="preserve"><value>Плей-офф</value></data>
+  <data name="App_Es_Now" xml:space="preserve"><value>Играют сейчас</value></data>
+  <data name="App_Es_Earlier" xml:space="preserve"><value>Раньше на этой неделе</value></data>
+  <data name="App_Es_NoTime" xml:space="preserve"><value>Время неизвестно</value></data>
+  <data name="App_Es_Canceled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="App_Es_Tbd" xml:space="preserve"><value>Пока неизвестно</value></data>
+  <data name="App_Es_Watch" xml:space="preserve"><value>Смотреть</value></data>
+  <data name="App_Es_Bet" xml:space="preserve"><value>Сделать ставку</value></data>
+  <data name="App_Es_BetLead" xml:space="preserve"><value>Ставки закрываются, когда матч начинается.</value></data>
+  <data name="App_Es_BetGo" xml:space="preserve"><value>Поставить {0} на {1}</value></data>
+  <data name="App_Es_Winner" xml:space="preserve"><value>Кто победит?</value></data>
+  <data name="App_Es_Staked" xml:space="preserve"><value>Поставлено {0}</value></data>
+  <data name="App_Es_Nobody" xml:space="preserve"><value>На них ещё никто не ставил</value></data>
+  <data name="App_Es_Mine" xml:space="preserve"><value>Вы поставили {0}</value></data>
+  <data name="App_Es_Amount" xml:space="preserve"><value>Сколько монет</value></data>
+  <data name="App_Es_Have" xml:space="preserve"><value>У вас {0}.</value></data>
+  <data name="App_Es_AllIn" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Es_WouldPay" xml:space="preserve"><value>Если победит {0}, вы получите {1} при текущих ставках.</value></data>
+  <data name="App_Es_PaysHelp" xml:space="preserve"><value>× показывает, сколько вернёт каждая монета, если команда победит. Число меняется с новыми ставками.</value></data>
+  <data name="App_Es_Placed" xml:space="preserve"><value>{0} на {1}. Удачи!</value></data>
+  <data name="App_Es_Failed" xml:space="preserve"><value>Не удалось загрузить матчи</value></data>
+  <data name="App_Es_FailedBody" xml:space="preserve"><value>Сервис матчей сейчас не отвечает. Попробуйте позже.</value></data>
+  <data name="App_Es_FailedAdmin" xml:space="preserve"><value>Ответ сервиса матчей: {0}</value></data>
+  <data name="App_Es_WeekEmpty" xml:space="preserve"><value>На этой неделе матчей нет</value></data>
+  <data name="App_Es_WeekEmptyBody" xml:space="preserve"><value>Команды, за которыми следит сервер, на этой неделе не играют.</value></data>
+  <data name="App_Es_SeeTeams" xml:space="preserve"><value>Посмотреть команды</value></data>
+  <data name="App_Es_NoTeams" xml:space="preserve"><value>Сервер не следит за командами</value></data>
+  <data name="App_Es_NoTeamsBody" xml:space="preserve"><value>Администратор может выбрать их в настройках.</value></data>
+  <data name="App_Es_NoTeamsAdmin" xml:space="preserve"><value>Нажмите «Выбрать команды», чтобы добавить первую.</value></data>
+  <data name="App_Es_NoBracket" xml:space="preserve"><value>Сейчас нет плей-офф</value></data>
+  <data name="App_Es_NoBracketBody" xml:space="preserve"><value>Сетка появится здесь, когда турнир команды дойдёт до плей-офф.</value></data>
+  <data name="App_Es_Upper" xml:space="preserve"><value>Верхняя сетка</value></data>
+  <data name="App_Es_Lower" xml:space="preserve"><value>Нижняя сетка</value></data>
+  <data name="App_Es_Final" xml:space="preserve"><value>Гранд-финал</value></data>
+  <data name="App_Es_Third" xml:space="preserve"><value>Матч за третье место</value></data>
+  <data name="App_Es_Round" xml:space="preserve"><value>Раунд {0}</value></data>
+  <data name="App_Es_LastOf" xml:space="preserve"><value>Последние завершённые матчи: {0}</value></data>
+  <data name="App_Es_Series" xml:space="preserve"><value>Матчи</value></data>
+  <data name="App_Es_Maps" xml:space="preserve"><value>Карты</value></data>
+  <data name="App_Es_Form" xml:space="preserve"><value>Форма</value></data>
+  <data name="App_Es_W" xml:space="preserve"><value>В</value></data>
+  <data name="App_Es_L" xml:space="preserve"><value>П</value></data>
+  <data name="App_Es_Next" xml:space="preserve"><value>Следующие матчи</value></data>
+  <data name="App_Es_NoNext" xml:space="preserve"><value>Пока ничего не запланировано.</value></data>
+  <data name="App_Es_Recent" xml:space="preserve"><value>Последние результаты</value></data>
+  <data name="App_Es_NoRecent" xml:space="preserve"><value>Завершённых матчей пока нет.</value></data>
+  <data name="App_Es_MapPool" xml:space="preserve"><value>Сыгранные карты</value></data>
+  <data name="App_Es_NoMapDetails" xml:space="preserve"><value>Сервис матчей не даёт названий карт для этих матчей.</value></data>
+  <data name="App_Es_Tournaments" xml:space="preserve"><value>Турниры</value></data>
+  <data name="App_Es_NoTournaments" xml:space="preserve"><value>Нет текущих или будущих турниров.</value></data>
+  <data name="App_Es_Tier" xml:space="preserve"><value>уровень {0}</value></data>
+  <data name="App_Es_TeamCount_one" xml:space="preserve"><value>{0} команда</value></data>
+  <data name="App_Es_TeamCount_few" xml:space="preserve"><value>{0} команды</value></data>
+  <data name="App_Es_TeamCount_many" xml:space="preserve"><value>{0} команд</value></data>
+  <data name="App_Es_TeamCount_other" xml:space="preserve"><value>{0} команды</value></data>
+  <data name="App_Es_Running" xml:space="preserve"><value>Идёт</value></data>
+  <data name="App_Nw_Lead" xml:space="preserve"><value>Обновления и новости игр из Steam. Следите за игрой, чтобы получать упоминания в Discord.</value></data>
+  <data name="App_Nw_Add" xml:space="preserve"><value>Добавить игру</value></data>
+  <data name="App_Nw_Latest" xml:space="preserve"><value>Последние новости</value></data>
+  <data name="App_Nw_Games" xml:space="preserve"><value>Игры</value></data>
+  <data name="App_Nw_None" xml:space="preserve"><value>Игр пока нет</value></data>
+  <data name="App_Nw_NoneBody" xml:space="preserve"><value>Добавьте игру из Steam, и её новости появятся здесь и в отдельном канале Discord.</value></data>
+  <data name="App_Nw_Kinds" xml:space="preserve"><value>Вид новостей</value></data>
+  <data name="App_Nw_Kind_patchNotes" xml:space="preserve"><value>Обновления</value></data>
+  <data name="App_Nw_Kind_patchNotes_Help" xml:space="preserve"><value>Изменения и исправления от разработчиков</value></data>
+  <data name="App_Nw_Kind_announcements" xml:space="preserve"><value>Объявления</value></data>
+  <data name="App_Nw_Kind_announcements_Help" xml:space="preserve"><value>События, скидки и планы со страницы игры в Steam</value></data>
+  <data name="App_Nw_Kind_press" xml:space="preserve"><value>Статьи</value></data>
+  <data name="App_Nw_Kind_press_Help" xml:space="preserve"><value>Игровые сайты, например PC Gamer или PCGamesN</value></data>
+  <data name="App_Nw_Game" xml:space="preserve"><value>Игра</value></data>
+  <data name="App_Nw_AllGames" xml:space="preserve"><value>Все игры</value></data>
+  <data name="App_Nw_Silent" xml:space="preserve"><value>Steam не отвечает по: {0}. Попробуйте через минуту.</value></data>
+  <data name="App_Nw_NoPosts" xml:space="preserve"><value>Здесь нет новостей</value></data>
+  <data name="App_Nw_NoPostsBody" xml:space="preserve"><value>За последние недели ничего не выходило. Попробуйте другую игру или вид новостей.</value></data>
+  <data name="App_Nw_More" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="App_Nw_NoChannel" xml:space="preserve"><value>Её канал скрыт от вас</value></data>
+  <data name="App_Nw_Manage" xml:space="preserve"><value>Управлять: {0}</value></data>
+  <data name="App_Nw_ChangeKinds" xml:space="preserve"><value>Выбрать, что публиковать</value></data>
+  <data name="App_Nw_Delete" xml:space="preserve"><value>Удалить канал и роль</value></data>
+  <data name="App_Nw_DeleteAsk" xml:space="preserve"><value>Прекратить новости {0}?</value></data>
+  <data name="App_Nw_DeleteBody" xml:space="preserve"><value>Её канал Discord со всеми сообщениями и роль будут удалены для всех. Это нельзя отменить.</value></data>
+  <data name="App_Nw_Deleted" xml:space="preserve"><value>Новости {0} прекращены.</value></data>
+  <data name="App_Nw_Deleting" xml:space="preserve"><value>Discord не закончил удаление. Удалите ещё раз, чтобы завершить.</value></data>
+  <data name="App_Nw_Followers_one" xml:space="preserve"><value>{0} подписчик</value></data>
+  <data name="App_Nw_Followers_few" xml:space="preserve"><value>{0} подписчика</value></data>
+  <data name="App_Nw_Followers_many" xml:space="preserve"><value>{0} подписчиков</value></data>
+  <data name="App_Nw_Followers_other" xml:space="preserve"><value>{0} подписчика</value></data>
+  <data name="App_Nw_NoFollowers" xml:space="preserve"><value>За ней ещё никто не следит</value></data>
+  <data name="App_Nw_Follow" xml:space="preserve"><value>Следить</value></data>
+  <data name="App_Nw_Following" xml:space="preserve"><value>Вы следите</value></data>
+  <data name="App_Nw_Followed" xml:space="preserve"><value>Вы будете получать упоминания о {0}.</value></data>
+  <data name="App_Nw_Unfollowed" xml:space="preserve"><value>Упоминаний о {0} больше не будет.</value></data>
+  <data name="App_Nw_WhatToPost" xml:space="preserve"><value>Что публиковать</value></data>
+  <data name="App_Nw_PickOne" xml:space="preserve"><value>Выберите хотя бы одно.</value></data>
+  <data name="App_Nw_KindsLead" xml:space="preserve"><value>Это показывают канал игры в Discord и эта страница.</value></data>
+  <data name="App_Nw_Saved" xml:space="preserve"><value>Выбор новостей сохранён.</value></data>
+  <data name="App_Nw_AddTitle" xml:space="preserve"><value>Добавить игру</value></data>
+  <data name="App_Nw_AddLead" xml:space="preserve"><value>HappyMix создаст канал Discord для её новостей и роль, которую будет упоминать.</value></data>
+  <data name="App_Nw_Find" xml:space="preserve"><value>Название или ссылка на Steam</value></data>
+  <data name="App_Nw_Name" xml:space="preserve"><value>Название игры</value></data>
+  <data name="App_Nw_Other" xml:space="preserve"><value>Выбрать другую игру</value></data>
+  <data name="App_Nw_Taken" xml:space="preserve"><value>Эта игра уже в списке.</value></data>
+  <data name="App_Nw_PasteLink" xml:space="preserve"><value>Не нашли по названию? Вставьте ссылку на игру в Steam.</value></data>
+  <data name="App_Nw_Added" xml:space="preserve"><value>{0}: добавлено.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

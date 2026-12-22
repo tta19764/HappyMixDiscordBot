@@ -48,6 +48,9 @@ public static class PreviewMode
         // The cover of League of Legends, for groups that play it.
         if (services.LastOrDefault(service => service.ServiceType == typeof(IMediaCatalog)) is { ImplementationType: { } catalog })
             services.AddSingleton<IMediaCatalog>(provider => new PreviewMedia((IMediaCatalog)ActivatorUtilities.CreateInstance(provider, catalog)));
+        // Steam news of the games on the Game news page.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamNews())));
         // FACEIT: a CS2 account for a few of the seeded Steam accounts, for the CS2 Members tab.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewFaceit())));

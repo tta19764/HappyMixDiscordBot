@@ -2424,6 +2424,115 @@
   <data name="App_Looks_AllOn" xml:space="preserve"><value>You’re wearing all of them.</value></data>
   <data name="App_Looks_AllOff" xml:space="preserve"><value>All of them are off.</value></data>
   <data name="App_Looks_Leave" xml:space="preserve"><value>Don’t try on {0}</value></data>
+  <data name="App_Es_Lead" xml:space="preserve"><value>Matches, results and playoffs of the teams this server follows.</value></data>
+  <data name="App_Es_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="App_Es_ChooseTeams" xml:space="preserve"><value>Choose teams</value></data>
+  <data name="App_Es_Week" xml:space="preserve"><value>This week</value></data>
+  <data name="App_Es_Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="App_Es_Playoffs" xml:space="preserve"><value>Playoffs</value></data>
+  <data name="App_Es_Now" xml:space="preserve"><value>Playing now</value></data>
+  <data name="App_Es_Earlier" xml:space="preserve"><value>Earlier this week</value></data>
+  <data name="App_Es_NoTime" xml:space="preserve"><value>Time not set</value></data>
+  <data name="App_Es_Canceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="App_Es_Tbd" xml:space="preserve"><value>To be decided</value></data>
+  <data name="App_Es_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="App_Es_Bet" xml:space="preserve"><value>Bet</value></data>
+  <data name="App_Es_BetLead" xml:space="preserve"><value>Bets close when the match starts.</value></data>
+  <data name="App_Es_BetGo" xml:space="preserve"><value>Bet {0} on {1}</value></data>
+  <data name="App_Es_Winner" xml:space="preserve"><value>Who wins?</value></data>
+  <data name="App_Es_Staked" xml:space="preserve"><value>{0} bet</value></data>
+  <data name="App_Es_Nobody" xml:space="preserve"><value>Nobody has bet on them yet</value></data>
+  <data name="App_Es_Mine" xml:space="preserve"><value>You bet {0}</value></data>
+  <data name="App_Es_Amount" xml:space="preserve"><value>How many coins</value></data>
+  <data name="App_Es_Have" xml:space="preserve"><value>You have {0}.</value></data>
+  <data name="App_Es_AllIn" xml:space="preserve"><value>All</value></data>
+  <data name="App_Es_WouldPay" xml:space="preserve"><value>If {0} win, you get {1} back as things stand.</value></data>
+  <data name="App_Es_PaysHelp" xml:space="preserve"><value>× is what each coin pays back if the team wins. It changes as people bet.</value></data>
+  <data name="App_Es_Placed" xml:space="preserve"><value>{0} on {1}. Good luck!</value></data>
+  <data name="App_Es_Failed" xml:space="preserve"><value>Matches couldn’t be loaded</value></data>
+  <data name="App_Es_FailedBody" xml:space="preserve"><value>The match service doesn’t answer now. Try again later.</value></data>
+  <data name="App_Es_FailedAdmin" xml:space="preserve"><value>The match service answered: {0}</value></data>
+  <data name="App_Es_WeekEmpty" xml:space="preserve"><value>No matches this week</value></data>
+  <data name="App_Es_WeekEmptyBody" xml:space="preserve"><value>The followed teams don’t play this week.</value></data>
+  <data name="App_Es_SeeTeams" xml:space="preserve"><value>See teams</value></data>
+  <data name="App_Es_NoTeams" xml:space="preserve"><value>No teams are followed</value></data>
+  <data name="App_Es_NoTeamsBody" xml:space="preserve"><value>An administrator can choose them in the settings.</value></data>
+  <data name="App_Es_NoTeamsAdmin" xml:space="preserve"><value>Press “Choose teams” to add the first one.</value></data>
+  <data name="App_Es_NoBracket" xml:space="preserve"><value>No playoffs now</value></data>
+  <data name="App_Es_NoBracketBody" xml:space="preserve"><value>The bracket appears here when the team’s tournament reaches the playoffs.</value></data>
+  <data name="App_Es_Upper" xml:space="preserve"><value>Upper bracket</value></data>
+  <data name="App_Es_Lower" xml:space="preserve"><value>Lower bracket</value></data>
+  <data name="App_Es_Final" xml:space="preserve"><value>Grand final</value></data>
+  <data name="App_Es_Third" xml:space="preserve"><value>Third place</value></data>
+  <data name="App_Es_Round" xml:space="preserve"><value>Round {0}</value></data>
+  <data name="App_Es_LastOf" xml:space="preserve"><value>Last {0} finished matches</value></data>
+  <data name="App_Es_Series" xml:space="preserve"><value>Matches</value></data>
+  <data name="App_Es_Maps" xml:space="preserve"><value>Maps</value></data>
+  <data name="App_Es_Form" xml:space="preserve"><value>Form</value></data>
+  <data name="App_Es_W" xml:space="preserve"><value>W</value></data>
+  <data name="App_Es_L" xml:space="preserve"><value>L</value></data>
+  <data name="App_Es_Next" xml:space="preserve"><value>Next matches</value></data>
+  <data name="App_Es_NoNext" xml:space="preserve"><value>Nothing is scheduled yet.</value></data>
+  <data name="App_Es_Recent" xml:space="preserve"><value>Recent results</value></data>
+  <data name="App_Es_NoRecent" xml:space="preserve"><value>No finished matches yet.</value></data>
+  <data name="App_Es_MapPool" xml:space="preserve"><value>Maps played</value></data>
+  <data name="App_Es_NoMapDetails" xml:space="preserve"><value>The match service doesn’t give map names for these matches.</value></data>
+  <data name="App_Es_Tournaments" xml:space="preserve"><value>Tournaments</value></data>
+  <data name="App_Es_NoTournaments" xml:space="preserve"><value>No running or coming tournaments.</value></data>
+  <data name="App_Es_Tier" xml:space="preserve"><value>tier {0}</value></data>
+  <data name="App_Es_TeamCount_one" xml:space="preserve"><value>{0} team</value></data>
+  <data name="App_Es_TeamCount_few" xml:space="preserve"><value>{0} teams</value></data>
+  <data name="App_Es_TeamCount_many" xml:space="preserve"><value>{0} teams</value></data>
+  <data name="App_Es_TeamCount_other" xml:space="preserve"><value>{0} teams</value></data>
+  <data name="App_Es_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="App_Nw_Lead" xml:space="preserve"><value>Patch notes and news of Steam games. Follow a game to be pinged in Discord.</value></data>
+  <data name="App_Nw_Add" xml:space="preserve"><value>Add a game</value></data>
+  <data name="App_Nw_Latest" xml:space="preserve"><value>Latest news</value></data>
+  <data name="App_Nw_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Nw_None" xml:space="preserve"><value>No games yet</value></data>
+  <data name="App_Nw_NoneBody" xml:space="preserve"><value>Add a Steam game, and its news appears here and in its own Discord channel.</value></data>
+  <data name="App_Nw_Kinds" xml:space="preserve"><value>Kind of news</value></data>
+  <data name="App_Nw_Kind_patchNotes" xml:space="preserve"><value>Patch notes</value></data>
+  <data name="App_Nw_Kind_patchNotes_Help" xml:space="preserve"><value>Changes and fixes from the developers</value></data>
+  <data name="App_Nw_Kind_announcements" xml:space="preserve"><value>Announcements</value></data>
+  <data name="App_Nw_Kind_announcements_Help" xml:space="preserve"><value>Events, sales and plans from the game’s Steam page</value></data>
+  <data name="App_Nw_Kind_press" xml:space="preserve"><value>Articles</value></data>
+  <data name="App_Nw_Kind_press_Help" xml:space="preserve"><value>Gaming sites such as PC Gamer or PCGamesN</value></data>
+  <data name="App_Nw_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="App_Nw_AllGames" xml:space="preserve"><value>All games</value></data>
+  <data name="App_Nw_Silent" xml:space="preserve"><value>Steam doesn’t answer about: {0}. Try again in a minute.</value></data>
+  <data name="App_Nw_NoPosts" xml:space="preserve"><value>No news here</value></data>
+  <data name="App_Nw_NoPostsBody" xml:space="preserve"><value>Nothing was posted in the last weeks. Another game or kind may have something.</value></data>
+  <data name="App_Nw_More" xml:space="preserve"><value>Show more</value></data>
+  <data name="App_Nw_NoChannel" xml:space="preserve"><value>Its channel is hidden from you</value></data>
+  <data name="App_Nw_Manage" xml:space="preserve"><value>Manage {0}</value></data>
+  <data name="App_Nw_ChangeKinds" xml:space="preserve"><value>Choose what to post</value></data>
+  <data name="App_Nw_Delete" xml:space="preserve"><value>Delete channel and role</value></data>
+  <data name="App_Nw_DeleteAsk" xml:space="preserve"><value>Stop news of {0}?</value></data>
+  <data name="App_Nw_DeleteBody" xml:space="preserve"><value>Its Discord channel with all messages and its role are deleted for everyone. This can’t be undone.</value></data>
+  <data name="App_Nw_Deleted" xml:space="preserve"><value>News of {0} stopped.</value></data>
+  <data name="App_Nw_Deleting" xml:space="preserve"><value>Discord didn’t finish deleting. Delete again to finish.</value></data>
+  <data name="App_Nw_Followers_one" xml:space="preserve"><value>{0} follower</value></data>
+  <data name="App_Nw_Followers_few" xml:space="preserve"><value>{0} followers</value></data>
+  <data name="App_Nw_Followers_many" xml:space="preserve"><value>{0} followers</value></data>
+  <data name="App_Nw_Followers_other" xml:space="preserve"><value>{0} followers</value></data>
+  <data name="App_Nw_NoFollowers" xml:space="preserve"><value>Nobody follows it yet</value></data>
+  <data name="App_Nw_Follow" xml:space="preserve"><value>Follow</value></data>
+  <data name="App_Nw_Following" xml:space="preserve"><value>Following</value></data>
+  <data name="App_Nw_Followed" xml:space="preserve"><value>You get pinged about {0}.</value></data>
+  <data name="App_Nw_Unfollowed" xml:space="preserve"><value>No more pings about {0}.</value></data>
+  <data name="App_Nw_WhatToPost" xml:space="preserve"><value>What to post</value></data>
+  <data name="App_Nw_PickOne" xml:space="preserve"><value>Pick at least one.</value></data>
+  <data name="App_Nw_KindsLead" xml:space="preserve"><value>This is what the game’s Discord channel and this page show.</value></data>
+  <data name="App_Nw_Saved" xml:space="preserve"><value>News choices saved.</value></data>
+  <data name="App_Nw_AddTitle" xml:space="preserve"><value>Add a game</value></data>
+  <data name="App_Nw_AddLead" xml:space="preserve"><value>HappyMix makes a Discord channel for its news and a role that is pinged.</value></data>
+  <data name="App_Nw_Find" xml:space="preserve"><value>Name or Steam store link</value></data>
+  <data name="App_Nw_Name" xml:space="preserve"><value>Name of the game</value></data>
+  <data name="App_Nw_Other" xml:space="preserve"><value>Pick another game</value></data>
+  <data name="App_Nw_Taken" xml:space="preserve"><value>This game is already on the list.</value></data>
+  <data name="App_Nw_PasteLink" xml:space="preserve"><value>Not found by name? Paste the game’s Steam store link.</value></data>
+  <data name="App_Nw_Added" xml:space="preserve"><value>{0} added.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>

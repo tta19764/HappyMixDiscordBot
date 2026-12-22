@@ -50,8 +50,8 @@ export const areas = (server: string): Area[] => [
     icon: 'games',
     pages: [
       { label: 'Features_Title', icon: 'trophy', href: `/game-features/${server}` },
-      { label: 'Esports_Title', icon: 'shield', href: `/esports/${server}` },
-      { label: 'GameNews_Title', icon: 'news', href: `/game-news/${server}` },
+      { label: 'Esports_Title', icon: 'shield', href: `${homeHref(server)}/esports` },
+      { label: 'GameNews_Title', icon: 'news', href: `${homeHref(server)}/news` },
       { label: 'Clips_Title', icon: 'clips', href: `${homeHref(server)}/clips` },
     ],
   },

@@ -85,7 +85,8 @@ public sealed class DiscordGameNewsGateway(DiscordSocketClient discord, Notifica
         try
         {
             using var client = clients.CreateClient("SteamNews");
-            return (await GameNewsService.ReadNewsAsync(client, appId, since, ct)).Select(post => new GameNewsPost(post.Gid, GameNewsService.Kind(post))).ToArray();
+            return (await GameNewsService.ReadNewsAsync(client, appId, since, ct)).Select(post => new GameNewsPost(post.Gid, GameNewsService.Kind(post),
+                post.Title, post.Url, DateTimeOffset.FromUnixTimeSeconds(post.Date), post.FeedLabel ?? post.FeedName)).ToArray();
         }
         catch (Exception error) when (error is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or InvalidOperationException)
         {

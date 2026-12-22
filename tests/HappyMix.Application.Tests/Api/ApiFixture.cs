@@ -8,6 +8,7 @@ using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Guilds;
+using HappyMix.Domain.Esports;
 using HappyMix.Infrastructure;
 using MediatR;
 using Microsoft.AspNetCore.Authentication;
@@ -34,6 +35,8 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeDiscord Discord { get; } = new();
     public FakeAdministration Administration { get; } = new();
     public FakeJobs Jobs { get; } = new();
+    public FakeEsports Matches { get; } = new();
+    public FakeNews News { get; } = new();
     public ISender Sender => app.Services.GetRequiredService<ISender>();
     public IServiceProvider Services => app.Services;
     public string ContentRoot => folder;
@@ -57,7 +60,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         });
         builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
         builder.Services.AddControllersWithViews().AddHappyMixApi();
-        builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed, NoMatches>();
+        builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
+            .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
@@ -186,6 +190,9 @@ internal sealed class ApiFixture : IAsyncDisposable
 
         public Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>>([]);
+
+        public Task<IReadOnlyDictionary<ulong, IReadOnlyList<ulong>>> RoleHoldersAsync(ulong guildId, IReadOnlyCollection<ulong> roleIds, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyDictionary<ulong, IReadOnlyList<ulong>>>(roleIds.ToDictionary(role => role, _ => (IReadOnlyList<ulong>)[Member]));
 
         public Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default) => Task.FromResult(true);
 
@@ -322,13 +329,67 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
-    private sealed class NoMatches : IGuildMatchFeed
+    /// <summary>Two series of NAVI in CS2: one tomorrow, one played.</summary>
+    internal sealed class FakeEsports : IGuildMatchFeed, IEsportsTeamHistory
     {
-        public Task<HappyMix.Domain.Esports.EsportsMatchDay> GetMatchesAsync(DateTimeOffset now, string timeZoneId, GuildEsportsPreferences preferences, CancellationToken cancellationToken) =>
-            throw new NotSupportedException();
+        public const long Navi = 3216, Faze = 3212, Coming = 700, Played = 701;
 
-        public Task<IReadOnlyList<HappyMix.Domain.Esports.EsportsMatch>> GetWeekAsync(DateOnly weekStart, string timeZoneId, GuildEsportsPreferences preferences,
-            CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<HappyMix.Domain.Esports.EsportsMatch>>([]);
+        public bool Down { get; set; }
+
+        private static EsportsMatch Series(long id, string name, string status, DateTimeOffset start, long? winner) => new(id, name, start, status, "Major", "Playoffs",
+            [new(Navi, "Natus Vincere", "NAVI"), new(Faze, "FaZe", "FAZE")], [new(Navi, winner is null ? 0 : 2), new(Faze, winner is null ? 0 : 1)],
+            winner is null ? [] : [new(1, 1, "finished", true, Navi) { Map = "Mirage", Rounds = [new(Faze, 9), new(Navi, 13)] }], winner, 1,
+            StreamUrls: ["https://twitch.tv/major", "javascript:alert(1)"]) { BestOf = 3 };
+
+        private static EsportsMatch Next => Series(Coming, "Semifinal 1: NAVI vs FaZe", "not_started", DateTimeOffset.UtcNow.AddDays(1), null);
+        private static EsportsMatch Last => Series(Played, "Quarterfinal 2: NAVI vs FaZe", "finished", DateTimeOffset.UtcNow.AddDays(-1), Navi);
+
+        public Task<EsportsMatchDay> GetMatchesAsync(DateTimeOffset now, string timeZoneId, GuildEsportsPreferences preferences, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<EsportsMatch>> GetWeekAsync(DateOnly weekStart, string timeZoneId, GuildEsportsPreferences preferences, CancellationToken cancellationToken) =>
+            Down ? throw new HttpRequestException("no token") : Task.FromResult<IReadOnlyList<EsportsMatch>>([Next, Last]);
+
+        public IReadOnlyList<long> FollowedTeams(Esport game, GuildEsportsPreferences preferences) => game == Esport.CounterStrike2 ? [Navi] : [];
+
+        public Task<EsportsTeamHistory> GetAsync(Esport game, long teamId, int count, CancellationToken cancellationToken) => Down ? throw new HttpRequestException("no token") : Task.FromResult(
+            new EsportsTeamHistory(null, [Last], [Next], [new EsportsTournament(1, "Playoffs", "Major", null, null, null, "running", "s", null, null, 2) { HasBracket = true }], true));
+
+        public Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken) =>
+            Task.FromResult<EsportsBracket?>(new EsportsBracket(tournament, [new(Last, []), new(Next, [(Played, false)])]));
+
+        public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) => Task.FromResult<EsportsMatch?>(null);
+    }
+
+    /// <summary>Discord channels and roles of game news, and Steam with one post of each kind.</summary>
+    internal sealed class FakeNews : HappyMix.Application.Abstractions.News.IGameNewsGateway
+    {
+        public List<string> Done { get; } = [];
+        public bool Down { get; set; }
+
+        public Task<(ulong ChannelId, ulong RoleId)> CreateAsync(ulong guildId, ulong ownerId, uint appId, string name, CancellationToken ct)
+        {
+            Done.Add("create " + name);
+            return Task.FromResult((50UL, 60UL));
+        }
+
+        public Task DeleteAsync(ulong guildId, ulong channelId, ulong roleId, CancellationToken ct)
+        {
+            Done.Add("delete");
+            return Task.CompletedTask;
+        }
+
+        public Task SetRoleAsync(ulong guildId, ulong userId, ulong roleId, bool add, CancellationToken ct)
+        {
+            Done.Add($"{(add ? "give" : "take")} {userId}");
+            return Task.CompletedTask;
+        }
+
+        public Task<IReadOnlyList<HappyMix.Application.Abstractions.News.GameNewsPost>> ReadPostsAsync(uint appId, long since, CancellationToken ct) => Down
+            ? throw new HappyMix.Application.Abstractions.News.GameNewsException("down")
+            : Task.FromResult<IReadOnlyList<HappyMix.Application.Abstractions.News.GameNewsPost>>([
+                new("1", HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes, "Patch 1", "https://steam.example/1", DateTimeOffset.UtcNow.AddDays(-2), "Steam"),
+                new("2", HappyMix.Application.Abstractions.News.GameNewsSources.Press, "Review", "https://press.example/2", DateTimeOffset.UtcNow.AddDays(-1), "PC Gamer"),
+                new("3", HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes, "Odd", "javascript:alert(1)", DateTimeOffset.UtcNow, "Steam")]);
     }
 
     /// <summary>One team, so tests never ask the real provider.</summary>

@@ -2424,6 +2424,115 @@
   <data name="App_Looks_AllOn" xml:space="preserve"><value>Усе вже на вас.</value></data>
   <data name="App_Looks_AllOff" xml:space="preserve"><value>Усе знято.</value></data>
   <data name="App_Looks_Leave" xml:space="preserve"><value>Не приміряти: {0}</value></data>
+  <data name="App_Es_Lead" xml:space="preserve"><value>Матчі, результати й плейоф команд, за якими стежить сервер.</value></data>
+  <data name="App_Es_Game" xml:space="preserve"><value>Гра</value></data>
+  <data name="App_Es_ChooseTeams" xml:space="preserve"><value>Вибрати команди</value></data>
+  <data name="App_Es_Week" xml:space="preserve"><value>Цей тиждень</value></data>
+  <data name="App_Es_Teams" xml:space="preserve"><value>Команди</value></data>
+  <data name="App_Es_Playoffs" xml:space="preserve"><value>Плейоф</value></data>
+  <data name="App_Es_Now" xml:space="preserve"><value>Грають зараз</value></data>
+  <data name="App_Es_Earlier" xml:space="preserve"><value>Раніше цього тижня</value></data>
+  <data name="App_Es_NoTime" xml:space="preserve"><value>Час невідомий</value></data>
+  <data name="App_Es_Canceled" xml:space="preserve"><value>Скасовано</value></data>
+  <data name="App_Es_Tbd" xml:space="preserve"><value>Ще невідомо</value></data>
+  <data name="App_Es_Watch" xml:space="preserve"><value>Дивитися</value></data>
+  <data name="App_Es_Bet" xml:space="preserve"><value>Зробити ставку</value></data>
+  <data name="App_Es_BetLead" xml:space="preserve"><value>Ставки закриваються, коли матч починається.</value></data>
+  <data name="App_Es_BetGo" xml:space="preserve"><value>Поставити {0} на {1}</value></data>
+  <data name="App_Es_Winner" xml:space="preserve"><value>Хто переможе?</value></data>
+  <data name="App_Es_Staked" xml:space="preserve"><value>Поставлено {0}</value></data>
+  <data name="App_Es_Nobody" xml:space="preserve"><value>На них ще ніхто не ставив</value></data>
+  <data name="App_Es_Mine" xml:space="preserve"><value>Ви поставили {0}</value></data>
+  <data name="App_Es_Amount" xml:space="preserve"><value>Скільки монет</value></data>
+  <data name="App_Es_Have" xml:space="preserve"><value>У вас {0}.</value></data>
+  <data name="App_Es_AllIn" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Es_WouldPay" xml:space="preserve"><value>Якщо переможе {0}, ви отримаєте {1} за поточними ставками.</value></data>
+  <data name="App_Es_PaysHelp" xml:space="preserve"><value>× показує, скільки поверне кожна монета, якщо команда переможе. Число змінюється з новими ставками.</value></data>
+  <data name="App_Es_Placed" xml:space="preserve"><value>{0} на {1}. Успіху!</value></data>
+  <data name="App_Es_Failed" xml:space="preserve"><value>Не вдалося завантажити матчі</value></data>
+  <data name="App_Es_FailedBody" xml:space="preserve"><value>Сервіс матчів зараз не відповідає. Спробуйте пізніше.</value></data>
+  <data name="App_Es_FailedAdmin" xml:space="preserve"><value>Відповідь сервісу матчів: {0}</value></data>
+  <data name="App_Es_WeekEmpty" xml:space="preserve"><value>Цього тижня матчів немає</value></data>
+  <data name="App_Es_WeekEmptyBody" xml:space="preserve"><value>Команди, за якими стежить сервер, цього тижня не грають.</value></data>
+  <data name="App_Es_SeeTeams" xml:space="preserve"><value>Переглянути команди</value></data>
+  <data name="App_Es_NoTeams" xml:space="preserve"><value>Сервер не стежить за командами</value></data>
+  <data name="App_Es_NoTeamsBody" xml:space="preserve"><value>Адміністратор може вибрати їх у налаштуваннях.</value></data>
+  <data name="App_Es_NoTeamsAdmin" xml:space="preserve"><value>Натисніть «Вибрати команди», щоб додати першу.</value></data>
+  <data name="App_Es_NoBracket" xml:space="preserve"><value>Зараз немає плейоф</value></data>
+  <data name="App_Es_NoBracketBody" xml:space="preserve"><value>Сітка з’явиться тут, коли турнір команди дійде до плейоф.</value></data>
+  <data name="App_Es_Upper" xml:space="preserve"><value>Верхня сітка</value></data>
+  <data name="App_Es_Lower" xml:space="preserve"><value>Нижня сітка</value></data>
+  <data name="App_Es_Final" xml:space="preserve"><value>Гранд-фінал</value></data>
+  <data name="App_Es_Third" xml:space="preserve"><value>Матч за третє місце</value></data>
+  <data name="App_Es_Round" xml:space="preserve"><value>Раунд {0}</value></data>
+  <data name="App_Es_LastOf" xml:space="preserve"><value>Останні завершені матчі: {0}</value></data>
+  <data name="App_Es_Series" xml:space="preserve"><value>Матчі</value></data>
+  <data name="App_Es_Maps" xml:space="preserve"><value>Карти</value></data>
+  <data name="App_Es_Form" xml:space="preserve"><value>Форма</value></data>
+  <data name="App_Es_W" xml:space="preserve"><value>В</value></data>
+  <data name="App_Es_L" xml:space="preserve"><value>П</value></data>
+  <data name="App_Es_Next" xml:space="preserve"><value>Наступні матчі</value></data>
+  <data name="App_Es_NoNext" xml:space="preserve"><value>Ще нічого не заплановано.</value></data>
+  <data name="App_Es_Recent" xml:space="preserve"><value>Останні результати</value></data>
+  <data name="App_Es_NoRecent" xml:space="preserve"><value>Завершених матчів ще немає.</value></data>
+  <data name="App_Es_MapPool" xml:space="preserve"><value>Зіграні карти</value></data>
+  <data name="App_Es_NoMapDetails" xml:space="preserve"><value>Сервіс матчів не надає назв карт для цих матчів.</value></data>
+  <data name="App_Es_Tournaments" xml:space="preserve"><value>Турніри</value></data>
+  <data name="App_Es_NoTournaments" xml:space="preserve"><value>Немає поточних чи майбутніх турнірів.</value></data>
+  <data name="App_Es_Tier" xml:space="preserve"><value>рівень {0}</value></data>
+  <data name="App_Es_TeamCount_one" xml:space="preserve"><value>{0} команда</value></data>
+  <data name="App_Es_TeamCount_few" xml:space="preserve"><value>{0} команди</value></data>
+  <data name="App_Es_TeamCount_many" xml:space="preserve"><value>{0} команд</value></data>
+  <data name="App_Es_TeamCount_other" xml:space="preserve"><value>{0} команди</value></data>
+  <data name="App_Es_Running" xml:space="preserve"><value>Триває</value></data>
+  <data name="App_Nw_Lead" xml:space="preserve"><value>Оновлення й новини ігор зі Steam. Стежте за грою, щоб отримувати згадки в Discord.</value></data>
+  <data name="App_Nw_Add" xml:space="preserve"><value>Додати гру</value></data>
+  <data name="App_Nw_Latest" xml:space="preserve"><value>Останні новини</value></data>
+  <data name="App_Nw_Games" xml:space="preserve"><value>Ігри</value></data>
+  <data name="App_Nw_None" xml:space="preserve"><value>Ігор ще немає</value></data>
+  <data name="App_Nw_NoneBody" xml:space="preserve"><value>Додайте гру зі Steam, і її новини з’являться тут і в окремому каналі Discord.</value></data>
+  <data name="App_Nw_Kinds" xml:space="preserve"><value>Вид новин</value></data>
+  <data name="App_Nw_Kind_patchNotes" xml:space="preserve"><value>Оновлення</value></data>
+  <data name="App_Nw_Kind_patchNotes_Help" xml:space="preserve"><value>Зміни й виправлення від розробників</value></data>
+  <data name="App_Nw_Kind_announcements" xml:space="preserve"><value>Оголошення</value></data>
+  <data name="App_Nw_Kind_announcements_Help" xml:space="preserve"><value>Події, знижки й плани зі сторінки гри в Steam</value></data>
+  <data name="App_Nw_Kind_press" xml:space="preserve"><value>Статті</value></data>
+  <data name="App_Nw_Kind_press_Help" xml:space="preserve"><value>Ігрові сайти, як-от PC Gamer чи PCGamesN</value></data>
+  <data name="App_Nw_Game" xml:space="preserve"><value>Гра</value></data>
+  <data name="App_Nw_AllGames" xml:space="preserve"><value>Усі ігри</value></data>
+  <data name="App_Nw_Silent" xml:space="preserve"><value>Steam не відповідає щодо: {0}. Спробуйте за хвилину.</value></data>
+  <data name="App_Nw_NoPosts" xml:space="preserve"><value>Тут немає новин</value></data>
+  <data name="App_Nw_NoPostsBody" xml:space="preserve"><value>За останні тижні нічого не виходило. Спробуйте іншу гру чи вид новин.</value></data>
+  <data name="App_Nw_More" xml:space="preserve"><value>Показати ще</value></data>
+  <data name="App_Nw_NoChannel" xml:space="preserve"><value>Її канал прихований від вас</value></data>
+  <data name="App_Nw_Manage" xml:space="preserve"><value>Керувати: {0}</value></data>
+  <data name="App_Nw_ChangeKinds" xml:space="preserve"><value>Вибрати, що публікувати</value></data>
+  <data name="App_Nw_Delete" xml:space="preserve"><value>Видалити канал і роль</value></data>
+  <data name="App_Nw_DeleteAsk" xml:space="preserve"><value>Припинити новини {0}?</value></data>
+  <data name="App_Nw_DeleteBody" xml:space="preserve"><value>Її канал Discord з усіма повідомленнями та роль буде видалено для всіх. Цього не можна скасувати.</value></data>
+  <data name="App_Nw_Deleted" xml:space="preserve"><value>Новини {0} припинено.</value></data>
+  <data name="App_Nw_Deleting" xml:space="preserve"><value>Discord не завершив видалення. Видаліть ще раз, щоб завершити.</value></data>
+  <data name="App_Nw_Followers_one" xml:space="preserve"><value>{0} підписник</value></data>
+  <data name="App_Nw_Followers_few" xml:space="preserve"><value>{0} підписники</value></data>
+  <data name="App_Nw_Followers_many" xml:space="preserve"><value>{0} підписників</value></data>
+  <data name="App_Nw_Followers_other" xml:space="preserve"><value>{0} підписника</value></data>
+  <data name="App_Nw_NoFollowers" xml:space="preserve"><value>За нею ще ніхто не стежить</value></data>
+  <data name="App_Nw_Follow" xml:space="preserve"><value>Стежити</value></data>
+  <data name="App_Nw_Following" xml:space="preserve"><value>Ви стежите</value></data>
+  <data name="App_Nw_Followed" xml:space="preserve"><value>Ви отримуватимете згадки про {0}.</value></data>
+  <data name="App_Nw_Unfollowed" xml:space="preserve"><value>Згадок про {0} більше не буде.</value></data>
+  <data name="App_Nw_WhatToPost" xml:space="preserve"><value>Що публікувати</value></data>
+  <data name="App_Nw_PickOne" xml:space="preserve"><value>Виберіть принаймні одне.</value></data>
+  <data name="App_Nw_KindsLead" xml:space="preserve"><value>Це показують канал гри в Discord і ця сторінка.</value></data>
+  <data name="App_Nw_Saved" xml:space="preserve"><value>Вибір новин збережено.</value></data>
+  <data name="App_Nw_AddTitle" xml:space="preserve"><value>Додати гру</value></data>
+  <data name="App_Nw_AddLead" xml:space="preserve"><value>HappyMix створить канал Discord для її новин і роль, яку згадуватиме.</value></data>
+  <data name="App_Nw_Find" xml:space="preserve"><value>Назва або посилання на Steam</value></data>
+  <data name="App_Nw_Name" xml:space="preserve"><value>Назва гри</value></data>
+  <data name="App_Nw_Other" xml:space="preserve"><value>Вибрати іншу гру</value></data>
+  <data name="App_Nw_Taken" xml:space="preserve"><value>Ця гра вже є в списку.</value></data>
+  <data name="App_Nw_PasteLink" xml:space="preserve"><value>Не знайшли за назвою? Вставте посилання на гру в Steam.</value></data>
+  <data name="App_Nw_Added" xml:space="preserve"><value>{0} додано.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Це сповіщення вже не можна повернути. Додайте його ще раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Скасувати вже не можна. Додайте гру ще раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>

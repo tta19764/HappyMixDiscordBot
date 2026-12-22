@@ -125,6 +125,15 @@ export function newAddress(href: string) {
   }
   const coins = /^\/coins\/(\d+)\/?(?:\?(?:.*&)?tab=(shop|looks|board|bets|penalties)\b.*|[?#].*)?$/.exec(href);
   if (coins) return `/app/servers/${coins[1]}/coins${coins[2] ? `/${coins[2]}` : ''}`;
+  const esports = /^\/esports\/(\d+)(?:\/(cs2|dota-2))?\/?(\?[^#]*)?(?:#([\w-]+))?$/.exec(href);
+  if (esports) {
+    const [, server, game, search, hash] = esports;
+    const team = new URLSearchParams(search).get('team');
+    const tab = hash === 'bracket' ? '/playoffs' : team && hash !== 'week' ? '/teams' : '';
+    return `/app/servers/${server}/esports${game || tab ? `/${game ?? 'cs2'}` : ''}${tab}${tab && team ? `?team=${team}` : ''}`;
+  }
+  const news = /^\/game-news\/(\d+)\/?(?:\?[^#]*)?(#.*)?$/.exec(href);
+  if (news) return `/app/servers/${news[1]}/news${news[2] ? '/games' : ''}`;
   const soundpad = /^\/soundpad\/(\d+)\/?(?:[?#].*)?$/.exec(href);
   if (soundpad) return `/app/servers/${soundpad[1]}/soundpad`;
   const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);

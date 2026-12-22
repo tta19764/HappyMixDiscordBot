@@ -150,6 +150,9 @@ public interface IDashboardDiscord
     /// <summary>The person's Discord roles in the server.</summary>
     Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
 
+    /// <summary>Who has each of the roles; without the people of a role nobody has, or when Discord refuses.</summary>
+    Task<IReadOnlyDictionary<ulong, IReadOnlyList<ulong>>> RoleHoldersAsync(ulong guildId, IReadOnlyCollection<ulong> roleIds, CancellationToken cancellationToken = default);
+
     /// <summary>Sends a group invitation with Accept and Decline buttons. False when Discord couldn't deliver it.</summary>
     Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default);
 

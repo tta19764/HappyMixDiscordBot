@@ -126,7 +126,7 @@ function MatchRow({ match }: { match: HomeMatch }) {
   return (
     <NextRow
       at={match.start}
-      href={`/esports/${server.id}/${match.game}`}
+      href={`/app/servers/${server.id}/esports/${match.game}`}
       stripe="bg-c-sky"
       title={match.teams.map((team) => team.name).join(' – ')}
       note={[gameName(match.game), match.league, match.bestOf && t('Next_BestOf', match.bestOf)]

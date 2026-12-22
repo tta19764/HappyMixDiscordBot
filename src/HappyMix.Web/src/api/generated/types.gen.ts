@@ -94,6 +94,12 @@ export type AvailabilityWindow = {
     tentative?: boolean;
 };
 
+export type BetInput = {
+    seriesId: number;
+    teamId: number;
+    amount: number;
+};
+
 export type BetRecord = {
     team: string;
     match: string;
@@ -133,6 +139,27 @@ export type BotSettingsPage = {
     settings: Array<ServerSetting>;
     servers: Array<ServerName>;
     channels: Array<TextChannel>;
+};
+
+export type BracketLink = {
+    seriesId: number;
+    loser: boolean;
+};
+
+export type BracketPart = {
+    kind: string;
+    rounds: Array<BracketRound>;
+};
+
+export type BracketRound = {
+    title: null | string;
+    number: number;
+    series: Array<BracketSeries>;
+};
+
+export type BracketSeries = {
+    series: EsportsSeries;
+    after: Array<BracketLink>;
 };
 
 export type BusySpan = {
@@ -289,12 +316,52 @@ export type EpisodeNoticesInput = {
     mode: PersonalEpisodeMode;
 };
 
+export type EsportsSeries = {
+    id: number;
+    state: SeriesState;
+    league: string;
+    season: null | string;
+    tournament: string;
+    stage: null | string;
+    tier: null | string;
+    start: null | string;
+    end: null | string;
+    bestOf: null | number;
+    teams: Array<SeriesTeam>;
+    winnerId: null | number;
+    maps: Array<SeriesMap>;
+    streams: Array<string>;
+    bets: null | SeriesBets;
+};
+
 export type EsportsTeam = {
     id: number;
     name: string;
     acronym: null | string;
     location: null | string;
     imageUrl: null | string;
+};
+
+export type EsportsTeams = {
+    followed: Array<FollowedTeam>;
+    selected: null | number;
+    recent: Array<EsportsSeries>;
+    upcoming: Array<EsportsSeries>;
+    tournaments: Array<TeamTournament>;
+    bracket: null | TournamentBracket;
+    mapDetails: boolean;
+    balance: null | number;
+    failed: boolean;
+    reason: null | string;
+};
+
+export type EsportsWeekPage = {
+    start: string;
+    end: string;
+    series: Array<EsportsSeries>;
+    balance: null | number;
+    failed: boolean;
+    reason: null | string;
 };
 
 export type EventAnswerInput = {
@@ -330,6 +397,14 @@ export type FavoriteGame = {
     name: string;
     imageUrl: null | string;
     seconds: number;
+};
+
+export type FollowedTeam = {
+    id: number;
+    name: string;
+    acronym: null | string;
+    location: null | string;
+    imageUrl: null | string;
 };
 
 export type GameMark = {
@@ -1667,6 +1742,52 @@ export type NewRiot = {
     region: string;
 };
 
+export type NewsFeed = {
+    posts: Array<NewsPost>;
+    silent: Array<string>;
+};
+
+export type NewsFollowInput = {
+    follows: boolean;
+};
+
+export type NewsGame = {
+    appId: number;
+    name: string;
+    ownerId: string;
+    channelId: string;
+    channel: null | string;
+    kinds: Array<NewsKind>;
+    follows: boolean;
+    followers: Array<string>;
+    since: string;
+    deleting: boolean;
+    canManage: boolean;
+};
+
+export type NewsInput = {
+    appId: number;
+    name: string;
+    kinds: Array<NewsKind>;
+};
+
+export type NewsKind = 'patchNotes' | 'announcements' | 'press';
+
+export type NewsKindsInput = {
+    kinds: Array<NewsKind>;
+};
+
+export type NewsPost = {
+    id: string;
+    appId: number;
+    game: string;
+    kind: NewsKind;
+    title: string;
+    url: string;
+    source: null | string;
+    at: string;
+};
+
 export type NewSteam = {
     profile: string;
 };
@@ -2043,6 +2164,30 @@ export type RiotRegion = {
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
 
+export type SeriesBets = {
+    open: boolean;
+    teams: Array<TeamStake>;
+};
+
+export type SeriesMap = {
+    number: number;
+    name: null | string;
+    live: boolean;
+    winnerId: null | number;
+    rounds: Array<number>;
+    seconds: null | number;
+};
+
+export type SeriesState = 'scheduled' | 'live' | 'finished' | 'canceled';
+
+export type SeriesTeam = {
+    id: number;
+    name: string;
+    acronym: null | string;
+    imageUrl: null | string;
+    score: null | number;
+};
+
 export type ServerActivity = {
     trackingSince: null | string;
     days: Array<ActivityDay>;
@@ -2330,6 +2475,27 @@ export type SteamRecord = {
     dotaId: null | number;
 };
 
+export type TeamStake = {
+    teamId: number;
+    staked: number;
+    pays: null | number;
+    mine: number;
+};
+
+export type TeamTournament = {
+    id: number;
+    name: string;
+    league: string;
+    season: null | string;
+    imageUrl: null | string;
+    live: boolean;
+    start: null | string;
+    end: null | string;
+    tier: null | string;
+    prize: null | string;
+    teams: number;
+};
+
 export type TemporaryMember = {
     userId: string;
     name: string;
@@ -2346,6 +2512,11 @@ export type TemporaryState = 'guest' | 'leaving' | 'failed' | 'removed' | 'left'
 export type TextChannel = {
     id: string;
     name: string;
+};
+
+export type TournamentBracket = {
+    tournament: string;
+    parts: Array<BracketPart>;
 };
 
 export type UnlinkPreview = {
@@ -3944,6 +4115,118 @@ export type GivePenaltyResponses = {
 };
 
 export type GivePenaltyResponse = GivePenaltyResponses[keyof GivePenaltyResponses];
+
+export type GetEsportsWeekData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/esports/{game}/week';
+};
+
+export type GetEsportsWeekErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetEsportsWeekError = GetEsportsWeekErrors[keyof GetEsportsWeekErrors];
+
+export type GetEsportsWeekResponses = {
+    /**
+     * OK
+     */
+    200: EsportsWeekPage;
+};
+
+export type GetEsportsWeekResponse = GetEsportsWeekResponses[keyof GetEsportsWeekResponses];
+
+export type GetEsportsTeamsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: {
+        team?: number;
+    };
+    url: '/api/v1/servers/{guildId}/esports/{game}/teams';
+};
+
+export type GetEsportsTeamsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetEsportsTeamsError = GetEsportsTeamsErrors[keyof GetEsportsTeamsErrors];
+
+export type GetEsportsTeamsResponses = {
+    /**
+     * OK
+     */
+    200: EsportsTeams;
+};
+
+export type GetEsportsTeamsResponse = GetEsportsTeamsResponses[keyof GetEsportsTeamsResponses];
+
+export type PlaceBetData = {
+    body: BetInput;
+    path: {
+        guildId: string;
+        game: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/esports/{game}/bets';
+};
+
+export type PlaceBetErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PlaceBetError = PlaceBetErrors[keyof PlaceBetErrors];
+
+export type PlaceBetResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetEventsData = {
     body?: never;
@@ -7503,6 +7786,227 @@ export type ReadMyStatsAgainErrors = {
 export type ReadMyStatsAgainError = ReadMyStatsAgainErrors[keyof ReadMyStatsAgainErrors];
 
 export type ReadMyStatsAgainResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetNewsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news';
+};
+
+export type GetNewsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetNewsError = GetNewsErrors[keyof GetNewsErrors];
+
+export type GetNewsResponses = {
+    /**
+     * OK
+     */
+    200: Array<NewsGame>;
+};
+
+export type GetNewsResponse = GetNewsResponses[keyof GetNewsResponses];
+
+export type AddNewsData = {
+    body: NewsInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news';
+};
+
+export type AddNewsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddNewsError = AddNewsErrors[keyof AddNewsErrors];
+
+export type AddNewsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetNewsPostsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news/posts';
+};
+
+export type GetNewsPostsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetNewsPostsError = GetNewsPostsErrors[keyof GetNewsPostsErrors];
+
+export type GetNewsPostsResponses = {
+    /**
+     * OK
+     */
+    200: NewsFeed;
+};
+
+export type GetNewsPostsResponse = GetNewsPostsResponses[keyof GetNewsPostsResponses];
+
+export type FollowNewsData = {
+    body: NewsFollowInput;
+    path: {
+        guildId: string;
+        appId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news/{appId}/follow';
+};
+
+export type FollowNewsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FollowNewsError = FollowNewsErrors[keyof FollowNewsErrors];
+
+export type FollowNewsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetNewsKindsData = {
+    body: NewsKindsInput;
+    path: {
+        guildId: string;
+        appId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news/{appId}/kinds';
+};
+
+export type SetNewsKindsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetNewsKindsError = SetNewsKindsErrors[keyof SetNewsKindsErrors];
+
+export type SetNewsKindsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type DeleteNewsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        appId: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/news/{appId}';
+};
+
+export type DeleteNewsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type DeleteNewsError = DeleteNewsErrors[keyof DeleteNewsErrors];
+
+export type DeleteNewsResponses = {
     /**
      * No Content
      */

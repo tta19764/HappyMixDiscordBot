@@ -16,7 +16,7 @@ export function Bets({ bets }: { bets: MyBet[] }) {
   const t = useText();
   const { server } = useServer();
   const link = (
-    <LinkButton href={`/esports/${server.id}`}>
+    <LinkButton href={`/app/servers/${server.id}/esports`}>
       <Icon name="trophy" />
       {t('Coin_BetsLink')}
     </LinkButton>

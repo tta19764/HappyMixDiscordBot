@@ -27,11 +27,14 @@ export function Tabs({
   page,
   open,
   items,
+  search = '',
 }: {
   label: string;
   page: string;
   open: string | undefined;
   items: TabItem[];
+  /** Kept in the address of every tab, like ?team=1. */
+  search?: string;
 }) {
   const { server, format } = useServer();
   const nav = useRef<HTMLElement>(null);
@@ -50,7 +53,7 @@ export function Tabs({
       {items.map((item) => (
         <AppLink
           key={item.label}
-          href={`/app/servers/${server.id}/${page}${item.key ? `/${item.key}` : ''}`}
+          href={`/app/servers/${server.id}/${page}${item.key ? `/${item.key}` : ''}${search}`}
           aria-current={open === item.key ? 'page' : undefined}
           className={cn(
             'flex min-h-10 shrink-0 items-center gap-2 border-b-2 border-transparent px-3.5 font-medium whitespace-nowrap text-text-muted transition-colors duration-120 hover:text-text max-md:min-h-11 max-md:px-3',

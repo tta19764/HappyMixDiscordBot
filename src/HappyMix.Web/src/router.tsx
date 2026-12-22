@@ -25,6 +25,7 @@ import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
 import { CoinsPage } from './coins/CoinsPage';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
+import { type EsportsGame, EsportsPage, esportsGames } from './esports/EsportsPage';
 import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
 import { GroupPage } from './groups/GroupPage';
 import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
@@ -32,6 +33,7 @@ import { HomePage } from './home/HomePage';
 import { type ItemChoice, readChoice } from './inventory/filter';
 import { InventoryPage } from './inventory/InventoryPage';
 import { useText } from './lib/useText';
+import { NewsPage } from './news/NewsPage';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
 import { EventPage } from './plan/EventPage';
@@ -228,6 +230,23 @@ const coins = createRoute({
   component: () => <CoinsPage tab={coins.useParams().tab} />,
 });
 const soundpad = createRoute({ getParentRoute: () => server, path: 'soundpad', component: SoundpadPage });
+const esports = createRoute({
+  getParentRoute: () => server,
+  path: 'esports/{-$game}/{-$tab}',
+  validateSearch: (search: Record<string, unknown>): { team?: number } => ({
+    team: Number.isSafeInteger(Number(search.team)) && Number(search.team) > 0 ? Number(search.team) : undefined,
+  }),
+  component: () => {
+    const { game, tab } = esports.useParams();
+    const chosen = esportsGames.find((item): item is EsportsGame => item === game) ?? 'cs2';
+    return <EsportsPage game={chosen} tab={tab} team={esports.useSearch().team} />;
+  },
+});
+const news = createRoute({
+  getParentRoute: () => server,
+  path: 'news/{-$tab}',
+  component: () => <NewsPage tab={news.useParams().tab} />,
+});
 const theirInventory = createRoute({
   getParentRoute: () => server,
   path: 'people/$memberId/inventory/{-$tab}',
@@ -328,6 +347,8 @@ export const createAppRouter = (queries: QueryClient) =>
         clips,
         coins,
         soundpad,
+        esports,
+        news,
         theirInventory,
       ]),
     ]),

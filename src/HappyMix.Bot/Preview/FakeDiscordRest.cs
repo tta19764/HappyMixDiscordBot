@@ -60,7 +60,11 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
             case ("GET", ["guilds", var id, "roles"]) when id == guild:
                 return Ok(world.Roles());
             case ("GET", ["guilds", var id, "channels"]) when id == guild:
-                return Ok(PreviewWorld.Channels());
+                return Ok(world.AllChannels());
+            case ("POST", ["guilds", var id, "channels"]) when id == guild:
+                return Ok((await world.CreateChannelAsync(Read(body))).DeepClone());
+            case ("DELETE", ["channels", var channel]):
+                return await world.DeleteChannelAsync(channel) is { } deleted ? Ok(deleted.DeepClone()) : Error(HttpStatusCode.NotFound, 10003, "Unknown Channel");
             case ("GET", ["guilds", var id, "members"]) when id == guild:
                 return Ok(world.Members(ulong.TryParse(query["after"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out ulong after) ? after : 0, int.TryParse(query["limit"], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int limit) ? limit : 1));
             case ("GET", ["guilds", var id, "members", var user]) when id == guild && ulong.TryParse(user, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out ulong userId):
@@ -74,7 +78,7 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
                 await world.DeleteRoleAsync(U(role));
                 return NoContent();
             case ("GET", ["channels", var channel]):
-                return PreviewWorld.Channels().FirstOrDefault(item => (string?)item?["id"] == channel) is { } found
+                return world.AllChannels().FirstOrDefault(item => (string?)item?["id"] == channel) is { } found
                     ? Ok(found.DeepClone()) : Error(HttpStatusCode.NotFound, 10003, "Unknown Channel");
             case ("POST", ["users", "@me", "channels"]):
                 ulong recipient = ulong.TryParse(Read(body)?["recipient_id"]?.ToString(), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out ulong to) ? to : 0;

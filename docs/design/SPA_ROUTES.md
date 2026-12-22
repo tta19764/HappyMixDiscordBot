@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 171 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 176 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -105,9 +105,9 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/clips/{guildId}/{clipId}/delete` | POST | `DashboardClips.DeleteClip` | `DELETE clips/{clipId}` |
 | [x] | `/clips/{guildId}/{clipId}/favorite` | POST | `DashboardClips.SetClipFavorite` | `PUT clips/{clipId}/favorite` |
 | [x] | `/clips/{guildId}/{clipId}/repost` | POST | `DashboardClips.RepostClip` | `POST clips/{clipId}/posts` |
-| [ ] | `/esports/{guildId}` | GET | `DashboardEsports.EsportsHome` |  |
-| [ ] | `/esports/{guildId}/bet` | POST | `DashboardCoins.Bet` |  |
-| [ ] | `/esports/{guildId}/{game}` | GET | `DashboardEsports.EsportsGame` |  |
+| [x] | `/esports/{guildId}` | GET | `DashboardEsports.EsportsHome` | `/app/servers/{id}/esports` |
+| [x] | `/esports/{guildId}/bet` | POST | `DashboardCoins.Bet` | `POST /api/v1/servers/{guildId}/esports/{game}/bets` |
+| [x] | `/esports/{guildId}/{game}` | GET | `DashboardEsports.EsportsGame` | `/app/servers/{id}/esports/{game}` |
 | [ ] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` |  |
 | [ ] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` |  |
 | [ ] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` |  |
@@ -128,8 +128,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/game-features/{guildId}/{game}` | GET | `DashboardGameFeatures.GameFeaturePage` |  |
 | [ ] | `/game-features/{guildId}/{game}/stats/refresh` | POST | `DashboardGameFeatures.RefreshStatsFromFeatures` |  |
 | [ ] | `/game-features/{guildId}/{game}/stats/share` | POST | `DashboardGameFeatures.ShareStatsFromFeatures` |  |
-| [ ] | `/game-news/{guildId}` | GET | `DashboardGameNews.GameNews` |  |
-| [ ] | `/game-news/{guildId}` | POST | `DashboardGameNews.ChangeGameNews` |  |
+| [x] | `/game-news/{guildId}` | GET | `DashboardGameNews.GameNews` | `/app/servers/{id}/news` |
+| [x] | `/game-news/{guildId}` | POST | `DashboardGameNews.ChangeGameNews` | `/api/v1/servers/{guildId}/news` |
 | [ ] | `/media/{guildId}/search` | GET | `DashboardWatchlist.SearchMedia` |  |
 
 ## Server

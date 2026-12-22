@@ -71,7 +71,7 @@ function MatchCard({ match }: { match: HomeMatch }) {
   return (
     <Frame icon="shield" label={t('Happening_Match', gameName(match.game))} badge={t('Happening_Live')} tone="live">
       <a
-        href={`/esports/${server.id}/${match.game}`}
+        href={`/app/servers/${server.id}/esports/${match.game}`}
         className="space-y-1.5"
         aria-label={match.teams.map((team) => `${team.name} ${team.score ?? 0}`).join(', ')}
       >

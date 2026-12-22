@@ -11,7 +11,7 @@ test('links to moved pages open in the new site', () => {
     search: { date: '2026-12-24' },
   });
   expect(routeOf('/app')).toEqual({ to: '/', search: {} });
-  expect(routeOf('/esports/1')).toBeUndefined();
+  expect(routeOf('/game-features/1')).toBeUndefined();
 });
 
 test('old addresses of groups open the right tab', () => {
@@ -83,4 +83,13 @@ test('the old coins open the same tab', () => {
   expect(newAddress('/coins/1?tab=shop')).toBe('/app/servers/1/coins/shop');
   expect(newAddress('/coins/1?tab=board&board=all')).toBe('/app/servers/1/coins/board');
   expect(newAddress('/coins/1?tab=overview')).toBe('/app/servers/1/coins');
+});
+
+test('old Esports and Game news links open the new pages', () => {
+  expect(newAddress('/esports/1')).toBe('/app/servers/1/esports');
+  expect(newAddress('/esports/1/dota-2#week')).toBe('/app/servers/1/esports/dota-2');
+  expect(newAddress('/esports/1/cs2?team=3216')).toBe('/app/servers/1/esports/cs2/teams?team=3216');
+  expect(newAddress('/esports/1/cs2?team=3216#bracket')).toBe('/app/servers/1/esports/cs2/playoffs?team=3216');
+  expect(newAddress('/game-news/1')).toBe('/app/servers/1/news');
+  expect(newAddress('/game-news/1#news-570')).toBe('/app/servers/1/news/games');
 });

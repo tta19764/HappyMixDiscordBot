@@ -435,6 +435,32 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'looks', 'manage'],
       queryFn: async () => (await api.getLooksForAdmins({ path, throwOnError: true })).data,
     }),
+    esportsWeek: (game: string) =>
+      queryOptions({
+        queryKey: [...key, 'esports', game, 'week'],
+        queryFn: async () => (await api.getEsportsWeek({ path: { ...path, game }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        // Scores of a running match change.
+        refetchInterval: 120 * seconds,
+      }),
+    esportsTeams: (game: string, team?: number) =>
+      queryOptions({
+        queryKey: [...key, 'esports', game, 'teams', team ?? 0],
+        queryFn: async () =>
+          (await api.getEsportsTeams({ path: { ...path, game }, query: { team }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    news: queryOptions({
+      queryKey: [...key, 'news', 'games'],
+      queryFn: async () => (await api.getNews({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    newsPosts: queryOptions({
+      queryKey: [...key, 'news', 'posts'],
+      queryFn: async () => (await api.getNewsPosts({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,

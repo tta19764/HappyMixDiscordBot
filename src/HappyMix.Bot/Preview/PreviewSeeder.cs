@@ -108,6 +108,22 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         if ((await coins.HistoryAsync(Guild, P(0), "penalty", 1, stoppingToken)).Count == 0)
             await coins.TakeUpToAsync(Guild, P(0), 40, "penalty", "Late for the Friday stack", P(4), now.AddHours(-5), stoppingToken);
 
+        // Game news: three games, their channels and roles. Channels made in an earlier run are gone with that run's world.
+        var news = services.GetRequiredService<HappyMix.Application.Abstractions.News.IGameNewsStore>();
+        if ((await news.ListAsync(stoppingToken)).Count == 0)
+        {
+            Seeding();
+            string guild = PreviewWorld.Id(Guild), channel = PreviewWorld.Id(PreviewWorld.AnnouncementsChannel);
+            long since = now.AddDays(-30).ToUnixTimeSeconds();
+            foreach (var (app, name, by, role, kinds) in new[]
+                     {
+                         (570u, "Dota 2", 3, 2, HappyMix.Application.Abstractions.News.GameNewsSources.Official),
+                         (730u, "Counter-Strike 2", 0, 0, HappyMix.Application.Abstractions.News.GameNewsSources.All),
+                         (739630u, "Phasmophobia", 1, 3, HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes)
+                     })
+                await news.AddAsync(new(guild, app, name, PreviewWorld.Id(P(by)), channel, PreviewWorld.Id(PreviewWorld.ExtraRoles[role].Id), since, false, kinds), stoppingToken);
+        }
+
         // Looks that some of them wear, as presents.
         var looks = services.GetRequiredService<ILookStore>();
         if ((await looks.ListAsync(Guild, stoppingToken)).Count == 0)

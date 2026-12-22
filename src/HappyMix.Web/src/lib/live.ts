@@ -21,7 +21,7 @@ const topics: Record<string, string[][]> = {
     ['home', 'clips'],
     ['clips', 'list'],
   ],
-  coins: [['coins'], ['home', 'yours'], ['navigation']],
+  coins: [['coins'], ['esports'], ['home', 'yours'], ['navigation']],
   looks: [['people'], ['looks'], ['coins'], ['home', 'yours'], ['navigation']],
   soundpad: [['home', 'soundpad'], ['soundpad']],
   voice: [['home', 'voice'], ['home', 'soundpad'], ['soundpad'], ['members', 'all'], ['home', 'groups']],
