@@ -5,6 +5,7 @@ using HappyMix.Api;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.PandaScore;
+using MediatR;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
@@ -20,7 +21,7 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 
 /// <summary>Answers the API's questions about Discord from the live connection.</summary>
 internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirectory directory, NewcomerWatcher newcomers, OutplayedClipWatcher clips,
-    PollMessages polls, TimeProvider clock) : IDashboardDiscord
+    PollMessages polls, EventNotificationSettings notifications, ISender sender, TimeProvider clock) : IDashboardDiscord
 {
     /// <summary>One page asks for many blocks at once: they share one answer from Discord.</summary>
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
@@ -84,6 +85,60 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
         catch (Exception error) when (error is Discord.Net.HttpException or TimeoutException or InvalidOperationException)
         {
             // The catch-up job retries posting; the vote itself is saved.
+        }
+    }
+
+    public async Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
+        await MemberAsync(guildId, userId, false, cancellationToken) is { } member ? [.. member.RoleIds] : [];
+
+    public async Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default) =>
+        discord.GetGuild(guildId) is { } guild && await MemberAsync(guildId, memberId, false, cancellationToken) is { } member
+        && await GroupInviteMessages.SendAsync(sender, member, guildId, guild.Name, groupName, token);
+
+    public async Task<GroupChannelState> GroupPostsAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default)
+    {
+        var route = (await notifications.GetEffectiveAsync(guildId, "group", groupId))?.Route;
+        var channel = route is null ? null : discord.GetGuild(guildId)?.GetTextChannel(route.Channel());
+        return new GroupChannelState(new GroupChannelPosts(route?.Enabled == true && channel is not null, channel?.Id, route?.Language ?? "en", route?.ReminderMinutes, route?.Updates ?? false,
+            route?.Votes ?? true, route?.Episodes ?? true), channel?.Name, notifications.DefaultReminderMinutes);
+    }
+
+    public async Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default)
+    {
+        if (discord.GetGuild(guildId) is not { } guild || await MemberAsync(guildId, userId, true, cancellationToken) is not { } member)
+            return "Notifications_Forbidden";
+        try
+        {
+            await notifications.SaveAsync(guild, member, "group", groupId, new NotificationChange(posts.Enabled, posts.ChannelId, Language: posts.Language,
+                ReminderMinutes: posts.ReminderMinutes, ResetReminder: posts.ReminderMinutes is null, Updates: posts.Updates, Votes: posts.Votes, Episodes: posts.Episodes));
+            return null;
+        }
+        catch (InvalidOperationException error)
+        {
+            return error.Message;
+        }
+        catch (Discord.Net.HttpException)
+        {
+            return "Notifications_ChannelError";
+        }
+    }
+
+    public async Task<string?> TestGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, CancellationToken cancellationToken = default)
+    {
+        if (await MemberAsync(guildId, userId, false, cancellationToken) is not { } member || !await notifications.CanManageAsync(member, "group", groupId))
+            return "Notifications_Forbidden";
+        if (await notifications.GetEffectiveAsync(guildId, "group", groupId) is not { Route: { Enabled: true } route } effective
+            || discord.GetGuild(guildId)?.GetTextChannel(route.Channel()) is not { } channel)
+            return "Notifications_ChooseChannel";
+        try
+        {
+            await channel.SendMessageAsync(NotificationText.Get(route.Language, "Groups_TestMessage", Format.Sanitize(effective.Target.Title)), allowedMentions: AllowedMentions.None,
+                options: new RequestOptions { CancelToken = cancellationToken });
+            return null;
+        }
+        catch (Discord.Net.HttpException)
+        {
+            return "Notifications_ChannelError";
         }
     }
 

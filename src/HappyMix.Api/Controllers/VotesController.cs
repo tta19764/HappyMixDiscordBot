@@ -33,7 +33,7 @@ public sealed record NewVote([Required] Guid? RequestId, PollPurpose Purpose, Gu
 public sealed record VoteStarted(Guid PollId);
 
 /// <summary>A game, film, series or anime from the public catalogs.</summary>
-public sealed record MediaMatch(string Title, string Kind, int? Year, string? Url, string? ImageUrl);
+public sealed record MediaMatch(string Title, string Kind, int? Year, string? Url, string? ImageUrl, string Source, string ExternalId);
 
 /// <summary>The Votes page: running and finished votes, voting, and starting one.</summary>
 [Route("api/v1/servers/{guildId}")]
@@ -64,7 +64,7 @@ public sealed class VotesController(ISender sender, IDashboardDiscord discord, I
     public async Task<ActionResult<IReadOnlyList<MediaMatch>>> FindMedia(ulong guildId, [MaxLength(20)] string? kind, [MaxLength(100)] string? text,
         CancellationToken cancellationToken) => string.IsNullOrWhiteSpace(text) ? Ok(Array.Empty<MediaMatch>())
             : Ok((await catalog.SearchAsync(kind ?? "game", text.Trim(), cancellationToken))
-                .Select(item => new MediaMatch(item.Title, item.Kind, item.Year, item.Url, item.ImageUrl)).ToArray());
+                .Select(item => new MediaMatch(item.Title, item.Kind, item.Year, item.Url, item.ImageUrl, item.Source, item.ExternalId)).ToArray());
 
     [HttpPost("votes", Name = "startVote")]
     public async Task<ActionResult<VoteStarted>> Start(ulong guildId, NewVote input, CancellationToken cancellationToken)

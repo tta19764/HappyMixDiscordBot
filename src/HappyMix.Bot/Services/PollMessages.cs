@@ -117,9 +117,9 @@ public sealed partial class PollMessages(DiscordSocketClient discord, IPollStore
         await CopyVotesAsync(poll, message, cancellationToken);
     }
 
-    /// <summary>The channel a group's votes go to: its notification channel, when notifications are on.</summary>
+    /// <summary>The channel a group's votes go to: its notification channel, when notifications and votes are on.</summary>
     public async Task<ulong?> GroupChannelAsync(ulong guildId, Guid groupId) =>
-        await notifications.GetEffectiveAsync(guildId, "group", groupId) is { Route: { Enabled: true } route } && route.Channel() is > 0 and var channel
+        await notifications.GetEffectiveAsync(guildId, "group", groupId) is { Route: { Enabled: true, Votes: true } route } && route.Channel() is > 0 and var channel
             ? channel : null;
 
     /// <summary>

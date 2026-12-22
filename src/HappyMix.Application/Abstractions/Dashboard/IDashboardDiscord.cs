@@ -23,6 +23,13 @@ public sealed record VoiceRoom(ulong Id, string Name, IReadOnlyList<ulong> Membe
 /// <summary>A text channel by name.</summary>
 public sealed record TextChannel(ulong Id, string Name);
 
+/// <summary>What the bot posts in a group's channel.</summary>
+/// <param name="ReminderMinutes">Before a confirmed event; zero for no reminders, null for the server's usual time.</param>
+/// <param name="Updates">An event is planned, confirmed or cancelled.</param>
+public sealed record GroupChannelPosts(bool Enabled, ulong? ChannelId, string Language, int? ReminderMinutes, bool Updates, bool Votes, bool Episodes);
+
+public sealed record GroupChannelState(GroupChannelPosts Posts, string? ChannelName, int DefaultReminderMinutes);
+
 /// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
 public interface IDashboardDiscord
 {
@@ -54,4 +61,19 @@ public interface IDashboardDiscord
 
     /// <summary>Brings a vote's Discord message up to date. A failure is left to the catch-up job.</summary>
     Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default);
+
+    /// <summary>The person's Discord roles in the server.</summary>
+    Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default);
+
+    /// <summary>Sends a group invitation with Accept and Decline buttons. False when Discord couldn't deliver it.</summary>
+    Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default);
+
+    /// <summary>What the bot posts for the group and where.</summary>
+    Task<GroupChannelState> GroupPostsAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default);
+
+    /// <summary>Saves it for someone who manages the group. Returns the problem as a text key, or null.</summary>
+    Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default);
+
+    /// <summary>Posts a test message in the group's channel. Returns the problem as a text key, or null.</summary>
+    Task<string?> TestGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, CancellationToken cancellationToken = default);
 }

@@ -134,6 +134,31 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
             Task.FromResult<TextChannel?>(new TextChannel(901, "group"));
 
+        public Task<IReadOnlyCollection<ulong>> RolesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyCollection<ulong>>([]);
+
+        public Task<bool> SendGroupInviteAsync(ulong guildId, ulong memberId, string groupName, Guid token, CancellationToken cancellationToken = default) => Task.FromResult(true);
+
+        public GroupChannelPosts Posts { get; private set; } = new(false, null, "en", null, false, true, true);
+        public int TestMessages { get; private set; }
+
+        public Task<GroupChannelState> GroupPostsAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new GroupChannelState(Posts, Posts.ChannelId is null ? null : "votes", 15));
+
+        public Task<string?> SaveGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, GroupChannelPosts posts, CancellationToken cancellationToken = default)
+        {
+            if (posts is { Enabled: true, ChannelId: null })
+                return Task.FromResult<string?>("Notifications_ChooseChannel");
+            Posts = posts;
+            return Task.FromResult<string?>(null);
+        }
+
+        public Task<string?> TestGroupPostsAsync(ulong guildId, ulong userId, Guid groupId, CancellationToken cancellationToken = default)
+        {
+            TestMessages++;
+            return Task.FromResult<string?>(null);
+        }
+
         public Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default)
         {
             RefreshedPolls.Add(pollId);

@@ -580,5 +580,7 @@
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="Pins_TooMany" xml:space="preserve"><value>Можна закріпити до 8 сторінок. Спершу приберіть одну.</value></data>
+  <data name="Group_MessagesMembersOnly" xml:space="preserve"><value>Повідомлення про групу отримують лише її учасники.</value></data>
+  <data name="Group_GameMissing" xml:space="preserve"><value>Цієї гри вже немає в групі.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Цю сторінку не можна закріпити.</value></data>
 </root>

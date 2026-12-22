@@ -164,6 +164,8 @@
   "Greeting_Day": "Добрый день, {0}",
   "Greeting_Evening": "Добрый вечер, {0}",
   "Greeting_Morning": "Доброе утро, {0}",
+  "Group_GameMissing": "Этой игры уже нет в группе.",
+  "Group_MessagesMembersOnly": "Сообщения о группе получают только её участники.",
   "Groups_All": "Все группы",
   "Groups_Empty": "Вы ещё не в группе.",
   "Groups_Find": "Найти или создать",

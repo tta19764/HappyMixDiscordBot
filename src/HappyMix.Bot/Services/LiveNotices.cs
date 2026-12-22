@@ -2,6 +2,7 @@ using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Groups;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Abstractions.Notifications;
 using HappyMix.Application.Abstractions.Polls;
@@ -109,17 +110,27 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
             && await services.GetRequiredService<ISender>().Send(new GetVisibleGroupsQuery(new GroupActor(guildId, poll.CreatorId, CanModerate: true), false),
                 cancellationToken) is { IsSuccess: true } visible
             && visible.Value.FirstOrDefault(group => group.Id == groupId) is { } group)
+        {
             members = group.Members.Append(group.OrganizerId);
+            if (kind == "PollStarted")
+                foreach (ulong member in members.Where(member => member != poll.CreatorId).Distinct())
+                    if (await services.GetRequiredService<ISender>().Send(new GetGroupMessageChoicesQuery(guildId, groupId, member), cancellationToken) is { IsSuccess: true, Value.Votes: true })
+                        await services.GetRequiredService<DiscordGroupNotifier>().NotifyAsync(new GroupNotice(GroupNoticeKind.VoteStarted, guildId, groupId, group.Name, member,
+                            poll.CreatorId, question, poll.Id), cancellationToken);
+        }
         await notices.AddAsync(guildId, members.Where(member => member != poll.CreatorId), kind, [question], url, cancellationToken);
     }
 }
 
 /// <summary>Event messages also go to the bell: an invitation, a confirmed date or a cancelled one (once, on the first try).</summary>
-internal sealed class NoticingEventNotifier(DiscordEventNotifier inner, DashboardNotices notices, LiveHub hub) : IEventNotifier
+internal sealed class NoticingEventNotifier(DiscordEventNotifier inner, DashboardNotices notices, LiveHub hub, ISender sender) : IEventNotifier
 {
     public async Task<EventDeliveryOutcome> SendAsync(EventOutboxItem item, CancellationToken cancellationToken)
     {
-        var outcome = await inner.SendAsync(item, cancellationToken);
+        // Someone who switched these messages off for the group still finds the event in the bell and on the site.
+        bool wanted = item.Event.GroupId is not { } groupId
+            || (await sender.Send(new GetGroupMessageChoicesQuery(item.Event.GuildId, groupId, item.UserId), cancellationToken)).Value.Events;
+        var outcome = wanted ? await inner.SendAsync(item, cancellationToken) : EventDeliveryOutcome.Sent;
         if (item.Attempts == 0)
         {
             string kind = item.Kind switch
@@ -138,11 +149,13 @@ internal sealed class NoticingEventNotifier(DiscordEventNotifier inner, Dashboar
 }
 
 /// <summary>Group messages also go to the bell: join requests and answers, and game suggestions.</summary>
-internal sealed class NoticingGroupNotifier(DiscordGroupNotifier inner, DashboardNotices notices, DiscordSocketClient discord) : IGroupNotifier
+internal sealed class NoticingGroupNotifier(DiscordGroupNotifier inner, DashboardNotices notices, DiscordSocketClient discord, ISender sender) : IGroupNotifier
 {
     public async Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken)
     {
-        await inner.NotifyAsync(notice, cancellationToken);
+        if (notice.Kind != GroupNoticeKind.JoinRequested
+            || (await sender.Send(new GetGroupMessageChoicesQuery(notice.GuildId, notice.GroupId, notice.RecipientId), cancellationToken)).Value.JoinRequests)
+            await inner.NotifyAsync(notice, cancellationToken);
         string actor = discord.GetGuild(notice.GuildId)?.GetUser(notice.ActorId)?.DisplayName ?? "—";
         await notices.AddAsync(notice.GuildId, notice.RecipientId, "Group" + notice.Kind, [notice.GroupName, actor, notice.Detail ?? ""],
             $"/groups/{notice.GuildId}/{notice.GroupId}", null, cancellationToken);

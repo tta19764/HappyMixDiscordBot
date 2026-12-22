@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptVoiceSuggestionData, AcceptVoiceSuggestionErrors, AcceptVoiceSuggestionResponses, AddQuietDatesData, AddQuietDatesErrors, AddQuietDatesResponses, AddWorkHoursData, AddWorkHoursErrors, AddWorkHoursResponses, AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, BuyExtraVotesData, BuyExtraVotesErrors, BuyExtraVotesResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, CancelEventDateData, CancelEventDateErrors, CancelEventDateResponses, CancelEventSeriesData, CancelEventSeriesErrors, CancelEventSeriesResponses, ConfirmEventDateData, ConfirmEventDateErrors, ConfirmEventDateResponses, ConfirmEventSeriesData, ConfirmEventSeriesErrors, ConfirmEventSeriesResponses, CreateEventData, CreateEventErrors, CreateEventResponses, DismissVoiceSuggestionData, DismissVoiceSuggestionErrors, DismissVoiceSuggestionResponses, EndVoteData, EndVoteErrors, EndVoteResponses, FindMediaData, FindMediaErrors, FindMediaResponses, GetEventData, GetEventErrors, GetEventGroupsData, GetEventGroupsErrors, GetEventGroupsResponses, GetEventResponses, GetEventsData, GetEventsErrors, GetEventsResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetMyDaysData, GetMyDaysErrors, GetMyDaysResponses, GetMyWeekData, GetMyWeekErrors, GetMyWeekResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetPlanBoardData, GetPlanBoardErrors, GetPlanBoardResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, GetVoiceMapData, GetVoiceMapErrors, GetVoiceMapResponses, GetVoteFormData, GetVoteFormErrors, GetVoteFormResponses, GetVotesData, GetVotesErrors, GetVotesResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, RemoveQuietDatesData, RemoveQuietDatesErrors, RemoveQuietDatesResponses, RemoveWorkHoursData, RemoveWorkHoursErrors, RemoveWorkHoursResponses, ResetMyDayData, ResetMyDayErrors, ResetMyDayResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SaveMyDayData, SaveMyDayErrors, SaveMyDayResponses, SaveMyWeekData, SaveMyWeekErrors, SaveMyWeekResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SetEventOrganizerData, SetEventOrganizerErrors, SetEventOrganizerResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses, StartVoteData, StartVoteErrors, StartVoteResponses } from './types.gen';
+import type { AcceptVoiceSuggestionData, AcceptVoiceSuggestionErrors, AcceptVoiceSuggestionResponses, AddGroupGameData, AddGroupGameErrors, AddGroupGameResponses, AddQuietDatesData, AddQuietDatesErrors, AddQuietDatesResponses, AddWatchTitleData, AddWatchTitleErrors, AddWatchTitleResponses, AddWorkHoursData, AddWorkHoursErrors, AddWorkHoursResponses, AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerGameSuggestionData, AnswerGameSuggestionErrors, AnswerGameSuggestionResponses, AnswerGroupInvitationData, AnswerGroupInvitationErrors, AnswerGroupInvitationResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, AskToJoinGroupData, AskToJoinGroupErrors, AskToJoinGroupResponses, BuyExtraVotesData, BuyExtraVotesErrors, BuyExtraVotesResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, CancelEventDateData, CancelEventDateErrors, CancelEventDateResponses, CancelEventSeriesData, CancelEventSeriesErrors, CancelEventSeriesResponses, CloseGroupData, CloseGroupErrors, CloseGroupResponses, ConfirmEventDateData, ConfirmEventDateErrors, ConfirmEventDateResponses, ConfirmEventSeriesData, ConfirmEventSeriesErrors, ConfirmEventSeriesResponses, CreateEventData, CreateEventErrors, CreateEventResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, DismissVoiceSuggestionData, DismissVoiceSuggestionErrors, DismissVoiceSuggestionResponses, EndVoteData, EndVoteErrors, EndVoteResponses, FindAramPlayersData, FindAramPlayersErrors, FindAramPlayersResponses, FindMediaData, FindMediaErrors, FindMediaResponses, GetEventData, GetEventErrors, GetEventGroupsData, GetEventGroupsErrors, GetEventGroupsResponses, GetEventResponses, GetEventsData, GetEventsErrors, GetEventsResponses, GetGroupData, GetGroupErrors, GetGroupNotificationsData, GetGroupNotificationsErrors, GetGroupNotificationsResponses, GetGroupResponses, GetGroupsData, GetGroupsErrors, GetGroupsResponses, GetGroupStatsData, GetGroupStatsErrors, GetGroupStatsResponses, GetGroupWatchlistData, GetGroupWatchlistErrors, GetGroupWatchlistResponses, GetGroupWeekData, GetGroupWeekErrors, GetGroupWeekResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetMyDaysData, GetMyDaysErrors, GetMyDaysResponses, GetMyWeekData, GetMyWeekErrors, GetMyWeekResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetPlanBoardData, GetPlanBoardErrors, GetPlanBoardResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, GetVoiceMapData, GetVoiceMapErrors, GetVoiceMapResponses, GetVoteFormData, GetVoteFormErrors, GetVoteFormResponses, GetVotesData, GetVotesErrors, GetVotesResponses, InviteToGroupData, InviteToGroupErrors, InviteToGroupResponses, LeaveGroupData, LeaveGroupErrors, LeaveGroupResponses, MarkGroupGameData, MarkGroupGameErrors, MarkGroupGameResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, RefreshMyStatsData, RefreshMyStatsErrors, RefreshMyStatsResponses, RemoveGroupGameData, RemoveGroupGameErrors, RemoveGroupGameResponses, RemoveGroupImageData, RemoveGroupImageErrors, RemoveGroupImageResponses, RemoveGroupMemberData, RemoveGroupMemberErrors, RemoveGroupMemberResponses, RemoveQuietDatesData, RemoveQuietDatesErrors, RemoveQuietDatesResponses, RemoveWatchTitleData, RemoveWatchTitleErrors, RemoveWatchTitleResponses, RemoveWorkHoursData, RemoveWorkHoursErrors, RemoveWorkHoursResponses, RepairAllGroupRolesData, RepairAllGroupRolesErrors, RepairAllGroupRolesResponses, RepairGroupMemberData, RepairGroupMemberErrors, RepairGroupMemberResponses, ResetMyDayData, ResetMyDayErrors, ResetMyDayResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveGroupAboutData, SaveGroupAboutErrors, SaveGroupAboutResponses, SaveGroupMessagesData, SaveGroupMessagesErrors, SaveGroupMessagesResponses, SaveGroupPostsData, SaveGroupPostsErrors, SaveGroupPostsResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SaveMyDayData, SaveMyDayErrors, SaveMyDayResponses, SaveMyWeekData, SaveMyWeekErrors, SaveMyWeekResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SetEventOrganizerData, SetEventOrganizerErrors, SetEventOrganizerResponses, SetGroupSharingData, SetGroupSharingErrors, SetGroupSharingResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses, StartVoteData, StartVoteErrors, StartVoteResponses, TakeBackGroupRequestData, TakeBackGroupRequestErrors, TakeBackGroupRequestResponses, TestGroupChannelData, TestGroupChannelErrors, TestGroupChannelResponses, UpdateGroupGameData, UpdateGroupGameErrors, UpdateGroupGameResponses, UpdateWatchTitleData, UpdateWatchTitleErrors, UpdateWatchTitleResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -106,6 +106,161 @@ export const cancelEventSeries = <ThrowOnError extends boolean = false>(options:
 
 export const setEventOrganizer = <ThrowOnError extends boolean = false>(options: Options<SetEventOrganizerData, ThrowOnError>): RequestResult<SetEventOrganizerResponses, SetEventOrganizerErrors, ThrowOnError> => (options.client ?? client).put<SetEventOrganizerResponses, SetEventOrganizerErrors, ThrowOnError>({
     url: '/api/v1/servers/{guildId}/events/{eventId}/organizer',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getGroupNotifications = <ThrowOnError extends boolean = false>(options: Options<GetGroupNotificationsData, ThrowOnError>): RequestResult<GetGroupNotificationsResponses, GetGroupNotificationsErrors, ThrowOnError> => (options.client ?? client).get<GetGroupNotificationsResponses, GetGroupNotificationsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications', ...options });
+
+export const saveGroupMessages = <ThrowOnError extends boolean = false>(options: Options<SaveGroupMessagesData, ThrowOnError>): RequestResult<SaveGroupMessagesResponses, SaveGroupMessagesErrors, ThrowOnError> => (options.client ?? client).put<SaveGroupMessagesResponses, SaveGroupMessagesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/mine',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const saveGroupPosts = <ThrowOnError extends boolean = false>(options: Options<SaveGroupPostsData, ThrowOnError>): RequestResult<SaveGroupPostsResponses, SaveGroupPostsErrors, ThrowOnError> => (options.client ?? client).put<SaveGroupPostsResponses, SaveGroupPostsErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/posts',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const testGroupChannel = <ThrowOnError extends boolean = false>(options: Options<TestGroupChannelData, ThrowOnError>): RequestResult<TestGroupChannelResponses, TestGroupChannelErrors, ThrowOnError> => (options.client ?? client).post<TestGroupChannelResponses, TestGroupChannelErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/test', ...options });
+
+export const getGroups = <ThrowOnError extends boolean = false>(options: Options<GetGroupsData, ThrowOnError>): RequestResult<GetGroupsResponses, GetGroupsErrors, ThrowOnError> => (options.client ?? client).get<GetGroupsResponses, GetGroupsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups', ...options });
+
+export const createGroup = <ThrowOnError extends boolean = false>(options: Options<CreateGroupData, ThrowOnError>): RequestResult<CreateGroupResponses, CreateGroupErrors, ThrowOnError> => (options.client ?? client).post<CreateGroupResponses, CreateGroupErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const repairAllGroupRoles = <ThrowOnError extends boolean = false>(options: Options<RepairAllGroupRolesData, ThrowOnError>): RequestResult<RepairAllGroupRolesResponses, RepairAllGroupRolesErrors, ThrowOnError> => (options.client ?? client).post<RepairAllGroupRolesResponses, RepairAllGroupRolesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/repair-roles', ...options });
+
+export const closeGroup = <ThrowOnError extends boolean = false>(options: Options<CloseGroupData, ThrowOnError>): RequestResult<CloseGroupResponses, CloseGroupErrors, ThrowOnError> => (options.client ?? client).delete<CloseGroupResponses, CloseGroupErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}', ...options });
+
+export const getGroup = <ThrowOnError extends boolean = false>(options: Options<GetGroupData, ThrowOnError>): RequestResult<GetGroupResponses, GetGroupErrors, ThrowOnError> => (options.client ?? client).get<GetGroupResponses, GetGroupErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}', ...options });
+
+export const getGroupWeek = <ThrowOnError extends boolean = false>(options: Options<GetGroupWeekData, ThrowOnError>): RequestResult<GetGroupWeekResponses, GetGroupWeekErrors, ThrowOnError> => (options.client ?? client).get<GetGroupWeekResponses, GetGroupWeekErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/week', ...options });
+
+export const answerGroupInvitation = <ThrowOnError extends boolean = false>(options: Options<AnswerGroupInvitationData, ThrowOnError>): RequestResult<AnswerGroupInvitationResponses, AnswerGroupInvitationErrors, ThrowOnError> => (options.client ?? client).put<AnswerGroupInvitationResponses, AnswerGroupInvitationErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/invitation',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const takeBackGroupRequest = <ThrowOnError extends boolean = false>(options: Options<TakeBackGroupRequestData, ThrowOnError>): RequestResult<TakeBackGroupRequestResponses, TakeBackGroupRequestErrors, ThrowOnError> => (options.client ?? client).delete<TakeBackGroupRequestResponses, TakeBackGroupRequestErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/request', ...options });
+
+export const askToJoinGroup = <ThrowOnError extends boolean = false>(options: Options<AskToJoinGroupData, ThrowOnError>): RequestResult<AskToJoinGroupResponses, AskToJoinGroupErrors, ThrowOnError> => (options.client ?? client).put<AskToJoinGroupResponses, AskToJoinGroupErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/request', ...options });
+
+export const leaveGroup = <ThrowOnError extends boolean = false>(options: Options<LeaveGroupData, ThrowOnError>): RequestResult<LeaveGroupResponses, LeaveGroupErrors, ThrowOnError> => (options.client ?? client).post<LeaveGroupResponses, LeaveGroupErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/leave', ...options });
+
+export const inviteToGroup = <ThrowOnError extends boolean = false>(options: Options<InviteToGroupData, ThrowOnError>): RequestResult<InviteToGroupResponses, InviteToGroupErrors, ThrowOnError> => (options.client ?? client).post<InviteToGroupResponses, InviteToGroupErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/invites',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeGroupMember = <ThrowOnError extends boolean = false>(options: Options<RemoveGroupMemberData, ThrowOnError>): RequestResult<RemoveGroupMemberResponses, RemoveGroupMemberErrors, ThrowOnError> => (options.client ?? client).delete<RemoveGroupMemberResponses, RemoveGroupMemberErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/members/{memberId}', ...options });
+
+export const repairGroupMember = <ThrowOnError extends boolean = false>(options: Options<RepairGroupMemberData, ThrowOnError>): RequestResult<RepairGroupMemberResponses, RepairGroupMemberErrors, ThrowOnError> => (options.client ?? client).post<RepairGroupMemberResponses, RepairGroupMemberErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/members/{memberId}/repair', ...options });
+
+export const addGroupGame = <ThrowOnError extends boolean = false>(options: Options<AddGroupGameData, ThrowOnError>): RequestResult<AddGroupGameResponses, AddGroupGameErrors, ThrowOnError> => (options.client ?? client).post<AddGroupGameResponses, AddGroupGameErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeGroupGame = <ThrowOnError extends boolean = false>(options: Options<RemoveGroupGameData, ThrowOnError>): RequestResult<RemoveGroupGameResponses, RemoveGroupGameErrors, ThrowOnError> => (options.client ?? client).delete<RemoveGroupGameResponses, RemoveGroupGameErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}', ...options });
+
+export const updateGroupGame = <ThrowOnError extends boolean = false>(options: Options<UpdateGroupGameData, ThrowOnError>): RequestResult<UpdateGroupGameResponses, UpdateGroupGameErrors, ThrowOnError> => (options.client ?? client).put<UpdateGroupGameResponses, UpdateGroupGameErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const markGroupGame = <ThrowOnError extends boolean = false>(options: Options<MarkGroupGameData, ThrowOnError>): RequestResult<MarkGroupGameResponses, MarkGroupGameErrors, ThrowOnError> => (options.client ?? client).put<MarkGroupGameResponses, MarkGroupGameErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}/mark',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const answerGameSuggestion = <ThrowOnError extends boolean = false>(options: Options<AnswerGameSuggestionData, ThrowOnError>): RequestResult<AnswerGameSuggestionResponses, AnswerGameSuggestionErrors, ThrowOnError> => (options.client ?? client).put<AnswerGameSuggestionResponses, AnswerGameSuggestionErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/suggestions/{suggestionId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const setGroupSharing = <ThrowOnError extends boolean = false>(options: Options<SetGroupSharingData, ThrowOnError>): RequestResult<SetGroupSharingResponses, SetGroupSharingErrors, ThrowOnError> => (options.client ?? client).put<SetGroupSharingResponses, SetGroupSharingErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/sharing',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const saveGroupAbout = <ThrowOnError extends boolean = false>(options: Options<SaveGroupAboutData, ThrowOnError>): RequestResult<SaveGroupAboutResponses, SaveGroupAboutErrors, ThrowOnError> => (options.client ?? client).put<SaveGroupAboutResponses, SaveGroupAboutErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/about',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeGroupImage = <ThrowOnError extends boolean = false>(options: Options<RemoveGroupImageData, ThrowOnError>): RequestResult<RemoveGroupImageResponses, RemoveGroupImageErrors, ThrowOnError> => (options.client ?? client).delete<RemoveGroupImageResponses, RemoveGroupImageErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/image', ...options });
+
+export const getGroupStats = <ThrowOnError extends boolean = false>(options: Options<GetGroupStatsData, ThrowOnError>): RequestResult<GetGroupStatsResponses, GetGroupStatsErrors, ThrowOnError> => (options.client ?? client).get<GetGroupStatsResponses, GetGroupStatsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/stats', ...options });
+
+export const refreshMyStats = <ThrowOnError extends boolean = false>(options: Options<RefreshMyStatsData, ThrowOnError>): RequestResult<RefreshMyStatsResponses, RefreshMyStatsErrors, ThrowOnError> => (options.client ?? client).post<RefreshMyStatsResponses, RefreshMyStatsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/stats/refresh', ...options });
+
+export const findAramPlayers = <ThrowOnError extends boolean = false>(options: Options<FindAramPlayersData, ThrowOnError>): RequestResult<FindAramPlayersResponses, FindAramPlayersErrors, ThrowOnError> => (options.client ?? client).post<FindAramPlayersResponses, FindAramPlayersErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/stats/matches/{matchId}/aram', ...options });
+
+export const getGroupWatchlist = <ThrowOnError extends boolean = false>(options: Options<GetGroupWatchlistData, ThrowOnError>): RequestResult<GetGroupWatchlistResponses, GetGroupWatchlistErrors, ThrowOnError> => (options.client ?? client).get<GetGroupWatchlistResponses, GetGroupWatchlistErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist', ...options });
+
+export const addWatchTitle = <ThrowOnError extends boolean = false>(options: Options<AddWatchTitleData, ThrowOnError>): RequestResult<AddWatchTitleResponses, AddWatchTitleErrors, ThrowOnError> => (options.client ?? client).post<AddWatchTitleResponses, AddWatchTitleErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeWatchTitle = <ThrowOnError extends boolean = false>(options: Options<RemoveWatchTitleData, ThrowOnError>): RequestResult<RemoveWatchTitleResponses, RemoveWatchTitleErrors, ThrowOnError> => (options.client ?? client).delete<RemoveWatchTitleResponses, RemoveWatchTitleErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist/{titleId}', ...options });
+
+export const updateWatchTitle = <ThrowOnError extends boolean = false>(options: Options<UpdateWatchTitleData, ThrowOnError>): RequestResult<UpdateWatchTitleResponses, UpdateWatchTitleErrors, ThrowOnError> => (options.client ?? client).put<UpdateWatchTitleResponses, UpdateWatchTitleErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist/{titleId}',
     ...options,
     headers: {
         'Content-Type': 'application/json',

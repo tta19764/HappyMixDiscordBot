@@ -63,6 +63,9 @@ Reminder: {5} min before · Updates: {6}</value></data>
 <data name="Watch_NextEpisode" xml:space="preserve"><value>next: S{0} E{1}</value></data>
 <data name="Watch_InProgress" xml:space="preserve"><value>in progress</value></data>
 <data name="Polls_VoteBelow" xml:space="preserve"><value>Vote in the poll below</value></data>
+<data name="Groups_Dm_VoteStarted" xml:space="preserve"><value>🗳️ New vote in **{0}**: {1}</value></data>
+<data name="Groups_Dm_EventReminder" xml:space="preserve"><value>⏰ **{0}** starts {1} · {2}</value></data>
+<data name="Groups_TestMessage" xml:space="preserve"><value>👋 This is a test. HappyMix posts for **{0}** go to this channel.</value></data>
 <data name="Groups_Dm_JoinRequested" xml:space="preserve"><value>🙋 {0} asked to join **{1}** in **{2}**. Let them in or decline on the group page.</value></data>
 <data name="Groups_Dm_JoinApproved" xml:space="preserve"><value>✅ You’re in **{0}** on **{1}**. Welcome!</value></data>
 <data name="Groups_Dm_JoinDeclined" xml:space="preserve"><value>Your request to join **{0}** on **{1}** was declined.</value></data>

@@ -164,6 +164,8 @@
   "Greeting_Day": "Good afternoon, {0}",
   "Greeting_Evening": "Good evening, {0}",
   "Greeting_Morning": "Good morning, {0}",
+  "Group_GameMissing": "This game isn’t in the group anymore.",
+  "Group_MessagesMembersOnly": "Only members of the group get messages about it.",
   "Groups_All": "All groups",
   "Groups_Empty": "You aren’t in a group yet.",
   "Groups_Find": "Find or start one",

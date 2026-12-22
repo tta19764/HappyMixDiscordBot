@@ -20,7 +20,7 @@ namespace HappyMix.Bot.Jobs;
 /// Each list chooses how long after the release it hears (for a later dub, say).
 /// </summary>
 [DisallowConcurrentExecution]
-internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IWatchStore store, PollMessages groupChannels, IOptions<CommunityDefaults> community,
+internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISender sender, IWatchStore store, EventNotificationSettings groupChannels, IOptions<CommunityDefaults> community,
     IOptions<PandaScoreOptions> zones, DashboardNotices notices, ILogger<WatchReleasesJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
@@ -77,7 +77,10 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
     /// <summary>One post in the group's notification channel, pinging only the people who chose it; no channel, no post.</summary>
     private async Task PostToGroupAsync(WatchItem item, string text, List<ulong> people, CancellationToken cancellationToken)
     {
-        if (await groupChannels.GroupChannelAsync(item.GuildId, item.GroupId) is not { } channelId || discord.GetChannel(channelId) is not IMessageChannel channel)
+        if (await groupChannels.GetEffectiveAsync(item.GuildId, "group", item.GroupId) is not { Route: { Enabled: true, Episodes: true } route })
+            return;
+        ulong channelId = route.Channel();
+        if (discord.GetChannel(channelId) is not IMessageChannel channel)
             return;
         try
         {

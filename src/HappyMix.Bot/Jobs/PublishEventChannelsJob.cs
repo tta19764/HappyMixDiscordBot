@@ -4,7 +4,9 @@ using System.Text;
 using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Events;
+using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Events;
+using HappyMix.Application.Groups;
 using MediatR;
 using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.Persistence;
@@ -18,8 +20,8 @@ namespace HappyMix.Bot.Jobs;
 /// whole series is canceled. Every post is recorded so it is sent once, even across restarts.
 /// </summary>
 [DisallowConcurrentExecution]
-public sealed partial class PublishEventChannelsJob(DiscordSocketClient discord, IEventStore events,
-    NotificationRouteStore routes, ISender sender, EventNotificationSettings settings, IConfiguration configuration,
+internal sealed partial class PublishEventChannelsJob(DiscordSocketClient discord, IEventStore events,
+    NotificationRouteStore routes, ISender sender, EventNotificationSettings settings, IConfiguration configuration, DiscordGroupNotifier messages,
     ILogger<PublishEventChannelsJob> logger) : IJob
 {
     /// <summary>Changes older than this are not announced, so switching updates on doesn't post old news.</summary>
@@ -48,8 +50,10 @@ public sealed partial class PublishEventChannelsJob(DiscordSocketClient discord,
         foreach (var details in upcoming)
         {
             if (details.Event.CanceledAt is not null) continue;
+            await RemindPrivatelyAsync(guild.Id, details, now, cancellationToken);
             if (await GetRouteAsync(guild, details.Event) is not { } target) continue;
             var (route, channel) = target;
+            if (route.ReminderMinutes == 0) continue;
             int lead = route.ReminderMinutes ?? settings.DefaultReminderMinutes;
             foreach (var occurrence in details.Occurrences.Where(item => item.Status == OccurrenceStatus.Confirmed &&
                 item.Start >= now.AddMinutes(-5) && item.Start <= now.AddMinutes(lead)))
@@ -72,6 +76,28 @@ public sealed partial class PublishEventChannelsJob(DiscordSocketClient discord,
                 }
             }
         }
+    }
+
+    /// <summary>A private reminder for everyone going who asked for one on the group's page, at the time they chose.</summary>
+    private async Task RemindPrivatelyAsync(ulong guildId, EventDetails details, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        if (details.Event.GroupId is not { } groupId)
+            return;
+        foreach (var occurrence in details.Occurrences.Where(item => item.Status == OccurrenceStatus.Confirmed && item.Start > now
+            && item.Start <= now.AddMinutes(GroupMessageChoices.MaxReminderMinutes)))
+            foreach (ulong member in Attendees(details, occurrence.Date))
+            {
+                if ((await sender.Send(new GetGroupMessageChoicesQuery(guildId, groupId, member), cancellationToken)).Value.ReminderMinutes is not { } lead
+                    || occurrence.Start > now.AddMinutes(lead))
+                    continue;
+                string key = FormattableString.Invariant($"event-dm/{guildId}/{details.Event.Id:N}/{occurrence.Date:yyyy-MM-dd}/{member}");
+                if (await routes.WasSentAsync(key))
+                    continue;
+                await routes.MarkSentAsync(key);
+                string group = (await sender.Send(new GetEventGroupsQuery(guildId, member), cancellationToken)).Value.FirstOrDefault(item => item.Id == groupId)?.Name ?? "";
+                await messages.NotifyAsync(new GroupNotice(GroupNoticeKind.EventReminder, guildId, groupId, group, member, details.Event.OrganizerId,
+                    details.Event.Title, details.Event.Id, occurrence.Start), cancellationToken);
+            }
     }
 
     private async Task PostUpdatesAsync(SocketGuild guild, DateTimeOffset now, CancellationToken cancellationToken)

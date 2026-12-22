@@ -63,6 +63,9 @@
 <data name="Watch_NextEpisode" xml:space="preserve"><value>далее: С{0} Э{1}</value></data>
 <data name="Watch_InProgress" xml:space="preserve"><value>в процессе</value></data>
 <data name="Polls_VoteBelow" xml:space="preserve"><value>Голосуйте в опросе ниже</value></data>
+<data name="Groups_Dm_VoteStarted" xml:space="preserve"><value>🗳️ Новое голосование в **{0}**: {1}</value></data>
+<data name="Groups_Dm_EventReminder" xml:space="preserve"><value>⏰ **{0}** начинается {1} · {2}</value></data>
+<data name="Groups_TestMessage" xml:space="preserve"><value>👋 Это проверка. Сообщения HappyMix для **{0}** приходят в этот канал.</value></data>
 <data name="Groups_Dm_JoinRequested" xml:space="preserve"><value>🙋 {0} просится в **{1}** на сервере **{2}**. Примите или отклоните запрос на странице группы.</value></data>
 <data name="Groups_Dm_JoinApproved" xml:space="preserve"><value>✅ Вас приняли в **{0}** на сервере **{1}**. Добро пожаловать!</value></data>
 <data name="Groups_Dm_JoinDeclined" xml:space="preserve"><value>Ваш запрос в **{0}** на сервере **{1}** отклонён.</value></data>

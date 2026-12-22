@@ -19,11 +19,12 @@ public sealed class ApiPermissionTests
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice"
+        "availability/voice", "groups"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
-    private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}"];
+    private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/notifications"];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
@@ -53,7 +54,34 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, $"votes/{Guid.Empty}/answer", new { positions = new[] { 0 } }, false),
         (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false),
         (HttpMethod.Post, $"soundpad/sounds/{Guid.Empty}/play", null, false),
-        (HttpMethod.Post, "soundpad/call", null, false)
+        (HttpMethod.Post, "soundpad/call", null, false),
+        (HttpMethod.Post, "groups", new { name = "x", open = false }, false),
+        (HttpMethod.Post, "groups/repair-roles", null, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}", null, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/invitation", new { accept = true }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/request", null, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}/request", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/leave", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/invites", new { memberId = "2" }, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}/members/2", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/members/2/repair", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/games", new { name = "Chess" }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/games/{Guid.Empty}", new { name = "Chess" }, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}/games/{Guid.Empty}", null, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/games/{Guid.Empty}/mark", new { mark = "want" }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/suggestions/{Guid.Empty}", new { accept = true }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/sharing", new { playing = true, stats = false }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/about", new { description = "", tags = Array.Empty<string>(), open = true }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/image", null, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}/image", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/stats/refresh", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/stats/matches/EUW1_1/aram", null, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/watchlist", new { kind = "series", title = "Dark" }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/watchlist/{Guid.Empty}", new { next = true }, false),
+        (HttpMethod.Delete, $"groups/{Guid.Empty}/watchlist/{Guid.Empty}", null, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/notifications/mine", new { choices = new { events = true, votes = true, joinRequests = true }, playing = false, episodes = "off" }, false),
+        (HttpMethod.Put, $"groups/{Guid.Empty}/notifications/posts", new { channel = new { enabled = false, language = "en", updates = true, votes = true, episodes = true }, playing = true, results = true, weekly = true }, false),
+        (HttpMethod.Post, $"groups/{Guid.Empty}/notifications/test", null, false)
     ];
 
     private static T[] List<T>(params T[] items) => items;

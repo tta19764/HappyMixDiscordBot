@@ -51,6 +51,9 @@ internal sealed partial class DiscordGroupNotifier(DiscordSocketClient discord, 
             GroupNoticeKind.JoinApproved => NotificationText.Get(language, "Groups_Dm_JoinApproved", group, server),
             GroupNoticeKind.JoinDeclined => NotificationText.Get(language, "Groups_Dm_JoinDeclined", group, server),
             GroupNoticeKind.GameSuggested => NotificationText.Get(language, "Groups_Dm_GameSuggested", actor, Format.Sanitize(notice.Detail ?? ""), group),
+            GroupNoticeKind.VoteStarted => NotificationText.Get(language, "Groups_Dm_VoteStarted", group, Format.Sanitize(notice.Detail ?? "")),
+            GroupNoticeKind.EventReminder => NotificationText.Get(language, "Groups_Dm_EventReminder", Format.Sanitize(notice.Detail ?? ""),
+                $"<t:{notice.At?.ToUnixTimeSeconds()}:R>", group),
             _ => NotificationText.Get(language, "Groups_Dm_SuggestionAccepted", Format.Sanitize(notice.Detail ?? ""), group)
         };
         if (Link(notice) is { } link)
@@ -92,7 +95,7 @@ internal sealed partial class DiscordGroupNotifier(DiscordSocketClient discord, 
 
     private string? Link(GroupNotice notice) =>
         configuration.GetValue<bool>("Dashboard:Enabled") && Uri.TryCreate(configuration["Dashboard:PublicUrl"], UriKind.Absolute, out var origin) && origin.Scheme == Uri.UriSchemeHttps
-            ? new Uri(origin, $"/groups/{notice.GuildId}/{notice.GroupId}").ToString()
+            ? new Uri(origin, notice.Kind == GroupNoticeKind.VoteStarted ? $"/votes/{notice.GuildId}#poll-{notice.SuggestionId}" : $"/groups/{notice.GuildId}/{notice.GroupId}").ToString()
             : null;
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Group notice {Kind} in server {GuildId} sent to user {UserId}")]

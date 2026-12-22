@@ -4,6 +4,12 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type AramSearch = {
+    checked: number;
+    aram: number;
+    left: number;
+};
+
 export type BusySpan = {
     from: number;
     to: number;
@@ -28,6 +34,8 @@ export type DayInput = {
 };
 
 export type DayOfWeek = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
+
+export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
 
 export type EventAnswerInput = {
     going: null | boolean;
@@ -56,6 +64,286 @@ export type EventRecurrence = 'once' | 'daily' | 'weekly';
 
 export type ExtraVotes = {
     extra: number;
+};
+
+export type GameMark = {
+    mark: GamePreference;
+};
+
+export type GamePreference = 'want' | 'can' | 'wont';
+
+export type GroupAbout = {
+    description: null | string;
+    tags: Array<string>;
+    open: boolean;
+};
+
+export type GroupAnswer = {
+    accept: boolean;
+};
+
+export type GroupBestTime = {
+    date: string;
+    fromHour: number;
+    toHour: number;
+    free: number;
+};
+
+export type GroupCard = {
+    id: string;
+    name: string;
+    description: null | string;
+    open: boolean;
+    relation: GroupRelation;
+    canManage: boolean;
+    organizerId: string;
+    memberCount: number;
+    members: Array<string>;
+    imageAt: null | string;
+    tags: Array<string>;
+    games: Array<string>;
+    eventTitle: null | string;
+    eventStart: null | string;
+    playing: number;
+    asking: number;
+};
+
+export type GroupChannelPosts = {
+    enabled: boolean;
+    channelId: null | string;
+    language: string;
+    reminderMinutes: null | number;
+    updates: boolean;
+    votes: boolean;
+    episodes: boolean;
+};
+
+export type GroupDay = {
+    date: string;
+    people: Array<GroupDayHours>;
+    freeByHour: Array<number>;
+};
+
+export type GroupDayHours = {
+    userId: string;
+    spans: Array<HourSpan>;
+};
+
+export type GroupGameEntry = {
+    name: string;
+    steam: null | string;
+    provider: null | string;
+    externalId: null | string;
+};
+
+export type GroupInvite = {
+    memberId: string;
+};
+
+export type GroupInvited = {
+    delivered: boolean;
+    roleSyncFailed: boolean;
+};
+
+export type GroupList = {
+    groups: Array<GroupCard>;
+    canCreate: boolean;
+    canModerate: boolean;
+};
+
+export type GroupMatch = {
+    id: string;
+    won: null | boolean;
+    map: null | string;
+    mode: null | string;
+    kind: null | string;
+    startedAt: string;
+    seconds: number;
+    ourScore: null | number;
+    theirScore: null | number;
+    whole: boolean;
+    players: Array<GroupMatchPlayer>;
+};
+
+export type GroupMatchPlayer = {
+    userId: null | string;
+    name: null | string;
+    ours: boolean;
+    pick: null | string;
+    imageUrl: null | string;
+    kills: number;
+    deaths: number;
+    assists: number;
+    numbers: Array<StatValue>;
+    aramGames: number;
+};
+
+export type GroupMessageChoices = {
+    reminderMinutes?: null | number;
+    events?: boolean;
+    votes?: boolean;
+    joinRequests?: boolean;
+};
+
+export type GroupMessages = {
+    choices: GroupMessageChoices;
+    playing: boolean;
+    episodes: EpisodeDeliveryMode;
+};
+
+export type GroupNotifications = {
+    mine: null | GroupMessages;
+    channelName: null | string;
+    posts: null | GroupPosts;
+    channels: Array<TextChannel>;
+    defaultReminderMinutes: number;
+};
+
+export type GroupPage = {
+    id: string;
+    name: string;
+    description: null | string;
+    open: boolean;
+    relation: GroupRelation;
+    canManage: boolean;
+    canLeave: boolean;
+    canSeeMembers: boolean;
+    organizerId: string;
+    memberCount: number;
+    imageAt: null | string;
+    tags: Array<string>;
+    members: Array<string>;
+    invited: Array<string>;
+    asking: Array<string>;
+    linkedAccounts: {
+        [key: string]: Array<string>;
+    };
+    games: Array<GroupPageGame>;
+    suggestions: Array<GroupPageSuggestion>;
+    wanted: Array<GroupWantedGame>;
+    playing: Array<GroupPlay>;
+    recent: Array<GroupPlay>;
+    sharing: null | GroupSharing;
+    statsGames: Array<StatsGame>;
+    hasWatchlist: boolean;
+};
+
+export type GroupPageGame = {
+    id: string;
+    name: string;
+    provider: null | string;
+    externalId: null | string;
+    url: null | string;
+    imageUrl: null | string;
+    want: Array<string>;
+    can: Array<string>;
+    wont: Array<string>;
+};
+
+export type GroupPageSuggestion = {
+    id: string;
+    name: string;
+    suggestedBy: string;
+    at: string;
+};
+
+export type GroupPlay = {
+    userId: string;
+    game: string;
+    since: string;
+    until: null | string;
+};
+
+export type GroupPosts = {
+    channel: GroupChannelPosts;
+    playing: boolean;
+    results: boolean;
+    weekly: boolean;
+};
+
+export type GroupRelation = 'none' | 'invited' | 'member' | 'organizer' | 'requested';
+
+export type GroupSaved = {
+    groupId: null | string;
+    roleSyncFailed: boolean;
+};
+
+export type GroupSharing = {
+    playing: boolean;
+    stats: boolean;
+};
+
+export type GroupSharingChoice = {
+    playing: boolean;
+    stats: boolean;
+};
+
+export type GroupStatsCard = {
+    userId: string;
+    label: null | string;
+    state: StatCardState;
+    dota: null | HomeDota;
+    cs2: null | HomeCs2;
+    lol: null | HomeLol;
+    role: null | string;
+    allTime: boolean;
+    games: number;
+    wins: null | number;
+    winRate: null | number;
+    form: string;
+    streak: number;
+    numbers: Array<StatValue>;
+    top: Array<StatPick>;
+    withGroupGames: number;
+    withGroupWins: number;
+    bestWith: Array<StatPair>;
+    rankedGames: number;
+    partyGames: number;
+    aramGames: number;
+    links: Array<StatLink>;
+    updatedAt: null | string;
+};
+
+export type GroupStatsPage = {
+    game: StatsGame;
+    won: number;
+    lost: number;
+    bestStreak: number;
+    averageSeconds: number;
+    averageMembers: number;
+    cards: Array<GroupStatsCard>;
+    picks: Array<StatPick>;
+    pairs: Array<StatPair>;
+    matches: Array<GroupMatch>;
+};
+
+export type GroupStatsPages = {
+    games: Array<GroupStatsPage>;
+    youShare: boolean;
+    isMember: boolean;
+    steamLinked: boolean;
+    riotLinked: boolean;
+};
+
+export type GroupWantedGame = {
+    name: string;
+    provider: null | string;
+    externalId: null | string;
+    want: Array<string>;
+};
+
+export type GroupWatchlist = {
+    canManage: boolean;
+    supportsFilms: boolean;
+    titles: Array<WatchTitle>;
+};
+
+export type GroupWeek = {
+    timeZone: string;
+    today: string;
+    days: Array<GroupDay>;
+    best: Array<GroupBestTime>;
+    events: Array<PlanEventDetails>;
 };
 
 export type HomeAnswer = 'waiting' | 'going' | 'organizer';
@@ -336,6 +624,8 @@ export type MediaMatch = {
     year: null | number;
     url: null | string;
     imageUrl: null | string;
+    source: string;
+    externalId: string;
 };
 
 export type MyDays = {
@@ -374,6 +664,14 @@ export type NewEvent = {
     until: null | string;
 };
 
+export type NewGroup = {
+    name: string;
+    description: null | string;
+    game: null | string;
+    steam: null | string;
+    open: boolean;
+};
+
 export type NewVote = {
     requestId: null | string;
     purpose: PollPurpose;
@@ -388,6 +686,14 @@ export type NewVote = {
     minutes: number;
     channelId: null | string;
     postToGroupChannel: boolean;
+};
+
+export type NewWatchTitle = {
+    kind: string;
+    source: null | string;
+    externalId: null | string;
+    url: null | string;
+    title: null | string;
 };
 
 export type Notice = {
@@ -598,6 +904,37 @@ export type SoundQueued = {
     coins: number;
 };
 
+export type StatCardState = 'ready' | 'notShared' | 'noAccount' | 'private' | 'waiting' | 'failed' | 'turnedOff';
+
+export type StatLink = {
+    name: string;
+    url: string;
+};
+
+export type StatNumber = 'kda' | 'killDeath' | 'damagePerRound' | 'headshots' | 'mvps' | 'goldPerMinute' | 'xpPerMinute' | 'netWorth' | 'lastHits' | 'denies' | 'heroDamage' | 'creepsPerMinute' | 'creeps' | 'gold' | 'damage';
+
+export type StatPair = {
+    first: string;
+    second: string;
+    games: number;
+    wins: number;
+};
+
+export type StatPick = {
+    name: string;
+    imageUrl: null | string;
+    games: number;
+    winRate: null | number;
+    mostBy?: null | string;
+};
+
+export type StatsGame = 'dota2' | 'cs2' | 'lol';
+
+export type StatValue = {
+    kind: StatNumber;
+    value: number;
+};
+
 export type TextChannel = {
     id: string;
     name: string;
@@ -649,6 +986,53 @@ export type VoteForm = {
 
 export type VoteStarted = {
     pollId: string;
+};
+
+export type WatchNotice = {
+    off: boolean;
+    delay: number;
+    at: null | string;
+};
+
+export type WatchSeason = {
+    number: number;
+    episodes: number;
+};
+
+export type WatchStatus = 'planned' | 'watching' | 'watched' | 'dropped';
+
+export type WatchTitle = {
+    id: string;
+    kind: string;
+    title: string;
+    url: null | string;
+    imageUrl: null | string;
+    year: null | number;
+    summary: null | string;
+    genres: Array<string>;
+    rating: null | number;
+    status: WatchStatus;
+    season: number;
+    episode: number;
+    stoppedAt: null | string;
+    seasons: Array<WatchSeason>;
+    done: null | number;
+    total: null | number;
+    addedBy: string;
+    finishedAt: null | string;
+    noticeOff: boolean;
+    noticeDelay: number;
+    noticeAt: null | string;
+    canNotify: boolean;
+};
+
+export type WatchTitleChange = {
+    status: null | WatchStatus;
+    season: null | number;
+    episode: null | number;
+    stoppedAt: null | string;
+    next: boolean;
+    notice: null | WatchNotice;
 };
 
 export type WeekdayHours = {
@@ -1294,6 +1678,894 @@ export type SetEventOrganizerResponses = {
      */
     204: unknown;
 };
+
+export type GetGroupNotificationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications';
+};
+
+export type GetGroupNotificationsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupNotificationsError = GetGroupNotificationsErrors[keyof GetGroupNotificationsErrors];
+
+export type GetGroupNotificationsResponses = {
+    /**
+     * OK
+     */
+    200: GroupNotifications;
+};
+
+export type GetGroupNotificationsResponse = GetGroupNotificationsResponses[keyof GetGroupNotificationsResponses];
+
+export type SaveGroupMessagesData = {
+    body: GroupMessages;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/mine';
+};
+
+export type SaveGroupMessagesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveGroupMessagesError = SaveGroupMessagesErrors[keyof SaveGroupMessagesErrors];
+
+export type SaveGroupMessagesResponses = {
+    /**
+     * OK
+     */
+    200: GroupMessages;
+};
+
+export type SaveGroupMessagesResponse = SaveGroupMessagesResponses[keyof SaveGroupMessagesResponses];
+
+export type SaveGroupPostsData = {
+    body: GroupPosts;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/posts';
+};
+
+export type SaveGroupPostsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveGroupPostsError = SaveGroupPostsErrors[keyof SaveGroupPostsErrors];
+
+export type SaveGroupPostsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type TestGroupChannelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/notifications/test';
+};
+
+export type TestGroupChannelErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type TestGroupChannelError = TestGroupChannelErrors[keyof TestGroupChannelErrors];
+
+export type TestGroupChannelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetGroupsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups';
+};
+
+export type GetGroupsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupsError = GetGroupsErrors[keyof GetGroupsErrors];
+
+export type GetGroupsResponses = {
+    /**
+     * OK
+     */
+    200: GroupList;
+};
+
+export type GetGroupsResponse = GetGroupsResponses[keyof GetGroupsResponses];
+
+export type CreateGroupData = {
+    body: NewGroup;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups';
+};
+
+export type CreateGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateGroupError = CreateGroupErrors[keyof CreateGroupErrors];
+
+export type CreateGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type CreateGroupResponse = CreateGroupResponses[keyof CreateGroupResponses];
+
+export type RepairAllGroupRolesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/repair-roles';
+};
+
+export type RepairAllGroupRolesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RepairAllGroupRolesError = RepairAllGroupRolesErrors[keyof RepairAllGroupRolesErrors];
+
+export type RepairAllGroupRolesResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type RepairAllGroupRolesResponse = RepairAllGroupRolesResponses[keyof RepairAllGroupRolesResponses];
+
+export type CloseGroupData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}';
+};
+
+export type CloseGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CloseGroupError = CloseGroupErrors[keyof CloseGroupErrors];
+
+export type CloseGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type CloseGroupResponse = CloseGroupResponses[keyof CloseGroupResponses];
+
+export type GetGroupData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}';
+};
+
+export type GetGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupError = GetGroupErrors[keyof GetGroupErrors];
+
+export type GetGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupPage;
+};
+
+export type GetGroupResponse = GetGroupResponses[keyof GetGroupResponses];
+
+export type GetGroupWeekData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/week';
+};
+
+export type GetGroupWeekErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupWeekError = GetGroupWeekErrors[keyof GetGroupWeekErrors];
+
+export type GetGroupWeekResponses = {
+    /**
+     * OK
+     */
+    200: GroupWeek;
+};
+
+export type GetGroupWeekResponse = GetGroupWeekResponses[keyof GetGroupWeekResponses];
+
+export type AnswerGroupInvitationData = {
+    body: GroupAnswer;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/invitation';
+};
+
+export type AnswerGroupInvitationErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AnswerGroupInvitationError = AnswerGroupInvitationErrors[keyof AnswerGroupInvitationErrors];
+
+export type AnswerGroupInvitationResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type AnswerGroupInvitationResponse = AnswerGroupInvitationResponses[keyof AnswerGroupInvitationResponses];
+
+export type TakeBackGroupRequestData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/request';
+};
+
+export type TakeBackGroupRequestErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type TakeBackGroupRequestError = TakeBackGroupRequestErrors[keyof TakeBackGroupRequestErrors];
+
+export type TakeBackGroupRequestResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type TakeBackGroupRequestResponse = TakeBackGroupRequestResponses[keyof TakeBackGroupRequestResponses];
+
+export type AskToJoinGroupData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/request';
+};
+
+export type AskToJoinGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AskToJoinGroupError = AskToJoinGroupErrors[keyof AskToJoinGroupErrors];
+
+export type AskToJoinGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type AskToJoinGroupResponse = AskToJoinGroupResponses[keyof AskToJoinGroupResponses];
+
+export type LeaveGroupData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/leave';
+};
+
+export type LeaveGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type LeaveGroupError = LeaveGroupErrors[keyof LeaveGroupErrors];
+
+export type LeaveGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type LeaveGroupResponse = LeaveGroupResponses[keyof LeaveGroupResponses];
+
+export type InviteToGroupData = {
+    body: GroupInvite;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/invites';
+};
+
+export type InviteToGroupErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type InviteToGroupError = InviteToGroupErrors[keyof InviteToGroupErrors];
+
+export type InviteToGroupResponses = {
+    /**
+     * OK
+     */
+    200: GroupInvited;
+};
+
+export type InviteToGroupResponse = InviteToGroupResponses[keyof InviteToGroupResponses];
+
+export type RemoveGroupMemberData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/members/{memberId}';
+};
+
+export type RemoveGroupMemberErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveGroupMemberError = RemoveGroupMemberErrors[keyof RemoveGroupMemberErrors];
+
+export type RemoveGroupMemberResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type RemoveGroupMemberResponse = RemoveGroupMemberResponses[keyof RemoveGroupMemberResponses];
+
+export type RepairGroupMemberData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/members/{memberId}/repair';
+};
+
+export type RepairGroupMemberErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RepairGroupMemberError = RepairGroupMemberErrors[keyof RepairGroupMemberErrors];
+
+export type RepairGroupMemberResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type RepairGroupMemberResponse = RepairGroupMemberResponses[keyof RepairGroupMemberResponses];
+
+export type AddGroupGameData = {
+    body: GroupGameEntry;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games';
+};
+
+export type AddGroupGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddGroupGameError = AddGroupGameErrors[keyof AddGroupGameErrors];
+
+export type AddGroupGameResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type AddGroupGameResponse = AddGroupGameResponses[keyof AddGroupGameResponses];
+
+export type RemoveGroupGameData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+        gameId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}';
+};
+
+export type RemoveGroupGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveGroupGameError = RemoveGroupGameErrors[keyof RemoveGroupGameErrors];
+
+export type RemoveGroupGameResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type RemoveGroupGameResponse = RemoveGroupGameResponses[keyof RemoveGroupGameResponses];
+
+export type UpdateGroupGameData = {
+    body: GroupGameEntry;
+    path: {
+        guildId: string;
+        groupId: string;
+        gameId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}';
+};
+
+export type UpdateGroupGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UpdateGroupGameError = UpdateGroupGameErrors[keyof UpdateGroupGameErrors];
+
+export type UpdateGroupGameResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type UpdateGroupGameResponse = UpdateGroupGameResponses[keyof UpdateGroupGameResponses];
+
+export type MarkGroupGameData = {
+    body: GameMark;
+    path: {
+        guildId: string;
+        groupId: string;
+        gameId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/games/{gameId}/mark';
+};
+
+export type MarkGroupGameErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type MarkGroupGameError = MarkGroupGameErrors[keyof MarkGroupGameErrors];
+
+export type MarkGroupGameResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AnswerGameSuggestionData = {
+    body: GroupAnswer;
+    path: {
+        guildId: string;
+        groupId: string;
+        suggestionId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/suggestions/{suggestionId}';
+};
+
+export type AnswerGameSuggestionErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AnswerGameSuggestionError = AnswerGameSuggestionErrors[keyof AnswerGameSuggestionErrors];
+
+export type AnswerGameSuggestionResponses = {
+    /**
+     * OK
+     */
+    200: GroupSaved;
+};
+
+export type AnswerGameSuggestionResponse = AnswerGameSuggestionResponses[keyof AnswerGameSuggestionResponses];
+
+export type SetGroupSharingData = {
+    body: GroupSharingChoice;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/sharing';
+};
+
+export type SetGroupSharingErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetGroupSharingError = SetGroupSharingErrors[keyof SetGroupSharingErrors];
+
+export type SetGroupSharingResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveGroupAboutData = {
+    body: GroupAbout;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/about';
+};
+
+export type SaveGroupAboutErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveGroupAboutError = SaveGroupAboutErrors[keyof SaveGroupAboutErrors];
+
+export type SaveGroupAboutResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveGroupImageData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/image';
+};
+
+export type RemoveGroupImageErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveGroupImageError = RemoveGroupImageErrors[keyof RemoveGroupImageErrors];
+
+export type RemoveGroupImageResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetGroupStatsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/stats';
+};
+
+export type GetGroupStatsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupStatsError = GetGroupStatsErrors[keyof GetGroupStatsErrors];
+
+export type GetGroupStatsResponses = {
+    /**
+     * OK
+     */
+    200: GroupStatsPages;
+};
+
+export type GetGroupStatsResponse = GetGroupStatsResponses[keyof GetGroupStatsResponses];
+
+export type RefreshMyStatsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/stats/refresh';
+};
+
+export type RefreshMyStatsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RefreshMyStatsError = RefreshMyStatsErrors[keyof RefreshMyStatsErrors];
+
+export type RefreshMyStatsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type FindAramPlayersData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+        matchId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/stats/matches/{matchId}/aram';
+};
+
+export type FindAramPlayersErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindAramPlayersError = FindAramPlayersErrors[keyof FindAramPlayersErrors];
+
+export type FindAramPlayersResponses = {
+    /**
+     * OK
+     */
+    200: AramSearch;
+};
+
+export type FindAramPlayersResponse = FindAramPlayersResponses[keyof FindAramPlayersResponses];
+
+export type GetGroupWatchlistData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist';
+};
+
+export type GetGroupWatchlistErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetGroupWatchlistError = GetGroupWatchlistErrors[keyof GetGroupWatchlistErrors];
+
+export type GetGroupWatchlistResponses = {
+    /**
+     * OK
+     */
+    200: GroupWatchlist;
+};
+
+export type GetGroupWatchlistResponse = GetGroupWatchlistResponses[keyof GetGroupWatchlistResponses];
+
+export type AddWatchTitleData = {
+    body: NewWatchTitle;
+    path: {
+        guildId: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist';
+};
+
+export type AddWatchTitleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddWatchTitleError = AddWatchTitleErrors[keyof AddWatchTitleErrors];
+
+export type AddWatchTitleResponses = {
+    /**
+     * OK
+     */
+    200: GroupWatchlist;
+};
+
+export type AddWatchTitleResponse = AddWatchTitleResponses[keyof AddWatchTitleResponses];
+
+export type RemoveWatchTitleData = {
+    body?: never;
+    path: {
+        guildId: string;
+        groupId: string;
+        titleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist/{titleId}';
+};
+
+export type RemoveWatchTitleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveWatchTitleError = RemoveWatchTitleErrors[keyof RemoveWatchTitleErrors];
+
+export type RemoveWatchTitleResponses = {
+    /**
+     * OK
+     */
+    200: GroupWatchlist;
+};
+
+export type RemoveWatchTitleResponse = RemoveWatchTitleResponses[keyof RemoveWatchTitleResponses];
+
+export type UpdateWatchTitleData = {
+    body: WatchTitleChange;
+    path: {
+        guildId: string;
+        groupId: string;
+        titleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/groups/{groupId}/watchlist/{titleId}';
+};
+
+export type UpdateWatchTitleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UpdateWatchTitleError = UpdateWatchTitleErrors[keyof UpdateWatchTitleErrors];
+
+export type UpdateWatchTitleResponses = {
+    /**
+     * OK
+     */
+    200: GroupWatchlist;
+};
+
+export type UpdateWatchTitleResponse = UpdateWatchTitleResponses[keyof UpdateWatchTitleResponses];
 
 export type GetHomeLayoutData = {
     body?: never;
