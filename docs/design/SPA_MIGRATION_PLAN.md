@@ -1,6 +1,6 @@
 # Dashboard migration: ASP.NET Core Web API + React SPA
 
-Status: phases 1 (foundation, Home) and 2 (Plan) are built and wait for review, 2026-12-22. Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
+Status: phases 1 (foundation, Home) and 2 (Plan) are built and wait for review, 2026-12-22. Phase 3 (Groups) waits for approval of its screens: [groups-screens.html](groups-screens.html). Routes still to move: [SPA_ROUTES.md](SPA_ROUTES.md).
 
 ## What we have now
 
