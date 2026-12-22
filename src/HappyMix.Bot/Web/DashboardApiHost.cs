@@ -62,6 +62,19 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
         await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer ? []
             : viewer.GuildPermissions.Administrator ? null : clips.VisibleChannels(guildId, viewer);
 
+    public async Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default)
+    {
+        if (discord.GetGuild(guildId) is not { } guild || await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer)
+            return [];
+        return guild.TextChannels.Where(channel => channel.GetChannelType() == ChannelType.Text && viewer.GetPermissions(channel).ViewChannel
+                && guild.CurrentUser.GetPermissions(channel) is { ViewChannel: true, SendMessages: true, EmbedLinks: true })
+            .OrderBy(channel => channel.Position).Select(channel => new TextChannel(channel.Id, channel.Name)).ToArray();
+    }
+
+    public async Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
+        await polls.GroupChannelAsync(guildId, groupId) is { } id && discord.GetGuild(guildId)?.GetTextChannel(id) is { } channel
+            ? new TextChannel(channel.Id, channel.Name) : null;
+
     public async Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default)
     {
         try

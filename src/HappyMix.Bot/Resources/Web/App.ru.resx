@@ -282,6 +282,8 @@
   <data name="App_BackHome" xml:space="preserve"><value>На главную</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Всё на главной скрыто.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>Здесь тихо. Запланируем что-нибудь на вечер?</value></data>
+  <data name="Plan_HoursInvalid" xml:space="preserve"><value>Эти часы не подходят. Проверьте, что каждый промежуток заканчивается после начала.</value></data>
+  <data name="Plan_DateInvalid" xml:space="preserve"><value>Выберите дату от сегодня и не дальше чем на полгода вперёд.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На главной нет такого блока. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="Pins_TooMany" xml:space="preserve"><value>Можно закрепить до 8 страниц. Сначала уберите одну.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Эту страницу нельзя закрепить.</value></data>

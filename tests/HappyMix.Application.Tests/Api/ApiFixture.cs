@@ -128,6 +128,12 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>?>([]);
 
+        public Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<TextChannel>>([new TextChannel(900, "votes")]);
+
+        public Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<TextChannel?>(new TextChannel(901, "group"));
+
         public Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default)
         {
             RefreshedPolls.Add(pollId);

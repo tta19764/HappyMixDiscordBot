@@ -1,10 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
-using HappyMix.Application.Abstractions.Dashboard;
-using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Home;
-using HappyMix.Application.Polls;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -15,17 +12,12 @@ namespace HappyMix.Api.Controllers;
 public sealed record HomeLayoutInput([MaxLength(50)] IReadOnlyList<string>? Order, [MaxLength(50)] IReadOnlyList<string>? Hidden,
     bool SlidersMove = true);
 
-public sealed record EventAnswer([Required] bool? Going);
-
-/// <summary>The chosen options; none takes the vote back.</summary>
-public sealed record VoteAnswer([Required, MaxLength(50)] IReadOnlyList<int> Positions);
-
 public sealed record JoinRequestAnswer([Required] bool? Approve);
 
 /// <summary>The Home page: one address per block, so a slow one doesn't hold up the others, and the answers given there.</summary>
 [Route("api/v1/servers/{guildId}")]
 [ServerMember]
-public sealed class HomeController(ISender sender, IDashboardDiscord discord) : ApiController
+public sealed class HomeController(ISender sender) : ApiController
 {
     [HttpGet("home/layout", Name = "getHomeLayout")]
     public async Task<ActionResult<HomeLayout>> Layout(ulong guildId, CancellationToken cancellationToken) =>
@@ -77,26 +69,6 @@ public sealed class HomeController(ISender sender, IDashboardDiscord discord) : 
     [HttpGet("home/clips", Name = "getHomeClips")]
     public async Task<ActionResult<IReadOnlyList<HomeClip>>> Clips(ulong guildId, CancellationToken cancellationToken) =>
         Answer(await sender.Send(new GetHomeClipsQuery(guildId, UserId), cancellationToken));
-
-    /// <summary>Answers one date of an event; the other dates of a repeating event stay open.</summary>
-    [HttpPut("events/{eventId:guid}/dates/{date}/answer", Name = "answerEvent")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
-    public async Task<IActionResult> AnswerEvent(ulong guildId, Guid eventId, DateOnly date, EventAnswer answer, CancellationToken cancellationToken)
-    {
-        var result = await sender.Send(new RespondToEventCommand(guildId, UserId, eventId, date, answer.Going!.Value), cancellationToken);
-        return result.IsSuccess ? NoContent() : Refused(result.Error);
-    }
-
-    [HttpPut("votes/{pollId:guid}/answer", Name = "answerVote")]
-    [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
-    public async Task<ActionResult<HomeVote>> AnswerVote(ulong guildId, Guid pollId, VoteAnswer answer, CancellationToken cancellationToken)
-    {
-        var result = await sender.Send(new VotePollCommand(Member.Actor, pollId, answer.Positions), cancellationToken);
-        if (result.IsSuccess)
-            await discord.RefreshPollMessageAsync(guildId, pollId, cancellationToken);
-        return Answer(result, poll => HomeVote.From(poll, null, UserId) with { Mine = answer.Positions });
-    }
 
     [HttpPut("groups/{groupId:guid}/requests/{memberId}", Name = "answerJoinRequest")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

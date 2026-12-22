@@ -20,6 +20,9 @@ public sealed record DashboardPerson(ulong Id, string Name, string? AvatarUrl, b
 /// <summary>A voice channel with people in it.</summary>
 public sealed record VoiceRoom(ulong Id, string Name, IReadOnlyList<ulong> Members);
 
+/// <summary>A text channel by name.</summary>
+public sealed record TextChannel(ulong Id, string Name);
+
 /// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
 public interface IDashboardDiscord
 {
@@ -42,6 +45,12 @@ public interface IDashboardDiscord
 
     /// <summary>Text channels whose clips the person may see; null means all of them (administrators).</summary>
     Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
+
+    /// <summary>Text channels the person can see and HappyMix can post votes in.</summary>
+    Task<IReadOnlyList<TextChannel>> VoteChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
+
+    /// <summary>The channel a group's votes are posted in: its notification channel, when notifications are on.</summary>
+    Task<TextChannel?> GroupVoteChannelAsync(ulong guildId, Guid groupId, CancellationToken cancellationToken = default);
 
     /// <summary>Brings a vote's Discord message up to date. A failure is left to the catch-up job.</summary>
     Task RefreshPollMessageAsync(ulong guildId, Guid pollId, CancellationToken cancellationToken = default);

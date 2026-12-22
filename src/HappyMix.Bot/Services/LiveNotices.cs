@@ -47,6 +47,33 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
             case RespondToEventCommand respond:
                 hub.Refresh(respond.GuildId, "events");
                 break;
+            case CreateEventCommand created:
+                hub.Refresh(created.GuildId, "events");
+                break;
+            case ConfirmEventCommand confirmed:
+                hub.Refresh(confirmed.GuildId, "events");
+                break;
+            case ConfirmEventSeriesCommand confirmed:
+                hub.Refresh(confirmed.GuildId, "events");
+                break;
+            case CancelEventCommand canceled:
+                hub.Refresh(canceled.GuildId, "events");
+                break;
+            case TransferEventCommand transferred:
+                hub.Refresh(transferred.GuildId, "events");
+                break;
+            case BoostPollVoteCommand boost:
+                hub.Refresh(boost.Actor.GuildId, "polls", TimeSpan.FromSeconds(2));
+                break;
+            case HappyMix.Application.Plan.SaveMyWeekCommand week:
+                hub.Refresh(week.GuildId, "availability", TimeSpan.FromSeconds(2));
+                break;
+            case HappyMix.Application.Plan.SaveMyDayCommand day:
+                hub.Refresh(day.GuildId, "availability", TimeSpan.FromSeconds(2));
+                break;
+            case HappyMix.Application.Activity.AddVoiceWorkHoursCommand or HappyMix.Application.Activity.RemoveVoiceWorkHoursCommand:
+                services.GetRequiredService<VoiceHabitTracker>().WorkHoursChanged();
+                break;
             case SaveOutplayedClipsCommand save when response is Result<int> { Value: > 0 }:
                 hub.Refresh(save.GuildId, "clips");
                 break;

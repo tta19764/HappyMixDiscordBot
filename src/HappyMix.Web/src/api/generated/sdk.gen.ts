@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses } from './types.gen';
+import type { AcceptVoiceSuggestionData, AcceptVoiceSuggestionErrors, AcceptVoiceSuggestionResponses, AddQuietDatesData, AddQuietDatesErrors, AddQuietDatesResponses, AddWorkHoursData, AddWorkHoursErrors, AddWorkHoursResponses, AnswerEventData, AnswerEventErrors, AnswerEventResponses, AnswerJoinRequestData, AnswerJoinRequestErrors, AnswerJoinRequestResponses, AnswerVoteData, AnswerVoteErrors, AnswerVoteResponses, BuyExtraVotesData, BuyExtraVotesErrors, BuyExtraVotesResponses, CallSoundpadBotData, CallSoundpadBotErrors, CallSoundpadBotResponses, CancelEventDateData, CancelEventDateErrors, CancelEventDateResponses, CancelEventSeriesData, CancelEventSeriesErrors, CancelEventSeriesResponses, ConfirmEventDateData, ConfirmEventDateErrors, ConfirmEventDateResponses, ConfirmEventSeriesData, ConfirmEventSeriesErrors, ConfirmEventSeriesResponses, CreateEventData, CreateEventErrors, CreateEventResponses, DismissVoiceSuggestionData, DismissVoiceSuggestionErrors, DismissVoiceSuggestionResponses, EndVoteData, EndVoteErrors, EndVoteResponses, FindMediaData, FindMediaErrors, FindMediaResponses, GetEventData, GetEventErrors, GetEventGroupsData, GetEventGroupsErrors, GetEventGroupsResponses, GetEventResponses, GetEventsData, GetEventsErrors, GetEventsResponses, GetHomeClipsData, GetHomeClipsErrors, GetHomeClipsResponses, GetHomeFreeData, GetHomeFreeErrors, GetHomeFreeResponses, GetHomeGroupsData, GetHomeGroupsErrors, GetHomeGroupsResponses, GetHomeHappeningData, GetHomeHappeningErrors, GetHomeHappeningResponses, GetHomeLayoutData, GetHomeLayoutErrors, GetHomeLayoutResponses, GetHomeNeedsData, GetHomeNeedsErrors, GetHomeNeedsResponses, GetHomeNextData, GetHomeNextErrors, GetHomeNextResponses, GetHomeSoundpadData, GetHomeSoundpadErrors, GetHomeSoundpadResponses, GetHomeVoiceData, GetHomeVoiceErrors, GetHomeVoiceResponses, GetHomeWeekData, GetHomeWeekErrors, GetHomeWeekResponses, GetHomeYoursData, GetHomeYoursErrors, GetHomeYoursResponses, GetMyDaysData, GetMyDaysErrors, GetMyDaysResponses, GetMyWeekData, GetMyWeekErrors, GetMyWeekResponses, GetNavigationData, GetNavigationErrors, GetNavigationResponses, GetNoticesData, GetNoticesErrors, GetNoticesResponses, GetPeopleData, GetPeopleErrors, GetPeopleResponses, GetPinsData, GetPinsErrors, GetPinsResponses, GetPlanBoardData, GetPlanBoardErrors, GetPlanBoardResponses, GetServerData, GetServerErrors, GetServerResponses, GetServersData, GetServersErrors, GetServersResponses, GetSessionData, GetSessionErrors, GetSessionResponses, GetVoiceMapData, GetVoiceMapErrors, GetVoiceMapResponses, GetVoteFormData, GetVoteFormErrors, GetVoteFormResponses, GetVotesData, GetVotesErrors, GetVotesResponses, PlaySoundData, PlaySoundErrors, PlaySoundResponses, ReadNoticesData, ReadNoticesErrors, ReadNoticesResponses, RemoveQuietDatesData, RemoveQuietDatesErrors, RemoveQuietDatesResponses, RemoveWorkHoursData, RemoveWorkHoursErrors, RemoveWorkHoursResponses, ResetMyDayData, ResetMyDayErrors, ResetMyDayResponses, SaveDefaultHomeLayoutData, SaveDefaultHomeLayoutErrors, SaveDefaultHomeLayoutResponses, SaveHomeLayoutData, SaveHomeLayoutErrors, SaveHomeLayoutResponses, SaveMyDayData, SaveMyDayErrors, SaveMyDayResponses, SaveMyWeekData, SaveMyWeekErrors, SaveMyWeekResponses, SavePinsData, SavePinsErrors, SavePinsResponses, SetEventOrganizerData, SetEventOrganizerErrors, SetEventOrganizerResponses, SetLanguageData, SetLanguageErrors, SetLanguageResponses, StartVoteData, StartVoteErrors, StartVoteResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,101 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+export const getMyWeek = <ThrowOnError extends boolean = false>(options: Options<GetMyWeekData, ThrowOnError>): RequestResult<GetMyWeekResponses, GetMyWeekErrors, ThrowOnError> => (options.client ?? client).get<GetMyWeekResponses, GetMyWeekErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/week', ...options });
+
+export const saveMyWeek = <ThrowOnError extends boolean = false>(options: Options<SaveMyWeekData, ThrowOnError>): RequestResult<SaveMyWeekResponses, SaveMyWeekErrors, ThrowOnError> => (options.client ?? client).put<SaveMyWeekResponses, SaveMyWeekErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/availability/week',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getMyDays = <ThrowOnError extends boolean = false>(options: Options<GetMyDaysData, ThrowOnError>): RequestResult<GetMyDaysResponses, GetMyDaysErrors, ThrowOnError> => (options.client ?? client).get<GetMyDaysResponses, GetMyDaysErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/days', ...options });
+
+export const resetMyDay = <ThrowOnError extends boolean = false>(options: Options<ResetMyDayData, ThrowOnError>): RequestResult<ResetMyDayResponses, ResetMyDayErrors, ThrowOnError> => (options.client ?? client).delete<ResetMyDayResponses, ResetMyDayErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/days/{date}', ...options });
+
+export const saveMyDay = <ThrowOnError extends boolean = false>(options: Options<SaveMyDayData, ThrowOnError>): RequestResult<SaveMyDayResponses, SaveMyDayErrors, ThrowOnError> => (options.client ?? client).put<SaveMyDayResponses, SaveMyDayErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/availability/days/{date}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getPlanBoard = <ThrowOnError extends boolean = false>(options: Options<GetPlanBoardData, ThrowOnError>): RequestResult<GetPlanBoardResponses, GetPlanBoardErrors, ThrowOnError> => (options.client ?? client).get<GetPlanBoardResponses, GetPlanBoardErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/board', ...options });
+
+export const addQuietDates = <ThrowOnError extends boolean = false>(options: Options<AddQuietDatesData, ThrowOnError>): RequestResult<AddQuietDatesResponses, AddQuietDatesErrors, ThrowOnError> => (options.client ?? client).post<AddQuietDatesResponses, AddQuietDatesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/availability/quiet',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeQuietDates = <ThrowOnError extends boolean = false>(options: Options<RemoveQuietDatesData, ThrowOnError>): RequestResult<RemoveQuietDatesResponses, RemoveQuietDatesErrors, ThrowOnError> => (options.client ?? client).delete<RemoveQuietDatesResponses, RemoveQuietDatesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/quiet/{id}', ...options });
+
+export const getVoiceMap = <ThrowOnError extends boolean = false>(options: Options<GetVoiceMapData, ThrowOnError>): RequestResult<GetVoiceMapResponses, GetVoiceMapErrors, ThrowOnError> => (options.client ?? client).get<GetVoiceMapResponses, GetVoiceMapErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/voice', ...options });
+
+export const acceptVoiceSuggestion = <ThrowOnError extends boolean = false>(options: Options<AcceptVoiceSuggestionData, ThrowOnError>): RequestResult<AcceptVoiceSuggestionResponses, AcceptVoiceSuggestionErrors, ThrowOnError> => (options.client ?? client).post<AcceptVoiceSuggestionResponses, AcceptVoiceSuggestionErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/voice/suggestion/accept', ...options });
+
+export const dismissVoiceSuggestion = <ThrowOnError extends boolean = false>(options: Options<DismissVoiceSuggestionData, ThrowOnError>): RequestResult<DismissVoiceSuggestionResponses, DismissVoiceSuggestionErrors, ThrowOnError> => (options.client ?? client).post<DismissVoiceSuggestionResponses, DismissVoiceSuggestionErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/voice/suggestion/dismiss', ...options });
+
+export const addWorkHours = <ThrowOnError extends boolean = false>(options: Options<AddWorkHoursData, ThrowOnError>): RequestResult<AddWorkHoursResponses, AddWorkHoursErrors, ThrowOnError> => (options.client ?? client).post<AddWorkHoursResponses, AddWorkHoursErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/availability/voice/work',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const removeWorkHours = <ThrowOnError extends boolean = false>(options: Options<RemoveWorkHoursData, ThrowOnError>): RequestResult<RemoveWorkHoursResponses, RemoveWorkHoursErrors, ThrowOnError> => (options.client ?? client).delete<RemoveWorkHoursResponses, RemoveWorkHoursErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/availability/voice/work/{id}', ...options });
+
+export const getEvents = <ThrowOnError extends boolean = false>(options: Options<GetEventsData, ThrowOnError>): RequestResult<GetEventsResponses, GetEventsErrors, ThrowOnError> => (options.client ?? client).get<GetEventsResponses, GetEventsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events', ...options });
+
+export const createEvent = <ThrowOnError extends boolean = false>(options: Options<CreateEventData, ThrowOnError>): RequestResult<CreateEventResponses, CreateEventErrors, ThrowOnError> => (options.client ?? client).post<CreateEventResponses, CreateEventErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/events',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getEventGroups = <ThrowOnError extends boolean = false>(options: Options<GetEventGroupsData, ThrowOnError>): RequestResult<GetEventGroupsResponses, GetEventGroupsErrors, ThrowOnError> => (options.client ?? client).get<GetEventGroupsResponses, GetEventGroupsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/groups', ...options });
+
+export const getEvent = <ThrowOnError extends boolean = false>(options: Options<GetEventData, ThrowOnError>): RequestResult<GetEventResponses, GetEventErrors, ThrowOnError> => (options.client ?? client).get<GetEventResponses, GetEventErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/{eventId}', ...options });
+
+export const answerEvent = <ThrowOnError extends boolean = false>(options: Options<AnswerEventData, ThrowOnError>): RequestResult<AnswerEventResponses, AnswerEventErrors, ThrowOnError> => (options.client ?? client).put<AnswerEventResponses, AnswerEventErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/answer',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const confirmEventDate = <ThrowOnError extends boolean = false>(options: Options<ConfirmEventDateData, ThrowOnError>): RequestResult<ConfirmEventDateResponses, ConfirmEventDateErrors, ThrowOnError> => (options.client ?? client).post<ConfirmEventDateResponses, ConfirmEventDateErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/confirm', ...options });
+
+export const confirmEventSeries = <ThrowOnError extends boolean = false>(options: Options<ConfirmEventSeriesData, ThrowOnError>): RequestResult<ConfirmEventSeriesResponses, ConfirmEventSeriesErrors, ThrowOnError> => (options.client ?? client).post<ConfirmEventSeriesResponses, ConfirmEventSeriesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/{eventId}/confirm', ...options });
+
+export const cancelEventDate = <ThrowOnError extends boolean = false>(options: Options<CancelEventDateData, ThrowOnError>): RequestResult<CancelEventDateResponses, CancelEventDateErrors, ThrowOnError> => (options.client ?? client).post<CancelEventDateResponses, CancelEventDateErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/cancel', ...options });
+
+export const cancelEventSeries = <ThrowOnError extends boolean = false>(options: Options<CancelEventSeriesData, ThrowOnError>): RequestResult<CancelEventSeriesResponses, CancelEventSeriesErrors, ThrowOnError> => (options.client ?? client).post<CancelEventSeriesResponses, CancelEventSeriesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/events/{eventId}/cancel', ...options });
+
+export const setEventOrganizer = <ThrowOnError extends boolean = false>(options: Options<SetEventOrganizerData, ThrowOnError>): RequestResult<SetEventOrganizerResponses, SetEventOrganizerErrors, ThrowOnError> => (options.client ?? client).put<SetEventOrganizerResponses, SetEventOrganizerErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/events/{eventId}/organizer',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 export const getHomeLayout = <ThrowOnError extends boolean = false>(options: Options<GetHomeLayoutData, ThrowOnError>): RequestResult<GetHomeLayoutResponses, GetHomeLayoutErrors, ThrowOnError> => (options.client ?? client).get<GetHomeLayoutResponses, GetHomeLayoutErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/home/layout', ...options });
 
@@ -55,24 +150,6 @@ export const getHomeVoice = <ThrowOnError extends boolean = false>(options: Opti
 export const getHomeFree = <ThrowOnError extends boolean = false>(options: Options<GetHomeFreeData, ThrowOnError>): RequestResult<GetHomeFreeResponses, GetHomeFreeErrors, ThrowOnError> => (options.client ?? client).get<GetHomeFreeResponses, GetHomeFreeErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/home/free', ...options });
 
 export const getHomeClips = <ThrowOnError extends boolean = false>(options: Options<GetHomeClipsData, ThrowOnError>): RequestResult<GetHomeClipsResponses, GetHomeClipsErrors, ThrowOnError> => (options.client ?? client).get<GetHomeClipsResponses, GetHomeClipsErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/home/clips', ...options });
-
-export const answerEvent = <ThrowOnError extends boolean = false>(options: Options<AnswerEventData, ThrowOnError>): RequestResult<AnswerEventResponses, AnswerEventErrors, ThrowOnError> => (options.client ?? client).put<AnswerEventResponses, AnswerEventErrors, ThrowOnError>({
-    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/answer',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-export const answerVote = <ThrowOnError extends boolean = false>(options: Options<AnswerVoteData, ThrowOnError>): RequestResult<AnswerVoteResponses, AnswerVoteErrors, ThrowOnError> => (options.client ?? client).put<AnswerVoteResponses, AnswerVoteErrors, ThrowOnError>({
-    url: '/api/v1/servers/{guildId}/votes/{pollId}/answer',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
 
 export const answerJoinRequest = <ThrowOnError extends boolean = false>(options: Options<AnswerJoinRequestData, ThrowOnError>): RequestResult<AnswerJoinRequestResponses, AnswerJoinRequestErrors, ThrowOnError> => (options.client ?? client).put<AnswerJoinRequestResponses, AnswerJoinRequestErrors, ThrowOnError>({
     url: '/api/v1/servers/{guildId}/groups/{groupId}/requests/{memberId}',
@@ -122,3 +199,38 @@ export const getHomeSoundpad = <ThrowOnError extends boolean = false>(options: O
 export const playSound = <ThrowOnError extends boolean = false>(options: Options<PlaySoundData, ThrowOnError>): RequestResult<PlaySoundResponses, PlaySoundErrors, ThrowOnError> => (options.client ?? client).post<PlaySoundResponses, PlaySoundErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/soundpad/sounds/{soundId}/play', ...options });
 
 export const callSoundpadBot = <ThrowOnError extends boolean = false>(options: Options<CallSoundpadBotData, ThrowOnError>): RequestResult<CallSoundpadBotResponses, CallSoundpadBotErrors, ThrowOnError> => (options.client ?? client).post<CallSoundpadBotResponses, CallSoundpadBotErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/soundpad/call', ...options });
+
+export const getVotes = <ThrowOnError extends boolean = false>(options: Options<GetVotesData, ThrowOnError>): RequestResult<GetVotesResponses, GetVotesErrors, ThrowOnError> => (options.client ?? client).get<GetVotesResponses, GetVotesErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/votes', ...options });
+
+export const startVote = <ThrowOnError extends boolean = false>(options: Options<StartVoteData, ThrowOnError>): RequestResult<StartVoteResponses, StartVoteErrors, ThrowOnError> => (options.client ?? client).post<StartVoteResponses, StartVoteErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/votes',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getVoteForm = <ThrowOnError extends boolean = false>(options: Options<GetVoteFormData, ThrowOnError>): RequestResult<GetVoteFormResponses, GetVoteFormErrors, ThrowOnError> => (options.client ?? client).get<GetVoteFormResponses, GetVoteFormErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/votes/form', ...options });
+
+export const findMedia = <ThrowOnError extends boolean = false>(options: Options<FindMediaData, ThrowOnError>): RequestResult<FindMediaResponses, FindMediaErrors, ThrowOnError> => (options.client ?? client).get<FindMediaResponses, FindMediaErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/media', ...options });
+
+export const answerVote = <ThrowOnError extends boolean = false>(options: Options<AnswerVoteData, ThrowOnError>): RequestResult<AnswerVoteResponses, AnswerVoteErrors, ThrowOnError> => (options.client ?? client).put<AnswerVoteResponses, AnswerVoteErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/votes/{pollId}/answer',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const buyExtraVotes = <ThrowOnError extends boolean = false>(options: Options<BuyExtraVotesData, ThrowOnError>): RequestResult<BuyExtraVotesResponses, BuyExtraVotesErrors, ThrowOnError> => (options.client ?? client).put<BuyExtraVotesResponses, BuyExtraVotesErrors, ThrowOnError>({
+    url: '/api/v1/servers/{guildId}/votes/{pollId}/extra',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const endVote = <ThrowOnError extends boolean = false>(options: Options<EndVoteData, ThrowOnError>): RequestResult<EndVoteResponses, EndVoteErrors, ThrowOnError> => (options.client ?? client).post<EndVoteResponses, EndVoteErrors, ThrowOnError>({ url: '/api/v1/servers/{guildId}/votes/{pollId}/end', ...options });

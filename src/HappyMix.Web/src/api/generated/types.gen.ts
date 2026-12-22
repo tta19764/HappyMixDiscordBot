@@ -4,8 +4,58 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
-export type EventAnswer = {
+export type BusySpan = {
+    from: number;
+    to: number;
+    eventId: null | string;
+    date: null | string;
+    title: null | string;
+};
+
+export type ChangedDates = {
+    dates: number;
+};
+
+export type DayHours = {
+    date: string;
+    changed: boolean;
+    spans: Array<HourSpan>;
+    events: Array<BusySpan>;
+};
+
+export type DayInput = {
+    spans: Array<HourSpan>;
+};
+
+export type DayOfWeek = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday';
+
+export type EventAnswerInput = {
     going: null | boolean;
+    allDates?: boolean;
+};
+
+export type EventCreated = {
+    eventId: string;
+    invited: number;
+    dates: number;
+    alreadyExisted: boolean;
+};
+
+export type EventGroupOption = {
+    id: string;
+    name: string;
+    members: number;
+    memberIds?: Array<string>;
+};
+
+export type EventOrganizer = {
+    userId: null | string;
+};
+
+export type EventRecurrence = 'once' | 'daily' | 'weekly';
+
+export type ExtraVotes = {
+    extra: number;
 };
 
 export type HomeAnswer = 'waiting' | 'going' | 'organizer';
@@ -262,6 +312,14 @@ export type HomeYours = {
     lol: null | HomeLol;
 };
 
+export type HourKind = 'voice' | 'maybe' | 'free' | 'doNotDisturb';
+
+export type HourSpan = {
+    from: number;
+    to: number;
+    kind: HourKind;
+};
+
 export type JoinRequestAnswer = {
     approve: null | boolean;
 };
@@ -272,11 +330,64 @@ export type LanguageChoice = {
 
 export type LeaderboardKind = 'voice' | 'messages' | 'games' | 'dotaWinrate';
 
+export type MediaMatch = {
+    title: string;
+    kind: string;
+    year: null | number;
+    url: null | string;
+    imageUrl: null | string;
+};
+
+export type MyDays = {
+    timeZone: string;
+    today: string;
+    days: Array<DayHours>;
+    quiet: Array<QuietPeriod>;
+};
+
+export type MyWeek = {
+    timeZone: string;
+    days: Array<WeekdayHours>;
+    quietUntil: null | string;
+    held: number;
+};
+
 export type NavigationCounts = {
     plan: number;
     groups: number;
     admin: number;
     coins: null | number;
+};
+
+export type NewEvent = {
+    requestId: null | string;
+    groupId: null | string;
+    people: null | Array<string>;
+    title: string;
+    description: null | string;
+    date: null | string;
+    start: string;
+    end: string;
+    timeZone: null | string;
+    recurrence: EventRecurrence;
+    weekdays: null | Array<DayOfWeek>;
+    until: null | string;
+};
+
+export type NewVote = {
+    requestId: null | string;
+    purpose: PollPurpose;
+    groupId: null | string;
+    everyone: boolean;
+    people: null | Array<string>;
+    question: null | string;
+    options: null | Array<string>;
+    game: null | string;
+    multiple: boolean;
+    coinVotes: boolean;
+    minutes: number;
+    channelId: null | string;
+    postToGroupChannel: boolean;
 };
 
 export type Notice = {
@@ -292,6 +403,8 @@ export type NoticeList = {
     notices: Array<Notice>;
     unread: number;
 };
+
+export type OccurrenceStatus = 'pending' | 'confirmed' | 'canceled';
 
 export type Person = {
     id: string;
@@ -309,12 +422,146 @@ export type PinnedPageInput = {
     label: string;
 };
 
+export type PlanBoard = {
+    timeZone: string;
+    today: string;
+    date: string;
+    rows: Array<PlanBoardRow>;
+};
+
+export type PlanBoardRow = {
+    userId: string;
+    spans: Array<HourSpan>;
+    events: Array<BusySpan>;
+};
+
+export type PlanEvent = {
+    eventId: string;
+    date: string;
+    title: string;
+    start: string;
+    end: string;
+    groupId: null | string;
+    groupName: null | string;
+    organizerId: string;
+    isOrganizer: boolean;
+    mine: null | boolean;
+    status: OccurrenceStatus;
+    recurrence: EventRecurrence;
+    going: Array<string>;
+    invited: number;
+};
+
+export type PlanEventDate = {
+    date: string;
+    start: string;
+    end: string;
+    status: OccurrenceStatus;
+    going: number;
+    mine: null | boolean;
+};
+
+export type PlanEventDetails = {
+    eventId: string;
+    title: string;
+    description: null | string;
+    groupId: null | string;
+    groupName: null | string;
+    organizerId: string;
+    isOrganizer: boolean;
+    isInvited: boolean;
+    timeZone: string;
+    recurrence: EventRecurrence;
+    weekdays: Array<DayOfWeek>;
+    until: null | string;
+    date: PlanEventDate;
+    people: Array<PlanEventPerson>;
+    dates: Array<PlanEventDate>;
+};
+
+export type PlanEventPerson = {
+    userId: string;
+    answer: null | boolean;
+    withdrawn: boolean;
+    afterConfirmation: boolean;
+    notDelivered: boolean;
+};
+
+export type PlanVote = {
+    pollId: string;
+    groupId: null | string;
+    groupName: null | string;
+    creatorId: string;
+    purpose: PollPurpose;
+    question: string;
+    multiple: boolean;
+    coinVotes: boolean;
+    closesAt: string;
+    endedAt: null | string;
+    voters: number;
+    audience: null | number;
+    inDiscord: boolean;
+    discordUrl: null | string;
+    canVote: boolean;
+    canEnd: boolean;
+    extra: number;
+    options: Array<PlanVoteOption>;
+    mine: Array<number>;
+};
+
+export type PlanVoteCoins = {
+    price: number;
+    balance: number;
+    maxExtra: number;
+};
+
+export type PlanVoteOption = {
+    position: number;
+    label: string;
+    url: null | string;
+    imageUrl: null | string;
+    votes: number;
+    voters: Array<string>;
+};
+
+export type PlanVotes = {
+    open: Array<PlanVote>;
+    ended: Array<PlanVote>;
+    coins: null | PlanVoteCoins;
+};
+
+export type PollPurpose = 'choice' | 'buy' | 'play' | 'appeal';
+
+export type PollSuggestion = {
+    label: string;
+    kind: string;
+    url: null | string;
+    source: string;
+    timesOffered: number;
+    timesWon: number;
+    lastWon: null | string;
+    wanted?: number;
+};
+
 export type ProblemDetails = {
     type?: null | string;
     title?: null | string;
     status?: null | number;
     detail?: null | string;
     instance?: null | string;
+};
+
+export type QuietInput = {
+    first: null | string;
+    last: null | string;
+    start: null | string;
+    end: null | string;
+};
+
+export type QuietPeriod = {
+    id: string;
+    start: string;
+    end: string;
 };
 
 export type ServerDetails = {
@@ -351,8 +598,701 @@ export type SoundQueued = {
     coins: number;
 };
 
+export type TextChannel = {
+    id: string;
+    name: string;
+};
+
+export type VoiceDay = {
+    day: DayOfWeek;
+    minutes: Array<number>;
+    usual: Array<boolean>;
+};
+
+export type VoiceMap = {
+    userId: string;
+    isOwner: boolean;
+    hasData: boolean;
+    daysCollected: number;
+    hoursCollected: number;
+    steady: boolean;
+    daysNeeded: number;
+    hoursNeeded: number;
+    days: Array<VoiceDay>;
+    suggested: Array<VoiceRange>;
+    workHours: Array<VoiceWork>;
+};
+
+export type VoiceRange = {
+    day: DayOfWeek;
+    start: string;
+    end: string;
+};
+
+export type VoiceWork = {
+    id: string;
+    day: DayOfWeek;
+    start: string;
+    end: string;
+};
+
 export type VoteAnswer = {
     positions: Array<number>;
+};
+
+export type VoteForm = {
+    suggestions: Array<PollSuggestion>;
+    games: Array<PollSuggestion>;
+    groupChannel: null | TextChannel;
+    channels: Array<TextChannel>;
+};
+
+export type VoteStarted = {
+    pollId: string;
+};
+
+export type WeekdayHours = {
+    day: DayOfWeek;
+    spans: Array<HourSpan>;
+};
+
+export type WeekInput = {
+    days: Array<WeekdayHours>;
+};
+
+export type WorkInput = {
+    days: Array<DayOfWeek>;
+    start: string;
+    end: string;
+};
+
+export type GetMyWeekData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/week';
+};
+
+export type GetMyWeekErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyWeekError = GetMyWeekErrors[keyof GetMyWeekErrors];
+
+export type GetMyWeekResponses = {
+    /**
+     * OK
+     */
+    200: MyWeek;
+};
+
+export type GetMyWeekResponse = GetMyWeekResponses[keyof GetMyWeekResponses];
+
+export type SaveMyWeekData = {
+    body: WeekInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/week';
+};
+
+export type SaveMyWeekErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyWeekError = SaveMyWeekErrors[keyof SaveMyWeekErrors];
+
+export type SaveMyWeekResponses = {
+    /**
+     * OK
+     */
+    200: MyWeek;
+};
+
+export type SaveMyWeekResponse = SaveMyWeekResponses[keyof SaveMyWeekResponses];
+
+export type GetMyDaysData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        from?: string;
+    };
+    url: '/api/v1/servers/{guildId}/availability/days';
+};
+
+export type GetMyDaysErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetMyDaysError = GetMyDaysErrors[keyof GetMyDaysErrors];
+
+export type GetMyDaysResponses = {
+    /**
+     * OK
+     */
+    200: MyDays;
+};
+
+export type GetMyDaysResponse = GetMyDaysResponses[keyof GetMyDaysResponses];
+
+export type ResetMyDayData = {
+    body?: never;
+    path: {
+        guildId: string;
+        date: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/days/{date}';
+};
+
+export type ResetMyDayErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ResetMyDayError = ResetMyDayErrors[keyof ResetMyDayErrors];
+
+export type ResetMyDayResponses = {
+    /**
+     * OK
+     */
+    200: DayHours;
+};
+
+export type ResetMyDayResponse = ResetMyDayResponses[keyof ResetMyDayResponses];
+
+export type SaveMyDayData = {
+    body: DayInput;
+    path: {
+        guildId: string;
+        date: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/days/{date}';
+};
+
+export type SaveMyDayErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyDayError = SaveMyDayErrors[keyof SaveMyDayErrors];
+
+export type SaveMyDayResponses = {
+    /**
+     * OK
+     */
+    200: DayHours;
+};
+
+export type SaveMyDayResponse = SaveMyDayResponses[keyof SaveMyDayResponses];
+
+export type GetPlanBoardData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+        people?: Array<string>;
+        date?: string;
+    };
+    url: '/api/v1/servers/{guildId}/availability/board';
+};
+
+export type GetPlanBoardErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetPlanBoardError = GetPlanBoardErrors[keyof GetPlanBoardErrors];
+
+export type GetPlanBoardResponses = {
+    /**
+     * OK
+     */
+    200: PlanBoard;
+};
+
+export type GetPlanBoardResponse = GetPlanBoardResponses[keyof GetPlanBoardResponses];
+
+export type AddQuietDatesData = {
+    body: QuietInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/quiet';
+};
+
+export type AddQuietDatesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddQuietDatesError = AddQuietDatesErrors[keyof AddQuietDatesErrors];
+
+export type AddQuietDatesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveQuietDatesData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/quiet/{id}';
+};
+
+export type RemoveQuietDatesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveQuietDatesError = RemoveQuietDatesErrors[keyof RemoveQuietDatesErrors];
+
+export type RemoveQuietDatesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetVoiceMapData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        memberId?: null | string;
+    };
+    url: '/api/v1/servers/{guildId}/availability/voice';
+};
+
+export type GetVoiceMapErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetVoiceMapError = GetVoiceMapErrors[keyof GetVoiceMapErrors];
+
+export type GetVoiceMapResponses = {
+    /**
+     * OK
+     */
+    200: VoiceMap;
+};
+
+export type GetVoiceMapResponse = GetVoiceMapResponses[keyof GetVoiceMapResponses];
+
+export type AcceptVoiceSuggestionData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/voice/suggestion/accept';
+};
+
+export type AcceptVoiceSuggestionErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AcceptVoiceSuggestionError = AcceptVoiceSuggestionErrors[keyof AcceptVoiceSuggestionErrors];
+
+export type AcceptVoiceSuggestionResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type DismissVoiceSuggestionData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/voice/suggestion/dismiss';
+};
+
+export type DismissVoiceSuggestionErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type DismissVoiceSuggestionError = DismissVoiceSuggestionErrors[keyof DismissVoiceSuggestionErrors];
+
+export type DismissVoiceSuggestionResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AddWorkHoursData = {
+    body: WorkInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/voice/work';
+};
+
+export type AddWorkHoursErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddWorkHoursError = AddWorkHoursErrors[keyof AddWorkHoursErrors];
+
+export type AddWorkHoursResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveWorkHoursData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/availability/voice/work/{id}';
+};
+
+export type RemoveWorkHoursErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveWorkHoursError = RemoveWorkHoursErrors[keyof RemoveWorkHoursErrors];
+
+export type RemoveWorkHoursResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetEventsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events';
+};
+
+export type GetEventsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetEventsError = GetEventsErrors[keyof GetEventsErrors];
+
+export type GetEventsResponses = {
+    /**
+     * OK
+     */
+    200: Array<PlanEvent>;
+};
+
+export type GetEventsResponse = GetEventsResponses[keyof GetEventsResponses];
+
+export type CreateEventData = {
+    body: NewEvent;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events';
+};
+
+export type CreateEventErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateEventError = CreateEventErrors[keyof CreateEventErrors];
+
+export type CreateEventResponses = {
+    /**
+     * OK
+     */
+    200: EventCreated;
+};
+
+export type CreateEventResponse = CreateEventResponses[keyof CreateEventResponses];
+
+export type GetEventGroupsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/groups';
+};
+
+export type GetEventGroupsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetEventGroupsError = GetEventGroupsErrors[keyof GetEventGroupsErrors];
+
+export type GetEventGroupsResponses = {
+    /**
+     * OK
+     */
+    200: Array<EventGroupOption>;
+};
+
+export type GetEventGroupsResponse = GetEventGroupsResponses[keyof GetEventGroupsResponses];
+
+export type GetEventData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: {
+        date?: string;
+    };
+    url: '/api/v1/servers/{guildId}/events/{eventId}';
+};
+
+export type GetEventErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetEventError = GetEventErrors[keyof GetEventErrors];
+
+export type GetEventResponses = {
+    /**
+     * OK
+     */
+    200: PlanEventDetails;
+};
+
+export type GetEventResponse = GetEventResponses[keyof GetEventResponses];
+
+export type AnswerEventData = {
+    body: EventAnswerInput;
+    path: {
+        guildId: string;
+        eventId: string;
+        date: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/answer';
+};
+
+export type AnswerEventErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AnswerEventError = AnswerEventErrors[keyof AnswerEventErrors];
+
+export type AnswerEventResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ConfirmEventDateData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+        date: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/confirm';
+};
+
+export type ConfirmEventDateErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ConfirmEventDateError = ConfirmEventDateErrors[keyof ConfirmEventDateErrors];
+
+export type ConfirmEventDateResponses = {
+    /**
+     * OK
+     */
+    200: ChangedDates;
+};
+
+export type ConfirmEventDateResponse = ConfirmEventDateResponses[keyof ConfirmEventDateResponses];
+
+export type ConfirmEventSeriesData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/confirm';
+};
+
+export type ConfirmEventSeriesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ConfirmEventSeriesError = ConfirmEventSeriesErrors[keyof ConfirmEventSeriesErrors];
+
+export type ConfirmEventSeriesResponses = {
+    /**
+     * OK
+     */
+    200: ChangedDates;
+};
+
+export type ConfirmEventSeriesResponse = ConfirmEventSeriesResponses[keyof ConfirmEventSeriesResponses];
+
+export type CancelEventDateData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+        date: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/cancel';
+};
+
+export type CancelEventDateErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CancelEventDateError = CancelEventDateErrors[keyof CancelEventDateErrors];
+
+export type CancelEventDateResponses = {
+    /**
+     * OK
+     */
+    200: ChangedDates;
+};
+
+export type CancelEventDateResponse = CancelEventDateResponses[keyof CancelEventDateResponses];
+
+export type CancelEventSeriesData = {
+    body?: never;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/cancel';
+};
+
+export type CancelEventSeriesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CancelEventSeriesError = CancelEventSeriesErrors[keyof CancelEventSeriesErrors];
+
+export type CancelEventSeriesResponses = {
+    /**
+     * OK
+     */
+    200: ChangedDates;
+};
+
+export type CancelEventSeriesResponse = CancelEventSeriesResponses[keyof CancelEventSeriesResponses];
+
+export type SetEventOrganizerData = {
+    body: EventOrganizer;
+    path: {
+        guildId: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/events/{eventId}/organizer';
+};
+
+export type SetEventOrganizerErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetEventOrganizerError = SetEventOrganizerErrors[keyof SetEventOrganizerErrors];
+
+export type SetEventOrganizerResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
 };
 
 export type GetHomeLayoutData = {
@@ -774,85 +1714,6 @@ export type GetHomeClipsResponses = {
 };
 
 export type GetHomeClipsResponse = GetHomeClipsResponses[keyof GetHomeClipsResponses];
-
-export type AnswerEventData = {
-    body: EventAnswer;
-    path: {
-        guildId: string;
-        eventId: string;
-        date: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/events/{eventId}/dates/{date}/answer';
-};
-
-export type AnswerEventErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-    /**
-     * Unprocessable Entity
-     */
-    422: ProblemDetails;
-};
-
-export type AnswerEventError = AnswerEventErrors[keyof AnswerEventErrors];
-
-export type AnswerEventResponses = {
-    /**
-     * No Content
-     */
-    204: unknown;
-};
-
-export type AnswerVoteData = {
-    body: VoteAnswer;
-    path: {
-        guildId: string;
-        pollId: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/votes/{pollId}/answer';
-};
-
-export type AnswerVoteErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-    /**
-     * Unprocessable Entity
-     */
-    422: ProblemDetails;
-};
-
-export type AnswerVoteError = AnswerVoteErrors[keyof AnswerVoteErrors];
-
-export type AnswerVoteResponses = {
-    /**
-     * OK
-     */
-    200: HomeVote;
-};
-
-export type AnswerVoteResponse = AnswerVoteResponses[keyof AnswerVoteResponses];
 
 export type AnswerJoinRequestData = {
     body: JoinRequestAnswer;
@@ -1348,3 +2209,196 @@ export type CallSoundpadBotResponses = {
 };
 
 export type CallSoundpadBotResponse = CallSoundpadBotResponses[keyof CallSoundpadBotResponses];
+
+export type GetVotesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/votes';
+};
+
+export type GetVotesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetVotesError = GetVotesErrors[keyof GetVotesErrors];
+
+export type GetVotesResponses = {
+    /**
+     * OK
+     */
+    200: PlanVotes;
+};
+
+export type GetVotesResponse = GetVotesResponses[keyof GetVotesResponses];
+
+export type StartVoteData = {
+    body: NewVote;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/votes';
+};
+
+export type StartVoteErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type StartVoteError = StartVoteErrors[keyof StartVoteErrors];
+
+export type StartVoteResponses = {
+    /**
+     * OK
+     */
+    200: VoteStarted;
+};
+
+export type StartVoteResponse = StartVoteResponses[keyof StartVoteResponses];
+
+export type GetVoteFormData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/votes/form';
+};
+
+export type GetVoteFormErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetVoteFormError = GetVoteFormErrors[keyof GetVoteFormErrors];
+
+export type GetVoteFormResponses = {
+    /**
+     * OK
+     */
+    200: VoteForm;
+};
+
+export type GetVoteFormResponse = GetVoteFormResponses[keyof GetVoteFormResponses];
+
+export type FindMediaData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        kind?: string;
+        text?: string;
+    };
+    url: '/api/v1/servers/{guildId}/media';
+};
+
+export type FindMediaErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindMediaError = FindMediaErrors[keyof FindMediaErrors];
+
+export type FindMediaResponses = {
+    /**
+     * OK
+     */
+    200: Array<MediaMatch>;
+};
+
+export type FindMediaResponse = FindMediaResponses[keyof FindMediaResponses];
+
+export type AnswerVoteData = {
+    body: VoteAnswer;
+    path: {
+        guildId: string;
+        pollId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/votes/{pollId}/answer';
+};
+
+export type AnswerVoteErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AnswerVoteError = AnswerVoteErrors[keyof AnswerVoteErrors];
+
+export type AnswerVoteResponses = {
+    /**
+     * OK
+     */
+    200: HomeVote;
+};
+
+export type AnswerVoteResponse = AnswerVoteResponses[keyof AnswerVoteResponses];
+
+export type BuyExtraVotesData = {
+    body: ExtraVotes;
+    path: {
+        guildId: string;
+        pollId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/votes/{pollId}/extra';
+};
+
+export type BuyExtraVotesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type BuyExtraVotesError = BuyExtraVotesErrors[keyof BuyExtraVotesErrors];
+
+export type BuyExtraVotesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type EndVoteData = {
+    body?: never;
+    path: {
+        guildId: string;
+        pollId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/votes/{pollId}/end';
+};
+
+export type EndVoteErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type EndVoteError = EndVoteErrors[keyof EndVoteErrors];
+
+export type EndVoteResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};

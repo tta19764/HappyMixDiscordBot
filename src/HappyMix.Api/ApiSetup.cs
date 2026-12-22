@@ -6,8 +6,10 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
+using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi;
 
 namespace HappyMix.Api;
@@ -61,6 +63,8 @@ public static class ApiSetup
                 return Task.CompletedTask;
             });
         });
+        mvc.Services.AddOptions<MvcOptions>().Configure<ILoggerFactory>((options, loggers) =>
+            options.InputFormatters.Insert(0, new ApiInputFormatter(loggers.CreateLogger<ApiInputFormatter>())));
         // The document generator reads these options; ApiJson writes the actual answers.
         mvc.Services.ConfigureHttpJsonOptions(options => ApiJson.Apply(options.SerializerOptions));
         return mvc;
@@ -91,6 +95,19 @@ public static class ApiSetup
     {
         response.StatusCode = status;
         return Task.CompletedTask;
+    }
+}
+
+/// <summary>Reads request bodies of the API with <see cref="ApiJson"/>; the old pages keep MVC's own settings.</summary>
+internal sealed class ApiInputFormatter(ILogger<ApiInputFormatter> logger) : SystemTextJsonInputFormatter(Json(), logger)
+{
+    public override bool CanRead(InputFormatterContext context) => ApiSetup.IsApi(context.HttpContext.Request) && base.CanRead(context);
+
+    private static JsonOptions Json()
+    {
+        var options = new JsonOptions();
+        ApiJson.Apply(options.JsonSerializerOptions);
+        return options;
     }
 }
 

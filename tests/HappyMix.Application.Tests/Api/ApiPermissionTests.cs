@@ -17,8 +17,13 @@ public sealed class ApiPermissionTests
     private static readonly string[] Reads =
     [
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
-        "home/voice", "home/soundpad", "home/free", "home/clips"
+        "home/voice", "home/soundpad", "home/free", "home/clips",
+        "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
+        "availability/voice"
     ];
+
+    /// <summary>Reads of one thing, which these tests don't have.</summary>
+    private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}"];
 
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
@@ -27,6 +32,24 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
         (HttpMethod.Put, $"events/{Guid.Empty}/dates/2026-12-24/answer", new { going = true }, false),
+        (HttpMethod.Post, "events", new { requestId = Guid.NewGuid(), people = new[] { "2" }, title = "", date = "2027-01-04", start = "20:00", end = "22:00", recurrence = "once" }, false),
+        (HttpMethod.Post, $"events/{Guid.Empty}/dates/2026-12-24/confirm", null, false),
+        (HttpMethod.Post, $"events/{Guid.Empty}/confirm", null, false),
+        (HttpMethod.Post, $"events/{Guid.Empty}/dates/2026-12-24/cancel", null, false),
+        (HttpMethod.Post, $"events/{Guid.Empty}/cancel", null, false),
+        (HttpMethod.Put, $"events/{Guid.Empty}/organizer", new { userId = "2" }, false),
+        (HttpMethod.Post, "votes", new { requestId = Guid.NewGuid(), purpose = "choice", everyone = true, question = "", minutes = 60, multiple = false, coinVotes = false, postToGroupChannel = false }, false),
+        (HttpMethod.Put, $"votes/{Guid.Empty}/extra", new { extra = 1 }, false),
+        (HttpMethod.Post, $"votes/{Guid.Empty}/end", null, false),
+        (HttpMethod.Put, "availability/week", new { days = Array.Empty<object>() }, false),
+        (HttpMethod.Put, "availability/days/2026-12-24", new { spans = Array.Empty<object>() }, false),
+        (HttpMethod.Delete, "availability/days/2026-12-24", null, false),
+        (HttpMethod.Post, "availability/quiet", new { first = "2020-01-01", last = "2020-01-01" }, false),
+        (HttpMethod.Delete, $"availability/quiet/{Guid.Empty}", null, false),
+        (HttpMethod.Post, "availability/voice/suggestion/accept", null, false),
+        (HttpMethod.Post, "availability/voice/suggestion/dismiss", null, false),
+        (HttpMethod.Post, "availability/voice/work", new { days = Array.Empty<string>(), start = "09:00", end = "18:00" }, false),
+        (HttpMethod.Delete, $"availability/voice/work/{Guid.Empty}", null, false),
         (HttpMethod.Put, $"votes/{Guid.Empty}/answer", new { positions = new[] { 0 } }, false),
         (HttpMethod.Put, $"groups/{Guid.Empty}/requests/1", new { approve = true }, false),
         (HttpMethod.Post, $"soundpad/sounds/{Guid.Empty}/play", null, false),
@@ -49,7 +72,7 @@ public sealed class ApiPermissionTests
         var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
             .Where(type => type.Name != "SessionController")
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
-        Assert.Equal(actions.Length, Reads.Length + Writes.Length);
+        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + Writes.Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));
     }
 
@@ -58,7 +81,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(null);
-        foreach (string path in Reads.Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
+        foreach (string path in Reads.Concat(ReadsOfOne).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(path)).StatusCode);
         foreach (var (method, path, body, _) in Writes)
             Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(client, method, path, body)).StatusCode);
@@ -69,7 +92,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(Outsider);
-        foreach (string path in Reads)
+        foreach (string path in Reads.Concat(ReadsOfOne))
         {
             var response = await client.GetAsync(Url(path));
             Assert.Equal((path, HttpStatusCode.Forbidden), (path, response.StatusCode));

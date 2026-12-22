@@ -215,6 +215,8 @@
   "Pins_Hint": "Pin pages you open often: find them with search.",
   "Pins_Invalid": "This page can’t be pinned.",
   "Pins_TooMany": "You can pin up to 8 pages. Remove one first.",
+  "Plan_DateInvalid": "Choose a date from today up to half a year ahead.",
+  "Plan_HoursInvalid": "These hours don’t work. Check that each range ends after it starts.",
   "Polls_Title": "Votes",
   "Profile_Title": "Profile",
   "Search": "Search",
