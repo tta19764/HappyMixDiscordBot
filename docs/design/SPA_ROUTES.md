@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 71 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 73 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -244,8 +244,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/settings/{guildId}/membership` | POST | `DashboardMembership.SaveMembershipSettings` | `PATCH settings` |
 | [ ] | `/settings/{guildId}/soundpad` | GET | `DashboardSoundpad.SoundpadSettings` |  |
 | [x] | `/settings/{guildId}/soundpad` | POST | `DashboardSoundpad.SaveSoundpadSettings` | `PATCH settings` |
-| [ ] | `/settings/{guildId}/soundpad/bans` | POST | `DashboardSoundpad.BanFromSoundpad` |  |
-| [ ] | `/settings/{guildId}/soundpad/bans/{userId}/remove` | POST | `DashboardSoundpad.UnbanFromSoundpad` |  |
+| [x] | `/settings/{guildId}/soundpad/bans` | POST | `DashboardSoundpad.BanFromSoundpad` | `PUT settings/soundpad/bans/{userId}` |
+| [x] | `/settings/{guildId}/soundpad/bans/{userId}/remove` | POST | `DashboardSoundpad.UnbanFromSoundpad` | `DELETE settings/soundpad/bans/{userId}` |
 | [ ] | `/settings/{guildId}/soundpad/sounds` | POST | `DashboardSoundpad.AddSound` |  |
 | [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}` | POST | `DashboardSoundpad.UpdateSound` |  |
 | [ ] | `/settings/{guildId}/soundpad/sounds/{soundId:guid}/delete` | POST | `DashboardSoundpad.DeleteSound` |  |

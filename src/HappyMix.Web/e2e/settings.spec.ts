@@ -52,6 +52,22 @@ test('a role is put in the shop, gets a new price and is taken out', async ({ pa
   await expect(price).toHaveCount(0);
 });
 
+test('a member is kept from the soundpad and let back', async ({ page }) => {
+  await signIn(page);
+  await page.goto(settings);
+  const choose = page.getByRole('combobox', { name: 'Member', exact: true });
+  const free = choose.getByRole('option').nth(1);
+  await expect(free).toBeAttached();
+  const name = (await free.innerText()).trim();
+  await choose.selectOption({ index: 1 });
+  await page.getByRole('textbox', { name: 'Reason (optional)' }).fill('Too loud');
+  await page.getByRole('button', { name: 'Block', exact: true }).click();
+  await expect(page.getByText(`${name} can’t use the soundpad now.`)).toBeVisible();
+  const again = page.getByRole('button', { name: `Allow ${name} again` });
+  await again.click();
+  await expect(again).toHaveCount(0);
+});
+
 for (const language of ['en', 'uk', 'ru'])
   test(`settings fit in ${language}`, async ({ page }) => {
     await signIn(page, 'oleh', language);

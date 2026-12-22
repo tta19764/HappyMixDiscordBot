@@ -58,6 +58,22 @@ public sealed class SettingsTests
     }
 
     [Fact]
+    public async Task PeopleAreKeptFromTheSoundpadAndLetBack()
+    {
+        await using var fixture = await CreateAsync();
+        var admin = await fixture.SignInAsync(Admin);
+        async Task<SettingsPage> PageAsync() => (await admin.GetFromJsonAsync<SettingsPage>(Base + "settings", ApiJson.Options))!;
+        Task<HttpResponseMessage> BanAsync(ulong user) => admin.PutAsJsonAsync(Base + $"settings/soundpad/bans/{user}", new SoundpadBanInput("Too loud"), ApiJson.Options);
+
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await BanAsync(999)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await BanAsync(Member)).StatusCode);
+        var ban = Assert.Single((await PageAsync()).SoundpadBans);
+        Assert.Equal((Member, Admin, "Too loud"), (ban.UserId, ban.By, ban.Reason));
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Base + $"settings/soundpad/bans/{Member}")).StatusCode);
+        Assert.Empty((await PageAsync()).SoundpadBans);
+    }
+
+    [Fact]
     public async Task RolesEnterAndLeaveTheShop()
     {
         await using var fixture = await CreateAsync();

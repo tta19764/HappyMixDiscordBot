@@ -10,6 +10,7 @@ import type { TextKey } from '@/lib/i18n';
 import { type T, useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { Bans } from './Bans';
 import { Shop } from './Shop';
 import { current, edited, example, isValid, matches, type Values } from './values';
 
@@ -116,6 +117,7 @@ function Settings({ page }: { page: Page }) {
               ))}
             </ul>
             {section === 'coins' && !search.trim() && <Shop page={page} />}
+            {section === 'soundpad' && !search.trim() && <Bans page={page} />}
             {older[section] && !search.trim() && (
               <a
                 href={`/settings/${server.id}${older[section][1]}`}

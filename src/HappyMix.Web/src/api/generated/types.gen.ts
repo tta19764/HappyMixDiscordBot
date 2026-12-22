@@ -930,6 +930,7 @@ export type SettingsPage = {
     roles: Array<ServerRole>;
     defaultChannel: null | string;
     shop: Array<ShopRole>;
+    soundpadBans: Array<SoundpadBan>;
 };
 
 export type ShopPrice = {
@@ -939,6 +940,17 @@ export type ShopPrice = {
 export type ShopRole = {
     roleId: string;
     pricePerHour: number;
+};
+
+export type SoundpadBan = {
+    userId: string;
+    by: string;
+    at: string;
+    reason: null | string;
+};
+
+export type SoundpadBanInput = {
+    reason?: null | string;
 };
 
 export type SoundpadJoined = {
@@ -3519,6 +3531,78 @@ export type SetShopRoleErrors = {
 export type SetShopRoleError = SetShopRoleErrors[keyof SetShopRoleErrors];
 
 export type SetShopRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AllowSoundpadData = {
+    body?: never;
+    path: {
+        guildId: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/bans/{userId}';
+};
+
+export type AllowSoundpadErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AllowSoundpadError = AllowSoundpadErrors[keyof AllowSoundpadErrors];
+
+export type AllowSoundpadResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type BanFromSoundpadData = {
+    body: SoundpadBanInput;
+    path: {
+        guildId: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/settings/soundpad/bans/{userId}';
+};
+
+export type BanFromSoundpadErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type BanFromSoundpadError = BanFromSoundpadErrors[keyof BanFromSoundpadErrors];
+
+export type BanFromSoundpadResponses = {
     /**
      * No Content
      */

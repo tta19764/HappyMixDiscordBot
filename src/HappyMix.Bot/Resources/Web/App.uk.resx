@@ -1014,7 +1014,7 @@
   <data name="App_Cfg_esports_weeklyDota" xml:space="preserve"><value>Dota 2 у щотижневій публікації</value></data>
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчі команд, за якими ви стежите.</value></data>
   <data name="App_Cfg_OldTeams" xml:space="preserve"><value>Команди, трансляції та канали ігор</value></data>
-  <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Звуки та блокування</value></data>
+  <data name="App_Cfg_OldSounds" xml:space="preserve"><value>Звуки й перевірка голосу</value></data>
   <data name="App_Cfg_OldMembers" xml:space="preserve"><value>Налаштування кожного учасника</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одне зі значень недопустиме. Нічого не збережено. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="App_Cfg_Shop" xml:space="preserve"><value>Ролі в магазині</value></data>
@@ -1029,6 +1029,17 @@
   <data name="App_Cfg_ShopRemoved" xml:space="preserve"><value>{0} більше немає в магазині. Поточні оренди завершаться з наступною годиною.</value></data>
   <data name="App_Cfg_ShopSaved" xml:space="preserve"><value>{0} у магазині, монет за годину: {1}.</value></data>
   <data name="App_Cfg_ShopCant" xml:space="preserve"><value>HappyMix не може видати цю роль. У Discord підніміть роль бота вище за неї.</value></data>
+  <data name="App_Cfg_Bans" xml:space="preserve"><value>Не можуть користуватися саундпадом</value></data>
+  <data name="App_Cfg_BansHint" xml:space="preserve"><value>Вони не можуть вмикати звуки й кликати бота. Зміни тут зберігаються одразу.</value></data>
+  <data name="App_Cfg_BansEmpty" xml:space="preserve"><value>Дозволено всім.</value></data>
+  <data name="App_Cfg_BanMember" xml:space="preserve"><value>Учасник</value></data>
+  <data name="App_Cfg_BanChoose" xml:space="preserve"><value>Виберіть учасника</value></data>
+  <data name="App_Cfg_BanReason" xml:space="preserve"><value>Причина (необов’язково)</value></data>
+  <data name="App_Cfg_BanAdd" xml:space="preserve"><value>Заблокувати</value></data>
+  <data name="App_Cfg_BanRemove" xml:space="preserve"><value>Знову дозволити: {0}</value></data>
+  <data name="App_Cfg_BanDone" xml:space="preserve"><value>Тепер саундпад недоступний: {0}.</value></data>
+  <data name="App_Cfg_BanLifted" xml:space="preserve"><value>Саундпад знову доступний: {0}.</value></data>
+  <data name="App_Cfg_BanNobody" xml:space="preserve"><value>Цієї людини немає на сервері.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>
