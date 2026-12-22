@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Guilds;
 using System.Net;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Clips;
@@ -53,6 +54,19 @@ public sealed class ClipChecksAndRepostTests
         await handlers.Handle(new CheckClipsCommand(10), default);
         Assert.Equal(2, (await store.ListAsync(1, All, null, 0, 10)).Total);
         Assert.Equal("https://uploads.outplayed.tv/old.mp4", (await store.GetAsync(1, "a"))!.VideoUrl);
+    }
+
+    [Fact]
+    public async Task AServerChoosesHowManyMissesHideAClip()
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var store = database.Services.GetRequiredService<IClipStore>();
+        var rules = database.Services.GetRequiredService<IServerRulesStore>();
+        await rules.SaveAsync(new ServerRules(1, ClipMisses: 1));
+        await store.AddAsync(Clip("a"));
+        var handlers = new ClipHandlers(store, new FakeMedia { ["a"] = new(ClipReach.Missing) }, new NoArt(), new MutableClock(Start.AddDays(1)), rules);
+        await handlers.Handle(new CheckClipsCommand(10), default);
+        Assert.Null(await store.GetAsync(1, "a"));
     }
 
     [Fact]

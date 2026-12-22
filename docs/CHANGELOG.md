@@ -4,6 +4,22 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.1 new dashboard
+
+- The Razor (MVC) dashboard is gone. A React app (`src/HappyMix.Web`: React, TypeScript, Vite, TanStack Router and Query, Tailwind, Base UI) is built into the image and served at `/app`; `src/HappyMix.Api` is its JSON API (`/api/v1`, OpenAPI document in `src/HappyMix.Web/openapi.json`, typed client generated from it). Still one process and one container.
+- Old addresses (`/events/{guild}`, `/groups/{guild}/{id}`, `/links/{guild}/approve/{id}`…) lead to the pages that replaced them (`SitePages.UseOldAddresses`, `src/lib/address.ts`), so links in Discord messages, notices and bookmarks keep working. Signed-out people sign in first.
+- On the server without MVC views: `/login`, `/logout`, `/language`, `/account/sync` (`SignInController`), Steam sign-in (`SteamSignInController`), live updates over server-sent events (`LiveController`), and `/preview` in Preview mode.
+- Menu with pinned pages, Ctrl+K search, 12 color schemes, phone bar, Home with blocks each member can move or hide.
+- Plan: events, votes and availability; an event can have its own notification route. Groups: tabs, background pictures, notifications.
+- Mini profiles with a chosen background, and looks rented with coins (frames, badges, name styles, card effects) with prices per server and an option to make them free for admins.
+- Games: CS2 lineups and positions, Dota 2 meta, League of Legends, Phasmophobia; Esports with group stages and whole playoffs.
+- Settings: one page with search, defaults and one Save. New server settings (`AddServerRules`): birthday hour, leaderboard minimums, invitation lead and limit, appeal and vote time, clip checks, linked account limit. New for the bot's owners (`AddBotSettings`): log retention, defaults and job intervals, applied without a restart.
+- Clean-up treats linked accounts as one person.
+- Bets at bookmakers' coefficients (`coins.odds`, off by default): `IBookmakerOdds` / `OddsLinkClient` reads match winner prices from OddsLink (one request per game every 2 hours, only while someone looks; the middle price of all bookmakers). `BookmakerLines` finds the series by team names and time. A bet keeps its coefficient (`CoinBet.Pays`) and the server pays it, up to `coins.maxBet` coins per member and series; series without one use the shared pool as before. Needs `OddsLink__ApiKey`.
+- Earned looks: ten looks with a `LookFeat` and a goal that each server can change. `AwardLooksCommand` runs with `CoinsJob`, gives them for good and adds a notice.
+- Ten migrations, `AddDashboardPreferences` to `AddCoefficientsAndEarnedLooks`; they only add. The deploy script backs the database up first. Going back means deploying the v0.2.19 image.
+- No new required settings. About 2,000 texts used only by the old pages were removed from the `.resx` files.
+
 ## v0.2.19 soundpad trim
 
 - Settings > Soundpad: picking an upload shows its waveform (Web Audio); drag the edges or the part to choose what to keep, limited to the longest clip, and listen before saving. The form sends `cutStart`/`cutEnd` (ms) and `FfmpegSoundCodec` applies them with `-ss`/`-t`. A saved sound's edit section can cut it shorter (`UpdateSoundCommand.Cut`, `ISoundpadStore.ReplaceAudioAsync`); only the cut audio is stored, so a cut can't be undone.

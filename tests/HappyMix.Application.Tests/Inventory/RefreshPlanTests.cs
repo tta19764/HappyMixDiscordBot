@@ -1,6 +1,5 @@
 using HappyMix.Application.Abstractions.Inventory;
 using HappyMix.Application.Inventory;
-using HappyMix.Bot.Web;
 
 namespace HappyMix.Application.Tests.Inventory;
 
@@ -22,21 +21,9 @@ public sealed class RefreshPlanTests
         var queue = InventoryValuation.PriceQueue(items, watches, prices, Now);
         Assert.Equal([("Watched", PriceReason.Alert), ("New", PriceReason.New), ("Old", PriceReason.Old)], queue.Select(entry => (entry.MarketHashName, entry.Reason)));
         Assert.Equal(["Watched", "New"], InventoryValuation.DuePrices(items, watches, prices, Now, 2).Select(entry => entry.MarketHashName));
-
-        Assert.Equal((0, 10), (QueuePage.Run(20, 20), QueuePage.MinutesTo(20, 20))); // the 20th of 20 a run: the next run
-        Assert.Equal((1, 20), (QueuePage.Run(21, 20), QueuePage.MinutesTo(21, 20)));
-    }
-
-    [Fact]
-    public void HomeLinksOnlyToTheTabsAGroupUses()
-    {
-        HomeGroup Group(bool watches, bool stats, bool games) => new(Guid.NewGuid(), "G", 3, null, [], null, null) { Watches = watches, HasStats = stats, HasGames = games };
-        string[] Tabs(HomeGroup group) => HomePage.TabsOf(group).Select(tab => tab.Tab).ToArray();
-        Assert.Equal(["overview", "events", "votes", "games", "availability"], Tabs(Group(false, false, false)));
-        Assert.Equal(HomePage.GroupTabs.Select(tab => tab.Tab), Tabs(Group(true, true, true)));
     }
 
     [Fact]
     public void DeveloperPageShowsTheRealOpenDotaBudget() =>
-        Assert.Equal(HappyMix.Infrastructure.Stats.GameStatsDirectory.FreeBackgroundCalls, DashboardController.OpenDotaBackgroundCalls);
+        Assert.Equal(HappyMix.Infrastructure.Stats.GameStatsDirectory.FreeBackgroundCalls, HappyMix.Application.Stats.GameStatsLimits.OpenDotaBackgroundCalls);
 }

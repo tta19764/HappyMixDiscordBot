@@ -5,6 +5,7 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Esports;
 using HappyMix.Domain.Esports;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -25,6 +26,7 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
     private static readonly TimeSpan LockedFor = TimeSpan.FromHours(6);
     private static readonly TimeSpan BracketFor = TimeSpan.FromMinutes(10);
     private readonly ConcurrentDictionary<long, (DateTimeOffset Expires, EsportsBracket? Bracket)> brackets = new();
+    private readonly ConcurrentDictionary<long, (DateTimeOffset Expires, IReadOnlyList<EsportsStanding> Table)> tables = new();
     private readonly ConcurrentDictionary<(Esport, long, int), (DateTimeOffset Expires, EsportsTeamHistory History)> teams = new();
     private readonly ConcurrentDictionary<Esport, (DateTimeOffset Expires, IReadOnlyList<(EsportsTournament Tournament, long[] Teams)> List)> tournaments = new();
     /// <summary>Finished CS2 maps by series id: they don't change.</summary>
@@ -234,6 +236,47 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
         brackets[tournament.Id] = (now + BracketFor, bracket);
         return bracket;
     }
+
+    public async Task<IReadOnlyList<(EsportsTournament Tournament, IReadOnlyList<long> Teams)>> GetTournamentsAsync(Esport game, CancellationToken cancellationToken) =>
+        (await TournamentsAsync(game, cancellationToken)).Select(item => (item.Tournament, (IReadOnlyList<long>)item.Teams)).DistinctBy(item => item.Tournament.Id).ToArray();
+
+    public async Task<IReadOnlyList<EsportsStanding>> GetStandingsAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken)
+    {
+        var now = time.GetUtcNow();
+        if (tables.TryGetValue(tournament.Id, out var saved) && saved.Expires > now)
+            return saved.Table;
+        IReadOnlyList<EsportsStanding> table = [];
+        try
+        {
+            using var document = await GetAsync($"tournaments/{tournament.Id}/standings?per_page=100", cancellationToken);
+            table = Standings(document.RootElement);
+        }
+        catch (HttpRequestException error) when (error.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Forbidden)
+        {
+            // The plan or the tournament has no table: it is counted from the series.
+        }
+        if (table.Count == 0)
+        {
+            using var document = await GetAsync($"tournaments/{tournament.Id}/matches?per_page=100", cancellationToken);
+            table = GroupTable.From(Matches(document.RootElement, game).ToArray());
+        }
+        if (tables.Count > 200)
+            tables.Clear();
+        tables[tournament.Id] = (now + BracketFor, table);
+        return table;
+    }
+
+    /// <summary>A group's rows. Rows of playoffs have a place but no wins, and are left out.</summary>
+    internal static IReadOnlyList<EsportsStanding> Standings(JsonElement list) => list.ValueKind != JsonValueKind.Array ? [] : list.EnumerateArray()
+        .Where(row => Long(row, "wins") is not null && row.TryGetProperty("team", out var team) && team.ValueKind == JsonValueKind.Object && Long(team, "id") is not null)
+        .Select(row =>
+        {
+            var team = row.GetProperty("team");
+            int Count(string name) => (int)(Long(row, name) ?? 0);
+            return new EsportsStanding(Count("rank"), new EsportsOpponent(Long(team, "id")!.Value, Text(team, "name") ?? "?", Text(team, "acronym")) { ImageUrl = Text(team, "image_url") },
+                Count("wins"), Count("ties"), Count("losses"), Count("game_wins"), Count("game_losses"));
+        })
+        .OrderBy(row => row.Rank).ToArray();
 
     /// <summary>The bracket's series with the series each follows; null when the answer has none.</summary>
     internal static EsportsBracket? Bracket(JsonElement list, EsportsTournament tournament, Esport game)

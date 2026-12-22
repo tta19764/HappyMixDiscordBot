@@ -1,0 +1,7 @@
+{
+  "name": "happymix-api-client-generator",
+  "private": true,
+  "description": "Generates src/api/generated from openapi.json. Separate because the generator needs TypeScript 6's compiler API, which TypeScript 7 (used by the app) no longer has.",
+  "scripts": { "generate": "openapi-ts -i ../../openapi.json -o ../../src/api/generated -c @hey-api/client-fetch" },
+  "devDependencies": { "@hey-api/openapi-ts": "0.99.0", "typescript": "^6.0.0" }
+}

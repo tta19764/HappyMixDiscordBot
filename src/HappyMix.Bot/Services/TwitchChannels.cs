@@ -1,27 +1,11 @@
+using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Domain.Esports;
 
 namespace HappyMix.Bot.Services;
 
 internal static class TwitchChannels
 {
-    internal static string? GetHandle(string value)
-    {
-        string handle = value.Trim();
-        if (Uri.TryCreate(handle, UriKind.Absolute, out var uri))
-        {
-            if (uri.Scheme != Uri.UriSchemeHttps ||
-                (uri.Host != "twitch.tv" && uri.Host != "www.twitch.tv") ||
-                uri.UserInfo.Length != 0 || !uri.IsDefaultPort)
-                return null;
-
-            handle = uri.AbsolutePath.Trim('/');
-        }
-
-        return handle.Length is > 0 and <= 25 &&
-            handle.All(character => char.IsAsciiLetterOrDigit(character) || character == '_')
-            ? handle.ToLowerInvariant()
-            : null;
-    }
+    internal static string? GetHandle(string value) => TwitchHandles.Parse(value);
 
     internal static string Format(EsportsMatch match, IReadOnlyList<string> preferredChannels, string language = "en")
     {

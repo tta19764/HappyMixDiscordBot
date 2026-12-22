@@ -7,118 +7,45 @@
     <value>2.0</value>
   </resheader>
     <data name="Coins_Title" xml:space="preserve"><value>Монеты</value></data>
-<data name="Coins_Lead" xml:space="preserve"><value>Зарабатывайте монеты за время в голосовых и за сообщения, арендуйте роли в магазине и ставьте на киберспортивные матчи.</value></data>
 <data name="Coins_Off" xml:space="preserve"><value>Монеты на этом сервере выключены.</value></data>
-<data name="Coins_TurnOn" xml:space="preserve"><value>Включите их в Настройках → Монеты.</value></data>
-<data name="Coins_Balance" xml:space="preserve"><value>Ваши монеты</value></data>
-<data name="Coins_HowToEarn" xml:space="preserve"><value>{0} за час в голосовом с включённым микрофоном, {1} за сообщение (до {2} сообщений в день).</value></data>
 <data name="Coins_Tab_overview" xml:space="preserve"><value>История</value></data>
 <data name="Coins_Tab_shop" xml:space="preserve"><value>Магазин</value></data>
 <data name="Coins_Tab_board" xml:space="preserve"><value>Рейтинг</value></data>
 <data name="Coins_Tab_bets" xml:space="preserve"><value>Ставки</value></data>
 <data name="Coins_Tab_penalties" xml:space="preserve"><value>Штрафы</value></data>
-<data name="Coins_HistoryTitle" xml:space="preserve"><value>Ваши монеты: все изменения</value></data>
-<data name="Coins_HistoryNone" xml:space="preserve"><value>Пока ничего. Монеты начисляются за время в голосовых и за сообщения.</value></data>
 <data name="Coins_Kind_activity" xml:space="preserve"><value>Активность</value></data>
-<data name="Coins_Kind_rent" xml:space="preserve"><value>Аренда роли</value></data>
 <data name="Coins_Kind_penalty" xml:space="preserve"><value>Штраф</value></data>
 <data name="Coins_Kind_bet" xml:space="preserve"><value>Ставка</value></data>
-<data name="Coins_Kind_bet-win" xml:space="preserve"><value>Выигранная ставка</value></data>
-<data name="Coins_Kind_bet-refund" xml:space="preserve"><value>Возврат монет</value></data>
-<data name="Coins_ShopTitle" xml:space="preserve"><value>Аренда роли</value></data>
-<data name="Coins_ShopLead" xml:space="preserve"><value>Арендованная роль стоит свою цену каждый час: первый час — сразу, дальше каждый час, пока вы не остановите аренду или не закончатся монеты.</value></data>
-<data name="Coins_ShopEmpty" xml:space="preserve"><value>Магазин пуст: администраторы добавляют роли в Настройках → Монеты.</value></data>
-<data name="Coins_PerHour" xml:space="preserve"><value>{0} монет в час</value></data>
 <data name="Coins_Rent" xml:space="preserve"><value>Арендовать</value></data>
 <data name="Coins_Renting" xml:space="preserve"><value>Арендовано</value></data>
-<data name="Coins_RentedSince" xml:space="preserve"><value>С {0} · оплачено до {1} · {2} в час</value></data>
 <data name="Coins_Stop" xml:space="preserve"><value>Остановить</value></data>
-<data name="Coins_Rented" xml:space="preserve"><value>Вы арендуете {0}. Роль стоит свою цену каждый час, пока вы её не остановите.</value></data>
-<data name="Coins_Stopped" xml:space="preserve"><value>Аренда остановлена, роль снята.</value></data>
 <data name="Coins_CantGive" xml:space="preserve"><value>HappyMix не может выдать эту роль: нужно право «Управлять ролями», а роль должна быть ниже роли HappyMix.</value></data>
-<data name="Coins_CantGiveShort" xml:space="preserve"><value>Нельзя выдать</value></data>
-<data name="Coins_BoardTitle" xml:space="preserve"><value>Больше всего монет</value></data>
-<data name="Coins_BoardWeek" xml:space="preserve"><value>Заработано за 7 дней</value></data>
 <data name="Coins_BoardAll" xml:space="preserve"><value>Баланс</value></data>
-<data name="Coins_BoardEmpty" xml:space="preserve"><value>Пока ни у кого нет монет.</value></data>
-<data name="Coins_BetsTitle" xml:space="preserve"><value>Ваши ставки</value></data>
-<data name="Coins_BetsLead" xml:space="preserve"><value>Ставьте на матчи киберспортивной недели сервера. Всё поставленное на матч делят поставившие на победителя пропорционально ставкам; если на одну из сторон никто не ставил, всем возвращаются монеты.</value></data>
-<data name="Coins_BetsLink" xml:space="preserve"><value>К киберспорту</value></data>
-<data name="Coins_BetsNone" xml:space="preserve"><value>Ставок пока нет.</value></data>
-<data name="Coins_BetOpen" xml:space="preserve"><value>Ждёт результата</value></data>
-<data name="Coins_BetWon" xml:space="preserve"><value>Выигрыш {0}</value></data>
 <data name="Coins_BetLost" xml:space="preserve"><value>Проиграно</value></data>
-<data name="Coins_BetRefunded" xml:space="preserve"><value>Монеты возвращены</value></data>
-<data name="Coins_BetOn" xml:space="preserve"><value>{0} на {1}</value></data>
-<data name="Coins_Pools" xml:space="preserve"><value>{0}: {1} · {2}: {3}</value></data>
 <data name="Coins_BetTeam" xml:space="preserve"><value>Команда</value></data>
 <data name="Coins_BetAmount" xml:space="preserve"><value>Монеты</value></data>
 <data name="Coins_BetPlace" xml:space="preserve"><value>Поставить</value></data>
-<data name="Coins_BetPlaced" xml:space="preserve"><value>Вы поставили {0} на {1}.</value></data>
 <data name="Coins_BetsClosed" xml:space="preserve"><value>Ставки на этот матч закрыты.</value></data>
-<data name="Coins_PenaltyTitle" xml:space="preserve"><value>Выписать штраф</value></data>
-<data name="Coins_PenaltyLead" xml:space="preserve"><value>Монеты списываются (баланс может стать отрицательным), а штраф публикуется в канале штрафов.</value></data>
-<data name="Coins_PenaltyNoChannel" xml:space="preserve"><value>Монеты списываются (баланс может стать отрицательным). Канал штрафов не выбран, поэтому ничего не публикуется.</value></data>
-<data name="Coins_SettingsLink" xml:space="preserve"><value>Настройки монет</value></data>
 <data name="Coins_PenaltyMember" xml:space="preserve"><value>Участник</value></data>
 <data name="Coins_PickMember" xml:space="preserve"><value>Выберите участника</value></data>
-<data name="Coins_PenaltyAmount" xml:space="preserve"><value>Сколько монет списать</value></data>
 <data name="Coins_PenaltyReason" xml:space="preserve"><value>Причина</value></data>
-<data name="Coins_PenaltyApply" xml:space="preserve"><value>Выписать штраф</value></data>
-<data name="Coins_PenaltiesRecent" xml:space="preserve"><value>Последние штрафы</value></data>
-<data name="Coins_PenaltiesNone" xml:space="preserve"><value>Штрафов пока не было.</value></data>
-<data name="Coins_PenaltyBy" xml:space="preserve"><value>выдал {0}, {1}</value></data>
-<data name="Coins_PenaltyPosted" xml:space="preserve"><value>{0} получает штраф {1} монет; он опубликован в канале штрафов.</value></data>
-<data name="Coins_PenaltyNotPosted" xml:space="preserve"><value>{0} получает штраф {1} монет. Он не опубликован: выберите канал штрафов, в который HappyMix может писать.</value></data>
 <data name="Coins_PenaltyPostTitle" xml:space="preserve"><value>Штраф</value></data>
 <data name="Coins_PenaltyPost" xml:space="preserve"><value>{0} теряет **{1}** монет.
 Причина: {2}</value></data>
 <data name="Coins_PenaltyPostFooter" xml:space="preserve"><value>Баланс теперь: {0}</value></data>
 <data name="Coins_SettingsTitle" xml:space="preserve"><value>Монеты</value></data>
-<data name="Coins_SettingsLead" xml:space="preserve"><value>Что зарабатывают участники и где публикуются штрафы.</value></data>
-<data name="Coins_Enabled" xml:space="preserve"><value>Монеты включены</value></data>
-<data name="Coins_EnabledHelp" xml:space="preserve"><value>Участники зарабатывают монеты, могут арендовать роли и ставить. Боты и временные участники ничего не зарабатывают.</value></data>
-<data name="Coins_VoicePerHour" xml:space="preserve"><value>Монет за час в голосовом</value></data>
-<data name="Coins_VoicePerHourHelp" xml:space="preserve"><value>Считается поминутно, с включённым микрофоном; AFK-канал не считается.</value></data>
-<data name="Coins_PerMessage" xml:space="preserve"><value>Монет за сообщение</value></data>
-<data name="Coins_MessagesPerDay" xml:space="preserve"><value>Оплачиваемых сообщений в день</value></data>
-<data name="Coins_MessagesPerDayHelp" xml:space="preserve"><value>Сообщения сверх этого числа в тот день ничего не дают, так что спам не окупается.</value></data>
-<data name="Coins_PenaltyChannel" xml:space="preserve"><value>Канал штрафов</value></data>
-<data name="Coins_PenaltyChannelNone" xml:space="preserve"><value>Не публиковать штрафы</value></data>
-<data name="Coins_PenaltyChannelHelp" xml:space="preserve"><value>Каждый штраф публикуется здесь с участником, причиной и суммой.</value></data>
-<data name="Coins_SettingsSaved" xml:space="preserve"><value>Настройки монет сохранены.</value></data>
-<data name="Coins_ShopRoles" xml:space="preserve"><value>Роли в магазине</value></data>
-<data name="Coins_ShopRolesLead" xml:space="preserve"><value>Роли, которые участники могут арендовать почасово. Если убрать роль из магазина, аренды закончатся со следующим часом.</value></data>
-<data name="Coins_NoManageRoles" xml:space="preserve"><value>У HappyMix нет права «Управлять ролями», поэтому он не может выдавать арендованные роли.</value></data>
-<data name="Coins_PricePerHour" xml:space="preserve"><value>Цена в час</value></data>
 <data name="Coins_RemoveFromShop" xml:space="preserve"><value>Убрать</value></data>
 <data name="Coins_AddRole" xml:space="preserve"><value>Роль</value></data>
 <data name="Coins_PickRole" xml:space="preserve"><value>Выберите роль</value></data>
-<data name="Coins_AddRoleHelp" xml:space="preserve"><value>Выдавать можно только роли ниже роли HappyMix.</value></data>
-<data name="Coins_AddToShop" xml:space="preserve"><value>Добавить в магазин</value></data>
-<data name="Coins_ShopSaved" xml:space="preserve"><value>{0} теперь в магазине.</value></data>
-<data name="Coins_ShopRemoved" xml:space="preserve"><value>{0} убрана из магазина.</value></data>
 <data name="Coins_Err_TooPoor" xml:space="preserve"><value>У вас недостаточно монет.</value></data>
 <data name="Coins_Err_NotInShop" xml:space="preserve"><value>Этой роли нет в магазине.</value></data>
 <data name="Coins_Err_AlreadyRented" xml:space="preserve"><value>Вы уже арендуете эту роль.</value></data>
 <data name="Coins_Err_NoRental" xml:space="preserve"><value>Эта аренда уже закончилась.</value></data>
 <data name="Coins_Err_BadAmount" xml:space="preserve"><value>Введите количество монет больше нуля.</value></data>
 <data name="Coins_Err_NoReason" xml:space="preserve"><value>Напишите причину штрафа.</value></data>
-<data name="Coins_PenaltyCapped" xml:space="preserve"><value>У них было меньше {0}, поэтому снято {1}, и теперь их баланс 0.</value></data>
-<data name="Coins_Kind_adjust" xml:space="preserve"><value>Баланс установлен на 0</value></data>
-<data name="Coins_PoolsOdds" xml:space="preserve"><value>{0}: {1} ({2}) · {3}: {4} ({5})</value></data>
-<data name="Coins_BetOnOdds" xml:space="preserve"><value>{0} на {1} · {2}</value></data>
-<data name="Coins_OddsHelp" xml:space="preserve"><value>Коэффициент (×) показывает, сколько вернёт каждая монета, если эта команда выиграет: всё поставленное на серию, делённое на поставленное на команду. Он меняется, когда люди делают ставки.</value></data>
 <data name="Coins_Kind_vote" xml:space="preserve"><value>Дополнительные голоса</value></data>
 <data name="Coins_AppealButton" xml:space="preserve"><value>Обжаловать</value></data>
-<data name="Coins_AppealHelp" xml:space="preserve"><value>Администраторы (не вы и не тот, кто дал штраф) голосуют в течение суток. Несправедливый: вам возвращают монеты, а тот, кто дал штраф, теряет столько же. Справедливый: вы теряете столько же ещё раз. Ничья ничего не меняет.</value></data>
-<data name="Coins_AppealConfirm" xml:space="preserve"><value>Обжаловать этот штраф? Если администраторы решат, что он справедливый, вы потеряете ещё {0} монет.</value></data>
-<data name="Coins_Appealed" xml:space="preserve"><value>Жалоба отправлена: администраторы проголосуют по штрафу на {0} монет в течение суток.</value></data>
-<data name="Coins_Appeal_Open" xml:space="preserve"><value>Жалоба: голосование</value></data>
-<data name="Coins_Appeal_Overturned" xml:space="preserve"><value>Жалоба: штраф несправедливый</value></data>
-<data name="Coins_Appeal_Upheld" xml:space="preserve"><value>Жалоба: штраф справедливый</value></data>
-<data name="Coins_Appeal_Split" xml:space="preserve"><value>Жалоба: голоса разделились</value></data>
-<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Обжаловать можно только свои штрафы от администратора, в течение 7 дней.</value></data>
+<data name="Coins_AppealNotAllowed" xml:space="preserve"><value>Обжаловать можно только свои штрафы от администратора и только в течение ограниченного времени.</value></data>
 <data name="Coins_AppealTwice" xml:space="preserve"><value>Этот штраф уже обжалован.</value></data>
 <data name="Coins_AppealNoAdmins" xml:space="preserve"><value>Нет другого администратора, который решил бы жалобу.</value></data>
 <data name="Coins_AppealQuestion" xml:space="preserve"><value>Жалоба: справедлив ли штраф на {1} монет, который {2} дал(а) {0}? Причина: {3}</value></data>
@@ -133,6 +60,5 @@
 <data name="Coins_AppealVotes" xml:space="preserve"><value>Справедливый: {0} · Несправедливый: {1}</value></data>
 <data name="Coins_AppealUpheldNote" xml:space="preserve"><value>Необоснованная жалоба: {0}</value></data>
 <data name="Coins_AppealOverturnedNote" xml:space="preserve"><value>Несправедливый штраф, отменённый по жалобе: {0}</value></data>
-<data name="Coins_Kind_appeal-refund" xml:space="preserve"><value>Штраф возвращён</value></data>
 <data name="Coins_Kind_sound" xml:space="preserve"><value>Саундпад</value></data>
 </root>

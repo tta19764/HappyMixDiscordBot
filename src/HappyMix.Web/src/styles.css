@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/cyrillic-400.css";
+@import "./themes.css";
+@import "./looks/looks.css";
+
+@theme inline {
+  --color-bg: var(--hm-bg);
+  --color-surface: var(--hm-surface);
+  --color-surface-2: var(--hm-surface-2);
+  --color-sunken: var(--hm-sunken);
+  --color-border: var(--hm-border);
+  --color-border-strong: var(--hm-border-strong);
+  --color-text: var(--hm-text);
+  --color-text-muted: var(--hm-text-muted);
+  --color-text-subtle: var(--hm-text-subtle);
+  --color-brand: var(--hm-brand);
+  --color-brand-hover: var(--hm-brand-hover);
+  --color-brand-ink: var(--hm-brand-ink);
+  --color-mint: var(--hm-mint);
+  --color-mint-fill: var(--hm-mint-fill);
+  --color-mint-ink: var(--hm-mint-ink);
+  --color-mint-tint: var(--hm-mint-tint);
+  --color-danger: var(--hm-danger);
+  --color-danger-line: var(--hm-danger-line);
+  --color-danger-tint: var(--hm-danger-tint);
+  --color-warn: var(--hm-warn);
+  --color-warn-tint: var(--hm-warn-tint);
+  --color-inherit: var(--hm-inherit);
+  --color-inherit-tint: var(--hm-inherit-tint);
+  --color-focus: var(--hm-focus);
+  --color-hover: var(--hm-hover);
+  --color-border-hover: var(--hm-border-hover);
+  --color-overlay: var(--hm-overlay);
+  --color-side: var(--hm-side);
+  --color-side-ink: var(--hm-side-ink);
+  --color-side-muted: var(--hm-side-muted);
+  --color-side-line: var(--hm-side-line);
+  --color-side-hover: var(--hm-side-hover);
+  --color-side-active: var(--hm-side-active);
+  --color-side-count: var(--hm-side-count);
+  --color-c-sky: var(--hm-c-sky);
+  --color-c-pink: var(--hm-c-pink);
+  --color-c-amber: var(--hm-c-amber);
+  --color-c-coral: var(--hm-c-coral);
+  --color-c-mint: var(--hm-c-mint);
+  --color-c-violet: var(--hm-c-violet);
+  --color-c-slate: var(--hm-c-slate);
+
+  --font-sans: "IBM Plex Sans Variable", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.5rem;
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --shadow-float: var(--hm-shadow);
+}
+
+@layer base {
+  /* Controls that are scrolled to stop above the phone's bottom bar. */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+  html {
+    scrollbar-color: var(--hm-border-strong) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text;
+    min-height: 100dvh;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  [role="option"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hm-focus);
+    outline-offset: 2px;
+  }
+
+  /* The menu can be dark in a light scheme. */
+  .bg-side :focus-visible {
+    outline-color: var(--hm-side-ink);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hours someone may be free: stripes of the text colour. */
+@utility hatched {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 6px);
+}
+
+/* The 23 lines between the hours of a day drawn as a bar. */
+@utility hour-lines {
+  background-image: linear-gradient(90deg, var(--hm-surface) 1px, transparent 1px);
+  background-size: calc(100% / 24) 100%;
+}
+
+/*
+ * Icon movement: each part of an icon has a class naming how it moves. It plays once when the whole item (.icon-host, or
+ * the icon itself) is hovered or focused with the keyboard, and never with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .icon-host:is(:hover, :focus-visible) .icon [class^="i-"],
+  .icon-host:has(:focus-visible) > .icon [class^="i-"] {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+    animation-fill-mode: backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .icon-host:is(:hover, :focus-visible) .icon .i-pop {
+    animation-name: i-pop;
+    animation-duration: 240ms;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-lift {
+    animation-name: i-lift;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-bob {
+    animation-name: i-lift;
+    animation-duration: 310ms;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-tilt {
+    animation-name: i-tilt;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-ring {
+    animation-name: i-ring;
+    transform-origin: top;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-grow {
+    animation-name: i-grow;
+    animation-duration: 310ms;
+    transform-origin: bottom;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-wave {
+    animation-name: i-wave;
+    transform-origin: left;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-turn {
+    animation-name: i-turn;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-slide-right {
+    animation-name: i-slide-right;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-slide-left {
+    animation-name: i-slide-left;
+  }
+  .icon-host:is(:hover, :focus-visible) .icon .i-draw {
+    animation-name: i-draw;
+    stroke-dasharray: 1;
+  }
+}
+
+/* A check that shows only while the calendar's pins lift. */
+.i-check {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon-host:is(:hover, :focus-visible) .icon .i-check {
+    animation: i-draw 450ms ease-out;
+    opacity: 1;
+    stroke-dasharray: 1;
+  }
+}
+
+/* A grenade's way over the map. */
+@keyframes throw-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .throw-in {
+    animation: throw-in 250ms ease-out;
+  }
+}
+
+@keyframes i-pop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  70% {
+    scale: 1.12;
+    opacity: 1;
+  }
+}
+@keyframes i-lift {
+  40% {
+    translate: 0 -2.5px;
+  }
+}
+@keyframes i-tilt {
+  30% {
+    rotate: -14deg;
+  }
+  65% {
+    rotate: 10deg;
+  }
+}
+@keyframes i-ring {
+  20% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -11deg;
+  }
+  70% {
+    rotate: 6deg;
+  }
+}
+@keyframes i-grow {
+  0% {
+    scale: 1 0;
+  }
+}
+@keyframes i-wave {
+  30% {
+    transform: skewY(-9deg) scaleX(0.94);
+  }
+  65% {
+    transform: skewY(6deg);
+  }
+}
+@keyframes i-turn {
+  50% {
+    scale: 0.1 1;
+  }
+}
+@keyframes i-slide-right {
+  45% {
+    translate: 4px 0;
+  }
+}
+@keyframes i-slide-left {
+  45% {
+    translate: -4px 0;
+  }
+}
+@keyframes i-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Bars grow to their value once, when they appear. */
+.bar-in {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar-in {
+    animation: bar-in 250ms ease-out;
+    transition: width 250ms ease-out;
+  }
+
+  .sound-bar {
+    animation: sound-bar 700ms ease-in-out infinite alternate;
+  }
+
+  .page-in {
+    animation: page-in 120ms ease-out;
+  }
+
+  .sheet-in {
+    animation: sheet-in 180ms ease-out;
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sound-bar {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: var(--from-x, 0) var(--from-y, 12px);
+  }
+}

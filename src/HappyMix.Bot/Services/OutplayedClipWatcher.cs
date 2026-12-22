@@ -4,6 +4,7 @@ using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Clips;
+using HappyMix.Application.Settings;
 using MediatR;
 using Microsoft.Extensions.Options;
 
@@ -11,9 +12,6 @@ namespace HappyMix.Bot.Services;
 
 /// <summary>A text channel a clip can be posted in.</summary>
 public sealed record ClipChannel(ulong Id, string Name);
-
-/// <summary>How posting a clip in a channel went.</summary>
-public enum ClipRepost { Posted, NotAllowed, TooSoon, Failed }
 
 /// <summary>
 /// Puts Outplayed clip links posted in any text channel or thread into the clip library, takes them out when the
@@ -25,9 +23,6 @@ public sealed partial class OutplayedClipWatcher(DiscordSocketClient discord, IS
 {
     /// <summary>Messages read back per channel by a scan.</summary>
     public const int ScanDepth = 1000;
-
-    /// <summary>The same clip goes to the same channel at most once in this time.</summary>
-    public static readonly TimeSpan RepostGap = TimeSpan.FromMinutes(10);
 
     private readonly ConcurrentDictionary<ulong, bool> scanning = new();
     private readonly ConcurrentDictionary<(ulong Guild, string Clip, ulong Channel), DateTimeOffset> reposts = new();
@@ -194,8 +189,11 @@ public sealed partial class OutplayedClipWatcher(DiscordSocketClient discord, IS
             || channel is SocketThreadChannel || !CanPost(guild, channel, member))
             return ClipRepost.NotAllowed;
         var now = DateTimeOffset.UtcNow;
+        await using var scope = scopes.CreateAsyncScope();
+        var rules = (await scope.ServiceProvider.GetRequiredService<ISender>().Send(new GetServerRulesQuery(clip.GuildId))).Value;
+        var gap = TimeSpan.FromMinutes(rules.ClipRepostMinutes);
         foreach (var (old, at) in reposts)
-            if (now - at >= RepostGap)
+            if (old.Guild == clip.GuildId && now - at >= gap)
                 reposts.TryRemove(old, out _);
         var key = (clip.GuildId, clip.ClipId, channelId);
         if (!reposts.TryAdd(key, now))

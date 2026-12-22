@@ -1,0 +1,110 @@
+import { expect, test } from '@playwright/test';
+import { app, fits, signIn } from './helpers';
+
+test('every game opens from the games page', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games`);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Dota 2',
+    'Counter-Strike 2',
+    'League of Legends',
+    'Phasmophobia',
+  ]);
+  // Posting the meta is for administrators.
+  await expect(page.getByRole('link', { name: 'Posting in Discord' })).toHaveCount(0);
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('link', { name: 'Champion mastery' }).click();
+  await expect(page.getByRole('heading', { name: 'League of Legends', level: 1 })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+});
+
+test('the server’s stats and the hero meta', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/dota-2`);
+  await expect(page.getByRole('heading', { name: 'Latest matches' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('link', { name: 'Hero meta' }).click();
+  const heroes = page.getByRole('main').getByRole('listitem').filter({ hasText: 'games' });
+  await expect(heroes.first()).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Find a hero' }).fill('no such hero');
+  await expect(page.getByText('No heroes fit')).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Find a hero' }).fill('');
+  await page.getByRole('button', { name: '1 · Carry' }).click();
+  await expect(page.getByRole('button', { name: '1 · Carry' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(heroes.first()).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('link', { name: 'Posting in Discord' }).click();
+  await page.getByRole('button', { name: /^Every day/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Not before' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+});
+
+test('evidence leaves the ghosts that fit', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/phasmophobia`);
+  await page.getByRole('button', { name: 'Ghost Orb: Found' }).click();
+  await page.getByRole('button', { name: 'Ghost Writing: Found' }).click();
+  await page.getByRole('button', { name: 'Freezing Temperatures: Found' }).click();
+  await expect(page.getByRole('status')).toContainText('Still possible: 1 of');
+  await expect(page.getByRole('heading', { name: 'Revenant' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cross out Revenant' }).click();
+  await expect(page.getByText('No ghost fits', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Bring back' }).click();
+  await page.getByRole('button', { name: 'Details: Revenant' }).click();
+  await expect(page.getByRole('dialog').getByText('Strength')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.getByRole('heading', { name: 'Banshee' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('link', { name: 'Maps' }).click();
+  await expect(page.getByRole('heading', { name: 'Cursed possessions' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+});
+
+test('lineups open from the map and can be watched', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/cs2/lineups?map=mirage`);
+  const main = page.getByRole('main');
+  await main.getByRole('button', { name: 'Window 1' }).click();
+  await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await main.getByRole('button', { name: 'Watch: Window' }).click();
+  await expect(page.getByRole('dialog', { name: 'Window' }).getByTitle('Window')).toBeVisible();
+  await page.keyboard.press('Escape');
+  // The channels are for administrators.
+  await expect(main.getByRole('link', { name: 'Map channels' })).toHaveCount(0);
+});
+
+test('a position is drawn on the map and removed', async ({ page, isMobile }) => {
+  const name = `Test spot ${isMobile ? 'phone' : 'desktop'}`;
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
+  const main = page.getByRole('main');
+  await main.getByRole('button', { name: 'New position' }).click();
+  await main.getByRole('textbox', { name: 'English' }).fill(name);
+  const map = main.getByRole('img', { name: 'Mirage' });
+  // Not under the bars of the phone.
+  await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
+  const box = await map.boundingBox();
+  if (!box) throw new Error('The map has no size');
+  const press = (x: number, y: number) => page.mouse.click(box.x + box.width * x, box.y + box.height * y);
+  await press(0.85, 0.05);
+  await press(0.95, 0.05);
+  await expect(main.getByText('A shape needs at least 3 dots.')).toBeVisible();
+  await press(0.95, 0.15);
+  await expect(main.getByText('Drawn on the map.')).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await main.getByRole('button', { name: 'Save' }).click();
+  await main.getByRole('button', { name: `${name} On the map` }).click();
+  await main.getByRole('button', { name: 'Remove', exact: true }).last().click();
+  await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: 'Remove' }).click();
+  await expect(main.getByRole('button', { name: `${name} On the map` })).toHaveCount(0);
+});
+
+test('map channels are guessed until they are saved', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/channels`);
+  await expect(page.getByRole('combobox', { name: 'Mirage' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Older messages' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+});

@@ -20,6 +20,35 @@ public sealed class GameStatsTests
     private const string KaiSteam = "76561198000000001", MiraSteam = "76561198000000002";
 
     [Fact]
+    public async Task ThePreviewAnswersForOpenDota()
+    {
+        using var directory = new GameStatsDirectory(new PreviewClients(), new Microsoft.Extensions.Configuration.ConfigurationManager(),
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<GameStatsDirectory>.Instance);
+        var none = new HashSet<string>();
+        var first = await directory.GetMatchesAsync(1, StatsGame.Dota2, "76561198000100000", none, CancellationToken.None);
+        var second = await directory.GetMatchesAsync(2, StatsGame.Dota2, "76561198000100001", none, CancellationToken.None);
+        string shared = first.Profile!.Select(match => match.MatchId).Intersect(second.Profile!.Select(match => match.MatchId)).First();
+        var whole = (await directory.GetMatchDetailAsync(StatsGame.Dota2, shared, CancellationToken.None)).Profile!;
+        Assert.Equal(10, whole.Players.Select(player => player.Pick).Distinct().Count());
+        Assert.Contains(first.Profile!.Single(match => match.MatchId == shared).Pick, whole.Players.Select(player => player.Pick));
+
+        var card = (await directory.GetDotaAsync("76561198000100000", CancellationToken.None)).Profile!;
+        Assert.Equal((62, 3), (card.RankTier, card.TopHeroes.Count));
+        Assert.Equal(StatsStatus.NoPublicData, (await directory.GetDotaAsync("76561198000199003", CancellationToken.None)).Status);
+    }
+
+    /// <summary>Without a network behind it, so the hero list is the preview's own.</summary>
+    private sealed class PreviewClients : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(new HappyMix.Bot.Preview.PreviewOpenDota { InnerHandler = new Offline() });
+
+        private sealed class Offline : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => throw new HttpRequestException("offline");
+        }
+    }
+
+    [Fact]
     public void OpenDotaAnswersBecomeACard()
     {
         using var player = JsonDocument.Parse("""

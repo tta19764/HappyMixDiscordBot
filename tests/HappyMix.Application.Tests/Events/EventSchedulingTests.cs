@@ -352,6 +352,22 @@ public sealed class EventSchedulingTests
     private static CreateEventCommand Create(ulong organizer) => new(Guild, organizer, Guid.NewGuid(), null, [Kai],
         "Thursday scrims", "Bring a mic", Thursday, "20:00", "23:00", Kyiv, "UTC", EventRecurrence.Once, [], null);
 
+    [Fact]
+    public async Task AServerChoosesHowManyPeopleAreInvitedAndHowEarly()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        await fixture.RulesAsync(new ServerRules(Guild, InviteDays: 1, MaxInvitees: 2));
+        Assert.True((await fixture.Sender.Send(Create(Organizer) with { RequestId = Guid.NewGuid(), Invitees = [Kai, Mira, Taro] })).IsFailure);
+
+        // The event is two days away: nobody is invited until the day before.
+        Assert.True((await fixture.Sender.Send(Create(Organizer) with { Invitees = [Kai, Mira] })).IsSuccess);
+        await fixture.Sender.Send(new DispatchEventMessagesCommand(100));
+        Assert.Empty(fixture.Notifier.Sent);
+        fixture.Clock.Advance(TimeSpan.FromDays(1.5));
+        await fixture.Sender.Send(new DispatchEventMessagesCommand(100));
+        Assert.Equal(2, fixture.Notifier.Sent.Count(item => item.Kind == EventNotificationKind.Invite));
+    }
+
     private sealed class Fixture : IDisposable
     {
         private SqliteTestDatabase database = null!;
@@ -369,12 +385,15 @@ public sealed class EventSchedulingTests
                 .AddSingleton(storage.GetRequiredService<IGuildSettingsStore>())
                 .AddSingleton(storage.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton(storage.GetRequiredService<IEventStore>())
+                .AddSingleton(storage.GetRequiredService<IServerRulesStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<IEventNotifier>(fixture.Notifier)
                 .AddSingleton<IGroupRoleGateway, NoRoles>()
                 .AddApplication().BuildServiceProvider();
             return fixture;
         }
+
+        public Task RulesAsync(ServerRules rules) => database.Services.GetRequiredService<IServerRulesStore>().SaveAsync(rules);
 
         public async Task<Guid> GroupAsync(ulong organizer, ulong[] members)
         {

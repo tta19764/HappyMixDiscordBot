@@ -7,146 +7,36 @@
     <value>2.0</value>
   </resheader>
 <data name="Inv_Title" xml:space="preserve"><value>Inventory</value></data>
-<data name="Inv_TitleOf" xml:space="preserve"><value>{0}’s inventory</value></data>
-<data name="Inv_Lead" xml:space="preserve"><value>What your CS2 and Dota 2 items are worth on the Steam Community Market, day by day, plus price alerts.</value></data>
-<data name="Inv_BackToMine" xml:space="preserve"><value>Back to my inventory</value></data>
-<data name="Inv_NoSteamTitle" xml:space="preserve"><value>No Steam account linked</value></data>
-<data name="Inv_NoSteam" xml:space="preserve"><value>Link your Steam account on My games and sign in through Steam to prove it’s yours. Then your public CS2 and Dota 2 inventory is counted here.</value></data>
-<data name="Inv_NoSteamOther" xml:space="preserve"><value>This member has no Steam account linked.</value></data>
-<data name="Inv_LinkSteam" xml:space="preserve"><value>Link Steam</value></data>
-<data name="Inv_ValueTitle" xml:space="preserve"><value>Inventory value</value></data>
-<data name="Inv_Total" xml:space="preserve"><value>Total value</value></data>
-<data name="Inv_TotalOf" xml:space="preserve"><value>{0}’s total</value></data>
 <data name="Inv_Day" xml:space="preserve"><value>day</value></data>
 <data name="Inv_Week" xml:space="preserve"><value>week</value></data>
 <data name="Inv_Month" xml:space="preserve"><value>month</value></data>
 <data name="Inv_ItemCount" xml:space="preserve"><value>{0} items</value></data>
-<data name="Inv_Unpriced" xml:space="preserve"><value>{0} items have no price yet. Prices are fetched slowly to stay within Steam’s limits, so the total grows over the next hours.</value></data>
-<data name="Inv_HistoryTitle" xml:space="preserve"><value>Value over time</value></data>
-<data name="Inv_HistoryEmpty" xml:space="preserve"><value>The value is saved once a day after the first inventory check. Come back tomorrow for the chart.</value></data>
 <data name="Inv_Today" xml:space="preserve"><value>Today</value></data>
 <data name="Inv_ItemsTitle" xml:space="preserve"><value>Items</value></data>
 <data name="Inv_All" xml:space="preserve"><value>All</value></data>
-<data name="Inv_ItemsEmpty" xml:space="preserve"><value>No items found. The inventory may be empty, private or not checked yet.</value></data>
-<data name="Inv_Each" xml:space="preserve"><value>{0} each</value></data>
-<data name="Inv_NoPriceYet" xml:space="preserve"><value>No price yet</value></data>
-<data name="Inv_NotSellable" xml:space="preserve"><value>Not sellable</value></data>
-<data name="Inv_NoListing" xml:space="preserve"><value>No listings</value></data>
-<data name="Inv_PriceNote" xml:space="preserve"><value>Prices are the lowest Steam Community Market listing, read in US dollars and refreshed about once a day. Items that can’t be sold on the market count as 0.</value></data>
 <data name="Inv_AccountsTitle" xml:space="preserve"><value>Steam accounts</value></data>
-<data name="Inv_Unverified" xml:space="preserve"><value>not counted: sign in through Steam on My games to prove it’s yours</value></data>
-<data name="Inv_ScanWaiting" xml:space="preserve"><value>waiting for the first check</value></data>
-<data name="Inv_ScanPrivate" xml:space="preserve"><value>inventory is private</value></data>
-<data name="Inv_ScanFailed" xml:space="preserve"><value>Steam didn’t answer; trying again soon</value></data>
-<data name="Inv_ScanOk" xml:space="preserve"><value>{0} items, checked {1}</value></data>
-<data name="Inv_ScanHelp" xml:space="preserve"><value>Inventories are checked every 12 hours. Set your Steam inventory to Public in Steam’s privacy settings so it can be read.</value></data>
 <data name="Inv_AlertsTitle" xml:space="preserve"><value>Price alerts</value></data>
-<data name="Inv_AlertsLead" xml:space="preserve"><value>Pick any Steam Market item and a target price in your currency. HappyMix sends you a Discord DM with the item’s picture when it sells for that or less, once each time it drops.</value></data>
-<data name="Inv_AlertsEmpty" xml:space="preserve"><value>No price alerts yet. Add one below, or with the bell next to an item.</value></data>
-<data name="Inv_AlertTarget" xml:space="preserve"><value>target {0}</value></data>
-<data name="Inv_AlertSent" xml:space="preserve"><value>told {0}</value></data>
 <data name="Inv_AlertRemove" xml:space="preserve"><value>Remove</value></data>
 <data name="Inv_WatchGame" xml:space="preserve"><value>Game</value></data>
-<data name="Inv_WatchName" xml:space="preserve"><value>Item’s market name</value></data>
-<data name="Inv_WatchTarget" xml:space="preserve"><value>Target price, {0}</value></data>
-<data name="Inv_WatchAdd" xml:space="preserve"><value>Add alert</value></data>
-<data name="Inv_WatchHelp" xml:space="preserve"><value>Use the exact English name from the item’s Steam Market page. Prices of watched items are checked about every hour. Up to {0} alerts.</value></data>
-<data name="Inv_WatchSaved" xml:space="preserve"><value>Price alert saved</value></data>
-<data name="Inv_WatchRemoved" xml:space="preserve"><value>Price alert removed</value></data>
 <data name="Inv_WatchBadName" xml:space="preserve"><value>Type the item’s Steam Market name and pick its game.</value></data>
 <data name="Inv_WatchBadTarget" xml:space="preserve"><value>Type a target price above $0, like 12.50.</value></data>
 <data name="Inv_WatchTooMany" xml:space="preserve"><value>You have the most price alerts already. Remove one first.</value></data>
-<data name="Inv_ShareTitle" xml:space="preserve"><value>Who sees your value</value></data>
-<data name="Inv_Share" xml:space="preserve"><value>Show my inventory value to this server’s members</value></data>
-<data name="Inv_ShareHelp" xml:space="preserve"><value>Off: only you see it. On: members see your value, items and chart, and you’re on the board below. Price alerts stay private.</value></data>
-<data name="Inv_Shared" xml:space="preserve"><value>Your inventory value is now shared</value></data>
-<data name="Inv_Private" xml:space="preserve"><value>Your inventory value is now private</value></data>
 <data name="Inv_Hidden" xml:space="preserve"><value>This member keeps their inventory value private.</value></data>
-<data name="Inv_BoardTitle" xml:space="preserve"><value>Server board</value></data>
-<data name="Inv_BoardLead" xml:space="preserve"><value>Members who share their inventory value, most valuable first, with the change over 7 days.</value></data>
-<data name="Inv_BoardEmpty" xml:space="preserve"><value>Nobody shares their inventory value yet.</value></data>
 <data name="Inv_AlertDm" xml:space="preserve"><value>🔔 **{0}** ({1}) sells for **{2}** on the Steam Market, at or under your target of {3}.</value></data>
 <data name="Inv_Currency" xml:space="preserve"><value>Currency</value></data>
-<data name="Inv_RatesNote" xml:space="preserve"><value>Euros and hryvnias are converted from US dollars at the National Bank of Ukraine rate of {0}.</value></data>
-<data name="Inv_RatesMissing" xml:space="preserve"><value>Exchange rates aren’t loaded yet, so values are in US dollars for now.</value></data>
 <data name="Inv_Sort" xml:space="preserve"><value>Sort</value></data>
-<data name="Inv_Sort_value" xml:space="preserve"><value>Total value</value></data>
-<data name="Inv_Sort_price" xml:space="preserve"><value>Price each</value></data>
-<data name="Inv_Sort_count" xml:space="preserve"><value>Quantity</value></data>
-<data name="Inv_Sort_name" xml:space="preserve"><value>A–Z</value></data>
 <data name="Inv_Sort_cheap" xml:space="preserve"><value>Cheapest</value></data>
 <data name="Inv_Filters" xml:space="preserve"><value>Filters</value></data>
 <data name="Inv_Search" xml:space="preserve"><value>Search</value></data>
 <data name="Inv_SearchHint" xml:space="preserve"><value>Item name</value></data>
 <data name="Inv_Show" xml:space="preserve"><value>Show</value></data>
-<data name="Inv_Show_all" xml:space="preserve"><value>All items</value></data>
-<data name="Inv_Show_priced" xml:space="preserve"><value>With a price</value></data>
-<data name="Inv_Show_unpriced" xml:space="preserve"><value>No price yet</value></data>
-<data name="Inv_Show_unsellable" xml:space="preserve"><value>Can’t be sold</value></data>
-<data name="Inv_MinPrice" xml:space="preserve"><value>Price each from, {0}</value></data>
-<data name="Inv_HideUnsellable" xml:space="preserve"><value>Hide items that can’t be sold</value></data>
 <data name="Inv_Apply" xml:space="preserve"><value>Apply</value></data>
-<data name="Inv_Clear" xml:space="preserve"><value>Clear filters</value></data>
-<data name="Inv_NoMatch" xml:space="preserve"><value>No items match these filters.</value></data>
-<data name="Inv_Showing" xml:space="preserve"><value>{0}–{1} of {2} kinds of items ({3} in all)</value></data>
-<data name="Inv_Sections" xml:space="preserve"><value>Inventory sections</value></data>
 <data name="Inv_TabOverview" xml:space="preserve"><value>Overview</value></data>
-<data name="Inv_TabItems" xml:space="preserve"><value>All items</value></data>
 <data name="Inv_TabDota" xml:space="preserve"><value>Dota 2 items</value></data>
-<data name="Inv_TabCs2" xml:space="preserve"><value>CS2 items</value></data>
-<data name="Inv_OpenSearch" xml:space="preserve"><value>Search items</value></data>
-<data name="Inv_BestTitle" xml:space="preserve"><value>Most valuable</value></data>
-<data name="Inv_AllItems" xml:space="preserve"><value>All items</value></data>
-<data name="Inv_AlertsCount" xml:space="preserve"><value>Price alerts: {0} of {1}</value></data>
-<data name="Inv_ItemsLead" xml:space="preserve"><value>Every item from your counted Steam accounts. Open a game's tab to filter by hero, rarity, exterior and more.</value></data>
-<data name="Inv_GameItemsLead" xml:space="preserve"><value>{0} items with the Steam Market's filters for this game. Picks in one group show items with any of them; picks in different groups must all match.</value></data>
-<data name="Inv_NotCounted" xml:space="preserve"><value>Not counted</value></data>
-<data name="Inv_BoardJoin" xml:space="preserve"><value>Turn on sharing to appear here:</value></data>
-<data name="Inv_FacetFind" xml:space="preserve"><value>Find in {0}</value></data>
-<data name="Inv_ActiveFilters" xml:space="preserve"><value>Active filters</value></data>
-<data name="Inv_RemoveFilter" xml:space="preserve"><value>Remove this filter</value></data>
-<data name="Inv_SellableOnly" xml:space="preserve"><value>Sellable only</value></data>
-<data name="Inv_PickEmpty" xml:space="preserve"><value>No items known for this game yet. Items appear here once a member's inventory has been read.</value></data>
-<data name="Inv_OnMarket" xml:space="preserve"><value>Open on the Steam Community Market</value></data>
-<data name="Inv_WatchUpdate" xml:space="preserve"><value>Change the target price</value></data>
 <data name="Inv_GoToPage" xml:space="preserve"><value>Page</value></data>
 <data name="Inv_Go" xml:space="preserve"><value>Go</value></data>
-<data name="Inv_PerPage" xml:space="preserve"><value>Per page</value></data>
-<data name="Inv_PickTitle" xml:space="preserve"><value>Add a price alert</value></data>
-<data name="Inv_PickLead" xml:space="preserve"><value>Find an item with the game's filters, type a target price in {0} and press the bell. Items come from every inventory read on HappyMix, without saying whose.</value></data>
-<data name="Inv_ManualTitle" xml:space="preserve"><value>Not in the list? Enter an item's market name</value></data>
-  <data name="Inv_QueueTitle" xml:space="preserve">
-    <value>Refresh queue</value>
-  </data>
-  <data name="Queue_Lead" xml:space="preserve">
-    <value>Every {0} minutes the bot reads up to {1} inventories and asks Steam for up to {2} prices, in this order: items with price alerts first, then items never priced, then prices older than a day. Steam limits how fast it can ask.</value>
-  </data>
-  <data name="Queue_Prices" xml:space="preserve">
-    <value>Prices waiting</value>
-  </data>
-  <data name="Queue_Scans" xml:space="preserve">
-    <value>Inventories waiting</value>
-  </data>
-  <data name="Queue_Mine" xml:space="preserve">
-    <value>My items waiting</value>
-  </data>
-  <data name="Queue_ClearsIn" xml:space="preserve">
-    <value>about {0} min to clear</value>
-  </data>
-  <data name="Queue_Priced" xml:space="preserve">
-    <value>{0} items have a price</value>
-  </data>
   <data name="Queue_All" xml:space="preserve">
     <value>All</value>
-  </data>
-  <data name="Queue_OnlyMine" xml:space="preserve">
-    <value>Only mine</value>
-  </data>
-  <data name="Queue_Empty" xml:space="preserve">
-    <value>Nothing waiting: every price is fresh.</value>
-  </data>
-  <data name="Queue_ScansEmpty" xml:space="preserve">
-    <value>Every inventory was read in the last 12 hours.</value>
   </data>
   <data name="Queue_Item" xml:space="preserve">
     <value>Item</value>
@@ -154,14 +44,8 @@
   <data name="Queue_Why" xml:space="preserve">
     <value>Why</value>
   </data>
-  <data name="Queue_Last" xml:space="preserve">
-    <value>Last checked</value>
-  </data>
   <data name="Queue_When" xml:space="preserve">
     <value>Expected</value>
-  </data>
-  <data name="Queue_Within" xml:space="preserve">
-    <value>within {0} min</value>
   </data>
   <data name="Queue_Never" xml:space="preserve">
     <value>never</value>
@@ -175,23 +59,11 @@
   <data name="Queue_Reason_New" xml:space="preserve">
     <value>no price yet</value>
   </data>
-  <data name="Queue_Reason_Old" xml:space="preserve">
-    <value>over a day old</value>
-  </data>
   <data name="Queue_More" xml:space="preserve">
     <value>and {0} more</value>
   </data>
   <data name="Queue_Account" xml:space="preserve">
     <value>Steam account</value>
-  </data>
-  <data name="Queue_Member" xml:space="preserve">
-    <value>A member’s account</value>
-  </data>
-  <data name="Queue_Status_Private" xml:space="preserve">
-    <value>private last time</value>
-  </data>
-  <data name="Queue_Status_Failed" xml:space="preserve">
-    <value>failed last time</value>
   </data>
   <data name="Queue_Status_Ok" xml:space="preserve">
     <value>ok</value>

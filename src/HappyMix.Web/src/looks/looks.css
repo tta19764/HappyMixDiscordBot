@@ -1,0 +1,385 @@
+/*
+ * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move stand still in lists until
+ * they are pointed at, always move inside .looks-live, and never do with reduced motion.
+ */
+.look-frame {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+
+  > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+/* The picture ends at 80.6% of the way from the middle. */
+.look-ring {
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, transparent 79%, #000 80.5% 94%, transparent 95.5%);
+}
+.look-gold {
+  background: conic-gradient(
+    from 20deg,
+    #7d5710,
+    #f7dc8c 12%,
+    #b98425 24%,
+    #fff3c4 36%,
+    #a87318 50%,
+    #f3cf73 62%,
+    #8a6015 74%,
+    #ffe9a6 88%,
+    #7d5710
+  );
+}
+.look-spectrum {
+  background: conic-gradient(
+    var(--hm-c-sky),
+    var(--hm-c-violet),
+    var(--hm-c-pink),
+    var(--hm-c-coral),
+    var(--hm-c-amber),
+    var(--hm-c-mint),
+    var(--hm-c-sky)
+  );
+}
+.look-glow {
+  background: var(--hm-c-violet);
+  mask: radial-gradient(closest-side, transparent 79%, #000 80.5% 86%, transparent 87.5%);
+}
+.look-halo {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0.5em 0.1em var(--hm-c-violet),
+    0 0 1em 0.2em color-mix(in srgb, var(--hm-c-pink) 60%, transparent);
+  opacity: 0.75;
+}
+.look-frame > .look-halo {
+  inset: 10%;
+  width: auto;
+  height: auto;
+}
+.look-leaf {
+  fill: var(--hm-c-mint);
+}
+.look-leaf-dark {
+  fill: color-mix(in srgb, var(--hm-c-mint) 62%, #0b2f22);
+}
+.look-berry {
+  fill: var(--hm-c-amber);
+}
+.look-cloth {
+  stroke: color-mix(in srgb, var(--hm-c-coral) 38%, var(--hm-surface-2));
+}
+.look-thread {
+  stroke: var(--hm-c-coral);
+}
+.look-star {
+  fill: #fff3c9;
+  stroke: #6b480a;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.look-sound > path {
+  stroke: var(--hm-c-mint);
+  transform-origin: center;
+
+  &:nth-child(2) {
+    stroke: var(--hm-c-sky);
+  }
+}
+.look-flame:not(.look-flame-0) {
+  opacity: 0;
+}
+.look-orbit {
+  transform-origin: center;
+}
+
+/* Mixed with the text color, so that every theme keeps them easy to read (theme.test.ts checks it). */
+.look-name {
+  background-clip: text;
+  background-image: linear-gradient(90deg, var(--from), var(--to));
+  color: transparent;
+  box-decoration-break: clone;
+}
+.look-name-sunset {
+  --from: color-mix(in srgb, var(--hm-c-coral) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+}
+.look-name-ocean {
+  --from: color-mix(in srgb, var(--hm-c-sky) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-mint) 70%, var(--hm-text));
+}
+.look-name-orchid {
+  --from: color-mix(in srgb, var(--hm-c-violet) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-pink) 70%, var(--hm-text));
+}
+.look-name-meadow {
+  --from: color-mix(in srgb, var(--hm-c-mint) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+}
+.look-name-legend {
+  --from: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-violet) 70%, var(--hm-text));
+  background-image: linear-gradient(
+    90deg,
+    var(--from),
+    color-mix(in srgb, var(--hm-c-coral) 70%, var(--hm-text)),
+    var(--to)
+  );
+}
+.look-name-shine {
+  --shine: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  background-image: linear-gradient(100deg, var(--hm-text) 35%, var(--shine) 47% 53%, var(--hm-text) 65%);
+  background-size: 250% 100%;
+  background-position: 50% 0;
+}
+@media (forced-colors: active) {
+  .look-name {
+    background: none;
+    color: inherit;
+  }
+}
+
+.look-effect {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Each flake is a column as tall as the card with a dot at its top, so it can fall by exactly one card. */
+:is(.look-effect-snow, .look-effect-embers, .look-effect-stars, .look-effect-coins) > i {
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--size) * 5px);
+  transform: translateY(var(--at));
+
+  &::before {
+    content: "";
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+.look-effect-snow {
+  color: color-mix(in srgb, var(--hm-c-sky) 55%, transparent);
+}
+.look-effect-stars {
+  color: var(--hm-c-amber);
+
+  > i {
+    width: calc(var(--size) * 11px);
+    opacity: 0.55;
+
+    &::before {
+      border-radius: 0;
+      clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    }
+    &:nth-child(3n)::before {
+      background: var(--hm-c-sky);
+    }
+  }
+}
+.look-effect-coins {
+  color: color-mix(in srgb, var(--hm-c-amber) 40%, transparent);
+
+  > i {
+    width: calc(var(--size) * 10px);
+    opacity: 0.7;
+
+    &:nth-child(n)::before {
+      border: 1.5px solid var(--hm-c-amber);
+    }
+  }
+}
+.look-effect-embers {
+  color: var(--hm-c-coral);
+
+  > i {
+    opacity: 0.6;
+
+    &:nth-child(n)::before {
+      border-radius: 1px;
+    }
+    &:nth-child(3n)::before {
+      background: var(--hm-c-amber);
+    }
+  }
+}
+.look-effect-grid > i {
+  position: absolute;
+  inset: auto -60% 0;
+  height: max(45%, 10rem);
+  overflow: hidden;
+  transform: perspective(9rem) rotateX(58deg);
+  transform-origin: bottom;
+  mask: linear-gradient(transparent, #000);
+  opacity: 0.4;
+
+  > i {
+    position: absolute;
+    inset: -2rem 0 0;
+    background:
+      linear-gradient(var(--hm-c-pink) 1.5px, transparent 1.5px) 0 0 / 100% 2rem,
+      linear-gradient(90deg, var(--hm-c-violet) 1.5px, transparent 1.5px) 50% 0 / 2rem 100%;
+  }
+}
+.look-effect-waves {
+  color: var(--hm-c-sky);
+
+  > svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: min(4.5rem, 45%);
+    opacity: 0.16;
+  }
+  > :last-child {
+    height: min(3rem, 32%);
+    animation-direction: reverse;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .look-spectrum.look-move,
+  .look-orbit.look-move,
+  .look-spin.look-move {
+    animation: look-turn 7s linear infinite;
+  }
+  .look-star.look-move {
+    animation: look-glint 2s ease-in-out infinite;
+  }
+  .look-sound > .look-move {
+    animation: look-loud 900ms ease-in-out infinite alternate;
+  }
+  .look-halo.look-move {
+    animation: look-breathe 1.8s ease-in-out infinite alternate;
+  }
+  .look-flame.look-move {
+    animation: look-flicker 540ms linear infinite;
+  }
+  .look-flame-1.look-move {
+    animation-delay: -360ms;
+  }
+  .look-flame-2.look-move {
+    animation-delay: -180ms;
+  }
+  .look-name-shine.look-move {
+    animation: look-shine 5s ease-in-out infinite;
+  }
+  :is(.look-effect-snow, .look-effect-coins) > .look-move {
+    animation: look-fall 10s linear infinite;
+  }
+  .look-effect-embers > .look-move {
+    animation: look-rise 10s linear infinite;
+  }
+  .look-effect-stars > .look-move {
+    animation: look-twinkle 4s ease-in-out infinite;
+  }
+  .look-effect-grid .look-move {
+    animation: look-approach 2.4s linear infinite;
+  }
+  .look-effect-waves > .look-move {
+    animation: look-drift 14s linear infinite;
+  }
+
+  /* More specific than the ones above, which start running. */
+  .look-move.look-move.look-move {
+    animation-play-state: paused;
+  }
+  :is(.looks-live, :is(button, a, li, .icon-host):hover) .look-move.look-move.look-move {
+    animation-play-state: running;
+  }
+}
+
+@keyframes look-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes look-glint {
+  50% {
+    fill: #ffbe3d;
+  }
+}
+@keyframes look-loud {
+  to {
+    scale: 1.07;
+  }
+}
+@keyframes look-breathe {
+  from {
+    opacity: 0.4;
+    scale: 0.96;
+  }
+  to {
+    opacity: 0.95;
+    scale: 1.03;
+  }
+}
+@keyframes look-flicker {
+  0%,
+  33.2% {
+    opacity: 1;
+  }
+  33.3%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes look-shine {
+  0%,
+  30% {
+    background-position: 100% 0;
+  }
+  80%,
+  100% {
+    background-position: 0 0;
+  }
+}
+@keyframes look-fall {
+  from {
+    transform: translate(0, -3%);
+  }
+  50% {
+    transform: translate(8px, 50%);
+  }
+  to {
+    transform: translate(0, 103%);
+  }
+}
+@keyframes look-rise {
+  from {
+    transform: translate(0, 103%);
+    opacity: 0.75;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(12px, 10%);
+    opacity: 0;
+  }
+}
+@keyframes look-twinkle {
+  50% {
+    opacity: 0.1;
+  }
+}
+@keyframes look-approach {
+  to {
+    transform: translateY(2rem);
+  }
+}
+@keyframes look-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}

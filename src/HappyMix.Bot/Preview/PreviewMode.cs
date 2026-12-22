@@ -1,4 +1,5 @@
 using Discord.WebSocket;
+using HappyMix.Application.Abstractions.Media;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace HappyMix.Bot.Preview;
@@ -39,9 +40,23 @@ public static class PreviewMode
         // Every HttpClient gets the PandaScore stand-in; it answers only requests to api.pandascore.co.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewPandaScore())));
+        // OddsLink: coefficients of the same sample series.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewOddsLink())));
         // The same for the Riot API and Data Dragon's champion list: made-up League of Legends accounts and matches.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewRiot())));
+        // OpenDota: Dota 2 accounts and matches for the same Steam accounts.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewOpenDota())));
+        // STRATZ: win and pick rates of heroes, for the Dota 2 meta.
+        services.AddSingleton<HappyMix.Application.Abstractions.Stats.IHeroMetaSource, PreviewHeroMeta>();
+        // The cover of League of Legends, for groups that play it.
+        if (services.LastOrDefault(service => service.ServiceType == typeof(IMediaCatalog)) is { ImplementationType: { } catalog })
+            services.AddSingleton<IMediaCatalog>(provider => new PreviewMedia((IMediaCatalog)ActivatorUtilities.CreateInstance(provider, catalog)));
+        // Steam news of the games on the Game news page.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamNews())));
         // FACEIT: a CS2 account for a few of the seeded Steam accounts, for the CS2 Members tab.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewFaceit())));

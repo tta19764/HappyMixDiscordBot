@@ -68,11 +68,8 @@ public sealed record DispatchEventMessagesCommand(int Limit = 20) : ICommand<int
 
 public static class EventRules
 {
-    public const int MaxInvitees = 50;
     public const int TitleLength = 80;
     public const int DescriptionLength = 1000;
-    /// <summary>Invitations go out this long before each date, so a long series doesn't send everything at once.</summary>
-    public static readonly TimeSpan InviteLead = TimeSpan.FromDays(3);
     /// <summary>
     /// Canceled events and dates are erased this long after cancellation (and once their cancellation messages are out),
     /// leaving time for Discord DMs and channel updates.
@@ -91,7 +88,7 @@ public static class EventRules
 public sealed record TransferEventCommand(ulong GuildId, ulong UserId, Guid EventId, ulong NewOrganizerId) : ICommand;
 
 internal sealed class EventHandlers(IEventStore store, IGuildGroupStore groups, IAccountLinkStore accountLinks,
-    IGuildSettingsStore settings, IClock clock, IEventNotifier notifier, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet) :
+    IGuildSettingsStore settings, IServerRulesStore rules, IClock clock, IEventNotifier notifier, IEnumerable<HappyMix.Application.Abstractions.Quiet.IQuietStore> quiet) :
     ICommandHandler<CreateEventCommand, EventCreated>,
     ICommandHandler<RespondToEventCommand, EventAnswer>,
     ICommandHandler<ConfirmEventCommand, EventCounts>,
@@ -160,8 +157,8 @@ internal sealed class EventHandlers(IEventStore store, IGuildGroupStore groups, 
         var invitees = invited.Where(id => id != organizer).Distinct().ToArray();
         if (invitees.Length == 0)
             throw new EventRuleException(command.GroupId is null ? "Invite at least one person." : "The group has no other members to invite yet.");
-        if (invitees.Length > EventRules.MaxInvitees)
-            throw new EventRuleException("Invite up to 50 people.");
+        if (invitees.Length > (await rules.GetAsync(command.GuildId)).MaxInvitees)
+            throw new EventRuleException("That's more people than one event can invite on this server.");
 
         var guildEvent = new GuildEvent(command.RequestId, command.GuildId, organizer, command.GroupId, title, description, zone.Id,
             command.StartDate, start, duration, command.Recurrence, weekdays, until, clock.UtcNow, null);
@@ -175,7 +172,7 @@ internal sealed class EventHandlers(IEventStore store, IGuildGroupStore groups, 
 
         bool created = await store.CreateAsync(guildEvent, invitees, occurrences);
         if (created)
-            await store.EnqueueDueInvitesAsync(clock.UtcNow, clock.UtcNow + EventRules.InviteLead);
+            await store.EnqueueDueInvitesAsync(clock.UtcNow);
         return new EventCreated(guildEvent.Id, invitees.Length, occurrences.Length, !created);
     });
 
@@ -325,7 +322,7 @@ internal sealed class EventHandlers(IEventStore store, IGuildGroupStore groups, 
     public async Task<Result<int>> Handle(DispatchEventMessagesCommand command, CancellationToken cancellationToken)
     {
         var now = clock.UtcNow;
-        await store.EnqueueDueInvitesAsync(now, now + EventRules.InviteLead);
+        await store.EnqueueDueInvitesAsync(now);
         int sent = 0;
         foreach (var item in await store.DueMessagesAsync(now, command.Limit))
         {

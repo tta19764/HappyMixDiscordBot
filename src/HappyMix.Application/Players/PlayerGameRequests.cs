@@ -41,7 +41,7 @@ public sealed record VerifySteamCommand(ulong UserId, IReadOnlyDictionary<string
 /// Links the Steam account connected to the person's Discord profile (read at dashboard sign-in). Discord verifies
 /// ownership when someone connects Steam, so a connection Discord marks verified counts as verified here too.
 /// </summary>
-public sealed record LinkDiscordSteamCommand(ulong UserId, string SteamId, bool DiscordVerified) : ICommand<SteamAccount>;
+public sealed record LinkDiscordSteamCommand(ulong UserId, string SteamId, bool DiscordVerified, bool Twink = false) : ICommand<SteamAccount>;
 
 /// <summary>
 /// Removes one Steam account (<paramref name="SteamId"/>), or every link and every game imported from them when it is null
@@ -205,7 +205,7 @@ internal sealed class PlayerGameHandlers(IPlayerGameStore store, ISteamDirectory
             return Result.Failure<SteamAccount>(Error("SteamNotFound", "That Steam profile wasn’t found. Paste your SteamID64 or the link to your profile."));
         if (!command.DiscordVerified && await store.FindSteamOwnerAsync(command.SteamId) is { } owner && owner.UserId != command.UserId)
             return Result.Failure<SteamAccount>(Error("SteamTaken", "Someone else has linked that Steam account. If it’s yours, verify it with Steam sign-in."));
-        return await LinkProvenAsync(command.UserId, command.SteamId, command.DiscordVerified);
+        return await LinkProvenAsync(command.UserId, command.SteamId, command.DiscordVerified, command.Twink);
     }
 
     /// <summary>Links an account whose ownership is proven: an unverified claim on it by someone else gives way.</summary>

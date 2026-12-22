@@ -5,6 +5,9 @@ namespace HappyMix.Bot.Services;
 
 internal static class NotificationText
 {
+    /// <summary>A language's own name.</summary>
+    public static string LanguageName(string code) => code switch { "uk" => "Українська", "ru" => "Русский", _ => "English" };
+
     /// <summary>The resource key for an application message (English text or a key).</summary>
     public static string KeyFor(string message) => DashboardLocalization.KeyFor(message);
 

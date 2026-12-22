@@ -80,6 +80,8 @@ public sealed record UpdateSoundCommand(ulong GuildId, Guid SoundId, string Name
 
 public sealed record DeleteSoundCommand(ulong GuildId, Guid SoundId) : ICommand;
 
+public sealed record GetSoundpadBansQuery(ulong GuildId) : IQuery<IReadOnlyList<SoundpadBan>>;
+
 public sealed record BanFromSoundpadCommand(ulong GuildId, ulong UserId, ulong By, string? Reason) : ICommand;
 
 public sealed record UnbanFromSoundpadCommand(ulong GuildId, ulong UserId) : ICommand;
@@ -100,7 +102,7 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
     IQueryHandler<GetSoundpadQuery, SoundpadOverview>, IQueryHandler<GetSoundpadAdminQuery, SoundpadAdmin>,
     ICommandHandler<SaveSoundpadSettingsCommand, SoundpadSettings>, ICommandHandler<AddSoundCommand, Sound>,
     ICommandHandler<UpdateSoundCommand, Sound>, ICommandHandler<DeleteSoundCommand>, ICommandHandler<BanFromSoundpadCommand>,
-    ICommandHandler<UnbanFromSoundpadCommand>, ICommandHandler<CallSoundpadBotCommand, string>, ICommandHandler<SendSoundpadBotAwayCommand>,
+    ICommandHandler<UnbanFromSoundpadCommand>, IQueryHandler<GetSoundpadBansQuery, IReadOnlyList<SoundpadBan>>, ICommandHandler<CallSoundpadBotCommand, string>, ICommandHandler<SendSoundpadBotAwayCommand>,
     ICommandHandler<PlaySoundCommand, long>, ICommandHandler<RefundSoundCommand>
 {
     internal static readonly ErrorDescriptor Off = new("Soundpad.Off", "The soundpad is off on this server.");
@@ -222,6 +224,9 @@ internal sealed class SoundpadHandlers(ISoundpadStore store, ICoinStore coins, I
         await store.DeleteSoundAsync(command.GuildId, command.SoundId, cancellationToken);
         return Result.Success();
     }
+
+    public async Task<Result<IReadOnlyList<SoundpadBan>>> Handle(GetSoundpadBansQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.BansAsync(query.GuildId, cancellationToken));
 
     public async Task<Result> Handle(BanFromSoundpadCommand command, CancellationToken cancellationToken)
     {

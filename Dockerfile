@@ -1,3 +1,12 @@
+# The dashboard's site. Its files are the same for every processor, so this stage runs on the build machine's own.
+FROM --platform=$BUILDPLATFORM node:24.24.0-bookworm-slim AS web
+WORKDIR /source/src/HappyMix.Web
+COPY src/HappyMix.Web/package.json src/HappyMix.Web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY src/HappyMix.Web/ ./
+# Writes to src/HappyMix.Bot/spa.
+RUN npm run build
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0.402 AS build
 WORKDIR /source
 
@@ -5,12 +14,14 @@ WORKDIR /source
 COPY Directory.Build.props global.json nuget.config ./
 COPY vendor/discord-net/packages/ vendor/discord-net/packages/
 COPY src/HappyMix.Bot/HappyMix.Bot.csproj src/HappyMix.Bot/
+COPY src/HappyMix.Api/HappyMix.Api.csproj src/HappyMix.Api/
 COPY src/HappyMix.Application/HappyMix.Application.csproj src/HappyMix.Application/
 COPY src/HappyMix.Domain/HappyMix.Domain.csproj src/HappyMix.Domain/
 COPY src/HappyMix.Infrastructure/HappyMix.Infrastructure.csproj src/HappyMix.Infrastructure/
 RUN dotnet restore src/HappyMix.Bot/HappyMix.Bot.csproj
 
 COPY src/ src/
+COPY --from=web /source/src/HappyMix.Bot/spa/ src/HappyMix.Bot/spa/
 RUN dotnet publish src/HappyMix.Bot/HappyMix.Bot.csproj \
     --configuration Release \
     --output /app/publish \

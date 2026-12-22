@@ -14,7 +14,8 @@ namespace HappyMix.Bot.Services;
 /// its own settings, what it inherits from its group), so commands can change one option at a time.
 /// </summary>
 public sealed record NotificationChange(bool? Enabled = null, ulong? ChannelId = null, bool Create = false, bool Inherit = false,
-    string? Language = null, int? ReminderMinutes = null, bool ResetReminder = false, bool? Updates = null);
+    string? Language = null, int? ReminderMinutes = null, bool ResetReminder = false, bool? Updates = null,
+    bool? Votes = null, bool? Episodes = null);
 
 /// <summary>The settings in force for a group or event, and where they come from.</summary>
 public sealed record EffectiveNotificationRoute(NotificationRoute Route, NotificationRouteSource Source, NotificationTarget Target);
@@ -52,7 +53,7 @@ public sealed class EventNotificationSettings(NotificationRouteStore routes, ISe
         if (!await CanManageAsync(member, scope, target)) throw new InvalidOperationException("Notifications_Forbidden");
         if (change.Inherit && scope == "event") { await routes.ResetAsync(guild.Id, scope, target); return null; }
         if (change.Language is not null && CommunityDefaults.Normalize(change.Language) is null) throw new InvalidOperationException("Notifications_LanguageError");
-        if (change.ReminderMinutes is < 1 or > MaxReminderMinutes) throw new InvalidOperationException("Notifications_LeadTimeError");
+        if (change.ReminderMinutes is < 0 or > MaxReminderMinutes) throw new InvalidOperationException("Notifications_LeadTimeError");
         var current = await GetEffectiveAsync(guild.Id, scope, target) ?? throw new InvalidOperationException("Notifications_Forbidden");
 
         ITextChannel? channel = change.ChannelId is > 0 ? await guild.GetTextChannelAsync(change.ChannelId.Value)
@@ -77,7 +78,9 @@ public sealed class EventNotificationSettings(NotificationRouteStore routes, ISe
             ChannelId = (channel?.Id ?? 0).ToString(CultureInfo.InvariantCulture),
             Language = CommunityDefaults.Normalize(change.Language) ?? current.Route.Language,
             ReminderMinutes = change.ResetReminder ? null : change.ReminderMinutes ?? current.Route.ReminderMinutes,
-            Updates = change.Updates ?? current.Route.Updates
+            Updates = change.Updates ?? current.Route.Updates,
+            Votes = change.Votes ?? current.Route.Votes,
+            Episodes = change.Episodes ?? current.Route.Episodes
         };
         await routes.SaveAsync(route);
         return route;

@@ -1,9 +1,9 @@
 using Discord;
 using Discord.WebSocket;
+using HappyMix.Application.Abstractions.Inventory;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Inventory;
 using HappyMix.Bot.Services;
-using HappyMix.Bot.Web;
 using MediatR;
 using Microsoft.Extensions.Options;
 using Quartz;
@@ -28,12 +28,12 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
         foreach (var alert in alerts.Value)
         {
             var watch = alert.Watch;
-            string game = InventoryPage.GameName(watch.Game);
+            string game = watch.Game == InventoryGame.Cs2 ? "CS2" : "Dota 2";
             string price, target;
             using (new CultureScope(language))
             {
-                price = InventoryPage.Format(alert.Price, watch.Currency);
-                target = InventoryPage.Format(watch.Target, watch.Currency);
+                price = Price(alert.Price, watch.Currency);
+                target = Price(watch.Target, watch.Currency);
             }
             string url = InventoryValuation.MarketUrl(watch.Game, watch.MarketHashName);
             if (discord.ConnectionState == ConnectionState.Connected)
@@ -49,6 +49,13 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
             await notices.AddAsync(watch.GuildId, watch.UserId, "PriceAlert", [watch.MarketHashName, price, target], $"/inventory/{watch.GuildId}#alerts",
                 $"price-alert:{watch.Id:N}:{DateTimeOffset.UtcNow:yyyyMMddHH}", cancel);
         }
+    }
+
+    /// <summary>"$1,234.56", "€1,234.56" or "1 234,56 ₴", with the language's digit grouping.</summary>
+    private static string Price(decimal amount, InventoryCurrency currency)
+    {
+        string number = amount.ToString("N2", System.Globalization.CultureInfo.CurrentCulture);
+        return currency switch { InventoryCurrency.Uah => number + " ₴", InventoryCurrency.Eur => "€" + number, _ => "$" + number };
     }
 
     private async Task SendAsync(ulong recipient, string text, Embed card, CancellationToken cancellationToken)

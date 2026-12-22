@@ -83,6 +83,53 @@ internal sealed class SqliteAvailabilityStore(IDbContextFactory<HappyMixDbContex
         await transaction.CommitAsync();
     }
 
+    public async Task ReplaceWeekAsync(ulong guildId, ulong userId, IReadOnlyList<WeeklyAvailability> ranges)
+    {
+        await using var context = await factory.CreateDbContextAsync();
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        await WeeklyForMember(context, guildId, userId).ExecuteDeleteAsync();
+        foreach (var range in ranges)
+            context.Add(new WeeklyAvailabilityRecord
+            {
+                GuildId = guildId.ToString(CultureInfo.InvariantCulture), UserId = userId.ToString(CultureInfo.InvariantCulture), Day = (int)range.Day,
+                StartTicks = range.Start.Ticks, EndTicks = range.End.Ticks, TimeZone = range.TimeZone, Tentative = range.Tentative
+            });
+        await context.SaveChangesAsync();
+        await transaction.CommitAsync();
+    }
+
+    public async Task ReplaceDateAsync(ulong guildId, ulong userId, DateOnly day, DateTimeOffset start, DateTimeOffset until,
+        IReadOnlyList<AvailabilityWindow> windows, bool own)
+    {
+        await using var context = await factory.CreateDbContextAsync();
+        string guild = guildId.ToString(CultureInfo.InvariantCulture);
+        string user = userId.ToString(CultureInfo.InvariantCulture);
+        long from = start.UtcTicks, to = until.UtcTicks;
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        void Add(long first, long last, bool tentative) => context.Add(new AvailabilityRecord
+            { Id = Guid.NewGuid(), GuildId = guild, UserId = user, StartUtc = first, EndUtc = last, Tentative = tentative });
+        foreach (var row in await ForMember(context, guildId, userId).Where(row => row.StartUtc < to && from < row.EndUtc).ToListAsync())
+        {
+            context.Remove(row);
+            if (row.StartUtc < from)
+                Add(row.StartUtc, from, row.Tentative);
+            if (row.EndUtc > to)
+                Add(to, row.EndUtc, row.Tentative);
+        }
+        foreach (var window in windows)
+            Add(window.Start.UtcTicks, window.End.UtcTicks, window.Tentative);
+        await context.SaveChangesAsync();
+        // Dates long gone are dropped on the way.
+        await context.Database.ExecuteSqlInterpolatedAsync($"""
+            DELETE FROM AvailabilityDates WHERE GuildId = {guild} AND UserId = {user} AND (Day = {day.DayNumber} OR Day < {day.DayNumber - 400})
+            """);
+        if (own)
+            await context.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO AvailabilityDates (GuildId, UserId, Day) VALUES ({guild}, {user}, {day.DayNumber})");
+        await transaction.CommitAsync();
+    }
+
+    private sealed record OwnDate(string UserId, int Day);
+
     public async Task<bool> RemoveWeeklyAsync(ulong guildId, ulong userId, DayOfWeek day, TimeOnly? start = null, string? timeZone = null)
     {
         await using var context = await factory.CreateDbContextAsync();
@@ -193,13 +240,18 @@ internal sealed class SqliteAvailabilityStore(IDbContextFactory<HappyMixDbContex
         var weekly = await context.Set<WeeklyAvailabilityRecord>()
             .Where(row => row.GuildId == guild && users.Contains(row.UserId))
             .ToListAsync();
+        var own = await context.Database.SqlQuery<OwnDate>($"SELECT UserId, Day FROM AvailabilityDates WHERE GuildId = {guild}").ToListAsync();
         return new MemberAvailabilitySnapshot(
             windows.Select(row => new MemberWindow(ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
                 new AvailabilityWindow(row.Id, new DateTimeOffset(row.StartUtc, TimeSpan.Zero), new DateTimeOffset(row.EndUtc, TimeSpan.Zero), row.Tentative)))
                 .ToArray(),
             weekly.Select(row => new MemberWeekly(ulong.Parse(row.UserId, CultureInfo.InvariantCulture),
                 new WeeklyAvailability((DayOfWeek)row.Day, new TimeOnly(row.StartTicks), new TimeOnly(row.EndTicks), row.TimeZone, row.Tentative)))
-                .ToArray());
+                .ToArray())
+        {
+            OwnDates = own.Where(row => users.Contains(row.UserId))
+                .Select(row => (ulong.Parse(row.UserId, CultureInfo.InvariantCulture), DateOnly.FromDayNumber(row.Day))).ToHashSet()
+        };
     }
 
     private static IQueryable<AvailabilityRecord> ForMember(HappyMixDbContext context, ulong guildId, ulong userId)

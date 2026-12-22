@@ -61,14 +61,23 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore, SqliteVoiceHabitStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IInventoryStore, SqliteInventoryStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardPreferenceStore, SqliteDashboardPreferenceStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Live.IPlayTimelineStore, SqlitePlayTimelineStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IMembershipStore, SqliteMembershipStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Guilds.IServerRulesStore, SqliteServerRulesStore>();
+        // Added last, so what the owner saves on the dashboard wins over files and environment variables.
+        var saved = new SavedConfiguration();
+        (configuration as IConfigurationBuilder)?.Add(saved);
+        services.AddSingleton(provider => new SqliteBotConfiguration(saved, configuration, provider.GetRequiredService<IDbContextFactory<HappyMixDbContext>>()));
+        services.AddSingleton<HappyMix.Application.Abstractions.Settings.IBotConfiguration>(provider => provider.GetRequiredService<SqliteBotConfiguration>());
         services.AddSingleton<HappyMix.Application.Abstractions.Coins.ICoinStore, SqliteCoinStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Looks.ILookStore, SqliteLookStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadStore, SqliteSoundpadStore>();
         Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions.TryAddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Infrastructure.Media.FfmpegSoundCodec>(services);
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.ICardPictureStore, SqliteCardPictureStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup, HappyMix.Infrastructure.Clips.SteamGameArtLookup>();
@@ -167,6 +176,13 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IEsportsTeamDirectory, PandaScoreTeamDirectory>();
         services.AddSingleton<IEsportsTeamHistory, PandaScoreTeamHistory>();
+        services.AddOptions<HappyMix.Infrastructure.Odds.OddsLinkOptions>().Bind(configuration.GetSection(HappyMix.Infrastructure.Odds.OddsLinkOptions.SectionName));
+        services.AddHttpClient(HappyMix.Infrastructure.Odds.OddsLinkClient.HttpClientName, client =>
+        {
+            client.BaseAddress = new Uri("https://oddslink.app/");
+            client.Timeout = TimeSpan.FromSeconds(8);
+        });
+        services.AddSingleton<IBookmakerOdds, HappyMix.Infrastructure.Odds.OddsLinkClient>();
 
         return services;
     }
@@ -184,5 +200,7 @@ public static class DependencyInjection
         var factory = services.GetRequiredService<IDbContextFactory<HappyMixDbContext>>();
         await using var context = await factory.CreateDbContextAsync(cancellationToken);
         await context.Database.MigrateAsync(cancellationToken);
+        if (services.GetService<SqliteBotConfiguration>() is { } bot)
+            await bot.LoadAsync(cancellationToken);
     }
 }

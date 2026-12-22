@@ -1,7 +1,7 @@
 namespace HappyMix.Application.Abstractions.Activity;
 
 /// <summary>Time a member spent in games from <c>from</c> on, and the game they played most in that time.</summary>
-public sealed record GameTime(ulong UserId, long Seconds, string? TopGame);
+public sealed record GameTime(ulong UserId, long Seconds, string? TopGame, long TopSeconds = 0);
 
 /// <summary>A game played on the server from a day on: total time and how many members played it.</summary>
 public sealed record ServerGame(string Game, long Seconds, IReadOnlyList<ulong> PlayerIds)

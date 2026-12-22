@@ -18,6 +18,13 @@ internal sealed class SqlitePlayTimelineStore(IDbContextFactory<HappyMixDbContex
             : new PlaySettings(userId, row.Share != 0, row.UseSteam != 0, row.UseDiscord != 0, JsonSerializer.Deserialize<string[]>(row.Hidden) ?? []);
     }
 
+    public async Task<IReadOnlySet<ulong>> ListNotSharingAsync()
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        return (await db.Database.SqlQuery<string>($"SELECT UserId AS Value FROM PlaySettings WHERE Share = 0").ToListAsync())
+            .Select(id => ulong.Parse(id, CultureInfo.InvariantCulture)).ToHashSet();
+    }
+
     public async Task SaveSettingsAsync(PlaySettings settings)
     {
         await using var db = await factory.CreateDbContextAsync();

@@ -7,7 +7,7 @@ namespace HappyMix.Application.Tests.Localization;
 /// <summary>The dashboard's texts are split into one file per area; these keep the split whole.</summary>
 public sealed partial class DashboardTextFilesTests
 {
-    private static readonly string[] Languages = ["en", "uk", "ru"];
+    private static readonly string[] Languages = ["en", "uk", "ru"], Projects = ["HappyMix.Api", "HappyMix.Bot"];
 
     [Fact]
     public void EveryAreaHasAFileInEveryLanguageAndNoOtherFilesExist()
@@ -34,20 +34,18 @@ public sealed partial class DashboardTextFilesTests
     }
 
     [Fact]
-    public void EveryTextAPageAsksForExists()
+    public void EveryTextTheCodeAsksForExists()
     {
         var texts = DashboardText.For(CultureInfo.GetCultureInfo("en"));
-        string views = Path.Combine(Root(), "src", "HappyMix.Bot", "Views");
-        var missing = Directory.GetFiles(views, "*.cshtml", SearchOption.AllDirectories)
-            .SelectMany(file => TextKey().Matches(File.ReadAllText(file)).Select(match => (File: Path.GetFileName(file), Key: match.Groups[1].Value)))
-            .Where(use => !texts.ContainsKey(use.Key))
-            .Select(use => $"{use.File}: {use.Key}")
-            .Distinct()
-            .ToArray();
+        string source = Path.Combine(Root(), "src");
+        var missing = Projects.SelectMany(project => Directory.GetFiles(Path.Combine(source, project), "*.cs", SearchOption.AllDirectories))
+            .Where(file => !file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(file => TextKey().Matches(File.ReadAllText(file)).Select(match => (File: Path.GetFileName(file), Key: match.Groups["key"].Value)))
+            .Where(use => !texts.ContainsKey(use.Key)).Select(use => $"{use.File}: {use.Key}").Distinct().ToArray();
         Assert.Empty(missing);
     }
 
-    [GeneratedRegex("""\bT\["([A-Za-z0-9_]+)"[\],]""")]
+    [GeneratedRegex("""(NotificationText\.(Get|Template)\([\w.]+, |\bTranslate\(|\bT\(|(?<!\w)Text\()"(?<key>[A-Z][A-Za-z0-9]*_[A-Za-z0-9_]*[A-Za-z0-9])"[,)]""")]
     private static partial Regex TextKey();
 
     private static string Root()

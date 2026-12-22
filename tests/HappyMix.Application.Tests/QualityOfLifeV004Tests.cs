@@ -4,7 +4,6 @@ using HappyMix.Application.Tests.Persistence;
 using HappyMix.Bot.Interactions;
 using HappyMix.Bot.Jobs;
 using HappyMix.Bot.Services;
-using HappyMix.Bot.Web;
 using HappyMix.Domain.Esports;
 using HappyMix.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -93,30 +92,6 @@ public sealed class QualityOfLifeV004Tests
     [InlineData("a,b,c,d,e,f,g,h,i,j,k")]
     public void RejectsOverlongTagsAndTooManyValues(string tags) =>
         Assert.False(new StreamDiscoveryPreferences(Tags: tags).IsValid);
-
-    [Fact]
-    public void UntouchedDashboardDiscoveryIsNotSaved()
-    {
-        Assert.Null(new GameSettingsForm().Discovery());
-        var enabled = new GameSettingsForm { DiscoverStreams = true }.Discovery();
-        Assert.True(enabled!.CommunityLists);
-        Assert.True(enabled.Enabled);
-        var custom = new GameSettingsForm { StreamListsMode = GameSettingsForm.Custom, StreamLanguages = "UK, en", StreamPriority = "viewers" }.Discovery();
-        Assert.Equal("uk,en", custom!.Languages);
-        Assert.False(custom.CommunityLists);
-        Assert.Equal("viewers", custom.Priority);
-    }
-
-    [Theory]
-    [InlineData("cs2-tournaments", Esport.CounterStrike2)]
-    [InlineData("#cs-news", Esport.CounterStrike2)]
-    [InlineData("counter-strike", Esport.CounterStrike2)]
-    [InlineData("dota2-announcements", Esport.Dota2)]
-    [InlineData("general", null)]
-    [InlineData("esports", null)]
-    [InlineData("cs2-and-dota", null)]
-    public void ChannelNamesThatPointAtAGameAreRecognized(string name, Esport? expected) =>
-        Assert.Equal(expected, DashboardController.GameNamed(name));
 
     [Fact]
     public void RoutesGroupGamesByChannel()

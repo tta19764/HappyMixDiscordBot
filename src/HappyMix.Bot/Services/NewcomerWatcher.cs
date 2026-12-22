@@ -69,10 +69,10 @@ public sealed partial class NewcomerWatcher(DiscordSocketClient discord, INewcom
     /// Marks a member temporary: deletes their activity, stops counting it, and removes them from the server now, or when
     /// they leave voice if they're in it.
     /// </summary>
-    public async Task<TemporaryOutcome> MarkTemporaryAsync(SocketGuild guild, ulong userId, IGuildUser admin, CancellationToken cancellationToken = default)
+    public async Task<TemporaryOutcome> MarkTemporaryAsync(SocketGuild guild, ulong userId, ulong adminId, CancellationToken cancellationToken = default)
     {
         await LoadAsync(cancellationToken);
-        if (!await store.DecideAsync(guild.Id, userId, NewcomerStatus.Temporary, admin.Id, clock.GetUtcNow(), cancellationToken))
+        if (!await store.DecideAsync(guild.Id, userId, NewcomerStatus.Temporary, adminId, clock.GetUtcNow(), cancellationToken))
             return TemporaryOutcome.NotPending;
         waiting[(guild.Id, userId)] = 0;
         hub.Refresh(guild.Id, "newcomers");

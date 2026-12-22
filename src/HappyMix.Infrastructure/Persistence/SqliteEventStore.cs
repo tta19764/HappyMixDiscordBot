@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Guilds;
 using System.Globalization;
 using HappyMix.Application.Abstractions.Events;
 using Microsoft.Data.Sqlite;
@@ -266,10 +267,11 @@ internal sealed class SqliteEventStore(IDbContextFactory<HappyMixDbContext> fact
         }
     }
 
-    public async Task<int> EnqueueDueInvitesAsync(DateTimeOffset now, DateTimeOffset windowEnd)
+    public async Task<int> EnqueueDueInvitesAsync(DateTimeOffset now)
     {
         await using var context = await factory.CreateDbContextAsync();
-        long stamp = now.ToUnixTimeSeconds(), until = windowEnd.ToUnixTimeSeconds();
+        long stamp = now.ToUnixTimeSeconds();
+        int days = new ServerRules(0).InviteDays;
         // Only dates about to happen are invited, so a long series doesn't send everything at once. A one-off event gets
         // one invitation per person and date; a repeating event gets a single invitation per person, for its next date,
         // whose buttons answer every date. People who already answered (in Discord or the dashboard) don't need one.
@@ -279,7 +281,7 @@ internal sealed class SqliteEventStore(IDbContextFactory<HappyMixDbContext> fact
             FROM EventOccurrences o
             JOIN Events e ON e.Id = o.EventId
             JOIN EventInvitees i ON i.EventId = o.EventId
-            WHERE o.Status <> 2 AND e.CanceledUtc IS NULL AND o.StartUtc > {stamp} AND o.StartUtc <= {until}
+            WHERE o.Status <> 2 AND e.CanceledUtc IS NULL AND o.StartUtc > {stamp} AND o.StartUtc <= {stamp} + 86400 * COALESCE((SELECT s.InviteDays FROM ServerRules s WHERE s.GuildId = e.GuildId), {days})
               AND i.SeriesAcceptedUtc IS NULL AND i.SeriesDeclinedUtc IS NULL
               AND NOT EXISTS (SELECT 1 FROM EventResponses r WHERE r.EventId = o.EventId AND r.Date = o.Date AND r.UserId = i.UserId)
               AND (e.Recurrence = 0 OR (

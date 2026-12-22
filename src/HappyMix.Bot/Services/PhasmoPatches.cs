@@ -1,24 +1,22 @@
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using HappyMix.Application.Phasmophobia;
 
 namespace HappyMix.Bot.Services;
-
-/// <summary>The newest Phasmophobia patch announced on Steam: its title, version (when the title has one), date and link.</summary>
-public sealed record GamePatch(string Title, string? Version, DateTimeOffset Date, string Url);
 
 /// <summary>
 /// Reads the latest Phasmophobia patch from the game's Steam news (official announcements tagged as patch notes, or
 /// titled like one). Kept for six hours; a failed read is kept for 15 minutes and returns null.
 /// </summary>
-public sealed partial class PhasmoPatches(IHttpClientFactory clients, ILogger<PhasmoPatches> logger) : IDisposable
+public sealed partial class PhasmoPatches(IHttpClientFactory clients, ILogger<PhasmoPatches> logger) : IGamePatches, IDisposable
 {
     public const string AppId = "739630";
     private static readonly TimeSpan KeepFor = TimeSpan.FromHours(6), KeepFailureFor = TimeSpan.FromMinutes(15);
     private readonly SemaphoreSlim _gate = new(1, 1);
     private (DateTimeOffset At, GamePatch? Patch, bool Failed)? _saved;
 
-    public async Task<GamePatch?> LatestAsync(CancellationToken ct)
+    public async Task<GamePatch?> LatestAsync(CancellationToken ct = default)
     {
         if (Fresh(out var saved))
             return saved;
@@ -77,12 +75,4 @@ public sealed partial class PhasmoPatches(IHttpClientFactory clients, ILogger<Ph
     private sealed record NewsResponse([property: JsonPropertyName("appnews")] AppNews? AppNews);
     private sealed record AppNews([property: JsonPropertyName("newsitems")] NewsItem[] Items);
     internal sealed record NewsItem(string Title, string Url, long Date, [property: JsonPropertyName("tags")] string[]? Tags = null);
-}
-
-/// <summary>Whether a set of built-in data needs a look: a patch came out after the check, or the checked version is unknown.</summary>
-public sealed record DataCheckStatus(HappyMix.Application.Phasmophobia.GameDataCheck Check, bool NeedsCheck)
-{
-    public static DataCheckStatus For(HappyMix.Application.Phasmophobia.GameDataCheck check, GamePatch? patch) =>
-        new(check, check.GameVersion is null
-            || (patch is not null && DateOnly.FromDateTime(patch.Date.UtcDateTime) >= check.CheckedOn && patch.Version != check.GameVersion));
 }

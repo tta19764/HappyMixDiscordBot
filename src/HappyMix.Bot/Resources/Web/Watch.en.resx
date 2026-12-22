@@ -6,90 +6,37 @@
   <resheader name="version">
     <value>2.0</value>
   </resheader>
-  <data name="Watch_HelpEdit" xml:space="preserve"><value>Track what the group watches: next episode, where you stopped, and what’s done. Vote winners can be added in one click.</value></data>
-<data name="Watch_HelpView" xml:space="preserve"><value>What the group is watching and where it stopped. The organizer keeps it up to date.</value></data>
-<data name="Watch_Add" xml:space="preserve"><value>Add a title</value></data>
 <data name="Watch_AddThis" xml:space="preserve"><value>Add</value></data>
-<data name="Watch_OrLink" xml:space="preserve"><value>Or paste a link</value></data>
 <data name="Watch_Link" xml:space="preserve"><value>Link</value></data>
-<data name="Watch_TitlePlaceholder" xml:space="preserve"><value>Title (needed without a known link)</value></data>
 <data name="Watch_TitleLabel" xml:space="preserve"><value>Title</value></data>
 <data name="Watch_AddButton" xml:space="preserve"><value>Add</value></data>
-<data name="Watch_LinkHelp" xml:space="preserve"><value>IMDb, TVmaze, MyAnimeList, AniList and TMDB links fill in the details. Any other title can be added by name.</value></data>
-<data name="Watch_LinkHelpNoFilms" xml:space="preserve"><value>IMDb series, TVmaze, MyAnimeList and AniList links fill in the details. Films are added by name (film lookups need a TMDB key on the bot).</value></data>
-<data name="Watch_Empty" xml:space="preserve"><value>Nothing on the watchlist yet.</value></data>
 <data name="Watch_Status_Watching" xml:space="preserve"><value>Watching</value></data>
 <data name="Watch_Status_Planned" xml:space="preserve"><value>Planned</value></data>
 <data name="Watch_Status_Watched" xml:space="preserve"><value>Watched</value></data>
 <data name="Watch_Status_Dropped" xml:space="preserve"><value>Dropped</value></data>
-<data name="Watch_Next" xml:space="preserve"><value>Next: S{0} E{1}</value></data>
-<data name="Watch_OfSeason" xml:space="preserve"><value>{0} episodes this season</value></data>
-<data name="Watch_EpisodesSeen" xml:space="preserve"><value>{0} of {1} episodes watched</value></data>
-<data name="Watch_FinishedOn" xml:space="preserve"><value>Finished on {0}</value></data>
-<data name="Watch_MarkEpisode" xml:space="preserve"><value>Watched S{0} E{1}</value></data>
-<data name="Watch_MarkWatched" xml:space="preserve"><value>Mark as watched</value></data>
 <data name="Watch_Edit" xml:space="preserve"><value>Edit</value></data>
 <data name="Watch_Season" xml:space="preserve"><value>Season</value></data>
 <data name="Watch_Episode" xml:space="preserve"><value>Episode</value></data>
-<data name="Watch_StoppedAtLabel" xml:space="preserve"><value>Stopped at</value></data>
 <data name="Watch_StatusLabel" xml:space="preserve"><value>Status</value></data>
-<data name="Watch_SetStatus" xml:space="preserve"><value>Set status</value></data>
 <data name="Watch_Remove" xml:space="preserve"><value>Remove</value></data>
-<data name="Watch_Added" xml:space="preserve"><value>{0} is on the watchlist</value></data>
-<data name="Watch_Removed" xml:space="preserve"><value>Removed from the watchlist</value></data>
-<data name="Watch_Saved" xml:space="preserve"><value>Watchlist updated</value></data>
 <data name="Watch_Err_NotFound" xml:space="preserve"><value>That group or title doesn't exist.</value></data>
 <data name="Watch_Err_Forbidden" xml:space="preserve"><value>Only the organizer or a moderator can change the watchlist.</value></data>
 <data name="Watch_Err_Kind" xml:space="preserve"><value>Choose a series, film or anime.</value></data>
 <data name="Watch_Err_Link" xml:space="preserve"><value>That link wasn't recognised. Add the title too.</value></data>
 <data name="Watch_Err_Title" xml:space="preserve"><value>Search for a title, paste a link, or type a title.</value></data>
 <data name="Watch_Err_Position" xml:space="preserve"><value>Write where you stopped like 12:30 or 1:05:00.</value></data>
-<data name="Watch_Finish" xml:space="preserve"><value>Finish series</value></data>
-<data name="Watch_FinishConfirm" xml:space="preserve"><value>Mark all of “{0}” as watched?</value></data>
-<data name="Watch_SeasonOption" xml:space="preserve"><value>Season {0} · {1} episodes</value></data>
 <data name="Watch_Err_Season" xml:space="preserve"><value>Pick a season this series has.</value></data>
 <data name="Watch_Err_Episode" xml:space="preserve"><value>Pick an episode this season has.</value></data>
-<data name="Profile_WatchMine" xml:space="preserve"><value>My watch list</value></data>
-<data name="Profile_WatchMineHelp" xml:space="preserve"><value>Your own list of series, anime and films: next episode, where you stopped and what you’ve finished. Only you see it, in every server.</value></data>
-<data name="Profile_WatchAlsoIn" xml:space="preserve"><value>Also in: {0}</value></data>
-<data name="Profile_WatchFromGroups" xml:space="preserve"><value>From my groups</value></data>
-<data name="Profile_WatchFromGroupsHelp" xml:space="preserve"><value>What your groups watch, with how far each group is. Add any title to your own list.</value></data>
-<data name="Profile_WatchAllGroups" xml:space="preserve"><value>All groups</value></data>
 <data name="Profile_WatchAllKinds" xml:space="preserve"><value>Everything</value></data>
-<data name="Profile_WatchNoSuggestions" xml:space="preserve"><value>Nothing here yet.</value></data>
-<data name="Profile_WatchOnMyList" xml:space="preserve"><value>On my list</value></data>
-<data name="Profile_WatchAddMine" xml:space="preserve"><value>Add to my list</value></data>
-<data name="Watch_NotifyOffNote" xml:space="preserve"><value>No episode notices</value></data>
-<data name="Watch_NotifyOnRelease" xml:space="preserve"><value>New episodes are announced when they come out</value></data>
-<data name="Watch_NotifyLater" xml:space="preserve"><value>New episodes are announced {0} d after they come out</value></data>
-<data name="Watch_NotifyLaterAt" xml:space="preserve"><value>New episodes are announced {0} d after they come out, at {1}</value></data>
-<data name="Watch_NotifyOff" xml:space="preserve"><value>Don't announce new episodes</value></data>
 <data name="Watch_NotifyDelay" xml:space="preserve"><value>Announce</value></data>
-<data name="Watch_NotifySameDay" xml:space="preserve"><value>When it comes out</value></data>
-<data name="Watch_NotifyDays" xml:space="preserve"><value>{0} d later</value></data>
-<data name="Watch_NotifyAt" xml:space="preserve"><value>At (optional)</value></data>
-<data name="Watch_NotifyHelp" xml:space="preserve"><value>Waiting for a dub that comes out a day later? Pick 1 d later and the time it usually appears. Times are in the server's time zone.</value></data>
-<data name="Watch_NotifySaved" xml:space="preserve"><value>Episode notices saved.</value></data>
 <data name="Watch_Err_NotifyAt" xml:space="preserve"><value>Write the time like 18:00.</value></data>
 <data name="Watch_EpisodeSeries" xml:space="preserve"><value>S{0} E{1}</value></data>
 <data name="Watch_EpisodeAnime" xml:space="preserve"><value>episode {0}</value></data>
 <data name="Watch_ReleaseDm" xml:space="preserve"><value>📺 **{0}**: {1} is out. {2}</value></data>
 <data name="Watch_ReleaseGroup" xml:space="preserve"><value>Your group **{0}** on **{1}** follows it.</value></data>
 <data name="Watch_ReleaseMine" xml:space="preserve"><value>It's on your watch list.</value></data>
-<data name="Watch_DeliveryLabel" xml:space="preserve"><value>My new-episode notices</value></data>
-<data name="Watch_Delivery_GroupChannel" xml:space="preserve"><value>In the group’s channel</value></data>
 <data name="Watch_Delivery_Dm" xml:space="preserve"><value>Discord DM</value></data>
 <data name="Watch_Delivery_Off" xml:space="preserve"><value>Off</value></data>
-<data name="Watch_DeliverySaved_GroupChannel" xml:space="preserve"><value>New episodes now come to you in the group’s channel.</value></data>
-<data name="Watch_DeliverySaved_Dm" xml:space="preserve"><value>New episodes now come to you as a Discord DM.</value></data>
-<data name="Watch_DeliverySaved_Off" xml:space="preserve"><value>New-episode notices are off for you.</value></data>
 <data name="Watch_ReleaseChannel" xml:space="preserve"><value>📺 **{0}**: {1} is out for **{2}**. {3}</value></data>
-<data name="Watch_DeliveryHelp" xml:space="preserve"><value>Only you see this choice, and it covers the lists of every group you’re in. In the group’s channel, the bot mentions you in one post per episode; a group without a channel shows it in the dashboard bell.</value></data>
-<data name="Watch_PersonalDeliveryHelp" xml:space="preserve"><value>Only for titles on your own list that none of your groups follows.</value></data>
-<data name="Watch_PersonalDelivery_Bell" xml:space="preserve"><value>Bell on the dashboard</value></data>
-<data name="Watch_PersonalDelivery_DmAndBell" xml:space="preserve"><value>Bell and a Discord DM</value></data>
 <data name="Watch_PersonalDelivery_Off" xml:space="preserve"><value>Off</value></data>
-<data name="Watch_PersonalDeliverySaved_Bell" xml:space="preserve"><value>New episodes on your list now show up only in your dashboard bell.</value></data>
-<data name="Watch_PersonalDeliverySaved_DmAndBell" xml:space="preserve"><value>New episodes on your list now show up in your dashboard bell and as a Discord DM.</value></data>
-<data name="Watch_PersonalDeliverySaved_Off" xml:space="preserve"><value>Notices for your own list are off.</value></data>
 </root>

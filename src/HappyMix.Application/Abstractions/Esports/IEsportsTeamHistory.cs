@@ -17,6 +17,9 @@ public sealed record EsportsTournament(long Id, string Name, string LeagueName, 
 /// <summary>A series of a bracket and the series it follows: their winners, or with <c>Loser</c> their losers.</summary>
 public sealed record EsportsBracketMatch(EsportsMatch Match, IReadOnlyList<(long MatchId, bool Loser)> Previous);
 
+/// <summary>A team's row in a group's table.</summary>
+public sealed record EsportsStanding(int Rank, EsportsOpponent Team, int Wins, int Draws, int Losses, int MapsWon, int MapsLost);
+
 /// <summary>A tournament's playoff bracket.</summary>
 public sealed record EsportsBracket(EsportsTournament Tournament, IReadOnlyList<EsportsBracketMatch> Matches);
 
@@ -43,6 +46,12 @@ public interface IEsportsTeamHistory
 
     /// <summary>A tournament's bracket, or null when it has none.</summary>
     Task<EsportsBracket?> GetBracketAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken);
+
+    /// <summary>The game's running and coming tournaments, with the teams listed for each.</summary>
+    Task<IReadOnlyList<(EsportsTournament Tournament, IReadOnlyList<long> Teams)>> GetTournamentsAsync(Esport game, CancellationToken cancellationToken);
+
+    /// <summary>A group stage's table, the best team first; empty while its teams aren't known.</summary>
+    Task<IReadOnlyList<EsportsStanding>> GetStandingsAsync(EsportsTournament tournament, Esport game, CancellationToken cancellationToken);
 
     /// <summary>One series by its id, for settling bets; null when the provider doesn't know it.</summary>
     Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken);

@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using HappyMix.Api;
 using HappyMix.Application;
 using HappyMix.Bot.Configuration;
 using HappyMix.Bot.Web;
@@ -24,11 +25,16 @@ if (enabled)
             .SetApplicationName("HappyMix.Dashboard")
             .PersistKeysToFileSystem(new DirectoryInfo(keyDirectory));
 
-    builder.Services.AddControllersWithViews();
+    builder.Services.AddControllers().AddHappyMixApi();
+    builder.Services.AddSingleton<IApiHost, DashboardApiHost>();
+    builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
+    builder.Services.AddTransient(DashboardApiHost.EsportsSetup);
+    builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IServerAdministration, HappyMix.Bot.Services.ServerAdministration>();
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {
-            options.LoginPath = "/login";
+            // The preview has no Discord sign-in: its page lets you pick a sample member.
+            options.LoginPath = HappyMix.Bot.Preview.PreviewMode.Enabled(builder.Configuration) ? "/preview" : "/login";
             // "Keep me signed in" makes the cookie persistent; either way the sign-in renews while it is used and
             // ends after 30 days without a visit. Without it, the browser drops the cookie when it closes.
             options.ExpireTimeSpan = TimeSpan.FromDays(30);
@@ -38,6 +44,7 @@ if (enabled)
             options.Events.OnValidatePrincipal = HappyMix.Bot.Web.DiscordProfileClaims.ValidateAsync;
             options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
                 ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+            options.AnswerApiCallsWithStatusCodes();
         })
         .AddOAuth("Discord", options =>
         {
@@ -81,7 +88,7 @@ if (enabled)
         .SetDefaultCulture("en")
         .AddSupportedCultures("en", "uk", "ru")
         .AddSupportedUICultures("en", "uk", "ru"));
-    // Versioned files (asp-append-version adds ?v=<hash>) never change under the same address: browsers keep them a year.
+    // Files asked for with a version (?v=) never change under the same address: browsers keep them a year.
     app.UseStaticFiles(new StaticFileOptions
     {
         OnPrepareResponse = context =>
@@ -90,10 +97,15 @@ if (enabled)
                 context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         }
     });
+    app.UseSiteFiles(app.Environment.ContentRootPath);
+    app.UseHappyMixApiErrors();
     app.UseRouting();
     app.UseAuthentication();
     app.UseAuthorization();
+    app.UseOldAddresses();
     app.MapControllers();
+    app.MapHappyMixApiDocument();
+    app.MapSite(app.Environment.ContentRootPath);
 }
 
 await app.Services.InitializeDatabaseAsync();

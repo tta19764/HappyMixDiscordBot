@@ -151,15 +151,6 @@ public sealed class ClipsAndGamesTogetherTests
     }
 
     [Fact]
-    public void ClipFiltersComeFromTheAddress()
-    {
-        var filters = HappyMix.Bot.Web.ClipFilters.Read("42", "2026-12-10", "2026-12-01", "oldest");
-        Assert.Equal((42UL, new DateOnly(2026, 12, 1), new DateOnly(2026, 12, 10), true), (filters.Author!.Value, filters.From!.Value, filters.To!.Value, filters.Oldest));
-        Assert.Equal(["sender=42", "from=2026-12-01", "to=2026-12-10", "sort=oldest"], filters.Query());
-        Assert.False(HappyMix.Bot.Web.ClipFilters.Read("x", "12/01/2026", null, "newest").Any);
-    }
-
-    [Fact]
     public async Task ClipsFilterBySenderDaysAndOrderAndShowTheGamePicture()
     {
         using var database = await SqliteTestDatabase.CreateAsync();

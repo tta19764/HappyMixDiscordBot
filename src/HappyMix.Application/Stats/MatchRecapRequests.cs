@@ -26,6 +26,11 @@ public sealed record RefreshPlayerMatchesCommand(ulong UserId, ulong? GuildId = 
 /// </summary>
 public sealed record SetRecapChannelCommand(GroupActor Actor, Guid GroupId, bool Post, bool? Digest = null) : ICommand<bool>;
 
+/// <summary>Whether a group's channel gets results of games together, and the Monday summary.</summary>
+public sealed record RecapChannel(bool Post, bool Digest);
+
+public sealed record GetRecapChannelQuery(ulong GuildId, Guid GroupId) : IQuery<RecapChannel>;
+
 public static class MatchRecaps
 {
     /// <summary>How often one person's match history is read.</summary>
@@ -117,8 +122,12 @@ public static class MatchRecaps
 
 internal sealed partial class MatchRecapHandlers(IGameStatsStore store, IGameStatsDirectory directory, IPlayerGameStore players, IGuildGroupStore groups,
     IEnumerable<IRecapPublisher> publishers, IClock clock, ISender sender, Microsoft.Extensions.Logging.ILogger<MatchRecapHandlers> logger) :
-    ICommandHandler<RefreshMatchesCommand, int>, ICommandHandler<SetRecapChannelCommand, bool>, ICommandHandler<RefreshPlayerMatchesCommand, int>
+    ICommandHandler<RefreshMatchesCommand, int>, ICommandHandler<SetRecapChannelCommand, bool>, ICommandHandler<RefreshPlayerMatchesCommand, int>,
+    IQueryHandler<GetRecapChannelQuery, RecapChannel>
 {
+    public async Task<Result<RecapChannel>> Handle(GetRecapChannelQuery query, CancellationToken cancellationToken) =>
+        new RecapChannel(await store.GetRecapChannelAsync(query.GuildId, query.GroupId), await store.GetDigestChannelAsync(query.GuildId, query.GroupId));
+
     public async Task<Result<int>> Handle(RefreshMatchesCommand command, CancellationToken cancellationToken)
     {
         var now = clock.UtcNow;

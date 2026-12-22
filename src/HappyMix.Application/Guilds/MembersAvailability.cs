@@ -100,14 +100,14 @@ public static class BoardRows
         var weekly = snapshot.Weekly.ToLookup(item => item.UserId, item => item.Weekly);
         // Members who filled in nothing (no weekly hours, nothing on this date) show their usual voice hours as a guess.
         IEnumerable<(AvailabilitySource, DateTimeOffset, DateTimeOffset, bool)> Guess(ulong userId) =>
-            voice?.GetValueOrDefault(userId) is { } pattern && !weekly[links.Member(userId)].Any()
+            voice?.GetValueOrDefault(userId) is { } pattern && !weekly[links.Member(userId)].Any() && !snapshot.HasOwnHours(links.Member(userId), date)
                 && !windows[links.Member(userId)].Any(window => window.Start < dayEnd && dayStart < window.End)
                 ? HappyMix.Application.Activity.VoiceHabits.UsualBetween(pattern, dayStart, dayEnd)
                     .Select(stretch => (AvailabilitySource.Voice, stretch.Start, stretch.End, true))
                 : [];
         return members.Select(userId => new BoardRow(userId,
                 windows[links.Member(userId)].Select(window => (AvailabilitySource.OneOff, window.Start, window.End, window.Tentative))
-                    .Concat(weekly[links.Member(userId)].SelectMany(item => WeeklyOccurrences.ForDate(item, date)
+                    .Concat((snapshot.HasOwnHours(links.Member(userId), date) ? [] : weekly[links.Member(userId)]).SelectMany(item => WeeklyOccurrences.ForDate(item, date)
                         .Select(occurrence => (AvailabilitySource.Weekly, occurrence.Start, occurrence.End, item.Tentative))))
                     .Concat(Guess(userId))
                     .Where(item => item.Item2 < dayEnd && dayStart < item.Item3)

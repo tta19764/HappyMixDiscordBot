@@ -9,15 +9,14 @@ using HappyMix.Domain.Abstractions;
 namespace HappyMix.Application.Coins;
 
 /// <summary>
-/// Penalty appeals. A member who got a penalty may appeal it once, within <see cref="Window"/>; the server's
+/// Penalty appeals. A member who got a penalty may appeal it once, within the server's appeal days; the server's
 /// administrators (but not the member and not whoever gave the penalty) vote "fair" or "wrong" for up to
-/// <see cref="VoteTime"/>, or until all of them voted. Wrong: the member gets the coins back and whoever gave the penalty
+/// the server's vote hours, or until all of them voted. Wrong: the member gets the coins back and whoever gave the penalty
 /// loses the same amount. Fair: the member loses the same amount again for a groundless appeal. A split vote changes nothing.
 /// </summary>
 public static class AppealRules
 {
-    public static readonly TimeSpan Window = TimeSpan.FromDays(7);
-    public static readonly TimeSpan VoteTime = TimeSpan.FromHours(24);
+    public const int MaxDays = 60, MaxVoteHours = 168;
     public const int Fair = 0;
     public const int Wrong = 1;
 
@@ -29,8 +28,8 @@ public static class AppealRules
         poll.IsClosed(now) || poll.Audience.All(admin => poll.Votes.Any(vote => vote.UserId == admin));
 
     /// <summary>Whether a history entry is a penalty the member may still appeal.</summary>
-    public static bool CanAppeal(CoinEntry entry, ulong userId, DateTimeOffset now) =>
-        entry.Kind == "penalty" && entry.UserId == userId && entry.By is not null && entry.Amount < 0 && now - entry.At <= Window;
+    public static bool CanAppeal(CoinEntry entry, ulong userId, int days, DateTimeOffset now) =>
+        entry.Kind == "penalty" && entry.UserId == userId && entry.By is not null && entry.Amount < 0 && now - entry.At <= TimeSpan.FromDays(days);
 }
 
 /// <summary>
@@ -56,10 +55,11 @@ internal sealed class AppealHandlers(ICoinStore store, IPollStore polls, IAccoun
 
     public async Task<Result<CoinAppeal>> Handle(AppealPenaltyCommand command, CancellationToken cancellationToken)
     {
-        if (!(await store.GetSettingsAsync(command.GuildId, cancellationToken)).Enabled)
+        var settings = await store.GetSettingsAsync(command.GuildId, cancellationToken);
+        if (!settings.Enabled)
             return Fail("Coins_Off");
         var now = clock.UtcNow;
-        if (await store.EntryAsync(command.GuildId, command.EntryId, cancellationToken) is not { } entry || !AppealRules.CanAppeal(entry, command.UserId, now))
+        if (await store.EntryAsync(command.GuildId, command.EntryId, cancellationToken) is not { } entry || !AppealRules.CanAppeal(entry, command.UserId, settings.AppealDays, now))
             return Fail("Coins_AppealNotAllowed");
         if ((await store.AppealsAsync(command.GuildId, cancellationToken)).Any(appeal => appeal.EntryId == entry.Id))
             return Fail("Coins_AppealTwice");
@@ -70,7 +70,7 @@ internal sealed class AppealHandlers(ICoinStore store, IPollStore polls, IAccoun
         if (voters.Length == 0)
             return Fail("Coins_AppealNoAdmins");
 
-        var poll = new Poll(Guid.NewGuid(), command.GuildId, null, member, command.Question, false, false, now, now + AppealRules.VoteTime, null,
+        var poll = new Poll(Guid.NewGuid(), command.GuildId, null, member, command.Question, false, false, now, now.AddHours(settings.AppealVoteHours), null,
             [new PollOption(AppealRules.Fair, command.FairLabel, "custom", null), new PollOption(AppealRules.Wrong, command.WrongLabel, "custom", null)],
             voters, [])
         {

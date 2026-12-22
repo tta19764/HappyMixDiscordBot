@@ -1,4 +1,6 @@
+using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Settings;
 using Discord;
 using Discord.Interactions;
 using Discord.WebSocket;
@@ -58,6 +60,8 @@ public static class DependencyInjection
             .Validate(options => CommunityDefaults.Normalize(options.Language) is not null && options.Discovery().IsValid,
                 "CommunityDefaults needs Language en, uk or ru and valid stream preference lists.")
             .ValidateOnStart();
+        // Read again after every change: the bot's owner can change these while it runs.
+        services.AddSingleton<Microsoft.Extensions.Options.IOptions<CommunityDefaults>, LiveOptions<CommunityDefaults>>();
 
         // Guilds is the minimum gateway intent required by the current slash-command-only bot.
         // Add privileged intents here only when a feature actually needs them.
@@ -110,6 +114,7 @@ public static class DependencyInjection
         services.AddSingleton<SteamArt>();
         services.AddSingleton<GameNewsService>();
         services.AddSingleton<PhasmoPatches>();
+        services.AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(provider => provider.GetRequiredService<PhasmoPatches>());
         // Utility video links: redirects are read, not followed, so a TikTok short link shows where it goes.
         services.AddHttpClient(UtilityLibrary.HttpClientName, client =>
         {
@@ -117,6 +122,7 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; HappyMixBot/1.0)");
         }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddSingleton<UtilityLibrary>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Utility.IUtilityLibrary>(provider => provider.GetRequiredService<UtilityLibrary>());
         services.AddHostedService<UtilityChannelWatcher>();
         services.AddSingleton<OutplayedClipWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<OutplayedClipWatcher>());
@@ -164,123 +170,42 @@ public static class DependencyInjection
     {
         services.AddQuartz(static scheduler =>
         {
-            // A stable identity prevents accidental duplicate registrations when
-            // persistent Quartz storage is introduced in the future.
-            JobKey jobKey = new("synchronize-esports-matches");
+            // The first runs are spread out, so a start doesn't do everything at once.
+            Repeat<SynchronizeMatchesJob>("synchronize-esports-matches");
+            Repeat<DispatchEventMessagesJob>("dispatch-event-messages");
+            Repeat<PublishEventChannelsJob>("publish-event-channels");
+            Repeat<PublishPollsJob>("publish-polls");
+            Repeat<ReleaseHeldMessagesJob>("release-held-messages");
+            Repeat<PublishReleaseNotesJob>("publish-release-notes");
+            Repeat<SyncSteamPlayingJob>("sync-steam-playing");
+            Repeat<PublishGameNewsJob>("publish-game-news");
+            Repeat<RefreshGameStatsJob>("refresh-game-stats", 2);
+            Repeat<SteamInventoryJob>("steam-inventory", 2);
+            Repeat<SweepPlayingJob>("sweep-playing", 3);
+            Repeat<WatchReleasesJob>("watch-releases", 3);
+            Repeat<SendBirthdayAlertsJob>("send-birthday-alerts", 3);
+            Repeat<RefreshMatchesJob>("refresh-matches", 4);
+            Repeat<CoinsJob>("coins", 5);
+            Repeat<PostWeeklyDigestsJob>("post-weekly-digests", 6);
+            Repeat<PostEsportsWeeksJob>("post-esports-weeks", 7);
+            Repeat<RunDotaMetaScheduleJob>("post-dota-meta", 8);
+            Repeat<AwardWeeklyTitlesJob>("award-weekly-titles", 8);
+            Repeat<CheckClipsJob>("check-clips", 12);
+            Repeat<VoiceHabitsJob>("voice-habits", 15);
 
-            scheduler.AddJob<SynchronizeMatchesJob>(job => job.WithIdentity(jobKey));
-            scheduler.AddTrigger(trigger => trigger
-                .ForJob(jobKey)
-                .WithIdentity("synchronize-esports-matches-trigger")
-                .StartNow()
-                .WithSimpleSchedule(schedule => schedule
-                    .WithInterval(TimeSpan.FromMinutes(1))
-                    .RepeatForever()));
-
-            JobKey newsKey = new("publish-game-news");
-            scheduler.AddJob<PublishGameNewsJob>(job => job.WithIdentity(newsKey));
-            JobKey statsKey = new("refresh-game-stats");
-            scheduler.AddJob<RefreshGameStatsJob>(job => job.WithIdentity(statsKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(statsKey).StartAt(DateBuilder.FutureDate(2, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
-
-            JobKey metaKey = new("post-dota-meta");
-            scheduler.AddJob<RunDotaMetaScheduleJob>(job => job.WithIdentity(metaKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(metaKey).StartAt(DateBuilder.FutureDate(8, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
-
-            JobKey esportsWeekKey = new("post-esports-weeks");
-            scheduler.AddJob<PostEsportsWeeksJob>(job => job.WithIdentity(esportsWeekKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(esportsWeekKey).StartAt(DateBuilder.FutureDate(7, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
-
-            JobKey sweepKey = new("sweep-playing");
-            scheduler.AddJob<SweepPlayingJob>(job => job.WithIdentity(sweepKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(sweepKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
-
-            JobKey episodesKey = new("watch-releases");
-            scheduler.AddJob<WatchReleasesJob>(job => job.WithIdentity(episodesKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(episodesKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(30).RepeatForever()));
-
-            JobKey voiceKey = new("voice-habits");
-            scheduler.AddJob<VoiceHabitsJob>(job => job.WithIdentity(voiceKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(voiceKey).StartAt(DateBuilder.FutureDate(15, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInHours(6).RepeatForever()));
-
-            JobKey inventoryKey = new("steam-inventory");
-            scheduler.AddJob<SteamInventoryJob>(job => job.WithIdentity(inventoryKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(inventoryKey).StartAt(DateBuilder.FutureDate(2, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
-
-            JobKey coinsKey = new("coins");
-            scheduler.AddJob<CoinsJob>(job => job.WithIdentity(coinsKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(coinsKey).StartAt(DateBuilder.FutureDate(5, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(5).RepeatForever()));
-
-            JobKey titlesKey = new("award-weekly-titles");
-            scheduler.AddJob<AwardWeeklyTitlesJob>(job => job.WithIdentity(titlesKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(titlesKey).StartAt(DateBuilder.FutureDate(8, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(20).RepeatForever()));
-
-            JobKey digestKey = new("post-weekly-digests");
-            scheduler.AddJob<PostWeeklyDigestsJob>(job => job.WithIdentity(digestKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(digestKey).StartAt(DateBuilder.FutureDate(6, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
-
-            JobKey matchesKey = new("refresh-matches");
-            scheduler.AddJob<RefreshMatchesJob>(job => job.WithIdentity(matchesKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(matchesKey).StartAt(DateBuilder.FutureDate(4, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
-
-            JobKey clipsKey = new("check-clips");
-            scheduler.AddJob<CheckClipsJob>(job => job.WithIdentity(clipsKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(clipsKey).StartAt(DateBuilder.FutureDate(12, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(60).RepeatForever()));
-
-            JobKey heldKey = new("release-held-messages");
-            scheduler.AddJob<ReleaseHeldMessagesJob>(job => job.WithIdentity(heldKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(heldKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(1).RepeatForever()));
-
-            JobKey birthdayKey = new("send-birthday-alerts");
-            scheduler.AddJob<SendBirthdayAlertsJob>(job => job.WithIdentity(birthdayKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(birthdayKey).StartAt(DateBuilder.FutureDate(3, IntervalUnit.Minute))
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(15).RepeatForever()));
-
-            JobKey liveKey = new("sync-steam-playing");
-            scheduler.AddJob<SyncSteamPlayingJob>(job => job.WithIdentity(liveKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(liveKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(2).RepeatForever()));
-            scheduler.AddTrigger(trigger => trigger.ForJob(newsKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(10).RepeatForever()));
-
-            JobKey releasesKey = new("publish-release-notes");
-            scheduler.AddJob<PublishReleaseNotesJob>(job => job.WithIdentity(releasesKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(releasesKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(1).RepeatForever()));
-
-            JobKey channelEventsKey = new("publish-event-channels");
-            scheduler.AddJob<PublishEventChannelsJob>(job => job.WithIdentity(channelEventsKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(channelEventsKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(1).RepeatForever()));
-
-            JobKey pollsKey = new("publish-polls");
-            scheduler.AddJob<PublishPollsJob>(job => job.WithIdentity(pollsKey));
-            scheduler.AddTrigger(trigger => trigger.ForJob(pollsKey).StartNow()
-                .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(1).RepeatForever()));
-
-            JobKey eventsKey = new("dispatch-event-messages");
-            scheduler.AddJob<DispatchEventMessagesJob>(job => job.WithIdentity(eventsKey));
-            scheduler.AddTrigger(trigger => trigger
-                .ForJob(eventsKey)
-                .WithIdentity("dispatch-event-messages-trigger")
-                .StartNow()
-                .WithSimpleSchedule(schedule => schedule
-                    .WithInterval(TimeSpan.FromMinutes(1))
-                    .RepeatForever()));
+            void Repeat<TJob>(string name, int firstAfterMinutes = 0) where TJob : IJob
+            {
+                var key = new JobKey(name);
+                scheduler.AddJob<TJob>(job => job.WithIdentity(key));
+                scheduler.AddTrigger(trigger => (firstAfterMinutes == 0 ? trigger.StartNow() : trigger.StartAt(DateBuilder.FutureDate(firstAfterMinutes, IntervalUnit.Minute)))
+                    .ForJob(key).WithIdentity(name + "-trigger")
+                    .WithSimpleSchedule(schedule => schedule.WithIntervalInMinutes(BotJobs.Find(name)!.Every).RepeatForever()));
+            }
         });
+        // Before the scheduler starts, so the owner's own intervals count from the first run.
+        services.AddSingleton<JobSchedule>();
+        services.AddSingleton<IJobSchedule>(provider => provider.GetRequiredService<JobSchedule>());
+        services.AddHostedService(provider => provider.GetRequiredService<JobSchedule>());
 
         // Allow an executing job to finish during graceful application shutdown.
         services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);

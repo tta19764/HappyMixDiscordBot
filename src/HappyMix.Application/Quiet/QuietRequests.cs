@@ -262,6 +262,8 @@ internal sealed class QuietHandlers(IQuietStore store, IClock clock, IGuildGroup
                         GroupNoticeKind.JoinApproved => group.Members.Contains(message.UserId),
                         GroupNoticeKind.JoinDeclined => !group.Members.Contains(message.UserId),
                         GroupNoticeKind.GameSuggested => group.Suggestions?.Any(item => item.Id == notice.SuggestionId) == true,
+                        // A reminder that waited past the start is no use to anyone.
+                        GroupNoticeKind.EventReminder => notice.At > clock.UtcNow,
                         _ => true
                     };
                 }

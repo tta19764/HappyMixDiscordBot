@@ -208,12 +208,18 @@ internal sealed class LiveHandlers(ILiveStore store, IGuildGroupStore groups, IA
         var today = DateOnly.FromDateTime(now.UtcDateTime);
         var ranges = snapshot.Windows.Select(item => (Member: links.Member(item.UserId), item.Window.Start, item.Window.End))
             .Concat(snapshot.Weekly.SelectMany(item => WeeklyOccurrences.ForDate(item.Weekly, today)
+                .Where(occurrence => !HasOwnHours(snapshot, item, occurrence.Start))
                 .Select(occurrence => (Member: links.Member(item.UserId), occurrence.Start, occurrence.End))))
             .Where(range => range.Start < until && range.End > from)
             .ToLookup(range => range.Member);
         reachable.RemoveWhere(member => ranges[member].Any() && !ranges[member].Any(range => range.Start <= now && now < range.End));
         return reachable;
     }
+
+    /// <summary>Whether the date the weekly hours start on has hours of its own instead.</summary>
+    private static bool HasOwnHours(MemberAvailabilitySnapshot snapshot, MemberWeekly item, DateTimeOffset start) => snapshot.OwnDates.Count > 0
+        && LocalTimes.FindZone(item.Weekly.TimeZone) is { } zone
+        && snapshot.HasOwnHours(item.UserId, DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(start, zone).DateTime));
 
     private async Task<GroupLive> LiveAsync(GroupActor actor, GroupDetail detail)
     {

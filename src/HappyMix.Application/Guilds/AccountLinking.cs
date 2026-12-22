@@ -74,7 +74,7 @@ public sealed record UnlinkAccountCommand(ulong GuildId, ulong UserId, ulong Alt
 /// alone never establish ownership. Links are scoped to one server and never change Discord permissions.
 /// </summary>
 internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupStore groups, IAvailabilityStore availability,
-    IGuildMemberGateway members, GroupRoles roles, IClock clock) :
+    IGuildMemberGateway members, GroupRoles roles, IServerRulesStore rules, IClock clock) :
     ICommandHandler<CreateAccountLinkRequestCommand, CreatedLinkRequest>, ICommandHandler<RevokeAccountLinkRequestCommand>,
     IQueryHandler<GetLinkedAccountsQuery, LinkedAccountsView>, IQueryHandler<PreviewAccountLinkQuery, LinkPreview>,
     ICommandHandler<ApproveAccountLinkCommand, LinkResult>, IQueryHandler<PreviewUnlinkQuery, UnlinkPreview>,
@@ -82,8 +82,9 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
     IQueryHandler<PreviewAdminAccountLinkQuery, LinkPreview>, ICommandHandler<AdminLinkAccountsCommand, LinkResult>
 {
     internal static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(15);
-    internal const int MaxAlternates = 5;
     internal const int MaxOpenRequests = 3;
+    internal const string TooManyLinked = "This account already has as many linked accounts as the server allows.";
+    private const string SameAccount = "You're signed in with the account that created this request. Sign in with your alternate account (twink) to approve it.";
     internal const string Unavailable = "This link request has expired, was revoked or was already used. Ask for a new one.";
 
     public async Task<Result<CreatedLinkRequest>> Handle(CreateAccountLinkRequestCommand command, CancellationToken cancellationToken)
@@ -112,7 +113,7 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
     {
         var (request, map, error) = await ValidateAsync(query.GuildId, query.UserId, query.RequestId, query.Token);
         if (error is not null)
-            return Result.Failure<LinkPreview>(new("Link.Rule", error));
+            return Result.Failure<LinkPreview>(new(error == SameAccount ? "Link.SameAccount" : "Link.Rule", error));
         return Result.Success(await PlanAsync(query.GuildId, request!, query.UserId, map!));
     }
 
@@ -172,8 +173,8 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
             return (map, "Choose two different accounts.");
         if (map.Member(primary) != primary || map.IsLinked(alternate))
             return (map, "This account is already part of another linked family. Unlink it first.");
-        if (map.Alternates(primary).Length >= MaxAlternates)
-            return (map, $"An account can have up to {MaxAlternates} linked alternates.");
+        if (map.Alternates(primary).Length >= (await rules.GetAsync(guildId)).LinkedAccounts)
+            return (map, TooManyLinked);
         if (!await members.IsMemberAsync(guildId, primary) || !await members.IsMemberAsync(guildId, alternate))
             return (map, "Both accounts must be members of this server.");
         return (map, null);
@@ -253,7 +254,7 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
                 .Select(request => new PendingLinkRequest(request.Id, request.CreatedAt, request.ExpiresAt)).ToArray()
             : [];
         string? reason = !isPrimary ? "This account is linked as an alternate. Create requests from your primary account."
-            : family.Length >= MaxAlternates ? $"You can link up to {MaxAlternates} alternate accounts."
+            : family.Length >= (await rules.GetAsync(guildId)).LinkedAccounts ? TooManyLinked
             : requests.Length >= MaxOpenRequests ? "You already have 3 open requests. Revoke one or wait for it to expire."
             : null;
         return new LinkedAccountsView(userId, primary, family, requests, isPrimary, reason);
@@ -278,15 +279,15 @@ internal sealed class AccountLinkHandlers(IAccountLinkStore links, IGuildGroupSt
         if (!request.IsPending(clock.UtcNow))
             return (null, null, Unavailable);
         if (alternate == request.PrimaryId)
-            return (null, null, "You're signed in with the account that created this request. Sign in with your alternate account (twink) to approve it.");
+            return (null, null, SameAccount);
         if (map.Member(request.PrimaryId) != request.PrimaryId)
             return (null, null, "The account that created this request is now linked as an alternate itself.");
         if (map.IsLinked(alternate))
             return (null, null, map.Member(alternate) == request.PrimaryId
                 ? "These accounts are already linked."
                 : "This account is already part of another linked family. Unlink it first.");
-        if (map.Alternates(request.PrimaryId).Length >= MaxAlternates)
-            return (null, null, $"An account can have up to {MaxAlternates} linked alternates.");
+        if (map.Alternates(request.PrimaryId).Length >= (await rules.GetAsync(guildId)).LinkedAccounts)
+            return (null, null, TooManyLinked);
         if (!await members.IsMemberAsync(guildId, request.PrimaryId) || !await members.IsMemberAsync(guildId, alternate))
             return (null, null, "Both accounts must be members of this server.");
         return (request, map, null);

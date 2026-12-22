@@ -5,6 +5,7 @@ using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Tests.Persistence;
+using HappyMix.Domain.Abstractions;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -158,6 +159,30 @@ public sealed class VoiceHabitsTests
         Assert.False(VoiceHabits.InWorkHours(work, new DateTimeOffset(2026, 12, 14, 18, 0, 0, TimeSpan.Zero)));
         await fixture.Sender.Send(new RemoveVoiceWorkHoursCommand(Guild, Ann, work[0].Id));
         Assert.Single(await store.WorkHoursAsync(Guild, Ann));
+    }
+
+    [Fact]
+    public async Task WorkHoursAreNotAddedTwiceAndOverlapsBecomeOneRange()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var store = fixture.Voice;
+        async Task<Result<int>> Add(string start, string end, params DayOfWeek[] days) =>
+            await fixture.Sender.Send(new AddVoiceWorkHoursCommand(Guild, Ann, days, start, end, "UTC"));
+        async Task<string[]> Saved() =>
+            (await store.WorkHoursAsync(Guild, Ann)).Select(hours => $"{hours.Day} {hours.Start:HH:mm}-{hours.End:HH:mm}").ToArray();
+
+        Assert.Equal(1, (await Add("09:00", "18:00", DayOfWeek.Monday)).Value);
+        Assert.Equal("Voice_WorkExists", (await Add("09:00", "18:00", DayOfWeek.Monday)).Error.Description);
+        Assert.True((await Add("10:00", "12:00", DayOfWeek.Monday)).IsFailure);
+        // Only the day without them is added.
+        Assert.Equal(1, (await Add("09:00", "18:00", DayOfWeek.Monday, DayOfWeek.Tuesday)).Value);
+        Assert.Equal(["Monday 09:00-18:00", "Tuesday 09:00-18:00"], await Saved());
+
+        await Add("17:00", "20:00", DayOfWeek.Monday);
+        await Add("22:00", "02:00", DayOfWeek.Monday);
+        Assert.Equal(["Monday 09:00-20:00", "Monday 22:00-02:00", "Tuesday 09:00-18:00"], await Saved());
+        await Add("20:00", "22:00", DayOfWeek.Monday);
+        Assert.Equal(["Monday 09:00-02:00", "Tuesday 09:00-18:00"], await Saved());
     }
 
     private sealed class Fixture : IDisposable

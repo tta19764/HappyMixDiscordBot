@@ -39,8 +39,8 @@ internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext
             SELECT UserId, Game, SUM(Seconds) AS Seconds FROM GameDaily WHERE Day >= {since} GROUP BY UserId, Game
             """).ToListAsync(cancellationToken);
         return rows.Where(row => users.Contains(row.UserId)).GroupBy(row => row.UserId)
-            .Select(member => new GameTime(ulong.Parse(member.Key, CultureInfo.InvariantCulture), member.Sum(row => row.Seconds),
-                member.MaxBy(row => row.Seconds)?.Game))
+            .Select(member => (member.Key, Seconds: member.Sum(row => row.Seconds), Top: member.MaxBy(row => row.Seconds)))
+            .Select(member => new GameTime(ulong.Parse(member.Key, CultureInfo.InvariantCulture), member.Seconds, member.Top?.Game, member.Top?.Seconds ?? 0))
             .ToArray();
     }
 

@@ -16,7 +16,13 @@ public sealed record MemberWindow(ulong UserId, AvailabilityWindow Window);
 public sealed record MemberWeekly(ulong UserId, WeeklyAvailability Weekly);
 
 /// <summary>Availability for several members, read in one pass.</summary>
-public sealed record MemberAvailabilitySnapshot(IReadOnlyList<MemberWindow> Windows, IReadOnlyList<MemberWeekly> Weekly);
+public sealed record MemberAvailabilitySnapshot(IReadOnlyList<MemberWindow> Windows, IReadOnlyList<MemberWeekly> Weekly)
+{
+    /// <summary>Dates (in the server's time zone) with hours of their own: the weekly hours don't count on them.</summary>
+    public IReadOnlySet<(ulong UserId, DateOnly Date)> OwnDates { get; init; } = new HashSet<(ulong, DateOnly)>();
+
+    public bool HasOwnHours(ulong userId, DateOnly date) => OwnDates.Contains((userId, date));
+}
 
 /// <summary>Stores availability independently for each member and server.</summary>
 public interface IAvailabilityStore
@@ -37,6 +43,13 @@ public interface IAvailabilityStore
     /// including overnight ranges spilling into the next or previous day.
     /// </summary>
     Task ReplaceWeeklyDayAsync(ulong guildId, ulong userId, DayOfWeek day, string timeZone, IReadOnlyList<WeeklyAvailability> ranges);
+    /// <summary>Replaces every weekly range of the member. The ranges must not overlap.</summary>
+    Task ReplaceWeekAsync(ulong guildId, ulong userId, IReadOnlyList<WeeklyAvailability> ranges);
+    /// <summary>
+    /// Replaces what the one-off windows say between <paramref name="start"/> and <paramref name="until"/> of a date; parts outside
+    /// stay. With <paramref name="own"/> the weekly hours stop counting on the date, without it they count again.
+    /// </summary>
+    Task ReplaceDateAsync(ulong guildId, ulong userId, DateOnly day, DateTimeOffset start, DateTimeOffset until, IReadOnlyList<AvailabilityWindow> windows, bool own);
     /// <summary>Removes all ranges on a day, or just the range identified by start and time zone.</summary>
     Task<bool> RemoveWeeklyAsync(ulong guildId, ulong userId, DayOfWeek day, TimeOnly? start = null, string? timeZone = null);
 

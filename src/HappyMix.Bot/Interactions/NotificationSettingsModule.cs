@@ -81,7 +81,7 @@ public sealed class NotificationSettingsModule(EventNotificationSettings setting
         int minutes = route.ReminderMinutes ?? settings.DefaultReminderMinutes;
         return NotificationText.Get(language, "Notifications_Summary", Format.Sanitize(effective.Target.Title), source,
             NotificationText.Get(language, route.Enabled ? "Notifications_On" : "Notifications_Off"), channel,
-            Web.DashboardController.LanguageName(language), minutes,
+            Services.NotificationText.LanguageName(language), minutes,
             NotificationText.Get(language, route.Updates ? "Notifications_On" : "Notifications_Off"));
     }
 }

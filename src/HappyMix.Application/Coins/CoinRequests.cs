@@ -2,6 +2,7 @@ using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Messaging;
+using HappyMix.Application.Esports;
 using HappyMix.Domain.Abstractions;
 using HappyMix.Domain.Esports;
 
@@ -56,26 +57,29 @@ public static class CoinRules
     /// <summary>
     /// What each bet on a finished series pays: everything staked is shared by those who backed the winner, in proportion to
     /// their stakes (rounded down). With no winner, nobody on the winning side or nobody on the losing side, every stake comes back.
+    /// Bets at a bookmaker's coefficient stand apart: the server pays them, whatever the others did.
     /// </summary>
     public static IReadOnlyDictionary<long, long> Payouts(IReadOnlyCollection<CoinBet> bets, long? winnerId)
     {
-        long pool = bets.Sum(bet => bet.Amount);
-        var winners = bets.Where(bet => winnerId is { } winner && bet.TeamId == winner).ToArray();
-        long backed = winners.Sum(bet => bet.Amount);
-        if (backed == 0 || backed == pool)
-            return bets.ToDictionary(bet => bet.Id, bet => bet.Amount);
-        return bets.ToDictionary(bet => bet.Id, bet => bet.TeamId == winnerId ? (long)((decimal)bet.Amount * pool / backed) : 0L);
+        var shared = bets.Where(bet => bet.Pays is null).ToArray();
+        long pool = shared.Sum(bet => bet.Amount), backed = shared.Where(bet => bet.TeamId == winnerId).Sum(bet => bet.Amount);
+        bool back = backed == 0 || backed == pool;
+        return bets.ToDictionary(bet => bet.Id, bet => winnerId is null || bet.Pays is null && back ? bet.Amount
+            : bet.TeamId != winnerId ? 0L : (long)(bet.Pays is { } pays ? bet.Amount * pays : (decimal)bet.Amount * pool / backed));
     }
 
     /// <summary>
     /// A team's coefficient: what each coin staked on it pays back if it wins, everything staked on the series divided by
-    /// what is staked on that team. It changes as bets come in; null while nobody has backed the team.
+    /// what is staked on that team. It changes as bets come in; null while nobody has backed the team. Bets at a bookmaker's
+    /// coefficient keep it, so with those it is the average, of everyone or of <paramref name="userId"/>.
     /// </summary>
-    public static decimal? Odds(IEnumerable<CoinBet> bets, long teamId)
+    public static decimal? Odds(IEnumerable<CoinBet> bets, long teamId, ulong? userId = null)
     {
         var all = bets as IReadOnlyCollection<CoinBet> ?? bets.ToArray();
-        long backed = all.Where(bet => bet.TeamId == teamId).Sum(bet => bet.Amount);
-        return backed == 0 ? null : (decimal)all.Sum(bet => bet.Amount) / backed;
+        long pool = all.Where(bet => bet.Pays is null).Sum(bet => bet.Amount), shares = all.Where(bet => bet.Pays is null && bet.TeamId == teamId).Sum(bet => bet.Amount);
+        var backers = all.Where(bet => bet.TeamId == teamId && (userId is null || bet.UserId == userId)).ToArray();
+        long backed = backers.Sum(bet => bet.Amount);
+        return backed == 0 ? null : backers.Sum(bet => bet.Amount * (bet.Pays ?? (decimal)pool / shares)) / backed;
     }
 
     /// <summary>A coefficient as people read it, "×1.85", or a dash while nobody has backed the team.</summary>
@@ -95,6 +99,9 @@ public sealed record GetCoinTotalsQuery(ulong GuildId, DateTimeOffset Since) : I
 public sealed record GetCoinHistoryQuery(ulong GuildId, ulong? UserId, string? Kind, int Limit = 50) : IQuery<IReadOnlyList<CoinEntry>>;
 
 public sealed record SaveCoinSettingsCommand(CoinSettings Settings) : ICommand<CoinSettings>;
+
+/// <summary>Roles members can rent, with their prices.</summary>
+public sealed record GetShopQuery(ulong GuildId) : IQuery<IReadOnlyList<ShopRole>>;
 
 public sealed record SetShopRoleCommand(ulong GuildId, ulong RoleId, int PricePerHour) : ICommand;
 
@@ -118,7 +125,11 @@ public sealed record ChargeRentalsCommand : ICommand<IReadOnlyList<RoleRental>>;
 public sealed record PayActivityCommand(ulong GuildId, IReadOnlyCollection<ulong> People) : ICommand<int>;
 
 /// <summary>A bet on a series that hasn't started; the caller has checked the series is one the server can bet on.</summary>
-public sealed record PlaceBetCommand(ulong GuildId, ulong UserId, EsportsMatch Match, long TeamId, long Amount) : ICommand<long>;
+/// <param name="Pays">The bookmakers' coefficient the member saw; null when they saw none. The bet is refused when it is another one now.</param>
+public sealed record PlaceBetCommand(ulong GuildId, ulong UserId, EsportsMatch Match, long TeamId, long Amount, decimal? Pays = null) : ICommand<long>;
+
+/// <summary>The bookmakers' coefficients of a game's upcoming series, when the server uses them.</summary>
+public sealed record GetBookmakerLinesQuery(ulong GuildId, Esport Game) : IQuery<IReadOnlyList<BookmakerLine>>;
 
 /// <summary>Pays out bets on series that finished, at most <paramref name="MaxSeries"/> series per run. Returns the settled bets.</summary>
 public sealed record SettleBetsCommand(int MaxSeries = 10) : ICommand<IReadOnlyList<CoinBet>>;
@@ -126,13 +137,13 @@ public sealed record SettleBetsCommand(int MaxSeries = 10) : ICommand<IReadOnlyL
 /// <summary>A server's bets on some series, for the Esports page: pools by team and the member's own bets.</summary>
 public sealed record GetBetsQuery(ulong GuildId) : IQuery<IReadOnlyList<CoinBet>>;
 
-internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports, IClock clock) :
+internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports, IClock clock, IBookmakerOdds? bookmakers = null) :
     IQueryHandler<GetCoinsQuery, CoinsOverview>, IQueryHandler<GetCoinTotalsQuery, IReadOnlyList<CoinTotal>>,
     IQueryHandler<GetCoinHistoryQuery, IReadOnlyList<CoinEntry>>, ICommandHandler<SaveCoinSettingsCommand, CoinSettings>,
     ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, CoinPenalty>, ICommandHandler<RentRoleCommand, RoleRental>,
     ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
     ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
-    IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>
+    IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>, IQueryHandler<GetShopQuery, IReadOnlyList<ShopRole>>, IQueryHandler<GetBookmakerLinesQuery, IReadOnlyList<BookmakerLine>>
 {
     private static readonly ErrorDescriptor Off = new("Coins.Off", "Coins are off on this server.");
     private static readonly ErrorDescriptor TooPoor = new("Coins.TooPoor", "You don't have enough coins.");
@@ -141,6 +152,8 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     private static readonly ErrorDescriptor NoRental = new("Coins.NoRental", "That rental has already ended.");
     private static readonly ErrorDescriptor BadAmount = new("Coins.BadAmount", "Enter a number of coins above zero.");
     private static readonly ErrorDescriptor NoReason = new("Coins.NoReason", "Write a reason for the penalty.");
+    private static readonly ErrorDescriptor OddsMoved = new("Coins.OddsMoved", "App_Es_OddsMoved");
+    private static readonly ErrorDescriptor TooMuch = new("Coins.TooMuch", "App_Es_TooMuch");
     private static readonly ErrorDescriptor BetsClosed = new("Coins.BetsClosed", "Bets on this series are closed.");
 
     public async Task<Result<CoinsOverview>> Handle(GetCoinsQuery query, CancellationToken cancellationToken)
@@ -165,11 +178,16 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         {
             VoicePerHour = Math.Clamp(command.Settings.VoicePerHour, 0, CoinRules.MaxRate),
             PerMessage = Math.Clamp(command.Settings.PerMessage, 0, CoinRules.MaxRate),
-            MessagesPerDay = Math.Clamp(command.Settings.MessagesPerDay, 0, CoinRules.MaxMessagesPerDay)
+            MessagesPerDay = Math.Clamp(command.Settings.MessagesPerDay, 0, CoinRules.MaxMessagesPerDay),
+            AppealDays = Math.Clamp(command.Settings.AppealDays, 1, AppealRules.MaxDays),
+            AppealVoteHours = Math.Clamp(command.Settings.AppealVoteHours, 1, AppealRules.MaxVoteHours)
         };
         await store.SaveSettingsAsync(settings, cancellationToken);
         return Result.Success(settings);
     }
+
+    public async Task<Result<IReadOnlyList<ShopRole>>> Handle(GetShopQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await store.ShopAsync(query.GuildId, cancellationToken));
 
     public async Task<Result> Handle(SetShopRoleCommand command, CancellationToken cancellationToken)
     {
@@ -274,7 +292,8 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
 
     public async Task<Result<long>> Handle(PlaceBetCommand command, CancellationToken cancellationToken)
     {
-        if (!(await store.GetSettingsAsync(command.GuildId, cancellationToken)).Enabled)
+        var settings = await store.GetSettingsAsync(command.GuildId, cancellationToken);
+        if (!settings.Enabled)
             return Result.Failure<long>(Off);
         if (command.Amount is <= 0 or > CoinRules.MaxBet)
             return Result.Failure<long>(BadAmount);
@@ -282,12 +301,18 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         if (!match.IsScheduled || match.BeginAt is not { } begin || begin - CoinRules.BetsClose <= clock.UtcNow
             || match.Opponents.Count != 2 || match.Opponents.FirstOrDefault(team => team.Id == command.TeamId) is not { } team)
             return Result.Failure<long>(BetsClosed);
+        decimal? pays = BookmakerLines.Find(await LinesAsync(settings, match.Game, cancellationToken), match)?.GetValueOrDefault(team.Id);
+        if (pays != command.Pays)
+            return Result.Failure<long>(OddsMoved);
+        if (pays is not null && (await store.BetsOnAsync(command.GuildId, (int)match.Game, match.Id, cancellationToken))
+                .Where(bet => bet.UserId == command.UserId && bet.Pays is not null).Sum(bet => bet.Amount) + command.Amount > settings.MaxBookmakerBet)
+            return Result.Failure<long>(TooMuch);
         // Any number of bets on a series, on either team: each one is paid on its own.
         string name = string.Join(" vs ", match.Opponents.Select(item => item.Name));
         if (await store.AddAsync(command.GuildId, command.UserId, -command.Amount, "bet", name, null, clock.UtcNow, false, cancellationToken) is null)
             return Result.Failure<long>(TooPoor);
         return Result.Success(await store.PlaceBetAsync(new CoinBet(0, command.GuildId, command.UserId, (int)match.Game, match.Id, team.Id, team.Name,
-            command.Amount, clock.UtcNow, name, begin), cancellationToken));
+            command.Amount, clock.UtcNow, name, begin, Pays: pays), cancellationToken));
     }
 
     public async Task<Result<IReadOnlyList<CoinBet>>> Handle(SettleBetsCommand command, CancellationToken cancellationToken)
@@ -342,6 +367,12 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
         }
         return Result.Success<IReadOnlyList<CoinBet>>(settled);
     }
+
+    public async Task<Result<IReadOnlyList<BookmakerLine>>> Handle(GetBookmakerLinesQuery query, CancellationToken cancellationToken) =>
+        Result.Success(await LinesAsync(await store.GetSettingsAsync(query.GuildId, cancellationToken), query.Game, cancellationToken));
+
+    private async Task<IReadOnlyList<BookmakerLine>> LinesAsync(CoinSettings settings, Esport game, CancellationToken cancellationToken) =>
+        settings is { Enabled: true, Odds: OddsFrom.Bookmakers } && bookmakers is not null ? await bookmakers.LinesAsync(game, cancellationToken) : [];
 
     public async Task<Result<IReadOnlyList<CoinBet>>> Handle(GetBetsQuery query, CancellationToken cancellationToken) =>
         Result.Success(await store.BetsAsync(query.GuildId, false, cancellationToken));

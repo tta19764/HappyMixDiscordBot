@@ -7,6 +7,7 @@ using HappyMix.Application.Abstractions.Profiles;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Quiet;
 using HappyMix.Bot.Services;
+using HappyMix.Application.Settings;
 using MediatR;
 using Microsoft.Extensions.Options;
 using Quartz;
@@ -15,15 +16,13 @@ namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 15 minutes, sends a DM to members who asked to hear about other members' birthdays (on the day and/or some days
-/// before; each chosen time is its own message). Messages go out from 9:00 in the server's time zone, wait while the person is in do-not-disturb, and are
+/// before; each chosen time is its own message). Messages go out from the server's birthday hour (9:00 unless changed) in its time zone, wait while the person is in do-not-disturb, and are
 /// sent once per birthday and year.
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord, IBirthdayStore birthdays, ISender sender, IClock clock,
     IOptions<CommunityDefaults> community, DashboardNotices notices, ILogger<SendBirthdayAlertsJob> logger) : IJob
 {
-    private const int FromHour = 9;
-
     public async Task Execute(IJobExecutionContext context)
     {
         var cancel = context.CancellationToken;
@@ -39,7 +38,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
             var settings = (await sender.Send(new GetGuildSettingsQuery(guild.Id), cancel)).Value;
             var zone = settings is not null && TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZoneId, out var found) ? found : TimeZoneInfo.Utc;
             var local = TimeZoneInfo.ConvertTime(now, zone);
-            if (local.Hour < FromHour)
+            if (local.Hour < (await sender.Send(new GetServerRulesQuery(guild.Id), cancel)).Value.BirthdayHour)
                 continue;
             var today = DateOnly.FromDateTime(local.DateTime);
             var people = guild.Users.Where(user => !user.IsBot).ToDictionary(user => user.Id);
@@ -63,7 +62,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
         }
     }
 
-    /// <summary>From 9:00 in each server's time zone, everyone's bell shows whose birthday it is today (once per birthday and year).</summary>
+    /// <summary>From the birthday hour in each server's time zone, everyone's bell shows whose birthday it is today (once per birthday and year).</summary>
     private async Task NoticeTodayAsync(DateTimeOffset now, CancellationToken cancel)
     {
         foreach (var guild in discord.Guilds)
@@ -71,7 +70,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
             var settings = (await sender.Send(new GetGuildSettingsQuery(guild.Id), cancel)).Value;
             var zone = settings is not null && TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZoneId, out var found) ? found : TimeZoneInfo.Utc;
             var local = TimeZoneInfo.ConvertTime(now, zone);
-            if (local.Hour < FromHour)
+            if (local.Hour < (await sender.Send(new GetServerRulesQuery(guild.Id), cancel)).Value.BirthdayHour)
                 continue;
             var today = DateOnly.FromDateTime(local.DateTime);
             var people = guild.Users.Where(user => !user.IsBot).ToDictionary(user => user.Id);

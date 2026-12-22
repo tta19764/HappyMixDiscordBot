@@ -30,8 +30,9 @@ public interface IGameNewsStore
     Task SetSourcesAsync(GameNewsSubscription item, GameNewsSources sources, CancellationToken ct);
 }
 
-/// <summary>A Steam news post's id and kind, used to skip posts that were out before a kind was turned on.</summary>
-public sealed record GameNewsPost(string Id, GameNewsSources Kind);
+/// <summary>A Steam news post. The id and kind are used to skip posts that were out before a kind was turned on.</summary>
+/// <param name="Site">The name of its feed: the site of a press article.</param>
+public sealed record GameNewsPost(string Id, GameNewsSources Kind, string Title = "", string Url = "", DateTimeOffset At = default, string? Site = null);
 
 /// <summary>A refusal from Discord or Steam with a message meant for the person (permissions, Steam not answering).</summary>
 public sealed class GameNewsException(string message, Exception? inner = null) : Exception(message, inner);

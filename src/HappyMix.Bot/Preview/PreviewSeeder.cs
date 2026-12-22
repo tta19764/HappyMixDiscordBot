@@ -1,6 +1,7 @@
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Watch;
@@ -95,13 +96,44 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         {
             Seeding();
             // Coins: on, a shop with two roles, some earnings and a penalty.
-            await coins.SaveSettingsAsync(new CoinSettings(Guild, true, PenaltyChannelId: PreviewWorld.PenaltyChannel), stoppingToken);
+            await coins.SaveSettingsAsync(new CoinSettings(Guild, true, PenaltyChannelId: PreviewWorld.PenaltyChannel, Odds: OddsFrom.Bookmakers), stoppingToken);
             await coins.SetShopRoleAsync(Guild, PreviewWorld.ExtraRoles[0].Id, 20, stoppingToken);
             await coins.SetShopRoleAsync(Guild, PreviewWorld.ExtraRoles[1].Id, 60, stoppingToken);
             foreach (var person in people)
                 await coins.AddAsync(Guild, person, 100 + random.Next(1500), "activity", null, null, now.AddDays(-2), false, stoppingToken);
             await coins.TakeUpToAsync(Guild, P(7), 150, "penalty", "Spamming #general", P(0), now.AddDays(-1), stoppingToken);
         }
+
+        // A penalty of the signed-in person's own, to try an appeal.
+        if ((await coins.HistoryAsync(Guild, P(0), "penalty", 1, stoppingToken)).Count == 0)
+            await coins.TakeUpToAsync(Guild, P(0), 40, "penalty", "Late for the Friday stack", P(4), now.AddHours(-5), stoppingToken);
+
+        // Game news: three games, their channels and roles. Channels made in an earlier run are gone with that run's world.
+        var news = services.GetRequiredService<HappyMix.Application.Abstractions.News.IGameNewsStore>();
+        if ((await news.ListAsync(stoppingToken)).Count == 0)
+        {
+            Seeding();
+            string guild = PreviewWorld.Id(Guild), channel = PreviewWorld.Id(PreviewWorld.AnnouncementsChannel);
+            long since = now.AddDays(-30).ToUnixTimeSeconds();
+            foreach (var (app, name, by, role, kinds) in new[]
+                     {
+                         (570u, "Dota 2", 3, 2, HappyMix.Application.Abstractions.News.GameNewsSources.Official),
+                         (730u, "Counter-Strike 2", 0, 0, HappyMix.Application.Abstractions.News.GameNewsSources.All),
+                         (739630u, "Phasmophobia", 1, 3, HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes)
+                     })
+                await news.AddAsync(new(guild, app, name, PreviewWorld.Id(P(by)), channel, PreviewWorld.Id(PreviewWorld.ExtraRoles[role].Id), since, false, kinds), stoppingToken);
+        }
+
+        // Looks that some of them wear, as presents.
+        var looks = services.GetRequiredService<ILookStore>();
+        if ((await looks.ListAsync(Guild, stoppingToken)).Count == 0)
+            foreach (var (person, look) in new[]
+                     {
+                         (1, "frame-fire"), (1, "name-orchid"), (1, "badge-flame"), (1, "effect-embers"), (2, "frame-laurel"), (2, "badge-crown"), (3, "frame-pixel"),
+                         (3, "badge-skull"), (4, "frame-glow"), (4, "name-sunset"), (4, "effect-stars"), (5, "frame-orbit"), (5, "name-ocean"), (6, "frame-gold"),
+                         (6, "badge-clover"), (8, "frame-spectrum"), (8, "badge-moon"), (9, "name-shine"), (9, "badge-bolt"), (9, "effect-grid")
+                     })
+                await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
 
         // League of Legends: Riot accounts (answered by PreviewRiot), a LoL group, and Dota 2 with LoL on the Dota squad, so a
         // group with both games shows the game switch. Sharing is turned on first, so linking fetches each card.
@@ -127,37 +159,29 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             var dotaOrganizer = new GroupActor(Guild, P(3), false);
             await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "Dota 2", "570"), stoppingToken);
             await sender.Send(new AddGroupGameCommand(dotaOrganizer, ids["Dota squad"], "League of Legends", null, GroupGame.IgdbProvider, "115"), stoppingToken);
-            (int Person, string RiotId)[] linked =
-            [
-                (0, "HappyMid#EUW"), (0, "MixSmurf#EUW"), (2, "JungleDiff#EUW"), (5, "Supportive#EUW"), (6, "BotLaneKing#EUW"), (3, "Ancient#EUW"),
-                (10, "Roshan#EUW")
-            ];
-            foreach (int person in linked.Select(item => item.Person).Distinct())
+            foreach (int person in PreviewRiot.Linked.Select(item => item.Person).Distinct())
                 await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
-            foreach (var (person, riotId) in linked)
+            foreach (var (person, riotId) in PreviewRiot.Linked)
                 await sender.Send(new Application.Players.LinkRiotCommand(P(person), riotId, "euw1", Guild), stoppingToken);
         }
 
-        // Dota 2: Steam accounts with saved cards (no OpenDota in the preview), so the Members tab and group cards have data.
+        // Dota 2: Steam accounts with cards from PreviewOpenDota, read again on every start so that they are never old.
         var steamPlayers = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>();
         var statsStore = services.GetRequiredService<HappyMix.Application.Abstractions.Stats.IGameStatsStore>();
-        // The made-up accounts aren't known to the real OpenDota, so its hourly refresh turns these cards into "no public
-        // data": every start saves them again as just fetched.
+        var statsDirectory = services.GetRequiredService<HappyMix.Application.Abstractions.Stats.IGameStatsDirectory>();
         bool firstDota = (await steamPlayers.ListSteamAsync(P(1))).Count == 0;
+        if (firstDota)
+            Seeding();
+        foreach (var (person, _, _) in PreviewOpenDota.Players)
         {
-            if (firstDota)
-                Seeding();
+            string steamId = PreviewFaceit.SteamId(person);
             var seededAt = DateTimeOffset.UtcNow;
-            (int Person, int RankTier, int? Leaderboard)[] dotaPlayers = [(1, 54, null), (3, 71, null), (4, 45, null), (7, 80, 912), (0, 62, null)];
-            foreach (var (person, rankTier, leaderboard) in dotaPlayers)
+            if (firstDota)
             {
-                string steamId = (76561198000100000L + person).ToString(System.Globalization.CultureInfo.InvariantCulture);
-                if (firstDota)
-                {
-                    await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
-                    await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
-                }
-                var profile = PreviewDota(person, rankTier, leaderboard, seededAt);
+                await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
+                await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+            }
+            if ((await statsDirectory.GetDotaAsync(steamId, stoppingToken)).Profile is { } profile)
                 await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,
                     HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
                     System.Text.Json.JsonSerializer.Serialize(profile, HappyMix.Application.Stats.GameStats.Json), seededAt)
@@ -165,8 +189,26 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                     SteamId = steamId,
                     SucceededAt = seededAt
                 });
-            }
+            await sender.Send(new Application.Stats.RefreshPlayerMatchesCommand(P(person)), stoppingToken);
         }
+        // Whole matches, so that games together have both teams at once and not after a few scheduled runs.
+        var played = await statsStore.ListMatchesAsync([.. PreviewOpenDota.Players.Select(player => P(player.Person))], DateTimeOffset.UtcNow.AddDays(-31));
+        foreach (var match in played.Where(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Dota2).DistinctBy(item => item.MatchId))
+            if ((await statsDirectory.GetMatchDetailAsync(HappyMix.Application.Abstractions.Stats.StatsGame.Dota2, match.MatchId, stoppingToken)).Profile is { } whole)
+                await statsStore.SaveMatchDetailAsync(whole, match.StartedAt, DateTimeOffset.UtcNow);
+
+        // League cards are read again too: matches saved by an older preview list only one linked player.
+        var riot = services.GetRequiredService<HappyMix.Application.Abstractions.Stats.IRiotDirectory>();
+        foreach (int person in PreviewRiot.Linked.Select(item => item.Person).Distinct())
+            foreach (var account in await riotAccounts.ListAsync(P(person)))
+                if ((await riot.GetLolAsync(account.Puuid, account.Region, null, stoppingToken)).Profile is { } lol)
+                    await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Lol,
+                        HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
+                        System.Text.Json.JsonSerializer.Serialize(lol, HappyMix.Application.Stats.GameStats.Json), DateTimeOffset.UtcNow)
+                    {
+                        SteamId = account.Puuid,
+                        SucceededAt = DateTimeOffset.UtcNow
+                    });
 
         // A twink OpenDota has nothing public for: listed under "no Dota 2 card yet" on the Members tab.
         if ((await steamPlayers.ListSteamAsync(P(3))).Count == 1)
@@ -341,6 +383,18 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 }
             await voiceHabits.AddMinutesAsync(minutes, stoppingToken);
         }
+        await SeedLineupsAsync(people, now, stoppingToken);
+        if (await SeedSoundpadAsync(now, stoppingToken))
+            Seeding();
+        if (await SeedHomeAsync(sender, ids, people, now, stoppingToken))
+            Seeding();
+        if (await SeedWeekAsync(people, now, stoppingToken))
+            Seeding();
+        // After the week, which is skipped once anyone has time in games.
+        if (await SeedLibraryAsync(P(0), now, stoppingToken))
+            Seeding();
+        // Looks these titles, hours and messages have earned.
+        await sender.Send(new HappyMix.Application.Looks.AwardLooksCommand(Guild, people), stoppingToken);
         if (seeded)
             LogSeeded(logger);
     }
@@ -350,37 +404,4 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Preview: sample data ready")]
     private static partial void LogSeeded(ILogger logger);
-
-    private static readonly (int Id, string Name, string Key)[] PreviewHeroes =
-    [
-        (1, "Anti-Mage", "antimage"), (8, "Juggernaut", "juggernaut"), (11, "Shadow Fiend", "nevermore"), (14, "Pudge", "pudge"),
-        (26, "Lion", "lion"), (74, "Invoker", "invoker"), (86, "Rubick", "rubick"), (129, "Mars", "mars")
-    ];
-
-    /// <summary>A made-up but steady Dota 2 card: medal, the last 30 days, top heroes and 20 games of every kind.</summary>
-    private static HappyMix.Application.Abstractions.Stats.DotaProfile PreviewDota(int person, int rankTier, int? leaderboard, DateTimeOffset now)
-    {
-        static string Image(string key) => $"https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/{key}.png";
-        string[] kinds = ["ranked", "ranked", "normal", "turbo", "ranked", "other"];
-        var games = Enumerable.Range(0, 20).Select(index =>
-        {
-            var hero = PreviewHeroes[(person * 3 + index) % PreviewHeroes.Length];
-            bool won = (person + index) % 3 != 0;
-            int seed = person * 31 + index * 7;
-            return new HappyMix.Application.Abstractions.Stats.DotaGame(8_100_000_000L + person * 1000 + index, now.AddHours(-5 - index * 11), 1800 + seed * 13 % 1500,
-                won, hero.Name, Image(hero.Key), 2 + seed % 12, 1 + seed % 9, 4 + seed % 15, 380 + seed % 300, 450 + seed % 350, kinds[index % kinds.Length], null,
-                index % 4 == 0);
-        }).ToArray();
-        int wins = games.Count(game => game.Won);
-        var heroes = games.GroupBy(game => game.Hero).Select(group => (Name: group.Key!, Games: group.Count(), Wins: group.Count(game => game.Won),
-            Image: group.First().Image)).OrderByDescending(hero => hero.Games).Take(3)
-            .Select(hero => new HappyMix.Application.Abstractions.Stats.DotaHero(PreviewHeroes.First(item => item.Name == hero.Name).Id, hero.Name, hero.Image,
-                hero.Games * 3, hero.Wins * 3)).ToArray();
-        return new HappyMix.Application.Abstractions.Stats.DotaProfile(100000 + person, "PreviewPlayer" + person, rankTier, leaderboard, wins * 2, (20 - wins) * 2, heroes)
-        {
-            Recent = new HappyMix.Application.Abstractions.Stats.DotaRecent(20, wins, string.Concat(games.Take(10).Select(game => game.Won ? "W" : "L")), 1,
-                games.Average(game => game.Kills), games.Average(game => game.Deaths), games.Average(game => game.Assists), 520, 610, 15, 10, 5, 3, 12, 8),
-            Games = games
-        };
-    }
 }

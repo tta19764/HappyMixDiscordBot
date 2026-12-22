@@ -4,8 +4,8 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture. Current version: **v0.2.19**
-(December 17, 2026).
+Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.3.1**
+(December 22, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
 - **See the plan and progress:** [roadmap](docs/ROADMAP.md) and the [offline progress dashboard](docs/progress.html)
@@ -16,7 +16,7 @@ Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture
 
 | Area | What members get |
 | --- | --- |
-| **Home** | One page per server: who is in voice, your next event, your coins and Steam value, your groups with shortcuts, upcoming esports matches and links to every page. |
+| **Home** | One page per server that each member arranges: coins, Steam value and game stats, what waits for an answer, the next event, groups, who is free and who is in voice. Ctrl+K finds any page, group, member or setting. |
 | **Availability** | Say when you can play (today, by date or every week, with time zones and overnight hours) and mark do-not-disturb. Group boards show who is free; a voice heat map suggests good hours. |
 | **Groups and events** | Invite-only or open groups with pictures, rosters, a Live tab of who is playing, stats and an overview. One-off and recurring events with invitations, confirmations, reminders and Discord notices. |
 | **Votes** | "Pick an option", "Will you buy?" and "Will you play?" votes for a group, the server or chosen people, from the dashboard or Discord, with native Discord polls and results. |
@@ -24,13 +24,13 @@ Built with .NET 10, Discord.Net, ASP.NET Core MVC, SQLite and Clean Architecture
 | **Games** | My games with Steam import and Want / Can / Won't marks, one play timeline from Steam and Discord, game news channels from Steam, and the top games of the server. |
 | **Stats** | Opt-in Dota 2, CS2 and League of Legends cards, games members played together, weekly summaries, a leaderboard and weekly titles. |
 | **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, price alerts by DM and the queue of prices being refreshed. |
-| **Game features** | Dota 2 meta builds, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
-| **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, brackets and team pages. |
-| **Coins** | Earn coins for activity, rent roles, bet on esports series, penalties with appeals decided by vote, and a coin leaderboard. |
+| **Game pages** | Dota 2 meta builds, League of Legends mastery, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
+| **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, group stages, playoffs and team pages. |
+| **Coins** | Earn coins for activity, rent roles, picture frames, badges, name colors and card effects, earn looks by titles and activity, bet on esports series (coefficients from members' bets or from bookmakers through OddsLink), penalties with appeals decided by vote, and a coin leaderboard. |
 | **Soundpad** | Call the bot into your voice channel and play short sounds paid with coins, from the dashboard or `/soundpad`; admins upload the sounds and set prices, limits and who may use it. |
-| **Members and admin** | Profiles with birthdays, member cards, a join queue with temporary members, regulars, activity stats with cleanup, logs, clips from Outplayed, and a developer page for the bot's owners. |
+| **Members and admin** | Profiles with birthdays, member cards and mini profiles with a chosen background, a join queue with temporary members, regulars, activity stats with cleanup, logs, clips from Outplayed, and a developer page for the bot's owners. |
 
-The dashboard's Info page (also linked from `/help`) explains each area to members in all three languages.
+The dashboard's Help page (also linked from `/help`) explains each area to members in all three languages.
 
 ## Quick start
 
@@ -46,7 +46,8 @@ It starts the bot in the `Preview` environment (`appsettings.Preview.json`, also
 http://localhost:5190/preview. A pretend Discord server with 12 sample members and a pretend PandaScore run inside
 the process, data goes to `data/preview.db` (filled with sample groups, events, watchlists, activity and coins on
 first start), and `/preview` lets you sign in as any sample member and shows every message and DM the bot sent.
-`-Reset` starts from fresh sample data, `-NoBuild` skips the build. `Development` settings and real tokens are not
+The script also builds the dashboard (`src/HappyMix.Web`, needs Node 24), served at `/app`; `npm run dev`
+in that folder reloads it while you edit. `-Reset` starts from fresh sample data, `-NoBuild` skips the builds. The browser tests use databases of their own (`data/e2e-*.db`). `Development` settings and real tokens are not
 loaded, and `Preview:Enabled` is refused in any other environment.
 
 ### Run locally
@@ -113,7 +114,7 @@ docker run --rm --name happymix-bot `
 
 ### Web dashboard and sign-in
 
-The ASP.NET Core MVC dashboard runs in the bot container with the same SQLite volume.
+The dashboard runs in the bot container with the same SQLite volume.
 Both Compose configurations publish port 8080 on host loopback. The dashboard
 is disabled until configured.
 
@@ -139,7 +140,11 @@ Recreate the Compose service after updating its environment. Open the HTTPS URL
 or use /availability dashboard in Discord. For local OAuth testing, register
 http://localhost:8080/signin-discord and open http://localhost:8080 directly.
 
-After signing in, choose **Server settings** next to your server. The same
+The dashboard is at `/app`; `/` and the addresses pages had before v0.3.1 lead there.
+`Dashboard__OwnerIds__0` names the bot's owner, who also sees the bot's own settings,
+bot-wide logs and the Developer page.
+
+After signing in, choose **Admin → Settings** in the menu. The same
 Discord Administrator permission required by /settings is checked for both
 viewing and saving. Changes affect that server's saved settings immediately.
 Bot credentials and deployment defaults remain in the host configuration.
@@ -278,6 +283,8 @@ to find IDs and dates, then `/event create`, `/event respond`, `/event confirm` 
 - `src/HappyMix.Domain` contains enterprise rules and domain models. It has no project dependencies.
 - `src/HappyMix.Application` contains use cases and abstractions. It depends only on Domain.
 - `src/HappyMix.Infrastructure` implements Application abstractions for external concerns.
+- `src/HappyMix.Api` is the dashboard's JSON API (`/api/v1`) and serves the site. It knows nothing of Discord.Net.
+- `src/HappyMix.Web` is the dashboard: React and TypeScript, built into `src/HappyMix.Bot/spa`.
 - `src/HappyMix.Bot` is the Discord.Net adapter and composition root.
 - `tests/HappyMix.Application.Tests` contains application unit tests.
 
@@ -327,17 +334,19 @@ API references: [Dota 2 upcoming matches](https://developers.pandascore.co/refer
 
 ### Dashboard localization
 
-The dashboard's texts live under `src/HappyMix.Bot/Resources/Web`, one file per area
-and language: `Common.en.resx` for words used on many pages, then `Settings`, `Members`,
-`Games`, `Events` and so on (the list is `DashboardText.Areas`). A key is unique across
-all the files, so pages look texts up by key alone. English is the neutral fallback language, stored
+The texts live under `src/HappyMix.Bot/Resources/Web`, one file per area and language:
+`App` holds the dashboard's own texts, the others (`Common`, `Messages`, `Events`…, listed in
+`DashboardText.Areas`) what the bot posts and the messages of errors. A key is unique across
+all the files, so a text is looked up by its key alone. English is the neutral fallback language, stored
 in its satellite resource assembly. Keep keys stable when editing visible wording,
 and preserve format placeholders such as `{0}` across languages.
 
-Use `T["Resource_Key"]` in views and `text["Resource_Key"]` in controllers.
+After changing them run `npm run texts` in `src/HappyMix.Web`, which writes `src/texts/*.json`
+for the pages; CI checks that they match. Pages use `t('Key')` without the `App_`, the bot
+`NotificationText.Get(language, "Resource_Key")`.
 `DashboardLocalization.Message` adapts English messages supplied by application
-errors, Discord command metadata, and existing view models to the resource keys.
-Unknown messages retain their original text. New dashboard copy should use direct
+errors and Discord command metadata to the resource keys.
+Unknown messages retain their original text. New texts should use direct
 stable-key lookups and an entry in each language file.
 
 ### Progress dashboard

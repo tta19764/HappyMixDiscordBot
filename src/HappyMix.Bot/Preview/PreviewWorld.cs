@@ -45,6 +45,7 @@ public sealed class PreviewWorld
     private readonly Dictionary<ulong, List<ulong>> _memberRoles = People.ToDictionary(person => person.Id,
         person => person.Admin ? new List<ulong> { AdminRole } : []);
     private readonly List<JsonObject> _createdRoles = [];
+    private readonly List<JsonObject> _createdChannels = [];
     private long _nextId = 900_000_000_000_900_000;
 
     /// <summary>Sends a gateway event (type, data) to the connected fake gateway, when there is one.</summary>
@@ -127,6 +128,45 @@ public sealed class PreviewWorld
         ];
     }
 
+    /// <summary>The server's channels with those HappyMix made since the start.</summary>
+    public JsonArray AllChannels()
+    {
+        var channels = Channels();
+        lock (_gate)
+            foreach (var channel in _createdChannels)
+                channels.Add(channel.DeepClone());
+        return channels;
+    }
+
+    public async Task<JsonObject> CreateChannelAsync(JsonObject? wanted)
+    {
+        var channel = new JsonObject
+        {
+            ["id"] = Id(NewId()), ["type"] = (int?)wanted?["type"] ?? 0, ["name"] = (string?)wanted?["name"] ?? "channel", ["position"] = 20, ["guild_id"] = Id(GuildId),
+            ["parent_id"] = wanted?["parent_id"]?.ToString(), ["permission_overwrites"] = new JsonArray(), ["nsfw"] = false, ["topic"] = (string?)wanted?["topic"]
+        };
+        lock (_gate)
+            _createdChannels.Add(channel);
+        if (Dispatch is { } dispatch)
+            await dispatch("CHANNEL_CREATE", (JsonObject)channel.DeepClone());
+        return channel;
+    }
+
+    public async Task<JsonObject?> DeleteChannelAsync(string id)
+    {
+        JsonObject? channel;
+        lock (_gate)
+        {
+            channel = _createdChannels.Find(item => (string?)item["id"] == id);
+            if (channel is null)
+                return null;
+            _createdChannels.Remove(channel);
+        }
+        if (Dispatch is { } dispatch)
+            await dispatch("CHANNEL_DELETE", (JsonObject)channel.DeepClone());
+        return channel;
+    }
+
     public JsonObject Guild(bool withState)
     {
         var guild = new JsonObject
@@ -144,7 +184,7 @@ public sealed class PreviewWorld
         guild["unavailable"] = false;
         guild["member_count"] = People.Length + 1;
         guild["members"] = Members(0, 1000);
-        guild["channels"] = Channels();
+        guild["channels"] = AllChannels();
         guild["threads"] = new JsonArray();
         guild["presences"] = new JsonArray();
         guild["stage_instances"] = new JsonArray();
