@@ -3,11 +3,13 @@ using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Activity;
+using MediatR;
 
 namespace HappyMix.Bot.Services;
 
 /// <summary>Clean-up, newcomers and one member's Discord state, for the dashboard's admin pages.</summary>
-internal sealed partial class ServerAdministration(DiscordSocketClient discord, IActivityStore activity, NewcomerWatcher newcomers, TimeProvider clock,
+internal sealed partial class ServerAdministration(DiscordSocketClient discord, IActivityStore activity, ISender sender, NewcomerWatcher newcomers, TimeProvider clock,
     IConfiguration configuration, ILogger<ServerAdministration> logger) : IServerAdministration
 {
     public async Task<ServerCensus> CensusAsync(ulong guildId, CancellationToken cancellationToken = default)
@@ -48,7 +50,7 @@ internal sealed partial class ServerAdministration(DiscordSocketClient discord, 
         if (discord.GetGuild(guildId) is not { } guild)
             return new(0, members.Count);
         var idleBefore = clock.GetUtcNow().AddDays(-idleDays);
-        var seen = (await activity.MembersAsync(guildId, null, cancellationToken)).ToDictionary(total => total.Id, total => total.LastSeen);
+        var seen = (await sender.Send(new GetLastActiveQuery(guildId), cancellationToken)).Value;
         return await CleanAsync(guildId, adminId, "members", members, async id =>
         {
             IGuildUser? user = guild.GetUser(id) ?? await ((IGuild)guild).GetUserAsync(id, CacheMode.AllowDownload);

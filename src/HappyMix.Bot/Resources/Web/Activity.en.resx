@@ -36,7 +36,7 @@
 <data name="Activity_InVoiceNow" xml:space="preserve"><value>{0} in voice</value></data>
 <data name="Activity_TooShort" xml:space="preserve"><value>Counting started less than {0} days ago, so “no activity” may only mean “not seen yet”. Check the lists carefully before removing anything.</value></data>
 <data name="Activity_InactiveMembers" xml:space="preserve"><value>Inactive members</value></data>
-<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>No voice time or messages in the last {0} days, and joined earlier. Bots, the owner and administrators are never listed. Removed members are kicked, not banned: they can join again with an invite.</value></data>
+<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>No voice time or messages in the last {0} days, and joined earlier. Bots, the owner, administrators and anyone whose linked account was active are never listed. Removed members are kicked, not banned: they can join again with an invite.</value></data>
 <data name="Activity_InactiveChannels" xml:space="preserve"><value>Inactive channels</value></data>
 <data name="Activity_InactiveChannelsHelp" xml:space="preserve"><value>No voice time or messages in the last {0} days, and made earlier. Rules, system, AFK and community update channels are never listed. Deleting a channel can’t be undone.</value></data>
 <data name="Activity_NoneInactive" xml:space="preserve"><value>Nothing inactive for this period.</value></data>

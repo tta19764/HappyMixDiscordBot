@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Activity;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HappyMix.Api.Controllers;
@@ -30,7 +32,7 @@ public sealed record CleanUp([Required, MinLength(1), MaxLength(IServerAdministr
 /// <summary>Who and which channels are active, and removing those that aren't.</summary>
 [Route("api/v1/servers/{guildId}/activity")]
 [ServerMember(Administrator = true)]
-public sealed class ActivityController(IActivityStore activity, IServerAdministration administration, IClock clock) : ApiController
+public sealed class ActivityController(IActivityStore activity, IServerAdministration administration, ISender sender, IClock clock) : ApiController
 {
     /// <summary>Everyone's and every channel's activity.</summary>
     /// <param name="guildId">The server.</param>
@@ -60,13 +62,13 @@ public sealed class ActivityController(IActivityStore activity, IServerAdministr
             census.Members.Select(Member).ToArray(), census.Channels.Select(Channel).ToArray(), census.Complete);
     }
 
-    /// <summary>Members and channels without activity for that many days, longest first. Bots, the owner, administrators and channels the server needs are left out.</summary>
+    /// <summary>Members and channels without activity for that many days, longest first. Bots, the owner, administrators, anyone whose linked account was active, and channels the server needs are left out.</summary>
     [HttpGet("idle", Name = "getIdle")]
     public async Task<ActionResult<IdleList>> Idle(ulong guildId, [Range(14, 365)] int days, CancellationToken cancellationToken)
     {
         var before = clock.UtcNow.AddDays(-days);
         var census = await administration.CensusAsync(guildId, cancellationToken);
-        var members = (await activity.MembersAsync(guildId, null, cancellationToken)).ToDictionary(total => total.Id, total => total.LastSeen);
+        var members = (await sender.Send(new GetLastActiveQuery(guildId), cancellationToken)).Value;
         var channels = (await activity.ChannelsAsync(guildId, null, cancellationToken)).ToDictionary(total => total.Id, total => total.LastSeen);
         var quiet = census.Channels.Where(channel => channel is { Protected: false, InVoice: 0 } && channel.CreatedAt < before && !(channels.GetValueOrDefault(channel.Id) >= before)).ToArray();
         // Counting started at some point; Discord's newest message fills the gap for channels that look quiet.
@@ -76,7 +78,7 @@ public sealed class ActivityController(IActivityStore activity, IServerAdministr
         return new IdleList(since, since is null || since > before,
             // Without the whole list nobody is offered: someone's roles may be unknown.
             !census.Complete ? [] : census.Members.Where(member => member is { IsBot: false, Protected: false } && !(member.JoinedAt >= before) && !(members.GetValueOrDefault(member.Id) >= before))
-                .Select(member => new IdleMember(member.Id, members.GetValueOrDefault(member.Id), member.JoinedAt)).OrderBy(member => member.LastSeen ?? DateTimeOffset.MinValue).ThenBy(member => member.JoinedAt).ToArray(),
+                .Select(member => new IdleMember(member.Id, members.TryGetValue(member.Id, out var last) ? last : null, member.JoinedAt)).OrderBy(member => member.LastSeen ?? DateTimeOffset.MinValue).ThenBy(member => member.JoinedAt).ToArray(),
             quiet.Select(channel => new IdleChannel(channel.Id, channel.Name, channel.Kind, channel.Category, Last(channel.Id), channel.CreatedAt))
                 .Where(channel => !(channel.LastSeen >= before)).OrderBy(channel => channel.LastSeen ?? DateTimeOffset.MinValue).ThenBy(channel => channel.CreatedAt).ToArray());
     }

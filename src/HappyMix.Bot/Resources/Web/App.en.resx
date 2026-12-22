@@ -1452,7 +1452,7 @@
   <data name="App_Act_IdleFor" xml:space="preserve"><value>No activity for</value></data>
   <data name="App_Act_TooShort" xml:space="preserve"><value>We’ve been counting for less than {0}, so “never active” may only mean “not seen yet”. Look carefully before you remove anything.</value></data>
   <data name="App_Act_IdleMembers" xml:space="preserve"><value>Inactive members</value></data>
-  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Bots, the owner and administrators are never listed.</value></data>
+  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Never listed: bots, the owner, administrators, and anyone whose linked account was active.</value></data>
   <data name="App_Act_IdleChannels" xml:space="preserve"><value>Quiet channels</value></data>
   <data name="App_Act_IdleChannelsHint" xml:space="preserve"><value>Channels the server needs (rules, system, AFK, updates) are never listed.</value></data>
   <data name="App_Act_JoinedAt" xml:space="preserve"><value>joined {0}</value></data>

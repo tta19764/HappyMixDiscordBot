@@ -27,7 +27,7 @@
   "Act_IdleChannelsHint": "Channels the server needs (rules, system, AFK, updates) are never listed.",
   "Act_IdleFor": "No activity for",
   "Act_IdleMembers": "Inactive members",
-  "Act_IdleMembersHint": "Bots, the owner and administrators are never listed.",
+  "Act_IdleMembersHint": "Never listed: bots, the owner, administrators, and anyone whose linked account was active.",
   "Act_InVoiceTime": "{0} in voice",
   "Act_JoinedAt": "joined {0}",
   "Act_Lead": "Who is in voice and in chats, which channels are used, and removing what nobody needs.",

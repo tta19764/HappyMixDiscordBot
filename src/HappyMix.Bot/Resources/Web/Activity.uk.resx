@@ -36,7 +36,7 @@
 <data name="Activity_InVoiceNow" xml:space="preserve"><value>{0} у голосі</value></data>
 <data name="Activity_TooShort" xml:space="preserve"><value>Підрахунок почався менше ніж {0} днів тому, тож «немає активності» може означати лише «ще не бачили». Уважно перевірте списки перед видаленням.</value></data>
 <data name="Activity_InactiveMembers" xml:space="preserve"><value>Неактивні учасники</value></data>
-<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>Жодного часу в голосі чи повідомлень за останні {0} днів і приєдналися раніше. Боти, власник і адміністратори сюди не потрапляють. Учасників виганяють, а не банять: вони можуть повернутися за запрошенням.</value></data>
+<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>Жодного часу в голосі чи повідомлень за останні {0} днів і приєдналися раніше. Боти, власник, адміністратори й ті, чий пов’язаний акаунт був активний, сюди не потрапляють. Учасників виганяють, а не банять: вони можуть повернутися за запрошенням.</value></data>
 <data name="Activity_InactiveChannels" xml:space="preserve"><value>Неактивні канали</value></data>
 <data name="Activity_InactiveChannelsHelp" xml:space="preserve"><value>Жодного часу в голосі чи повідомлень за останні {0} днів і створені раніше. Канали правил, системні, AFK і оновлень спільноти сюди не потрапляють. Видалення каналу не можна скасувати.</value></data>
 <data name="Activity_NoneInactive" xml:space="preserve"><value>Немає неактивних за цей період.</value></data>

@@ -2,6 +2,7 @@ using Discord;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Activity;
 using HappyMix.Bot.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +10,7 @@ namespace HappyMix.Bot.Web;
 
 /// <summary>One member's activity in the chosen period, with what the cleanup panel needs.</summary>
 public sealed record MemberActivityRow(ulong Id, string Name, string? Username, string? AvatarUrl, DateTimeOffset? JoinedAt, long VoiceSeconds,
-    int Messages, DateTimeOffset? LastSeen, bool IsBot, bool Protected, long MutedSeconds = 0);
+    int Messages, DateTimeOffset? LastSeen, bool IsBot, bool Protected, long MutedSeconds = 0, bool LinkedActive = false);
 
 /// <summary>One channel's activity in the chosen period. <c>Kind</c> is "voice", "text" or "forum".</summary>
 public sealed record ChannelActivityRow(ulong Id, string Name, string Kind, string? Category, DateTimeOffset CreatedAt, long VoiceSeconds,
@@ -36,10 +37,10 @@ public sealed record ActivityPage(ulong GuildId, string GuildName, string View, 
 
     /// <summary>
     /// Members with no voice time or message since the idle date who also joined before it. Bots, the owner and
-    /// administrators are never offered.
+    /// administrators are never offered, nor anyone whose linked account was active.
     /// </summary>
     public IEnumerable<MemberActivityRow> InactiveMembers => Members
-        .Where(member => !member.IsBot && !member.Protected && (member.JoinedAt is null || member.JoinedAt < IdleBefore)
+        .Where(member => !member.IsBot && !member.Protected && !member.LinkedActive && (member.JoinedAt is null || member.JoinedAt < IdleBefore)
             && (member.LastSeen is null || member.LastSeen < IdleBefore))
         .OrderBy(member => member.LastSeen ?? DateTimeOffset.MinValue).ThenBy(member => member.JoinedAt);
 
@@ -111,6 +112,8 @@ public sealed partial class DashboardController
 
         if (view == "cleanup")
         {
+            var active = (await sender.Send(new GetLastActiveQuery(guildId), cancel)).Value;
+            members = members.Select(member => member with { LinkedActive = active.TryGetValue(member.Id, out var seen) && seen >= now.AddDays(-idleDays) }).ToList();
             // Tracking only knows messages since it started; Discord's newest message fills the gap for quiet-looking channels.
             var idleBefore = now.AddDays(-idleDays);
             var quiet = channels.Where(channel => channel.LastSeen is null || channel.LastSeen < idleBefore).Select(channel => channel.Id).ToArray();

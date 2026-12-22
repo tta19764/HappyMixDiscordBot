@@ -19,7 +19,7 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { type ActiveRow, everyDay, type Order, orders, sorted } from './active';
+import { type ActiveRow, everyDay, type Order, orders, scale, sorted } from './active';
 import { Note, PageHead, Tabs } from './parts';
 
 const periods = { 7: 7, 30: 30, 90: 90, all: undefined } as const;
@@ -183,6 +183,7 @@ function Overview({
           part={(day) => day.mutedSeconds ?? 0}
           show={format.seconds}
           names={[t('Act_Unmuted'), t('Act_Muted')]}
+          units="time"
           color="bg-c-sky"
         />
         <Chart
@@ -192,6 +193,7 @@ function Overview({
           part={(day) => day.botMessages ?? 0}
           show={(value) => format.number(Math.round(value))}
           names={[t('Act_ByMembers'), t('Act_ByBots')]}
+          units="count"
           color="bg-c-violet"
         />
       </div>
@@ -213,6 +215,7 @@ function Chart({
   part,
   show,
   names,
+  units,
   color,
 }: {
   title: string;
@@ -221,12 +224,18 @@ function Chart({
   part: (day: ActivityDay) => number;
   show: (value: number) => string;
   names: [string, string];
+  units: 'time' | 'count';
   color: string;
 }) {
   const t = useText();
   const { format } = useServer();
   const [chosen, setChosen] = useState<number>();
-  const most = Math.max(1, ...days.map(value));
+  const { step, lines } = scale(Math.max(0, ...days.map(value)), units);
+  const top = step * lines;
+  const marks = Array.from({ length: lines + 1 }, (_, line) => line * step);
+  // About six dates under the bars, each with a line up through the chart.
+  const every = Math.ceil(days.length / 6);
+  const dated = (index: number) => (days.length - 1 - index) % every === 0;
   const total = days.reduce((sum, day) => sum + value(day), 0);
   const day = chosen === undefined ? undefined : days[chosen];
   const date = (item: ActivityDay | undefined) => (item ? format.shortDate(noon(item.day)) : '');
@@ -237,54 +246,93 @@ function Chart({
           ? `${date(day)}: ${show(value(day))}${part(day) > 0 ? ` (${names[1].toLowerCase()}: ${show(part(day))})` : ''} · ${t('Act_People', day.people)}`
           : t('Act_Total', show(total), show(total / days.length))}
       </p>
-      <fieldset
-        aria-label={title}
-        className="flex h-36 items-end border-b border-border"
-        onMouseLeave={() => setChosen(undefined)}
-      >
-        {days.map((item, index) => {
-          const all = value(item);
-          return (
-            <button
-              key={item.day}
-              type="button"
-              tabIndex={index === days.length - 1 ? 0 : -1}
-              aria-label={`${date(item)}: ${show(all)}`}
-              onMouseEnter={() => setChosen(index)}
-              onFocus={() => setChosen(index)}
-              onBlur={() => setChosen(undefined)}
-              onClick={() => setChosen(index)}
-              onKeyDown={(event) => {
-                const next =
-                  event.key === 'ArrowLeft'
-                    ? event.currentTarget.previousElementSibling
-                    : event.key === 'ArrowRight'
-                      ? event.currentTarget.nextElementSibling
-                      : null;
-                (next as HTMLElement | null)?.focus();
-              }}
-              className={cn(
-                'group flex h-full min-w-0 flex-1 flex-col justify-end px-px transition-opacity duration-120',
-                chosen !== undefined && chosen !== index && 'opacity-50',
-              )}
-            >
-              {all > 0 && (
-                <span
-                  className="flex min-h-0.5 w-full flex-col overflow-hidden rounded-t-[2px]"
-                  style={{ height: `${(all / most) * 100}%` }}
-                >
-                  <span className="bg-border-strong" style={{ height: `${(part(item) / all) * 100}%` }} />
-                  <span className={cn('flex-1', color)} />
+      <div className="flex gap-2">
+        <div
+          aria-hidden="true"
+          className="flex h-44 flex-col-reverse justify-between text-right text-caption text-text-subtle tabular-nums"
+        >
+          {marks.map((mark) => (
+            <span key={mark} className="flex h-0 items-center justify-end whitespace-nowrap">
+              {mark === 0 ? '0' : show(mark)}
+            </span>
+          ))}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="relative h-44">
+            <div aria-hidden="true" className="absolute inset-0 flex flex-col-reverse justify-between">
+              {marks.map((mark) => (
+                <span key={mark} className={cn('-mb-px h-px', mark === 0 ? 'bg-border-strong' : 'bg-border')} />
+              ))}
+            </div>
+            <div aria-hidden="true" className="absolute inset-0 flex">
+              {days.map((item, index) => (
+                <span key={item.day} className="flex flex-1 justify-center">
+                  {dated(index) && <span className="w-px bg-border" />}
                 </span>
-              )}
-            </button>
-          );
-        })}
-      </fieldset>
-      <div aria-hidden="true" className="mt-1 flex justify-between text-caption text-text-subtle">
-        <span>{date(days[0])}</span>
-        <span>{date(days[Math.floor(days.length / 2)])}</span>
-        <span>{t('Today')}</span>
+              ))}
+            </div>
+            <fieldset
+              aria-label={title}
+              className="absolute inset-0 flex items-end"
+              onMouseLeave={() => setChosen(undefined)}
+            >
+              {days.map((item, index) => {
+                const all = value(item);
+                return (
+                  <button
+                    key={item.day}
+                    type="button"
+                    tabIndex={index === days.length - 1 ? 0 : -1}
+                    aria-label={`${date(item)}: ${show(all)}`}
+                    onMouseEnter={() => setChosen(index)}
+                    onFocus={() => setChosen(index)}
+                    onBlur={() => setChosen(undefined)}
+                    onClick={() => setChosen(index)}
+                    onKeyDown={(event) => {
+                      const next =
+                        event.key === 'ArrowLeft'
+                          ? event.currentTarget.previousElementSibling
+                          : event.key === 'ArrowRight'
+                            ? event.currentTarget.nextElementSibling
+                            : null;
+                      (next as HTMLElement | null)?.focus();
+                    }}
+                    className={cn(
+                      'group flex h-full min-w-0 flex-1 flex-col justify-end px-px transition-opacity duration-120',
+                      chosen !== undefined && chosen !== index && 'opacity-50',
+                    )}
+                  >
+                    {all > 0 && (
+                      <span
+                        className="flex min-h-0.5 w-full flex-col overflow-hidden rounded-t-[2px]"
+                        style={{ height: `${(all / top) * 100}%` }}
+                      >
+                        <span className="bg-border-strong" style={{ height: `${(part(item) / all) * 100}%` }} />
+                        <span className={cn('flex-1', color)} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </fieldset>
+          </div>
+          <div aria-hidden="true" className="flex text-caption text-text-subtle">
+            {days.map((item, index) => (
+              <span key={item.day} className="h-5 min-w-0 flex-1">
+                {dated(index) && (
+                  <span
+                    className={cn(
+                      'flex pt-1 whitespace-nowrap',
+                      index === days.length - 1 ? 'justify-end' : 'justify-center',
+                    )}
+                  >
+                    <span>{format.dayMonth(noon(item.day))}</span>
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
       <ul className="mt-2 flex flex-wrap gap-4 text-small text-text-muted">
         {[color, 'bg-border-strong'].map((swatch, index) => (

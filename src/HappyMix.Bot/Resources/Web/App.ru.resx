@@ -1452,7 +1452,7 @@
   <data name="App_Act_IdleFor" xml:space="preserve"><value>Без активности</value></data>
   <data name="App_Act_TooShort" xml:space="preserve"><value>Мы считаем меньше чем {0}, поэтому «ни разу не активен» может значить лишь «ещё не видели». Проверьте внимательно, прежде чем что-то удалять.</value></data>
   <data name="App_Act_IdleMembers" xml:space="preserve"><value>Неактивные участники</value></data>
-  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Ботов, владельца и администраторов здесь никогда нет.</value></data>
+  <data name="App_Act_IdleMembersHint" xml:space="preserve"><value>Здесь никогда нет ботов, владельца, администраторов и тех, чей связанный аккаунт был активен.</value></data>
   <data name="App_Act_IdleChannels" xml:space="preserve"><value>Тихие каналы</value></data>
   <data name="App_Act_IdleChannelsHint" xml:space="preserve"><value>Каналов, нужных серверу (правила, системный, AFK, обновления), здесь никогда нет.</value></data>
   <data name="App_Act_JoinedAt" xml:space="preserve"><value>на сервере с {0}</value></data>

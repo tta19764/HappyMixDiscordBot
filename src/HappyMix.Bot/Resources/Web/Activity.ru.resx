@@ -36,7 +36,7 @@
 <data name="Activity_InVoiceNow" xml:space="preserve"><value>{0} в голосе</value></data>
 <data name="Activity_TooShort" xml:space="preserve"><value>Подсчёт начался меньше {0} дней назад, поэтому «нет активности» может значить лишь «ещё не видели». Внимательно проверьте списки перед удалением.</value></data>
 <data name="Activity_InactiveMembers" xml:space="preserve"><value>Неактивные участники</value></data>
-<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>Ни времени в голосе, ни сообщений за последние {0} дней, и присоединились раньше. Боты, владелец и администраторы сюда не попадают. Участников выгоняют, а не банят: они могут вернуться по приглашению.</value></data>
+<data name="Activity_InactiveMembersHelp" xml:space="preserve"><value>Ни времени в голосе, ни сообщений за последние {0} дней, и присоединились раньше. Боты, владелец, администраторы и те, чей связанный аккаунт был активен, сюда не попадают. Участников выгоняют, а не банят: они могут вернуться по приглашению.</value></data>
 <data name="Activity_InactiveChannels" xml:space="preserve"><value>Неактивные каналы</value></data>
 <data name="Activity_InactiveChannelsHelp" xml:space="preserve"><value>Ни времени в голосе, ни сообщений за последние {0} дней, и созданы раньше. Каналы правил, системные, AFK и обновлений сообщества сюда не попадают. Удаление канала нельзя отменить.</value></data>
 <data name="Activity_NoneInactive" xml:space="preserve"><value>Нет неактивных за этот период.</value></data>

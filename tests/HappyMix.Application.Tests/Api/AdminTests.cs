@@ -2,10 +2,12 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Logs;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Settings;
+using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
@@ -98,6 +100,28 @@ public sealed class AdminTests
         // Without the whole member list, someone's rights may be unknown: nobody is offered.
         fixture.Administration.Census = fixture.Administration.Census with { Complete = false };
         Assert.Equal(0, (await client.GetFromJsonAsync<JsonElement>(Base + "activity/idle?days=30")).GetProperty("members").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task NobodyIsIdleWhileALinkedAccountIsActive()
+    {
+        await using var fixture = await CreateAsync();
+        fixture.Administration.Census = fixture.Administration.Census with
+        {
+            Members = [new(Member, FakeAdministration.LongAgo, false, false), new(Organizer, FakeAdministration.LongAgo, false, false)]
+        };
+        var activity = fixture.Services.GetRequiredService<IActivityStore>();
+        await activity.AddMessageAsync(100, Organizer, 50, DateTimeOffset.UtcNow);
+        var client = await fixture.SignInAsync(Admin);
+        async Task<string[]> IdleAsync() => (await client.GetFromJsonAsync<JsonElement>(Base + "activity/idle?days=30")).GetProperty("members")
+            .EnumerateArray().Select(member => member.GetProperty("userId").GetString()!).ToArray();
+        Assert.Equal([$"{Member}"], await IdleAsync());
+
+        // Whichever of the two is the main account.
+        (await client.PostAsJsonAsync(Base + "account-links", new { primaryId = $"{Organizer}", alternateId = $"{Member}", acknowledge = true })).EnsureSuccessStatusCode();
+        Assert.Empty(await IdleAsync());
+        var seen = (await fixture.Services.GetRequiredService<ISender>().Send(new GetLastActiveQuery(100))).Value;
+        Assert.Equal(seen[Organizer], seen[Member]);
     }
 
     [Fact]

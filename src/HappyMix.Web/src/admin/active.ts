@@ -11,6 +11,18 @@ export function everyDay(days: ActivityDay[], count: number, today = new Date())
   });
 }
 
+const minutes = [1, 2, 5, 10, 20, 30].map((value) => value * 60);
+
+/** Grid lines at even numbers: the smallest tidy step that needs at most four of them. Time is in seconds. */
+export function scale(most: number, units: 'time' | 'count') {
+  const short = units === 'time' ? minutes.find((step) => step * 4 >= most) : undefined;
+  const unit = units === 'time' ? 3600 : 1;
+  let step = short ?? unit;
+  for (let power = unit; short === undefined && step * 4 < most; power *= 10)
+    step = [1, 2, 5, 10].map((factor) => factor * power).find((next) => next * 4 >= most) ?? step;
+  return { step, lines: Math.max(1, Math.ceil(most / step)) };
+}
+
 export interface ActiveRow {
   id: string;
   name: string;

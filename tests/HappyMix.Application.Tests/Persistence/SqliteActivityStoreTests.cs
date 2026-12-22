@@ -134,7 +134,7 @@ public sealed class SqliteActivityStoreTests
             new(id, "c" + id, "voice", null, old, 0, 0, seen, inVoice, keep);
         var page = new ActivityPage(1, "s", "cleanup", "30d", 30, old, Noon,
             [Member(1, null), Member(2, Noon.AddDays(-5)), Member(3, null, joined: Noon.AddDays(-3)), Member(4, null, bot: true),
-                Member(5, null, keep: true), Member(6, Noon.AddDays(-50))],
+                Member(5, null, keep: true), Member(6, Noon.AddDays(-50)), Member(7, null) with { LinkedActive = true }],
             [Channel(10, null), Channel(11, null, inVoice: 2), Channel(12, null, keep: true), Channel(13, Noon.AddDays(-1))],
             [], true, null);
 
