@@ -1,0 +1,54 @@
+# Looks rented with coins
+
+Status: a plan, 2026-12-22. Nothing is built yet.
+
+Members rent decorations for their picture, name and mini profile with the coins they earn. Everyone on the server sees them on the site. Discord itself doesn't change: bots can't add frames or badges there.
+
+## What can be rented
+
+| Kind | What it is | Where it shows | First set |
+| --- | --- | --- | --- |
+| Frame | A border around the picture, still or moving | Everywhere a picture shows | 8: 4 still, 4 moving (glow, spinning gradient, pixel fire, orbit) |
+| Badge | A small icon beside the name, moves once when pointed at | Members, Leaderboard, mini profile, profile | 10 |
+| Name style | A two-color name, or a slow shine | Members, Leaderboard, mini profile, profile | 5 |
+| Card effect | A quiet moving background | Mini profile and profile only | 5: snow, stars, embers, grid, waves |
+
+One of each kind is worn at a time. All are drawn in code, in the style of our own icons, so they need no files and follow the color theme.
+
+## Renting
+
+- A new tab **Looks** on the Coins page: a live preview of your own card on top, the looks below as bordered tiles with a price. Pressing one tries it on for free; **Rent** pays.
+- Paid by the week. It renews on its own unless you turn that off; with too few coins it ends and a notice tells you. Stopping keeps it until the paid time ends.
+- Suggested prices a week: badge 40, name style 60, still frame 60, card effect 100, moving frame 120. An active member earns about 50 coins a day with the usual settings (2 hours in voice and 30 messages).
+- What you rent stays on that server, like the coins.
+
+## For administrators
+
+In Settings > Coins, under a heading **Looks**:
+
+- Looks can be rented: yes or no.
+- **Free for administrators**: yes or no; on at first.
+- The price of each kind, and of a single look when it should differ.
+- Hide a look from the shop. Those already renting it keep it until the paid time ends.
+- Give a look to a member for free, for a while or for good, as a prize.
+
+## Kept calm
+
+- With "reduce motion" on, everything stands still.
+- In long lists frames move only when pointed at; on the profile and mini profile they always move.
+- Everyone can turn off other people's effects for themselves, in the same place as the theme.
+- A name style must stay readable: its colors are checked against every theme.
+
+## How it is built
+
+1. **Data and rules.** Tables `LookRentals` (member, look, paid until, renews, given by) and `LookPrices`. The same steps as rented roles: take the coins, extend, end when they run out; the job that does it for roles does it for looks. Coin history gets the kind `look`.
+2. **Drawing.** One list of looks in the site's code with an id for each; the server knows only ids, kinds and prices. The shared picture and name components wear them, so every page gets them at once. What people wear comes with the list of names every page already loads.
+3. **Shop and settings.** The Looks tab, the settings, giving a look away.
+4. **Tests.** Paying, renewing, running out, free for administrators, a hidden look, two servers apart, reduced motion.
+
+The Coins page is still the old one, so it is moved first; Looks is then a tab on it.
+
+## To decide
+
+- By the week (planned) or by the hour, like the rented roles.
+- Whether members may also buy a look for good, at about ten times the weekly price.
