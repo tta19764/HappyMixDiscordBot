@@ -114,6 +114,7 @@ public static class DependencyInjection
         services.AddSingleton<SteamArt>();
         services.AddSingleton<GameNewsService>();
         services.AddSingleton<PhasmoPatches>();
+        services.AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(provider => provider.GetRequiredService<PhasmoPatches>());
         // Utility video links: redirects are read, not followed, so a TikTok short link shows where it goes.
         services.AddHttpClient(UtilityLibrary.HttpClientName, client =>
         {

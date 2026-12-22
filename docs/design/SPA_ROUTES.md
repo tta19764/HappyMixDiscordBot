@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 176 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 184 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -108,7 +108,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [x] | `/esports/{guildId}` | GET | `DashboardEsports.EsportsHome` | `/app/servers/{id}/esports` |
 | [x] | `/esports/{guildId}/bet` | POST | `DashboardCoins.Bet` | `POST /api/v1/servers/{guildId}/esports/{game}/bets` |
 | [x] | `/esports/{guildId}/{game}` | GET | `DashboardEsports.EsportsGame` | `/app/servers/{id}/esports/{game}` |
-| [ ] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` |  |
+| [x] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` | `/app/servers/{id}/games` |
 | [ ] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` |  |
 | [ ] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` |  |
 | [ ] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` |  |
@@ -121,13 +121,13 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/game-features/{guildId}/cs2/utility/scan` | POST | `DashboardUtility.ScanUtility` |  |
 | [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/delete` | POST | `DashboardUtility.DeleteUtility` |  |
 | [ ] | `/game-features/{guildId}/cs2/utility/{id:guid}/save` | POST | `DashboardUtility.SaveUtility` |  |
-| [ ] | `/game-features/{guildId}/dota-meta` | POST | `DashboardGameFeatures.SaveDotaMeta` |  |
-| [ ] | `/game-features/{guildId}/dota-meta/channel` | POST | `DashboardGameFeatures.CreateDotaMetaChannel` |  |
-| [ ] | `/game-features/{guildId}/dota-meta/post` | POST | `DashboardGameFeatures.PostDotaMetaNow` |  |
-| [ ] | `/game-features/{guildId}/league-of-legends/aram` | POST | `DashboardGameFeatures.FindAramFromFeatures` |  |
-| [ ] | `/game-features/{guildId}/{game}` | GET | `DashboardGameFeatures.GameFeaturePage` |  |
-| [ ] | `/game-features/{guildId}/{game}/stats/refresh` | POST | `DashboardGameFeatures.RefreshStatsFromFeatures` |  |
-| [ ] | `/game-features/{guildId}/{game}/stats/share` | POST | `DashboardGameFeatures.ShareStatsFromFeatures` |  |
+| [x] | `/game-features/{guildId}/dota-meta` | POST | `DashboardGameFeatures.SaveDotaMeta` | `PUT /api/v1/servers/{id}/games/dota2/meta/posts` |
+| [x] | `/game-features/{guildId}/dota-meta/channel` | POST | `DashboardGameFeatures.CreateDotaMetaChannel` | `POST /api/v1/servers/{id}/games/dota2/meta/posts/channel` |
+| [x] | `/game-features/{guildId}/dota-meta/post` | POST | `DashboardGameFeatures.PostDotaMetaNow` | `POST /api/v1/servers/{id}/games/dota2/meta/posts/now` |
+| [x] | `/game-features/{guildId}/league-of-legends/aram` | POST | `DashboardGameFeatures.FindAramFromFeatures` | `POST /api/v1/servers/{id}/games/lol/matches/{matchId}/aram` |
+| [x] | `/game-features/{guildId}/{game}` | GET | `DashboardGameFeatures.GameFeaturePage` | `/app/servers/{id}/games/{game}/{tab}` |
+| [x] | `/game-features/{guildId}/{game}/stats/refresh` | POST | `DashboardGameFeatures.RefreshStatsFromFeatures` | `My stats (my-games/stats)` |
+| [x] | `/game-features/{guildId}/{game}/stats/share` | POST | `DashboardGameFeatures.ShareStatsFromFeatures` | `My stats (my-games/stats)` |
 | [x] | `/game-news/{guildId}` | GET | `DashboardGameNews.GameNews` | `/app/servers/{id}/news` |
 | [x] | `/game-news/{guildId}` | POST | `DashboardGameNews.ChangeGameNews` | `/api/v1/servers/{guildId}/news` |
 | [ ] | `/media/{guildId}/search` | GET | `DashboardWatchlist.SearchMedia` |  |

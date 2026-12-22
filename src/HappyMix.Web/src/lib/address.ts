@@ -132,6 +132,15 @@ export function newAddress(href: string) {
     const tab = hash === 'bracket' ? '/playoffs' : team && hash !== 'week' ? '/teams' : '';
     return `/app/servers/${server}/esports${game || tab ? `/${game ?? 'cs2'}` : ''}${tab}${tab && team ? `?team=${team}` : ''}`;
   }
+  const features =
+    /^\/game-features\/(\d+)(?:\/(dota-2|cs2|league-of-legends|lol|phasmophobia))?\/?(?:\?[^#]*)?(?:#([\w-]+))?$/.exec(
+      href,
+    );
+  if (features) {
+    const [, server, game, hash] = features;
+    const tab = hash && ['meta', 'mastery', 'ghosts', 'maps'].includes(hash) ? `/${hash}` : '';
+    return `/app/servers/${server}/games${game ? `/${game === 'lol' ? 'league-of-legends' : game}${tab}` : ''}`;
+  }
   const news = /^\/game-news\/(\d+)\/?(?:\?[^#]*)?(#.*)?$/.exec(href);
   if (news) return `/app/servers/${news[1]}/news${news[2] ? '/games' : ''}`;
   const soundpad = /^\/soundpad\/(\d+)\/?(?:[?#].*)?$/.exec(href);

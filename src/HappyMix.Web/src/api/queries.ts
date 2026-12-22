@@ -451,6 +451,34 @@ export const serverQueries = (guildId: string) => {
         staleTime: 60 * seconds,
         placeholderData: keepPreviousData,
       }),
+    serverStats: (game: api.StatsGame) =>
+      queryOptions({
+        queryKey: [...key, 'game-stats', game],
+        queryFn: async () => (await api.getServerStats({ path: { ...path, game }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    dotaMeta: (query: { position?: number; rank?: api.MetaRank; patch?: api.MetaPatch }) =>
+      queryOptions({
+        queryKey: [...key, 'dota-meta', query],
+        queryFn: async () => (await api.getDotaMeta({ path, query, throwOnError: true })).data,
+        staleTime: 600 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    metaPosts: queryOptions({
+      queryKey: [...key, 'meta-posts'],
+      queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,
+    }),
+    phasmophobia: queryOptions({
+      queryKey: [...key, 'phasmophobia'],
+      queryFn: async () => (await api.getPhasmophobia({ path, throwOnError: true })).data,
+      // Built into the bot.
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    phasmoData: queryOptions({
+      queryKey: [...key, 'phasmophobia-data'],
+      queryFn: async () => (await api.getPhasmoData({ path, throwOnError: true })).data,
+      staleTime: 600 * seconds,
+    }),
     news: queryOptions({
       queryKey: [...key, 'news', 'games'],
       queryFn: async () => (await api.getNews({ path, throwOnError: true })).data,

@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { findAramPlayers, type GroupMatch, type GroupMatchPlayer, type StatNumber } from '@/api/generated';
+import {
+  findAramPlayers,
+  findServerAram,
+  type GroupMatch,
+  type GroupMatchPlayer,
+  type StatNumber,
+} from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -73,7 +79,18 @@ const kinds: Record<string, TextKey> = {
 };
 
 /** One game together, or one's own without a group; it opens to the scoreboard. */
-export function MatchRow({ groupId, match, league }: { groupId?: string; match: GroupMatch; league?: boolean }) {
+export function MatchRow({
+  groupId,
+  everyone,
+  match,
+  league,
+}: {
+  groupId?: string;
+  /** The match is in a list of the whole server: players go by name, not by what they played. */
+  everyone?: boolean;
+  match: GroupMatch;
+  league?: boolean;
+}) {
   const t = useText();
   const { person, format } = useServer();
   const ours = match.players.filter((player) => player.userId);
@@ -105,7 +122,7 @@ export function MatchRow({ groupId, match, league }: { groupId?: string; match: 
             <span key={`${player.userId}-${player.pick}`} className="flex min-w-0 items-center gap-1.5">
               <Pick name={player.pick ?? ''} url={player.imageUrl} />
               <span className="truncate">
-                {groupId
+                {groupId || everyone
                   ? person(player.userId ?? '').name.split(' ')[0]
                   : [player.pick, `${player.kills}/${player.deaths}/${player.assists}`].filter(Boolean).join(' · ')}
               </span>
@@ -130,7 +147,7 @@ export function MatchRow({ groupId, match, league }: { groupId?: string; match: 
       <div className="space-y-4 bg-sunken px-4 py-4">
         <Side players={match.players.filter((player) => player.ours)} title={t('Stat_OurTeam')} />
         <Side players={match.players.filter((player) => !player.ours)} title={t('Stat_TheirTeam')} />
-        {league && match.whole && groupId && <FindAram groupId={groupId} matchId={match.id} />}
+        {league && match.whole && (groupId || everyone) && <FindAram groupId={groupId} matchId={match.id} />}
       </div>
     </details>
   );
@@ -192,17 +209,16 @@ function Side({ players, title }: { players: GroupMatchPlayer[]; title: string }
 }
 
 /** Riot answers slowly, so other players of the match are only checked when someone asks. */
-function FindAram({ groupId, matchId }: { groupId: string; matchId: string }) {
+function FindAram({ groupId, matchId }: { groupId?: string; matchId: string }) {
   const t = useText();
   const { server } = useServer();
   const [found, setFound] = useState<{ checked: number; aram: number; left: number }>();
   const find = useGroupChange({
-    refresh: [['groups', groupId, 'stats']],
+    refresh: [groupId ? ['groups', groupId, 'stats'] : ['game-stats']],
     send: async () => {
-      const { data } = await findAramPlayers({
-        path: { guildId: server.id, groupId, matchId },
-        throwOnError: true,
-      });
+      const { data } = groupId
+        ? await findAramPlayers({ path: { guildId: server.id, groupId, matchId }, throwOnError: true })
+        : await findServerAram({ path: { guildId: server.id, matchId }, throwOnError: true });
       setFound(data);
     },
   });

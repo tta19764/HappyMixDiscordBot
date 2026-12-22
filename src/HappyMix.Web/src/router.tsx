@@ -26,6 +26,7 @@ import { CoinsPage } from './coins/CoinsPage';
 import { Icon } from './components/Icon';
 import { Button, LinkButton, Skeleton } from './components/ui';
 import { type EsportsGame, EsportsPage, esportsGames } from './esports/EsportsPage';
+import { GamesPage } from './features/GamesPage';
 import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
 import { GroupPage } from './groups/GroupPage';
 import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
@@ -242,6 +243,14 @@ const esports = createRoute({
     return <EsportsPage game={chosen} tab={tab} team={esports.useSearch().team} />;
   },
 });
+const games = createRoute({
+  getParentRoute: () => server,
+  path: 'games/{-$game}/{-$tab}',
+  component: () => {
+    const { game, tab } = games.useParams();
+    return <GamesPage game={game} tab={tab} />;
+  },
+});
 const news = createRoute({
   getParentRoute: () => server,
   path: 'news/{-$tab}',
@@ -348,6 +357,7 @@ export const createAppRouter = (queries: QueryClient) =>
         coins,
         soundpad,
         esports,
+        games,
         news,
         theirInventory,
       ]),

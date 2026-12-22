@@ -11,7 +11,7 @@ test('links to moved pages open in the new site', () => {
     search: { date: '2026-12-24' },
   });
   expect(routeOf('/app')).toEqual({ to: '/', search: {} });
-  expect(routeOf('/game-features/1')).toBeUndefined();
+  expect(routeOf('/info')).toBeUndefined();
 });
 
 test('old addresses of groups open the right tab', () => {
@@ -92,4 +92,11 @@ test('old Esports and Game news links open the new pages', () => {
   expect(newAddress('/esports/1/cs2?team=3216#bracket')).toBe('/app/servers/1/esports/cs2/playoffs?team=3216');
   expect(newAddress('/game-news/1')).toBe('/app/servers/1/news');
   expect(newAddress('/game-news/1#news-570')).toBe('/app/servers/1/news/games');
+});
+
+test('old game features open the same game', () => {
+  expect(newAddress('/game-features/1')).toBe('/app/servers/1/games');
+  expect(newAddress('/game-features/1/dota-2#meta')).toBe('/app/servers/1/games/dota-2/meta');
+  expect(newAddress('/game-features/1/lol')).toBe('/app/servers/1/games/league-of-legends');
+  expect(newAddress('/game-features/1/phasmophobia#maps')).toBe('/app/servers/1/games/phasmophobia/maps');
 });

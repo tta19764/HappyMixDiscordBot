@@ -139,7 +139,7 @@ export const states: Record<Exclude<StatCardState, 'ready' | 'notShared'>, TextK
   turnedOff: 'Stat_TurnedOff',
 };
 
-function Players({ page }: { page: GroupStatsPage }) {
+export function Players({ page }: { page: GroupStatsPage }) {
   const t = useText();
   const { person, format } = useServer();
   const [view, setView] = useState<'cards' | 'table'>('cards');
@@ -505,7 +505,7 @@ function PlayersTable({ game, cards }: { game: StatsGame; cards: GroupStatsCard[
   );
 }
 
-function Lists({ matches }: { matches: GroupStatsPage['matches'] }) {
+export function Lists({ matches }: { matches: GroupStatsPage['matches'] }) {
   const t = useText();
   const { person, format } = useServer();
   const { picks, pairs } = together(matches);

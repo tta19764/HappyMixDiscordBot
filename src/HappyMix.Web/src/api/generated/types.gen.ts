@@ -286,6 +286,17 @@ export type CurrencyChoice = {
     currency: InventoryCurrency;
 };
 
+export type CursedPlace = {
+    item: string;
+    place: string;
+    picture: null | MapPicture;
+};
+
+export type DataCheckStatus = {
+    check: GameDataCheck;
+    needsCheck: boolean;
+};
+
 export type DatesRecord = {
     start: string;
     end: string;
@@ -308,6 +319,23 @@ export type DayOfWeek = 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursda
 export type DiscordRole = {
     name: string;
     color: null | string;
+};
+
+export type DotaLane = 'safe' | 'mid' | 'off';
+
+export type DotaMetaPage = {
+    byRole: boolean;
+    patch: MetaPatch;
+    position: number;
+    rank: MetaRank;
+    patchName: null | string;
+    since: null | string;
+    fetchedAt: null | string;
+    matches: number;
+    heroes: null | Array<MetaHeroRow>;
+    lanes: Array<MetaLane>;
+    failed: boolean;
+    reason: null | string;
 };
 
 export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
@@ -389,6 +417,17 @@ export type EventOrganizer = {
 
 export type EventRecurrence = 'once' | 'daily' | 'weekly';
 
+export type EvidenceSets = {
+    count: number;
+    forced: boolean;
+    sets: Array<Array<string>>;
+};
+
+export type ExtraEvidence = {
+    evidence: string;
+    text: string;
+};
+
 export type ExtraVotes = {
     extra: number;
 };
@@ -407,11 +446,63 @@ export type FollowedTeam = {
     imageUrl: null | string;
 };
 
+export type GameDataCheck = {
+    id: string;
+    checkedOn: string;
+    gameVersion: null | string;
+};
+
 export type GameMark = {
     mark: GamePreference;
 };
 
+export type GamePatch = {
+    title: string;
+    version: null | string;
+    date: string;
+    url: string;
+};
+
 export type GamePreference = 'want' | 'can' | 'wont';
+
+export type Ghost = {
+    id: string;
+    name: string;
+    evidence: Array<string>;
+    forcedEvidence: Array<string>;
+    extraEvidence: Array<ExtraEvidence>;
+    summary: string;
+    clues: Array<string>;
+    huntThreshold: HuntThreshold;
+    speed: GhostSpeed;
+    strength: string;
+    weakness: string;
+    abilities: Array<GhostFact>;
+    events: Array<GhostFact>;
+    hunt: Array<GhostFact>;
+    detection: Array<string>;
+    notes: Array<GhostFact>;
+    distinctive: boolean;
+    sources: Array<string>;
+    verifiedVersion: string;
+    unverified: Array<string>;
+    allEvidence?: null | Array<string>;
+};
+
+export type GhostEntry = {
+    ghost: Ghost;
+    shown: Array<EvidenceSets>;
+};
+
+export type GhostFact = {
+    text: string;
+    kind: MechanicKind;
+};
+
+export type GhostSpeed = {
+    base: string;
+    conditional: Array<GhostFact>;
+};
 
 export type GroupAbout = {
     description: null | string;
@@ -984,6 +1075,11 @@ export type HoursRecord = {
     maybe: boolean;
 };
 
+export type HuntThreshold = {
+    value: string;
+    notes: string;
+};
+
 export type IdleChannel = {
     id: string;
     name: string;
@@ -1327,6 +1423,32 @@ export type LookTile = {
     mine: null | MyLook;
 };
 
+export type MapEntry = {
+    id: string;
+    name: string;
+    size: string;
+    floors: number;
+    rooms: number;
+    fuseBox: null | string;
+    tips: Array<string>;
+    source: string;
+    plan: null | MapPicture;
+    hidingRooms: Array<string>;
+    hidingOpen: Array<number>;
+    hiding: Array<MapPicture>;
+    cursed: Array<CursedPlace>;
+    cursedPicture: null | MapPicture;
+};
+
+export type MapPicture = {
+    label: string;
+    detail: null | string;
+    small: string;
+    large: string;
+};
+
+export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
+
 export type MediaMatch = {
     title: string;
     kind: string;
@@ -1423,6 +1545,16 @@ export type MemberChoicesList = {
     readsStatuses: boolean;
 };
 
+export type MemberMastery = {
+    userId: string;
+    account: string;
+    champion: string;
+    imageUrl: null | string;
+    level: number;
+    points: number;
+    lastPlayed: null | string;
+};
+
 export type MemberOnDiscord = {
     userName: null | string;
     joinedAt: null | string;
@@ -1496,6 +1628,52 @@ export type MembershipBoard = {
 };
 
 export type MemberTier = 'regular' | 'member' | 'temporary';
+
+export type MetaHeroRow = {
+    id: number;
+    name: string;
+    imageUrl: null | string;
+    games: number;
+    winRate: number;
+    pickRate: null | number;
+    score: null | number;
+    stratz: string;
+    proTracker: string;
+};
+
+export type MetaLane = {
+    lane: DotaLane;
+    heroes: Array<MetaHeroRow>;
+};
+
+export type MetaPatch = 'current' | 'lastWeek';
+
+export type MetaPosts = {
+    schedule: MetaSchedule;
+    channelId: null | string;
+    day: DayOfWeek;
+    hour: number;
+    count: number;
+    rank: MetaRank;
+    patch: MetaPatch;
+    sort: MetaSort;
+    minPickRate: number;
+};
+
+export type MetaPostsPage = {
+    posts: MetaPosts;
+    lastPostedAt: null | string;
+    byRole: boolean;
+    channels: Array<TextChannel>;
+    counts: Array<number>;
+    minPickRates: Array<number>;
+};
+
+export type MetaRank = 'all' | 'heraldGuardian' | 'crusaderArchon' | 'legendAncient' | 'divineImmortal';
+
+export type MetaSchedule = 'off' | 'daily' | 'everyTwoDays' | 'weekly';
+
+export type MetaSort = 'score' | 'winRate' | 'pickRate';
 
 export type MoneyIn = {
     chosen: InventoryCurrency;
@@ -1884,6 +2062,23 @@ export type Person = {
 
 export type PersonalEpisodeMode = 'bell' | 'dmAndBell' | 'off';
 
+export type PhasmoData = {
+    patch: null | GamePatch;
+    checks: Array<DataCheckStatus>;
+};
+
+export type PhasmoDifficulty = {
+    id: string;
+    evidence: number;
+};
+
+export type PhasmophobiaGuide = {
+    evidence: Array<string>;
+    difficulties: Array<PhasmoDifficulty>;
+    ghosts: Array<GhostEntry>;
+    maps: Array<MapEntry>;
+};
+
 export type PinnedPage = {
     path: string;
     label: string;
@@ -2257,6 +2452,15 @@ export type ServerSetting = {
     choices: null | Array<string>;
     parent: null | string;
     inherited?: null | string;
+};
+
+export type ServerStatsPage = {
+    page: GroupStatsPage;
+    mastery: Array<MemberMastery>;
+    sharing: number;
+    enabled: boolean;
+    youShare: boolean;
+    linked: boolean;
 };
 
 export type ServerSummary = {
@@ -4505,6 +4709,339 @@ export type SetEventOrganizerResponses = {
      */
     204: unknown;
 };
+
+export type GetServerStatsData = {
+    body?: never;
+    path: {
+        guildId: string;
+        game: StatsGame;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/stats/{game}';
+};
+
+export type GetServerStatsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetServerStatsError = GetServerStatsErrors[keyof GetServerStatsErrors];
+
+export type GetServerStatsResponses = {
+    /**
+     * OK
+     */
+    200: ServerStatsPage;
+};
+
+export type GetServerStatsResponse = GetServerStatsResponses[keyof GetServerStatsResponses];
+
+export type FindServerAramData = {
+    body?: never;
+    path: {
+        guildId: string;
+        matchId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/lol/matches/{matchId}/aram';
+};
+
+export type FindServerAramErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindServerAramError = FindServerAramErrors[keyof FindServerAramErrors];
+
+export type FindServerAramResponses = {
+    /**
+     * OK
+     */
+    200: AramSearch;
+};
+
+export type FindServerAramResponse = FindServerAramResponses[keyof FindServerAramResponses];
+
+export type GetDotaMetaData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        patch?: MetaPatch;
+        position?: number;
+        rank?: MetaRank;
+    };
+    url: '/api/v1/servers/{guildId}/games/dota2/meta';
+};
+
+export type GetDotaMetaErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetDotaMetaError = GetDotaMetaErrors[keyof GetDotaMetaErrors];
+
+export type GetDotaMetaResponses = {
+    /**
+     * OK
+     */
+    200: DotaMetaPage;
+};
+
+export type GetDotaMetaResponse = GetDotaMetaResponses[keyof GetDotaMetaResponses];
+
+export type GetMetaPostsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/dota2/meta/posts';
+};
+
+export type GetMetaPostsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMetaPostsError = GetMetaPostsErrors[keyof GetMetaPostsErrors];
+
+export type GetMetaPostsResponses = {
+    /**
+     * OK
+     */
+    200: MetaPostsPage;
+};
+
+export type GetMetaPostsResponse = GetMetaPostsResponses[keyof GetMetaPostsResponses];
+
+export type SaveMetaPostsData = {
+    body: MetaPosts;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/dota2/meta/posts';
+};
+
+export type SaveMetaPostsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMetaPostsError = SaveMetaPostsErrors[keyof SaveMetaPostsErrors];
+
+export type SaveMetaPostsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type CreateMetaChannelData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/dota2/meta/posts/channel';
+};
+
+export type CreateMetaChannelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateMetaChannelError = CreateMetaChannelErrors[keyof CreateMetaChannelErrors];
+
+export type CreateMetaChannelResponses = {
+    /**
+     * OK
+     */
+    200: TextChannel;
+};
+
+export type CreateMetaChannelResponse = CreateMetaChannelResponses[keyof CreateMetaChannelResponses];
+
+export type PostMetaNowData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/dota2/meta/posts/now';
+};
+
+export type PostMetaNowErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostMetaNowError = PostMetaNowErrors[keyof PostMetaNowErrors];
+
+export type PostMetaNowResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetPhasmophobiaData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/phasmophobia';
+};
+
+export type GetPhasmophobiaErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhasmophobiaError = GetPhasmophobiaErrors[keyof GetPhasmophobiaErrors];
+
+export type GetPhasmophobiaResponses = {
+    /**
+     * OK
+     */
+    200: PhasmophobiaGuide;
+};
+
+export type GetPhasmophobiaResponse = GetPhasmophobiaResponses[keyof GetPhasmophobiaResponses];
+
+export type GetPhasmoDataData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/phasmophobia/data';
+};
+
+export type GetPhasmoDataErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhasmoDataError = GetPhasmoDataErrors[keyof GetPhasmoDataErrors];
+
+export type GetPhasmoDataResponses = {
+    /**
+     * OK
+     */
+    200: PhasmoData;
+};
+
+export type GetPhasmoDataResponse = GetPhasmoDataResponses[keyof GetPhasmoDataResponses];
 
 export type GetGroupNotificationsData = {
     body?: never;

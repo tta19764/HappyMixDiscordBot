@@ -20,7 +20,7 @@ internal sealed class PreviewOpenDota : DelegatingHandler
     private static readonly TimeSpan Every = TimeSpan.FromHours(11);
 
     /// <summary>Each player in <see cref="Players"/> has four of these as favourites, in order.</summary>
-    private static readonly (int Id, string Name, string Key)[] Heroes =
+    internal static readonly (int Id, string Name, string Key)[] Heroes =
     [
         (8, "Juggernaut", "juggernaut"), (44, "Phantom Assassin", "phantom_assassin"), (1, "Anti-Mage", "antimage"), (41, "Faceless Void", "faceless_void"),
         (74, "Invoker", "invoker"), (11, "Shadow Fiend", "nevermore"), (17, "Storm Spirit", "storm_spirit"), (106, "Ember Spirit", "ember_spirit"),

@@ -72,7 +72,7 @@ public sealed record GetMyStatsPagesQuery(ulong UserId) : IQuery<MyStatsPages>;
 
 public sealed record GetGroupStatsPagesQuery(GroupActor Actor, Guid GroupId) : IQuery<GroupStatsPages>;
 
-internal sealed class GroupStatsPageHandler(ISender sender, IGameStatsStore store, ISteamDirectory steam, IClock clock)
+internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsStore store, ISteamDirectory steam, IClock clock)
     : IQueryHandler<GetGroupStatsPagesQuery, GroupStatsPages>, IQueryHandler<GetMyStatsPagesQuery, MyStatsPages>
 {
     private const int TopPicks = 3, Partners = 2, OwnMatches = 20;

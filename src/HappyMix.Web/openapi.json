@@ -3623,6 +3623,646 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/stats/{game}": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getServerStats",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "game",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/StatsGame"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerStatsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/lol/matches/{matchId}/aram": {
+      "post": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "findServerAram",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "matchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maxLength": 40,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AramSearch"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/dota2/meta": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getDotaMeta",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "patch",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MetaPatch"
+            }
+          },
+          {
+            "name": "position",
+            "in": "query",
+            "schema": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rank",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MetaRank"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DotaMetaPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/dota2/meta/posts": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getMetaPosts",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaPostsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "saveMetaPosts",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetaPosts"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetaPosts"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetaPosts"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/dota2/meta/posts/channel": {
+      "post": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "createMetaChannel",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TextChannel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/dota2/meta/posts/now": {
+      "post": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "postMetaNow",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/phasmophobia": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getPhasmophobia",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhasmophobiaGuide"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/phasmophobia/data": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getPhasmoData",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhasmoData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/groups/{groupId}/notifications": {
       "get": {
         "tags": [
@@ -14952,6 +15592,47 @@
           }
         }
       },
+      "CursedPlace": {
+        "required": [
+          "item",
+          "place",
+          "picture"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MapPicture"
+              }
+            ]
+          }
+        }
+      },
+      "DataCheckStatus": {
+        "required": [
+          "check",
+          "needsCheck"
+        ],
+        "type": "object",
+        "properties": {
+          "check": {
+            "$ref": "#/components/schemas/GameDataCheck"
+          },
+          "needsCheck": {
+            "type": "boolean"
+          }
+        }
+      },
       "DatesRecord": {
         "required": [
           "start",
@@ -15039,6 +15720,93 @@
             "type": "string"
           },
           "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "DotaLane": {
+        "enum": [
+          "safe",
+          "mid",
+          "off"
+        ]
+      },
+      "DotaMetaPage": {
+        "required": [
+          "byRole",
+          "patch",
+          "position",
+          "rank",
+          "patchName",
+          "since",
+          "fetchedAt",
+          "matches",
+          "heroes",
+          "lanes",
+          "failed",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "byRole": {
+            "type": "boolean"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/MetaPatch"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rank": {
+            "$ref": "#/components/schemas/MetaRank"
+          },
+          "patchName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "since": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "fetchedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "matches": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "heroes": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MetaHeroRow"
+            }
+          },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetaLane"
+            }
+          },
+          "failed": {
+            "type": "boolean"
+          },
+          "reason": {
             "type": [
               "null",
               "string"
@@ -15428,6 +16196,47 @@
           "weekly"
         ]
       },
+      "EvidenceSets": {
+        "required": [
+          "count",
+          "forced",
+          "sets"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "forced": {
+            "type": "boolean"
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ExtraEvidence": {
+        "required": [
+          "evidence",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "evidence": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
       "ExtraVotes": {
         "required": [
           "extra"
@@ -15500,6 +16309,29 @@
           }
         }
       },
+      "GameDataCheck": {
+        "required": [
+          "id",
+          "checkedOn",
+          "gameVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "gameVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "GameMark": {
         "required": [
           "mark"
@@ -15511,12 +16343,219 @@
           }
         }
       },
+      "GamePatch": {
+        "required": [
+          "title",
+          "version",
+          "date",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
       "GamePreference": {
         "enum": [
           "want",
           "can",
           "wont"
         ]
+      },
+      "Ghost": {
+        "required": [
+          "id",
+          "name",
+          "evidence",
+          "forcedEvidence",
+          "extraEvidence",
+          "summary",
+          "clues",
+          "huntThreshold",
+          "speed",
+          "strength",
+          "weakness",
+          "abilities",
+          "events",
+          "hunt",
+          "detection",
+          "notes",
+          "distinctive",
+          "sources",
+          "verifiedVersion",
+          "unverified"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forcedEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extraEvidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtraEvidence"
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "clues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "huntThreshold": {
+            "$ref": "#/components/schemas/HuntThreshold"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/GhostSpeed"
+          },
+          "strength": {
+            "type": "string"
+          },
+          "weakness": {
+            "type": "string"
+          },
+          "abilities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostFact"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostFact"
+            }
+          },
+          "hunt": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostFact"
+            }
+          },
+          "detection": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostFact"
+            }
+          },
+          "distinctive": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verifiedVersion": {
+            "type": "string"
+          },
+          "unverified": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allEvidence": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "GhostEntry": {
+        "required": [
+          "ghost",
+          "shown"
+        ],
+        "type": "object",
+        "properties": {
+          "ghost": {
+            "$ref": "#/components/schemas/Ghost"
+          },
+          "shown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceSets"
+            }
+          }
+        }
+      },
+      "GhostFact": {
+        "required": [
+          "text",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MechanicKind"
+          }
+        }
+      },
+      "GhostSpeed": {
+        "required": [
+          "base",
+          "conditional"
+        ],
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "conditional": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostFact"
+            }
+          }
+        }
       },
       "GroupAbout": {
         "required": [
@@ -18131,6 +19170,21 @@
           }
         }
       },
+      "HuntThreshold": {
+        "required": [
+          "value",
+          "notes"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
       "IdleChannel": {
         "required": [
           "id",
@@ -19547,6 +20601,138 @@
           }
         }
       },
+      "MapEntry": {
+        "required": [
+          "id",
+          "name",
+          "size",
+          "floors",
+          "rooms",
+          "fuseBox",
+          "tips",
+          "source",
+          "plan",
+          "hidingRooms",
+          "hidingOpen",
+          "hiding",
+          "cursed",
+          "cursedPicture"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "floors": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rooms": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fuseBox": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "plan": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MapPicture"
+              }
+            ]
+          },
+          "hidingRooms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hidingOpen": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "hiding": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapPicture"
+            }
+          },
+          "cursed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CursedPlace"
+            }
+          },
+          "cursedPicture": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MapPicture"
+              }
+            ]
+          }
+        }
+      },
+      "MapPicture": {
+        "required": [
+          "label",
+          "detail",
+          "small",
+          "large"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "small": {
+            "type": "string"
+          },
+          "large": {
+            "type": "string"
+          }
+        }
+      },
+      "MechanicKind": {
+        "enum": [
+          "guaranteed",
+          "conditional",
+          "random",
+          "statistical"
+        ]
+      },
       "MediaMatch": {
         "required": [
           "title",
@@ -20013,6 +21199,51 @@
           }
         }
       },
+      "MemberMastery": {
+        "required": [
+          "userId",
+          "account",
+          "champion",
+          "imageUrl",
+          "level",
+          "points",
+          "lastPlayed"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "champion": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "points": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastPlayed": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "MemberOnDiscord": {
         "required": [
           "userName",
@@ -20396,6 +21627,211 @@
           "regular",
           "member",
           "temporary"
+        ]
+      },
+      "MetaHeroRow": {
+        "required": [
+          "id",
+          "name",
+          "imageUrl",
+          "games",
+          "winRate",
+          "pickRate",
+          "score",
+          "stratz",
+          "proTracker"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "winRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "pickRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "score": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "stratz": {
+            "type": "string"
+          },
+          "proTracker": {
+            "type": "string"
+          }
+        }
+      },
+      "MetaLane": {
+        "required": [
+          "lane",
+          "heroes"
+        ],
+        "type": "object",
+        "properties": {
+          "lane": {
+            "$ref": "#/components/schemas/DotaLane"
+          },
+          "heroes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetaHeroRow"
+            }
+          }
+        }
+      },
+      "MetaPatch": {
+        "enum": [
+          "current",
+          "lastWeek"
+        ]
+      },
+      "MetaPosts": {
+        "required": [
+          "schedule",
+          "channelId",
+          "day",
+          "hour",
+          "count",
+          "rank",
+          "patch",
+          "sort",
+          "minPickRate"
+        ],
+        "type": "object",
+        "properties": {
+          "schedule": {
+            "$ref": "#/components/schemas/MetaSchedule"
+          },
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "hour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rank": {
+            "$ref": "#/components/schemas/MetaRank"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/MetaPatch"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/MetaSort"
+          },
+          "minPickRate": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "MetaPostsPage": {
+        "required": [
+          "posts",
+          "lastPostedAt",
+          "byRole",
+          "channels",
+          "counts",
+          "minPickRates"
+        ],
+        "type": "object",
+        "properties": {
+          "posts": {
+            "$ref": "#/components/schemas/MetaPosts"
+          },
+          "lastPostedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "byRole": {
+            "type": "boolean"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TextChannel"
+            }
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "minPickRates": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "MetaRank": {
+        "enum": [
+          "all",
+          "heraldGuardian",
+          "crusaderArchon",
+          "legendAncient",
+          "divineImmortal"
+        ]
+      },
+      "MetaSchedule": {
+        "enum": [
+          "off",
+          "daily",
+          "everyTwoDays",
+          "weekly"
+        ]
+      },
+      "MetaSort": {
+        "enum": [
+          "score",
+          "winRate",
+          "pickRate"
         ]
       },
       "MoneyIn": {
@@ -22058,6 +23494,82 @@
           "off"
         ]
       },
+      "PhasmoData": {
+        "required": [
+          "patch",
+          "checks"
+        ],
+        "type": "object",
+        "properties": {
+          "patch": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/GamePatch"
+              }
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataCheckStatus"
+            }
+          }
+        }
+      },
+      "PhasmoDifficulty": {
+        "required": [
+          "id",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PhasmophobiaGuide": {
+        "required": [
+          "evidence",
+          "difficulties",
+          "ghosts",
+          "maps"
+        ],
+        "type": "object",
+        "properties": {
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "difficulties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhasmoDifficulty"
+            }
+          },
+          "ghosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostEntry"
+            }
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapEntry"
+            }
+          }
+        }
+      },
       "PinnedPage": {
         "required": [
           "path",
@@ -23681,6 +25193,41 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "ServerStatsPage": {
+        "required": [
+          "page",
+          "mastery",
+          "sharing",
+          "enabled",
+          "youShare",
+          "linked"
+        ],
+        "type": "object",
+        "properties": {
+          "page": {
+            "$ref": "#/components/schemas/GroupStatsPage"
+          },
+          "mastery": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberMastery"
+            }
+          },
+          "sharing": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "youShare": {
+            "type": "boolean"
+          },
+          "linked": {
+            "type": "boolean"
           }
         }
       },
@@ -25835,6 +27382,9 @@
     },
     {
       "name": "Events"
+    },
+    {
+      "name": "GameFeatures"
     },
     {
       "name": "GroupNotifications"

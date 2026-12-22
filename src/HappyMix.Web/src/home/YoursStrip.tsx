@@ -74,13 +74,13 @@ export function YoursStrip({
       };
     if (item === 'dota' && dota)
       return {
-        href: `/game-features/${server.id}/dota-2`,
+        href: `/app/servers/${server.id}/games/dota-2`,
         value: rankName(t, format, item, data),
         note: record(dota.wins, dota.losses, 'Yours_Month'),
       };
     if (item === 'cs2' && cs2)
       return {
-        href: `/game-features/${server.id}/cs2`,
+        href: `/app/servers/${server.id}/games/cs2`,
         value: rankName(t, format, item, data),
         note: [
           cs2.elo && t('Yours_Elo', format.number(cs2.elo)),
@@ -91,7 +91,7 @@ export function YoursStrip({
       };
     if (item === 'lol' && lol)
       return {
-        href: `/game-features/${server.id}/lol`,
+        href: `/app/servers/${server.id}/games/league-of-legends`,
         value: rankName(t, format, item, data),
         note: lol.tier
           ? `${t('Yours_Points', lol.points)}, ${record(lol.wins, lol.losses, 'Yours_Season')}`

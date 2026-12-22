@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Stats;
 using System.Globalization;
 using System.Net.Http.Json;
 using System.Security.Claims;
@@ -37,6 +38,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeJobs Jobs { get; } = new();
     public FakeEsports Matches { get; } = new();
     public FakeNews News { get; } = new();
+    public FakeMeta Meta { get; } = new();
     public ISender Sender => app.Services.GetRequiredService<ISender>();
     public IServiceProvider Services => app.Services;
     public string ContentRoot => folder;
@@ -61,7 +63,8 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddApplication().AddInfrastructure(builder.Configuration);
         builder.Services.AddControllersWithViews().AddHappyMixApi();
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
-            .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News);
+            .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
+            .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
@@ -358,6 +361,23 @@ internal sealed class ApiFixture : IAsyncDisposable
             Task.FromResult<EsportsBracket?>(new EsportsBracket(tournament, [new(Last, []), new(Next, [(Played, false)])]));
 
         public Task<EsportsMatch?> GetMatchAsync(Esport game, long matchId, CancellationToken cancellationToken) => Task.FromResult<EsportsMatch?>(null);
+    }
+
+    /// <summary>STRATZ and OpenDota with two heroes, and Steam with a Phasmophobia patch newer than any check.</summary>
+    internal sealed class FakeMeta : IDotaMetaSource, IHeroMetaSource, HappyMix.Application.Phasmophobia.IGamePatches
+    {
+        public bool Enabled { get; set; } = true;
+        public bool Down { get; set; }
+
+        public Task<StatsFetch<DotaMeta>> GetMetaAsync(CancellationToken cancellationToken) => Task.FromResult(new StatsFetch<DotaMeta>(StatsStatus.Ok,
+            new DotaMeta(DateTimeOffset.UtcNow, new Dictionary<DotaLane, IReadOnlyList<MetaHero>> { [DotaLane.Mid] = [new MetaHero(11, "Shadow Fiend", null, 1000, 540)] })));
+
+        public Task<StatsFetch<HeroMeta>> GetHeroMetaAsync(MetaFilter filter, CancellationToken cancellationToken) => Task.FromResult(Down ? new StatsFetch<HeroMeta>(StatsStatus.Error, null, "STRATZ is down.")
+            : new StatsFetch<HeroMeta>(StatsStatus.Ok, new HeroMeta(filter, "7.41", DateTimeOffset.UtcNow.AddDays(-9), DateTimeOffset.UtcNow, 10_000,
+                [new RankedHero(1, "Anti-Mage", null, 100, 60, 0.4), new RankedHero(53, "Nature's Prophet", null, 9_000, 4_860, 12)])));
+
+        public Task<HappyMix.Application.Phasmophobia.GamePatch?> LatestAsync(CancellationToken ct = default) =>
+            Task.FromResult<HappyMix.Application.Phasmophobia.GamePatch?>(new("Patch v9.9", "9.9", DateTimeOffset.UtcNow, "https://steam.test/patch"));
     }
 
     /// <summary>Discord channels and roles of game news, and Steam with one post of each kind.</summary>

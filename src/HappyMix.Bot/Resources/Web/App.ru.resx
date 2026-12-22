@@ -2533,6 +2533,207 @@
   <data name="App_Nw_Taken" xml:space="preserve"><value>Эта игра уже в списке.</value></data>
   <data name="App_Nw_PasteLink" xml:space="preserve"><value>Не нашли по названию? Вставьте ссылку на игру в Steam.</value></data>
   <data name="App_Nw_Added" xml:space="preserve"><value>{0}: добавлено.</value></data>
+  <data name="App_Gf_Lead" xml:space="preserve"><value>Статистика, гайды и инструменты для ваших общих игр.</value></data>
+  <data name="App_Gf_All" xml:space="preserve"><value>Все игры</value></data>
+  <data name="App_Gf_DotaLead" xml:space="preserve"><value>Ранги и матчи сервера и сильнейшие герои патча.</value></data>
+  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма и матчи всех, кто делится статистикой.</value></data>
+  <data name="App_Gf_LolLead" xml:space="preserve"><value>Ранги, матчи и чемпионы, за которых играют чаще всего.</value></data>
+  <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Узнайте, что это за призрак и где от него спрятаться.</value></data>
+  <data name="App_Gf_ServerStats" xml:space="preserve"><value>Статистика сервера</value></data>
+  <data name="App_Gf_Mastery" xml:space="preserve"><value>Мастерство чемпионов</value></data>
+  <data name="App_Gf_Off" xml:space="preserve"><value>У бота ещё нет доступа к статистике этой игры. Владелец бота может добавить ключ.</value></data>
+  <data name="App_Gf_YouShare" xml:space="preserve"><value>Вы в этом списке: другие видят ваш ранг и матчи.</value></data>
+  <data name="App_Gf_YouDontShare" xml:space="preserve"><value>Вас нет в этом списке, потому что вы не делитесь статистикой.</value></data>
+  <data name="App_Gf_YouNeedAccount" xml:space="preserve"><value>Вы делитесь статистикой, но аккаунт этой игры ещё не привязан.</value></data>
+  <data name="App_Gf_MyStats" xml:space="preserve"><value>Моя статистика</value></data>
+  <data name="App_Gf_Nobody" xml:space="preserve"><value>Ещё никто не делится статистикой этой игры</value></data>
+  <data name="App_Gf_NobodyBody" xml:space="preserve"><value>Привяжите аккаунт и включите показ в своей статистике, чтобы стать первыми.</value></data>
+  <data name="App_Gf_Matches" xml:space="preserve"><value>Последние матчи</value></data>
+  <data name="App_Gf_Everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Gf_NoMastery" xml:space="preserve"><value>Пока нет чемпионов</value></data>
+  <data name="App_Gf_NoMasteryBody" xml:space="preserve"><value>Они появятся для участников, которые привязали аккаунт Riot и делятся статистикой.</value></data>
+  <data name="App_Gf_Whose" xml:space="preserve"><value>Чьи чемпионы</value></data>
+  <data name="App_Gf_FindChampion" xml:space="preserve"><value>Найти чемпиона</value></data>
+  <data name="App_Gf_NoChampion" xml:space="preserve"><value>Такого чемпиона здесь нет</value></data>
+  <data name="App_Gf_Level" xml:space="preserve"><value>Уровень {0}</value></data>
+  <data name="App_Gf_Points" xml:space="preserve"><value>Очков: {0}</value></data>
+  <data name="App_Gf_LastPlayed" xml:space="preserve"><value>Игра: {0}</value></data>
+  <data name="App_Gf_MetaOld" xml:space="preserve"><value>Не удалось загрузить свежие данные, поэтому показаны последние.</value></data>
+  <data name="App_Gf_MetaLanes" xml:space="preserve"><value>Не удалось загрузить данные по ролям, поэтому герои показаны по линиям.</value></data>
+  <data name="App_Gf_MetaReason" xml:space="preserve"><value>Ответ сервиса: {0}</value></data>
+  <data name="App_Gf_MetaNone" xml:space="preserve"><value>Мета сейчас недоступна</value></data>
+  <data name="App_Gf_MetaNoneBody" xml:space="preserve"><value>Попробуйте ещё раз через несколько минут.</value></data>
+  <data name="App_Gf_FindHero" xml:space="preserve"><value>Найти героя</value></data>
+  <data name="App_Gf_NoHeroes" xml:space="preserve"><value>Нет подходящих героев. Попробуйте меньшую частоту выбора или другое имя.</value></data>
+  <data name="App_Gf_PostWhen" xml:space="preserve"><value>Когда и где</value></data>
+  <data name="App_Gf_PostWhat" xml:space="preserve"><value>Что публиковать</value></data>
+  <data name="App_Gf_PostOff" xml:space="preserve"><value>Не автоматически</value></data>
+  <data name="App_Gf_PostOffHelp" xml:space="preserve"><value>Только когда вы нажмёте «Опубликовать сейчас»</value></data>
+  <data name="App_Gf_PostDailyHelp" xml:space="preserve"><value>Каждый день свежий список</value></data>
+  <data name="App_Gf_PostTwoHelp" xml:space="preserve"><value>Чуть реже</value></data>
+  <data name="App_Gf_PostWeeklyHelp" xml:space="preserve"><value>Раз в неделю, в выбранный день</value></data>
+  <data name="App_Gf_PostHour" xml:space="preserve"><value>Не раньше</value></data>
+  <data name="App_Gf_PostHourHelp" xml:space="preserve"><value>Появится в течение часа после этого, по времени сервера.</value></data>
+  <data name="App_Gf_PostNeedsChannel" xml:space="preserve"><value>Выберите канал, иначе ничего не будет опубликовано.</value></data>
+  <data name="App_Gf_PostCount" xml:space="preserve"><value>Сколько героев</value></data>
+  <data name="App_Gf_PostSaved" xml:space="preserve"><value>Публикация сохранена</value></data>
+  <data name="App_Gf_PostChannelMade" xml:space="preserve"><value>Канал создан и выбран</value></data>
+  <data name="App_Gf_PostedNow" xml:space="preserve"><value>Опубликовано в Discord</value></data>
+  <data name="App_Gf_Posting" xml:space="preserve"><value>Публикуем…</value></data>
+  <data name="App_Gf_LastPosted" xml:space="preserve"><value>Последняя публикация {0}</value></data>
+  <data name="App_Meta_Tab" xml:space="preserve"><value>Мета героев</value></data>
+  <data name="App_Meta_Posting" xml:space="preserve"><value>Публикация в Discord</value></data>
+  <data name="App_Meta_Schedule_Daily" xml:space="preserve"><value>Каждый день</value></data>
+  <data name="App_Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Каждые два дня</value></data>
+  <data name="App_Meta_Schedule_Weekly" xml:space="preserve"><value>Раз в неделю</value></data>
+  <data name="App_Meta_Day" xml:space="preserve"><value>День</value></data>
+  <data name="App_Meta_Channel" xml:space="preserve"><value>Канал</value></data>
+  <data name="App_Meta_ChooseChannel" xml:space="preserve"><value>Выберите канал</value></data>
+  <data name="App_Meta_CreateChannel" xml:space="preserve"><value>Создать #dota-meta</value></data>
+  <data name="App_Meta_PostNow" xml:space="preserve"><value>Опубликовать сейчас</value></data>
+  <data name="App_Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
+  <data name="App_Meta_Games" xml:space="preserve"><value>{0} игр</value></data>
+  <data name="App_Meta_Source" xml:space="preserve"><value>В рейтинг попадают только герои, сыгранные хотя бы в 0,5% игр линии, поэтому редкие случайные пики не мешают. Данные обновляются каждые несколько часов.</value></data>
+  <data name="App_Meta_Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="App_Meta_Pos_0" xml:space="preserve"><value>Любая</value></data>
+  <data name="App_Meta_Pos_1" xml:space="preserve"><value>1 · Керри</value></data>
+  <data name="App_Meta_Pos_2" xml:space="preserve"><value>2 · Мид</value></data>
+  <data name="App_Meta_Pos_3" xml:space="preserve"><value>3 · Оффлейн</value></data>
+  <data name="App_Meta_Pos_4" xml:space="preserve"><value>4 · Роумер</value></data>
+  <data name="App_Meta_Pos_5" xml:space="preserve"><value>5 · Поддержка</value></data>
+  <data name="App_Meta_Lane_Safe" xml:space="preserve"><value>Лёгкая линия</value></data>
+  <data name="App_Meta_Lane_Mid" xml:space="preserve"><value>Средняя линия</value></data>
+  <data name="App_Meta_Lane_Off" xml:space="preserve"><value>Сложная линия</value></data>
+  <data name="App_Meta_RankLabel" xml:space="preserve"><value>Ранг</value></data>
+  <data name="App_Meta_Rank_All" xml:space="preserve"><value>Все ранги</value></data>
+  <data name="App_Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Рекрут – Страж</value></data>
+  <data name="App_Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Рыцарь – Герой</value></data>
+  <data name="App_Meta_Rank_LegendAncient" xml:space="preserve"><value>Легенда – Властелин</value></data>
+  <data name="App_Meta_Rank_DivineImmortal" xml:space="preserve"><value>Божество – Титан</value></data>
+  <data name="App_Meta_PatchLabel" xml:space="preserve"><value>Игры</value></data>
+  <data name="App_Meta_Patch" xml:space="preserve"><value>Патч {0}</value></data>
+  <data name="App_Meta_Patch_Current" xml:space="preserve"><value>Текущий патч</value></data>
+  <data name="App_Meta_Patch_LastWeek" xml:space="preserve"><value>Последние 7 дней</value></data>
+  <data name="App_Meta_SortLabel" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Meta_Sort_Score" xml:space="preserve"><value>Мета-оценка</value></data>
+  <data name="App_Meta_Sort_WinRate" xml:space="preserve"><value>Процент побед</value></data>
+  <data name="App_Meta_Sort_PickRate" xml:space="preserve"><value>Частота выбора</value></data>
+  <data name="App_Meta_MinPick" xml:space="preserve"><value>Выбирают хотя бы</value></data>
+  <data name="App_Meta_MinPick_Any" xml:space="preserve"><value>Любая частота</value></data>
+  <data name="App_Meta_MinPick_N" xml:space="preserve"><value>{0}% матчей</value></data>
+  <data name="App_Meta_Scope" xml:space="preserve"><value>{0} матчей с {1} · обновлено {2}</value></data>
+  <data name="App_Meta_ExplainTitle" xml:space="preserve"><value>Как работает мета-оценка</value></data>
+  <data name="App_Meta_Explain1" xml:space="preserve"><value>Сам процент побед вводит в заблуждение: герой, выигравший 60 из 100 игр, выглядит лучше того, кто выиграл 5 400 из 10 000 (54%), но 100 игр могут быть случайностью. Мета-оценка показывает, каким как минимум является процент побед с учётом количества игр.</value></data>
+  <data name="App_Meta_Explain2" xml:space="preserve"><value>Технически это нижняя граница 95% интервала Уилсона: 60 из 100 даёт около 50,2, а 5 400 из 10 000 — около 53,0, поэтому проверенный герой стоит выше. Чем больше игр, тем ближе оценка к настоящему проценту побед.</value></data>
+  <data name="App_Meta_Explain3" xml:space="preserve"><value>Частота выбора — доля матчей, где героя играли на выбранной роли. «Выбирают хотя бы» скрывает ситуативных героев, например оффлейнеров, которых берут меньше чем в 1% игр, даже если их показатели хорошие. По умолчанию — 1%.</value></data>
+  <data name="App_Meta_Explain4" xml:space="preserve"><value>Данные: STRATZ, только рейтинговые игры All Pick. «Текущий патч» считается с первого полного дня после выхода патча. Результаты хранятся час, поэтому смена порядка или частоты выбора не делает нового запроса к STRATZ.</value></data>
+  <data name="App_Meta_BuildsFor" xml:space="preserve"><value>Сборки для {0}</value></data>
+  <data name="App_Meta_BuildsStratz" xml:space="preserve"><value>Сборки предметов, умений и талантов на STRATZ</value></data>
+  <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Сборки игроков с высоким MMR и профессионалов на Dota2ProTracker</value></data>
+  <data name="App_Meta_PostByRole" xml:space="preserve"><value>В публикации будут позиции 1–5 с этими параметрами.</value></data>
+  <data name="App_Meta_PostByLane" xml:space="preserve"><value>Публикация показывает лёгкую, центральную и сложную линии из OpenDota.</value></data>
+  <data name="App_Ph_Finder" xml:space="preserve"><value>Найти призрака</value></data>
+  <data name="App_Ph_Ghosts" xml:space="preserve"><value>Призраки</value></data>
+  <data name="App_Ph_Maps" xml:space="preserve"><value>Карты</value></data>
+  <data name="App_Ph_Map" xml:space="preserve"><value>Карта</value></data>
+  <data name="App_Ph_Evidence" xml:space="preserve"><value>Улики</value></data>
+  <data name="App_Ph_Ev_emf" xml:space="preserve"><value>Уровень ЭМП 5</value></data>
+  <data name="App_Ph_Ev_dots" xml:space="preserve"><value>Проектор D.O.T.S.</value></data>
+  <data name="App_Ph_Ev_uv" xml:space="preserve"><value>Ультрафиолет</value></data>
+  <data name="App_Ph_Ev_freezing" xml:space="preserve"><value>Низкая температура</value></data>
+  <data name="App_Ph_Ev_orb" xml:space="preserve"><value>Призрачный огонёк</value></data>
+  <data name="App_Ph_Ev_writing" xml:space="preserve"><value>Записи в книге</value></data>
+  <data name="App_Ph_Ev_spiritbox" xml:space="preserve"><value>Радиоприёмник</value></data>
+  <data name="App_Ph_Search" xml:space="preserve"><value>Найти по имени или улике</value></data>
+  <data name="App_Ph_NoGhosts" xml:space="preserve"><value>Такого призрака нет</value></data>
+  <data name="App_Ph_Always" xml:space="preserve"><value>всегда видно</value></data>
+  <data name="App_Ph_Fake" xml:space="preserve"><value>ложная, не считается</value></data>
+  <data name="App_Ph_Hunts" xml:space="preserve"><value>Охотится, когда рассудок ниже</value></data>
+  <data name="App_Ph_Speed" xml:space="preserve"><value>Скорость</value></data>
+  <data name="App_Ph_SpeedChanges" xml:space="preserve"><value>Когда скорость меняется</value></data>
+  <data name="App_Ph_Details" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="App_Ph_Strength" xml:space="preserve"><value>Сильная сторона</value></data>
+  <data name="App_Ph_Weakness" xml:space="preserve"><value>Слабая сторона</value></data>
+  <data name="App_Ph_HowToTell" xml:space="preserve"><value>Как его узнать</value></data>
+  <data name="App_Ph_Abilities" xml:space="preserve"><value>Способности</value></data>
+  <data name="App_Ph_HuntBehaviour" xml:space="preserve"><value>Во время охоты</value></data>
+  <data name="App_Ph_Events" xml:space="preserve"><value>Проявления призрака</value></data>
+  <data name="App_Ph_Notes" xml:space="preserve"><value>Стоит знать</value></data>
+  <data name="App_Ph_Unverified" xml:space="preserve"><value>Не подтверждено</value></data>
+  <data name="App_Ph_Verified" xml:space="preserve"><value>Проверено в версии игры {0}</value></data>
+  <data name="App_Ph_KindsTitle" xml:space="preserve"><value>Что означают метки</value></data>
+  <data name="App_Ph_Kind_guaranteed" xml:space="preserve"><value>Всегда</value></data>
+  <data name="App_Ph_Kind_guaranteed_Help" xml:space="preserve"><value>Происходит каждый раз.</value></data>
+  <data name="App_Ph_Kind_conditional" xml:space="preserve"><value>При условии</value></data>
+  <data name="App_Ph_Kind_conditional_Help" xml:space="preserve"><value>Происходит при некотором условии, например когда включён свет.</value></data>
+  <data name="App_Ph_Kind_random" xml:space="preserve"><value>Иногда</value></data>
+  <data name="App_Ph_Kind_random_Help" xml:space="preserve"><value>Зависит от случая: если этого не произошло, это ничего не доказывает.</value></data>
+  <data name="App_Ph_Kind_statistical" xml:space="preserve"><value>Чаще</value></data>
+  <data name="App_Ph_Kind_statistical_Help" xml:space="preserve"><value>Другие призраки тоже так делают, но реже.</value></data>
+  <data name="App_Ph_Difficulty" xml:space="preserve"><value>Сложность</value></data>
+  <data name="App_Ph_EvidenceCount" xml:space="preserve"><value>Улик: {0}</value></data>
+  <data name="App_Ph_Diff_amateur" xml:space="preserve"><value>Любитель</value></data>
+  <data name="App_Ph_Diff_intermediate" xml:space="preserve"><value>Средний уровень</value></data>
+  <data name="App_Ph_Diff_professional" xml:space="preserve"><value>Профессионал</value></data>
+  <data name="App_Ph_Diff_nightmare" xml:space="preserve"><value>Кошмар</value></data>
+  <data name="App_Ph_Diff_insanity" xml:space="preserve"><value>Безумие</value></data>
+  <data name="App_Ph_Diff_custom" xml:space="preserve"><value>Своя сложность</value></data>
+  <data name="App_Ph_CustomCount" xml:space="preserve"><value>Сколько улик даёт контракт</value></data>
+  <data name="App_Ph_ForcedRule" xml:space="preserve"><value>Некоторые улики видны всегда</value></data>
+  <data name="App_Ph_ForcedHelp" xml:space="preserve"><value>Обычное правило: когда улик 1 или 2, некоторые призраки всё равно не скрывают определённую.</value></data>
+  <data name="App_Ph_EvidenceHelp" xml:space="preserve"><value>Отметьте, что нашли и чего точно нет. Нажмите ещё раз, чтобы убрать.</value></data>
+  <data name="App_Ph_Found" xml:space="preserve"><value>Найдено</value></data>
+  <data name="App_Ph_NotThere" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Ph_Useless" xml:space="preserve"><value>Ни у одного из возможных призраков этого нет</value></data>
+  <data name="App_Ph_Reset" xml:space="preserve"><value>Начать заново</value></data>
+  <data name="App_Ph_Possible" xml:space="preserve"><value>Ещё возможны: {0} из {1}</value></data>
+  <data name="App_Ph_None" xml:space="preserve"><value>Ни один призрак не подходит</value></data>
+  <data name="App_Ph_NoneBody" xml:space="preserve"><value>Проверьте отметки и сложность: что-то не совпадает.</value></data>
+  <data name="App_Ph_StillToFind" xml:space="preserve"><value>Ещё найти</value></data>
+  <data name="App_Ph_AllFound" xml:space="preserve"><value>Всё, что он может показать, найдено.</value></data>
+  <data name="App_Ph_NothingToFind" xml:space="preserve"><value>Улик нет: смотрите на поведение.</value></data>
+  <data name="App_Ph_CrossOut" xml:space="preserve"><value>Вычеркнуть {0}</value></data>
+  <data name="App_Ph_CrossOutHelp" xml:space="preserve"><value>Вычеркнуть призрака, которого вы исключили по поведению</value></data>
+  <data name="App_Ph_BringBack" xml:space="preserve"><value>Вернуть</value></data>
+  <data name="App_Ph_RuledOut" xml:space="preserve"><value>Исключены: {0}</value></data>
+  <data name="App_Ph_Out_lacks" xml:space="preserve"><value>Никогда не показывает: {1}</value></data>
+  <data name="App_Ph_Out_has" xml:space="preserve"><value>Показал бы: {1}</value></data>
+  <data name="App_Ph_Out_forced" xml:space="preserve"><value>Показывает на любой сложности: {1}</value></data>
+  <data name="App_Ph_Out_count" xml:space="preserve"><value>Эти отметки не подходят этому призраку, когда улик {0}</value></data>
+  <data name="App_Ph_Out_crossed" xml:space="preserve"><value>Вы его вычеркнули</value></data>
+  <data name="App_Ph_Small" xml:space="preserve"><value>Маленькая</value></data>
+  <data name="App_Ph_Medium" xml:space="preserve"><value>Средняя</value></data>
+  <data name="App_Ph_Large" xml:space="preserve"><value>Большая</value></data>
+  <data name="App_Ph_Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="App_Ph_Floors" xml:space="preserve"><value>Этажи</value></data>
+  <data name="App_Ph_Rooms" xml:space="preserve"><value>Комнаты</value></data>
+  <data name="App_Ph_Hiding" xml:space="preserve"><value>Укрытия</value></data>
+  <data name="App_Ph_Plan" xml:space="preserve"><value>План комнат</value></data>
+  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>Сколько открыто на каждой сложности</value></data>
+  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>На средней сложности и выше 3 или 4 игрока могут открыть ещё одно-два.</value></data>
+  <data name="App_Ph_Cursed" xml:space="preserve"><value>Проклятые предметы</value></data>
+  <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Проклятое зеркало</value></data>
+  <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Музыкальная шкатулка</value></data>
+  <data name="App_Ph_Cursed_ouija" xml:space="preserve"><value>Доска Уиджи</value></data>
+  <data name="App_Ph_Cursed_circle" xml:space="preserve"><value>Круг призыва</value></data>
+  <data name="App_Ph_Cursed_tarot" xml:space="preserve"><value>Карты Таро</value></data>
+  <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Кукла вуду</value></data>
+  <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Обезьянья лапа</value></data>
+  <data name="App_Ph_FuseBox" xml:space="preserve"><value>Щиток</value></data>
+  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Смотрите план комнат. Его также видно на карте в фургоне, кроме «Кошмара» и «Безумия».</value></data>
+  <data name="App_Ph_Tips" xml:space="preserve"><value>Советы</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>Места и изображения взяты из:</value></data>
+  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Открыть крупно: {0}</value></data>
+  <data name="App_Ph_DataOld" xml:space="preserve"><value>Игра обновилась после проверки данных</value></data>
+  <data name="App_Ph_DataOk" xml:space="preserve"><value>Данные соответствуют последней версии игры</value></data>
+  <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Это видят только администраторы</value></data>
+  <data name="App_Ph_DataHelp" xml:space="preserve"><value>Призраки и карты встроены в бота. После патча сравните их с вики и попросите обновить, если что-то изменилось.</value></data>
+  <data name="App_Ph_DataCheck" xml:space="preserve"><value>Проверить</value></data>
+  <data name="App_Ph_DataFine" xml:space="preserve"><value>Актуально</value></data>
+  <data name="App_Ph_DataChecked" xml:space="preserve"><value>Проверено {0}, версия игры {1}</value></data>
+  <data name="App_Ph_DataNoVersion" xml:space="preserve"><value>не записана</value></data>
+  <data name="App_Ph_DataPatch" xml:space="preserve"><value>Последний патч: {0}, {1}</value></data>
+  <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Сейчас не удалось прочитать последний патч из Steam.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Это уведомление уже не вернуть. Добавьте его ещё раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Отменить уже нельзя. Добавьте игру ещё раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Выберите от 0 до 365 дней до даты.</value></data>

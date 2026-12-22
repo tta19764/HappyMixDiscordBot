@@ -19,6 +19,7 @@ public sealed class ApiPermissionTests
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "news", "news/posts",
+        "games/stats/cs2", "games/dota2/meta", "games/phasmophobia",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
@@ -32,7 +33,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
-        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage"];
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
@@ -92,6 +93,10 @@ public sealed class ApiPermissionTests
         (HttpMethod.Patch, "settings", new { changes = new Dictionary<string, string>() }, true),
         (HttpMethod.Post, "settings/cs2/channel", null, true),
         (HttpMethod.Post, "settings/esports/week", null, true),
+        (HttpMethod.Post, "games/lol/matches/EUW1_1/aram", null, false),
+        (HttpMethod.Put, "games/dota2/meta/posts", new { schedule = "off", day = "monday", hour = 12, count = 10, rank = "all", patch = "current", sort = "score", minPickRate = 1 }, true),
+        (HttpMethod.Post, "games/dota2/meta/posts/channel", null, true),
+        (HttpMethod.Post, "games/dota2/meta/posts/now", null, true),
         (HttpMethod.Put, "settings/shop/60", new { pricePerHour = 5 }, true),
         (HttpMethod.Put, "settings/soundpad/bans/1", new { reason = "" }, true),
         (HttpMethod.Delete, "settings/soundpad/bans/1", null, true),

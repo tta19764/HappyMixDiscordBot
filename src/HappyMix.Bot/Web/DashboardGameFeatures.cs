@@ -194,7 +194,7 @@ public sealed partial class DashboardController
             if (admin)
             {
                 var latest = await HttpContext.RequestServices.GetRequiredService<HappyMix.Bot.Services.PhasmoPatches>().LatestAsync(HttpContext.RequestAborted);
-                report = new PhasmoDataReport(latest, PhasmoDataChecks.All.Select(check => HappyMix.Bot.Services.DataCheckStatus.For(check, latest)).ToArray());
+                report = new PhasmoDataReport(latest, PhasmoDataChecks.All.Select(check => DataCheckStatus.For(check, latest)).ToArray());
             }
             return View("Phasmophobia", new PhasmophobiaPage(guildId, GuildName(guildId), admin, info, GhostDatabase.For(culture), MapDatabase.For(culture))
             {
@@ -367,7 +367,7 @@ public sealed partial class DashboardController
 }
 
 /// <summary>The admin card on the Phasmophobia page: the newest game patch and whether the built-in data needs re-checking.</summary>
-public sealed record PhasmoDataReport(HappyMix.Bot.Services.GamePatch? Patch, IReadOnlyList<HappyMix.Bot.Services.DataCheckStatus> Checks)
+public sealed record PhasmoDataReport(GamePatch? Patch, IReadOnlyList<DataCheckStatus> Checks)
 {
     public bool NeedsCheck => Checks.Any(check => check.NeedsCheck);
 

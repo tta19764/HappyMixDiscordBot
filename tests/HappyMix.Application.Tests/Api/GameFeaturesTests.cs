@@ -1,0 +1,81 @@
+using System.Net;
+using System.Net.Http.Json;
+using HappyMix.Api;
+using HappyMix.Api.Controllers;
+using HappyMix.Application.Abstractions.Stats;
+using HappyMix.Application.Groups;
+using Microsoft.Extensions.DependencyInjection;
+using static HappyMix.Application.Tests.Api.ApiFixture;
+
+namespace HappyMix.Application.Tests.Api;
+
+public sealed class GameFeaturesTests
+{
+    private static async Task<T> GetAsync<T>(HttpClient client, string path) => (await client.GetFromJsonAsync<T>(Base + path, ApiJson.Options))!;
+
+    [Fact]
+    public async Task TheServersStatsShowOnlyThoseWhoShare()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var store = fixture.Services.GetRequiredService<IGameStatsStore>();
+        await store.SaveMatchesAsync([new PlayerMatch(Member, StatsGame.Dota2, "1", DateTimeOffset.UtcNow.AddDays(-1), 1800, true, "Axe", null, 5, 1, 9)]);
+        var page = await GetAsync<ServerStatsPage>(client, "games/stats/dota2");
+        Assert.Equal((0, false, false, true), (page.Sharing, page.YouShare, page.Linked, page.Enabled));
+        Assert.Empty(page.Page.Cards);
+        Assert.Empty(page.Page.Matches);
+        Assert.False((await GetAsync<ServerStatsPage>(client, "games/stats/lol")).Enabled);
+    }
+
+    [Fact]
+    public async Task TheMetaIsByRoleAndFallsBackToLanes()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var meta = await GetAsync<DotaMetaPage>(client, "games/dota2/meta?position=2&rank=legendAncient&patch=lastWeek");
+        Assert.Equal((true, 2, MetaRank.LegendAncient, MetaPatch.LastWeek, false), (meta.ByRole, meta.Position, meta.Rank, meta.Patch, meta.Failed));
+        // The proven hero is above the one with a few lucky games.
+        Assert.Equal(["Nature's Prophet", "Anti-Mage"], meta.Heroes!.Select(hero => hero.Name));
+        Assert.Contains("Nature%27s", meta.Heroes![0].ProTracker, StringComparison.Ordinal);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "games/dota2/meta?position=6")).StatusCode);
+
+        fixture.Meta.Down = true;
+        var lanes = await GetAsync<DotaMetaPage>(client, "games/dota2/meta?position=3");
+        Assert.True(lanes.Failed);
+        Assert.Null(lanes.Reason);
+        Assert.Null(lanes.Heroes);
+        Assert.Equal("Shadow Fiend", lanes.Lanes.Single().Heroes.Single().Name);
+        Assert.Equal("STRATZ is down.", (await GetAsync<DotaMetaPage>(await fixture.SignInAsync(Admin), "games/dota2/meta?position=3")).Reason);
+    }
+
+    [Fact]
+    public async Task AdministratorsChooseWhereTheMetaIsPosted()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Admin);
+        var page = await GetAsync<MetaPostsPage>(client, "games/dota2/meta/posts");
+        Assert.Equal((MetaSchedule.Off, null), (page.Posts.Schedule, page.Posts.ChannelId));
+        async Task<HttpStatusCode> SaveAsync(MetaPosts posts) => (await client.PutAsJsonAsync(Base + "games/dota2/meta/posts", posts, ApiJson.Options)).StatusCode;
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await SaveAsync(page.Posts with { Schedule = MetaSchedule.Daily }));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await SaveAsync(page.Posts with { ChannelId = 999 }));
+        var chosen = page.Posts with { Schedule = MetaSchedule.Weekly, ChannelId = page.Channels[0].Id, Day = DayOfWeek.Friday, Hour = 18, Count = 5 };
+        Assert.Equal(HttpStatusCode.NoContent, await SaveAsync(chosen));
+        Assert.Equal(chosen, (await GetAsync<MetaPostsPage>(client, "games/dota2/meta/posts")).Posts);
+        Assert.Equal(HttpStatusCode.Forbidden, (await (await fixture.SignInAsync(Member)).GetAsync(Base + "games/dota2/meta/posts")).StatusCode);
+    }
+
+    [Fact]
+    public async Task PhasmophobiaHasEveryGhostWithTheEvidenceItCanShow()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var guide = await GetAsync<PhasmophobiaGuide>(client, "games/phasmophobia");
+        Assert.Equal(7, guide.Evidence.Count);
+        Assert.All(guide.Ghosts, ghost => Assert.Equal(8, ghost.Shown.Count));
+        // The Mimic shows Ghost Orbs even when the contract gives no evidence.
+        Assert.Equal(["orb"], guide.Ghosts.Single(ghost => ghost.Ghost.Id == "mimic").Shown.First(sets => sets is { Count: 0, Forced: true }).Sets.Single());
+        Assert.All(guide.Maps, map => Assert.NotEmpty(map.Cursed));
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync(Base + "games/phasmophobia/data")).StatusCode);
+        Assert.All((await GetAsync<PhasmoData>(await fixture.SignInAsync(Admin), "games/phasmophobia/data")).Checks, check => Assert.True(check.NeedsCheck));
+    }
+}

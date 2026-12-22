@@ -1,0 +1,100 @@
+import { PageHead, Tabs } from '@/admin/parts';
+import { AppLink } from '@/components/AppLink';
+import { Icon } from '@/components/Icon';
+import { Card, LinkButton } from '@/components/ui';
+import { GamePicture } from '@/games/GamePicture';
+import { useText } from '@/lib/useText';
+import { useServer } from '@/shell/ServerContext';
+import { DotaMeta } from './DotaMeta';
+import { type FeatureGame, featureGames } from './games';
+import { Mastery } from './Mastery';
+import { MetaPosting } from './MetaPosting';
+import { Phasmophobia } from './Phasmophobia';
+import { ServerStats } from './ServerStats';
+
+/** Every game with pages of its own, or one of them. */
+export function GamesPage({ game: key, tab }: { game: string | undefined; tab: string | undefined }) {
+  const game = featureGames.find((item) => item.key === key);
+  return game ? <Game key={game.key} game={game} tab={tab} /> : <Games />;
+}
+
+function useTabs() {
+  const { server } = useServer();
+  return (game: FeatureGame) => game.tabs.filter((tab) => !tab.admin || server.administrator);
+}
+
+function Games() {
+  const t = useText();
+  const { server } = useServer();
+  const tabsOf = useTabs();
+  return (
+    <>
+      <PageHead title={t('Features_Title')} lead={t('Gf_Lead')} />
+      <ul className="page-in grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        {featureGames.map((game) => (
+          <li key={game.key} className="flex min-w-0">
+            <Card className="flex w-full min-w-0 flex-col overflow-hidden">
+              <GamePicture url={game.picture} appId={game.appId} className="w-full" />
+              <div className="flex flex-1 flex-col gap-3 p-4">
+                <h2 className="text-heading font-semibold">{game.name}</h2>
+                <p className="text-small text-text-muted">{t(game.lead)}</p>
+                <ul className="mt-auto space-y-2 pt-1">
+                  {tabsOf(game).map((tab) => (
+                    <li key={tab.label}>
+                      <AppLink
+                        href={`/app/servers/${server.id}/games/${game.key}${tab.key ? `/${tab.key}` : ''}`}
+                        className="icon-host flex min-h-11 items-center gap-3 rounded-control border border-border-strong px-3 font-medium transition-colors duration-120 hover:border-border-hover hover:bg-hover"
+                      >
+                        <Icon name={tab.icon} />
+                        <span className="flex-1">{t(tab.label)}</span>
+                        <Icon name="next" className="text-text-subtle" />
+                      </AppLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Game({ game, tab }: { game: FeatureGame; tab: string | undefined }) {
+  const t = useText();
+  const { server } = useServer();
+  const tabs = useTabs()(game);
+  const open = tabs.find((item) => item.key === tab)?.key;
+  return (
+    <>
+      <PageHead
+        title={game.name}
+        lead={t(game.lead)}
+        aside={
+          <LinkButton href={`/app/servers/${server.id}/games`}>
+            <Icon name="games" />
+            {t('Gf_All')}
+          </LinkButton>
+        }
+      />
+      <Tabs
+        label={game.name}
+        page={`games/${game.key}`}
+        open={open}
+        items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
+      />
+      {game.key === 'phasmophobia' ? (
+        <Phasmophobia tab={open} />
+      ) : open === 'meta' ? (
+        <DotaMeta />
+      ) : open === 'posting' ? (
+        <MetaPosting />
+      ) : open === 'mastery' ? (
+        <Mastery />
+      ) : (
+        game.stats && <ServerStats game={game.stats} />
+      )}
+    </>
+  );
+}

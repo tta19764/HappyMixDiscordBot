@@ -2533,6 +2533,207 @@
   <data name="App_Nw_Taken" xml:space="preserve"><value>Ця гра вже є в списку.</value></data>
   <data name="App_Nw_PasteLink" xml:space="preserve"><value>Не знайшли за назвою? Вставте посилання на гру в Steam.</value></data>
   <data name="App_Nw_Added" xml:space="preserve"><value>{0} додано.</value></data>
+  <data name="App_Gf_Lead" xml:space="preserve"><value>Статистика, гайди й інструменти для ваших спільних ігор.</value></data>
+  <data name="App_Gf_All" xml:space="preserve"><value>Усі ігри</value></data>
+  <data name="App_Gf_DotaLead" xml:space="preserve"><value>Ранги й матчі сервера та найсильніші герої патчу.</value></data>
+  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма й матчі всіх, хто ділиться статистикою.</value></data>
+  <data name="App_Gf_LolLead" xml:space="preserve"><value>Ранги, матчі та чемпіони, за яких грають найчастіше.</value></data>
+  <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Дізнайтеся, що це за привид і де від нього сховатися.</value></data>
+  <data name="App_Gf_ServerStats" xml:space="preserve"><value>Статистика сервера</value></data>
+  <data name="App_Gf_Mastery" xml:space="preserve"><value>Майстерність чемпіонів</value></data>
+  <data name="App_Gf_Off" xml:space="preserve"><value>Бот ще не має доступу до статистики цієї гри. Власник бота може додати ключ.</value></data>
+  <data name="App_Gf_YouShare" xml:space="preserve"><value>Ви в цьому списку: інші бачать ваш ранг і матчі.</value></data>
+  <data name="App_Gf_YouDontShare" xml:space="preserve"><value>Вас немає в цьому списку, бо ви не ділитеся статистикою.</value></data>
+  <data name="App_Gf_YouNeedAccount" xml:space="preserve"><value>Ви ділитеся статистикою, але акаунт цієї гри ще не прив’язано.</value></data>
+  <data name="App_Gf_MyStats" xml:space="preserve"><value>Моя статистика</value></data>
+  <data name="App_Gf_Nobody" xml:space="preserve"><value>Ще ніхто не ділиться статистикою цієї гри</value></data>
+  <data name="App_Gf_NobodyBody" xml:space="preserve"><value>Прив’яжіть акаунт і ввімкніть показ у своїй статистиці, щоб стати першими.</value></data>
+  <data name="App_Gf_Matches" xml:space="preserve"><value>Останні матчі</value></data>
+  <data name="App_Gf_Everyone" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Gf_NoMastery" xml:space="preserve"><value>Поки що немає чемпіонів</value></data>
+  <data name="App_Gf_NoMasteryBody" xml:space="preserve"><value>Вони з’являться для учасників, які прив’язали акаунт Riot і діляться статистикою.</value></data>
+  <data name="App_Gf_Whose" xml:space="preserve"><value>Чиї чемпіони</value></data>
+  <data name="App_Gf_FindChampion" xml:space="preserve"><value>Знайти чемпіона</value></data>
+  <data name="App_Gf_NoChampion" xml:space="preserve"><value>Такого чемпіона тут немає</value></data>
+  <data name="App_Gf_Level" xml:space="preserve"><value>Рівень {0}</value></data>
+  <data name="App_Gf_Points" xml:space="preserve"><value>Очок: {0}</value></data>
+  <data name="App_Gf_LastPlayed" xml:space="preserve"><value>Гра: {0}</value></data>
+  <data name="App_Gf_MetaOld" xml:space="preserve"><value>Не вдалося завантажити свіжі дані, тому показано останні.</value></data>
+  <data name="App_Gf_MetaLanes" xml:space="preserve"><value>Не вдалося завантажити дані за ролями, тому герої показані за лініями.</value></data>
+  <data name="App_Gf_MetaReason" xml:space="preserve"><value>Відповідь сервісу: {0}</value></data>
+  <data name="App_Gf_MetaNone" xml:space="preserve"><value>Мета зараз недоступна</value></data>
+  <data name="App_Gf_MetaNoneBody" xml:space="preserve"><value>Спробуйте ще раз за кілька хвилин.</value></data>
+  <data name="App_Gf_FindHero" xml:space="preserve"><value>Знайти героя</value></data>
+  <data name="App_Gf_NoHeroes" xml:space="preserve"><value>Немає відповідних героїв. Спробуйте меншу частоту вибору або інше ім’я.</value></data>
+  <data name="App_Gf_PostWhen" xml:space="preserve"><value>Коли й де</value></data>
+  <data name="App_Gf_PostWhat" xml:space="preserve"><value>Що публікувати</value></data>
+  <data name="App_Gf_PostOff" xml:space="preserve"><value>Не автоматично</value></data>
+  <data name="App_Gf_PostOffHelp" xml:space="preserve"><value>Лише коли ви натиснете «Опублікувати зараз»</value></data>
+  <data name="App_Gf_PostDailyHelp" xml:space="preserve"><value>Щодня свіжий список</value></data>
+  <data name="App_Gf_PostTwoHelp" xml:space="preserve"><value>Трохи рідше</value></data>
+  <data name="App_Gf_PostWeeklyHelp" xml:space="preserve"><value>Раз на тиждень, у вибраний день</value></data>
+  <data name="App_Gf_PostHour" xml:space="preserve"><value>Не раніше</value></data>
+  <data name="App_Gf_PostHourHelp" xml:space="preserve"><value>З’явиться протягом години після цього, за часом сервера.</value></data>
+  <data name="App_Gf_PostNeedsChannel" xml:space="preserve"><value>Виберіть канал, інакше нічого не буде опубліковано.</value></data>
+  <data name="App_Gf_PostCount" xml:space="preserve"><value>Скільки героїв</value></data>
+  <data name="App_Gf_PostSaved" xml:space="preserve"><value>Публікацію збережено</value></data>
+  <data name="App_Gf_PostChannelMade" xml:space="preserve"><value>Канал створено й вибрано</value></data>
+  <data name="App_Gf_PostedNow" xml:space="preserve"><value>Опубліковано в Discord</value></data>
+  <data name="App_Gf_Posting" xml:space="preserve"><value>Публікуємо…</value></data>
+  <data name="App_Gf_LastPosted" xml:space="preserve"><value>Востаннє опубліковано {0}</value></data>
+  <data name="App_Meta_Tab" xml:space="preserve"><value>Мета героїв</value></data>
+  <data name="App_Meta_Posting" xml:space="preserve"><value>Публікація в Discord</value></data>
+  <data name="App_Meta_Schedule_Daily" xml:space="preserve"><value>Щодня</value></data>
+  <data name="App_Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Кожні два дні</value></data>
+  <data name="App_Meta_Schedule_Weekly" xml:space="preserve"><value>Раз на тиждень</value></data>
+  <data name="App_Meta_Day" xml:space="preserve"><value>День</value></data>
+  <data name="App_Meta_Channel" xml:space="preserve"><value>Канал</value></data>
+  <data name="App_Meta_ChooseChannel" xml:space="preserve"><value>Виберіть канал</value></data>
+  <data name="App_Meta_CreateChannel" xml:space="preserve"><value>Створити #dota-meta</value></data>
+  <data name="App_Meta_PostNow" xml:space="preserve"><value>Опублікувати зараз</value></data>
+  <data name="App_Meta_TopN" xml:space="preserve"><value>Топ-{0}</value></data>
+  <data name="App_Meta_Games" xml:space="preserve"><value>{0} ігор</value></data>
+  <data name="App_Meta_Source" xml:space="preserve"><value>У рейтинг потрапляють лише герої, яких грали щонайменше в 0,5% ігор лінії, тож рідкісні випадкові піки не заважають. Дані оновлюються кожні кілька годин.</value></data>
+  <data name="App_Meta_Role" xml:space="preserve"><value>Роль</value></data>
+  <data name="App_Meta_Pos_0" xml:space="preserve"><value>Будь-яка</value></data>
+  <data name="App_Meta_Pos_1" xml:space="preserve"><value>1 · Керрі</value></data>
+  <data name="App_Meta_Pos_2" xml:space="preserve"><value>2 · Мід</value></data>
+  <data name="App_Meta_Pos_3" xml:space="preserve"><value>3 · Офлейн</value></data>
+  <data name="App_Meta_Pos_4" xml:space="preserve"><value>4 · Роумер</value></data>
+  <data name="App_Meta_Pos_5" xml:space="preserve"><value>5 · Підтримка</value></data>
+  <data name="App_Meta_Lane_Safe" xml:space="preserve"><value>Легка лінія</value></data>
+  <data name="App_Meta_Lane_Mid" xml:space="preserve"><value>Середня лінія</value></data>
+  <data name="App_Meta_Lane_Off" xml:space="preserve"><value>Складна лінія</value></data>
+  <data name="App_Meta_RankLabel" xml:space="preserve"><value>Ранг</value></data>
+  <data name="App_Meta_Rank_All" xml:space="preserve"><value>Усі ранги</value></data>
+  <data name="App_Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Вісник – Вартовий</value></data>
+  <data name="App_Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Лицар – Герой</value></data>
+  <data name="App_Meta_Rank_LegendAncient" xml:space="preserve"><value>Легенда – Володар</value></data>
+  <data name="App_Meta_Rank_DivineImmortal" xml:space="preserve"><value>Божество – Титан</value></data>
+  <data name="App_Meta_PatchLabel" xml:space="preserve"><value>Ігри</value></data>
+  <data name="App_Meta_Patch" xml:space="preserve"><value>Патч {0}</value></data>
+  <data name="App_Meta_Patch_Current" xml:space="preserve"><value>Поточний патч</value></data>
+  <data name="App_Meta_Patch_LastWeek" xml:space="preserve"><value>Останні 7 днів</value></data>
+  <data name="App_Meta_SortLabel" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Meta_Sort_Score" xml:space="preserve"><value>Мета-оцінка</value></data>
+  <data name="App_Meta_Sort_WinRate" xml:space="preserve"><value>Відсоток перемог</value></data>
+  <data name="App_Meta_Sort_PickRate" xml:space="preserve"><value>Частота вибору</value></data>
+  <data name="App_Meta_MinPick" xml:space="preserve"><value>Вибирають щонайменше</value></data>
+  <data name="App_Meta_MinPick_Any" xml:space="preserve"><value>Будь-яка частота</value></data>
+  <data name="App_Meta_MinPick_N" xml:space="preserve"><value>{0}% матчів</value></data>
+  <data name="App_Meta_Scope" xml:space="preserve"><value>{0} матчів із {1} · оновлено {2}</value></data>
+  <data name="App_Meta_ExplainTitle" xml:space="preserve"><value>Як працює мета-оцінка</value></data>
+  <data name="App_Meta_Explain1" xml:space="preserve"><value>Сам відсоток перемог вводить в оману: герой, що виграв 60 зі 100 ігор, виглядає кращим за того, хто виграв 5 400 з 10 000 (54%), але 100 ігор можуть бути випадковістю. Мета-оцінка показує, яким щонайменше є відсоток перемог з урахуванням кількості ігор.</value></data>
+  <data name="App_Meta_Explain2" xml:space="preserve"><value>Технічно це нижня межа 95% інтервалу Вілсона: 60 зі 100 дає близько 50,2, а 5 400 з 10 000 — близько 53,0, тож перевірений герой стоїть вище. Чим більше ігор, тим ближче оцінка до справжнього відсотка перемог.</value></data>
+  <data name="App_Meta_Explain3" xml:space="preserve"><value>Частота вибору — частка матчів, де героя грали на вибраній ролі. «Вибирають щонайменше» приховує ситуативних героїв, наприклад офлейнерів, яких беруть менше ніж в 1% ігор, навіть якщо їхні показники гарні. За замовчуванням — 1%.</value></data>
+  <data name="App_Meta_Explain4" xml:space="preserve"><value>Дані: STRATZ, лише рейтингові ігри All Pick. «Поточний патч» рахується з першого повного дня після виходу патча. Результати зберігаються на годину, тож зміна порядку чи частоти вибору не робить нового запиту до STRATZ.</value></data>
+  <data name="App_Meta_BuildsFor" xml:space="preserve"><value>Збірки для {0}</value></data>
+  <data name="App_Meta_BuildsStratz" xml:space="preserve"><value>Збірки предметів, умінь і талантів на STRATZ</value></data>
+  <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Збірки гравців з високим MMR і професіоналів на Dota2ProTracker</value></data>
+  <data name="App_Meta_PostByRole" xml:space="preserve"><value>У публікації будуть позиції 1–5 з цими параметрами.</value></data>
+  <data name="App_Meta_PostByLane" xml:space="preserve"><value>Публікація показує безпечну, середню й складну лінії з OpenDota.</value></data>
+  <data name="App_Ph_Finder" xml:space="preserve"><value>Знайти привида</value></data>
+  <data name="App_Ph_Ghosts" xml:space="preserve"><value>Привиди</value></data>
+  <data name="App_Ph_Maps" xml:space="preserve"><value>Карти</value></data>
+  <data name="App_Ph_Map" xml:space="preserve"><value>Карта</value></data>
+  <data name="App_Ph_Evidence" xml:space="preserve"><value>Докази</value></data>
+  <data name="App_Ph_Ev_emf" xml:space="preserve"><value>Рівень ЕМП 5</value></data>
+  <data name="App_Ph_Ev_dots" xml:space="preserve"><value>Проєктор D.O.T.S.</value></data>
+  <data name="App_Ph_Ev_uv" xml:space="preserve"><value>Ультрафіолет</value></data>
+  <data name="App_Ph_Ev_freezing" xml:space="preserve"><value>Низька температура</value></data>
+  <data name="App_Ph_Ev_orb" xml:space="preserve"><value>Примарна сфера</value></data>
+  <data name="App_Ph_Ev_writing" xml:space="preserve"><value>Записи в книзі</value></data>
+  <data name="App_Ph_Ev_spiritbox" xml:space="preserve"><value>Радіоприймач</value></data>
+  <data name="App_Ph_Search" xml:space="preserve"><value>Знайти за іменем або доказом</value></data>
+  <data name="App_Ph_NoGhosts" xml:space="preserve"><value>Такого привида немає</value></data>
+  <data name="App_Ph_Always" xml:space="preserve"><value>завжди видно</value></data>
+  <data name="App_Ph_Fake" xml:space="preserve"><value>фальшивий, не рахується</value></data>
+  <data name="App_Ph_Hunts" xml:space="preserve"><value>Полює, коли розсудок нижче</value></data>
+  <data name="App_Ph_Speed" xml:space="preserve"><value>Швидкість</value></data>
+  <data name="App_Ph_SpeedChanges" xml:space="preserve"><value>Коли швидкість змінюється</value></data>
+  <data name="App_Ph_Details" xml:space="preserve"><value>Докладніше</value></data>
+  <data name="App_Ph_Strength" xml:space="preserve"><value>Сильна сторона</value></data>
+  <data name="App_Ph_Weakness" xml:space="preserve"><value>Слабка сторона</value></data>
+  <data name="App_Ph_HowToTell" xml:space="preserve"><value>Як його впізнати</value></data>
+  <data name="App_Ph_Abilities" xml:space="preserve"><value>Здібності</value></data>
+  <data name="App_Ph_HuntBehaviour" xml:space="preserve"><value>Під час полювання</value></data>
+  <data name="App_Ph_Events" xml:space="preserve"><value>Прояви привида</value></data>
+  <data name="App_Ph_Notes" xml:space="preserve"><value>Варто знати</value></data>
+  <data name="App_Ph_Unverified" xml:space="preserve"><value>Не підтверджено</value></data>
+  <data name="App_Ph_Verified" xml:space="preserve"><value>Перевірено у версії гри {0}</value></data>
+  <data name="App_Ph_KindsTitle" xml:space="preserve"><value>Що означають позначки</value></data>
+  <data name="App_Ph_Kind_guaranteed" xml:space="preserve"><value>Завжди</value></data>
+  <data name="App_Ph_Kind_guaranteed_Help" xml:space="preserve"><value>Стається щоразу.</value></data>
+  <data name="App_Ph_Kind_conditional" xml:space="preserve"><value>За умови</value></data>
+  <data name="App_Ph_Kind_conditional_Help" xml:space="preserve"><value>Стається за певної умови, наприклад коли ввімкнено світло.</value></data>
+  <data name="App_Ph_Kind_random" xml:space="preserve"><value>Іноді</value></data>
+  <data name="App_Ph_Kind_random_Help" xml:space="preserve"><value>Залежить від випадку: якщо цього не сталося, це нічого не доводить.</value></data>
+  <data name="App_Ph_Kind_statistical" xml:space="preserve"><value>Частіше</value></data>
+  <data name="App_Ph_Kind_statistical_Help" xml:space="preserve"><value>Інші привиди теж так роблять, але рідше.</value></data>
+  <data name="App_Ph_Difficulty" xml:space="preserve"><value>Складність</value></data>
+  <data name="App_Ph_EvidenceCount" xml:space="preserve"><value>Доказів: {0}</value></data>
+  <data name="App_Ph_Diff_amateur" xml:space="preserve"><value>Аматор</value></data>
+  <data name="App_Ph_Diff_intermediate" xml:space="preserve"><value>Середній рівень</value></data>
+  <data name="App_Ph_Diff_professional" xml:space="preserve"><value>Професіонал</value></data>
+  <data name="App_Ph_Diff_nightmare" xml:space="preserve"><value>Кошмар</value></data>
+  <data name="App_Ph_Diff_insanity" xml:space="preserve"><value>Божевілля</value></data>
+  <data name="App_Ph_Diff_custom" xml:space="preserve"><value>Власна складність</value></data>
+  <data name="App_Ph_CustomCount" xml:space="preserve"><value>Скільки доказів дає контракт</value></data>
+  <data name="App_Ph_ForcedRule" xml:space="preserve"><value>Деякі докази видно завжди</value></data>
+  <data name="App_Ph_ForcedHelp" xml:space="preserve"><value>Звичайне правило: коли доказів 1 або 2, деякі привиди все одно не приховують певний.</value></data>
+  <data name="App_Ph_EvidenceHelp" xml:space="preserve"><value>Позначте, що знайшли й чого точно немає. Натисніть ще раз, щоб прибрати.</value></data>
+  <data name="App_Ph_Found" xml:space="preserve"><value>Знайдено</value></data>
+  <data name="App_Ph_NotThere" xml:space="preserve"><value>Немає</value></data>
+  <data name="App_Ph_Useless" xml:space="preserve"><value>Жоден з можливих привидів цього не має</value></data>
+  <data name="App_Ph_Reset" xml:space="preserve"><value>Почати знову</value></data>
+  <data name="App_Ph_Possible" xml:space="preserve"><value>Ще можливі: {0} з {1}</value></data>
+  <data name="App_Ph_None" xml:space="preserve"><value>Жоден привид не підходить</value></data>
+  <data name="App_Ph_NoneBody" xml:space="preserve"><value>Перевірте позначки та складність: щось не збігається.</value></data>
+  <data name="App_Ph_StillToFind" xml:space="preserve"><value>Ще знайти</value></data>
+  <data name="App_Ph_AllFound" xml:space="preserve"><value>Усе, що він може показати, знайдено.</value></data>
+  <data name="App_Ph_NothingToFind" xml:space="preserve"><value>Доказів немає: зважайте на поведінку.</value></data>
+  <data name="App_Ph_CrossOut" xml:space="preserve"><value>Викреслити {0}</value></data>
+  <data name="App_Ph_CrossOutHelp" xml:space="preserve"><value>Викреслити привида, якого ви виключили за поведінкою</value></data>
+  <data name="App_Ph_BringBack" xml:space="preserve"><value>Повернути</value></data>
+  <data name="App_Ph_RuledOut" xml:space="preserve"><value>Виключені: {0}</value></data>
+  <data name="App_Ph_Out_lacks" xml:space="preserve"><value>Ніколи не показує: {1}</value></data>
+  <data name="App_Ph_Out_has" xml:space="preserve"><value>Показав би: {1}</value></data>
+  <data name="App_Ph_Out_forced" xml:space="preserve"><value>Показує на будь-якій складності: {1}</value></data>
+  <data name="App_Ph_Out_count" xml:space="preserve"><value>Ці позначки не підходять цьому привиду, коли доказів {0}</value></data>
+  <data name="App_Ph_Out_crossed" xml:space="preserve"><value>Ви його викреслили</value></data>
+  <data name="App_Ph_Small" xml:space="preserve"><value>Мала</value></data>
+  <data name="App_Ph_Medium" xml:space="preserve"><value>Середня</value></data>
+  <data name="App_Ph_Large" xml:space="preserve"><value>Велика</value></data>
+  <data name="App_Ph_Size" xml:space="preserve"><value>Розмір</value></data>
+  <data name="App_Ph_Floors" xml:space="preserve"><value>Поверхи</value></data>
+  <data name="App_Ph_Rooms" xml:space="preserve"><value>Кімнати</value></data>
+  <data name="App_Ph_Hiding" xml:space="preserve"><value>Схованки</value></data>
+  <data name="App_Ph_Plan" xml:space="preserve"><value>План кімнат</value></data>
+  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>Скільки відкрито на кожній складності</value></data>
+  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>На середній складності й вище 3 чи 4 гравці можуть відкрити ще одну-дві.</value></data>
+  <data name="App_Ph_Cursed" xml:space="preserve"><value>Прокляті предмети</value></data>
+  <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Дзеркало з привидом</value></data>
+  <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Музична скринька</value></data>
+  <data name="App_Ph_Cursed_ouija" xml:space="preserve"><value>Дошка Віджа</value></data>
+  <data name="App_Ph_Cursed_circle" xml:space="preserve"><value>Коло призову</value></data>
+  <data name="App_Ph_Cursed_tarot" xml:space="preserve"><value>Карти Таро</value></data>
+  <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Лялька вуду</value></data>
+  <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Мавпяча лапа</value></data>
+  <data name="App_Ph_FuseBox" xml:space="preserve"><value>Щиток</value></data>
+  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Дивіться план кімнат. Його також видно на карті у фургоні, крім «Кошмару» й «Безумства».</value></data>
+  <data name="App_Ph_Tips" xml:space="preserve"><value>Поради</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>Місця й зображення взято з:</value></data>
+  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Відкрити великим: {0}</value></data>
+  <data name="App_Ph_DataOld" xml:space="preserve"><value>Гра оновилася після перевірки даних</value></data>
+  <data name="App_Ph_DataOk" xml:space="preserve"><value>Дані відповідають останній версії гри</value></data>
+  <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Це бачать лише адміністратори</value></data>
+  <data name="App_Ph_DataHelp" xml:space="preserve"><value>Привиди й карти вбудовані в бота. Після патчу порівняйте їх з вікі й попросіть оновити, якщо щось змінилося.</value></data>
+  <data name="App_Ph_DataCheck" xml:space="preserve"><value>Перевірити</value></data>
+  <data name="App_Ph_DataFine" xml:space="preserve"><value>Актуально</value></data>
+  <data name="App_Ph_DataChecked" xml:space="preserve"><value>Перевірено {0}, версія гри {1}</value></data>
+  <data name="App_Ph_DataNoVersion" xml:space="preserve"><value>не записана</value></data>
+  <data name="App_Ph_DataPatch" xml:space="preserve"><value>Останній патч: {0}, {1}</value></data>
+  <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Зараз не вдалося прочитати останній патч зі Steam.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>Це сповіщення вже не можна повернути. Додайте його ще раз.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>Скасувати вже не можна. Додайте гру ще раз.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>

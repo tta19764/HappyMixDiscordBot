@@ -2533,6 +2533,207 @@
   <data name="App_Nw_Taken" xml:space="preserve"><value>This game is already on the list.</value></data>
   <data name="App_Nw_PasteLink" xml:space="preserve"><value>Not found by name? Paste the game’s Steam store link.</value></data>
   <data name="App_Nw_Added" xml:space="preserve"><value>{0} added.</value></data>
+  <data name="App_Gf_Lead" xml:space="preserve"><value>Stats, guides and tools for the games you play together.</value></data>
+  <data name="App_Gf_All" xml:space="preserve"><value>All games</value></data>
+  <data name="App_Gf_DotaLead" xml:space="preserve"><value>Ranks and matches of the server, and the strongest heroes of the patch.</value></data>
+  <data name="App_Gf_CsLead" xml:space="preserve"><value>Ranks, form and matches of everyone who shares their stats.</value></data>
+  <data name="App_Gf_LolLead" xml:space="preserve"><value>Ranks, matches and the champions members play the most.</value></data>
+  <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Find out which ghost it is, and where to hide from it.</value></data>
+  <data name="App_Gf_ServerStats" xml:space="preserve"><value>Server stats</value></data>
+  <data name="App_Gf_Mastery" xml:space="preserve"><value>Champion mastery</value></data>
+  <data name="App_Gf_Off" xml:space="preserve"><value>The bot has no access to this game's stats yet. The bot's owner can add a key.</value></data>
+  <data name="App_Gf_YouShare" xml:space="preserve"><value>You are in this list: others see your rank and matches.</value></data>
+  <data name="App_Gf_YouDontShare" xml:space="preserve"><value>You aren't in this list, because you don't share your stats.</value></data>
+  <data name="App_Gf_YouNeedAccount" xml:space="preserve"><value>You share your stats, but no account of this game is linked yet.</value></data>
+  <data name="App_Gf_MyStats" xml:space="preserve"><value>My stats</value></data>
+  <data name="App_Gf_Nobody" xml:space="preserve"><value>Nobody shares their stats of this game yet</value></data>
+  <data name="App_Gf_NobodyBody" xml:space="preserve"><value>Link an account and turn on sharing in your stats to be the first.</value></data>
+  <data name="App_Gf_Matches" xml:space="preserve"><value>Latest matches</value></data>
+  <data name="App_Gf_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Gf_NoMastery" xml:space="preserve"><value>No champions to show yet</value></data>
+  <data name="App_Gf_NoMasteryBody" xml:space="preserve"><value>They appear for members who linked a Riot account and share their stats.</value></data>
+  <data name="App_Gf_Whose" xml:space="preserve"><value>Whose champions</value></data>
+  <data name="App_Gf_FindChampion" xml:space="preserve"><value>Find a champion</value></data>
+  <data name="App_Gf_NoChampion" xml:space="preserve"><value>No such champion here</value></data>
+  <data name="App_Gf_Level" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="App_Gf_Points" xml:space="preserve"><value>{0} points</value></data>
+  <data name="App_Gf_LastPlayed" xml:space="preserve"><value>Played {0}</value></data>
+  <data name="App_Gf_MetaOld" xml:space="preserve"><value>Fresh numbers couldn't be loaded, so the last ones are shown.</value></data>
+  <data name="App_Gf_MetaLanes" xml:space="preserve"><value>Numbers by role couldn't be loaded, so heroes are shown by lane.</value></data>
+  <data name="App_Gf_MetaReason" xml:space="preserve"><value>The service answered: {0}</value></data>
+  <data name="App_Gf_MetaNone" xml:space="preserve"><value>The meta isn't available right now</value></data>
+  <data name="App_Gf_MetaNoneBody" xml:space="preserve"><value>Try again in a few minutes.</value></data>
+  <data name="App_Gf_FindHero" xml:space="preserve"><value>Find a hero</value></data>
+  <data name="App_Gf_NoHeroes" xml:space="preserve"><value>No heroes fit. Try a lower pick rate or another name.</value></data>
+  <data name="App_Gf_PostWhen" xml:space="preserve"><value>When and where</value></data>
+  <data name="App_Gf_PostWhat" xml:space="preserve"><value>What is posted</value></data>
+  <data name="App_Gf_PostOff" xml:space="preserve"><value>Not on its own</value></data>
+  <data name="App_Gf_PostOffHelp" xml:space="preserve"><value>Only when you press Post now</value></data>
+  <data name="App_Gf_PostDailyHelp" xml:space="preserve"><value>A fresh list each day</value></data>
+  <data name="App_Gf_PostTwoHelp" xml:space="preserve"><value>A bit less often</value></data>
+  <data name="App_Gf_PostWeeklyHelp" xml:space="preserve"><value>Once, on a day you choose</value></data>
+  <data name="App_Gf_PostHour" xml:space="preserve"><value>Not before</value></data>
+  <data name="App_Gf_PostHourHelp" xml:space="preserve"><value>It is posted within an hour after that, in the server's time.</value></data>
+  <data name="App_Gf_PostNeedsChannel" xml:space="preserve"><value>Choose a channel, or nothing will be posted.</value></data>
+  <data name="App_Gf_PostCount" xml:space="preserve"><value>How many heroes</value></data>
+  <data name="App_Gf_PostSaved" xml:space="preserve"><value>Posting saved</value></data>
+  <data name="App_Gf_PostChannelMade" xml:space="preserve"><value>Channel created and chosen</value></data>
+  <data name="App_Gf_PostedNow" xml:space="preserve"><value>Posted in Discord</value></data>
+  <data name="App_Gf_Posting" xml:space="preserve"><value>Posting…</value></data>
+  <data name="App_Gf_LastPosted" xml:space="preserve"><value>Last posted {0}</value></data>
+  <data name="App_Meta_Tab" xml:space="preserve"><value>Hero meta</value></data>
+  <data name="App_Meta_Posting" xml:space="preserve"><value>Posting in Discord</value></data>
+  <data name="App_Meta_Schedule_Daily" xml:space="preserve"><value>Every day</value></data>
+  <data name="App_Meta_Schedule_EveryTwoDays" xml:space="preserve"><value>Every two days</value></data>
+  <data name="App_Meta_Schedule_Weekly" xml:space="preserve"><value>Once a week</value></data>
+  <data name="App_Meta_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="App_Meta_Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="App_Meta_ChooseChannel" xml:space="preserve"><value>Choose a channel</value></data>
+  <data name="App_Meta_CreateChannel" xml:space="preserve"><value>Create #dota-meta</value></data>
+  <data name="App_Meta_PostNow" xml:space="preserve"><value>Post now</value></data>
+  <data name="App_Meta_TopN" xml:space="preserve"><value>Top {0}</value></data>
+  <data name="App_Meta_Games" xml:space="preserve"><value>{0} games</value></data>
+  <data name="App_Meta_Source" xml:space="preserve"><value>Only heroes with at least 0.5% of a lane's games are ranked, so rare picks with lucky numbers stay out. Data refreshes every few hours.</value></data>
+  <data name="App_Meta_Role" xml:space="preserve"><value>Role</value></data>
+  <data name="App_Meta_Pos_0" xml:space="preserve"><value>Any</value></data>
+  <data name="App_Meta_Pos_1" xml:space="preserve"><value>1 · Carry</value></data>
+  <data name="App_Meta_Pos_2" xml:space="preserve"><value>2 · Mid</value></data>
+  <data name="App_Meta_Pos_3" xml:space="preserve"><value>3 · Offlane</value></data>
+  <data name="App_Meta_Pos_4" xml:space="preserve"><value>4 · Soft support</value></data>
+  <data name="App_Meta_Pos_5" xml:space="preserve"><value>5 · Hard support</value></data>
+  <data name="App_Meta_Lane_Safe" xml:space="preserve"><value>Safe lane</value></data>
+  <data name="App_Meta_Lane_Mid" xml:space="preserve"><value>Mid lane</value></data>
+  <data name="App_Meta_Lane_Off" xml:space="preserve"><value>Off lane</value></data>
+  <data name="App_Meta_RankLabel" xml:space="preserve"><value>Rank</value></data>
+  <data name="App_Meta_Rank_All" xml:space="preserve"><value>All ranks</value></data>
+  <data name="App_Meta_Rank_HeraldGuardian" xml:space="preserve"><value>Herald – Guardian</value></data>
+  <data name="App_Meta_Rank_CrusaderArchon" xml:space="preserve"><value>Crusader – Archon</value></data>
+  <data name="App_Meta_Rank_LegendAncient" xml:space="preserve"><value>Legend – Ancient</value></data>
+  <data name="App_Meta_Rank_DivineImmortal" xml:space="preserve"><value>Divine – Immortal</value></data>
+  <data name="App_Meta_PatchLabel" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Meta_Patch" xml:space="preserve"><value>Patch {0}</value></data>
+  <data name="App_Meta_Patch_Current" xml:space="preserve"><value>Current patch</value></data>
+  <data name="App_Meta_Patch_LastWeek" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="App_Meta_SortLabel" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Meta_Sort_Score" xml:space="preserve"><value>Meta score</value></data>
+  <data name="App_Meta_Sort_WinRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="App_Meta_Sort_PickRate" xml:space="preserve"><value>Pick rate</value></data>
+  <data name="App_Meta_MinPick" xml:space="preserve"><value>Picked in at least</value></data>
+  <data name="App_Meta_MinPick_Any" xml:space="preserve"><value>Any pick rate</value></data>
+  <data name="App_Meta_MinPick_N" xml:space="preserve"><value>{0}% of matches</value></data>
+  <data name="App_Meta_Scope" xml:space="preserve"><value>{0} matches since {1} · updated {2}</value></data>
+  <data name="App_Meta_ExplainTitle" xml:space="preserve"><value>How the meta score works</value></data>
+  <data name="App_Meta_Explain1" xml:space="preserve"><value>Win rate alone misleads: a hero that won 60 of 100 games looks better than one that won 5,400 of 10,000 (54%), but 100 games can be luck. The meta score asks how high the win rate is at least, given the number of games.</value></data>
+  <data name="App_Meta_Explain2" xml:space="preserve"><value>Technically it is the lower bound of the 95% Wilson interval: 60 of 100 scores about 50.2, while 5,400 of 10,000 scores about 53.0, so the proven hero ranks higher. The more games, the closer the score gets to the real win rate.</value></data>
+  <data name="App_Meta_Explain3" xml:space="preserve"><value>Pick rate is the share of matches where the hero was played in the chosen role. “Picked in at least” hides situational heroes, for example offlaners picked in under 1% of games, even when their numbers look good. The default is 1%.</value></data>
+  <data name="App_Meta_Explain4" xml:space="preserve"><value>Data: STRATZ, ranked All Pick games only. “Current patch” counts from the first full day after the patch came out. Results are kept for an hour, so changing the order or the pick rate doesn't ask STRATZ again.</value></data>
+  <data name="App_Meta_BuildsFor" xml:space="preserve"><value>Builds for {0}</value></data>
+  <data name="App_Meta_BuildsStratz" xml:space="preserve"><value>Item, skill and talent builds on STRATZ</value></data>
+  <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Builds of high-MMR and pro players on Dota2ProTracker</value></data>
+  <data name="App_Meta_PostByRole" xml:space="preserve"><value>The post lists positions 1–5 with these choices.</value></data>
+  <data name="App_Meta_PostByLane" xml:space="preserve"><value>Posts list the safe, mid and off lanes from OpenDota.</value></data>
+  <data name="App_Ph_Finder" xml:space="preserve"><value>Find the ghost</value></data>
+  <data name="App_Ph_Ghosts" xml:space="preserve"><value>Ghosts</value></data>
+  <data name="App_Ph_Maps" xml:space="preserve"><value>Maps</value></data>
+  <data name="App_Ph_Map" xml:space="preserve"><value>Map</value></data>
+  <data name="App_Ph_Evidence" xml:space="preserve"><value>Evidence</value></data>
+  <data name="App_Ph_Ev_emf" xml:space="preserve"><value>EMF Level 5</value></data>
+  <data name="App_Ph_Ev_dots" xml:space="preserve"><value>D.O.T.S. Projector</value></data>
+  <data name="App_Ph_Ev_uv" xml:space="preserve"><value>Ultraviolet</value></data>
+  <data name="App_Ph_Ev_freezing" xml:space="preserve"><value>Freezing Temperatures</value></data>
+  <data name="App_Ph_Ev_orb" xml:space="preserve"><value>Ghost Orb</value></data>
+  <data name="App_Ph_Ev_writing" xml:space="preserve"><value>Ghost Writing</value></data>
+  <data name="App_Ph_Ev_spiritbox" xml:space="preserve"><value>Spirit Box</value></data>
+  <data name="App_Ph_Search" xml:space="preserve"><value>Find a ghost by name or evidence</value></data>
+  <data name="App_Ph_NoGhosts" xml:space="preserve"><value>No such ghost</value></data>
+  <data name="App_Ph_Always" xml:space="preserve"><value>always shown</value></data>
+  <data name="App_Ph_Fake" xml:space="preserve"><value>fake, doesn't count</value></data>
+  <data name="App_Ph_Hunts" xml:space="preserve"><value>Hunts below</value></data>
+  <data name="App_Ph_Speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="App_Ph_SpeedChanges" xml:space="preserve"><value>When the speed changes</value></data>
+  <data name="App_Ph_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="App_Ph_Strength" xml:space="preserve"><value>Strength</value></data>
+  <data name="App_Ph_Weakness" xml:space="preserve"><value>Weakness</value></data>
+  <data name="App_Ph_HowToTell" xml:space="preserve"><value>How to tell it apart</value></data>
+  <data name="App_Ph_Abilities" xml:space="preserve"><value>Abilities</value></data>
+  <data name="App_Ph_HuntBehaviour" xml:space="preserve"><value>During a hunt</value></data>
+  <data name="App_Ph_Events" xml:space="preserve"><value>Ghost events</value></data>
+  <data name="App_Ph_Notes" xml:space="preserve"><value>Good to know</value></data>
+  <data name="App_Ph_Unverified" xml:space="preserve"><value>Not confirmed</value></data>
+  <data name="App_Ph_Verified" xml:space="preserve"><value>Checked in game version {0}</value></data>
+  <data name="App_Ph_KindsTitle" xml:space="preserve"><value>What the labels mean</value></data>
+  <data name="App_Ph_Kind_guaranteed" xml:space="preserve"><value>Always</value></data>
+  <data name="App_Ph_Kind_guaranteed_Help" xml:space="preserve"><value>Happens every time.</value></data>
+  <data name="App_Ph_Kind_conditional" xml:space="preserve"><value>If</value></data>
+  <data name="App_Ph_Kind_conditional_Help" xml:space="preserve"><value>Happens when something else is true, such as a light being on.</value></data>
+  <data name="App_Ph_Kind_random" xml:space="preserve"><value>Sometimes</value></data>
+  <data name="App_Ph_Kind_random_Help" xml:space="preserve"><value>Depends on luck, so not seeing it proves nothing.</value></data>
+  <data name="App_Ph_Kind_statistical" xml:space="preserve"><value>More often</value></data>
+  <data name="App_Ph_Kind_statistical_Help" xml:space="preserve"><value>Other ghosts do it too, only less often.</value></data>
+  <data name="App_Ph_Difficulty" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="App_Ph_EvidenceCount" xml:space="preserve"><value>Evidence: {0}</value></data>
+  <data name="App_Ph_Diff_amateur" xml:space="preserve"><value>Amateur</value></data>
+  <data name="App_Ph_Diff_intermediate" xml:space="preserve"><value>Intermediate</value></data>
+  <data name="App_Ph_Diff_professional" xml:space="preserve"><value>Professional</value></data>
+  <data name="App_Ph_Diff_nightmare" xml:space="preserve"><value>Nightmare</value></data>
+  <data name="App_Ph_Diff_insanity" xml:space="preserve"><value>Insanity</value></data>
+  <data name="App_Ph_Diff_custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="App_Ph_CustomCount" xml:space="preserve"><value>How much evidence the contract gives</value></data>
+  <data name="App_Ph_ForcedRule" xml:space="preserve"><value>Some evidence is always shown</value></data>
+  <data name="App_Ph_ForcedHelp" xml:space="preserve"><value>The normal rule: with 1 or 2 evidence, a few ghosts still never hide a certain one.</value></data>
+  <data name="App_Ph_EvidenceHelp" xml:space="preserve"><value>Mark what you found and what surely isn't there. Press again to clear.</value></data>
+  <data name="App_Ph_Found" xml:space="preserve"><value>Found</value></data>
+  <data name="App_Ph_NotThere" xml:space="preserve"><value>Not there</value></data>
+  <data name="App_Ph_Useless" xml:space="preserve"><value>No ghost that fits has it</value></data>
+  <data name="App_Ph_Reset" xml:space="preserve"><value>Start over</value></data>
+  <data name="App_Ph_Possible" xml:space="preserve"><value>Still possible: {0} of {1}</value></data>
+  <data name="App_Ph_None" xml:space="preserve"><value>No ghost fits</value></data>
+  <data name="App_Ph_NoneBody" xml:space="preserve"><value>Check the marks and the difficulty: something doesn't match.</value></data>
+  <data name="App_Ph_StillToFind" xml:space="preserve"><value>Still to find</value></data>
+  <data name="App_Ph_AllFound" xml:space="preserve"><value>Everything it can show is found.</value></data>
+  <data name="App_Ph_NothingToFind" xml:space="preserve"><value>No evidence here: go by its behaviour.</value></data>
+  <data name="App_Ph_CrossOut" xml:space="preserve"><value>Cross out {0}</value></data>
+  <data name="App_Ph_CrossOutHelp" xml:space="preserve"><value>Cross out a ghost you ruled out by its behaviour</value></data>
+  <data name="App_Ph_BringBack" xml:space="preserve"><value>Bring back</value></data>
+  <data name="App_Ph_RuledOut" xml:space="preserve"><value>Ruled out: {0}</value></data>
+  <data name="App_Ph_Out_lacks" xml:space="preserve"><value>Never shows: {1}</value></data>
+  <data name="App_Ph_Out_has" xml:space="preserve"><value>Would show: {1}</value></data>
+  <data name="App_Ph_Out_forced" xml:space="preserve"><value>Shows on every difficulty: {1}</value></data>
+  <data name="App_Ph_Out_count" xml:space="preserve"><value>These marks don't fit this ghost when the contract gives {0} evidence</value></data>
+  <data name="App_Ph_Out_crossed" xml:space="preserve"><value>You crossed it out</value></data>
+  <data name="App_Ph_Small" xml:space="preserve"><value>Small</value></data>
+  <data name="App_Ph_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="App_Ph_Large" xml:space="preserve"><value>Large</value></data>
+  <data name="App_Ph_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="App_Ph_Floors" xml:space="preserve"><value>Floors</value></data>
+  <data name="App_Ph_Rooms" xml:space="preserve"><value>Rooms</value></data>
+  <data name="App_Ph_Hiding" xml:space="preserve"><value>Hiding spots</value></data>
+  <data name="App_Ph_Plan" xml:space="preserve"><value>Room plan</value></data>
+  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>How many are open on each difficulty</value></data>
+  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
+  <data name="App_Ph_Cursed" xml:space="preserve"><value>Cursed possessions</value></data>
+  <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Haunted Mirror</value></data>
+  <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Music Box</value></data>
+  <data name="App_Ph_Cursed_ouija" xml:space="preserve"><value>Ouija Board</value></data>
+  <data name="App_Ph_Cursed_circle" xml:space="preserve"><value>Summoning Circle</value></data>
+  <data name="App_Ph_Cursed_tarot" xml:space="preserve"><value>Tarot Cards</value></data>
+  <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
+  <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
+  <data name="App_Ph_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
+  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Look at the room plan. The site map in the truck shows it too, except on Nightmare and Insanity.</value></data>
+  <data name="App_Ph_Tips" xml:space="preserve"><value>Tips</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>Places and pictures come from:</value></data>
+  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Open large: {0}</value></data>
+  <data name="App_Ph_DataOld" xml:space="preserve"><value>The game was updated after the facts were checked</value></data>
+  <data name="App_Ph_DataOk" xml:space="preserve"><value>The facts match the latest game version</value></data>
+  <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Only administrators see this</value></data>
+  <data name="App_Ph_DataHelp" xml:space="preserve"><value>Ghosts and maps are built into the bot. After a patch, compare them with the wiki and ask for an update if something changed.</value></data>
+  <data name="App_Ph_DataCheck" xml:space="preserve"><value>Check</value></data>
+  <data name="App_Ph_DataFine" xml:space="preserve"><value>Up to date</value></data>
+  <data name="App_Ph_DataChecked" xml:space="preserve"><value>Checked {0}, game version {1}</value></data>
+  <data name="App_Ph_DataNoVersion" xml:space="preserve"><value>not recorded</value></data>
+  <data name="App_Ph_DataPatch" xml:space="preserve"><value>Latest patch: {0}, {1}</value></data>
+  <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>The latest patch couldn't be read from Steam right now.</value></data>
   <data name="Inventory_TooLate" xml:space="preserve"><value>This alert can’t be brought back any more. Add it again.</value></data>
   <data name="Players_TooLate" xml:space="preserve"><value>It’s too late to undo this. Add the game again.</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>
