@@ -2,15 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Tabs } from '@/admin/parts';
-import type {
-  HomeYours,
-  LeaderboardKind,
-  MemberCard,
-  MemberProfilePage,
-  MyProfile,
-  ProfilePlace,
-  ProfileRanking,
-} from '@/api/generated';
+import type { HomeYours, MemberCard, MemberProfilePage, MyProfile, ProfileRanking } from '@/api/generated';
 import { saveMyStatsSharing } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Avatar, colorOf } from '@/components/Avatar';
@@ -25,6 +17,7 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Loaded, useChange } from '@/plan/parts';
+import { boardIcons, useScore } from '@/server/ranking';
 import { useServer } from '@/shell/ServerContext';
 import { BirthdayBlock } from './Birthday';
 import { Badges, NowLines } from './CardView';
@@ -235,24 +228,12 @@ function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage
   );
 }
 
-const boardIcons: Record<LeaderboardKind, IconName> = {
-  voice: 'voice',
-  messages: 'news',
-  games: 'games',
-  dotaWinrate: 'trophy',
-};
-
 /** Places on the server's leaderboard, this week and for all time. */
 function Places({ rankings }: { rankings: ProfileRanking[] }) {
   const t = useText();
-  const { server, format } = useServer();
+  const { server } = useServer();
+  const score = useScore();
   if (rankings.length === 0) return null;
-  const value = (kind: LeaderboardKind, { score, matches }: ProfilePlace) =>
-    kind === 'messages'
-      ? format.number(score)
-      : kind === 'dotaWinrate'
-        ? t('Prof_Winrate', format.percent(score), matches)
-        : format.seconds(score);
   return (
     <Block title={t('Lb_Title')}>
       <table className="-mt-2 mb-3 w-full text-small">
@@ -281,7 +262,9 @@ function Places({ rankings }: { rankings: ProfileRanking[] }) {
                   {place ? (
                     <>
                       <b className={cn('font-semibold', place.place === 1 && 'text-warn')}>#{place.place}</b>
-                      <span className="block text-caption text-text-subtle">{value(kind, place)}</span>
+                      <span className="block text-caption text-text-subtle">
+                        {score(kind, place.score, place.matches)}
+                      </span>
                     </>
                   ) : (
                     <span className="text-text-subtle">–</span>
@@ -292,7 +275,7 @@ function Places({ rankings }: { rankings: ProfileRanking[] }) {
           ))}
         </tbody>
       </table>
-      <Row href={`/leaderboard/${server.id}`} icon="leaderboard">
+      <Row href={`/app/servers/${server.id}/leaderboard`} icon="leaderboard">
         {t('Prof_WholeBoard')}
       </Row>
     </Block>

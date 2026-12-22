@@ -110,7 +110,13 @@ export function CardView({ card, still, cover }: { card: MemberCard; still?: boo
 }
 
 /** Administrator, regular, and the titles held now. */
-export function Badges({ card, className }: { card: MemberCard; className?: string }) {
+export function Badges({
+  card,
+  className,
+}: {
+  card: Pick<MemberCard, 'administrator' | 'tier' | 'titles'>;
+  className?: string;
+}) {
   const t = useText();
   if (!card.administrator && card.tier === 'member' && card.titles.length === 0) return null;
   return (
@@ -138,7 +144,13 @@ export function Badges({ card, className }: { card: MemberCard; className?: stri
 }
 
 /** Free time, the game and the voice channel. */
-export function NowLines({ card, className }: { card: MemberCard; className?: string }) {
+export function NowLines({
+  card,
+  className,
+}: {
+  card: Pick<MemberCard, 'game' | 'voice'> & Partial<Pick<MemberCard, 'free'>>;
+  className?: string;
+}) {
   const t = useText();
   const { format } = useServer();
   const { free, game, voice } = card;
@@ -169,7 +181,7 @@ export function NowLines({ card, className }: { card: MemberCard; className?: st
         <Line icon="voice" good={!!voice.room}>
           {voice.room
             ? t('Card_InVoice', voice.room)
-            : voice.last && t('Card_LastInVoice', format.ago(voice.last).toLocaleLowerCase())}
+            : voice.last && t('Card_LastInVoice', lowerFirst(format.ago(voice.last)))}
         </Line>
       )}
     </ul>
@@ -197,3 +209,6 @@ function Line({
     </li>
   );
 }
+
+/** For the middle of a sentence: "yesterday", but still "23 November". */
+const lowerFirst = (text: string) => text.slice(0, 1).toLocaleLowerCase() + text.slice(1);

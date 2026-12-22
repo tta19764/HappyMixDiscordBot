@@ -113,6 +113,19 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
             user => new MemberStatus(user.Activities.Where(activity => activity.Type != ActivityType.CustomStatus).Select(activity => $"{activity.Type}: {activity.Name}").ToArray(),
                 LivePresenceWatcher.Playing(user)?.Name))));
 
+    public Task<MemberPresences> PresencesAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        var guild = discord.GetGuild(guildId);
+        bool read = LivePresenceWatcher.Enabled(configuration);
+        return Task.FromResult(new MemberPresences(read, (guild?.Users ?? []).ToDictionary(user => user.Id, user => new MemberPresence(!read ? PresenceState.Offline : user.Status switch
+        {
+            UserStatus.Online => PresenceState.Online,
+            UserStatus.Idle or UserStatus.AFK => PresenceState.Away,
+            UserStatus.DoNotDisturb => PresenceState.Busy,
+            _ => PresenceState.Offline
+        }, user.GuildPermissions.Administrator || guild!.OwnerId == user.Id))));
+    }
+
     public Task<IReadOnlyList<ServerEmoji>> EmojisAsync(ulong guildId, CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<ServerEmoji>>(
         (discord.GetGuild(guildId)?.Emotes ?? []).Where(emote => emote.IsAvailable != false).OrderBy(emote => emote.Name, StringComparer.OrdinalIgnoreCase)
             .Select(emote => new ServerEmoji(emote.ToString(), emote.Name)).ToArray());

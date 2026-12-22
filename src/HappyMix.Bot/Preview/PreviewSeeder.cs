@@ -355,6 +355,8 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             Seeding();
         if (await SeedHomeAsync(sender, ids, people, now, stoppingToken))
             Seeding();
+        if (await SeedWeekAsync(people, now, stoppingToken))
+            Seeding();
         if (seeded)
             LogSeeded(logger);
     }

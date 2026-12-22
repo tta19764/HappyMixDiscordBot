@@ -12,6 +12,12 @@ export async function signIn(page: Page, user: keyof typeof people = 'oleh', lan
   return headers;
 }
 
+/** The address of a sample group; its id differs in every sample database. */
+export async function groupHref(page: Page, name: string) {
+  const { groups } = await (await page.request.get(`/api/v1/servers/${server}/groups`)).json();
+  return `${app}/groups/${groups.find((group: { name: string }) => group.name === name).id}`;
+}
+
 /** The page never scrolls sideways. */
 export const fits = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);

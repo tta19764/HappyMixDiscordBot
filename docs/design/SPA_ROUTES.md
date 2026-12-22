@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 117 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 119 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -141,8 +141,8 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/coins/{guildId}/penalty` | POST | `DashboardCoins.Penalize` |  |
 | [ ] | `/coins/{guildId}/rent` | POST | `DashboardCoins.RentRole` |  |
 | [ ] | `/coins/{guildId}/rentals/{rentalId}/stop` | POST | `DashboardCoins.StopRental` |  |
-| [ ] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` |  |
-| [ ] | `/members/{guildId}` | GET | `DashboardMembers.Members` |  |
+| [x] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` | `/app/servers/{id}/leaderboard` |
+| [x] | `/members/{guildId}` | GET | `DashboardMembers.Members` | `/app/servers/{id}/people` |
 | [x] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` | `/app/servers/{id}/people/{memberId}` |
 | [x] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` | `GET /api/v1/servers/{guildId}/members/{memberId}/card` |
 | [x] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` | `PUT /api/v1/servers/{id}/membership/regulars/{memberId}` |

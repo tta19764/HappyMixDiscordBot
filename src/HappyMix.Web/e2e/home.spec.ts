@@ -126,7 +126,7 @@ test.describe('on a computer', () => {
     await page.keyboard.press('Control+k');
     await page.getByRole('combobox', { name: 'Search' }).fill('leader');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(`/leaderboard/${server}`);
+    await expect(page).toHaveURL(`/app/servers/${server}/leaderboard`);
   });
 
   test('I call the bot and play a sound', async ({ page }) => {

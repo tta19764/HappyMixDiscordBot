@@ -860,7 +860,57 @@ export type LanguageChoice = {
     language: string;
 };
 
+export type LeaderboardCategory = {
+    kind: LeaderboardKind;
+    week: LeaderboardRanking;
+    allTime: LeaderboardRanking;
+};
+
+export type LeaderboardGame = {
+    name: string;
+    imageUrl: null | string;
+    seconds: number;
+    players: number;
+};
+
 export type LeaderboardKind = 'voice' | 'messages' | 'games' | 'dotaWinrate';
+
+export type LeaderboardRank = {
+    place: number;
+    userId: string;
+    score: number;
+    matches: number;
+    game: null | string;
+};
+
+export type LeaderboardRanking = {
+    top: Array<LeaderboardRank>;
+    mine: null | LeaderboardRank;
+    people: number;
+};
+
+export type LeaderboardTitle = {
+    kind: LeaderboardKind;
+    userId: string;
+    value: number;
+};
+
+export type LeaderboardView = {
+    weekStart: string;
+    titleHour: number;
+    weekMatches: number;
+    allTimeMatches: number;
+    regularsOnly: boolean;
+    boards: Array<LeaderboardCategory>;
+    gamesWeek: Array<LeaderboardGame>;
+    gamesAllTime: Array<LeaderboardGame>;
+    winners: Array<LeaderboardWeek>;
+};
+
+export type LeaderboardWeek = {
+    start: string;
+    titles: Array<LeaderboardTitle>;
+};
 
 export type LinkAccounts = {
     primaryId: string;
@@ -926,6 +976,11 @@ export type MediaMatch = {
     imageUrl: null | string;
     source: string;
     externalId: string;
+};
+
+export type MemberBirthday = {
+    userId: string;
+    birthday: ProfileBirthday;
 };
 
 export type MemberCard = {
@@ -1053,6 +1108,20 @@ export type MemberRecord = {
     activity: ActivityRecord;
     property: PropertyRecord;
     canChange: boolean;
+};
+
+export type MembersGame = {
+    name: string;
+    url: null | string;
+    imageUrl: null | string;
+    want: Array<string>;
+    can: Array<string>;
+    wont: Array<string>;
+};
+
+export type MembersGames = {
+    games: Array<MembersGame>;
+    total: number;
 };
 
 export type MembershipBoard = {
@@ -1368,6 +1437,8 @@ export type PollSuggestion = {
     wanted?: number;
 };
 
+export type PresenceState = 'offline' | 'online' | 'away' | 'busy';
+
 export type PriceReason = 'alert' | 'new' | 'old';
 
 export type ProblemDetails = {
@@ -1477,6 +1548,21 @@ export type ServerDetails = {
 export type ServerEmoji = {
     text: string;
     name: string;
+};
+
+export type ServerMember = {
+    userId: string;
+    administrator: boolean;
+    tier: MemberTier;
+    titles: Array<MemberCardTitle>;
+    game: null | MemberCardGame;
+    voice: null | MemberCardVoice;
+    presence: PresenceState;
+};
+
+export type ServerMembers = {
+    readsPresence: boolean;
+    members: Array<ServerMember>;
 };
 
 export type ServerName = {
@@ -4725,6 +4811,149 @@ export type SetMemberInventoryResponses = {
      */
     204: unknown;
 };
+
+export type GetMembersData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/members';
+};
+
+export type GetMembersErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMembersError = GetMembersErrors[keyof GetMembersErrors];
+
+export type GetMembersResponses = {
+    /**
+     * OK
+     */
+    200: ServerMembers;
+};
+
+export type GetMembersResponse = GetMembersResponses[keyof GetMembersResponses];
+
+export type GetMembersGamesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        all?: boolean;
+        search?: string;
+    };
+    url: '/api/v1/servers/{guildId}/members/games';
+};
+
+export type GetMembersGamesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMembersGamesError = GetMembersGamesErrors[keyof GetMembersGamesErrors];
+
+export type GetMembersGamesResponses = {
+    /**
+     * OK
+     */
+    200: MembersGames;
+};
+
+export type GetMembersGamesResponse = GetMembersGamesResponses[keyof GetMembersGamesResponses];
+
+export type GetBirthdaysData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/members/birthdays';
+};
+
+export type GetBirthdaysErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBirthdaysError = GetBirthdaysErrors[keyof GetBirthdaysErrors];
+
+export type GetBirthdaysResponses = {
+    /**
+     * OK
+     */
+    200: Array<MemberBirthday>;
+};
+
+export type GetBirthdaysResponse = GetBirthdaysResponses[keyof GetBirthdaysResponses];
+
+export type GetLeaderboardData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/leaderboard';
+};
+
+export type GetLeaderboardErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetLeaderboardError = GetLeaderboardErrors[keyof GetLeaderboardErrors];
+
+export type GetLeaderboardResponses = {
+    /**
+     * OK
+     */
+    200: LeaderboardView;
+};
+
+export type GetLeaderboardResponse = GetLeaderboardResponses[keyof GetLeaderboardResponses];
 
 export type GetMembershipData = {
     body?: never;

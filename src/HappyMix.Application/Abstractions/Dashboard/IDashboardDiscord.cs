@@ -50,6 +50,16 @@ public sealed record MemberStatus(IReadOnlyList<string> Shows, string? Game);
 /// <param name="Read">HappyMix may read statuses; without it there are none.</param>
 public sealed record MemberStatuses(bool Read, IReadOnlyDictionary<ulong, MemberStatus> Members);
 
+public enum PresenceState { Offline, Online, Away, Busy }
+
+public sealed record MemberPresence(PresenceState State, bool Administrator);
+
+/// <param name="Read">HappyMix may read who is online; without it everyone counts as offline.</param>
+public sealed record MemberPresences(bool Read, IReadOnlyDictionary<ulong, MemberPresence> Members)
+{
+    public MemberPresence Of(ulong userId) => Members.GetValueOrDefault(userId) ?? new MemberPresence(PresenceState.Offline, false);
+}
+
 /// <summary>What the dashboard's API needs from the live Discord connection. The bot implements it.</summary>
 public interface IDashboardDiscord
 {
@@ -93,6 +103,9 @@ public interface IDashboardDiscord
 
     /// <summary>What members' Discord statuses say right now.</summary>
     Task<MemberStatuses> StatusesAsync(ulong guildId, CancellationToken cancellationToken = default);
+
+    /// <summary>Who is online, and who is an administrator.</summary>
+    Task<MemberPresences> PresencesAsync(ulong guildId, CancellationToken cancellationToken = default);
 
     /// <summary>The server's own emojis the bot can use, by name.</summary>
     Task<IReadOnlyList<ServerEmoji>> EmojisAsync(ulong guildId, CancellationToken cancellationToken = default);

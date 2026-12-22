@@ -121,6 +121,28 @@ export const serverQueries = (guildId: string) => {
         queryFn: async () => (await api.getMemberCard({ path: { ...path, memberId }, throwOnError: true })).data,
         staleTime: 15 * seconds,
       }),
+    members: queryOptions({
+      queryKey: [...key, 'members', 'all'],
+      queryFn: async () => (await api.getMembers({ path, throwOnError: true })).data,
+      staleTime: 15 * seconds,
+      refetchInterval: 60 * seconds,
+    }),
+    membersGames: (all: boolean, search: string) =>
+      queryOptions({
+        queryKey: [...key, 'members', 'games', all, search],
+        queryFn: async () => (await api.getMembersGames({ path, query: { all, search }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    birthdays: queryOptions({
+      queryKey: [...key, 'members', 'birthdays'],
+      queryFn: async () => (await api.getBirthdays({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    leaderboard: queryOptions({
+      queryKey: [...key, 'leaderboard'],
+      queryFn: async () => (await api.getLeaderboard({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     profile: (memberId: string) =>
       queryOptions({
         queryKey: [...key, 'profiles', memberId],

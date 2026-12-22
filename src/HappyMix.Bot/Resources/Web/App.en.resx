@@ -1822,6 +1822,56 @@
   <data name="App_Prof_Week" xml:space="preserve"><value>This week</value></data>
   <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Whole leaderboard</value></data>
+  <data name="App_Ppl_Lead" xml:space="preserve"><value>Who is here, what they’re doing now, what they want to play and whose birthday is next.</value></data>
+  <data name="App_Ppl_WhoIsFree" xml:space="preserve"><value>See who is free</value></data>
+  <data name="App_Ppl_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Ppl_Games" xml:space="preserve"><value>What we want to play</value></data>
+  <data name="App_Ppl_Birthdays" xml:space="preserve"><value>Birthdays</value></data>
+  <data name="App_Ppl_Find" xml:space="preserve"><value>Find a member</value></data>
+  <data name="App_Ppl_NobodyFound" xml:space="preserve"><value>Nobody matches</value></data>
+  <data name="App_Ppl_Show_all" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ppl_Show_regulars" xml:space="preserve"><value>Regulars</value></data>
+  <data name="App_Ppl_Show_online" xml:space="preserve"><value>Online</value></data>
+  <data name="App_Ppl_Show_playing" xml:space="preserve"><value>Playing</value></data>
+  <data name="App_Ppl_Show_voice" xml:space="preserve"><value>In voice</value></data>
+  <data name="App_Ppl_Presence_online" xml:space="preserve"><value>Online</value></data>
+  <data name="App_Ppl_Presence_away" xml:space="preserve"><value>Away</value></data>
+  <data name="App_Ppl_Presence_busy" xml:space="preserve"><value>Do not disturb</value></data>
+  <data name="App_Ppl_Presence_offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="App_Ppl_NeverInVoice" xml:space="preserve"><value>Not seen in voice yet</value></data>
+  <data name="App_Ppl_Wanted" xml:space="preserve"><value>Someone wants to play</value></data>
+  <data name="App_Ppl_AllGames" xml:space="preserve"><value>All games</value></data>
+  <data name="App_Ppl_MyGames" xml:space="preserve"><value>My answers</value></data>
+  <data name="App_Ppl_FindGame" xml:space="preserve"><value>Find a game</value></data>
+  <data name="App_Ppl_NoGames" xml:space="preserve"><value>No games match</value></data>
+  <data name="App_Ppl_NoGamesBody" xml:space="preserve"><value>Members add games on their My games page.</value></data>
+  <data name="App_Ppl_FirstOf" xml:space="preserve"><value>The {0} most wanted of {1} are shown. Search to find the others.</value></data>
+  <data name="App_Ppl_BirthdaysLead" xml:space="preserve"><value>The nearest come first. Everyone sees only the day and month.</value></data>
+  <data name="App_Ppl_MyBirthday" xml:space="preserve"><value>Change my birthday</value></data>
+  <data name="App_Ppl_NoBirthdays" xml:space="preserve"><value>Nobody has added a birthday yet</value></data>
+  <data name="App_Rank_Lead" xml:space="preserve"><value>Who is most active on the server. Bots and temporary members don’t count.</value></data>
+  <data name="App_Rank_WeekHint" xml:space="preserve"><value>{0} – {1}. The leaders get their titles on Sunday from {2}.</value></data>
+  <data name="App_Rank_AllHint" xml:space="preserve"><value>The title is yours for as long as you’re first.</value></data>
+  <data name="App_Rank_RegularsOnly" xml:space="preserve"><value>Only the server’s regulars are ranked here.</value></data>
+  <data name="App_Rank_Leaders" xml:space="preserve"><value>Leaders</value></data>
+  <data name="App_Rank_Nobody" xml:space="preserve"><value>Nobody yet</value></data>
+  <data name="App_Rank_NotYou" xml:space="preserve"><value>You’re not on this list yet</value></data>
+  <data name="App_Rank_Empty" xml:space="preserve"><value>No one has a score here yet.</value></data>
+  <data name="App_Rank_VoiceNote" xml:space="preserve"><value>Only time with the microphone on counts.</value></data>
+  <data name="App_Rank_GamesNote" xml:space="preserve"><value>Time counts only for members who show what they play.</value></data>
+  <data name="App_Rank_DotaNote_one" xml:space="preserve"><value>Only members who share their stats and have at least {0} match count.</value></data>
+  <data name="App_Rank_DotaNote_few" xml:space="preserve"><value>Only members who share their stats and have at least {0} matches count.</value></data>
+  <data name="App_Rank_DotaNote_many" xml:space="preserve"><value>Only members who share their stats and have at least {0} matches count.</value></data>
+  <data name="App_Rank_DotaNote_other" xml:space="preserve"><value>Only members who share their stats and have at least {0} matches count.</value></data>
+  <data name="App_Rank_TopGames" xml:space="preserve"><value>Most played games</value></data>
+  <data name="App_Rank_TopGamesNote" xml:space="preserve"><value>Everyone’s time together, from Steam and Discord. Members who don’t show what they play are left out.</value></data>
+  <data name="App_Rank_Players_one" xml:space="preserve"><value>{0} player</value></data>
+  <data name="App_Rank_Players_few" xml:space="preserve"><value>{0} players</value></data>
+  <data name="App_Rank_Players_many" xml:space="preserve"><value>{0} players</value></data>
+  <data name="App_Rank_Players_other" xml:space="preserve"><value>{0} players</value></data>
+  <data name="App_Rank_Winners" xml:space="preserve"><value>Titles of past weeks</value></data>
+  <data name="App_Rank_WeekOf" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="App_Ppl_NoGamesYet" xml:space="preserve"><value>No games here yet</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>

@@ -18,7 +18,14 @@ namespace HappyMix.Api.Controllers;
 
 /// <param name="Year">Only the person themselves gets it.</param>
 /// <param name="Next">The next one, today included.</param>
-public sealed record ProfileBirthday(int Month, int Day, int? Year, DateOnly Next, int InDays);
+public sealed record ProfileBirthday(int Month, int Day, int? Year, DateOnly Next, int InDays)
+{
+    internal static ProfileBirthday Of(Birthday birthday, DateOnly today, bool mine)
+    {
+        var next = birthday.Next(today);
+        return new ProfileBirthday(birthday.Month, birthday.Day, mine ? birthday.Year : null, next, next.DayNumber - today.DayNumber);
+    }
+}
 
 public sealed record ProfileSteam(string Name, string? Label, string Url, string? AvatarUrl, bool IsMain, bool Verified);
 
@@ -71,8 +78,7 @@ public sealed class ProfileController(ISender sender, IDashboardDiscord discord,
         {
             string zone = (await sender.Send(new GetGuildSettingsQuery(guildId), cancellationToken)).Value?.TimeZoneId ?? Host.DefaultTimeZone;
             var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), LocalTimes.FindZone(zone) ?? TimeZoneInfo.Utc).DateTime);
-            var next = saved.Next(today);
-            birthday = new ProfileBirthday(saved.Month, saved.Day, mine ? saved.Year : null, next, next.DayNumber - today.DayNumber);
+            birthday = ProfileBirthday.Of(saved, today, mine);
         }
         return new MemberProfilePage(memberId, birthday, await RankingsAsync(guildId, memberId, cancellationToken), mine ? await MineAsync(guildId, cancellationToken) : null);
     }

@@ -11,7 +11,7 @@ test('links to moved pages open in the new site', () => {
     search: { date: '2026-12-24' },
   });
   expect(routeOf('/app')).toEqual({ to: '/', search: {} });
-  expect(routeOf('/members/1')).toBeUndefined();
+  expect(routeOf('/coins/1')).toBeUndefined();
 });
 
 test('old addresses of groups open the right tab', () => {
@@ -34,5 +34,10 @@ test('old addresses of profiles open the new pages', () => {
   expect(newAddress('/links/1/approve/x?t=y')).toBe('/links/1/approve/x?t=y');
   expect(newAddress('/links/1/admin')).toBe('/links/1/admin');
   expect(newAddress('/members/1/2')).toBe('/app/servers/1/people/2');
-  expect(newAddress('/members/1')).toBe('/members/1');
+  expect(newAddress('/members/1')).toBe('/app/servers/1/people');
+  expect(newAddress('/members/1?tab=birthdays')).toBe('/app/servers/1/people/birthdays');
+  expect(newAddress('/members/1?tab=availability')).toBe('/app/servers/1/availability?view=everyone');
+  expect(newAddress('/leaderboard/1?board=dota&period=all#lb-ranking')).toBe(
+    '/app/servers/1/leaderboard?board=dota&period=all',
+  );
 });

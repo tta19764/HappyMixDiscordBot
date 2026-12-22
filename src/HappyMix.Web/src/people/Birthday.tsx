@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   type BirthdayInput,
   type MemberProfilePage,
+  type ProfileBirthday,
   removeMyBirthday,
   saveMyBirthday,
   saveMyBirthdayAlerts,
@@ -15,7 +16,7 @@ import { Choice, Field, inputClass, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { alertTimes, daysIn } from './birthdays';
 
-const refresh = [['profiles'], ['home']];
+const refresh = [['profiles'], ['home'], ['members', 'birthdays']];
 
 /** The day of the birthday; on one's own page also changing it, and messages about other people's. */
 export function BirthdayBlock({ profile }: { profile: MemberProfilePage }) {
@@ -41,17 +42,10 @@ export function BirthdayBlock({ profile }: { profile: MemberProfilePage }) {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Icon name="cake" className="text-text-muted" />
           <span className="font-medium">
-            {/* The day itself, also for 29 February. */}
-            {format.dayMonth(`2024-${pad(birthday.month)}-${pad(birthday.day)}T12:00:00Z`)}
+            {format.dayMonth(birthdayDate(birthday))}
             {birthday.year && <span className="font-normal text-text-subtle"> {birthday.year}</span>}
           </span>
-          <Badge tone={birthday.inDays === 0 ? 'warn' : 'plain'}>
-            {birthday.inDays === 0
-              ? t('Bday_Today')
-              : birthday.inDays === 1
-                ? t('Bday_Tomorrow')
-                : t.count('Bday_In', birthday.inDays)}
-          </Badge>
+          <InDays days={birthday.inDays} />
         </p>
       ) : (
         <>
@@ -71,6 +65,19 @@ export function BirthdayBlock({ profile }: { profile: MemberProfilePage }) {
         </>
       )}
     </Block>
+  );
+}
+
+/** The day itself in a leap year, so 29 February is one too. */
+export const birthdayDate = ({ month, day }: Pick<ProfileBirthday, 'month' | 'day'>) =>
+  `2024-${pad(month)}-${pad(day)}T12:00:00Z`;
+
+export function InDays({ days }: { days: number }) {
+  const t = useText();
+  return (
+    <Badge tone={days === 0 ? 'warn' : 'plain'}>
+      {days === 0 ? t('Bday_Today') : days === 1 ? t('Bday_Tomorrow') : t.count('Bday_In', days)}
+    </Badge>
   );
 }
 

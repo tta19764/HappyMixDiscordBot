@@ -19,7 +19,8 @@ public sealed class ApiPermissionTests
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts"
+        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
+        "members", "members/games", "members/birthdays", "leaderboard"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>

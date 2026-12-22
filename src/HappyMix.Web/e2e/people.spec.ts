@@ -1,11 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
-import { app, fits, people, server, signIn } from './helpers';
-
-const members = `${app}/groups/75dc5a01-1239-471b-8bcc-e860dc150bae/members`;
+import { app, fits, groupHref, people, server, signIn } from './helpers';
 
 test('a name opens the mini profile', async ({ page }) => {
   await signIn(page);
-  await page.goto(members);
+  await page.goto(`${await groupHref(page, 'Dota squad')}/members`);
   const card = page.getByRole('dialog', { name: /^Mini profile: / });
   await page.getByRole('main').getByRole('listitem').getByRole('button', { name: 'Ihor' }).first().click();
   await expect(card.getByRole('link', { name: 'Profile' })).toHaveAttribute(

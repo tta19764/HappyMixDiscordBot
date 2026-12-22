@@ -61,8 +61,8 @@ test('logs are filtered and open to their details', async ({ page }) => {
   await signIn(page);
   await page.goto(`${app}/logs`);
   await page.getByLabel('When').selectOption('all');
-  await page.getByRole('searchbox', { name: 'Search' }).fill('PayActivity');
-  const line = page.locator('details').filter({ hasText: 'PayActivityCommand' }).first();
+  await page.getByRole('searchbox', { name: 'Search' }).fill('CreateEventCommand');
+  const line = page.locator('details').filter({ hasText: 'CreateEventCommand' }).first();
   await line.locator('summary').click();
   await expect(line.getByText('HappyMix.Application.Logging.CommandLoggingBehavior')).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search' }).fill('nothing says this');

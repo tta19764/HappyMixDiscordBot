@@ -47,7 +47,7 @@ http://localhost:5190/preview. A pretend Discord server with 12 sample members a
 the process, data goes to `data/preview.db` (filled with sample groups, events, watchlists, activity and coins on
 first start), and `/preview` lets you sign in as any sample member and shows every message and DM the bot sent.
 With Node 24 installed the script also builds the new dashboard (`src/HappyMix.Web`), served at `/app`; `npm run dev`
-in that folder reloads it while you edit. `-Reset` starts from fresh sample data, `-NoBuild` skips the builds. `Development` settings and real tokens are not
+in that folder reloads it while you edit. `-Reset` starts from fresh sample data, `-NoBuild` skips the builds. The browser tests use databases of their own (`data/e2e-*.db`). `Development` settings and real tokens are not
 loaded, and `Preview:Enabled` is refused in any other environment.
 
 ### Run locally

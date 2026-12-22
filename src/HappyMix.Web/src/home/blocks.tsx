@@ -218,7 +218,7 @@ export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
   return (
     <Section
       title="Block_week"
-      aside={<HeaderLink href={`/leaderboard/${server.id}`}>{t('Week_Leaderboard')}</HeaderLink>}
+      aside={<HeaderLink href={`/app/servers/${server.id}/leaderboard`}>{t('Week_Leaderboard')}</HeaderLink>}
     >
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 xl:grid-cols-3">
         {data.map((board) => {

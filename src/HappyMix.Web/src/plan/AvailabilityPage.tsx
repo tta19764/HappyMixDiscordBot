@@ -34,10 +34,10 @@ const views = { week: 'Hours_UsualWeek', days: 'Hours_ThisWeek', everyone: 'Hour
 type View = keyof typeof views;
 const brushes = ['free', 'maybe', 'doNotDisturb', 'erase'] as const;
 
-export function AvailabilityPage() {
+export function AvailabilityPage({ view: asked }: { view?: View | undefined }) {
   const t = useText();
   const { queries } = useServer();
-  const [view, setView] = useState<View>('week');
+  const [view, setView] = useState<View>(asked ?? 'week');
   const [brush, setBrush] = useState<(typeof brushes)[number]>('free');
   const paintWith: Brush | null = brush === 'erase' ? null : brush;
   const week = useQuery({ ...queries.myWeek, enabled: view === 'week' });

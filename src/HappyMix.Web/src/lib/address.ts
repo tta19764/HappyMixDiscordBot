@@ -1,4 +1,9 @@
-const pages: Record<string, string> = { events: 'events', votes: 'votes', availability: 'availability' };
+const pages: Record<string, string> = {
+  events: 'events',
+  votes: 'votes',
+  availability: 'availability',
+  leaderboard: 'leaderboard',
+};
 
 /** The sections of the old group page, by their #name, and the tabs they became. */
 const groupTabs: Record<string, string> = {
@@ -30,11 +35,16 @@ export function newAddress(href: string) {
   if (person) {
     const [, page, server, part] = person;
     if (page === 'links') return part ? href : `/app/servers/${server}/me/accounts`;
-    if (page === 'members') return part && /^\d+$/.test(part) ? `/app/servers/${server}/people/${part}` : href;
+    if (page === 'members') {
+      if (part) return /^\d+$/.test(part) ? `/app/servers/${server}/people/${part}` : href;
+      const tab = new URLSearchParams(/\?([^#]*)/.exec(href)?.[1]).get('tab');
+      if (tab === 'availability') return `/app/servers/${server}/availability?view=everyone`;
+      return `/app/servers/${server}/people${tab === 'games' || tab === 'birthdays' ? `/${tab}` : ''}`;
+    }
     if (part && !profileTabs[part]) return href;
     return `/app/servers/${server}/me${part ? `/${profileTabs[part]}` : ''}`;
   }
-  const match = /^\/(events|votes|availability)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);
+  const match = /^\/(events|votes|availability|leaderboard)\/(\d+)(\/[^?#]*)?(\?[^#]*)?(#.*)?$/.exec(href);
   if (!match) return href;
   const [, page = '', server, rest = '', search = '', hash = ''] = match;
   if (page !== 'events' && rest) return href;

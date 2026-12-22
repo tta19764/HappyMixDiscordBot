@@ -50,6 +50,16 @@ public static class MemberCards
     public const int MaxAbout = 120;
     public static readonly IReadOnlyList<string> Parts = ["titles", "free", "game", "voice", "groups", "stats"];
     public static readonly IReadOnlyList<string> Colors = ["sky", "mint", "amber", "coral", "pink", "violet"];
+
+    /// <summary>All-time leads first, then weekly titles won in the last two weeks.</summary>
+    internal static IReadOnlyList<MemberCardTitle> Titles(Leaderboard board, IEnumerable<MemberTitle> titles, ulong userId, DateTimeOffset now)
+    {
+        var fresh = DateOnly.FromDateTime(now.UtcDateTime.AddDays(-14));
+        var weekly = titles.GroupBy(title => title.Kind).Where(group => group.Max(title => title.WeekStart) >= fresh)
+            .Select(group => Enum.TryParse<LeaderboardKind>(group.Key, out var kind) ? new MemberCardTitle(kind, false, group.Count()) : null)
+            .OfType<MemberCardTitle>().OrderBy(title => title.Kind);
+        return [.. board.AllTimeLeads(userId).Select(kind => new MemberCardTitle(kind, true, 1)), .. weekly];
+    }
 }
 
 /// <summary>Null when they aren't a person in the server.</summary>
@@ -113,17 +123,11 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         }
     }
 
-    /// <summary>All-time leads first, then weekly titles won in the last two weeks.</summary>
     private async Task<IReadOnlyList<MemberCardTitle>> TitlesAsync(ulong guildId, ulong userId, string defaultZone, CancellationToken cancellationToken)
     {
         var people = await discord.RankedPeopleAsync(guildId, cancellationToken);
         var board = (await sender.Send(new GetLeaderboardQuery(guildId, people, defaultZone), cancellationToken)).Value;
-        var fresh = DateOnly.FromDateTime(clock.UtcNow.UtcDateTime.AddDays(-14));
-        var weekly = (await sender.Send(new GetMemberTitlesQuery(guildId, userId), cancellationToken)).Value.GroupBy(title => title.Kind)
-            .Where(group => group.Max(title => title.WeekStart) >= fresh)
-            .Select(group => Enum.TryParse<LeaderboardKind>(group.Key, out var kind) ? new MemberCardTitle(kind, false, group.Count()) : null)
-            .OfType<MemberCardTitle>().OrderBy(title => title.Kind);
-        return [.. board.AllTimeLeads(userId).Select(kind => new MemberCardTitle(kind, true, 1)), .. weekly];
+        return MemberCards.Titles(board, (await sender.Send(new GetMemberTitlesQuery(guildId, userId), cancellationToken)).Value, userId, clock.UtcNow);
     }
 
     private async Task<MemberCardFree?> FreeAsync(ulong guildId, ulong userId, string defaultZone, CancellationToken cancellationToken)

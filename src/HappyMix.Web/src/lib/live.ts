@@ -21,6 +21,7 @@ const topics: Record<string, string[][]> = {
   voice: [
     ['home', 'voice'],
     ['home', 'soundpad'],
+    ['members', 'all'],
     ['home', 'groups'],
   ],
   newcomers: [['navigation'], ['membership']],

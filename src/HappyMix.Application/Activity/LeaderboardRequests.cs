@@ -62,6 +62,13 @@ public sealed record GetLeaderboardQuery(ulong GuildId, IReadOnlyCollection<ulon
 /// </summary>
 public sealed record AwardWeeklyTitlesCommand(ulong GuildId, IReadOnlyCollection<ulong> Members, string DefaultTimeZone) : ICommand<IReadOnlyList<MemberTitle>>;
 
+/// <summary>The winning values saved with weekly titles.</summary>
+public static class LeaderboardTitles
+{
+    /// <summary>Seconds, messages, or the percent of a winrate ("60/20" is 60% of 20 matches).</summary>
+    public static double Score(string value) => double.TryParse(value.Split('/')[0], NumberStyles.Float, CultureInfo.InvariantCulture, out double score) ? score : 0;
+}
+
 /// <summary>A server's weekly titles; only one member's when <paramref name="UserId"/> is set.</summary>
 public sealed record GetMemberTitlesQuery(ulong GuildId, ulong? UserId) : IQuery<IReadOnlyList<MemberTitle>>;
 

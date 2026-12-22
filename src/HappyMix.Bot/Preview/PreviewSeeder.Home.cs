@@ -1,6 +1,7 @@
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Clips;
 using HappyMix.Application.Abstractions.Events;
+using HappyMix.Application.Abstractions.Players;
 using HappyMix.Application.Abstractions.Profiles;
 using HappyMix.Application.Abstractions.Soundpad;
 using HappyMix.Application.Activity;
@@ -34,17 +35,66 @@ internal sealed partial class PreviewSeeder
 
     private const string Kyiv = "Europe/Kyiv";
 
+    /// <summary>This week's activity, last weeks' titles, birthdays and games members want to play. Added once a week, for Members and the leaderboard.</summary>
+    private async Task<bool> SeedWeekAsync(ulong[] people, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, TimeZoneInfo.FindSystemTimeZoneById(Kyiv)).Date);
+        var monday = today.AddDays(-(((int)today.DayOfWeek + 6) % 7));
+        var leaderboard = services.GetRequiredService<ILeaderboardStore>();
+        if ((await leaderboard.GameTimeAsync(people, monday, cancellationToken)).Count > 0)
+            return false;
+
+        var activity = services.GetRequiredService<IActivityStore>();
+        string[] played = ["Counter-Strike 2", "Dota 2", "Baldur's Gate 3", "Deep Rock Galactic"];
+        for (int person = 0; person < 9; person++)
+        {
+            var start = now.AddMinutes(-60 - person * 5 % 9 * 25);
+            await activity.AddVoiceAsync(Guild, people[person], PreviewWorld.CsVoice, start, now.AddMinutes(-5), cancellationToken);
+            for (int message = 0; message < 8 + person * 5 % 17; message++)
+                await activity.AddMessageAsync(Guild, people[person], PreviewWorld.GeneralChannel, now.AddMinutes(-message), cancellationToken);
+            await leaderboard.AddGameTimeAsync(people[person], played[person % played.Length], start, now.AddMinutes(-10), 0, cancellationToken);
+        }
+        (int WeeksAgo, LeaderboardKind Kind, int Person, string Value)[] titles =
+        [
+            (1, LeaderboardKind.Voice, 1, "68400"), (1, LeaderboardKind.Messages, 4, "412"), (1, LeaderboardKind.Games, 2, "93600"), (1, LeaderboardKind.DotaWinrate, 3, "64/25"),
+            (2, LeaderboardKind.Voice, 1, "57600"), (2, LeaderboardKind.Messages, 8, "388"), (2, LeaderboardKind.Games, 5, "79200")
+        ];
+        foreach (var (weeksAgo, kind, person, value) in titles)
+            await leaderboard.AwardAsync(new MemberTitle(Guild, people[person], kind.ToString(), monday.AddDays(-7 * weeksAgo), value, now), cancellationToken);
+
+        // Not Oleh's or Anna's: those are for trying the page.
+        var birthdays = services.GetRequiredService<IBirthdayStore>();
+        foreach (var (person, days) in new[] { (6, 2), (3, 0), (9, 19), (5, 74), (10, 160) })
+            if (await birthdays.GetAsync(people[person], cancellationToken) is null)
+                await birthdays.SaveAsync(new Birthday(people[person], today.AddDays(days).Month, today.AddDays(days).Day), cancellationToken);
+
+        var games = services.GetRequiredService<IPlayerGameStore>();
+        (string Name, string App, int[] Want, int[] Can, int[] Wont)[] lists =
+        [
+            ("Counter-Strike 2", "730", [2, 5, 7], [3, 6], [4]), ("Dota 2", "570", [3, 8], [2, 7, 9], [6]), ("Deep Rock Galactic", "548430", [4, 6, 9, 10], [2], []),
+            ("Baldur's Gate 3", "1086940", [6], [4, 10], []), ("Helldivers 2", "553850", [5, 7], [], [3, 8]), ("Stardew Valley", "413150", [], [4, 6], [])
+        ];
+        var saved = (await games.ListForAsync(people)).Select(game => (game.UserId, game.Key)).ToHashSet();
+        await games.SaveManyAsync(lists.SelectMany(game => Answers(game.Want, GamePreference.Want).Concat(Answers(game.Can, GamePreference.Can)).Concat(Answers(game.Wont, GamePreference.Wont))
+            .Select(answer => new PlayerGame(people[answer.Person], $"steam:{game.App}", game.Name, "steam", game.App, answer.Preference, false, null, null, now)))
+            .Where(game => !saved.Contains((game.UserId, game.Key))).ToArray());
+        return true;
+
+        static IEnumerable<(int Person, GamePreference Preference)> Answers(int[] who, GamePreference preference) => who.Select(person => (person, preference));
+    }
+
     /// <summary>
     /// What Home shows and what runs out with time. Every start adds it again when nothing waits for the sample admin's answer:
-    /// an invitation for this evening, two votes and a join request; free hours for tonight, this week's activity, clips, a
-    /// birthday and weekly titles.
+    /// an invitation for this evening, two votes and a join request; free hours for tonight and clips.
     /// </summary>
     private async Task<bool> SeedHomeAsync(ISender sender, Dictionary<string, Guid> groups, ulong[] people, DateTimeOffset now,
         CancellationToken cancellationToken)
     {
         var admin = new GroupActor(Guild, PreviewWorld.DefaultUser, true);
         var needs = (await sender.Send(new GetHomeNeedsQuery(admin), cancellationToken)).Value;
-        if (needs is null || needs.Invitations.Count + needs.Votes.Count + needs.JoinRequests.Count > 0)
+        // A new database has a few answers waiting already, but no clips.
+        bool waiting = needs is not null && needs.Invitations.Count + needs.Votes.Count + needs.JoinRequests.Count > 0;
+        if (needs is null || (waiting && await services.GetRequiredService<IClipStore>().ExistsAsync(Guild, "preview1", cancellationToken)))
             return false;
 
         var local = TimeZoneInfo.ConvertTime(now, TimeZoneInfo.FindSystemTimeZoneById(Kyiv));
@@ -64,24 +114,6 @@ internal sealed partial class PreviewSeeder
         var midnight = new DateTimeOffset(local.Date, local.Offset);
         foreach (var (person, from, to) in new[] { (1, 19, 23), (3, 20, 24), (5, 18, 22), (7, 20, 23) })
             await sender.Send(new SaveAvailabilityCommand(Guild, people[person], null, midnight.AddHours(from), midnight.AddHours(to)), cancellationToken);
-
-        // Since Monday: voice, messages and games, so the week's leaderboard isn't empty early in the week.
-        var activity = services.GetRequiredService<IActivityStore>();
-        var leaderboard = services.GetRequiredService<ILeaderboardStore>();
-        for (int person = 0; person < 6; person++)
-        {
-            var start = now.AddMinutes(-60 - person * 25);
-            await activity.AddVoiceAsync(Guild, people[person], PreviewWorld.CsVoice, start, now.AddMinutes(-5), cancellationToken);
-            for (int message = 0; message < 8 + person * 5 % 17; message++)
-                await activity.AddMessageAsync(Guild, people[person], PreviewWorld.GeneralChannel, now.AddMinutes(-message), cancellationToken);
-            await leaderboard.AddGameTimeAsync(people[person], person % 2 == 0 ? "Counter-Strike 2" : "Dota 2", start, now.AddMinutes(-10), 0, cancellationToken);
-        }
-        var monday = evening.AddDays(-(((int)evening.DayOfWeek + 6) % 7) - 7);
-        await leaderboard.AwardAsync(new MemberTitle(Guild, people[1], nameof(LeaderboardKind.Voice), monday, "68400", now), cancellationToken);
-        await leaderboard.AwardAsync(new MemberTitle(Guild, people[3], nameof(LeaderboardKind.DotaWinrate), monday, "64/25", now), cancellationToken);
-
-        var birthday = evening.AddDays(2);
-        await services.GetRequiredService<IBirthdayStore>().SaveAsync(new Birthday(people[6], birthday.Month, birthday.Day), cancellationToken);
 
         var clips = services.GetRequiredService<IClipStore>();
         (string Id, string Game, string Name, int Person, int Hours, int Seconds)[] made =

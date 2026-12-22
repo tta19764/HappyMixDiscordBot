@@ -1,8 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
-import { app, fits, signIn } from './helpers';
+import { app, fits, groupHref, signIn } from './helpers';
 
 const groups = `${app}/groups`;
-const dota = `${groups}/75dc5a01-1239-471b-8bcc-e860dc150bae`;
 const [oleh, ihor, nazar] = ['900000000000000101', '900000000000000102', '900000000000000103'];
 
 const hero = (name: string) => `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${name}.png`;
@@ -106,7 +105,7 @@ const withStats = (page: Page) =>
 test('stats show cards, a table and whole matches', async ({ page }) => {
   await signIn(page);
   await withStats(page);
-  await page.goto(`${dota}/stats`);
+  await page.goto(`${await groupHref(page, 'Dota squad')}/stats`);
   const main = page.getByRole('main');
   await expect(main.getByText('2 won, 1 lost')).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Top heroes' })).toHaveCount(2);
@@ -199,7 +198,7 @@ test('a group is made, set up and closed', async ({ page }) => {
 
 test('messages are chosen and kept', async ({ page }) => {
   await signIn(page);
-  await page.goto(`${dota}/notifications`);
+  await page.goto(`${await groupHref(page, 'Dota squad')}/notifications`);
   const votes = page.getByRole('switch', { name: /^New votes/ }).first();
   const before = await votes.isChecked();
   await shot(page, 'notifications');
@@ -217,7 +216,7 @@ test('messages are chosen and kept', async ({ page }) => {
 test('a title is added, watched with undo and removed', async ({ page }) => {
   await signIn(page);
   const title = `Test ${Date.now()}`;
-  await page.goto(`${groups}/264889cd-175f-4133-a907-a368060b442c/watchlist`);
+  await page.goto(`${await groupHref(page, 'Anime club')}/watchlist`);
   await page.getByRole('button', { name: 'Add a title' }).click();
   await page.getByRole('searchbox').fill(title);
   await page.getByRole('dialog').getByRole('button', { name: title }).last().click();
@@ -240,6 +239,7 @@ test('a title is added, watched with undo and removed', async ({ page }) => {
 
 test('each tab of a group opens', async ({ page }) => {
   await signIn(page);
+  const dota = await groupHref(page, 'Dota squad');
   for (const tab of ['', '/plan', '/members', '/games', '/notifications', '/settings']) {
     await page.goto(dota + tab);
     await expect(page.getByRole('heading', { level: 1, name: 'Dota squad' })).toBeVisible();

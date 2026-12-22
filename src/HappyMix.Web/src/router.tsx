@@ -15,7 +15,7 @@ import { LinksPage } from '@/admin/LinksPage';
 import { LogsPage } from '@/admin/LogsPage';
 import { MemberPage } from '@/admin/MemberPage';
 import { MembershipPage } from '@/admin/MembershipPage';
-import { MembersPage } from '@/settings/MembersPage';
+import { MembersPage as MemberChoicesPage } from '@/settings/MembersPage';
 import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
 import { ApiError } from './api/client';
@@ -32,6 +32,9 @@ import { EventPage } from './plan/EventPage';
 import { EventsPage } from './plan/EventsPage';
 import { NewEventPage, type NewEventStart } from './plan/NewEventPage';
 import { VotesPage } from './plan/VotesPage';
+import { LeaderboardPage, type LeaderboardSearch } from './server/LeaderboardPage';
+import { MembersPage } from './server/MembersPage';
+import { type Board, boards } from './server/ranking';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 
@@ -138,7 +141,7 @@ const group = createRoute({
 });
 const settings = createRoute({ getParentRoute: () => server, path: 'settings', component: SettingsPage });
 const sounds = createRoute({ getParentRoute: () => server, path: 'settings/sounds', component: SoundsPage });
-const members = createRoute({ getParentRoute: () => server, path: 'settings/members', component: MembersPage });
+const members = createRoute({ getParentRoute: () => server, path: 'settings/members', component: MemberChoicesPage });
 const member = createRoute({
   getParentRoute: () => server,
   path: 'settings/members/$memberId',
@@ -169,15 +172,37 @@ const person = createRoute({
   path: 'people/$memberId',
   component: () => {
     const { memberId } = person.useParams();
-    return <ProfilePage key={memberId} memberId={memberId} />;
+    // A name after /people is a tab of the page about everyone.
+    return /^\d+$/.test(memberId) ? <ProfilePage key={memberId} memberId={memberId} /> : <MembersPage tab={memberId} />;
   },
+});
+const everyone = createRoute({
+  getParentRoute: () => server,
+  path: 'people',
+  component: () => <MembersPage tab={undefined} />,
+});
+const leaderboard = createRoute({
+  getParentRoute: () => server,
+  path: 'leaderboard',
+  validateSearch: (search: Record<string, unknown>): LeaderboardSearch => ({
+    board: Object.hasOwn(boards, String(search.board)) ? (search.board as Board) : undefined,
+    period: search.period === 'all' ? 'all' : undefined,
+  }),
+  component: () => <LeaderboardPage {...leaderboard.useSearch()} />,
 });
 const me = createRoute({
   getParentRoute: () => server,
   path: 'me/{-$tab}',
   component: () => <MyProfilePage tab={me.useParams().tab} />,
 });
-const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
+const availability = createRoute({
+  getParentRoute: () => server,
+  path: 'availability',
+  validateSearch: (search: Record<string, unknown>): { view?: 'everyone' } => ({
+    view: search.view === 'everyone' ? 'everyone' : undefined,
+  }),
+  component: () => <AvailabilityPage view={availability.useSearch().view} />,
+});
 
 function Message({
   title,
@@ -253,6 +278,8 @@ export const createAppRouter = (queries: QueryClient) =>
         logs,
         developer,
         person,
+        everyone,
+        leaderboard,
         me,
       ]),
     ]),

@@ -1822,6 +1822,56 @@
   <data name="App_Prof_Week" xml:space="preserve"><value>Цього тижня</value></data>
   <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} з {1}</value></data>
   <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Уся таблиця лідерів</value></data>
+  <data name="App_Ppl_Lead" xml:space="preserve"><value>Хто тут є, що вони роблять зараз, у що хочуть пограти й чий день народження наступний.</value></data>
+  <data name="App_Ppl_WhoIsFree" xml:space="preserve"><value>Хто вільний</value></data>
+  <data name="App_Ppl_Everyone" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Ppl_Games" xml:space="preserve"><value>У що хочемо пограти</value></data>
+  <data name="App_Ppl_Birthdays" xml:space="preserve"><value>Дні народження</value></data>
+  <data name="App_Ppl_Find" xml:space="preserve"><value>Знайти учасника</value></data>
+  <data name="App_Ppl_NobodyFound" xml:space="preserve"><value>Нікого не знайдено</value></data>
+  <data name="App_Ppl_Show_all" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Ppl_Show_regulars" xml:space="preserve"><value>Постійні</value></data>
+  <data name="App_Ppl_Show_online" xml:space="preserve"><value>У мережі</value></data>
+  <data name="App_Ppl_Show_playing" xml:space="preserve"><value>Грають</value></data>
+  <data name="App_Ppl_Show_voice" xml:space="preserve"><value>У голосових</value></data>
+  <data name="App_Ppl_Presence_online" xml:space="preserve"><value>У мережі</value></data>
+  <data name="App_Ppl_Presence_away" xml:space="preserve"><value>Відійшли</value></data>
+  <data name="App_Ppl_Presence_busy" xml:space="preserve"><value>Не турбувати</value></data>
+  <data name="App_Ppl_Presence_offline" xml:space="preserve"><value>Не в мережі</value></data>
+  <data name="App_Ppl_NeverInVoice" xml:space="preserve"><value>Ще не було в голосових</value></data>
+  <data name="App_Ppl_Wanted" xml:space="preserve"><value>Хтось хоче пограти</value></data>
+  <data name="App_Ppl_AllGames" xml:space="preserve"><value>Усі ігри</value></data>
+  <data name="App_Ppl_MyGames" xml:space="preserve"><value>Мої відповіді</value></data>
+  <data name="App_Ppl_FindGame" xml:space="preserve"><value>Знайти гру</value></data>
+  <data name="App_Ppl_NoGames" xml:space="preserve"><value>Ігор не знайдено</value></data>
+  <data name="App_Ppl_NoGamesBody" xml:space="preserve"><value>Учасники додають ігри на сторінці «Мої ігри».</value></data>
+  <data name="App_Ppl_FirstOf" xml:space="preserve"><value>Показано {0} найбажаніших із {1}. Інші можна знайти пошуком.</value></data>
+  <data name="App_Ppl_BirthdaysLead" xml:space="preserve"><value>Найближчі – першими. Усі бачать лише день і місяць.</value></data>
+  <data name="App_Ppl_MyBirthday" xml:space="preserve"><value>Змінити мій день народження</value></data>
+  <data name="App_Ppl_NoBirthdays" xml:space="preserve"><value>Ще ніхто не додав день народження</value></data>
+  <data name="App_Rank_Lead" xml:space="preserve"><value>Хто найактивніший на сервері. Боти й тимчасові учасники не рахуються.</value></data>
+  <data name="App_Rank_WeekHint" xml:space="preserve"><value>{0} – {1}. Лідери отримають титули в неділю після {2}.</value></data>
+  <data name="App_Rank_AllHint" xml:space="preserve"><value>Титул ваш, доки ви перші.</value></data>
+  <data name="App_Rank_RegularsOnly" xml:space="preserve"><value>Тут змагаються лише постійні учасники сервера.</value></data>
+  <data name="App_Rank_Leaders" xml:space="preserve"><value>Лідери</value></data>
+  <data name="App_Rank_Nobody" xml:space="preserve"><value>Поки нікого</value></data>
+  <data name="App_Rank_NotYou" xml:space="preserve"><value>Вас поки немає в цьому списку</value></data>
+  <data name="App_Rank_Empty" xml:space="preserve"><value>Тут ще ніхто не має результату.</value></data>
+  <data name="App_Rank_VoiceNote" xml:space="preserve"><value>Рахується лише час з увімкненим мікрофоном.</value></data>
+  <data name="App_Rank_GamesNote" xml:space="preserve"><value>Час рахується лише тим, хто показує, у що грає.</value></data>
+  <data name="App_Rank_DotaNote_one" xml:space="preserve"><value>Рахуються лише ті, хто показує статистику й має щонайменше {0} матч.</value></data>
+  <data name="App_Rank_DotaNote_few" xml:space="preserve"><value>Рахуються лише ті, хто показує статистику й має щонайменше {0} матчі.</value></data>
+  <data name="App_Rank_DotaNote_many" xml:space="preserve"><value>Рахуються лише ті, хто показує статистику й має щонайменше {0} матчів.</value></data>
+  <data name="App_Rank_DotaNote_other" xml:space="preserve"><value>Рахуються лише ті, хто показує статистику й має щонайменше {0} матчу.</value></data>
+  <data name="App_Rank_TopGames" xml:space="preserve"><value>Найпопулярніші ігри</value></data>
+  <data name="App_Rank_TopGamesNote" xml:space="preserve"><value>Час усіх разом, зі Steam і Discord. Без тих, хто не показує, у що грає.</value></data>
+  <data name="App_Rank_Players_one" xml:space="preserve"><value>{0} гравець</value></data>
+  <data name="App_Rank_Players_few" xml:space="preserve"><value>{0} гравці</value></data>
+  <data name="App_Rank_Players_many" xml:space="preserve"><value>{0} гравців</value></data>
+  <data name="App_Rank_Players_other" xml:space="preserve"><value>{0} гравця</value></data>
+  <data name="App_Rank_Winners" xml:space="preserve"><value>Титули минулих тижнів</value></data>
+  <data name="App_Rank_WeekOf" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="App_Ppl_NoGamesYet" xml:space="preserve"><value>Тут ще немає ігор</value></data>
   <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>

@@ -5,13 +5,14 @@
     Uses the Preview environment: an in-process fake Discord server and PandaScore, its own database
     (src/HappyMix.Bot/data/preview.db) and no Discord sign-in. Nothing is sent to Discord or production.
     The new dashboard (src/HappyMix.Web) is at /app when Node is installed; "npm run dev" there reloads it while you edit.
-    -Reset starts from fresh sample data; -NoBuild skips the builds.
+    -Reset starts from fresh sample data; -NoBuild skips the builds. -Database names another database next to it: the
+    browser tests use their own, so they never touch yours.
 #>
-param([switch]$Reset, [switch]$NoBuild, [int]$Port = 5190)
+param([switch]$Reset, [switch]$NoBuild, [int]$Port = 5190, [string]$Database = 'preview')
 
 $ErrorActionPreference = 'Stop'
 $bot = Join-Path (Split-Path $PSScriptRoot -Parent) 'src/HappyMix.Bot'
-if ($Reset) { Remove-Item (Join-Path $bot 'data/preview.db*') -ErrorAction SilentlyContinue }
+if ($Reset) { Remove-Item (Join-Path $bot "data/$Database.db*") -ErrorAction SilentlyContinue }
 if (-not $NoBuild) {
     dotnet build $bot -c Debug
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -28,6 +29,7 @@ if (-not $NoBuild) {
 Remove-Item Env:Discord__Token, Env:PandaScore__Token, Env:Dashboard__ClientSecret -ErrorAction SilentlyContinue
 $env:DOTNET_ENVIRONMENT = 'Preview'
 $env:ASPNETCORE_ENVIRONMENT = 'Preview'
+$env:Storage__DatabasePath = "data/$Database.db"
 $env:ASPNETCORE_URLS = "http://localhost:$Port"
 # The sample admin (Oleh Kovalenko) is a bot owner, so the developer page can be tried.
 $env:Dashboard__OwnerIds__0 = '900000000000000101'
