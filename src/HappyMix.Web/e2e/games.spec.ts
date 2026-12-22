@@ -64,7 +64,8 @@ test('what one plays can be hidden and shown again', async ({ page }) => {
   const main = page.getByRole('main');
   await expect(main.getByText('Time in games')).toBeVisible();
   const show = main.getByRole('switch', { name: /Show what I play/ });
-  await show.click();
+  // Each change is waited for: the answer to the first one could pass for the second's.
+  await saved(page, '/me/play', () => show.click());
   await expect(show).not.toBeChecked();
   await expect(main.getByRole('switch', { name: /From Steam/ })).toBeDisabled();
   await saved(page, '/me/play', () => show.click());
