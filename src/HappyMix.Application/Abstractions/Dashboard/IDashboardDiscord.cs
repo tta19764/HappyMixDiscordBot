@@ -23,6 +23,8 @@ public sealed record VoiceRoom(ulong Id, string Name, IReadOnlyList<ulong> Membe
 /// <summary>A text channel by name.</summary>
 public sealed record TextChannel(ulong Id, string Name);
 
+public sealed record VisibleChannel(ulong Id, string Name, bool Voice);
+
 /// <summary>What the bot posts in a group's channel.</summary>
 /// <param name="ReminderMinutes">Before a confirmed event; zero for no reminders, null for the server's usual time.</param>
 /// <param name="Updates">An event is planned, confirmed or cancelled.</param>
@@ -67,6 +69,9 @@ public interface IDashboardDiscord
 
     /// <summary>Voice channels with people in them that <paramref name="viewerId"/> can see, in Discord's order.</summary>
     Task<IReadOnlyList<VoiceRoom>> VoiceRoomsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
+
+    /// <summary>Every channel that <paramref name="viewerId"/> can see.</summary>
+    Task<IReadOnlyList<VisibleChannel>> ChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);
 
     /// <summary>Text channels whose clips the person may see; null means all of them (administrators).</summary>
     Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default);

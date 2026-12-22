@@ -20,7 +20,7 @@ import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { useGroupChange } from './parts';
 
-const statuses: Record<WatchStatus, TextKey> = {
+export const statuses: Record<WatchStatus, TextKey> = {
   watching: 'Watch_Watching',
   planned: 'Watch_Planned',
   watched: 'Watch_Watched',
@@ -47,16 +47,27 @@ export function nextStep(title: Pick<WatchTitle, 'status' | 'kind' | 'episode' |
   return season && last && title.episode >= season.episodes ? 'last' : 'episode';
 }
 
-export function WatchlistTab({ group }: { group: Group }) {
+/** A group's list, or one's own: that one says for each title what is known about it elsewhere. */
+type Notes = (title: WatchTitle) => string | undefined;
+
+export function WatchlistTab({ group, notes }: { group: Pick<Group, 'id'>; notes?: Notes }) {
   const { queries } = useServer();
   return (
     <Loaded query={useQuery(queries.watchlist(group.id))} skeleton="h-96">
-      {(list) => <Watchlist group={group} list={list} />}
+      {(list) => <Watchlist group={group} list={list} notes={notes} />}
     </Loaded>
   );
 }
 
-function Watchlist({ group, list }: { group: Group; list: GroupWatchlist }) {
+function Watchlist({
+  group,
+  list,
+  notes,
+}: {
+  group: Pick<Group, 'id'>;
+  list: GroupWatchlist;
+  notes: Notes | undefined;
+}) {
   const t = useText();
   const of = (status: WatchStatus) => list.titles.filter((title) => title.status === status);
   const [view, setView] = useState<WatchStatus | 'all'>(
@@ -84,12 +95,12 @@ function Watchlist({ group, list }: { group: Group; list: GroupWatchlist }) {
         )}
       </div>
       {shown.length === 0 ? (
-        <Empty title={t('Watch_NoneTitle')} body={t('Watch_NoneBody')} />
+        <Empty title={t('Watch_NoneTitle')} body={t(notes ? 'Prof_WatchNone' : 'Watch_NoneBody')} />
       ) : (
         <ul className="grid gap-4 md:grid-cols-[repeat(auto-fill,minmax(20rem,1fr))]">
           {shown.map((title) => (
             <li key={title.id} className="page-in flex min-w-0">
-              <Title group={group} title={title} canManage={list.canManage} />
+              <Title group={group} title={title} canManage={list.canManage} notes={notes} />
             </li>
           ))}
         </ul>
@@ -105,7 +116,17 @@ function Watchlist({ group, list }: { group: Group; list: GroupWatchlist }) {
   );
 }
 
-function Title({ group, title, canManage }: { group: Group; title: WatchTitle; canManage: boolean }) {
+function Title({
+  group,
+  title,
+  canManage,
+  notes,
+}: {
+  group: Pick<Group, 'id'>;
+  title: WatchTitle;
+  canManage: boolean;
+  notes: Notes | undefined;
+}) {
   const t = useText();
   const { server, person } = useServer();
   const [editing, setEditing] = useState(false);
@@ -177,7 +198,9 @@ function Title({ group, title, canManage }: { group: Group; title: WatchTitle; c
           {title.status !== 'watching' && title.summary && (
             <p className="mt-2 line-clamp-3 text-small text-text-muted">{title.summary}</p>
           )}
-          <p className="mt-2 text-caption text-text-subtle">{t('Watch_AddedBy', person(title.addedBy).name)}</p>
+          <p className="mt-2 text-caption text-text-subtle empty:hidden">
+            {notes ? notes(title) : t('Watch_AddedBy', person(title.addedBy).name)}
+          </p>
         </div>
         {canManage && (
           <IconButton
@@ -214,7 +237,7 @@ function EditTitle({
   open,
   close,
 }: {
-  group: Group;
+  group: Pick<Group, 'id'>;
   title: WatchTitle;
   open: boolean;
   close: () => void;
@@ -227,7 +250,7 @@ function EditTitle({
   );
 }
 
-function EditForm({ group, title, close }: { group: Group; title: WatchTitle; close: () => void }) {
+function EditForm({ group, title, close }: { group: Pick<Group, 'id'>; title: WatchTitle; close: () => void }) {
   const t = useText();
   const { server } = useServer();
   const [status, setStatus] = useState(title.status);
@@ -375,7 +398,7 @@ function AddTitle({
   close,
   onAdded,
 }: {
-  group: Group;
+  group: Pick<Group, 'id'>;
   films: boolean;
   open: boolean;
   close: () => void;

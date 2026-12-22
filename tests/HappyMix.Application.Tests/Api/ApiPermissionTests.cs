@@ -19,7 +19,7 @@ public sealed class ApiPermissionTests
         "", "people", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice", "groups", "members/1/card"
+        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -32,6 +32,9 @@ public sealed class ApiPermissionTests
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
+
+    /// <summary>Asks about an account that isn't linked.</summary>
+    private const string UnlinkPreview = "me/accounts/1/unlink";
 
     /// <summary>For the bot's owners only, administrators or not.</summary>
     private static readonly string[] OwnerReads = ["bot/settings", "bot/jobs", "bot/queues", "bot/limits"];
@@ -47,6 +50,14 @@ public sealed class ApiPermissionTests
     [
         (HttpMethod.Put, "pins", Array.Empty<object>(), false),
         (HttpMethod.Post, "notices/read", null, false),
+        (HttpMethod.Put, "me/birthday", new { month = 2, day = 30 }, false),
+        (HttpMethod.Delete, "me/birthday", null, false),
+        (HttpMethod.Put, "me/birthday-alerts", new { days = new[] { 1 } }, false),
+        (HttpMethod.Put, "me/episode-notices", new { mode = "off" }, false),
+        (HttpMethod.Put, "me/stats", new { shares = false }, false),
+        (HttpMethod.Post, "me/accounts/requests", null, false),
+        (HttpMethod.Delete, $"me/accounts/requests/{Guid.Empty}", null, false),
+        (HttpMethod.Delete, "me/accounts/1", null, false),
         (HttpMethod.Put, "card/picture", null, false),
         (HttpMethod.Delete, "card/picture", null, false),
         (HttpMethod.Put, "card", new { hidden = new[] { "voice" } }, false),
@@ -145,7 +156,7 @@ public sealed class ApiPermissionTests
         var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
             .Where(type => type.Name != "SessionController")
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
-        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length + OwnerReads.Length + OwnerWrites.Length + List(LinkPreview).Length);
+        Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length + OwnerReads.Length + OwnerWrites.Length + List(LinkPreview, UnlinkPreview).Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));
     }
 
@@ -154,7 +165,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(null);
-        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview).Append(UnlinkPreview).Select(Url).Append("/api/v1/session").Append("/api/v1/servers"))
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync(path)).StatusCode);
         foreach (var (method, path, body, _) in Writes)
             Assert.Equal(HttpStatusCode.Unauthorized, (await SendAsync(client, method, path, body)).StatusCode);
@@ -165,7 +176,7 @@ public sealed class ApiPermissionTests
     {
         await using var fixture = await CreateAsync();
         var client = await fixture.SignInAsync(Outsider);
-        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview))
+        foreach (string path in Reads.Concat(ReadsOfOne).Concat(AdminReads).Concat(OwnerReads).Append(LinkPreview).Append(UnlinkPreview))
         {
             var response = await client.GetAsync(Url(path));
             Assert.Equal((path, HttpStatusCode.Forbidden), (path, response.StatusCode));

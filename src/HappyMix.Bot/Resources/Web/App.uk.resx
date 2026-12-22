@@ -1732,6 +1732,97 @@
   <data name="App_Set_BackgroundHint" xml:space="preserve"><value>Широкий. Він угорі сторінки й картки групи. Без нього показуємо головне зображення.</value></data>
   <data name="App_Set_OnCard" xml:space="preserve"><value>На картці групи</value></data>
   <data name="App_Card_PictureHint" xml:space="preserve"><value>Ваше зображення вгорі. Без нього буде колір, вибраний нижче.</value></data>
+  <data name="App_Prof_About" xml:space="preserve"><value>Про мене</value></data>
+  <data name="App_Prof_Watchlist" xml:space="preserve"><value>Мій список перегляду</value></data>
+  <data name="App_Prof_Accounts" xml:space="preserve"><value>Мої акаунти</value></data>
+  <data name="App_Prof_Edit" xml:space="preserve"><value>Змінити вигляд</value></data>
+  <data name="App_Prof_Hidden" xml:space="preserve"><value>Інші не бачать: {0}.</value></data>
+  <data name="App_Prof_Now" xml:space="preserve"><value>Зараз</value></data>
+  <data name="App_Prof_Ranks" xml:space="preserve"><value>Ранги в іграх</value></data>
+  <data name="App_Prof_Games" xml:space="preserve"><value>Мої ігри</value></data>
+  <data name="App_Prof_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не привʼязано. Привʼяжіть його в «Моїх іграх», щоб додати бібліотеку й показувати ранги.</value></data>
+  <data name="App_Prof_ShareStats" xml:space="preserve"><value>Показувати мою статистику</value></data>
+  <data name="App_Prof_ShareStatsHint" xml:space="preserve"><value>Ваші групи бачать ваші ранги й матчі.</value></data>
+  <data name="App_Prof_StatsOn" xml:space="preserve"><value>Тепер ваші групи бачать вашу статистику.</value></data>
+  <data name="App_Prof_StatsOff" xml:space="preserve"><value>Вашу статистику більше не видно.</value></data>
+  <data name="App_Prof_StatsAsk" xml:space="preserve"><value>Більше не показувати статистику?</value></data>
+  <data name="App_Prof_StatsBody" xml:space="preserve"><value>Збережену статистику й матчі буде видалено. Пізніше можна ввімкнути знову, тоді їх буде прочитано заново.</value></data>
+  <data name="App_Prof_GamesCount" xml:space="preserve"><value>Хочете пограти: {0} з {1}</value></data>
+  <data name="App_Prof_HoursHint" xml:space="preserve"><value>Ваші години й тихий час</value></data>
+  <data name="App_Prof_Activity" xml:space="preserve"><value>Моя активність</value></data>
+  <data name="App_Prof_Place" xml:space="preserve"><value>{0} місце на сервері</value></data>
+  <data name="App_Prof_OfVoice" xml:space="preserve"><value>{0} часу в голосових</value></data>
+  <data name="App_Prof_Channels" xml:space="preserve"><value>Де я найчастіше</value></data>
+  <data name="App_Prof_OnlyYou" xml:space="preserve"><value>Цю частину бачите лише ви.</value></data>
+  <data name="App_Prof_WatchLead" xml:space="preserve"><value>Ваш власний список. Він однаковий на всіх серверах, і бачите його лише ви.</value></data>
+  <data name="App_Prof_WatchNone" xml:space="preserve"><value>Додайте серіал, фільм чи аніме, які дивитеся або плануєте.</value></data>
+  <data name="App_Prof_At" xml:space="preserve"><value>сезон {0}, серія {1}</value></data>
+  <data name="App_Prof_GroupsWatch" xml:space="preserve"><value>Ваші групи також дивляться</value></data>
+  <data name="App_Prof_EpisodesHow" xml:space="preserve"><value>Як повідомляти</value></data>
+  <data name="App_Prof_EpisodesHint" xml:space="preserve"><value>Лише для того, за чим не стежить жодна з ваших груп.</value></data>
+  <data name="App_Prof_Episodes_bell" xml:space="preserve"><value>У дзвіночку на цьому сайті</value></data>
+  <data name="App_Prof_Episodes_dmAndBell" xml:space="preserve"><value>У дзвіночку й особистим повідомленням у Discord</value></data>
+  <data name="App_Prof_Episodes_off" xml:space="preserve"><value>Не повідомляти</value></data>
+  <data name="App_Bday_Mine" xml:space="preserve"><value>Мій день народження</value></data>
+  <data name="App_Bday_None" xml:space="preserve"><value>День народження не вказано. Додайте його, і вас зможуть привітати.</value></data>
+  <data name="App_Bday_Add" xml:space="preserve"><value>Додати день народження</value></data>
+  <data name="App_Bday_Today" xml:space="preserve"><value>Сьогодні</value></data>
+  <data name="App_Bday_Tomorrow" xml:space="preserve"><value>Завтра</value></data>
+  <data name="App_Bday_In_one" xml:space="preserve"><value>через {0} день</value></data>
+  <data name="App_Bday_In_few" xml:space="preserve"><value>через {0} дні</value></data>
+  <data name="App_Bday_In_many" xml:space="preserve"><value>через {0} днів</value></data>
+  <data name="App_Bday_In_other" xml:space="preserve"><value>через {0} дня</value></data>
+  <data name="App_Bday_Day" xml:space="preserve"><value>День</value></data>
+  <data name="App_Bday_Month" xml:space="preserve"><value>Місяць</value></data>
+  <data name="App_Bday_Year" xml:space="preserve"><value>Рік (за бажанням)</value></data>
+  <data name="App_Bday_Hint" xml:space="preserve"><value>День і місяць бачать усі. Рік бачите лише ви.</value></data>
+  <data name="App_Bday_Saved" xml:space="preserve"><value>День народження збережено.</value></data>
+  <data name="App_Bday_Removed" xml:space="preserve"><value>День народження прибрано.</value></data>
+  <data name="App_Bday_Alerts" xml:space="preserve"><value>Повідомляти про дні народження інших</value></data>
+  <data name="App_Bday_AlertsHint" xml:space="preserve"><value>Особисте повідомлення в Discord на кожен вибраний час. Нічого не вибрано – жодних повідомлень.</value></data>
+  <data name="App_Bday_OnDay" xml:space="preserve"><value>У сам день</value></data>
+  <data name="App_Bday_Before_one" xml:space="preserve"><value>За {0} день</value></data>
+  <data name="App_Bday_Before_few" xml:space="preserve"><value>За {0} дні</value></data>
+  <data name="App_Bday_Before_many" xml:space="preserve"><value>За {0} днів</value></data>
+  <data name="App_Bday_Before_other" xml:space="preserve"><value>За {0} дня</value></data>
+  <data name="App_Bday_Own" xml:space="preserve"><value>Інша кількість днів до</value></data>
+  <data name="App_Acc_You" xml:space="preserve"><value>Ви</value></data>
+  <data name="App_Acc_None" xml:space="preserve"><value>Інших акаунтів не привʼязано.</value></data>
+  <data name="App_Acc_New" xml:space="preserve"><value>Привʼязати ще один акаунт</value></data>
+  <data name="App_Acc_FromMain" xml:space="preserve"><value>Нові посилання створює ваш основний акаунт, {0}.</value></data>
+  <data name="App_Acc_Step1" xml:space="preserve"><value>Створіть посилання тут.</value></data>
+  <data name="App_Acc_Step2" xml:space="preserve"><value>Відкрийте його, увійшовши в Discord з іншого акаунта. Найзручніше в приватному вікні.</value></data>
+  <data name="App_Acc_Step3" xml:space="preserve"><value>Перегляньте там, що зміниться, і погодьтеся.</value></data>
+  <data name="App_Acc_Create" xml:space="preserve"><value>Створити посилання</value></data>
+  <data name="App_Acc_Address" xml:space="preserve"><value>Посилання для іншого акаунта</value></data>
+  <data name="App_Acc_Once" xml:space="preserve"><value>Це посилання показано лише раз. Нікому його не давайте: хто його відкриє й погодиться, стане вашим іншим акаунтом.</value></data>
+  <data name="App_Acc_Open" xml:space="preserve"><value>Посилання, що чекають на відповідь</value></data>
+  <data name="App_Acc_Made" xml:space="preserve"><value>Створено {0}</value></data>
+  <data name="App_Acc_Until" xml:space="preserve"><value>Діє один раз, до {0}</value></data>
+  <data name="App_Acc_Revoke" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="App_Acc_Revoked" xml:space="preserve"><value>Посилання більше не діє.</value></data>
+  <data name="App_Acc_Effects" xml:space="preserve"><value>Що дає привʼязка</value></data>
+  <data name="App_Acc_Effect1" xml:space="preserve"><value>Групи, запрошення й організаторство спільні та рахуються один раз.</value></data>
+  <data name="App_Acc_Effect2" xml:space="preserve"><value>Ваші години – один розклад. Зміна з будь-якого акаунта змінює його для обох.</value></data>
+  <data name="App_Acc_Effect3" xml:space="preserve"><value>Ролі груп у Discord отримує кожен привʼязаний акаунт.</value></data>
+  <data name="App_Acc_Effect4" xml:space="preserve"><value>Дозволи Discord ніколи не спільні: вони залежать від акаунта, з якого ви увійшли.</value></data>
+  <data name="App_Acc_Effect5" xml:space="preserve"><value>Це діє лише на цьому сервері.</value></data>
+  <data name="App_Acc_Unlink" xml:space="preserve"><value>Відвʼязати</value></data>
+  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Відвʼязати {0}?</value></data>
+  <data name="App_Acc_Unlinked" xml:space="preserve"><value>Акаунти знову окремі.</value></data>
+  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Відвʼязано, але Discord не оновив ролі груп.</value></data>
+  <data name="App_Acc_Keeps" xml:space="preserve"><value>{0} залишається в групах</value></data>
+  <data name="App_Acc_Loses" xml:space="preserve"><value>{0} втрачає групи</value></data>
+  <data name="App_Acc_Organizes" xml:space="preserve"><value>{0} і далі організовує</value></data>
+  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} зберігає спільні години. {1} повертає години, що були до привʼязки.</value></data>
+  <data name="App_Prof_Board_voice" xml:space="preserve"><value>Голос</value></data>
+  <data name="App_Prof_Board_messages" xml:space="preserve"><value>Повідомлення</value></data>
+  <data name="App_Prof_Board_games" xml:space="preserve"><value>Ігри</value></data>
+  <data name="App_Prof_Board_dotaWinrate" xml:space="preserve"><value>Перемоги в Dota 2</value></data>
+  <data name="App_Prof_Week" xml:space="preserve"><value>Цього тижня</value></data>
+  <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} з {1}</value></data>
+  <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Уся таблиця лідерів</value></data>
+  <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Виберіть від 0 до 365 днів до дати.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>Ці години не підходять. Перевірте, що кожен проміжок закінчується після початку.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Виберіть дату від сьогодні й не далі ніж на пів року вперед.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>На головній немає такого блоку. Оновіть сторінку й спробуйте ще раз.</value></data>

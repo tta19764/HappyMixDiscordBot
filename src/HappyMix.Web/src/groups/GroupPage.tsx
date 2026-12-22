@@ -163,8 +163,8 @@ function Sharing({ group, open, close }: { group: Group; open: boolean; close: (
       </div>
       <p className="mt-4 text-small text-text-muted">
         {t('Grp_ShareAccounts')}{' '}
-        <AppLink href={`/links/${server.id}`} className="underline underline-offset-3 hover:text-text">
-          {t('Page_Accounts')}
+        <AppLink href={`/games/${server.id}`} className="underline underline-offset-3 hover:text-text">
+          {t('Games_Title')}
         </AppLink>
       </p>
     </Sheet>

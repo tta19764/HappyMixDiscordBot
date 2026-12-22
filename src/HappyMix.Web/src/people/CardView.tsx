@@ -27,8 +27,6 @@ export function CardView({ card, still, cover }: { card: MemberCard; still?: boo
   const { name, avatarUrl } = person(card.userId);
   const ranks = (['dota', 'cs2', 'lol'] as const).filter((game) => card[game]);
   const picture = cardPicture(server.id, card);
-  const { free, game, voice } = card;
-  const at = free?.at == null ? '' : format.minutes(Math.round(free.at * 60));
   return (
     <>
       <div
@@ -45,57 +43,8 @@ export function CardView({ card, still, cover }: { card: MemberCard; still?: boo
         />
         <p className="mt-2 text-heading font-semibold wrap-anywhere">{name}</p>
         {card.about && <p className="mt-0.5 text-small text-text-muted wrap-anywhere">{card.about}</p>}
-        {(card.administrator || card.tier !== 'member' || card.titles.length > 0) && (
-          <ul className="mt-2.5 flex flex-wrap gap-1.5">
-            {card.administrator && (
-              <li>
-                <Badge tone="info">{t('Card_Admin')}</Badge>
-              </li>
-            )}
-            {card.tier !== 'member' && (
-              <li>
-                <Badge>{t(card.tier === 'regular' ? 'Card_Regular' : 'Card_Temporary')}</Badge>
-              </li>
-            )}
-            {card.titles.map((title) => (
-              <li key={`${title.kind}-${title.allTime}`}>
-                <Badge tone="warn">
-                  {t(`Title_${titleKeys[title.kind]}_${title.allTime ? 'all' : 'week'}` as TextKey)}
-                  {title.times > 1 && ` ×${title.times}`}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ul className="mt-3 space-y-2.5 border-t border-border pt-3 text-small empty:hidden">
-          {free && (
-            <Line
-              icon="availability"
-              good={free.state === 'now'}
-              note={
-                free.state === 'now'
-                  ? at
-                    ? t('Card_Until', at)
-                    : t('Card_RestOfDay')
-                  : free.state === 'later' && t(free.tomorrow ? 'Card_FromTomorrow' : 'Card_FromToday', at)
-              }
-            >
-              {t(free.state === 'now' ? 'Card_FreeNow' : free.state === 'later' ? 'Card_FreeLater' : 'Card_NotToday')}
-            </Line>
-          )}
-          {game && (
-            <Line icon="games" good note={format.duration(game.since)}>
-              {t('Card_Playing', game.name)}
-            </Line>
-          )}
-          {voice && (
-            <Line icon="voice" good={!!voice.room}>
-              {voice.room
-                ? t('Card_InVoice', voice.room)
-                : voice.last && t('Card_LastInVoice', format.ago(voice.last).toLocaleLowerCase())}
-            </Line>
-          )}
-        </ul>
+        <Badges card={card} className="mt-2.5" />
+        <NowLines card={card} className="mt-3 border-t border-border pt-3" />
         {ranks.length > 0 && (
           <ul className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] gap-2 border-t border-border pt-3">
             {ranks.map((item) => {
@@ -157,6 +106,73 @@ export function CardView({ card, still, cover }: { card: MemberCard; still?: boo
         )}
       </div>
     </>
+  );
+}
+
+/** Administrator, regular, and the titles held now. */
+export function Badges({ card, className }: { card: MemberCard; className?: string }) {
+  const t = useText();
+  if (!card.administrator && card.tier === 'member' && card.titles.length === 0) return null;
+  return (
+    <ul className={cn('flex flex-wrap gap-1.5', className)}>
+      {card.administrator && (
+        <li>
+          <Badge tone="info">{t('Card_Admin')}</Badge>
+        </li>
+      )}
+      {card.tier !== 'member' && (
+        <li>
+          <Badge>{t(card.tier === 'regular' ? 'Card_Regular' : 'Card_Temporary')}</Badge>
+        </li>
+      )}
+      {card.titles.map((title) => (
+        <li key={`${title.kind}-${title.allTime}`}>
+          <Badge tone="warn">
+            {t(`Title_${titleKeys[title.kind]}_${title.allTime ? 'all' : 'week'}` as TextKey)}
+            {title.times > 1 && ` ×${title.times}`}
+          </Badge>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Free time, the game and the voice channel. */
+export function NowLines({ card, className }: { card: MemberCard; className?: string }) {
+  const t = useText();
+  const { format } = useServer();
+  const { free, game, voice } = card;
+  const at = free?.at == null ? '' : format.minutes(Math.round(free.at * 60));
+  return (
+    <ul className={cn('space-y-2.5 text-small empty:hidden', className)}>
+      {free && (
+        <Line
+          icon="availability"
+          good={free.state === 'now'}
+          note={
+            free.state === 'now'
+              ? at
+                ? t('Card_Until', at)
+                : t('Card_RestOfDay')
+              : free.state === 'later' && t(free.tomorrow ? 'Card_FromTomorrow' : 'Card_FromToday', at)
+          }
+        >
+          {t(free.state === 'now' ? 'Card_FreeNow' : free.state === 'later' ? 'Card_FreeLater' : 'Card_NotToday')}
+        </Line>
+      )}
+      {game && (
+        <Line icon="games" good note={format.duration(game.since)}>
+          {t('Card_Playing', game.name)}
+        </Line>
+      )}
+      {voice && (
+        <Line icon="voice" good={!!voice.room}>
+          {voice.room
+            ? t('Card_InVoice', voice.room)
+            : voice.last && t('Card_LastInVoice', format.ago(voice.last).toLocaleLowerCase())}
+        </Line>
+      )}
+    </ul>
   );
 }
 

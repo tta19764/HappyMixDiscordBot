@@ -10,7 +10,7 @@ test('a name opens the mini profile', async ({ page }) => {
   await page.getByRole('main').getByRole('listitem').getByRole('button', { name: 'Ihor' }).first().click();
   await expect(card.getByRole('link', { name: 'Profile' })).toHaveAttribute(
     'href',
-    new RegExp(`^/members/${server}/\\d+$`),
+    new RegExp(`^/app/servers/${server}/people/\\d+$`),
   );
   await expect(card.getByText('Groups you share')).toBeVisible();
   expect(await fits(page)).toBe(true);

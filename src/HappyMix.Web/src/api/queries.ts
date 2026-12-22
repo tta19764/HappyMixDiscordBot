@@ -121,6 +121,29 @@ export const serverQueries = (guildId: string) => {
         queryFn: async () => (await api.getMemberCard({ path: { ...path, memberId }, throwOnError: true })).data,
         staleTime: 15 * seconds,
       }),
+    profile: (memberId: string) =>
+      queryOptions({
+        queryKey: [...key, 'profiles', memberId],
+        queryFn: async () => (await api.getMemberProfile({ path: { ...path, memberId }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    myActivity: (days?: number) =>
+      queryOptions({
+        queryKey: [...key, 'my-activity', days ?? 'all'],
+        queryFn: async () => (await api.getMyActivity({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        placeholderData: (before) => before,
+      }),
+    myAccounts: queryOptions({
+      queryKey: [...key, 'my-accounts', 'list'],
+      queryFn: async () => (await api.getMyAccounts({ path, throwOnError: true })).data,
+    }),
+    unlinkPreview: (accountId: string) =>
+      queryOptions({
+        queryKey: [...key, 'my-accounts', 'unlink', accountId],
+        queryFn: async () => (await api.previewUnlink({ path: { ...path, accountId }, throwOnError: true })).data,
+        retry: false,
+      }),
     navigation: queryOptions({
       queryKey: [...key, 'navigation'],
       queryFn: async () => (await api.getNavigation({ path, throwOnError: true })).data,

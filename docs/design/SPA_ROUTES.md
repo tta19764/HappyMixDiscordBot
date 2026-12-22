@@ -1,6 +1,6 @@
 # Routes to migrate
 
-Every route of the current site on 2026-12-22, by area of the new menu: 102 of 209 have a replacement in the new dashboard.
+Every route of the current site on 2026-12-22, by area of the new menu: 117 of 209 have a replacement in the new dashboard.
 Tick a route when its page or action works at `/app`. The current routes stay until the last phase.
 
 ## Sign-in and shell
@@ -143,7 +143,7 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/coins/{guildId}/rentals/{rentalId}/stop` | POST | `DashboardCoins.StopRental` |  |
 | [ ] | `/leaderboard/{guildId}` | GET | `DashboardLeaderboard.LeaderboardView` |  |
 | [ ] | `/members/{guildId}` | GET | `DashboardMembers.Members` |  |
-| [ ] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` |  |
+| [x] | `/members/{guildId}/{userId}` | GET | `DashboardLeaderboard.MemberView` | `/app/servers/{id}/people/{memberId}` |
 | [x] | `/members/{guildId}/{userId}/card` | GET | `DashboardLeaderboard.MemberCard` | `GET /api/v1/servers/{guildId}/members/{memberId}/card` |
 | [x] | `/members/{guildId}/{userId}/regular` | POST | `DashboardMembership.SetRegular` | `PUT /api/v1/servers/{id}/membership/regulars/{memberId}` |
 | [ ] | `/soundpad/{guildId}` | GET | `DashboardSoundpad.Soundpad` |  |
@@ -192,24 +192,24 @@ Tick a route when its page or action works at `/app`. The current routes stay un
 | [ ] | `/inventory/{guildId}/{memberId:long}` | GET | `DashboardInventory.MemberInventory` |  |
 | [ ] | `/inventory/{guildId}/{memberId:long}/accounts` | GET | `DashboardInventory.MemberInventoryAccounts` |  |
 | [ ] | `/inventory/{guildId}/{memberId:long}/items/{game?}` | GET | `DashboardInventory.MemberInventoryItems` |  |
-| [ ] | `/links/{guildId}` | GET | `DashboardLinks.LinksMoved` |  |
+| [x] | `/links/{guildId}` | GET | `DashboardLinks.LinksMoved` | `/app/servers/{id}/me/accounts` |
 | [ ] | `/links/{guildId}/approve/{requestId:guid}` | GET | `DashboardLinks.ApproveLink` |  |
 | [ ] | `/links/{guildId}/approve/{requestId:guid}` | POST | `DashboardLinks.ConfirmLink` |  |
-| [ ] | `/links/{guildId}/requests` | POST | `DashboardLinks.CreateLinkRequest` |  |
-| [ ] | `/links/{guildId}/requests/{requestId:guid}/revoke` | POST | `DashboardLinks.RevokeLinkRequest` |  |
-| [ ] | `/links/{guildId}/unlink/{alternateId}` | GET | `DashboardLinks.UnlinkPreview` |  |
-| [ ] | `/links/{guildId}/unlink/{alternateId}` | POST | `DashboardLinks.Unlink` |  |
+| [x] | `/links/{guildId}/requests` | POST | `DashboardLinks.CreateLinkRequest` | `POST /api/v1/servers/{id}/me/accounts/requests` |
+| [x] | `/links/{guildId}/requests/{requestId:guid}/revoke` | POST | `DashboardLinks.RevokeLinkRequest` | `DELETE /api/v1/servers/{id}/me/accounts/requests/{requestId}` |
+| [x] | `/links/{guildId}/unlink/{alternateId}` | GET | `DashboardLinks.UnlinkPreview` | `GET /api/v1/servers/{id}/me/accounts/{accountId}/unlink` |
+| [x] | `/links/{guildId}/unlink/{alternateId}` | POST | `DashboardLinks.Unlink` | `DELETE /api/v1/servers/{id}/me/accounts/{accountId}` |
 | [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | GET | `DashboardNotificationSettings.NotificationSettings` |  |
 | [ ] | `/notifications/{guildId}/{scope}/{target:guid}` | POST | `DashboardNotificationSettings.SaveNotificationSettings` |  |
-| [ ] | `/profile/{guildId}` | GET | `DashboardMembers.Profile` |  |
-| [ ] | `/profile/{guildId}/birthday` | POST | `DashboardMembers.SaveBirthday` |  |
-| [ ] | `/profile/{guildId}/birthday-alerts` | POST | `DashboardMembers.SaveBirthdayAlerts` |  |
-| [ ] | `/profile/{guildId}/episode-notices` | POST | `DashboardWatchlist.SaveEpisodeDelivery` |  |
-| [ ] | `/profile/{guildId}/links` | GET | `DashboardLinks.Links` |  |
-| [ ] | `/profile/{guildId}/stats` | POST | `DashboardMembers.ShareProfileStats` |  |
-| [ ] | `/profile/{guildId}/watch` | GET | `DashboardWatchlist.ProfileWatch` |  |
-| [ ] | `/profile/{guildId}/watch` | POST | `DashboardWatchlist.AddMyWatchItem` |  |
-| [ ] | `/profile/{guildId}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateMyWatchItem` |  |
+| [x] | `/profile/{guildId}` | GET | `DashboardMembers.Profile` | `/app/servers/{id}/me` |
+| [x] | `/profile/{guildId}/birthday` | POST | `DashboardMembers.SaveBirthday` | `PUT /api/v1/servers/{id}/me/birthday` |
+| [x] | `/profile/{guildId}/birthday-alerts` | POST | `DashboardMembers.SaveBirthdayAlerts` | `PUT /api/v1/servers/{id}/me/birthday-alerts` |
+| [x] | `/profile/{guildId}/episode-notices` | POST | `DashboardWatchlist.SaveEpisodeDelivery` | `PUT /api/v1/servers/{id}/me/episode-notices` |
+| [x] | `/profile/{guildId}/links` | GET | `DashboardLinks.Links` | `/app/servers/{id}/me/accounts` |
+| [x] | `/profile/{guildId}/stats` | POST | `DashboardMembers.ShareProfileStats` | `PUT /api/v1/servers/{id}/me/stats` |
+| [x] | `/profile/{guildId}/watch` | GET | `DashboardWatchlist.ProfileWatch` | `/app/servers/{id}/me/watchlist` |
+| [x] | `/profile/{guildId}/watch` | POST | `DashboardWatchlist.AddMyWatchItem` | `POST /api/v1/servers/{id}/groups/{myListId}/watchlist` |
+| [x] | `/profile/{guildId}/watch/{itemId:guid}` | POST | `DashboardWatchlist.UpdateMyWatchItem` | `PUT /api/v1/servers/{id}/groups/{myListId}/watchlist/{itemId}` |
 | [ ] | `/steam-art/{appId}` | GET | `DashboardMyGames.SteamArtImage` |  |
 
 ## Admin

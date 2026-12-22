@@ -131,6 +131,9 @@ internal sealed class ApiFixture : IAsyncDisposable
         public Task<IReadOnlyList<VoiceRoom>> VoiceRoomsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<VoiceRoom>>([new VoiceRoom(9_007_199_254_740_993, "Lobby", [Organizer])]);
 
+        public Task<IReadOnlyList<VisibleChannel>> ChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<VisibleChannel>>([new(50, "general", false), new(70, "Lobby", true)]);
+
         public Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyCollection<ulong>?>([]);
 

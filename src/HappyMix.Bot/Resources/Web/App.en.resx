@@ -1732,6 +1732,97 @@
   <data name="App_Set_BackgroundHint" xml:space="preserve"><value>Wide. It’s on top of the group’s page and card. Without one, the main picture is used.</value></data>
   <data name="App_Set_OnCard" xml:space="preserve"><value>On the group’s card</value></data>
   <data name="App_Card_PictureHint" xml:space="preserve"><value>Your own picture on top. Without one, the color below is used.</value></data>
+  <data name="App_Prof_About" xml:space="preserve"><value>About me</value></data>
+  <data name="App_Prof_Watchlist" xml:space="preserve"><value>My watchlist</value></data>
+  <data name="App_Prof_Accounts" xml:space="preserve"><value>My accounts</value></data>
+  <data name="App_Prof_Edit" xml:space="preserve"><value>Change how it looks</value></data>
+  <data name="App_Prof_Hidden" xml:space="preserve"><value>Others don’t see: {0}.</value></data>
+  <data name="App_Prof_Now" xml:space="preserve"><value>Right now</value></data>
+  <data name="App_Prof_Ranks" xml:space="preserve"><value>Ranks in games</value></data>
+  <data name="App_Prof_Games" xml:space="preserve"><value>My games</value></data>
+  <data name="App_Prof_NoSteam" xml:space="preserve"><value>No Steam account is linked yet. Link one in My games to import your library and show your ranks.</value></data>
+  <data name="App_Prof_ShareStats" xml:space="preserve"><value>Share my game stats</value></data>
+  <data name="App_Prof_ShareStatsHint" xml:space="preserve"><value>Your groups see your ranks and matches.</value></data>
+  <data name="App_Prof_StatsOn" xml:space="preserve"><value>Your groups now see your stats.</value></data>
+  <data name="App_Prof_StatsOff" xml:space="preserve"><value>Your stats are no longer shared.</value></data>
+  <data name="App_Prof_StatsAsk" xml:space="preserve"><value>Stop sharing your stats?</value></data>
+  <data name="App_Prof_StatsBody" xml:space="preserve"><value>Your saved stats and matches are deleted. You can share again later, and new ones are read then.</value></data>
+  <data name="App_Prof_GamesCount" xml:space="preserve"><value>You want to play {0} of {1}</value></data>
+  <data name="App_Prof_HoursHint" xml:space="preserve"><value>Your hours and quiet time</value></data>
+  <data name="App_Prof_Activity" xml:space="preserve"><value>My activity</value></data>
+  <data name="App_Prof_Place" xml:space="preserve"><value>Place {0} on the server</value></data>
+  <data name="App_Prof_OfVoice" xml:space="preserve"><value>{0} of the time in voice</value></data>
+  <data name="App_Prof_Channels" xml:space="preserve"><value>Where I am most</value></data>
+  <data name="App_Prof_OnlyYou" xml:space="preserve"><value>Only you see this part.</value></data>
+  <data name="App_Prof_WatchLead" xml:space="preserve"><value>Your own list. It’s the same on every server, and only you see it.</value></data>
+  <data name="App_Prof_WatchNone" xml:space="preserve"><value>Add a series, a film or anime you watch or plan to watch.</value></data>
+  <data name="App_Prof_At" xml:space="preserve"><value>season {0}, episode {1}</value></data>
+  <data name="App_Prof_GroupsWatch" xml:space="preserve"><value>Your groups also watch</value></data>
+  <data name="App_Prof_EpisodesHow" xml:space="preserve"><value>How to tell me</value></data>
+  <data name="App_Prof_EpisodesHint" xml:space="preserve"><value>Only for titles that none of your groups follows.</value></data>
+  <data name="App_Prof_Episodes_bell" xml:space="preserve"><value>In the bell on this site</value></data>
+  <data name="App_Prof_Episodes_dmAndBell" xml:space="preserve"><value>In the bell and a private Discord message</value></data>
+  <data name="App_Prof_Episodes_off" xml:space="preserve"><value>Don’t tell me</value></data>
+  <data name="App_Bday_Mine" xml:space="preserve"><value>My birthday</value></data>
+  <data name="App_Bday_None" xml:space="preserve"><value>No birthday set. Add it, and the others can congratulate you.</value></data>
+  <data name="App_Bday_Add" xml:space="preserve"><value>Add my birthday</value></data>
+  <data name="App_Bday_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="App_Bday_Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="App_Bday_In_one" xml:space="preserve"><value>in {0} day</value></data>
+  <data name="App_Bday_In_few" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Bday_In_many" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Bday_In_other" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="App_Bday_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="App_Bday_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="App_Bday_Year" xml:space="preserve"><value>Year (optional)</value></data>
+  <data name="App_Bday_Hint" xml:space="preserve"><value>Everyone sees the day and month. Only you see the year.</value></data>
+  <data name="App_Bday_Saved" xml:space="preserve"><value>Your birthday is saved.</value></data>
+  <data name="App_Bday_Removed" xml:space="preserve"><value>Your birthday is removed.</value></data>
+  <data name="App_Bday_Alerts" xml:space="preserve"><value>Tell me about others’ birthdays</value></data>
+  <data name="App_Bday_AlertsHint" xml:space="preserve"><value>A private Discord message for each time you choose. Choose none to get no messages.</value></data>
+  <data name="App_Bday_OnDay" xml:space="preserve"><value>On the day</value></data>
+  <data name="App_Bday_Before_one" xml:space="preserve"><value>{0} day before</value></data>
+  <data name="App_Bday_Before_few" xml:space="preserve"><value>{0} days before</value></data>
+  <data name="App_Bday_Before_many" xml:space="preserve"><value>{0} days before</value></data>
+  <data name="App_Bday_Before_other" xml:space="preserve"><value>{0} days before</value></data>
+  <data name="App_Bday_Own" xml:space="preserve"><value>Another number of days before</value></data>
+  <data name="App_Acc_You" xml:space="preserve"><value>You</value></data>
+  <data name="App_Acc_None" xml:space="preserve"><value>No other account is linked.</value></data>
+  <data name="App_Acc_New" xml:space="preserve"><value>Link another account</value></data>
+  <data name="App_Acc_FromMain" xml:space="preserve"><value>New links are made from your main account, {0}.</value></data>
+  <data name="App_Acc_Step1" xml:space="preserve"><value>Make a link here.</value></data>
+  <data name="App_Acc_Step2" xml:space="preserve"><value>Open it signed in to Discord as your other account. A private window works best.</value></data>
+  <data name="App_Acc_Step3" xml:space="preserve"><value>See what will change there, and agree.</value></data>
+  <data name="App_Acc_Create" xml:space="preserve"><value>Make a link</value></data>
+  <data name="App_Acc_Address" xml:space="preserve"><value>Link for the other account</value></data>
+  <data name="App_Acc_Once" xml:space="preserve"><value>This link is shown only once. Don’t give it to anyone: whoever opens it and agrees becomes your other account.</value></data>
+  <data name="App_Acc_Open" xml:space="preserve"><value>Links waiting for an answer</value></data>
+  <data name="App_Acc_Made" xml:space="preserve"><value>Made {0}</value></data>
+  <data name="App_Acc_Until" xml:space="preserve"><value>Works once, until {0}</value></data>
+  <data name="App_Acc_Revoke" xml:space="preserve"><value>Cancel it</value></data>
+  <data name="App_Acc_Revoked" xml:space="preserve"><value>The link no longer works.</value></data>
+  <data name="App_Acc_Effects" xml:space="preserve"><value>What linking does</value></data>
+  <data name="App_Acc_Effect1" xml:space="preserve"><value>Groups, invitations and organizing are shared and counted once.</value></data>
+  <data name="App_Acc_Effect2" xml:space="preserve"><value>Your hours are one schedule. A change from either account changes it for both.</value></data>
+  <data name="App_Acc_Effect3" xml:space="preserve"><value>Every linked account gets the group roles in Discord.</value></data>
+  <data name="App_Acc_Effect4" xml:space="preserve"><value>Discord permissions are never shared: they depend on the account you’re signed in with.</value></data>
+  <data name="App_Acc_Effect5" xml:space="preserve"><value>It only counts on this server.</value></data>
+  <data name="App_Acc_Unlink" xml:space="preserve"><value>Unlink</value></data>
+  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Unlink {0}?</value></data>
+  <data name="App_Acc_Unlinked" xml:space="preserve"><value>The accounts are separate again.</value></data>
+  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Unlinked, but Discord didn’t update the group roles.</value></data>
+  <data name="App_Acc_Keeps" xml:space="preserve"><value>{0} stays in</value></data>
+  <data name="App_Acc_Loses" xml:space="preserve"><value>{0} loses</value></data>
+  <data name="App_Acc_Organizes" xml:space="preserve"><value>{0} still organizes</value></data>
+  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} keeps the shared hours. {1} gets back the hours from before linking.</value></data>
+  <data name="App_Prof_Board_voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="App_Prof_Board_messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Prof_Board_games" xml:space="preserve"><value>Games</value></data>
+  <data name="App_Prof_Board_dotaWinrate" xml:space="preserve"><value>Dota 2 wins</value></data>
+  <data name="App_Prof_Week" xml:space="preserve"><value>This week</value></data>
+  <data name="App_Prof_Winrate" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="App_Prof_WholeBoard" xml:space="preserve"><value>Whole leaderboard</value></data>
+  <data name="Bday_AlertsInvalid" xml:space="preserve"><value>Choose from 0 to 365 days before.</value></data>
   <data name="Plan_HoursInvalid" xml:space="preserve"><value>These hours don’t work. Check that each range ends after it starts.</value></data>
   <data name="Plan_DateInvalid" xml:space="preserve"><value>Choose a date from today up to half a year ahead.</value></data>
   <data name="Home_UnknownBlock" xml:space="preserve"><value>Home has no such block. Reload the page and try again.</value></data>

@@ -81,7 +81,7 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
       </div>
       {needsLink ? (
         <Hint text={t(page.game === 'lol' ? 'Stat_LinkRiot' : 'Stat_LinkSteam')}>
-          <LinkButton href={`/links/${server.id}`}>{t('Page_Accounts')}</LinkButton>
+          <LinkButton href={`/games/${server.id}`}>{t('Games_Title')}</LinkButton>
         </Hint>
       ) : (
         stats.isMember && !stats.youShare && <Hint text={t('Stat_NotSharing')} />

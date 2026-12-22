@@ -18,7 +18,10 @@ export function useIsOpen() {
   const { server } = useServer();
   const { pathname } = useLocation();
   const here = `/app${pathname.replace(/\/$/, '')}`;
-  return (href: string) => here === href || (href !== homeHref(server.id) && here.startsWith(`${href}/`));
+  // Home and one's profile hold other pages of the menu.
+  const holds = [homeHref(server.id), `${homeHref(server.id)}/me`];
+  return (href: string) =>
+    here === href || here === `${href}/watchlist` || (!holds.includes(href) && here.startsWith(`${href}/`));
 }
 
 /** A link of the menu that is marked while its page is open. */

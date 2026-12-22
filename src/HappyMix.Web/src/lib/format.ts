@@ -72,6 +72,13 @@ export function createFormat(t: T, timeZone: string) {
     seconds: (value: number) => span(Math.floor(value / 60)),
     dayMonth,
     dayShortMonth,
+    /** The name of a month, 1 to 12. */
+    month: (value: number) =>
+      capital(
+        new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(
+          new Date(Date.UTC(2024, value - 1, 1)),
+        ),
+      ),
     /** Thu, 24 Dec. */
     shortDate: (at: string | Date) => capital(shortDate(at)),
     /** The date in the server's time zone, as 2026-12-24. */

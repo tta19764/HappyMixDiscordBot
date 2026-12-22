@@ -40,7 +40,17 @@ interface Tile {
   trend?: number;
 }
 
-export function YoursStrip({ data, hidden }: { data: HomeYours; hidden: ReadonlySet<string> }) {
+const nothing: ReadonlySet<string> = new Set();
+
+export function YoursStrip({
+  data,
+  hidden = nothing,
+  label = 'Block_yours',
+}: {
+  data: HomeYours;
+  hidden?: ReadonlySet<string>;
+  label?: TextKey;
+}) {
   const t = useText();
   const { server, format } = useServer();
   const record = (wins: number, losses: number, key: TextKey) =>
@@ -92,7 +102,7 @@ export function YoursStrip({ data, hidden }: { data: HomeYours; hidden: Readonly
 
   const tiles = availableItems(data).filter((item) => !hidden.has(`yours:${item}`));
   return (
-    <section aria-label={t('Block_yours')}>
+    <section aria-label={t(label)}>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] md:gap-4">
         {tiles.map((item, index) => {
           const tile = describe(item);

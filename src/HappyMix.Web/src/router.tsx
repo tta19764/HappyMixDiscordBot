@@ -26,6 +26,7 @@ import { GroupPage } from './groups/GroupPage';
 import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
 import { HomePage } from './home/HomePage';
 import { useText } from './lib/useText';
+import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
 import { EventPage } from './plan/EventPage';
 import { EventsPage } from './plan/EventsPage';
@@ -163,6 +164,19 @@ const developer = createRoute({
   path: 'developer/{-$tab}',
   component: () => <DeveloperPage tab={developer.useParams().tab} />,
 });
+const person = createRoute({
+  getParentRoute: () => server,
+  path: 'people/$memberId',
+  component: () => {
+    const { memberId } = person.useParams();
+    return <ProfilePage key={memberId} memberId={memberId} />;
+  },
+});
+const me = createRoute({
+  getParentRoute: () => server,
+  path: 'me/{-$tab}',
+  component: () => <MyProfilePage tab={me.useParams().tab} />,
+});
 const availability = createRoute({ getParentRoute: () => server, path: 'availability', component: AvailabilityPage });
 
 function Message({
@@ -238,6 +252,8 @@ export const createAppRouter = (queries: QueryClient) =>
         accountLinks,
         logs,
         developer,
+        person,
+        me,
       ]),
     ]),
     basepath: '/app',

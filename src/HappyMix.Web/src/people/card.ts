@@ -28,6 +28,10 @@ export const cardPicture = (server: string, card: MemberCard) =>
   card.pictureAt &&
   `/api/v1/servers/${server}/members/${card.userId}/card/picture?v=${Math.floor(Date.parse(card.pictureAt) / 1000)}`;
 
+/** Someone's profile, or one's own. */
+export const profileHref = (server: string, member?: string) =>
+  `/app/servers/${server}/${member ? `people/${member}` : 'me'}`;
+
 /** Whether there is anything to show in a part. */
 export const has = (card: MemberCard, part: CardPart) => {
   switch (part) {

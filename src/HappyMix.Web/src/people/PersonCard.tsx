@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { CardView } from './CardView';
-import { asSeen } from './card';
+import { asSeen, profileHref } from './card';
 
 const EditCard = lazy(() => import('./EditCard'));
 const cards = Popover.createHandle<string>();
@@ -136,7 +136,7 @@ function Content({ id, leave }: { id: string; leave: () => void }) {
       {title}
       <CardView card={card.mine ? asSeen(card, card.mine) : card} />
       <div className="mt-4 flex flex-wrap gap-2 px-4">
-        <LinkButton href={mine ? `/profile/${server.id}` : `/members/${server.id}/${id}`} className="flex-1 px-3">
+        <LinkButton href={profileHref(server.id, mine ? undefined : id)} onClick={leave} className="flex-1 px-3">
           <Icon name="me" />
           {t('Card_Profile')}
         </LinkButton>

@@ -24,3 +24,15 @@ test('old addresses of groups open the right tab', () => {
   expect(newAddress(`/groups/1/${id}?tab=roster#members`)).toBe(`/app/servers/1/groups/${id}/members`);
   expect(newAddress(`/groups/1/${id}/image?v=5`)).toBe(`/groups/1/${id}/image?v=5`);
 });
+
+test('old addresses of profiles open the new pages', () => {
+  expect(newAddress('/profile/1')).toBe('/app/servers/1/me');
+  expect(newAddress('/profile/1#birthday')).toBe('/app/servers/1/me');
+  expect(newAddress('/profile/1/watch#watchlist')).toBe('/app/servers/1/me/watchlist');
+  expect(newAddress('/profile/1/links')).toBe('/app/servers/1/me/accounts');
+  expect(newAddress('/links/1')).toBe('/app/servers/1/me/accounts');
+  expect(newAddress('/links/1/approve/x?t=y')).toBe('/links/1/approve/x?t=y');
+  expect(newAddress('/links/1/admin')).toBe('/links/1/admin');
+  expect(newAddress('/members/1/2')).toBe('/app/servers/1/people/2');
+  expect(newAddress('/members/1')).toBe('/members/1');
+});

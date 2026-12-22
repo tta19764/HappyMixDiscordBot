@@ -73,6 +73,14 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
                 channel.ConnectedUsers.Where(user => !user.IsBot).Select(user => user.Id).ToArray())).Where(room => room.Members.Count > 0).ToArray();
     }
 
+    public async Task<IReadOnlyList<VisibleChannel>> ChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default)
+    {
+        if (discord.GetGuild(guildId) is not { } guild || await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer)
+            return [];
+        return guild.Channels.Where(channel => channel is not SocketCategoryChannel && viewer.GetPermissions(channel).ViewChannel)
+            .Select(channel => new VisibleChannel(channel.Id, channel.Name, channel is SocketVoiceChannel)).ToArray();
+    }
+
     public async Task<IReadOnlyCollection<ulong>?> ClipChannelsAsync(ulong guildId, ulong viewerId, CancellationToken cancellationToken = default) =>
         await MemberAsync(guildId, viewerId, false, cancellationToken) is not { } viewer ? []
             : viewer.GuildPermissions.Administrator ? null : clips.VisibleChannels(guildId, viewer);

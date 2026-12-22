@@ -8,5 +8,6 @@ export function AppLink({ href = '', ...props }: ComponentProps<'a'>) {
   if (!route) return <a href={href} {...props} />;
   const { ref: _, ...rest } = props;
   // The address comes from data, so its route isn't known when compiling.
-  return <Link to={route.to as '/'} search={route.search as never} {...rest} />;
+  // Only the page itself is the current one; the router would also mark every page above it.
+  return <Link to={route.to as '/'} search={route.search as never} activeOptions={{ exact: true }} {...rest} />;
 }

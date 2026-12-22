@@ -14,12 +14,13 @@ public sealed record WatchSeason(int Number, int Episodes);
 /// <param name="Season">With <paramref name="Episode"/>, the next episode to watch.</param>
 /// <param name="StoppedAt">Where the group stopped inside it, like 12:30.</param>
 /// <param name="Done">Episodes watched across all seasons, out of <paramref name="Total"/>, when the catalog knows them.</param>
+/// <param name="Source">With <paramref name="ExternalId"/>, the title in its catalog; null for one typed by hand.</param>
 /// <param name="NoticeOff">No notice about new episodes.</param>
 /// <param name="NoticeAt">The time of the notice, like 18:00; null for the time the episode comes out.</param>
 /// <param name="CanNotify">New episodes are known for this title.</param>
 public sealed record WatchTitle(Guid Id, string Kind, string Title, string? Url, string? ImageUrl, int? Year, string? Summary, IReadOnlyList<string> Genres, double? Rating,
     WatchStatus Status, int Season, int Episode, string? StoppedAt, IReadOnlyList<WatchSeason> Seasons, int? Done, int? Total, ulong AddedBy, DateTimeOffset? FinishedAt,
-    bool NoticeOff, int NoticeDelay, string? NoticeAt, bool CanNotify);
+    bool NoticeOff, int NoticeDelay, string? NoticeAt, bool CanNotify, string? Source, string? ExternalId);
 
 public sealed record GroupWatchlist(bool CanManage, bool SupportsFilms, IReadOnlyList<WatchTitle> Titles);
 
@@ -79,7 +80,7 @@ public sealed class GroupWatchlistController(ISender sender) : ApiController
             return new WatchTitle(item.Id, item.Kind, item.Title, item.Url, item.ImageUrl ?? media?.ImageUrl, media?.Year, media?.Summary, media?.Genres ?? [], media?.Rating, item.Status, item.Season,
                 item.Episode, item.PositionSeconds is { } at ? WatchKinds.FormatPosition(at) : null, entry.Seasons.Select(season => new WatchSeason(season.Number, season.Episodes)).ToArray(),
                 entry.EpisodesSeen, media?.EpisodeCount, item.AddedBy, item.FinishedAt, notify.Off, notify.DelayDays, EpisodeNotices.FormatAt(notify.AtMinute),
-                item.Source is not null && WatchKinds.HasEpisodes(item.Kind));
+                item.Source is not null && WatchKinds.HasEpisodes(item.Kind), item.Source, item.ExternalId);
         }).ToArray());
     }
 }
