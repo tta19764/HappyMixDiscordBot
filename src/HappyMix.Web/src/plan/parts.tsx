@@ -8,6 +8,7 @@ import { Button, Card, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { addDays, noon } from '@/lib/format';
 import type { TextKey } from '@/lib/i18n';
+import { renew } from '@/lib/renew';
 import { useText } from '@/lib/useText';
 import { NavLink } from '@/shell/NavLink';
 import { areas } from '@/shell/nav';
@@ -300,8 +301,7 @@ export function useChange<Input = void>({
   const t = useText();
   const cache = useQueryClient();
   const { queries } = useServer();
-  const renew = () =>
-    Promise.all(refresh.map((part) => cache.invalidateQueries({ queryKey: [...queries.key, ...part] })));
+  const renewAll = () => Promise.all(refresh.map((part) => renew(cache, [...queries.key, ...part])));
   const failed = (error: Error) => void toast.error(error.message || t('Error_Save'));
   return useMutation({
     mutationFn: send,
@@ -326,11 +326,11 @@ export function useChange<Input = void>({
         toast.success(typeof done === 'function' ? done(input) : t(done), {
           action: back && {
             label: t('Undo'),
-            onClick: () => void back().catch(failed).finally(renew),
+            onClick: () => void back().catch(failed).finally(renewAll),
           },
         });
       after?.(input);
     },
-    onSettled: () => void renew(),
+    onSettled: () => void renewAll(),
   });
 }

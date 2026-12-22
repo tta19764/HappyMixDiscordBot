@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { serverQueries } from '@/api/queries';
+import { renew } from './renew';
 
 /** Which parts of the page a live message from the bot makes old. */
 const topics: Record<string, string[][]> = {
@@ -33,7 +34,7 @@ export function useLive(serverId: string) {
     if (typeof EventSource === 'undefined') return;
     const { key } = serverQueries(serverId);
     const refresh = (parts: string[][]) => {
-      for (const part of parts) void cache.invalidateQueries({ queryKey: [...key, ...part] });
+      for (const part of parts) void renew(cache, [...key, ...part]);
     };
     const source = new EventSource(`/live/${serverId}`);
     let version: string | undefined;
