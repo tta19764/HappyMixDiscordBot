@@ -11,6 +11,13 @@ export const strongRights = (page: RolesPage) =>
 /** Every role except the one everybody has. */
 export const ownRoles = (page: RolesPage) => page.roles.filter((role) => role.id !== page.everyoneId);
 
+/** Roles that follow a group or game news: people get and lose them there, so lists for giving roles leave them out. */
+export const follows = (role: RoleRow) => role.kind === 'group' || role.kind === 'news';
+
+/** Whether the shop can offer it: a role that decorates and does nothing else. */
+export const forSale = (role: RoleRow) =>
+  role.extra.length === 0 && !follows(role) && !['alerts', 'separator', 'personal'].includes(role.kind);
+
 export function inView(role: RoleRow, view: RoleView, strong: Set<string>) {
   switch (view) {
     case 'shown':

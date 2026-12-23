@@ -24,5 +24,6 @@
   <data name="Roles_BlockAboveBot" xml:space="preserve"><value>This role is above HappyMix’s own. Move HappyMix’s role higher in Discord.</value></data>
   <data name="Roles_BlockAboveYou" xml:space="preserve"><value>This role isn’t below your highest one, so you can’t change it.</value></data>
   <data name="Roles_LabelOnly" xml:space="preserve"><value>Labels and paid roles only decorate, so they can’t get rights.</value></data>
+  <data name="Roles_NotForSale" xml:space="preserve"><value>Roles of groups, game news and alerts can’t be sold.</value></data>
   <data name="Roles_NoSet" xml:space="preserve"><value>Choose a set of rights for this role first.</value></data>
 </root>

@@ -1,6 +1,18 @@
 import { expect, test } from 'vitest';
 import type { RolePerson, RoleRow, RolesPage } from '@/api/generated';
-import { astray, canFold, changes, inView, merged, sources, strongRights, tickedRights, whoCan } from './model';
+import {
+  astray,
+  canFold,
+  changes,
+  follows,
+  forSale,
+  inView,
+  merged,
+  sources,
+  strongRights,
+  tickedRights,
+  whoCan,
+} from './model';
 
 const role = (id: string, extra: string[], rest: Partial<RoleRow> = {}): RoleRow => ({
   id,
@@ -91,6 +103,14 @@ test('views and changes', () => {
   expect(page.roles.filter((item) => inView(item, 'strong', strong)).map(({ id }) => id)).toEqual(['admin', 'mod']);
   expect(inView(role('a', [], { people: [], kind: 'separator' }), 'unused', strong)).toBe(false);
   expect(changes(['1', '2'], ['2', '3'])).toEqual({ add: ['3'], remove: ['1'] });
+});
+
+test('roles of groups and news are neither given by hand nor sold', () => {
+  const kinds = ['display', 'group', 'news', 'alerts', 'separator', 'personal'] as const;
+  const roles = kinds.map((kind) => role(kind, [], { kind }));
+  expect(roles.filter(follows).map(({ id }) => id)).toEqual(['group', 'news']);
+  expect(roles.filter(forSale).map(({ id }) => id)).toEqual(['display']);
+  expect(forSale(role('mod', ['kickMembers']))).toBe(false);
 });
 
 test('a role is compared with its set, whatever everybody has', () => {
