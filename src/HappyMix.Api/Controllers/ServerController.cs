@@ -21,7 +21,7 @@ public sealed record ServerDetails(ulong Id, string Name, string? IconUrl, int M
 public sealed record Person(ulong Id, string Name, string? AvatarUrl, WornLooks? Looks);
 
 /// <summary>Ids of the looks rented for coins.</summary>
-public sealed record WornLooks(string? Frame, string? Badge, string? Name, string? Effect);
+public sealed record WornLooks(string? Frame, string? Badge, string? Name, string? Font, string? Plate, string? Effect);
 
 /// <summary>A line in the bell, already in the reader's language. <see cref="Kind"/> picks its icon.</summary>
 public sealed record Notice(long Id, string Kind, string Text, string? Url, DateTimeOffset At, bool Unread);
@@ -66,7 +66,7 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
     private static WornLooks Worn(IReadOnlyList<Look> looks)
     {
         string? Of(LookKind kind) => looks.FirstOrDefault(look => look.Kind == kind)?.Id;
-        return new WornLooks(Of(LookKind.Frame), Of(LookKind.Badge), Of(LookKind.Name), Of(LookKind.Effect));
+        return new WornLooks(Of(LookKind.Frame), Of(LookKind.Badge), Of(LookKind.Name), Of(LookKind.Font), Of(LookKind.Plate), Of(LookKind.Effect));
     }
 
     [HttpGet("navigation", Name = "getNavigation")]

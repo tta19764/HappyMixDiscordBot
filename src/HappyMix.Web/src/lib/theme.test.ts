@@ -61,6 +61,27 @@ describe('colour schemes', () => {
         .filter(({ ratio }) => ratio < 4.5),
     );
     expect(faint).toEqual([]);
+    // Names on a nameplate: 20% of a color in the ground, and 40% of the color in the name.
+    const blend = (a: string, b: string, share: number) =>
+      `#${[1, 3, 5]
+        .map(
+          (at) =>
+            Number.parseInt(a.slice(at, at + 2), 16) * share + Number.parseInt(b.slice(at, at + 2), 16) * (1 - share),
+        )
+        .map((value) => Math.round(value).toString(16).padStart(2, '0'))
+        .join('')}`;
+    const names = ['sky', 'pink', 'amber', 'coral', 'mint', 'violet'].map((name) => own[`c-${name}`] ?? '');
+    const poorPlates = names.flatMap((plate) =>
+      names
+        .map((ink) => contrast(blend(ink, own.text ?? '', 0.4), blend(plate, own.surface ?? '', 0.2)))
+        .filter((ratio) => ratio < 4.5),
+    );
+    expect(poorPlates).toEqual([]);
+    // One's own name in the side menu: 35% of the color in that menu's ink.
+    const side = ['side', 'side-hover'].flatMap((ground) =>
+      names.map((ink) => contrast(blend(ink, own['side-ink'] ?? '', 0.35), own[ground] ?? '')),
+    );
+    expect(side.filter((ratio) => ratio < 4.5)).toEqual([]);
     // The keyboard's focus ring needs less.
     for (const ground of ['bg', 'surface']) expect(contrast(own.focus ?? '', own[ground] ?? '')).toBeGreaterThan(3);
   });

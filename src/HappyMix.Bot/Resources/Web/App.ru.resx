@@ -209,7 +209,6 @@
   <data name="App_Slider_Pause" xml:space="preserve"><value>Остановить движение</value></data>
   <data name="App_Slider_Play" xml:space="preserve"><value>Двигать автоматически</value></data>
   <data name="App_Slider_GoTo" xml:space="preserve"><value>Перейти к {0}</value></data>
-  <data name="App_Next_Calendar" xml:space="preserve"><value>Открыть календарь</value></data>
   <data name="App_Next_Waiting" xml:space="preserve"><value>Вы ещё не ответили</value></data>
   <data name="App_Next_Going" xml:space="preserve"><value>Вы идёте</value></data>
   <data name="App_Next_Organizer" xml:space="preserve"><value>Вы организатор</value></data>
@@ -948,6 +947,8 @@
   <data name="App_Cfg_coins_message_Hint" xml:space="preserve"><value>С лимитом ниже в день не больше монет: {0}.</value></data>
   <data name="App_Cfg_coins_messagesPerDay" xml:space="preserve"><value>Оплачиваемых сообщений в день</value></data>
   <data name="App_Cfg_coins_messagesPerDay_Hint" xml:space="preserve"><value>Следующие сообщения в этот день ничего не приносят.</value></data>
+  <data name="App_Cfg_coins_weeklyTitle" xml:space="preserve"><value>Монет за титул недели</value></data>
+  <data name="App_Cfg_coins_weeklyTitle_Hint" xml:space="preserve"><value>Столько получает в воскресенье каждый лидер недели в таблице лидеров вместе с титулом. 0 — ничего.</value></data>
   <data name="App_Cfg_coins_penaltyChannel" xml:space="preserve"><value>Канал для штрафов</value></data>
   <data name="App_Cfg_coins_penaltyChannel_Hint" xml:space="preserve"><value>Сюда публикуются штрафы и голосования по апелляциям.</value></data>
   <data name="App_Cfg_soundpad_enabled" xml:space="preserve"><value>Саундпад</value></data>
@@ -1977,6 +1978,30 @@
   <data name="App_Inv_NoSteam" xml:space="preserve"><value>Steam не привязан</value></data>
   <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Привяжите свой аккаунт Steam и подтвердите его входом через Steam. Тогда здесь будут учитываться ваши открытые предметы CS2 и Dota 2.</value></data>
   <data name="App_Inv_PriceNote" xml:space="preserve"><value>Цены — самый дешёвый лот на Торговой площадке Steam, читаются в долларах США и обновляются примерно раз в день. Предметы, которые нельзя продать, считаются как 0.</value></data>
+  <data name="App_Inv_PricesFrom" xml:space="preserve"><value>Цены из</value></data>
+  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Цена каждого скина — самый дешёвый лот на CSFloat с таким же или более низким float, читается примерно раз в день. Пока она не прочитана или если таких не продают, это самая низкая цена такого предмета. Наклейки и брелоки не входят в цену. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_CsFloatLowestNote" xml:space="preserve"><value>У каждого предмета самая низкая цена такого предмета на CSFloat. Float, наклейки и брелоки не учтены. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_LookAt" xml:space="preserve"><value>Рассмотреть {0}</value></data>
+  <data name="App_Inv_Inspect" xml:space="preserve"><value>Осмотреть в игре</value></data>
+  <data name="App_Inv_Copy" xml:space="preserve"><value>Какой экземпляр</value></data>
+  <data name="App_Inv_View" xml:space="preserve"><value>Показывать как</value></data>
+  <data name="App_Inv_ViewPicture" xml:space="preserve"><value>Картинка</value></data>
+  <data name="App_Inv_ViewLight" xml:space="preserve"><value>3D</value></data>
+  <data name="App_Inv_ViewFull" xml:space="preserve"><value>3D с картами</value></data>
+  <data name="App_Inv_ViewTitle" xml:space="preserve"><value>{0} в 3D</value></data>
+  <data name="App_Inv_ViewLightHint" xml:space="preserve"><value>Именно этот предмет, его рисует SteamAnalyst. Первая загрузка может занять время. Потяните, чтобы повернуть.</value></data>
+  <data name="App_Inv_ViewFullHint" xml:space="preserve"><value>Этот режим много загружает и может зависать. Если он тормозит, включите аппаратное (графическое) ускорение в настройках браузера и перезапустите его или выберите 3D.</value></data>
+  <data name="App_Inv_OpenOn" xml:space="preserve"><value>Открыть на {0}</value></data>
+  <data name="App_Inv_AsGood" xml:space="preserve"><value>Самый дешёвый с таким или более низким float</value></data>
+  <data name="App_Inv_Attached" xml:space="preserve"><value>На предмете</value></data>
+  <data name="App_Inv_AttachedNote" xml:space="preserve"><value>Сколько каждое стоит отдельно на CSFloat. Это не входит в цену предмета.</value></data>
+  <data name="App_Inv_Whose" xml:space="preserve"><value>Чей инвентарь</value></data>
+  <data name="App_Inv_MyOwn" xml:space="preserve"><value>Мой инвентарь</value></data>
+  <data name="App_Inv_Float" xml:space="preserve"><value>Float {0}</value></data>
+  <data name="App_Inv_Pattern" xml:space="preserve"><value>шаблон {0}</value></data>
+  <data name="App_Inv_LowestListing" xml:space="preserve"><value>Самая низкая цена такого предмета</value></data>
+  <data name="App_Inv_Scraped" xml:space="preserve"><value>стёрто {0}%</value></data>
+  <data name="App_Inv_CsFloatMissing" xml:space="preserve"><value>CSFloat не ответил, поэтому это цены Steam.</value></data>
   <data name="App_Inv_RatesNote" xml:space="preserve"><value>Евро и гривны пересчитаны из долларов США по курсу НБУ на {0}.</value></data>
   <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Курсы валют ещё не загружены, поэтому пока суммы в долларах США.</value></data>
   <data name="App_Inv_Total" xml:space="preserve"><value>Общая стоимость</value></data>
@@ -2009,6 +2034,21 @@
   <data name="App_Inv_Who" xml:space="preserve"><value>Кто видит вашу стоимость</value></data>
   <data name="App_Inv_Share" xml:space="preserve"><value>Показывать стоимость моего инвентаря участникам сервера</value></data>
   <data name="App_Inv_ShareHint" xml:space="preserve"><value>Включено: участники видят стоимость, предметы и график, а вы есть в рейтинге сервера. Уведомления о ценах всегда приватны.</value></data>
+  <data name="App_Inv_Trade" xml:space="preserve"><value>Обмен</value></data>
+  <data name="App_Inv_TradeWith" xml:space="preserve"><value>Обмен с {0}</value></data>
+  <data name="App_Inv_TradeHint" xml:space="preserve"><value>Открывает новое предложение в Steam. Предметы выбираются и подтверждаются там.</value></data>
+  <data name="App_Inv_TradeItem" xml:space="preserve"><value>Название предмета копируется. В Steam откройте инвентарь друга, выберите игру и вставьте название в поиск.</value></data>
+  <data name="App_Inv_TradeCopied" xml:space="preserve"><value>Название предмета скопировано</value></data>
+  <data name="App_Inv_TradeNotCopied" xml:space="preserve"><value>Браузер не дал скопировать название. Введите его в поиск в Steam.</value></data>
+  <data name="App_Inv_TradeLink" xml:space="preserve"><value>Ссылка на обмен в Steam</value></data>
+  <data name="App_Inv_TradeLead" xml:space="preserve"><value>Участники, которые видят ваш инвентарь, получают кнопку «Обмен», открывающую предложение вам в Steam. Там вы его принимаете или отклоняете.</value></data>
+  <data name="App_Inv_TradeLeadHidden" xml:space="preserve"><value>Участники получат кнопку «Обмен», открывающую предложение вам в Steam. Её никто не видит, пока вы не показываете стоимость инвентаря.</value></data>
+  <data name="App_Inv_TradePaste" xml:space="preserve"><value>Вставьте свою ссылку на обмен</value></data>
+  <data name="App_Inv_TradeAnother" xml:space="preserve"><value>Изменить или добавить для другого аккаунта</value></data>
+  <data name="App_Inv_TradeFind" xml:space="preserve"><value>Найти в Steam</value></data>
+  <data name="App_Inv_TradeSaved" xml:space="preserve"><value>Ссылка на обмен сохранена</value></data>
+  <data name="App_Inv_TradeRemoved" xml:space="preserve"><value>Ссылка на обмен убрана</value></data>
+  <data name="App_Inv_TradeRemove" xml:space="preserve"><value>Убрать ссылку на обмен: {0}</value></data>
   <data name="App_Inv_ShareMine" xml:space="preserve"><value>Показать мою</value></data>
   <data name="App_Inv_BoardJoin" xml:space="preserve"><value>Здесь участники делятся стоимостью своих предметов. Вас нет в рейтинге, потому что ваша стоимость скрыта.</value></data>
   <data name="App_Inv_BoardEmpty" xml:space="preserve"><value>Пока никто не показывает стоимость инвентаря.</value></data>
@@ -2168,10 +2208,6 @@
   <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} слушателя</value></data>
   <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} слушателей</value></data>
   <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} слушателя</value></data>
-  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} звук в очереди</value></data>
-  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} звука в очереди</value></data>
-  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} звуков в очереди</value></data>
-  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} звука в очереди</value></data>
   <data name="App_Pad_Plays_one" xml:space="preserve"><value>Включали {0} раз</value></data>
   <data name="App_Pad_Plays_few" xml:space="preserve"><value>Включали {0} раза</value></data>
   <data name="App_Pad_Plays_many" xml:space="preserve"><value>Включали {0} раз</value></data>
@@ -2217,6 +2253,8 @@
   <data name="App_Coin_EarnNothing" xml:space="preserve"><value>Сейчас активность на этом сервере ничего не приносит.</value></data>
   <data name="App_Coin_EarnVoice" xml:space="preserve"><value>{0} за час в голосовом канале</value></data>
   <data name="App_Coin_EarnMessage" xml:space="preserve"><value>{0} за сообщение</value></data>
+  <data name="App_Coin_EarnTitle" xml:space="preserve"><value>{0} за титул недели</value></data>
+  <data name="App_Coin_EarnTitleHint" xml:space="preserve"><value>Получают в воскресенье лидеры недели в таблице лидеров.</value></data>
   <data name="App_Coin_TodayVoice" xml:space="preserve"><value>Сегодня: {0}</value></data>
   <data name="App_Coin_TodayMessages" xml:space="preserve"><value>Сегодня: {0} из {1}, которые засчитываются</value></data>
   <data name="App_Coin_EarnHint" xml:space="preserve"><value>Голос засчитывается с включённым микрофоном. Монеты приходят каждые несколько минут; день меняется в полночь по UTC.</value></data>
@@ -2225,6 +2263,7 @@
   <data name="App_Coin_NoHistoryBody" xml:space="preserve"><value>Поговорите в голосовом канале или напишите сообщение, и здесь появятся первые монеты.</value></data>
   <data name="App_Coin_By" xml:space="preserve"><value>от {0}</value></data>
   <data name="App_Coin_Kind_activity" xml:space="preserve"><value>Активность</value></data>
+  <data name="App_Coin_Kind_title" xml:space="preserve"><value>Титул недели</value></data>
   <data name="App_Coin_Kind_rent" xml:space="preserve"><value>Аренда роли</value></data>
   <data name="App_Coin_Kind_penalty" xml:space="preserve"><value>Штраф</value></data>
   <data name="App_Coin_Kind_appealRefund" xml:space="preserve"><value>Штраф отменён</value></data>
@@ -2981,6 +3020,359 @@
   <data name="App_Inv_ChangesNoneBody" xml:space="preserve"><value>Для каждого предмета нужны цены за два разных дня. Загляните завтра.</value></data>
   <data name="App_Inv_ChangesTop" xml:space="preserve"><value>Показаны {0} самых больших из {1}.</value></data>
   <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Посчитано за все копии предмета по сегодняшнему курсу. Цены читаются примерно раз в день, поэтому период может быть на день длиннее.</value></data>
-  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекеры ещё не дали коэффициента на этот матч, поэтому монеты поделят победители.</value></data>
+  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекеры ещё не дали коэффициента на этот матч, поэтому монеты поделят победители. Если он появится до начала, уже сделанные ставки получат его в пределах лимита.</value></data>
   <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Показать больше предметов</value></data>
+  <data name="App_Pad_UpNext" xml:space="preserve"><value>Дальше в очереди</value></data>
+  <data name="App_Pad_AskedBy" xml:space="preserve"><value>Заказ: {0}</value></data>
+  <data name="App_Sound_Now" xml:space="preserve"><value>Сейчас играет</value></data>
+  <data name="App_Card_MovingOff" xml:space="preserve"><value>Движущиеся изображения выключены на этом сервере.</value></data>
+  <data name="App_Card_TooLarge" xml:space="preserve"><value>Это движущееся изображение слишком большое. Здесь можно до {0} МБ.</value></data>
+  <data name="App_Card_StillOnly" xml:space="preserve"><value>Движущиеся изображения здесь выключены, поэтому будет только первый кадр.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>Изображение или GIF до {0} МБ. Без него будут цвета, выбранные ниже.</value></data>
+  <data name="App_Card_Where" xml:space="preserve"><value>Где его видно</value></data>
+  <data name="App_Card_Where_top" xml:space="preserve"><value>Вверху</value></data>
+  <data name="App_Card_Where_full" xml:space="preserve"><value>За всем профилем</value></data>
+  <data name="App_Card_Banner" xml:space="preserve"><value>Мой баннер из Discord</value></data>
+  <data name="App_Card_BannerHint" xml:space="preserve"><value>Сам изменится здесь, когда измените его в Discord</value></data>
+  <data name="App_Card_NoBanner" xml:space="preserve"><value>В вашем профиле Discord нет баннера</value></data>
+  <data name="App_Card_Color2" xml:space="preserve"><value>Второй цвет</value></data>
+  <data name="App_Card_Color2Hint" xml:space="preserve"><value>Первый переходит в него</value></data>
+  <data name="App_Card_ColorNone" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Card_ColorOwn" xml:space="preserve"><value>Любой цвет</value></data>
+  <data name="App_Card_RemovePicture" xml:space="preserve"><value>Убрать изображение</value></data>
+  <data name="App_Card_RemovePictureAsk" xml:space="preserve"><value>Убрать изображение, которое выбрал участник {0}?</value></data>
+  <data name="App_Card_RemovePictureHint" xml:space="preserve"><value>Оно исчезнет из профиля и мини-профиля. Можно будет выбрать другое.</value></data>
+  <data name="App_Card_PictureRemoved" xml:space="preserve"><value>Изображение убрано</value></data>
+  <data name="App_Look_font_mono" xml:space="preserve"><value>Печатная машинка</value></data>
+  <data name="App_Look_font_serif" xml:space="preserve"><value>Книга</value></data>
+  <data name="App_Look_font_hand" xml:space="preserve"><value>От руки</value></data>
+  <data name="App_Look_font_caps" xml:space="preserve"><value>Малые прописные</value></data>
+  <data name="App_Look_font_slant" xml:space="preserve"><value>Наклонный</value></data>
+  <data name="App_Look_font_wide" xml:space="preserve"><value>Широкий</value></data>
+  <data name="App_Look_plate_aurora" xml:space="preserve"><value>Полярное сияние</value></data>
+  <data name="App_Look_plate_ember" xml:space="preserve"><value>Жар</value></data>
+  <data name="App_Look_plate_tide" xml:space="preserve"><value>Прилив</value></data>
+  <data name="App_Look_plate_gold" xml:space="preserve"><value>Золото</value></data>
+  <data name="App_Look_plate_night" xml:space="preserve"><value>Ночное небо</value></data>
+  <data name="App_Look_plate_neon" xml:space="preserve"><value>Неон</value></data>
+  <data name="App_Looks_Kind_font" xml:space="preserve"><value>Шрифты имени</value></data>
+  <data name="App_Looks_Kind_font_Hint" xml:space="preserve"><value>Как написано ваше имя; сочетается с любым стилем</value></data>
+  <data name="App_Looks_Kind_plate" xml:space="preserve"><value>Таблички</value></data>
+  <data name="App_Looks_Kind_plate_Hint" xml:space="preserve"><value>Движущийся фон за вашим именем</value></data>
+  <data name="App_Cfg_coins_lookFont" xml:space="preserve"><value>Цена шрифта имени</value></data>
+  <data name="App_Cfg_coins_lookFont_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookPlate" xml:space="preserve"><value>Цена таблички</value></data>
+  <data name="App_Cfg_coins_lookPlate_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_members_movingPictures" xml:space="preserve"><value>GIF в профилях</value></data>
+  <data name="App_Cfg_members_movingPictures_Hint" xml:space="preserve"><value>Участники могут поставить движущееся изображение в профиль. Уже добавленные останутся.</value></data>
+  <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Самый большой GIF</value></data>
+  <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Большие долго загружаются на телефоне.</value></data>
+  <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>МБ</value></data>
+  <data name="App_Area_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="App_Parcels_Title" xml:space="preserve"><value>Посылки</value></data>
+  <data name="App_Help_Parcels" xml:space="preserve"><value>Где ваши посылки Новой почты, и сообщение в Discord, когда посылку можно забрать.</value></data>
+  <data name="App_Job_check_parcels" xml:space="preserve"><value>Посылки</value></data>
+  <data name="App_Job_check_parcels_Hint" xml:space="preserve"><value>Спрашивает Новую почту о посылках участников и сообщает им об изменениях.</value></data>
+  <data name="App_Parcels_Lead" xml:space="preserve"><value>Следите за своими посылками Новой почты. Эту страницу видите только вы, даже администраторы её не видят.</value></data>
+  <data name="App_Parcels_OnTheWay" xml:space="preserve"><value>В пути</value></data>
+  <data name="App_Parcels_History" xml:space="preserve"><value>Полученные</value></data>
+  <data name="App_Parcels_Details" xml:space="preserve"><value>Больше деталей</value></data>
+  <data name="App_Parcels_Messages" xml:space="preserve"><value>Сообщения</value></data>
+  <data name="App_Parcels_Add" xml:space="preserve"><value>Добавить посылку</value></data>
+  <data name="App_Parcels_AddLead" xml:space="preserve"><value>Номер есть на чеке, в сообщении магазина или в приложении Новой почты.</value></data>
+  <data name="App_Parcels_Number" xml:space="preserve"><value>Номер накладной</value></data>
+  <data name="App_Parcels_Label" xml:space="preserve"><value>Название (необязательно)</value></data>
+  <data name="App_Parcels_LabelExample" xml:space="preserve"><value>Новая клавиатура</value></data>
+  <data name="App_Parcels_ParcelPhone" xml:space="preserve"><value>Телефон на посылке (необязательно)</value></data>
+  <data name="App_Parcels_ParcelPhoneSaved" xml:space="preserve"><value>Используется ваш сохранённый телефон {0}. Заполните, только если посылка на другой.</value></data>
+  <data name="App_Parcels_ParcelPhoneWhy" xml:space="preserve"><value>С телефоном получателя или отправителя видно также, что внутри и сколько платить.</value></data>
+  <data name="App_Parcels_Added" xml:space="preserve"><value>Следим: {0}</value></data>
+  <data name="App_Parcels_AddedUnknown" xml:space="preserve"><value>Добавлено. Новая почта ещё не знает этот номер; он может появиться позже.</value></data>
+  <data name="App_Parcels_Check" xml:space="preserve"><value>Проверить сейчас</value></data>
+  <data name="App_Parcels_Checked" xml:space="preserve"><value>Данные о посылках обновлены</value></data>
+  <data name="App_Parcels_Every" xml:space="preserve"><value>Проверяется раз в {0}.</value></data>
+  <data name="App_Parcels_Empty" xml:space="preserve"><value>Нет посылок в пути</value></data>
+  <data name="App_Parcels_EmptyBody" xml:space="preserve"><value>Добавьте номер накладной выше или позвольте HappyMix находить посылки по вашему ключу Новой почты.</value></data>
+  <data name="App_Parcels_FindMine" xml:space="preserve"><value>Находить посылки автоматически</value></data>
+  <data name="App_Parcels_HistoryEmpty" xml:space="preserve"><value>Пока ничего не получено</value></data>
+  <data name="App_Parcels_HistoryBody" xml:space="preserve"><value>Посылки появляются здесь, когда вы их забираете, и хранятся 60 дней.</value></data>
+  <data name="App_Parcels_Phase_notFound" xml:space="preserve"><value>Пока не найдена</value></data>
+  <data name="App_Parcels_Phase_created" xml:space="preserve"><value>Накладная создана</value></data>
+  <data name="App_Parcels_Phase_moving" xml:space="preserve"><value>В пути</value></data>
+  <data name="App_Parcels_Phase_courier" xml:space="preserve"><value>У курьера</value></data>
+  <data name="App_Parcels_Phase_ready" xml:space="preserve"><value>Можно забирать</value></data>
+  <data name="App_Parcels_Phase_received" xml:space="preserve"><value>Получена</value></data>
+  <data name="App_Parcels_Phase_problem" xml:space="preserve"><value>Требует внимания</value></data>
+  <data name="App_Parcels_Step_created" xml:space="preserve"><value>Создана</value></data>
+  <data name="App_Parcels_Step_moving" xml:space="preserve"><value>В пути</value></data>
+  <data name="App_Parcels_Step_ready" xml:space="preserve"><value>Прибыла</value></data>
+  <data name="App_Parcels_Step_received" xml:space="preserve"><value>Получена</value></data>
+  <data name="App_Parcels_Expected" xml:space="preserve"><value>Ожидается</value></data>
+  <data name="App_Parcels_Point" xml:space="preserve"><value>Где забрать</value></data>
+  <data name="App_Parcels_Goods" xml:space="preserve"><value>Оплатить товар</value></data>
+  <data name="App_Parcels_Delivery" xml:space="preserve"><value>Доставка</value></data>
+  <data name="App_Parcels_DeliveryBySender" xml:space="preserve"><value>платит отправитель</value></data>
+  <data name="App_Parcels_Paid" xml:space="preserve"><value>Оплачено</value></data>
+  <data name="App_Parcels_Contents" xml:space="preserve"><value>Внутри</value></data>
+  <data name="App_Parcels_Weight" xml:space="preserve"><value>Вес</value></data>
+  <data name="App_Parcels_Kg" xml:space="preserve"><value>{0} кг</value></data>
+  <data name="App_Parcels_Sent" xml:space="preserve"><value>Отправлена</value></data>
+  <data name="App_Parcels_ReceivedAt" xml:space="preserve"><value>Получена</value></data>
+  <data name="App_Parcels_PaidStorage" xml:space="preserve"><value>Платное хранение с</value></data>
+  <data name="App_Parcels_CheckedAgo" xml:space="preserve"><value>Проверено {0}</value></data>
+  <data name="App_Parcels_NotChecked" xml:space="preserve"><value>Новая почта ещё не ответила</value></data>
+  <data name="App_Parcels_MissingDetails" xml:space="preserve"><value>Добавьте телефон с посылки, чтобы видеть, что внутри и сколько платить.</value></data>
+  <data name="App_Parcels_WrongPhone" xml:space="preserve"><value>Телефон не совпадает с посылкой, поэтому содержимое и сумма к оплате скрыты.</value></data>
+  <data name="App_Parcels_AddPhone" xml:space="preserve"><value>Добавить телефон</value></data>
+  <data name="App_Parcels_ByKey" xml:space="preserve"><value>Найдена по вашему ключу</value></data>
+  <data name="App_Parcels_Open" xml:space="preserve"><value>Открыть на сайте Новой почты</value></data>
+  <data name="App_Parcels_Actions" xml:space="preserve"><value>Действия: {0}</value></data>
+  <data name="App_Parcels_Copy" xml:space="preserve"><value>Скопировать номер</value></data>
+  <data name="App_Parcels_Copied" xml:space="preserve"><value>Номер скопирован</value></data>
+  <data name="App_Parcels_Change" xml:space="preserve"><value>Название и телефон</value></data>
+  <data name="App_Parcels_Changed" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="App_Parcels_Remove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="App_Parcels_Removed" xml:space="preserve"><value>{0}: убрано</value></data>
+  <data name="App_Parcels_OwnPhoneNow" xml:space="preserve"><value>У этой посылки есть свой телефон. Введите другой, чтобы заменить его.</value></data>
+  <data name="App_Parcels_ForgetPhone" xml:space="preserve"><value>Забыть телефон</value></data>
+  <data name="App_Parcels_LevelsTitle" xml:space="preserve"><value>Сколько вы видите</value></data>
+  <data name="App_Parcels_LevelsLead" xml:space="preserve"><value>Новая почта рассказывает больше тому, кто может показать, что посылка его. Каждый шаг добавляет к предыдущему.</value></data>
+  <data name="App_Parcels_Level1" xml:space="preserve"><value>Только номер</value></data>
+  <data name="App_Parcels_Level1Body" xml:space="preserve"><value>Статус, города, отделение, ожидаемая дата и цена доставки.</value></data>
+  <data name="App_Parcels_Level2" xml:space="preserve"><value>Номер и телефон</value></data>
+  <data name="App_Parcels_Level2Body" xml:space="preserve"><value>Также что внутри и сколько заплатить за товар.</value></data>
+  <data name="App_Parcels_Level3" xml:space="preserve"><value>Ваш ключ Новой почты</value></data>
+  <data name="App_Parcels_Level3Body" xml:space="preserve"><value>Всё это, а новые посылки появляются сами. Номера вставлять не нужно.</value></data>
+  <data name="App_Parcels_Works" xml:space="preserve"><value>Работает без настройки</value></data>
+  <data name="App_Parcels_On" xml:space="preserve"><value>Включено</value></data>
+  <data name="App_Parcels_Off" xml:space="preserve"><value>Не настроено</value></data>
+  <data name="App_Parcels_Stopped" xml:space="preserve"><value>Больше не работает</value></data>
+  <data name="App_Parcels_PhoneTitle" xml:space="preserve"><value>Ваш телефон</value></data>
+  <data name="App_Parcels_PhoneLead" xml:space="preserve"><value>Сохраняется один раз и используется для всех добавленных посылок. Укажите номер, на который отправляют посылки. Если посылка на кого-то другого, укажите его телефон только для неё.</value></data>
+  <data name="App_Parcels_PhoneNow" xml:space="preserve"><value>Сохранено: {0}</value></data>
+  <data name="App_Parcels_PhoneField" xml:space="preserve"><value>Номер телефона</value></data>
+  <data name="App_Parcels_PhoneSave" xml:space="preserve"><value>Сохранить телефон</value></data>
+  <data name="App_Parcels_PhoneSaved" xml:space="preserve"><value>Телефон сохранён, посылки проверены ещё раз</value></data>
+  <data name="App_Parcels_PhoneForgotten" xml:space="preserve"><value>Телефон забыт</value></data>
+  <data name="App_Parcels_PhoneSafe" xml:space="preserve"><value>Он хранится зашифрованным и отправляется только Новой почте. По одному телефону нельзя увидеть чьи-то посылки.</value></data>
+  <data name="App_Parcels_KeyTitle" xml:space="preserve"><value>Автоматический поиск посылок</value></data>
+  <data name="App_Parcels_KeyLead" xml:space="preserve"><value>С ключом вашего кабинета Новой почты HappyMix видит посылки, отправленные вам. Это займёт около двух минут, один раз.</value></data>
+  <data name="App_Parcels_KeyStep1" xml:space="preserve"><value>Откройте страницу «Безпека» в кабинете Новой почты и войдите по номеру телефона.</value></data>
+  <data name="App_Parcels_KeyStep2" xml:space="preserve"><value>Нажмите «Створити ключ», а затем «Створити».</value></data>
+  <data name="App_Parcels_KeyStep3" xml:space="preserve"><value>Скопируйте новый ключ. Не берите тот, что называется «Мобільний додаток»: похоже, он принадлежит приложению на телефоне.</value></data>
+  <data name="App_Parcels_KeyStep4" xml:space="preserve"><value>Вставьте его здесь. HappyMix проверит его перед сохранением.</value></data>
+  <data name="App_Parcels_KeyOpen" xml:space="preserve"><value>Открыть Новую почту</value></data>
+  <data name="App_Parcels_KeyField" xml:space="preserve"><value>Ключ API</value></data>
+  <data name="App_Parcels_KeySave" xml:space="preserve"><value>Подключить</value></data>
+  <data name="App_Parcels_KeyReplace" xml:space="preserve"><value>Заменить ключ</value></data>
+  <data name="App_Parcels_KeyAdded_one" xml:space="preserve"><value>Подключено. Добавлена {0} посылка</value></data>
+  <data name="App_Parcels_KeyAdded_few" xml:space="preserve"><value>Подключено. Добавлено {0} посылки</value></data>
+  <data name="App_Parcels_KeyAdded_many" xml:space="preserve"><value>Подключено. Добавлено {0} посылок</value></data>
+  <data name="App_Parcels_KeyAdded_other" xml:space="preserve"><value>Подключено. Добавлено {0} посылки</value></data>
+  <data name="App_Parcels_KeyWorks" xml:space="preserve"><value>Ваш ключ работает. Новые посылки появляются здесь и в сообщениях.</value></data>
+  <data name="App_Parcels_KeyDead" xml:space="preserve"><value>Новая почта больше не принимает ваш ключ. Возможно, его срок истёк или его удалили. Создайте новый и вставьте ниже.</value></data>
+  <data name="App_Parcels_KeyRemove" xml:space="preserve"><value>Удалить ключ</value></data>
+  <data name="App_Parcels_KeyRemoved" xml:space="preserve"><value>Ключ удалён. Посылки остаются в списке</value></data>
+  <data name="App_Parcels_KeySafe" xml:space="preserve"><value>Что стоит знать перед подключением</value></data>
+  <data name="App_Parcels_KeySafe1" xml:space="preserve"><value>Ключ хранится зашифрованным и больше нигде не показывается, даже вам или администраторам.</value></data>
+  <data name="App_Parcels_KeySafe2" xml:space="preserve"><value>HappyMix только читает ваши входящие посылки. Сам ключ может больше, например создавать отправления, поэтому берегите его как пароль.</value></data>
+  <data name="App_Parcels_KeySafe3" xml:space="preserve"><value>Вы можете в любой момент удалить ключ в Новой почте, и HappyMix сразу потеряет доступ.</value></data>
+  <data name="App_Parcels_KeySafe4" xml:space="preserve"><value>Новая почта официально не описывает этот способ получения списка. Если он перестанет работать, вставленные номера продолжат работать.</value></data>
+  <data name="App_Parcels_MsgWhere" xml:space="preserve"><value>Куда сообщать</value></data>
+  <data name="App_Parcels_MsgDm" xml:space="preserve"><value>Личное сообщение в Discord</value></data>
+  <data name="App_Parcels_MsgDmHint" xml:space="preserve"><value>Ждёт, пока у вас включено «Не беспокоить».</value></data>
+  <data name="App_Parcels_MsgBell" xml:space="preserve"><value>Колокольчик на этом сайте</value></data>
+  <data name="App_Parcels_MsgTest" xml:space="preserve"><value>Отправить пробное сообщение</value></data>
+  <data name="App_Parcels_MsgTestHint" xml:space="preserve"><value>Покажет, разрешает ли Discord боту писать вам.</value></data>
+  <data name="App_Parcels_MsgTestSent" xml:space="preserve"><value>Отправлено. Проверьте личные сообщения в Discord</value></data>
+  <data name="App_Parcels_MsgWhat" xml:space="preserve"><value>О чём сообщать</value></data>
+  <data name="App_Parcels_MsgFound" xml:space="preserve"><value>Найдена новая посылка</value></data>
+  <data name="App_Parcels_MsgFoundHint" xml:space="preserve"><value>Только с вашим ключом Новой почты.</value></data>
+  <data name="App_Parcels_MsgMoving" xml:space="preserve"><value>Она в пути или у курьера</value></data>
+  <data name="App_Parcels_MsgReady" xml:space="preserve"><value>Её можно забирать</value></data>
+  <data name="App_Parcels_MsgReadyHint" xml:space="preserve"><value>С адресом отделения и суммой к оплате.</value></data>
+  <data name="App_Parcels_MsgReceived" xml:space="preserve"><value>Она получена</value></data>
+  <data name="App_Parcels_MsgReceivedHint" xml:space="preserve"><value>Полезно, когда её забирает кто-то другой.</value></data>
+  <data name="App_Parcels_MsgProblem" xml:space="preserve"><value>Что-то пошло не так</value></data>
+  <data name="App_Parcels_MsgProblemHint" xml:space="preserve"><value>Отказ, возврат или неудачная доставка.</value></data>
+  <data name="App_Parcels_MsgNone" xml:space="preserve"><value>Вы не получаете сообщений: оба способа выключены.</value></data>
+  <data name="App_Day_NewYear" xml:space="preserve"><value>Новый год</value></data>
+  <data name="App_DayAbout_NewYear" xml:space="preserve"><value>Первый день года, государственный праздник в Украине.</value></data>
+  <data name="App_Day_Unity" xml:space="preserve"><value>День Соборности Украины</value></data>
+  <data name="App_DayAbout_Unity" xml:space="preserve"><value>22 января 1919 года Украинская и Западно-Украинская Народные Республики объявили об объединении в одно государство.</value></data>
+  <data name="App_Day_Kruty" xml:space="preserve"><value>День памяти Героев Крут</value></data>
+  <data name="App_DayAbout_Kruty" xml:space="preserve"><value>В 1918 году молодые украинцы, многие из них студенты, сдерживали большевистские войска у станции Круты на пути к Киеву.</value></data>
+  <data name="App_Day_HeavenlyHundred" xml:space="preserve"><value>День Героев Небесной Сотни</value></data>
+  <data name="App_DayAbout_HeavenlyHundred" xml:space="preserve"><value>Память об участниках Революции Достоинства, погибших в 2013–2014 годах.</value></data>
+  <data name="App_Day_Volunteer" xml:space="preserve"><value>День украинского добровольца</value></data>
+  <data name="App_DayAbout_Volunteer" xml:space="preserve"><value>Чествует тех, кто пошёл защищать Украину по собственной воле.</value></data>
+  <data name="App_Day_Easter" xml:space="preserve"><value>Пасха</value></data>
+  <data name="App_DayAbout_Easter" xml:space="preserve"><value>Главный христианский праздник, Воскресение Христово. Украинские церкви определяют его дату по юлианскому календарю, поэтому каждый год она другая.</value></data>
+  <data name="App_Day_Labour" xml:space="preserve"><value>День труда</value></data>
+  <data name="App_DayAbout_Labour" xml:space="preserve"><value>Государственный праздник всех, кто работает.</value></data>
+  <data name="App_Day_Remembrance" xml:space="preserve"><value>День памяти и победы над нацизмом</value></data>
+  <data name="App_DayAbout_Remembrance" xml:space="preserve"><value>Память обо всех, кто воевал и погиб во Второй мировой войне. С 2023 года отмечается 8 мая.</value></data>
+  <data name="App_Day_Europe" xml:space="preserve"><value>День Европы</value></data>
+  <data name="App_DayAbout_Europe" xml:space="preserve"><value>В честь декларации Шумана 1950 года, с которой начался Европейский союз. С 2023 года Украина отмечает его в один день с ЕС.</value></data>
+  <data name="App_Day_Mothers" xml:space="preserve"><value>День матери</value></data>
+  <data name="App_DayAbout_Mothers" xml:space="preserve"><value>День, когда благодарят мам. Второе воскресенье мая.</value></data>
+  <data name="App_Day_Vyshyvanka" xml:space="preserve"><value>День вышиванки</value></data>
+  <data name="App_DayAbout_Vyshyvanka" xml:space="preserve"><value>Люди надевают вышиванки. Всегда в третий четверг мая.</value></data>
+  <data name="App_Day_CrimeanTatars" xml:space="preserve"><value>День памяти жертв геноцида крымскотатарского народа</value></data>
+  <data name="App_DayAbout_CrimeanTatars" xml:space="preserve"><value>18 мая 1944 года советские власти начали депортацию крымских татар из Крыма.</value></data>
+  <data name="App_Day_Trinity" xml:space="preserve"><value>Троица</value></data>
+  <data name="App_DayAbout_Trinity" xml:space="preserve"><value>Церковный праздник на 50-й день после Пасхи. Дома украшают зелёными ветками.</value></data>
+  <data name="App_Day_Fathers" xml:space="preserve"><value>День отца</value></data>
+  <data name="App_DayAbout_Fathers" xml:space="preserve"><value>День, когда благодарят пап. Третье воскресенье июня.</value></data>
+  <data name="App_Day_Constitution" xml:space="preserve"><value>День Конституции Украины</value></data>
+  <data name="App_DayAbout_Constitution" xml:space="preserve"><value>28 июня 1996 года Верховная Рада приняла Конституцию Украины.</value></data>
+  <data name="App_Day_Statehood" xml:space="preserve"><value>День украинской государственности</value></data>
+  <data name="App_DayAbout_Statehood" xml:space="preserve"><value>Праздник более чем тысячелетней украинской государственности, со времён Киевской Руси.</value></data>
+  <data name="App_Day_Flag" xml:space="preserve"><value>День Государственного Флага Украины</value></data>
+  <data name="App_DayAbout_Flag" xml:space="preserve"><value>Чествует сине-жёлтый флаг накануне Дня Независимости.</value></data>
+  <data name="App_Day_Independence" xml:space="preserve"><value>День Независимости Украины</value></data>
+  <data name="App_DayAbout_Independence" xml:space="preserve"><value>24 августа 1991 года Верховная Рада провозгласила независимость Украины.</value></data>
+  <data name="App_Day_FallenDefenders" xml:space="preserve"><value>День памяти защитников Украины</value></data>
+  <data name="App_DayAbout_FallenDefenders" xml:space="preserve"><value>Память о тех, кто погиб в борьбе за независимость, суверенитет и территориальную целостность Украины.</value></data>
+  <data name="App_Day_Knowledge" xml:space="preserve"><value>День знаний</value></data>
+  <data name="App_DayAbout_Knowledge" xml:space="preserve"><value>Первый день учебного года.</value></data>
+  <data name="App_Day_Defenders" xml:space="preserve"><value>День защитников и защитниц Украины</value></data>
+  <data name="App_DayAbout_Defenders" xml:space="preserve"><value>Чествует мужчин и женщин, которые защищают Украину. С 2023 года отмечается 1 октября, а не 14 октября.</value></data>
+  <data name="App_Day_Language" xml:space="preserve"><value>День украинской письменности и языка</value></data>
+  <data name="App_DayAbout_Language" xml:space="preserve"><value>Праздник украинского языка. С 2023 года отмечается 27 октября, а не 9 ноября.</value></data>
+  <data name="App_Day_Dignity" xml:space="preserve"><value>День Достоинства и Свободы</value></data>
+  <data name="App_DayAbout_Dignity" xml:space="preserve"><value>В эти дни начались Оранжевая революция 2004 года и Революция Достоинства 2013 года.</value></data>
+  <data name="App_Day_Holodomor" xml:space="preserve"><value>День памяти жертв голодоморов</value></data>
+  <data name="App_DayAbout_Holodomor" xml:space="preserve"><value>Память о миллионах погибших от искусственного голода. Дома зажигают свечи, всегда в четвёртую субботу ноября.</value></data>
+  <data name="App_Day_Nicholas" xml:space="preserve"><value>День святого Николая</value></data>
+  <data name="App_DayAbout_Nicholas" xml:space="preserve"><value>Святой Николай приносит детям подарки. По новому церковному календарю это 6 декабря, по старому — 19 декабря.</value></data>
+  <data name="App_Day_ArmedForces" xml:space="preserve"><value>День Вооружённых Сил Украины</value></data>
+  <data name="App_DayAbout_ArmedForces" xml:space="preserve"><value>6 декабря 1991 года был принят закон о Вооружённых Силах Украины.</value></data>
+  <data name="App_Day_Christmas" xml:space="preserve"><value>Рождество Христово</value></data>
+  <data name="App_DayAbout_Christmas" xml:space="preserve"><value>Рождение Христа, государственный праздник в Украине.</value></data>
+  <data name="App_Day_WomenInScience" xml:space="preserve"><value>День женщин и девочек в науке</value></data>
+  <data name="App_DayAbout_WomenInScience" xml:space="preserve"><value>День ООН о равном месте женщин в науке.</value></data>
+  <data name="App_Day_Radio" xml:space="preserve"><value>Всемирный день радио</value></data>
+  <data name="App_DayAbout_Radio" xml:space="preserve"><value>День ООН о радио и о том, что оно даёт людям.</value></data>
+  <data name="App_Day_Valentine" xml:space="preserve"><value>День святого Валентина</value></data>
+  <data name="App_DayAbout_Valentine" xml:space="preserve"><value>День влюблённых: дарят открытки, цветы и сладости.</value></data>
+  <data name="App_Day_MotherLanguage" xml:space="preserve"><value>Международный день родного языка</value></data>
+  <data name="App_DayAbout_MotherLanguage" xml:space="preserve"><value>День ООН о сохранении разных языков мира.</value></data>
+  <data name="App_Day_Women" xml:space="preserve"><value>Международный женский день</value></data>
+  <data name="App_DayAbout_Women" xml:space="preserve"><value>День борьбы за права женщин и равенство. В Украине это также государственный праздник.</value></data>
+  <data name="App_Day_Mathematics" xml:space="preserve"><value>День числа Пи</value></data>
+  <data name="App_DayAbout_Mathematics" xml:space="preserve"><value>3/14 похоже на 3,14. ЮНЕСКО сделала его Международным днём математики.</value></data>
+  <data name="App_Day_Happiness" xml:space="preserve"><value>Международный день счастья</value></data>
+  <data name="App_DayAbout_Happiness" xml:space="preserve"><value>День ООН: быть счастливым хочет каждый, и это важно.</value></data>
+  <data name="App_Day_Poetry" xml:space="preserve"><value>Всемирный день поэзии</value></data>
+  <data name="App_DayAbout_Poetry" xml:space="preserve"><value>День ЮНЕСКО, чтобы читать, писать и слушать стихи.</value></data>
+  <data name="App_Day_AprilFools" xml:space="preserve"><value>День смеха</value></data>
+  <data name="App_DayAbout_AprilFools" xml:space="preserve"><value>Люди разыгрывают друг друга. Не верьте всему, что слышите.</value></data>
+  <data name="App_Day_Health" xml:space="preserve"><value>Всемирный день здоровья</value></data>
+  <data name="App_DayAbout_Health" xml:space="preserve"><value>В этот день 1948 года начала работу Всемирная организация здравоохранения.</value></data>
+  <data name="App_Day_SpaceFlight" xml:space="preserve"><value>День полёта человека в космос</value></data>
+  <data name="App_DayAbout_SpaceFlight" xml:space="preserve"><value>12 апреля 1961 года человек впервые полетел в космос.</value></data>
+  <data name="App_Day_Earth" xml:space="preserve"><value>День Земли</value></data>
+  <data name="App_DayAbout_Earth" xml:space="preserve"><value>День заботы о планете, впервые прошёл в 1970 году.</value></data>
+  <data name="App_Day_Book" xml:space="preserve"><value>Всемирный день книги</value></data>
+  <data name="App_DayAbout_Book" xml:space="preserve"><value>День ЮНЕСКО, посвящённый книгам, чтению и правам авторов.</value></data>
+  <data name="App_Day_PressFreedom" xml:space="preserve"><value>Всемирный день свободы печати</value></data>
+  <data name="App_DayAbout_PressFreedom" xml:space="preserve"><value>День ООН о свободных медиа и журналистах, погибших из-за своей работы.</value></data>
+  <data name="App_Day_StarWars" xml:space="preserve"><value>День «Звёздных войн»</value></data>
+  <data name="App_DayAbout_StarWars" xml:space="preserve"><value>День фанатов, выросший из игры слов: “May the Fourth be with you”.</value></data>
+  <data name="App_Day_Families" xml:space="preserve"><value>Международный день семьи</value></data>
+  <data name="App_DayAbout_Families" xml:space="preserve"><value>День ООН о семьях и их потребностях.</value></data>
+  <data name="App_Day_Children" xml:space="preserve"><value>День защиты детей</value></data>
+  <data name="App_DayAbout_Children" xml:space="preserve"><value>День о правах детей. 1 июня его отмечают в Украине и многих других странах.</value></data>
+  <data name="App_Day_Environment" xml:space="preserve"><value>Всемирный день окружающей среды</value></data>
+  <data name="App_DayAbout_Environment" xml:space="preserve"><value>Главный день ООН, посвящённый защите природы.</value></data>
+  <data name="App_Day_Refugees" xml:space="preserve"><value>Всемирный день беженцев</value></data>
+  <data name="App_DayAbout_Refugees" xml:space="preserve"><value>День ООН о людях, которым пришлось бежать из дома.</value></data>
+  <data name="App_Day_Emoji" xml:space="preserve"><value>Всемирный день эмодзи</value></data>
+  <data name="App_DayAbout_Emoji" xml:space="preserve"><value>17 июля — дата на эмодзи календаря от Apple 📅.</value></data>
+  <data name="App_Day_Chess" xml:space="preserve"><value>Международный день шахмат</value></data>
+  <data name="App_DayAbout_Chess" xml:space="preserve"><value>В этот день 1924 года основали Международную шахматную федерацию.</value></data>
+  <data name="App_Day_Friendship" xml:space="preserve"><value>Международный день дружбы</value></data>
+  <data name="App_DayAbout_Friendship" xml:space="preserve"><value>День ООН о дружбе между людьми и странами. Напишите старому другу.</value></data>
+  <data name="App_Day_Cats" xml:space="preserve"><value>Международный день кошек</value></data>
+  <data name="App_DayAbout_Cats" xml:space="preserve"><value>Учреждён в 2002 году Международным фондом защиты животных, чтобы помогать кошкам.</value></data>
+  <data name="App_Day_Youth" xml:space="preserve"><value>Международный день молодёжи</value></data>
+  <data name="App_DayAbout_Youth" xml:space="preserve"><value>День ООН о молодёжи и о том, что для неё важно.</value></data>
+  <data name="App_Day_Literacy" xml:space="preserve"><value>Международный день грамотности</value></data>
+  <data name="App_DayAbout_Literacy" xml:space="preserve"><value>День ЮНЕСКО: читать и писать должен уметь каждый.</value></data>
+  <data name="App_Day_Programmers" xml:space="preserve"><value>День программиста</value></data>
+  <data name="App_DayAbout_Programmers" xml:space="preserve"><value>256-й день года: именно столько разных значений вмещает байт.</value></data>
+  <data name="App_Day_Peace" xml:space="preserve"><value>Международный день мира</value></data>
+  <data name="App_DayAbout_Peace" xml:space="preserve"><value>День ООН с призывом прекратить все боевые действия.</value></data>
+  <data name="App_Day_OlderPersons" xml:space="preserve"><value>Международный день пожилых людей</value></data>
+  <data name="App_DayAbout_OlderPersons" xml:space="preserve"><value>День ООН об уважении к пожилым людям. Позвоните бабушке и дедушке.</value></data>
+  <data name="App_Day_Animals" xml:space="preserve"><value>Всемирный день животных</value></data>
+  <data name="App_DayAbout_Animals" xml:space="preserve"><value>День о хорошем отношении к животным, в день святого Франциска Ассизского.</value></data>
+  <data name="App_Day_Teachers" xml:space="preserve"><value>Всемирный день учителя</value></data>
+  <data name="App_DayAbout_Teachers" xml:space="preserve"><value>День ЮНЕСКО, когда благодарят учителей.</value></data>
+  <data name="App_Day_MentalHealth" xml:space="preserve"><value>Всемирный день психического здоровья</value></data>
+  <data name="App_DayAbout_MentalHealth" xml:space="preserve"><value>О психическом здоровье и разговоре о нём без стыда. Отмечается с 1992 года.</value></data>
+  <data name="App_Day_UnitedNations" xml:space="preserve"><value>День Организации Объединённых Наций</value></data>
+  <data name="App_DayAbout_UnitedNations" xml:space="preserve"><value>24 октября 1945 года вступил в силу Устав ООН.</value></data>
+  <data name="App_Day_Halloween" xml:space="preserve"><value>Хэллоуин</value></data>
+  <data name="App_DayAbout_Halloween" xml:space="preserve"><value>Канун Дня всех святых: костюмы, тыквы и страшные истории.</value></data>
+  <data name="App_Day_Kindness" xml:space="preserve"><value>Всемирный день доброты</value></data>
+  <data name="App_DayAbout_Kindness" xml:space="preserve"><value>Учреждён в 1998 году Всемирным движением доброты. Сделайте кому-то что-то хорошее.</value></data>
+  <data name="App_Day_Men" xml:space="preserve"><value>Международный мужской день</value></data>
+  <data name="App_DayAbout_Men" xml:space="preserve"><value>День о здоровье мужчин и проблемах, с которыми они сталкиваются.</value></data>
+  <data name="App_Day_WorldChildren" xml:space="preserve"><value>Всемирный день ребёнка</value></data>
+  <data name="App_DayAbout_WorldChildren" xml:space="preserve"><value>В этот день ООН приняла Декларацию (1959) и Конвенцию (1989) о правах ребёнка.</value></data>
+  <data name="App_Day_Disabilities" xml:space="preserve"><value>Международный день людей с инвалидностью</value></data>
+  <data name="App_DayAbout_Disabilities" xml:space="preserve"><value>День ООН о правах людей с инвалидностью и мире, удобном и для них.</value></data>
+  <data name="App_Day_HumanRights" xml:space="preserve"><value>День прав человека</value></data>
+  <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 декабря 1948 года ООН приняла Всеобщую декларацию прав человека.</value></data>
+  <data name="App_Calendar_Title" xml:space="preserve"><value>Календарь</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Праздники с коротким пояснением, дни рождения участников и кто когда в отпуске.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Праздники, дни рождения и отпуска на сервере.</value></data>
+  <data name="App_Calendar_Month" xml:space="preserve"><value>Месяц</value></data>
+  <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Праздники</value></data>
+  <data name="App_Calendar_Vacations" xml:space="preserve"><value>Отпуска</value></data>
+  <data name="App_Calendar_Previous" xml:space="preserve"><value>Предыдущий месяц</value></data>
+  <data name="App_Calendar_Next" xml:space="preserve"><value>Следующий месяц</value></data>
+  <data name="App_Calendar_Ukrainian" xml:space="preserve"><value>Украинские</value></data>
+  <data name="App_Calendar_International" xml:space="preserve"><value>Международные</value></data>
+  <data name="App_Calendar_Own" xml:space="preserve"><value>Добавленные здесь</value></data>
+  <data name="App_Calendar_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Calendar_KindUkrainian" xml:space="preserve"><value>Украина</value></data>
+  <data name="App_Calendar_KindInternational" xml:space="preserve"><value>Международный</value></data>
+  <data name="App_Calendar_KindOwn" xml:space="preserve"><value>Наш сервер</value></data>
+  <data name="App_Calendar_Birthday" xml:space="preserve"><value>День рождения</value></data>
+  <data name="App_Calendar_Vacation" xml:space="preserve"><value>Отпуск</value></data>
+  <data name="App_Calendar_WholeMonth" xml:space="preserve"><value>Показать весь месяц</value></data>
+  <data name="App_Calendar_NothingMonth" xml:space="preserve"><value>В этом месяце ничего нет</value></data>
+  <data name="App_Calendar_NothingDay" xml:space="preserve"><value>В этот день ничего нет</value></data>
+  <data name="App_Calendar_AddCelebration" xml:space="preserve"><value>Добавить праздник</value></data>
+  <data name="App_Calendar_ChangeCelebration" xml:space="preserve"><value>Изменить праздник</value></data>
+  <data name="App_Calendar_CelebrationsLead" xml:space="preserve"><value>Добавить праздник может каждый. Администраторы включают и выключают любой для всего сервера.</value></data>
+  <data name="App_Calendar_Search" xml:space="preserve"><value>Найти праздник</value></data>
+  <data name="App_Calendar_NothingFound" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="App_Calendar_NoOwn" xml:space="preserve"><value>Пока никто не добавил праздник</value></data>
+  <data name="App_Calendar_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Calendar_About" xml:space="preserve"><value>Короткое пояснение (необязательно)</value></data>
+  <data name="App_Calendar_EveryYear" xml:space="preserve"><value>Каждый год</value></data>
+  <data name="App_Calendar_Date" xml:space="preserve"><value>Дата</value></data>
+  <data name="App_Calendar_AddedBy" xml:space="preserve"><value>Добавлено: {0}</value></data>
+  <data name="App_Calendar_ShowIt" xml:space="preserve"><value>{0}: показывать в календаре</value></data>
+  <data name="App_Calendar_Off" xml:space="preserve"><value>Выключен</value></data>
+  <data name="App_Calendar_Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="App_Calendar_Removed" xml:space="preserve"><value>Удалено: {0}</value></data>
+  <data name="App_Calendar_AddVacation" xml:space="preserve"><value>Добавить мой отпуск</value></data>
+  <data name="App_Calendar_ChangeVacation" xml:space="preserve"><value>Изменить отпуск</value></data>
+  <data name="App_Calendar_VacationsLead" xml:space="preserve"><value>Скажите другим, когда у вас отпуск. Это видят все на сервере.</value></data>
+  <data name="App_Calendar_NoVacations" xml:space="preserve"><value>Никто не планирует отпуск</value></data>
+  <data name="App_Calendar_FirstDay" xml:space="preserve"><value>Первый день</value></data>
+  <data name="App_Calendar_LastDay" xml:space="preserve"><value>Последний день</value></data>
+  <data name="App_Calendar_Note" xml:space="preserve"><value>Заметка (необязательно)</value></data>
+  <data name="App_Calendar_NoteHint" xml:space="preserve"><value>Поездка или больше времени на игры: всё, что стоит знать другим.</value></data>
+  <data name="App_Calendar_OnVacation" xml:space="preserve"><value>Сейчас в отпуске</value></data>
+  <data name="App_Calendar_VacationRemoved" xml:space="preserve"><value>Отпуск удалён</value></data>
+  <data name="App_Calendar_Actions" xml:space="preserve"><value>Действия: {0}</value></data>
+  <data name="App_Calendar_Change" xml:space="preserve"><value>Изменить</value></data>
+  <data name="App_Calendar_Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, событий: {1}</value></data>
 </root>

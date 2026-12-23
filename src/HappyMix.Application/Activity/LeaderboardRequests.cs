@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
+using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Abstractions.Stats;
@@ -57,7 +58,8 @@ public sealed record Leaderboard(DateOnly WeekStart, DateTimeOffset WeekStartsAt
 public sealed record GetLeaderboardQuery(ulong GuildId, IReadOnlyCollection<ulong> Members, string DefaultTimeZone) : IQuery<Leaderboard>;
 
 /// <summary>
-/// On Sunday from the server's title hour (23:00 unless changed) in its zone, the week's leader of each category gets that week's title (once).
+/// On Sunday from the server's title hour (23:00 unless changed) in its zone, the week's leader of each category gets that week's title (once),
+/// with coins where the server has them on.
 /// Returns the titles given now.
 /// </summary>
 public sealed record AwardWeeklyTitlesCommand(ulong GuildId, IReadOnlyCollection<ulong> Members, string DefaultTimeZone) : ICommand<IReadOnlyList<MemberTitle>>;
@@ -74,7 +76,7 @@ public sealed record GetMemberTitlesQuery(ulong GuildId, ulong? UserId) : IQuery
 
 internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardStore store, IGameStatsStore stats, IGuildSettingsStore settings, IClock clock,
     IEnumerable<HappyMix.Application.Abstractions.Live.IPlayTimelineStore> timeline, IEnumerable<HappyMix.Application.Live.GameArtwork>? artwork = null,
-    IEnumerable<IMembershipStore>? membership = null, IServerRulesStore? serverRules = null)
+    IEnumerable<IMembershipStore>? membership = null, IServerRulesStore? serverRules = null, ICoinStore? coins = null)
     : IQueryHandler<GetLeaderboardQuery, Leaderboard>, ICommandHandler<AwardWeeklyTitlesCommand, IReadOnlyList<MemberTitle>>,
       IQueryHandler<GetMemberTitlesQuery, IReadOnlyList<MemberTitle>>
 {
@@ -88,11 +90,13 @@ internal sealed class LeaderboardHandlers(IActivityStore activity, ILeaderboardS
         if (local.DayOfWeek != DayOfWeek.Sunday || local.Hour < (await RulesAsync(command.GuildId, cancellationToken)).TitleHour)
             return Result.Success<IReadOnlyList<MemberTitle>>([]);
         var board = await BuildAsync(command.GuildId, command.Members, command.DefaultTimeZone, cancellationToken);
+        var pay = coins is null ? null : await coins.GetSettingsAsync(command.GuildId, cancellationToken);
         var given = new List<MemberTitle>();
         foreach (var category in board.Boards)
             if (category.Leader(true) is { Score: > 0 } leader)
             {
-                var title = new MemberTitle(command.GuildId, leader.UserId, category.Kind.ToString(), board.WeekStart, Value(category.Kind, leader), clock.UtcNow);
+                var title = new MemberTitle(command.GuildId, leader.UserId, category.Kind.ToString(), board.WeekStart, Value(category.Kind, leader), clock.UtcNow,
+                    pay is { Enabled: true } ? pay.WeeklyTitle : 0);
                 if (await store.AwardAsync(title, cancellationToken))
                     given.Add(title);
             }

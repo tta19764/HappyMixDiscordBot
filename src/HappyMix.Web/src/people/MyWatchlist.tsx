@@ -95,7 +95,7 @@ function Offer({ list, item: { title, groups } }: { list: string; item: Suggesti
           {format.list(groups)} · {t(statuses[title.status]).toLocaleLowerCase()}
         </span>
       </span>
-      <Button aria-label={`${t('Grp_Add')}: ${title.title}`} disabled={add.isPending} onClick={() => add.mutate()}>
+      <Button aria-label={`${t('Grp_Add')}: ${title.title}`} busy={add.isPending} onClick={() => add.mutate()}>
         <Icon name="plus" />
         {t('Grp_Add')}
       </Button>

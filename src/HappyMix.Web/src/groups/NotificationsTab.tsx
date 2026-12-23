@@ -133,7 +133,8 @@ function Posts({ group, page, posts }: { group: Group; page: GroupNotifications;
       <ChannelField value={channel} channels={page.channels} channelName={page.channelName} onChange={set} />
       <Button
         className="mt-3"
-        disabled={!channel.enabled || change.isPending || test.isPending}
+        busy={change.isPending || test.isPending}
+        disabled={!channel.enabled}
         onClick={() => test.mutate()}
       >
         {t('Note_Test')}

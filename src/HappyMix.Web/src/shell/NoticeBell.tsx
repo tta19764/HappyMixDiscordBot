@@ -25,7 +25,7 @@ const icons: [prefix: string, icon: IconName][] = [
 const iconOf = (kind: string) => icons.find(([prefix]) => kind.startsWith(prefix))?.[1] ?? 'bell';
 
 /** The bell: opening it marks everything as seen; what was new stays marked until it closes. */
-export function NoticeBell({ className }: { className?: string }) {
+export function NoticeBell({ className, align = 'end' }: { className?: string; align?: 'start' | 'end' }) {
   const t = useText();
   const { server, queries, format } = useServer();
   const cache = useQueryClient();
@@ -60,7 +60,7 @@ export function NoticeBell({ className }: { className?: string }) {
         }
       />
       <Popover.Portal>
-        <Popover.Positioner align="end" sideOffset={6} collisionPadding={8} className="z-50">
+        <Popover.Positioner align={align} sideOffset={6} collisionPadding={8} className="z-50">
           <Popover.Popup className={cn(menuPopup, 'w-90 max-w-[calc(100vw-1rem)] p-0')}>
             <Popover.Title className="border-b border-border px-4 py-3 text-small font-semibold">
               {t('Notices')}

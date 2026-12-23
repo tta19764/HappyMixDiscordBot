@@ -133,7 +133,7 @@ export function LogsPage() {
             <Line key={line.id} line={line} />
           ))}
           {hasNextPage && (
-            <Button onClick={() => void fetchNextPage()} disabled={isFetchingNextPage} className="w-full">
+            <Button onClick={() => void fetchNextPage()} busy={isFetchingNextPage} className="w-full">
               {t('Log_Older')}
             </Button>
           )}

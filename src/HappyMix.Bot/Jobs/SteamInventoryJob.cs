@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 10 minutes: reads a few due Steam inventories and market prices (spaced out for Steam's limits), saves today's
-/// value of each member, and sends price alerts: a Discord DM and a dashboard bell notice on the server the alert was set on.
+/// value of each member, reads a few CSFloat prices by float (with a CSFloat key), and sends price alerts: a Discord DM and a dashboard bell notice on the server the alert was set on.
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISender sender, DashboardNotices notices, IOptions<CommunityDefaults> community,
@@ -24,8 +24,14 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
         var alerts = await sender.Send(new RefreshInventoriesCommand(), cancel);
         if (alerts.IsFailure)
             return;
+        await TellAsync(alerts.Value, cancel);
+        await sender.Send(new RefreshFloatPricesCommand(), cancel);
+    }
+
+    private async Task TellAsync(IReadOnlyList<PriceAlert> alerts, CancellationToken cancel)
+    {
         string language = community.Value.LanguageCode;
-        foreach (var alert in alerts.Value)
+        foreach (var alert in alerts)
         {
             var watch = alert.Watch;
             string game = watch.Game == InventoryGame.Cs2 ? "CS2" : "Dota 2";

@@ -58,7 +58,8 @@ export function AlertSheet({ item, money, close }: { item: AlertFor; money: Mone
             form="item-alert"
             variant="primary"
             className="flex-1"
-            disabled={save.isPending || !target.trim()}
+            busy={save.isPending}
+            disabled={!target.trim()}
           >
             {t('Plan_Save')}
           </Button>

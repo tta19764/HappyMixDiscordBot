@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
+import { CardEffect } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';
 import { birthdayDate, InDays } from '@/people/Birthday';
 import { Badges, NowLines } from '@/people/CardView';
@@ -142,10 +143,11 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
   return (
     <PersonButton
       id={member.userId}
-      className="flex w-full flex-col gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-120 hover:border-border-hover hover:bg-hover"
+      className="relative isolate flex w-full flex-col gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-120 hover:border-border-hover hover:bg-hover"
     >
+      <CardEffect id={member.userId} />
       <span className="flex w-full items-center gap-3">
-        <span className="relative shrink-0">
+        <span className="relative flex shrink-0">
           <Avatar id={member.userId} name={name} url={avatarUrl} className="size-11" />
           {presence && (
             <span
@@ -337,10 +339,11 @@ function Birthdays() {
                     <PersonButton
                       id={userId}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-120 hover:border-border-hover hover:bg-hover',
+                        'relative isolate flex w-full items-center gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-120 hover:border-border-hover hover:bg-hover',
                         birthday.inDays === 0 && 'border-warn',
                       )}
                     >
+                      <CardEffect id={userId} />
                       <Avatar id={userId} name={name} url={avatarUrl} className="size-10" />
                       <span className="min-w-0 flex-1">
                         <PersonName id={userId} className="font-medium" />

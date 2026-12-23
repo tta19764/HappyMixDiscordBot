@@ -19,7 +19,7 @@ namespace HappyMix.Bot.Services;
 
 /// <summary>
 /// After commands that change what others see: votes started or ended (a notice for whoever may vote), a clip made a server
-/// favourite (a notice for who posted it), and live page refreshes for votes, event answers and the clip library.
+/// favourite (a notice for who posted it), and live page refreshes for everything in <see cref="LiveTopics"/>.
 /// </summary>
 internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, DashboardNotices notices, IPollStore polls,
     IClipStore clips, IServiceProvider services) : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull
@@ -27,99 +27,27 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
     {
         var response = await next(cancellationToken);
-        if (response is not Result { IsSuccess: true })
+        if (response is not Result { IsSuccess: true } result)
             return response;
+        foreach (var topic in LiveTopics.Of(request, result))
+            if (topic.GuildId is { } guildId)
+                hub.Refresh(guildId, topic.Name, TimeSpan.FromSeconds(topic.AtMostEverySeconds));
+            else
+                hub.RefreshEverywhere(topic.Name, TimeSpan.FromSeconds(topic.AtMostEverySeconds));
         switch (request)
         {
             case CreatePollCommand create when response is Result<Guid> created:
                 await PollNoticeAsync(create.Actor.GuildId, created.Value, "PollStarted", cancellationToken);
-                hub.Refresh(create.Actor.GuildId, "polls");
                 break;
             case ClosePollCommand close:
                 await PollNoticeAsync(close.Actor.GuildId, close.PollId, "PollEnded", cancellationToken);
-                hub.Refresh(close.Actor.GuildId, "polls");
-                break;
-            case VotePollCommand vote:
-                hub.Refresh(vote.Actor.GuildId, "polls", TimeSpan.FromSeconds(2));
-                break;
-            case CopyDiscordPollVoteCommand copy:
-                hub.Refresh(copy.GuildId, "polls", TimeSpan.FromSeconds(2));
-                break;
-            case SyncDiscordPollVotesCommand sync:
-                hub.Refresh(sync.GuildId, "polls", TimeSpan.FromSeconds(2));
-                break;
-            case RespondToEventCommand respond:
-                hub.Refresh(respond.GuildId, "events");
-                break;
-            case CreateEventCommand created:
-                hub.Refresh(created.GuildId, "events");
-                break;
-            case ConfirmEventCommand confirmed:
-                hub.Refresh(confirmed.GuildId, "events");
-                break;
-            case ConfirmEventSeriesCommand confirmed:
-                hub.Refresh(confirmed.GuildId, "events");
-                break;
-            case CancelEventCommand canceled:
-                hub.Refresh(canceled.GuildId, "events");
-                break;
-            case TransferEventCommand transferred:
-                hub.Refresh(transferred.GuildId, "events");
-                break;
-            case BoostPollVoteCommand boost:
-                hub.Refresh(boost.Actor.GuildId, "polls", TimeSpan.FromSeconds(2));
-                break;
-            case HappyMix.Application.Plan.SaveMyWeekCommand week:
-                hub.Refresh(week.GuildId, "availability", TimeSpan.FromSeconds(2));
-                break;
-            case HappyMix.Application.Plan.SaveMyDayCommand day:
-                hub.Refresh(day.GuildId, "availability", TimeSpan.FromSeconds(2));
                 break;
             case HappyMix.Application.Activity.AddVoiceWorkHoursCommand or HappyMix.Application.Activity.RemoveVoiceWorkHoursCommand:
                 services.GetRequiredService<VoiceHabitTracker>().WorkHoursChanged();
                 break;
-            case PenalizeCommand penalty:
-                hub.Refresh(penalty.GuildId, "coins");
-                break;
-            case RentRoleCommand rent:
-                hub.Refresh(rent.GuildId, "coins");
-                break;
-            case AppealPenaltyCommand appeal:
-                hub.Refresh(appeal.GuildId, "coins");
-                hub.Refresh(appeal.GuildId, "polls");
-                break;
-            case RentLookCommand rent:
-                hub.Refresh(rent.GuildId, "looks");
-                break;
-            case ChangeLookCommand change:
-                hub.Refresh(change.GuildId, "looks");
-                break;
-            case TakeLookBackCommand taken:
-                hub.Refresh(taken.GuildId, "looks");
-                break;
-            case GiveLookCommand given:
-                hub.Refresh(given.GuildId, "looks");
-                if (given.UserId != given.By)
-                    await notices.AddAsync(given.GuildId, given.UserId, "LookGiven", ["App_Look_" + given.LookId.Replace('-', '_')], $"/coins/{given.GuildId}?tab=looks",
-                        $"look-given:{Guid.NewGuid()}", cancellationToken);
-                break;
-            case PlaySoundCommand played:
-                hub.Refresh(played.GuildId, "soundpad");
-                break;
-            case CallSoundpadBotCommand called:
-                hub.Refresh(called.GuildId, "soundpad");
-                break;
-            case SendSoundpadBotAwayCommand left:
-                hub.Refresh(left.GuildId, "soundpad");
-                break;
-            case SaveOutplayedClipsCommand save when response is Result<int> { Value: > 0 }:
-                hub.Refresh(save.GuildId, "clips");
-                break;
-            case RemoveMessageClipsCommand removed:
-                hub.Refresh(removed.GuildId, "clips");
-                break;
-            case RemoveClipCommand removed:
-                hub.Refresh(removed.GuildId, "clips");
+            case GiveLookCommand given when given.UserId != given.By:
+                await notices.AddAsync(given.GuildId, given.UserId, "LookGiven", ["App_Look_" + given.LookId.Replace('-', '_')], $"/coins/{given.GuildId}?tab=looks",
+                    $"look-given:{Guid.NewGuid()}", cancellationToken);
                 break;
             case SetClipFavoriteCommand { Server: true, Favorite: true } favorite:
                 if (await clips.GetAsync(favorite.GuildId, favorite.ClipId, cancellationToken) is { } clip && clip.AuthorId != favorite.UserId)

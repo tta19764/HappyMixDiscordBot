@@ -165,7 +165,7 @@ function SteamAccounts({ accounts }: { accounts: MyGameAccounts }) {
                   placeholder="https://steamcommunity.com/id/…"
                   className={inputClass}
                 />
-                <Button type="submit" disabled={link.isPending || !profile.trim()} className="shrink-0">
+                <Button type="submit" busy={link.isPending} disabled={!profile.trim()} className="shrink-0">
                   {t('Mg_LinkIt')}
                 </Button>
               </span>
@@ -205,7 +205,7 @@ function Rename({ account, close }: { account: MySteam; close: () => void }) {
       title={account.name}
       footer={
         <div className="flex gap-2">
-          <Button variant="primary" className="flex-1" disabled={save.isPending} onClick={() => save.mutate()}>
+          <Button variant="primary" className="flex-1" busy={save.isPending} onClick={() => save.mutate()}>
             {t('Plan_Save')}
           </Button>
           <Button onClick={close}>{t('Cancel')}</Button>
@@ -303,7 +303,7 @@ function RiotAccounts({ accounts }: { accounts: MyGameAccounts }) {
               </Field>
             </div>
             <p className="text-caption text-text-subtle">{t('Mg_RiotIdHint')}</p>
-            <Button type="submit" className="w-full" disabled={link.isPending || !riotId.trim()}>
+            <Button type="submit" className="w-full" busy={link.isPending} disabled={!riotId.trim()}>
               <Icon name="plus" />
               {t('Mg_AddAccount')}
             </Button>
@@ -340,7 +340,7 @@ function DiscordProfile({ accounts: { discord, steam, steamLimit } }: { accounts
           {discord.steamLinked ? (
             <Badge tone="good">{t('Mg_FromDiscordLinked')}</Badge>
           ) : (
-            <Button disabled={link.isPending || steam.length >= steamLimit} onClick={() => link.mutate()}>
+            <Button busy={link.isPending} disabled={steam.length >= steamLimit} onClick={() => link.mutate()}>
               {t('Mg_LinkIt')}
             </Button>
           )}

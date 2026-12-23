@@ -9,17 +9,8 @@
 <data name="Guide_links_Title" xml:space="preserve"><value>Связанные аккаунты</value></data>
 <data name="HelpV002_0" xml:space="preserve"><value>Организаторы и администраторы используют /notify set: выберите группу или событие из списка и измените только нужные параметры. События используют уведомления своей группы, пока не получат собственные.</value></data>
 <data name="HelpV002_1" xml:space="preserve"><value>Согласитесь один раз на повторяющуюся серию. Отказ или отмена участия относится только к указанной дате; остальные даты остаются принятыми.</value></data>
-<data name="HelpV002_2" xml:space="preserve"><value>Выберите CS2 или Dota 2, чтобы создать или повторно использовать канал объявлений в Bot Notifications.</value></data>
-<data name="HelpV002_3" xml:space="preserve"><value>Выберите игру и измените только указанные параметры. Оставьте язык «По умолчанию для сообщества», чтобы использовать язык сообщества сервера (по умолчанию украинский). Списки упорядочены, через запятую: - очищает список, default возвращает списки сообщества. Priority задаёт порядок language,country,tags,viewers; ненужные критерии пропустите. Запустите только с игрой, чтобы посмотреть текущие значения.</value></data>
 <data name="HelpV002_4" xml:space="preserve"><value>Выберите группу или событие из подсказок. Не указанные параметры сохраняют текущие значения. Выберите канал или создайте новый с названием группы или события; указанный канал включает уведомления. Задайте время напоминания (0 — значение сервера по умолчанию) и включите обновления о запланированных, подтверждённых и отменённых датах. Для событий inherit возвращает настройки группы.</value></data>
 <data name="HelpV002_5" xml:space="preserve"><value>Показывает действующие настройки и их источник: собственные настройки события, настройки группы или ещё не настроено.</value></data>
-<data name="HelpV004_0" xml:space="preserve"><value>Изменить поиск трансляций и язык уведомлений. Не указанные параметры сохраняются.</value></data>
-<data name="HelpV004_1" xml:space="preserve"><value>Искать другие трансляции с названиями обеих команд</value></data>
-<data name="HelpV004_2" xml:space="preserve"><value>Язык публикаций этой игры</value></data>
-<data name="HelpV004_3" xml:space="preserve"><value>Коды языков Twitch от лучшего, напр. uk,en. - очищает, default — как у сообщества</value></data>
-<data name="HelpV004_4" xml:space="preserve"><value>Теги стран от лучшего, напр. Ukraine,UA. - очищает, default — как у сообщества</value></data>
-<data name="HelpV004_5" xml:space="preserve"><value>Другие теги от лучшего. - очищает, default — списки сообщества</value></data>
-<data name="HelpV004_6" xml:space="preserve"><value>Критерии по порядку: language,country,tags,viewers. default восстанавливает</value></data>
 <data name="HelpV004_7" xml:space="preserve"><value>Настроить уведомления группы или события в канале.</value></data>
 <data name="HelpV004_8" xml:space="preserve"><value>Изменить уведомления в канале. Не указанные параметры сохраняются.</value></data>
 <data name="HelpV004_9" xml:space="preserve"><value>Группа или событие для настройки</value></data>
@@ -56,4 +47,168 @@
 <data name="Guide_esports_Title" xml:space="preserve"><value>Киберспорт</value></data>
 <data name="Guide_clips_Title" xml:space="preserve"><value>Клипы</value></data>
 <data name="Guide_inventory_Title" xml:space="preserve"><value>Инвентарь</value></data>
+<data name="HelpV034_0" xml:space="preserve"><value>Укажите часы на сегодня или на день недели, а потом посмотрите сохранённое. Если конец раньше начала, это уже следующий день. Недельные часы в расписании группы отмечены как еженедельные.</value></data>
+<data name="HelpV034_1" xml:space="preserve"><value>Убрать день из вашего недельного расписания.</value></data>
+<data name="HelpV034_2" xml:space="preserve"><value>Выберите день недели, часы которого нужно убрать.</value></data>
+<data name="HelpV034_3" xml:space="preserve"><value>Показать ваши ближайшие разовые часы.</value></data>
+<data name="HelpV034_4" xml:space="preserve"><value>Показывает разовые часы. Недельные есть в /availability timetable. Чтобы увидеть больше, укажите page.</value></data>
+<data name="HelpV034_5" xml:space="preserve"><value>Убрать одни из ваших ближайших разовых часов.</value></data>
+<data name="HelpV034_6" xml:space="preserve"><value>Выберите свои разовые часы из подсказок.</value></data>
+<data name="HelpV034_7" xml:space="preserve"><value>Часы, которые нужно убрать.</value></data>
+<data name="HelpV034_8" xml:space="preserve"><value>Добавить еженедельные часы; то же начало и пояс меняют имеющиеся.</value></data>
+<data name="HelpV034_9" xml:space="preserve"><value>Пишите время как 17 или 00:30 либо выберите all_day. Чтобы добавить ещё один промежуток, повторите команду. Для неточных часов поставьте tentative. Часовой пояс timezone выберите из подсказок, например Europe/Kyiv; без него действует пояс сервера.</value></data>
+<data name="HelpV034_10" xml:space="preserve"><value>Начало, например 18:30. Не нужно, если свободны весь день.</value></data>
+<data name="HelpV034_11" xml:space="preserve"><value>Конец, например 22:00. Если раньше начала, то уже на следующий день.</value></data>
+<data name="HelpV034_12" xml:space="preserve"><value>Часовой пояс, например Europe/Kyiv. Если пусто, пояс сервера.</value></data>
+<data name="HelpV034_13" xml:space="preserve"><value>True, если возможно свободны, false, если точно.</value></data>
+<data name="HelpV034_14" xml:space="preserve"><value>Весь день, без часов.</value></data>
+<data name="HelpV034_15" xml:space="preserve"><value>Указать, когда вы свободны сегодня. Конец раньше начала означает завтра.</value></data>
+<data name="HelpV034_16" xml:space="preserve"><value>Показать ваши еженедельные часы.</value></data>
+<data name="HelpV034_17" xml:space="preserve"><value>Посмотрите сохранённое недельное расписание. Новые часы добавляет /availability set timetable. Тот же день, начало и пояс меняют имеющиеся часы.</value></data>
+<data name="HelpV034_18" xml:space="preserve"><value>Посмотреть, когда участники сервера свободны сегодня или в другой день.</value></data>
+<data name="HelpV034_19" xml:space="preserve"><value>Показывает свободные часы всех на этот день, часы «Не беспокоить» и время, когда свободных больше всего.</value></data>
+<data name="HelpV034_20" xml:space="preserve"><value>День; если пусто, сегодня.</value></data>
+<data name="HelpV034_21" xml:space="preserve"><value>Откройте панель или найдите команду. Администраторы также могут создавать приглашения для гостей.</value></data>
+<data name="HelpV034_22" xml:space="preserve"><value>Получить ссылку на панель HappyMix.</value></data>
+<data name="HelpV034_23" xml:space="preserve"><value>Кнопку видите только вы. На панели войдите через Discord.</value></data>
+<data name="HelpV034_24" xml:space="preserve"><value>Запланируйте событие для группы или для людей, которых упомянете, а потом отвечайте, подтверждайте или отменяйте его здесь. Событие и дату выбирайте из подсказок. Приглашения также приходят в личные сообщения с кнопками.</value></data>
+<data name="HelpV034_25" xml:space="preserve"><value>Отменить одну дату или всю серию.</value></data>
+<data name="HelpV034_26" xml:space="preserve"><value>Отменить может только организатор. Выберите одну дату или whole-series, чтобы отменить все.</value></data>
+<data name="HelpV034_27" xml:space="preserve"><value>Событие.</value></data>
+<data name="HelpV034_28" xml:space="preserve"><value>Дата. Можно не указывать, если осталась одна.</value></data>
+<data name="HelpV034_29" xml:space="preserve"><value>Отменить все даты повторяющегося события.</value></data>
+<data name="HelpV034_30" xml:space="preserve"><value>Подтвердить дату своего события или все неподтверждённые даты серии.</value></data>
+<data name="HelpV034_31" xml:space="preserve"><value>Подтвердить может только организатор. С all-dates все будущие даты серии подтверждаются сразу.</value></data>
+<data name="HelpV034_32" xml:space="preserve"><value>Подтвердить все будущие даты, которые ещё ожидают.</value></data>
+<data name="HelpV034_33" xml:space="preserve"><value>Запланировать событие для группы или выбранных участников сервера.</value></data>
+<data name="HelpV034_34" xml:space="preserve"><value>Выберите группу или упомяните людей, но не вместе. Для повторяющегося события укажите repeat и until, а для еженедельного ещё и weekdays.</value></data>
+<data name="HelpV034_35" xml:space="preserve"><value>Что вы планируете.</value></data>
+<data name="HelpV034_36" xml:space="preserve"><value>Первая дата: выберите из списка или напишите ГГГГ-ММ-ДД.</value></data>
+<data name="HelpV034_37" xml:space="preserve"><value>Местное время, например 19:30.</value></data>
+<data name="HelpV034_38" xml:space="preserve"><value>Местное время окончания, например 22:30.</value></data>
+<data name="HelpV034_39" xml:space="preserve"><value>Группа, которую пригласить. Не указывайте, если приглашаете отдельных людей.</value></data>
+<data name="HelpV034_40" xml:space="preserve"><value>Кого пригласить вместо группы: упомяните каждого через @.</value></data>
+<data name="HelpV034_41" xml:space="preserve"><value>Часовой пояс; если пусто, пояс сервера.</value></data>
+<data name="HelpV034_42" xml:space="preserve"><value>Как часто повторяется.</value></data>
+<data name="HelpV034_43" xml:space="preserve"><value>Дни недели на английском через запятую, например Monday,Wednesday,Friday.</value></data>
+<data name="HelpV034_44" xml:space="preserve"><value>Последняя дата повторяющегося события, ГГГГ-ММ-ДД.</value></data>
+<data name="HelpV034_45" xml:space="preserve"><value>Подробности для приглашённых (необязательно).</value></data>
+<data name="HelpV034_46" xml:space="preserve"><value>Показать ваши события и приглашения с ближайшей датой.</value></data>
+<data name="HelpV034_47" xml:space="preserve"><value>Показывает ближайшую дату каждого события, её состояние и сколько людей будет.</value></data>
+<data name="HelpV034_48" xml:space="preserve"><value>Принять серию один раз; отказаться от одной даты.</value></data>
+<data name="HelpV034_49" xml:space="preserve"><value>True, если вы будете, false, если нет.</value></data>
+<data name="HelpV034_50" xml:space="preserve"><value>Показать даты события и количество ответов.</value></data>
+<data name="HelpV034_51" xml:space="preserve"><value>Показывает все даты события, их состояние и сколько людей будет.</value></data>
+<data name="HelpV034_52" xml:space="preserve"><value>Передать своё событие другому приглашённому участнику.</value></data>
+<data name="HelpV034_53" xml:space="preserve"><value>Передать событие может только организатор. Он остаётся среди тех, кто будет.</value></data>
+<data name="HelpV034_54" xml:space="preserve"><value>Новый организатор; он должен быть приглашён на событие.</value></data>
+<data name="HelpV034_55" xml:space="preserve"><value>Создайте подписку по Steam App ID или ссылке на магазин. На имеющуюся игру может подписаться каждый. Виды новостей выбирают, а подписку удаляют на панели.</value></data>
+<data name="HelpV034_56" xml:space="preserve"><value>Создать канал и роль для новостей игры и подписаться.</value></data>
+<data name="HelpV034_57" xml:space="preserve"><value>HappyMix создаёт канал и роль для игры и даёт эту роль вам.</value></data>
+<data name="HelpV034_58" xml:space="preserve"><value>Steam App ID или ссылка на магазин Steam.</value></data>
+<data name="HelpV034_59" xml:space="preserve"><value>Название игры, которое видно в подписке.</value></data>
+<data name="HelpV034_60" xml:space="preserve"><value>Показать имеющиеся подписки и их Steam App ID.</value></data>
+<data name="HelpV034_61" xml:space="preserve"><value>Получить роль уведомлений для имеющейся игры.</value></data>
+<data name="HelpV034_62" xml:space="preserve"><value>Выберите одну из игр, за которыми сервер уже следит.</value></data>
+<data name="HelpV034_63" xml:space="preserve"><value>Игра, за которой следит сервер.</value></data>
+<data name="HelpV034_64" xml:space="preserve"><value>Убрать свою роль уведомлений о новостях игры.</value></data>
+<data name="HelpV034_65" xml:space="preserve"><value>Ведите список своих игр и отмечайте, насколько хотите в них играть. Привяжите Steam, чтобы импортировать библиотеку, и показывайте свою статистику Dota 2 и CS2.</value></data>
+<data name="HelpV034_66" xml:space="preserve"><value>Импортировать вашу открытую библиотеку Steam. Ваши отметки сохранятся.</value></data>
+<data name="HelpV034_67" xml:space="preserve"><value>Сведения об играх в вашем профиле Steam должны быть открыты. Когда появятся новые игры, импортируйте ещё раз.</value></data>
+<data name="HelpV034_68" xml:space="preserve"><value>Показать ваши игры и отметки.</value></data>
+<data name="HelpV034_69" xml:space="preserve"><value>Только игры с этой отметкой.</value></data>
+<data name="HelpV034_70" xml:space="preserve"><value>Добавить игру в список или изменить отметку.</value></data>
+<data name="HelpV034_71" xml:space="preserve"><value>Выберите игру из своего списка или введите минимум три буквы для поиска. Голосования сначала предлагают игры, в которые участники хотят играть.</value></data>
+<data name="HelpV034_72" xml:space="preserve"><value>Игра из вашего списка, результат поиска или любое название.</value></data>
+<data name="HelpV034_73" xml:space="preserve"><value>Убрать игру из списка.</value></data>
+<data name="HelpV034_74" xml:space="preserve"><value>Показывать или скрыть вашу статистику Dota 2 и CS2 в группах.</value></data>
+<data name="HelpV034_75" xml:space="preserve"><value>Если выключить, сохранённая статистика будет удалена.</value></data>
+<data name="HelpV034_76" xml:space="preserve"><value>Включено: группы видят статистику. Выключено: она скрыта, а сохранённая удалена.</value></data>
+<data name="HelpV034_77" xml:space="preserve"><value>Показать статистику Dota 2 и CS2: свою или участника, который ею делится.</value></data>
+<data name="HelpV034_78" xml:space="preserve"><value>Не указывайте участника, чтобы увидеть собственную статистику.</value></data>
+<data name="HelpV034_79" xml:space="preserve"><value>Другой человек; его статистика видна, только если он ею делится.</value></data>
+<data name="HelpV034_80" xml:space="preserve"><value>Привязать профиль Steam по ссылке, собственному имени или SteamID64.</value></data>
+<data name="HelpV034_81" xml:space="preserve"><value>Чтобы подтвердить, что аккаунт ваш, войдите через Steam на панели.</value></data>
+<data name="HelpV034_82" xml:space="preserve"><value>steamcommunity.com/id/… или /profiles/…, или SteamID64.</value></data>
+<data name="HelpV034_83" xml:space="preserve"><value>Создайте группу и пригласите участника Discord, а он должен принять приглашение. Тогда участники видят состав группы, её игры и общее свободное время. Группой управляет организатор или модератор.</value></data>
+<data name="HelpV034_84" xml:space="preserve"><value>Показать, когда участники группы свободны в определённый день.</value></data>
+<data name="HelpV034_85" xml:space="preserve"><value>Выберите группу и, если нужно, день в пределах ближайшей недели. Время указано в поясе сервера. Еженедельные часы отмечены отдельно.</value></data>
+<data name="HelpV034_86" xml:space="preserve"><value>Группа.</value></data>
+<data name="HelpV034_87" xml:space="preserve"><value>Один из ближайших семи дней; если пусто, сегодня.</value></data>
+<data name="HelpV034_88" xml:space="preserve"><value>Создать игровую группу только по приглашению.</value></data>
+<data name="HelpV034_89" xml:space="preserve"><value>Выберите название, которого ещё нет. Сервер может требовать роль организатора. При желании добавьте описание или первую игру.</value></data>
+<data name="HelpV034_90" xml:space="preserve"><value>Название, которого нет у других групп сервера.</value></data>
+<data name="HelpV034_91" xml:space="preserve"><value>Для чего эта группа (необязательно).</value></data>
+<data name="HelpV034_92" xml:space="preserve"><value>Первая игра (необязательно).</value></data>
+<data name="HelpV034_93" xml:space="preserve"><value>Steam App ID или ссылка на магазин (необязательно).</value></data>
+<data name="HelpV034_94" xml:space="preserve"><value>Добавить игру в группу.</value></data>
+<data name="HelpV034_95" xml:space="preserve"><value>Организатор или модератор указывает название игры и, при желании, Steam App ID или ссылку на магазин.</value></data>
+<data name="HelpV034_96" xml:space="preserve"><value>Название игры.</value></data>
+<data name="HelpV034_97" xml:space="preserve"><value>Пригласить участника сервера в группу.</value></data>
+<data name="HelpV034_98" xml:space="preserve"><value>Выберите именно тот аккаунт, который должен получить сообщение. Только он сможет ответить и получить роль группы.</value></data>
+<data name="HelpV034_99" xml:space="preserve"><value>Участник.</value></data>
+<data name="HelpV034_100" xml:space="preserve"><value>Принять приглашение в группу.</value></data>
+<data name="HelpV034_101" xml:space="preserve"><value>Укажите название группы из приглашения, отправленного на этот аккаунт. Ответить можно и кнопками в личном сообщении.</value></data>
+<data name="HelpV034_102" xml:space="preserve"><value>Выйти из группы.</value></data>
+<data name="HelpV034_103" xml:space="preserve"><value>Выйти можно с любого привязанного аккаунта, членство у них общее. Организатор вместо этого должен закрыть группу.</value></data>
+<data name="HelpV034_104" xml:space="preserve"><value>Показать ваши группы, их участников и приглашения.</value></data>
+<data name="HelpV034_105" xml:space="preserve"><value>Чтобы увидеть больше, укажите page. Приглашения на этот аккаунт тоже показаны.</value></data>
+<data name="HelpV034_106" xml:space="preserve"><value>Убрать участника или отозвать приглашение.</value></data>
+<data name="HelpV034_107" xml:space="preserve"><value>Выберите участника или приглашённого. Если аккаунты привязаны, членство исчезает у всех.</value></data>
+<data name="HelpV034_108" xml:space="preserve"><value>Попроситься в открытую группу; организатор получит сообщение.</value></data>
+<data name="HelpV034_109" xml:space="preserve"><value>В подсказках только открытые группы, в которых вас нет. Организатор получит сообщение с кнопками для ответа.</value></data>
+<data name="HelpV034_110" xml:space="preserve"><value>Предложить игру для своей группы.</value></data>
+<data name="HelpV034_111" xml:space="preserve"><value>Организатор получит сообщение и решит, добавлять ли игру.</value></data>
+<data name="HelpV034_112" xml:space="preserve"><value>Создать приглашение для гостей: они временные и удаляются, когда выходят из голосового канала.</value></data>
+<data name="HelpV034_113" xml:space="preserve"><value>Выберите, сколько людей может присоединиться, сколько действует ссылка и какой канал она открывает.</value></data>
+<data name="HelpV034_114" xml:space="preserve"><value>Сколько людей может присоединиться по ссылке</value></data>
+<data name="HelpV034_115" xml:space="preserve"><value>Сколько действует ссылка</value></data>
+<data name="HelpV034_116" xml:space="preserve"><value>Канал, который открывает ссылка (по умолчанию этот)</value></data>
+<data name="HelpV034_117" xml:space="preserve"><value>Показать, как пользоваться HappyMix.</value></data>
+<data name="HelpV034_118" xml:space="preserve"><value>Команда /help показывает все команды. Чтобы узнать подробности, выберите в topic раздел или команду.</value></data>
+<data name="HelpV034_119" xml:space="preserve"><value>Раздел или команда; если пусто, все.</value></data>
+<data name="HelpV034_120" xml:space="preserve"><value>Администраторы могут посмотреть настройки сервера, выбрать каналы для объявлений и включать или выключать сообщения о киберспорте. Команды, трансляции, роли и всё остальное есть на панели в разделе «Настройки».</value></data>
+<data name="HelpV034_121" xml:space="preserve"><value>Выбрать основной канал или канал для одной игры.</value></data>
+<data name="HelpV034_122" xml:space="preserve"><value>Выберите обычный текстовый канал, где HappyMix может публиковать. Если указать только игру, для неё будет действовать основной канал.</value></data>
+<data name="HelpV034_123" xml:space="preserve"><value>Текстовый канал. Не указывайте вместе с игрой, чтобы вернуть основной.</value></data>
+<data name="HelpV034_124" xml:space="preserve"><value>Игра. Не указывайте, чтобы изменить основной канал.</value></data>
+<data name="HelpV034_125" xml:space="preserve"><value>Выбрать, какие сообщения о киберспорте публикует бот.</value></data>
+<data name="HelpV034_126" xml:space="preserve"><value>Одной командой включает или выключает расписание, напоминания, результаты карт и матчей и начало матчей.</value></data>
+<data name="HelpV034_127" xml:space="preserve"><value>Расписание матчей на день</value></data>
+<data name="HelpV034_128" xml:space="preserve"><value>Напоминания перед матчем</value></data>
+<data name="HelpV034_129" xml:space="preserve"><value>Результат каждой карты или игры</value></data>
+<data name="HelpV034_130" xml:space="preserve"><value>Результат каждого матча</value></data>
+<data name="HelpV034_131" xml:space="preserve"><value>Сообщение о начале матча</value></data>
+<data name="HelpV034_132" xml:space="preserve"><value>Показать сохранённые настройки сервера.</value></data>
+<data name="HelpV034_133" xml:space="preserve"><value>Посмотрите текущие настройки, прежде чем менять каналы или уведомления.</value></data>
+<data name="HelpV034_134" xml:space="preserve"><value>Зайдите в голосовой канал, позовите бота командой /soundpad call, а потом включайте звуки через /soundpad play или кнопками из /soundpad panel. Звуки стоят монет; цены, ограничения и доступ администраторы задают на панели.</value></data>
+<data name="HelpV034_135" xml:space="preserve"><value>Позвать бота в ваш голосовой канал.</value></data>
+<data name="HelpV034_136" xml:space="preserve"><value>Отправить бота из голосового канала.</value></data>
+<data name="HelpV034_137" xml:space="preserve"><value>Показать кнопки звуков сервера; администраторы могут опубликовать их для всех.</value></data>
+<data name="HelpV034_138" xml:space="preserve"><value>Кнопки видите только вы, если администратор не опубликует их для всех.</value></data>
+<data name="HelpV034_139" xml:space="preserve"><value>Опубликовать кнопки для всех в этом канале (только администраторы)</value></data>
+<data name="HelpV034_140" xml:space="preserve"><value>Включить звук в голосовом канале бота.</value></data>
+<data name="HelpV034_141" xml:space="preserve"><value>Сначала бот должен быть в голосовом канале. Цена звука спишется с ваших монет.</value></data>
+<data name="HelpV034_142" xml:space="preserve"><value>Звук</value></data>
+<data name="HelpV034_143" xml:space="preserve"><value>Ищите видео с раскидками CS2 по карте, стороне и гранате или добавляйте свои из TikTok или Instagram. В канале карты её можно не указывать.</value></data>
+<data name="HelpV034_144" xml:space="preserve"><value>Добавить видео с раскидкой (ссылка TikTok или Instagram).</value></data>
+<data name="HelpV034_145" xml:space="preserve"><value>Выберите из подсказок, куда летит граната, или впишите новое название. Одно видео можно добавить только раз.</value></data>
+<data name="HelpV034_146" xml:space="preserve"><value>Ссылка TikTok или Instagram.</value></data>
+<data name="HelpV034_147" xml:space="preserve"><value>Сторона, для которой эта раскидка.</value></data>
+<data name="HelpV034_148" xml:space="preserve"><value>Граната.</value></data>
+<data name="HelpV034_149" xml:space="preserve"><value>Куда летит. Выберите из списка или впишите новое название.</value></data>
+<data name="HelpV034_150" xml:space="preserve"><value>Карта. В канале карты не нужна.</value></data>
+<data name="HelpV034_151" xml:space="preserve"><value>Откуда бросать (необязательно). Выберите из списка или впишите новое название.</value></data>
+<data name="HelpV034_152" xml:space="preserve"><value>Найти видео с раскидками для карты.</value></data>
+<data name="HelpV034_153" xml:space="preserve"><value>Не указывайте того, что для вас неважно. Показывает до 15 видео.</value></data>
+<data name="HelpV034_154" xml:space="preserve"><value>Куда летит.</value></data>
+<data name="HelpV034_155" xml:space="preserve"><value>Укажите название игры или ссылку на магазин Steam. Отвечают кнопками под сообщением.</value></data>
+<data name="HelpV034_156" xml:space="preserve"><value>Игра: название или ссылка на магазин Steam</value></data>
+<data name="HelpV034_157" xml:space="preserve"><value>Напишите от 2 до 10 вариантов через ; и поставьте multiple, чтобы можно было выбрать несколько.</value></data>
+<data name="HelpV034_158" xml:space="preserve"><value>Спросить, кто будет играть в игру: да, возможно или нет.</value></data>
+<data name="HelpV034_159" xml:space="preserve"><value>Смотрите, где ваша группа остановилась в сериалах и фильмах, и отмечайте просмотренное. Новые названия добавляют на панели, в списке просмотра группы.</value></data>
+<data name="HelpV034_160" xml:space="preserve"><value>Отметить весь сериал или фильм просмотренным.</value></data>
+<data name="HelpV034_161" xml:space="preserve"><value>Отметить текущую серию просмотренной и перейти к следующей.</value></data>
+<data name="HelpV034_162" xml:space="preserve"><value>Показать список просмотра группы и где вы остановились.</value></data>
+<data name="HelpV034_163" xml:space="preserve"><value>Показывает первые 20 названий с сезоном и серией, на которых остановилась группа.</value></data>
 </root>

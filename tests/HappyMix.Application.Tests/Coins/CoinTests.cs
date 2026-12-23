@@ -174,6 +174,47 @@ public sealed class CoinTests
         Assert.Equal(1.15m, CoinRules.Odds(bets, 200));
     }
 
+    [Fact]
+    public async Task EarlierBetsGetTheCoefficientThatAppearsBeforeTheStart()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        var settings = new CoinSettings(Guild, true, Odds: OddsFrom.Players, MaxBookmakerBet: 100);
+        await fixture.Store.SaveSettingsAsync(settings);
+        await fixture.Store.AddAsync(Guild, Ann, 500, "activity", null, null, fixture.Clock.UtcNow, false);
+        var begin = fixture.Clock.UtcNow.AddHours(1);
+        var match = new EsportsMatch(7, "NAVI Junior vs FURIA", begin, "not_started", "Major", "Playoffs",
+            [new EsportsOpponent(100, "Natus Vincere Junior"), new EsportsOpponent(200, "FURIA")], [], [], null);
+        fixture.Esports.Result = match;
+        async Task<IReadOnlyList<CoinBet>> Price() => (await fixture.Sender.Send(new PriceBetsCommand())).Value;
+        async Task Bet(long amount)
+        {
+            Assert.True((await fixture.Sender.Send(new PlaceBetCommand(Guild, Ann, match, 100, amount))).IsSuccess);
+            fixture.Clock.Advance(TimeSpan.FromMinutes(1));
+        }
+
+        await Bet(60);
+        await Bet(50); // over the limit together with the first
+        await Bet(40);
+        Assert.Empty(await Price());
+        fixture.Odds.Lines.Add(new BookmakerLine("NAVI Junior", "FURIA", begin, 1.85m, 1.9m));
+        Assert.Empty(await Price()); // the server uses members' bets
+        await fixture.Store.SaveSettingsAsync(settings with { Odds = OddsFrom.Bookmakers });
+        fixture.Esports.Result = match with { Status = "running" };
+        Assert.Empty(await Price()); // started early
+        fixture.Esports.Result = match;
+        Assert.Equal([60L, 40L], (await Price()).Select(bet => bet.Amount));
+
+        fixture.Odds.Lines[0] = new BookmakerLine("NAVI Junior", "FURIA", begin, 3m, 1.3m);
+        Assert.Empty(await Price()); // a coefficient once given stays
+        var bets = await fixture.Store.BetsOnAsync(Guild, (int)match.Game, match.Id);
+        Assert.Equal([1.85m, null, 1.85m], bets.Select(bet => bet.Pays));
+        Assert.Equal([111L, 50L, 74L], bets.Select(bet => CoinRules.Payouts(bets, 100)[bet.Id]));
+
+        await fixture.Store.SaveSettingsAsync(settings with { Odds = OddsFrom.Bookmakers, MaxBookmakerBet = 500 });
+        fixture.Clock.Advance(TimeSpan.FromHours(2));
+        Assert.Empty(await Price()); // too late
+    }
+
     [Theory]
     [InlineData("Spirit", 0, true)]
     [InlineData("TEAM SPIRIT eSports", 0, true)]

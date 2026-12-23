@@ -147,12 +147,38 @@ test('the account stays at the bottom of the screen on a low window', async ({ p
   const menu = page.getByRole('navigation', { name: 'Menu' });
   const account = menu.getByRole('button', { name: 'Account' });
   await expect(account).toBeInViewport({ ratio: 1 });
-  const top = async () => (await account.boundingBox())?.y;
-  const before = await top();
+  // The row grows a little when the coins load, so its lower edge is what stays.
+  const gap = async () => {
+    const box = await account.boundingBox();
+    return box ? 520 - box.y - box.height : Number.NaN;
+  };
+  expect(await gap()).toBeLessThan(24);
   await menu.getByRole('link', { name: 'Help' }).scrollIntoViewIfNeeded();
   await page.mouse.move(900, 300);
   await page.mouse.wheel(0, 2000);
   await expect(account).toBeInViewport({ ratio: 1 });
-  expect(await top()).toBe(before);
+  expect(await gap()).toBeLessThan(24);
   await shot(page, 'sidebar');
+});
+
+test('a group opened in the side menu scrolls until all its links are seen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'phones have a bar instead');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await signIn(page);
+  await page.goto(`${app}/leaderboard`);
+  const menu = page.getByRole('navigation', { name: 'Menu' });
+  const admin = menu.getByRole('button', { name: 'Admin' });
+  const links = admin.locator('xpath=..').getByRole('link');
+  await admin.click();
+  await expect(admin).toBeInViewport({ ratio: 1 });
+  await expect(links.first()).toBeInViewport({ ratio: 1 });
+  await expect(links.last()).toBeInViewport({ ratio: 1 });
+  await shot(page, 'sidebar-group');
+  // Too tall for the menu: it starts at its name.
+  await admin.click();
+  await page.setViewportSize({ width: 1280, height: 420 });
+  await admin.click();
+  await expect(links.first()).toBeInViewport({ ratio: 1 });
+  await expect(admin).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });

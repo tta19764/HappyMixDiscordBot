@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { HomeTitle, MemberCard } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { Avatar, colorOf } from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { GameIcon, RankPicture, rankName, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
@@ -12,7 +12,8 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
-import { cardPicture, colorClass, has, parts } from './card';
+import { Backdrop, type Background, overPicture } from './Backdrop';
+import { has, parts } from './card';
 
 export const titleKeys: Record<HomeTitle['kind'], 'Voice' | 'Messages' | 'Games' | 'DotaWinrate'> = {
   voice: 'Voice',
@@ -21,21 +22,16 @@ export const titleKeys: Record<HomeTitle['kind'], 'Voice' | 'Messages' | 'Games'
   dotaWinrate: 'DotaWinrate',
 };
 
-/** What the mini profile says about someone, without its buttons. A cover is a picture that isn't saved yet. */
-export function CardView({ card, still, cover }: { card: MemberCard; still?: boolean; cover?: ReactNode }) {
+/** What the mini profile says about someone, without its buttons. A picture given here isn't saved yet. */
+export function CardView({ card, still, picture }: { card: MemberCard; still?: boolean; picture?: Background | null }) {
   const t = useText();
   const { server, session, person, format } = useServer();
   const { name, avatarUrl } = person(card.userId);
   const ranks = (['dota', 'cs2', 'lol'] as const).filter((game) => card[game]);
-  const picture = cardPicture(server.id, card);
   return (
     <>
-      <div
-        className={cn(colorClass[card.color ?? ''] ?? colorOf(card.userId), cover || picture ? 'aspect-3/1' : 'h-14')}
-      >
-        {cover ?? (picture && <img src={picture} alt="" className="size-full object-cover" />)}
-      </div>
-      <div className="px-4">
+      <Backdrop card={card} picture={picture} plain="h-14" tall="aspect-3/1" />
+      <div className="px-4" style={overPicture(card)}>
         <Avatar
           id={card.userId}
           name={name}

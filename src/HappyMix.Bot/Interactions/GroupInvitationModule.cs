@@ -64,7 +64,7 @@ public sealed class GroupInvitationModule(ISender sender, Microsoft.Extensions.O
             message.Content = result.IsFailure ? result.Error.Description
                 : accept ? $"You joined **{result.Value.Name}**." : $"You declined the invitation to **{result.Value.Name}**.";
             if (result.IsSuccess && result.Value.RoleSyncFailed)
-                message.Content += " A server moderator can restore your group role with /group repair-roles.";
+                message.Content += " A server moderator can repair your group role on the Groups page of the dashboard.";
             message.Components = new ComponentBuilder().Build();
             message.AllowedMentions = AllowedMentions.None;
         });

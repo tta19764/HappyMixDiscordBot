@@ -10,12 +10,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HappyMix.Api.Controllers;
 
-/// <summary>What activity pays, and how much of today's is counted.</summary>
-public sealed record CoinEarning(int VoicePerHour, int PerMessage, int MessagesPerDay, long VoiceSecondsToday, int MessagesToday);
+/// <summary>What activity and a weekly title pay, and how much of today's is counted.</summary>
+public sealed record CoinEarning(int VoicePerHour, int PerMessage, int MessagesPerDay, long VoiceSecondsToday, int MessagesToday,
+    int WeeklyTitle);
 
 public enum AppealState { Possible, Open, Overturned, Upheld, Split }
 
-/// <param name="Note">The reason, the series or the sound; for a rented role its name.</param>
+/// <param name="Note">The reason, the series, the sound or the title's category; for a rented role its name.</param>
 /// <param name="By">Who gave the penalty.</param>
 /// <param name="Appeal">Null when it isn't a penalty, or can't be appealed any more.</param>
 public sealed record CoinLine(long Id, ulong UserId, long Amount, string Kind, string? Note, ulong? By, DateTimeOffset At, AppealState? Appeal);
@@ -82,7 +83,8 @@ public sealed class CoinsController(ISender sender, ICoinStore store, IDashboard
         int place = ranked.FindIndex(row => row.UserId == UserId);
         return new CoinsPage(settings.Enabled, mine.Balance, ranked.Find(row => row.UserId == UserId)?.Coins ?? 0,
             -history.Where(entry => entry.At >= week && entry.Amount < 0).Sum(entry => entry.Amount), place < 0 ? null : place + 1,
-            new CoinEarning(settings.VoicePerHour, settings.PerMessage, settings.MessagesPerDay, today?.VoiceSeconds ?? 0, Math.Min(today?.Messages ?? 0, settings.MessagesPerDay)),
+            new CoinEarning(settings.VoicePerHour, settings.PerMessage, settings.MessagesPerDay, today?.VoiceSeconds ?? 0, Math.Min(today?.Messages ?? 0, settings.MessagesPerDay),
+                settings.WeeklyTitle),
             settings.AppealDays,
             history.Select(entry => Line(entry, appeals, settings, now, entry.Kind == "rent" && ulong.TryParse(entry.Note, CultureInfo.InvariantCulture, out ulong role)
                 ? roles.GetValueOrDefault(role)?.Name : entry.Note)).ToArray(),

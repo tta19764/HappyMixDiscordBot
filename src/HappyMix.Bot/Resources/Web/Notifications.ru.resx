@@ -33,6 +33,7 @@
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опубликовал ваш клип {0} в {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} начался ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>Вы получили титул «{0}»</value></data>
+<data name="Notice_TitleWonCoins" xml:space="preserve"><value>Вы получили титул «{0}» и монеты: +{1}</value></data>
 <data name="Notice_RentEnded" xml:space="preserve"><value>Аренда {0} закончилась: не хватило монет на следующий час.</value></data>
 <data name="Notice_LookEarned" xml:space="preserve"><value>Вы заработали украшение: {0}. Наденьте его в «Украшениях».</value></data>
 <data name="Notice_LookEnded" xml:space="preserve"><value>{0}: время украшения закончилось.</value></data>
@@ -40,6 +41,7 @@
 <data name="Notice_BetWon" xml:space="preserve"><value>Ваша ставка на {0} сыграла: {1} монет.</value></data>
 <data name="Notice_BetLost" xml:space="preserve"><value>Ваша ставка на {0} проиграла.</value></data>
 <data name="Notice_BetRefunded" xml:space="preserve"><value>Ставка на {0} возвращена: {1} монет.</value></data>
+<data name="Notice_BetPriced" xml:space="preserve"><value>Ваша ставка на {1} ({0}) получила коэффициент букмекеров: {2}.</value></data>
 <data name="Notice_EpisodeOut" xml:space="preserve"><value>Новая серия {0}: {1}</value></data>
 <data name="Notice_AppealVote" xml:space="preserve"><value>{0} обжалует штраф на {1} монет: проголосуйте, справедлив ли он</value></data>
 <data name="Notice_AppealOverturned" xml:space="preserve"><value>Жалоба на штраф в {0} монет: его признали несправедливым</value></data>
@@ -48,4 +50,10 @@
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} присоединился по гостевому приглашению: временный, пока не выйдет из голосового</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Ваша доступность отличается от того, когда вы обычно в голосовом: посмотрите предложенные часы</value></data>
 <data name="Notice_PriceAlert" xml:space="preserve"><value>{0} подешевел до {1} (ваша цель {2})</value></data>
+  <data name="Notice_ParcelFound" xml:space="preserve"><value>Новая посылка для вас: {0}</value></data>
+  <data name="Notice_ParcelMoving" xml:space="preserve"><value>{0}: посылка в пути</value></data>
+  <data name="Notice_ParcelReady" xml:space="preserve"><value>{0}: можно забирать. {1}</value></data>
+  <data name="Notice_ParcelReceived" xml:space="preserve"><value>{0}: посылка получена</value></data>
+  <data name="Notice_ParcelProblem" xml:space="preserve"><value>Что-то не так с посылкой {0}</value></data>
+  <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Ваш ключ Новой почты больше не работает: добавьте новый</value></data>
 </root>

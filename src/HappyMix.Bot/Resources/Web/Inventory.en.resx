@@ -21,6 +21,8 @@
 <data name="Inv_WatchBadName" xml:space="preserve"><value>Type the item’s Steam Market name and pick its game.</value></data>
 <data name="Inv_WatchBadTarget" xml:space="preserve"><value>Type a target price above $0, like 12.50.</value></data>
 <data name="Inv_WatchTooMany" xml:space="preserve"><value>You have the most price alerts already. Remove one first.</value></data>
+<data name="Inv_TradeBadLink" xml:space="preserve"><value>That isn’t a Steam trade link. Copy the whole link from Steam.</value></data>
+<data name="Inv_TradeNotYours" xml:space="preserve"><value>That link belongs to a Steam account you haven’t proven here. Sign in with Steam on My accounts first.</value></data>
 <data name="Inv_Hidden" xml:space="preserve"><value>This member keeps their inventory value private.</value></data>
 <data name="Inv_AlertDm" xml:space="preserve"><value>🔔 **{0}** ({1}) sells for **{2}** on the Steam Market, at or under your target of {3}.</value></data>
 <data name="Inv_Currency" xml:space="preserve"><value>Currency</value></data>

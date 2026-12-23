@@ -70,7 +70,8 @@ public sealed class SqliteGuildGroupTests
         Assert.True((await sender.Send(command)).IsFailure);
     }
 
-    private static readonly string[] NewGroupCommands = ["request-join", "withdraw-request", "suggest-game", "open", "tags"];
+    private static readonly string[] GroupCommands =
+        ["availability", "create", "game-add", "invite", "join", "leave", "list", "remove", "request-join", "suggest-game"];
 
     [Fact]
     public async Task DiscordDiscoversTheGuildGroupCommands()
@@ -84,16 +85,8 @@ public sealed class SqliteGuildGroupTests
 
         var guide = CommandHelp.Read(interactions);
         Assert.Contains(guide, command => command.Path == "group game-add" && command.Options.Any(option => option.Name == "steam"));
-        Assert.Equal(21, module.SlashCommands.Count);
-        Assert.All(NewGroupCommands,
-            name => Assert.Contains(module.SlashCommands, command => command.Name == name));
-        Assert.Contains(module.SlashCommands, command => command.Name == "repair-roles");
-        Assert.Single(module.ComponentCommands);
-        Assert.Contains(module.SlashCommands, command => command.Name == "me");
-        Assert.Contains(module.SlashCommands, command => command.Name == "edit-description");
-        Assert.Contains(module.SlashCommands, command => command.Name == "invite");
-        Assert.Contains(module.SlashCommands, command => command.Name == "join");
-        Assert.Contains(module.SlashCommands, command => command.Name == "decline");
+        Assert.Equal(GroupCommands, module.SlashCommands.Select(command => command.Name).Order(StringComparer.Ordinal));
+        Assert.Empty(module.ComponentCommands);
         var buttons = await interactions.AddModuleAsync<GroupInvitationModule>(services);
         // Invitation answers, join requests and game suggestions, all from direct messages.
         Assert.Equal(3, buttons.ComponentCommands.Count);

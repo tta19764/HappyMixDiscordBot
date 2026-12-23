@@ -342,7 +342,7 @@ function AddGame({ open, close }: { open: boolean; close: () => void }) {
         ))}
       </ul>
       {search && (
-        <Button className="mt-3 w-full" disabled={add.isPending} onClick={() => add.mutate(entry)}>
+        <Button className="mt-3 w-full" busy={add.isPending} onClick={() => add.mutate(entry)}>
           <Icon name="plus" />
           <span className="truncate">{t('Grp_AddAs', entry.name)}</span>
         </Button>

@@ -7,6 +7,7 @@ import { Badge, Button, Card } from '@/components/ui';
 import { Pick } from '@/groups/MatchRow';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { Empty, inputClass, Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -98,7 +99,7 @@ function Champion({ item, showPerson }: { item: MemberMastery; showPerson: boole
         {showPerson ? (
           <PersonButton id={item.userId} className="mt-1 flex max-w-full items-center gap-2 text-small hover:underline">
             <Avatar id={item.userId} name={name} url={avatarUrl} className="size-5" />
-            <span className="truncate">{name}</span>
+            <PersonName id={item.userId} />
           </PersonButton>
         ) : (
           item.lastPlayed && (

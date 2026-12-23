@@ -104,7 +104,7 @@ internal sealed partial class GroupCommands(IGuildGroupStore groups, IGuildSetti
             {
                 var group = RequireGroup(existing);
                 if (links.Same(group.OrganizerId, command.Actor.UserId))
-                    throw new GroupRuleException("You organize this group. Use /group delete to close it.");
+                    throw new GroupRuleException("You organize this group. To leave it, close it on the dashboard.");
                 if (!links.Includes(group.Members, command.Actor.UserId))
                     throw new GroupRuleException("You are not a member of this group.");
                 // The whole family leaves once, whichever linked account asked.
@@ -121,7 +121,7 @@ internal sealed partial class GroupCommands(IGuildGroupStore groups, IGuildSetti
             {
                 var group = RequireManaged(existing, command.Actor, links);
                 if (links.Same(group.OrganizerId, command.MemberId))
-                    throw new GroupRuleException("The organizer owns this group. Use /group delete to close it.");
+                    throw new GroupRuleException("The organizer can't be removed. To end the group, close it on the dashboard.");
                 return group with
                 {
                     Members = group.Members.Where(id => !family.Contains(id)).ToArray(),

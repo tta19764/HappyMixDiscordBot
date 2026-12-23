@@ -19,7 +19,14 @@ const maxGoal = 1_000_000;
 const allowed = (text: string, earned: boolean) =>
   /^\d+$/.test(text) && (earned ? Number(text) > 0 && Number(text) <= maxGoal : Number(text) <= maxPrice);
 const refresh = [['looks'], ['people']];
-const kindPrices = { badge: 'lookBadge', name: 'lookName', effect: 'lookEffect', frame: 'lookFrame' } as const;
+const kindPrices = {
+  badge: 'lookBadge',
+  name: 'lookName',
+  font: 'lookFont',
+  plate: 'lookPlate',
+  effect: 'lookEffect',
+  frame: 'lookFrame',
+} as const;
 
 /** The price of single looks, those not in the shop, and looks given away. */
 export function LooksForAdmins({ values }: { values: Values }) {
@@ -227,7 +234,8 @@ function GiveSheet({ looks, close }: { looks: LookOnSale[]; close: () => void })
             form="present"
             variant="primary"
             className="min-w-0 flex-1"
-            disabled={!userId || give.isPending}
+            busy={give.isPending}
+            disabled={!userId}
           >
             <span className="truncate">{userId ? t('Looks_GiveTo', person(userId).name) : t('Coin_PenaltyPick')}</span>
           </Button>
@@ -236,7 +244,7 @@ function GiveSheet({ looks, close }: { looks: LookOnSale[]; close: () => void })
       }
     >
       <form id="present" onSubmit={submit} className="space-y-4">
-        <div className="looks-live space-y-2">
+        <div className="space-y-2">
           <label className="block">
             <span className="mb-1.5 block text-small font-medium">{t('Looks_GiveLook')}</span>
             <select value={lookId} onChange={(event) => setLookId(event.target.value)} className={inputClass}>

@@ -142,13 +142,13 @@
     <value>You have no pending invitation to this group.</value>
   </data>
   <data name="You_organize_this_group_Use_group_delete_to_close_it" xml:space="preserve">
-    <value>You organize this group. Use /group delete to close it.</value>
+    <value>You organize this group. To leave it, close it on the dashboard.</value>
   </data>
   <data name="You_are_not_a_member_of_this_group" xml:space="preserve">
     <value>You are not a member of this group.</value>
   </data>
   <data name="The_organizer_owns_this_group_Use_group_delete_to_close_it" xml:space="preserve">
-    <value>The organizer owns this group. Use /group delete to close it.</value>
+    <value>The organizer can't be removed. To end the group, close it on the dashboard.</value>
   </data>
   <data name="Only_server_moderators_can_repair_group_roles" xml:space="preserve">
     <value>Only server moderators can repair group roles.</value>

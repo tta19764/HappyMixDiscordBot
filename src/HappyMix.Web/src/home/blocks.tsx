@@ -17,6 +17,7 @@ import { GroupTile } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { gameName } from './HappeningBlock';
@@ -43,7 +44,7 @@ export function NextBlock({ data }: { data: HomeNext }) {
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
     .slice(0, 5);
   return (
-    <Section title="Block_next" aside={<HeaderLink href={`/events/${server.id}`}>{t('Next_Calendar')}</HeaderLink>}>
+    <Section title="Block_next" aside={<HeaderLink href={`/events/${server.id}`}>{t('Ev_AllEvents')}</HeaderLink>}>
       <Card>
         <ul className="divide-y divide-border">
           {rows.map(({ key, row }) => (
@@ -293,14 +294,14 @@ export function VoiceBlock({ data }: { data: HomeVoiceRoom[] }) {
                 const { name, avatarUrl } = person(item.userId);
                 const since = item.gameSince ?? item.joinedAt;
                 return (
-                  <li key={item.userId}>
+                  <li key={item.userId} className="arrive">
                     <PersonButton
                       id={item.userId}
                       className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-control px-2 py-1 hover:bg-hover"
                     >
                       <Avatar id={item.userId} name={name} url={avatarUrl} />
                       <span className="min-w-0">
-                        <span className="block truncate text-small">{name}</span>
+                        <PersonName id={item.userId} className="text-small" />
                         <span className="block truncate text-caption text-text-muted">
                           {item.game ?? t('Voice_Talking')}
                           {since && `, ${format.duration(since)}`}
@@ -340,7 +341,7 @@ export function FreeBlock({ data }: { data: HomeFree }) {
                 <span className="min-w-0 flex-1">
                   <span className="mb-1.5 flex gap-2 text-small">
                     <PersonButton id={userId} className="flex-1 truncate hover:underline">
-                      {userId === session.userId ? t('You') : name}
+                      {userId === session.userId ? t('You') : <PersonName id={userId} />}
                     </PersonButton>
                     <span className="text-caption text-text-muted">
                       {spans

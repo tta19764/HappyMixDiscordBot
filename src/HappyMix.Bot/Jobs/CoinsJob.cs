@@ -12,8 +12,8 @@ namespace HappyMix.Bot.Jobs;
 
 /// <summary>
 /// Every 5 minutes: pays each server's activity in coins, charges rented roles for their next hour (taking the role
-/// when the coins ran out) and rented looks for their next week, gives looks that were earned, gives back rented roles that went missing, decides appeals, and pays out bets on finished
-/// series. Each step runs on its own: one that fails is logged and the others still run (a failing appeal step once kept
+/// when the coins ran out) and rented looks for their next week, gives looks that were earned, gives back rented roles that went missing, decides appeals, gives waiting bets the
+/// bookmakers' coefficient once there is one, and pays out bets on finished series. Each step runs on its own: one that fails is logged and the others still run (a failing appeal step once kept
 /// every bet from being paid).
 /// </summary>
 [DisallowConcurrentExecution]
@@ -82,6 +82,13 @@ internal sealed partial class CoinsJob(ISender sender, ICoinStore store, Discord
                     await notices.AddAsync(appeal.GuildId, person, "Appeal" + result.Outcome, [appeal.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)],
                         $"/coins/{appeal.GuildId}", $"appeal:{appeal.Id}", cancel);
             }
+        });
+        await StepAsync("coefficients", async () =>
+        {
+            var priced = await sender.Send(new PriceBetsCommand(), cancel);
+            foreach (var bet in priced.IsSuccess ? priced.Value : [])
+                await notices.AddAsync(bet.GuildId, bet.UserId, "BetPriced", [bet.MatchName, bet.TeamName, CoinRules.FormatOdds(bet.Pays)],
+                    $"/coins/{bet.GuildId}?tab=bets", $"bet-priced:{bet.Id}", cancel);
         });
         await StepAsync("bets", async () =>
         {

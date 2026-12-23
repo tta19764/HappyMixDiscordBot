@@ -20,7 +20,7 @@ public sealed class OddsLinkOptions
 
 /// <summary>
 /// Match winner coefficients from OddsLink. One request brings every upcoming series of a game; it is made only when someone
-/// looks at the matches of a server that uses them. Each team gets the middle one of all bookmakers.
+/// looks at the matches of a server that uses them, or while a bet there waits for a coefficient. Each team gets the middle one of all bookmakers.
 /// </summary>
 internal sealed partial class OddsLinkClient(IHttpClientFactory http, IOptions<OddsLinkOptions> options, TimeProvider clock, ILogger<OddsLinkClient> logger) : IBookmakerOdds, IDisposable
 {

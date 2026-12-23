@@ -1,6 +1,6 @@
 /*
- * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move stand still in lists until
- * they are pointed at, always move inside .looks-live, and never do with reduced motion.
+ * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move move wherever someone is
+ * shown, and never do with reduced motion.
  */
 .look-frame {
   position: absolute;
@@ -106,38 +106,110 @@
   box-decoration-break: clone;
 }
 .look-name-sunset {
-  --from: color-mix(in srgb, var(--hm-c-coral) 70%, var(--hm-text));
-  --to: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  --from: color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
 }
 .look-name-ocean {
-  --from: color-mix(in srgb, var(--hm-c-sky) 70%, var(--hm-text));
-  --to: color-mix(in srgb, var(--hm-c-mint) 70%, var(--hm-text));
+  --from: color-mix(in srgb, var(--hm-c-sky) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-mint) var(--ink, 70%), var(--hm-text));
 }
 .look-name-orchid {
-  --from: color-mix(in srgb, var(--hm-c-violet) 70%, var(--hm-text));
-  --to: color-mix(in srgb, var(--hm-c-pink) 70%, var(--hm-text));
+  --from: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
 }
 .look-name-meadow {
-  --from: color-mix(in srgb, var(--hm-c-mint) 70%, var(--hm-text));
-  --to: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  --from: color-mix(in srgb, var(--hm-c-mint) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
 }
 .look-name-legend {
-  --from: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
-  --to: color-mix(in srgb, var(--hm-c-violet) 70%, var(--hm-text));
+  --from: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
   background-image: linear-gradient(
     90deg,
     var(--from),
-    color-mix(in srgb, var(--hm-c-coral) 70%, var(--hm-text)),
+    color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text)),
     var(--to)
   );
 }
 .look-name-shine {
-  --shine: color-mix(in srgb, var(--hm-c-amber) 70%, var(--hm-text));
+  --shine: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
   background-image: linear-gradient(100deg, var(--hm-text) 35%, var(--shine) 47% 53%, var(--hm-text) 65%);
   background-size: 250% 100%;
   background-position: 50% 0;
 }
+
+/* Fonts that computers and phones already have, so nothing more is loaded. */
+.look-font-mono {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+}
+.look-font-serif {
+  font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+}
+.look-font-hand {
+  font-family: "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS", "Comic Neue", cursive;
+}
+.look-font-caps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+.look-font-slant {
+  padding-inline-end: 0.12em;
+  font-style: italic;
+}
+.look-font-wide {
+  letter-spacing: 0.14em;
+}
+
+/* Behind a name. Names in color get less of it there, so that they stay easy to read (theme.test.ts). */
+.look-plate {
+  --ink: 40%;
+  --one: color-mix(in srgb, var(--plate-1) 20%, var(--hm-surface));
+  --two: color-mix(in srgb, var(--plate-2) 20%, var(--hm-surface));
+  margin-inline: -0.25rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  background:
+    linear-gradient(100deg, var(--one), var(--two) 25%, var(--one) 50%, var(--two) 75%, var(--one)) 0 0 / 300% 100%;
+  box-shadow: inset 2px 0 var(--plate-1);
+  box-decoration-break: clone;
+}
+.look-plate-aurora {
+  --plate-1: var(--hm-c-mint);
+  --plate-2: var(--hm-c-violet);
+}
+.look-plate-ember {
+  --plate-1: var(--hm-c-coral);
+  --plate-2: var(--hm-c-amber);
+}
+.look-plate-tide {
+  --plate-1: var(--hm-c-sky);
+  --plate-2: var(--hm-c-mint);
+}
+.look-plate-gold {
+  --plate-1: var(--hm-c-amber);
+  --plate-2: var(--hm-surface-2);
+}
+.look-plate-night {
+  --plate-1: var(--hm-c-violet);
+  --plate-2: var(--hm-c-sky);
+}
+.look-plate-neon {
+  --plate-1: var(--hm-c-pink);
+  --plate-2: var(--hm-c-violet);
+}
+/* The side menu has a ground of its own, dark in the light themes too, and little room: no plate there. */
+.look-side {
+  --hm-text: var(--hm-side-ink);
+  --ink: 35%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
 @media (forced-colors: active) {
+  .look-plate {
+    background: none;
+  }
   .look-name {
     background: none;
     color: inherit;
@@ -274,6 +346,9 @@
   .look-name-shine.look-move {
     animation: look-shine 5s ease-in-out infinite;
   }
+  .look-plate.look-move {
+    animation: look-pass 9s linear infinite;
+  }
   :is(.look-effect-snow, .look-effect-coins) > .look-move {
     animation: look-fall 10s linear infinite;
   }
@@ -288,14 +363,6 @@
   }
   .look-effect-waves > .look-move {
     animation: look-drift 14s linear infinite;
-  }
-
-  /* More specific than the ones above, which start running. */
-  .look-move.look-move.look-move {
-    animation-play-state: paused;
-  }
-  :is(.looks-live, :is(button, a, li, .icon-host):hover) .look-move.look-move.look-move {
-    animation-play-state: running;
   }
 }
 
@@ -342,6 +409,12 @@
   80%,
   100% {
     background-position: 0 0;
+  }
+}
+/* One and a half turns of the pattern, which then looks as it did at the start. */
+@keyframes look-pass {
+  to {
+    background-position: 75% 0;
   }
 }
 @keyframes look-fall {

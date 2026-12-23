@@ -1,6 +1,5 @@
 using Discord;
 using Discord.Interactions;
-using Discord.WebSocket;
 using HappyMix.Application.Abstractions.News;
 using HappyMix.Application.News;
 using HappyMix.Bot.Services;
@@ -13,8 +12,6 @@ namespace HappyMix.Bot.Interactions;
 [RequireContext(ContextType.Guild)]
 public sealed class GameNewsModule(ISender sender) : InteractionModuleBase<SocketInteractionContext>
 {
-    private bool IsAdmin => Context.User is SocketGuildUser user && user.GuildPermissions.Administrator;
-
     [SlashCommand("list", "See existing subscriptions and their Steam App IDs.")]
     public async Task ListAsync([MinValue(1)] int page = 1)
     {
@@ -34,25 +31,12 @@ public sealed class GameNewsModule(ISender sender) : InteractionModuleBase<Socke
             _ => "Subscription created. You’ll receive its game news pings.");
 
     [SlashCommand("subscribe", "Join the notification role for an existing game.")]
-    public Task SubscribeAsync([Autocomplete<GameNewsAutocomplete>] string game) =>
+    public Task SubscribeAsync([Autocomplete<GameNewsAutocomplete>, Summary(description: "A game the server follows.")] string game) =>
         RunAsync(new SubscribeGameNewsCommand(Context.Guild.Id, Context.User.Id, GameNewsService.ParseAppId(game), true), _ => "Subscribed.");
 
     [SlashCommand("unsubscribe", "Remove your game news notification role.")]
-    public Task UnsubscribeAsync([Autocomplete<GameNewsAutocomplete>] string game) =>
+    public Task UnsubscribeAsync([Autocomplete<GameNewsAutocomplete>, Summary(description: "A game the server follows.")] string game) =>
         RunAsync(new SubscribeGameNewsCommand(Context.Guild.Id, Context.User.Id, GameNewsService.ParseAppId(game), false), _ => "Unsubscribed.");
-
-    [SlashCommand("delete", "Delete a subscription you created, including its channel and role.")]
-    public Task DeleteAsync([Autocomplete<GameNewsAutocomplete>] string game) =>
-        RunAsync(new DeleteGameNewsCommand(Context.Guild.Id, Context.User.Id, IsAdmin, GameNewsService.ParseAppId(game)), _ => "Subscription deleted.");
-
-    [SlashCommand("sources", "Choose which kinds of Steam news a subscription posts.")]
-    public Task SourcesAsync([Autocomplete<GameNewsAutocomplete>] string game,
-        [Summary("patch-notes", "Updates and fixes from the developers.")] bool patchNotes,
-        [Summary(description: "Events, sales and plans from the game's Steam page.")] bool announcements,
-        [Summary(description: "Articles from gaming sites such as PC Gamer.")] bool press) =>
-        RunAsync(new SetGameNewsSourcesCommand(Context.Guild.Id, Context.User.Id, IsAdmin, GameNewsService.ParseAppId(game),
-                (patchNotes ? GameNewsSources.PatchNotes : 0) | (announcements ? GameNewsSources.Announcements : 0) | (press ? GameNewsSources.Press : 0)),
-            item => $"**{Format.Sanitize(item.Name)}** now posts: {Sources(item.Sources)}.");
 
     private async Task RunAsync(IRequest<HappyMix.Domain.Abstractions.Result<GameNewsSubscription>> command, Func<GameNewsSubscription, string> success)
     {

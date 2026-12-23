@@ -11,45 +11,15 @@ namespace HappyMix.Bot.Interactions;
 
 public sealed partial class GuildGroupModule
 {
-    [SlashCommand("games", "List games attached to a group.")]
-    public async Task GamesAsync(string name)
-    {
-        await DeferAsync(ephemeral: true);
-        var group = await FindVisibleGroupAsync(name);
-        if (group is not { CanViewRoster: true })
-        {
-            await ReplyAsync("You need access to the group roster.");
-            return;
-        }
-        if (group.Games.Length == 0)
-        {
-            await ReplyAsync("This group has no attached games.");
-            return;
-        }
-        foreach (var page in group.Games.Chunk(8))
-            await FollowupAsync(string.Join("\n", page.Select(game => $"**{Format.Sanitize(game.Name)}** Â· `{game.Id}`")),
-                ephemeral: true, allowedMentions: AllowedMentions.None);
-        await DeleteOriginalResponseAsync();
-    }
-
     [SlashCommand("game-add", "Attach a game to a group.")]
-    public Task AddGameAsync(string name, string game, string? steam = null) =>
+    public Task AddGameAsync([Autocomplete<GroupNameAutocomplete>, Summary(description: "The group.")] string name,
+        [Summary(description: "The game's name.")] string game,
+        [Summary(description: "Steam App ID or store link (optional).")] string? steam = null) =>
         ChangeGameAsync(name, id => new AddGroupGameCommand(Actor, id, game, steam));
 
-    [SlashCommand("game-edit", "Edit an attached game using its ID from /group games.")]
-    public Task EditGameAsync(string name, [Summary("game_id")] string gameId, string game, string? steam = null) =>
-        Guid.TryParse(gameId, out var id)
-            ? ChangeGameAsync(name, group => new UpdateGroupGameCommand(Actor, group, id, game, steam))
-            : RespondAsync("Enter a game ID from /group games.", ephemeral: true);
-
-    [SlashCommand("game-remove", "Remove an attached game using its ID from /group games.")]
-    public Task RemoveGameAsync(string name, [Summary("game_id")] string gameId) =>
-        Guid.TryParse(gameId, out var id)
-            ? ChangeGameAsync(name, group => new RemoveGroupGameCommand(Actor, group, id))
-            : RespondAsync("Enter a game ID from /group games.", ephemeral: true);
-
     [SlashCommand("availability", "Show when group members are free on a date.")]
-    public async Task AvailabilityAsync(string name, string? date = null, [MinValue(1)] int page = 1)
+    public async Task AvailabilityAsync([Autocomplete<GroupNameAutocomplete>, Summary(description: "The group.")] string name,
+        [Autocomplete<NextDaysAutocomplete>, Summary(description: "One of the next seven days; today when empty.")] string? date = null, [MinValue(1)] int page = 1)
     {
         DateOnly? requested = null;
         if (date is not null)

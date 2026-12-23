@@ -354,7 +354,7 @@ export const serverQueries = (guildId: string) => {
       queryOptions({
         queryKey: [...key, 'groups', groupId, 'page'],
         queryFn: async () => (await api.getGroup({ path: { ...path, groupId }, throwOnError: true })).data,
-        // Who is playing changes without a message to the page.
+        // Games seen through Steam change without a message to the page.
         refetchInterval: 60 * seconds,
       }),
     groupWeek: (groupId: string) =>
@@ -445,8 +445,7 @@ export const serverQueries = (guildId: string) => {
     soundpadPage: queryOptions({
       queryKey: [...key, 'soundpad'],
       queryFn: async () => (await api.getSoundpad({ path, throwOnError: true })).data,
-      // The end of a sound isn't told, so it is asked for while something plays.
-      refetchInterval: ({ state }) => (state.data?.playing ? 4 : 60) * seconds,
+      refetchInterval: 60 * seconds,
     }),
     coins: queryOptions({
       queryKey: [...key, 'coins', 'mine'],
@@ -539,6 +538,28 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'news', 'posts'],
       queryFn: async () => (await api.getNewsPosts({ path, throwOnError: true })).data,
       staleTime: 300 * seconds,
+    }),
+    /** The calendar from one day to another. */
+    calendar: (from: string, to: string) =>
+      queryOptions({
+        queryKey: [...key, 'calendar', 'days', from, to],
+        queryFn: async () => (await api.getCalendar({ path, query: { from, to }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    celebrations: queryOptions({
+      queryKey: [...key, 'calendar', 'celebrations'],
+      queryFn: async () => (await api.getCelebrations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    vacations: queryOptions({
+      queryKey: [...key, 'calendar', 'vacations'],
+      queryFn: async () => (await api.getVacations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    parcels: queryOptions({
+      queryKey: [...key, 'parcels'],
+      queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
     }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],

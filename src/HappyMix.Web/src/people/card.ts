@@ -1,5 +1,7 @@
 import type { MemberCard, MemberCardChoices } from '@/api/generated';
+import { colorOf } from '@/components/Avatar';
 import type { IconName } from '@/components/icons';
+import type { Background } from './Backdrop';
 
 export const parts = ['free', 'game', 'voice', 'stats', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];
@@ -13,20 +15,37 @@ export const partIcons: Record<CardPart, IconName> = {
 };
 
 export const cardColors = ['sky', 'mint', 'amber', 'coral', 'pink', 'violet'] as const;
-export const colorClass: Record<string, string> = {
-  sky: 'bg-c-sky',
-  mint: 'bg-c-mint',
-  amber: 'bg-c-amber',
-  coral: 'bg-c-coral',
-  pink: 'bg-c-pink',
-  violet: 'bg-c-violet',
+
+/** One of the named colors, one like #a1b2c3, or the one everybody gets by their id. */
+export const colorValue = (color: string | null | undefined, id: string) =>
+  color?.startsWith('#') ? color : `var(--hm-${color ? `c-${color}` : colorOf(id)?.slice(3)})`;
+
+/** The color behind a profile, or two that blend. */
+export const cardFill = ({ userId, color, color2 }: Pick<MemberCard, 'userId' | 'color' | 'color2'>) => {
+  const first = colorValue(color, userId);
+  return color2 ? `linear-gradient(120deg, ${first} 15%, ${colorValue(color2, userId)} 85%)` : first;
+};
+
+/** Someone who chose nothing. */
+export const plain: MemberCardChoices = {
+  hidden: [],
+  about: null,
+  color: null,
+  color2: null,
+  full: false,
+  discordBanner: false,
+  place: null,
 };
 
 export const maxAbout = 120;
 
-export const cardPicture = (server: string, card: MemberCard) =>
-  card.pictureAt &&
-  `/api/v1/servers/${server}/members/${card.userId}/card/picture?v=${Math.floor(Date.parse(card.pictureAt) / 1000)}`;
+/** Their Discord banner or the picture they chose. */
+export const cardPicture = (server: string, card: MemberCard): Background | null => {
+  if (card.banner) return { src: card.banner };
+  if (!card.pictureAt) return null;
+  const at = Math.floor(Date.parse(card.pictureAt) / 1000);
+  return { src: `/api/v1/servers/${server}/members/${card.userId}/card/picture?v=${at}`, place: card.place };
+};
 
 /** Someone's profile, or one's own. */
 export const profileHref = (server: string, member?: string) =>
@@ -46,12 +65,17 @@ export const has = (card: MemberCard, part: CardPart) => {
 };
 
 /** The card as others see it with these choices. The server leaves the hidden parts in one's own card only. */
-export function asSeen(card: MemberCard, { hidden, about, color }: MemberCardChoices): MemberCard {
+export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard {
+  const { hidden, about, color, color2 = null, full = false, discordBanner, place = null } = choices;
   const off = (part: CardPart) => hidden.includes(part);
   return {
     ...card,
     about,
     color,
+    color2,
+    full,
+    place,
+    banner: discordBanner ? (card.rules?.discordBanner ?? null) : null,
     free: off('free') ? null : card.free,
     game: off('game') ? null : card.game,
     voice: off('voice') ? null : card.voice,

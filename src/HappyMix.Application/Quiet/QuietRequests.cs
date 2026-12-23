@@ -16,6 +16,7 @@ public static class HeldKinds
     public const string Live = "live";
     public const string Group = "group";
     public const string GroupInvite = "group-invite";
+    public const string Parcel = "parcel";
 
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 }

@@ -232,7 +232,7 @@ docker compose -p happymix -f compose.production.yaml ps
 docker compose -p happymix -f compose.production.yaml logs --tail=100 bot
 ```
 
-4. Use `/ping` in Discord. Check that only one bot instance is running and the channel is accessible.
+4. Use `/help` in Discord. Check that only one bot instance is running and the channel is accessible.
 5. Confirm PandaScore requests succeed. A successful empty schedule is valid if no followed team has a match; wait for a genuine matching event to verify actual notifications. Do not fabricate results in the production channel.
 6. Restart the container and verify recorded schedule/results are not repeated. Check that the database file remains on the same volume.
 7. Reboot the VM and verify Docker/bot recovery. Do not manually stop the service before this test, since `unless-stopped` intentionally respects a manually stopped container.
@@ -265,7 +265,7 @@ Suggested short sessions:
 | 1 | Oracle account, region and free VM selection | Check choices and prepare production files |
 | 2 | First SSH access and Tailscale login | Install/configure runtime and private deployment path |
 | 3 | Add keys and secrets yourself | Implement/test CI and image publishing |
-| 4 | Observe first deployment and use /ping | Verify logs, persistence and reboot behavior |
+| 4 | Observe first deployment and use /help | Verify logs, persistence and reboot behavior |
 | 5 | Download recovery backup and review billing | Rehearse recovery and update progress |
 
 Account verification and free capacity provisioning can exceed a 20-minute session or require waiting; keep those separate from coding tasks.

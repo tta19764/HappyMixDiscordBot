@@ -4,8 +4,8 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.3.2**
-(December 22, 2026).
+Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.3.3**
+(December 23, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
 - **See the plan and progress:** [roadmap](docs/ROADMAP.md) and the [offline progress dashboard](docs/progress.html)
@@ -23,10 +23,12 @@ Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architect
 | **Watching** | Group and personal watch lists for series, films and anime with episode progress and new-episode notices. |
 | **Games** | My games with Steam import and Want / Can / Won't marks, one play timeline from Steam and Discord, game news channels from Steam, and the top games of the server. |
 | **Stats** | Opt-in Dota 2, CS2 and League of Legends cards, games members played together, weekly summaries, a leaderboard and weekly titles. |
-| **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, price alerts by DM and the queue of prices being refreshed. |
+| **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, CS2 items at Steam or CSFloat prices, price alerts by DM and the queue of prices being refreshed. |
+| **Calendar** | Ukrainian and international celebrations with a short explanation, members' birthdays and vacations by month. Members add celebrations and their own vacations; administrators turn celebrations on and off. |
+| **Parcels** | Nova Poshta parcels by tracking number, checked every half an hour, with a DM and a bell notice when one moves, arrives or has a problem. A phone adds what is inside and what to pay; the member's own API key finds new parcels by itself. Phones and keys are stored encrypted, and only the member sees the page. |
 | **Game pages** | Dota 2 meta builds, League of Legends mastery, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
 | **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, group stages, playoffs and team pages. |
-| **Coins** | Earn coins for activity, rent roles, picture frames, badges, name colors and card effects, earn looks by titles and activity, bet on esports series (coefficients from members' bets or from bookmakers through OddsLink), penalties with appeals decided by vote, and a coin leaderboard. |
+| **Coins** | Earn coins for activity and weekly titles, rent roles, picture frames, badges, name colors and card effects, earn looks by titles and activity, bet on esports series (coefficients from members' bets or from bookmakers through OddsLink), penalties with appeals decided by vote, and a coin leaderboard. |
 | **Soundpad** | Call the bot into your voice channel and play short sounds paid with coins, from the dashboard or `/soundpad`; admins upload the sounds and set prices, limits and who may use it. |
 | **Members and admin** | Profiles with birthdays, member cards and mini profiles with a chosen background, a join queue with temporary members, regulars, activity stats with cleanup, logs, clips from Outplayed, and a developer page for the bot's owners. |
 
@@ -66,7 +68,7 @@ $env:PandaScore__Token = "your-pandascore-token"
 dotnet run --project src/HappyMix.Bot
 ```
 
-The bot registers a global `/ping` slash command after connecting. Global command changes can take time to propagate in Discord.
+The bot registers its slash commands globally after connecting; `/help` lists them. Global command changes can take time to propagate in Discord.
 
 Never commit the bot token. For local development, environment variables or .NET user secrets are recommended.
 
@@ -137,7 +139,7 @@ the Discord application's OAuth2 settings. The bot token is separate from the
 OAuth client secret.
 
 Recreate the Compose service after updating its environment. Open the HTTPS URL
-or use /availability dashboard in Discord. For local OAuth testing, register
+or use /dashboard in Discord. For local OAuth testing, register
 http://localhost:8080/signin-discord and open http://localhost:8080 directly.
 
 The dashboard is at `/app`; `/` and the addresses pages had before v0.3.1 lead there.
@@ -151,25 +153,18 @@ Bot credentials and deployment defaults remain in the host configuration.
 
 ### Server settings
 
-Discord server administrators can manage these SQLite-backed settings with `/settings`.
+Discord server administrators manage these SQLite-backed settings on the dashboard under **Admin → Settings**: channels,
+time zone, followed teams and their names, streams, reminders and roles. Three commands cover the basics in Discord:
 
 | Command | Behavior |
 | --- | --- |
-| `/settings channel` | Choose the default esports channel or set an override for CS2 or Dota 2 with the optional `game` argument. Select a game and leave the channel blank to clear its override. The bot needs View Channel, Send Messages, and Embed Links permissions. |
-| `/settings timezone` | Choose the time zone that defines the daily esports schedule, for example `Europe/Kyiv`. |
-| `/settings teams` | Choose a game and enter comma-separated catalog names or PandaScore team IDs. Use `default` to follow the catalog or an explicit deployment override, or `none` to disable that game. |
-| `/settings add-team` | Add or update a name and its PandaScore team ID in this server's catalog. |
-| `/settings team-catalog` | Browse the server's team catalog by game. |
-| `/settings notifications` | Enable or disable schedules, reminders, map/game results, and series results individually. |
-| `/settings reminder` | Set the reminder lead time from 1 to 1,440 minutes. The default is 30 minutes. |
-| `/settings organizer-role` | Add, remove, or clear roles saved for future group commands. |
-| `/settings ping-role` | Choose a role for one game's reminders. Omit the role to clear it. The role must be mentionable or the bot must have permission to mention it. |
-| `/settings twitch` | Set comma-separated Twitch handles within the configured limit or HTTPS channel links for one game. Use `default` to reset or `none` to hide links. |
 | `/settings show` | View the settings privately. |
+| `/settings channel` | Choose the default esports channel or set an override for CS2 or Dota 2 with the optional `game` argument. Select a game and leave the channel blank to clear its override. The bot needs View Channel, Send Messages, and Embed Links permissions. |
+| `/settings notifications` | Enable or disable schedules, reminders, map/game results, series results and match starts individually. |
 
-`/settings set` continues to save the channel and time zone together. If a server has no saved announcement channel, the deployment channel remains the fallback for its own server. Reminder mentions are limited to the configured role for that game.
+If a server has no saved announcement channel, the deployment channel remains the fallback for its own server. Reminder mentions are limited to the configured role for that game; the role must be mentionable or the bot must have permission to mention it.
 
-The alias maps in `appsettings.json` seed each catalog on its first settings save. Each server then keeps its own copy in SQLite. Adding a team makes it available for selection. Servers using the catalog as their followed list also begin following the added team. A server with an explicit followed list can select the new team with `/settings teams`.
+The alias maps in `appsettings.json` seed each catalog on its first settings save. Each server then keeps its own copy in SQLite. Adding a team makes it available for selection. Servers using the catalog as their followed list also begin following the added team. A server with an explicit followed list can select the new team in its settings.
 
 Daily schedules show **Watch** when PandaScore lists a preferred Twitch channel for the match. Otherwise they show the preferred links as **Twitch channels**. Defaults are `cs2_maincast` and `cs2_maincast2` for CS2, and `ghostik` and `dota2_maincast` for Dota 2.
 
@@ -179,7 +174,7 @@ Set `Discord:MaxFollowedTeamsPerGame` and `Discord:MaxTwitchChannelsPerGame` in
 `appsettings.json` (defaults 20 and 5). Environment overrides use
 `Discord__MaxFollowedTeamsPerGame` and `Discord__MaxTwitchChannelsPerGame`.
 Both values must be positive. Restart the bot after changing them. Dashboard list
-controls and server validation, plus slash commands, use these settings. Existing
+controls and server validation use these settings. Existing
 saved lists remain intact. The dashboard also enforces text-input lengths of
 4,000 characters for teams and 1,000 for Twitch channels.
 
@@ -234,20 +229,17 @@ These notifications still post without Twitch links if credentials are missing o
 Use `/group create name:Friday` to create an invite-only group. The creator can use
 `/group invite` to save an invitation and send a DM with **Accept** and **Decline** buttons.
 If the DM is blocked, members can find the invitation with `/group list` and respond with
-`/group join` or `/group decline`. Members can leave with `/group leave`. Use `/help` for an overview of bot commands.
+`/group join`, or answer it on the dashboard. Members can leave with `/group leave`. Use `/help` for an overview of bot commands.
 
 The organizer and members with Manage Server or Administrator can invite and remove
-members, revoke invitations, or delete the group. The organizer can close the group
-with `/group delete`. When organizer roles are configured, group creation requires
+members, and revoke invitations. They close the group, make it open and change its description or tags on the
+dashboard. When organizer roles are configured, group creation requires
 one of those roles or Manage Server or Administrator permission.
 
 ### One-off availability
 
-Use `/availability add` or `/availability edit` with local dates and times for both endpoints,
-for example `start:2026-12-01 22:00 end:2026-12-02 01:00 timezone:Europe/Kyiv`.
-Choose the required `timezone` from autocomplete suggestions. Times skipped or repeated by
-daylight saving are rejected. Discord displays saved times
-in each viewer's local timezone. Use `/availability list` to get the ID for `edit` or `remove`.
+Add or change windows for any date on the dashboard's **Availability** page. In Discord, `/availability list` shows your
+upcoming windows in each viewer's local time and `/availability remove` takes one away: pick it from the suggestions.
 
 For `/availability set today` and `/availability set timetable`, enter local times such as
 `18:30` and `22:00`, or select `all_day`. The optional `timezone` offers named suggestions
@@ -262,7 +254,7 @@ Each news subscription chooses its kinds of news (`GameNews.Sources` flags, migr
 Use the dashboard's **Game news** tab or `/game-news create` with a Steam App ID or
 store link and a display name. HappyMix creates one channel and role per game per
 server. Any member can join or leave the role. The creator and administrators can
-delete the subscription and its Discord resources. The bot needs Manage Channels,
+delete the subscription and its Discord resources on the dashboard. The bot needs Manage Channels,
 Manage Roles, and the ability to mention its non-mentionable subscription role
 (the Mention Everyone permission in the news channel). Its role must be above the
 roles it manages. Notifications whitelist only the subscription role.
@@ -272,9 +264,10 @@ subscription, and records delivered IDs in SQLite. Release, playtest and update
 headings are inferred from announcement titles. Every post links to the source.
 Silent builds and unannounced store or playtest state changes are outside this feed.
 
-`/dashboard` opens the dashboard. Use `/event list`, `/event groups` and `/event show`
-to find IDs and dates, then `/event create`, `/event respond`, `/event confirm` or
-`/event cancel` to manage events in Discord.
+`/dashboard` opens the dashboard. `/event list` and `/event show` show your events and their dates; `/event create`,
+`/event respond`, `/event confirm`, `/event transfer` and `/event cancel` manage them. Events, their dates and groups are
+picked from suggestions. Commands and their help texts are in `Interactions/`; a test fails when a text of `CommandHelp`
+or a command's description has no Ukrainian or Russian translation (`Resources/Web/Guide.*.resx`).
 
 ## For developers
 

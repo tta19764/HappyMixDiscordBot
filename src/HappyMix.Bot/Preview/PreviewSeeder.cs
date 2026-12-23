@@ -135,6 +135,15 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                      })
                 await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
 
+        // Fonts and nameplates came later than the looks above.
+        if ((await looks.ListAsync(Guild, stoppingToken)).All(look => !look.LookId.StartsWith("plate-", StringComparison.Ordinal)))
+            foreach (var (person, look) in new[]
+                     {
+                         (1, "plate-ember"), (2, "font-hand"), (2, "plate-gold"), (3, "font-mono"), (4, "font-serif"), (5, "plate-tide"), (6, "font-caps"), (8, "plate-aurora"),
+                         (9, "plate-neon"), (9, "font-wide")
+                     })
+                await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
+
         // League of Legends: Riot accounts (answered by PreviewRiot), a LoL group, and Dota 2 with LoL on the Dota squad, so a
         // group with both games shows the game switch. Sharing is turned on first, so linking fetches each card.
         var riotAccounts = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IRiotAccountStore>();
@@ -180,6 +189,8 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             {
                 await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
                 await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+                if (person == 1)
+                    await steamPlayers.SetTradeTokenAsync(P(person), steamId, "Preview1");
             }
             if ((await statsDirectory.GetDotaAsync(steamId, stoppingToken)).Profile is { } profile)
                 await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,
@@ -306,6 +317,28 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 HappyMix.Application.Abstractions.Inventory.InventoryGame.Dota2, "Golden Basher Blades", 20m, now, null), stoppingToken);
         }
 
+        // Parcels in every state; two have the phone, so they show what is inside.
+        var parcels = services.GetRequiredService<HappyMix.Application.Abstractions.Parcels.IParcelStore>();
+        if (await parcels.AccessAsync(P(0), stoppingToken) is null && (await parcels.ListAsync(P(0), stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var send = services.GetRequiredService<MediatR.ISender>();
+            foreach (var (number, label, phone) in new (string, string?, string?)[]
+                     { ("20450100000015", "New keyboard", "0501234567"), ("20450100000022", null, "0501234567"), ("20450100000034", "Gift for Anna", null), ("20450100000046", "Books", null) })
+                await send.Send(new HappyMix.Application.Parcels.AddParcelCommand(P(0), Guild, number, label, phone), stoppingToken);
+        }
+
+        // Someone on vacation now, someone soon, and a celebration of the server's own.
+        var calendar = services.GetRequiredService<HappyMix.Application.Abstractions.Calendar.ICalendarStore>();
+        if ((await calendar.CelebrationsAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var day = DateOnly.FromDateTime(now.UtcDateTime);
+            await calendar.SaveCelebrationAsync(new(Guid.NewGuid(), Guild, P(1), "HappyMix birthday", "The day our server opened.", day.Month, Math.Min(day.Day, 28), null), stoppingToken);
+            await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(2), day.AddDays(-2), day.AddDays(5), "Carpathians"), stoppingToken);
+            await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(6), day.AddDays(12), day.AddDays(25), null), stoppingToken);
+        }
+
         // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all
         // three languages. Also fills a preview database seeded before the catalog existed.
         if ((await inventory.CatalogAsync("en", stoppingToken)).Tags.Count == 0)
@@ -351,6 +384,14 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             foreach (int day in new[] { 31, 8, 2, 0 })
                 await inventory.SavePriceAsync(new HappyMix.Application.Abstractions.Inventory.MarketPrice(item.Game, item.Name,
                     PreviewSteamMarket.PriceOn(item.Name, item.Price, thisDay.AddDays(-day)), now.AddDays(-day)), stoppingToken);
+        }
+
+        // CSFloat's prices by float. The inventory job starts minutes later and asks for one every two seconds, so pages (and
+        // the browser tests) would have none until then.
+        foreach (var due in await inventory.DueFloatPricesAsync(now.AddDays(-1), int.MaxValue, stoppingToken))
+        {
+            decimal? price = PreviewSteamMarket.ListingPrice(due.MarketHashName, due.Wear);
+            await inventory.SaveFloatPriceAsync(due with { Price = price, ListingId = price is null ? null : "1", CheckedAt = now }, stoppingToken);
         }
 
         // Last, as it's the slow part.

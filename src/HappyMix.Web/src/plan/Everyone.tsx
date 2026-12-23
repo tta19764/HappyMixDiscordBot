@@ -6,6 +6,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Button, Card, IconButton } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
 import { DayRow, DayScale, Legend } from './DayRow';
 import { DayStrip, Empty, Loaded } from './parts';
@@ -82,7 +83,11 @@ function Board({ board, date }: { board: PlanBoard; date: string }) {
                 className="flex min-h-9 min-w-0 items-center gap-2 rounded-control text-left hover:underline"
               >
                 <Avatar id={row.userId} name={name} url={avatarUrl} className="size-7 max-md:hidden" />
-                <span className="truncate text-small">{me ? t('Plan_You') : name}</span>
+                {me ? (
+                  <span className="truncate text-small">{t('Plan_You')}</span>
+                ) : (
+                  <PersonName id={row.userId} className="text-small" />
+                )}
               </button>
             }
             spans={row.spans}

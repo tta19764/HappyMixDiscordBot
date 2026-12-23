@@ -3,7 +3,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { callSoundpadBot, type HomeSound, type HomeSoundpad, playSound } from '@/api/generated';
 import { Icon } from '@/components/Icon';
-import { Button, Card } from '@/components/ui';
+import { Button, Card, Spinner } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
@@ -67,27 +67,39 @@ export function SoundpadBlock({ data }: { data: HomeSoundpad }) {
           <span className="min-w-0 flex-1">{hint[data.step]}</span>
         </p>
         {data.step === 'call' && (
-          <Button variant="primary" className="mt-3 w-full" disabled={call.isPending} onClick={() => call.mutate()}>
+          <Button variant="primary" className="mt-3 w-full" busy={call.isPending} onClick={() => call.mutate()}>
             {data.callPrice > 0 ? t('Sound_CallFor', t.count('Coins', data.callPrice)) : t('Sound_Call')}
           </Button>
         )}
         <ul className="mt-3 grid grid-cols-2 gap-2">
           {data.sounds.map((sound) => {
+            const now = data.playingId === sound.id;
             const price = sound.price > 0 ? t.count('Coins', sound.price) : t('Sound_Free');
             return (
-              <li key={sound.id} className="min-w-0">
+              <li key={sound.id} aria-current={now || undefined} className="min-w-0">
                 <button
                   type="button"
                   aria-label={t('Sound_Play', sound.name, price)}
                   title={sound.name}
                   disabled={!ready || wait > 0 || play.isPending}
                   onClick={() => play.mutate(sound)}
-                  className="flex min-h-12 w-full items-center gap-2.5 rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-left transition-colors duration-120 hover:border-border-hover hover:bg-hover active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+                  className={cn(
+                    'flex min-h-12 w-full items-center gap-2.5 rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-left transition-colors duration-120 hover:border-border-hover hover:bg-hover active:translate-y-px disabled:pointer-events-none disabled:opacity-50',
+                    now && 'sound-ring border-mint bg-mint-tint disabled:opacity-100',
+                  )}
                 >
-                  <SoundPicture sound={sound} />
+                  {play.isPending && play.variables.id === sound.id ? (
+                    <Spinner className="size-6" />
+                  ) : (
+                    <SoundPicture sound={sound} playing={now} />
+                  )}
                   <span className="min-w-0">
                     <span className="block truncate text-small font-medium">{sound.name}</span>
-                    <span className="block truncate text-caption text-text-muted">{price}</span>
+                    {now ? (
+                      <PlayingNow />
+                    ) : (
+                      <span className="block truncate text-caption text-text-muted">{price}</span>
+                    )}
                   </span>
                 </button>
               </li>
@@ -116,25 +128,54 @@ export function Emoji({ text }: { text: string }) {
   );
 }
 
-/** A sound's picture, emoji or the usual icon. */
+/** Bars that move while a sound plays. */
+export function Bars({ className }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn('flex items-end', className)}>
+      {[0, 1, 2, 3].map((bar) => (
+        <span
+          key={bar}
+          className="sound-bar h-full origin-bottom bg-current"
+          style={{ animationDelay: `${bar * -230}ms` }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** The line on a sound that everyone in the voice channel hears at the moment. */
+export function PlayingNow() {
+  const t = useText();
+  return (
+    <span className="flex items-center gap-1.5 text-caption font-medium text-mint">
+      <Bars className="h-3 shrink-0 gap-0.5 *:w-0.5" />
+      <span className="truncate">{t('Sound_Now')}</span>
+    </span>
+  );
+}
+
+/** A sound's picture, emoji or the usual icon; it bounces while the sound plays. */
 export function SoundPicture({
   sound,
+  playing = false,
 }: {
   sound: { id: string; hasPicture?: boolean; emoji?: string | null };
+  playing?: boolean;
 }): ReactNode {
   const { server } = useServer();
-  const image = 'size-6 shrink-0 rounded-control object-cover';
-  if (sound.hasPicture)
-    return (
-      <img
-        src={`/api/v1/servers/${server.id}/soundpad/sounds/${sound.id}/picture`}
-        alt=""
-        loading="lazy"
-        className={image}
-      />
-    );
-  if (sound.emoji) return <Emoji text={sound.emoji} />;
-  return <Icon name="sound" className="shrink-0 text-text-subtle" />;
+  const picture = sound.hasPicture ? (
+    <img
+      src={`/api/v1/servers/${server.id}/soundpad/sounds/${sound.id}/picture`}
+      alt=""
+      loading="lazy"
+      className="size-6 shrink-0 rounded-control object-cover"
+    />
+  ) : sound.emoji ? (
+    <Emoji text={sound.emoji} />
+  ) : (
+    <Icon name="sound" className={cn('shrink-0', playing ? 'text-mint' : 'text-text-subtle')} />
+  );
+  return playing ? <span className="sound-bounce flex shrink-0">{picture}</span> : picture;
 }
 
 /** Seconds that count down to 0. */

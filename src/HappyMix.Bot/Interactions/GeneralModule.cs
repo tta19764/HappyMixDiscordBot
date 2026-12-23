@@ -1,56 +1,36 @@
+using Discord;
 using Discord.Interactions;
-using HappyMix.Application.Status.GetBotStatus;
-using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace HappyMix.Bot.Interactions;
 
-public sealed class GeneralModule(ISender sender, InteractionService interactions, IConfiguration configuration) : InteractionModuleBase<SocketInteractionContext>
+public sealed class GeneralModule(InteractionService interactions, IConfiguration configuration) : InteractionModuleBase<SocketInteractionContext>
 {
-    /// <summary>Shows a private guide to the commands available in this server.</summary>
+    /// <summary>Shows a private guide to the commands this person can use.</summary>
     [SlashCommand("help", "Show how to use HappyMix.")]
-    public async Task HelpAsync(string? topic = null)
+    public async Task HelpAsync([Autocomplete<HelpTopicAutocomplete>, Summary(description: "A group of commands or one command; empty for all of them.")] string? topic = null)
     {
+        string answer = CommandHelp.Answer(HelpTopicAutocomplete.Visible(interactions, Context.User), topic) ?? "No such command. Run /help to see them all.";
         string guide = "";
         if (Uri.TryCreate(configuration["Dashboard:PublicUrl"], UriKind.Absolute, out var origin) && origin.Scheme == "https")
             guide = $"\n[HappyMix feature guide]({new Uri(origin, "/info")})";
-        var catalog = CommandHelp.Read(interactions);
-        string key = string.Join(' ', (topic ?? "").Trim().TrimStart('/').Split(' ', StringSplitOptions.RemoveEmptyEntries));
-        var exact = catalog.FirstOrDefault(command => command.Path.Equals(key, StringComparison.OrdinalIgnoreCase));
-        if (exact is not null)
-        {
-            string options = string.Join("\n", exact.Options.Select(option =>
-                $"• `{option.Name}` ({(option.IsRequired ? "required" : "optional")}) — {option.Description}"));
-            await RespondAsync($"**/{exact.Path}**\n{exact.Description}\n{exact.Flow}\n{options}{guide}", ephemeral: true);
-            return;
-        }
-
-        var matches = catalog.Where(command => key.Length == 0 || command.Path.StartsWith(key + " ", StringComparison.OrdinalIgnoreCase)).ToArray();
-        if (matches.Length == 0)
-        {
-            await RespondAsync("No matching command. Run /help to see all topics.", ephemeral: true);
-            return;
-        }
-
-        await DeferAsync(ephemeral: true);
-        foreach (var module in matches.GroupBy(command => command.Path.Contains(' ') ? command.Path.Split(' ')[0] : "general"))
-        {
-            string heading = $"**{module.Key}**\n{CommandHelp.Flow(module.Key)}\n";
-            var lines = module.Select(command => key.Length == 0 ? $"`/{command.Path}`" : $"`/{command.Path}` — {command.Description}");
-            await FollowupAsync(heading + string.Join(key.Length == 0 ? " · " : "\n", lines), ephemeral: true);
-        }
+        await RespondAsync(answer + guide, ephemeral: true, allowedMentions: AllowedMentions.None);
     }
+}
 
-    [SlashCommand("ping", "Checks whether HappyMix is online.")]
-    public async Task PingAsync()
-    {
-        var result = await sender.Send(new GetBotStatusQuery());
+public sealed class HelpTopicAutocomplete : AutocompleteHandler
+{
+    /// <summary>The commands without those only administrators can use, unless this is one.</summary>
+    internal static CommandGuide[] Visible(InteractionService interactions, IUser user) => CommandHelp.Read(interactions)
+        .Where(command => !command.Administrator || user is IGuildUser { GuildPermissions.Administrator: true }).ToArray();
 
-        if (result.IsFailure)
-        {
-            await RespondAsync(result.Error.Description, ephemeral: true);
-            return;
-        }
+    public override Task<AutocompletionResult> GenerateSuggestionsAsync(IInteractionContext context,
+        IAutocompleteInteraction autocompleteInteraction, IParameterInfo parameter, IServiceProvider services) =>
+        Task.FromResult(DateSuggestions.Result(Topics(Visible(services.GetRequiredService<InteractionService>(), context.User),
+            DateSuggestions.Typed(autocompleteInteraction).TrimStart('/')).Select(topic => (Label: topic == CommandHelp.General ? topic : "/" + topic, Value: topic))));
 
-        await RespondAsync($"Pong! HappyMix is online at {result.Value.CheckedAtUtc:O}.", ephemeral: true);
-    }
+    /// <summary>The groups first, then single commands.</summary>
+    internal static IEnumerable<string> Topics(IReadOnlyCollection<CommandGuide> catalog, string typed) =>
+        catalog.Select(command => command.Group).Distinct().Concat(catalog.Select(command => command.Path))
+            .Where(topic => topic.Contains(typed, StringComparison.OrdinalIgnoreCase));
 }

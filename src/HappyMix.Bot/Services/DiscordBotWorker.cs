@@ -105,7 +105,7 @@ public sealed partial class DiscordBotWorker(
         interactions.InteractionExecuted -= OnInteractionExecutedAsync;
     }
 
-    /// <summary>"/settings broadcasts", or the button/menu id prefix such as "poll:pick", without per-message ids.</summary>
+    /// <summary>"/settings channel", or the button/menu id prefix such as "poll:pick", without per-message ids.</summary>
     internal static string InteractionName(ICommandInfo? command, IDiscordInteraction interaction) => interaction switch
     {
         ISlashCommandInteraction slash => "/" + string.Join(" ", new[] { slash.Data.Name }.Concat(SubcommandPath(slash.Data.Options))),

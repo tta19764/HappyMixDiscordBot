@@ -7,6 +7,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { IconButton, LinkButton, Skeleton } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
 import { ClipMenu, Favorites } from './parts';
 
@@ -85,7 +86,7 @@ export function ClipViewer({
                     className="size-9"
                   />
                   <span className="min-w-0">
-                    <span className="block truncate font-medium">{author?.name}</span>
+                    <PersonName id={clip.authorId} className="font-medium" />
                     <span className="block text-small text-text-subtle">{format.ago(clip.postedAt)}</span>
                   </span>
                 </div>

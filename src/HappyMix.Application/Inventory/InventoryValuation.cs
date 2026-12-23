@@ -11,6 +11,12 @@ public sealed record ValuedItem(InventoryGame Game, string MarketHashName, strin
     /// <summary>Steam's tags of the item, for the game item search.</summary>
     public IReadOnlyList<ItemTag> Tags { get; init; } = [];
 
+    /// <summary>How the price of a single item was made up; null for prices by name only.</summary>
+    public ItemPricing? Pricing { get; init; }
+
+    /// <summary>Each copy whose float or stickers are known, when they are listed together.</summary>
+    public IReadOnlyList<ItemPiece> Copies { get; init; } = [];
+
     /// <summary>The item with its name in the catalog's language and its tags.</summary>
     public ValuedItem In(ItemCatalog catalog) => this with
     {
@@ -18,6 +24,15 @@ public sealed record ValuedItem(InventoryGame Game, string MarketHashName, strin
         Tags = catalog.TagsOf(Game, MarketHashName)
     };
 }
+
+/// <summary>
+/// A single item with the lowest price of its kind, the cheapest listing with a float as good (null when not asked yet), and
+/// what the things attached to it cost on their own. Those aren't in the item's price: no source tells what they add to it.
+/// </summary>
+public sealed record ItemPricing(ItemPiece Piece, decimal? Lowest, FloatPrice? ByFloat, IReadOnlyList<PricedExtra> Extras);
+
+/// <param name="Price">What it costs new; null when nobody sells it.</param>
+public sealed record PricedExtra(ItemExtra Extra, decimal? Price);
 
 /// <summary>What a member's items are worth: per game, and how many sellable items have no price yet.</summary>
 /// <summary>Why an item waits for a price: someone's alert, never priced, or a price older than a day.</summary>
@@ -212,6 +227,50 @@ public static class InventoryValuation
     /// <summary>The Steam Community Market page of an item.</summary>
     public static string MarketUrl(InventoryGame game, string marketHashName) =>
         $"https://steamcommunity.com/market/listings/{(int)game}/{Uri.EscapeDataString(marketHashName)}";
+
+    /// <summary>CSFloat's listings of a CS2 item.</summary>
+    public static string CsFloatUrl(string marketHashName) => $"https://csfloat.com/search?market_hash_name={Uri.EscapeDataString(marketHashName)}";
+
+    /// <summary>
+    /// The items at CSFloat's prices instead; one it doesn't list has no price. Items in <paramref name="pieces"/> are listed
+    /// one by one, each at the cheapest listing with a float as good when it's known, else at the lowest price of its kind.
+    /// </summary>
+    public static IEnumerable<ValuedItem> At(CsFloatPriceList list, IEnumerable<ValuedItem> items, IEnumerable<ItemPiece> pieces, IEnumerable<FloatPrice> byFloat)
+    {
+        var piecesOf = pieces.ToLookup(piece => piece.MarketHashName, StringComparer.Ordinal);
+        var floats = byFloat.ToDictionary(price => (price.MarketHashName, (double?)price.Wear));
+        foreach (var item in items)
+        {
+            decimal? lowest = item.Marketable && item.Game == InventoryGame.Cs2 && list.Prices.TryGetValue(item.MarketHashName, out decimal price) ? price : null;
+            var single = item.Game == InventoryGame.Cs2 ? piecesOf[item.MarketHashName].Take(item.Count).ToArray() : [];
+            foreach (var piece in single)
+            {
+                var asGood = item.Marketable ? floats.GetValueOrDefault((piece.MarketHashName, piece.Wear)) : null;
+                yield return item with
+                {
+                    Count = 1, Unit = asGood?.Price ?? lowest,
+                    Pricing = new ItemPricing(piece, lowest, asGood, piece.Extras.Select(extra =>
+                        new PricedExtra(extra, list.Prices.TryGetValue(extra.MarketName, out decimal own) ? own : null)).ToArray())
+                };
+            }
+            if (item.Count > single.Length)
+                yield return item with { Count = item.Count - single.Length, Unit = lowest };
+        }
+    }
+
+    /// <summary>The items with what is known about each CS2 copy; the prices stay.</summary>
+    public static IEnumerable<ValuedItem> WithCopies(IEnumerable<ValuedItem> items, IEnumerable<ItemPiece> pieces)
+    {
+        var piecesOf = pieces.ToLookup(piece => piece.MarketHashName, StringComparer.Ordinal);
+        return items.Select(item => item.Game == InventoryGame.Cs2
+            ? item with { Copies = piecesOf[item.MarketHashName].Take(item.Count).OrderBy(piece => piece.Wear).ToArray() } : item);
+    }
+
+    /// <summary>A CSFloat listing.</summary>
+    public static string ListingUrl(string id) => $"https://csfloat.com/item/{Uri.EscapeDataString(id)}";
+
+    /// <summary>Opens an item in the game to look at it.</summary>
+    public static string InspectUrl(string certificate) => $"steam://run/730//+csgo_econ_action_preview%20{certificate}";
 
     /// <summary>A Steam item picture at a given size from its icon hash (an address is kept as it is).</summary>
     public static string? IconUrl(string? icon, int size = 96) => icon switch

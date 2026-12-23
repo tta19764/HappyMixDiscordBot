@@ -117,7 +117,7 @@ function RegularButton({ record, name }: { record: MemberRecord; name: string })
   });
   if (record.standing.newcomer === 'temporary') return null;
   return (
-    <Button onClick={() => change.mutate(!regular)} disabled={change.isPending}>
+    <Button onClick={() => change.mutate(!regular)} busy={change.isPending}>
       {t(regular ? 'Mbr_Unmark' : 'Mbr_Mark')}
     </Button>
   );

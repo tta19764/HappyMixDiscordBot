@@ -99,11 +99,11 @@ export default function EditHome({
       footer={
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2">
-            <Button variant="primary" disabled={save.isPending} onClick={() => save.mutate({})} className="flex-1">
+            <Button variant="primary" busy={save.isPending} onClick={() => save.mutate({})} className="flex-1">
               {t('EditHome_Save')}
             </Button>
             {layout.source === 'member' ? (
-              <Button disabled={save.isPending} onClick={() => save.mutate({ reset: true })} className="flex-1">
+              <Button busy={save.isPending} onClick={() => save.mutate({ reset: true })} className="flex-1">
                 {t('EditHome_Reset')}
               </Button>
             ) : (
@@ -116,7 +116,7 @@ export default function EditHome({
             <div>
               <Button
                 variant="quiet"
-                disabled={save.isPending}
+                busy={save.isPending}
                 onClick={() => save.mutate({ forServer: true })}
                 className="-ml-4"
               >

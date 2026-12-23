@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLive } from '@/lib/live';
 import { useText } from '@/lib/useText';
 import { PersonCards } from '@/people/PersonCard';
+import { LoadingLine } from './LoadingLine';
 import { PhoneBar, PhoneTop } from './PhoneBars';
 import { useServer } from './ServerContext';
 import { Sidebar } from './Sidebar';
@@ -43,6 +44,7 @@ export function Shell() {
       >
         {t('SkipToContent')}
       </a>
+      <LoadingLine />
       <Sidebar onSearch={search} />
       <div className="min-w-0 flex-1">
         <PhoneTop onSearch={search} />

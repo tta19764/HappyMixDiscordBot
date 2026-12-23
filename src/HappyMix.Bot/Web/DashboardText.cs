@@ -17,8 +17,8 @@ public static class DashboardText
     /// <summary>The area files; a test checks that this list and the files on disk match.</summary>
     public static readonly string[] Areas =
     [
-        "App", "Common", "Activity", "Availability", "Clips", "Coins", "Esports", "Events", "Features", "Games", "Groups", "Guide", "Home", "Inventory", "Leaderboard",
-        "Links", "Logs", "Members", "Messages", "News", "Notifications", "Polls", "Profile", "Settings", "Soundpad", "Stats", "Watch"
+        "App", "Common", "Activity", "Availability", "Calendar", "Clips", "Coins", "Esports", "Events", "Features", "Games", "Groups", "Guide", "Home", "Inventory", "Leaderboard",
+        "Links", "Logs", "Members", "Messages", "News", "Notifications", "Parcels", "Polls", "Profile", "Settings", "Soundpad", "Stats", "Watch"
     ];
 
     private static readonly ResourceManager[] Managers = Areas

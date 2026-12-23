@@ -33,6 +33,7 @@
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} posted your {0} clip in {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} has started ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>You got the title “{0}”</value></data>
+<data name="Notice_TitleWonCoins" xml:space="preserve"><value>You got the title “{0}” and coins: +{1}</value></data>
 <data name="Notice_RentEnded" xml:space="preserve"><value>Your rental of {0} ended: not enough coins for the next hour.</value></data>
 <data name="Notice_LookEarned" xml:space="preserve"><value>You earned a look: {0}. Put it on under Looks.</value></data>
 <data name="Notice_LookEnded" xml:space="preserve"><value>{0} is off your profile: its time ended.</value></data>
@@ -40,6 +41,7 @@
 <data name="Notice_BetWon" xml:space="preserve"><value>Your bet on {0} won: {1} coins.</value></data>
 <data name="Notice_BetLost" xml:space="preserve"><value>Your bet on {0} lost.</value></data>
 <data name="Notice_BetRefunded" xml:space="preserve"><value>Your bet on {0} came back: {1} coins.</value></data>
+<data name="Notice_BetPriced" xml:space="preserve"><value>Your bet on {1} ({0}) now has the bookmakers’ coefficient: {2}.</value></data>
 <data name="Notice_EpisodeOut" xml:space="preserve"><value>New episode of {0}: {1}</value></data>
 <data name="Notice_AppealVote" xml:space="preserve"><value>{0} appealed a penalty of {1} coins: vote fair or wrong</value></data>
 <data name="Notice_AppealOverturned" xml:space="preserve"><value>The appeal over a penalty of {0} coins found it wrong</value></data>
@@ -48,4 +50,10 @@
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} joined with a guest invite: temporary until they leave voice</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Your availability differs from when you are usually in voice: check the suggested hours</value></data>
 <data name="Notice_PriceAlert" xml:space="preserve"><value>{0} is down to {1} (your target {2})</value></data>
+  <data name="Notice_ParcelFound" xml:space="preserve"><value>New parcel for you: {0}</value></data>
+  <data name="Notice_ParcelMoving" xml:space="preserve"><value>{0} is on its way</value></data>
+  <data name="Notice_ParcelReady" xml:space="preserve"><value>{0} is ready to pick up: {1}</value></data>
+  <data name="Notice_ParcelReceived" xml:space="preserve"><value>{0} was received</value></data>
+  <data name="Notice_ParcelProblem" xml:space="preserve"><value>Something is wrong with the parcel {0}</value></data>
+  <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Your Nova Poshta key stopped working: add a new one</value></data>
 </root>

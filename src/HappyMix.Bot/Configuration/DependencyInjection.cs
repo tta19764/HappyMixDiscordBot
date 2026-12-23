@@ -143,8 +143,14 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender, HeldGroupInviteSender>();
+        services.AddHostedService<LivePageWatcher>();
         services.AddSingleton<LivePresenceWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<LivePresenceWatcher>());
+        services.AddDataProtection();
+        services.AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, SecretBox>();
+        services.AddSingleton<DiscordParcelNotifier>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(provider => provider.GetRequiredService<DiscordParcelNotifier>());
+        services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordParcelNotifier>());
         services.AddSingleton<NotificationChannels>();
         services.AddSingleton<EventNotificationSettings>();
         services.AddSingleton<PollMessages>();
@@ -181,6 +187,7 @@ public static class DependencyInjection
             Repeat<PublishGameNewsJob>("publish-game-news");
             Repeat<RefreshGameStatsJob>("refresh-game-stats", 2);
             Repeat<SteamInventoryJob>("steam-inventory", 2);
+            Repeat<CheckParcelsJob>("check-parcels", 2);
             Repeat<SweepPlayingJob>("sweep-playing", 3);
             Repeat<WatchReleasesJob>("watch-releases", 3);
             Repeat<SendBirthdayAlertsJob>("send-birthday-alerts", 3);

@@ -209,7 +209,6 @@
   <data name="App_Slider_Pause" xml:space="preserve"><value>Stop moving</value></data>
   <data name="App_Slider_Play" xml:space="preserve"><value>Move on its own</value></data>
   <data name="App_Slider_GoTo" xml:space="preserve"><value>Go to {0}</value></data>
-  <data name="App_Next_Calendar" xml:space="preserve"><value>Open calendar</value></data>
   <data name="App_Next_Waiting" xml:space="preserve"><value>You have not answered</value></data>
   <data name="App_Next_Going" xml:space="preserve"><value>Going</value></data>
   <data name="App_Next_Organizer" xml:space="preserve"><value>You organize</value></data>
@@ -948,6 +947,8 @@
   <data name="App_Cfg_coins_message_Hint" xml:space="preserve"><value>At most {0} coins a day with the limit below.</value></data>
   <data name="App_Cfg_coins_messagesPerDay" xml:space="preserve"><value>Paid messages a day</value></data>
   <data name="App_Cfg_coins_messagesPerDay_Hint" xml:space="preserve"><value>Later messages that day bring nothing.</value></data>
+  <data name="App_Cfg_coins_weeklyTitle" xml:space="preserve"><value>Coins for a weekly title</value></data>
+  <data name="App_Cfg_coins_weeklyTitle_Hint" xml:space="preserve"><value>Each leader of the week on the leaderboard gets this many on Sunday, along with the title. 0 pays nothing.</value></data>
   <data name="App_Cfg_coins_penaltyChannel" xml:space="preserve"><value>Channel for penalties</value></data>
   <data name="App_Cfg_coins_penaltyChannel_Hint" xml:space="preserve"><value>Penalties and votes on appeals are posted here.</value></data>
   <data name="App_Cfg_soundpad_enabled" xml:space="preserve"><value>Soundpad</value></data>
@@ -1977,6 +1978,30 @@
   <data name="App_Inv_NoSteam" xml:space="preserve"><value>No Steam account linked</value></data>
   <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Link your Steam account and prove it’s yours by signing in through Steam. Then your public CS2 and Dota 2 items are counted here.</value></data>
   <data name="App_Inv_PriceNote" xml:space="preserve"><value>Prices are the lowest Steam Community Market listing, read in US dollars and refreshed about once a day. Items that can’t be sold on the market count as 0.</value></data>
+  <data name="App_Inv_PricesFrom" xml:space="preserve"><value>Prices from</value></data>
+  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Each skin has the price of CSFloat’s cheapest listing with the same float or a lower one, read about once a day. Until that is read, or when nobody sells one, it’s the lowest price of its kind. Stickers and charms aren’t in the price. Your total value, chart and price alerts still use Steam prices.</value></data>
+  <data name="App_Inv_CsFloatLowestNote" xml:space="preserve"><value>Each item has the lowest price of its kind on CSFloat. Floats, stickers and charms aren’t in the price. Your total value, chart and price alerts still use Steam prices.</value></data>
+  <data name="App_Inv_LookAt" xml:space="preserve"><value>Look at {0}</value></data>
+  <data name="App_Inv_Inspect" xml:space="preserve"><value>Inspect in game</value></data>
+  <data name="App_Inv_Copy" xml:space="preserve"><value>Which copy</value></data>
+  <data name="App_Inv_View" xml:space="preserve"><value>Show as</value></data>
+  <data name="App_Inv_ViewPicture" xml:space="preserve"><value>Picture</value></data>
+  <data name="App_Inv_ViewLight" xml:space="preserve"><value>3D</value></data>
+  <data name="App_Inv_ViewFull" xml:space="preserve"><value>3D with maps</value></data>
+  <data name="App_Inv_ViewTitle" xml:space="preserve"><value>{0} in 3D</value></data>
+  <data name="App_Inv_ViewLightHint" xml:space="preserve"><value>This very item, drawn by SteamAnalyst. The first load can take a while. Drag to turn it.</value></data>
+  <data name="App_Inv_ViewFullHint" xml:space="preserve"><value>This view loads a lot and can freeze. If it’s slow, turn on hardware (graphics) acceleration in your browser’s settings and restart the browser, or choose 3D.</value></data>
+  <data name="App_Inv_OpenOn" xml:space="preserve"><value>Open on {0}</value></data>
+  <data name="App_Inv_AsGood" xml:space="preserve"><value>Cheapest with this float or lower</value></data>
+  <data name="App_Inv_Attached" xml:space="preserve"><value>On the item</value></data>
+  <data name="App_Inv_AttachedNote" xml:space="preserve"><value>What each costs on its own on CSFloat. It isn’t in the item’s price.</value></data>
+  <data name="App_Inv_Whose" xml:space="preserve"><value>Whose inventory</value></data>
+  <data name="App_Inv_MyOwn" xml:space="preserve"><value>My inventory</value></data>
+  <data name="App_Inv_Float" xml:space="preserve"><value>Float {0}</value></data>
+  <data name="App_Inv_Pattern" xml:space="preserve"><value>pattern {0}</value></data>
+  <data name="App_Inv_LowestListing" xml:space="preserve"><value>Lowest price of its kind</value></data>
+  <data name="App_Inv_Scraped" xml:space="preserve"><value>{0}% scratched</value></data>
+  <data name="App_Inv_CsFloatMissing" xml:space="preserve"><value>CSFloat didn’t answer, so these are Steam prices.</value></data>
   <data name="App_Inv_RatesNote" xml:space="preserve"><value>Euros and hryvnias are converted from US dollars at the National Bank of Ukraine rate of {0}.</value></data>
   <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Exchange rates aren’t loaded yet, so values are in US dollars for now.</value></data>
   <data name="App_Inv_Total" xml:space="preserve"><value>Total value</value></data>
@@ -2009,6 +2034,21 @@
   <data name="App_Inv_Who" xml:space="preserve"><value>Who sees your value</value></data>
   <data name="App_Inv_Share" xml:space="preserve"><value>Show my inventory value to this server’s members</value></data>
   <data name="App_Inv_ShareHint" xml:space="preserve"><value>On: members see your value, items and chart, and you’re on the server board. Price alerts always stay private.</value></data>
+  <data name="App_Inv_Trade" xml:space="preserve"><value>Trade</value></data>
+  <data name="App_Inv_TradeWith" xml:space="preserve"><value>Trade with {0}</value></data>
+  <data name="App_Inv_TradeHint" xml:space="preserve"><value>Opens a new offer in Steam. You pick the items and confirm it there.</value></data>
+  <data name="App_Inv_TradeItem" xml:space="preserve"><value>The item’s name is copied. In Steam, open the friend’s inventory, pick the game and paste the name into the search.</value></data>
+  <data name="App_Inv_TradeCopied" xml:space="preserve"><value>Item name copied</value></data>
+  <data name="App_Inv_TradeNotCopied" xml:space="preserve"><value>The browser didn’t let us copy the name. Type it into Steam’s search.</value></data>
+  <data name="App_Inv_TradeLink" xml:space="preserve"><value>Steam trade link</value></data>
+  <data name="App_Inv_TradeLead" xml:space="preserve"><value>Members who see your inventory get a Trade button that opens an offer to you in Steam. You accept or decline it there.</value></data>
+  <data name="App_Inv_TradeLeadHidden" xml:space="preserve"><value>Members get a Trade button that opens an offer to you in Steam. Nobody sees it until you show your inventory value.</value></data>
+  <data name="App_Inv_TradePaste" xml:space="preserve"><value>Paste your trade link</value></data>
+  <data name="App_Inv_TradeAnother" xml:space="preserve"><value>Change it or add another account’s</value></data>
+  <data name="App_Inv_TradeFind" xml:space="preserve"><value>Find it in Steam</value></data>
+  <data name="App_Inv_TradeSaved" xml:space="preserve"><value>Trade link saved</value></data>
+  <data name="App_Inv_TradeRemoved" xml:space="preserve"><value>Trade link removed</value></data>
+  <data name="App_Inv_TradeRemove" xml:space="preserve"><value>Remove the trade link of {0}</value></data>
   <data name="App_Inv_ShareMine" xml:space="preserve"><value>Share mine</value></data>
   <data name="App_Inv_BoardJoin" xml:space="preserve"><value>Members here share what their items are worth. You’re not on the board, because yours is private.</value></data>
   <data name="App_Inv_BoardEmpty" xml:space="preserve"><value>Nobody shares their inventory value yet.</value></data>
@@ -2168,10 +2208,6 @@
   <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} listeners</value></data>
   <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} listeners</value></data>
   <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} listeners</value></data>
-  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} sound waiting</value></data>
-  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} sounds waiting</value></data>
-  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} sounds waiting</value></data>
-  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} sounds waiting</value></data>
   <data name="App_Pad_Plays_one" xml:space="preserve"><value>Played {0} time</value></data>
   <data name="App_Pad_Plays_few" xml:space="preserve"><value>Played {0} times</value></data>
   <data name="App_Pad_Plays_many" xml:space="preserve"><value>Played {0} times</value></data>
@@ -2217,6 +2253,8 @@
   <data name="App_Coin_EarnNothing" xml:space="preserve"><value>Activity earns nothing on this server now.</value></data>
   <data name="App_Coin_EarnVoice" xml:space="preserve"><value>{0} for an hour in voice</value></data>
   <data name="App_Coin_EarnMessage" xml:space="preserve"><value>{0} for a message</value></data>
+  <data name="App_Coin_EarnTitle" xml:space="preserve"><value>{0} for a weekly title</value></data>
+  <data name="App_Coin_EarnTitleHint" xml:space="preserve"><value>Given on Sunday to the week’s leaders on the leaderboard.</value></data>
   <data name="App_Coin_TodayVoice" xml:space="preserve"><value>Today: {0}</value></data>
   <data name="App_Coin_TodayMessages" xml:space="preserve"><value>Today: {0} of {1} that count</value></data>
   <data name="App_Coin_EarnHint" xml:space="preserve"><value>Voice counts with your microphone on. Coins come every few minutes; the day changes at midnight UTC.</value></data>
@@ -2225,6 +2263,7 @@
   <data name="App_Coin_NoHistoryBody" xml:space="preserve"><value>Talk in voice or write a message, and your first coins appear here.</value></data>
   <data name="App_Coin_By" xml:space="preserve"><value>by {0}</value></data>
   <data name="App_Coin_Kind_activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="App_Coin_Kind_title" xml:space="preserve"><value>Weekly title</value></data>
   <data name="App_Coin_Kind_rent" xml:space="preserve"><value>Role rent</value></data>
   <data name="App_Coin_Kind_penalty" xml:space="preserve"><value>Penalty</value></data>
   <data name="App_Coin_Kind_appealRefund" xml:space="preserve"><value>Penalty taken back</value></data>
@@ -2981,6 +3020,359 @@
   <data name="App_Inv_ChangesNoneBody" xml:space="preserve"><value>Each item needs prices from two different days. Come back tomorrow.</value></data>
   <data name="App_Inv_ChangesTop" xml:space="preserve"><value>The {0} biggest of {1} are shown.</value></data>
   <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Counted for every copy you see here, at today’s exchange rate. Prices are read about once a day, so a period may be a day longer.</value></data>
-  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>No bookmakers’ coefficient for this match yet, so the winners share the coins.</value></data>
+  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>No bookmakers’ coefficient for this match yet, so the winners share the coins. If one appears before the start, bets already placed get it, up to the limit.</value></data>
   <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Show more items</value></data>
+  <data name="App_Pad_UpNext" xml:space="preserve"><value>Up next</value></data>
+  <data name="App_Pad_AskedBy" xml:space="preserve"><value>Asked by {0}</value></data>
+  <data name="App_Sound_Now" xml:space="preserve"><value>Playing now</value></data>
+  <data name="App_Card_MovingOff" xml:space="preserve"><value>Moving pictures are turned off on this server.</value></data>
+  <data name="App_Card_TooLarge" xml:space="preserve"><value>This moving picture is too large. The limit here is {0} MB.</value></data>
+  <data name="App_Card_StillOnly" xml:space="preserve"><value>Moving pictures are turned off here, so only the first frame is used.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>A picture or a GIF up to {0} MB. Without one, the colors below are used.</value></data>
+  <data name="App_Card_Where" xml:space="preserve"><value>Where it shows</value></data>
+  <data name="App_Card_Where_top" xml:space="preserve"><value>On top</value></data>
+  <data name="App_Card_Where_full" xml:space="preserve"><value>Behind everything</value></data>
+  <data name="App_Card_Banner" xml:space="preserve"><value>Use my Discord banner</value></data>
+  <data name="App_Card_BannerHint" xml:space="preserve"><value>Changes here by itself when you change it in Discord</value></data>
+  <data name="App_Card_NoBanner" xml:space="preserve"><value>Your Discord profile has no banner</value></data>
+  <data name="App_Card_Color2" xml:space="preserve"><value>Second color</value></data>
+  <data name="App_Card_Color2Hint" xml:space="preserve"><value>The first one blends into it</value></data>
+  <data name="App_Card_ColorNone" xml:space="preserve"><value>None</value></data>
+  <data name="App_Card_ColorOwn" xml:space="preserve"><value>Any color</value></data>
+  <data name="App_Card_RemovePicture" xml:space="preserve"><value>Remove their picture</value></data>
+  <data name="App_Card_RemovePictureAsk" xml:space="preserve"><value>Remove the picture of {0}?</value></data>
+  <data name="App_Card_RemovePictureHint" xml:space="preserve"><value>It goes from their profile and mini profile. They can choose another one.</value></data>
+  <data name="App_Card_PictureRemoved" xml:space="preserve"><value>The picture is gone</value></data>
+  <data name="App_Look_font_mono" xml:space="preserve"><value>Typewriter</value></data>
+  <data name="App_Look_font_serif" xml:space="preserve"><value>Book</value></data>
+  <data name="App_Look_font_hand" xml:space="preserve"><value>Handwritten</value></data>
+  <data name="App_Look_font_caps" xml:space="preserve"><value>Small capitals</value></data>
+  <data name="App_Look_font_slant" xml:space="preserve"><value>Slanted</value></data>
+  <data name="App_Look_font_wide" xml:space="preserve"><value>Wide</value></data>
+  <data name="App_Look_plate_aurora" xml:space="preserve"><value>Aurora</value></data>
+  <data name="App_Look_plate_ember" xml:space="preserve"><value>Ember</value></data>
+  <data name="App_Look_plate_tide" xml:space="preserve"><value>Tide</value></data>
+  <data name="App_Look_plate_gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="App_Look_plate_night" xml:space="preserve"><value>Night sky</value></data>
+  <data name="App_Look_plate_neon" xml:space="preserve"><value>Neon</value></data>
+  <data name="App_Looks_Kind_font" xml:space="preserve"><value>Name fonts</value></data>
+  <data name="App_Looks_Kind_font_Hint" xml:space="preserve"><value>How your name is written; goes with any name style</value></data>
+  <data name="App_Looks_Kind_plate" xml:space="preserve"><value>Nameplates</value></data>
+  <data name="App_Looks_Kind_plate_Hint" xml:space="preserve"><value>A moving background behind your name</value></data>
+  <data name="App_Cfg_coins_lookFont" xml:space="preserve"><value>Price of a name font</value></data>
+  <data name="App_Cfg_coins_lookFont_Hint" xml:space="preserve"><value>For a week.</value></data>
+  <data name="App_Cfg_coins_lookPlate" xml:space="preserve"><value>Price of a nameplate</value></data>
+  <data name="App_Cfg_coins_lookPlate_Hint" xml:space="preserve"><value>For a week.</value></data>
+  <data name="App_Cfg_members_movingPictures" xml:space="preserve"><value>GIFs on profiles</value></data>
+  <data name="App_Cfg_members_movingPictures_Hint" xml:space="preserve"><value>Members may put a moving picture on their profile. Those already there stay.</value></data>
+  <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Largest GIF</value></data>
+  <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Large ones load slowly on a phone.</value></data>
+  <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>MB</value></data>
+  <data name="App_Area_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Parcels_Title" xml:space="preserve"><value>Parcels</value></data>
+  <data name="App_Help_Parcels" xml:space="preserve"><value>Where your Nova Poshta parcels are, and a Discord message when one can be picked up.</value></data>
+  <data name="App_Job_check_parcels" xml:space="preserve"><value>Parcels</value></data>
+  <data name="App_Job_check_parcels_Hint" xml:space="preserve"><value>Asks Nova Poshta about members’ parcels and tells them what changed.</value></data>
+  <data name="App_Parcels_Lead" xml:space="preserve"><value>Follow your Nova Poshta parcels. Only you see this page, not even administrators.</value></data>
+  <data name="App_Parcels_OnTheWay" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_History" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Details" xml:space="preserve"><value>More details</value></data>
+  <data name="App_Parcels_Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Parcels_Add" xml:space="preserve"><value>Add a parcel</value></data>
+  <data name="App_Parcels_AddLead" xml:space="preserve"><value>The number is on the receipt, in the shop’s message or in the Nova Poshta app.</value></data>
+  <data name="App_Parcels_Number" xml:space="preserve"><value>Tracking number</value></data>
+  <data name="App_Parcels_Label" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="App_Parcels_LabelExample" xml:space="preserve"><value>New keyboard</value></data>
+  <data name="App_Parcels_ParcelPhone" xml:space="preserve"><value>Phone on the parcel (optional)</value></data>
+  <data name="App_Parcels_ParcelPhoneSaved" xml:space="preserve"><value>Your saved phone {0} is used. Fill this in only when the parcel is for another one.</value></data>
+  <data name="App_Parcels_ParcelPhoneWhy" xml:space="preserve"><value>With the sender’s or receiver’s phone you also see what is inside and what to pay.</value></data>
+  <data name="App_Parcels_Added" xml:space="preserve"><value>Following {0}</value></data>
+  <data name="App_Parcels_AddedUnknown" xml:space="preserve"><value>Added. Nova Poshta doesn’t know this number yet; it may appear later.</value></data>
+  <data name="App_Parcels_Check" xml:space="preserve"><value>Check now</value></data>
+  <data name="App_Parcels_Checked" xml:space="preserve"><value>Parcels are up to date</value></data>
+  <data name="App_Parcels_Every" xml:space="preserve"><value>Checked every {0}.</value></data>
+  <data name="App_Parcels_Empty" xml:space="preserve"><value>No parcels on the way</value></data>
+  <data name="App_Parcels_EmptyBody" xml:space="preserve"><value>Add a tracking number above, or let HappyMix find your parcels with your Nova Poshta key.</value></data>
+  <data name="App_Parcels_FindMine" xml:space="preserve"><value>Find my parcels automatically</value></data>
+  <data name="App_Parcels_HistoryEmpty" xml:space="preserve"><value>Nothing received yet</value></data>
+  <data name="App_Parcels_HistoryBody" xml:space="preserve"><value>Parcels move here when you pick them up and stay for 60 days.</value></data>
+  <data name="App_Parcels_Phase_notFound" xml:space="preserve"><value>Not found yet</value></data>
+  <data name="App_Parcels_Phase_created" xml:space="preserve"><value>Label created</value></data>
+  <data name="App_Parcels_Phase_moving" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_Phase_courier" xml:space="preserve"><value>With the courier</value></data>
+  <data name="App_Parcels_Phase_ready" xml:space="preserve"><value>Ready to pick up</value></data>
+  <data name="App_Parcels_Phase_received" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Phase_problem" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="App_Parcels_Step_created" xml:space="preserve"><value>Created</value></data>
+  <data name="App_Parcels_Step_moving" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_Step_ready" xml:space="preserve"><value>Arrived</value></data>
+  <data name="App_Parcels_Step_received" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Expected" xml:space="preserve"><value>Expected</value></data>
+  <data name="App_Parcels_Point" xml:space="preserve"><value>Pick up at</value></data>
+  <data name="App_Parcels_Goods" xml:space="preserve"><value>Pay for the goods</value></data>
+  <data name="App_Parcels_Delivery" xml:space="preserve"><value>Delivery</value></data>
+  <data name="App_Parcels_DeliveryBySender" xml:space="preserve"><value>the sender pays</value></data>
+  <data name="App_Parcels_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="App_Parcels_Contents" xml:space="preserve"><value>Inside</value></data>
+  <data name="App_Parcels_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="App_Parcels_Kg" xml:space="preserve"><value>{0} kg</value></data>
+  <data name="App_Parcels_Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="App_Parcels_ReceivedAt" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_PaidStorage" xml:space="preserve"><value>Storage costs money from</value></data>
+  <data name="App_Parcels_CheckedAgo" xml:space="preserve"><value>Checked {0}</value></data>
+  <data name="App_Parcels_NotChecked" xml:space="preserve"><value>Nova Poshta hasn’t answered yet</value></data>
+  <data name="App_Parcels_MissingDetails" xml:space="preserve"><value>Add the phone on the parcel to see what is inside and what to pay.</value></data>
+  <data name="App_Parcels_WrongPhone" xml:space="preserve"><value>The phone doesn’t match this parcel, so what is inside and what to pay is hidden.</value></data>
+  <data name="App_Parcels_AddPhone" xml:space="preserve"><value>Add a phone</value></data>
+  <data name="App_Parcels_ByKey" xml:space="preserve"><value>Found by your key</value></data>
+  <data name="App_Parcels_Open" xml:space="preserve"><value>Open on Nova Poshta</value></data>
+  <data name="App_Parcels_Actions" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="App_Parcels_Copy" xml:space="preserve"><value>Copy the number</value></data>
+  <data name="App_Parcels_Copied" xml:space="preserve"><value>Number copied</value></data>
+  <data name="App_Parcels_Change" xml:space="preserve"><value>Name and phone</value></data>
+  <data name="App_Parcels_Changed" xml:space="preserve"><value>Saved</value></data>
+  <data name="App_Parcels_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Parcels_Removed" xml:space="preserve"><value>{0} removed</value></data>
+  <data name="App_Parcels_OwnPhoneNow" xml:space="preserve"><value>This parcel has a phone of its own. Type another one to replace it.</value></data>
+  <data name="App_Parcels_ForgetPhone" xml:space="preserve"><value>Forget the phone</value></data>
+  <data name="App_Parcels_LevelsTitle" xml:space="preserve"><value>How much you see</value></data>
+  <data name="App_Parcels_LevelsLead" xml:space="preserve"><value>Nova Poshta tells more to whoever can show the parcel is theirs. Each step adds to the one before.</value></data>
+  <data name="App_Parcels_Level1" xml:space="preserve"><value>Only the number</value></data>
+  <data name="App_Parcels_Level1Body" xml:space="preserve"><value>Status, cities, branch, expected date and the price of delivery.</value></data>
+  <data name="App_Parcels_Level2" xml:space="preserve"><value>Number and phone</value></data>
+  <data name="App_Parcels_Level2Body" xml:space="preserve"><value>Also what is inside and how much to pay for the goods.</value></data>
+  <data name="App_Parcels_Level3" xml:space="preserve"><value>Your Nova Poshta key</value></data>
+  <data name="App_Parcels_Level3Body" xml:space="preserve"><value>All of that, and new parcels appear by themselves. No numbers to paste.</value></data>
+  <data name="App_Parcels_Works" xml:space="preserve"><value>Works without setup</value></data>
+  <data name="App_Parcels_On" xml:space="preserve"><value>On</value></data>
+  <data name="App_Parcels_Off" xml:space="preserve"><value>Not set up</value></data>
+  <data name="App_Parcels_Stopped" xml:space="preserve"><value>Stopped working</value></data>
+  <data name="App_Parcels_PhoneTitle" xml:space="preserve"><value>Your phone</value></data>
+  <data name="App_Parcels_PhoneLead" xml:space="preserve"><value>Saved once and used for every parcel you add. Use the number the parcels are sent to. For a parcel sent to someone else, set their phone on that parcel only.</value></data>
+  <data name="App_Parcels_PhoneNow" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="App_Parcels_PhoneField" xml:space="preserve"><value>Phone number</value></data>
+  <data name="App_Parcels_PhoneSave" xml:space="preserve"><value>Save the phone</value></data>
+  <data name="App_Parcels_PhoneSaved" xml:space="preserve"><value>Phone saved and parcels checked again</value></data>
+  <data name="App_Parcels_PhoneForgotten" xml:space="preserve"><value>Phone forgotten</value></data>
+  <data name="App_Parcels_PhoneSafe" xml:space="preserve"><value>It is stored encrypted and sent only to Nova Poshta. A phone alone can’t list anyone’s parcels.</value></data>
+  <data name="App_Parcels_KeyTitle" xml:space="preserve"><value>Find parcels automatically</value></data>
+  <data name="App_Parcels_KeyLead" xml:space="preserve"><value>With a key from your own Nova Poshta account, HappyMix sees parcels sent to you. It takes about two minutes, once.</value></data>
+  <data name="App_Parcels_KeyStep1" xml:space="preserve"><value>Open the Security page of your Nova Poshta account and sign in with your phone.</value></data>
+  <data name="App_Parcels_KeyStep2" xml:space="preserve"><value>Press «Створити ключ» and then «Створити».</value></data>
+  <data name="App_Parcels_KeyStep3" xml:space="preserve"><value>Copy the new key. Don’t use the one called «Мобільний додаток»: it looks like it belongs to your phone app.</value></data>
+  <data name="App_Parcels_KeyStep4" xml:space="preserve"><value>Paste it here. HappyMix tries it before saving.</value></data>
+  <data name="App_Parcels_KeyOpen" xml:space="preserve"><value>Open Nova Poshta</value></data>
+  <data name="App_Parcels_KeyField" xml:space="preserve"><value>API key</value></data>
+  <data name="App_Parcels_KeySave" xml:space="preserve"><value>Connect</value></data>
+  <data name="App_Parcels_KeyReplace" xml:space="preserve"><value>Replace the key</value></data>
+  <data name="App_Parcels_KeyAdded_one" xml:space="preserve"><value>Connected. {0} parcel added</value></data>
+  <data name="App_Parcels_KeyAdded_few" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyAdded_many" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyAdded_other" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyWorks" xml:space="preserve"><value>Your key works. New parcels appear here and in your messages.</value></data>
+  <data name="App_Parcels_KeyDead" xml:space="preserve"><value>Nova Poshta doesn’t take your key any more. It may have expired or been deleted. Create a new one and paste it below.</value></data>
+  <data name="App_Parcels_KeyRemove" xml:space="preserve"><value>Remove the key</value></data>
+  <data name="App_Parcels_KeyRemoved" xml:space="preserve"><value>Key removed. Your parcels stay on the list</value></data>
+  <data name="App_Parcels_KeySafe" xml:space="preserve"><value>Good to know before you connect</value></data>
+  <data name="App_Parcels_KeySafe1" xml:space="preserve"><value>The key is stored encrypted and never shown again, not even to you or administrators.</value></data>
+  <data name="App_Parcels_KeySafe2" xml:space="preserve"><value>HappyMix only reads your incoming parcels. The key itself can do more, such as creating shipments, so treat it like a password.</value></data>
+  <data name="App_Parcels_KeySafe3" xml:space="preserve"><value>You can delete the key at Nova Poshta at any time and HappyMix loses access at once.</value></data>
+  <data name="App_Parcels_KeySafe4" xml:space="preserve"><value>Nova Poshta doesn’t describe this way of listing parcels officially. If it stops working, pasted numbers still do.</value></data>
+  <data name="App_Parcels_MsgWhere" xml:space="preserve"><value>Where to tell you</value></data>
+  <data name="App_Parcels_MsgDm" xml:space="preserve"><value>Discord direct message</value></data>
+  <data name="App_Parcels_MsgDmHint" xml:space="preserve"><value>Waits while you have do-not-disturb on.</value></data>
+  <data name="App_Parcels_MsgBell" xml:space="preserve"><value>Bell on this site</value></data>
+  <data name="App_Parcels_MsgTest" xml:space="preserve"><value>Send me a test message</value></data>
+  <data name="App_Parcels_MsgTestHint" xml:space="preserve"><value>Shows whether Discord lets the bot write to you.</value></data>
+  <data name="App_Parcels_MsgTestSent" xml:space="preserve"><value>Sent. Look in your Discord DMs</value></data>
+  <data name="App_Parcels_MsgWhat" xml:space="preserve"><value>What to tell you</value></data>
+  <data name="App_Parcels_MsgFound" xml:space="preserve"><value>A new parcel was found</value></data>
+  <data name="App_Parcels_MsgFoundHint" xml:space="preserve"><value>Only with your Nova Poshta key.</value></data>
+  <data name="App_Parcels_MsgMoving" xml:space="preserve"><value>It is on the way or with the courier</value></data>
+  <data name="App_Parcels_MsgReady" xml:space="preserve"><value>It can be picked up</value></data>
+  <data name="App_Parcels_MsgReadyHint" xml:space="preserve"><value>With the branch and what to pay.</value></data>
+  <data name="App_Parcels_MsgReceived" xml:space="preserve"><value>It was received</value></data>
+  <data name="App_Parcels_MsgReceivedHint" xml:space="preserve"><value>Useful when someone else picks it up.</value></data>
+  <data name="App_Parcels_MsgProblem" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="App_Parcels_MsgProblemHint" xml:space="preserve"><value>Refused, sent back or not delivered.</value></data>
+  <data name="App_Parcels_MsgNone" xml:space="preserve"><value>You get no messages: both places are off.</value></data>
+  <data name="App_Day_NewYear" xml:space="preserve"><value>New Year</value></data>
+  <data name="App_DayAbout_NewYear" xml:space="preserve"><value>The first day of the year, a public holiday in Ukraine.</value></data>
+  <data name="App_Day_Unity" xml:space="preserve"><value>Day of Unity of Ukraine</value></data>
+  <data name="App_DayAbout_Unity" xml:space="preserve"><value>On 22 January 1919 the Ukrainian and the West Ukrainian People’s Republics announced that they were one state.</value></data>
+  <data name="App_Day_Kruty" xml:space="preserve"><value>Remembrance Day of the Heroes of Kruty</value></data>
+  <data name="App_DayAbout_Kruty" xml:space="preserve"><value>In 1918 young Ukrainians, many of them students, held back Bolshevik troops near Kruty station on their way to Kyiv.</value></data>
+  <data name="App_Day_HeavenlyHundred" xml:space="preserve"><value>Day of the Heavenly Hundred Heroes</value></data>
+  <data name="App_DayAbout_HeavenlyHundred" xml:space="preserve"><value>In memory of the protesters killed during the Revolution of Dignity in 2013–2014.</value></data>
+  <data name="App_Day_Volunteer" xml:space="preserve"><value>Ukrainian Volunteer Day</value></data>
+  <data name="App_DayAbout_Volunteer" xml:space="preserve"><value>Honours those who went to defend Ukraine of their own free will.</value></data>
+  <data name="App_Day_Easter" xml:space="preserve"><value>Easter</value></data>
+  <data name="App_DayAbout_Easter" xml:space="preserve"><value>The main Christian feast, the resurrection of Christ. Ukrainian churches count its date by the Julian calendar, so it moves every year.</value></data>
+  <data name="App_Day_Labour" xml:space="preserve"><value>Labour Day</value></data>
+  <data name="App_DayAbout_Labour" xml:space="preserve"><value>A public holiday for everyone who works.</value></data>
+  <data name="App_Day_Remembrance" xml:space="preserve"><value>Day of Remembrance and Victory over Nazism</value></data>
+  <data name="App_DayAbout_Remembrance" xml:space="preserve"><value>In memory of everyone who fought and died in the Second World War. Since 2023 it is on 8 May.</value></data>
+  <data name="App_Day_Europe" xml:space="preserve"><value>Europe Day</value></data>
+  <data name="App_DayAbout_Europe" xml:space="preserve"><value>Marks the Schuman Declaration of 1950, which began the European Union. Ukraine keeps it on the same day as the EU since 2023.</value></data>
+  <data name="App_Day_Mothers" xml:space="preserve"><value>Mother’s Day</value></data>
+  <data name="App_DayAbout_Mothers" xml:space="preserve"><value>A day to thank mothers, on the second Sunday of May.</value></data>
+  <data name="App_Day_Vyshyvanka" xml:space="preserve"><value>Vyshyvanka Day</value></data>
+  <data name="App_DayAbout_Vyshyvanka" xml:space="preserve"><value>People wear vyshyvankas, Ukrainian embroidered shirts. Always on the third Thursday of May.</value></data>
+  <data name="App_Day_CrimeanTatars" xml:space="preserve"><value>Remembrance Day of the Genocide of the Crimean Tatar People</value></data>
+  <data name="App_DayAbout_CrimeanTatars" xml:space="preserve"><value>On 18 May 1944 the Soviet authorities began to deport the Crimean Tatars from Crimea.</value></data>
+  <data name="App_Day_Trinity" xml:space="preserve"><value>Trinity Sunday</value></data>
+  <data name="App_DayAbout_Trinity" xml:space="preserve"><value>A church feast on the 50th day of Easter. Homes are decorated with green branches.</value></data>
+  <data name="App_Day_Fathers" xml:space="preserve"><value>Father’s Day</value></data>
+  <data name="App_DayAbout_Fathers" xml:space="preserve"><value>A day to thank fathers, on the third Sunday of June.</value></data>
+  <data name="App_Day_Constitution" xml:space="preserve"><value>Constitution Day</value></data>
+  <data name="App_DayAbout_Constitution" xml:space="preserve"><value>The parliament adopted the Constitution of Ukraine on 28 June 1996.</value></data>
+  <data name="App_Day_Statehood" xml:space="preserve"><value>Ukrainian Statehood Day</value></data>
+  <data name="App_DayAbout_Statehood" xml:space="preserve"><value>Celebrates more than a thousand years of Ukrainian statehood, since the times of Kyivan Rus.</value></data>
+  <data name="App_Day_Flag" xml:space="preserve"><value>Day of the National Flag</value></data>
+  <data name="App_DayAbout_Flag" xml:space="preserve"><value>Honours the blue and yellow flag, on the eve of Independence Day.</value></data>
+  <data name="App_Day_Independence" xml:space="preserve"><value>Independence Day of Ukraine</value></data>
+  <data name="App_DayAbout_Independence" xml:space="preserve"><value>The parliament declared Ukraine independent on 24 August 1991.</value></data>
+  <data name="App_Day_FallenDefenders" xml:space="preserve"><value>Remembrance Day of Ukraine’s Defenders</value></data>
+  <data name="App_DayAbout_FallenDefenders" xml:space="preserve"><value>In memory of those who died fighting for Ukraine’s independence, sovereignty and territory.</value></data>
+  <data name="App_Day_Knowledge" xml:space="preserve"><value>Knowledge Day</value></data>
+  <data name="App_DayAbout_Knowledge" xml:space="preserve"><value>The first day of the school year.</value></data>
+  <data name="App_Day_Defenders" xml:space="preserve"><value>Defenders Day of Ukraine</value></data>
+  <data name="App_DayAbout_Defenders" xml:space="preserve"><value>Honours the men and women who defend Ukraine. Since 2023 it is on 1 October instead of 14 October.</value></data>
+  <data name="App_Day_Language" xml:space="preserve"><value>Day of Ukrainian Writing and Language</value></data>
+  <data name="App_DayAbout_Language" xml:space="preserve"><value>A celebration of the Ukrainian language. Since 2023 it is on 27 October instead of 9 November.</value></data>
+  <data name="App_Day_Dignity" xml:space="preserve"><value>Day of Dignity and Freedom</value></data>
+  <data name="App_DayAbout_Dignity" xml:space="preserve"><value>The Orange Revolution of 2004 and the Revolution of Dignity of 2013 began at this time of the year.</value></data>
+  <data name="App_Day_Holodomor" xml:space="preserve"><value>Holodomor Remembrance Day</value></data>
+  <data name="App_DayAbout_Holodomor" xml:space="preserve"><value>In memory of the millions who died in the man-made famines. Candles are lit at home, always on the fourth Saturday of November.</value></data>
+  <data name="App_Day_Nicholas" xml:space="preserve"><value>Saint Nicholas Day</value></data>
+  <data name="App_DayAbout_Nicholas" xml:space="preserve"><value>Saint Nicholas brings children presents. By the new church calendar it is on 6 December, by the old one on 19 December.</value></data>
+  <data name="App_Day_ArmedForces" xml:space="preserve"><value>Armed Forces Day of Ukraine</value></data>
+  <data name="App_DayAbout_ArmedForces" xml:space="preserve"><value>The law on the Armed Forces of Ukraine was adopted on 6 December 1991.</value></data>
+  <data name="App_Day_Christmas" xml:space="preserve"><value>Christmas</value></data>
+  <data name="App_DayAbout_Christmas" xml:space="preserve"><value>The birth of Christ, a public holiday in Ukraine.</value></data>
+  <data name="App_Day_WomenInScience" xml:space="preserve"><value>Day of Women and Girls in Science</value></data>
+  <data name="App_DayAbout_WomenInScience" xml:space="preserve"><value>A UN day about an equal place for women in science.</value></data>
+  <data name="App_Day_Radio" xml:space="preserve"><value>World Radio Day</value></data>
+  <data name="App_DayAbout_Radio" xml:space="preserve"><value>A UN day about radio and what it gives people.</value></data>
+  <data name="App_Day_Valentine" xml:space="preserve"><value>Valentine’s Day</value></data>
+  <data name="App_DayAbout_Valentine" xml:space="preserve"><value>A day of love: people give each other cards, flowers and sweets.</value></data>
+  <data name="App_Day_MotherLanguage" xml:space="preserve"><value>International Mother Language Day</value></data>
+  <data name="App_DayAbout_MotherLanguage" xml:space="preserve"><value>A UN day about keeping the many languages of the world alive.</value></data>
+  <data name="App_Day_Women" xml:space="preserve"><value>International Women’s Day</value></data>
+  <data name="App_DayAbout_Women" xml:space="preserve"><value>A day about women’s rights and equality. Also a public holiday in Ukraine.</value></data>
+  <data name="App_Day_Mathematics" xml:space="preserve"><value>Pi Day</value></data>
+  <data name="App_DayAbout_Mathematics" xml:space="preserve"><value>3/14 looks like 3.14. UNESCO made it the International Day of Mathematics.</value></data>
+  <data name="App_Day_Happiness" xml:space="preserve"><value>International Day of Happiness</value></data>
+  <data name="App_DayAbout_Happiness" xml:space="preserve"><value>A UN day: everyone wants to be happy, and it matters.</value></data>
+  <data name="App_Day_Poetry" xml:space="preserve"><value>World Poetry Day</value></data>
+  <data name="App_DayAbout_Poetry" xml:space="preserve"><value>A UNESCO day for reading, writing and listening to poems.</value></data>
+  <data name="App_Day_AprilFools" xml:space="preserve"><value>April Fools’ Day</value></data>
+  <data name="App_DayAbout_AprilFools" xml:space="preserve"><value>People play jokes on each other. Don’t believe everything today.</value></data>
+  <data name="App_Day_Health" xml:space="preserve"><value>World Health Day</value></data>
+  <data name="App_DayAbout_Health" xml:space="preserve"><value>The World Health Organization began its work on this day in 1948.</value></data>
+  <data name="App_Day_SpaceFlight" xml:space="preserve"><value>Day of Human Space Flight</value></data>
+  <data name="App_DayAbout_SpaceFlight" xml:space="preserve"><value>On 12 April 1961 a person flew into space for the first time.</value></data>
+  <data name="App_Day_Earth" xml:space="preserve"><value>Earth Day</value></data>
+  <data name="App_DayAbout_Earth" xml:space="preserve"><value>A day about taking care of the planet, first held in 1970.</value></data>
+  <data name="App_Day_Book" xml:space="preserve"><value>World Book Day</value></data>
+  <data name="App_DayAbout_Book" xml:space="preserve"><value>A UNESCO day of books, reading and authors’ rights.</value></data>
+  <data name="App_Day_PressFreedom" xml:space="preserve"><value>World Press Freedom Day</value></data>
+  <data name="App_DayAbout_PressFreedom" xml:space="preserve"><value>A UN day about free media and the journalists who died for their work.</value></data>
+  <data name="App_Day_StarWars" xml:space="preserve"><value>Star Wars Day</value></data>
+  <data name="App_DayAbout_StarWars" xml:space="preserve"><value>A fan day from a pun: “May the Fourth be with you”.</value></data>
+  <data name="App_Day_Families" xml:space="preserve"><value>International Day of Families</value></data>
+  <data name="App_DayAbout_Families" xml:space="preserve"><value>A UN day about families and what they need.</value></data>
+  <data name="App_Day_Children" xml:space="preserve"><value>Children’s Day</value></data>
+  <data name="App_DayAbout_Children" xml:space="preserve"><value>A day about children’s rights, kept on 1 June in Ukraine and many other countries.</value></data>
+  <data name="App_Day_Environment" xml:space="preserve"><value>World Environment Day</value></data>
+  <data name="App_DayAbout_Environment" xml:space="preserve"><value>The UN’s main day for protecting nature.</value></data>
+  <data name="App_Day_Refugees" xml:space="preserve"><value>World Refugee Day</value></data>
+  <data name="App_DayAbout_Refugees" xml:space="preserve"><value>A UN day about people who had to flee their homes.</value></data>
+  <data name="App_Day_Emoji" xml:space="preserve"><value>World Emoji Day</value></data>
+  <data name="App_DayAbout_Emoji" xml:space="preserve"><value>17 July is the date on Apple’s calendar emoji 📅.</value></data>
+  <data name="App_Day_Chess" xml:space="preserve"><value>World Chess Day</value></data>
+  <data name="App_DayAbout_Chess" xml:space="preserve"><value>The International Chess Federation was founded on this day in 1924.</value></data>
+  <data name="App_Day_Friendship" xml:space="preserve"><value>International Day of Friendship</value></data>
+  <data name="App_DayAbout_Friendship" xml:space="preserve"><value>A UN day of friendship between people and countries. Write to an old friend.</value></data>
+  <data name="App_Day_Cats" xml:space="preserve"><value>International Cat Day</value></data>
+  <data name="App_DayAbout_Cats" xml:space="preserve"><value>Created in 2002 by the International Fund for Animal Welfare to help cats.</value></data>
+  <data name="App_Day_Youth" xml:space="preserve"><value>International Youth Day</value></data>
+  <data name="App_DayAbout_Youth" xml:space="preserve"><value>A UN day about young people and what matters to them.</value></data>
+  <data name="App_Day_Literacy" xml:space="preserve"><value>International Literacy Day</value></data>
+  <data name="App_DayAbout_Literacy" xml:space="preserve"><value>A UNESCO day: everyone should be able to read and write.</value></data>
+  <data name="App_Day_Programmers" xml:space="preserve"><value>Programmer’s Day</value></data>
+  <data name="App_DayAbout_Programmers" xml:space="preserve"><value>The 256th day of the year: a byte can hold 256 different values.</value></data>
+  <data name="App_Day_Peace" xml:space="preserve"><value>International Day of Peace</value></data>
+  <data name="App_DayAbout_Peace" xml:space="preserve"><value>A UN day that calls for all fighting to stop.</value></data>
+  <data name="App_Day_OlderPersons" xml:space="preserve"><value>International Day of Older Persons</value></data>
+  <data name="App_DayAbout_OlderPersons" xml:space="preserve"><value>A UN day about respect for older people. Call your grandparents.</value></data>
+  <data name="App_Day_Animals" xml:space="preserve"><value>World Animal Day</value></data>
+  <data name="App_DayAbout_Animals" xml:space="preserve"><value>A day about treating animals well, on the feast of Saint Francis of Assisi.</value></data>
+  <data name="App_Day_Teachers" xml:space="preserve"><value>World Teachers’ Day</value></data>
+  <data name="App_DayAbout_Teachers" xml:space="preserve"><value>A UNESCO day to thank teachers.</value></data>
+  <data name="App_Day_MentalHealth" xml:space="preserve"><value>World Mental Health Day</value></data>
+  <data name="App_DayAbout_MentalHealth" xml:space="preserve"><value>About mental health and speaking of it without shame. First held in 1992.</value></data>
+  <data name="App_Day_UnitedNations" xml:space="preserve"><value>United Nations Day</value></data>
+  <data name="App_DayAbout_UnitedNations" xml:space="preserve"><value>The UN Charter came into force on 24 October 1945.</value></data>
+  <data name="App_Day_Halloween" xml:space="preserve"><value>Halloween</value></data>
+  <data name="App_DayAbout_Halloween" xml:space="preserve"><value>The eve of All Saints’ Day: costumes, pumpkins and scary stories.</value></data>
+  <data name="App_Day_Kindness" xml:space="preserve"><value>World Kindness Day</value></data>
+  <data name="App_DayAbout_Kindness" xml:space="preserve"><value>Introduced in 1998 by the World Kindness Movement. Do something good for someone.</value></data>
+  <data name="App_Day_Men" xml:space="preserve"><value>International Men’s Day</value></data>
+  <data name="App_DayAbout_Men" xml:space="preserve"><value>A day about men’s health and the problems men face.</value></data>
+  <data name="App_Day_WorldChildren" xml:space="preserve"><value>World Children’s Day</value></data>
+  <data name="App_DayAbout_WorldChildren" xml:space="preserve"><value>On this day the UN adopted the Declaration (1959) and the Convention (1989) on children’s rights.</value></data>
+  <data name="App_Day_Disabilities" xml:space="preserve"><value>International Day of Persons with Disabilities</value></data>
+  <data name="App_DayAbout_Disabilities" xml:space="preserve"><value>A UN day about the rights of people with disabilities and a world they can use too.</value></data>
+  <data name="App_Day_HumanRights" xml:space="preserve"><value>Human Rights Day</value></data>
+  <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>The UN adopted the Universal Declaration of Human Rights on 10 December 1948.</value></data>
+  <data name="App_Calendar_Title" xml:space="preserve"><value>Calendar</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, and who is on vacation when.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server.</value></data>
+  <data name="App_Calendar_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Celebrations</value></data>
+  <data name="App_Calendar_Vacations" xml:space="preserve"><value>Vacations</value></data>
+  <data name="App_Calendar_Previous" xml:space="preserve"><value>Previous month</value></data>
+  <data name="App_Calendar_Next" xml:space="preserve"><value>Next month</value></data>
+  <data name="App_Calendar_Ukrainian" xml:space="preserve"><value>Ukrainian</value></data>
+  <data name="App_Calendar_International" xml:space="preserve"><value>International</value></data>
+  <data name="App_Calendar_Own" xml:space="preserve"><value>Added here</value></data>
+  <data name="App_Calendar_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Calendar_KindUkrainian" xml:space="preserve"><value>Ukraine</value></data>
+  <data name="App_Calendar_KindInternational" xml:space="preserve"><value>International</value></data>
+  <data name="App_Calendar_KindOwn" xml:space="preserve"><value>Our server</value></data>
+  <data name="App_Calendar_Birthday" xml:space="preserve"><value>Birthday</value></data>
+  <data name="App_Calendar_Vacation" xml:space="preserve"><value>Vacation</value></data>
+  <data name="App_Calendar_WholeMonth" xml:space="preserve"><value>Show the whole month</value></data>
+  <data name="App_Calendar_NothingMonth" xml:space="preserve"><value>Nothing this month</value></data>
+  <data name="App_Calendar_NothingDay" xml:space="preserve"><value>Nothing on this day</value></data>
+  <data name="App_Calendar_AddCelebration" xml:space="preserve"><value>Add a celebration</value></data>
+  <data name="App_Calendar_ChangeCelebration" xml:space="preserve"><value>Change the celebration</value></data>
+  <data name="App_Calendar_CelebrationsLead" xml:space="preserve"><value>Anyone can add a celebration. Administrators turn any of them on or off for the whole server.</value></data>
+  <data name="App_Calendar_Search" xml:space="preserve"><value>Find a celebration</value></data>
+  <data name="App_Calendar_NothingFound" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="App_Calendar_NoOwn" xml:space="preserve"><value>Nobody has added a celebration yet</value></data>
+  <data name="App_Calendar_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Calendar_About" xml:space="preserve"><value>Short explanation (optional)</value></data>
+  <data name="App_Calendar_EveryYear" xml:space="preserve"><value>Every year</value></data>
+  <data name="App_Calendar_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="App_Calendar_AddedBy" xml:space="preserve"><value>Added by {0}</value></data>
+  <data name="App_Calendar_ShowIt" xml:space="preserve"><value>{0}: show in the calendar</value></data>
+  <data name="App_Calendar_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="App_Calendar_Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="App_Calendar_Removed" xml:space="preserve"><value>{0} was removed</value></data>
+  <data name="App_Calendar_AddVacation" xml:space="preserve"><value>Add my vacation</value></data>
+  <data name="App_Calendar_ChangeVacation" xml:space="preserve"><value>Change the vacation</value></data>
+  <data name="App_Calendar_VacationsLead" xml:space="preserve"><value>Tell the others when you are on vacation. Everyone on the server sees it.</value></data>
+  <data name="App_Calendar_NoVacations" xml:space="preserve"><value>Nobody has a vacation planned</value></data>
+  <data name="App_Calendar_FirstDay" xml:space="preserve"><value>First day</value></data>
+  <data name="App_Calendar_LastDay" xml:space="preserve"><value>Last day</value></data>
+  <data name="App_Calendar_Note" xml:space="preserve"><value>Note (optional)</value></data>
+  <data name="App_Calendar_NoteHint" xml:space="preserve"><value>A trip, or more time to play: anything the others should know.</value></data>
+  <data name="App_Calendar_OnVacation" xml:space="preserve"><value>On vacation now</value></data>
+  <data name="App_Calendar_VacationRemoved" xml:space="preserve"><value>The vacation was removed</value></data>
+  <data name="App_Calendar_Actions" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="App_Calendar_Change" xml:space="preserve"><value>Change</value></data>
+  <data name="App_Calendar_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, things on this day: {1}</value></data>
 </root>

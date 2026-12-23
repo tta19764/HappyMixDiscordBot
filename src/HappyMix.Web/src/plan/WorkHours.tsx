@@ -126,7 +126,8 @@ function AddWorkHours({ map, open, close }: { map: VoiceMap; open: boolean; clos
         <Button
           variant="primary"
           className="w-full"
-          disabled={chosen.length === 0 || !start || !end || same || add.isPending}
+          busy={add.isPending}
+          disabled={chosen.length === 0 || !start || !end || same}
           onClick={() => add.mutate()}
         >
           {t('Plan_Save')}

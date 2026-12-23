@@ -25,7 +25,7 @@ public enum HomeSoundpadStep
 public sealed record HomeSound(Guid Id, string Name, int Price, string? Emoji, bool HasPicture);
 
 /// <summary>The soundpad's most played sounds; none when it is off or the member may not use it.</summary>
-public sealed record HomeSoundpad(HomeSoundpadStep Step, string? Channel, string? Playing, int CallPrice, int CooldownLeft, IReadOnlyList<HomeSound> Sounds);
+public sealed record HomeSoundpad(HomeSoundpadStep Step, string? Channel, string? Playing, Guid? PlayingId, int CallPrice, int CooldownLeft, IReadOnlyList<HomeSound> Sounds);
 
 public static class SoundpadSteps
 {
@@ -52,9 +52,9 @@ internal sealed class HomeSoundpadHandler(ISender sender, ISoundpadVoice voice) 
         var pad = (await sender.Send(new GetSoundpadQuery(query.GuildId, query.UserId), cancellationToken)).Value;
         var settings = pad.Settings;
         if (!settings.Enabled || pad.Ban is not null)
-            return new HomeSoundpad(HomeSoundpadStep.JoinVoice, null, null, 0, 0, []);
+            return new HomeSoundpad(HomeSoundpadStep.JoinVoice, null, null, null, 0, 0, []);
         int others = pad.Voice.ChannelId is { } channel ? voice.PeopleIn(query.GuildId, channel) : 0;
-        return new HomeSoundpad(SoundpadSteps.Step(settings, pad.Voice.ChannelId, pad.MemberChannel, others, query.IsAdmin), pad.Voice.ChannelName, pad.Voice.Playing,
+        return new HomeSoundpad(SoundpadSteps.Step(settings, pad.Voice.ChannelId, pad.MemberChannel, others, query.IsAdmin), pad.Voice.ChannelName, pad.Voice.Playing?.Name, pad.Voice.Playing?.SoundId,
             SoundpadRules.PriceFor(settings.CallPrice, query.IsAdmin, settings), pad.CooldownLeft,
             pad.Sounds.OrderByDescending(sound => sound.Plays).ThenBy(sound => sound.Name, StringComparer.CurrentCultureIgnoreCase).Take(Shown)
                 .Select(sound => new HomeSound(sound.Id, sound.Name, SoundpadRules.PriceFor(sound.Price, query.IsAdmin, settings), sound.Emoji, sound.HasPicture))

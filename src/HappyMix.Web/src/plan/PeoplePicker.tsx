@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
 import { Choice, inputClass } from './parts';
 
@@ -49,7 +50,7 @@ export function PeoplePicker({
                 className="disabled:opacity-45"
               >
                 <Avatar id={person.id} name={person.name} url={person.avatarUrl} />
-                <span className="min-w-0 flex-1 truncate">{person.name}</span>
+                <PersonName id={person.id} className="flex-1" />
                 {chosen && <Icon name="check" className="size-4 text-brand" />}
               </Choice>
             </li>

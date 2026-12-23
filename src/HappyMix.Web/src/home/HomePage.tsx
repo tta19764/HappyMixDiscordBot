@@ -6,7 +6,6 @@ import { Button, Card, LinkButton, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-import { NoticeBell } from '@/shell/NoticeBell';
 import { useServer } from '@/shell/ServerContext';
 import { arrange } from './arrange';
 import { listNeeds } from './needs';
@@ -153,7 +152,6 @@ function Header({ onEdit }: { onEdit: () => void }) {
         <Icon name="pencil" className="md:hidden" />
         <span className="max-md:hidden">{t('EditHome')}</span>
       </Button>
-      <NoticeBell className="max-md:hidden" />
       <LinkButton variant="primary" href={`/events/${server.id}/new`} className="max-md:hidden">
         {t('Action_NewEvent')}
       </LinkButton>

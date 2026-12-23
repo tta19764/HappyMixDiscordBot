@@ -14,6 +14,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, IconButton } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { inputClass } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -67,12 +68,12 @@ export function MembersTab({ group }: { group: Group }) {
               <Row key={id} id={id}>
                 <Button
                   variant="primary"
-                  disabled={answer.isPending}
+                  busy={answer.isPending}
                   onClick={() => answer.mutate({ memberId: id, approve: true })}
                 >
                   {t('Grp_LetIn')}
                 </Button>
-                <Button disabled={answer.isPending} onClick={() => answer.mutate({ memberId: id, approve: false })}>
+                <Button busy={answer.isPending} onClick={() => answer.mutate({ memberId: id, approve: false })}>
                   {t('Needs_Decline')}
                 </Button>
               </Row>
@@ -134,7 +135,7 @@ export function MembersTab({ group }: { group: Group }) {
           <ul className="divide-y divide-border">
             {group.invited.map((id) => (
               <Row key={id} id={id}>
-                <Button disabled={takeBack.isPending} onClick={() => takeBack.mutate(id)}>
+                <Button busy={takeBack.isPending} onClick={() => takeBack.mutate(id)}>
                   {t('Grp_TakeBack')}
                 </Button>
               </Row>
@@ -182,10 +183,9 @@ function Row({ id, note, children }: { id: string; note?: string; children: Reac
       <PersonButton id={id} className="group/person flex flex-1 basis-32 items-center gap-3">
         <Avatar id={id} name={name} url={avatarUrl} className="size-9" />
         <span className="min-w-0">
-          <span className="block font-medium wrap-anywhere group-hover/person:underline">
-            {name}
+          <PersonName id={id} wrap className="block font-medium wrap-anywhere group-hover/person:underline">
             {id === session.userId && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
-          </span>
+          </PersonName>
           {note && <span className="block text-small text-text-subtle">{note}</span>}
         </span>
       </PersonButton>
@@ -229,10 +229,10 @@ function Invite({ group, open, close }: { group: Group; open: boolean; close: ()
         {found.slice(0, 50).map(({ id, name, avatarUrl }) => (
           <li key={id} className="flex min-h-14 items-center gap-3 py-2">
             <Avatar id={id} name={name} url={avatarUrl} />
-            <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+            <PersonName id={id} className="flex-1 font-medium" />
             <Button
               aria-label={`${t('Grp_InviteGo')}: ${name}`}
-              disabled={invite.isPending && invite.variables === id}
+              busy={invite.isPending && invite.variables === id}
               onClick={() => invite.mutate(id)}
             >
               {t('Grp_InviteGo')}

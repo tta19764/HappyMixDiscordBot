@@ -62,6 +62,27 @@ public sealed class DashboardNoticeTests
         Assert.Equal(2, hub.Count);
     }
 
+    [Fact]
+    public void ChangesThatComeCloseTogetherEndInOneMoreRefresh()
+    {
+        var clock = new HandClock(Noon);
+        var hub = new LiveHub(clock);
+        var tab = hub.Join(1, 10, admin: false);
+        var pause = TimeSpan.FromSeconds(1);
+
+        hub.Refresh(1, "voice", pause);
+        hub.Refresh(1, "voice", pause);
+        hub.Refresh(1, "voice", pause);
+        Assert.Single(Drain(tab));
+        clock.Advance(pause);
+        Assert.Equal(["refresh:voice"], Drain(tab));
+        clock.Advance(pause * 3);
+        Assert.Empty(Drain(tab));
+
+        hub.RefreshEverywhere("voice", pause);
+        Assert.Equal(["refresh:voice"], Drain(tab));
+    }
+
     [Theory]
     [InlineData("Couldn't post: 50013: Missing Permissions", 1UL, LogSeverity.Warning, true)]
     [InlineData("Missing Access", 1UL, LogSeverity.Error, true)]
@@ -71,6 +92,45 @@ public sealed class DashboardNoticeTests
     public void OnlyRefusedPermissionsInAServerAreNoticed(string message, ulong? guildId, LogSeverity level, bool notice) =>
         Assert.Equal(notice, DatabaseLogWriter.IsPermissionFailure(new LogEntry(1, Noon, level, "Discord", "HappyMix.Bot.Services.PollMessages",
             message, null, guildId, null, null)));
+
+    /// <summary>A clock moved by hand, whose timers ring when it passes them.</summary>
+    private sealed class HandClock(DateTimeOffset now) : TimeProvider
+    {
+        private readonly List<Ring> rings = [];
+
+        public override DateTimeOffset GetUtcNow() => now;
+
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
+        {
+            var ring = new Ring(rings, () => callback(state), now + dueTime);
+            rings.Add(ring);
+            return ring;
+        }
+
+        public void Advance(TimeSpan by)
+        {
+            now += by;
+            foreach (var ring in rings.Where(ring => ring.At <= now).ToArray())
+            {
+                rings.Remove(ring);
+                ring.Call();
+            }
+        }
+
+        private sealed class Ring(List<Ring> rings, Action call, DateTimeOffset at) : ITimer
+        {
+            public DateTimeOffset At => at;
+            public void Call() => call();
+            public bool Change(TimeSpan dueTime, TimeSpan period) => false;
+            public void Dispose() => rings.Remove(this);
+
+            public ValueTask DisposeAsync()
+            {
+                Dispose();
+                return ValueTask.CompletedTask;
+            }
+        }
+    }
 
     private static List<string> Drain(LiveListener listener)
     {

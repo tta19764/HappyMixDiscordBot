@@ -93,6 +93,20 @@ export type AramSearch = {
     left: number;
 };
 
+export type AsGoodListing = {
+    price: null | number;
+    url: null | string;
+    checkedAt: string;
+};
+
+export type AttachedItem = {
+    kind: ExtraKind;
+    name: string;
+    imageUrl: null | string;
+    price: null | number;
+    scraped: number;
+};
+
 export type AvailabilityRecord = {
     weekly: Array<HoursRecord>;
     dates: Array<DatesRecord>;
@@ -186,7 +200,47 @@ export type BusySpan = {
     title: null | string;
 };
 
+export type CalendarBirthday = {
+    userId: string;
+    date: string;
+};
+
+export type CalendarView = {
+    today: string;
+    celebrations: Array<CelebrationCard>;
+    birthdays: Array<CalendarBirthday>;
+    vacations: Array<VacationCard>;
+};
+
 export type CardFree = 'now' | 'later' | 'notToday';
+
+export type CelebrationCard = {
+    id: string;
+    kind: CelebrationKind;
+    date: string;
+    shown: boolean;
+    name: null | string;
+    about: null | string;
+    addedBy: null | string;
+    month: number;
+    day: number;
+    year: null | number;
+    canChange: boolean;
+};
+
+export type CelebrationInput = {
+    name: string;
+    about: null | string;
+    month: number;
+    day: number;
+    year: null | number;
+};
+
+export type CelebrationKind = 'ukrainian' | 'international' | 'own';
+
+export type CelebrationShown = {
+    shown: boolean;
+};
 
 export type ChangedDates = {
     dates: number;
@@ -264,6 +318,7 @@ export type CoinEarning = {
     messagesPerDay: number;
     voiceSecondsToday: number;
     messagesToday: number;
+    weeklyTitle: number;
 };
 
 export type CoinLine = {
@@ -483,10 +538,23 @@ export type EvidenceSets = {
     sets: Array<Array<string>>;
 };
 
+export type ExactItem = {
+    id: string;
+    wear: null | number;
+    pattern: null | number;
+    lowest: null | number;
+    byFloat: null | AsGoodListing;
+    inspectUrl: null | string;
+    viewerUrl: null | string;
+    attached: Array<AttachedItem>;
+};
+
 export type ExtraEvidence = {
     evidence: string;
     text: string;
 };
+
+export type ExtraKind = 'sticker' | 'patch' | 'charm';
 
 export type ExtraVotes = {
     extra: number;
@@ -1059,6 +1127,7 @@ export type HomeSoundpad = {
     step: HomeSoundpadStep;
     channel: null | string;
     playing: null | string;
+    playingId: null | string;
     callPrice: number;
     cooldownLeft: number;
     sounds: Array<HomeSound>;
@@ -1228,6 +1297,7 @@ export type InventorySteamAccount = {
     isMain: boolean;
     counted: boolean;
     checks: Array<AccountCheck>;
+    tradeUrl: null | string;
 };
 
 export type InventorySummary = {
@@ -1246,6 +1316,7 @@ export type InventorySummary = {
     best: Array<SteamItem>;
     accounts: Array<InventorySteamAccount>;
     alerts: number;
+    floatPrices: boolean;
 };
 
 export type InviteChannel = {
@@ -1322,6 +1393,8 @@ export type ItemPage = {
     total: number;
     hasMore: boolean;
     facets: Array<ItemFacet>;
+    prices: PriceSource;
+    pricesAt: null | string;
 };
 
 export type ItemState = 'all' | 'sellable' | 'priced' | 'unpriced' | 'unsellable';
@@ -1526,7 +1599,7 @@ export type LookInput = {
     lookId: string;
 };
 
-export type LookKind = 'frame' | 'badge' | 'name' | 'effect';
+export type LookKind = 'frame' | 'badge' | 'name' | 'font' | 'plate' | 'effect';
 
 export type LookOnSale = {
     id: string;
@@ -1638,7 +1711,11 @@ export type MemberCard = {
     tier: MemberTier;
     about: null | string;
     color: null | string;
+    color2: null | string;
+    full: boolean;
+    place: null | MemberCardPlace;
     pictureAt: null | string;
+    banner: null | string;
     titles: Array<MemberCardTitle>;
     free: null | MemberCardFree;
     game: null | MemberCardGame;
@@ -1648,12 +1725,17 @@ export type MemberCard = {
     cs2: null | HomeCs2;
     lol: null | HomeLol;
     mine: null | MemberCardChoices;
+    rules: null | MemberCardRules;
 };
 
 export type MemberCardChoices = {
     hidden: Array<string>;
     about: null | string;
     color: null | string;
+    color2?: null | string;
+    full?: boolean;
+    discordBanner?: boolean;
+    place?: null | MemberCardPlace;
 };
 
 export type MemberCardFree = {
@@ -1677,6 +1759,22 @@ export type MemberCardInput = {
     hidden: Array<string>;
     about: null | string;
     color: null | string;
+    color2?: null | string;
+    full?: boolean;
+    discordBanner?: boolean;
+    place?: null | MemberCardPlace;
+};
+
+export type MemberCardPlace = {
+    x: number;
+    y: number;
+    zoom: number;
+};
+
+export type MemberCardRules = {
+    movingPictures: boolean;
+    megabytes: number;
+    discordBanner: null | string;
 };
 
 export type MemberCardTitle = {
@@ -2084,6 +2182,16 @@ export type NewMyGame = {
     externalId?: null | string;
 };
 
+export type NewParcel = {
+    number: string;
+    label: null | string;
+    phone: null | string;
+};
+
+export type NewParcelKey = {
+    key: string;
+};
+
 export type NewRiot = {
     riotId: string;
     region: string;
@@ -2203,6 +2311,79 @@ export type PadSound = {
     hasPicture: boolean;
     durationMs: number;
     plays: number;
+};
+
+export type PadWaiting = {
+    userId: string;
+    soundId: string;
+    sound: string;
+    playId: number;
+};
+
+export type ParcelCard = {
+    id: string;
+    number: string;
+    label: null | string;
+    phase: ParcelPhase;
+    statusText: null | string;
+    fromCity: null | string;
+    toCity: null | string;
+    point: null | string;
+    contents: null | string;
+    deliveryCost: null | number;
+    goodsCost: null | number;
+    receiverPays: null | boolean;
+    paid: null | boolean;
+    weight: null | number;
+    sentAt: null | string;
+    expectedAt: null | string;
+    receivedAt: null | string;
+    paidStorageFrom: null | string;
+    hasDetails: boolean;
+    hasOwnPhone: boolean;
+    byKey: boolean;
+    addedAt: string;
+    changedAt: string;
+    checkedAt: null | string;
+    url: string;
+};
+
+export type ParcelKeyAdded = {
+    found: number;
+};
+
+export type ParcelKeyState = {
+    rejected: boolean;
+    checkedAt: null | string;
+};
+
+export type ParcelList = {
+    parcels: Array<ParcelCard>;
+    phone: null | string;
+    key: null | ParcelKeyState;
+    messages: ParcelMessages;
+    limit: number;
+    everyMinutes: number;
+};
+
+export type ParcelMessages = {
+    found: boolean;
+    moving: boolean;
+    ready: boolean;
+    received: boolean;
+    problem: boolean;
+    dm: boolean;
+    bell: boolean;
+};
+
+export type ParcelName = {
+    label: null | string;
+};
+
+export type ParcelPhase = 'notFound' | 'created' | 'moving' | 'courier' | 'ready' | 'received' | 'problem';
+
+export type ParcelPhone = {
+    phone: null | string;
 };
 
 export type PenaltyGiven = {
@@ -2440,6 +2621,8 @@ export type PriceInLine = {
 };
 
 export type PriceReason = 'alert' | 'new' | 'old';
+
+export type PriceSource = 'steam' | 'csFloat';
 
 export type ProblemDetails = {
     type?: null | string;
@@ -2753,8 +2936,8 @@ export type SoundpadPage = {
     step: HomeSoundpadStep;
     channel: null | string;
     listeners: number;
-    playing: null | string;
-    queued: number;
+    playing: null | PadWaiting;
+    queue: Array<PadWaiting>;
     callPrice: number;
     cooldownLeft: number;
     maySendAway: boolean;
@@ -2847,6 +3030,8 @@ export type SteamItem = {
     color: null | string;
     tags: Array<SteamItemTag>;
     hasAlert: boolean;
+    exact?: null | ExactItem;
+    copies?: Array<ExactItem>;
 };
 
 export type SteamItemTag = {
@@ -2931,6 +3116,10 @@ export type TournamentStages = {
     stages: Array<TournamentStage>;
 };
 
+export type TradeLinkInput = {
+    link: string;
+};
+
 export type UnlinkPreview = {
     primaryId: string;
     alternateId: string;
@@ -2957,6 +3146,25 @@ export type UtilityScanReport = {
 };
 
 export type UtilitySide = 't' | 'ct';
+
+export type VacationCard = {
+    id: string;
+    userId: string;
+    from: string;
+    to: string;
+    note: null | string;
+};
+
+export type VacationInput = {
+    from: string;
+    to: string;
+    note: null | string;
+};
+
+export type VacationList = {
+    today: string;
+    vacations: Array<VacationCard>;
+};
 
 export type ValueChanges = {
     day: null | number;
@@ -3167,6 +3375,8 @@ export type WornLooks = {
     frame: null | string;
     badge: null | string;
     name: null | string;
+    font: null | string;
+    plate: null | string;
     effect: null | string;
 };
 
@@ -4031,6 +4241,350 @@ export type GetLimitsResponses = {
 };
 
 export type GetLimitsResponse = GetLimitsResponses[keyof GetLimitsResponses];
+
+export type GetCalendarData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        from?: string;
+        to?: string;
+    };
+    url: '/api/v1/servers/{guildId}/calendar';
+};
+
+export type GetCalendarErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCalendarError = GetCalendarErrors[keyof GetCalendarErrors];
+
+export type GetCalendarResponses = {
+    /**
+     * OK
+     */
+    200: CalendarView;
+};
+
+export type GetCalendarResponse = GetCalendarResponses[keyof GetCalendarResponses];
+
+export type GetCelebrationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations';
+};
+
+export type GetCelebrationsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCelebrationsError = GetCelebrationsErrors[keyof GetCelebrationsErrors];
+
+export type GetCelebrationsResponses = {
+    /**
+     * OK
+     */
+    200: Array<CelebrationCard>;
+};
+
+export type GetCelebrationsResponse = GetCelebrationsResponses[keyof GetCelebrationsResponses];
+
+export type AddCelebrationData = {
+    body: CelebrationInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations';
+};
+
+export type AddCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddCelebrationError = AddCelebrationErrors[keyof AddCelebrationErrors];
+
+export type AddCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveCelebrationData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}';
+};
+
+export type RemoveCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveCelebrationError = RemoveCelebrationErrors[keyof RemoveCelebrationErrors];
+
+export type RemoveCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveCelebrationData = {
+    body: CelebrationInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}';
+};
+
+export type SaveCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveCelebrationError = SaveCelebrationErrors[keyof SaveCelebrationErrors];
+
+export type SaveCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ShowCelebrationData = {
+    body: CelebrationShown;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}/shown';
+};
+
+export type ShowCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type ShowCelebrationError = ShowCelebrationErrors[keyof ShowCelebrationErrors];
+
+export type ShowCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetVacationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations';
+};
+
+export type GetVacationsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetVacationsError = GetVacationsErrors[keyof GetVacationsErrors];
+
+export type GetVacationsResponses = {
+    /**
+     * OK
+     */
+    200: VacationList;
+};
+
+export type GetVacationsResponse = GetVacationsResponses[keyof GetVacationsResponses];
+
+export type AddVacationData = {
+    body: VacationInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations';
+};
+
+export type AddVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddVacationError = AddVacationErrors[keyof AddVacationErrors];
+
+export type AddVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveVacationData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations/{id}';
+};
+
+export type RemoveVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveVacationError = RemoveVacationErrors[keyof RemoveVacationErrors];
+
+export type RemoveVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveVacationData = {
+    body: VacationInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations/{id}';
+};
+
+export type SaveVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveVacationError = SaveVacationErrors[keyof SaveVacationErrors];
+
+export type SaveVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetClipsData = {
     body?: never;
@@ -6818,6 +7372,7 @@ export type GetInventoryItemsData = {
         sort?: ItemOrder;
         tags?: Array<string>;
         page?: number;
+        prices?: PriceSource;
     };
     url: '/api/v1/servers/{guildId}/inventory/items';
 };
@@ -6893,6 +7448,7 @@ export type GetMarketItemsData = {
         sort?: ItemOrder;
         tags?: Array<string>;
         page?: number;
+        prices?: PriceSource;
     };
     url: '/api/v1/servers/{guildId}/inventory/market';
 };
@@ -7038,6 +7594,57 @@ export type ShareInventoryErrors = {
 export type ShareInventoryError = ShareInventoryErrors[keyof ShareInventoryErrors];
 
 export type ShareInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveTradeLinkData = {
+    body: TradeLinkInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/trade-link';
+};
+
+export type SaveTradeLinkErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveTradeLinkError = SaveTradeLinkErrors[keyof SaveTradeLinkErrors];
+
+export type SaveTradeLinkResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveTradeLinkData = {
+    body?: never;
+    path: {
+        guildId: string;
+        steamId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/trade-link/{steamId}';
+};
+
+export type RemoveTradeLinkErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveTradeLinkError = RemoveTradeLinkErrors[keyof RemoveTradeLinkErrors];
+
+export type RemoveTradeLinkResponses = {
     /**
      * No Content
      */
@@ -7974,6 +8581,40 @@ export type RemoveMyCardPictureErrors = {
 export type RemoveMyCardPictureError = RemoveMyCardPictureErrors[keyof RemoveMyCardPictureErrors];
 
 export type RemoveMyCardPictureResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveMemberPictureData = {
+    body?: never;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/members/{memberId}/card/picture';
+};
+
+export type RemoveMemberPictureErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMemberPictureError = RemoveMemberPictureErrors[keyof RemoveMemberPictureErrors];
+
+export type RemoveMemberPictureResponses = {
     /**
      * No Content
      */
@@ -9425,6 +10066,412 @@ export type DeleteNewsErrors = {
 export type DeleteNewsError = DeleteNewsErrors[keyof DeleteNewsErrors];
 
 export type DeleteNewsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetParcelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels';
+};
+
+export type GetParcelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetParcelsError = GetParcelsErrors[keyof GetParcelsErrors];
+
+export type GetParcelsResponses = {
+    /**
+     * OK
+     */
+    200: ParcelList;
+};
+
+export type GetParcelsResponse = GetParcelsResponses[keyof GetParcelsResponses];
+
+export type AddParcelData = {
+    body: NewParcel;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels';
+};
+
+export type AddParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddParcelError = AddParcelErrors[keyof AddParcelErrors];
+
+export type AddParcelResponses = {
+    /**
+     * OK
+     */
+    200: ParcelCard;
+};
+
+export type AddParcelResponse = AddParcelResponses[keyof AddParcelResponses];
+
+export type RenameParcelData = {
+    body: ParcelName;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/label';
+};
+
+export type RenameParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RenameParcelError = RenameParcelErrors[keyof RenameParcelErrors];
+
+export type RenameParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveParcelPhoneData = {
+    body: ParcelPhone;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/phone';
+};
+
+export type SaveParcelPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelPhoneError = SaveParcelPhoneErrors[keyof SaveParcelPhoneErrors];
+
+export type SaveParcelPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveParcelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}';
+};
+
+export type RemoveParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveParcelError = RemoveParcelErrors[keyof RemoveParcelErrors];
+
+export type RemoveParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RestoreParcelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/restore';
+};
+
+export type RestoreParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RestoreParcelError = RestoreParcelErrors[keyof RestoreParcelErrors];
+
+export type RestoreParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type CheckParcelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/check';
+};
+
+export type CheckParcelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type CheckParcelsError = CheckParcelsErrors[keyof CheckParcelsErrors];
+
+export type CheckParcelsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveMyPhoneData = {
+    body: ParcelPhone;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/phone';
+};
+
+export type SaveMyPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveMyPhoneError = SaveMyPhoneErrors[keyof SaveMyPhoneErrors];
+
+export type SaveMyPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveParcelKeyData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/key';
+};
+
+export type RemoveParcelKeyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveParcelKeyError = RemoveParcelKeyErrors[keyof RemoveParcelKeyErrors];
+
+export type RemoveParcelKeyResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveParcelKeyData = {
+    body: NewParcelKey;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/key';
+};
+
+export type SaveParcelKeyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelKeyError = SaveParcelKeyErrors[keyof SaveParcelKeyErrors];
+
+export type SaveParcelKeyResponses = {
+    /**
+     * OK
+     */
+    200: ParcelKeyAdded;
+};
+
+export type SaveParcelKeyResponse = SaveParcelKeyResponses[keyof SaveParcelKeyResponses];
+
+export type SaveParcelMessagesData = {
+    body: ParcelMessages;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/messages';
+};
+
+export type SaveParcelMessagesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelMessagesError = SaveParcelMessagesErrors[keyof SaveParcelMessagesErrors];
+
+export type SaveParcelMessagesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type TestParcelMessageData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/messages/test';
+};
+
+export type TestParcelMessageErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type TestParcelMessageError = TestParcelMessageErrors[keyof TestParcelMessageErrors];
+
+export type TestParcelMessageResponses = {
     /**
      * No Content
      */

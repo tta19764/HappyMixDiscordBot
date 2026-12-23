@@ -105,7 +105,7 @@ export function Shop({ page }: { page: SettingsPage }) {
             className={cn(inputClass, 'w-24 shrink-0 tabular-nums')}
           />
           <span className="text-small text-text-subtle">{t('Cfg_ShopPerHour')}</span>
-          <Button type="submit" disabled={!role || !allowed(price) || change.isPending}>
+          <Button type="submit" busy={change.isPending} disabled={!role || !allowed(price)}>
             {t('Cfg_ShopAdd')}
           </Button>
         </form>

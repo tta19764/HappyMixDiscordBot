@@ -191,10 +191,10 @@ export function VoiceSuggestion({ week }: { week: MyWeek }) {
         </p>
       </div>
       <div className="flex gap-2">
-        <Button variant="primary" disabled={busy} onClick={() => accept.mutate()}>
+        <Button variant="primary" busy={busy} onClick={() => accept.mutate()}>
           {t('Voice_Accept')}
         </Button>
-        <Button disabled={busy} onClick={() => dismiss.mutate()}>
+        <Button busy={busy} onClick={() => dismiss.mutate()}>
           {t('Voice_NotNow')}
         </Button>
       </div>

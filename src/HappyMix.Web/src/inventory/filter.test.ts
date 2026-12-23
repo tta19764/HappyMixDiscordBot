@@ -7,7 +7,8 @@ test('an address keeps only choices that exist, without the defaults', () => {
     min: 12.5,
     tags: 'Type:Rifle',
   });
-  expect(readChoice({ show: 'x', min: -1, tags: '' })).toEqual({});
+  expect(readChoice({ show: 'x', min: -1, tags: '', prices: 'steam' })).toEqual({});
+  expect(readChoice({ prices: 'csFloat' })).toEqual({ prices: 'csFloat' });
 });
 
 test('tags are picked, taken away, and start anew in another game', () => {

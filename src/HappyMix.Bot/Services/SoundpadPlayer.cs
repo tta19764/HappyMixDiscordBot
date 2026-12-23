@@ -61,7 +61,7 @@ public sealed class DiscordVoiceLink : IVoiceLink
 /// idle or alone (unless the server keeps the bot in its channel, in which case it also comes back after a restart).
 /// </summary>
 public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLink link, ISoundpadStore store, ISoundCodec codec,
-    IServiceScopeFactory scopes, DiscordSocketConfig socketConfig, TimeProvider clock, ILogger<SoundpadPlayer> logger) : ISoundpadVoice, IHostedService, IDisposable
+    IServiceScopeFactory scopes, DiscordSocketConfig socketConfig, TimeProvider clock, LiveHub hub, ILogger<SoundpadPlayer> logger) : ISoundpadVoice, IHostedService, IDisposable
 {
     private static readonly TimeSpan CheckEvery = TimeSpan.FromSeconds(30);
     private readonly ConcurrentDictionary<ulong, GuildVoice> voices = new();
@@ -71,9 +71,9 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
     public SoundpadVoiceState State(ulong guildId)
     {
         if (!voices.TryGetValue(guildId, out var voice))
-            return new SoundpadVoiceState(null, null, null, 0, null, 0);
+            return new SoundpadVoiceState(null, null, null, [], null, 0);
         return new SoundpadVoiceState(voice.ChannelId, discord.GetGuild(guildId)?.GetVoiceChannel(voice.ChannelId)?.Name, voice.Playing,
-            voice.Queue.Reader.Count, voice.Since, PeopleIn(guildId, voice.ChannelId));
+            voice.Next(), voice.Since, PeopleIn(guildId, voice.ChannelId));
     }
 
     public ulong? MemberChannel(ulong guildId, ulong userId) => discord.GetGuild(guildId)?.GetUser(userId)?.VoiceChannel?.Id;
@@ -109,6 +109,7 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
             voices[guildId] = voice;
             voice.Loop = Task.Run(() => PlayLoopAsync(voice), CancellationToken.None);
             LogJoined(logger, channelId, guildId);
+            hub.Refresh(guildId, "soundpad");
             return null;
         }
         finally
@@ -131,9 +132,10 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
             return false;
         lock (voice)
         {
-            if (voice.Queue.Reader.Count >= queueSize)
+            if (voice.Waiting.Count >= queueSize || !voice.Queue.Writer.TryWrite(sound))
                 return false;
-            return voice.Queue.Writer.TryWrite(sound);
+            voice.Waiting.Enqueue(sound);
+            return true;
         }
     }
 
@@ -236,7 +238,12 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
         {
             await foreach (var sound in voice.Queue.Reader.ReadAllAsync(voice.Stop.Token))
             {
-                voice.Playing = sound.Name;
+                lock (voice)
+                {
+                    voice.Waiting.TryDequeue(out _);
+                    voice.Playing = sound;
+                }
+                hub.Refresh(voice.GuildId, "soundpad");
                 try
                 {
                     var audio = await store.AudioAsync(voice.GuildId, sound.SoundId, voice.Stop.Token) ?? throw new InvalidOperationException("The sound was deleted.");
@@ -255,6 +262,9 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
                 {
                     voice.Playing = null;
                     voice.LastSound = clock.GetUtcNow();
+                    // The next sound tells about itself.
+                    if (voice.Next().Length == 0)
+                        hub.Refresh(voice.GuildId, "soundpad");
                 }
             }
         }
@@ -289,6 +299,7 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
             await voice.Loop;
         await voice.Session.DisposeAsync();
         voice.Stop.Dispose();
+        hub.Refresh(guildId, "soundpad");
     }
 
     /// <summary>Changes the loudness of 16-bit PCM in place (100 = as it is).</summary>
@@ -371,7 +382,17 @@ public sealed partial class SoundpadPlayer(DiscordSocketClient discord, IVoiceLi
         public IVoiceSession Session { get; } = session;
         public DateTimeOffset Since { get; } = since;
         public DateTimeOffset LastSound { get; set; } = since;
-        public volatile string? Playing;
+        public volatile QueuedSound? Playing;
+
+        /// <summary>The same sounds as in <see cref="Queue"/>, which can't be looked through; changed under a lock on this object.</summary>
+        public Queue<QueuedSound> Waiting { get; } = new();
+
+        public QueuedSound[] Next()
+        {
+            lock (this)
+                return Waiting.ToArray();
+        }
+
         public System.Threading.Channels.Channel<QueuedSound> Queue { get; } = System.Threading.Channels.Channel.CreateUnbounded<QueuedSound>();
         public CancellationTokenSource Stop { get; } = new();
         public Task? Loop { get; set; }

@@ -87,6 +87,9 @@ public interface IDashboardDiscord
 
     Task<IReadOnlyDictionary<ulong, DashboardPerson>> PeopleAsync(ulong guildId, CancellationToken cancellationToken = default);
 
+    /// <summary>The address of the banner on someone's Discord profile; null without one.</summary>
+    Task<string?> BannerAsync(ulong userId, CancellationToken cancellationToken = default);
+
     /// <summary>Members who count for leaderboards: no bots and no temporary members.</summary>
     Task<IReadOnlyCollection<ulong>> RankedPeopleAsync(ulong guildId, CancellationToken cancellationToken = default);
 

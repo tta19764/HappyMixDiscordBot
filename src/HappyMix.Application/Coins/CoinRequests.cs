@@ -134,6 +134,12 @@ public sealed record GetBookmakerLinesQuery(ulong GuildId, Esport Game) : IQuery
 /// <summary>Pays out bets on series that finished, at most <paramref name="MaxSeries"/> series per run. Returns the settled bets.</summary>
 public sealed record SettleBetsCommand(int MaxSeries = 10) : ICommand<IReadOnlyList<CoinBet>>;
 
+/// <summary>
+/// Gives bets placed before the bookmakers had a coefficient the one they have now, while the series hasn't started. A member's
+/// oldest bets come first; those over the server's limit stay with the members' bets. Returns the bets that got one.
+/// </summary>
+public sealed record PriceBetsCommand(int MaxSeries = 5) : ICommand<IReadOnlyList<CoinBet>>;
+
 /// <summary>A server's bets on some series, for the Esports page: pools by team and the member's own bets.</summary>
 public sealed record GetBetsQuery(ulong GuildId) : IQuery<IReadOnlyList<CoinBet>>;
 
@@ -143,6 +149,7 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
     ICommandHandler<SetShopRoleCommand>, ICommandHandler<PenalizeCommand, CoinPenalty>, ICommandHandler<RentRoleCommand, RoleRental>,
     ICommandHandler<StopRentalCommand, RoleRental>, ICommandHandler<ChargeRentalsCommand, IReadOnlyList<RoleRental>>,
     ICommandHandler<PayActivityCommand, int>, ICommandHandler<PlaceBetCommand, long>, ICommandHandler<SettleBetsCommand, IReadOnlyList<CoinBet>>,
+    ICommandHandler<PriceBetsCommand, IReadOnlyList<CoinBet>>,
     IQueryHandler<GetBetsQuery, IReadOnlyList<CoinBet>>, IQueryHandler<GetShopQuery, IReadOnlyList<ShopRole>>, IQueryHandler<GetBookmakerLinesQuery, IReadOnlyList<BookmakerLine>>
 {
     private static readonly ErrorDescriptor Off = new("Coins.Off", "Coins are off on this server.");
@@ -313,6 +320,56 @@ internal sealed class CoinHandlers(ICoinStore store, IEsportsTeamHistory esports
             return Result.Failure<long>(TooPoor);
         return Result.Success(await store.PlaceBetAsync(new CoinBet(0, command.GuildId, command.UserId, (int)match.Game, match.Id, team.Id, team.Name,
             command.Amount, clock.UtcNow, name, begin, Pays: pays), cancellationToken));
+    }
+
+    public async Task<Result<IReadOnlyList<CoinBet>>> Handle(PriceBetsCommand command, CancellationToken cancellationToken)
+    {
+        var now = clock.UtcNow;
+        var priced = new List<CoinBet>();
+        var servers = (await store.ListEnabledAsync(cancellationToken)).Where(server => server.Odds == OddsFrom.Bookmakers).ToDictionary(server => server.GuildId);
+        var waiting = new List<IGrouping<(int Game, long MatchId), CoinBet>>();
+        foreach (var group in (await store.BetsAsync(null, true, cancellationToken))
+                     .Where(bet => bet.Pays is null && bet.BeginAt > now && servers.ContainsKey(bet.GuildId))
+                     .GroupBy(bet => (bet.Game, bet.MatchId)).OrderBy(group => group.Key.MatchId))
+        {
+            // The provider is asked about a series only when the bookmakers have one around that time.
+            var lines = await LinesAsync(servers[group.First().GuildId], (Esport)group.Key.Game, cancellationToken);
+            if (lines.Any(line => group.Any(bet => (line.Start - bet.BeginAt!.Value).Duration() <= BookmakerLines.Apart)))
+                waiting.Add(group);
+        }
+        foreach (var group in CoinRules.InTurn(waiting, command.MaxSeries, now))
+        {
+            EsportsMatch? match;
+            try
+            {
+                match = await esports.GetMatchAsync((Esport)group.Key.Game, group.Key.MatchId, cancellationToken);
+            }
+            catch (Exception error) when (error is HttpRequestException or InvalidOperationException or TaskCanceledException or System.Text.Json.JsonException
+                                          && !cancellationToken.IsCancellationRequested)
+            {
+                continue;
+            }
+            if (match is not { IsScheduled: true, BeginAt: { } begin } || begin - CoinRules.BetsClose <= clock.UtcNow)
+                continue;
+            foreach (var pool in group.GroupBy(bet => bet.GuildId))
+            {
+                var settings = servers[pool.Key];
+                if (BookmakerLines.Find(await LinesAsync(settings, match.Game, cancellationToken), match) is not { } pays)
+                    continue;
+                var staked = (await store.BetsOnAsync(pool.Key, group.Key.Game, group.Key.MatchId, cancellationToken)).Where(bet => bet.Pays is not null)
+                    .GroupBy(bet => bet.UserId).ToDictionary(person => person.Key, person => person.Sum(bet => bet.Amount));
+                foreach (var bet in pool.OrderBy(bet => bet.At).ThenBy(bet => bet.Id))
+                {
+                    long total = staked.GetValueOrDefault(bet.UserId) + bet.Amount;
+                    if (total > settings.MaxBookmakerBet || !pays.TryGetValue(bet.TeamId, out decimal coefficient)
+                        || !await store.SetBetPaysAsync(bet.Id, coefficient, cancellationToken))
+                        continue;
+                    staked[bet.UserId] = total;
+                    priced.Add(bet with { Pays = coefficient });
+                }
+            }
+        }
+        return Result.Success<IReadOnlyList<CoinBet>>(priced);
     }
 
     public async Task<Result<IReadOnlyList<CoinBet>>> Handle(SettleBetsCommand command, CancellationToken cancellationToken)

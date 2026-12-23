@@ -20,10 +20,11 @@ public sealed class LiveListener(ulong guildId, ulong userId, bool admin)
 /// (the join queue, who's in voice, an event's answers, a vote, the clips). Tabs reconnect on their own, and the first
 /// thing each connection gets is the running version, so tabs open during a release reload into the new one.
 /// </summary>
-public sealed class LiveHub
+public sealed class LiveHub(TimeProvider? clock = null)
 {
+    private readonly TimeProvider time = clock ?? TimeProvider.System;
     private readonly ConcurrentDictionary<LiveListener, byte> listeners = new();
-    private readonly ConcurrentDictionary<(ulong Guild, string Topic), long> lastRefresh = new();
+    private readonly Dictionary<(ulong Guild, string Topic), (DateTimeOffset Last, ITimer? Later)> recent = [];
 
     /// <summary>The running build: changes with every release, so an open tab knows to reload.</summary>
     public static string Version { get; } = typeof(LiveHub).Assembly.ManifestModule.ModuleVersionId.ToString("N")[..12];
@@ -54,17 +55,54 @@ public sealed class LiveHub
 
     /// <summary>
     /// Asks every tab in the server to load the parts of its page marked with <paramref name="topic"/> again. With
-    /// <paramref name="atMostEvery"/>, repeats inside that time are dropped (voice changes can come in bursts).
+    /// <paramref name="atMostEvery"/>, repeats inside that time become one refresh at its end, so changes can come in
+    /// bursts and the last one is still shown.
     /// </summary>
     public void Refresh(ulong guildId, string topic, TimeSpan atMostEvery = default)
     {
         if (atMostEvery > TimeSpan.Zero)
         {
-            long now = Environment.TickCount64;
-            if (lastRefresh.TryGetValue((guildId, topic), out long last) && now - last < atMostEvery.TotalMilliseconds)
-                return;
-            lastRefresh[(guildId, topic)] = now;
+            var key = (guildId, topic);
+            lock (recent)
+            {
+                var now = time.GetUtcNow();
+                if (recent.TryGetValue(key, out var sent))
+                {
+                    if (sent.Later is not null)
+                        return;
+                    var left = sent.Last + atMostEvery - now;
+                    if (left > TimeSpan.Zero)
+                    {
+                        recent[key] = (sent.Last, time.CreateTimer(_ => SendLate(key), null, left, Timeout.InfiniteTimeSpan));
+                        return;
+                    }
+                }
+                recent[key] = (now, null);
+            }
         }
+        Send(guildId, topic);
+    }
+
+    /// <summary>The same for every server with an open tab, for changes that belong to a person and not to a server.</summary>
+    public void RefreshEverywhere(string topic, TimeSpan atMostEvery = default)
+    {
+        foreach (ulong guildId in listeners.Keys.Select(listener => listener.GuildId).Distinct())
+            Refresh(guildId, topic, atMostEvery);
+    }
+
+    private void SendLate((ulong Guild, string Topic) key)
+    {
+        lock (recent)
+        {
+            if (recent.TryGetValue(key, out var sent))
+                sent.Later?.Dispose();
+            recent[key] = (time.GetUtcNow(), null);
+        }
+        Send(key.Guild, key.Topic);
+    }
+
+    private void Send(ulong guildId, string topic)
+    {
         foreach (var listener in listeners.Keys)
             if (listener.GuildId == guildId)
                 listener.Events.Writer.TryWrite("refresh:" + topic);

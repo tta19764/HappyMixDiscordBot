@@ -76,21 +76,6 @@ public sealed class UtilityModule(UtilityLibrary library, IUtilityStore store) :
         await FollowupAsync(reply, allowedMentions: AllowedMentions.None, ephemeral: true);
     }
 
-    [SlashCommand("scan", "Admins: read the map channels and add their working video links.")]
-    public async Task ScanAsync()
-    {
-        if (Context.User is not SocketGuildUser { GuildPermissions.Administrator: true })
-        {
-            await RespondAsync("Only server admins can scan channels.", ephemeral: true);
-            return;
-        }
-        await DeferAsync(ephemeral: true);
-        bool started = await library.StartScanAsync(Context.Guild.Id, Context.User.Id, CancellationToken.None);
-        await FollowupAsync(started
-            ? "Scanning started. Dead links are skipped; the found videos wait on the dashboard's CS2 Utility page for their side, grenade and landing."
-            : "No map channels are set yet (dashboard: CS2 → Utility → Map channels), or a scan is already running.", ephemeral: true);
-    }
-
     internal static string Label(UtilityKind? kind) => kind switch
     {
         UtilityKind.Molotov => "Molotov",

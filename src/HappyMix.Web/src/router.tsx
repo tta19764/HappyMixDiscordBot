@@ -20,6 +20,7 @@ import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
 import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
+import { CalendarPage } from './calendar/CalendarPage';
 import { ClipsPage } from './clips/ClipsPage';
 import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
 import { CoinsPage } from './coins/CoinsPage';
@@ -36,6 +37,7 @@ import { InventoryPage } from './inventory/InventoryPage';
 import { routeOf } from './lib/address';
 import { useText } from './lib/useText';
 import { NewsPage } from './news/NewsPage';
+import { ParcelsPage } from './parcels/ParcelsPage';
 import { ApproveAccountPage } from './people/ApproveAccountPage';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
@@ -202,7 +204,7 @@ const membership = createRoute({
 const accountLinks = createRoute({
   getParentRoute: () => server,
   path: 'account-links',
-  // The bot's /links manage opens it with both accounts chosen.
+  // Old links from Discord open it with both accounts chosen.
   validateSearch: (search: Record<string, unknown>): { primary?: string; alternate?: string } => ({
     primary: memberId(search.primary),
     alternate: memberId(search.alternate),
@@ -271,6 +273,16 @@ const inventory = createRoute({
   path: 'inventory/{-$tab}',
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
   component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
+});
+const calendar = createRoute({
+  getParentRoute: () => server,
+  path: 'calendar/{-$tab}',
+  component: () => <CalendarPage tab={calendar.useParams().tab} />,
+});
+const parcels = createRoute({
+  getParentRoute: () => server,
+  path: 'parcels/{-$tab}',
+  component: () => <ParcelsPage tab={parcels.useParams().tab} />,
 });
 const clips = createRoute({
   getParentRoute: () => server,
@@ -412,6 +424,8 @@ export const createAppRouter = (queries: QueryClient) =>
         help,
         myGames,
         inventory,
+        calendar,
+        parcels,
         clips,
         coins,
         soundpad,

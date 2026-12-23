@@ -63,12 +63,12 @@ export function GamesTab({ group }: { group: Group }) {
                   <>
                     <Button
                       variant="primary"
-                      disabled={answer.isPending}
+                      busy={answer.isPending}
                       onClick={() => answer.mutate({ id: game.id, accept: true })}
                     >
                       {t('Grp_Add')}
                     </Button>
-                    <Button disabled={answer.isPending} onClick={() => answer.mutate({ id: game.id, accept: false })}>
+                    <Button busy={answer.isPending} onClick={() => answer.mutate({ id: game.id, accept: false })}>
                       {t('Grp_Dismiss')}
                     </Button>
                   </>
@@ -110,7 +110,7 @@ export function GamesTab({ group }: { group: Group }) {
                   </span>
                 </span>
                 {group.sharing && (
-                  <Button disabled={add.isPending} onClick={() => add.mutate(game)}>
+                  <Button busy={add.isPending} onClick={() => add.mutate(game)}>
                     {t(group.canManage ? 'Grp_Add' : 'Grp_Suggest')}
                   </Button>
                 )}
@@ -262,7 +262,8 @@ function EditGame({
         <Button
           variant="primary"
           className="w-full"
-          disabled={!name.trim() || save.isPending}
+          busy={save.isPending}
+          disabled={!name.trim()}
           onClick={() => save.mutate()}
         >
           {t('Plan_Save')}
@@ -321,7 +322,7 @@ function AddGame({ group, open, close }: { group: Group; open: boolean; close: (
             </span>
             <Button
               aria-label={`${t('Grp_Add')}: ${game.title}`}
-              disabled={add.isPending}
+              busy={add.isPending}
               onClick={() => add.mutate({ name: game.title, provider: game.source, externalId: game.externalId })}
             >
               {t(group.canManage ? 'Grp_Add' : 'Grp_Suggest')}
@@ -330,7 +331,7 @@ function AddGame({ group, open, close }: { group: Group; open: boolean; close: (
         ))}
       </ul>
       {search && (
-        <Button className="mt-3 w-full" disabled={add.isPending} onClick={() => add.mutate({ name: search })}>
+        <Button className="mt-3 w-full" busy={add.isPending} onClick={() => add.mutate({ name: search })}>
           <Icon name="plus" />
           <span className="truncate">{t('Grp_AddAs', entry.name)}</span>
         </Button>

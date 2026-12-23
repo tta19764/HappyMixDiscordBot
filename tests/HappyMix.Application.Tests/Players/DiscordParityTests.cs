@@ -66,12 +66,12 @@ public sealed class DiscordParityTests
         Assert.True((await sender.Send(new FindGroupQuery(stranger, "squad"))).IsSuccess);
         Assert.True((await sender.Send(new FindGroupQuery(stranger, "Secret"))).IsFailure);
         Assert.Equal(["Squad"], (await sender.Send(new SuggestGroupNamesQuery(stranger, "request-join", ""))).Value);
-        Assert.Empty((await sender.Send(new SuggestGroupNamesQuery(stranger, "withdraw-request", ""))).Value);
 
         var squad = (await sender.Send(new FindGroupQuery(stranger, "Squad"))).Value;
         Assert.True((await sender.Send(new RequestToJoinGroupCommand(stranger, squad))).IsSuccess);
         Assert.Empty((await sender.Send(new SuggestGroupNamesQuery(stranger, "request-join", ""))).Value);
-        Assert.Equal(["Squad"], (await sender.Send(new SuggestGroupNamesQuery(stranger, "withdraw-request", ""))).Value);
+        Assert.Empty((await sender.Send(new SuggestGroupNamesQuery(stranger, "availability", ""))).Value);
+        Assert.Equal(["Squad"], (await sender.Send(new SuggestGroupNamesQuery(new GroupActor(Guild, Mira, false), "availability", ""))).Value);
         Assert.Equal(["Squad"], (await sender.Send(new SuggestGroupNamesQuery(new GroupActor(Guild, Mira, false), "watch-show", ""))).Value);
         Assert.Equal(["Secret", "Squad"], (await sender.Send(new SuggestGroupNamesQuery(new GroupActor(Guild, Kai, false), "suggest-game", ""))).Value.Order());
     }
@@ -104,7 +104,7 @@ public sealed class DiscordParityTests
         var watch = await interactions.AddModuleAsync<WatchModule>(fixture.Application);
         Assert.Equal(["finish", "next", "show"], watch.SlashCommands.Select(command => command.Name).Order());
         var news = await interactions.AddModuleAsync<GameNewsModule>(fixture.Application);
-        Assert.Contains(news.SlashCommands, command => command.Name == "sources" && command.Parameters.Any(parameter => parameter.Name == "patch-notes"));
+        Assert.Equal(["create", "list", "subscribe", "unsubscribe"], news.SlashCommands.Select(command => command.Name).Order());
         var events = await interactions.AddModuleAsync<EventModule>(fixture.Application);
         Assert.Contains(events.SlashCommands, command => command.Name == "transfer");
         Assert.Contains(events.SlashCommands, command => command.Name == "confirm" && command.Parameters.Any(parameter => parameter.Name == "all-dates"));

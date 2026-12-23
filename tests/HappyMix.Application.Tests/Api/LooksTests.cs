@@ -23,7 +23,7 @@ public sealed class LooksTests
         Assert.Null((await GetAsync<Person[]>(client, "people")).Single(person => person.Id == Member).Looks);
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsJsonAsync(Base + "looks/rentals", new LookInput("frame-gold"), ApiJson.Options)).StatusCode);
         Assert.Equal(HttpStatusCode.UnprocessableEntity, (await client.PostAsJsonAsync(Base + "looks/rentals", new LookInput("frame-fire"), ApiJson.Options)).StatusCode);
-        Assert.Equal(new WornLooks("frame-gold", null, null, null), (await GetAsync<Person[]>(client, "people")).Single(person => person.Id == Member).Looks);
+        Assert.Equal(new WornLooks("frame-gold", null, null, null, null, null), (await GetAsync<Person[]>(client, "people")).Single(person => person.Id == Member).Looks);
 
         var page = await GetAsync<LooksPage>(client, "looks");
         var mine = page.Looks.Single(look => look.Id == "frame-gold").Mine!;

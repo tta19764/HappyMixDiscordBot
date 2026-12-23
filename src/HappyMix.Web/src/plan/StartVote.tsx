@@ -126,7 +126,8 @@ function Form({ open, close, onStarted, forGroup }: StartVoteProps) {
         <Button
           variant="primary"
           className="w-full"
-          disabled={!ready || start.isPending}
+          busy={start.isPending}
+          disabled={!ready}
           onClick={() => start.mutate()}
         >
           {t('Start_Go')}

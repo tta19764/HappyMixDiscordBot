@@ -20,7 +20,7 @@ export function Sample({ id, kind }: { id: string; kind: LookKind }) {
           <Avatar id={session.userId} name={name} url={avatarUrl} className="size-13 text-body" />
         ) : kind === 'badge' ? (
           <BadgeIcon look={id} className="size-9" />
-        ) : kind === 'name' ? (
+        ) : kind === 'name' || kind === 'font' || kind === 'plate' ? (
           <PersonName id={session.userId} className="max-w-full text-heading font-semibold" />
         ) : (
           <Effect look={id} />

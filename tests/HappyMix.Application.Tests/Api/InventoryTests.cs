@@ -69,6 +69,38 @@ public sealed class InventoryTests
     }
 
     [Fact]
+    public async Task ATradeLinkIsSeenOnlyWithTheInventory()
+    {
+        var (fixture, client, store) = await StartAsync();
+        await using var _ = fixture;
+        const string Link = "https://steamcommunity.com/tradeoffer/new/?partner=39734273&token=aB-_1234";
+        Task<HttpStatusCode> SaveAsync(string link) => SendAsync(client, HttpMethod.Put, "inventory/trade-link", new TradeLinkInput(link));
+        async Task<string[]> LinksAsync(HttpClient reader, string query = "") =>
+            [.. (await GetAsync<InventorySummary>(reader, "inventory" + query)).Accounts.Select(account => account.TradeUrl ?? "none")];
+
+        // Not a link, an account that isn't proven, someone else's.
+        foreach (string wrong in new[] { "hello", "https://example.com/tradeoffer/new/?partner=39734273&token=aB", "https://steamcommunity.com/tradeoffer/new/?partner=39734273",
+            Link.Replace("273&", "274&", StringComparison.Ordinal), Link.Replace("partner=3", "partner=4", StringComparison.Ordinal) })
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, await SaveAsync(wrong));
+        Assert.Equal(HttpStatusCode.NoContent, await SaveAsync(" " + Link));
+        Assert.Equal([Link, "none"], await LinksAsync(client));
+
+        // Other changes of the account keep it.
+        var players = fixture.Services.GetRequiredService<IPlayerGameStore>();
+        await players.SaveSteamAsync((await players.GetSteamAsync(Member))! with { TradeToken = null, Label = "Mine" });
+        using var other = await fixture.SignInAsync(Admin);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await SendAsync(other, HttpMethod.Get, $"inventory?member={Member}"));
+        await store.SetSharedAsync(Member, true);
+        Assert.Equal([Link], await LinksAsync(other, $"?member={Member}"));
+
+        // Nobody removes another's.
+        await SendAsync(other, HttpMethod.Delete, $"inventory/trade-link/{Proven}");
+        Assert.Equal([Link, "none"], await LinksAsync(client));
+        Assert.Equal(HttpStatusCode.NoContent, await SendAsync(client, HttpMethod.Delete, $"inventory/trade-link/{Proven}"));
+        Assert.Equal(["none", "none"], await LinksAsync(client));
+    }
+
+    [Fact]
     public async Task TellsWhichItemsBecameMoreOrLessExpensive()
     {
         var (fixture, client, store) = await StartAsync();
@@ -127,6 +159,65 @@ public sealed class InventoryTests
         var hero = Assert.Single((await GetAsync<ItemPage>(client, "inventory/items?game=dota2")).Facets.Single(facet => facet.Category == "Hero").Values);
         Assert.Equal((4m, true), (hero.Total, hero.ImageUrl!.EndsWith("/heroes/axe.png", StringComparison.Ordinal)));
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "inventory/items?page=0")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Cs2ItemsCanBeShownAtCsFloatsPrices()
+    {
+        var (fixture, client, store) = await StartAsync();
+        await using var _ = fixture;
+        const string Path = "inventory/items?game=cs2&prices=csFloat";
+        // CSFloat didn't answer: Steam's prices, and it says so.
+        var missing = await GetAsync<ItemPage>(client, Path);
+        Assert.Equal((PriceSource.Steam, null, 20m), (missing.Prices, missing.PricesAt, missing.Total));
+
+        var at = DateTimeOffset.UtcNow;
+        fixture.CsFloat.List = new CsFloatPriceList(new Dictionary<string, decimal> { [Case] = 3m, [Medal] = 9m }, at);
+        var page = await GetAsync<ItemPage>(client, Path);
+        Assert.Equal((PriceSource.CsFloat, at, 15m), (page.Prices, page.PricesAt, page.Total));
+        // The rifle isn't on CSFloat, and the medal can't be sold.
+        Assert.Equal([(Case, 3m), (Rifle, null), (Medal, (decimal?)null)], page.Items.Select(item => (item.MarketName, item.Price)));
+        Assert.StartsWith("https://csfloat.com/search?", page.Items[0].Url, StringComparison.Ordinal);
+        Assert.All(page.Items, item => Assert.Null(item.Exact));
+
+        // Copies with a float or something attached are priced one by one.
+        var (sticker, charm) = (new ItemExtra(ExtraKind.Sticker, "Sticker | Crown (Foil)", 0, null), new ItemExtra(ExtraKind.Charm, "Charm | Lil' Ava", 0, null));
+        ItemPiece[] rifles = [new("1", Rifle, 0.16, 7, [sticker, sticker with { Scraped = 0.25 }, sticker with { Scraped = 0.6 }, charm]) { Certificate = "AB" }, new("2", Rifle, 0.3, 8, [sticker with { MarketName = "Sticker | Rare" }])];
+        await store.SaveScanAsync(new InventoryScan(Proven, InventoryGame.Cs2, InventoryStatus.Ok, at, 7),
+            [new(Proven, InventoryGame.Cs2, Rifle, Rifle, "icon", 2, true) { Pieces = rifles }, new(Proven, InventoryGame.Cs2, Case, Case, "icon", 5, true)]);
+        fixture.CsFloat.List = new CsFloatPriceList(new Dictionary<string, decimal> { [Case] = 3m, [Rifle] = 20m, [sticker.MarketName] = 100m, [charm.MarketName] = 4m }, at);
+        page = await GetAsync<ItemPage>(client, Path + "&sort=price");
+        // Each at the lowest price of its kind; what is attached has its own price.
+        Assert.Equal([20m, 20m, 3m], page.Items.Select(item => item.Price));
+        Assert.Equal((55m, 7), (page.Total, page.Pieces));
+        var exact = page.Items.Single(item => item.Exact?.Id == "1").Exact!;
+        Assert.Equal((0.16, 7, 20m, null, "steam://run/730//+csgo_econ_action_preview%20AB"), (exact.Wear, exact.Pattern, exact.Lowest, exact.ByFloat, exact.InspectUrl));
+        Assert.Equal([("Crown (Foil)", 100m, 0), ("Crown (Foil)", 100m, 25), ("Crown (Foil)", 100m, 60), ("Lil' Ava", 4m, 0)],
+            exact.Attached.Select(item => (item.Name, item.Price, item.Scraped)));
+
+        // With Steam's prices the copies stay together, each with its float and stickers but no CSFloat prices.
+        var steam = (await GetAsync<ItemPage>(client, "inventory/items?game=cs2")).Items.Single(item => item.MarketName == Rifle);
+        Assert.Equal((2, 20m, null), (steam.Count, steam.Total, steam.Exact));
+        Assert.Equal([("1", 0.16, 4, null), ("2", 0.3, 1, null)], steam.Copies.Select(copy => (copy.Id, copy.Wear, copy.Attached.Count, copy.Lowest)));
+        Assert.All(steam.Copies.SelectMany(copy => copy.Attached), item => Assert.Null(item.Price));
+        // No viewer without its key.
+        Assert.All(steam.Copies, copy => Assert.Null(copy.ViewerUrl));
+
+        // Once CSFloat was asked: the cheapest listing with a float as good. Nobody sells one as good as the second.
+        await store.SaveFloatPriceAsync(new FloatPrice(Rifle, 0.16, 33.5m, "77", at));
+        await store.SaveFloatPriceAsync(new FloatPrice(Rifle, 0.3, null, null, at));
+        // Prices from before the key was taken away aren't renewed, so they aren't shown.
+        Assert.False((await GetAsync<InventorySummary>(client, "inventory")).FloatPrices);
+        Assert.All((await GetAsync<ItemPage>(client, Path)).Items, item => Assert.Null(item.Exact?.ByFloat));
+        fixture.Listings.Enabled = true;
+        Assert.True((await GetAsync<InventorySummary>(client, "inventory")).FloatPrices);
+        page = await GetAsync<ItemPage>(client, Path + "&sort=price");
+        Assert.Equal([("1", 33.5m, 33.5m, "https://csfloat.com/item/77"), ("2", 20m, null, null)],
+            page.Items.Take(2).Select(item => (item.Exact!.Id, item.Price, item.Exact.ByFloat!.Price, item.Exact.ByFloat.Url)));
+        Assert.Null(page.Items[1].Exact!.Attached.Single().Price);
+        // Other lists keep Steam's prices.
+        Assert.Equal((PriceSource.Steam, 4m), (await GetAsync<ItemPage>(client, "inventory/items?game=dota2&prices=csFloat")) is var dota ? (dota.Prices, dota.Total) : default);
+        Assert.Equal(20m, (await GetAsync<ItemPage>(client, "inventory/items?game=cs2")).Total);
     }
 
     [Fact]

@@ -54,6 +54,12 @@ internal sealed class SqlitePlayerGameStore(IDbContextFactory<HappyMixDbContext>
             """);
     }
 
+    public async Task SetTradeTokenAsync(ulong userId, string steamId, string? token)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE SteamAccounts SET TradeToken = {token} WHERE UserId = {Id(userId)} AND SteamId = {steamId}");
+    }
+
     public async Task<SteamAccount?> FindSteamOwnerAsync(string steamId)
     {
         await using var db = await factory.CreateDbContextAsync();
@@ -147,13 +153,13 @@ internal sealed class SqlitePlayerGameStore(IDbContextFactory<HappyMixDbContext>
     {
         IsMain = row.IsMain != 0,
         ShowStats = row.ShowStats != 0,
-        Label = row.Label
+        Label = row.Label, TradeToken = row.TradeToken
     };
 
     private static PlayerGame ToGame(GameRow row) => new(Parse(row.UserId), row.GameKey, row.Name, row.Provider, row.ExternalId,
         (GamePreference)row.Preference, row.FromSteam != 0, row.PlaytimeMinutes, row.RecentMinutes, DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
 
-    private sealed record SteamRow(string UserId, string SteamId, long Verified, long LinkedUtc, long? ImportedUtc, long IsMain, long ShowStats, string? Label);
+    private sealed record SteamRow(string UserId, string SteamId, long Verified, long LinkedUtc, long? ImportedUtc, long IsMain, long ShowStats, string? Label, string? TradeToken);
 
     private sealed record GameRow(string UserId, string GameKey, string Name, string? Provider, string? ExternalId, long Preference,
         long FromSteam, int? PlaytimeMinutes, int? RecentMinutes, long UpdatedUtc);

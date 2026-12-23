@@ -4,6 +4,7 @@ import { Avatar } from '@/components/Avatar';
 import { Bar, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { Empty, Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { useShareInventory } from './Overview';
@@ -23,7 +24,7 @@ export function BoardTab() {
           {!shares && (
             <Card className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
               <p className="min-w-0 flex-1 basis-72 text-text-muted">{t('Inv_BoardJoin')}</p>
-              <Button disabled={share.isPending} onClick={() => share.mutate(true)} className="max-md:w-full">
+              <Button busy={share.isPending} onClick={() => share.mutate(true)} className="max-md:w-full">
                 {t('Inv_ShareMine')}
               </Button>
             </Card>
@@ -55,10 +56,9 @@ export function BoardTab() {
                       <Avatar id={userId} name={name} url={avatarUrl} />
                       <span className="min-w-0 flex-1 space-y-1.5">
                         <span className="flex items-baseline gap-3">
-                          <span className="min-w-0 flex-1 truncate font-medium">
-                            {name}
-                            {me && <span className="text-text-subtle"> ({t('Plan_You')})</span>}
-                          </span>
+                          <PersonName id={userId} className="flex-1 font-medium">
+                            {me && <span className="text-text-subtle">({t('Plan_You')})</span>}
+                          </PersonName>
                           <b className="font-semibold tabular-nums">{money.sum(total)}</b>
                         </span>
                         <Bar value={total / Math.max(1, people[0]?.total ?? 1)} tone={me ? 'info' : 'plain'} />

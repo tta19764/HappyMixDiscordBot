@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Calendar_NoName" xml:space="preserve"><value>Введіть назву свята.</value></data>
+  <data name="Calendar_BadDate" xml:space="preserve"><value>Такої дати немає.</value></data>
+  <data name="Calendar_BadRange" xml:space="preserve"><value>Перевірте дати: останній день не може бути раніше за перший, а відпустка триває щонайбільше рік.</value></data>
+  <data name="Calendar_TooMany" xml:space="preserve"><value>Їх уже забагато. Спершу видаліть якусь.</value></data>
+  <data name="Calendar_Gone" xml:space="preserve"><value>Цього вже немає в календарі.</value></data>
+  <data name="Calendar_NotYours" xml:space="preserve"><value>Це може зробити лише той, хто це додав.</value></data>
+</root>

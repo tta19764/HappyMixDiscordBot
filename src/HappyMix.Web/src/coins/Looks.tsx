@@ -230,7 +230,8 @@ function PickedAll({
         </div>
         <Button
           variant={allOn ? undefined : 'primary'}
-          disabled={wear.isPending || early || (price > 0 && missing > 0)}
+          busy={wear.isPending}
+          disabled={early || (price > 0 && missing > 0)}
           onClick={() => wear.mutate()}
         >
           {allOn
@@ -313,7 +314,7 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
         {mine ? (
           <Button
             variant={mine.worn ? undefined : 'primary'}
-            disabled={change.isPending}
+            busy={change.isPending}
             onClick={() => change.mutate({ worn: !mine.worn })}
           >
             {t(mine.worn ? 'Looks_TakeOff' : 'Looks_PutOn')}
@@ -321,7 +322,7 @@ function Picked({ look, balance, close }: { look: LookTile; balance: number; clo
         ) : earned ? (
           <Badge>{t('Looks_NotYet')}</Badge>
         ) : (
-          <Button variant="primary" disabled={rent.isPending || missing > 0} onClick={() => rent.mutate()}>
+          <Button variant="primary" busy={rent.isPending} disabled={missing > 0} onClick={() => rent.mutate()}>
             {price > 0 ? t('Looks_Rent', t.count('Coins', price)) : t('Looks_TakeFree')}
           </Button>
         )}

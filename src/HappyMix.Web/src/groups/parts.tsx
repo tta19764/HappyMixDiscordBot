@@ -108,7 +108,8 @@ export function Confirm({
       footer={
         <div className="flex gap-2">
           <Button
-            disabled={busy || !ready}
+            busy={busy}
+            disabled={!ready}
             onClick={onConfirm}
             className="flex-1 border-danger-line bg-danger-tint text-danger hover:border-danger"
           >

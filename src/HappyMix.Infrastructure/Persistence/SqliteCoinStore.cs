@@ -25,13 +25,13 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId, AppealDays, AppealVoteHours, Odds, MaxBookmakerBet)
+            INSERT INTO CoinSettings (GuildId, Enabled, VoicePerHour, PerMessage, MessagesPerDay, PenaltyChannelId, AppealDays, AppealVoteHours, Odds, MaxBookmakerBet, WeeklyTitle)
             VALUES ({Id(settings.GuildId)}, {(settings.Enabled ? 1 : 0)}, {settings.VoicePerHour}, {settings.PerMessage}, {settings.MessagesPerDay}, {Id(settings.PenaltyChannelId)},
-                {settings.AppealDays}, {settings.AppealVoteHours}, {settings.Odds}, {settings.MaxBookmakerBet})
+                {settings.AppealDays}, {settings.AppealVoteHours}, {settings.Odds}, {settings.MaxBookmakerBet}, {settings.WeeklyTitle})
             ON CONFLICT (GuildId) DO UPDATE SET Enabled = excluded.Enabled, VoicePerHour = excluded.VoicePerHour, PerMessage = excluded.PerMessage,
                 MessagesPerDay = excluded.MessagesPerDay, PenaltyChannelId = excluded.PenaltyChannelId,
                 AppealDays = excluded.AppealDays, AppealVoteHours = excluded.AppealVoteHours,
-                Odds = excluded.Odds, MaxBookmakerBet = excluded.MaxBookmakerBet
+                Odds = excluded.Odds, MaxBookmakerBet = excluded.MaxBookmakerBet, WeeklyTitle = excluded.WeeklyTitle
             """, cancellationToken);
     }
 
@@ -80,7 +80,7 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
         long from = since.ToUnixTimeSeconds();
         return (await db.Database.SqlQuery<TotalRow>($"""
                 SELECT UserId, SUM(Amount) AS Balance,
-                       SUM(CASE WHEN AtUtc >= {from} AND Amount > 0 AND Kind IN ('activity', 'bet-win') THEN Amount ELSE 0 END) AS Earned
+                       SUM(CASE WHEN AtUtc >= {from} AND Amount > 0 AND Kind IN ('activity', 'title', 'bet-win') THEN Amount ELSE 0 END) AS Earned
                 FROM CoinLedger WHERE GuildId = {guild} GROUP BY UserId
                 """).ToListAsync(cancellationToken))
             .Select(row => new CoinTotal(Parse(row.UserId), row.Balance, row.Earned)).ToArray();
@@ -297,12 +297,20 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
             $"UPDATE CoinBets SET BeginUtc = {begin.ToUnixTimeSeconds()} WHERE Game = {game} AND MatchId = {matchId} AND SettledUtc IS NULL", cancellationToken);
     }
 
+    public async Task<bool> SetBetPaysAsync(long betId, decimal pays, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return await db.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE CoinBets SET PaysHundredths = {(long)(pays * 100)} WHERE Id = {betId} AND PaysHundredths IS NULL AND SettledUtc IS NULL", cancellationToken) > 0;
+    }
+
     private static async Task<long> BalanceAsync(HappyMixDbContext db, string guild, string user, CancellationToken cancellationToken) =>
         (await db.Database.SqlQuery<long>($"SELECT COALESCE(SUM(Amount), 0) AS Value FROM CoinLedger WHERE GuildId = {guild} AND UserId = {user}")
             .ToListAsync(cancellationToken)).Single();
 
     private static CoinSettings Settings(SettingsRow row) => new(Parse(row.GuildId), row.Enabled != 0, (int)row.VoicePerHour, (int)row.PerMessage,
-        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId), (int)row.AppealDays, (int)row.AppealVoteHours, row.Odds, (int)row.MaxBookmakerBet);
+        (int)row.MessagesPerDay, Parse(row.PenaltyChannelId), (int)row.AppealDays, (int)row.AppealVoteHours, row.Odds, (int)row.MaxBookmakerBet,
+        (int)row.WeeklyTitle);
 
     private static string Id(ulong id) => id.ToString(CultureInfo.InvariantCulture);
 
@@ -311,7 +319,7 @@ internal sealed class SqliteCoinStore(IDbContextFactory<HappyMixDbContext> facto
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     private sealed record SettingsRow(string GuildId, long Enabled, long VoicePerHour, long PerMessage, long MessagesPerDay, string PenaltyChannelId,
-        long AppealDays, long AppealVoteHours, string Odds, long MaxBookmakerBet);
+        long AppealDays, long AppealVoteHours, string Odds, long MaxBookmakerBet, long WeeklyTitle);
 
     private sealed record WonRow(string UserId, long Won);
 

@@ -207,7 +207,8 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
                   type="submit"
                   variant="primary"
                   className="flex-1"
-                  disabled={!draft.name.trim() || few || save.isPending}
+                  busy={save.isPending}
+                  disabled={!draft.name.trim() || few}
                 >
                   {t('Plan_Save')}
                 </Button>

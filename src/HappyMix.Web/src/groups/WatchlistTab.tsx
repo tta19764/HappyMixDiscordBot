@@ -215,7 +215,7 @@ function Title({
       {canManage && step && (
         <Button
           className="mt-4 w-full"
-          disabled={update.isPending}
+          busy={update.isPending}
           onClick={() =>
             update.mutate(step === 'start' ? { ...unchanged, status: 'watching' } : { ...unchanged, next: true })
           }
@@ -380,10 +380,10 @@ function EditForm({ group, title, close }: { group: Pick<Group, 'id'>; title: Wa
         </div>
       )}
       <div className="flex gap-2 border-t border-border pt-4">
-        <Button type="submit" variant="primary" className="flex-1" disabled={save.isPending}>
+        <Button type="submit" variant="primary" className="flex-1" busy={save.isPending}>
           {t('Plan_Save')}
         </Button>
-        <Button className="text-danger" disabled={remove.isPending} onClick={() => remove.mutate()}>
+        <Button className="text-danger" busy={remove.isPending} onClick={() => remove.mutate()}>
           {t('Watch_Remove')}
         </Button>
       </div>
@@ -465,18 +465,14 @@ function AddTitle({
             <span className="min-w-0 flex-1 font-medium wrap-anywhere">
               {item.title} {item.year && <span className="text-text-subtle">{item.year}</span>}
             </span>
-            <Button
-              aria-label={`${t('Grp_Add')}: ${item.title}`}
-              disabled={add.isPending}
-              onClick={() => add.mutate(item)}
-            >
+            <Button aria-label={`${t('Grp_Add')}: ${item.title}`} busy={add.isPending} onClick={() => add.mutate(item)}>
               {t('Grp_Add')}
             </Button>
           </li>
         ))}
       </ul>
       {search && (
-        <Button className="mt-3 w-full" disabled={add.isPending} onClick={() => add.mutate({ title: search })}>
+        <Button className="mt-3 w-full" busy={add.isPending} onClick={() => add.mutate({ title: search })}>
           <Icon name="plus" />
           <span className="truncate">{isLink ? t('Watch_AddLink') : t('Grp_AddAs', search)}</span>
         </Button>

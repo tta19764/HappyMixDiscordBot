@@ -13,7 +13,8 @@ public sealed record ServerGame(string Game, long Seconds, IReadOnlyList<ulong> 
 public sealed record GamePlayed(string Game, long Seconds, int Sources, DateOnly LastDay);
 
 /// <summary>A weekly title: the week's leader in one leaderboard category (<see cref="Kind"/>), with the winning value as text.</summary>
-public sealed record MemberTitle(ulong GuildId, ulong UserId, string Kind, DateOnly WeekStart, string Value, DateTimeOffset At);
+/// <param name="Coins">What it pays when it is given; not filled in for titles read later.</param>
+public sealed record MemberTitle(ulong GuildId, ulong UserId, string Kind, DateOnly WeekStart, string Value, DateTimeOffset At, long Coins = 0);
 
 /// <summary>Game time per member and day (kept for good, unlike play sessions) and the weekly titles each server awarded.</summary>
 public interface ILeaderboardStore
@@ -33,7 +34,7 @@ public interface ILeaderboardStore
     /// <summary>Total game time of these members from the UTC day <paramref name="from"/> on (all of it when null).</summary>
     Task<IReadOnlyList<GameTime>> GameTimeAsync(IReadOnlyCollection<ulong> userIds, DateOnly? from, CancellationToken cancellationToken = default);
 
-    /// <summary>Saves a title; false when the server already gave this kind of title for that week.</summary>
+    /// <summary>Saves a title and pays its coins, both or neither; false when the server already gave this kind of title for that week.</summary>
     Task<bool> AwardAsync(MemberTitle title, CancellationToken cancellationToken = default);
 
     /// <summary>A server's titles, newest first; only one member's when <paramref name="userId"/> is set.</summary>

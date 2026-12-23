@@ -9,6 +9,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card } from '@/components/ui';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { PeoplePicker } from '@/plan/PeoplePicker';
 import { Empty, Field, inputClass, Loaded, useChange } from '@/plan/parts';
@@ -57,7 +58,7 @@ export function Penalties() {
                         <Avatar id={line.userId} name={name} url={avatarUrl} className="size-9" />
                       </PersonButton>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{name}</span>
+                        <PersonName id={line.userId} className="font-medium" />
                         <span className="block text-small wrap-anywhere text-text-subtle">
                           {[line.note, line.by && t('Coin_By', person(line.by).name), format.ago(line.at)]
                             .filter(Boolean)
@@ -128,7 +129,8 @@ function PenaltySheet({ close }: { close: () => void }) {
             form="penalty"
             variant="primary"
             className="min-w-0 flex-1"
-            disabled={!ready || give.isPending}
+            busy={give.isPending}
+            disabled={!ready}
           >
             <span className="truncate">
               {userId ? t('Coin_PenaltyTake', person(userId).name) : t('Coin_PenaltyPick')}

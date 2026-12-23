@@ -117,7 +117,7 @@ public sealed class SoundpadModule(ISender sender, IOptions<CommunityDefaults> c
         var voice = data.Voice;
         string status = !data.Settings.Enabled ? Text("Soundpad_Off")
             : voice.ChannelId is null ? Text("Soundpad_BotAway")
-            : Text("Soundpad_BotIn", voice.ChannelName ?? "?") + (voice.Playing is { } playing ? " · " + Text("Soundpad_Playing", playing) : "");
+            : Text("Soundpad_BotIn", voice.ChannelName ?? "?") + (voice.Playing?.Name is { } playing ? " · " + Text("Soundpad_Playing", playing) : "");
         var embed = new EmbedBuilder()
             .WithTitle(Text("Soundpad_Title"))
             .WithColor(voice.ChannelId is null ? new Color(0x9aa1c4) : new Color(0x72ddb4))

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { useWorn } from './worn';
 
@@ -38,11 +38,30 @@ export function Effect({ look }: { look: string }) {
   );
 }
 
-/** A mini profile or the top of a profile: the effect someone rented is behind it, and what they wear always moves. */
+/** The effect someone wears, behind the content of a card that is `relative isolate`. It is drawn only while on the screen. */
+export function CardEffect({ id }: { id: string }) {
+  const effect = useWorn(id)?.effect;
+  const place = useRef<HTMLSpanElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!effect || !place.current) return;
+    const watcher = new IntersectionObserver(([entry]) => setSeen(entry?.isIntersecting ?? false));
+    watcher.observe(place.current);
+    return () => watcher.disconnect();
+  }, [effect]);
+  if (!effect) return null;
+  return (
+    <span ref={place} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 rounded-[inherit]">
+      {seen && <Effect look={effect} />}
+    </span>
+  );
+}
+
+/** A mini profile or the top of a profile, with the effect someone wears behind it. */
 export function Dressed({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   const effect = useWorn(id)?.effect;
   return (
-    <div className={cn('looks-live relative isolate', className)}>
+    <div className={cn('relative isolate', className)}>
       {effect && <Effect look={effect} />}
       {children}
     </div>
