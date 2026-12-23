@@ -67,7 +67,7 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
         string question = poll.Question.Length > 120 ? poll.Question[..117] + "…" : poll.Question;
         if (poll.Everyone && poll.GroupId is null)
         {
-            await notices.AddAsync(guildId, NoticeAudience.Everyone, kind, [question], url, $"{kind}:{poll.Id}", cancellationToken);
+            await notices.AddAsync(guildId, NoticeAudience.Everyone, kind, [question], url, $"{kind}:{poll.Id}", true, poll.CreatorId, cancellationToken);
             return;
         }
         IEnumerable<ulong> members = poll.Audience;
@@ -106,7 +106,7 @@ internal sealed class NoticingEventNotifier(DiscordEventNotifier inner, Dashboar
             };
             string date = item.Occurrence.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
             await notices.AddAsync(item.Event.GuildId, item.UserId, kind, [item.Event.Title, date], $"/events/{item.Event.GuildId}/{item.Event.Id}",
-                $"{kind}:{item.Event.Id}:{item.Occurrence.Date:yyyyMMdd}:{item.UserId}", cancellationToken);
+                $"{kind}:{item.Event.Id}:{item.Occurrence.Date:yyyyMMdd}:{item.UserId}", wanted, null, cancellationToken);
             hub.Refresh(item.Event.GuildId, "events");
         }
         return outcome;
@@ -118,11 +118,12 @@ internal sealed class NoticingGroupNotifier(DiscordGroupNotifier inner, Dashboar
 {
     public async Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken)
     {
-        if (notice.Kind != GroupNoticeKind.JoinRequested
-            || (await sender.Send(new GetGroupMessageChoicesQuery(notice.GuildId, notice.GroupId, notice.RecipientId), cancellationToken)).Value.JoinRequests)
+        bool wanted = notice.Kind != GroupNoticeKind.JoinRequested
+            || (await sender.Send(new GetGroupMessageChoicesQuery(notice.GuildId, notice.GroupId, notice.RecipientId), cancellationToken)).Value.JoinRequests;
+        if (wanted)
             await inner.NotifyAsync(notice, cancellationToken);
         string actor = discord.GetGuild(notice.GuildId)?.GetUser(notice.ActorId)?.DisplayName ?? "—";
         await notices.AddAsync(notice.GuildId, notice.RecipientId, "Group" + notice.Kind, [notice.GroupName, actor, notice.Detail ?? ""],
-            $"/groups/{notice.GuildId}/{notice.GroupId}", null, cancellationToken);
+            $"/groups/{notice.GuildId}/{notice.GroupId}", null, wanted, null, cancellationToken);
     }
 }

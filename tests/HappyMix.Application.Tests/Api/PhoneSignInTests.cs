@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using HappyMix.Api;
 using HappyMix.Application.Abstractions;
+using HappyMix.Application.Abstractions.Notifications;
 using HappyMix.Application.Abstractions.Profiles;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.DependencyInjection;
@@ -42,6 +43,41 @@ public sealed class PhoneSignInTests
 
         Assert.Equal(HttpStatusCode.NoContent, (await phone.DeleteAsync(SignIn)).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await phone.GetAsync("/api/v1/session")).StatusCode);
+    }
+
+    [Fact]
+    public async Task NotificationsBelongToTheSignInAndEndWithIt()
+    {
+        const string push = "/api/v1/phone/push";
+        await using var fixture = await CreateAsync();
+        var store = fixture.Services.GetRequiredService<IPhonePushStore>();
+        async Task<bool> OnAsync(HttpClient client) => (await client.GetFromJsonAsync<JsonElement>(push)).GetProperty("on").GetBoolean();
+        async Task<IEnumerable<string>> PhonesAsync() => (await store.ListAsync(null, DateTimeOffset.UnixEpoch)).Select(phone => $"{phone.UserId} {phone.Address} {phone.Language}");
+
+        var phone = await PhoneAsync(fixture, Member);
+        Assert.False(await OnAsync(phone));
+        Assert.Equal(HttpStatusCode.NoContent, (await phone.PutAsJsonAsync(push, new { address = "old", language = "en" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await phone.PutAsJsonAsync(push, new { address = "phone", language = "uk" })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await phone.PutAsJsonAsync(push, new { address = "phone", language = "xx" })).StatusCode);
+        Assert.True(await OnAsync(phone));
+        Assert.Equal([$"{Member} phone uk"], await PhonesAsync());
+
+        // Someone else signs in on the same phone.
+        var next = await PhoneAsync(fixture, Admin);
+        await next.PutAsJsonAsync(push, new { address = "phone", language = "en" });
+        Assert.Equal([$"{Admin} phone en"], await PhonesAsync());
+        Assert.Empty(await store.ListAsync(Member, DateTimeOffset.UnixEpoch));
+        Assert.Empty(await store.ListAsync(null, DateTimeOffset.UtcNow.AddDays(1)));
+
+        await next.DeleteAsync(push);
+        Assert.False(await OnAsync(next));
+        await next.PutAsJsonAsync(push, new { address = "phone", language = "en" });
+        await next.DeleteAsync(SignIn);
+        Assert.Empty(await PhonesAsync());
+
+        // A browser has no phone.
+        var browser = await fixture.SignInAsync(Member);
+        Assert.Equal(HttpStatusCode.BadRequest, (await browser.PutAsJsonAsync(push, new { address = "phone", language = "en" })).StatusCode);
     }
 
     [Fact]

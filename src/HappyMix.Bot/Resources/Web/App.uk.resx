@@ -3726,4 +3726,11 @@
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раніше</value></data>
 <data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Почати на сайті</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>
+<data name="App_Mobile_Push" xml:space="preserve"><value>Сповіщення на цьому телефоні</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>Події, голосування, групи й посилки. Поки ввімкнено «Не турбувати», нічого не надходить.</value></data>
+<data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android не дозволяє HappyMix показувати сповіщення. Дозвольте їх у налаштуваннях телефону.</value></data>
+<data name="App_Mobile_PushFailed" xml:space="preserve"><value>Не вдалося ввімкнути сповіщення. Спробуйте ще раз.</value></data>
+<data name="App_Mobile_PushKinds" xml:space="preserve"><value>Вибрати, що показувати</value></data>
+<data name="App_Mobile_PushVotes" xml:space="preserve"><value>Голосування</value></data>
+<data name="App_Mobile_PushOther" xml:space="preserve"><value>Інше</value></data>
 </root>

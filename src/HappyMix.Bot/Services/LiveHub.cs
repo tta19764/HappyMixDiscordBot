@@ -109,16 +109,24 @@ public sealed class LiveHub(TimeProvider? clock = null)
     }
 }
 
-/// <summary>Adds a notice to the dashboard's bell and tells open tabs about it. Best effort: a failure is logged, never thrown.</summary>
-public sealed partial class DashboardNotices(IDashboardNoticeStore store, LiveHub hub, TimeProvider clock, ILogger<DashboardNotices> logger)
+/// <summary>Adds a notice to the dashboard's bell and tells open tabs and phones about it. Best effort: a failure is logged, never thrown.</summary>
+public sealed partial class DashboardNotices(IDashboardNoticeStore store, LiveHub hub, IPhonePushes phones, TimeProvider clock, ILogger<DashboardNotices> logger)
 {
-    public async Task AddAsync(ulong guildId, ulong audience, string kind, IReadOnlyList<string> args, string? url, string? key = null,
-        CancellationToken cancellationToken = default)
+    public Task AddAsync(ulong guildId, ulong audience, string kind, IReadOnlyList<string> args, string? url, string? key = null,
+        CancellationToken cancellationToken = default) => AddAsync(guildId, audience, kind, args, url, key, true, null, cancellationToken);
+
+    /// <param name="push">False for what the person doesn't want to be told about: it is only in the bell.</param>
+    /// <param name="by">Whoever did it; their phone stays silent.</param>
+    public async Task AddAsync(ulong guildId, ulong audience, string kind, IReadOnlyList<string> args, string? url, string? key, bool push, ulong? by,
+        CancellationToken cancellationToken)
     {
         try
         {
-            if (await store.AddAsync(guildId, audience, kind, args, url, clock.GetUtcNow(), key, cancellationToken) > 0)
-                hub.Notify(guildId, audience);
+            if (await store.AddAsync(guildId, audience, kind, args, url, clock.GetUtcNow(), key, cancellationToken) == 0)
+                return;
+            hub.Notify(guildId, audience);
+            if (push)
+                phones.Send(new PhonePush(guildId, audience, kind, args, url, by));
         }
         catch (Exception error) when (error is InvalidOperationException or Microsoft.Data.Sqlite.SqliteException or OperationCanceledException)
         {

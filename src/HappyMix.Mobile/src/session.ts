@@ -133,10 +133,17 @@ async function exchange(code: string, state: string) {
   }
 }
 
+const forgetting: (() => Promise<unknown>)[] = [];
+/** Something else that has to go from the phone when the person signs out. */
+export const onForget = (action: () => Promise<unknown>) => {
+  forgetting.push(action);
+};
+
 async function forget() {
   connect(settings.site, '');
   update({ status: 'out', serverId: null });
-  await Promise.all([storage.remove('token'), storage.remove('server')]);
+  await Promise.all(['token', 'server', 'push'].map((key) => storage.remove(key)));
+  await Promise.all(forgetting.map((action) => action().catch(() => undefined)));
 }
 onSignedOut(() => void forget());
 

@@ -15,6 +15,13 @@ export const serversQuery = queryOptions({
   staleTime: 300 * seconds,
 });
 
+/** Whether HappyMix can send notifications, and whether this phone gets them. */
+export const pushQuery = queryOptions({
+  queryKey: ['push'],
+  queryFn: async () => (await api.getPhonePush({ throwOnError: true })).data,
+  staleTime: Number.POSITIVE_INFINITY,
+});
+
 /** The same keys as on the site, because live messages name parts by them (topics.ts). */
 export const serverQueries = (guildId: string) => {
   const path = { guildId };

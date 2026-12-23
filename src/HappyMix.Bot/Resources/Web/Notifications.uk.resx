@@ -21,6 +21,7 @@
 <data name="Notice_EventInvite" xml:space="preserve"><value>Вас запрошено на {0}, {1}</value></data>
 <data name="Notice_EventConfirmed" xml:space="preserve"><value>{0}, {1} — підтверджено</value></data>
 <data name="Notice_EventCanceled" xml:space="preserve"><value>{0}, {1} — скасовано</value></data>
+<data name="Notice_EventReminder"><value>{0} починається за {1} хв</value></data>
 <data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} просить приєднатися до {0}</value></data>
 <data name="Notice_GroupJoinApproved" xml:space="preserve"><value>Тепер ви в групі {0}</value></data>
 <data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Ваш запит до групи {0} відхилено</value></data>

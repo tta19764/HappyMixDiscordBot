@@ -97,6 +97,11 @@ public static class DependencyInjection
         services.AddSingleton<IGuildMemberGateway, DiscordGuildMemberGateway>();
         services.AddSingleton<LiveHub>();
         services.AddSingleton<DashboardNotices>();
+        services.AddHttpClient(FirebaseMessaging.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.AddSingleton<FirebaseMessaging>();
+        services.AddSingleton<PhonePushes>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IPhonePushes>(provider => provider.GetRequiredService<PhonePushes>());
+        services.AddHostedService(provider => provider.GetRequiredService<PhonePushes>());
         services.AddSingleton<CoinRoles>();
         services.AddTransient(typeof(MediatR.IPipelineBehavior<,>), typeof(LiveNoticeBehavior<,>));
         services.AddSingleton<DiscordEventNotifier>();

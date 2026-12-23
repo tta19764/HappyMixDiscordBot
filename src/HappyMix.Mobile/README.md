@@ -26,6 +26,21 @@ The workflow "Android app" builds one as the artifact `happymix-android`, with t
 as the site. It is signed with Expo's public test key. Make a key of your own before giving the app to members: Android
 installs updates only when they are signed with the same key, and anyone can sign with the test one.
 
+## Notifications
+
+The bot sends what goes into the bell to phones too (`PhonePushes`), and reminders of events to those who asked for them.
+Nothing is sent during do-not-disturb. The words go through Google's Firebase, which has no other way around it. Each kind
+has an Android category (`src/push.ts`), which people switch in the phone's settings. Without the two files below everything
+else works, and the app doesn't offer notifications.
+
+1. Make a project at https://console.firebase.google.com (free; Analytics isn't needed) and add an Android app with the
+   package name `app.happymix.mobile`. Download `google-services.json`.
+2. Save its text as the repository variable `GOOGLE_SERVICES_JSON` (Settings > Secrets and variables > Actions > Variables)
+   and build the APK again. For a build on your own computer put the file into this folder; git ignores it.
+3. In Firebase: Project settings > Service accounts > Generate new private key. This file is a secret. Put it on the bot's
+   server in base64 as `Firebase__ServiceAccount` and delete the file. In PowerShell:
+   `[Convert]::ToBase64String([IO.File]::ReadAllBytes("path-to-the-key.json")) | Set-Clipboard`
+
 ## Sign-in
 
 1. The app makes up a secret and opens `/phone/sign-in` in the browser with the secret's hash.

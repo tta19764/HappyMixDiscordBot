@@ -1,11 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { View } from 'react-native';
+import { usePush } from '../../src/push';
 import { serverQueries, serversQuery, sessionQuery } from '../../src/queries';
 import { ServerProvider, useText } from '../../src/server';
 import { signOut, useSettings } from '../../src/session';
 import { useColors } from '../../src/theme';
 import { Button, Empty, Loaded, Screen } from '../../src/ui';
+
+function Push() {
+  usePush();
+  return null;
+}
 
 /** Everything of the server used last; the first one for someone new. */
 export default function ServerLayout() {
@@ -19,6 +25,7 @@ export default function ServerLayout() {
   if (session.data && details.data)
     return (
       <ServerProvider key={details.data.id} server={details.data} session={session.data}>
+        <Push />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
       </ServerProvider>
     );

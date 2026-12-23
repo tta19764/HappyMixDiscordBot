@@ -3726,4 +3726,11 @@
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раньше</value></data>
 <data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Начать на сайте</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Часы</value></data>
+<data name="App_Mobile_Push" xml:space="preserve"><value>Уведомления на этом телефоне</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>События, голосования, группы и посылки. Пока включён режим «Не беспокоить», ничего не приходит.</value></data>
+<data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android не разрешает HappyMix показывать уведомления. Разрешите их в настройках телефона.</value></data>
+<data name="App_Mobile_PushFailed" xml:space="preserve"><value>Не удалось включить уведомления. Попробуйте ещё раз.</value></data>
+<data name="App_Mobile_PushKinds" xml:space="preserve"><value>Выбрать, что показывать</value></data>
+<data name="App_Mobile_PushVotes" xml:space="preserve"><value>Голосования</value></data>
+<data name="App_Mobile_PushOther" xml:space="preserve"><value>Другое</value></data>
 </root>

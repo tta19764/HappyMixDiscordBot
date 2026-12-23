@@ -30,6 +30,12 @@ jobs:
           cache: npm
           cache-dependency-path: src/HappyMix.Mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
+      # Firebase's file for the app, which notifications need. Not a secret: every APK has these values inside.
+      - name: Add google-services.json
+        if: vars.GOOGLE_SERVICES_JSON != ''
+        env:
+          GOOGLE_SERVICES_JSON: ${{ vars.GOOGLE_SERVICES_JSON }}
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
       - run: npx expo prebuild --platform android --no-install
       - name: Build
         # Nearly every phone from the last years is arm64.

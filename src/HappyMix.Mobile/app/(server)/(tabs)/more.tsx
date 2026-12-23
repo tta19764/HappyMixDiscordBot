@@ -1,13 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { serversQuery } from '../../../src/queries';
+import { Linking, Pressable, View } from 'react-native';
+import { canPush, turnOffPush, turnOnPush } from '../../../src/push';
+import { pushQuery, serversQuery } from '../../../src/queries';
 import { useServer, useText } from '../../../src/server';
 import { setLanguage, setServer, setTheme, signOut, useSettings } from '../../../src/session';
 import { type Language, languages } from '../../../src/text';
 import { themes } from '../../../src/theme';
-import { Button, Card, Icon, Picture, Rows, Screen, Segments, SiteButton, Txt } from '../../../src/ui';
+import { Button, Card, Icon, Picture, Rows, Screen, Segments, SiteButton, Toggle, Txt } from '../../../src/ui';
 
 const pages = [
   ['/groups', 'Area_Groups', 'groups'],
@@ -74,6 +75,7 @@ export default function More() {
           options={themes.map((value) => ({ value, label: t(themeNames[value]) }))}
         />
       </Card>
+      {canPush && <Push />}
       <Card style={{ gap: 10 }}>
         <Txt tone="muted">{t('Mobile_SiteHint')}</Txt>
         <SiteButton path="">{t('Mobile_OpenSite')}</SiteButton>
@@ -90,5 +92,43 @@ export default function More() {
         {t('SignOut')}
       </Button>
     </Screen>
+  );
+}
+
+/** Notifications of this phone. What kinds of them show is Android's own setting. */
+function Push() {
+  const t = useText();
+  const cache = useQueryClient();
+  const { data: push } = useQuery(pushQuery);
+  const change = useMutation({
+    mutationFn: async (on: boolean) => {
+      if (on) return turnOnPush(t);
+      await turnOffPush();
+      return 'off';
+    },
+    onSettled: () => cache.invalidateQueries({ queryKey: pushQuery.queryKey }),
+  });
+  if (!push?.available) return null;
+  const denied = change.data === 'denied';
+  return (
+    <Card style={{ gap: 10 }}>
+      <Toggle
+        label={t('Mobile_Push')}
+        hint={t('Mobile_PushHint')}
+        value={change.isPending ? change.variables : push.on}
+        disabled={change.isPending}
+        onChange={(on) => change.mutate(on)}
+      />
+      {(denied || change.data === 'failed' || change.isError) && (
+        <Txt size="small" tone="danger">
+          {t(denied ? 'Mobile_PushDenied' : 'Mobile_PushFailed')}
+        </Txt>
+      )}
+      {(push.on || denied) && (
+        <Button icon="settings" onPress={() => void Linking.openSettings()}>
+          {t('Mobile_PushKinds')}
+        </Button>
+      )}
+    </Card>
   );
 }

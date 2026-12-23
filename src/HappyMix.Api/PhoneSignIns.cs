@@ -77,6 +77,9 @@ public sealed class PhoneSignIns(IPhoneSignInStore store, IClock clock)
     internal static string? TokenOf(HttpRequest request) =>
         request.Headers.Authorization.ToString() is { } header && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? header["Bearer ".Length..].Trim() : null;
 
+    /// <summary>What the sign-in of this request is saved under; null when it isn't from the phone app.</summary>
+    internal static string? KeyOf(HttpRequest request) => TokenOf(request) is { } token ? Hash(token) : null;
+
     /// <summary>
     /// Whether this request signed in with the phone's token. Browsers never add it by themselves, so such a request needs no
     /// antiforgery token.

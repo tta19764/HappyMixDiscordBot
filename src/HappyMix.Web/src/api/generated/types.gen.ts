@@ -2477,6 +2477,16 @@ export type PhoneCode = {
     verifier: string;
 };
 
+export type PhonePushAddress = {
+    address: string;
+    language: string;
+};
+
+export type PhonePushState = {
+    available: boolean;
+    on: boolean;
+};
+
 export type PhoneToken = {
     token: string;
 };
@@ -11810,6 +11820,101 @@ export type SignInPhoneResponses = {
 };
 
 export type SignInPhoneResponse = SignInPhoneResponses[keyof SignInPhoneResponses];
+
+export type RemovePhonePushData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type RemovePhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemovePhonePushError = RemovePhonePushErrors[keyof RemovePhonePushErrors];
+
+export type RemovePhonePushResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetPhonePushData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type GetPhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhonePushError = GetPhonePushErrors[keyof GetPhonePushErrors];
+
+export type GetPhonePushResponses = {
+    /**
+     * OK
+     */
+    200: PhonePushState;
+};
+
+export type GetPhonePushResponse = GetPhonePushResponses[keyof GetPhonePushResponses];
+
+export type SavePhonePushData = {
+    body: PhonePushAddress;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type SavePhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePhonePushError = SavePhonePushErrors[keyof SavePhonePushErrors];
+
+export type SavePhonePushResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetSettingsData = {
     body?: never;

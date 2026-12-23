@@ -10,9 +10,10 @@ Russian). Some patch versions only fixed a release and have no section here.
 - Groups in the app: finding, joining and starting them, plans, members, games, watchlists and own messages. The calendar with celebrations and vacations, and parcels with their route.
 - Starting events and votes, usual weeks, group settings and stats, admin pages and settings are on the site.
 - Phone sign-in (`/phone/sign-in`, `POST/DELETE /api/v1/phone/sign-in`, `PhoneSignIns`): the browser brings back a code that works once and only with the app's secret; the token is saved as a hash and ends after 90 days without use. Requests with it need no antiforgery token, and a wrong one never falls back to the cookie.
+- Notifications in the app (`PhonePushes`, `FirebaseMessaging`, `GET/PUT/DELETE /api/v1/phone/push`): the bell's notices and reminders of events, in the app's language, never during do-not-disturb. A phone's address is kept with its sign-in and deleted with it. Off until `Firebase__ServiceAccount` is set and the APK is built with `GOOGLE_SERVICES_JSON`; the app's README has the steps.
 - The site's rules for groups, the calendar and parcels moved out of its pages (`rules.ts`, `days.ts`, `lib/dates.ts`), so the app uses the same ones.
 - CI checks the app, and the workflow "Android app" builds an APK for testing.
-- One migration, `AddPhoneSignIns`; it only adds. No new required settings.
+- Two migrations, `AddPhoneSignIns` and `AddPhonePushes`; they only add. No new required settings.
 
 ## v0.3.6 shorter role lists
 

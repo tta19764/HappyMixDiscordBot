@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createFormat } from '../src/format';
+import { readLink } from '../src/links';
 import { readSite, toBase64Url } from '../src/site';
 import { createText, pluralForm } from '../src/text';
 
@@ -56,4 +57,20 @@ it('shows ranges, lengths and how long ago something was', () => {
   expect(format.ago('2026-12-23T21:29:40Z', now)).toBe(createText('en')('Ago_Now'));
   expect(format.ago('2026-12-22T21:29:00Z', now)).toBe(createText('en')('Ago_Yesterday'));
   expect(format.hryvnias(868.56)).toBe('868.56 ₴');
+});
+
+describe('where a notification leads', () => {
+  const event = { pathname: '/event/[id]', params: { id: 'e1' } };
+  it.each([
+    ['/events/100/e1', event],
+    ['/events/100/e1?date=2026-12-24', { ...event, params: { id: 'e1', date: '2026-12-24' } }],
+    ['/votes/100#poll-7', '/votes'],
+    ['/groups/100/g1', { pathname: '/group/[id]', params: { id: 'g1' } }],
+    ['/app/servers/100/parcels/details', '/parcels'],
+    ['/coins/100?tab=looks', null],
+  ])('%s', (url, screen) => expect(readLink(url)).toEqual({ serverId: '100', screen }));
+
+  it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>
+    expect(readLink(url)).toEqual({ serverId: null, screen: null }),
+  );
 });

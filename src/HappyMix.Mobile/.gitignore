@@ -7,3 +7,5 @@ expo-env.d.ts
 /ios/
 *.keystore
 *.jks
+# From the Firebase console; the workflow writes it from the variable GOOGLE_SERVICES_JSON.
+google-services.json
