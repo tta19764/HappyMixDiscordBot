@@ -9,17 +9,8 @@
 <data name="Guide_links_Title" xml:space="preserve"><value>Linked accounts</value></data>
 <data name="HelpV002_0" xml:space="preserve"><value>Organizers and administrators use /notify set to pick a group or event from the list and change only the options they supply. Events use their group's channel notifications until they get their own.</value></data>
 <data name="HelpV002_1" xml:space="preserve"><value>Accept once for a recurring series. Declining or withdrawing affects only the supplied date; other dates stay accepted.</value></data>
-<data name="HelpV002_2" xml:space="preserve"><value>Choose CS2 or Dota 2 to create or reuse its announcement channel under Bot Notifications.</value></data>
-<data name="HelpV002_3" xml:space="preserve"><value>Choose a game and change only the options you supply. Leave the language on Community default to follow the server's community (Ukrainian by default). Lists are ordered, comma-separated: - clears a list, default returns to the community lists. Priority orders language,country,tags,viewers; leave out unused criteria. Run with only the game to review the current values.</value></data>
 <data name="HelpV002_4" xml:space="preserve"><value>Pick a group or event from the suggestions. Omitted options keep their current values. Choose a channel or create one named after the group or event; supplying a channel turns notifications on. Set the reminder lead time (0 for the server default) and turn on updates for scheduled, confirmed and canceled dates. For events, inherit returns to the group's settings.</value></data>
 <data name="HelpV002_5" xml:space="preserve"><value>Shows the settings in force and where they come from: the event's own, its group's, or not set up yet.</value></data>
-<data name="HelpV004_0" xml:space="preserve"><value>Change stream discovery and notification language. Omitted options keep their values.</value></data>
-<data name="HelpV004_1" xml:space="preserve"><value>Find other live broadcasts naming both teams</value></data>
-<data name="HelpV004_2" xml:space="preserve"><value>Language of this game's posts</value></data>
-<data name="HelpV004_3" xml:space="preserve"><value>Twitch language codes, best first, e.g. uk,en. - clears, default = community</value></data>
-<data name="HelpV004_4" xml:space="preserve"><value>Country tags, best first, e.g. Ukraine,UA. - clears, default = community</value></data>
-<data name="HelpV004_5" xml:space="preserve"><value>Other tags, best first. - clears, default = community lists</value></data>
-<data name="HelpV004_6" xml:space="preserve"><value>Criteria in order: language,country,tags,viewers. default restores it</value></data>
 <data name="HelpV004_7" xml:space="preserve"><value>Configure group or event channel notifications.</value></data>
 <data name="HelpV004_8" xml:space="preserve"><value>Change channel notifications. Omitted options keep their current values.</value></data>
 <data name="HelpV004_9" xml:space="preserve"><value>Group or event to configure</value></data>
@@ -56,4 +47,168 @@
 <data name="Guide_esports_Title" xml:space="preserve"><value>Esports</value></data>
 <data name="Guide_clips_Title" xml:space="preserve"><value>Clips</value></data>
 <data name="Guide_inventory_Title" xml:space="preserve"><value>Inventory</value></data>
+<data name="HelpV034_0" xml:space="preserve"><value>Set today's hours or a recurring weekday, then check your saved windows. Earlier end times roll into the next day. Weekly hours show as recurring on the group board.</value></data>
+<data name="HelpV034_1" xml:space="preserve"><value>Remove a day from your weekly timetable.</value></data>
+<data name="HelpV034_2" xml:space="preserve"><value>Choose the weekday whose recurring hours should be removed.</value></data>
+<data name="HelpV034_3" xml:space="preserve"><value>Show your upcoming one-off windows.</value></data>
+<data name="HelpV034_4" xml:space="preserve"><value>Shows one-off windows. Weekly hours are in /availability timetable. Use page to see more.</value></data>
+<data name="HelpV034_5" xml:space="preserve"><value>Remove one of your upcoming windows.</value></data>
+<data name="HelpV034_6" xml:space="preserve"><value>Pick one of your one-off windows from the suggestions.</value></data>
+<data name="HelpV034_7" xml:space="preserve"><value>The window to remove.</value></data>
+<data name="HelpV034_8" xml:space="preserve"><value>Add a weekly range; matching start and zone updates that range.</value></data>
+<data name="HelpV034_9" xml:space="preserve"><value>Use times like 17 and 00:30, or choose all_day. Repeat to add separate ranges. Set tentative to true for uncertain hours. Choose timezone from the suggestions, e.g. Europe/Kyiv, or omit it to use the server time zone.</value></data>
+<data name="HelpV034_10" xml:space="preserve"><value>Local start time, e.g. 18:30. Optional for all-day availability.</value></data>
+<data name="HelpV034_11" xml:space="preserve"><value>Local end time, e.g. 22:00. Earlier times end the next day.</value></data>
+<data name="HelpV034_12" xml:space="preserve"><value>Choose a time zone, e.g. Europe/Kyiv. Defaults to the server time zone.</value></data>
+<data name="HelpV034_13" xml:space="preserve"><value>True if you might be free, false if definite.</value></data>
+<data name="HelpV034_14" xml:space="preserve"><value>The whole day, without times.</value></data>
+<data name="HelpV034_15" xml:space="preserve"><value>Set today's availability. An earlier end time means tomorrow.</value></data>
+<data name="HelpV034_16" xml:space="preserve"><value>Show your recurring weekly availability.</value></data>
+<data name="HelpV034_17" xml:space="preserve"><value>Review the saved weekday schedule. Use /availability set timetable to add another range. The same day, start and zone updates that range.</value></data>
+<data name="HelpV034_18" xml:space="preserve"><value>See when server members are free today or on a date.</value></data>
+<data name="HelpV034_19" xml:space="preserve"><value>Shows everyone's free and do-not-disturb hours for the day, and when the most people are free.</value></data>
+<data name="HelpV034_20" xml:space="preserve"><value>The day; today when empty.</value></data>
+<data name="HelpV034_21" xml:space="preserve"><value>Open the dashboard or look up a command. Administrators can also make invite links for guests.</value></data>
+<data name="HelpV034_22" xml:space="preserve"><value>Get the link to the HappyMix dashboard.</value></data>
+<data name="HelpV034_23" xml:space="preserve"><value>Only you see the button. Sign in there with Discord.</value></data>
+<data name="HelpV034_24" xml:space="preserve"><value>Plan an event for a group or for people you mention, then answer, confirm or cancel it here. Pick the event and its date from the suggestions. Invitations also arrive as direct messages with buttons.</value></data>
+<data name="HelpV034_25" xml:space="preserve"><value>Cancel a date or explicitly cancel the entire series.</value></data>
+<data name="HelpV034_26" xml:space="preserve"><value>Only the organizer can cancel. Pick one date, or set whole-series to cancel every date.</value></data>
+<data name="HelpV034_27" xml:space="preserve"><value>The event.</value></data>
+<data name="HelpV034_28" xml:space="preserve"><value>The date. Leave it empty when only one is left.</value></data>
+<data name="HelpV034_29" xml:space="preserve"><value>Cancel every date of a repeating event.</value></data>
+<data name="HelpV034_30" xml:space="preserve"><value>Confirm an event date you organize, or every pending date of a series.</value></data>
+<data name="HelpV034_31" xml:space="preserve"><value>Only the organizer can confirm. Set all-dates to confirm every upcoming date of a series at once.</value></data>
+<data name="HelpV034_32" xml:space="preserve"><value>Confirm every upcoming date that is still pending.</value></data>
+<data name="HelpV034_33" xml:space="preserve"><value>Plan an event for a group or selected server members.</value></data>
+<data name="HelpV034_34" xml:space="preserve"><value>Choose a group or mention people, not both. For a repeating event set repeat and until; a weekly one also needs weekdays.</value></data>
+<data name="HelpV034_35" xml:space="preserve"><value>What you are planning.</value></data>
+<data name="HelpV034_36" xml:space="preserve"><value>The first date: pick one or type YYYY-MM-DD.</value></data>
+<data name="HelpV034_37" xml:space="preserve"><value>Local time, e.g. 19:30.</value></data>
+<data name="HelpV034_38" xml:space="preserve"><value>Local end time, e.g. 22:30.</value></data>
+<data name="HelpV034_39" xml:space="preserve"><value>The group to invite. Leave it empty to invite people instead.</value></data>
+<data name="HelpV034_40" xml:space="preserve"><value>People to invite instead of a group: @mention each of them.</value></data>
+<data name="HelpV034_41" xml:space="preserve"><value>The time zone; the server's when empty.</value></data>
+<data name="HelpV034_42" xml:space="preserve"><value>How often it repeats.</value></data>
+<data name="HelpV034_43" xml:space="preserve"><value>Comma-separated weekday names, e.g. Monday,Wednesday,Friday.</value></data>
+<data name="HelpV034_44" xml:space="preserve"><value>Last date for a repeating event, YYYY-MM-DD.</value></data>
+<data name="HelpV034_45" xml:space="preserve"><value>Details for the people you invite (optional).</value></data>
+<data name="HelpV034_46" xml:space="preserve"><value>List your events and invitations with their next date.</value></data>
+<data name="HelpV034_47" xml:space="preserve"><value>Shows the next date of each event, its status and how many are going.</value></data>
+<data name="HelpV034_48" xml:space="preserve"><value>Accept a series once; decline or withdraw from one date.</value></data>
+<data name="HelpV034_49" xml:space="preserve"><value>True if you are coming, false if not.</value></data>
+<data name="HelpV034_50" xml:space="preserve"><value>Show event dates and response counts.</value></data>
+<data name="HelpV034_51" xml:space="preserve"><value>Shows every date of the event, its status and how many are going.</value></data>
+<data name="HelpV034_52" xml:space="preserve"><value>Hand an event you organize over to another invited member.</value></data>
+<data name="HelpV034_53" xml:space="preserve"><value>Only the organizer can hand an event over. They stay invited as going.</value></data>
+<data name="HelpV034_54" xml:space="preserve"><value>The new organizer; they must be invited to the event.</value></data>
+<data name="HelpV034_55" xml:space="preserve"><value>Create a subscription by Steam App ID or store link. Anyone can subscribe to an existing game. Its kinds of news are chosen, and the subscription deleted, on the dashboard.</value></data>
+<data name="HelpV034_56" xml:space="preserve"><value>Create a game news channel and role, and subscribe to it.</value></data>
+<data name="HelpV034_57" xml:space="preserve"><value>HappyMix makes a channel and a role for the game, and gives you the role.</value></data>
+<data name="HelpV034_58" xml:space="preserve"><value>Steam App ID or Steam store link.</value></data>
+<data name="HelpV034_59" xml:space="preserve"><value>Game name displayed in the subscription.</value></data>
+<data name="HelpV034_60" xml:space="preserve"><value>See existing subscriptions and their Steam App IDs.</value></data>
+<data name="HelpV034_61" xml:space="preserve"><value>Join the notification role for an existing game.</value></data>
+<data name="HelpV034_62" xml:space="preserve"><value>Pick one of the games the server already follows.</value></data>
+<data name="HelpV034_63" xml:space="preserve"><value>A game the server follows.</value></data>
+<data name="HelpV034_64" xml:space="preserve"><value>Remove your game news notification role.</value></data>
+<data name="HelpV034_65" xml:space="preserve"><value>Keep a list of your games and how much you want to play each. Link Steam to import your library, and show your Dota 2 and CS2 stats.</value></data>
+<data name="HelpV034_66" xml:space="preserve"><value>Import your public Steam library. Marks you already set are kept.</value></data>
+<data name="HelpV034_67" xml:space="preserve"><value>The game details on your Steam profile must be public. Import again whenever you have new games.</value></data>
+<data name="HelpV034_68" xml:space="preserve"><value>Show your games and their marks.</value></data>
+<data name="HelpV034_69" xml:space="preserve"><value>Only games with this mark.</value></data>
+<data name="HelpV034_70" xml:space="preserve"><value>Add a game to your list or change its mark.</value></data>
+<data name="HelpV034_71" xml:space="preserve"><value>Pick a game from your list, or type at least three letters to search for one. Votes suggest the games members want to play first.</value></data>
+<data name="HelpV034_72" xml:space="preserve"><value>A game from your list, a search result, or any name.</value></data>
+<data name="HelpV034_73" xml:space="preserve"><value>Remove a game from your list.</value></data>
+<data name="HelpV034_74" xml:space="preserve"><value>Show or hide your Dota 2 and CS2 stats in your groups.</value></data>
+<data name="HelpV034_75" xml:space="preserve"><value>Turning it off also deletes the saved stats.</value></data>
+<data name="HelpV034_76" xml:space="preserve"><value>On: groups see your stats. Off: hidden, and saved stats are deleted.</value></data>
+<data name="HelpV034_77" xml:space="preserve"><value>Show Dota 2 and CS2 stats: yours, or a member's who shares them.</value></data>
+<data name="HelpV034_78" xml:space="preserve"><value>Leave the member out to see your own stats.</value></data>
+<data name="HelpV034_79" xml:space="preserve"><value>Someone else; their stats show only if they share them.</value></data>
+<data name="HelpV034_80" xml:space="preserve"><value>Link your Steam profile by its link, custom name or SteamID64.</value></data>
+<data name="HelpV034_81" xml:space="preserve"><value>Sign in with Steam on the dashboard to confirm that the account is yours.</value></data>
+<data name="HelpV034_82" xml:space="preserve"><value>steamcommunity.com/id/… or /profiles/…, or a SteamID64.</value></data>
+<data name="HelpV034_83" xml:space="preserve"><value>Create a group, invite a specific Discord account, and have that account accept. Members can then check rosters, games, and shared availability. The organizer or a moderator manages the group.</value></data>
+<data name="HelpV034_84" xml:space="preserve"><value>Show when group members are free on a date.</value></data>
+<data name="HelpV034_85" xml:space="preserve"><value>Choose a group and optionally a date within the next seven days. Times use the server zone. Recurring entries are labeled separately.</value></data>
+<data name="HelpV034_86" xml:space="preserve"><value>The group.</value></data>
+<data name="HelpV034_87" xml:space="preserve"><value>One of the next seven days; today when empty.</value></data>
+<data name="HelpV034_88" xml:space="preserve"><value>Create an invite-only gaming group.</value></data>
+<data name="HelpV034_89" xml:space="preserve"><value>Choose a unique name. Your server may require an organizer role. Add a description or the first game if needed.</value></data>
+<data name="HelpV034_90" xml:space="preserve"><value>A name no other group here has.</value></data>
+<data name="HelpV034_91" xml:space="preserve"><value>What the group is for (optional).</value></data>
+<data name="HelpV034_92" xml:space="preserve"><value>The first game (optional).</value></data>
+<data name="HelpV034_93" xml:space="preserve"><value>Steam App ID or store link (optional).</value></data>
+<data name="HelpV034_94" xml:space="preserve"><value>Attach a game to a group.</value></data>
+<data name="HelpV034_95" xml:space="preserve"><value>The organizer or a moderator can supply a game name and an optional Steam app ID or store URL.</value></data>
+<data name="HelpV034_96" xml:space="preserve"><value>The game's name.</value></data>
+<data name="HelpV034_97" xml:space="preserve"><value>Invite a server member to a group.</value></data>
+<data name="HelpV034_98" xml:space="preserve"><value>Select the exact account that should receive the DM. Only that account can respond and receive the group role.</value></data>
+<data name="HelpV034_99" xml:space="preserve"><value>The member.</value></data>
+<data name="HelpV034_100" xml:space="preserve"><value>Accept a group invitation.</value></data>
+<data name="HelpV034_101" xml:space="preserve"><value>Use the group name from the invitation sent to your current account. You can also respond using the DM buttons.</value></data>
+<data name="HelpV034_102" xml:space="preserve"><value>Leave a group.</value></data>
+<data name="HelpV034_103" xml:space="preserve"><value>Leave the shared membership from any linked account. Organizers must close the group instead.</value></data>
+<data name="HelpV034_104" xml:space="preserve"><value>List your groups, their members, and pending invitations.</value></data>
+<data name="HelpV034_105" xml:space="preserve"><value>Use page to see more. Invitations sent to your current account are included.</value></data>
+<data name="HelpV034_106" xml:space="preserve"><value>Remove a member or revoke an invitation.</value></data>
+<data name="HelpV034_107" xml:space="preserve"><value>Select a current member or invitee. Removing a linked member removes the shared membership.</value></data>
+<data name="HelpV034_108" xml:space="preserve"><value>Ask to join an open group; its organizer gets a message.</value></data>
+<data name="HelpV034_109" xml:space="preserve"><value>Only open groups you aren't in are suggested. The organizer gets a message with buttons to answer.</value></data>
+<data name="HelpV034_110" xml:space="preserve"><value>Suggest a game for a group you belong to.</value></data>
+<data name="HelpV034_111" xml:space="preserve"><value>The organizer gets a message and decides whether to add the game.</value></data>
+<data name="HelpV034_112" xml:space="preserve"><value>Make an invite link for guests: they're temporary and removed after they leave voice.</value></data>
+<data name="HelpV034_113" xml:space="preserve"><value>Choose how many people can join, how long the link works and which channel it opens.</value></data>
+<data name="HelpV034_114" xml:space="preserve"><value>How many people can join with the link</value></data>
+<data name="HelpV034_115" xml:space="preserve"><value>How long the link works</value></data>
+<data name="HelpV034_116" xml:space="preserve"><value>Channel the link opens (default: this channel)</value></data>
+<data name="HelpV034_117" xml:space="preserve"><value>Show how to use HappyMix.</value></data>
+<data name="HelpV034_118" xml:space="preserve"><value>Run /help for every command, or pick a group or a command as the topic for its details.</value></data>
+<data name="HelpV034_119" xml:space="preserve"><value>A group of commands or one command; empty for all of them.</value></data>
+<data name="HelpV034_120" xml:space="preserve"><value>Administrators can check the server's settings, choose the announcement channels and turn esports messages on or off. Teams, streams, roles and everything else are on the dashboard under Settings.</value></data>
+<data name="HelpV034_121" xml:space="preserve"><value>Set the default channel or a channel for one game.</value></data>
+<data name="HelpV034_122" xml:space="preserve"><value>Choose a standard text channel where HappyMix can post embeds. Omit the channel with a game selected to inherit the server default.</value></data>
+<data name="HelpV034_123" xml:space="preserve"><value>Text channel. Omit it with a game to restore the default.</value></data>
+<data name="HelpV034_124" xml:space="preserve"><value>Game to configure. Omit it to change the default channel.</value></data>
+<data name="HelpV034_125" xml:space="preserve"><value>Choose which esports messages the bot posts.</value></data>
+<data name="HelpV034_126" xml:space="preserve"><value>Set the schedule, reminders, map results, match results, and match-start toggles in one command.</value></data>
+<data name="HelpV034_127" xml:space="preserve"><value>The schedule of the day's matches</value></data>
+<data name="HelpV034_128" xml:space="preserve"><value>Reminders before a match</value></data>
+<data name="HelpV034_129" xml:space="preserve"><value>The result of each map or game</value></data>
+<data name="HelpV034_130" xml:space="preserve"><value>The result of each match</value></data>
+<data name="HelpV034_131" xml:space="preserve"><value>A message when a match starts</value></data>
+<data name="HelpV034_132" xml:space="preserve"><value>Show saved server settings.</value></data>
+<data name="HelpV034_133" xml:space="preserve"><value>Check the current server settings before changing channels or notifications.</value></data>
+<data name="HelpV034_134" xml:space="preserve"><value>Join a voice channel, use /soundpad call to bring the bot in, then /soundpad play or the buttons from /soundpad panel. Sounds cost coins; administrators set prices, limits and who may use it on the dashboard.</value></data>
+<data name="HelpV034_135" xml:space="preserve"><value>Bring the bot into your voice channel.</value></data>
+<data name="HelpV034_136" xml:space="preserve"><value>Send the bot out of its voice channel.</value></data>
+<data name="HelpV034_137" xml:space="preserve"><value>Show buttons for the server's sounds; administrators can post them for everyone.</value></data>
+<data name="HelpV034_138" xml:space="preserve"><value>Only you see the panel, unless an administrator posts it for everyone.</value></data>
+<data name="HelpV034_139" xml:space="preserve"><value>Post the panel for everyone in this channel (administrators only)</value></data>
+<data name="HelpV034_140" xml:space="preserve"><value>Play a sound in the bot's voice channel.</value></data>
+<data name="HelpV034_141" xml:space="preserve"><value>The bot has to be in a voice channel first. The sound's price is taken from your coins.</value></data>
+<data name="HelpV034_142" xml:space="preserve"><value>The sound</value></data>
+<data name="HelpV034_143" xml:space="preserve"><value>Find CS2 lineup videos by map, side and grenade, or add one from TikTok or Instagram. In a map channel you can leave the map out.</value></data>
+<data name="HelpV034_144" xml:space="preserve"><value>Add a lineup video (TikTok or Instagram link).</value></data>
+<data name="HelpV034_145" xml:space="preserve"><value>Pick where it lands from the suggestions or type a new name. A video can be added only once.</value></data>
+<data name="HelpV034_146" xml:space="preserve"><value>The TikTok or Instagram link.</value></data>
+<data name="HelpV034_147" xml:space="preserve"><value>The side the lineup is for.</value></data>
+<data name="HelpV034_148" xml:space="preserve"><value>The grenade.</value></data>
+<data name="HelpV034_149" xml:space="preserve"><value>Where it lands. Pick one or type a new name.</value></data>
+<data name="HelpV034_150" xml:space="preserve"><value>The map. Not needed in a map channel.</value></data>
+<data name="HelpV034_151" xml:space="preserve"><value>Where it's thrown from (optional). Pick one or type a new name.</value></data>
+<data name="HelpV034_152" xml:space="preserve"><value>Find lineup videos for a map.</value></data>
+<data name="HelpV034_153" xml:space="preserve"><value>Leave out what doesn't matter to you. Up to 15 videos are shown.</value></data>
+<data name="HelpV034_154" xml:space="preserve"><value>Where it lands.</value></data>
+<data name="HelpV034_155" xml:space="preserve"><value>Give the game's name or its Steam store link. People answer with the buttons under the message.</value></data>
+<data name="HelpV034_156" xml:space="preserve"><value>The game: a name or a Steam store link</value></data>
+<data name="HelpV034_157" xml:space="preserve"><value>Write 2 to 10 options separated by ; and set multiple to let people pick several.</value></data>
+<data name="HelpV034_158" xml:space="preserve"><value>Ask who is going to play a game: playing, maybe, or not playing.</value></data>
+<data name="HelpV034_159" xml:space="preserve"><value>See where your group stopped in its series and films, and mark what you have watched. Titles are added on the group's Watchlist tab on the dashboard.</value></data>
+<data name="HelpV034_160" xml:space="preserve"><value>Mark a whole series or film watched.</value></data>
+<data name="HelpV034_161" xml:space="preserve"><value>Mark the current episode watched and move to the next one.</value></data>
+<data name="HelpV034_162" xml:space="preserve"><value>Show a group's watchlist and where you stopped.</value></data>
+<data name="HelpV034_163" xml:space="preserve"><value>Shows the first 20 titles with the season and episode the group is on.</value></data>
 </root>

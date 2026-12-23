@@ -203,7 +203,7 @@ const membership = createRoute({
 const accountLinks = createRoute({
   getParentRoute: () => server,
   path: 'account-links',
-  // The bot's /links manage opens it with both accounts chosen.
+  // Old links from Discord open it with both accounts chosen.
   validateSearch: (search: Record<string, unknown>): { primary?: string; alternate?: string } => ({
     primary: memberId(search.primary),
     alternate: memberId(search.alternate),

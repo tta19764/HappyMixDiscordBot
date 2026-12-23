@@ -13,7 +13,7 @@ public interface IApiHost
     string Translate(string messageOrKey, params object[] arguments);
 
     /// <summary>The bot's Discord commands by group, in the reader's language.</summary>
-    IReadOnlyList<CommandGroup> Commands();
+    IReadOnlyList<CommandGroup> Commands(bool administrator);
 
     /// <summary>The address of a Steam game's wide picture, for games that don't keep it at the usual one; null when there is none.</summary>
     Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken);

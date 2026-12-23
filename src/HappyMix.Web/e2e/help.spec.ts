@@ -20,7 +20,7 @@ test('Help says what each page is for and lists the Discord commands', async ({ 
   const command = main.getByText('/group invite', { exact: true });
   await command.click();
   await expect(main.locator('details[open]').getByText('Required').first()).toBeVisible();
-  await expect(main.getByText('/ping')).toHaveCount(0);
+  await expect(main.getByText('/help', { exact: true })).toHaveCount(0);
   await main.getByPlaceholder('Find a command').fill('nothing like this');
   await expect(main.getByText('No such command')).toBeVisible();
   expect(await fits(page)).toBe(true);

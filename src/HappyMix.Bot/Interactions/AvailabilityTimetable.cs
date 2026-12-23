@@ -15,7 +15,7 @@ public sealed partial class AvailabilityModule
     {
         [SlashCommand("today", "Set today's availability. An earlier end time means tomorrow.")]
         public async Task TodayAsync([Summary(description: "Local start time, e.g. 18:30. Optional for all-day availability.")] string start = "", [Summary(description: "Local end time, e.g. 22:00. Earlier times end the next day.")] string end = "",
-            [Autocomplete<AvailabilityTimeZoneAutocomplete>, Summary(description: "Choose a time zone, e.g. Europe/Kyiv. Defaults to the server time zone.")] string? timezone = null, [Summary(description: "True if you might be free, false if definite.")] bool tentative = false, [Summary("all_day")] bool allDay = false)
+            [Autocomplete<AvailabilityTimeZoneAutocomplete>, Summary(description: "Choose a time zone, e.g. Europe/Kyiv. Defaults to the server time zone.")] string? timezone = null, [Summary(description: "True if you might be free, false if definite.")] bool tentative = false, [Summary("all_day", "The whole day, without times.")] bool allDay = false)
         {
             await DeferAsync(ephemeral: true);
             var result = await sender.Send(new SetTodayAvailabilityCommand(Context.Guild.Id, Context.User.Id,
@@ -27,7 +27,7 @@ public sealed partial class AvailabilityModule
 
         [SlashCommand("timetable", "Add a weekly range; matching start and zone updates that range.")]
         public async Task TimetableAsync(DayOfWeek day, [Summary(description: "Local start time, e.g. 18:30. Optional for all-day availability.")] string start = "", [Summary(description: "Local end time, e.g. 22:00. Earlier times end the next day.")] string end = "",
-            [Autocomplete<AvailabilityTimeZoneAutocomplete>, Summary(description: "Choose a time zone, e.g. Europe/Kyiv. Defaults to the server time zone.")] string? timezone = null, [Summary(description: "True if you might be free, false if definite.")] bool tentative = false, [Summary("all_day")] bool allDay = false)
+            [Autocomplete<AvailabilityTimeZoneAutocomplete>, Summary(description: "Choose a time zone, e.g. Europe/Kyiv. Defaults to the server time zone.")] string? timezone = null, [Summary(description: "True if you might be free, false if definite.")] bool tentative = false, [Summary("all_day", "The whole day, without times.")] bool allDay = false)
         {
             await DeferAsync(ephemeral: true);
             var result = await sender.Send(new SetWeeklyAvailabilityCommand(Context.Guild.Id, Context.User.Id,
@@ -59,20 +59,6 @@ public sealed partial class AvailabilityModule
         var result = await sender.Send(new ClearWeeklyAvailabilityCommand(Context.Guild.Id, Context.User.Id, day));
         await RespondAsync(result.IsSuccess ? $"Cleared {day} from your weekly timetable." : result.Error.Description,
             ephemeral: true);
-    }
-
-    [SlashCommand("remove-weekly", "Remove one weekly range by day, start time and saved time zone.")]
-    public async Task RemoveWeeklyAsync(DayOfWeek day, string start,
-        [Autocomplete<AvailabilityTimeZoneAutocomplete>, Summary(description: "Exact saved time zone from /availability timetable, e.g. Europe/Kyiv or UTC-05:00.")] string timezone)
-    {
-        if (!TimeOnly.TryParseExact(start.Trim(), ["%H", "H:mm"], System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None, out var time))
-        {
-            await RespondAsync("Enter a 24-hour time like 17 or 00:30.", ephemeral: true);
-            return;
-        }
-        var result = await sender.Send(new ClearWeeklyAvailabilityCommand(Context.Guild.Id, Context.User.Id, day, time, timezone.Trim()));
-        await RespondAsync(result.IsSuccess ? "Window removed." : result.Error.Description, ephemeral: true);
     }
 
     private static string FormatWeekly(WeeklyAvailability window) =>

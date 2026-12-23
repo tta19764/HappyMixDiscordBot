@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.4 shorter command list
+
+- 57 slash commands instead of 97. Removed, with the same thing on the dashboard: `/links` (My accounts, Account links); `/settings` except `show`, `channel` and `notifications` (Admin → Settings); `/group` `decline`, `delete`, `edit-description`, `open`, `tags`, `withdraw-request`, `repair-roles`, `games`, `game-edit`, `game-remove`; `/availability` `add`, `edit`, `dashboard`; `/availability remove-weekly`; `/game-news` `delete`, `sources`; `/utility scan`. Also removed: `/group me` (use `/group list`), `/event groups` (groups are suggested) and `/ping`, with `GetBotStatusQuery`. The dashboard's own commands and data are unchanged; no migration.
+- Suggestions instead of copied IDs: `EventAutocomplete` offers only the events the command can be used on, `EventDateAutocomplete` their dates in the event's time zone, `NextDaysAutocomplete` the coming days in the server's, `AvailabilityWindowAutocomplete` one's own windows. `/event` options are now `event` and `date`; an empty date means the only one left. `/event cancel` cancels a whole series only with `whole-series`.
+- `/help` answers in one message, suggests topics and shows administrator commands only to administrators, as does `GET commands` for the Help page.
+- `/games`, `/watch`, `/utility` have their own introductions. Every command text now has Ukrainian and Russian translations; most were in English only (`Guide.*.resx`); `EveryHelpTextIsTranslated` checks this.
+
 ## v0.3.3 item preview, parcels and profile looks
 
 - Inventory, CS2 prices from Steam or CSFloat (`prices=csFloat`, `ICsFloatPrices`: CSFloat's public price list, no key). With `CsFloat__ApiKey` each item gets CSFloat's cheapest listing with the same float or a lower one (`ICsFloatListings`, `RefreshFloatPricesCommand`: 20 per run of the inventory job, each again after a day, `FloatPrices`). CSFloat gives a key only after a purchase or sale there; without one it is the lowest price of each kind. Value, chart and alerts stay on Steam's prices.

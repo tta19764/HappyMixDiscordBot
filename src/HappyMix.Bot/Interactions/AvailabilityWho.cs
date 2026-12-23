@@ -14,7 +14,7 @@ namespace HappyMix.Bot.Interactions;
 public sealed partial class AvailabilityModule
 {
     [SlashCommand("who", "See when server members are free today or on a date.")]
-    public async Task WhoAsync([Summary(description: "YYYY-MM-DD; today when empty.")] string? date = null)
+    public async Task WhoAsync([Autocomplete<NextDaysAutocomplete>, Summary(description: "The day; today when empty.")] string? date = null)
     {
         DateOnly? requested = null;
         if (date is not null)

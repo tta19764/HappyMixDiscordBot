@@ -29,8 +29,8 @@ internal sealed class DashboardApiHost(IStringLocalizer<DashboardResources> text
 
     public string Translate(string messageOrKey, params object[] arguments) => text.Message(messageOrKey, arguments).Value;
 
-    public IReadOnlyList<CommandGroup> Commands() => CommandHelp.Read(interactions)
-        .GroupBy(command => command.Path.Contains(' ', StringComparison.Ordinal) ? command.Path.Split(' ')[0] : "general")
+    public IReadOnlyList<CommandGroup> Commands(bool administrator) => CommandHelp.Read(interactions).Where(command => administrator || !command.Administrator)
+        .GroupBy(command => command.Group)
         .Select(group => new CommandGroup(group.Key, Translate(CommandHelp.Flow(group.Key)), group.Select(command => new SlashCommand(command.Path, Translate(command.Description),
             command.Flow.Length > 0 ? Translate(command.Flow) : "", command.Options.Select(option => new CommandOption(option.Name, Translate(option.Description), option.IsRequired)).ToArray()))
             .ToArray())).ToArray();
