@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { type BackgroundsPage, removeBackground, renameBackground, type ServerBackground } from '@/api/generated';
 import { client } from '@/api/generated/client.gen';
@@ -11,9 +11,11 @@ import { useText } from '@/lib/useText';
 import { MovingPicture } from '@/people/Backdrop';
 import { flat, moves } from '@/people/BackgroundPicker';
 import { sceneSrc } from '@/people/card';
+import { isVideo } from '@/people/video';
 import { inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 
+const VideoCut = lazy(() => import('@/people/VideoCut'));
 const refresh = [['backgrounds'], ['cards']];
 const maxName = 40;
 
@@ -38,6 +40,7 @@ function Own({ page }: { page: BackgroundsPage }) {
   const t = useText();
   const { server } = useServer();
   const input = useRef<HTMLInputElement>(null);
+  const [video, setVideo] = useState<File>();
   const [asked, setAsked] = useState<ServerBackground>();
   const add = useChange<File>({
     refresh,
@@ -94,12 +97,13 @@ function Own({ page }: { page: BackgroundsPage }) {
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept="image/*,video/*"
         className="hidden"
         aria-label={t('Bg_Choose')}
         onChange={(event) => {
           const file = event.target.files?.[0];
           if (file && left <= 0) toast.error(t('Bg_Full'));
+          else if (file && isVideo(file)) setVideo(file);
           else if (file) add.mutate(file);
           event.target.value = '';
         }}
@@ -111,6 +115,19 @@ function Own({ page }: { page: BackgroundsPage }) {
         </Button>
         <span className="text-small text-text-subtle">{t('Bg_Limits', page.megabytes, page.own.length, page.max)}</span>
       </div>
+      {video && (
+        <Suspense>
+          <VideoCut
+            file={video}
+            megabytes={page.megabytes}
+            onClose={() => setVideo(undefined)}
+            onDone={(picture) => {
+              setVideo(undefined);
+              add.mutate(picture);
+            }}
+          />
+        </Suspense>
+      )}
       {asked && (
         <Confirm
           open

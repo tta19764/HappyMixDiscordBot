@@ -3028,7 +3028,7 @@
   <data name="App_Card_MovingOff" xml:space="preserve"><value>Moving pictures are turned off on this server.</value></data>
   <data name="App_Card_TooLarge" xml:space="preserve"><value>This moving picture is too large. The limit here is {0} MB.</value></data>
   <data name="App_Card_StillOnly" xml:space="preserve"><value>Moving pictures are turned off here, so only the first frame is used.</value></data>
-  <data name="App_Card_MovingHint" xml:space="preserve"><value>A picture or a GIF up to {0} MB. Without one, the colors below are used.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>A picture or a GIF up to {0} MB, or a few seconds of a video. Without one, the colors below are used.</value></data>
   <data name="App_Card_Where" xml:space="preserve"><value>Where it shows</value></data>
   <data name="App_Card_Where_top" xml:space="preserve"><value>On top</value></data>
   <data name="App_Card_Where_full" xml:space="preserve"><value>Behind everything</value></data>
@@ -3666,7 +3666,7 @@
   <data name="App_Bg_Hint" xml:space="preserve"><value>Add your own moving or still pictures. Everyone here can put them on their profile.</value></data>
   <data name="App_Bg_Add" xml:space="preserve"><value>Add a background</value></data>
   <data name="App_Bg_Choose" xml:space="preserve"><value>Choose a background</value></data>
-  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG or JPEG up to {0} MB · {1} of {2}</value></data>
+  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG or JPEG up to {0} MB, or a video · {1} of {2}</value></data>
   <data name="App_Bg_Added" xml:space="preserve"><value>The background is added.</value></data>
   <data name="App_Bg_Renamed" xml:space="preserve"><value>The background is renamed.</value></data>
   <data name="App_Bg_Removed" xml:space="preserve"><value>The background is removed.</value></data>
@@ -3699,4 +3699,11 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Falling leaves</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Fireflies</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Confetti</value></data>
+  <data name="App_Vid_Title" xml:space="preserve"><value>Choose the seconds to keep</value></data>
+  <data name="App_Vid_Lead" xml:space="preserve"><value>They become a moving picture without sound. The video itself stays on your device.</value></data>
+  <data name="App_Vid_Part" xml:space="preserve"><value>Part to keep</value></data>
+  <data name="App_Vid_Preview" xml:space="preserve"><value>The part of the video that is kept</value></data>
+  <data name="App_Vid_Use" xml:space="preserve"><value>Use this part</value></data>
+  <data name="App_Vid_Working" xml:space="preserve"><value>Making the picture: {0}%</value></data>
+  <data name="App_Vid_Unknown" xml:space="preserve"><value>This browser can’t open the video. Try an MP4 or WebM file.</value></data>
 </root>

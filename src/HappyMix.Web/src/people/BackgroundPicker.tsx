@@ -1,4 +1,4 @@
-import { type PointerEvent, useRef, useState } from 'react';
+import { lazy, type PointerEvent, Suspense, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import type { MemberCardPlace, MemberCardRules } from '@/api/generated';
 import { client } from '@/api/generated/client.gen';
@@ -8,6 +8,9 @@ import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { type Background, MovingPicture } from './Backdrop';
+import { isVideo } from './video';
+
+const VideoCut = lazy(() => import('./VideoCut'));
 
 /** A file that isn't sent yet, or the saved picture taken away. */
 export type Chosen = { file: Blob; url: string } | 'removed';
@@ -68,8 +71,14 @@ export function BackgroundPicker({
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [reading, setReading] = useState(false);
+  const [video, setVideo] = useState<File>();
   const choose = async (file: File | undefined) => {
     if (!file) return;
+    if (isVideo(file)) {
+      if (rules.movingPictures) setVideo(file);
+      else toast.error(t('Card_MovingOff'));
+      return;
+    }
     setReading(true);
     try {
       const moving = await moves(file);
@@ -110,7 +119,7 @@ export function BackgroundPicker({
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept={rules.movingPictures ? 'image/*,video/*' : 'image/*'}
         className="hidden"
         aria-label={`${t('Set_Choose')}: ${t('Set_Background')}`}
         onChange={(event) => {
@@ -150,6 +159,19 @@ export function BackgroundPicker({
             </Button>
           )}
         </div>
+      )}
+      {video && (
+        <Suspense>
+          <VideoCut
+            file={video}
+            megabytes={rules.megabytes}
+            onClose={() => setVideo(undefined)}
+            onDone={(picture) => {
+              setVideo(undefined);
+              void choose(picture);
+            }}
+          />
+        </Suspense>
       )}
     </fieldset>
   );

@@ -3028,7 +3028,7 @@
   <data name="App_Card_MovingOff" xml:space="preserve"><value>Движущиеся изображения выключены на этом сервере.</value></data>
   <data name="App_Card_TooLarge" xml:space="preserve"><value>Это движущееся изображение слишком большое. Здесь можно до {0} МБ.</value></data>
   <data name="App_Card_StillOnly" xml:space="preserve"><value>Движущиеся изображения здесь выключены, поэтому будет только первый кадр.</value></data>
-  <data name="App_Card_MovingHint" xml:space="preserve"><value>Изображение или GIF до {0} МБ. Без него будут цвета, выбранные ниже.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>Картинка или GIF до {0} МБ либо несколько секунд видео. Без неё используются цвета ниже.</value></data>
   <data name="App_Card_Where" xml:space="preserve"><value>Где его видно</value></data>
   <data name="App_Card_Where_top" xml:space="preserve"><value>Вверху</value></data>
   <data name="App_Card_Where_full" xml:space="preserve"><value>За всем профилем</value></data>
@@ -3666,7 +3666,7 @@
   <data name="App_Bg_Hint" xml:space="preserve"><value>Добавьте свои движущиеся или обычные картинки. Все участники смогут поставить их в профиль.</value></data>
   <data name="App_Bg_Add" xml:space="preserve"><value>Добавить фон</value></data>
   <data name="App_Bg_Choose" xml:space="preserve"><value>Выбрать фон</value></data>
-  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG или JPEG до {0} МБ · {1} из {2}</value></data>
+  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG или JPEG до {0} МБ либо видео · {1} из {2}</value></data>
   <data name="App_Bg_Added" xml:space="preserve"><value>Фон добавлен.</value></data>
   <data name="App_Bg_Renamed" xml:space="preserve"><value>Фон переименован.</value></data>
   <data name="App_Bg_Removed" xml:space="preserve"><value>Фон убран.</value></data>
@@ -3699,4 +3699,11 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Листопад</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Светлячки</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Конфетти</value></data>
+  <data name="App_Vid_Title" xml:space="preserve"><value>Выберите нужные секунды</value></data>
+  <data name="App_Vid_Lead" xml:space="preserve"><value>Из них получится движущаяся картинка без звука. Само видео останется на вашем устройстве.</value></data>
+  <data name="App_Vid_Part" xml:space="preserve"><value>Часть, которая останется</value></data>
+  <data name="App_Vid_Preview" xml:space="preserve"><value>Часть видео, которая останется</value></data>
+  <data name="App_Vid_Use" xml:space="preserve"><value>Взять эту часть</value></data>
+  <data name="App_Vid_Working" xml:space="preserve"><value>Создаём картинку: {0}%</value></data>
+  <data name="App_Vid_Unknown" xml:space="preserve"><value>Этот браузер не может открыть видео. Попробуйте файл MP4 или WebM.</value></data>
 </root>

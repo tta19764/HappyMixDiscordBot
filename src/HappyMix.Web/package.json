@@ -29,6 +29,7 @@
     "@tanstack/react-router": "^1.171.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "gifenc": "^1.0.3",
     "i18next": "^27.2.16",
     "motion": "^15.0.3",
     "react": "^19.3.1",

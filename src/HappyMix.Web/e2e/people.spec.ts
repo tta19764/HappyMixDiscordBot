@@ -148,8 +148,8 @@ test('an administrator adds a background and a member puts it on', async ({ page
   const headers = await signIn(page);
   const url = `/api/v1/servers/${server}/backgrounds`;
   // Left over from a run that was stopped.
-  for (const { id } of (await (await page.request.get(url)).json()).own)
-    await page.request.delete(`${url}/${id}`, { headers });
+  for (const { id, name } of (await (await page.request.get(url)).json()).own)
+    if (['moving', 'Our base'].includes(name)) await page.request.delete(`${url}/${id}`, { headers });
   await page.goto(`${app}/settings`);
   const section = page
     .locator('section')
