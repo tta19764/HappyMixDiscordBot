@@ -539,6 +539,23 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getNewsPosts({ path, throwOnError: true })).data,
       staleTime: 300 * seconds,
     }),
+    /** The calendar from one day to another. */
+    calendar: (from: string, to: string) =>
+      queryOptions({
+        queryKey: [...key, 'calendar', 'days', from, to],
+        queryFn: async () => (await api.getCalendar({ path, query: { from, to }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    celebrations: queryOptions({
+      queryKey: [...key, 'calendar', 'celebrations'],
+      queryFn: async () => (await api.getCelebrations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    vacations: queryOptions({
+      queryKey: [...key, 'calendar', 'vacations'],
+      queryFn: async () => (await api.getVacations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     parcels: queryOptions({
       queryKey: [...key, 'parcels'],
       queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,

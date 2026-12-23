@@ -44,7 +44,7 @@ export function NextBlock({ data }: { data: HomeNext }) {
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
     .slice(0, 5);
   return (
-    <Section title="Block_next" aside={<HeaderLink href={`/events/${server.id}`}>{t('Next_Calendar')}</HeaderLink>}>
+    <Section title="Block_next" aside={<HeaderLink href={`/events/${server.id}`}>{t('Ev_AllEvents')}</HeaderLink>}>
       <Card>
         <ul className="divide-y divide-border">
           {rows.map(({ key, row }) => (

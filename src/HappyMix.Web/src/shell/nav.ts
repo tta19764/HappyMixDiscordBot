@@ -88,7 +88,10 @@ export const areas = (server: string): Area[] => [
     key: 'other',
     label: 'Area_Other',
     icon: 'other',
-    pages: [{ label: 'Parcels_Title', icon: 'parcel', href: `${homeHref(server)}/parcels`, help: 'Help_Parcels' }],
+    pages: [
+      { label: 'Calendar_Title', icon: 'calendar', href: `${homeHref(server)}/calendar`, help: 'Help_Calendar' },
+      { label: 'Parcels_Title', icon: 'parcel', href: `${homeHref(server)}/parcels`, help: 'Help_Parcels' },
+    ],
   },
   {
     key: 'admin',

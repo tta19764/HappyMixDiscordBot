@@ -209,7 +209,6 @@
   <data name="App_Slider_Pause" xml:space="preserve"><value>Остановить движение</value></data>
   <data name="App_Slider_Play" xml:space="preserve"><value>Двигать автоматически</value></data>
   <data name="App_Slider_GoTo" xml:space="preserve"><value>Перейти к {0}</value></data>
-  <data name="App_Next_Calendar" xml:space="preserve"><value>Открыть календарь</value></data>
   <data name="App_Next_Waiting" xml:space="preserve"><value>Вы ещё не ответили</value></data>
   <data name="App_Next_Going" xml:space="preserve"><value>Вы идёте</value></data>
   <data name="App_Next_Organizer" xml:space="preserve"><value>Вы организатор</value></data>
@@ -3197,4 +3196,183 @@
   <data name="App_Parcels_MsgProblem" xml:space="preserve"><value>Что-то пошло не так</value></data>
   <data name="App_Parcels_MsgProblemHint" xml:space="preserve"><value>Отказ, возврат или неудачная доставка.</value></data>
   <data name="App_Parcels_MsgNone" xml:space="preserve"><value>Вы не получаете сообщений: оба способа выключены.</value></data>
+  <data name="App_Day_NewYear" xml:space="preserve"><value>Новый год</value></data>
+  <data name="App_DayAbout_NewYear" xml:space="preserve"><value>Первый день года, государственный праздник в Украине.</value></data>
+  <data name="App_Day_Unity" xml:space="preserve"><value>День Соборности Украины</value></data>
+  <data name="App_DayAbout_Unity" xml:space="preserve"><value>22 января 1919 года Украинская и Западно-Украинская Народные Республики объявили об объединении в одно государство.</value></data>
+  <data name="App_Day_Kruty" xml:space="preserve"><value>День памяти Героев Крут</value></data>
+  <data name="App_DayAbout_Kruty" xml:space="preserve"><value>В 1918 году молодые украинцы, многие из них студенты, сдерживали большевистские войска у станции Круты на пути к Киеву.</value></data>
+  <data name="App_Day_HeavenlyHundred" xml:space="preserve"><value>День Героев Небесной Сотни</value></data>
+  <data name="App_DayAbout_HeavenlyHundred" xml:space="preserve"><value>Память об участниках Революции Достоинства, погибших в 2013–2014 годах.</value></data>
+  <data name="App_Day_Volunteer" xml:space="preserve"><value>День украинского добровольца</value></data>
+  <data name="App_DayAbout_Volunteer" xml:space="preserve"><value>Чествует тех, кто пошёл защищать Украину по собственной воле.</value></data>
+  <data name="App_Day_Easter" xml:space="preserve"><value>Пасха</value></data>
+  <data name="App_DayAbout_Easter" xml:space="preserve"><value>Главный христианский праздник, Воскресение Христово. Украинские церкви определяют его дату по юлианскому календарю, поэтому каждый год она другая.</value></data>
+  <data name="App_Day_Labour" xml:space="preserve"><value>День труда</value></data>
+  <data name="App_DayAbout_Labour" xml:space="preserve"><value>Государственный праздник всех, кто работает.</value></data>
+  <data name="App_Day_Remembrance" xml:space="preserve"><value>День памяти и победы над нацизмом</value></data>
+  <data name="App_DayAbout_Remembrance" xml:space="preserve"><value>Память обо всех, кто воевал и погиб во Второй мировой войне. С 2023 года отмечается 8 мая.</value></data>
+  <data name="App_Day_Europe" xml:space="preserve"><value>День Европы</value></data>
+  <data name="App_DayAbout_Europe" xml:space="preserve"><value>В честь декларации Шумана 1950 года, с которой начался Европейский союз. С 2023 года Украина отмечает его в один день с ЕС.</value></data>
+  <data name="App_Day_Mothers" xml:space="preserve"><value>День матери</value></data>
+  <data name="App_DayAbout_Mothers" xml:space="preserve"><value>День, когда благодарят мам. Второе воскресенье мая.</value></data>
+  <data name="App_Day_Vyshyvanka" xml:space="preserve"><value>День вышиванки</value></data>
+  <data name="App_DayAbout_Vyshyvanka" xml:space="preserve"><value>Люди надевают вышиванки. Всегда в третий четверг мая.</value></data>
+  <data name="App_Day_CrimeanTatars" xml:space="preserve"><value>День памяти жертв геноцида крымскотатарского народа</value></data>
+  <data name="App_DayAbout_CrimeanTatars" xml:space="preserve"><value>18 мая 1944 года советские власти начали депортацию крымских татар из Крыма.</value></data>
+  <data name="App_Day_Trinity" xml:space="preserve"><value>Троица</value></data>
+  <data name="App_DayAbout_Trinity" xml:space="preserve"><value>Церковный праздник на 50-й день после Пасхи. Дома украшают зелёными ветками.</value></data>
+  <data name="App_Day_Fathers" xml:space="preserve"><value>День отца</value></data>
+  <data name="App_DayAbout_Fathers" xml:space="preserve"><value>День, когда благодарят пап. Третье воскресенье июня.</value></data>
+  <data name="App_Day_Constitution" xml:space="preserve"><value>День Конституции Украины</value></data>
+  <data name="App_DayAbout_Constitution" xml:space="preserve"><value>28 июня 1996 года Верховная Рада приняла Конституцию Украины.</value></data>
+  <data name="App_Day_Statehood" xml:space="preserve"><value>День украинской государственности</value></data>
+  <data name="App_DayAbout_Statehood" xml:space="preserve"><value>Праздник более чем тысячелетней украинской государственности, со времён Киевской Руси.</value></data>
+  <data name="App_Day_Flag" xml:space="preserve"><value>День Государственного Флага Украины</value></data>
+  <data name="App_DayAbout_Flag" xml:space="preserve"><value>Чествует сине-жёлтый флаг накануне Дня Независимости.</value></data>
+  <data name="App_Day_Independence" xml:space="preserve"><value>День Независимости Украины</value></data>
+  <data name="App_DayAbout_Independence" xml:space="preserve"><value>24 августа 1991 года Верховная Рада провозгласила независимость Украины.</value></data>
+  <data name="App_Day_FallenDefenders" xml:space="preserve"><value>День памяти защитников Украины</value></data>
+  <data name="App_DayAbout_FallenDefenders" xml:space="preserve"><value>Память о тех, кто погиб в борьбе за независимость, суверенитет и территориальную целостность Украины.</value></data>
+  <data name="App_Day_Knowledge" xml:space="preserve"><value>День знаний</value></data>
+  <data name="App_DayAbout_Knowledge" xml:space="preserve"><value>Первый день учебного года.</value></data>
+  <data name="App_Day_Defenders" xml:space="preserve"><value>День защитников и защитниц Украины</value></data>
+  <data name="App_DayAbout_Defenders" xml:space="preserve"><value>Чествует мужчин и женщин, которые защищают Украину. С 2023 года отмечается 1 октября, а не 14 октября.</value></data>
+  <data name="App_Day_Language" xml:space="preserve"><value>День украинской письменности и языка</value></data>
+  <data name="App_DayAbout_Language" xml:space="preserve"><value>Праздник украинского языка. С 2023 года отмечается 27 октября, а не 9 ноября.</value></data>
+  <data name="App_Day_Dignity" xml:space="preserve"><value>День Достоинства и Свободы</value></data>
+  <data name="App_DayAbout_Dignity" xml:space="preserve"><value>В эти дни начались Оранжевая революция 2004 года и Революция Достоинства 2013 года.</value></data>
+  <data name="App_Day_Holodomor" xml:space="preserve"><value>День памяти жертв голодоморов</value></data>
+  <data name="App_DayAbout_Holodomor" xml:space="preserve"><value>Память о миллионах погибших от искусственного голода. Дома зажигают свечи, всегда в четвёртую субботу ноября.</value></data>
+  <data name="App_Day_Nicholas" xml:space="preserve"><value>День святого Николая</value></data>
+  <data name="App_DayAbout_Nicholas" xml:space="preserve"><value>Святой Николай приносит детям подарки. По новому церковному календарю это 6 декабря, по старому — 19 декабря.</value></data>
+  <data name="App_Day_ArmedForces" xml:space="preserve"><value>День Вооружённых Сил Украины</value></data>
+  <data name="App_DayAbout_ArmedForces" xml:space="preserve"><value>6 декабря 1991 года был принят закон о Вооружённых Силах Украины.</value></data>
+  <data name="App_Day_Christmas" xml:space="preserve"><value>Рождество Христово</value></data>
+  <data name="App_DayAbout_Christmas" xml:space="preserve"><value>Рождение Христа, государственный праздник в Украине.</value></data>
+  <data name="App_Day_WomenInScience" xml:space="preserve"><value>День женщин и девочек в науке</value></data>
+  <data name="App_DayAbout_WomenInScience" xml:space="preserve"><value>День ООН о равном месте женщин в науке.</value></data>
+  <data name="App_Day_Radio" xml:space="preserve"><value>Всемирный день радио</value></data>
+  <data name="App_DayAbout_Radio" xml:space="preserve"><value>День ООН о радио и о том, что оно даёт людям.</value></data>
+  <data name="App_Day_Valentine" xml:space="preserve"><value>День святого Валентина</value></data>
+  <data name="App_DayAbout_Valentine" xml:space="preserve"><value>День влюблённых: дарят открытки, цветы и сладости.</value></data>
+  <data name="App_Day_MotherLanguage" xml:space="preserve"><value>Международный день родного языка</value></data>
+  <data name="App_DayAbout_MotherLanguage" xml:space="preserve"><value>День ООН о сохранении разных языков мира.</value></data>
+  <data name="App_Day_Women" xml:space="preserve"><value>Международный женский день</value></data>
+  <data name="App_DayAbout_Women" xml:space="preserve"><value>День борьбы за права женщин и равенство. В Украине это также государственный праздник.</value></data>
+  <data name="App_Day_Mathematics" xml:space="preserve"><value>День числа Пи</value></data>
+  <data name="App_DayAbout_Mathematics" xml:space="preserve"><value>3/14 похоже на 3,14. ЮНЕСКО сделала его Международным днём математики.</value></data>
+  <data name="App_Day_Happiness" xml:space="preserve"><value>Международный день счастья</value></data>
+  <data name="App_DayAbout_Happiness" xml:space="preserve"><value>День ООН: быть счастливым хочет каждый, и это важно.</value></data>
+  <data name="App_Day_Poetry" xml:space="preserve"><value>Всемирный день поэзии</value></data>
+  <data name="App_DayAbout_Poetry" xml:space="preserve"><value>День ЮНЕСКО, чтобы читать, писать и слушать стихи.</value></data>
+  <data name="App_Day_AprilFools" xml:space="preserve"><value>День смеха</value></data>
+  <data name="App_DayAbout_AprilFools" xml:space="preserve"><value>Люди разыгрывают друг друга. Не верьте всему, что слышите.</value></data>
+  <data name="App_Day_Health" xml:space="preserve"><value>Всемирный день здоровья</value></data>
+  <data name="App_DayAbout_Health" xml:space="preserve"><value>В этот день 1948 года начала работу Всемирная организация здравоохранения.</value></data>
+  <data name="App_Day_SpaceFlight" xml:space="preserve"><value>День полёта человека в космос</value></data>
+  <data name="App_DayAbout_SpaceFlight" xml:space="preserve"><value>12 апреля 1961 года человек впервые полетел в космос.</value></data>
+  <data name="App_Day_Earth" xml:space="preserve"><value>День Земли</value></data>
+  <data name="App_DayAbout_Earth" xml:space="preserve"><value>День заботы о планете, впервые прошёл в 1970 году.</value></data>
+  <data name="App_Day_Book" xml:space="preserve"><value>Всемирный день книги</value></data>
+  <data name="App_DayAbout_Book" xml:space="preserve"><value>День ЮНЕСКО, посвящённый книгам, чтению и правам авторов.</value></data>
+  <data name="App_Day_PressFreedom" xml:space="preserve"><value>Всемирный день свободы печати</value></data>
+  <data name="App_DayAbout_PressFreedom" xml:space="preserve"><value>День ООН о свободных медиа и журналистах, погибших из-за своей работы.</value></data>
+  <data name="App_Day_StarWars" xml:space="preserve"><value>День «Звёздных войн»</value></data>
+  <data name="App_DayAbout_StarWars" xml:space="preserve"><value>День фанатов, выросший из игры слов: “May the Fourth be with you”.</value></data>
+  <data name="App_Day_Families" xml:space="preserve"><value>Международный день семьи</value></data>
+  <data name="App_DayAbout_Families" xml:space="preserve"><value>День ООН о семьях и их потребностях.</value></data>
+  <data name="App_Day_Children" xml:space="preserve"><value>День защиты детей</value></data>
+  <data name="App_DayAbout_Children" xml:space="preserve"><value>День о правах детей. 1 июня его отмечают в Украине и многих других странах.</value></data>
+  <data name="App_Day_Environment" xml:space="preserve"><value>Всемирный день окружающей среды</value></data>
+  <data name="App_DayAbout_Environment" xml:space="preserve"><value>Главный день ООН, посвящённый защите природы.</value></data>
+  <data name="App_Day_Refugees" xml:space="preserve"><value>Всемирный день беженцев</value></data>
+  <data name="App_DayAbout_Refugees" xml:space="preserve"><value>День ООН о людях, которым пришлось бежать из дома.</value></data>
+  <data name="App_Day_Emoji" xml:space="preserve"><value>Всемирный день эмодзи</value></data>
+  <data name="App_DayAbout_Emoji" xml:space="preserve"><value>17 июля — дата на эмодзи календаря от Apple 📅.</value></data>
+  <data name="App_Day_Chess" xml:space="preserve"><value>Международный день шахмат</value></data>
+  <data name="App_DayAbout_Chess" xml:space="preserve"><value>В этот день 1924 года основали Международную шахматную федерацию.</value></data>
+  <data name="App_Day_Friendship" xml:space="preserve"><value>Международный день дружбы</value></data>
+  <data name="App_DayAbout_Friendship" xml:space="preserve"><value>День ООН о дружбе между людьми и странами. Напишите старому другу.</value></data>
+  <data name="App_Day_Cats" xml:space="preserve"><value>Международный день кошек</value></data>
+  <data name="App_DayAbout_Cats" xml:space="preserve"><value>Учреждён в 2002 году Международным фондом защиты животных, чтобы помогать кошкам.</value></data>
+  <data name="App_Day_Youth" xml:space="preserve"><value>Международный день молодёжи</value></data>
+  <data name="App_DayAbout_Youth" xml:space="preserve"><value>День ООН о молодёжи и о том, что для неё важно.</value></data>
+  <data name="App_Day_Literacy" xml:space="preserve"><value>Международный день грамотности</value></data>
+  <data name="App_DayAbout_Literacy" xml:space="preserve"><value>День ЮНЕСКО: читать и писать должен уметь каждый.</value></data>
+  <data name="App_Day_Programmers" xml:space="preserve"><value>День программиста</value></data>
+  <data name="App_DayAbout_Programmers" xml:space="preserve"><value>256-й день года: именно столько разных значений вмещает байт.</value></data>
+  <data name="App_Day_Peace" xml:space="preserve"><value>Международный день мира</value></data>
+  <data name="App_DayAbout_Peace" xml:space="preserve"><value>День ООН с призывом прекратить все боевые действия.</value></data>
+  <data name="App_Day_OlderPersons" xml:space="preserve"><value>Международный день пожилых людей</value></data>
+  <data name="App_DayAbout_OlderPersons" xml:space="preserve"><value>День ООН об уважении к пожилым людям. Позвоните бабушке и дедушке.</value></data>
+  <data name="App_Day_Animals" xml:space="preserve"><value>Всемирный день животных</value></data>
+  <data name="App_DayAbout_Animals" xml:space="preserve"><value>День о хорошем отношении к животным, в день святого Франциска Ассизского.</value></data>
+  <data name="App_Day_Teachers" xml:space="preserve"><value>Всемирный день учителя</value></data>
+  <data name="App_DayAbout_Teachers" xml:space="preserve"><value>День ЮНЕСКО, когда благодарят учителей.</value></data>
+  <data name="App_Day_MentalHealth" xml:space="preserve"><value>Всемирный день психического здоровья</value></data>
+  <data name="App_DayAbout_MentalHealth" xml:space="preserve"><value>О психическом здоровье и разговоре о нём без стыда. Отмечается с 1992 года.</value></data>
+  <data name="App_Day_UnitedNations" xml:space="preserve"><value>День Организации Объединённых Наций</value></data>
+  <data name="App_DayAbout_UnitedNations" xml:space="preserve"><value>24 октября 1945 года вступил в силу Устав ООН.</value></data>
+  <data name="App_Day_Halloween" xml:space="preserve"><value>Хэллоуин</value></data>
+  <data name="App_DayAbout_Halloween" xml:space="preserve"><value>Канун Дня всех святых: костюмы, тыквы и страшные истории.</value></data>
+  <data name="App_Day_Kindness" xml:space="preserve"><value>Всемирный день доброты</value></data>
+  <data name="App_DayAbout_Kindness" xml:space="preserve"><value>Учреждён в 1998 году Всемирным движением доброты. Сделайте кому-то что-то хорошее.</value></data>
+  <data name="App_Day_Men" xml:space="preserve"><value>Международный мужской день</value></data>
+  <data name="App_DayAbout_Men" xml:space="preserve"><value>День о здоровье мужчин и проблемах, с которыми они сталкиваются.</value></data>
+  <data name="App_Day_WorldChildren" xml:space="preserve"><value>Всемирный день ребёнка</value></data>
+  <data name="App_DayAbout_WorldChildren" xml:space="preserve"><value>В этот день ООН приняла Декларацию (1959) и Конвенцию (1989) о правах ребёнка.</value></data>
+  <data name="App_Day_Disabilities" xml:space="preserve"><value>Международный день людей с инвалидностью</value></data>
+  <data name="App_DayAbout_Disabilities" xml:space="preserve"><value>День ООН о правах людей с инвалидностью и мире, удобном и для них.</value></data>
+  <data name="App_Day_HumanRights" xml:space="preserve"><value>День прав человека</value></data>
+  <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 декабря 1948 года ООН приняла Всеобщую декларацию прав человека.</value></data>
+  <data name="App_Calendar_Title" xml:space="preserve"><value>Календарь</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Праздники с коротким пояснением, дни рождения участников и кто когда в отпуске.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Праздники, дни рождения и отпуска на сервере.</value></data>
+  <data name="App_Calendar_Month" xml:space="preserve"><value>Месяц</value></data>
+  <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Праздники</value></data>
+  <data name="App_Calendar_Vacations" xml:space="preserve"><value>Отпуска</value></data>
+  <data name="App_Calendar_Previous" xml:space="preserve"><value>Предыдущий месяц</value></data>
+  <data name="App_Calendar_Next" xml:space="preserve"><value>Следующий месяц</value></data>
+  <data name="App_Calendar_Ukrainian" xml:space="preserve"><value>Украинские</value></data>
+  <data name="App_Calendar_International" xml:space="preserve"><value>Международные</value></data>
+  <data name="App_Calendar_Own" xml:space="preserve"><value>Добавленные здесь</value></data>
+  <data name="App_Calendar_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Calendar_KindUkrainian" xml:space="preserve"><value>Украина</value></data>
+  <data name="App_Calendar_KindInternational" xml:space="preserve"><value>Международный</value></data>
+  <data name="App_Calendar_KindOwn" xml:space="preserve"><value>Наш сервер</value></data>
+  <data name="App_Calendar_Birthday" xml:space="preserve"><value>День рождения</value></data>
+  <data name="App_Calendar_Vacation" xml:space="preserve"><value>Отпуск</value></data>
+  <data name="App_Calendar_WholeMonth" xml:space="preserve"><value>Показать весь месяц</value></data>
+  <data name="App_Calendar_NothingMonth" xml:space="preserve"><value>В этом месяце ничего нет</value></data>
+  <data name="App_Calendar_NothingDay" xml:space="preserve"><value>В этот день ничего нет</value></data>
+  <data name="App_Calendar_AddCelebration" xml:space="preserve"><value>Добавить праздник</value></data>
+  <data name="App_Calendar_ChangeCelebration" xml:space="preserve"><value>Изменить праздник</value></data>
+  <data name="App_Calendar_CelebrationsLead" xml:space="preserve"><value>Добавить праздник может каждый. Администраторы включают и выключают любой для всего сервера.</value></data>
+  <data name="App_Calendar_Search" xml:space="preserve"><value>Найти праздник</value></data>
+  <data name="App_Calendar_NothingFound" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="App_Calendar_NoOwn" xml:space="preserve"><value>Пока никто не добавил праздник</value></data>
+  <data name="App_Calendar_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Calendar_About" xml:space="preserve"><value>Короткое пояснение (необязательно)</value></data>
+  <data name="App_Calendar_EveryYear" xml:space="preserve"><value>Каждый год</value></data>
+  <data name="App_Calendar_Date" xml:space="preserve"><value>Дата</value></data>
+  <data name="App_Calendar_AddedBy" xml:space="preserve"><value>Добавлено: {0}</value></data>
+  <data name="App_Calendar_ShowIt" xml:space="preserve"><value>{0}: показывать в календаре</value></data>
+  <data name="App_Calendar_Off" xml:space="preserve"><value>Выключен</value></data>
+  <data name="App_Calendar_Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="App_Calendar_Removed" xml:space="preserve"><value>Удалено: {0}</value></data>
+  <data name="App_Calendar_AddVacation" xml:space="preserve"><value>Добавить мой отпуск</value></data>
+  <data name="App_Calendar_ChangeVacation" xml:space="preserve"><value>Изменить отпуск</value></data>
+  <data name="App_Calendar_VacationsLead" xml:space="preserve"><value>Скажите другим, когда у вас отпуск. Это видят все на сервере.</value></data>
+  <data name="App_Calendar_NoVacations" xml:space="preserve"><value>Никто не планирует отпуск</value></data>
+  <data name="App_Calendar_FirstDay" xml:space="preserve"><value>Первый день</value></data>
+  <data name="App_Calendar_LastDay" xml:space="preserve"><value>Последний день</value></data>
+  <data name="App_Calendar_Note" xml:space="preserve"><value>Заметка (необязательно)</value></data>
+  <data name="App_Calendar_NoteHint" xml:space="preserve"><value>Поездка или больше времени на игры: всё, что стоит знать другим.</value></data>
+  <data name="App_Calendar_OnVacation" xml:space="preserve"><value>Сейчас в отпуске</value></data>
+  <data name="App_Calendar_VacationRemoved" xml:space="preserve"><value>Отпуск удалён</value></data>
+  <data name="App_Calendar_Actions" xml:space="preserve"><value>Действия: {0}</value></data>
+  <data name="App_Calendar_Change" xml:space="preserve"><value>Изменить</value></data>
+  <data name="App_Calendar_Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, событий: {1}</value></data>
 </root>

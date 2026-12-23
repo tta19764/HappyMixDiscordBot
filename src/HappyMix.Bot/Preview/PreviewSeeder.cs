@@ -328,6 +328,17 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 await send.Send(new HappyMix.Application.Parcels.AddParcelCommand(P(0), Guild, number, label, phone), stoppingToken);
         }
 
+        // Someone on vacation now, someone soon, and a celebration of the server's own.
+        var calendar = services.GetRequiredService<HappyMix.Application.Abstractions.Calendar.ICalendarStore>();
+        if ((await calendar.CelebrationsAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var day = DateOnly.FromDateTime(now.UtcDateTime);
+            await calendar.SaveCelebrationAsync(new(Guid.NewGuid(), Guild, P(1), "HappyMix birthday", "The day our server opened.", day.Month, Math.Min(day.Day, 28), null), stoppingToken);
+            await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(2), day.AddDays(-2), day.AddDays(5), "Carpathians"), stoppingToken);
+            await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(6), day.AddDays(12), day.AddDays(25), null), stoppingToken);
+        }
+
         // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all
         // three languages. Also fills a preview database seeded before the catalog existed.
         if ((await inventory.CatalogAsync("en", stoppingToken)).Tags.Count == 0)
