@@ -8,7 +8,8 @@ namespace HappyMix.Application.Esports;
 /// <summary>Finds a series of the schedule among the bookmakers' ones. The two services share no ids, only names and times.</summary>
 public static class BookmakerLines
 {
-    private static readonly TimeSpan Apart = TimeSpan.FromHours(6);
+    /// <summary>How far apart the two services' starts of one series may be.</summary>
+    public static readonly TimeSpan Apart = TimeSpan.FromHours(6);
     private static readonly string[] Common = ["team", "esports", "esport", "gaming", "clan", "club"];
 
     /// <summary>What each team pays, by its id; null when the bookmakers don't have this series.</summary>

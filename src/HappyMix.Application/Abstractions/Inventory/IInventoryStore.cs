@@ -28,6 +28,23 @@ public sealed record InventoryItem(string SteamId, InventoryGame Game, string Ma
 {
     /// <summary>Steam's tags of the item (hero, rarity, exterior…), as read; not kept with the account's items.</summary>
     public IReadOnlyList<ItemTag> Tags { get; init; } = [];
+
+    /// <summary>The copies that differ from each other, as read; kept apart (<see cref="IInventoryStore.PiecesAsync"/>).</summary>
+    public IReadOnlyList<ItemPiece> Pieces { get; init; } = [];
+}
+
+/// <summary>What can be put on a CS2 item. The names are how their market names start.</summary>
+public enum ExtraKind { Sticker, Patch, Charm }
+
+/// <param name="MarketName">Its own name on the market, such as "Sticker | Crown (Foil)".</param>
+/// <param name="Scraped">How much of a sticker is scratched off: 0 is new, 1 all of it.</param>
+public sealed record ItemExtra(ExtraKind Kind, string MarketName, double Scraped, string? ImageUrl);
+
+/// <summary>One CS2 item with a float (its <paramref name="Wear"/>: 0 is the least worn) or something attached.</summary>
+public sealed record ItemPiece(string AssetId, string MarketHashName, double? Wear, int? Pattern, IReadOnlyList<ItemExtra> Extras)
+{
+    /// <summary>Steam's "Item Certificate", which opens the item in the game.</summary>
+    public string? Certificate { get; init; }
 }
 
 /// <summary>
@@ -106,6 +123,20 @@ public interface IInventoryStore
     Task<IReadOnlyList<InventoryScan>> ScansAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<InventoryItem>> ItemsAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken = default);
+
+    /// <summary>The CS2 items of these accounts with a float or something attached, one by one.</summary>
+    Task<IReadOnlyList<ItemPiece>> PiecesAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken = default);
+
+    /// <summary>What CSFloat asks for items with a float as good, for every item asked so far.</summary>
+    Task<IReadOnlyList<FloatPrice>> FloatPricesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Sellable items whose price by float was never read, then those read before <paramref name="before"/>, oldest first.
+    /// Prices of items nobody has any more are dropped.
+    /// </summary>
+    Task<IReadOnlyList<FloatPrice>> DueFloatPricesAsync(DateTimeOffset before, int limit, CancellationToken cancellationToken = default);
+
+    Task SaveFloatPriceAsync(FloatPrice price, CancellationToken cancellationToken = default);
 
     /// <summary>Drops the items and reads of Steam accounts no longer linked.</summary>
     Task ForgetAccountsAsync(IReadOnlyCollection<string> keepSteamIds, CancellationToken cancellationToken = default);

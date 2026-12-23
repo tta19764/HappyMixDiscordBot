@@ -15,6 +15,9 @@ namespace HappyMix.Bot.Preview;
 /// </summary>
 internal sealed class PreviewSteamMarket : DelegatingHandler
 {
+    /// <summary>Of a real AK-47 | Slate with five stickers and a charm: every sample skin looks like it in the game and in 3D.</summary>
+    private const string Certificate = "D9C9631472506BD8C1DEF952D1F1DDE9DDE16101562ADA9951DFBBDCD1D9C96FFCBBDCD1D8C96FFCBBDCD1DBC96FFCBBDCD1DAC96FFCBBCDD1DAC90CE4C41A2CF1E6E4655BEFE79C5902B9E2B1C8A9D17BD8CFD1D9C9FCE49D400F999C41F398E6944D43F299B966EE80D2F0A0";
+
     /// <summary>One catalog item: game, market name, US dollar price, whether it can be sold, Steam tags and names in Ukrainian and Russian.</summary>
     public sealed record Entry(InventoryGame Game, string Name, decimal Price, bool Marketable, ItemTag[] Tags, string? Uk = null, string? Ru = null)
     {
@@ -240,7 +243,27 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
     public static InventoryItem Item(string steamId, Holding holding)
     {
         var entry = Catalog[holding.Index];
-        return new InventoryItem(steamId, entry.Game, entry.Name, entry.NameIn("en"), Icon(holding.Index), holding.Count, entry.Marketable) { Tags = entry.Tags };
+        return new InventoryItem(steamId, entry.Game, entry.Name, entry.NameIn("en"), Icon(holding.Index), holding.Count, entry.Marketable)
+        {
+            Tags = entry.Tags, Pieces = Enumerable.Range(0, holding.Count).Select(copy => Piece(holding.Index, copy)).OfType<ItemPiece>().ToArray()
+        };
+    }
+
+    private const string PreviewSticker = "Natus Vincere (Holo) | Paris 2023", PreviewCharm = "Lil' Ava";
+
+    /// <summary>One copy of a weapon, with a float that suits its exterior; some have stickers and a charm.</summary>
+    private static ItemPiece? Piece(int index, int copy)
+    {
+        var entry = Catalog[index];
+        if (entry.Game != InventoryGame.Cs2 || entry.Tags.FirstOrDefault(tag => tag.Category == "Exterior") is not { } exterior)
+            return null;
+        (double from, double to) = exterior.Value[^1] switch { '0' => (0, 0.07), '1' => (0.07, 0.15), '2' => (0.15, 0.38), '3' => (0.38, 0.45), _ => (0.45, 1.0) };
+        int seed = index * 37 + copy * 11;
+        var stickers = Enumerable.Range(0, index % 3 == 1 ? 1 + index % 4 : 0)
+            .Select(place => new ItemExtra(ExtraKind.Sticker, "Sticker | " + PreviewSticker, place == 1 ? 0.3 : 0, null));
+        ItemExtra[] charm = index % 5 == 1 ? [new ItemExtra(ExtraKind.Charm, "Charm | " + PreviewCharm, 0, null)] : [];
+        return new ItemPiece((31_000_000_000L + index * 100 + copy).ToString(CultureInfo.InvariantCulture), entry.Name, from + (to - from) * (seed % 97 / 97.0), seed % 1000,
+            [.. stickers, .. charm]) { Certificate = Certificate };
     }
 
     /// <summary>What <paramref name="language"/> calls the tags of the given items.</summary>
@@ -274,13 +297,28 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
         var uri = request.RequestUri;
         if (uri is { Host: "bank.gov.ua" } && uri.AbsolutePath.Contains("exchange", StringComparison.Ordinal))
             return Task.FromResult(Json(new JsonArray(new JsonObject { ["cc"] = "USD", ["rate"] = 41.82 }, new JsonObject { ["cc"] = "EUR", ["rate"] = 43.65 })));
+        if (uri is { Host: "csfloat.com", AbsolutePath: "/api/v1/listings" })
+        {
+            // The better the float, the more it costs. The best ones aren't for sale.
+            var wanted = System.Web.HttpUtility.ParseQueryString(uri.Query);
+            double wear = double.Parse(wanted["max_float"]!, CultureInfo.InvariantCulture);
+            var entry = Catalog.FirstOrDefault(entry => entry.Name == wanted["market_hash_name"]);
+            return Task.FromResult(Json(new JsonObject
+            {
+                ["data"] = entry is null || wear < 0.01 ? new JsonArray() : new JsonArray(new JsonObject
+                {
+                    ["id"] = "1", ["price"] = (long)(entry.Price * 80 * (1 + (decimal)(1 - wear) / 4)),
+                    ["item"] = new JsonObject { ["market_hash_name"] = entry.Name, ["float_value"] = wear }
+                })
+            }));
+        }
         if (uri is { Host: "csfloat.com" })
             // A little under Steam, as it is for real. One item isn't listed.
             return Task.FromResult(Json(new JsonArray(Catalog.Where(entry => entry is { Game: InventoryGame.Cs2, Marketable: true }).Skip(1).Select(entry => (JsonNode)new JsonObject
             {
                 ["market_hash_name"] = entry.Name, ["quantity"] = 10,
                 ["min_price"] = (long)Math.Ceiling(PriceOn(entry.Name, entry.Price, DateOnly.FromDateTime(DateTime.UtcNow)) * 80)
-            }).ToArray())));
+            }).Append(new JsonObject { ["market_hash_name"] = "Charm | " + PreviewCharm, ["quantity"] = 10, ["min_price"] = 215 }).ToArray())));
         if (uri is null || uri.Host != "steamcommunity.com")
             return base.SendAsync(request, cancellationToken);
         string[] parts = uri.AbsolutePath.Trim('/').Split('/');
@@ -312,6 +350,7 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
     {
         var assets = new JsonArray();
         var descriptions = new JsonArray();
+        var properties = new JsonArray();
         long asset = 30_000_000_000L;
         foreach (var (index, count) in Holdings(steamId, game))
         {
@@ -336,11 +375,26 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
                 ["classid"] = classId, ["instanceid"] = "0", ["market_hash_name"] = item.Name, ["name"] = item.NameIn(language),
                 ["marketable"] = item.Marketable ? 1 : 0, ["tradable"] = 1, ["icon_url"] = Icon(index), ["tags"] = tags
             });
+            var pieces = Enumerable.Range(0, count).Select(copy => Piece(index, copy)).ToArray();
+            if (pieces.FirstOrDefault() is { Extras.Count: > 0 } worn)
+                descriptions[^1]!["descriptions"] = new JsonArray(new JsonObject
+                {
+                    ["name"] = "sticker_info", ["value"] = string.Concat(worn.Extras.Select(extra => $"<img src=\"#\" title=\"{extra.Kind}: {extra.MarketName[(extra.Kind.ToString().Length + 3)..]}\">"))
+                });
             for (int copy = 0; copy < count; copy++)
+            {
+                if (pieces[copy] is { } piece)
+                    properties.Add(new JsonObject
+                    {
+                        ["assetid"] = asset.ToString(CultureInfo.InvariantCulture), ["asset_properties"] = new JsonArray(
+                            new JsonObject { ["propertyid"] = 1, ["int_value"] = piece.Pattern?.ToString(CultureInfo.InvariantCulture) },
+                            new JsonObject { ["propertyid"] = 2, ["float_value"] = piece.Wear?.ToString(CultureInfo.InvariantCulture) })
+                    });
                 assets.Add(new JsonObject { ["appid"] = (int)game, ["contextid"] = "2", ["assetid"] = (asset++).ToString(CultureInfo.InvariantCulture),
                     ["classid"] = classId, ["instanceid"] = "0", ["amount"] = "1" });
+            }
         }
-        return new JsonObject { ["assets"] = assets, ["descriptions"] = descriptions, ["total_inventory_count"] = assets.Count, ["success"] = 1 };
+        return new JsonObject { ["assets"] = assets, ["descriptions"] = descriptions, ["asset_properties"] = properties, ["total_inventory_count"] = assets.Count, ["success"] = 1 };
     }
 
     private static HttpResponseMessage Json(JsonNode body) =>

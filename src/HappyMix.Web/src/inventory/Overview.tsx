@@ -9,6 +9,7 @@ import { useServer } from '@/shell/ServerContext';
 import { BiggestChanges } from './ChangesTab';
 import { gameNames, games } from './filter';
 import { Change, ItemPicture, marketLink, useMoney } from './parts';
+import { TradeLinks } from './TradeLink';
 import { ValueChart } from './ValueChart';
 
 export function Overview({
@@ -97,7 +98,12 @@ export function Overview({
             </ul>
           )}
         </Block>
-        {summary.isMine && <Sharing shares={summary.sharesValue} />}
+        {summary.isMine && (
+          <div className="space-y-4">
+            <Sharing shares={summary.sharesValue} />
+            <TradeLinks accounts={summary.accounts} shares={summary.sharesValue} />
+          </div>
+        )}
       </div>
     </div>
   );

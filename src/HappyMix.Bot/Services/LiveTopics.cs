@@ -70,7 +70,7 @@ internal static class LiveTopics
         RemoveMemberPictureCommand item => [new(item.GuildId, "people", 1)],
         SetRegularCommand item => [new(item.GuildId, "people", 1)],
         AwardWeeklyTitlesCommand item when response is Result<IReadOnlyList<Application.Abstractions.Activity.MemberTitle>> { Value.Count: > 0 } =>
-            [new(item.GuildId, "people", 1)],
+            [new(item.GuildId, "people", 1), new(item.GuildId, "coins", 1)],
 
         PenalizeCommand item => [new(item.GuildId, "coins", 1)],
         RentRoleCommand item => [new(item.GuildId, "coins", 1)],
@@ -79,7 +79,7 @@ internal static class LiveTopics
         PlaceBetCommand item => [new(item.GuildId, "coins", 1)],
         PayActivityCommand item when response is Result<int> { Value: > 0 } => [new(item.GuildId, "coins", 1)],
         AppealPenaltyCommand item => [new(item.GuildId, "coins", 1), new(item.GuildId, "polls")],
-        SettleBetsCommand when response is Result<IReadOnlyList<Application.Abstractions.Coins.CoinBet>> { Value.Count: > 0 } => [new(null, "coins", 1)],
+        SettleBetsCommand or PriceBetsCommand when response is Result<IReadOnlyList<Application.Abstractions.Coins.CoinBet>> { Value.Count: > 0 } => [new(null, "coins", 1)],
 
         RentLookCommand item => [new(item.GuildId, "looks")],
         ChangeLookCommand item => [new(item.GuildId, "looks")],

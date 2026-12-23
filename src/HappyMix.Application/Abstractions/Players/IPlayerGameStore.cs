@@ -17,6 +17,8 @@ public sealed record SteamAccount(ulong UserId, string SteamId, bool Verified, D
     public bool ShowStats { get; init; } = true;
     /// <summary>The person's own name for the account, such as "Smurf" or "Party account".</summary>
     public string? Label { get; init; }
+    /// <summary>The token of its Steam trade link, if the person gave it; saved only by <see cref="IPlayerGameStore.SetTradeTokenAsync"/>.</summary>
+    public string? TradeToken { get; init; }
 }
 
 /// <summary>
@@ -48,6 +50,9 @@ public interface IPlayerGameStore
 
     /// <summary>Makes one of the person's accounts the main one.</summary>
     Task SetMainSteamAsync(ulong userId, string steamId);
+
+    /// <summary>Keeps or, with null, forgets the trade token of one of the person's accounts.</summary>
+    Task SetTradeTokenAsync(ulong userId, string steamId, string? token);
 
     Task<IReadOnlyList<PlayerGame>> ListAsync(ulong userId);
     Task<IReadOnlyList<PlayerGame>> ListForAsync(IReadOnlyCollection<ulong> userIds);

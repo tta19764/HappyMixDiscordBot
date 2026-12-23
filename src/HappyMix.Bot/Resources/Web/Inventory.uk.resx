@@ -21,6 +21,8 @@
 <data name="Inv_WatchBadName" xml:space="preserve"><value>Введіть назву предмета з майданчика Steam і виберіть гру.</value></data>
 <data name="Inv_WatchBadTarget" xml:space="preserve"><value>Введіть ціну більше $0, наприклад 12.50.</value></data>
 <data name="Inv_WatchTooMany" xml:space="preserve"><value>У вас уже максимум сповіщень. Спершу видаліть одне.</value></data>
+<data name="Inv_TradeBadLink" xml:space="preserve"><value>Це не посилання на обмін у Steam. Скопіюйте все посилання зі Steam.</value></data>
+<data name="Inv_TradeNotYours" xml:space="preserve"><value>Це посилання акаунта Steam, який ви тут не підтвердили. Спершу увійдіть через Steam на сторінці «Мої акаунти».</value></data>
 <data name="Inv_Hidden" xml:space="preserve"><value>Цей учасник приховує вартість свого інвентаря.</value></data>
 <data name="Inv_AlertDm" xml:space="preserve"><value>🔔 **{0}** ({1}) продається за **{2}** на Торговому майданчику Steam — це ваша ціль {3} або менше.</value></data>
 <data name="Inv_Currency" xml:space="preserve"><value>Валюта</value></data>

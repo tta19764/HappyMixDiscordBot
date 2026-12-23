@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -64,6 +65,11 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
                 if (root.TryGetProperty("descriptions", out var list))
                     foreach (var description in list.EnumerateArray())
                         descriptions[(Text(description, "classid"), Text(description, "instanceid"))] = description;
+                var properties = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
+                if (game == InventoryGame.Cs2 && root.TryGetProperty("asset_properties", out var known) && known.ValueKind == JsonValueKind.Array)
+                    foreach (var entry in known.EnumerateArray())
+                        if (entry.TryGetProperty("asset_properties", out var own) && own.ValueKind == JsonValueKind.Array)
+                            properties[Text(entry, "assetid")] = own;
                 foreach (var asset in assets.EnumerateArray())
                 {
                     if (!descriptions.TryGetValue((Text(asset, "classid"), Text(asset, "instanceid")), out var description))
@@ -80,6 +86,8 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
                         {
                             Tags = ReadTags(description, game, language, tagNames)
                         };
+                    if (game == InventoryGame.Cs2 && ReadPiece(Text(asset, "assetid"), name, description, properties) is { } piece)
+                        items[name] = items[name] with { Pieces = [.. items[name].Pieces, piece] };
                 }
                 if (!(root.TryGetProperty("more_items", out var more) && more.ValueKind == JsonValueKind.Number && more.GetInt32() == 1)
                     || Text(root, "last_assetid") is not { Length: > 0 } last)
@@ -187,6 +195,24 @@ internal sealed partial class SteamMarket(IHttpClientFactory clients, ILogger<St
                     Text(tag, "color") is { Length: 6 } color ? color.ToLowerInvariant() : null));
         }
         return found.Distinct().ToArray();
+    }
+
+    // Steam's numbers of what it tells about single items.
+    private const string PatternProperty = "1", FloatProperty = "2", CertificateProperty = "6";
+
+    /// <summary>The item's float, pattern and what is attached to it; null when it has none of them, like cases.</summary>
+    private static ItemPiece? ReadPiece(string assetId, string name, JsonElement description, Dictionary<string, JsonElement> properties)
+    {
+        string? Property(string id, string value) => properties.TryGetValue(assetId, out var own)
+            ? own.EnumerateArray().Where(entry => Text(entry, "propertyid") == id).Select(entry => Text(entry, value)).FirstOrDefault(text => text.Length > 0) : null;
+        string html = description.TryGetProperty("descriptions", out var lines) && lines.ValueKind == JsonValueKind.Array
+            ? string.Concat(lines.EnumerateArray().Where(line => Text(line, "name") is "sticker_info" or "keychain_info").Select(line => Text(line, "value"))) : "";
+        string? certificate = Property(CertificateProperty, "string_value") is { } hex && hex.All(char.IsAsciiHexDigit) ? hex : null;
+        var extras = ItemInspection.Extras(html, certificate);
+        double? wear = double.TryParse(Property(FloatProperty, "float_value"), NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ? value : null;
+        int? pattern = int.TryParse(Property(PatternProperty, "int_value"), NumberStyles.None, CultureInfo.InvariantCulture, out int template) ? template : null;
+        return assetId.Length == 0 || wear is null && extras.Count == 0 ? null
+            : new ItemPiece(assetId, name, wear, pattern, extras) { Certificate = certificate };
     }
 
     private static string Text(JsonElement element, string name) =>

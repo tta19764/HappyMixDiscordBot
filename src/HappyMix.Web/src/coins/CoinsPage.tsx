@@ -138,8 +138,8 @@ function Mine({ coins }: { coins: Coins }) {
 function Earning({ coins: { earning } }: { coins: Coins }) {
   const t = useText();
   const { format } = useServer();
-  const { voicePerHour, perMessage, messagesPerDay, messagesToday, voiceSecondsToday } = earning;
-  const nothing = voicePerHour === 0 && (perMessage === 0 || messagesPerDay === 0);
+  const { voicePerHour, perMessage, messagesPerDay, messagesToday, voiceSecondsToday, weeklyTitle } = earning;
+  const nothing = voicePerHour === 0 && (perMessage === 0 || messagesPerDay === 0) && weeklyTitle === 0;
   return (
     <Block title={t('Coin_Earn')}>
       <div className="space-y-4">
@@ -165,6 +165,15 @@ function Earning({ coins: { earning } }: { coins: Coins }) {
             </div>
           </div>
         )}
+        {weeklyTitle > 0 && (
+          <div className="flex gap-3">
+            <Icon name="trophy" className="mt-0.5 text-text-subtle" />
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{t('Coin_EarnTitle', t.count('Coins', weeklyTitle))}</p>
+              <p className="text-small text-text-muted">{t('Coin_EarnTitleHint')}</p>
+            </div>
+          </div>
+        )}
         <p className="border-t border-border pt-3 text-small text-text-subtle">{t('Coin_EarnHint')}</p>
       </div>
     </Block>
@@ -173,6 +182,7 @@ function Earning({ coins: { earning } }: { coins: Coins }) {
 
 const icons: Record<string, IconName> = {
   activity: 'voice',
+  title: 'trophy',
   rent: 'shield',
   penalty: 'close',
   'appeal-refund': 'check',
@@ -185,6 +195,7 @@ const icons: Record<string, IconName> = {
 };
 const kinds = {
   activity: 'Coin_Kind_activity',
+  title: 'Coin_Kind_title',
   rent: 'Coin_Kind_rent',
   penalty: 'Coin_Kind_penalty',
   'appeal-refund': 'Coin_Kind_appealRefund',
@@ -217,7 +228,11 @@ function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number 
               </span>
               <span className="block text-small wrap-anywhere text-text-subtle">
                 {[
-                  line.kind === 'look' && line.note ? t(lookText(line.note)) : line.note,
+                  line.kind === 'look' && line.note
+                    ? t(lookText(line.note))
+                    : line.kind === 'title' && line.note
+                      ? t(`Title_${line.note}_week` as TextKey)
+                      : line.note,
                   line.by && t('Coin_By', person(line.by).name),
                   format.ago(line.at),
                 ]

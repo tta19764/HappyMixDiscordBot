@@ -16,6 +16,9 @@ export function useMoney(currency: InventoryCurrency) {
   };
 }
 
+/** A float short enough for a list. The best ones differ only far behind the point. */
+export const floatText = (wear: number) => wear.toFixed(wear < 0.001 ? 6 : 4);
+
 /** Steam's pictures have clear backgrounds and different shapes, so they are fitted whole. The line is the rarity. */
 export const ItemPicture = ({
   item,

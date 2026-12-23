@@ -4,6 +4,16 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.3 item preview and profile looks
+
+- Inventory, CS2 prices from Steam or CSFloat (`prices=csFloat`, `ICsFloatPrices`: CSFloat's public price list, no key). With `CsFloat__ApiKey` each item gets CSFloat's cheapest listing with the same float or a lower one (`ICsFloatListings`, `RefreshFloatPricesCommand`: 20 per run of the inventory job, each again after a day, `FloatPrices`). CSFloat gives a key only after a purchase or sale there; without one it is the lowest price of each kind. Value, chart and alerts stay on Steam's prices.
+- Item preview (`ItemSheet`): float, pattern, stickers and charm of each copy, read from Steam's inventory (`InventoryPieces`, `ItemInspection`); Inspect in game; SteamAnalyst's 3D viewer in a frame, a light and a full one, loaded only when chosen (`ISkinViewer`). It needs `SteamAnalyst__EmbedKey`, a public `pk_3d_` key limited to the dashboard's domain; without it there are no 3D buttons.
+- The inventory of any member who shares theirs is picked from a list. Trade links (`PUT`/`DELETE inventory/trade-link`, `SteamAccounts.TradeToken`): only for one's own proven Steam accounts, shown to those who may see the inventory. The bot can't fill in or send an offer.
+- Profiles: GIFs and Discord banners, a second color, fonts and nameplates as new looks; server settings for GIFs, their size and the prices.
+- Weekly titles pay coins (`coins.weeklyTitle`, 100 unless changed, 0 for none), saved together with the title. `PriceBetsCommand` gives open bets without a coefficient the bookmakers' one once there is one.
+- More changes reach open pages at once (`LiveTopics`); lists and buttons show when they wait. An opened menu group scrolls into view.
+- Five migrations, `AddProfileStyles` to `AddTradeTokens`; they only add, and make CS2 inventories due for a read. No new required settings.
+
 ## v0.3.2 price changes
 
 - Inventory > Price changes (`GET inventory/changes`, `GetPriceMovesQuery`): the last price of each item against the one 1, 7 or 30 days before, per item and for all copies. Prices are kept per item and UTC day for 100 days in `ItemPriceDays` (migration `AddItemPriceDays`, filled with the prices known at the upgrade), written by `SavePriceAsync`.

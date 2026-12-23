@@ -93,6 +93,20 @@ export type AramSearch = {
     left: number;
 };
 
+export type AsGoodListing = {
+    price: null | number;
+    url: null | string;
+    checkedAt: string;
+};
+
+export type AttachedItem = {
+    kind: ExtraKind;
+    name: string;
+    imageUrl: null | string;
+    price: null | number;
+    scraped: number;
+};
+
 export type AvailabilityRecord = {
     weekly: Array<HoursRecord>;
     dates: Array<DatesRecord>;
@@ -264,6 +278,7 @@ export type CoinEarning = {
     messagesPerDay: number;
     voiceSecondsToday: number;
     messagesToday: number;
+    weeklyTitle: number;
 };
 
 export type CoinLine = {
@@ -483,10 +498,23 @@ export type EvidenceSets = {
     sets: Array<Array<string>>;
 };
 
+export type ExactItem = {
+    id: string;
+    wear: null | number;
+    pattern: null | number;
+    lowest: null | number;
+    byFloat: null | AsGoodListing;
+    inspectUrl: null | string;
+    viewerUrl: null | string;
+    attached: Array<AttachedItem>;
+};
+
 export type ExtraEvidence = {
     evidence: string;
     text: string;
 };
+
+export type ExtraKind = 'sticker' | 'patch' | 'charm';
 
 export type ExtraVotes = {
     extra: number;
@@ -1229,6 +1257,7 @@ export type InventorySteamAccount = {
     isMain: boolean;
     counted: boolean;
     checks: Array<AccountCheck>;
+    tradeUrl: null | string;
 };
 
 export type InventorySummary = {
@@ -1247,6 +1276,7 @@ export type InventorySummary = {
     best: Array<SteamItem>;
     accounts: Array<InventorySteamAccount>;
     alerts: number;
+    floatPrices: boolean;
 };
 
 export type InviteChannel = {
@@ -2884,6 +2914,8 @@ export type SteamItem = {
     color: null | string;
     tags: Array<SteamItemTag>;
     hasAlert: boolean;
+    exact?: null | ExactItem;
+    copies?: Array<ExactItem>;
 };
 
 export type SteamItemTag = {
@@ -2966,6 +2998,10 @@ export type TournamentStages = {
     live: boolean;
     teams: Array<number>;
     stages: Array<TournamentStage>;
+};
+
+export type TradeLinkInput = {
+    link: string;
 };
 
 export type UnlinkPreview = {
@@ -7079,6 +7115,57 @@ export type ShareInventoryErrors = {
 export type ShareInventoryError = ShareInventoryErrors[keyof ShareInventoryErrors];
 
 export type ShareInventoryResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveTradeLinkData = {
+    body: TradeLinkInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/trade-link';
+};
+
+export type SaveTradeLinkErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveTradeLinkError = SaveTradeLinkErrors[keyof SaveTradeLinkErrors];
+
+export type SaveTradeLinkResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveTradeLinkData = {
+    body?: never;
+    path: {
+        guildId: string;
+        steamId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/inventory/trade-link/{steamId}';
+};
+
+export type RemoveTradeLinkErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveTradeLinkError = RemoveTradeLinkErrors[keyof RemoveTradeLinkErrors];
+
+export type RemoveTradeLinkResponses = {
     /**
      * No Content
      */

@@ -189,6 +189,8 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             {
                 await sender.Send(new Application.Stats.SetStatsSharingCommand(P(person), true, Guild), stoppingToken);
                 await steamPlayers.SaveSteamAsync(new HappyMix.Application.Abstractions.Players.SteamAccount(P(person), steamId, true, seededAt, null));
+                if (person == 1)
+                    await steamPlayers.SetTradeTokenAsync(P(person), steamId, "Preview1");
             }
             if ((await statsDirectory.GetDotaAsync(steamId, stoppingToken)).Profile is { } profile)
                 await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Dota2,

@@ -28,17 +28,42 @@ public sealed record SteamItemTag(string Category, string Value, string Label);
 /// <param name="Color">Steam's colour of the item's rarity, as rrggbb.</param>
 /// <param name="HasAlert">The reader has a price alert for the item.</param>
 public sealed record SteamItem(InventoryGame Game, string MarketName, string Name, string Url, string? ImageUrl, int Count, bool Sellable, decimal? Price, decimal Total,
-    string? Color, IReadOnlyList<SteamItemTag> Tags, bool HasAlert);
+    string? Color, IReadOnlyList<SteamItemTag> Tags, bool HasAlert)
+{
+    /// <summary>What tells this very item from others of its kind; only at CSFloat's prices.</summary>
+    public ExactItem? Exact { get; init; }
+
+    /// <summary>Several copies listed together, each with what is known about it, the best float first.</summary>
+    public IReadOnlyList<ExactItem> Copies { get; init; } = [];
+}
+
+/// <param name="Id">Steam's number of this very item.</param>
+/// <param name="Wear">The float: 0 is the least worn.</param>
+/// <param name="Lowest">The lowest price of any item of its kind.</param>
+/// <param name="ByFloat">The cheapest listing with this float or a lower one; null when CSFloat wasn't asked yet.</param>
+/// <param name="InspectUrl">Opens the item in the game.</param>
+/// <param name="ViewerUrl">A frame with the item in 3D; null when the viewer isn't set up.</param>
+/// <param name="Attached">What is on the item. It isn't in the item's price.</param>
+public sealed record ExactItem(string Id, double? Wear, int? Pattern, decimal? Lowest, AsGoodListing? ByFloat, string? InspectUrl, string? ViewerUrl, IReadOnlyList<AttachedItem> Attached);
+
+/// <param name="Price">Null when nobody sells one.</param>
+public sealed record AsGoodListing(decimal? Price, string? Url, DateTimeOffset CheckedAt);
+
+/// <param name="Price">What it costs on its own, new; null when nobody sells it or the prices are Steam's.</param>
+/// <param name="Scraped">How much of a sticker is scratched off, in percent.</param>
+public sealed record AttachedItem(ExtraKind Kind, string Name, string? ImageUrl, decimal? Price, int Scraped);
 
 public sealed record AccountCheck(InventoryGame Game, InventoryStatus? Status, int Items, DateTimeOffset? CheckedAt);
 
 /// <param name="Counted">Proven to be the member's by signing in with Steam.</param>
-public sealed record InventorySteamAccount(string Id, string Name, bool IsMain, bool Counted, IReadOnlyList<AccountCheck> Checks);
+/// <param name="TradeUrl">Steam's page of a new trade offer to its owner; null when they gave no trade link.</param>
+public sealed record InventorySteamAccount(string Id, string Name, bool IsMain, bool Counted, IReadOnlyList<AccountCheck> Checks, string? TradeUrl);
 
 /// <param name="Unpriced">Sellable items that have no price yet, so the value is still growing.</param>
 /// <param name="Alerts">How many price alerts the reader has; none on someone else's inventory.</param>
+/// <param name="FloatPrices">CSFloat's prices are by float; without a CSFloat key they are the lowest of each kind.</param>
 public sealed record InventorySummary(ulong UserId, bool IsMine, bool SharesValue, MoneyIn Money, decimal Total, decimal Cs2, decimal Dota2, int Cs2Items, int Dota2Items, int Unpriced,
-    ValueChanges Changes, IReadOnlyList<ValueDay> History, IReadOnlyList<SteamItem> Best, IReadOnlyList<InventorySteamAccount> Accounts, int Alerts);
+    ValueChanges Changes, IReadOnlyList<ValueDay> History, IReadOnlyList<SteamItem> Best, IReadOnlyList<InventorySteamAccount> Accounts, int Alerts, bool FloatPrices);
 
 public enum ItemState { All, Sellable, Priced, Unpriced, Unsellable }
 
@@ -98,6 +123,8 @@ public sealed record NewItemAlert(InventoryGame Game, [MaxLength(200)] string Ma
 
 public sealed record InventorySharing(bool Shares);
 
+public sealed record TradeLinkInput([MaxLength(300)] string Link);
+
 public sealed record CurrencyChoice(InventoryCurrency Currency);
 
 public sealed record InventoryOwner(ulong UserId, decimal Total, decimal Cs2, decimal Dota2, decimal? Week);
@@ -116,10 +143,10 @@ public sealed record InventoryLine(int EveryMinutes, int PricesPerRun, int Inven
 [Route("api/v1/servers/{guildId}/inventory")]
 [ServerMember]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
-public sealed class InventoryController(ISender sender, IDashboardDiscord discord, ISteamDirectory steam, IInventoryStore store, ICsFloatPrices csFloat, IJobSchedule schedule,
+public sealed class InventoryController(ISender sender, IDashboardDiscord discord, ISteamDirectory steam, IInventoryStore store, ICsFloatPrices csFloat, ICsFloatListings listings, ISkinViewer viewer, IJobSchedule schedule,
     IMemoryCache memory) : ApiController
 {
-    private const int PageSize = 48, BestShown = 6, LineShown = 100, ChangesShown = 50;
+    private const int PageSize = 48, BestShown = 6, LineShown = 100, ChangesShown = 50, CopiesShown = 50;
     private static readonly TimeSpan UndoFor = TimeSpan.FromMinutes(5);
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is var language && language is "uk" or "ru" ? language : "en";
@@ -150,8 +177,9 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
             accounts.Select(account => new InventorySteamAccount(account.Account.SteamId,
                 account.Account.Label ?? personas.GetValueOrDefault(account.Account.SteamId)?.Name ?? account.Account.SteamId,
                 account.Account.IsMain, account.Counted, InventoryValuation.Games.Select(game => account.Scan(game) is { } scan
-                    ? new AccountCheck(game, scan.Status, scan.ItemCount, scan.CheckedAt) : new AccountCheck(game, null, 0, null)).ToArray())).ToArray(),
-            view.Watches.Count);
+                    ? new AccountCheck(game, scan.Status, scan.ItemCount, scan.CheckedAt) : new AccountCheck(game, null, 0, null)).ToArray(),
+                TradeLinks.Of(account.Account))).ToArray(),
+            view.Watches.Count, listings.Enabled);
     }
 
     [HttpGet("items", Name = "getInventoryItems")]
@@ -166,7 +194,11 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
         var view = found.Value;
         var watches = view.IsOwner ? Alerts(view) : Alerts(await store.WatchesAsync(UserId, cancellationToken));
         var list = filter is { Prices: PriceSource.CsFloat, Game: InventoryGame.Cs2 } ? await csFloat.GetAsync(cancellationToken) : null;
-        return Page(view.Value.Items, view.Catalog, filter, new Converter(view.Currency, view.Rates), watches, list);
+        var pieces = filter.Game == InventoryGame.Dota2 ? [] : await store.PiecesAsync(
+            view.Accounts.Where(account => account.Counted).Select(account => account.Account.SteamId).ToArray(), cancellationToken);
+        var items = list is null ? InventoryValuation.WithCopies(view.Value.Items, pieces)
+            : InventoryValuation.At(list, view.Value.Items, pieces, listings.Enabled ? await store.FloatPricesAsync(cancellationToken) : []);
+        return Page(items, view.Catalog, filter, new Converter(view.Currency, view.Rates), watches, list);
     }
 
     /// <summary>Which items became more or less expensive, and by how much.</summary>
@@ -251,6 +283,17 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
     public async Task<IActionResult> Share(ulong guildId, InventorySharing input, CancellationToken cancellationToken) =>
         Done(await sender.Send(new SetInventorySharingCommand(UserId, input.Shares), cancellationToken));
 
+    /// <summary>Keeps a trade link of the reader's own Steam account; who may see their inventory may then open it.</summary>
+    [HttpPut("trade-link", Name = "saveTradeLink")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> SaveTradeLink(ulong guildId, TradeLinkInput input, CancellationToken cancellationToken) =>
+        Done(await sender.Send(new SaveTradeLinkCommand(UserId, input.Link), cancellationToken));
+
+    [HttpDelete("trade-link/{steamId}", Name = "removeTradeLink")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> RemoveTradeLink(ulong guildId, string steamId, CancellationToken cancellationToken) =>
+        Done(await sender.Send(new RemoveTradeLinkCommand(UserId, steamId), cancellationToken));
+
     [HttpPut("currency", Name = "saveCurrency")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Currency(ulong guildId, CurrencyChoice input, CancellationToken cancellationToken) =>
@@ -295,11 +338,9 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
     private static HashSet<(InventoryGame, string)> Alerts(IEnumerable<PriceWatch> watches) =>
         [.. watches.Select(watch => (watch.Game, watch.MarketHashName))];
 
-    private static ItemPage Page(IEnumerable<ValuedItem> items, ItemCatalog catalog, ItemFilter filter, Converter money, HashSet<(InventoryGame, string)> alerts,
+    private ItemPage Page(IEnumerable<ValuedItem> items, ItemCatalog catalog, ItemFilter filter, Converter money, HashSet<(InventoryGame, string)> alerts,
         CsFloatPriceList? csFloat = null)
     {
-        if (csFloat is not null)
-            items = InventoryValuation.At(csFloat, items);
         var picked = ItemSearch.Parse(filter.Game is null ? null : filter.Tags, filter.Game ?? InventoryGame.Cs2);
         var narrowed = InventoryValuation.Filter(items, filter.Game, filter.Search, filter.Show.ToString().ToLowerInvariant(), filter.Min is > 0 and var min ? min * money.UsdPerOne : null,
             filter.Show == ItemState.Sellable).ToArray();
@@ -323,11 +364,26 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
         return new ItemFacetValue(value.Value, value.Label, value.Count, value.Color, money.Of(items.Sum(item => item.Total)), image);
     }
 
-    private static SteamItem Item(ValuedItem item, ItemCatalog catalog, Converter money, HashSet<(InventoryGame, string)> alerts) =>
+    private SteamItem Item(ValuedItem item, ItemCatalog catalog, Converter money, HashSet<(InventoryGame, string)> alerts) =>
         new(item.Game, item.MarketHashName, item.Name, InventoryValuation.MarketUrl(item.Game, item.MarketHashName), InventoryValuation.IconUrl(item.IconUrl, 192), item.Count,
             item.Marketable, money.Of(item.Unit), money.Of(item.Total), ItemSearch.RarityColor(item.Game, item.Tags, catalog),
             ItemSearch.CardTags(item.Game, item.Tags).Select(tag => new SteamItemTag(tag.Category, tag.Value, catalog.TagLabel(item.Game, tag.Category, tag.Value))).ToArray(),
-            alerts.Contains((item.Game, item.MarketHashName)));
+            alerts.Contains((item.Game, item.MarketHashName)))
+        {
+            Exact = item.Pricing is { } pricing ? Exact(pricing, money)
+                : item is { Count: 1, Copies: [var only] } ? Exact(Unpriced(only), money) : null,
+            Copies = item.Count > 1 ? item.Copies.Take(CopiesShown).Select(piece => Exact(Unpriced(piece), money)).ToArray() : []
+        };
+
+    private static ItemPricing Unpriced(ItemPiece piece) => new(piece, null, null, piece.Extras.Select(extra => new PricedExtra(extra, null)).ToArray());
+
+    private ExactItem Exact(ItemPricing pricing, Converter money) =>
+        new(pricing.Piece.AssetId, pricing.Piece.Wear, pricing.Piece.Pattern, money.Of(pricing.Lowest),
+            pricing.ByFloat is { } asGood ? new AsGoodListing(money.Of(asGood.Price), asGood.ListingId is { } id ? InventoryValuation.ListingUrl(id) : null, asGood.CheckedAt) : null,
+            pricing.Piece.Certificate is { } certificate ? InventoryValuation.InspectUrl(certificate) : null,
+            pricing.Piece is { Certificate: { } seen, Wear: not null } ? viewer.Url(seen) : null,
+            pricing.Extras.Select(extra => new AttachedItem(extra.Extra.Kind, extra.Extra.MarketName[(extra.Extra.MarketName.IndexOf('|', StringComparison.Ordinal) + 2)..],
+                extra.Extra.ImageUrl, money.Of(extra.Price), (int)Math.Round(extra.Extra.Scraped * 100))).ToArray());
 
     /// <summary>US dollars in the reader's currency.</summary>
     private sealed class Converter(InventoryCurrency chosen, ExchangeRates? rates)

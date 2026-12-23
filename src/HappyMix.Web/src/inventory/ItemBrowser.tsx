@@ -1,6 +1,6 @@
 import type { InfiniteData, UseInfiniteQueryResult } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import type { ItemFacet, ItemPage, SteamItem } from '@/api/generated';
+import type { ExactItem, InventorySteamAccount, ItemFacet, ItemPage, SteamItem } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card, IconButton } from '@/components/ui';
@@ -21,8 +21,9 @@ import {
   tagsOf,
   toggleTag,
 } from './filter';
+import { ItemSheet } from './ItemSheet';
 import { MainFilters } from './MainFilters';
-import { ItemPicture, marketLink, useMoney } from './parts';
+import { floatText, ItemPicture, marketLink, useMoney } from './parts';
 
 /** Of each there is one, so the value is the price. */
 const pickerOrders = ['value', 'cheap', 'name'] as const;
@@ -33,14 +34,16 @@ interface Props {
   change: (next: ItemChoice) => void;
   /** Choosing an item for a price alert, from all that are known: nothing about who has how many. */
   picker?: boolean;
+  owner?: InventorySteamAccount[];
 }
 
 /** Items with a search and Steam's own filters. */
-export function ItemBrowser({ query, choice, change, picker }: Props) {
+export function ItemBrowser({ query, choice, change, picker, owner }: Props) {
   const t = useText();
   const { format } = useServer();
   const [open, setOpen] = useState(false);
   const [alert, setAlert] = useState<AlertFor>();
+  const [shown, setShown] = useState<SteamItem>();
   const [first] = query.data?.pages ?? [];
   const facets = first?.facets ?? [];
   const items = query.data?.pages.flatMap((page) => page.items) ?? [];
@@ -134,13 +137,14 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
                   {first && <Summary page={first} picker={picker} />}
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] md:gap-4">
                     {items.map((item) => (
-                      <li key={`${item.game}-${item.marketName}`} className="flex min-w-0">
+                      <li key={`${item.game}-${item.exact?.id ?? item.marketName}`} className="flex min-w-0">
                         <ItemCard
                           item={item}
                           currency={first?.money.shown ?? 'usd'}
                           picker={picker}
                           game={Boolean(choice.game)}
                           picked={tagsOf(choice)}
+                          onLook={() => setShown(item)}
                           onTag={(tag) => change(toggleTag(choice, item.game, tag))}
                           // Alerts watch Steam's price, so CSFloat's isn't offered as a start.
                           onAlert={() => setAlert(first?.prices === 'csFloat' ? { ...item, price: null } : item)}
@@ -178,6 +182,15 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
       >
         {filters}
       </Sheet>
+      {shown && first && (
+        <ItemSheet
+          item={shown}
+          money={first.money}
+          prices={first.prices}
+          owner={owner}
+          close={() => setShown(undefined)}
+        />
+      )}
       {alert && first && <AlertSheet item={alert} money={first.money} close={() => setAlert(undefined)} />}
     </>
   );
@@ -186,11 +199,13 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
 function Summary({ page, picker }: { page: ItemPage; picker?: boolean }) {
   const t = useText();
   const money = useMoney(page.money.shown);
+  // CSFloat's list has every copy on its own, so there are no kinds to count.
+  const kinds = page.prices === 'csFloat' ? [] : [t.count('Inv_Kinds', page.kinds)];
   return (
     <p className="mb-3 text-small text-text-muted" aria-live="polite">
       {picker
         ? t.count('Inv_Kinds', page.kinds)
-        : [t.count('Inv_Kinds', page.kinds), t.count('Inv_Pieces', page.pieces), money.sum(page.total)].join(' · ')}
+        : [...kinds, t.count('Inv_Pieces', page.pieces), money.sum(page.total)].join(' · ')}
     </p>
   );
 }
@@ -389,6 +404,7 @@ function ItemCard({
   picker,
   game,
   picked,
+  onLook,
   onTag,
   onAlert,
 }: {
@@ -398,6 +414,7 @@ function ItemCard({
   /** The list is of one game, so the cards needn't say it. */
   game?: boolean;
   picked: string[];
+  onLook: () => void;
   onTag: (tag: string) => void;
   onAlert: () => void;
 }) {
@@ -408,9 +425,16 @@ function ItemCard({
   return (
     <Card className="flex w-full flex-col overflow-hidden">
       <div className="relative">
-        <ItemPicture item={item} className="aspect-4/3 w-full" />
+        <button
+          type="button"
+          aria-label={t('Inv_LookAt', item.name)}
+          onClick={onLook}
+          className="block w-full transition-opacity duration-120 hover:opacity-85"
+        >
+          <ItemPicture item={item} className="aspect-4/3 w-full" />
+        </button>
         {several && (
-          <span className="absolute top-2 left-2 rounded-control border border-border bg-surface px-1.5 text-small font-semibold">
+          <span className="pointer-events-none absolute top-2 left-2 rounded-control border border-border bg-surface px-1.5 text-small font-semibold">
             ×{format.number(item.count)}
           </span>
         )}
@@ -419,6 +443,7 @@ function ItemCard({
         <div>
           <h2 className="font-medium wrap-anywhere">{marketLink(item)}</h2>
           {!game && <p className="text-caption text-text-subtle">{gameNames[item.game]}</p>}
+          {item.exact && <Identity exact={item.exact} />}
         </div>
         {item.tags.length > 0 && (
           <ul className="flex flex-wrap gap-1">
@@ -464,5 +489,37 @@ function ItemCard({
         </div>
       </div>
     </Card>
+  );
+}
+
+/** What tells the item from others of its kind. */
+function Identity({ exact: { wear, pattern, attached } }: { exact: ExactItem }) {
+  const t = useText();
+  const pictures = attached.filter((item) => item.imageUrl);
+  return (
+    <>
+      {wear !== null && (
+        <p className="text-caption text-text-subtle tabular-nums">
+          {t('Inv_Float', floatText(wear))}
+          {pattern !== null && ` · ${t('Inv_Pattern', String(pattern))}`}
+        </p>
+      )}
+      {pictures.length > 0 && (
+        <p className="mt-1 flex flex-wrap gap-1">
+          {pictures.map((item, index) => (
+            <img
+              // biome-ignore lint/suspicious/noArrayIndexKey: the same sticker can be there several times, and none move.
+              key={index}
+              src={item.imageUrl ?? undefined}
+              alt={item.name}
+              title={item.name}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="h-7 w-9 object-contain"
+            />
+          ))}
+        </p>
+      )}
+    </>
   );
 }

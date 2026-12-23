@@ -65,6 +65,8 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, "inventory/alerts/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Post, "inventory/alerts/00000000-0000-0000-0000-000000000001/restore", null, false),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
+        (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
+        (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),
         (HttpMethod.Put, "inventory/currency", new { currency = "eur" }, false),
         (HttpMethod.Post, "me/games", new { name = "x", preference = "want" }, false),
         (HttpMethod.Put, "me/games/mark", new { key = "name:x", preference = "can" }, false),

@@ -91,10 +91,18 @@ internal sealed class SqliteLeaderboardStore(IDbContextFactory<HappyMixDbContext
     public async Task<bool> AwardAsync(MemberTitle title, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        return await db.Database.ExecuteSqlInterpolatedAsync($"""
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        bool given = await db.Database.ExecuteSqlInterpolatedAsync($"""
             INSERT OR IGNORE INTO MemberTitles (GuildId, Kind, WeekStart, UserId, Value, AwardedUtc)
             VALUES ({Id(title.GuildId)}, {title.Kind}, {Day(title.WeekStart)}, {Id(title.UserId)}, {title.Value}, {title.At.ToUnixTimeSeconds()})
             """, cancellationToken) > 0;
+        if (given && title.Coins > 0)
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO CoinLedger (GuildId, UserId, Amount, Kind, Note, ByUserId, AtUtc)
+                VALUES ({Id(title.GuildId)}, {Id(title.UserId)}, {title.Coins}, 'title', {title.Kind}, NULL, {title.At.ToUnixTimeSeconds()})
+                """, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return given;
     }
 
     public async Task<IReadOnlyList<MemberTitle>> TitlesAsync(ulong guildId, ulong? userId = null, CancellationToken cancellationToken = default)

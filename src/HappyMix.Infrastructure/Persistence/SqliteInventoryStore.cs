@@ -1,10 +1,11 @@
 using System.Globalization;
+using System.Text.Json;
 using HappyMix.Application.Abstractions.Inventory;
 using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
 
-/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, MarketPrices, ItemPriceDays, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons, PriceWatches and the item catalog (ItemTags, ItemTagNames, ItemNames, InventoryLanguageScans). Money is kept in cents.</summary>
+/// <summary>Steam inventories and prices in InventoryScans, InventoryItems, InventoryPieces, FloatPrices, MarketPrices, ItemPriceDays, InventorySnapshots, InventoryUsers, ExchangeRates, ItemIcons, PriceWatches and the item catalog (ItemTags, ItemTagNames, ItemNames, InventoryLanguageScans). Money is kept in cents.</summary>
 internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> factory) : IInventoryStore
 {
     public async Task SaveScanAsync(InventoryScan scan, IReadOnlyCollection<InventoryItem>? items, CancellationToken cancellationToken = default)
@@ -20,6 +21,12 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
         if (items is not null)
         {
             await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM InventoryItems WHERE SteamId = {scan.SteamId} AND AppId = {app}", cancellationToken);
+            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM InventoryPieces WHERE SteamId = {scan.SteamId} AND AppId = {app}", cancellationToken);
+            foreach (var piece in items.SelectMany(item => item.Pieces))
+                await db.Database.ExecuteSqlInterpolatedAsync($"""
+                    INSERT OR REPLACE INTO InventoryPieces (SteamId, AppId, AssetId, MarketHashName, Wear, Pattern, Extras, Certificate)
+                    VALUES ({scan.SteamId}, {app}, {piece.AssetId}, {piece.MarketHashName}, {piece.Wear}, {piece.Pattern}, {JsonSerializer.Serialize(piece.Extras)}, {piece.Certificate})
+                    """, cancellationToken);
             foreach (var item in items)
                 await db.Database.ExecuteSqlInterpolatedAsync($"""
                     INSERT INTO InventoryItems (SteamId, AppId, MarketHashName, Name, Icon, Count, Marketable)
@@ -55,6 +62,51 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
             .ToArray();
     }
 
+    public async Task<IReadOnlyList<ItemPiece>> PiecesAsync(IReadOnlyCollection<string> steamIds, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var pieces = new List<ItemPiece>();
+        foreach (string steamId in steamIds.Distinct(StringComparer.Ordinal))
+            pieces.AddRange((await db.Database.SqlQuery<PieceRow>($"SELECT AssetId, MarketHashName, Wear, Pattern, Extras, Certificate FROM InventoryPieces WHERE SteamId = {steamId}")
+                .ToListAsync(cancellationToken)).Select(row => new ItemPiece(row.AssetId, row.MarketHashName, row.Wear, (int?)row.Pattern,
+                    JsonSerializer.Deserialize<ItemExtra[]>(row.Extras) ?? []) { Certificate = row.Certificate }));
+        return pieces;
+    }
+
+    public async Task<IReadOnlyList<FloatPrice>> FloatPricesAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<FloatPriceRow>($"SELECT MarketHashName, Wear, Cents, ListingId, CheckedUtc FROM FloatPrices").ToListAsync(cancellationToken))
+            .Select(row => row.Price).ToArray();
+    }
+
+    public async Task<IReadOnlyList<FloatPrice>> DueFloatPricesAsync(DateTimeOffset before, int limit, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            DELETE FROM FloatPrices WHERE NOT EXISTS (
+                SELECT 1 FROM InventoryPieces WHERE InventoryPieces.MarketHashName = FloatPrices.MarketHashName AND InventoryPieces.Wear = FloatPrices.Wear)
+            """, cancellationToken);
+        return (await db.Database.SqlQuery<FloatPriceRow>($"""
+            SELECT DISTINCT piece.MarketHashName, piece.Wear, price.Cents, price.ListingId, COALESCE(price.CheckedUtc, 0) AS CheckedUtc
+            FROM InventoryPieces piece
+            JOIN InventoryItems item ON item.SteamId = piece.SteamId AND item.AppId = piece.AppId AND item.MarketHashName = piece.MarketHashName AND item.Marketable = 1
+            LEFT JOIN FloatPrices price ON price.MarketHashName = piece.MarketHashName AND price.Wear = piece.Wear
+            WHERE piece.Wear IS NOT NULL AND COALESCE(price.CheckedUtc, 0) < {before.ToUnixTimeSeconds()}
+            ORDER BY 5, 1, 2 LIMIT {limit}
+            """).ToListAsync(cancellationToken)).Select(row => row.Price).ToArray();
+    }
+
+    public async Task SaveFloatPriceAsync(FloatPrice price, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            INSERT INTO FloatPrices (MarketHashName, Wear, Cents, ListingId, CheckedUtc)
+            VALUES ({price.MarketHashName}, {price.Wear}, {Cents(price.Price)}, {price.ListingId}, {price.CheckedAt.ToUnixTimeSeconds()})
+            ON CONFLICT (MarketHashName, Wear) DO UPDATE SET Cents = excluded.Cents, ListingId = excluded.ListingId, CheckedUtc = excluded.CheckedUtc
+            """, cancellationToken);
+    }
+
     public async Task ForgetAccountsAsync(IReadOnlyCollection<string> keepSteamIds, CancellationToken cancellationToken = default)
     {
         var keep = keepSteamIds.ToHashSet(StringComparer.Ordinal);
@@ -63,6 +115,7 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
         foreach (string steamId in known.Where(id => !keep.Contains(id)))
         {
             await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM InventoryItems WHERE SteamId = {steamId}", cancellationToken);
+            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM InventoryPieces WHERE SteamId = {steamId}", cancellationToken);
             await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM InventoryScans WHERE SteamId = {steamId}", cancellationToken);
         }
     }
@@ -326,6 +379,13 @@ internal sealed class SqliteInventoryStore(IDbContextFactory<HappyMixDbContext> 
     private static string Day(DateOnly day) => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
+
+    private sealed record PieceRow(string AssetId, string MarketHashName, double? Wear, long? Pattern, string Extras, string? Certificate);
+
+    private sealed record FloatPriceRow(string MarketHashName, double Wear, long? Cents, string? ListingId, long CheckedUtc)
+    {
+        public FloatPrice Price => new(MarketHashName, Wear, Cents is { } cents ? cents / 100m : null, ListingId, DateTimeOffset.FromUnixTimeSeconds(CheckedUtc));
+    }
 
     private sealed record ScanRow(string SteamId, long AppId, long Status, long CheckedUtc, long ItemCount);
     private sealed record ItemRow(string SteamId, long AppId, string MarketHashName, string Name, string? Icon, long Count, long Marketable);

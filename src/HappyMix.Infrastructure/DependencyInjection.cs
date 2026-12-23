@@ -135,6 +135,10 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices, HappyMix.Infrastructure.Steam.CsFloatPrices>();
+        services.AddOptions<HappyMix.Infrastructure.Steam.CsFloatOptions>().Bind(configuration.GetSection(HappyMix.Infrastructure.Steam.CsFloatOptions.SectionName));
+        services.AddOptions<HappyMix.Infrastructure.Steam.SteamAnalystOptions>().Bind(configuration.GetSection(HappyMix.Infrastructure.Steam.SteamAnalystOptions.SectionName));
+        services.AddSingleton<HappyMix.Application.Abstractions.Inventory.ISkinViewer, HappyMix.Infrastructure.Steam.SteamAnalystViewer>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings, HappyMix.Infrastructure.Steam.CsFloatListings>();
         services.AddHttpClient(HappyMix.Infrastructure.Steam.NbuExchangeRates.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
         services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IExchangeRateSource, HappyMix.Infrastructure.Steam.NbuExchangeRates>();
         services.AddHttpClient(HappyMix.Infrastructure.Media.MediaCatalog.HttpClientName, client =>

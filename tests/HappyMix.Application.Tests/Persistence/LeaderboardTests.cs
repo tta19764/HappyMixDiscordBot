@@ -1,6 +1,7 @@
 using System.Text.Json;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
+using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Activity;
@@ -80,6 +81,31 @@ public sealed class LeaderboardTests
 
         clock.Now = SundayNight.AddHours(-2);
         Assert.Empty((await handlers.Handle(new AwardWeeklyTitlesCommand(Guild, [Anna, Bob], "UTC"), default)).Value);
+    }
+
+    [Theory]
+    [InlineData(true, 250, 250)]
+    [InlineData(true, 0, 0)]
+    [InlineData(false, 250, 0)]
+    public async Task AWeeklyTitlePaysCoinsOnceWhereTheyAreOn(bool enabled, int price, long paid)
+    {
+        using var database = await SqliteTestDatabase.CreateAsync();
+        var services = database.Services;
+        var activity = services.GetRequiredService<IActivityStore>();
+        var coins = services.GetRequiredService<ICoinStore>();
+        await activity.AddVoiceAsync(Guild, Anna, 5, Saturday, Saturday.AddHours(2));
+        await coins.SaveSettingsAsync(new CoinSettings(Guild, enabled, WeeklyTitle: price));
+        var handlers = new LeaderboardHandlers(activity, services.GetRequiredService<ILeaderboardStore>(), services.GetRequiredService<IGameStatsStore>(),
+            services.GetRequiredService<IGuildSettingsStore>(), new Clock(SundayNight), [], coins: coins);
+
+        var title = Assert.Single((await handlers.Handle(new AwardWeeklyTitlesCommand(Guild, [Anna, Bob], "UTC"), default)).Value);
+        Assert.Equal((Anna, paid), (title.UserId, title.Coins));
+        Assert.Empty((await handlers.Handle(new AwardWeeklyTitlesCommand(Guild, [Anna, Bob], "UTC"), default)).Value);
+
+        Assert.Equal(paid, await coins.BalanceAsync(Guild, Anna));
+        Assert.Equal(paid > 0 ? ["title:Voice:250"] : [],
+            (await coins.HistoryAsync(Guild, Anna, null, 10)).Select(entry => $"{entry.Kind}:{entry.Note}:{entry.Amount}"));
+        Assert.Equal(paid, (await coins.TotalsAsync(Guild, Saturday)).Sum(total => total.Earned)); // counts on the week's coin board
     }
 
     [Fact]

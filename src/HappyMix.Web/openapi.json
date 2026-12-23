@@ -7980,6 +7980,108 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/inventory/trade-link": {
+      "put": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "saveTradeLink",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeLinkInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeLinkInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeLinkInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/inventory/trade-link/{steamId}": {
+      "delete": {
+        "tags": [
+          "Inventory"
+        ],
+        "operationId": "removeTradeLink",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "steamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/inventory/currency": {
       "put": {
         "tags": [
@@ -16280,6 +16382,68 @@
           }
         }
       },
+      "AsGoodListing": {
+        "required": [
+          "price",
+          "url",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AttachedItem": {
+        "required": [
+          "kind",
+          "name",
+          "imageUrl",
+          "price",
+          "scraped"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ExtraKind"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "price": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "scraped": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "AvailabilityRecord": {
         "required": [
           "weekly",
@@ -16939,7 +17103,8 @@
           "perMessage",
           "messagesPerDay",
           "voiceSecondsToday",
-          "messagesToday"
+          "messagesToday",
+          "weeklyTitle"
         ],
         "type": "object",
         "properties": {
@@ -16960,6 +17125,10 @@
             "format": "int64"
           },
           "messagesToday": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weeklyTitle": {
             "type": "integer",
             "format": "int32"
           }
@@ -17935,6 +18104,73 @@
           }
         }
       },
+      "ExactItem": {
+        "required": [
+          "id",
+          "wear",
+          "pattern",
+          "lowest",
+          "byFloat",
+          "inspectUrl",
+          "viewerUrl",
+          "attached"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "wear": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "pattern": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "lowest": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "byFloat": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AsGoodListing"
+              }
+            ]
+          },
+          "inspectUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "viewerUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "attached": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachedItem"
+            }
+          }
+        }
+      },
       "ExtraEvidence": {
         "required": [
           "evidence",
@@ -17949,6 +18185,13 @@
             "type": "string"
           }
         }
+      },
+      "ExtraKind": {
+        "enum": [
+          "sticker",
+          "patch",
+          "charm"
+        ]
       },
       "ExtraVotes": {
         "required": [
@@ -21240,7 +21483,8 @@
           "name",
           "isMain",
           "counted",
-          "checks"
+          "checks",
+          "tradeUrl"
         ],
         "type": "object",
         "properties": {
@@ -21261,6 +21505,12 @@
             "items": {
               "$ref": "#/components/schemas/AccountCheck"
             }
+          },
+          "tradeUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -21280,7 +21530,8 @@
           "history",
           "best",
           "accounts",
-          "alerts"
+          "alerts",
+          "floatPrices"
         ],
         "type": "object",
         "properties": {
@@ -21345,6 +21596,9 @@
           "alerts": {
             "type": "integer",
             "format": "int32"
+          },
+          "floatPrices": {
+            "type": "boolean"
           }
         }
       },
@@ -28621,6 +28875,22 @@
           },
           "hasAlert": {
             "type": "boolean"
+          },
+          "exact": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ExactItem"
+              }
+            ]
+          },
+          "copies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExactItem"
+            }
           }
         }
       },
@@ -29005,6 +29275,17 @@
             "items": {
               "$ref": "#/components/schemas/TournamentStage"
             }
+          }
+        }
+      },
+      "TradeLinkInput": {
+        "required": [
+          "link"
+        ],
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string"
           }
         }
       },

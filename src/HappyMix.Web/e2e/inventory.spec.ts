@@ -60,12 +60,51 @@ test('CS2 items can be shown at CSFloat prices', async ({ page }) => {
   await source.getByRole('button', { name: 'CSFloat' }).click();
   await expect(page).toHaveURL(/prices=csFloat/);
   await expect(item).toHaveAttribute('href', /csfloat\.com/);
-  await expect(main.getByText(/lowest CSFloat listing/)).toBeVisible();
+  await expect(main.getByText(/cheapest listing with the same float/)).toBeVisible();
   expect(await fits(page)).toBe(true);
-  await shot(page, 'csfloat-prices');
+  await expect(main.getByText(/^Float 0\.\d{4} · pattern \d+$/).first()).toBeVisible();
+  await main.getByRole('button', { name: 'Look at AWP | Asiimov (Field-Tested)' }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText('Cheapest with this float or lower')).toBeVisible();
+  await expect(sheet.getByText('Lowest price of its kind')).toBeVisible();
+  await expect(sheet.getByText("Lil' Ava")).toBeVisible();
+  await expect(sheet.getByRole('link', { name: 'Inspect in game' })).toHaveAttribute('href', /^steam:\/\/run\/730/);
+  await expect(sheet.getByRole('link', { name: 'Open on CSFloat' })).toBeVisible();
+  await shot(page, 'item-preview');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await shot(page, 'csfloat-prices', true);
   await source.getByRole('button', { name: 'Steam' }).click();
   await expect(item).toHaveAttribute('href', /steamcommunity\.com/);
   await expect(page).not.toHaveURL(/prices=/);
+});
+
+test('an item is shown in 3D only when it is asked for', async ({ page }) => {
+  const asked: string[] = [];
+  await page.route('https://www.steamanalyst.com/**', (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: 'text/html', body: '<p>viewer</p>' });
+  });
+  await signIn(page);
+  // Steam's prices: the float and Inspect are there too.
+  await page.goto(`${app}/inventory/cs2`);
+  await page.getByRole('button', { name: 'Look at AWP | Asiimov (Field-Tested)' }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText(/^Float 0\.\d{9}$/)).toBeVisible();
+  await expect(sheet.getByRole('link', { name: 'Inspect in game' })).toBeVisible();
+  await expect(sheet.getByText("Lil' Ava")).toBeVisible();
+  expect(asked).toEqual([]);
+  await sheet.getByRole('button', { name: '3D', exact: true }).click();
+  await expect(sheet.frameLocator('iframe').getByText('viewer')).toBeVisible();
+  expect(asked[0]).toMatch(/embed\/3d\?c=[0-9A-F]+&bg=transparent&ui=min&autorotate=1$/);
+  await sheet.getByRole('button', { name: '3D with maps' }).click();
+  await expect(sheet.getByText(/hardware \(graphics\) acceleration/)).toBeVisible();
+  await expect.poll(() => asked.length).toBe(2);
+  expect(asked[1]).toMatch(/embed\/3d\?c=[0-9A-F]+$/);
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'item-3d');
+  await sheet.getByRole('button', { name: 'Picture' }).click();
+  await expect(sheet.locator('iframe')).toHaveCount(0);
 });
 
 test('a price alert is set, changed, removed and brought back', async ({ page }) => {
@@ -116,6 +155,65 @@ test('others are seen only when they share', async ({ page }) => {
   await share.click();
   await expect(share).not.toBeChecked();
   await expect(share).toBeEnabled();
+});
+
+test('the inventory of someone who shares it is picked from a list', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/inventory/cs2`);
+  const whose = page.getByRole('combobox', { name: 'Whose inventory' });
+  await whose.selectOption({ label: 'Anna Shevchenko' });
+  await expect(page).toHaveURL(/people\/\d+\/inventory\/cs2$/);
+  await expect(page.getByRole('heading', { level: 1, name: /Anna/ })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await whose.selectOption({ label: 'My inventory' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Inventory', exact: true })).toBeVisible();
+});
+
+test('a trade opens in Steam, and a trade link is saved and removed', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/people/${people.anna}/inventory`);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: 'Trade', exact: true })).toHaveAttribute(
+    'href',
+    /^https:\/\/steamcommunity\.com\/tradeoffer\/new\/\?partner=\d+&token=Preview1$/,
+  );
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'trade');
+  await page.goto(`${app}/people/${people.anna}/inventory/cs2`);
+  await main
+    .getByRole('button', { name: /^Look at .*Field-Tested/ })
+    .first()
+    .click();
+  const sheet = page.getByRole('dialog');
+  const name = await sheet.getByRole('heading').first().innerText();
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => void document.body.setAttribute('data-copied', text);
+  });
+  const trade = sheet.getByRole('link', { name: 'Trade', exact: true });
+  await expect(trade).toHaveAttribute('target', '_blank');
+  // Steam itself isn't opened by the test.
+  await trade.evaluate((link) => link.addEventListener('click', (event) => event.preventDefault()));
+  await trade.click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', name.replace(/[()]/g, ''));
+  await expect(page.getByText('Item name copied')).toBeVisible();
+  await shot(page, 'trade-item');
+  await page.goto(`${app}/inventory`);
+  const field = main.getByRole('textbox', { name: /trade link/ });
+  await field.fill('https://steamcommunity.com/tradeoffer/new/?partner=5&token=abc');
+  await main.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText(/a Steam account you haven’t proven/)).toBeVisible();
+  // The preview's own proven account.
+  const accounts = await page.request.get(`/api/v1/servers/${app.split('/').at(-1)}/inventory`);
+  const id = (await accounts.json()).accounts.find((account: { counted: boolean }) => account.counted).id;
+  await field.fill(`https://steamcommunity.com/tradeoffer/new/?partner=${BigInt(id) - 76561197960265728n}&token=abc`);
+  await main.getByRole('button', { name: 'Save', exact: true }).click();
+  const remove = main.getByRole('button', { name: /Remove the trade link/ });
+  await expect(remove).toBeVisible();
+  await remove.scrollIntoViewIfNeeded();
+  await shot(page, 'trade-link');
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+  expect(await fits(page)).toBe(true);
 });
 
 test('the checks tell the accounts and what is next', async ({ page }) => {

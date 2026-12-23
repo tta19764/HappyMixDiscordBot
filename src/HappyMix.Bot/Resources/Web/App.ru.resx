@@ -948,6 +948,8 @@
   <data name="App_Cfg_coins_message_Hint" xml:space="preserve"><value>С лимитом ниже в день не больше монет: {0}.</value></data>
   <data name="App_Cfg_coins_messagesPerDay" xml:space="preserve"><value>Оплачиваемых сообщений в день</value></data>
   <data name="App_Cfg_coins_messagesPerDay_Hint" xml:space="preserve"><value>Следующие сообщения в этот день ничего не приносят.</value></data>
+  <data name="App_Cfg_coins_weeklyTitle" xml:space="preserve"><value>Монет за титул недели</value></data>
+  <data name="App_Cfg_coins_weeklyTitle_Hint" xml:space="preserve"><value>Столько получает в воскресенье каждый лидер недели в таблице лидеров вместе с титулом. 0 — ничего.</value></data>
   <data name="App_Cfg_coins_penaltyChannel" xml:space="preserve"><value>Канал для штрафов</value></data>
   <data name="App_Cfg_coins_penaltyChannel_Hint" xml:space="preserve"><value>Сюда публикуются штрафы и голосования по апелляциям.</value></data>
   <data name="App_Cfg_soundpad_enabled" xml:space="preserve"><value>Саундпад</value></data>
@@ -1978,7 +1980,28 @@
   <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Привяжите свой аккаунт Steam и подтвердите его входом через Steam. Тогда здесь будут учитываться ваши открытые предметы CS2 и Dota 2.</value></data>
   <data name="App_Inv_PriceNote" xml:space="preserve"><value>Цены — самый дешёвый лот на Торговой площадке Steam, читаются в долларах США и обновляются примерно раз в день. Предметы, которые нельзя продать, считаются как 0.</value></data>
   <data name="App_Inv_PricesFrom" xml:space="preserve"><value>Цены из</value></data>
-  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Цены — самый дешёвый лот на CSFloat без доплаты за float или наклейки, обновляются примерно раз в час. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Цена каждого скина — самый дешёвый лот на CSFloat с таким же или более низким float, читается примерно раз в день. Пока она не прочитана или если таких не продают, это самая низкая цена такого предмета. Наклейки и брелоки не входят в цену. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_CsFloatLowestNote" xml:space="preserve"><value>У каждого предмета самая низкая цена такого предмета на CSFloat. Float, наклейки и брелоки не учтены. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_LookAt" xml:space="preserve"><value>Рассмотреть {0}</value></data>
+  <data name="App_Inv_Inspect" xml:space="preserve"><value>Осмотреть в игре</value></data>
+  <data name="App_Inv_Copy" xml:space="preserve"><value>Какой экземпляр</value></data>
+  <data name="App_Inv_View" xml:space="preserve"><value>Показывать как</value></data>
+  <data name="App_Inv_ViewPicture" xml:space="preserve"><value>Картинка</value></data>
+  <data name="App_Inv_ViewLight" xml:space="preserve"><value>3D</value></data>
+  <data name="App_Inv_ViewFull" xml:space="preserve"><value>3D с картами</value></data>
+  <data name="App_Inv_ViewTitle" xml:space="preserve"><value>{0} в 3D</value></data>
+  <data name="App_Inv_ViewLightHint" xml:space="preserve"><value>Именно этот предмет, его рисует SteamAnalyst. Первая загрузка может занять время. Потяните, чтобы повернуть.</value></data>
+  <data name="App_Inv_ViewFullHint" xml:space="preserve"><value>Этот режим много загружает и может зависать. Если он тормозит, включите аппаратное (графическое) ускорение в настройках браузера и перезапустите его или выберите 3D.</value></data>
+  <data name="App_Inv_OpenOn" xml:space="preserve"><value>Открыть на {0}</value></data>
+  <data name="App_Inv_AsGood" xml:space="preserve"><value>Самый дешёвый с таким или более низким float</value></data>
+  <data name="App_Inv_Attached" xml:space="preserve"><value>На предмете</value></data>
+  <data name="App_Inv_AttachedNote" xml:space="preserve"><value>Сколько каждое стоит отдельно на CSFloat. Это не входит в цену предмета.</value></data>
+  <data name="App_Inv_Whose" xml:space="preserve"><value>Чей инвентарь</value></data>
+  <data name="App_Inv_MyOwn" xml:space="preserve"><value>Мой инвентарь</value></data>
+  <data name="App_Inv_Float" xml:space="preserve"><value>Float {0}</value></data>
+  <data name="App_Inv_Pattern" xml:space="preserve"><value>шаблон {0}</value></data>
+  <data name="App_Inv_LowestListing" xml:space="preserve"><value>Самая низкая цена такого предмета</value></data>
+  <data name="App_Inv_Scraped" xml:space="preserve"><value>стёрто {0}%</value></data>
   <data name="App_Inv_CsFloatMissing" xml:space="preserve"><value>CSFloat не ответил, поэтому это цены Steam.</value></data>
   <data name="App_Inv_RatesNote" xml:space="preserve"><value>Евро и гривны пересчитаны из долларов США по курсу НБУ на {0}.</value></data>
   <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Курсы валют ещё не загружены, поэтому пока суммы в долларах США.</value></data>
@@ -2012,6 +2035,21 @@
   <data name="App_Inv_Who" xml:space="preserve"><value>Кто видит вашу стоимость</value></data>
   <data name="App_Inv_Share" xml:space="preserve"><value>Показывать стоимость моего инвентаря участникам сервера</value></data>
   <data name="App_Inv_ShareHint" xml:space="preserve"><value>Включено: участники видят стоимость, предметы и график, а вы есть в рейтинге сервера. Уведомления о ценах всегда приватны.</value></data>
+  <data name="App_Inv_Trade" xml:space="preserve"><value>Обмен</value></data>
+  <data name="App_Inv_TradeWith" xml:space="preserve"><value>Обмен с {0}</value></data>
+  <data name="App_Inv_TradeHint" xml:space="preserve"><value>Открывает новое предложение в Steam. Предметы выбираются и подтверждаются там.</value></data>
+  <data name="App_Inv_TradeItem" xml:space="preserve"><value>Название предмета копируется. В Steam откройте инвентарь друга, выберите игру и вставьте название в поиск.</value></data>
+  <data name="App_Inv_TradeCopied" xml:space="preserve"><value>Название предмета скопировано</value></data>
+  <data name="App_Inv_TradeNotCopied" xml:space="preserve"><value>Браузер не дал скопировать название. Введите его в поиск в Steam.</value></data>
+  <data name="App_Inv_TradeLink" xml:space="preserve"><value>Ссылка на обмен в Steam</value></data>
+  <data name="App_Inv_TradeLead" xml:space="preserve"><value>Участники, которые видят ваш инвентарь, получают кнопку «Обмен», открывающую предложение вам в Steam. Там вы его принимаете или отклоняете.</value></data>
+  <data name="App_Inv_TradeLeadHidden" xml:space="preserve"><value>Участники получат кнопку «Обмен», открывающую предложение вам в Steam. Её никто не видит, пока вы не показываете стоимость инвентаря.</value></data>
+  <data name="App_Inv_TradePaste" xml:space="preserve"><value>Вставьте свою ссылку на обмен</value></data>
+  <data name="App_Inv_TradeAnother" xml:space="preserve"><value>Изменить или добавить для другого аккаунта</value></data>
+  <data name="App_Inv_TradeFind" xml:space="preserve"><value>Найти в Steam</value></data>
+  <data name="App_Inv_TradeSaved" xml:space="preserve"><value>Ссылка на обмен сохранена</value></data>
+  <data name="App_Inv_TradeRemoved" xml:space="preserve"><value>Ссылка на обмен убрана</value></data>
+  <data name="App_Inv_TradeRemove" xml:space="preserve"><value>Убрать ссылку на обмен: {0}</value></data>
   <data name="App_Inv_ShareMine" xml:space="preserve"><value>Показать мою</value></data>
   <data name="App_Inv_BoardJoin" xml:space="preserve"><value>Здесь участники делятся стоимостью своих предметов. Вас нет в рейтинге, потому что ваша стоимость скрыта.</value></data>
   <data name="App_Inv_BoardEmpty" xml:space="preserve"><value>Пока никто не показывает стоимость инвентаря.</value></data>
@@ -2216,6 +2254,8 @@
   <data name="App_Coin_EarnNothing" xml:space="preserve"><value>Сейчас активность на этом сервере ничего не приносит.</value></data>
   <data name="App_Coin_EarnVoice" xml:space="preserve"><value>{0} за час в голосовом канале</value></data>
   <data name="App_Coin_EarnMessage" xml:space="preserve"><value>{0} за сообщение</value></data>
+  <data name="App_Coin_EarnTitle" xml:space="preserve"><value>{0} за титул недели</value></data>
+  <data name="App_Coin_EarnTitleHint" xml:space="preserve"><value>Получают в воскресенье лидеры недели в таблице лидеров.</value></data>
   <data name="App_Coin_TodayVoice" xml:space="preserve"><value>Сегодня: {0}</value></data>
   <data name="App_Coin_TodayMessages" xml:space="preserve"><value>Сегодня: {0} из {1}, которые засчитываются</value></data>
   <data name="App_Coin_EarnHint" xml:space="preserve"><value>Голос засчитывается с включённым микрофоном. Монеты приходят каждые несколько минут; день меняется в полночь по UTC.</value></data>
@@ -2224,6 +2264,7 @@
   <data name="App_Coin_NoHistoryBody" xml:space="preserve"><value>Поговорите в голосовом канале или напишите сообщение, и здесь появятся первые монеты.</value></data>
   <data name="App_Coin_By" xml:space="preserve"><value>от {0}</value></data>
   <data name="App_Coin_Kind_activity" xml:space="preserve"><value>Активность</value></data>
+  <data name="App_Coin_Kind_title" xml:space="preserve"><value>Титул недели</value></data>
   <data name="App_Coin_Kind_rent" xml:space="preserve"><value>Аренда роли</value></data>
   <data name="App_Coin_Kind_penalty" xml:space="preserve"><value>Штраф</value></data>
   <data name="App_Coin_Kind_appealRefund" xml:space="preserve"><value>Штраф отменён</value></data>
@@ -2980,7 +3021,7 @@
   <data name="App_Inv_ChangesNoneBody" xml:space="preserve"><value>Для каждого предмета нужны цены за два разных дня. Загляните завтра.</value></data>
   <data name="App_Inv_ChangesTop" xml:space="preserve"><value>Показаны {0} самых больших из {1}.</value></data>
   <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Посчитано за все копии предмета по сегодняшнему курсу. Цены читаются примерно раз в день, поэтому период может быть на день длиннее.</value></data>
-  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекеры ещё не дали коэффициента на этот матч, поэтому монеты поделят победители.</value></data>
+  <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекеры ещё не дали коэффициента на этот матч, поэтому монеты поделят победители. Если он появится до начала, уже сделанные ставки получат его в пределах лимита.</value></data>
   <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Показать больше предметов</value></data>
   <data name="App_Pad_UpNext" xml:space="preserve"><value>Дальше в очереди</value></data>
   <data name="App_Pad_AskedBy" xml:space="preserve"><value>Заказ: {0}</value></data>

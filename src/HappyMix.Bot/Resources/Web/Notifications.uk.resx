@@ -33,6 +33,7 @@
 <data name="Notice_ClipReposted" xml:space="preserve"><value>{2} опублікував ваш кліп {0} у {1}</value></data>
 <data name="Notice_MatchStarted" xml:space="preserve"><value>{0} почався ({1})</value></data>
 <data name="Notice_TitleWon" xml:space="preserve"><value>Ви отримали титул «{0}»</value></data>
+<data name="Notice_TitleWonCoins" xml:space="preserve"><value>Ви отримали титул «{0}» і монети: +{1}</value></data>
 <data name="Notice_RentEnded" xml:space="preserve"><value>Оренда {0} закінчилася: забракло монет на наступну годину.</value></data>
 <data name="Notice_LookEarned" xml:space="preserve"><value>Ви заробили прикрасу: {0}. Одягніть її в «Прикрасах».</value></data>
 <data name="Notice_LookEnded" xml:space="preserve"><value>{0}: час прикраси закінчився.</value></data>
@@ -40,6 +41,7 @@
 <data name="Notice_BetWon" xml:space="preserve"><value>Ваша ставка на {0} зіграла: {1} монет.</value></data>
 <data name="Notice_BetLost" xml:space="preserve"><value>Ваша ставка на {0} програла.</value></data>
 <data name="Notice_BetRefunded" xml:space="preserve"><value>Ставку на {0} повернуто: {1} монет.</value></data>
+<data name="Notice_BetPriced" xml:space="preserve"><value>Ваша ставка на {1} ({0}) отримала коефіцієнт букмекерів: {2}.</value></data>
 <data name="Notice_EpisodeOut" xml:space="preserve"><value>Нова серія {0}: {1}</value></data>
 <data name="Notice_AppealVote" xml:space="preserve"><value>{0} оскаржує штраф на {1} монет: проголосуйте, справедливий він чи ні</value></data>
 <data name="Notice_AppealOverturned" xml:space="preserve"><value>Скарга на штраф у {0} монет: його визнано несправедливим</value></data>
