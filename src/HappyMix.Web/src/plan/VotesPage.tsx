@@ -222,7 +222,7 @@ function EndNow({ vote }: { vote: PlanVote }) {
         title={t('Vote_EndTitle')}
         footer={
           <div className="flex gap-2">
-            <Button variant="primary" className="flex-1" disabled={end.isPending} onClick={() => end.mutate()}>
+            <Button variant="primary" className="flex-1" busy={end.isPending} onClick={() => end.mutate()}>
               {t('Vote_End')}
             </Button>
             <Button onClick={() => setOpen(false)}>{t('Vote_KeepOpen')}</Button>
@@ -263,7 +263,11 @@ function Extra({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins }) {
       {full ? (
         <Badge>{t('Vote_ExtraMost')}</Badge>
       ) : (
-        <Button disabled={vote.mine.length === 0 || cost > coins.balance || buy.isPending} onClick={() => buy.mutate()}>
+        <Button
+          busy={buy.isPending}
+          disabled={vote.mine.length === 0 || cost > coins.balance}
+          onClick={() => buy.mutate()}
+        >
           <Icon name="coin" />
           {t.count('Vote_ExtraBuy', cost)}
         </Button>

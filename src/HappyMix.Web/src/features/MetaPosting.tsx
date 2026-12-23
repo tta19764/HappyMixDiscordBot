@@ -192,7 +192,12 @@ function Form({ page }: { page: MetaPostsPage }) {
         <p className="mt-3 text-small text-text-muted">{t(page.byRole ? 'Meta_PostByRole' : 'Meta_PostByLane')}</p>
       </Block>
       <div className={cn('flex flex-wrap items-center gap-3 xl:col-span-2')}>
-        <Button variant="primary" disabled={!changed || needsChannel || save.isPending} onClick={() => save.mutate()}>
+        <Button
+          variant="primary"
+          busy={save.isPending}
+          disabled={!changed || needsChannel}
+          onClick={() => save.mutate()}
+        >
           {t('Plan_Save')}
         </Button>
         <Button disabled={changed || !page.posts.channelId || post.isPending} onClick={() => post.mutate()}>

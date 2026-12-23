@@ -22,11 +22,17 @@ public sealed record PadPlay(ulong UserId, string? Sound, int Price, DateTimeOff
 /// <param name="IdleMinutes">Minutes without a sound after which the bot leaves; null when it stays until someone sends it away.</param>
 public sealed record PadRules(int CooldownSeconds, bool MustBeInChannel, int? IdleMinutes);
 
+/// <summary>A sound that plays or waits for its turn, and who asked for it.</summary>
+public sealed record PadWaiting(ulong UserId, Guid SoundId, string Sound, long PlayId)
+{
+    internal static PadWaiting Of(QueuedSound sound) => new(sound.UserId, sound.SoundId, sound.Name, sound.PlayId);
+}
+
 /// <summary>The soundpad as one member sees it.</summary>
 /// <param name="Banned">An administrator turned it off for them; the reason may be missing.</param>
 /// <param name="Coins">Null while the server has no coins.</param>
 /// <param name="Channel">Where the bot is now.</param>
-public sealed record SoundpadPage(bool Enabled, bool Banned, string? BanReason, HomeSoundpadStep Step, string? Channel, int Listeners, string? Playing, int Queued,
+public sealed record SoundpadPage(bool Enabled, bool Banned, string? BanReason, HomeSoundpadStep Step, string? Channel, int Listeners, PadWaiting? Playing, IReadOnlyList<PadWaiting> Queue,
     int CallPrice, int CooldownLeft, bool MaySendAway, long? Coins, PadRules Rules, IReadOnlyList<PadSound> Sounds, IReadOnlyList<PadPlay> Recent);
 
 /// <summary>Playing the server's sounds through the bot. Prices, waiting times and bans are checked by the commands.</summary>
@@ -42,7 +48,7 @@ public sealed class SoundpadController(ISender sender, ISoundpadVoice voice, ISo
         bool admin = Member.Administrator;
         int others = pad.Voice.ChannelId is { } channel ? voice.PeopleIn(guildId, channel) : 0;
         return new SoundpadPage(settings.Enabled, pad.Ban is not null, pad.Ban?.Reason, SoundpadSteps.Step(settings, pad.Voice.ChannelId, pad.MemberChannel, others, admin),
-            pad.Voice.ChannelName, pad.Voice.Listeners, pad.Voice.Playing, pad.Voice.Queued, SoundpadRules.PriceFor(settings.CallPrice, admin, settings), pad.CooldownLeft,
+            pad.Voice.ChannelName, pad.Voice.Listeners, pad.Voice.Playing is { } now ? PadWaiting.Of(now) : null, pad.Voice.Waiting.Select(PadWaiting.Of).ToArray(), SoundpadRules.PriceFor(settings.CallPrice, admin, settings), pad.CooldownLeft,
             pad.Voice.ChannelId is { } bot && (admin || (pad.Ban is null && pad.MemberChannel == bot)), pad.CoinsOn ? pad.Balance : null,
             new PadRules(settings.CooldownSeconds, settings.MustBeInChannel, settings.StayInChannel ? null : settings.IdleMinutes),
             settings.Enabled && pad.Ban is null ? pad.Sounds.Select(sound => new PadSound(sound.Id, sound.Name, SoundpadRules.PriceFor(sound.Price, admin, settings), sound.Emoji,

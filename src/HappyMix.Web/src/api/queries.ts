@@ -354,7 +354,7 @@ export const serverQueries = (guildId: string) => {
       queryOptions({
         queryKey: [...key, 'groups', groupId, 'page'],
         queryFn: async () => (await api.getGroup({ path: { ...path, groupId }, throwOnError: true })).data,
-        // Who is playing changes without a message to the page.
+        // Games seen through Steam change without a message to the page.
         refetchInterval: 60 * seconds,
       }),
     groupWeek: (groupId: string) =>
@@ -445,8 +445,7 @@ export const serverQueries = (guildId: string) => {
     soundpadPage: queryOptions({
       queryKey: [...key, 'soundpad'],
       queryFn: async () => (await api.getSoundpad({ path, throwOnError: true })).data,
-      // The end of a sound isn't told, so it is asked for while something plays.
-      refetchInterval: ({ state }) => (state.data?.playing ? 4 : 60) * seconds,
+      refetchInterval: 60 * seconds,
     }),
     coins: queryOptions({
       queryKey: [...key, 'coins', 'mine'],

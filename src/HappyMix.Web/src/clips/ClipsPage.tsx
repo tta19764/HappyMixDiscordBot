@@ -11,6 +11,7 @@ import { GamePicture } from '@/games/GamePicture';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -94,7 +95,7 @@ export function ClipsPage({ tab, choice }: { tab: string | undefined; choice: Cl
               {query.hasNextPage && (
                 <Button
                   className="mt-4 w-full"
-                  disabled={query.isFetchingNextPage}
+                  busy={query.isFetchingNextPage}
                   onClick={() => void query.fetchNextPage()}
                 >
                   {t('Mg_More')}
@@ -294,9 +295,9 @@ function ClipCard({ clip, search, open }: { clip: ClipItem; search: ClipSearch; 
             <Avatar id={clip.authorId} name={name} url={avatarUrl} className="size-9" />
             <span className="min-w-0">
               <span className="block truncate font-medium">{clip.gameName}</span>
-              <span className="block truncate text-small text-text-subtle">
-                {name}, {format.ago(clip.postedAt)}
-              </span>
+              <PersonName id={clip.authorId} className="text-small text-text-subtle">
+                {format.ago(clip.postedAt)}
+              </PersonName>
             </span>
           </PersonButton>
           <ClipMenu clip={clip} />

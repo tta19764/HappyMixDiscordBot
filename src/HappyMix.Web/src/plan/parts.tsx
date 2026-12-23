@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
-import { Button, Card, Skeleton } from '@/components/ui';
+import { Button, Card, Skeleton, Spinner } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { addDays, noon } from '@/lib/format';
 import type { TextKey } from '@/lib/i18n';
@@ -273,7 +273,10 @@ export function Loaded<Data>({
     );
   return (
     <div role="status" aria-label={t('Loading')}>
-      <Skeleton className={skeleton} />
+      <div className="relative">
+        <Skeleton className={skeleton} />
+        <Spinner className="late absolute inset-0 m-auto size-8 text-text-subtle" />
+      </div>
     </div>
   );
 }

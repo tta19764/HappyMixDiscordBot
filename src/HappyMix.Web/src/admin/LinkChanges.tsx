@@ -122,7 +122,7 @@ export function LinkChanges({
         />
       )}
       <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-        <Button variant="primary" disabled={!ready || link.isPending} onClick={() => link.mutate()}>
+        <Button variant="primary" busy={link.isPending} disabled={!ready} onClick={() => link.mutate()}>
           {t('Lnk_Link')}
         </Button>
         <Button onClick={back}>{backLabel}</Button>

@@ -232,13 +232,14 @@ export function Settings({
             <p role="status" className="flex-1 font-medium">
               {t('Set_Unsaved')}
             </p>
-            <Button onClick={() => setEdits({})} disabled={save.isPending}>
+            <Button onClick={() => setEdits({})} busy={save.isPending}>
               {t('Set_Discard')}
             </Button>
             <Button
               variant="primary"
               onClick={() => save.mutate(edits)}
-              disabled={save.isPending || changed.some((setting) => !isValid(setting, values[setting.key] ?? ''))}
+              busy={save.isPending}
+              disabled={changed.some((setting) => !isValid(setting, values[setting.key] ?? ''))}
             >
               {t('Plan_Save')}
             </Button>
@@ -617,7 +618,7 @@ function PostWeek({ unsaved }: { unsaved: boolean }) {
               : t(posted ? 'Cfg_WeekPosted' : 'Cfg_WeekNothing', posted)}
         </p>
       </div>
-      <Button onClick={() => setAsking(true)} disabled={unsaved || post.isPending}>
+      <Button onClick={() => setAsking(true)} busy={post.isPending} disabled={unsaved}>
         {t('Cfg_WeekPost')}
       </Button>
       <Confirm

@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { AppLink } from './AppLink';
 
@@ -18,9 +18,48 @@ export const buttonClass = (variant: Variant = 'secondary', className?: string) 
     className,
   );
 
-export const Button = ({ variant, className, ...props }: ComponentProps<'button'> & { variant?: Variant }) => (
-  <button type="button" className={buttonClass(variant, className)} {...props} />
+/** A turning ring: something is on its way. The text or label around it says what. */
+export const Spinner = ({ className }: { className?: string }) => (
+  <span aria-hidden="true" className={cn('spinner inline-block size-5 shrink-0', className)} />
 );
+
+/**
+ * With `busy` it can't be pressed. The button that was pressed shows a ring in place of its text, so in a row of
+ * buttons that wait for the same answer only that one does.
+ */
+export function Button({
+  variant,
+  className,
+  busy = false,
+  disabled,
+  onClick,
+  children,
+  ...props
+}: ComponentProps<'button'> & { variant?: Variant; busy?: boolean }) {
+  const pressed = useRef(0);
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!busy) return;
+    setWaiting(Date.now() - pressed.current < 1000);
+    return () => setWaiting(false);
+  }, [busy]);
+  return (
+    <button
+      type="button"
+      className={cn(buttonClass(variant, className), waiting && 'is-waiting')}
+      disabled={disabled || busy}
+      aria-busy={waiting || undefined}
+      onClick={(event) => {
+        pressed.current = Date.now();
+        onClick?.(event);
+      }}
+      {...props}
+    >
+      {children}
+      {waiting && <Spinner className={variant === 'primary' ? 'text-brand-ink' : 'text-text'} />}
+    </button>
+  );
+}
 
 export const LinkButton = ({ variant, className, ...props }: ComponentProps<'a'> & { variant?: Variant }) => (
   <AppLink className={buttonClass(variant, className)} {...props} />
@@ -65,7 +104,7 @@ export const Card = ({ className, ...props }: ComponentProps<'div'>) => (
 );
 
 export const Skeleton = ({ className }: { className?: string }) => (
-  <div className={cn('rounded-card bg-surface motion-safe:animate-pulse', className)} />
+  <div className={cn('loading-block rounded-card', className)} />
 );
 
 /** A thin bar from 0 to 1. */

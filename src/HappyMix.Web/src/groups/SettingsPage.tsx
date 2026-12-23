@@ -127,10 +127,10 @@ export function SettingsPage({ group }: { group: Group }) {
             <p role="status" className="flex-1 font-medium">
               {t('Set_Unsaved')}
             </p>
-            <Button onClick={discard} disabled={save.isPending}>
+            <Button onClick={discard} busy={save.isPending}>
               {t('Set_Discard')}
             </Button>
-            <Button variant="primary" onClick={() => save.mutate()} disabled={save.isPending}>
+            <Button variant="primary" onClick={() => save.mutate()} busy={save.isPending}>
               {t('Plan_Save')}
             </Button>
           </Card>

@@ -154,7 +154,7 @@ function Queue({ board }: { board: MembershipBoard }) {
                   <Button
                     variant="primary"
                     className="max-sm:flex-1"
-                    disabled={decide.isPending}
+                    busy={decide.isPending}
                     onClick={() => decide.mutate({ id: item.userId, name: item.name, decision: 'regular' })}
                   >
                     <Icon name="check" />
@@ -163,7 +163,7 @@ function Queue({ board }: { board: MembershipBoard }) {
                   </Button>
                   <Button
                     className="max-sm:flex-1"
-                    disabled={decide.isPending}
+                    busy={decide.isPending}
                     onClick={() => {
                       setAsking(item);
                       setOpen(true);
@@ -333,7 +333,7 @@ function Guests({ board }: { board: MembershipBoard }) {
                   <span className="flex gap-2 max-sm:w-full">
                     <Button
                       className="max-sm:flex-1"
-                      disabled={decide.isPending}
+                      busy={decide.isPending}
                       onClick={() => decide.mutate({ id: item.userId, name: item.name, decision: 'regular' })}
                     >
                       {t('Mbr_Keep')}
@@ -341,7 +341,8 @@ function Guests({ board }: { board: MembershipBoard }) {
                     </Button>
                     <Button
                       className="max-sm:flex-1"
-                      disabled={decide.isPending || !board.canKick}
+                      busy={decide.isPending}
+                      disabled={!board.canKick}
                       onClick={() => {
                         setAsking(item);
                         setOpen(true);
@@ -430,7 +431,7 @@ function Invites({ board }: { board: MembershipBoard }) {
               ))}
             </select>
           </Field>
-          <Button type="submit" variant="primary" disabled={make.isPending} className="min-h-10">
+          <Button type="submit" variant="primary" busy={make.isPending} className="min-h-10">
             {t('Mbr_InviteMake')}
           </Button>
         </form>

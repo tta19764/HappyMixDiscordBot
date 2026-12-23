@@ -197,6 +197,19 @@ public sealed class PreviewWorld
         return guild;
     }
 
+    /// <summary>Moves someone to a voice channel, or out of voice, as if they did it in Discord.</summary>
+    public async Task MoveAsync(ulong userId, ulong? channelId)
+    {
+        var member = Member(userId);
+        if (Dispatch is { } dispatch)
+            await dispatch("VOICE_STATE_UPDATE", new JsonObject
+            {
+                ["guild_id"] = Id(GuildId), ["channel_id"] = channelId is { } channel ? Id(channel) : null, ["user_id"] = Id(userId), ["member"] = member,
+                ["session_id"] = "preview" + userId % 1000, ["deaf"] = false, ["mute"] = false, ["self_deaf"] = false, ["self_mute"] = false, ["self_video"] = false,
+                ["suppress"] = false
+            });
+    }
+
     /// <summary>Gives or takes a role, then tells the gateway the member changed.</summary>
     public async Task SetRoleAsync(ulong userId, ulong roleId, bool give)
     {

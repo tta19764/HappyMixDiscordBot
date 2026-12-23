@@ -54,7 +54,8 @@ export default function EditCard({ open, onOpenChange }: { open: boolean; onOpen
         <div className="flex gap-2">
           <Button
             variant="primary"
-            disabled={!(choices || picture) || save.isPending}
+            busy={save.isPending}
+            disabled={!(choices || picture)}
             onClick={() => save.mutate()}
             className="flex-1"
           >

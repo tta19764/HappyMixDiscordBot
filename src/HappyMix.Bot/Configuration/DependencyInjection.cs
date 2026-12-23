@@ -143,6 +143,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Live.ILiveNotifier>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordLiveNotifier>());
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender, HeldGroupInviteSender>();
+        services.AddHostedService<LivePageWatcher>();
         services.AddSingleton<LivePresenceWatcher>();
         services.AddHostedService(provider => provider.GetRequiredService<LivePresenceWatcher>());
         services.AddSingleton<NotificationChannels>();

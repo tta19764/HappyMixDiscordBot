@@ -1977,6 +1977,9 @@
   <data name="App_Inv_NoSteam" xml:space="preserve"><value>No Steam account linked</value></data>
   <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Link your Steam account and prove it’s yours by signing in through Steam. Then your public CS2 and Dota 2 items are counted here.</value></data>
   <data name="App_Inv_PriceNote" xml:space="preserve"><value>Prices are the lowest Steam Community Market listing, read in US dollars and refreshed about once a day. Items that can’t be sold on the market count as 0.</value></data>
+  <data name="App_Inv_PricesFrom" xml:space="preserve"><value>Prices from</value></data>
+  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Prices are the lowest CSFloat listing without extra for float or stickers, refreshed about once an hour. Your total value, chart and price alerts still use Steam prices.</value></data>
+  <data name="App_Inv_CsFloatMissing" xml:space="preserve"><value>CSFloat didn’t answer, so these are Steam prices.</value></data>
   <data name="App_Inv_RatesNote" xml:space="preserve"><value>Euros and hryvnias are converted from US dollars at the National Bank of Ukraine rate of {0}.</value></data>
   <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Exchange rates aren’t loaded yet, so values are in US dollars for now.</value></data>
   <data name="App_Inv_Total" xml:space="preserve"><value>Total value</value></data>
@@ -2168,10 +2171,6 @@
   <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} listeners</value></data>
   <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} listeners</value></data>
   <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} listeners</value></data>
-  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} sound waiting</value></data>
-  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} sounds waiting</value></data>
-  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} sounds waiting</value></data>
-  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} sounds waiting</value></data>
   <data name="App_Pad_Plays_one" xml:space="preserve"><value>Played {0} time</value></data>
   <data name="App_Pad_Plays_few" xml:space="preserve"><value>Played {0} times</value></data>
   <data name="App_Pad_Plays_many" xml:space="preserve"><value>Played {0} times</value></data>
@@ -2983,4 +2982,7 @@
   <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Counted for every copy you see here, at today’s exchange rate. Prices are read about once a day, so a period may be a day longer.</value></data>
   <data name="App_Es_NoCoefficient" xml:space="preserve"><value>No bookmakers’ coefficient for this match yet, so the winners share the coins.</value></data>
   <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Show more items</value></data>
+  <data name="App_Pad_UpNext" xml:space="preserve"><value>Up next</value></data>
+  <data name="App_Pad_AskedBy" xml:space="preserve"><value>Asked by {0}</value></data>
+  <data name="App_Sound_Now" xml:space="preserve"><value>Playing now</value></data>
 </root>

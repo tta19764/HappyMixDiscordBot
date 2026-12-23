@@ -156,11 +156,11 @@ function Editor({ birthday, close }: { birthday: MemberProfilePage['birthday']; 
       </div>
       <p className="text-small text-text-subtle">{t('Bday_Hint')}</p>
       <div className="flex gap-2 border-t border-border pt-4">
-        <Button type="submit" variant="primary" className="flex-1" disabled={save.isPending}>
+        <Button type="submit" variant="primary" className="flex-1" busy={save.isPending}>
           {t('Plan_Save')}
         </Button>
         {birthday && (
-          <Button className="text-danger" disabled={remove.isPending} onClick={() => remove.mutate()}>
+          <Button className="text-danger" busy={remove.isPending} onClick={() => remove.mutate()}>
             {t('Watch_Remove')}
           </Button>
         )}

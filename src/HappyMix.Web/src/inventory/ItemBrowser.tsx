@@ -68,6 +68,17 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
             ]}
           />
         )}
+        {choice.game === 'cs2' && !picker && (
+          <Segments
+            label={t('Inv_PricesFrom')}
+            value={choice.prices ?? 'steam'}
+            onChange={(prices) => change({ ...choice, prices: prices === 'steam' ? undefined : prices })}
+            options={[
+              { value: 'steam', label: 'Steam' },
+              { value: 'csFloat', label: 'CSFloat' },
+            ]}
+          />
+        )}
         <div className="flex min-w-0 flex-1 basis-72 gap-3 md:justify-end">
           <Search choice={choice} change={change} />
           <select
@@ -117,6 +128,9 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
                 />
               ) : (
                 <div className={cn('transition-opacity duration-180', query.isPlaceholderData && 'opacity-60')}>
+                  {choice.prices === 'csFloat' && first?.prices === 'steam' && !query.isPlaceholderData && (
+                    <p className="mb-3 text-small text-text-muted">{t('Inv_CsFloatMissing')}</p>
+                  )}
                   {first && <Summary page={first} picker={picker} />}
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] md:gap-4">
                     {items.map((item) => (
@@ -128,7 +142,8 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
                           game={Boolean(choice.game)}
                           picked={tagsOf(choice)}
                           onTag={(tag) => change(toggleTag(choice, item.game, tag))}
-                          onAlert={() => setAlert(item)}
+                          // Alerts watch Steam's price, so CSFloat's isn't offered as a start.
+                          onAlert={() => setAlert(first?.prices === 'csFloat' ? { ...item, price: null } : item)}
                         />
                       </li>
                     ))}
@@ -136,7 +151,7 @@ export function ItemBrowser({ query, choice, change, picker }: Props) {
                   {query.hasNextPage && (
                     <Button
                       className="mt-4 w-full"
-                      disabled={query.isFetchingNextPage}
+                      busy={query.isFetchingNextPage}
                       onClick={() => void query.fetchNextPage()}
                     >
                       {t('Mg_More')}

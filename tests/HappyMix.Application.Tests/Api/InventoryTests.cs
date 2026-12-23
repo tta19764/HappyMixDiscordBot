@@ -130,6 +130,28 @@ public sealed class InventoryTests
     }
 
     [Fact]
+    public async Task Cs2ItemsCanBeShownAtCsFloatsPrices()
+    {
+        var (fixture, client, _) = await StartAsync();
+        await using var __ = fixture;
+        const string Path = "inventory/items?game=cs2&prices=csFloat";
+        // CSFloat didn't answer: Steam's prices, and it says so.
+        var missing = await GetAsync<ItemPage>(client, Path);
+        Assert.Equal((PriceSource.Steam, null, 20m), (missing.Prices, missing.PricesAt, missing.Total));
+
+        var at = DateTimeOffset.UtcNow;
+        fixture.CsFloat.List = new CsFloatPriceList(new Dictionary<string, decimal> { [Case] = 3m, [Medal] = 9m }, at);
+        var page = await GetAsync<ItemPage>(client, Path);
+        Assert.Equal((PriceSource.CsFloat, at, 15m), (page.Prices, page.PricesAt, page.Total));
+        // The rifle isn't on CSFloat, and the medal can't be sold.
+        Assert.Equal([(Case, 3m), (Rifle, null), (Medal, (decimal?)null)], page.Items.Select(item => (item.MarketName, item.Price)));
+        Assert.StartsWith("https://csfloat.com/search?", page.Items[0].Url, StringComparison.Ordinal);
+        // Other lists keep Steam's prices.
+        Assert.Equal((PriceSource.Steam, 4m), (await GetAsync<ItemPage>(client, "inventory/items?game=dota2&prices=csFloat")) is var dota ? (dota.Prices, dota.Total) : default);
+        Assert.Equal(20m, (await GetAsync<ItemPage>(client, "inventory/items?game=cs2")).Total);
+    }
+
+    [Fact]
     public async Task OthersSeeOnlyWhatIsShared()
     {
         var (fixture, client, _) = await StartAsync();

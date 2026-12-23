@@ -1977,6 +1977,9 @@
   <data name="App_Inv_NoSteam" xml:space="preserve"><value>Steam не привязан</value></data>
   <data name="App_Inv_NoSteamBody" xml:space="preserve"><value>Привяжите свой аккаунт Steam и подтвердите его входом через Steam. Тогда здесь будут учитываться ваши открытые предметы CS2 и Dota 2.</value></data>
   <data name="App_Inv_PriceNote" xml:space="preserve"><value>Цены — самый дешёвый лот на Торговой площадке Steam, читаются в долларах США и обновляются примерно раз в день. Предметы, которые нельзя продать, считаются как 0.</value></data>
+  <data name="App_Inv_PricesFrom" xml:space="preserve"><value>Цены из</value></data>
+  <data name="App_Inv_CsFloatNote" xml:space="preserve"><value>Цены — самый дешёвый лот на CSFloat без доплаты за float или наклейки, обновляются примерно раз в час. Общая стоимость, график и уведомления о ценах по-прежнему считаются по ценам Steam.</value></data>
+  <data name="App_Inv_CsFloatMissing" xml:space="preserve"><value>CSFloat не ответил, поэтому это цены Steam.</value></data>
   <data name="App_Inv_RatesNote" xml:space="preserve"><value>Евро и гривны пересчитаны из долларов США по курсу НБУ на {0}.</value></data>
   <data name="App_Inv_RatesMissing" xml:space="preserve"><value>Курсы валют ещё не загружены, поэтому пока суммы в долларах США.</value></data>
   <data name="App_Inv_Total" xml:space="preserve"><value>Общая стоимость</value></data>
@@ -2168,10 +2171,6 @@
   <data name="App_Pad_Listeners_few" xml:space="preserve"><value>{0} слушателя</value></data>
   <data name="App_Pad_Listeners_many" xml:space="preserve"><value>{0} слушателей</value></data>
   <data name="App_Pad_Listeners_other" xml:space="preserve"><value>{0} слушателя</value></data>
-  <data name="App_Pad_Queue_one" xml:space="preserve"><value>{0} звук в очереди</value></data>
-  <data name="App_Pad_Queue_few" xml:space="preserve"><value>{0} звука в очереди</value></data>
-  <data name="App_Pad_Queue_many" xml:space="preserve"><value>{0} звуков в очереди</value></data>
-  <data name="App_Pad_Queue_other" xml:space="preserve"><value>{0} звука в очереди</value></data>
   <data name="App_Pad_Plays_one" xml:space="preserve"><value>Включали {0} раз</value></data>
   <data name="App_Pad_Plays_few" xml:space="preserve"><value>Включали {0} раза</value></data>
   <data name="App_Pad_Plays_many" xml:space="preserve"><value>Включали {0} раз</value></data>
@@ -2983,4 +2982,7 @@
   <data name="App_Inv_ChangesNote" xml:space="preserve"><value>Посчитано за все копии предмета по сегодняшнему курсу. Цены читаются примерно раз в день, поэтому период может быть на день длиннее.</value></data>
   <data name="App_Es_NoCoefficient" xml:space="preserve"><value>Букмекеры ещё не дали коэффициента на этот матч, поэтому монеты поделят победители.</value></data>
   <data name="App_Inv_ChangesMore" xml:space="preserve"><value>Показать больше предметов</value></data>
+  <data name="App_Pad_UpNext" xml:space="preserve"><value>Дальше в очереди</value></data>
+  <data name="App_Pad_AskedBy" xml:space="preserve"><value>Заказ: {0}</value></data>
+  <data name="App_Sound_Now" xml:space="preserve"><value>Сейчас играет</value></data>
 </root>

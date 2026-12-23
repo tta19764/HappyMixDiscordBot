@@ -1059,6 +1059,7 @@ export type HomeSoundpad = {
     step: HomeSoundpadStep;
     channel: null | string;
     playing: null | string;
+    playingId: null | string;
     callPrice: number;
     cooldownLeft: number;
     sounds: Array<HomeSound>;
@@ -1322,6 +1323,8 @@ export type ItemPage = {
     total: number;
     hasMore: boolean;
     facets: Array<ItemFacet>;
+    prices: PriceSource;
+    pricesAt: null | string;
 };
 
 export type ItemState = 'all' | 'sellable' | 'priced' | 'unpriced' | 'unsellable';
@@ -2205,6 +2208,13 @@ export type PadSound = {
     plays: number;
 };
 
+export type PadWaiting = {
+    userId: string;
+    soundId: string;
+    sound: string;
+    playId: number;
+};
+
 export type PenaltyGiven = {
     taken: number;
     posted: boolean;
@@ -2440,6 +2450,8 @@ export type PriceInLine = {
 };
 
 export type PriceReason = 'alert' | 'new' | 'old';
+
+export type PriceSource = 'steam' | 'csFloat';
 
 export type ProblemDetails = {
     type?: null | string;
@@ -2753,8 +2765,8 @@ export type SoundpadPage = {
     step: HomeSoundpadStep;
     channel: null | string;
     listeners: number;
-    playing: null | string;
-    queued: number;
+    playing: null | PadWaiting;
+    queue: Array<PadWaiting>;
     callPrice: number;
     cooldownLeft: number;
     maySendAway: boolean;
@@ -6818,6 +6830,7 @@ export type GetInventoryItemsData = {
         sort?: ItemOrder;
         tags?: Array<string>;
         page?: number;
+        prices?: PriceSource;
     };
     url: '/api/v1/servers/{guildId}/inventory/items';
 };
@@ -6893,6 +6906,7 @@ export type GetMarketItemsData = {
         sort?: ItemOrder;
         tags?: Array<string>;
         page?: number;
+        prices?: PriceSource;
     };
     url: '/api/v1/servers/{guildId}/inventory/market';
 };

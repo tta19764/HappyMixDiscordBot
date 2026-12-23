@@ -111,7 +111,8 @@ public sealed record SoundCut(int StartMs, int EndMs)
 }
 
 /// <summary>What the bot is doing in voice on one server.</summary>
-public sealed record SoundpadVoiceState(ulong? ChannelId, string? ChannelName, string? Playing, int Queued, DateTimeOffset? Since, int Listeners);
+/// <param name="Waiting">The sounds that play next, the first one first.</param>
+public sealed record SoundpadVoiceState(ulong? ChannelId, string? ChannelName, QueuedSound? Playing, IReadOnlyList<QueuedSound> Waiting, DateTimeOffset? Since, int Listeners);
 
 /// <summary>A sound waiting to be played.</summary>
 public sealed record QueuedSound(Guid SoundId, string Name, int Volume, ulong UserId, long PlayId, int Price);

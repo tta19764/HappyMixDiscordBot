@@ -11,7 +11,7 @@ namespace HappyMix.Bot.Preview;
 /// names in English, Ukrainian or Russian) and market prices (<c>market/priceoverview</c>) are answered here from a
 /// made-up catalog, so the inventory page works without the network. Prices move a little each day; a name not in the
 /// catalog has no price. Item pictures are drawn by <see cref="Picture"/> at /preview/items/{index}.svg. The National
-/// Bank of Ukraine's exchange rates are answered too. Every other request passes through.
+/// Bank of Ukraine's exchange rates and CSFloat's price list are answered too. Every other request passes through.
 /// </summary>
 internal sealed class PreviewSteamMarket : DelegatingHandler
 {
@@ -274,6 +274,13 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
         var uri = request.RequestUri;
         if (uri is { Host: "bank.gov.ua" } && uri.AbsolutePath.Contains("exchange", StringComparison.Ordinal))
             return Task.FromResult(Json(new JsonArray(new JsonObject { ["cc"] = "USD", ["rate"] = 41.82 }, new JsonObject { ["cc"] = "EUR", ["rate"] = 43.65 })));
+        if (uri is { Host: "csfloat.com" })
+            // A little under Steam, as it is for real. One item isn't listed.
+            return Task.FromResult(Json(new JsonArray(Catalog.Where(entry => entry is { Game: InventoryGame.Cs2, Marketable: true }).Skip(1).Select(entry => (JsonNode)new JsonObject
+            {
+                ["market_hash_name"] = entry.Name, ["quantity"] = 10,
+                ["min_price"] = (long)Math.Ceiling(PriceOn(entry.Name, entry.Price, DateOnly.FromDateTime(DateTime.UtcNow)) * 80)
+            }).ToArray())));
         if (uri is null || uri.Host != "steamcommunity.com")
             return base.SendAsync(request, cancellationToken);
         string[] parts = uri.AbsolutePath.Trim('/').Split('/');

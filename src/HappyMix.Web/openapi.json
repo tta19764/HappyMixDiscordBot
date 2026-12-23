@@ -7493,6 +7493,13 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "prices",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PriceSource"
+            }
           }
         ],
         "responses": {
@@ -7694,6 +7701,13 @@
               "minimum": 1,
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "prices",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PriceSource"
             }
           }
         ],
@@ -20445,6 +20459,7 @@
           "step",
           "channel",
           "playing",
+          "playingId",
           "callPrice",
           "cooldownLeft",
           "sounds"
@@ -20465,6 +20480,13 @@
               "null",
               "string"
             ]
+          },
+          "playingId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           },
           "callPrice": {
             "type": "integer",
@@ -21548,7 +21570,9 @@
           "pieces",
           "total",
           "hasMore",
-          "facets"
+          "facets",
+          "prices",
+          "pricesAt"
         ],
         "type": "object",
         "properties": {
@@ -21581,6 +21605,16 @@
             "items": {
               "$ref": "#/components/schemas/ItemFacet"
             }
+          },
+          "prices": {
+            "$ref": "#/components/schemas/PriceSource"
+          },
+          "pricesAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -25565,6 +25599,32 @@
           }
         }
       },
+      "PadWaiting": {
+        "required": [
+          "userId",
+          "soundId",
+          "sound",
+          "playId"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "soundId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sound": {
+            "type": "string"
+          },
+          "playId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "PenaltyGiven": {
         "required": [
           "taken",
@@ -26579,6 +26639,12 @@
           "alert",
           "new",
           "old"
+        ]
+      },
+      "PriceSource": {
+        "enum": [
+          "steam",
+          "csFloat"
         ]
       },
       "ProblemDetails": {
@@ -27903,7 +27969,7 @@
           "channel",
           "listeners",
           "playing",
-          "queued",
+          "queue",
           "callPrice",
           "cooldownLeft",
           "maySendAway",
@@ -27940,14 +28006,20 @@
             "format": "int32"
           },
           "playing": {
-            "type": [
-              "null",
-              "string"
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PadWaiting"
+              }
             ]
           },
-          "queued": {
-            "type": "integer",
-            "format": "int32"
+          "queue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PadWaiting"
+            }
           },
           "callPrice": {
             "type": "integer",

@@ -71,7 +71,8 @@ function Channels({ page }: { page: LineupChannelsPage }) {
             </select>
             <Button
               // Making one saves it at once, so other changes are saved first.
-              disabled={channelId !== null || changed || create.isPending}
+              busy={create.isPending}
+              disabled={channelId !== null || changed}
               aria-label={t('Ln_CreateFor', nameOf(map))}
               onClick={() => create.mutate(map)}
             >
@@ -81,7 +82,7 @@ function Channels({ page }: { page: LineupChannelsPage }) {
           </li>
         ))}
       </ul>
-      <Button variant="primary" disabled={!changed || save.isPending} onClick={() => save.mutate()}>
+      <Button variant="primary" busy={save.isPending} disabled={!changed} onClick={() => save.mutate()}>
         {t('Plan_Save')}
       </Button>
     </Block>
@@ -120,7 +121,7 @@ function Reading({ page: { scan, maps, guessed } }: { page: LineupChannelsPage }
           {scan.error && <Note tone="warn">{scan.error}</Note>}
         </div>
       )}
-      <Button className="w-full" disabled={none || scan?.running || start.isPending} onClick={() => start.mutate()}>
+      <Button className="w-full" busy={scan?.running || start.isPending} disabled={none} onClick={() => start.mutate()}>
         <Icon name="search" />
         {t('Ln_ScanStart')}
       </Button>

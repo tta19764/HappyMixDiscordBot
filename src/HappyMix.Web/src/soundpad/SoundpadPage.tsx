@@ -11,10 +11,11 @@ import {
 } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
-import { Button, Card, IconButton, LinkButton } from '@/components/ui';
-import { SoundPicture, useCountdown } from '@/home/SoundpadBlock';
+import { Button, Card, IconButton, LinkButton, Spinner } from '@/components/ui';
+import { Bars, PlayingNow, SoundPicture, useCountdown } from '@/home/SoundpadBlock';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -75,6 +76,8 @@ function Board({ pad }: { pad: Pad }) {
         <Sounds
           sounds={pad.sounds}
           ready={pad.step === 'ready' && wait === 0 && !play.isPending}
+          playing={pad.playing?.soundId}
+          sending={play.isPending ? play.variables.id : undefined}
           play={(sound) => play.mutate(sound)}
         />
       </div>
@@ -89,7 +92,7 @@ function Board({ pad }: { pad: Pad }) {
 /** Where the bot is, what plays, and the one thing to do next. */
 function Stage({ pad, wait }: { pad: Pad; wait: number }) {
   const t = useText();
-  const { server } = useServer();
+  const { server, person } = useServer();
   const call = useChange<void>({
     refresh,
     send: () => callSoundpadBot({ path: { guildId: server.id }, throwOnError: true }),
@@ -114,14 +117,19 @@ function Stage({ pad, wait }: { pad: Pad; wait: number }) {
           className={cn(
             'grid size-14 shrink-0 place-items-center rounded-card border border-border-strong bg-surface-2 text-text-subtle',
             pad.channel && 'border-mint bg-mint-tint text-mint',
+            pad.playing && 'sound-ring',
           )}
         >
-          {pad.playing ? <Bars /> : <Icon name={pad.channel ? 'voice' : 'sound'} className="size-7" />}
+          {pad.playing ? (
+            <Bars className="h-7 gap-1 *:w-1" />
+          ) : (
+            <Icon name={pad.channel ? 'voice' : 'sound'} className="size-7" />
+          )}
         </span>
         <div className="min-w-0 flex-1 basis-56" aria-live="polite">
           <p className="truncate text-heading font-semibold">
             {pad.playing
-              ? t('Sound_Playing', pad.playing)
+              ? t('Sound_Playing', pad.playing.sound)
               : pad.channel
                 ? t('Sound_In', pad.channel)
                 : t('Pad_NotHere')}
@@ -130,45 +138,65 @@ function Stage({ pad, wait }: { pad: Pad; wait: number }) {
           {pad.channel && (
             <p className="mt-1 flex flex-wrap gap-x-4 text-small text-text-subtle">
               <span>{t.count('Pad_Listeners', pad.listeners)}</span>
-              {pad.queued > 0 && <span>{t.count('Pad_Queue', pad.queued)}</span>}
+              {pad.playing && <span>{t('Pad_AskedBy', person(pad.playing.userId).name)}</span>}
             </p>
           )}
         </div>
         <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">
           {pad.step === 'call' && (
-            <Button variant="primary" disabled={call.isPending} onClick={() => call.mutate()}>
+            <Button variant="primary" busy={call.isPending} onClick={() => call.mutate()}>
               <Icon name="voice" />
               {pad.callPrice > 0 ? t('Sound_CallFor', t.count('Coins', pad.callPrice)) : t('Sound_Call')}
             </Button>
           )}
           {pad.maySendAway && (
-            <Button disabled={leave.isPending} onClick={() => leave.mutate()}>
+            <Button busy={leave.isPending} onClick={() => leave.mutate()}>
               <Icon name="logout" />
               {t('Pad_SendAway')}
             </Button>
           )}
         </div>
       </div>
+      {pad.queue.length > 0 && (
+        <section aria-label={t('Pad_UpNext')} className="mt-4 border-t border-border pt-3">
+          <h2 className="mb-2 text-small font-medium">
+            {t('Pad_UpNext')} <span className="text-text-subtle">{pad.queue.length}</span>
+          </h2>
+          <ol className="flex flex-wrap gap-2">
+            {pad.queue.map((sound) => {
+              const { name, avatarUrl } = person(sound.userId);
+              return (
+                <li
+                  key={sound.playId}
+                  title={t('Pad_AskedBy', name)}
+                  className="arrive flex max-w-full items-center gap-2 rounded-control border border-border bg-surface-2 py-1 pr-3 pl-1.5 text-small"
+                >
+                  <Avatar id={sound.userId} name={name} url={avatarUrl} className="size-6" />
+                  <span className="truncate">{sound.sound}</span>
+                  <span className="sr-only">, {t('Pad_AskedBy', name)}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
     </Card>
   );
 }
 
-/** Bars that move while a sound plays. */
-function Bars() {
-  return (
-    <span aria-hidden="true" className="flex h-7 items-end gap-1">
-      {[0, 1, 2, 3].map((bar) => (
-        <span
-          key={bar}
-          className="sound-bar h-full w-1 origin-bottom bg-current"
-          style={{ animationDelay: `${bar * -230}ms` }}
-        />
-      ))}
-    </span>
-  );
-}
-
-function Sounds({ sounds, ready, play }: { sounds: PadSound[]; ready: boolean; play: (sound: PadSound) => void }) {
+function Sounds({
+  sounds,
+  ready,
+  playing,
+  sending,
+  play,
+}: {
+  sounds: PadSound[];
+  ready: boolean;
+  playing: string | undefined;
+  sending: string | undefined;
+  play: (sound: PadSound) => void;
+}) {
   const t = useText();
   const { server } = useServer();
   const player = usePlayer();
@@ -216,12 +244,15 @@ function Sounds({ sounds, ready, play }: { sounds: PadSound[]; ready: boolean; p
           {shown.map((sound) => {
             const price = sound.price > 0 ? t.count('Coins', sound.price) : t('Sound_Free');
             const heard = player.playing === sound.id;
+            const now = playing === sound.id;
             return (
               <li
                 key={sound.id}
+                aria-current={now || undefined}
                 className={cn(
                   'flex min-w-0 items-stretch rounded-card border border-border-strong bg-surface transition-colors duration-120 hover:border-border-hover',
                   heard && 'border-mint',
+                  now && 'sound-ring border-mint bg-mint-tint',
                 )}
               >
                 <button
@@ -229,17 +260,21 @@ function Sounds({ sounds, ready, play }: { sounds: PadSound[]; ready: boolean; p
                   aria-label={t('Sound_Play', sound.name, price)}
                   disabled={!ready}
                   onClick={() => play(sound)}
-                  className="icon-host flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-l-card p-3 text-left hover:bg-hover active:translate-y-px disabled:pointer-events-none disabled:opacity-70"
+                  className="icon-host flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-l-card p-3 text-left hover:bg-hover active:translate-y-px disabled:pointer-events-none disabled:opacity-70 in-aria-current:opacity-100"
                 >
-                  <SoundPicture sound={sound} />
+                  {sending === sound.id ? <Spinner className="size-6" /> : <SoundPicture sound={sound} playing={now} />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{sound.name}</span>
                     <span className="block truncate text-small text-text-muted">
                       {price} · {t('Pad_Seconds', Math.max(1, Math.round(sound.durationMs / 1000)))}
                     </span>
-                    <span className="block truncate text-caption text-text-subtle">
-                      {t.count('Pad_Plays', sound.plays)}
-                    </span>
+                    {now ? (
+                      <PlayingNow />
+                    ) : (
+                      <span className="block truncate text-caption text-text-subtle">
+                        {t.count('Pad_Plays', sound.plays)}
+                      </span>
+                    )}
                   </span>
                 </button>
                 <span className="flex items-center border-l border-border px-2">
@@ -265,7 +300,7 @@ function Recent({ plays }: { plays: PadPlay[] }) {
   const t = useText();
   const { person, format } = useServer();
   return (
-    <Card className="p-4">
+    <Card role="region" aria-label={t('Pad_Recent')} className="p-4">
       <h2 className="mb-3 text-heading font-semibold">{t('Pad_Recent')}</h2>
       {plays.length === 0 ? (
         <p className="text-small text-text-muted">{t('Pad_NoRecent')}</p>
@@ -274,7 +309,7 @@ function Recent({ plays }: { plays: PadPlay[] }) {
           {plays.map((play) => {
             const { name, avatarUrl } = person(play.userId);
             return (
-              <li key={`${play.userId}${play.at}${play.sound}`}>
+              <li key={`${play.userId}${play.at}${play.sound}`} className="arrive">
                 <PersonButton
                   id={play.userId}
                   className="flex min-h-11 w-full items-center gap-2.5 px-1 hover:bg-hover"
@@ -282,9 +317,9 @@ function Recent({ plays }: { plays: PadPlay[] }) {
                   <Avatar id={play.userId} name={name} url={avatarUrl} className="size-8" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-small font-medium">{play.sound ?? t('Pad_CalledBot')}</span>
-                    <span className="block truncate text-caption text-text-subtle">
-                      {name}, {format.ago(play.at)}
-                    </span>
+                    <PersonName id={play.userId} className="text-caption text-text-subtle">
+                      {format.ago(play.at)}
+                    </PersonName>
                   </span>
                   {(!play.played || play.price > 0) && (
                     <span className="shrink-0 text-caption text-text-muted">

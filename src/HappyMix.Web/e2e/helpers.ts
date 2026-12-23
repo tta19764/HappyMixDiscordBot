@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export const server = '900000000000000001';
-export const people = { oleh: '900000000000000101', anna: '900000000000000102' };
+export const people = { oleh: '900000000000000101', anna: '900000000000000102', max: '900000000000000103' };
 export const app = `/app/servers/${server}`;
 
 export async function signIn(page: Page, user: keyof typeof people = 'oleh', language = 'en') {

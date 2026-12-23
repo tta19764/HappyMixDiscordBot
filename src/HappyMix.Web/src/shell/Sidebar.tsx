@@ -1,14 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { AccountMenu } from './AccountMenu';
 import { NavLink, useIsOpen } from './NavLink';
+import { NoticeBell } from './NoticeBell';
 import { type Area, type AreaKey, areasFor, homeHref, type Page } from './nav';
 import { usePins } from './pins';
 import { useServer } from './ServerContext';
@@ -31,7 +33,15 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
       aria-label={t('Menu')}
       className="sticky top-0 flex h-dvh w-60 shrink-0 flex-col bg-side p-4 text-side-ink max-md:hidden"
     >
-      <ServerSwitcher />
+      <div className="flex shrink-0 items-center gap-1">
+        <div className="min-w-0 flex-1">
+          <ServerSwitcher />
+        </div>
+        <NoticeBell
+          align="start"
+          className="shrink-0 border-transparent text-side-muted hover:border-transparent hover:bg-side-hover hover:text-side-ink"
+        />
+      </div>
       <button
         type="button"
         onClick={onSearch}
@@ -101,7 +111,7 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
         >
           <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
           <span className="min-w-0">
-            <span className="block truncate text-small font-medium">{me.name}</span>
+            <PersonName id={me.id} className="text-small font-medium" />
             {coins != null && <span className="block text-caption text-side-muted">{t.count('Coins', coins)}</span>}
           </span>
         </PersonButton>
@@ -130,6 +140,18 @@ function AreaRow({ area }: { area: Area }) {
   const [choice, setChoice] = useState<boolean>();
   // Open while one of its pages is, until the person folds it.
   const open = choice ?? hasOpenPage;
+  const group = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  // When the person opens it, the menu scrolls along until all of it is in sight; one that is too tall starts at its name.
+  useEffect(() => {
+    if (!choice || !group.current) return;
+    const unfolding = new ResizeObserver(() => {
+      group.current?.scrollIntoView({ block: 'nearest' });
+      if (list.current && list.current.clientHeight >= list.current.scrollHeight) unfolding.disconnect();
+    });
+    unfolding.observe(group.current);
+    return () => unfolding.disconnect();
+  }, [choice]);
   const inside = (
     <>
       <Icon name={area.icon} />
@@ -148,7 +170,7 @@ function AreaRow({ area }: { area: Area }) {
       </>
     );
   return (
-    <>
+    <div ref={group} className="scroll-my-3">
       <button type="button" aria-expanded={open} onClick={() => setChoice(!open)} className={row}>
         {inside}
         <Icon
@@ -166,7 +188,7 @@ function AreaRow({ area }: { area: Area }) {
           open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
         )}
       >
-        <ul className="ml-5 min-h-0 overflow-hidden border-l border-side-line pl-2" inert={!open}>
+        <ul ref={list} className="ml-5 min-h-0 overflow-hidden border-l border-side-line pl-2" inert={!open}>
           {area.pages.map((page) => (
             <li key={page.href}>
               <NavLink
@@ -182,7 +204,7 @@ function AreaRow({ area }: { area: Area }) {
           ))}
         </ul>
       </div>
-    </>
+    </div>
   );
 }
 

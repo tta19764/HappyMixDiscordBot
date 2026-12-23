@@ -51,7 +51,7 @@ In Settings > Coins, under a heading **Looks**:
 ## Kept calm
 
 - With "reduce motion" on, everything stands still.
-- In long lists frames move only when pointed at; on the profile and mini profile they always move.
+- Looks move wherever someone is shown, and stand still with reduced motion. Card effects are drawn only while on the screen.
 - Everyone can turn off other people's effects for themselves, in the same place as the theme.
 - A name style must stay readable: its colors are checked against every theme.
 

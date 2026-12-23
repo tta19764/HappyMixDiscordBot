@@ -227,7 +227,8 @@ function GiveSheet({ looks, close }: { looks: LookOnSale[]; close: () => void })
             form="present"
             variant="primary"
             className="min-w-0 flex-1"
-            disabled={!userId || give.isPending}
+            busy={give.isPending}
+            disabled={!userId}
           >
             <span className="truncate">{userId ? t('Looks_GiveTo', person(userId).name) : t('Coin_PenaltyPick')}</span>
           </Button>
@@ -236,7 +237,7 @@ function GiveSheet({ looks, close }: { looks: LookOnSale[]; close: () => void })
       }
     >
       <form id="present" onSubmit={submit} className="space-y-4">
-        <div className="looks-live space-y-2">
+        <div className="space-y-2">
           <label className="block">
             <span className="mb-1.5 block text-small font-medium">{t('Looks_GiveLook')}</span>
             <select value={lookId} onChange={(event) => setLookId(event.target.value)} className={inputClass}>

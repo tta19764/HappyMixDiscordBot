@@ -467,7 +467,7 @@ function QuietDates({ quiet, today }: { quiet: QuietPeriod[]; today: string }) {
           </>
         )}
         <Check label={t('Quiet_Whole')} checked={whole} onChange={(event) => setWhole(event.target.checked)} />
-        <Button type="submit" disabled={add.isPending}>
+        <Button type="submit" busy={add.isPending}>
           {t('Quiet_Add')}
         </Button>
       </form>

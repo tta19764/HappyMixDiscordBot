@@ -15,6 +15,7 @@ import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { CardEffect } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';
 import { titleKeys } from '@/people/CardView';
 import { PersonButton } from '@/people/PersonCard';
@@ -141,8 +142,9 @@ function Leader({
       type="button"
       aria-pressed={chosen}
       onClick={() => choose(kind)}
-      className="icon-host flex min-w-0 flex-col rounded-card border border-border bg-surface p-3 text-left transition-colors sm:p-4 duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
+      className="icon-host relative isolate flex min-w-0 flex-col rounded-card border border-border bg-surface p-3 text-left transition-colors sm:p-4 duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
     >
+      {leader && <CardEffect id={leader.userId} />}
       <span className="flex items-center gap-2 text-small text-text-muted">
         <Icon name={boardIcons[kind]} className="size-4.5" />
         {t(titleOf(kind, week))}

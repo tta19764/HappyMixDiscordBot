@@ -310,7 +310,7 @@ export function NewEventPage({ start }: { start: NewEventStart }) {
                 {t('Plan_Next')}
               </Button>
             ) : (
-              <Button key="create" type="submit" variant="primary" disabled={!title.trim() || create.isPending}>
+              <Button key="create" type="submit" variant="primary" busy={create.isPending} disabled={!title.trim()}>
                 {t.count('New_Create', invited.length)}
               </Button>
             )}

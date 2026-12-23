@@ -89,7 +89,7 @@ export function Bans({ page }: { page: SettingsPage }) {
           onChange={(event) => setReason(event.target.value)}
           className={cn(inputClass, 'w-auto min-w-40 flex-1')}
         />
-        <Button type="submit" disabled={!member || add.isPending}>
+        <Button type="submit" busy={add.isPending} disabled={!member}>
           {t('Cfg_BanAdd')}
         </Button>
       </form>

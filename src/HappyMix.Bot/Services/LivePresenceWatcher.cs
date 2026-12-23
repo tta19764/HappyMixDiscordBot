@@ -11,7 +11,7 @@ namespace HappyMix.Bot.Services;
 /// (<c>Live:DiscordPresence</c>, plus the switch in the Discord Developer Portal); without it this watcher stays idle and
 /// only Steam is used.
 /// </summary>
-public sealed partial class LivePresenceWatcher(DiscordSocketClient discord, ISender sender, IConfiguration configuration,
+public sealed partial class LivePresenceWatcher(DiscordSocketClient discord, ISender sender, IConfiguration configuration, LiveHub hub,
     ILogger<LivePresenceWatcher> logger) : IHostedService
 {
     public static bool Enabled(IConfiguration configuration) => configuration.GetValue<bool>("Live:DiscordPresence");
@@ -46,6 +46,8 @@ public sealed partial class LivePresenceWatcher(DiscordSocketClient discord, ISe
         if (game?.Name == Playing(before)?.Name)
             return;
         await ReportAsync(user.Id, game);
+        foreach (var guild in user.MutualGuilds)
+            hub.Refresh(guild.Id, "playing", TimeSpan.FromSeconds(3));
     }
 
     /// <summary>

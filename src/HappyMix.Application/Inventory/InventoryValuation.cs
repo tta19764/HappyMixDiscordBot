@@ -213,6 +213,15 @@ public static class InventoryValuation
     public static string MarketUrl(InventoryGame game, string marketHashName) =>
         $"https://steamcommunity.com/market/listings/{(int)game}/{Uri.EscapeDataString(marketHashName)}";
 
+    /// <summary>CSFloat's listings of a CS2 item.</summary>
+    public static string CsFloatUrl(string marketHashName) => $"https://csfloat.com/search?market_hash_name={Uri.EscapeDataString(marketHashName)}";
+
+    /// <summary>The items at CSFloat's prices instead; one it doesn't list has no price.</summary>
+    public static IEnumerable<ValuedItem> At(CsFloatPriceList list, IEnumerable<ValuedItem> items) => items.Select(item => item with
+    {
+        Unit = item.Marketable && item.Game == InventoryGame.Cs2 && list.Prices.TryGetValue(item.MarketHashName, out decimal price) ? price : null
+    });
+
     /// <summary>A Steam item picture at a given size from its icon hash (an address is kept as it is).</summary>
     public static string? IconUrl(string? icon, int size = 96) => icon switch
     {

@@ -268,7 +268,7 @@ function GameCard({ game, change, remove }: { game: NewsGame; change: () => void
           <Button
             variant={game.follows ? 'secondary' : 'primary'}
             aria-pressed={game.follows}
-            disabled={follow.isPending}
+            busy={follow.isPending}
             onClick={() => follow.mutate(!game.follows)}
             className="w-full"
           >
@@ -325,7 +325,8 @@ function ChangeKinds({ game, close }: { game: NewsGame; close: () => void }) {
         <Button
           variant="primary"
           className="w-full"
-          disabled={value.length === 0 || save.isPending}
+          busy={save.isPending}
+          disabled={value.length === 0}
           onClick={() => save.mutate()}
         >
           {t('Plan_Save')}
@@ -420,7 +421,8 @@ function AddNews({ open, close, known }: { open: boolean; close: () => void; kno
         <Button
           variant="primary"
           className="w-full"
-          disabled={!picked?.name.trim() || value.length === 0 || add.isPending}
+          busy={add.isPending}
+          disabled={!picked?.name.trim() || value.length === 0}
           onClick={() => picked && add.mutate({ ...picked, name: picked.name.trim() })}
         >
           {t('Nw_Add')}

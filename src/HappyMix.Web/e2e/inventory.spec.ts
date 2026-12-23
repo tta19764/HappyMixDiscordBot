@@ -50,6 +50,24 @@ test('each game has a tab with filters of its own, kept in the address', async (
   expect(await fits(page)).toBe(true);
 });
 
+test('CS2 items can be shown at CSFloat prices', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/inventory/cs2`);
+  const main = page.getByRole('main');
+  const source = main.getByRole('group', { name: 'Prices from' });
+  const item = main.getByRole('heading', { level: 2 }).first().getByRole('link');
+  await expect(item).toHaveAttribute('href', /steamcommunity\.com/);
+  await source.getByRole('button', { name: 'CSFloat' }).click();
+  await expect(page).toHaveURL(/prices=csFloat/);
+  await expect(item).toHaveAttribute('href', /csfloat\.com/);
+  await expect(main.getByText(/lowest CSFloat listing/)).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'csfloat-prices');
+  await source.getByRole('button', { name: 'Steam' }).click();
+  await expect(item).toHaveAttribute('href', /steamcommunity\.com/);
+  await expect(page).not.toHaveURL(/prices=/);
+});
+
 test('a price alert is set, changed, removed and brought back', async ({ page }) => {
   await signIn(page, 'anna');
   await page.goto(`${app}/inventory/alerts`);

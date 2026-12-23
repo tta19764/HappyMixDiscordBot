@@ -18,6 +18,7 @@ import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
@@ -271,8 +272,8 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
         </PersonButton>
         <div className="min-w-0 flex-1">
           <h3 className="flex font-semibold">
-            <PersonButton id={card.userId} className="truncate hover:underline">
-              {name}
+            <PersonButton id={card.userId} className="hover:underline">
+              <PersonName id={card.userId} />
             </PersonButton>
           </h3>
           <p className="truncate text-small text-text-subtle">

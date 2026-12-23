@@ -101,7 +101,8 @@ export function LineupSheet({
           <Button
             variant="primary"
             className="flex-1"
-            disabled={!ready || save.isPending}
+            busy={save.isPending}
+            disabled={!ready}
             onClick={() => save.mutate()}
           >
             {t(lineup ? 'Plan_Save' : 'Ln_Add')}

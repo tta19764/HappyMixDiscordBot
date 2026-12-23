@@ -152,16 +152,16 @@ function JobRow({ job }: { job: Job }) {
         </Field>
         <span className="flex flex-wrap gap-2">
           {job.every !== job.usual && (
-            <Button onClick={() => save.mutate(null)} disabled={save.isPending}>
+            <Button onClick={() => save.mutate(null)} busy={save.isPending}>
               {t('Dev_Usual')}
             </Button>
           )}
           {shown !== String(job.every) && (
-            <Button type="submit" variant="primary" disabled={!valid || save.isPending}>
+            <Button type="submit" variant="primary" busy={save.isPending} disabled={!valid}>
               {t('Plan_Save')}
             </Button>
           )}
-          <Button onClick={() => run.mutate()} disabled={job.running || run.isPending}>
+          <Button onClick={() => run.mutate()} busy={job.running || run.isPending}>
             <Icon name="play" />
             {t('Dev_Run')}
             <span className="sr-only"> · {name}</span>

@@ -348,7 +348,7 @@ function Shelf({
       {mine ? (
         <Button onClick={stop}>{t('Coin_Stop')}</Button>
       ) : (
-        <Button variant="primary" disabled={busy || !item.canGive || hours <= 0} onClick={rent}>
+        <Button variant="primary" busy={busy} disabled={!item.canGive || hours <= 0} onClick={rent}>
           {t('Coin_RentFor', t.count('Coins', pricePerHour))}
         </Button>
       )}

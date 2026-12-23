@@ -143,15 +143,10 @@ function Invitation({ group }: { group: Group }) {
         </p>
       </div>
       <div className="flex gap-2 max-md:w-full">
-        <Button
-          variant="primary"
-          className="max-md:flex-1"
-          disabled={answer.isPending}
-          onClick={() => answer.mutate(true)}
-        >
+        <Button variant="primary" className="max-md:flex-1" busy={answer.isPending} onClick={() => answer.mutate(true)}>
           {t('Needs_Accept')}
         </Button>
-        <Button className="max-md:flex-1" disabled={answer.isPending} onClick={() => answer.mutate(false)}>
+        <Button className="max-md:flex-1" busy={answer.isPending} onClick={() => answer.mutate(false)}>
           {t('Needs_Decline')}
         </Button>
       </div>
@@ -262,7 +257,7 @@ export function JoinButton({
     <Button
       variant={primary && !asked ? 'primary' : 'secondary'}
       className={className}
-      disabled={change.isPending}
+      busy={change.isPending}
       onClick={() => change.mutate(!asked)}
     >
       {t(asked ? 'Grp_TakeBackRequest' : 'Grp_AskToJoin')}
@@ -311,7 +306,8 @@ function NewGroup({ open, close }: { open: boolean; close: () => void }) {
           form="new-group"
           variant="primary"
           className="w-full"
-          disabled={!name.trim() || create.isPending}
+          busy={create.isPending}
+          disabled={!name.trim()}
         >
           {t('Grp_Create')}
         </Button>

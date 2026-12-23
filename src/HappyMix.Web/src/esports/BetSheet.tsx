@@ -55,7 +55,8 @@ export function BetSheet({
         <Button
           variant="primary"
           className="w-full"
-          disabled={!chosen || amount === 0 || tooMuch || bet.isPending}
+          busy={bet.isPending}
+          disabled={!chosen || amount === 0 || tooMuch}
           onClick={() => series && team && bet.mutate({ seriesId: series.id, teamId: team, amount, pays })}
         >
           {chosen && amount > 0 ? t('Es_BetGo', t.count('Coins', amount), chosen.name) : t('Es_Bet')}

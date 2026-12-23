@@ -18,6 +18,7 @@ import { cn } from '@/lib/cn';
 import { noon } from '@/lib/format';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { EventPosts } from './EventPosts';
@@ -118,10 +119,9 @@ function Details({ event }: { event: PlanEventDetails }) {
                             url={person(item.userId).avatarUrl}
                           />
                           <span className="min-w-0">
-                            <span className="block truncate group-hover/person:underline">
-                              {person(item.userId).name}
-                              {item.userId === session.userId && ` (${t('Plan_You')})`}
-                            </span>
+                            <PersonName id={item.userId} className="group-hover/person:underline">
+                              {item.userId === session.userId && `(${t('Plan_You')})`}
+                            </PersonName>
                             <PersonNote item={item} organizer={event.organizerId} />
                           </span>
                         </PersonButton>
@@ -232,12 +232,7 @@ function Organizer({ event }: { event: PlanEventDetails }) {
       {date.status === 'pending' ? (
         <>
           <p className="text-small text-text-subtle">{t('Ev_ConfirmHint')}</p>
-          <Button
-            variant="primary"
-            className="w-full"
-            disabled={confirm.isPending}
-            onClick={() => confirm.mutate(false)}
-          >
+          <Button variant="primary" className="w-full" busy={confirm.isPending} onClick={() => confirm.mutate(false)}>
             {t('Ev_Confirm', date.going, invited)}
           </Button>
         </>
@@ -245,7 +240,7 @@ function Organizer({ event }: { event: PlanEventDetails }) {
         <p className="text-small text-text-subtle">{t('Ev_ConfirmedHint')}</p>
       )}
       {repeats && pending > 1 && (
-        <Button className="w-full" disabled={confirm.isPending} onClick={() => confirm.mutate(true)}>
+        <Button className="w-full" busy={confirm.isPending} onClick={() => confirm.mutate(true)}>
           {t('Ev_ConfirmAll', pending)}
         </Button>
       )}
@@ -285,11 +280,11 @@ function CancelSheet({ event, open, close }: { event: PlanEventDetails; open: bo
       title={t(repeats ? 'Ev_CancelDateTitle' : 'Ev_CancelTitle')}
       footer={
         <div className="space-y-2">
-          <Button className={danger} disabled={cancel.isPending} onClick={() => cancel.mutate(false)}>
+          <Button className={danger} busy={cancel.isPending} onClick={() => cancel.mutate(false)}>
             {t(repeats ? 'Ev_CancelDate' : 'Ev_Cancel')}
           </Button>
           {repeats && (
-            <Button className={danger} disabled={cancel.isPending} onClick={() => cancel.mutate(true)}>
+            <Button className={danger} busy={cancel.isPending} onClick={() => cancel.mutate(true)}>
               {t('Ev_CancelAll')}
             </Button>
           )}
@@ -335,7 +330,8 @@ function HandOverSheet({ event, open, close }: { event: PlanEventDetails; open: 
         <Button
           variant="primary"
           className="w-full"
-          disabled={!chosen || handOver.isPending}
+          busy={handOver.isPending}
+          disabled={!chosen}
           onClick={() => chosen && handOver.mutate(chosen)}
         >
           {chosen ? t('Ev_HandOverTo', person(chosen).name) : t('Ev_HandOver')}
@@ -347,7 +343,7 @@ function HandOverSheet({ event, open, close }: { event: PlanEventDetails; open: 
           <li key={userId}>
             <Choice aria-pressed={chosen === userId} onClick={() => setChosen(userId)}>
               <Avatar id={userId} name={person(userId).name} url={person(userId).avatarUrl} />
-              <span className="min-w-0 flex-1 truncate">{person(userId).name}</span>
+              <PersonName id={userId} className="flex-1" />
               {answer && <Badge tone="good">{t('Ev_Going')}</Badge>}
             </Choice>
           </li>

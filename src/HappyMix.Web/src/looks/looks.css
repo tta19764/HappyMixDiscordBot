@@ -1,6 +1,6 @@
 /*
- * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move stand still in lists until
- * they are pointed at, always move inside .looks-live, and never do with reduced motion.
+ * What members rent for coins or earn. It is drawn from the colors of the theme. Things with .look-move move wherever someone is
+ * shown, and never do with reduced motion.
  */
 .look-frame {
   position: absolute;
@@ -288,14 +288,6 @@
   }
   .look-effect-waves > .look-move {
     animation: look-drift 14s linear infinite;
-  }
-
-  /* More specific than the ones above, which start running. */
-  .look-move.look-move.look-move {
-    animation-play-state: paused;
-  }
-  :is(.looks-live, :is(button, a, li, .icon-host):hover) .look-move.look-move.look-move {
-    animation-play-state: running;
   }
 }
 

@@ -39,7 +39,8 @@ export function PostSheet({ clip, close }: { clip: ClipItem; close: () => void }
           <Button
             variant="primary"
             className="min-w-0 flex-1"
-            disabled={!chosen || post.isPending}
+            busy={post.isPending}
+            disabled={!chosen}
             onClick={() => post.mutate()}
           >
             <span className="truncate">{chosen ? t('Clp_PostIn', `#${chosen.name}`) : t('Clp_PickChannel')}</span>

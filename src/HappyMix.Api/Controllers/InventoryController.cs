@@ -56,6 +56,8 @@ public sealed record ItemFilter
     /// <summary>Steam's tags as Category:Value, only together with a game.</summary>
     [MaxLength(ItemSearch.MaxPicked)] public string[]? Tags { get; init; }
     [Range(1, 10_000)] public int Page { get; init; } = 1;
+    /// <summary>Whose prices to show. CSFloat's are only for one's CS2 items; any other list has Steam's.</summary>
+    public PriceSource Prices { get; init; }
 }
 
 /// <param name="Total">What the matching items with it are worth together.</param>
@@ -65,7 +67,10 @@ public sealed record ItemFacetValue(string Value, string Label, int Count, strin
 public sealed record ItemFacet(string Category, string Label, IReadOnlyList<ItemFacetValue> Values);
 
 /// <param name="Kinds">How many different items match; <paramref name="Pieces"/> with every copy.</param>
-public sealed record ItemPage(MoneyIn Money, IReadOnlyList<SteamItem> Items, int Kinds, int Pieces, decimal Total, bool HasMore, IReadOnlyList<ItemFacet> Facets);
+/// <param name="Prices">Whose prices these are: Steam's when CSFloat didn't answer.</param>
+/// <param name="PricesAt">When CSFloat's prices were read; Steam's are each read at another time.</param>
+public sealed record ItemPage(MoneyIn Money, IReadOnlyList<SteamItem> Items, int Kinds, int Pieces, decimal Total, bool HasMore, IReadOnlyList<ItemFacet> Facets,
+    PriceSource Prices, DateTimeOffset? PricesAt);
 
 /// <param name="Before">The price of one on <paramref name="Since"/>; <paramref name="Now"/> on the last check.</param>
 /// <param name="Total">What it changed for every copy together, in the shown currency.</param>
@@ -111,7 +116,8 @@ public sealed record InventoryLine(int EveryMinutes, int PricesPerRun, int Inven
 [Route("api/v1/servers/{guildId}/inventory")]
 [ServerMember]
 [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
-public sealed class InventoryController(ISender sender, IDashboardDiscord discord, ISteamDirectory steam, IInventoryStore store, IJobSchedule schedule, IMemoryCache memory) : ApiController
+public sealed class InventoryController(ISender sender, IDashboardDiscord discord, ISteamDirectory steam, IInventoryStore store, ICsFloatPrices csFloat, IJobSchedule schedule,
+    IMemoryCache memory) : ApiController
 {
     private const int PageSize = 48, BestShown = 6, LineShown = 100, ChangesShown = 50;
     private static readonly TimeSpan UndoFor = TimeSpan.FromMinutes(5);
@@ -159,7 +165,8 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
             return Refused(found.Error);
         var view = found.Value;
         var watches = view.IsOwner ? Alerts(view) : Alerts(await store.WatchesAsync(UserId, cancellationToken));
-        return Page(view.Value.Items, view.Catalog, filter, new Converter(view.Currency, view.Rates), watches);
+        var list = filter is { Prices: PriceSource.CsFloat, Game: InventoryGame.Cs2 } ? await csFloat.GetAsync(cancellationToken) : null;
+        return Page(view.Value.Items, view.Catalog, filter, new Converter(view.Currency, view.Rates), watches, list);
     }
 
     /// <summary>Which items became more or less expensive, and by how much.</summary>
@@ -288,18 +295,23 @@ public sealed class InventoryController(ISender sender, IDashboardDiscord discor
     private static HashSet<(InventoryGame, string)> Alerts(IEnumerable<PriceWatch> watches) =>
         [.. watches.Select(watch => (watch.Game, watch.MarketHashName))];
 
-    private static ItemPage Page(IEnumerable<ValuedItem> items, ItemCatalog catalog, ItemFilter filter, Converter money, HashSet<(InventoryGame, string)> alerts)
+    private static ItemPage Page(IEnumerable<ValuedItem> items, ItemCatalog catalog, ItemFilter filter, Converter money, HashSet<(InventoryGame, string)> alerts,
+        CsFloatPriceList? csFloat = null)
     {
+        if (csFloat is not null)
+            items = InventoryValuation.At(csFloat, items);
         var picked = ItemSearch.Parse(filter.Game is null ? null : filter.Tags, filter.Game ?? InventoryGame.Cs2);
         var narrowed = InventoryValuation.Filter(items, filter.Game, filter.Search, filter.Show.ToString().ToLowerInvariant(), filter.Min is > 0 and var min ? min * money.UsdPerOne : null,
             filter.Show == ItemState.Sellable).ToArray();
         var matching = InventoryValuation.Sort(ItemSearch.WithTags(narrowed, picked), filter.Sort.ToString().ToLowerInvariant()).ToArray();
         int skipped = (filter.Page - 1) * PageSize;
-        return new ItemPage(money.Info, matching.Skip(skipped).Take(PageSize).Select(item => Item(item, catalog, money, alerts)).ToArray(), matching.Length,
+        return new ItemPage(money.Info, matching.Skip(skipped).Take(PageSize).Select(item => Item(item, catalog, money, alerts))
+                .Select(item => csFloat is null ? item : item with { Url = InventoryValuation.CsFloatUrl(item.MarketName) }).ToArray(), matching.Length,
             matching.Sum(item => item.Count), money.Of(matching.Sum(item => item.Total)), matching.Length > skipped + PageSize,
             filter.Game is not { } game ? [] : ItemSearch.Facets(narrowed, game, picked, catalog).Select(facet => new ItemFacet(facet.Category, facet.Label,
                 facet.Values.Select(value => FacetValue(facet.Category, value, narrowed.Where(item => ItemSearch.Matches(item.Tags, picked, facet.Category)
-                    && item.Tags.Any(tag => tag.Category == facet.Category && tag.Value == value.Value)).ToArray(), money)).ToArray())).ToArray());
+                    && item.Tags.Any(tag => tag.Category == facet.Category && tag.Value == value.Value)).ToArray(), money)).ToArray())).ToArray(),
+            csFloat is null ? PriceSource.Steam : PriceSource.CsFloat, csFloat?.ReadAt);
     }
 
     private static ItemFacetValue FacetValue(string category, FacetValue value, ValuedItem[] items, Converter money)

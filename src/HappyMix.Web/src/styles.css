@@ -294,6 +294,13 @@
   .sound-bar {
     animation: sound-bar 700ms ease-in-out infinite alternate;
   }
+  /* Rings that spread from what plays now. */
+  .sound-ring {
+    animation: sound-ring 1.4s ease-out infinite;
+  }
+  .sound-bounce {
+    animation: sound-bounce 700ms ease-in-out infinite alternate;
+  }
 
   .page-in {
     animation: page-in 120ms ease-out;
@@ -314,6 +321,23 @@
     transform: scaleY(0.25);
   }
 }
+@keyframes sound-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--hm-c-mint) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+@keyframes sound-bounce {
+  from {
+    rotate: -9deg;
+  }
+  to {
+    rotate: 9deg;
+    scale: 1.2;
+  }
+}
 @keyframes page-in {
   from {
     opacity: 0;
@@ -323,5 +347,106 @@
   from {
     opacity: 0;
     translate: var(--from-x, 0) var(--from-y, 12px);
+  }
+}
+
+/* Something is on its way. */
+.spinner {
+  border: 2.5px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+/* Quick answers show nothing of this. */
+.late {
+  animation: late 1ms 300ms backwards;
+}
+/* The ring takes the place of the text, so the button keeps its size. */
+.is-waiting {
+  position: relative;
+  color: transparent;
+  opacity: 1;
+}
+.is-waiting > :not(.spinner) {
+  opacity: 0;
+}
+.is-waiting > .spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.loading-block {
+  background-color: var(--hm-surface);
+}
+.loading-line {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.loading-line::before {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: var(--hm-brand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spinner 800ms linear infinite;
+  }
+  .spinner.late {
+    animation:
+      spinner 800ms linear infinite,
+      late 1ms 300ms backwards;
+  }
+  .loading-block {
+    background-image: linear-gradient(100deg, transparent 35%, var(--hm-hover) 50%, transparent 65%);
+    background-size: 250% 100%;
+    animation: loading-block 1.6s ease-in-out infinite;
+  }
+  .loading-line::before {
+    animation: loading-line 1.2s ease-in-out infinite;
+  }
+  /* A line that comes to a list while one looks at it. */
+  .arrive {
+    animation: arrive 350ms ease-out;
+  }
+}
+
+@keyframes spinner {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes late {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes loading-block {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes loading-line {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 290% 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+    background-color: var(--hm-hover);
   }
 }

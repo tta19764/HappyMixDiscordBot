@@ -446,7 +446,8 @@ function Picker({
           </ul>
           <Button
             onClick={() => setAsking(true)}
-            disabled={ids.length === 0 || clean.isPending}
+            busy={clean.isPending}
+            disabled={ids.length === 0}
             className="mt-auto w-full border-danger-line bg-danger-tint text-danger hover:border-danger"
           >
             {ids.length === 0 ? t('Act_NoneChosen') : action(ids.length)}

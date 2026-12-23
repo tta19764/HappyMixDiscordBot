@@ -37,6 +37,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeDiscord Discord { get; } = new();
     public FakeAdministration Administration { get; } = new();
     public FakeJobs Jobs { get; } = new();
+    public FakeCsFloat CsFloat { get; } = new();
     public FakeEsports Matches { get; } = new();
     public FakeNews News { get; } = new();
     public FakeMeta Meta { get; } = new();
@@ -65,7 +66,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
-            .AddSingleton<IUtilityLibrary, FakeLibrary>();
+            .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
@@ -395,6 +396,12 @@ internal sealed class ApiFixture : IAsyncDisposable
     }
 
     /// <summary>The lineup library without the internet: every link works, unless its video is number 404404.</summary>
+    internal sealed class FakeCsFloat : HappyMix.Application.Abstractions.Inventory.ICsFloatPrices
+    {
+        public HappyMix.Application.Abstractions.Inventory.CsFloatPriceList? List { get; set; }
+        public Task<HappyMix.Application.Abstractions.Inventory.CsFloatPriceList?> GetAsync(CancellationToken cancellationToken) => Task.FromResult(List);
+    }
+
     internal sealed class FakeLibrary(IUtilityStore store) : IUtilityLibrary
     {
         public async Task<(AddOutcome Outcome, UtilityClip? Clip)> AddAsync(ulong guildId, ulong userId, string url, string map, UtilitySide? side, UtilityKind? kind,

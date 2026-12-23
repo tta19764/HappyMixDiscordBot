@@ -1,4 +1,4 @@
-import type { InventoryGame, ItemOrder, ItemState } from '@/api/generated';
+import type { InventoryGame, ItemOrder, ItemState, PriceSource } from '@/api/generated';
 
 export const games = ['cs2', 'dota2'] as const satisfies InventoryGame[];
 export const gameNames: Record<InventoryGame, string> = { cs2: 'Counter-Strike 2', dota2: 'Dota 2' };
@@ -15,6 +15,8 @@ export interface ItemChoice {
   sort?: ItemOrder;
   /** Steam's tags, as Category:Value with commas between. */
   tags?: string;
+  /** Steam's prices when left out. */
+  prices?: PriceSource;
 }
 
 const oneOf = <Value extends string>(values: readonly Value[], value: unknown) =>
@@ -31,6 +33,7 @@ export function readChoice(search: Record<string, unknown>): ItemChoice {
     min: min > 0 && min < 1e9 ? min : undefined,
     sort: sort === 'value' ? undefined : sort,
     tags: typeof search.tags === 'string' && search.tags ? search.tags : undefined,
+    prices: search.prices === 'csFloat' ? 'csFloat' : undefined,
   };
 }
 

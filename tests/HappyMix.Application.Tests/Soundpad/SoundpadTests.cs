@@ -240,7 +240,7 @@ public sealed class SoundpadTests
         public Dictionary<ulong, int> People { get; } = [];
         public List<QueuedSound> Queue { get; } = [];
 
-        public SoundpadVoiceState State(ulong guildId) => new(BotIn, BotIn?.ToString(System.Globalization.CultureInfo.InvariantCulture), null, Queue.Count, null, 0);
+        public SoundpadVoiceState State(ulong guildId) => new(BotIn, BotIn?.ToString(System.Globalization.CultureInfo.InvariantCulture), null, Queue, null, 0);
         public ulong? MemberChannel(ulong guildId, ulong userId) => In.TryGetValue(userId, out var channel) ? channel : null;
         public int PeopleIn(ulong guildId, ulong channelId) => People.GetValueOrDefault(channelId);
 

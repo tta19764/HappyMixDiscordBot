@@ -16,6 +16,7 @@ import { Badge, Button } from '@/components/ui';
 import { Block, Confirm } from '@/groups/parts';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { PersonName } from '@/looks/PersonName';
 import { inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 
@@ -52,7 +53,7 @@ function Family({ accounts }: { accounts: Accounts }) {
                 <Avatar id={id} name={name} url={avatarUrl} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 font-medium">
-                    <span className="truncate">{name}</span>
+                    <PersonName id={id} />
                     {id === session.userId && <Badge>{t('Acc_You')}</Badge>}
                   </span>
                   <span className="block text-small text-text-subtle">{hint}</span>
@@ -152,7 +153,7 @@ function Requests({ accounts }: { accounts: Accounts }) {
       ) : (
         <Button
           variant={address ? 'secondary' : 'primary'}
-          disabled={create.isPending}
+          busy={create.isPending}
           onClick={() => create.mutate()}
           className="w-full"
         >
@@ -170,7 +171,7 @@ function Requests({ accounts }: { accounts: Accounts }) {
                   {t('Acc_Made', format.moment(request.createdAt))}
                   <span className="block text-text-subtle">{t('Acc_Until', format.moment(request.expiresAt))}</span>
                 </span>
-                <Button disabled={revoke.isPending} onClick={() => revoke.mutate(request.id)}>
+                <Button busy={revoke.isPending} onClick={() => revoke.mutate(request.id)}>
                   {t('Acc_Revoke')}
                 </Button>
               </li>

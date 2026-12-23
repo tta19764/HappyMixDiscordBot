@@ -91,7 +91,9 @@ export function InventoryPage({ memberId, tab, choice }: { memberId?: string; ta
           }
         </Loaded>
       )}
-      {data && open !== 'accounts' && <PriceNote summary={data} />}
+      {data && open !== 'accounts' && (
+        <PriceNote summary={data} csFloat={open === 'cs2' && choice.prices === 'csFloat'} />
+      )}
     </>
   );
 }
@@ -155,13 +157,13 @@ function Items({ member, choice }: { member: string | undefined; choice: ItemCho
   );
 }
 
-function PriceNote({ summary: { money } }: { summary: InventorySummary }) {
+function PriceNote({ summary: { money }, csFloat }: { summary: InventorySummary; csFloat: boolean }) {
   const t = useText();
   const { format } = useServer();
   return (
     <div className="mt-6">
       <Note>
-        {t('Inv_PriceNote')}{' '}
+        {t(csFloat ? 'Inv_CsFloatNote' : 'Inv_PriceNote')}{' '}
         {money.ratesAt
           ? t('Inv_RatesNote', format.dayMonth(money.ratesAt))
           : money.chosen !== money.shown && t('Inv_RatesMissing')}
