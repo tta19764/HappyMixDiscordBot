@@ -134,14 +134,16 @@ test('a role follows a set, and one that decorates gets a look', async ({ page }
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await sheet.getByRole('button', { name: 'Delete' }).click();
   await expect(line).toHaveCount(0);
+  // The phone run comes after the desktop one on the same server, so it needs a look of its own to have something to save.
+  const look = project.name === 'phone' ? 'Gold' : 'Spectrum';
   await page.getByRole('button', { name: /^Movie buff/ }).click();
-  await sheet.getByRole('radio', { name: 'Spectrum' }).check();
-  await sheet.getByRole('radio', { name: 'Spectrum' }).scrollIntoViewIfNeeded();
+  await sheet.getByRole('radio', { name: look }).check();
+  await sheet.getByRole('radio', { name: look }).scrollIntoViewIfNeeded();
   await shot(page, 'role-look');
   await sheet.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('The role is saved.')).toBeVisible();
   await page.goto(`${app}/people/${people.anna}`);
-  await expect(page.locator('.role-look-spectrum').first()).toContainText('Movie buff');
+  await expect(page.locator(`.role-look-${look.toLowerCase()}`).first()).toContainText('Movie buff');
   await shot(page, 'role-look-profile');
   await page.goto(`${app}/coins/shop`);
   await expect(page.locator('.role-look').first()).toBeVisible();
