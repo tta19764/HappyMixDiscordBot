@@ -160,7 +160,7 @@ function AreaRow({ area }: { area: Area }) {
     </>
   );
   const [first] = area.pages;
-  if (area.pages.length === 1 && first)
+  if (area.pages.length === 1 && first && area.key !== 'other')
     return (
       <>
         <NavLink href={first.href} className={row} activeClassName="bg-side-active text-side-ink">

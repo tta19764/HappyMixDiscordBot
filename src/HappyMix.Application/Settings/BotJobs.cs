@@ -24,6 +24,7 @@ public static class BotJobs
         new("refresh-game-stats", 10, 10, 120),
         new("refresh-matches", 10, 10, 120),
         new("steam-inventory", 10, 10, 120),
+        new("check-parcels", 30, 30, 360),
         new("coins", 5, 1, 30),
         new("award-weekly-titles", 20, 5, 30),
         new("post-weekly-digests", 60, 15, 180),

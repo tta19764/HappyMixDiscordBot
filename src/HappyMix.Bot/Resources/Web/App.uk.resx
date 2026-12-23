@@ -3069,4 +3069,132 @@
   <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Найбільший GIF</value></data>
   <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Великі довго завантажуються на телефоні.</value></data>
   <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>МБ</value></data>
+  <data name="App_Area_Other" xml:space="preserve"><value>Інше</value></data>
+  <data name="App_Parcels_Title" xml:space="preserve"><value>Посилки</value></data>
+  <data name="App_Help_Parcels" xml:space="preserve"><value>Де ваші посилки Нової пошти, і повідомлення в Discord, коли посилку можна забрати.</value></data>
+  <data name="App_Job_check_parcels" xml:space="preserve"><value>Посилки</value></data>
+  <data name="App_Job_check_parcels_Hint" xml:space="preserve"><value>Питає Нову пошту про посилки учасників і повідомляє їм про зміни.</value></data>
+  <data name="App_Parcels_Lead" xml:space="preserve"><value>Стежте за своїми посилками Нової пошти. Цю сторінку бачите лише ви, навіть адміністратори її не бачать.</value></data>
+  <data name="App_Parcels_OnTheWay" xml:space="preserve"><value>У дорозі</value></data>
+  <data name="App_Parcels_History" xml:space="preserve"><value>Отримані</value></data>
+  <data name="App_Parcels_Details" xml:space="preserve"><value>Більше деталей</value></data>
+  <data name="App_Parcels_Messages" xml:space="preserve"><value>Повідомлення</value></data>
+  <data name="App_Parcels_Add" xml:space="preserve"><value>Додати посилку</value></data>
+  <data name="App_Parcels_AddLead" xml:space="preserve"><value>Номер є на чеку, у повідомленні магазину або в застосунку Нової пошти.</value></data>
+  <data name="App_Parcels_Number" xml:space="preserve"><value>Номер накладної</value></data>
+  <data name="App_Parcels_Label" xml:space="preserve"><value>Назва (необов’язково)</value></data>
+  <data name="App_Parcels_LabelExample" xml:space="preserve"><value>Нова клавіатура</value></data>
+  <data name="App_Parcels_ParcelPhone" xml:space="preserve"><value>Телефон на посилці (необов’язково)</value></data>
+  <data name="App_Parcels_ParcelPhoneSaved" xml:space="preserve"><value>Використовується ваш збережений телефон {0}. Заповніть, лише якщо посилка на інший.</value></data>
+  <data name="App_Parcels_ParcelPhoneWhy" xml:space="preserve"><value>З телефоном отримувача або відправника видно також, що всередині та скільки платити.</value></data>
+  <data name="App_Parcels_Added" xml:space="preserve"><value>Стежимо: {0}</value></data>
+  <data name="App_Parcels_AddedUnknown" xml:space="preserve"><value>Додано. Нова пошта ще не знає цього номера; він може з’явитися згодом.</value></data>
+  <data name="App_Parcels_Check" xml:space="preserve"><value>Перевірити зараз</value></data>
+  <data name="App_Parcels_Checked" xml:space="preserve"><value>Дані про посилки оновлено</value></data>
+  <data name="App_Parcels_Every" xml:space="preserve"><value>Перевіряється раз на {0}.</value></data>
+  <data name="App_Parcels_Empty" xml:space="preserve"><value>Немає посилок у дорозі</value></data>
+  <data name="App_Parcels_EmptyBody" xml:space="preserve"><value>Додайте номер накладної вище або дозвольте HappyMix знаходити посилки за вашим ключем Нової пошти.</value></data>
+  <data name="App_Parcels_FindMine" xml:space="preserve"><value>Знаходити посилки автоматично</value></data>
+  <data name="App_Parcels_HistoryEmpty" xml:space="preserve"><value>Ще нічого не отримано</value></data>
+  <data name="App_Parcels_HistoryBody" xml:space="preserve"><value>Посилки з’являються тут, коли ви їх забираєте, і зберігаються 60 днів.</value></data>
+  <data name="App_Parcels_Phase_notFound" xml:space="preserve"><value>Ще не знайдено</value></data>
+  <data name="App_Parcels_Phase_created" xml:space="preserve"><value>Накладну створено</value></data>
+  <data name="App_Parcels_Phase_moving" xml:space="preserve"><value>У дорозі</value></data>
+  <data name="App_Parcels_Phase_courier" xml:space="preserve"><value>У кур’єра</value></data>
+  <data name="App_Parcels_Phase_ready" xml:space="preserve"><value>Можна забирати</value></data>
+  <data name="App_Parcels_Phase_received" xml:space="preserve"><value>Отримано</value></data>
+  <data name="App_Parcels_Phase_problem" xml:space="preserve"><value>Потребує уваги</value></data>
+  <data name="App_Parcels_Step_created" xml:space="preserve"><value>Створено</value></data>
+  <data name="App_Parcels_Step_moving" xml:space="preserve"><value>У дорозі</value></data>
+  <data name="App_Parcels_Step_ready" xml:space="preserve"><value>Прибула</value></data>
+  <data name="App_Parcels_Step_received" xml:space="preserve"><value>Отримано</value></data>
+  <data name="App_Parcels_Expected" xml:space="preserve"><value>Очікується</value></data>
+  <data name="App_Parcels_Point" xml:space="preserve"><value>Де забрати</value></data>
+  <data name="App_Parcels_Goods" xml:space="preserve"><value>Сплатити за товар</value></data>
+  <data name="App_Parcels_Delivery" xml:space="preserve"><value>Доставка</value></data>
+  <data name="App_Parcels_DeliveryBySender" xml:space="preserve"><value>платить відправник</value></data>
+  <data name="App_Parcels_Paid" xml:space="preserve"><value>Оплачено</value></data>
+  <data name="App_Parcels_Contents" xml:space="preserve"><value>Всередині</value></data>
+  <data name="App_Parcels_Weight" xml:space="preserve"><value>Вага</value></data>
+  <data name="App_Parcels_Kg" xml:space="preserve"><value>{0} кг</value></data>
+  <data name="App_Parcels_Sent" xml:space="preserve"><value>Відправлено</value></data>
+  <data name="App_Parcels_ReceivedAt" xml:space="preserve"><value>Отримано</value></data>
+  <data name="App_Parcels_PaidStorage" xml:space="preserve"><value>Платне зберігання з</value></data>
+  <data name="App_Parcels_CheckedAgo" xml:space="preserve"><value>Перевірено {0}</value></data>
+  <data name="App_Parcels_NotChecked" xml:space="preserve"><value>Нова пошта ще не відповіла</value></data>
+  <data name="App_Parcels_MissingDetails" xml:space="preserve"><value>Додайте телефон із посилки, щоб бачити, що всередині та скільки платити.</value></data>
+  <data name="App_Parcels_WrongPhone" xml:space="preserve"><value>Телефон не збігається з посилкою, тому вміст і сума до сплати приховані.</value></data>
+  <data name="App_Parcels_AddPhone" xml:space="preserve"><value>Додати телефон</value></data>
+  <data name="App_Parcels_ByKey" xml:space="preserve"><value>Знайдено за вашим ключем</value></data>
+  <data name="App_Parcels_Open" xml:space="preserve"><value>Відкрити на сайті Нової пошти</value></data>
+  <data name="App_Parcels_Actions" xml:space="preserve"><value>Дії: {0}</value></data>
+  <data name="App_Parcels_Copy" xml:space="preserve"><value>Скопіювати номер</value></data>
+  <data name="App_Parcels_Copied" xml:space="preserve"><value>Номер скопійовано</value></data>
+  <data name="App_Parcels_Change" xml:space="preserve"><value>Назва й телефон</value></data>
+  <data name="App_Parcels_Changed" xml:space="preserve"><value>Збережено</value></data>
+  <data name="App_Parcels_Remove" xml:space="preserve"><value>Прибрати</value></data>
+  <data name="App_Parcels_Removed" xml:space="preserve"><value>{0}: прибрано</value></data>
+  <data name="App_Parcels_OwnPhoneNow" xml:space="preserve"><value>Ця посилка має власний телефон. Введіть інший, щоб замінити його.</value></data>
+  <data name="App_Parcels_ForgetPhone" xml:space="preserve"><value>Забути телефон</value></data>
+  <data name="App_Parcels_LevelsTitle" xml:space="preserve"><value>Скільки ви бачите</value></data>
+  <data name="App_Parcels_LevelsLead" xml:space="preserve"><value>Нова пошта розповідає більше тому, хто може показати, що посилка його. Кожен крок додає до попереднього.</value></data>
+  <data name="App_Parcels_Level1" xml:space="preserve"><value>Лише номер</value></data>
+  <data name="App_Parcels_Level1Body" xml:space="preserve"><value>Статус, міста, відділення, очікувана дата й ціна доставки.</value></data>
+  <data name="App_Parcels_Level2" xml:space="preserve"><value>Номер і телефон</value></data>
+  <data name="App_Parcels_Level2Body" xml:space="preserve"><value>Також що всередині та скільки сплатити за товар.</value></data>
+  <data name="App_Parcels_Level3" xml:space="preserve"><value>Ваш ключ Нової пошти</value></data>
+  <data name="App_Parcels_Level3Body" xml:space="preserve"><value>Усе це, а нові посилки з’являються самі. Номери вставляти не треба.</value></data>
+  <data name="App_Parcels_Works" xml:space="preserve"><value>Працює без налаштувань</value></data>
+  <data name="App_Parcels_On" xml:space="preserve"><value>Увімкнено</value></data>
+  <data name="App_Parcels_Off" xml:space="preserve"><value>Не налаштовано</value></data>
+  <data name="App_Parcels_Stopped" xml:space="preserve"><value>Більше не працює</value></data>
+  <data name="App_Parcels_PhoneTitle" xml:space="preserve"><value>Ваш телефон</value></data>
+  <data name="App_Parcels_PhoneLead" xml:space="preserve"><value>Зберігається один раз і використовується для всіх доданих посилок. Вкажіть номер, на який надсилають посилки. Якщо посилка на когось іншого, вкажіть його телефон лише для неї.</value></data>
+  <data name="App_Parcels_PhoneNow" xml:space="preserve"><value>Збережено: {0}</value></data>
+  <data name="App_Parcels_PhoneField" xml:space="preserve"><value>Номер телефону</value></data>
+  <data name="App_Parcels_PhoneSave" xml:space="preserve"><value>Зберегти телефон</value></data>
+  <data name="App_Parcels_PhoneSaved" xml:space="preserve"><value>Телефон збережено, посилки перевірено ще раз</value></data>
+  <data name="App_Parcels_PhoneForgotten" xml:space="preserve"><value>Телефон забуто</value></data>
+  <data name="App_Parcels_PhoneSafe" xml:space="preserve"><value>Він зберігається зашифрованим і надсилається лише Новій пошті. За самим телефоном не можна побачити чиїсь посилки.</value></data>
+  <data name="App_Parcels_KeyTitle" xml:space="preserve"><value>Автоматичний пошук посилок</value></data>
+  <data name="App_Parcels_KeyLead" xml:space="preserve"><value>З ключем вашого кабінету Нової пошти HappyMix бачить посилки, надіслані вам. Це займе близько двох хвилин, один раз.</value></data>
+  <data name="App_Parcels_KeyStep1" xml:space="preserve"><value>Відкрийте сторінку «Безпека» у кабінеті Нової пошти та увійдіть за номером телефону.</value></data>
+  <data name="App_Parcels_KeyStep2" xml:space="preserve"><value>Натисніть «Створити ключ», а потім «Створити».</value></data>
+  <data name="App_Parcels_KeyStep3" xml:space="preserve"><value>Скопіюйте новий ключ. Не беріть той, що зветься «Мобільний додаток»: схоже, він належить застосунку на телефоні.</value></data>
+  <data name="App_Parcels_KeyStep4" xml:space="preserve"><value>Вставте його тут. HappyMix перевірить його перед збереженням.</value></data>
+  <data name="App_Parcels_KeyOpen" xml:space="preserve"><value>Відкрити Нову пошту</value></data>
+  <data name="App_Parcels_KeyField" xml:space="preserve"><value>Ключ API</value></data>
+  <data name="App_Parcels_KeySave" xml:space="preserve"><value>Під’єднати</value></data>
+  <data name="App_Parcels_KeyReplace" xml:space="preserve"><value>Замінити ключ</value></data>
+  <data name="App_Parcels_KeyAdded_one" xml:space="preserve"><value>Під’єднано. Додано {0} посилку</value></data>
+  <data name="App_Parcels_KeyAdded_few" xml:space="preserve"><value>Під’єднано. Додано {0} посилки</value></data>
+  <data name="App_Parcels_KeyAdded_many" xml:space="preserve"><value>Під’єднано. Додано {0} посилок</value></data>
+  <data name="App_Parcels_KeyAdded_other" xml:space="preserve"><value>Під’єднано. Додано {0} посилки</value></data>
+  <data name="App_Parcels_KeyWorks" xml:space="preserve"><value>Ваш ключ працює. Нові посилки з’являються тут і в повідомленнях.</value></data>
+  <data name="App_Parcels_KeyDead" xml:space="preserve"><value>Нова пошта більше не приймає ваш ключ. Можливо, його строк закінчився або його видалили. Створіть новий і вставте нижче.</value></data>
+  <data name="App_Parcels_KeyRemove" xml:space="preserve"><value>Видалити ключ</value></data>
+  <data name="App_Parcels_KeyRemoved" xml:space="preserve"><value>Ключ видалено. Посилки лишаються у списку</value></data>
+  <data name="App_Parcels_KeySafe" xml:space="preserve"><value>Що варто знати перед під’єднанням</value></data>
+  <data name="App_Parcels_KeySafe1" xml:space="preserve"><value>Ключ зберігається зашифрованим і більше ніде не показується, навіть вам чи адміністраторам.</value></data>
+  <data name="App_Parcels_KeySafe2" xml:space="preserve"><value>HappyMix лише читає ваші вхідні посилки. Сам ключ може більше, наприклад створювати відправлення, тож бережіть його як пароль.</value></data>
+  <data name="App_Parcels_KeySafe3" xml:space="preserve"><value>Ви можете будь-коли видалити ключ у Новій пошті, і HappyMix одразу втратить доступ.</value></data>
+  <data name="App_Parcels_KeySafe4" xml:space="preserve"><value>Нова пошта офіційно не описує цей спосіб отримання списку. Якщо він перестане працювати, вставлені номери працюватимуть далі.</value></data>
+  <data name="App_Parcels_MsgWhere" xml:space="preserve"><value>Куди повідомляти</value></data>
+  <data name="App_Parcels_MsgDm" xml:space="preserve"><value>Особисте повідомлення в Discord</value></data>
+  <data name="App_Parcels_MsgDmHint" xml:space="preserve"><value>Чекає, поки у вас увімкнено «Не турбувати».</value></data>
+  <data name="App_Parcels_MsgBell" xml:space="preserve"><value>Дзвіночок на цьому сайті</value></data>
+  <data name="App_Parcels_MsgTest" xml:space="preserve"><value>Надіслати пробне повідомлення</value></data>
+  <data name="App_Parcels_MsgTestHint" xml:space="preserve"><value>Покаже, чи дозволяє Discord боту писати вам.</value></data>
+  <data name="App_Parcels_MsgTestSent" xml:space="preserve"><value>Надіслано. Перевірте особисті повідомлення в Discord</value></data>
+  <data name="App_Parcels_MsgWhat" xml:space="preserve"><value>Про що повідомляти</value></data>
+  <data name="App_Parcels_MsgFound" xml:space="preserve"><value>Знайдено нову посилку</value></data>
+  <data name="App_Parcels_MsgFoundHint" xml:space="preserve"><value>Лише з вашим ключем Нової пошти.</value></data>
+  <data name="App_Parcels_MsgMoving" xml:space="preserve"><value>Вона в дорозі або в кур’єра</value></data>
+  <data name="App_Parcels_MsgReady" xml:space="preserve"><value>Її можна забирати</value></data>
+  <data name="App_Parcels_MsgReadyHint" xml:space="preserve"><value>З адресою відділення та сумою до сплати.</value></data>
+  <data name="App_Parcels_MsgReceived" xml:space="preserve"><value>Її отримано</value></data>
+  <data name="App_Parcels_MsgReceivedHint" xml:space="preserve"><value>Корисно, коли її забирає хтось інший.</value></data>
+  <data name="App_Parcels_MsgProblem" xml:space="preserve"><value>Щось пішло не так</value></data>
+  <data name="App_Parcels_MsgProblemHint" xml:space="preserve"><value>Відмова, повернення або невдала доставка.</value></data>
+  <data name="App_Parcels_MsgNone" xml:space="preserve"><value>Ви не отримуєте повідомлень: обидва способи вимкнені.</value></data>
 </root>

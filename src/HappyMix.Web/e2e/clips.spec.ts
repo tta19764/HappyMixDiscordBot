@@ -35,6 +35,8 @@ test('a clip is opened, kept as a favourite and found among mine', async ({ page
   await expect(mine).toHaveAttribute('aria-pressed', 'true');
   await main.getByRole('link', { name: 'My favourites' }).click();
   const kept = main.getByRole('button', { name: 'Mine', pressed: true });
+  // The list it came from shows the same clip until the favourites are here.
+  await expect(main.getByRole('button', { name: 'Mine', pressed: false })).toHaveCount(0);
   await expect(kept.first()).toBeVisible();
   // It stays in its place until the list is opened again.
   await kept.first().click();

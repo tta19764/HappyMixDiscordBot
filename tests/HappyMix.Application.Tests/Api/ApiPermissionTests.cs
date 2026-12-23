@@ -24,7 +24,7 @@ public sealed class ApiPermissionTests
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
-        "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue"
+        "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -64,6 +64,17 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "inventory/alerts", new { game = "cs2", marketName = "x", target = "1" }, false),
         (HttpMethod.Delete, "inventory/alerts/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Post, "inventory/alerts/00000000-0000-0000-0000-000000000001/restore", null, false),
+        (HttpMethod.Post, "parcels", new { number = "20450000000022" }, false),
+        (HttpMethod.Post, "parcels/check", null, false),
+        (HttpMethod.Put, "parcels/phone", new { phone = "0501234567" }, false),
+        (HttpMethod.Put, "parcels/key", new { key = "x" }, false),
+        (HttpMethod.Delete, "parcels/key", null, false),
+        (HttpMethod.Put, "parcels/messages", new { found = true, moving = true, ready = true, received = true, problem = true, dm = true, bell = true }, false),
+        (HttpMethod.Post, "parcels/messages/test", null, false),
+        (HttpMethod.Put, "parcels/00000000-0000-0000-0000-000000000001/label", new { label = "x" }, false),
+        (HttpMethod.Put, "parcels/00000000-0000-0000-0000-000000000001/phone", new { phone = "0501234567" }, false),
+        (HttpMethod.Delete, "parcels/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "parcels/00000000-0000-0000-0000-000000000001/restore", null, false),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
         (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
         (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),

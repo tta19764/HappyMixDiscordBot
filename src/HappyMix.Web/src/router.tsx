@@ -36,6 +36,7 @@ import { InventoryPage } from './inventory/InventoryPage';
 import { routeOf } from './lib/address';
 import { useText } from './lib/useText';
 import { NewsPage } from './news/NewsPage';
+import { ParcelsPage } from './parcels/ParcelsPage';
 import { ApproveAccountPage } from './people/ApproveAccountPage';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
@@ -272,6 +273,11 @@ const inventory = createRoute({
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
   component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
 });
+const parcels = createRoute({
+  getParentRoute: () => server,
+  path: 'parcels/{-$tab}',
+  component: () => <ParcelsPage tab={parcels.useParams().tab} />,
+});
 const clips = createRoute({
   getParentRoute: () => server,
   path: 'clips/{-$tab}',
@@ -412,6 +418,7 @@ export const createAppRouter = (queries: QueryClient) =>
         help,
         myGames,
         inventory,
+        parcels,
         clips,
         coins,
         soundpad,

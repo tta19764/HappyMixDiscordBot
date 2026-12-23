@@ -60,6 +60,9 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.INewcomerStore, SqliteNewcomerStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.IVoiceHabitStore, SqliteVoiceHabitStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IInventoryStore, SqliteInventoryStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelStore, SqliteParcelStore>();
+        services.AddHttpClient(HappyMix.Infrastructure.Parcels.NovaPoshtaClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
+        services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker, HappyMix.Infrastructure.Parcels.NovaPoshtaClient>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardPreferenceStore, SqliteDashboardPreferenceStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Activity.ILeaderboardStore, SqliteLeaderboardStore>();

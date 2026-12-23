@@ -2142,6 +2142,16 @@ export type NewMyGame = {
     externalId?: null | string;
 };
 
+export type NewParcel = {
+    number: string;
+    label: null | string;
+    phone: null | string;
+};
+
+export type NewParcelKey = {
+    key: string;
+};
+
 export type NewRiot = {
     riotId: string;
     region: string;
@@ -2268,6 +2278,72 @@ export type PadWaiting = {
     soundId: string;
     sound: string;
     playId: number;
+};
+
+export type ParcelCard = {
+    id: string;
+    number: string;
+    label: null | string;
+    phase: ParcelPhase;
+    statusText: null | string;
+    fromCity: null | string;
+    toCity: null | string;
+    point: null | string;
+    contents: null | string;
+    deliveryCost: null | number;
+    goodsCost: null | number;
+    receiverPays: null | boolean;
+    paid: null | boolean;
+    weight: null | number;
+    sentAt: null | string;
+    expectedAt: null | string;
+    receivedAt: null | string;
+    paidStorageFrom: null | string;
+    hasDetails: boolean;
+    hasOwnPhone: boolean;
+    byKey: boolean;
+    addedAt: string;
+    changedAt: string;
+    checkedAt: null | string;
+    url: string;
+};
+
+export type ParcelKeyAdded = {
+    found: number;
+};
+
+export type ParcelKeyState = {
+    rejected: boolean;
+    checkedAt: null | string;
+};
+
+export type ParcelList = {
+    parcels: Array<ParcelCard>;
+    phone: null | string;
+    key: null | ParcelKeyState;
+    messages: ParcelMessages;
+    limit: number;
+    everyMinutes: number;
+};
+
+export type ParcelMessages = {
+    found: boolean;
+    moving: boolean;
+    ready: boolean;
+    received: boolean;
+    problem: boolean;
+    dm: boolean;
+    bell: boolean;
+};
+
+export type ParcelName = {
+    label: null | string;
+};
+
+export type ParcelPhase = 'notFound' | 'created' | 'moving' | 'courier' | 'ready' | 'received' | 'problem';
+
+export type ParcelPhone = {
+    phone: null | string;
 };
 
 export type PenaltyGiven = {
@@ -9587,6 +9663,412 @@ export type DeleteNewsErrors = {
 export type DeleteNewsError = DeleteNewsErrors[keyof DeleteNewsErrors];
 
 export type DeleteNewsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetParcelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels';
+};
+
+export type GetParcelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetParcelsError = GetParcelsErrors[keyof GetParcelsErrors];
+
+export type GetParcelsResponses = {
+    /**
+     * OK
+     */
+    200: ParcelList;
+};
+
+export type GetParcelsResponse = GetParcelsResponses[keyof GetParcelsResponses];
+
+export type AddParcelData = {
+    body: NewParcel;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels';
+};
+
+export type AddParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddParcelError = AddParcelErrors[keyof AddParcelErrors];
+
+export type AddParcelResponses = {
+    /**
+     * OK
+     */
+    200: ParcelCard;
+};
+
+export type AddParcelResponse = AddParcelResponses[keyof AddParcelResponses];
+
+export type RenameParcelData = {
+    body: ParcelName;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/label';
+};
+
+export type RenameParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RenameParcelError = RenameParcelErrors[keyof RenameParcelErrors];
+
+export type RenameParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveParcelPhoneData = {
+    body: ParcelPhone;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/phone';
+};
+
+export type SaveParcelPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelPhoneError = SaveParcelPhoneErrors[keyof SaveParcelPhoneErrors];
+
+export type SaveParcelPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveParcelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}';
+};
+
+export type RemoveParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveParcelError = RemoveParcelErrors[keyof RemoveParcelErrors];
+
+export type RemoveParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RestoreParcelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/restore';
+};
+
+export type RestoreParcelErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RestoreParcelError = RestoreParcelErrors[keyof RestoreParcelErrors];
+
+export type RestoreParcelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type CheckParcelsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/check';
+};
+
+export type CheckParcelsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type CheckParcelsError = CheckParcelsErrors[keyof CheckParcelsErrors];
+
+export type CheckParcelsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveMyPhoneData = {
+    body: ParcelPhone;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/phone';
+};
+
+export type SaveMyPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveMyPhoneError = SaveMyPhoneErrors[keyof SaveMyPhoneErrors];
+
+export type SaveMyPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveParcelKeyData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/key';
+};
+
+export type RemoveParcelKeyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveParcelKeyError = RemoveParcelKeyErrors[keyof RemoveParcelKeyErrors];
+
+export type RemoveParcelKeyResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveParcelKeyData = {
+    body: NewParcelKey;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/key';
+};
+
+export type SaveParcelKeyErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelKeyError = SaveParcelKeyErrors[keyof SaveParcelKeyErrors];
+
+export type SaveParcelKeyResponses = {
+    /**
+     * OK
+     */
+    200: ParcelKeyAdded;
+};
+
+export type SaveParcelKeyResponse = SaveParcelKeyResponses[keyof SaveParcelKeyResponses];
+
+export type SaveParcelMessagesData = {
+    body: ParcelMessages;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/messages';
+};
+
+export type SaveParcelMessagesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveParcelMessagesError = SaveParcelMessagesErrors[keyof SaveParcelMessagesErrors];
+
+export type SaveParcelMessagesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type TestParcelMessageData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/messages/test';
+};
+
+export type TestParcelMessageErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type TestParcelMessageError = TestParcelMessageErrors[keyof TestParcelMessageErrors];
+
+export type TestParcelMessageResponses = {
     /**
      * No Content
      */

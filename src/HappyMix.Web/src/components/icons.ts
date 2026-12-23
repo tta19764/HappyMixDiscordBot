@@ -40,7 +40,14 @@ export const shapes = define({
     ['M4 17h3M11 17h9', 'slide-right'],
     ['M7 14v6', 'slide-left'],
   ],
+  other: [
+    ['M5 5h5v5H5z', 'pop', 0],
+    ['M14 5h5v5h-5z', 'pop', 1],
+    ['M5 14h5v5H5z', 'pop', 2],
+    ['M16.5 13.5v6M13.5 16.5h6', 'turn'],
+  ],
   // Pages and cards
+  parcel: ['M4 8l8-4 8 4v9l-8 4-8-4z', ['M4 8l8 4 8-4M12 12v9', 'draw'], ['M8 6l8 4v3', 'lift']],
   availability: [
     'M4 6h16v14H4z',
     'M4 10h16',

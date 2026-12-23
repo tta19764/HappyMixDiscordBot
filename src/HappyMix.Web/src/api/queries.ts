@@ -539,6 +539,11 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getNewsPosts({ path, throwOnError: true })).data,
       staleTime: 300 * seconds,
     }),
+    parcels: queryOptions({
+      queryKey: [...key, 'parcels'],
+      queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,
