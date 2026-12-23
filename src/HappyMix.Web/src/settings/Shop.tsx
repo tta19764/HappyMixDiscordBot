@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
+import { forSale } from '@/admin/roles/model';
 import { type SettingsPage, setShopRole } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Button, IconButton } from '@/components/ui';
@@ -31,8 +32,7 @@ export function Shop({ page }: { page: SettingsPage }) {
     },
     refresh: [['settings']],
   });
-  // Paid roles only decorate, so ones that give rights aren't offered.
-  const plain = new Set(roles?.roles.filter(({ extra }) => extra.length === 0).map(({ id }) => id));
+  const plain = new Set(roles?.roles.filter(forSale).map(({ id }) => id));
   const free = page.roles.filter(
     (item) => item.canGive && plain.has(item.id) && !page.shop.some((sold) => sold.roleId === item.id),
   );

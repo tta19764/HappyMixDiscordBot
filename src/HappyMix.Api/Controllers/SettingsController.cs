@@ -94,8 +94,13 @@ public sealed class SettingsController(ISender sender, IDashboardDiscord discord
             return Refused(new ErrorDescriptor("Coins.CantGive", "App_Cfg_ShopCant"));
         // Paid roles only decorate. One that is in the shop already may still change its price or leave.
         if (price.PricePerHour > 0 && (await sender.Send(new GetRolesPageQuery(guildId, UserId), cancellationToken)) is { IsSuccess: true } roles
-            && roles.Value.Roles.FirstOrDefault(role => role.Id == roleId) is { Extra.Count: > 0, Kind: not RoleKind.Shop })
-            return Refused(new ErrorDescriptor("Roles.LabelOnly", "Roles_LabelOnly"));
+            && roles.Value.Roles.FirstOrDefault(role => role.Id == roleId) is { } wanted && wanted.Uses.All(use => use.Kind != RoleUseKind.Shop))
+        {
+            if (!RoleBook.Sells(wanted.Kind))
+                return Refused(new ErrorDescriptor("Roles.NotForSale", "Roles_NotForSale"));
+            if (wanted.Extra.Count > 0)
+                return Refused(new ErrorDescriptor("Roles.LabelOnly", "Roles_LabelOnly"));
+        }
         await sender.Send(new SetShopRoleCommand(guildId, roleId, price.PricePerHour), cancellationToken);
         return NoContent();
     }

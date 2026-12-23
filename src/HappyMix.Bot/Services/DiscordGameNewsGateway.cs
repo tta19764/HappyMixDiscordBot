@@ -3,6 +3,7 @@ using Discord;
 using Discord.Net;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.News;
+using HappyMix.Application.Roles;
 
 namespace HappyMix.Bot.Services;
 
@@ -19,7 +20,7 @@ public sealed class DiscordGameNewsGateway(DiscordSocketClient discord, Notifica
         ITextChannel? channel = null;
         try
         {
-            role = await guild.CreateRoleAsync($"News · {name}", GuildPermissions.None, isMentionable: false);
+            role = await guild.CreateRoleAsync(RoleBook.NewsPrefix + name, GuildPermissions.None, isMentionable: false);
             channel = await notificationChannels.CreateAsync(guild, $"{GameNewsService.ChannelName(name)}-{appId}",
                 $"Steam news for {name} · https://store.steampowered.com/app/{appId}/");
             var bot = await guild.GetCurrentUserAsync(CacheMode.AllowDownload);

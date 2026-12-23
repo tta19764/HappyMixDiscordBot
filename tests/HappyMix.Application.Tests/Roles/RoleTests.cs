@@ -34,6 +34,7 @@ public sealed class RoleTests
     [InlineData("CS2 alerts", RoleKind.Alerts, false)]
     [InlineData("Сповіщення про стріми", RoleKind.Alerts, false)]
     [InlineData("Новости", RoleKind.Alerts, false)]
+    [InlineData("News · Dota2", RoleKind.News, false)]
     [InlineData("Newsletter-free zone", RoleKind.Display, true)]
     [InlineData("🎮", RoleKind.Display, true)]
     public void ARoleIsUnderstoodByItsName(string name, RoleKind kind, bool shown)
@@ -218,7 +219,13 @@ public sealed class RoleTests
         await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/people/{Member}", new RoleChangesInput([], [Captain]), ApiJson.Options), "Roles.NotGiven");
         Assert.Empty((await CardAsync(admin, Member)).Roles);
 
+        // The shop doesn't offer it either, but one that is there already can get a new price.
+        Task<HttpResponseMessage> PriceAsync(int price) => admin.PutAsJsonAsync(Base + $"settings/shop/{Captain}", new ShopPrice(price), ApiJson.Options);
+        await RefusedAsync(PriceAsync(20), "Roles.NotForSale");
         var coins = fixture.Services.GetRequiredService<ICoinStore>();
+        await coins.SetShopRoleAsync(Server, Captain, 10);
+        await OkAsync(PriceAsync(20));
+
         await coins.StartRentalAsync(new RoleRental(0, Server, Organizer, SameName, 5, Now, DateTimeOffset.UtcNow.AddHours(1)));
         await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/people/{Organizer}", new RoleChangesInput([], [SameName]), ApiJson.Options), "Roles.Rented");
     }

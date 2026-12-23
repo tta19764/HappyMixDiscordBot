@@ -20,7 +20,7 @@ import { RoleChip } from '@/people/RoleChips';
 import { Field, inputClass, More, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note } from '../parts';
-import { astray, canFold, changes, sameSet } from './model';
+import { astray, canFold, changes, follows, sameSet } from './model';
 import {
   type Dialog,
   PeoplePicker,
@@ -104,7 +104,9 @@ export function RoleSheet({
     refresh: touched,
     after: close,
   });
-  const targets = page.roles.filter((other) => other.id !== role?.id && other.canGive && other.kind !== 'personal');
+  const targets = page.roles.filter(
+    (other) => other.id !== role?.id && other.canGive && !follows(other) && other.kind !== 'personal',
+  );
   const actions: Action[] = role
     ? [
         ...(page.canManage && !everyone

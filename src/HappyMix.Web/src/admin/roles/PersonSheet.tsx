@@ -10,7 +10,7 @@ import { RoleDot } from '@/people/RoleChips';
 import { Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note } from '../parts';
-import { changes, sameSet, sources, strongRights, tickedRights, toggled } from './model';
+import { changes, follows, sameSet, sources, strongRights, tickedRights, toggled } from './model';
 import { Effect, Presets, RightsPicker, touched, useRightNames, useRoleName } from './parts';
 
 type Mode = 'roles' | 'rights';
@@ -127,6 +127,7 @@ function RoleList({
   const listed = page.roles.filter(
     (role) =>
       role.id !== page.everyoneId &&
+      !follows(role) &&
       (member.roles.includes(role.id) || (role.canGive && role.kind !== 'separator' && role.kind !== 'personal')),
   );
   return (
@@ -136,7 +137,7 @@ function RoleList({
           ? t('Role_Rented')
           : role.canGive
             ? undefined
-            : t(role.block ? `Role_Block_${role.block}` : role.kind === 'group' ? 'Role_ByGroup' : 'Role_NotGiven');
+            : t(role.block ? `Role_Block_${role.block}` : 'Role_NotGiven');
         return (
           <li key={role.id}>
             <label

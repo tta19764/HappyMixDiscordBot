@@ -36,7 +36,10 @@ test('parcels are listed, added, renamed and removed', async ({ page }) => {
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(renamed).toBeVisible();
   await renamed.getByRole('button', { name: /^Actions/ }).click();
+  // The row goes before the server knows; ending the test then would leave the parcel for the phone run.
+  const removed = page.waitForResponse((answer) => answer.request().method() === 'DELETE' && answer.ok());
   await page.getByRole('menuitem', { name: 'Remove' }).click();
+  await removed;
   await expect(renamed).toHaveCount(0);
 });
 
