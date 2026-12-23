@@ -26,6 +26,7 @@ export function MovingPicture({
 }: Background & { className?: string; onSize?: (size: { width: number; height: number }) => void }) {
   const still = useStill();
   const [loaded, setLoaded] = useState<HTMLImageElement>();
+  const [broken, setBroken] = useState<string>();
   const look = { className: cn('block size-full object-cover', className), style: placed(place) };
   const frame = loaded?.src.endsWith(src) ? loaded : undefined;
   return (
@@ -35,7 +36,9 @@ export function MovingPicture({
         alt=""
         draggable={false}
         {...look}
-        className={cn(look.className, still && 'hidden')}
+        className={cn(look.className, (still || broken === src) && 'hidden')}
+        // Removed while the page was open: the colors under it show instead of a broken picture.
+        onError={() => setBroken(src)}
         onLoad={({ currentTarget: image }) => {
           setLoaded(image);
           onSize?.({ width: image.naturalWidth, height: image.naturalHeight });

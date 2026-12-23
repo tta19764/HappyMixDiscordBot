@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using HappyMix.Api;
 using HappyMix.Api.Controllers;
+using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Groups;
 using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Home;
 using Microsoft.Extensions.DependencyInjection;
@@ -46,6 +48,29 @@ public sealed class MemberCardTests
         Assert.Equal(png, await viewer.GetByteArrayAsync(Base + $"members/{Organizer}/card/picture"));
         Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync(Base + "card/picture")).StatusCode);
         Assert.Null((await CardAsync(viewer, Organizer)).PictureAt);
+    }
+
+    [Fact]
+    public async Task ABackgroundOfTheServerCanBeChosen()
+    {
+        await using var fixture = await CreateAsync();
+        var (viewer, owner) = (await fixture.SignInAsync(Member), await fixture.SignInAsync(Organizer));
+        async Task<HttpStatusCode> Choose(string scene) =>
+            (await owner.PutAsJsonAsync(Base + "card", new MemberCardInput([], null, null, Scene: scene), ApiJson.Options)).StatusCode;
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await Choose("nothing"));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await Choose(Guid.NewGuid().ToString()));
+
+        var own = new ServerBackground(Guid.NewGuid(), "Our base");
+        byte[] gif = [.. "GIF89a"u8, 1, 2, 3];
+        await fixture.Services.GetRequiredService<IServerBackgroundStore>().AddAsync(Server, own, new GroupImage("image/gif", gif, DateTimeOffset.UnixEpoch));
+        Assert.Equal(gif, await viewer.GetByteArrayAsync(Base + $"backgrounds/{own.Id}/picture"));
+        Assert.Equal([own], (await viewer.GetFromJsonAsync<BackgroundsPage>(Base + "backgrounds", ApiJson.Options))!.Own);
+        Assert.Equal(HttpStatusCode.OK, await Choose(own.Id.ToString()));
+        Assert.Equal(own.Id.ToString(), (await CardAsync(viewer, Organizer)).Scene);
+
+        // Gone from profiles together with the background.
+        await fixture.Services.GetRequiredService<IServerBackgroundStore>().RemoveAsync(Server, own.Id);
+        Assert.Null((await CardAsync(viewer, Organizer)).Scene);
     }
 
     [Fact]

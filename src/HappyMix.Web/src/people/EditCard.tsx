@@ -1,6 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { type MemberCard, type MemberCardChoices, removeMyCardPicture, saveMyCard } from '@/api/generated';
+import {
+  type BackgroundsPage,
+  type MemberCard,
+  type MemberCardChoices,
+  removeMyCardPicture,
+  saveMyCard,
+} from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button } from '@/components/ui';
@@ -10,9 +16,10 @@ import { useText } from '@/lib/useText';
 import { Dressed } from '@/looks/Dressed';
 import { Field, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { MovingPicture } from './Backdrop';
 import { BackgroundPicker, type Chosen, sendBackground } from './BackgroundPicker';
 import { CardView } from './CardView';
-import { asSeen, cardColors, cardPicture, colorValue, has, maxAbout, partIcons, parts, plain } from './card';
+import { asSeen, cardColors, cardPicture, colorValue, has, maxAbout, partIcons, parts, plain, sceneSrc } from './card';
 
 /** What one's own mini profile shows, with the result right above the choices. */
 export default function EditCard({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -87,10 +94,11 @@ function Choices({
   onChange: (choices: MemberCardChoices) => void;
 }) {
   const t = useText();
-  const { server } = useServer();
+  const { server, queries } = useServer();
   const about = now.about ?? '';
   const seen = asSeen(card, now);
-  const saved = cardPicture(server.id, { ...card, banner: null });
+  const { data: backgrounds } = useQuery(queries.backgrounds);
+  const saved = cardPicture(server.id, { ...card, banner: null, scene: null });
   const banner = card.rules?.discordBanner;
   return (
     <div className="space-y-6">
@@ -106,7 +114,7 @@ function Choices({
             card={seen}
             still
             picture={
-              !picture || seen.banner
+              !picture || seen.banner || seen.scene
                 ? undefined
                 : picture === 'removed'
                   ? null
@@ -124,7 +132,14 @@ function Choices({
           className={inputClass}
         />
       </Field>
-      {card.rules && !seen.banner && (
+      {!!backgrounds?.own.length && (
+        <SceneRadios
+          page={backgrounds}
+          value={now.scene ?? null}
+          onChange={(scene) => onChange({ ...now, scene, ...(scene && { discordBanner: false }) })}
+        />
+      )}
+      {card.rules && !seen.banner && !seen.scene && (
         <BackgroundPicker
           rules={card.rules}
           saved={saved}
@@ -144,7 +159,7 @@ function Choices({
           hint={t(banner ? 'Card_BannerHint' : 'Card_NoBanner')}
           checked={!!now.discordBanner && !!banner}
           disabled={!banner}
-          onChange={(discordBanner) => onChange({ ...now, discordBanner })}
+          onChange={(discordBanner) => onChange({ ...now, discordBanner, ...(discordBanner && { scene: null }) })}
         />
       </div>
       <div>
@@ -198,6 +213,50 @@ function Choices({
         </ul>
       </fieldset>
     </div>
+  );
+}
+
+/** Backgrounds that the server's administrators added. */
+function SceneRadios({
+  page,
+  value,
+  onChange,
+}: {
+  page: BackgroundsPage;
+  value: string | null;
+  onChange: (scene: string | null) => void;
+}) {
+  const t = useText();
+  const { server } = useServer();
+  const items = [{ id: null, name: t('Scene_none') }, ...page.own];
+  return (
+    <fieldset className="min-w-0">
+      <legend className="font-medium">{t('Scene_Title')}</legend>
+      <p className="mb-3 text-small text-text-subtle">{t('Scene_Hint')}</p>
+      <div className="grid grid-cols-2 gap-2.5">
+        {items.map(({ id, name }) => (
+          <label
+            key={id ?? 'none'}
+            className="relative cursor-pointer overflow-hidden rounded-control border border-border bg-surface transition-colors duration-120 hover:border-border-hover has-checked:border-brand has-checked:ring-1 has-checked:ring-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+          >
+            <input
+              type="radio"
+              name="scene"
+              checked={value === id}
+              onChange={() => onChange(id)}
+              aria-label={name}
+              className="absolute inset-0 z-1 cursor-pointer opacity-0"
+            />
+            <span aria-hidden="true" className="grid aspect-2/1 place-items-center bg-surface-2 text-text-subtle">
+              {id ? <MovingPicture src={sceneSrc(server.id, id)} /> : <Icon name="close" />}
+            </span>
+            <span aria-hidden="true" className="block truncate px-2.5 py-1.5 text-small font-medium">
+              {name}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 

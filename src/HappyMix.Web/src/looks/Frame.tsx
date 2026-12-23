@@ -1,4 +1,4 @@
-import { bars, flames, leaf, leaves, pixels, size, star } from './shapes';
+import { bars, flames, ice, leaf, leaves, pixels, runes, size, star, stems, thorns } from './shapes';
 
 const middle = size / 2;
 const box = `0 0 ${size} ${size}`;
@@ -108,6 +108,52 @@ function Drawing({ look }: { look: string }) {
                   opacity=".45"
                 />
                 <circle cx={middle} cy="7" r="5" fill="currentColor" />
+              </g>
+            ))}
+          </g>
+        </svg>
+      );
+    case 'frame-ice':
+      return (
+        <svg aria-hidden="true" viewBox={box}>
+          <path d={ice[1]} className="look-ice-dark" />
+          <path d={ice[0]} className="look-ice" />
+        </svg>
+      );
+    case 'frame-thorns':
+      return (
+        <svg aria-hidden="true" viewBox={box} fill="none" strokeWidth="2.6">
+          <path d={thorns} className="look-berry" />
+          <path d={stems[0]} stroke="color-mix(in srgb, var(--hm-c-mint) 62%, #0b2f22)" />
+          <path d={stems[1]} stroke="var(--hm-c-mint)" />
+        </svg>
+      );
+    case 'frame-neon':
+      return (
+        <svg aria-hidden="true" viewBox={box} fill="none" strokeLinecap="round" className="look-tubes">
+          {['pink', 'sky'].map((color, index) => (
+            <circle
+              key={color}
+              cx={middle}
+              cy={middle}
+              r={53 + index * 5}
+              strokeWidth="2.6"
+              stroke={`var(--hm-c-${color})`}
+              pathLength="100"
+              strokeDasharray={index ? '30 20' : '40 10'}
+              className={index ? 'look-orbit look-back look-move' : 'look-orbit look-move'}
+            />
+          ))}
+        </svg>
+      );
+    case 'frame-runes':
+      return (
+        <svg aria-hidden="true" viewBox={box} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx={middle} cy={middle} r="51.5" strokeWidth="1.4" stroke="var(--hm-c-violet)" />
+          <g className="look-orbit look-slow look-move" stroke="var(--hm-c-violet)" strokeWidth="1.9">
+            {runes.map((rune, index) => (
+              <g key={rune} transform={`rotate(${index * 22.5} ${middle} ${middle}) translate(${middle} 4) scale(.62)`}>
+                <path d={rune} className="look-rune look-move" style={{ animationDelay: `${index * -0.35}s` }} />
               </g>
             ))}
           </g>

@@ -3,13 +3,14 @@ import { colorOf } from '@/components/Avatar';
 import type { IconName } from '@/components/icons';
 import type { Background } from './Backdrop';
 
-export const parts = ['free', 'game', 'voice', 'stats', 'titles', 'groups'] as const;
+export const parts = ['free', 'game', 'voice', 'stats', 'roles', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];
 export const partIcons: Record<CardPart, IconName> = {
   free: 'availability',
   game: 'games',
   voice: 'voice',
   stats: 'stats',
+  roles: 'shield',
   titles: 'trophy',
   groups: 'groups',
 };
@@ -35,12 +36,17 @@ export const plain: MemberCardChoices = {
   full: false,
   discordBanner: false,
   place: null,
+  scene: null,
 };
 
 export const maxAbout = 120;
 
-/** Their Discord banner or the picture they chose. */
+/** The address of a background that the server's administrators added. */
+export const sceneSrc = (server: string, id: string) => `/api/v1/servers/${server}/backgrounds/${id}/picture`;
+
+/** The server background they chose, their Discord banner or a picture of their own. */
 export const cardPicture = (server: string, card: MemberCard): Background | null => {
+  if (card.scene) return { src: sceneSrc(server, card.scene) };
   if (card.banner) return { src: card.banner };
   if (!card.pictureAt) return null;
   const at = Math.floor(Date.parse(card.pictureAt) / 1000);
@@ -56,6 +62,7 @@ export const has = (card: MemberCard, part: CardPart) => {
   switch (part) {
     case 'stats':
       return !!(card.dota || card.cs2 || card.lol);
+    case 'roles':
     case 'titles':
     case 'groups':
       return card[part].length > 0;
@@ -66,7 +73,7 @@ export const has = (card: MemberCard, part: CardPart) => {
 
 /** The card as others see it with these choices. The server leaves the hidden parts in one's own card only. */
 export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard {
-  const { hidden, about, color, color2 = null, full = false, discordBanner, place = null } = choices;
+  const { hidden, about, color, color2 = null, full = false, discordBanner, place = null, scene = null } = choices;
   const off = (part: CardPart) => hidden.includes(part);
   return {
     ...card,
@@ -75,10 +82,12 @@ export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard
     color2,
     full,
     place,
+    scene,
     banner: discordBanner ? (card.rules?.discordBanner ?? null) : null,
     free: off('free') ? null : card.free,
     game: off('game') ? null : card.game,
     voice: off('voice') ? null : card.voice,
+    roles: off('roles') ? [] : card.roles,
     titles: off('titles') ? [] : card.titles,
     groups: off('groups') ? [] : card.groups,
     ...(off('stats') && { dota: null, cs2: null, lol: null }),

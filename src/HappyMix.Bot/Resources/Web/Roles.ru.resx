@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Roles_Unavailable" xml:space="preserve"><value>Сейчас нет связи с Discord. Попробуйте через минуту.</value></data>
+  <data name="Roles_Gone" xml:space="preserve"><value>Этой роли больше нет.</value></data>
+  <data name="Roles_Invalid" xml:space="preserve"><value>Проверьте название, цвет и права.</value></data>
+  <data name="Roles_NoMember" xml:space="preserve"><value>Этого человека больше нет на сервере.</value></data>
+  <data name="Roles_Lacking" xml:space="preserve"><value>У HappyMix самого нет некоторых из этих прав, поэтому он не может их выдать.</value></data>
+  <data name="Roles_InUse" xml:space="preserve"><value>Эту роль использует группа, новости игры, магазин или настройка. Сначала уберите её там.</value></data>
+  <data name="Roles_HasChannels" xml:space="preserve"><value>Эта роль открывает или закрывает каналы. Сначала перенесите эти правила на другую роль в Discord.</value></data>
+  <data name="Roles_NotGiven" xml:space="preserve"><value>Эту роль нельзя выдать или забрать здесь.</value></data>
+  <data name="Roles_Rented" xml:space="preserve"><value>Эта роль арендована за монеты. Она исчезнет, когда аренда закончится.</value></data>
+  <data name="Roles_Owner" xml:space="preserve"><value>У владельца сервера всегда есть все права.</value></data>
+  <data name="Roles_Refused" xml:space="preserve"><value>Discord отклонил изменение. Проверьте права HappyMix и место его роли.</value></data>
+  <data name="Roles_Partly" xml:space="preserve"><value>Discord отклонил часть изменений, остальные сделаны.</value></data>
+  <data name="Roles_Preset" xml:space="preserve"><value>Дайте набору название до 40 символов. Сервер может сохранить 20 наборов.</value></data>
+  <data name="Roles_BlockNoRight" xml:space="preserve"><value>HappyMix нужно право «Управлять ролями» в Discord.</value></data>
+  <data name="Roles_BlockApp" xml:space="preserve"><value>Этой ролью управляет приложение или сам Discord.</value></data>
+  <data name="Roles_BlockAboveBot" xml:space="preserve"><value>Эта роль выше роли HappyMix. Поднимите роль HappyMix в Discord.</value></data>
+  <data name="Roles_BlockAboveYou" xml:space="preserve"><value>Эта роль не ниже вашей самой высокой, поэтому вы не можете её изменить.</value></data>
+  <data name="Roles_LabelOnly" xml:space="preserve"><value>Метки и платные роли только украшают, поэтому у них не может быть прав.</value></data>
+  <data name="Roles_NoSet" xml:space="preserve"><value>Сначала выберите набор прав для этой роли.</value></data>
+</root>

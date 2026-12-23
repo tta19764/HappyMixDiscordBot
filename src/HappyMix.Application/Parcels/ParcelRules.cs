@@ -10,6 +10,9 @@ public static class ParcelRules
     /// <summary>A number Nova Poshta doesn't know is asked about this long: labels sometimes appear a day or two late.</summary>
     public static readonly TimeSpan WaitForLabel = TimeSpan.FromDays(14);
 
+    /// <summary>A road seen this recently isn't asked about again.</summary>
+    public static readonly TimeSpan RoadStays = TimeSpan.FromMinutes(1);
+
     /// <summary>Received and removed parcels are kept this long.</summary>
     public static readonly TimeSpan Keep = TimeSpan.FromDays(60);
 

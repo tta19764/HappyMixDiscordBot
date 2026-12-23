@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Roles_Unavailable" xml:space="preserve"><value>Discord isn’t connected right now. Try again in a minute.</value></data>
+  <data name="Roles_Gone" xml:space="preserve"><value>This role no longer exists.</value></data>
+  <data name="Roles_Invalid" xml:space="preserve"><value>Check the name, the color and the rights.</value></data>
+  <data name="Roles_NoMember" xml:space="preserve"><value>They are not on the server any more.</value></data>
+  <data name="Roles_Lacking" xml:space="preserve"><value>HappyMix doesn’t have some of these rights itself, so it can’t give them.</value></data>
+  <data name="Roles_InUse" xml:space="preserve"><value>A group, game news, the shop or a setting uses this role. Remove it there first.</value></data>
+  <data name="Roles_HasChannels" xml:space="preserve"><value>This role opens or closes channels. Move those rules to the other role in Discord first.</value></data>
+  <data name="Roles_NotGiven" xml:space="preserve"><value>This role can’t be given or taken here.</value></data>
+  <data name="Roles_Rented" xml:space="preserve"><value>They rent this role for coins. It goes when the rental ends.</value></data>
+  <data name="Roles_Owner" xml:space="preserve"><value>The server’s owner always has every right.</value></data>
+  <data name="Roles_Refused" xml:space="preserve"><value>Discord refused the change. Check HappyMix’s permissions and the place of its role.</value></data>
+  <data name="Roles_Partly" xml:space="preserve"><value>Discord refused some of the changes, the others are done.</value></data>
+  <data name="Roles_Preset" xml:space="preserve"><value>Give the set a name of up to 40 characters. A server can save 20 sets.</value></data>
+  <data name="Roles_BlockNoRight" xml:space="preserve"><value>HappyMix needs the Manage Roles permission in Discord.</value></data>
+  <data name="Roles_BlockApp" xml:space="preserve"><value>An app or Discord itself manages this role.</value></data>
+  <data name="Roles_BlockAboveBot" xml:space="preserve"><value>This role is above HappyMix’s own. Move HappyMix’s role higher in Discord.</value></data>
+  <data name="Roles_BlockAboveYou" xml:space="preserve"><value>This role isn’t below your highest one, so you can’t change it.</value></data>
+  <data name="Roles_LabelOnly" xml:space="preserve"><value>Labels and paid roles only decorate, so they can’t get rights.</value></data>
+  <data name="Roles_NoSet" xml:space="preserve"><value>Choose a set of rights for this role first.</value></data>
+</root>

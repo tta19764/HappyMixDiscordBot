@@ -3,6 +3,7 @@ using System.Globalization;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Coins;
+using HappyMix.Application.Roles;
 using HappyMix.Domain.Abstractions;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -27,7 +28,8 @@ public sealed record MyRental(long Id, DateTimeOffset Started, DateTimeOffset Pa
 /// <param name="Name">Null when the role is gone from Discord.</param>
 /// <param name="CanGive">False when HappyMix may not give the role now.</param>
 /// <param name="Renters">Members who rent it now.</param>
-public sealed record ShopShelf(ulong RoleId, string? Name, string? Color, int PricePerHour, bool CanGive, int Renters, MyRental? Mine);
+/// <param name="Look">How the dashboard dresses it.</param>
+public sealed record ShopShelf(ulong RoleId, string? Name, string? Color, string? Look, int PricePerHour, bool CanGive, int Renters, MyRental? Mine);
 
 public enum BetState { Open, Won, Lost, Refunded }
 
@@ -80,6 +82,7 @@ public sealed class CoinsController(ISender sender, ICoinStore store, IDashboard
         // A role taken out of the shop stays in the list while one still rents it.
         var shelves = mine.Shop.Concat(mine.Rentals.Where(rental => mine.Shop.All(role => role.RoleId != rental.RoleId))
             .Select(rental => new ShopRole(rental.RoleId, rental.PricePerHour)));
+        var looks = (await sender.Send(new GetRoleLooksQuery(guildId), cancellationToken)).Value;
         int place = ranked.FindIndex(row => row.UserId == UserId);
         return new CoinsPage(settings.Enabled, mine.Balance, ranked.Find(row => row.UserId == UserId)?.Coins ?? 0,
             -history.Where(entry => entry.At >= week && entry.Amount < 0).Sum(entry => entry.Amount), place < 0 ? null : place + 1,
@@ -88,7 +91,7 @@ public sealed class CoinsController(ISender sender, ICoinStore store, IDashboard
             settings.AppealDays,
             history.Select(entry => Line(entry, appeals, settings, now, entry.Kind == "rent" && ulong.TryParse(entry.Note, CultureInfo.InvariantCulture, out ulong role)
                 ? roles.GetValueOrDefault(role)?.Name : entry.Note)).ToArray(),
-            shelves.Select(item => new ShopShelf(item.RoleId, roles.GetValueOrDefault(item.RoleId)?.Name, roles.GetValueOrDefault(item.RoleId)?.Color, item.PricePerHour,
+            shelves.Select(item => new ShopShelf(item.RoleId, roles.GetValueOrDefault(item.RoleId)?.Name, roles.GetValueOrDefault(item.RoleId)?.Color, looks.GetValueOrDefault(item.RoleId), item.PricePerHour,
                 roles.GetValueOrDefault(item.RoleId)?.CanGive == true, renters[item.RoleId].Count(),
                 mine.Rentals.FirstOrDefault(rental => rental.RoleId == item.RoleId) is { } rental ? new MyRental(rental.Id, rental.Started, rental.PaidUntil) : null)).ToArray(),
             mine.Bets.Select(bet => Bet(bet, pools[(bet.Game, bet.MatchId)])).ToArray());

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Parcels;
 using HappyMix.Application.Parcels;
@@ -18,6 +19,12 @@ namespace HappyMix.Api.Controllers;
 public sealed record ParcelCard(Guid Id, string Number, string? Label, ParcelPhase Phase, string? StatusText, string? FromCity, string? ToCity, string? Point, string? Contents,
     decimal? DeliveryCost, decimal? GoodsCost, bool? ReceiverPays, bool? Paid, decimal? Weight, DateTimeOffset? SentAt, DateTimeOffset? ExpectedAt, DateTimeOffset? ReceivedAt,
     DateOnly? PaidStorageFrom, bool HasDetails, bool HasOwnPhone, bool ByKey, DateTimeOffset AddedAt, DateTimeOffset ChangedAt, DateTimeOffset? CheckedAt, string Url);
+
+/// <param name="Language">The language of the steps' names.</param>
+/// <param name="Stops">Oldest first; empty when Nova Poshta shows no road.</param>
+/// <param name="AskedAt">When Nova Poshta said so; it hides the road of received parcels, so this can be a while ago.</param>
+/// <param name="Size">In centimetres, as 20×15×10.</param>
+public sealed record ParcelRoadView(string Language, IReadOnlyList<ParcelStop> Stops, DateTimeOffset? AskedAt, string? Size, decimal? VolumeWeight);
 
 /// <param name="Rejected">Nova Poshta doesn't take it any more.</param>
 public sealed record ParcelKeyState(bool Rejected, DateTimeOffset? CheckedAt);
@@ -65,6 +72,15 @@ public sealed class ParcelsController(ISender sender, IParcelNotifier notifier, 
     [HttpPost(Name = "addParcel")]
     public async Task<ActionResult<ParcelCard>> Add(ulong guildId, NewParcel input, CancellationToken cancellationToken) =>
         Answer(await sender.Send(new AddParcelCommand(UserId, guildId, input.Number, input.Label, input.Phone), cancellationToken), Card);
+
+    /// <summary>Every step of the way; asks Nova Poshta at most once a minute.</summary>
+    [HttpGet("{id:guid}/road", Name = "getParcelRoad")]
+    public async Task<ActionResult<ParcelRoadView>> Road(ulong guildId, Guid id, CancellationToken cancellationToken)
+    {
+        string language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is var name && name is "uk" or "ru" ? name : "en";
+        return Answer(await sender.Send(new AskParcelRoadCommand(UserId, id, language), cancellationToken),
+            road => new ParcelRoadView(road?.Language ?? language, road?.Stops ?? [], road?.AskedAt, road?.Size, road?.VolumeWeight));
+    }
 
     [HttpPut("{id:guid}/label", Name = "renameParcel")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

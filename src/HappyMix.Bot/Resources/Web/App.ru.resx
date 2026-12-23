@@ -1007,7 +1007,7 @@
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчи команд, за которыми вы следите.</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одно из значений недопустимо. Ничего не сохранено. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="App_Cfg_Shop" xml:space="preserve"><value>Роли в магазине</value></data>
-  <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Участники арендуют их за монеты по часам. Изменения здесь сохраняются сразу.</value></data>
+  <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Участники арендуют их за монеты по часам. Здесь могут быть только роли без прав. Изменения здесь сохраняются сразу.</value></data>
   <data name="App_Cfg_ShopEmpty" xml:space="preserve"><value>Ролей пока нет.</value></data>
   <data name="App_Cfg_ShopPrice" xml:space="preserve"><value>Монет в час для {0}</value></data>
   <data name="App_Cfg_ShopPerHour" xml:space="preserve"><value>монет в час</value></data>
@@ -3028,7 +3028,7 @@
   <data name="App_Card_MovingOff" xml:space="preserve"><value>Движущиеся изображения выключены на этом сервере.</value></data>
   <data name="App_Card_TooLarge" xml:space="preserve"><value>Это движущееся изображение слишком большое. Здесь можно до {0} МБ.</value></data>
   <data name="App_Card_StillOnly" xml:space="preserve"><value>Движущиеся изображения здесь выключены, поэтому будет только первый кадр.</value></data>
-  <data name="App_Card_MovingHint" xml:space="preserve"><value>Изображение или GIF до {0} МБ. Без него будут цвета, выбранные ниже.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>Картинка или GIF до {0} МБ либо несколько секунд видео. Без неё используются цвета ниже.</value></data>
   <data name="App_Card_Where" xml:space="preserve"><value>Где его видно</value></data>
   <data name="App_Card_Where_top" xml:space="preserve"><value>Вверху</value></data>
   <data name="App_Card_Where_full" xml:space="preserve"><value>За всем профилем</value></data>
@@ -3375,4 +3375,343 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Изменить</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Удалить</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, событий: {1}</value></data>
+  <data name="App_Role_Title" xml:space="preserve"><value>Роли и права</value></data>
+  <data name="App_Help_Roles" xml:space="preserve"><value>Смотрите, кто что может на сервере, меняйте это и убирайте лишние роли.</value></data>
+  <data name="App_Role_Lead" xml:space="preserve"><value>Кто что может на этом сервере. Изменения сразу попадают в Discord.</value></data>
+  <data name="App_Role_Tab_Roles" xml:space="preserve"><value>Роли</value></data>
+  <data name="App_Role_Tab_People" xml:space="preserve"><value>Люди</value></data>
+  <data name="App_Role_Tab_Advice" xml:space="preserve"><value>Советы</value></data>
+  <data name="App_Role_New" xml:space="preserve"><value>Новая роль</value></data>
+  <data name="App_Role_NewHint" xml:space="preserve"><value>Без прав она только показывается возле имени.</value></data>
+  <data name="App_Role_Create" xml:space="preserve"><value>Создать роль</value></data>
+  <data name="App_Role_Made" xml:space="preserve"><value>Роль создана.</value></data>
+  <data name="App_Role_Saved" xml:space="preserve"><value>Роль сохранена.</value></data>
+  <data name="App_Role_Actions" xml:space="preserve"><value>Другие действия</value></data>
+  <data name="App_Role_Copy" xml:space="preserve"><value>Создать похожую</value></data>
+  <data name="App_Role_Merge" xml:space="preserve"><value>Объединить с другой ролью</value></data>
+  <data name="App_Role_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="App_Role_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Role_Color" xml:space="preserve"><value>Цвет</value></data>
+  <data name="App_Role_NoColor" xml:space="preserve"><value>Без цвета</value></data>
+  <data name="App_Role_OnProfiles" xml:space="preserve"><value>В профилях</value></data>
+  <data name="App_Role_Shown_auto" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="App_Role_Shown_always" xml:space="preserve"><value>Показывать</value></data>
+  <data name="App_Role_Shown_never" xml:space="preserve"><value>Скрыть</value></data>
+  <data name="App_Role_ShownHint" xml:space="preserve"><value>Автоматически HappyMix скрывает роли для оповещений, групп, доступа к каналам и те, что есть почти у всех.</value></data>
+  <data name="App_Role_AutoShown" xml:space="preserve"><value>HappyMix показывает эту роль в профилях.</value></data>
+  <data name="App_Role_AutoHidden" xml:space="preserve"><value>HappyMix скрывает эту роль, она мало говорит о человеке.</value></data>
+  <data name="App_Role_IsShown" xml:space="preserve"><value>видна в профилях</value></data>
+  <data name="App_Role_IsHidden" xml:space="preserve"><value>не видна в профилях</value></data>
+  <data name="App_Role_Presets" xml:space="preserve"><value>Готовые наборы</value></data>
+  <data name="App_Role_PresetSave" xml:space="preserve"><value>Сохранить эти права как набор</value></data>
+  <data name="App_Role_PresetName" xml:space="preserve"><value>Название набора</value></data>
+  <data name="App_Role_PresetSaved" xml:space="preserve"><value>Набор сохранён.</value></data>
+  <data name="App_Role_PresetRemove" xml:space="preserve"><value>Удалить этот набор</value></data>
+  <data name="App_Role_PresetRemoved" xml:space="preserve"><value>Набор удалён. Права ролей не изменились.</value></data>
+  <data name="App_Role_AllOf" xml:space="preserve"><value>все</value></data>
+  <data name="App_Role_Of" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="App_Role_Implied" xml:space="preserve"><value>Входит в права администратора</value></data>
+  <data name="App_Role_BotLacks" xml:space="preserve"><value>У HappyMix нет этого права, поэтому он не может его дать</value></data>
+  <data name="App_Role_Strong" xml:space="preserve"><value>Сильное</value></data>
+  <data name="App_Role_More" xml:space="preserve"><value>Дополнительно</value></data>
+  <data name="App_Role_Hoisted" xml:space="preserve"><value>Отдельный раздел в списке участников</value></data>
+  <data name="App_Role_HoistedHint" xml:space="preserve"><value>Discord показывает этих людей отдельно от других.</value></data>
+  <data name="App_Role_Mentionable" xml:space="preserve"><value>Все могут её упоминать</value></data>
+  <data name="App_Role_MentionableHint" xml:space="preserve"><value>Упоминание оповещает всех, у кого есть роль.</value></data>
+  <data name="App_Role_People" xml:space="preserve"><value>Люди</value></data>
+  <data name="App_Role_ByGroup" xml:space="preserve"><value>Даётся вместе с группой</value></data>
+  <data name="App_Role_NotGiven" xml:space="preserve"><value>Здесь её нельзя дать или забрать</value></data>
+  <data name="App_Role_Rented" xml:space="preserve"><value>Арендована за монеты, исчезнет с арендой</value></data>
+  <data name="App_Role_UsedBy" xml:space="preserve"><value>HappyMix использует эту роль:</value></data>
+  <data name="App_Role_Use_group" xml:space="preserve"><value>группа</value></data>
+  <data name="App_Role_Use_news" xml:space="preserve"><value>новости игр</value></data>
+  <data name="App_Role_Use_shop" xml:space="preserve"><value>магазин монет</value></data>
+  <data name="App_Role_Use_organizers" xml:space="preserve"><value>организаторы событий</value></data>
+  <data name="App_Role_Use_matchPing" xml:space="preserve"><value>оповещения о матчах</value></data>
+  <data name="App_Role_Block_noRight" xml:space="preserve"><value>Чтобы менять роли, HappyMix нужно разрешение «Управлять ролями» в Discord.</value></data>
+  <data name="App_Role_Block_app" xml:space="preserve"><value>Этой ролью управляет приложение или сам Discord</value></data>
+  <data name="App_Role_Block_aboveBot" xml:space="preserve"><value>Выше роли HappyMix, поэтому изменить её можно только в Discord</value></data>
+  <data name="App_Role_Block_aboveYou" xml:space="preserve"><value>Не ниже вашей высшей роли, поэтому вы не можете её изменить</value></data>
+  <data name="App_Role_Kind_everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Role_Kind_app" xml:space="preserve"><value>Приложение</value></data>
+  <data name="App_Role_Kind_booster" xml:space="preserve"><value>Бустеры</value></data>
+  <data name="App_Role_Kind_group" xml:space="preserve"><value>Группа</value></data>
+  <data name="App_Role_Kind_news" xml:space="preserve"><value>Новости</value></data>
+  <data name="App_Role_Kind_personal" xml:space="preserve"><value>Личная</value></data>
+  <data name="App_Role_Kind_separator" xml:space="preserve"><value>Разделитель</value></data>
+  <data name="App_Role_Kind_staff" xml:space="preserve"><value>Команда</value></data>
+  <data name="App_Role_Kind_shop" xml:space="preserve"><value>Магазин монет</value></data>
+  <data name="App_Role_Kind_alerts" xml:space="preserve"><value>Оповещения</value></data>
+  <data name="App_Role_Kind_access" xml:space="preserve"><value>Каналы</value></data>
+  <data name="App_Role_Kind_common" xml:space="preserve"><value>Почти все</value></data>
+  <data name="App_Role_Kind_display" xml:space="preserve"><value>Для красоты</value></data>
+  <data name="App_Role_Kind_everyoneHint" xml:space="preserve"><value>Что может любой на сервере.</value></data>
+  <data name="App_Role_Kind_appHint" xml:space="preserve"><value>Discord создал её для приложения.</value></data>
+  <data name="App_Role_Kind_boosterHint" xml:space="preserve"><value>Discord даёт её тем, кто бустит сервер.</value></data>
+  <data name="App_Role_Kind_groupHint" xml:space="preserve"><value>Она есть у всех в группе HappyMix.</value></data>
+  <data name="App_Role_Kind_newsHint" xml:space="preserve"><value>HappyMix упоминает её, когда есть новости игр.</value></data>
+  <data name="App_Role_Kind_personalHint" xml:space="preserve"><value>HappyMix создал её, чтобы дать людям именно их права.</value></data>
+  <data name="App_Role_Kind_separatorHint" xml:space="preserve"><value>Линия, которая делит список в Discord.</value></data>
+  <data name="App_Role_Kind_staffHint" xml:space="preserve"><value>Даёт права на сервер или других людей.</value></data>
+  <data name="App_Role_Kind_shopHint" xml:space="preserve"><value>Её арендуют за монеты.</value></data>
+  <data name="App_Role_Kind_alertsHint" xml:space="preserve"><value>Её берут, чтобы получать оповещения.</value></data>
+  <data name="App_Role_Kind_accessHint" xml:space="preserve"><value>Открывает или закрывает каналы.</value></data>
+  <data name="App_Role_Kind_commonHint" xml:space="preserve"><value>Она есть почти у всех.</value></data>
+  <data name="App_Role_Kind_displayHint" xml:space="preserve"><value>В основном просто показывается возле имени.</value></data>
+  <data name="App_Role_View_all" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Role_View_shown" xml:space="preserve"><value>В профилях</value></data>
+  <data name="App_Role_View_strong" xml:space="preserve"><value>Сильные права</value></data>
+  <data name="App_Role_View_unused" xml:space="preserve"><value>Ни у кого нет</value></data>
+  <data name="App_Role_PeopleView_all" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Role_PeopleView_strong" xml:space="preserve"><value>Сильные права</value></data>
+  <data name="App_Role_Find" xml:space="preserve"><value>Найти роль</value></data>
+  <data name="App_Role_NoneFound" xml:space="preserve"><value>Таких ролей нет</value></data>
+  <data name="App_Role_Everyone" xml:space="preserve"><value>Все на сервере</value></data>
+  <data name="App_Role_NoRoles" xml:space="preserve"><value>Без ролей</value></data>
+  <data name="App_Role_Owner" xml:space="preserve"><value>Владелец</value></data>
+  <data name="App_Role_AllRights" xml:space="preserve"><value>все права</value></data>
+  <data name="App_Role_Access" xml:space="preserve"><value>Что изменить</value></data>
+  <data name="App_Role_Rights" xml:space="preserve"><value>Права</value></data>
+  <data name="App_Role_PersonRoles" xml:space="preserve"><value>Отметьте роли, которые должны быть у участника.</value></data>
+  <data name="App_Role_PersonRights" xml:space="preserve"><value>Отметьте, что именно может этот участник. HappyMix сам разберётся с ролями.</value></data>
+  <data name="App_Role_AccessSaved" xml:space="preserve"><value>Доступ изменён.</value></data>
+  <data name="App_Role_OwnerHas" xml:space="preserve"><value>У владельца сервера всегда есть все права.</value></data>
+  <data name="App_Role_From" xml:space="preserve"><value>Даёт: {0}</value></data>
+  <data name="App_Role_EveryoneHas" xml:space="preserve"><value>Есть у всех</value></data>
+  <data name="App_Role_Outcome" xml:space="preserve"><value>Что изменится</value></data>
+  <data name="App_Role_Loses" xml:space="preserve"><value>Потеряет роли</value></data>
+  <data name="App_Role_OwnRole" xml:space="preserve"><value>Личная роль</value></data>
+  <data name="App_Role_Stays" xml:space="preserve"><value>Останется</value></data>
+  <data name="App_Role_CantGive" xml:space="preserve"><value>Нельзя дать</value></data>
+  <data name="App_Role_OwnRoleGoes" xml:space="preserve"><value>Личная роль исчезнет, эти права дают другие роли.</value></data>
+  <data name="App_Role_Count_all" xml:space="preserve"><value>ролей</value></data>
+  <data name="App_Role_Count_shown" xml:space="preserve"><value>в профилях</value></data>
+  <data name="App_Role_Count_admins" xml:space="preserve"><value>администраторов</value></data>
+  <data name="App_Role_Count_empty" xml:space="preserve"><value>не используются</value></data>
+  <data name="App_Role_Count_repeats" xml:space="preserve"><value>повторяют другие</value></data>
+  <data name="App_Role_Incomplete" xml:space="preserve"><value>Discord ещё не отдал полный список участников, поэтому тут не видно неиспользуемых ролей.</value></data>
+  <data name="App_Role_AllGood" xml:space="preserve"><value>Убирать нечего</value></data>
+  <data name="App_Role_AllGoodBody" xml:space="preserve"><value>Нет рискованных, повторных или лишних ролей.</value></data>
+  <data name="App_Role_Kept" xml:space="preserve"><value>Оставлено как есть: {0}</value></data>
+  <data name="App_Role_Keep" xml:space="preserve"><value>Оставить как есть</value></data>
+  <data name="App_Role_WillKeep" xml:space="preserve"><value>Этот совет больше не появится.</value></data>
+  <data name="App_Role_ShowAgain" xml:space="preserve"><value>Показывать снова</value></data>
+  <data name="App_Role_BackAgain" xml:space="preserve"><value>Совет снова здесь.</value></data>
+  <data name="App_Role_MergeThese" xml:space="preserve"><value>Объединить</value></data>
+  <data name="App_Role_EditRights" xml:space="preserve"><value>Изменить права</value></data>
+  <data name="App_Role_DeleteAll" xml:space="preserve"><value>Удалить все {0}</value></data>
+  <data name="App_Role_DeleteOne" xml:space="preserve"><value>Удалить «{0}»?</value></data>
+  <data name="App_Role_DeleteBody" xml:space="preserve"><value>Discord не может вернуть удалённую роль.</value></data>
+  <data name="App_Role_NobodyHas" xml:space="preserve"><value>Её ни у кого нет.</value></data>
+  <data name="App_Role_WithRights" xml:space="preserve"><value>Вместе с ней исчезнут права: {0}.</value></data>
+  <data name="App_Role_ChannelRules" xml:space="preserve"><value>Она открывает или закрывает каналы. Потом проверьте их в Discord.</value></data>
+  <data name="App_Role_MergeTitle" xml:space="preserve"><value>Объединить роли</value></data>
+  <data name="App_Role_MergeAction" xml:space="preserve"><value>Объединить</value></data>
+  <data name="App_Role_MergeBody" xml:space="preserve"><value>Все получат роль, которая останется, а остальные будут удалены.</value></data>
+  <data name="App_Role_MergeInto" xml:space="preserve"><value>Роль, которая останется</value></data>
+  <data name="App_Role_Merged" xml:space="preserve"><value>Роли объединены.</value></data>
+  <data name="App_Role_Goes" xml:space="preserve"><value>Исчезнет</value></data>
+  <data name="App_Role_Gain" xml:space="preserve"><value>Получат</value></data>
+  <data name="App_Role_Lose" xml:space="preserve"><value>Потеряют</value></data>
+  <data name="App_Role_CantMerge" xml:space="preserve"><value>Останется, потому что открывает каналы, нужна HappyMix или недоступна для изменений: {0}.</value></data>
+  <data name="App_Role_WhoCan" xml:space="preserve"><value>У кого есть сильные права</value></data>
+  <data name="App_Role_WhoCanBody" xml:space="preserve"><value>Люди, которые могут менять сервер или влиять на других. Владелец не учтён.</value></data>
+  <data name="App_RightGroup_server" xml:space="preserve"><value>Сервер</value></data>
+  <data name="App_RightGroup_moderation" xml:space="preserve"><value>Люди и порядок</value></data>
+  <data name="App_RightGroup_text" xml:space="preserve"><value>Текстовые каналы</value></data>
+  <data name="App_RightGroup_voice" xml:space="preserve"><value>Голос</value></data>
+  <data name="App_Right_administrator" xml:space="preserve"><value>Администратор</value></data>
+  <data name="App_Right_manageServer" xml:space="preserve"><value>Управлять сервером</value></data>
+  <data name="App_Right_manageRoles" xml:space="preserve"><value>Управлять ролями</value></data>
+  <data name="App_Right_manageChannels" xml:space="preserve"><value>Управлять каналами</value></data>
+  <data name="App_Right_manageWebhooks" xml:space="preserve"><value>Управлять вебхуками</value></data>
+  <data name="App_Right_manageExpressions" xml:space="preserve"><value>Управлять эмодзи, стикерами и звуками</value></data>
+  <data name="App_Right_createExpressions" xml:space="preserve"><value>Добавлять эмодзи, стикеры и звуки</value></data>
+  <data name="App_Right_manageEvents" xml:space="preserve"><value>Управлять событиями</value></data>
+  <data name="App_Right_createEvents" xml:space="preserve"><value>Создавать события</value></data>
+  <data name="App_Right_createInvite" xml:space="preserve"><value>Приглашать людей</value></data>
+  <data name="App_Right_viewChannels" xml:space="preserve"><value>Видеть каналы</value></data>
+  <data name="App_Right_changeNickname" xml:space="preserve"><value>Менять свой ник</value></data>
+  <data name="App_Right_kickMembers" xml:space="preserve"><value>Выгонять людей</value></data>
+  <data name="App_Right_banMembers" xml:space="preserve"><value>Банить людей</value></data>
+  <data name="App_Right_timeoutMembers" xml:space="preserve"><value>Давать тайм-аут</value></data>
+  <data name="App_Right_manageNicknames" xml:space="preserve"><value>Менять чужие ники</value></data>
+  <data name="App_Right_viewAuditLog" xml:space="preserve"><value>Видеть журнал аудита</value></data>
+  <data name="App_Right_manageMessages" xml:space="preserve"><value>Удалять чужие сообщения</value></data>
+  <data name="App_Right_pinMessages" xml:space="preserve"><value>Закреплять сообщения</value></data>
+  <data name="App_Right_manageThreads" xml:space="preserve"><value>Управлять ветками</value></data>
+  <data name="App_Right_muteMembers" xml:space="preserve"><value>Выключать микрофон другим</value></data>
+  <data name="App_Right_deafenMembers" xml:space="preserve"><value>Выключать звук другим</value></data>
+  <data name="App_Right_moveMembers" xml:space="preserve"><value>Перемещать людей между голосовыми</value></data>
+  <data name="App_Right_sendMessages" xml:space="preserve"><value>Писать сообщения</value></data>
+  <data name="App_Right_sendInThreads" xml:space="preserve"><value>Писать в ветках</value></data>
+  <data name="App_Right_createThreads" xml:space="preserve"><value>Создавать ветки</value></data>
+  <data name="App_Right_createPrivateThreads" xml:space="preserve"><value>Создавать приватные ветки</value></data>
+  <data name="App_Right_readHistory" xml:space="preserve"><value>Читать старые сообщения</value></data>
+  <data name="App_Right_embedLinks" xml:space="preserve"><value>Встраивать ссылки</value></data>
+  <data name="App_Right_attachFiles" xml:space="preserve"><value>Прикреплять файлы</value></data>
+  <data name="App_Right_addReactions" xml:space="preserve"><value>Добавлять реакции</value></data>
+  <data name="App_Right_externalEmojis" xml:space="preserve"><value>Эмодзи с других серверов</value></data>
+  <data name="App_Right_mentionEveryone" xml:space="preserve"><value>Упоминать всех и любую роль</value></data>
+  <data name="App_Right_sendVoiceMessages" xml:space="preserve"><value>Отправлять голосовые сообщения</value></data>
+  <data name="App_Right_sendPolls" xml:space="preserve"><value>Создавать опросы</value></data>
+  <data name="App_Right_useCommands" xml:space="preserve"><value>Использовать команды ботов</value></data>
+  <data name="App_Right_bypassSlowmode" xml:space="preserve"><value>Обходить медленный режим</value></data>
+  <data name="App_Right_connect" xml:space="preserve"><value>Заходить в голосовые каналы</value></data>
+  <data name="App_Right_speak" xml:space="preserve"><value>Говорить</value></data>
+  <data name="App_Right_stream" xml:space="preserve"><value>Показывать экран и камеру</value></data>
+  <data name="App_Right_useSoundboard" xml:space="preserve"><value>Использовать звуковую панель</value></data>
+  <data name="App_Right_useActivities" xml:space="preserve"><value>Запускать активности</value></data>
+  <data name="App_Right_prioritySpeaker" xml:space="preserve"><value>Приоритетный голос</value></data>
+  <data name="App_Preset_display" xml:space="preserve"><value>Только для красоты</value></data>
+  <data name="App_Preset_displayHint" xml:space="preserve"><value>Без собственных прав. Даёт цвет и значок в профилях.</value></data>
+  <data name="App_Preset_host" xml:space="preserve"><value>Ведущий событий</value></data>
+  <data name="App_Preset_hostHint" xml:space="preserve"><value>Создаёт события, перемещает людей в голосовых и может упоминать всех.</value></data>
+  <data name="App_Preset_helper" xml:space="preserve"><value>Помощник</value></data>
+  <data name="App_Preset_helperHint" xml:space="preserve"><value>Удаляет сообщения, даёт тайм-ауты и выключает микрофон. Не выгоняет и не банит.</value></data>
+  <data name="App_Preset_moderator" xml:space="preserve"><value>Модератор</value></data>
+  <data name="App_Preset_moderatorHint" xml:space="preserve"><value>Помощник, который ещё и выгоняет, банит и меняет ники.</value></data>
+  <data name="App_Preset_builder" xml:space="preserve"><value>Строитель</value></data>
+  <data name="App_Preset_builderHint" xml:space="preserve"><value>Настраивает каналы, эмодзи, вебхуки и события, но не имеет власти над людьми.</value></data>
+  <data name="App_Preset_administrator" xml:space="preserve"><value>Администратор</value></data>
+  <data name="App_Preset_administratorHint" xml:space="preserve"><value>Может всё, в том числе в HappyMix. Давайте только тем, кому полностью доверяете.</value></data>
+  <data name="App_Advice_Level_risk" xml:space="preserve"><value>Риск</value></data>
+  <data name="App_Advice_Level_tidy" xml:space="preserve"><value>Убрать</value></data>
+  <data name="App_Advice_Level_info" xml:space="preserve"><value>К сведению</value></data>
+  <data name="App_Advice_By_name" xml:space="preserve"><value>Одинаковое название</value></data>
+  <data name="App_Advice_By_people" xml:space="preserve"><value>Те же люди</value></data>
+  <data name="App_Advice_By_rights" xml:space="preserve"><value>Одинаковые права</value></data>
+  <data name="App_Advice_riskyEveryone" xml:space="preserve"><value>У всех есть сильные права</value></data>
+  <data name="App_Advice_riskyEveryoneBody" xml:space="preserve"><value>Это может сделать любой новичок. Лучше дайте эти права роли для людей, которым доверяете.</value></data>
+  <data name="App_Advice_riskyRole" xml:space="preserve"><value>Сильные права у многих</value></data>
+  <data name="App_Advice_riskyRoleBody" xml:space="preserve"><value>Эта роль есть больше чем у половины людей.</value></data>
+  <data name="App_Advice_manyAdministrators" xml:space="preserve"><value>Много администраторов</value></data>
+  <data name="App_Advice_manyAdministratorsBody" xml:space="preserve"><value>Каждый из них может всё. Часто хватает набора модератора или строителя.</value></data>
+  <data name="App_Advice_repeats" xml:space="preserve"><value>Повторяющиеся роли</value></data>
+  <data name="App_Advice_repeatsBody" xml:space="preserve"><value>Они делают одно и то же, поэтому может хватить одной.</value></data>
+  <data name="App_Advice_unused" xml:space="preserve"><value>Неиспользуемые роли</value></data>
+  <data name="App_Advice_unusedBody" xml:space="preserve"><value>Их ни у кого нет, и HappyMix они не нужны.</value></data>
+  <data name="App_Advice_empty" xml:space="preserve"><value>Роли, которые ничего не делают</value></data>
+  <data name="App_Advice_emptyBody" xml:space="preserve"><value>Без прав, цвета или каналов. Оставьте, если нравится название в профилях.</value></data>
+  <data name="App_Advice_outOfReach" xml:space="preserve"><value>Роли выше HappyMix</value></data>
+  <data name="App_Advice_outOfReachBody" xml:space="preserve"><value>HappyMix не может их менять. Чтобы разрешить, поднимите роль HappyMix выше в Discord.</value></data>
+  <data name="App_Card_roles" xml:space="preserve"><value>Роли Discord</value></data>
+  <data name="App_Rec_OtherRoles" xml:space="preserve"><value>Оповещения, группы и доступ</value></data>
+  <data name="App_Rec_ChangeRoles" xml:space="preserve"><value>Роли и права</value></data>
+  <data name="App_Role_PeopleCount_one" xml:space="preserve"><value>{0} человек</value></data>
+  <data name="App_Role_PeopleCount_few" xml:space="preserve"><value>{0} человека</value></data>
+  <data name="App_Role_PeopleCount_many" xml:space="preserve"><value>{0} человек</value></data>
+  <data name="App_Role_PeopleCount_other" xml:space="preserve"><value>{0} человека</value></data>
+  <data name="App_Role_RightsCount_one" xml:space="preserve"><value>{0} право</value></data>
+  <data name="App_Role_RightsCount_few" xml:space="preserve"><value>{0} права</value></data>
+  <data name="App_Role_RightsCount_many" xml:space="preserve"><value>{0} прав</value></data>
+  <data name="App_Role_RightsCount_other" xml:space="preserve"><value>{0} права</value></data>
+  <data name="App_Role_StrongCount_one" xml:space="preserve"><value>{0} сильное право</value></data>
+  <data name="App_Role_StrongCount_few" xml:space="preserve"><value>{0} сильных права</value></data>
+  <data name="App_Role_StrongCount_many" xml:space="preserve"><value>{0} сильных прав</value></data>
+  <data name="App_Role_StrongCount_other" xml:space="preserve"><value>{0} сильного права</value></data>
+  <data name="App_Role_WillLose_one" xml:space="preserve"><value>Её потеряет {0} человек.</value></data>
+  <data name="App_Role_WillLose_few" xml:space="preserve"><value>Её потеряют {0} человека.</value></data>
+  <data name="App_Role_WillLose_many" xml:space="preserve"><value>Её потеряют {0} человек.</value></data>
+  <data name="App_Role_WillLose_other" xml:space="preserve"><value>Её потеряют {0} человека.</value></data>
+  <data name="App_Role_Deleted_one" xml:space="preserve"><value>{0} роль удалена.</value></data>
+  <data name="App_Role_Deleted_few" xml:space="preserve"><value>{0} роли удалены.</value></data>
+  <data name="App_Role_Deleted_many" xml:space="preserve"><value>{0} ролей удалено.</value></data>
+  <data name="App_Role_Deleted_other" xml:space="preserve"><value>{0} роли удалено.</value></data>
+  <data name="App_Role_Set" xml:space="preserve"><value>Следует набору</value></data>
+  <data name="App_Role_SetNone" xml:space="preserve"><value>Никакому</value></data>
+  <data name="App_Role_SetHint" xml:space="preserve"><value>HappyMix скажет, когда права уже не такие, как в наборе, и одним нажатием вернёт их.</value></data>
+  <data name="App_Role_SetOk" xml:space="preserve"><value>Права такие же, как в наборе.</value></data>
+  <data name="App_Role_SetMore" xml:space="preserve"><value>Сверх набора: {0}.</value></data>
+  <data name="App_Role_SetLess" xml:space="preserve"><value>Не хватает из набора: {0}.</value></data>
+  <data name="App_Role_Reset" xml:space="preserve"><value>Вернуть к набору</value></data>
+  <data name="App_Role_ResetDone" xml:space="preserve"><value>У роли снова права её набора.</value></data>
+  <data name="App_Role_TakeRights" xml:space="preserve"><value>Забрать права</value></data>
+  <data name="App_Role_RightsTaken" xml:space="preserve"><value>Теперь роль только украшает.</value></data>
+  <data name="App_Role_Strays" xml:space="preserve"><value>Не как в наборе</value></data>
+  <data name="App_Role_IsSet" xml:space="preserve"><value>набор: {0}</value></data>
+  <data name="App_Role_LabelRights" xml:space="preserve"><value>Платные роли только украшают, поэтому у них не может быть прав.</value></data>
+  <data name="App_Role_Look" xml:space="preserve"><value>Вид в панели</value></data>
+  <data name="App_Role_LookHint" xml:space="preserve"><value>В самом Discord его не видно.</value></data>
+  <data name="App_RoleLook_auto" xml:space="preserve"><value>Обычный</value></data>
+  <data name="App_RoleLook_none" xml:space="preserve"><value>Простой</value></data>
+  <data name="App_RoleLook_shine" xml:space="preserve"><value>Блеск</value></data>
+  <data name="App_RoleLook_orbit" xml:space="preserve"><value>Орбита</value></data>
+  <data name="App_RoleLook_pulse" xml:space="preserve"><value>Пульс</value></data>
+  <data name="App_RoleLook_flow" xml:space="preserve"><value>Поток</value></data>
+  <data name="App_RoleLook_stars" xml:space="preserve"><value>Звёзды</value></data>
+  <data name="App_RoleLook_gold" xml:space="preserve"><value>Золото</value></data>
+  <data name="App_RoleLook_spectrum" xml:space="preserve"><value>Радуга</value></data>
+  <data name="App_Role_Raise" xml:space="preserve"><value>Поднять в Discord под администраторов</value></data>
+  <data name="App_Role_RaiseTitle" xml:space="preserve"><value>Поднять {0} сразу под {1}?</value></data>
+  <data name="App_Role_RaiseBody" xml:space="preserve"><value>Панель и так показывает метки сразу после администраторов. Это поднимет роль и в Discord.</value></data>
+  <data name="App_Role_RaiseWarn" xml:space="preserve"><value>Discord разрешает действовать только на тех, чья высшая роль ниже. Модераторы ниже этой роли не смогут выгонять, банить или давать тайм-аут тем, у кого она есть. Ещё её цвет перекроет цвета ролей ниже.</value></data>
+  <data name="App_Role_RaiseAction" xml:space="preserve"><value>Поднять</value></data>
+  <data name="App_Role_Raised" xml:space="preserve"><value>Роль поднята в Discord.</value></data>
+  <data name="App_Role_StandsFor" xml:space="preserve"><value>HappyMix создал её вместо роли {0}, без прав: {1}. Она у всех, кому нужны эти же права.</value></data>
+  <data name="App_Role_OnlyRights" xml:space="preserve"><value>HappyMix создал её, чтобы дать именно эти права. Меняйте их на вкладке «Люди».</value></data>
+  <data name="App_Role_Gets" xml:space="preserve"><value>Получает</value></data>
+  <data name="App_Role_GetsCopy" xml:space="preserve"><value>{0} без прав: {1}. В профилях выглядит так же.</value></data>
+  <data name="App_Role_CopyMade" xml:space="preserve"><value>Эту роль создаст HappyMix. Она будет и у других, у кого заберут те же права.</value></data>
+  <data name="App_Role_CopyShared" xml:space="preserve"><value>У HappyMix уже есть такая роль, поэтому новой не будет.</value></data>
+  <data name="App_Role_Closes" xml:space="preserve"><value>Эти роли ещё открывали или закрывали каналы, и это уйдёт вместе с ними: {0}.</value></data>
+  <data name="App_Advice_labelRights" xml:space="preserve"><value>Метки, которые дают права</value></data>
+  <data name="App_Advice_labelRightsBody" xml:space="preserve"><value>Метка или платная роль должна только украшать, а эти дают права каждому, кто их получит.</value></data>
+  <data name="App_Advice_strays" xml:space="preserve"><value>Не как в наборе</value></data>
+  <data name="App_Advice_straysBody" xml:space="preserve"><value>Кто-то изменил права этих ролей, поэтому они отличаются от своего набора.</value></data>
+  <data name="App_Scene_Title" xml:space="preserve"><value>Фоны сервера</value></data>
+  <data name="App_Scene_Hint" xml:space="preserve"><value>Он заменяет ваши цвета и картинку. Без фона они вернутся.</value></data>
+  <data name="App_Scene_none" xml:space="preserve"><value>Без фона</value></data>
+  <data name="App_Bg_Title" xml:space="preserve"><value>Фоны для профилей</value></data>
+  <data name="App_Bg_Hint" xml:space="preserve"><value>Добавьте свои движущиеся или обычные картинки. Все участники смогут поставить их в профиль.</value></data>
+  <data name="App_Bg_Add" xml:space="preserve"><value>Добавить фон</value></data>
+  <data name="App_Bg_Choose" xml:space="preserve"><value>Выбрать фон</value></data>
+  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG или JPEG до {0} МБ либо видео · {1} из {2}</value></data>
+  <data name="App_Bg_Added" xml:space="preserve"><value>Фон добавлен.</value></data>
+  <data name="App_Bg_Renamed" xml:space="preserve"><value>Фон переименован.</value></data>
+  <data name="App_Bg_Removed" xml:space="preserve"><value>Фон убран.</value></data>
+  <data name="App_Bg_NameOf" xml:space="preserve"><value>Название фона {0}</value></data>
+  <data name="App_Bg_Remove" xml:space="preserve"><value>Убрать {0}</value></data>
+  <data name="App_Bg_RemoveAsk" xml:space="preserve"><value>Убрать {0}?</value></data>
+  <data name="App_Bg_RemoveBody" xml:space="preserve"><value>Профили с этим фоном вернутся к своим цветам или картинке.</value></data>
+  <data name="App_Bg_BadName" xml:space="preserve"><value>Название должно содержать от 1 до 40 символов.</value></data>
+  <data name="App_Bg_Full" xml:space="preserve"><value>Места для новых фонов нет. Сначала уберите какой-нибудь.</value></data>
+  <data name="App_Bg_TooLarge" xml:space="preserve"><value>Этот файл больше, чем разрешает сервер.</value></data>
+  <data name="App_Bg_Gone" xml:space="preserve"><value>Этого фона уже нет.</value></data>
+  <data name="App_Look_frame_ice" xml:space="preserve"><value>Лёд</value></data>
+  <data name="App_Look_frame_thorns" xml:space="preserve"><value>Тернии</value></data>
+  <data name="App_Look_frame_neon" xml:space="preserve"><value>Неоновые трубки</value></data>
+  <data name="App_Look_frame_runes" xml:space="preserve"><value>Руны</value></data>
+  <data name="App_Look_badge_sword" xml:space="preserve"><value>Меч</value></data>
+  <data name="App_Look_badge_anchor" xml:space="preserve"><value>Якорь</value></data>
+  <data name="App_Look_badge_target" xml:space="preserve"><value>Мишень</value></data>
+  <data name="App_Look_badge_pickaxe" xml:space="preserve"><value>Кирка</value></data>
+  <data name="App_Look_badge_potion" xml:space="preserve"><value>Зелье</value></data>
+  <data name="App_Look_badge_ghost" xml:space="preserve"><value>Призрак</value></data>
+  <data name="App_Look_name_candy" xml:space="preserve"><value>Конфета</value></data>
+  <data name="App_Look_name_frost" xml:space="preserve"><value>Иней</value></data>
+  <data name="App_Look_name_spectrum" xml:space="preserve"><value>Радуга</value></data>
+  <data name="App_Look_plate_sakura" xml:space="preserve"><value>Сакура</value></data>
+  <data name="App_Look_plate_forest" xml:space="preserve"><value>Лес</value></data>
+  <data name="App_Look_plate_storm" xml:space="preserve"><value>Буря</value></data>
+  <data name="App_Look_effect_rain" xml:space="preserve"><value>Дождь</value></data>
+  <data name="App_Look_effect_bubbles" xml:space="preserve"><value>Пузыри</value></data>
+  <data name="App_Look_effect_leaves" xml:space="preserve"><value>Листопад</value></data>
+  <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Светлячки</value></data>
+  <data name="App_Look_effect_confetti" xml:space="preserve"><value>Конфетти</value></data>
+  <data name="App_Vid_Title" xml:space="preserve"><value>Выберите нужные секунды</value></data>
+  <data name="App_Vid_Lead" xml:space="preserve"><value>Из них получится движущаяся картинка без звука. Само видео останется на вашем устройстве.</value></data>
+  <data name="App_Vid_Part" xml:space="preserve"><value>Часть, которая останется</value></data>
+  <data name="App_Vid_Preview" xml:space="preserve"><value>Часть видео, которая останется</value></data>
+  <data name="App_Vid_Use" xml:space="preserve"><value>Взять эту часть</value></data>
+  <data name="App_Vid_Working" xml:space="preserve"><value>Создаём картинку: {0}%</value></data>
+  <data name="App_Vid_Unknown" xml:space="preserve"><value>Этот браузер не может открыть видео. Попробуйте файл MP4 или WebM.</value></data>
+  <data name="App_Parcels_Road" xml:space="preserve"><value>Детали маршрута</value></data>
+  <data name="App_Parcels_RoadNone" xml:space="preserve"><value>Новая Почта не показывает маршрут этой посылки. После получения посылки маршрут исчезает.</value></data>
+  <data name="App_Parcels_RoadOld" xml:space="preserve"><value>Маршрут, каким он был {0}. Более нового Новая Почта не показывает.</value></data>
+  <data name="App_Parcels_RoadNow" xml:space="preserve"><value>Сейчас</value></data>
+  <data name="App_Parcels_RoadNext" xml:space="preserve"><value>Ещё впереди</value></data>
+  <data name="App_Parcels_Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} см</value></data>
+  <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Объёмный вес</value></data>
 </root>

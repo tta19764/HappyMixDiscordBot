@@ -41,12 +41,29 @@ public sealed class PreviewWorld
         (900_000_000_000_001_012, "Coach", 0x2ECC71), (900_000_000_000_001_013, "Movie buff", 0xE91E63)
     ];
 
+    public const ulong HelperRole = 900_000_000_000_001_020, ChatHelperRole = 900_000_000_000_001_021, LineRole = 900_000_000_000_001_022,
+        AlertsRole = 900_000_000_000_001_023, OldRole = 900_000_000_000_001_024;
+
+    /// <summary>The roles of the sample game news.</summary>
+    public static readonly (ulong Id, string Name)[] NewsRoles =
+    [
+        (900_000_000_000_001_030, "News · Dota 2"), (900_000_000_000_001_031, "News · Counter-Strike 2"), (900_000_000_000_001_032, "News · Phasmophobia")
+    ];
+
+    /// <summary>Who has which role from the start, by the last three digits of their id.</summary>
+    private static readonly Dictionary<ulong, ulong[]> GivenRoles = new()
+    {
+        [101] = [LineRole, AlertsRole, NewsRoles[1].Id], [102] = [ModeratorRole, ExtraRoles[3].Id, AlertsRole, NewsRoles[2].Id], [103] = [ExtraRoles[2].Id, AlertsRole],
+        [104] = [HelperRole, NewsRoles[0].Id], [105] = [ExtraRoles[3].Id], [106] = [ChatHelperRole, LineRole], [107] = [ExtraRoles[3].Id, LineRole]
+    };
+
     private readonly object _gate = new();
     private readonly Dictionary<ulong, List<ulong>> _memberRoles = People.ToDictionary(person => person.Id,
-        person => person.Admin ? new List<ulong> { AdminRole } : []);
-    private readonly List<JsonObject> _createdRoles = [];
+        person => new List<ulong>([.. person.Admin ? new[] { AdminRole } : [], .. GivenRoles.GetValueOrDefault(person.Id % 1000) ?? []]));
+    private readonly List<JsonObject> _roles = SampleRoles();
     private readonly List<JsonObject> _createdChannels = [];
-    private long _nextId = 900_000_000_000_900_000;
+    // The database outlives the pretend server, so ids of an earlier run must not come back as something else.
+    private long _nextId = 900_000_000_000_900_000 + DateTimeOffset.UtcNow.ToUnixTimeSeconds() * 1000;
 
     /// <summary>Sends a gateway event (type, data) to the connected fake gateway, when there is one.</summary>
     public Func<string, JsonNode, Task>? Dispatch { get; set; }
@@ -84,22 +101,32 @@ public sealed class PreviewWorld
 
     public JsonArray Roles()
     {
+        lock (_gate)
+            return new JsonArray(_roles.Select(role => role.DeepClone()).ToArray());
+    }
+
+    private static List<JsonObject> SampleRoles()
+    {
         static JsonObject Role(ulong id, string name, uint color, int position, string permissions, bool managed = false) => new()
         {
             ["id"] = Id(id), ["name"] = name, ["color"] = color, ["colors"] = new JsonObject { ["primary_color"] = color }, ["position"] = position,
             ["permissions"] = permissions, ["hoist"] = false, ["managed"] = managed, ["mentionable"] = true, ["flags"] = 0
         };
-        var roles = new List<JsonObject>
-        {
+        return
+        [
             Role(EveryoneRole, "@everyone", 0, 0, "1071698660929"),
             Role(BotRole, "HappyMix", 0x9B59B6, 20, "8", managed: true),
             Role(AdminRole, "Admin", 0xE74C3C, 10, "8"),
-            Role(ModeratorRole, "Moderator", 0x3498DB, 9, "1099511627775")
-        };
-        roles.AddRange(ExtraRoles.Select((role, index) => Role(role.Id, role.Name, role.Color, 2 + index, "0")));
-        lock (_gate)
-            roles.AddRange(_createdRoles.Select(role => (JsonObject)role.DeepClone()));
-        return new JsonArray(roles.Select(role => (JsonNode)role).ToArray());
+            Role(ModeratorRole, "Moderator", 0x3498DB, 9, "1116855083142"),
+            // For the advice on the roles page: rights that repeat a role, a line, an alert role and one nobody has.
+            Role(HelperRole, "Helper", 0x1ABC9C, 8, "1099524218880"),
+            Role(ChatHelperRole, "Chat helper", 0, 7, "1099524218880"),
+            Role(LineRole, "─── Fun ───", 0, 6, "0"),
+            .. ExtraRoles.Select((role, index) => Role(role.Id, role.Name, role.Color, 2 + index, "0")),
+            Role(AlertsRole, "CS2 pings", 0, 1, "0"),
+            Role(OldRole, "Summer cup 2025", 0xE67E22, 1, "0"),
+            .. NewsRoles.Select(role => Role(role.Id, role.Name, 0, 1, "0"))
+        ];
     }
 
     public static JsonArray Channels()
@@ -227,25 +254,87 @@ public sealed class PreviewWorld
             await dispatch("GUILD_MEMBER_UPDATE", member);
     }
 
-    public async Task<JsonObject> CreateRoleAsync(string name)
+    public async Task<JsonObject> CreateRoleAsync(JsonObject? wanted)
     {
         var role = new JsonObject
         {
-            ["id"] = Id(NewId()), ["name"] = name, ["color"] = 0, ["colors"] = new JsonObject { ["primary_color"] = 0 }, ["position"] = 1,
+            ["id"] = Id(NewId()), ["name"] = "new role", ["color"] = 0, ["colors"] = new JsonObject { ["primary_color"] = 0 }, ["position"] = 1,
             ["permissions"] = "0", ["hoist"] = false, ["managed"] = false, ["mentionable"] = false, ["flags"] = 0
         };
+        Write(role, wanted);
         lock (_gate)
-            _createdRoles.Add(role);
-        if (Dispatch is { } dispatch)
-            await dispatch("GUILD_ROLE_CREATE", new JsonObject { ["guild_id"] = Id(GuildId), ["role"] = role.DeepClone() });
+            _roles.Add(role);
+        await TellAsync("GUILD_ROLE_CREATE", role);
+        return (JsonObject)role.DeepClone();
+    }
+
+    /// <summary>Null when there is no such role.</summary>
+    public async Task<JsonObject?> ChangeRoleAsync(string id, JsonObject? wanted)
+    {
+        JsonObject? role;
+        lock (_gate)
+        {
+            role = _roles.Find(item => (string?)item["id"] == id);
+            if (role is null)
+                return null;
+            Write(role, wanted);
+            role = (JsonObject)role.DeepClone();
+        }
+        await TellAsync("GUILD_ROLE_UPDATE", role);
         return role;
     }
 
+    /// <summary>Puts roles in other places of the list.</summary>
+    public async Task MoveRolesAsync(JsonArray places)
+    {
+        foreach (var place in places.OfType<JsonObject>())
+        {
+            JsonObject? role;
+            lock (_gate)
+            {
+                role = _roles.Find(item => (string?)item["id"] == place["id"]?.ToString());
+                if (role is null || place["position"] is not { } position)
+                    continue;
+                role["position"] = position.DeepClone();
+                role = (JsonObject)role.DeepClone();
+            }
+            await TellAsync("GUILD_ROLE_UPDATE", role);
+        }
+    }
+
+    private static void Write(JsonObject role, JsonObject? wanted)
+    {
+        foreach (string key in new[] { "name", "hoist", "mentionable" })
+            if (wanted?[key] is { } value)
+                role[key] = value.DeepClone();
+        if (wanted?["permissions"] is { } permissions)
+            role["permissions"] = permissions.ToString();
+        if ((wanted?["colors"]?["primary_color"] ?? wanted?["color"]) is { } color)
+        {
+            role["color"] = color.DeepClone();
+            role["colors"] = new JsonObject { ["primary_color"] = color.DeepClone() };
+        }
+    }
+
+    private Task TellAsync(string what, JsonObject role) =>
+        Dispatch is { } dispatch ? dispatch(what, new JsonObject { ["guild_id"] = Id(GuildId), ["role"] = role.DeepClone() }) : Task.CompletedTask;
+
     public async Task DeleteRoleAsync(ulong roleId)
     {
+        ulong[] had;
         lock (_gate)
-            _createdRoles.RemoveAll(role => (string?)role["id"] == Id(roleId));
-        if (Dispatch is { } dispatch)
-            await dispatch("GUILD_ROLE_DELETE", new JsonObject { ["guild_id"] = Id(GuildId), ["role_id"] = Id(roleId) });
+        {
+            _roles.RemoveAll(role => (string?)role["id"] == Id(roleId));
+            had = _memberRoles.Where(pair => pair.Value.Remove(roleId)).Select(pair => pair.Key).ToArray();
+        }
+        if (Dispatch is not { } dispatch)
+            return;
+        await dispatch("GUILD_ROLE_DELETE", new JsonObject { ["guild_id"] = Id(GuildId), ["role_id"] = Id(roleId) });
+        foreach (ulong user in had)
+        {
+            var member = Member(user);
+            member["guild_id"] = Id(GuildId);
+            await dispatch("GUILD_MEMBER_UPDATE", member);
+        }
     }
 }

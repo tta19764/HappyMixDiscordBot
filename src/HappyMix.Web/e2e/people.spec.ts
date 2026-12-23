@@ -142,3 +142,44 @@ test('nameplates and fonts show where people are listed', async ({ page }) => {
   expect(await fits(page)).toBe(true);
   await shot(page, 'looks-fonts');
 });
+
+test('an administrator adds a background and a member puts it on', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'one background is enough');
+  const headers = await signIn(page);
+  const url = `/api/v1/servers/${server}/backgrounds`;
+  // Left over from a run that was stopped.
+  for (const { id, name } of (await (await page.request.get(url)).json()).own)
+    if (['moving', 'Our base'].includes(name)) await page.request.delete(`${url}/${id}`, { headers });
+  await page.goto(`${app}/settings`);
+  const section = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Backgrounds for profiles' }) });
+  await section.getByLabel('Choose a background').setInputFiles('e2e/moving.gif');
+  const name = section.getByLabel('Name of moving');
+  await expect(name).toBeVisible();
+  await name.fill('Our base');
+  await name.press('Enter');
+  await expect(section.getByLabel('Name of Our base')).toBeVisible();
+  await section.scrollIntoViewIfNeeded();
+  await shot(page, 'backgrounds-settings');
+
+  await page.goto(app);
+  await (await openMine(page)).getByRole('button', { name: 'Change' }).click();
+  const sheet = page.getByRole('dialog', { name: 'My mini profile' });
+  await sheet.getByRole('radio', { name: 'Our base' }).check();
+  await expect(
+    sheet.getByRole('region', { name: 'How others see it' }).locator('img[src*="/backgrounds/"]'),
+  ).toBeVisible();
+  await shot(page, 'backgrounds-choose');
+  await sheet.getByRole('button', { name: 'Save' }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect((await openMine(page)).locator('img[src*="/backgrounds/"]')).toBeVisible();
+
+  await page.goto(`${app}/settings`);
+  await section.getByRole('button', { name: 'Remove Our base' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Remove', exact: true }).click();
+  await expect(name).toHaveCount(0);
+  await expect(section.getByLabel('Name of Our base')).toHaveCount(0);
+  await page.goto(app);
+  await expect((await openMine(page)).locator('img[src*="/backgrounds/"]')).toHaveCount(0);
+});

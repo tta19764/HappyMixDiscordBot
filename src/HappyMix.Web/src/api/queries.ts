@@ -86,6 +86,19 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'membership'],
       queryFn: async () => (await api.getMembership({ path, throwOnError: true })).data,
     }),
+    roles: queryOptions({
+      queryKey: [...key, 'roles'],
+      queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    /** What giving someone exactly these rights would change. */
+    rightsPreview: (memberId: string, rights: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'roles', 'preview', memberId, rights],
+        queryFn: async () =>
+          (await api.previewRights({ path: { ...path, memberId }, body: { rights }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
+      }),
     accountLinks: queryOptions({
       queryKey: [...key, 'account-links'],
       queryFn: async () => (await api.getAccountLinks({ path, throwOnError: true })).data,
@@ -460,6 +473,10 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'coins', 'penalties'],
       queryFn: async () => (await api.getPenalties({ path, throwOnError: true })).data,
     }),
+    backgrounds: queryOptions({
+      queryKey: [...key, 'backgrounds'],
+      queryFn: async () => (await api.getBackgrounds({ path, throwOnError: true })).data,
+    }),
     looks: queryOptions({
       queryKey: [...key, 'looks', 'mine'],
       queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,
@@ -561,6 +578,12 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
     }),
+    parcelRoad: (id: string) =>
+      queryOptions({
+        queryKey: [...key, 'parcels', id, 'road'],
+        queryFn: async () => (await api.getParcelRoad({ path: { ...path, id }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
     itemAlerts: queryOptions({
       queryKey: [...key, 'inventory', 'alerts'],
       queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,

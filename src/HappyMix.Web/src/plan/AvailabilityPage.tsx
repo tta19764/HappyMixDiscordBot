@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
   addQuietDates,
@@ -122,6 +122,8 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
   const [copied, setCopied] = useState<WeekdayHours & { turn: number }>();
   const [copying, setCopying] = useState(false);
   const { queryKey } = queries.myWeek;
+  // The message of an earlier change stays until the next one is saved; its Undo has to take back the last change too.
+  const last = useRef(week.days);
   const { mutate } = useMutation({
     scope: { id: 'week' },
     mutationKey: ['week'],
@@ -141,7 +143,7 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
       if (before)
         toast.success(t('Plan_Saved'), {
           id: 'hours',
-          action: { label: t('Undo'), onClick: () => mutate({ days: before }) },
+          action: { label: t('Undo'), onClick: () => mutate({ days: last.current }) },
         });
     },
     onSettled: () => {
@@ -153,11 +155,13 @@ function UsualWeek({ week, brush }: { week: MyWeek; brush: Brush | null }) {
         void cache.invalidateQueries({ queryKey: [...queries.key, ...part] });
     },
   });
-  const save = (changed: ReadonlyMap<string, HourSpan[]>) =>
+  const save = (changed: ReadonlyMap<string, HourSpan[]>) => {
+    last.current = week.days;
     mutate({
       days: week.days.map((day) => ({ ...day, spans: changed.get(day.day) ?? day.spans })),
       before: week.days,
     });
+  };
   const summary = (spans: HourSpan[]) =>
     spans
       .filter((span) => span.kind !== 'doNotDisturb')

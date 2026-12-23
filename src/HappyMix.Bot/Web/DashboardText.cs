@@ -18,7 +18,7 @@ public static class DashboardText
     public static readonly string[] Areas =
     [
         "App", "Common", "Activity", "Availability", "Calendar", "Clips", "Coins", "Esports", "Events", "Features", "Games", "Groups", "Guide", "Home", "Inventory", "Leaderboard",
-        "Links", "Logs", "Members", "Messages", "News", "Notifications", "Parcels", "Polls", "Profile", "Settings", "Soundpad", "Stats", "Watch"
+        "Links", "Logs", "Members", "Messages", "News", "Notifications", "Parcels", "Polls", "Profile", "Roles", "Settings", "Soundpad", "Stats", "Watch"
     ];
 
     private static readonly ResourceManager[] Managers = Areas

@@ -6,6 +6,7 @@ using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Soundpad;
 using HappyMix.Application.Coins;
 using HappyMix.Application.Esports;
+using HappyMix.Application.Roles;
 using HappyMix.Application.Settings;
 using HappyMix.Application.Soundpad;
 using HappyMix.Domain.Abstractions;
@@ -91,6 +92,10 @@ public sealed class SettingsController(ISender sender, IDashboardDiscord discord
     {
         if (price.PricePerHour > 0 && !(await discord.PlacesAsync(guildId, cancellationToken)).Roles.Any(role => role.Id == roleId && role.CanGive))
             return Refused(new ErrorDescriptor("Coins.CantGive", "App_Cfg_ShopCant"));
+        // Paid roles only decorate. One that is in the shop already may still change its price or leave.
+        if (price.PricePerHour > 0 && (await sender.Send(new GetRolesPageQuery(guildId, UserId), cancellationToken)) is { IsSuccess: true } roles
+            && roles.Value.Roles.FirstOrDefault(role => role.Id == roleId) is { Extra.Count: > 0, Kind: not RoleKind.Shop })
+            return Refused(new ErrorDescriptor("Roles.LabelOnly", "Roles_LabelOnly"));
         await sender.Send(new SetShopRoleCommand(guildId, roleId, price.PricePerHour), cancellationToken);
         return NoContent();
     }

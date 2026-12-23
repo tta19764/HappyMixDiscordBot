@@ -28,7 +28,7 @@ export function Effect({ look }: { look: string }) {
               left: spread(index, 0.618),
               ['--at' as string]: spread(index, 0.755),
               ['--size' as string]: 0.6 + ((index * 7) % 5) / 5,
-              animationDuration: `${8 + ((index * 5) % 7)}s`,
+              animationDuration: look === 'effect-rain' ? `${1.1 + (index % 5) / 6}s` : `${8 + ((index * 5) % 7)}s`,
               animationDelay: `-${(index * 3.7) % 14}s`,
             }}
           />

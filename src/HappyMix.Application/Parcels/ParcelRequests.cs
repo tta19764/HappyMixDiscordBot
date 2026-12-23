@@ -36,6 +36,9 @@ public sealed record SaveParcelNewsCommand(ulong UserId, ulong GuildId, ParcelNe
 /// <summary>Asks about the member's parcels now. They are looking at the page, so no messages are sent.</summary>
 public sealed record CheckMyParcelsCommand(ulong UserId, ulong GuildId) : ICommand;
 
+/// <summary>Asks for the road of one parcel. Nova Poshta hides it once a parcel is received, so the last one seen is kept; null when there is none.</summary>
+public sealed record AskParcelRoadCommand(ulong UserId, Guid Id, string Language) : ICommand<ParcelRoad?>;
+
 /// <summary>Asks about everyone's parcels; run by a job. Returns the messages to send.</summary>
 public sealed record CheckParcelsCommand : ICommand<IReadOnlyList<ParcelNotice>>;
 
@@ -43,7 +46,8 @@ internal sealed class ParcelHandlers(IParcelStore store, IParcelTracker tracker,
     IQueryHandler<GetParcelsQuery, ParcelOverview>, ICommandHandler<AddParcelCommand, Parcel>, ICommandHandler<RenameParcelCommand>,
     ICommandHandler<SetParcelPhoneCommand>, ICommandHandler<RemoveParcelCommand>, ICommandHandler<RestoreParcelCommand>, ICommandHandler<SavePhoneCommand>,
     ICommandHandler<ConnectParcelKeyCommand, int>, ICommandHandler<ForgetParcelKeyCommand>, ICommandHandler<SaveParcelNewsCommand>,
-    ICommandHandler<CheckMyParcelsCommand>, ICommandHandler<CheckParcelsCommand, IReadOnlyList<ParcelNotice>>
+    ICommandHandler<CheckMyParcelsCommand>, ICommandHandler<AskParcelRoadCommand, ParcelRoad?>,
+    ICommandHandler<CheckParcelsCommand, IReadOnlyList<ParcelNotice>>
 {
     private static readonly ErrorDescriptor BadNumber = new("Parcels.Number", "Parcels_BadNumber");
     private static readonly ErrorDescriptor BadPhone = new("Parcels.Phone", "Parcels_BadPhone");
@@ -140,6 +144,21 @@ internal sealed class ParcelHandlers(IParcelStore store, IParcelTracker tracker,
 
     public async Task<Result> Handle(CheckMyParcelsCommand command, CancellationToken cancellationToken) =>
         await CheckMineAsync(command.UserId, command.GuildId, cancellationToken) ? Result.Success() : Result.Failure(NoAnswer);
+
+    public async Task<Result<ParcelRoad?>> Handle(AskParcelRoadCommand command, CancellationToken cancellationToken)
+    {
+        if (await store.FindAsync(command.UserId, command.Id, cancellationToken) is not { } parcel)
+            return Result.Failure<ParcelRoad?>(Gone);
+        var saved = await store.RoadAsync(parcel.Id, cancellationToken);
+        if (saved is not null && saved.Language == command.Language && clock.UtcNow - saved.AskedAt < ParcelRules.RoadStays)
+            return Result.Success<ParcelRoad?>(saved);
+        var answer = await tracker.RoadAsync(parcel.Number, command.Language, cancellationToken);
+        if (answer.Road is { } road)
+            await store.SaveRoadAsync(parcel.Id, road, cancellationToken);
+        else if (saved is null && answer.Status != ParcelAnswerStatus.Ok)
+            return Result.Failure<ParcelRoad?>(NoAnswer);
+        return Result.Success(answer.Road ?? saved);
+    }
 
     public async Task<Result<IReadOnlyList<ParcelNotice>>> Handle(CheckParcelsCommand command, CancellationToken cancellationToken)
     {

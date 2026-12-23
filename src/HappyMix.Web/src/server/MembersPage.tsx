@@ -165,7 +165,7 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
           )}
         </span>
       </span>
-      <Badges card={member} />
+      <Badges card={member} roles={3} />
       {member.game || member.voice ? (
         <NowLines card={member} />
       ) : (

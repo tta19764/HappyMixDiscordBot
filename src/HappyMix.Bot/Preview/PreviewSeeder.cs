@@ -117,11 +117,11 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             long since = now.AddDays(-30).ToUnixTimeSeconds();
             foreach (var (app, name, by, role, kinds) in new[]
                      {
-                         (570u, "Dota 2", 3, 2, HappyMix.Application.Abstractions.News.GameNewsSources.Official),
-                         (730u, "Counter-Strike 2", 0, 0, HappyMix.Application.Abstractions.News.GameNewsSources.All),
-                         (739630u, "Phasmophobia", 1, 3, HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes)
+                         (570u, "Dota 2", 3, 0, HappyMix.Application.Abstractions.News.GameNewsSources.Official),
+                         (730u, "Counter-Strike 2", 0, 1, HappyMix.Application.Abstractions.News.GameNewsSources.All),
+                         (739630u, "Phasmophobia", 1, 2, HappyMix.Application.Abstractions.News.GameNewsSources.PatchNotes)
                      })
-                await news.AddAsync(new(guild, app, name, PreviewWorld.Id(P(by)), channel, PreviewWorld.Id(PreviewWorld.ExtraRoles[role].Id), since, false, kinds), stoppingToken);
+                await news.AddAsync(new(guild, app, name, PreviewWorld.Id(P(by)), channel, PreviewWorld.Id(PreviewWorld.NewsRoles[role].Id), since, false, kinds), stoppingToken);
         }
 
         // Looks that some of them wear, as presents.

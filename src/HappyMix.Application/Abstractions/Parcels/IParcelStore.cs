@@ -48,6 +48,18 @@ public sealed record ParcelState(ParcelPhase Phase, int StatusCode, string? Stat
     public static readonly ParcelState Unknown = new(ParcelPhase.NotFound, 3, null, null, null, null, null, null, null, null, null, null, null, null, null, null, false);
 }
 
+public enum ParcelStopWhen { Passed, Now, Next }
+
+/// <summary>One step of the way.</summary>
+/// <param name="Name">Nova Poshta's own words, in the language of the road.</param>
+/// <param name="HasTime">False when only the day is known.</param>
+public sealed record ParcelStop(string Name, string? Place, DateTimeOffset? At, bool HasTime, ParcelStopWhen When);
+
+/// <summary>Every step of a parcel, oldest first, with the ones still ahead.</summary>
+/// <param name="Size">Length, width and height in centimetres, as 20×15×10.</param>
+/// <param name="VolumeWeight">The weight counted from the size, in kilograms.</param>
+public sealed record ParcelRoad(string Language, DateTimeOffset AskedAt, IReadOnlyList<ParcelStop> Stops, string? Size, decimal? VolumeWeight);
+
 /// <summary>A parcel one member follows. Nobody else sees it.</summary>
 /// <param name="GuildId">The server it was added on, for the dashboard bell.</param>
 /// <param name="Phone">The phone on this parcel, encrypted, when it isn't the member's saved one.</param>
@@ -70,6 +82,11 @@ public interface IParcelStore
     Task<IReadOnlyList<Parcel>> ListAsync(ulong userId, CancellationToken cancellationToken = default);
 
     Task<Parcel?> FindAsync(ulong userId, Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>The road as it was last seen, or null.</summary>
+    Task<ParcelRoad?> RoadAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task SaveRoadAsync(Guid id, ParcelRoad road, CancellationToken cancellationToken = default);
 
     /// <summary>Everyone's parcels that aren't received or removed.</summary>
     Task<IReadOnlyList<Parcel>> OnTheWayAsync(CancellationToken cancellationToken = default);
@@ -123,6 +140,9 @@ public sealed record ParcelAnswer(ParcelAnswerStatus Status, IReadOnlyDictionary
     public static ParcelAnswer Of(ParcelAnswerStatus status) => new(status, new Dictionary<string, ParcelState>());
 }
 
+/// <param name="Road">Null when Nova Poshta answered but shows no road, as for received parcels.</param>
+public sealed record ParcelRoadAnswer(ParcelAnswerStatus Status, ParcelRoad? Road);
+
 /// <summary>Nova Poshta's public API.</summary>
 public interface IParcelTracker
 {
@@ -131,6 +151,9 @@ public interface IParcelTracker
 
     /// <summary>Where these parcels are. Works without a key; the right phone brings what is inside and what to pay.</summary>
     Task<ParcelAnswer> TrackAsync(IReadOnlyCollection<(string Number, string? Phone)> parcels, CancellationToken cancellationToken);
+
+    /// <summary>The way of one parcel, step by step, in English, Ukrainian or Russian.</summary>
+    Task<ParcelRoadAnswer> RoadAsync(string number, string language, CancellationToken cancellationToken);
 
     /// <summary>Parcels sent to the owner of the key in the last 30 days.</summary>
     Task<ParcelAnswer> IncomingAsync(string key, CancellationToken cancellationToken);

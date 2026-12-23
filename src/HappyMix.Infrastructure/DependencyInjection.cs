@@ -62,6 +62,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Inventory.IInventoryStore, SqliteInventoryStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelStore, SqliteParcelStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Calendar.ICalendarStore, SqliteCalendarStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Roles.IRoleStore, SqliteRoleStore>();
         services.AddHttpClient(HappyMix.Infrastructure.Parcels.NovaPoshtaClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
         services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker, HappyMix.Infrastructure.Parcels.NovaPoshtaClient>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();
@@ -82,6 +83,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.ICardPictureStore, SqliteCardPictureStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IServerBackgroundStore, SqliteServerBackgroundStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IGameArtLookup, HappyMix.Infrastructure.Clips.SteamGameArtLookup>();

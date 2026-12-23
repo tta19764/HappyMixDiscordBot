@@ -12,11 +12,13 @@ import {
 } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
-import { Badge, Button, type Tone } from '@/components/ui';
+import { Icon } from '@/components/Icon';
+import { Badge, Button, LinkButton, type Tone } from '@/components/ui';
 import { Block, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { RoleChips } from '@/people/RoleChips';
 import { BackLink, inputClass, Loaded, useChange } from '@/plan/parts';
 import { ChoiceToggles, StopSharing, useChoices } from '@/settings/Choices';
 import { useServer } from '@/shell/ServerContext';
@@ -182,26 +184,47 @@ function Discord({ record }: { record: MemberRecord }) {
           ],
         ]}
       />
-      {discord.roles.length > 0 && (
-        <Part title={t('Rec_Roles')}>
-          <ul className="flex flex-wrap gap-1.5">
-            {discord.roles.map((role) => (
-              <li
-                key={role.name}
-                className="flex items-center gap-2 rounded-control border border-border bg-surface-2 px-2 py-0.5 text-small"
-              >
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-text-subtle"
-                  style={role.color ? { background: role.color } : undefined}
-                />
-                {role.name}
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
+      <Roles memberId={record.userId} roles={discord.roles} />
     </Block>
+  );
+}
+
+/** The roles profiles show, then the ones that only do something in Discord. */
+function Roles({ memberId, roles }: { memberId: string; roles: { name: string; color: string | null }[] }) {
+  const t = useText();
+  const { server, queries } = useServer();
+  const { data: page } = useQuery(queries.roles);
+  const member = page?.people.find(({ userId }) => userId === memberId);
+  const known = member && page?.roles.filter((role) => member.roles.includes(role.id));
+  const list = (items: { name: string; color: string | null; look?: string | null }[]) => (
+    <ul className="flex flex-wrap gap-1.5">
+      <RoleChips
+        roles={items.map((role, index) => ({ look: null, ...role, id: String(index), administrator: false }))}
+        max={99}
+      />
+    </ul>
+  );
+  const shown = known?.filter((role) => member?.badges.includes(role.id)) ?? roles;
+  const others = known?.filter((role) => !member?.badges.includes(role.id)) ?? [];
+  if (!member && roles.length === 0) return null;
+  return (
+    <Part title={t('Rec_Roles')}>
+      <div className="space-y-3">
+        {shown.length > 0 && list(shown)}
+        {others.length > 0 && (
+          <div>
+            <p className="mb-1.5 text-small text-text-subtle">{t('Rec_OtherRoles')}</p>
+            {list(others)}
+          </div>
+        )}
+        {member && (
+          <LinkButton href={`/app/servers/${server.id}/roles/people?member=${memberId}`}>
+            <Icon name="shield" />
+            {t('Rec_ChangeRoles')}
+          </LinkButton>
+        )}
+      </div>
+    </Part>
   );
 }
 

@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { lookText } from '@/looks/worn';
+import { RoleChip } from '@/people/RoleChips';
 import { Empty, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Bets } from './Bets';
@@ -337,14 +338,14 @@ function Shelf({
   return (
     <Card className={cn('flex w-full min-w-0 flex-col gap-4 p-4', mine && 'border-mint')}>
       <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="mt-1 size-4 shrink-0 rounded-full border border-border-strong"
-          style={{ backgroundColor: item.color ?? undefined }}
-        />
         <span className="min-w-0 flex-1">
-          <b className="block truncate text-heading font-semibold">{item.name ?? t('Coin_GoneRole')}</b>
-          <span className="block text-small text-text-muted">
+          <RoleChip
+            name={item.name ?? t('Coin_GoneRole')}
+            color={item.color}
+            look={item.look}
+            className="w-fit max-w-full gap-2 px-2.5 py-1 text-heading font-semibold"
+          />
+          <span className="mt-1.5 block text-small text-text-muted">
             {t('Coin_AnHour', t.count('Coins', pricePerHour))}
             {item.renters > 0 && ` · ${t.count('Coin_Renters', item.renters)}`}
           </span>

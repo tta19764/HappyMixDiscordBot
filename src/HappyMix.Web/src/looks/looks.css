@@ -77,6 +77,15 @@
 .look-thread {
   stroke: var(--hm-c-coral);
 }
+.look-ice {
+  fill: color-mix(in srgb, var(--hm-c-sky) 45%, #fff);
+}
+.look-ice-dark {
+  fill: var(--hm-c-sky);
+}
+.look-tubes {
+  filter: drop-shadow(0 0 3px var(--hm-c-pink));
+}
 .look-star {
   fill: #fff3c9;
   stroke: #6b480a;
@@ -130,6 +139,23 @@
     color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text)),
     var(--to)
   );
+}
+.look-name-candy {
+  --from: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
+}
+.look-name-frost {
+  --from: color-mix(in srgb, var(--hm-c-sky) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
+}
+.look-name-spectrum {
+  --a: color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text));
+  --b: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
+  --c: color-mix(in srgb, var(--hm-c-mint) var(--ink, 70%), var(--hm-text));
+  --d: color-mix(in srgb, var(--hm-c-sky) var(--ink, 70%), var(--hm-text));
+  --e: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
+  background-image: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--d), var(--e), var(--a));
+  background-size: 200% 100%;
 }
 .look-name-shine {
   --shine: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
@@ -197,6 +223,18 @@
   --plate-1: var(--hm-c-pink);
   --plate-2: var(--hm-c-violet);
 }
+.look-plate-sakura {
+  --plate-1: var(--hm-c-pink);
+  --plate-2: var(--hm-c-coral);
+}
+.look-plate-forest {
+  --plate-1: var(--hm-c-mint);
+  --plate-2: var(--hm-c-amber);
+}
+.look-plate-storm {
+  --plate-1: var(--hm-c-sky);
+  --plate-2: var(--hm-c-pink);
+}
 /* The side menu has a ground of its own, dark in the light themes too, and little room: no plate there. */
 .look-side {
   --hm-text: var(--hm-side-ink);
@@ -225,7 +263,18 @@
   pointer-events: none;
 }
 /* Each flake is a column as tall as the card with a dot at its top, so it can fall by exactly one card. */
-:is(.look-effect-snow, .look-effect-embers, .look-effect-stars, .look-effect-coins) > i {
+:is(
+    .look-effect-snow,
+    .look-effect-embers,
+    .look-effect-stars,
+    .look-effect-coins,
+    .look-effect-rain,
+    .look-effect-bubbles,
+    .look-effect-leaves,
+    .look-effect-fireflies,
+    .look-effect-confetti
+  )
+  > i {
   position: absolute;
   inset-block: 0;
   width: calc(var(--size) * 5px);
@@ -284,6 +333,84 @@
     }
   }
 }
+.look-effect-rain {
+  color: color-mix(in srgb, var(--hm-c-sky) 45%, transparent);
+
+  > i {
+    width: 1.5px;
+    rotate: 6deg;
+
+    &:nth-child(n)::before {
+      height: calc(var(--size) * 26px);
+      aspect-ratio: auto;
+      border-radius: 1px;
+    }
+  }
+}
+.look-effect-bubbles {
+  color: color-mix(in srgb, var(--hm-c-sky) 12%, transparent);
+
+  > i {
+    width: calc(var(--size) * 13px);
+
+    &:nth-child(n)::before {
+      border: 1.5px solid color-mix(in srgb, var(--hm-c-sky) 55%, transparent);
+    }
+  }
+}
+.look-effect-leaves {
+  color: color-mix(in srgb, var(--hm-c-amber) 60%, transparent);
+
+  > i {
+    width: calc(var(--size) * 11px);
+
+    &:nth-child(n)::before {
+      border-radius: 0 100% 0 100%;
+    }
+    &:nth-child(3n)::before {
+      background: color-mix(in srgb, var(--hm-c-coral) 60%, transparent);
+    }
+    &:nth-child(3n + 1)::before {
+      background: color-mix(in srgb, var(--hm-c-mint) 60%, transparent);
+    }
+  }
+}
+.look-effect-fireflies {
+  color: var(--hm-c-amber);
+
+  > i {
+    width: calc(var(--size) * 5px);
+    opacity: 0.6;
+
+    &:nth-child(n)::before {
+      box-shadow: 0 0 8px 2px color-mix(in srgb, var(--hm-c-amber) 60%, transparent);
+    }
+  }
+}
+.look-effect-confetti {
+  color: color-mix(in srgb, var(--hm-c-pink) 65%, transparent);
+
+  > i {
+    width: calc(var(--size) * 6px);
+
+    &:nth-child(n)::before {
+      height: calc(var(--size) * 11px);
+      aspect-ratio: auto;
+      border-radius: 1px;
+      rotate: 25deg;
+    }
+    &:nth-child(4n)::before {
+      background: color-mix(in srgb, var(--hm-c-sky) 65%, transparent);
+    }
+    &:nth-child(4n + 1)::before {
+      background: color-mix(in srgb, var(--hm-c-mint) 65%, transparent);
+      rotate: -40deg;
+    }
+    &:nth-child(4n + 2)::before {
+      background: color-mix(in srgb, var(--hm-c-amber) 65%, transparent);
+    }
+  }
+}
 .look-effect-grid > i {
   position: absolute;
   inset: auto -60% 0;
@@ -319,7 +446,118 @@
   }
 }
 
+/*
+ * Labels and paid roles (RoleChips). They are drawn from the role's own color. The ground is never more than 14% of it,
+ * so that the name stays easy to read.
+ */
+@property --dot {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.role-look {
+  --tone: var(--role, var(--hm-c-violet));
+  --ground: color-mix(in srgb, var(--tone) 10%, var(--hm-surface));
+  --edge: var(--tone);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--ground), var(--ground)) padding-box,
+    var(--edge) border-box;
+}
+.role-look-shine {
+  --edge: linear-gradient(color-mix(in srgb, var(--tone) 60%, var(--hm-border)) 0 0);
+  background:
+    linear-gradient(
+      105deg,
+      transparent 42%,
+      color-mix(in srgb, var(--tone) 14%, var(--hm-surface)) 46%,
+      color-mix(in srgb, var(--tone) 4%, var(--hm-surface)) 50%,
+      color-mix(in srgb, var(--tone) 14%, var(--hm-surface)) 54%,
+      transparent 58%
+    )
+    50% 0 / 300% 100% padding-box,
+    linear-gradient(var(--ground), var(--ground)) padding-box,
+    var(--edge) border-box;
+}
+.role-look-orbit {
+  --edge: conic-gradient(
+    from var(--turn),
+    color-mix(in srgb, var(--tone) 30%, var(--hm-border)) 55%,
+    var(--tone) 85%,
+    color-mix(in srgb, var(--tone) 50%, var(--hm-text)) 97%,
+    color-mix(in srgb, var(--tone) 30%, var(--hm-border))
+  );
+}
+.role-look-pulse {
+  --edge: linear-gradient(var(--tone) 0 0);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--tone) 55%, transparent);
+}
+.role-look-flow {
+  --one: color-mix(in srgb, var(--tone) 14%, var(--hm-surface));
+  --two: color-mix(in srgb, var(--hm-c-pink) 14%, var(--hm-surface));
+  background:
+    linear-gradient(100deg, var(--one), var(--two) 25%, var(--one) 50%, var(--two) 75%, var(--one)) 0 0 / 300% 100%
+    padding-box,
+    linear-gradient(90deg, var(--tone), var(--hm-c-pink)) border-box;
+}
+.role-look-stars {
+  --edge: linear-gradient(color-mix(in srgb, var(--tone) 55%, var(--hm-border)) 0 0);
+  --dot: color-mix(in srgb, var(--tone) 45%, transparent);
+  background:
+    radial-gradient(circle at 12% 28%, var(--dot) 1px, transparent 1.6px) padding-box,
+    radial-gradient(circle at 38% 82%, var(--dot) 0.7px, transparent 1.4px) padding-box,
+    radial-gradient(circle at 66% 16%, var(--dot) 0.8px, transparent 1.4px) padding-box,
+    radial-gradient(circle at 91% 68%, var(--dot) 1px, transparent 1.6px) padding-box,
+    linear-gradient(var(--ground), var(--ground)) padding-box,
+    var(--edge) border-box;
+}
+.role-look-gold {
+  --tone: var(--hm-c-amber);
+  --edge: linear-gradient(100deg, #7d5710, #f7dc8c 25%, #b98425 50%, #fff3c4 75%, #7d5710);
+}
+.role-look-spectrum {
+  --edge: conic-gradient(
+    from var(--turn),
+    var(--hm-c-sky),
+    var(--hm-c-violet),
+    var(--hm-c-pink),
+    var(--hm-c-coral),
+    var(--hm-c-amber),
+    var(--hm-c-mint),
+    var(--hm-c-sky)
+  );
+}
+@media (forced-colors: active) {
+  .role-look {
+    border-color: CanvasText;
+    background: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  :is(.role-look-orbit, .role-look-spectrum).look-move {
+    animation: role-turn 4s linear infinite;
+  }
+  .role-look-shine.look-move {
+    animation: role-shine 5s ease-in-out infinite;
+  }
+  .role-look-pulse.look-move {
+    animation: role-pulse 1.8s ease-in-out infinite alternate;
+  }
+  .role-look-flow.look-move {
+    animation: role-flow 8s linear infinite;
+  }
+  .role-look-stars.look-move {
+    animation: role-stars 2.4s ease-in-out infinite alternate;
+  }
+  .role-look-gold.look-move {
+    animation: role-glint 2.6s ease-in-out infinite alternate;
+  }
   .look-spectrum.look-move,
   .look-orbit.look-move,
   .look-spin.look-move {
@@ -349,11 +587,30 @@
   .look-plate.look-move {
     animation: look-pass 9s linear infinite;
   }
-  :is(.look-effect-snow, .look-effect-coins) > .look-move {
+  :is(.look-effect-snow, .look-effect-coins, .look-effect-leaves, .look-effect-confetti) > .look-move {
     animation: look-fall 10s linear infinite;
   }
-  .look-effect-embers > .look-move {
+  :is(.look-effect-embers, .look-effect-bubbles) > .look-move {
     animation: look-rise 10s linear infinite;
+  }
+  .look-effect-rain > .look-move {
+    animation: look-rain 1.4s linear infinite;
+  }
+  .look-effect-fireflies > .look-move {
+    animation: look-wander 9s ease-in-out infinite;
+  }
+  .look-name-spectrum.look-move {
+    animation: look-slide 8s linear infinite;
+  }
+  .look-slow.look-move {
+    animation-duration: 40s;
+  }
+  .look-back.look-move {
+    animation-direction: reverse;
+    animation-duration: 11s;
+  }
+  .look-rune.look-move {
+    animation: look-breathe-only 2.8s ease-in-out infinite alternate;
   }
   .look-effect-stars > .look-move {
     animation: look-twinkle 4s ease-in-out infinite;
@@ -366,6 +623,90 @@
   }
 }
 
+@keyframes role-turn {
+  to {
+    --turn: 360deg;
+  }
+}
+@keyframes role-shine {
+  0%,
+  35% {
+    background-position:
+      100% 0,
+      0 0,
+      0 0;
+  }
+  75%,
+  100% {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+}
+@keyframes role-pulse {
+  from {
+    box-shadow: 0 0 2px color-mix(in srgb, var(--tone) 25%, transparent);
+  }
+  to {
+    box-shadow: 0 0 9px 1px color-mix(in srgb, var(--tone) 65%, transparent);
+  }
+}
+@keyframes role-flow {
+  to {
+    background-position:
+      75% 0,
+      0 0;
+  }
+}
+@keyframes role-stars {
+  from {
+    --dot: color-mix(in srgb, var(--tone) 15%, transparent);
+  }
+  to {
+    --dot: color-mix(in srgb, var(--tone) 80%, transparent);
+  }
+}
+@keyframes role-glint {
+  to {
+    box-shadow: 0 0 6px color-mix(in srgb, #f3cf73 60%, transparent);
+  }
+}
+@keyframes look-rain {
+  from {
+    transform: translateY(-12%);
+  }
+  to {
+    transform: translateY(103%);
+  }
+}
+@keyframes look-wander {
+  0%,
+  100% {
+    transform: translate(0, var(--at));
+    opacity: 0.1;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(26px, calc(var(--at) - 9%));
+    opacity: 0.2;
+  }
+  75% {
+    opacity: 0.9;
+  }
+}
+@keyframes look-slide {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes look-breathe-only {
+  from {
+    opacity: 0.3;
+  }
+}
 @keyframes look-turn {
   to {
     rotate: 360deg;

@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { type SettingsPage, setShopRole } from '@/api/generated';
 import { Icon } from '@/components/Icon';
@@ -13,7 +14,8 @@ const allowed = (price: string) => /^\d+$/.test(price) && Number(price) >= 1 && 
 /** Roles that members rent for coins. */
 export function Shop({ page }: { page: SettingsPage }) {
   const t = useText();
-  const { server } = useServer();
+  const { server, queries } = useServer();
+  const { data: roles } = useQuery(queries.roles);
   const [role, setRole] = useState('');
   const [price, setPrice] = useState('20');
   const roleOf = (id: string) => page.roles.find((item) => item.id === id);
@@ -29,7 +31,11 @@ export function Shop({ page }: { page: SettingsPage }) {
     },
     refresh: [['settings']],
   });
-  const free = page.roles.filter((item) => item.canGive && !page.shop.some((sold) => sold.roleId === item.id));
+  // Paid roles only decorate, so ones that give rights aren't offered.
+  const plain = new Set(roles?.roles.filter(({ extra }) => extra.length === 0).map(({ id }) => id));
+  const free = page.roles.filter(
+    (item) => item.canGive && plain.has(item.id) && !page.shop.some((sold) => sold.roleId === item.id),
+  );
   return (
     <section className="border-border border-t pt-4 pb-2">
       <h3 className="font-medium">{t('Cfg_Shop')}</h3>

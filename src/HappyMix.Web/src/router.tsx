@@ -15,6 +15,7 @@ import { LinksPage } from '@/admin/LinksPage';
 import { LogsPage } from '@/admin/LogsPage';
 import { MemberPage } from '@/admin/MemberPage';
 import { MembershipPage } from '@/admin/MembershipPage';
+import { RolesPage } from '@/admin/roles/RolesPage';
 import { MembersPage as MemberChoicesPage } from '@/settings/MembersPage';
 import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
@@ -200,6 +201,13 @@ const membership = createRoute({
   getParentRoute: () => server,
   path: 'membership/{-$tab}',
   component: () => <MembershipPage tab={membership.useParams().tab} />,
+});
+const roles = createRoute({
+  getParentRoute: () => server,
+  path: 'roles/{-$tab}',
+  // Links from a member open their rights at once.
+  validateSearch: (search: Record<string, unknown>): { member?: string } => ({ member: memberId(search.member) }),
+  component: () => <RolesPage tab={roles.useParams().tab} member={roles.useSearch().member} />,
 });
 const accountLinks = createRoute({
   getParentRoute: () => server,
@@ -413,6 +421,7 @@ export const createAppRouter = (queries: QueryClient) =>
         member,
         activity,
         membership,
+        roles,
         accountLinks,
         logs,
         developer,
