@@ -40,6 +40,9 @@ test('a role is put in the shop, gets a new price and is taken out', async ({ pa
   await signIn(page);
   await page.goto(settings);
   const choose = page.getByRole('combobox', { name: 'Role', exact: true });
+  await expect(choose.getByRole('option', { name: 'Coach', exact: true })).toBeAttached();
+  // Roles of game news and alerts aren't sold.
+  await expect(choose.getByRole('option', { name: /^News|pings$/ })).toHaveCount(0);
   const role = (await choose.getByRole('option').nth(1).innerText()).trim();
   await choose.selectOption({ index: 1 });
   await page.getByRole('button', { name: 'Add to the shop' }).click();

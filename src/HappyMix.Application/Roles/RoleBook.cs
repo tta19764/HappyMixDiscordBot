@@ -105,7 +105,8 @@ public sealed partial class RoleBook
         var uses = Uses[role.Id].Select(use => use.Kind).ToHashSet();
         if (uses.Contains(RoleUseKind.Group))
             return RoleKind.Group;
-        if (uses.Contains(RoleUseKind.News))
+        // One left over from news that nobody posts any more is still a news role.
+        if (uses.Contains(RoleUseKind.News) || role.Name.StartsWith(NewsPrefix, StringComparison.Ordinal))
             return RoleKind.News;
         if (Made.Contains(role))
             return RoleKind.Personal;
@@ -121,6 +122,12 @@ public sealed partial class RoleBook
             return RoleKind.Common;
         return role is { Channels: > 0, Color: null, Hoisted: false } ? RoleKind.Access : RoleKind.Display;
     }
+
+    /// <summary>What the names of the roles that HappyMix makes for game news start with.</summary>
+    public const string NewsPrefix = "News · ";
+
+    /// <summary>Whether the shop may offer it: roles that come with a group or news, or only call or divide people, decorate nobody.</summary>
+    public static bool Sells(RoleKind kind) => kind is not (RoleKind.Group or RoleKind.News or RoleKind.Alerts or RoleKind.Separator or RoleKind.Personal);
 
     /// <summary>Whether profiles show it when nobody decided otherwise.</summary>
     public static bool Tells(RoleKind kind) => kind is RoleKind.Booster or RoleKind.Staff or RoleKind.Shop or RoleKind.Display;

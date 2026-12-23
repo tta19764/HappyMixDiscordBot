@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.6 shorter role lists
+
+- Fixed: a member's roles on Roles and rights leave out roles of groups and game news; so do the People tab and the choice of a role to merge into.
+- Fixed: the shop offers only roles that decorate. Roles of groups, game news, alerts, separators and personal ones are refused by the API too; one that is in the shop already can still change its price or leave.
+- A role named "News · …" counts as a game news role even when its news is gone.
+- Tests: the parcel test waits until the server removed its parcel. No migrations.
+
 ## v0.3.5 fix of pages with roles
 
 - Fixed: `DiscordServerRoles` threw "default instance of ImmutableArray" on servers with a channel whose permission rules Discord.Net never filled in, which broke Members, member cards and Roles and rights. Such a channel now counts as having no rules. No migrations.

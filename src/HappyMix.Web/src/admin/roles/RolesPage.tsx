@@ -12,7 +12,7 @@ import { Avatars, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note, PageHead, Tabs } from '../parts';
 import { Advice } from './Advice';
-import { inView, ownRoles, type RoleView, strongRights, views } from './model';
+import { follows, inView, ownRoles, type RoleView, strongRights, views } from './model';
 import { type Dialog, KindBadge, setId, useRoleName, useSetName } from './parts';
 import { RoleDialogs } from './RoleDialogs';
 
@@ -239,6 +239,10 @@ function People({ page, show }: { page: Page; show: (dialog: Dialog) => void }) 
             {found.map((member) => {
               const { name, avatarUrl } = person(member.userId);
               const powers = trusted(member.rights) - base;
+              const roles = member.roles.flatMap((id) => {
+                const role = byId.get(id);
+                return role && !follows(role) ? [{ ...role, administrator: false }] : [];
+              });
               return (
                 <li key={member.userId}>
                   <button type="button" onClick={() => show({ kind: 'person', userId: member.userId })} className={row}>
@@ -254,15 +258,9 @@ function People({ page, show }: { page: Page; show: (dialog: Dialog) => void }) 
                           powers > 0 && <Badge tone="warn">{t.count('Role_StrongCount', powers)}</Badge>
                         )}
                       </span>
-                      {member.roles.length > 0 ? (
+                      {roles.length > 0 ? (
                         <ul className="mt-1 flex flex-wrap items-center gap-1.5">
-                          <RoleChips
-                            roles={member.roles.flatMap((id) => {
-                              const role = byId.get(id);
-                              return role ? [{ ...role, administrator: false }] : [];
-                            })}
-                            max={5}
-                          />
+                          <RoleChips roles={roles} max={5} />
                         </ul>
                       ) : (
                         <span className="block text-small text-text-subtle">{t('Role_NoRoles')}</span>

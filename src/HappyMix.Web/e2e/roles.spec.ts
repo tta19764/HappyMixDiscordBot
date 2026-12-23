@@ -78,8 +78,11 @@ test('one right is taken from one moderator, who stays a moderator on profiles',
   await signIn(page);
   await page.goto(`${app}/roles/people`);
   const line = page.getByRole('button', { name: /Anna Shevchenko/ });
+  await expect(line).not.toContainText('News ·');
   await line.click();
   const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('checkbox', { name: /^Moderator/ })).toBeVisible();
+  await expect(sheet.getByRole('checkbox', { name: /^News/ })).toHaveCount(0);
   const kick = sheet.getByRole('checkbox', { name: 'Kick people' });
   await sheet.getByRole('button', { name: 'Rights', exact: true }).click();
   await sheet.getByText('People and order').click();
