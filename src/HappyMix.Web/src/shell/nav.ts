@@ -101,6 +101,7 @@ export const areas = (server: string): Area[] => [
       { label: 'Settings', icon: 'settings', href: `/app/servers/${server}/settings`, help: 'Help_Settings' },
       { label: 'Activity_Title', icon: 'activity', href: `${homeHref(server)}/activity`, help: 'Help_Activity' },
       { label: 'Newcomers_Title', icon: 'newcomer', href: `${homeHref(server)}/membership`, help: 'Help_Newcomers' },
+      { label: 'Role_Title', icon: 'shield', href: `${homeHref(server)}/roles`, help: 'Help_Roles' },
       { label: 'Page_LinkedAccounts', icon: 'links', href: `${homeHref(server)}/account-links`, help: 'Help_Links' },
       { label: 'Logs_Title', icon: 'logs', href: `${homeHref(server)}/logs`, help: 'Help_Logs' },
       {

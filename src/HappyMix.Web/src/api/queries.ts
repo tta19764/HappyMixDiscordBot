@@ -86,6 +86,19 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'membership'],
       queryFn: async () => (await api.getMembership({ path, throwOnError: true })).data,
     }),
+    roles: queryOptions({
+      queryKey: [...key, 'roles'],
+      queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    /** What giving someone exactly these rights would change. */
+    rightsPreview: (memberId: string, rights: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'roles', 'preview', memberId, rights],
+        queryFn: async () =>
+          (await api.previewRights({ path: { ...path, memberId }, body: { rights }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
+      }),
     accountLinks: queryOptions({
       queryKey: [...key, 'account-links'],
       queryFn: async () => (await api.getAccountLinks({ path, throwOnError: true })).data,

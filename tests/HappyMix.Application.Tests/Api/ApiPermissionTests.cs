@@ -34,7 +34,7 @@ public sealed class ApiPermissionTests
         $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>
-    private static readonly string[] AdminReads = ["settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
+    private static readonly string[] AdminReads = ["roles", "settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
         "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
@@ -80,6 +80,17 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "calendar/celebrations/00000000-0000-0000-0000-000000000001", new { name = "x", month = 1, day = 1 }, false),
         (HttpMethod.Delete, "calendar/celebrations/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Put, "calendar/celebrations/Easter/shown", new { shown = false }, true),
+        (HttpMethod.Post, "roles", new { name = "x", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
+        (HttpMethod.Put, "roles/60", new { name = "Captain", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
+        (HttpMethod.Put, "roles/60/people", new { add = new[] { "1" }, remove = Array.Empty<string>() }, true),
+        (HttpMethod.Put, "roles/people/1", new { add = Array.Empty<string>(), remove = new[] { "60" } }, true),
+        (HttpMethod.Post, "roles/people/1/rights/preview", new { rights = new[] { "kickMembers" } }, true),
+        (HttpMethod.Put, "roles/people/1/rights", new { rights = Array.Empty<string>() }, true),
+        (HttpMethod.Post, "roles/64/merge", new { into = "60" }, true),
+        (HttpMethod.Delete, "roles/60", null, true),
+        (HttpMethod.Put, "roles/advice", new { key = "Unused:60", dismissed = true }, true),
+        (HttpMethod.Post, "roles/presets", new { name = "x", rights = Array.Empty<string>() }, true),
+        (HttpMethod.Delete, "roles/presets/00000000-0000-0000-0000-000000000001", null, true),
         (HttpMethod.Post, "calendar/vacations", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Put, "calendar/vacations/00000000-0000-0000-0000-000000000001", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Delete, "calendar/vacations/00000000-0000-0000-0000-000000000001", null, false),

@@ -25,6 +25,7 @@ const topics: Record<string, string[][]> = {
   playing: [['groups'], ['home', 'voice'], ['members', 'all'], ['cards'], ['my-games', 'play']],
   statuses: [['members', 'all'], ['cards']],
   people: [['people'], ['members'], ['cards'], ['profiles'], ['leaderboard'], ['membership'], ['account-links']],
+  roles: [['roles'], ['cards'], ['members'], ['settings']],
   calendar: [['calendar']],
   news: [['news']],
   coins: [['coins'], ['esports'], ['soundpad'], ['home', 'yours'], ['navigation']],

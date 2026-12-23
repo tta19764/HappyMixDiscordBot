@@ -14,6 +14,7 @@ import { PersonName } from '@/looks/PersonName';
 import { useServer } from '@/shell/ServerContext';
 import { Backdrop, type Background, overPicture } from './Backdrop';
 import { has, parts } from './card';
+import { RoleChips } from './RoleChips';
 
 export const titleKeys: Record<HomeTitle['kind'], 'Voice' | 'Messages' | 'Games' | 'DotaWinrate'> = {
   voice: 'Voice',
@@ -108,23 +109,29 @@ export function CardView({ card, still, picture }: { card: MemberCard; still?: b
   );
 }
 
-/** Administrator, regular, and the titles held now. */
+/** Administrator, the Discord roles that say something about them, regular, and the titles held now. */
 export function Badges({
   card,
+  roles = 6,
   className,
 }: {
-  card: Pick<MemberCard, 'administrator' | 'tier' | 'titles'>;
+  card: Pick<MemberCard, 'administrator' | 'roles' | 'tier' | 'titles'>;
+  /** How many roles fit here. */
+  roles?: number;
   className?: string;
 }) {
   const t = useText();
-  if (!card.administrator && card.tier === 'member' && card.titles.length === 0) return null;
+  // The role that makes someone an administrator says so already.
+  const administrator = card.administrator && !card.roles.some((role) => role.administrator);
+  if (!administrator && card.roles.length === 0 && card.tier === 'member' && card.titles.length === 0) return null;
   return (
     <ul className={cn('flex flex-wrap gap-1.5', className)}>
-      {card.administrator && (
+      {administrator && (
         <li>
           <Badge tone="info">{t('Card_Admin')}</Badge>
         </li>
       )}
+      <RoleChips roles={card.roles} max={roles} />
       {card.tier !== 'member' && (
         <li>
           <Badge>{t(card.tier === 'regular' ? 'Card_Regular' : 'Card_Temporary')}</Badge>

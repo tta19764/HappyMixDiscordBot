@@ -9,6 +9,9 @@ namespace HappyMix.Bot.Services;
 /// <summary>Display data for a Discord user, or a fallback for someone who left the server.</summary>
 public sealed record MemberProfile(ulong Id, string DisplayName, string? Username, string? AvatarUrl, bool InServer, bool IsBot)
 {
+    /// <summary>Ids of their Discord roles, without @everyone.</summary>
+    public IReadOnlyCollection<ulong> Roles { get; init; } = [];
+
     public static MemberProfile Missing(ulong id) => new(id, "", null, null, InServer: false, IsBot: false);
 }
 
@@ -18,6 +21,9 @@ public interface IMemberDirectory
     /// <summary>Server members keyed by ID. <c>Available</c> is false when Discord refused the member list.</summary>
     Task<(IReadOnlyDictionary<ulong, MemberProfile> Members, bool Available)> GetMembersAsync(ulong guildId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Drops the server's cached member list; the next read loads it again.</summary>
+    Task Forget(ulong guildId);
 }
 
 /// <summary>
@@ -43,8 +49,7 @@ internal sealed class DiscordMemberDirectory : IMemberDirectory
         client.GuildMemberUpdated += (_, member) => Forget(member.Guild.Id);
     }
 
-    /// <summary>Drops the server's cached member list; the next read loads it again.</summary>
-    internal Task Forget(ulong guildId)
+    public Task Forget(ulong guildId)
     {
         versions.AddOrUpdate(guildId, 1, (_, version) => version + 1);
         cache.TryRemove(guildId, out _);
@@ -71,7 +76,7 @@ internal sealed class DiscordMemberDirectory : IMemberDirectory
             {
                 foreach (var member in page)
                     members[member.Id] = new MemberProfile(member.Id, member.DisplayName, member.Username,
-                        member.GetDisplayAvatarUrl(size: 64), InServer: true, member.IsBot);
+                        member.GetDisplayAvatarUrl(size: 64), InServer: true, member.IsBot) { Roles = member.RoleIds.Where(role => role != guildId).ToArray() };
             }
 
             // A member changed while the list was loading: use it this once, but don't keep it.

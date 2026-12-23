@@ -3,7 +3,7 @@ import type { ServerMember } from '@/api/generated';
 import { fits, offered } from './members';
 
 const member = (rest: Partial<ServerMember>) =>
-  ({ tier: 'member', presence: 'offline', game: null, voice: null, titles: [], ...rest }) as ServerMember;
+  ({ tier: 'member', presence: 'offline', game: null, voice: null, roles: [], titles: [], ...rest }) as ServerMember;
 
 test('views count who is in them, and empty ones are left out', () => {
   const members = [

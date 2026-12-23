@@ -14,6 +14,7 @@ const card: MemberCard = {
   banner: null,
   rules: null,
   pictureAt: null,
+  roles: [{ id: '9', name: 'Coach', color: null, administrator: false }],
   titles: [{ kind: 'voice', allTime: true, times: 1 }],
   free: { state: 'now', at: 22, tomorrow: false },
   game: { name: 'Dota 2', since: '2026-12-22T18:00:00Z' },

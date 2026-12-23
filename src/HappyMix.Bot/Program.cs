@@ -30,6 +30,7 @@ if (enabled)
     builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
     builder.Services.AddTransient(DashboardApiHost.EsportsSetup);
     builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IServerAdministration, HappyMix.Bot.Services.ServerAdministration>();
+    builder.Services.AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles, HappyMix.Bot.Services.DiscordServerRoles>();
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie(options =>
         {

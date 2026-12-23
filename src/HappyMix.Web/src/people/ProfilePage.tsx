@@ -119,7 +119,7 @@ function Head({ card }: { card: MemberCard }) {
               <PersonName id={card.userId} wrap />
             </h1>
             {card.about && <p className="text-text-muted wrap-anywhere">{card.about}</p>}
-            <Badges card={card} className="mt-2" />
+            <Badges card={card} roles={12} className="mt-2" />
             {hidden.length > 0 && (
               <p className="mt-2 text-small text-text-subtle">
                 {t('Prof_Hidden', format.list(hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase())))}

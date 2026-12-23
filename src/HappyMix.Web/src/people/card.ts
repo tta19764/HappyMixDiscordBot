@@ -3,13 +3,14 @@ import { colorOf } from '@/components/Avatar';
 import type { IconName } from '@/components/icons';
 import type { Background } from './Backdrop';
 
-export const parts = ['free', 'game', 'voice', 'stats', 'titles', 'groups'] as const;
+export const parts = ['free', 'game', 'voice', 'stats', 'roles', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];
 export const partIcons: Record<CardPart, IconName> = {
   free: 'availability',
   game: 'games',
   voice: 'voice',
   stats: 'stats',
+  roles: 'shield',
   titles: 'trophy',
   groups: 'groups',
 };
@@ -56,6 +57,7 @@ export const has = (card: MemberCard, part: CardPart) => {
   switch (part) {
     case 'stats':
       return !!(card.dota || card.cs2 || card.lol);
+    case 'roles':
     case 'titles':
     case 'groups':
       return card[part].length > 0;
@@ -79,6 +81,7 @@ export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard
     free: off('free') ? null : card.free,
     game: off('game') ? null : card.game,
     voice: off('voice') ? null : card.voice,
+    roles: off('roles') ? [] : card.roles,
     titles: off('titles') ? [] : card.titles,
     groups: off('groups') ? [] : card.groups,
     ...(off('stats') && { dota: null, cs2: null, lol: null }),

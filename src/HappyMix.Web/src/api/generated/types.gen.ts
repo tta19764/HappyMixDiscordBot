@@ -70,6 +70,13 @@ export type ActivitySum = {
     messages: number;
 };
 
+export type AdviceInput = {
+    key: string;
+    dismissed: boolean;
+};
+
+export type AdviceLevel = 'risk' | 'tidy' | 'info';
+
 export type AppealInput = {
     entryId: number;
 };
@@ -1716,6 +1723,7 @@ export type MemberCard = {
     place: null | MemberCardPlace;
     pictureAt: null | string;
     banner: null | string;
+    roles: Array<RoleBadge>;
     titles: Array<MemberCardTitle>;
     free: null | MemberCardFree;
     game: null | MemberCardGame;
@@ -1894,6 +1902,10 @@ export type MembershipBoard = {
 };
 
 export type MemberTier = 'regular' | 'member' | 'temporary';
+
+export type MergeInput = {
+    into: string;
+};
 
 export type MetaHeroRow = {
     id: number;
@@ -2611,6 +2623,11 @@ export type PositionInput = {
 
 export type PresenceState = 'offline' | 'online' | 'away' | 'busy';
 
+export type PresetInput = {
+    name: string;
+    rights: Array<string>;
+};
+
 export type PriceInLine = {
     place: number;
     minutes: number;
@@ -2704,6 +2721,21 @@ export type RentInput = {
     roleId: string;
 };
 
+export type RepeatReason = 'name' | 'people' | 'rights';
+
+export type RightGroup = 'server' | 'moderation' | 'text' | 'voice';
+
+export type RightsInput = {
+    rights: Array<string>;
+};
+
+export type RightsPreview = {
+    remove: Array<string>;
+    own: Array<string>;
+    stuck: Array<string>;
+    lacking: Array<string>;
+};
+
 export type RiotRecord = {
     riotId: string;
     region: string;
@@ -2715,6 +2747,104 @@ export type RiotRecord = {
 export type RiotRegion = {
     code: string;
     name: string;
+};
+
+export type RoleAdvice = {
+    key: string;
+    kind: RoleAdviceKind;
+    level: AdviceLevel;
+    roles: Array<string>;
+    reason: null | RepeatReason;
+    rights: Array<string>;
+    people: number;
+    dismissed: boolean;
+};
+
+export type RoleAdviceKind = 'riskyEveryone' | 'riskyRole' | 'manyAdministrators' | 'repeats' | 'unused' | 'empty' | 'outOfReach';
+
+export type RoleBadge = {
+    id: string;
+    name: string;
+    color: null | string;
+    administrator: boolean;
+};
+
+export type RoleBlock = 'noRight' | 'app' | 'aboveBot' | 'aboveYou';
+
+export type RoleChangesInput = {
+    add: Array<string>;
+    remove: Array<string>;
+};
+
+export type RoleInput = {
+    name: string;
+    color: null | string;
+    hoisted: boolean;
+    mentionable: boolean;
+    rights: Array<string>;
+    shown: RoleShown;
+};
+
+export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
+
+export type RolePerson = {
+    userId: string;
+    owner: boolean;
+    roles: Array<string>;
+    badges: Array<string>;
+    rights: Array<string>;
+    rented: Array<string>;
+};
+
+export type RolePreset = {
+    id: null | string;
+    key: null | string;
+    name: null | string;
+    rights: Array<string>;
+};
+
+export type RoleRow = {
+    id: string;
+    name: string;
+    color: null | string;
+    hoisted: boolean;
+    mentionable: boolean;
+    kind: RoleKind;
+    rights: Array<string>;
+    extra: Array<string>;
+    people: Array<string>;
+    channels: number;
+    uses: Array<RoleUse>;
+    shown: boolean;
+    choice: RoleShown;
+    block: null | RoleBlock;
+    canGive: boolean;
+    ownerOf: null | string;
+};
+
+export type RoleShown = 'auto' | 'always' | 'never';
+
+export type RolesPage = {
+    canManage: boolean;
+    complete: boolean;
+    everyoneId: string;
+    canGrant: Array<string>;
+    catalog: Array<ServerRight>;
+    roles: Array<RoleRow>;
+    people: Array<RolePerson>;
+    advice: Array<RoleAdvice>;
+    presets: Array<RolePreset>;
+};
+
+export type RoleUse = {
+    kind: RoleUseKind;
+    name: null | string;
+};
+
+export type RoleUseKind = 'group' | 'news' | 'shop' | 'organizers' | 'matchPing';
+
+export type SavedRole = {
+    id: string;
 };
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
@@ -2772,6 +2902,7 @@ export type ServerMember = {
     userId: string;
     administrator: boolean;
     tier: MemberTier;
+    roles: Array<RoleBadge>;
     titles: Array<MemberCardTitle>;
     game: null | MemberCardGame;
     voice: null | MemberCardVoice;
@@ -2793,6 +2924,13 @@ export type ServerMembers = {
 export type ServerName = {
     id: string;
     name: string;
+};
+
+export type ServerRight = {
+    key: string;
+    bit: number;
+    group: RightGroup;
+    strong: boolean;
 };
 
 export type ServerRole = {
@@ -10685,6 +10823,322 @@ export type SaveMyEpisodeNoticesErrors = {
 export type SaveMyEpisodeNoticesError = SaveMyEpisodeNoticesErrors[keyof SaveMyEpisodeNoticesErrors];
 
 export type SaveMyEpisodeNoticesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetRolesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles';
+};
+
+export type GetRolesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetRolesError = GetRolesErrors[keyof GetRolesErrors];
+
+export type GetRolesResponses = {
+    /**
+     * OK
+     */
+    200: RolesPage;
+};
+
+export type GetRolesResponse = GetRolesResponses[keyof GetRolesResponses];
+
+export type CreateRoleData = {
+    body: RoleInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles';
+};
+
+export type CreateRoleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type CreateRoleError = CreateRoleErrors[keyof CreateRoleErrors];
+
+export type CreateRoleResponses = {
+    /**
+     * OK
+     */
+    200: SavedRole;
+};
+
+export type CreateRoleResponse = CreateRoleResponses[keyof CreateRoleResponses];
+
+export type DeleteRoleData = {
+    body?: never;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}';
+};
+
+export type DeleteRoleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type DeleteRoleError = DeleteRoleErrors[keyof DeleteRoleErrors];
+
+export type DeleteRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveRoleData = {
+    body: RoleInput;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}';
+};
+
+export type SaveRoleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveRoleError = SaveRoleErrors[keyof SaveRoleErrors];
+
+export type SaveRoleResponses = {
+    /**
+     * OK
+     */
+    200: SavedRole;
+};
+
+export type SaveRoleResponse = SaveRoleResponses[keyof SaveRoleResponses];
+
+export type MergeRoleData = {
+    body: MergeInput;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}/merge';
+};
+
+export type MergeRoleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type MergeRoleError = MergeRoleErrors[keyof MergeRoleErrors];
+
+export type MergeRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetRolePeopleData = {
+    body: RoleChangesInput;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}/people';
+};
+
+export type SetRolePeopleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetRolePeopleError = SetRolePeopleErrors[keyof SetRolePeopleErrors];
+
+export type SetRolePeopleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetPersonRolesData = {
+    body: RoleChangesInput;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/people/{memberId}';
+};
+
+export type SetPersonRolesErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetPersonRolesError = SetPersonRolesErrors[keyof SetPersonRolesErrors];
+
+export type SetPersonRolesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type PreviewRightsData = {
+    body: RightsInput;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/people/{memberId}/rights/preview';
+};
+
+export type PreviewRightsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PreviewRightsError = PreviewRightsErrors[keyof PreviewRightsErrors];
+
+export type PreviewRightsResponses = {
+    /**
+     * OK
+     */
+    200: RightsPreview;
+};
+
+export type PreviewRightsResponse = PreviewRightsResponses[keyof PreviewRightsResponses];
+
+export type SetPersonRightsData = {
+    body: RightsInput;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/people/{memberId}/rights';
+};
+
+export type SetPersonRightsErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetPersonRightsError = SetPersonRightsErrors[keyof SetPersonRightsErrors];
+
+export type SetPersonRightsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type DismissRoleAdviceData = {
+    body: AdviceInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/advice';
+};
+
+export type DismissRoleAdviceErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type DismissRoleAdviceError = DismissRoleAdviceErrors[keyof DismissRoleAdviceErrors];
+
+export type DismissRoleAdviceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveRolePresetData = {
+    body: PresetInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/presets';
+};
+
+export type SaveRolePresetErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveRolePresetError = SaveRolePresetErrors[keyof SaveRolePresetErrors];
+
+export type SaveRolePresetResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveRolePresetData = {
+    body?: never;
+    path: {
+        guildId: string;
+        presetId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/presets/{presetId}';
+};
+
+export type RemoveRolePresetErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveRolePresetError = RemoveRolePresetErrors[keyof RemoveRolePresetErrors];
+
+export type RemoveRolePresetResponses = {
     /**
      * No Content
      */

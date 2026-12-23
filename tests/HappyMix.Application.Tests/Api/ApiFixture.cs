@@ -36,6 +36,7 @@ internal sealed class ApiFixture : IAsyncDisposable
 
     public FakeDiscord Discord { get; } = new();
     public FakeAdministration Administration { get; } = new();
+    public Roles.FakeServerRoles Roles { get; } = new();
     public FakeJobs Jobs { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
@@ -76,6 +77,7 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
+            .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
             .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
             .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(new HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice { In = { [Admin] = 70 } }).AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();

@@ -6,6 +6,7 @@ using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Live;
+using HappyMix.Application.Roles;
 using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
 using MediatR;
@@ -18,7 +19,7 @@ public sealed record FavoriteGame(string Name, string? ImageUrl, long Seconds);
 /// <param name="Voice">The channel, when the viewer can see it; otherwise when they were last in voice.</param>
 /// <param name="Favorite">Null too when they chose not to show what they play.</param>
 /// <param name="VoiceSeconds">In the last days that the page tells, like the messages.</param>
-public sealed record ServerMember(ulong UserId, bool Administrator, MemberTier Tier, IReadOnlyList<MemberCardTitle> Titles, MemberCardGame? Game, MemberCardVoice? Voice,
+public sealed record ServerMember(ulong UserId, bool Administrator, MemberTier Tier, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles, MemberCardGame? Game, MemberCardVoice? Voice,
     PresenceState Presence, FavoriteGame? Favorite, long VoiceSeconds, int Messages, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol);
 
 /// <summary>Everyone on the server: regulars first when the server wants that, then who is online, then by name.</summary>
@@ -29,7 +30,7 @@ public sealed record ServerMembers(bool ReadsPresence, int Days, IReadOnlyList<S
 public sealed record GetServerMembersQuery(ulong GuildId, ulong ViewerId, string DefaultTimeZone) : IQuery<ServerMembers>;
 
 internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord discord, IPlayTimelineStore playing, IActivityStore activity,
-    ILeaderboardStore played, IGameStatsStore stats, GameArtwork artwork, IClock clock)
+    ILeaderboardStore played, IGameStatsStore stats, GameArtwork artwork, IDashboardPreferenceStore choices, IClock clock)
     : IQueryHandler<GetServerMembersQuery, ServerMembers>
 {
     private const int Days = 30;
@@ -47,6 +48,9 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
         var last = await activity.LastVoiceAsync(guildId, cancellationToken);
         var presences = await discord.PresencesAsync(guildId, cancellationToken);
         var recent = (await activity.MembersAsync(guildId, clock.UtcNow.AddDays(-Days), cancellationToken)).ToDictionary(total => total.Id);
+        var badges = (await sender.Send(new GetRoleBadgesQuery(guildId), cancellationToken)).Value;
+        var hideRoles = (await choices.ListAsync(guildId, MemberCardHandlers.Key, cancellationToken)).Where(item => MemberCardHandlers.Read(item.Value).Hidden.Contains("roles"))
+            .Select(item => item.Key).ToHashSet();
         ulong[] ids = people.Select(person => person.Id).ToArray();
         var silent = await playing.ListNotSharingAsync();
         var favorites = (await played.GameTimeAsync(ids.Where(id => !silent.Contains(id)).ToArray(), null, cancellationToken))
@@ -57,7 +61,7 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
             ranks[id] = HomeHandlers.Stats((await sender.Send(new GetMyStatsQuery(id), cancellationToken)).Value);
         var members = people.OrderBy(person => presences.Of(person.Id).State == PresenceState.Offline ? 1 : 0).ThenBy(person => person.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(person => new ServerMember(person.Id, presences.Of(person.Id).Administrator, membership.Tier(person.Id),
-                MemberCards.Titles(board, titles[person.Id], person.Id, clock.UtcNow),
+                hideRoles.Contains(person.Id) ? [] : badges.GetValueOrDefault(person.Id) ?? [], MemberCards.Titles(board, titles[person.Id], person.Id, clock.UtcNow),
                 games.GetValueOrDefault(person.Id) is { } game ? new MemberCardGame(game.Game, game.Started) : null,
                 rooms.TryGetValue(person.Id, out string? room) ? new MemberCardVoice(room, null)
                     : last.GetValueOrDefault(person.Id)?.When is { } when ? new MemberCardVoice(null, when) : null,

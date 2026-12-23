@@ -12,6 +12,7 @@ using HappyMix.Application.News;
 using HappyMix.Application.Plan;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Quiet;
+using HappyMix.Application.Roles;
 using HappyMix.Application.Settings;
 using HappyMix.Application.Soundpad;
 using HappyMix.Application.Watch;
@@ -108,6 +109,16 @@ internal static class LiveTopics
         ShowCelebrationCommand item => [new(item.GuildId, "calendar", 1)],
         SaveVacationCommand item => [new(item.GuildId, "calendar", 1)],
         RemoveVacationCommand item => [new(item.GuildId, "calendar", 1)],
+
+        SaveRoleCommand item => [new(item.GuildId, "roles", 1)],
+        DeleteRoleCommand item => [new(item.GuildId, "roles", 1)],
+        MergeRolesCommand item => [new(item.GuildId, "roles", 1)],
+        SetRolePeopleCommand item => [new(item.GuildId, "roles", 1)],
+        SetPersonRolesCommand item => [new(item.GuildId, "roles", 1)],
+        SetPersonRightsCommand item => [new(item.GuildId, "roles", 1)],
+        DismissRoleAdviceCommand item => [new(item.GuildId, "roles", 1)],
+        SaveRolePresetCommand item => [new(item.GuildId, "roles", 1)],
+        RemoveRolePresetCommand item => [new(item.GuildId, "roles", 1)],
 
         CreateGameNewsCommand item => [new(item.GuildId, "news")],
         DeleteGameNewsCommand item => [new(item.GuildId, "news")],

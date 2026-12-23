@@ -10,6 +10,7 @@ using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Roles;
 using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
 using MediatR;
@@ -60,18 +61,19 @@ public sealed record MemberCardGroup(Guid Id, string Name, DateTimeOffset? Image
 /// </summary>
 /// <param name="PictureAt">When they last changed the picture on top; null without one.</param>
 /// <param name="Banner">The address of their Discord banner, when they show that one.</param>
+/// <param name="Roles">Discord roles worth showing, highest first; ones for alerts, groups or channels are left out.</param>
 /// <param name="Groups">Groups the viewer is in too.</param>
 /// <param name="Mine">Set on one's own card, which comes with the hidden parts so that they can be tried out.</param>
 /// <param name="Rules">Set on one's own card too.</param>
 public sealed record MemberCard(ulong UserId, bool Administrator, MemberTier Tier, string? About, string? Color, string? Color2, bool Full, MemberCardPlace? Place,
-    DateTimeOffset? PictureAt, string? Banner, IReadOnlyList<MemberCardTitle> Titles,
+    DateTimeOffset? PictureAt, string? Banner, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles,
     MemberCardFree? Free, MemberCardGame? Game, MemberCardVoice? Voice, IReadOnlyList<MemberCardGroup> Groups, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol,
     MemberCardChoices? Mine, MemberCardRules? Rules);
 
 public static partial class MemberCards
 {
     public const int MaxAbout = 120;
-    public static readonly IReadOnlyList<string> Parts = ["titles", "free", "game", "voice", "groups", "stats"];
+    public static readonly IReadOnlyList<string> Parts = ["roles", "titles", "free", "game", "voice", "groups", "stats"];
     public static readonly IReadOnlyList<string> Colors = ["sky", "mint", "amber", "coral", "pink", "violet"];
 
     internal static bool IsColor(string? color) => color is null || Colors.Contains(color) || Hex().IsMatch(color);
@@ -103,7 +105,7 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
     : IQueryHandler<GetMemberCardQuery, MemberCard?>, ICommandHandler<SaveMemberCardCommand, MemberCardChoices>,
     ICommandHandler<RemoveMemberPictureCommand>
 {
-    private const string Key = "card";
+    internal const string Key = "card";
     private static readonly MemberCardChoices Everything = new([], null, null);
 
     public async Task<Result<MemberCardChoices>> Handle(SaveMemberCardCommand command, CancellationToken cancellationToken)
@@ -150,6 +152,7 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         var card = new MemberCard(userId, member.Administrator, (await sender.Send(new GetMembershipQuery(guildId), cancellationToken)).Value.Tier(userId),
             choices.About, choices.Color, choices.Color2, choices.Full, choices.Place, await pictures.StampAsync(guildId, userId, cancellationToken),
             choices.DiscordBanner ? banner : null,
+            Shows("roles") ? (await sender.Send(new GetRoleBadgesQuery(guildId), cancellationToken)).Value.GetValueOrDefault(userId) ?? [] : [],
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],
             Shows("free") ? await FreeAsync(guildId, userId, defaultZone, cancellationToken) : null,
             game is null ? null : new MemberCardGame(game.Game, game.Started),
@@ -160,12 +163,14 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         return Result.Success<MemberCard?>(card);
     }
 
-    private async Task<MemberCardChoices> ChoicesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken)
+    private async Task<MemberCardChoices> ChoicesAsync(ulong guildId, ulong userId, CancellationToken cancellationToken) =>
+        Read(await store.GetAsync(guildId, userId, Key, cancellationToken));
+
+    internal static MemberCardChoices Read(string? json)
     {
         try
         {
-            return await store.GetAsync(guildId, userId, Key, cancellationToken) is { } json
-                && JsonSerializer.Deserialize<MemberCardChoices>(json) is { Hidden: not null } saved ? saved : Everything;
+            return json is not null && JsonSerializer.Deserialize<MemberCardChoices>(json) is { Hidden: not null } saved ? saved : Everything;
         }
         catch (JsonException)
         {

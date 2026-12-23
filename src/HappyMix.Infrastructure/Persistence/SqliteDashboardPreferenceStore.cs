@@ -15,6 +15,13 @@ internal sealed class SqliteDashboardPreferenceStore(IDbContextFactory<HappyMixD
             .ToListAsync(cancellationToken)).FirstOrDefault();
     }
 
+    public async Task<IReadOnlyDictionary<ulong, string>> ListAsync(ulong guildId, string key, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<ValueRow>($"SELECT UserId, Value FROM DashboardPreferences WHERE GuildId = {Id(guildId)} AND Key = {key}").ToListAsync(cancellationToken))
+            .ToDictionary(row => ulong.Parse(row.UserId, CultureInfo.InvariantCulture), row => row.Value);
+    }
+
     public async Task SaveAsync(ulong guildId, ulong userId, string key, string? value, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
@@ -27,6 +34,8 @@ internal sealed class SqliteDashboardPreferenceStore(IDbContextFactory<HappyMixD
                 ON CONFLICT (GuildId, UserId, Key) DO UPDATE SET Value = excluded.Value
                 """, cancellationToken);
     }
+
+    private sealed record ValueRow(string UserId, string Value);
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
 }
