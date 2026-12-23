@@ -3,7 +3,8 @@ name: Android app
 # Builds an APK for trying the app on a phone. It is signed with Expo's public test key, so don't hand it out as a release.
 on:
   workflow_dispatch:
-  pull_request:
+  push:
+    branches: ["feature/**", "fix/**"]
     paths:
       - src/HappyMix.Mobile/**
       - .github/workflows/android.yml
