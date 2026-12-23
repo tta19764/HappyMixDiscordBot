@@ -73,8 +73,11 @@ test('messages can be chosen and tried', async ({ page }) => {
   const main = page.getByRole('main');
   const moving = main.getByRole('switch', { name: /on the way or with the courier/ });
   const before = await moving.isChecked();
+  // The switch changes at once; reloading before the save is done would cancel it.
+  const saved = page.waitForResponse((answer) => answer.url().endsWith('/parcels/messages') && answer.ok());
   await moving.click();
   await expect(moving).toBeChecked({ checked: !before });
+  await saved;
   await main.getByRole('button', { name: 'Send me a test message' }).click();
   // The phone run may come less than a minute after the desktop one.
   await expect(page.getByText(/^Sent\. Look in|sent less than a minute ago/)).toBeVisible();

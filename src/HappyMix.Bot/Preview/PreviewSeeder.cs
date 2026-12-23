@@ -386,6 +386,14 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                     PreviewSteamMarket.PriceOn(item.Name, item.Price, thisDay.AddDays(-day)), now.AddDays(-day)), stoppingToken);
         }
 
+        // CSFloat's prices by float. The inventory job starts minutes later and asks for one every two seconds, so pages (and
+        // the browser tests) would have none until then.
+        foreach (var due in await inventory.DueFloatPricesAsync(now.AddDays(-1), int.MaxValue, stoppingToken))
+        {
+            decimal? price = PreviewSteamMarket.ListingPrice(due.MarketHashName, due.Wear);
+            await inventory.SaveFloatPriceAsync(due with { Price = price, ListingId = price is null ? null : "1", CheckedAt = now }, stoppingToken);
+        }
+
         // Last, as it's the slow part.
         var activity = services.GetRequiredService<IActivityStore>();
         if ((await activity.MembersAsync(Guild, null, stoppingToken)).Count == 0)
