@@ -2985,4 +2985,47 @@
   <data name="App_Pad_UpNext" xml:space="preserve"><value>Дальше в очереди</value></data>
   <data name="App_Pad_AskedBy" xml:space="preserve"><value>Заказ: {0}</value></data>
   <data name="App_Sound_Now" xml:space="preserve"><value>Сейчас играет</value></data>
+  <data name="App_Card_MovingOff" xml:space="preserve"><value>Движущиеся изображения выключены на этом сервере.</value></data>
+  <data name="App_Card_TooLarge" xml:space="preserve"><value>Это движущееся изображение слишком большое. Здесь можно до {0} МБ.</value></data>
+  <data name="App_Card_StillOnly" xml:space="preserve"><value>Движущиеся изображения здесь выключены, поэтому будет только первый кадр.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>Изображение или GIF до {0} МБ. Без него будут цвета, выбранные ниже.</value></data>
+  <data name="App_Card_Where" xml:space="preserve"><value>Где его видно</value></data>
+  <data name="App_Card_Where_top" xml:space="preserve"><value>Вверху</value></data>
+  <data name="App_Card_Where_full" xml:space="preserve"><value>За всем профилем</value></data>
+  <data name="App_Card_Banner" xml:space="preserve"><value>Мой баннер из Discord</value></data>
+  <data name="App_Card_BannerHint" xml:space="preserve"><value>Сам изменится здесь, когда измените его в Discord</value></data>
+  <data name="App_Card_NoBanner" xml:space="preserve"><value>В вашем профиле Discord нет баннера</value></data>
+  <data name="App_Card_Color2" xml:space="preserve"><value>Второй цвет</value></data>
+  <data name="App_Card_Color2Hint" xml:space="preserve"><value>Первый переходит в него</value></data>
+  <data name="App_Card_ColorNone" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Card_ColorOwn" xml:space="preserve"><value>Любой цвет</value></data>
+  <data name="App_Card_RemovePicture" xml:space="preserve"><value>Убрать изображение</value></data>
+  <data name="App_Card_RemovePictureAsk" xml:space="preserve"><value>Убрать изображение, которое выбрал участник {0}?</value></data>
+  <data name="App_Card_RemovePictureHint" xml:space="preserve"><value>Оно исчезнет из профиля и мини-профиля. Можно будет выбрать другое.</value></data>
+  <data name="App_Card_PictureRemoved" xml:space="preserve"><value>Изображение убрано</value></data>
+  <data name="App_Look_font_mono" xml:space="preserve"><value>Печатная машинка</value></data>
+  <data name="App_Look_font_serif" xml:space="preserve"><value>Книга</value></data>
+  <data name="App_Look_font_hand" xml:space="preserve"><value>От руки</value></data>
+  <data name="App_Look_font_caps" xml:space="preserve"><value>Малые прописные</value></data>
+  <data name="App_Look_font_slant" xml:space="preserve"><value>Наклонный</value></data>
+  <data name="App_Look_font_wide" xml:space="preserve"><value>Широкий</value></data>
+  <data name="App_Look_plate_aurora" xml:space="preserve"><value>Полярное сияние</value></data>
+  <data name="App_Look_plate_ember" xml:space="preserve"><value>Жар</value></data>
+  <data name="App_Look_plate_tide" xml:space="preserve"><value>Прилив</value></data>
+  <data name="App_Look_plate_gold" xml:space="preserve"><value>Золото</value></data>
+  <data name="App_Look_plate_night" xml:space="preserve"><value>Ночное небо</value></data>
+  <data name="App_Look_plate_neon" xml:space="preserve"><value>Неон</value></data>
+  <data name="App_Looks_Kind_font" xml:space="preserve"><value>Шрифты имени</value></data>
+  <data name="App_Looks_Kind_font_Hint" xml:space="preserve"><value>Как написано ваше имя; сочетается с любым стилем</value></data>
+  <data name="App_Looks_Kind_plate" xml:space="preserve"><value>Таблички</value></data>
+  <data name="App_Looks_Kind_plate_Hint" xml:space="preserve"><value>Движущийся фон за вашим именем</value></data>
+  <data name="App_Cfg_coins_lookFont" xml:space="preserve"><value>Цена шрифта имени</value></data>
+  <data name="App_Cfg_coins_lookFont_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_coins_lookPlate" xml:space="preserve"><value>Цена таблички</value></data>
+  <data name="App_Cfg_coins_lookPlate_Hint" xml:space="preserve"><value>За неделю.</value></data>
+  <data name="App_Cfg_members_movingPictures" xml:space="preserve"><value>GIF в профилях</value></data>
+  <data name="App_Cfg_members_movingPictures_Hint" xml:space="preserve"><value>Участники могут поставить движущееся изображение в профиль. Уже добавленные останутся.</value></data>
+  <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Самый большой GIF</value></data>
+  <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Большие долго загружаются на телефоне.</value></data>
+  <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>МБ</value></data>
 </root>

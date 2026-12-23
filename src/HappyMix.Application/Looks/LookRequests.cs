@@ -27,6 +27,10 @@ public static class LookCatalog
         new("badge-heart", LookKind.Badge), new("badge-gem", LookKind.Badge), new("badge-moon", LookKind.Badge), new("badge-skull", LookKind.Badge),
         new("badge-paw", LookKind.Badge), new("badge-clover", LookKind.Badge),
         new("name-sunset", LookKind.Name), new("name-ocean", LookKind.Name), new("name-orchid", LookKind.Name), new("name-meadow", LookKind.Name), new("name-shine", LookKind.Name),
+        new("font-mono", LookKind.Font), new("font-serif", LookKind.Font), new("font-hand", LookKind.Font), new("font-caps", LookKind.Font),
+        new("font-slant", LookKind.Font), new("font-wide", LookKind.Font),
+        new("plate-aurora", LookKind.Plate), new("plate-ember", LookKind.Plate), new("plate-tide", LookKind.Plate), new("plate-gold", LookKind.Plate),
+        new("plate-night", LookKind.Plate), new("plate-neon", LookKind.Plate),
         new("effect-snow", LookKind.Effect), new("effect-stars", LookKind.Effect), new("effect-embers", LookKind.Effect), new("effect-grid", LookKind.Effect),
         new("effect-waves", LookKind.Effect),
         new("badge-mic", LookKind.Badge, false, LookFeat.VoiceTitles, 1), new("badge-chat", LookKind.Badge, false, LookFeat.MessagesTitles, 1),
@@ -53,6 +57,8 @@ public static class LookRules
     {
         { Kind: LookKind.Badge } => settings.BadgePrice,
         { Kind: LookKind.Name } => settings.NamePrice,
+        { Kind: LookKind.Font } => settings.FontPrice,
+        { Kind: LookKind.Plate } => settings.PlatePrice,
         { Kind: LookKind.Effect } => settings.EffectPrice,
         { Moving: true } => settings.MovingFramePrice,
         _ => settings.FramePrice

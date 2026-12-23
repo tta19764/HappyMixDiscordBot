@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Tabs } from '@/admin/parts';
 import type { HomeYours, MemberCard, MemberProfilePage, MyProfile, ProfileRanking } from '@/api/generated';
-import { saveMyStatsSharing } from '@/api/generated';
+import { removeMemberPicture, saveMyStatsSharing } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { Avatar, colorOf } from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
@@ -21,9 +21,10 @@ import { PersonName } from '@/looks/PersonName';
 import { Loaded, useChange } from '@/plan/parts';
 import { boardIcons, useScore } from '@/server/ranking';
 import { useServer } from '@/shell/ServerContext';
+import { Backdrop, overPicture } from './Backdrop';
 import { BirthdayBlock } from './Birthday';
 import { Badges, NowLines } from './CardView';
-import { cardPicture, colorClass, has, parts } from './card';
+import { has, parts } from './card';
 import { MyAccounts } from './MyAccounts';
 import { MyActivity } from './MyActivity';
 import { MyWatchlist } from './MyWatchlist';
@@ -101,20 +102,12 @@ function Head({ card }: { card: MemberCard }) {
   const t = useText();
   const { server, person, format } = useServer();
   const { name, avatarUrl } = person(card.userId);
-  const picture = cardPicture(server.id, card);
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
     <Card className="page-in mb-5 overflow-hidden">
       <Dressed id={card.userId}>
-        <div
-          className={cn(
-            colorClass[card.color ?? ''] ?? colorOf(card.userId),
-            picture ? 'aspect-3/1 max-h-64 w-full' : 'h-20 md:h-28',
-          )}
-        >
-          {picture && <img src={picture} alt="" className="size-full object-cover" />}
-        </div>
-        <div className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-4 md:px-6 md:pb-5">
+        <Backdrop card={card} plain="h-20 md:h-28" tall="aspect-3/1 max-h-64 w-full" />
+        <div style={overPicture(card)} className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-4 md:px-6 md:pb-5">
           <Avatar
             id={card.userId}
             name={name}
@@ -140,6 +133,7 @@ function Head({ card }: { card: MemberCard }) {
                 {t('Prof_Edit')}
               </Button>
             )}
+            {server.administrator && !card.mine && (card.pictureAt || card.banner) && <RemovePicture card={card} />}
             {server.administrator && (
               <LinkButton
                 href={`/app/servers/${server.id}/settings/members/${card.userId}`}
@@ -154,6 +148,41 @@ function Head({ card }: { card: MemberCard }) {
         </div>
       </Dressed>
     </Card>
+  );
+}
+
+/** An administrator takes away a picture that doesn't belong here. */
+function RemovePicture({ card }: { card: MemberCard }) {
+  const t = useText();
+  const { server, person } = useServer();
+  const [open, setOpen] = useState(false);
+  const remove = useChange({
+    send: () => removeMemberPicture({ path: { guildId: server.id, memberId: card.userId }, throwOnError: true }),
+    done: 'Card_PictureRemoved',
+    after: () => setOpen(false),
+    refresh: [['cards']],
+  });
+  return (
+    <>
+      <Button
+        aria-label={t('Card_RemovePicture')}
+        title={t('Card_RemovePicture')}
+        onClick={() => setOpen(true)}
+        className="px-3"
+      >
+        <Icon name="picture" />
+      </Button>
+      <Confirm
+        open={open}
+        close={() => setOpen(false)}
+        title={t('Card_RemovePictureAsk', person(card.userId).name)}
+        action={t('Card_RemovePicture')}
+        busy={remove.isPending}
+        onConfirm={() => remove.mutate()}
+      >
+        <p>{t('Card_RemovePictureHint')}</p>
+      </Confirm>
+    </>
   );
 }
 

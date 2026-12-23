@@ -111,6 +111,8 @@ internal static class ServerSettings
         Toggle("members.regularsFirst", saved => saved.Members.RegularsFirst, (saved, on) => saved with { Members = saved.Members with { RegularsFirst = on } }),
         Amount("members.birthdayHour", 0, 23, "hour", saved => saved.Rules.BirthdayHour, (saved, value) => saved with { Rules = saved.Rules with { BirthdayHour = value } }),
         Amount("members.linkedAccounts", 1, 20, "accounts", saved => saved.Rules.LinkedAccounts, (saved, value) => saved with { Rules = saved.Rules with { LinkedAccounts = value } }),
+        Toggle("members.movingPictures", saved => saved.Looks.MovingPictures, (saved, on) => saved with { Looks = saved.Looks with { MovingPictures = on } }),
+        Amount("members.pictureSize", 1, LookSettings.MaxPictureMegabytes, "megabytes", saved => saved.Looks.PictureMegabytes, (saved, value) => saved with { Looks = saved.Looks with { PictureMegabytes = value } }, "members.movingPictures"),
 
         Amount("leaderboard.weekMatches", 1, 100, "matches", saved => saved.Rules.WeekMatches, (saved, value) => saved with { Rules = saved.Rules with { WeekMatches = value } }),
         Amount("leaderboard.allTimeMatches", 1, 1000, "matches", saved => saved.Rules.AllTimeMatches, (saved, value) => saved with { Rules = saved.Rules with { AllTimeMatches = value } }),
@@ -138,6 +140,8 @@ internal static class ServerSettings
         Toggle("coins.looksFree", saved => saved.Looks.AdminsFree, (saved, on) => saved with { Looks = saved.Looks with { AdminsFree = on } }, "coins.looks"),
         Amount("coins.lookBadge", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.BadgePrice, (saved, value) => saved with { Looks = saved.Looks with { BadgePrice = value } }, "coins.looks"),
         Amount("coins.lookName", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.NamePrice, (saved, value) => saved with { Looks = saved.Looks with { NamePrice = value } }, "coins.looks"),
+        Amount("coins.lookFont", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.FontPrice, (saved, value) => saved with { Looks = saved.Looks with { FontPrice = value } }, "coins.looks"),
+        Amount("coins.lookPlate", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.PlatePrice, (saved, value) => saved with { Looks = saved.Looks with { PlatePrice = value } }, "coins.looks"),
         Amount("coins.lookFrame", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.FramePrice, (saved, value) => saved with { Looks = saved.Looks with { FramePrice = value } }, "coins.looks"),
         Amount("coins.lookMoving", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.MovingFramePrice, (saved, value) => saved with { Looks = saved.Looks with { MovingFramePrice = value } }, "coins.looks"),
         Amount("coins.lookEffect", 0, CoinRules.MaxPrice, "coins", saved => saved.Looks.EffectPrice, (saved, value) => saved with { Looks = saved.Looks with { EffectPrice = value } }, "coins.looks"),

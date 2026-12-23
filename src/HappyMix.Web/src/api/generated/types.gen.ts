@@ -1529,7 +1529,7 @@ export type LookInput = {
     lookId: string;
 };
 
-export type LookKind = 'frame' | 'badge' | 'name' | 'effect';
+export type LookKind = 'frame' | 'badge' | 'name' | 'font' | 'plate' | 'effect';
 
 export type LookOnSale = {
     id: string;
@@ -1641,7 +1641,11 @@ export type MemberCard = {
     tier: MemberTier;
     about: null | string;
     color: null | string;
+    color2: null | string;
+    full: boolean;
+    place: null | MemberCardPlace;
     pictureAt: null | string;
+    banner: null | string;
     titles: Array<MemberCardTitle>;
     free: null | MemberCardFree;
     game: null | MemberCardGame;
@@ -1651,12 +1655,17 @@ export type MemberCard = {
     cs2: null | HomeCs2;
     lol: null | HomeLol;
     mine: null | MemberCardChoices;
+    rules: null | MemberCardRules;
 };
 
 export type MemberCardChoices = {
     hidden: Array<string>;
     about: null | string;
     color: null | string;
+    color2?: null | string;
+    full?: boolean;
+    discordBanner?: boolean;
+    place?: null | MemberCardPlace;
 };
 
 export type MemberCardFree = {
@@ -1680,6 +1689,22 @@ export type MemberCardInput = {
     hidden: Array<string>;
     about: null | string;
     color: null | string;
+    color2?: null | string;
+    full?: boolean;
+    discordBanner?: boolean;
+    place?: null | MemberCardPlace;
+};
+
+export type MemberCardPlace = {
+    x: number;
+    y: number;
+    zoom: number;
+};
+
+export type MemberCardRules = {
+    movingPictures: boolean;
+    megabytes: number;
+    discordBanner: null | string;
 };
 
 export type MemberCardTitle = {
@@ -3179,6 +3204,8 @@ export type WornLooks = {
     frame: null | string;
     badge: null | string;
     name: null | string;
+    font: null | string;
+    plate: null | string;
     effect: null | string;
 };
 
@@ -7988,6 +8015,40 @@ export type RemoveMyCardPictureErrors = {
 export type RemoveMyCardPictureError = RemoveMyCardPictureErrors[keyof RemoveMyCardPictureErrors];
 
 export type RemoveMyCardPictureResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveMemberPictureData = {
+    body?: never;
+    path: {
+        guildId: string;
+        memberId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/members/{memberId}/card/picture';
+};
+
+export type RemoveMemberPictureErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMemberPictureError = RemoveMemberPictureErrors[keyof RemoveMemberPictureErrors];
+
+export type RemoveMemberPictureResponses = {
     /**
      * No Content
      */

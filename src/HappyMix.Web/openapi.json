@@ -9970,6 +9970,72 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/members/{memberId}/card/picture": {
+      "delete": {
+        "tags": [
+          "MemberCard"
+        ],
+        "operationId": "removeMemberPicture",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/settings/members": {
       "get": {
         "tags": [
@@ -22518,6 +22584,8 @@
           "frame",
           "badge",
           "name",
+          "font",
+          "plate",
           "effect"
         ]
       },
@@ -22998,7 +23066,11 @@
           "tier",
           "about",
           "color",
+          "color2",
+          "full",
+          "place",
           "pictureAt",
+          "banner",
           "titles",
           "free",
           "game",
@@ -23007,7 +23079,8 @@
           "dota",
           "cs2",
           "lol",
-          "mine"
+          "mine",
+          "rules"
         ],
         "type": "object",
         "properties": {
@@ -23033,12 +23106,37 @@
               "string"
             ]
           },
+          "color2": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "full": {
+            "type": "boolean"
+          },
+          "place": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardPlace"
+              }
+            ]
+          },
           "pictureAt": {
             "type": [
               "null",
               "string"
             ],
             "format": "date-time"
+          },
+          "banner": {
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "titles": {
             "type": "array",
@@ -23121,6 +23219,16 @@
                 "$ref": "#/components/schemas/MemberCardChoices"
               }
             ]
+          },
+          "rules": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardRules"
+              }
+            ]
           }
         }
       },
@@ -23148,6 +23256,30 @@
             "type": [
               "null",
               "string"
+            ]
+          },
+          "color2": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "full": {
+            "type": "boolean",
+            "default": false
+          },
+          "discordBanner": {
+            "type": "boolean",
+            "default": false
+          },
+          "place": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardPlace"
+              }
             ]
           }
         }
@@ -23236,6 +23368,75 @@
             ]
           },
           "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "color2": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "full": {
+            "type": "boolean",
+            "default": false
+          },
+          "discordBanner": {
+            "type": "boolean",
+            "default": false
+          },
+          "place": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardPlace"
+              }
+            ]
+          }
+        }
+      },
+      "MemberCardPlace": {
+        "required": [
+          "x",
+          "y",
+          "zoom"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "zoom": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "MemberCardRules": {
+        "required": [
+          "movingPictures",
+          "megabytes",
+          "discordBanner"
+        ],
+        "type": "object",
+        "properties": {
+          "movingPictures": {
+            "type": "boolean"
+          },
+          "megabytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "discordBanner": {
             "type": [
               "null",
               "string"
@@ -29835,6 +30036,8 @@
           "frame",
           "badge",
           "name",
+          "font",
+          "plate",
           "effect"
         ],
         "type": "object",
@@ -29852,6 +30055,18 @@
             ]
           },
           "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "font": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "plate": {
             "type": [
               "null",
               "string"

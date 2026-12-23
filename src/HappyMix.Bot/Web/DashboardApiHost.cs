@@ -59,6 +59,9 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     private static readonly TimeSpan MemberLifetime = TimeSpan.FromSeconds(15);
     private readonly ConcurrentDictionary<(ulong Guild, ulong User), (DateTimeOffset Until, Lazy<Task<IGuildUser?>> Member)> members = new();
 
+    private static readonly TimeSpan BannerLifetime = TimeSpan.FromMinutes(30);
+    private readonly ConcurrentDictionary<ulong, (DateTimeOffset Until, string? Url)> banners = new();
+
     public async Task<IReadOnlyList<DashboardMember>> ListServersAsync(ulong userId, CancellationToken cancellationToken = default)
     {
         var found = await Task.WhenAll(discord.Guilds.Select(guild => FindMemberAsync(guild.Id, userId, false, cancellationToken)));
@@ -77,6 +80,24 @@ internal sealed class DashboardDiscord(DiscordSocketClient discord, IMemberDirec
     public async Task<IReadOnlyDictionary<ulong, DashboardPerson>> PeopleAsync(ulong guildId, CancellationToken cancellationToken = default) =>
         (await directory.GetMembersAsync(guildId, cancellationToken)).Members.ToDictionary(entry => entry.Key, entry => new DashboardPerson(entry.Key,
             entry.Value.DisplayName, entry.Value.AvatarUrl, entry.Value.InServer, entry.Value.IsBot));
+
+    public async Task<string?> BannerAsync(ulong userId, CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        if (banners.TryGetValue(userId, out var known) && known.Until > now)
+            return known.Url;
+        string? url = null;
+        try
+        {
+            url = (await discord.Rest.GetUserAsync(userId, new RequestOptions { CancelToken = cancellationToken }))?.GetBannerUrl(size: 1024);
+        }
+        catch (Exception error) when (error is Discord.Net.HttpException or HttpRequestException or TimeoutException)
+        {
+            // The card shows its color, and a later look asks again.
+        }
+        banners[userId] = (now + BannerLifetime, url);
+        return url;
+    }
 
     public async Task<IReadOnlyCollection<ulong>> RankedPeopleAsync(ulong guildId, CancellationToken cancellationToken = default) =>
         (await directory.GetMembersAsync(guildId, cancellationToken)).Members.Values

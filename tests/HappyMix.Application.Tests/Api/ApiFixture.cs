@@ -119,6 +119,9 @@ internal sealed class ApiFixture : IAsyncDisposable
     {
         private static readonly DashboardServerInfo Info = new(Server, "Test server", null, 4);
         public List<(ulong User, bool Fresh)> Lookups { get; } = [];
+        public Dictionary<ulong, string> Banners { get; } = [];
+
+        public Task<string?> BannerAsync(ulong userId, CancellationToken cancellationToken = default) => Task.FromResult(Banners.GetValueOrDefault(userId));
         public List<Guid> RefreshedPolls { get; } = [];
 
         public Task<DashboardMember?> FindMemberAsync(ulong guildId, ulong userId, bool fresh = false, CancellationToken cancellationToken = default)

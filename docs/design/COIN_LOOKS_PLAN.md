@@ -11,6 +11,8 @@ Members rent decorations for their picture, name and mini profile with the coins
 | Frame | A border around the picture, still or moving | Everywhere a picture shows | 8: 4 still, 4 moving (glow, spinning gradient, pixel fire, orbit) |
 | Badge | A small icon beside the name, moves once when pointed at | Members, Leaderboard, mini profile, profile | 10 |
 | Name style | A two-color name, or a slow shine | Members, Leaderboard, mini profile, profile | 5 |
+| Name font | Typewriter, book, handwritten, small capitals, slanted, wide; from fonts the device already has | Everywhere a name shows | 6 |
+| Nameplate | A moving background behind the name | Everywhere a name shows | 6 |
 | Card effect | A quiet moving background | Mini profile and profile only | 5: snow, stars, embers, grid, waves |
 
 One of each kind is worn at a time. All are drawn in code, in the style of our own icons, so they need no files and follow the color theme.
@@ -19,7 +21,7 @@ One of each kind is worn at a time. All are drawn in code, in the style of our o
 
 - A new tab **Looks** on the Coins page: a live preview of your own card on top, the looks below as bordered tiles with a price. Pressing one tries it on for free; **Rent** pays.
 - Paid by the week. It renews on its own unless you turn that off; with too few coins it ends and a notice tells you. Stopping keeps it until the paid time ends.
-- Suggested prices a week: badge 40, name style 60, still frame 60, card effect 100, moving frame 120. An active member earns about 50 coins a day with the usual settings (2 hours in voice and 30 messages).
+- Suggested prices a week: badge 40, name style 60, name font 60, still frame 60, card effect 100, nameplate 100, moving frame 120. An active member earns about 50 coins a day with the usual settings (2 hours in voice and 30 messages).
 - What you rent stays on that server, like the coins.
 
 ## Earned looks
@@ -38,7 +40,19 @@ Ten more looks can't be rented, only earned, and then stay for good. They aren't
 
 The Looks tab shows how far you are. Everything counts from when the bot began counting. The job that charges for looks also gives the earned ones, with a notice. Administrators change each goal or turn a look off in Settings > Coins.
 
+## Free for everyone
+
+In "My mini profile", for the mini profile and the profile alike:
+
+- A picture or a GIF, with the part of it that shows. The file is kept as it is and the browser shows the chosen part, so a GIF keeps moving.
+- Or the banner of one's Discord profile. The bot asks Discord for it at most every 30 minutes for each person.
+- On top only, or behind everything; there the words get a tint under them.
+- Two colors that blend, from the ready ones or any other.
+- A picture that moves on Discord moves here too.
+
 ## For administrators
+
+In Settings > Members: whether profiles may have GIFs, and the largest one (1 to 16 MB, usually 8). On someone's profile: take their picture or banner away.
 
 In Settings > Coins, under a heading **Looks**:
 

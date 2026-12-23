@@ -1,4 +1,5 @@
 using HappyMix.Application.Abstractions.Groups;
+using HappyMix.Application.Abstractions.Looks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,13 +13,16 @@ internal static class Pictures
     /// <summary>Pictures of whole maps have small writing on them.</summary>
     public const int MaxMapBytes = 4 * 1024 * 1024;
 
-    /// <summary>The body as a picture; null when it isn't PNG, JPEG or WebP.</summary>
-    public static async Task<GroupImage?> ReadAsync(HttpRequest request, DateTimeOffset now, CancellationToken cancellationToken)
+    /// <summary>The most a server can allow for a moving picture.</summary>
+    public const int MaxMovingBytes = LookSettings.MaxPictureMegabytes * 1024 * 1024;
+
+    /// <summary>The body as a picture; null when it isn't PNG, JPEG or WebP, or a GIF where those are allowed.</summary>
+    public static async Task<GroupImage?> ReadAsync(HttpRequest request, DateTimeOffset now, CancellationToken cancellationToken, bool gif = false)
     {
         using var buffer = new MemoryStream();
         await request.Body.CopyToAsync(buffer, cancellationToken);
         byte[] data = buffer.ToArray();
-        return TypeOf(data) is { } type ? new GroupImage(type, data, now) : null;
+        return (TypeOf(data) ?? (gif && IsGif(data) ? "image/gif" : null)) is { } type ? new GroupImage(type, data, now) : null;
     }
 
     /// <summary>The address on the site changes with the picture, so browsers can keep it long.</summary>
@@ -31,6 +35,12 @@ internal static class Pictures
         });
         return new FileContentResult(picture.Data, picture.ContentType);
     }
+
+    /// <summary>A GIF or a WebP with several pictures.</summary>
+    public static bool Moves(ReadOnlySpan<byte> data) =>
+        IsGif(data) || (data.Length > 20 && data[8..16].SequenceEqual("WEBPVP8X"u8) && (data[20] & 0x02) != 0);
+
+    private static bool IsGif(ReadOnlySpan<byte> data) => data.StartsWith("GIF8"u8);
 
     private static string? TypeOf(ReadOnlySpan<byte> data) =>
         data.StartsWith(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }) ? "image/png"

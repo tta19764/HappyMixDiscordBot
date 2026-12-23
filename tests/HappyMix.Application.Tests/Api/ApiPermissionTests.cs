@@ -92,6 +92,7 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, "me/accounts/1", null, false),
         (HttpMethod.Put, "card/picture", null, false),
         (HttpMethod.Delete, "card/picture", null, false),
+        (HttpMethod.Delete, "members/1/card/picture", null, true),
         (HttpMethod.Put, "card", new { hidden = new[] { "voice" } }, false),
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),

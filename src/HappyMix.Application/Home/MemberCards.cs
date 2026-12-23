@@ -1,10 +1,12 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Groups;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Live;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Guilds;
@@ -16,8 +18,26 @@ namespace HappyMix.Application.Home;
 
 /// <summary>What a member decided about their own card.</summary>
 /// <param name="Hidden">Parts nobody else sees, from <see cref="MemberCards.Parts"/>.</param>
-/// <param name="Color">From <see cref="MemberCards.Colors"/>; null for the one picked by itself.</param>
-public sealed record MemberCardChoices(IReadOnlyList<string> Hidden, string? About, string? Color);
+/// <param name="Color">From <see cref="MemberCards.Colors"/> or like #a1b2c3; null for the one picked by itself.</param>
+/// <param name="Color2">The color it blends into, written the same way.</param>
+/// <param name="Full">The picture is behind the whole card instead of only on top.</param>
+/// <param name="DiscordBanner">Shows the banner of their Discord profile instead of a picture of their own.</param>
+/// <param name="Place">Which part of their own picture shows; null for the middle.</param>
+public sealed record MemberCardChoices(IReadOnlyList<string> Hidden, string? About, string? Color, string? Color2 = null, bool Full = false, bool DiscordBanner = false,
+    MemberCardPlace? Place = null);
+
+/// <param name="X">0 for the left side of the picture, 1 for the right.</param>
+/// <param name="Y">0 for the top, 1 for the bottom.</param>
+/// <param name="Zoom">1 fills the place.</param>
+public sealed record MemberCardPlace(double X, double Y, double Zoom)
+{
+    internal bool Valid => X is >= 0 and <= 1 && Y is >= 0 and <= 1 && Zoom is >= 1 and <= 3;
+}
+
+/// <summary>What one may put on one's own card here.</summary>
+/// <param name="Megabytes">The largest moving picture.</param>
+/// <param name="DiscordBanner">The banner of one's Discord profile; null without one.</param>
+public sealed record MemberCardRules(bool MovingPictures, int Megabytes, string? DiscordBanner);
 
 /// <summary>A weekly title (how often, the last week) or an all-time lead held now.</summary>
 public sealed record MemberCardTitle(LeaderboardKind Kind, bool AllTime, int Times);
@@ -39,17 +59,25 @@ public sealed record MemberCardGroup(Guid Id, string Name, DateTimeOffset? Image
 /// The small window about a member. A part is null or empty when there is nothing to show or the member hid it.
 /// </summary>
 /// <param name="PictureAt">When they last changed the picture on top; null without one.</param>
+/// <param name="Banner">The address of their Discord banner, when they show that one.</param>
 /// <param name="Groups">Groups the viewer is in too.</param>
 /// <param name="Mine">Set on one's own card, which comes with the hidden parts so that they can be tried out.</param>
-public sealed record MemberCard(ulong UserId, bool Administrator, MemberTier Tier, string? About, string? Color, DateTimeOffset? PictureAt, IReadOnlyList<MemberCardTitle> Titles,
+/// <param name="Rules">Set on one's own card too.</param>
+public sealed record MemberCard(ulong UserId, bool Administrator, MemberTier Tier, string? About, string? Color, string? Color2, bool Full, MemberCardPlace? Place,
+    DateTimeOffset? PictureAt, string? Banner, IReadOnlyList<MemberCardTitle> Titles,
     MemberCardFree? Free, MemberCardGame? Game, MemberCardVoice? Voice, IReadOnlyList<MemberCardGroup> Groups, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol,
-    MemberCardChoices? Mine);
+    MemberCardChoices? Mine, MemberCardRules? Rules);
 
-public static class MemberCards
+public static partial class MemberCards
 {
     public const int MaxAbout = 120;
     public static readonly IReadOnlyList<string> Parts = ["titles", "free", "game", "voice", "groups", "stats"];
     public static readonly IReadOnlyList<string> Colors = ["sky", "mint", "amber", "coral", "pink", "violet"];
+
+    internal static bool IsColor(string? color) => color is null || Colors.Contains(color) || Hex().IsMatch(color);
+
+    [GeneratedRegex("^#[0-9a-f]{6}$")]
+    private static partial Regex Hex();
 
     /// <summary>All-time leads first, then weekly titles won in the last two weeks.</summary>
     internal static IReadOnlyList<MemberCardTitle> Titles(Leaderboard board, IEnumerable<MemberTitle> titles, ulong userId, DateTimeOffset now)
@@ -67,23 +95,40 @@ public sealed record GetMemberCardQuery(ulong GuildId, ulong UserId, ulong Viewe
 
 public sealed record SaveMemberCardCommand(ulong GuildId, ulong UserId, MemberCardChoices Choices) : ICommand<MemberCardChoices>;
 
+/// <summary>For an administrator: takes away someone's picture or banner, and leaves the rest of their card.</summary>
+public sealed record RemoveMemberPictureCommand(ulong GuildId, ulong UserId) : ICommand;
+
 internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord discord, IDashboardPreferenceStore store, IPlayTimelineStore playing,
-    IActivityStore activity, IGuildGroupStore groupStore, IAccountLinkStore accountLinks, IGroupImageStore images, ICardPictureStore pictures, IClock clock)
-    : IQueryHandler<GetMemberCardQuery, MemberCard?>, ICommandHandler<SaveMemberCardCommand, MemberCardChoices>
+    IActivityStore activity, IGuildGroupStore groupStore, IAccountLinkStore accountLinks, IGroupImageStore images, ICardPictureStore pictures, ILookStore looks, IClock clock)
+    : IQueryHandler<GetMemberCardQuery, MemberCard?>, ICommandHandler<SaveMemberCardCommand, MemberCardChoices>,
+    ICommandHandler<RemoveMemberPictureCommand>
 {
     private const string Key = "card";
     private static readonly MemberCardChoices Everything = new([], null, null);
 
     public async Task<Result<MemberCardChoices>> Handle(SaveMemberCardCommand command, CancellationToken cancellationToken)
     {
-        var (hidden, about, color) = command.Choices;
-        about = about is null ? null : string.Join(' ', about.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-        if (!hidden.All(MemberCards.Parts.Contains) || (color is not null && !MemberCards.Colors.Contains(color)) || about?.Length > MemberCards.MaxAbout)
+        var choices = command.Choices;
+        string? about = choices.About is { } text ? string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)) : null;
+        if (!choices.Hidden.All(MemberCards.Parts.Contains) || !MemberCards.IsColor(choices.Color) || !MemberCards.IsColor(choices.Color2)
+            || about?.Length > MemberCards.MaxAbout || choices.Place is { Valid: false })
             return Result.Failure<MemberCardChoices>(new ErrorDescriptor("Card.Invalid", "Card_Invalid"));
-        var saved = new MemberCardChoices(hidden.Distinct().ToArray(), about is "" ? null : about, color);
-        bool plain = saved is { Hidden.Count: 0, About: null, Color: null };
-        await store.SaveAsync(command.GuildId, command.UserId, Key, plain ? null : JsonSerializer.Serialize(saved), cancellationToken);
-        return saved;
+        return await SaveAsync(command.GuildId, command.UserId, choices with { Hidden = choices.Hidden.Distinct().ToArray(), About = about is "" ? null : about }, cancellationToken);
+    }
+
+    public async Task<Result> Handle(RemoveMemberPictureCommand command, CancellationToken cancellationToken)
+    {
+        await pictures.SetAsync(command.GuildId, command.UserId, null, cancellationToken);
+        var choices = await ChoicesAsync(command.GuildId, command.UserId, cancellationToken);
+        await SaveAsync(command.GuildId, command.UserId, choices with { DiscordBanner = false, Full = false, Place = null }, cancellationToken);
+        return Result.Success();
+    }
+
+    private async Task<MemberCardChoices> SaveAsync(ulong guildId, ulong userId, MemberCardChoices choices, CancellationToken cancellationToken)
+    {
+        bool plain = choices is { Hidden.Count: 0, About: null, Color: null, Color2: null, Full: false, DiscordBanner: false, Place: null };
+        await store.SaveAsync(guildId, userId, Key, plain ? null : JsonSerializer.Serialize(choices), cancellationToken);
+        return choices;
     }
 
     public async Task<Result<MemberCard?>> Handle(GetMemberCardQuery query, CancellationToken cancellationToken)
@@ -99,14 +144,19 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         var (dota, cs2, lol) = Shows("stats") ? HomeHandlers.Stats((await sender.Send(new GetMyStatsQuery(userId), cancellationToken)).Value) : default;
         // Nothing comes back for someone who chose not to show what they play.
         var game = Shows("game") ? await playing.GetNowAsync(userId) : null;
+        // Asked only when it can show: each question goes to Discord.
+        string? banner = mine || choices.DiscordBanner ? await discord.BannerAsync(userId, cancellationToken) : null;
+        var settings = mine ? await looks.GetSettingsAsync(guildId, cancellationToken) : null;
         var card = new MemberCard(userId, member.Administrator, (await sender.Send(new GetMembershipQuery(guildId), cancellationToken)).Value.Tier(userId),
-            choices.About, choices.Color, await pictures.StampAsync(guildId, userId, cancellationToken),
+            choices.About, choices.Color, choices.Color2, choices.Full, choices.Place, await pictures.StampAsync(guildId, userId, cancellationToken),
+            choices.DiscordBanner ? banner : null,
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],
             Shows("free") ? await FreeAsync(guildId, userId, defaultZone, cancellationToken) : null,
             game is null ? null : new MemberCardGame(game.Game, game.Started),
             Shows("voice") ? await VoiceAsync(guildId, userId, viewerId, cancellationToken) : null,
             Shows("groups") ? await GroupsAsync(guildId, userId, viewerId, cancellationToken) : [],
-            dota, cs2, lol, mine ? choices : null);
+            dota, cs2, lol, mine ? choices : null,
+            settings is null ? null : new MemberCardRules(settings.MovingPictures, settings.PictureMegabytes, banner));
         return Result.Success<MemberCard?>(card);
     }
 

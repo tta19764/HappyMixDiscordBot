@@ -2985,4 +2985,47 @@
   <data name="App_Pad_UpNext" xml:space="preserve"><value>Up next</value></data>
   <data name="App_Pad_AskedBy" xml:space="preserve"><value>Asked by {0}</value></data>
   <data name="App_Sound_Now" xml:space="preserve"><value>Playing now</value></data>
+  <data name="App_Card_MovingOff" xml:space="preserve"><value>Moving pictures are turned off on this server.</value></data>
+  <data name="App_Card_TooLarge" xml:space="preserve"><value>This moving picture is too large. The limit here is {0} MB.</value></data>
+  <data name="App_Card_StillOnly" xml:space="preserve"><value>Moving pictures are turned off here, so only the first frame is used.</value></data>
+  <data name="App_Card_MovingHint" xml:space="preserve"><value>A picture or a GIF up to {0} MB. Without one, the colors below are used.</value></data>
+  <data name="App_Card_Where" xml:space="preserve"><value>Where it shows</value></data>
+  <data name="App_Card_Where_top" xml:space="preserve"><value>On top</value></data>
+  <data name="App_Card_Where_full" xml:space="preserve"><value>Behind everything</value></data>
+  <data name="App_Card_Banner" xml:space="preserve"><value>Use my Discord banner</value></data>
+  <data name="App_Card_BannerHint" xml:space="preserve"><value>Changes here by itself when you change it in Discord</value></data>
+  <data name="App_Card_NoBanner" xml:space="preserve"><value>Your Discord profile has no banner</value></data>
+  <data name="App_Card_Color2" xml:space="preserve"><value>Second color</value></data>
+  <data name="App_Card_Color2Hint" xml:space="preserve"><value>The first one blends into it</value></data>
+  <data name="App_Card_ColorNone" xml:space="preserve"><value>None</value></data>
+  <data name="App_Card_ColorOwn" xml:space="preserve"><value>Any color</value></data>
+  <data name="App_Card_RemovePicture" xml:space="preserve"><value>Remove their picture</value></data>
+  <data name="App_Card_RemovePictureAsk" xml:space="preserve"><value>Remove the picture of {0}?</value></data>
+  <data name="App_Card_RemovePictureHint" xml:space="preserve"><value>It goes from their profile and mini profile. They can choose another one.</value></data>
+  <data name="App_Card_PictureRemoved" xml:space="preserve"><value>The picture is gone</value></data>
+  <data name="App_Look_font_mono" xml:space="preserve"><value>Typewriter</value></data>
+  <data name="App_Look_font_serif" xml:space="preserve"><value>Book</value></data>
+  <data name="App_Look_font_hand" xml:space="preserve"><value>Handwritten</value></data>
+  <data name="App_Look_font_caps" xml:space="preserve"><value>Small capitals</value></data>
+  <data name="App_Look_font_slant" xml:space="preserve"><value>Slanted</value></data>
+  <data name="App_Look_font_wide" xml:space="preserve"><value>Wide</value></data>
+  <data name="App_Look_plate_aurora" xml:space="preserve"><value>Aurora</value></data>
+  <data name="App_Look_plate_ember" xml:space="preserve"><value>Ember</value></data>
+  <data name="App_Look_plate_tide" xml:space="preserve"><value>Tide</value></data>
+  <data name="App_Look_plate_gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="App_Look_plate_night" xml:space="preserve"><value>Night sky</value></data>
+  <data name="App_Look_plate_neon" xml:space="preserve"><value>Neon</value></data>
+  <data name="App_Looks_Kind_font" xml:space="preserve"><value>Name fonts</value></data>
+  <data name="App_Looks_Kind_font_Hint" xml:space="preserve"><value>How your name is written; goes with any name style</value></data>
+  <data name="App_Looks_Kind_plate" xml:space="preserve"><value>Nameplates</value></data>
+  <data name="App_Looks_Kind_plate_Hint" xml:space="preserve"><value>A moving background behind your name</value></data>
+  <data name="App_Cfg_coins_lookFont" xml:space="preserve"><value>Price of a name font</value></data>
+  <data name="App_Cfg_coins_lookFont_Hint" xml:space="preserve"><value>For a week.</value></data>
+  <data name="App_Cfg_coins_lookPlate" xml:space="preserve"><value>Price of a nameplate</value></data>
+  <data name="App_Cfg_coins_lookPlate_Hint" xml:space="preserve"><value>For a week.</value></data>
+  <data name="App_Cfg_members_movingPictures" xml:space="preserve"><value>GIFs on profiles</value></data>
+  <data name="App_Cfg_members_movingPictures_Hint" xml:space="preserve"><value>Members may put a moving picture on their profile. Those already there stay.</value></data>
+  <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Largest GIF</value></data>
+  <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Large ones load slowly on a phone.</value></data>
+  <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>MB</value></data>
 </root>

@@ -13,16 +13,19 @@ internal sealed class SqliteLookStore(IDbContextFactory<HappyMixDbContext> facto
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         return (await db.Database.SqlQuery<SettingsRow>($"SELECT * FROM LookSettings WHERE GuildId = {Id(guildId)}").ToListAsync(cancellationToken))
             .Select(row => new LookSettings(guildId, row.Enabled != 0, row.AdminsFree != 0, (int)row.BadgePrice, (int)row.NamePrice, (int)row.FramePrice,
-                (int)row.MovingFramePrice, (int)row.EffectPrice)).SingleOrDefault() ?? new LookSettings(guildId);
+                (int)row.MovingFramePrice, (int)row.EffectPrice, (int)row.FontPrice, (int)row.PlatePrice,
+                row.MovingPictures != 0, (int)row.PictureMegabytes)).SingleOrDefault() ?? new LookSettings(guildId);
     }
 
     public async Task SaveSettingsAsync(LookSettings settings, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT OR REPLACE INTO LookSettings (GuildId, Enabled, AdminsFree, BadgePrice, NamePrice, FramePrice, MovingFramePrice, EffectPrice)
+            INSERT OR REPLACE INTO LookSettings (GuildId, Enabled, AdminsFree, BadgePrice, NamePrice, FramePrice, MovingFramePrice, EffectPrice,
+                FontPrice, PlatePrice, MovingPictures, PictureMegabytes)
             VALUES ({Id(settings.GuildId)}, {(settings.Enabled ? 1 : 0)}, {(settings.AdminsFree ? 1 : 0)}, {settings.BadgePrice}, {settings.NamePrice},
-                {settings.FramePrice}, {settings.MovingFramePrice}, {settings.EffectPrice})
+                {settings.FramePrice}, {settings.MovingFramePrice}, {settings.EffectPrice},
+                {settings.FontPrice}, {settings.PlatePrice}, {(settings.MovingPictures ? 1 : 0)}, {settings.PictureMegabytes})
             """, cancellationToken);
     }
 
@@ -129,7 +132,8 @@ internal sealed class SqliteLookStore(IDbContextFactory<HappyMixDbContext> facto
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Parse(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
 
-    private sealed record SettingsRow(long Enabled, long AdminsFree, long BadgePrice, long NamePrice, long FramePrice, long MovingFramePrice, long EffectPrice);
+    private sealed record SettingsRow(long Enabled, long AdminsFree, long BadgePrice, long NamePrice, long FramePrice, long MovingFramePrice, long EffectPrice, long FontPrice, long PlatePrice,
+        long MovingPictures, long PictureMegabytes);
     private sealed record PriceRow(string LookId, long? Price, long Hidden, long? Goal);
     private sealed record RentalRow(long Id, string GuildId, string UserId, string LookId, long Price, long StartedUtc, long? PaidUntilUtc, long Renews, long Worn, string? GivenBy);
 }

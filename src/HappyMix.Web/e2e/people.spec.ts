@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { app, fits, groupHref, people, server, signIn } from './helpers';
+import { app, fits, groupHref, people, server, shot, signIn } from './helpers';
 
 test('a name opens the mini profile', async ({ page }) => {
   await signIn(page);
@@ -36,7 +36,7 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     const preview = sheet.getByRole('region', { name: 'How others see it' });
     await expect(preview.getByText('Groups', { exact: true })).toBeVisible();
     await sheet.getByLabel('A few words about you').fill('Support main');
-    await sheet.getByRole('radio', { name: 'Green' }).check();
+    await sheet.getByRole('group', { name: 'Color', exact: true }).getByRole('radio', { name: 'Green' }).check();
     await sheet.getByRole('switch', { name: /^Groups you share/ }).click();
     await expect(preview.getByText('Support main')).toBeVisible();
     await expect(preview.getByText('Groups', { exact: true })).toHaveCount(0);
@@ -49,13 +49,13 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     await sheet
       .getByLabel('Choose a picture: Background')
       .setInputFiles({ name: 'picture.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
-    await expect(preview.locator('canvas')).toBeVisible();
+    await expect(preview.locator('img[src^="blob:"]')).toBeVisible();
     expect(await fits(page)).toBe(true);
     await sheet.getByRole('button', { name: 'Save' }).click();
     await expect(sheet).toHaveCount(0);
 
     const image = (await openMine(page)).locator('img[src*="/card/picture?v="]');
-    await expect.poll(() => image.evaluate((shown: HTMLImageElement) => shown.naturalWidth)).toBe(960);
+    await expect.poll(() => image.evaluate((shown: HTMLImageElement) => shown.naturalWidth)).toBe(400);
 
     // Someone else sees the words and the picture, and not the groups.
     await signIn(page);
@@ -67,4 +67,78 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     await page.request.put(`/api/v1/servers/${server}/card`, { headers, data: before });
     await page.request.delete(`/api/v1/servers/${server}/card/picture`, { headers });
   }
+});
+
+test('a GIF moves behind the whole profile, and an administrator can take it away', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(app);
+  const url = `/api/v1/servers/${server}/members/${people.anna}/card`;
+  const before = (await (await page.request.get(url)).json()).mine;
+  try {
+    await (await openMine(page)).getByRole('button', { name: 'Change' }).click();
+    const sheet = page.getByRole('dialog', { name: 'My mini profile' });
+    // The preview's people have no banner in Discord.
+    await expect(sheet.getByRole('switch', { name: /^Use my Discord banner/ })).toBeDisabled();
+    await sheet.getByLabel('Choose a picture: Background').setInputFiles('e2e/moving.gif');
+    const mover = sheet.getByRole('img', { name: /^Drag the picture/ });
+    await mover.focus();
+    await page.keyboard.press('ArrowUp');
+    await sheet.getByRole('slider', { name: 'Zoom' }).fill('150');
+    await sheet.getByRole('button', { name: 'Behind everything' }).click();
+    const [first, second] = [
+      sheet.getByRole('group', { name: 'Color', exact: true }),
+      sheet.getByRole('group', { name: 'Second color' }),
+    ];
+    await first.getByRole('radio', { name: 'Violet' }).check();
+    await second.getByRole('radio', { name: 'Coral' }).check();
+    expect(await fits(page)).toBe(true);
+    await shot(page, 'card-edit-gif');
+    await sheet.getByRole('button', { name: 'Save' }).click();
+    await expect(sheet).toHaveCount(0);
+
+    const saved = await (await page.request.get(url)).json();
+    expect(saved).toMatchObject({ color: 'violet', color2: 'coral', full: true, place: { x: 0.5, zoom: 1.5 } });
+    expect(saved.place.y).toBeLessThan(0.5);
+    const file = await page.request.get(`${url}/picture`);
+    expect(file.headers()['content-type']).toBe('image/gif');
+    const card = await openMine(page);
+    await expect(card.locator('img[src*="/card/picture?v="]')).toBeVisible();
+    await expect(card).toHaveCSS('opacity', '1');
+    await shot(page, 'card-gif');
+
+    // With less motion it stands still on its first frame.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(card.locator('canvas')).toBeVisible();
+    await expect(card.locator('img[src*="/card/picture?v="]')).toBeHidden();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+    await signIn(page);
+    await page.goto(`${app}/people/${people.anna}`);
+    await expect(page.locator('main img[src*="/card/picture?v="]')).toBeVisible();
+    expect(await fits(page)).toBe(true);
+    await shot(page, 'profile-gif');
+    await page.getByRole('button', { name: 'Remove their picture' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Remove their picture' }).click();
+    await expect(page.locator('main img[src*="/card/picture?v="]')).toHaveCount(0);
+    expect(await (await page.request.get(url)).json()).toMatchObject({ pictureAt: null, full: false, color: 'violet' });
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const headers = await signIn(page, 'anna');
+    await page.request.put(`/api/v1/servers/${server}/card`, { headers, data: before });
+    await page.request.delete(`/api/v1/servers/${server}/card/picture`, { headers });
+  }
+});
+
+test('nameplates and fonts show where people are listed', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/people`);
+  await expect(page.locator('main .look-plate').first()).toBeVisible();
+  await expect(page.locator('main [class*="look-font-"]').first()).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'people-plates');
+  await page.goto(`${app}/coins/looks`);
+  for (const name of ['Name fonts', 'Nameplates']) await expect(page.getByRole('heading', { name })).toBeVisible();
+  await page.getByRole('heading', { name: 'Name fonts' }).scrollIntoViewIfNeeded();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'looks-fonts');
 });

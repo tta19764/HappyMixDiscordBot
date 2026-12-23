@@ -1,13 +1,17 @@
 namespace HappyMix.Application.Abstractions.Looks;
 
-public enum LookKind { Frame, Badge, Name, Effect }
+public enum LookKind { Frame, Badge, Name, Font, Plate, Effect }
 
 /// <summary>
 /// Whether members can rent looks for their coins, whether administrators pay, and what a week of each kind costs. The
 /// looks themselves are listed in LookCatalog and drawn by the site.
 /// </summary>
+/// <param name="MovingPictures">Members may put a GIF on their profile. This and its size don't need looks to be on.</param>
 public sealed record LookSettings(ulong GuildId, bool Enabled = true, bool AdminsFree = true, int BadgePrice = 40, int NamePrice = 60, int FramePrice = 60,
-    int MovingFramePrice = 120, int EffectPrice = 100);
+    int MovingFramePrice = 120, int EffectPrice = 100, int FontPrice = 60, int PlatePrice = 100, bool MovingPictures = true, int PictureMegabytes = 8)
+{
+    public const int MaxPictureMegabytes = 16;
+}
 
 /// <summary>
 /// A look with a price of its own (null: the price of its kind), or taken out of the shop. One that is earned has a goal

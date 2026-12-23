@@ -111,7 +111,7 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
         >
           <Avatar id={me.id} name={me.name} url={me.avatarUrl} />
           <span className="min-w-0">
-            <PersonName id={me.id} className="text-small font-medium" />
+            <PersonName id={me.id} className="look-side text-small font-medium" />
             {coins != null && <span className="block text-caption text-side-muted">{t.count('Coins', coins)}</span>}
           </span>
         </PersonButton>

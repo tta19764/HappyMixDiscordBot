@@ -19,7 +19,14 @@ const maxGoal = 1_000_000;
 const allowed = (text: string, earned: boolean) =>
   /^\d+$/.test(text) && (earned ? Number(text) > 0 && Number(text) <= maxGoal : Number(text) <= maxPrice);
 const refresh = [['looks'], ['people']];
-const kindPrices = { badge: 'lookBadge', name: 'lookName', effect: 'lookEffect', frame: 'lookFrame' } as const;
+const kindPrices = {
+  badge: 'lookBadge',
+  name: 'lookName',
+  font: 'lookFont',
+  plate: 'lookPlate',
+  effect: 'lookEffect',
+  frame: 'lookFrame',
+} as const;
 
 /** The price of single looks, those not in the shop, and looks given away. */
 export function LooksForAdmins({ values }: { values: Values }) {

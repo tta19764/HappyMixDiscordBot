@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/cn';
+import { useStill } from '@/lib/useStill';
 import { Frame } from '@/looks/Frame';
 import { useWorn } from '@/looks/worn';
 
@@ -46,12 +47,22 @@ export function Avatar({
   );
 }
 
+/** Discord has a still copy of every moving picture. */
+export const stillUrl = (url: string) => url.replace(/\.gif(?=$|\?)/, '.png');
+
 function Picture({ id, name, url, className }: { id: string; name: string; url?: string | null; className: string }) {
   const [broken, setBroken] = useState(false);
+  const still = useStill();
   const shape = cn('shrink-0 rounded-full', className);
   if (url && !broken)
     return (
-      <img src={url} alt="" loading="lazy" className={cn(shape, 'object-cover')} onError={() => setBroken(true)} />
+      <img
+        src={still ? stillUrl(url) : url}
+        alt=""
+        loading="lazy"
+        className={cn(shape, 'object-cover')}
+        onError={() => setBroken(true)}
+      />
     );
   return (
     <span

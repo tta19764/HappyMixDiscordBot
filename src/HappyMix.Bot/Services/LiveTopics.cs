@@ -4,6 +4,7 @@ using HappyMix.Application.Coins;
 using HappyMix.Application.Events;
 using HappyMix.Application.Groups;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Home;
 using HappyMix.Application.Live;
 using HappyMix.Application.Looks;
 using HappyMix.Application.News;
@@ -65,6 +66,8 @@ internal static class LiveTopics
         ApproveAccountLinkCommand item => [new(item.GuildId, "people", 1)],
         AdminLinkAccountsCommand item => [new(item.GuildId, "people", 1)],
         UnlinkAccountCommand item => [new(item.GuildId, "people", 1)],
+        SaveMemberCardCommand item => [new(item.GuildId, "people", 1)],
+        RemoveMemberPictureCommand item => [new(item.GuildId, "people", 1)],
         SetRegularCommand item => [new(item.GuildId, "people", 1)],
         AwardWeeklyTitlesCommand item when response is Result<IReadOnlyList<Application.Abstractions.Activity.MemberTitle>> { Value.Count: > 0 } =>
             [new(item.GuildId, "people", 1)],

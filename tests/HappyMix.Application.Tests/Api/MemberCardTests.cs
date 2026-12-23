@@ -2,7 +2,9 @@ using System.Net;
 using System.Net.Http.Json;
 using HappyMix.Api;
 using HappyMix.Api.Controllers;
+using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Home;
+using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
 namespace HappyMix.Application.Tests.Api;
@@ -47,6 +49,58 @@ public sealed class MemberCardTests
     }
 
     [Fact]
+    public async Task AMovingPictureIsKeptAsItIsWithinTheServersLimit()
+    {
+        await using var fixture = await CreateAsync();
+        var looks = fixture.Services.GetRequiredService<ILookStore>();
+        var (viewer, owner) = (await fixture.SignInAsync(Member), await fixture.SignInAsync(Organizer));
+        async Task<HttpResponseMessage> Upload(byte[] data) => await owner.PutAsync(Base + "card/picture", new ByteArrayContent(data));
+        byte[] Sized(ReadOnlySpan<byte> start, int length)
+        {
+            byte[] data = new byte[length];
+            start.CopyTo(data);
+            return data;
+        }
+
+        byte[] gif = Sized("GIF89a"u8, 3 * 1024 * 1024);
+        Assert.Equal(HttpStatusCode.NoContent, (await Upload(gif)).StatusCode);
+        var shown = await viewer.GetAsync(Base + $"members/{Organizer}/card/picture");
+        Assert.Equal(("image/gif", gif.Length), (shown.Content.Headers.ContentType?.MediaType, (await shown.Content.ReadAsByteArrayAsync()).Length));
+        // A still one has to be smaller.
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Upload(Sized([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A], gif.Length))).StatusCode);
+
+        await looks.SaveSettingsAsync(new LookSettings(Server, PictureMegabytes: 2));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Upload(gif)).StatusCode);
+        Assert.Equal(new MemberCardRules(true, 2, null), (await CardAsync(owner, Organizer)).Rules);
+        await looks.SaveSettingsAsync(new LookSettings(Server, MovingPictures: false));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Upload(Sized("GIF89a"u8, 100))).StatusCode);
+        byte[] webp = Sized("RIFF\0\0\0\0WEBPVP8X\0\0\0\0"u8, 40);
+        Assert.Equal(HttpStatusCode.NoContent, (await Upload(webp)).StatusCode);
+        webp[20] = 2;
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await Upload(webp)).StatusCode);
+    }
+
+    [Fact]
+    public async Task TheDiscordBannerShowsOnlyWhenChosenAndAnAdministratorCanTakeItAway()
+    {
+        await using var fixture = await CreateAsync();
+        fixture.Discord.Banners[Organizer] = "https://cdn.discordapp.com/banners/1/a_2.gif";
+        var (viewer, owner, admin) = (await fixture.SignInAsync(Member), await fixture.SignInAsync(Organizer), await fixture.SignInAsync(Admin));
+        Assert.Null((await CardAsync(viewer, Organizer)).Banner);
+        Assert.Equal(fixture.Discord.Banners[Organizer], (await CardAsync(owner, Organizer)).Rules!.DiscordBanner);
+
+        var place = new MemberCardPlace(0.25, 1, 2);
+        Assert.Equal(HttpStatusCode.OK, (await owner.PutAsJsonAsync(Base + "card", new MemberCardInput([], "Hi", "mint", "#a1b2c3", true, true, place), ApiJson.Options)).StatusCode);
+        var card = await CardAsync(viewer, Organizer);
+        Assert.Equal((fixture.Discord.Banners[Organizer], "#a1b2c3", true, place, null), (card.Banner, card.Color2, card.Full, card.Place, card.Rules));
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.DeleteAsync(Base + $"members/{Organizer}/card/picture")).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Base + $"members/{Organizer}/card/picture")).StatusCode);
+        card = await CardAsync(viewer, Organizer);
+        Assert.Equal((null, false, "Hi", "mint", "#a1b2c3"), (card.Banner, card.Full, card.About, card.Color, card.Color2));
+    }
+
+    [Fact]
     public async Task UnknownPartsColorsAndPeopleAreRefused()
     {
         await using var fixture = await CreateAsync();
@@ -54,6 +108,8 @@ public sealed class MemberCardTests
         async Task<HttpStatusCode> Save(MemberCardInput card) => (await client.PutAsJsonAsync(Base + "card", card, ApiJson.Options)).StatusCode;
         Assert.Equal(HttpStatusCode.UnprocessableEntity, await Save(new(["coins"], null, null)));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, await Save(new([], null, "red")));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await Save(new([], null, null, "#12345")));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await Save(new([], null, null, Place: new(0, 2, 1))));
         Assert.Equal(HttpStatusCode.UnprocessableEntity, await Save(new([], new string('a', MemberCards.MaxAbout + 1), null)));
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Base + $"members/{Outsider}/card")).StatusCode);
     }

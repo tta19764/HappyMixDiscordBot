@@ -6,7 +6,7 @@ import { BadgeIcon } from './BadgeIcon';
 import { lookText, useWorn } from './worn';
 
 /**
- * Someone's name in the colors and with the badge they rented. On one line a long name is cut and the badge stays;
+ * Someone's name in the colors and the font, on the plate and with the badge they rented. On one line a long name is cut and the badge stays;
  * with `wrap` it goes on to the next line. The children come after the name.
  */
 export function PersonName({
@@ -30,17 +30,22 @@ export function PersonName({
       className={cn('size-[1.05em]', wrap && 'ml-[0.35em] align-[-0.12em]')}
     />
   );
-  const name = <span className={cn(worn?.name && `look-name look-${worn.name} look-move`)}>{person(id).name}</span>;
+  const name = (
+    <span className={cn(worn?.font && `look-${worn.font}`, worn?.name && `look-name look-${worn.name} look-move`)}>
+      {person(id).name}
+    </span>
+  );
+  const plate = worn?.plate && `look-plate look-${worn.plate} look-move`;
   if (wrap)
     return (
-      <span className={className}>
+      <span className={cn(plate, className)}>
         {name}
         {badge}
         {children}
       </span>
     );
   return (
-    <span className={cn('flex min-w-0 items-center gap-1.5', className)}>
+    <span className={cn('flex min-w-0 items-center gap-1.5', plate, className)}>
       <span className="truncate">{name}</span>
       {badge}
       {children && <span className="min-w-0 shrink-[99] truncate">{children}</span>}
