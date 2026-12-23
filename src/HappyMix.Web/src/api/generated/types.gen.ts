@@ -2411,6 +2411,24 @@ export type ParcelPhone = {
     phone: null | string;
 };
 
+export type ParcelRoadView = {
+    language: string;
+    stops: Array<ParcelStop>;
+    askedAt: null | string;
+    size: null | string;
+    volumeWeight: null | number;
+};
+
+export type ParcelStop = {
+    name: string;
+    place: null | string;
+    at: null | string;
+    hasTime: boolean;
+    when: ParcelStopWhen;
+};
+
+export type ParcelStopWhen = 'passed' | 'now' | 'next';
+
 export type PenaltyGiven = {
     taken: number;
     posted: boolean;
@@ -10424,6 +10442,42 @@ export type AddParcelResponses = {
 };
 
 export type AddParcelResponse = AddParcelResponses[keyof AddParcelResponses];
+
+export type GetParcelRoadData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/parcels/{id}/road';
+};
+
+export type GetParcelRoadErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetParcelRoadError = GetParcelRoadErrors[keyof GetParcelRoadErrors];
+
+export type GetParcelRoadResponses = {
+    /**
+     * OK
+     */
+    200: ParcelRoadView;
+};
+
+export type GetParcelRoadResponse = GetParcelRoadResponses[keyof GetParcelRoadResponses];
 
 export type RenameParcelData = {
     body: ParcelName;

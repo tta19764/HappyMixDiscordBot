@@ -12,6 +12,8 @@ internal sealed class FakeTracker : IParcelTracker
     public Dictionary<string, ParcelState> Incoming { get; } = [];
     public ParcelAnswerStatus KeyStatus { get; set; } = ParcelAnswerStatus.Ok;
     public ParcelAnswerStatus Status { get; set; } = ParcelAnswerStatus.Ok;
+    public ParcelRoad? Road { get; set; }
+    public List<string> RoadQuestions { get; } = [];
     public List<(string Number, string? Phone)[]> Questions { get; } = [];
 
     public static ParcelState State(int code, bool details) => ParcelState.Unknown with
@@ -25,6 +27,12 @@ internal sealed class FakeTracker : IParcelTracker
         Questions.Add([.. parcels]);
         return Task.FromResult(Status != ParcelAnswerStatus.Ok ? ParcelAnswer.Of(Status)
             : new ParcelAnswer(Status, parcels.ToDictionary(item => item.Number, item => State(Codes.GetValueOrDefault(item.Number, 3), item.Phone == Phone))));
+    }
+
+    public Task<ParcelRoadAnswer> RoadAsync(string number, string language, CancellationToken cancellationToken)
+    {
+        RoadQuestions.Add(number);
+        return Task.FromResult(new ParcelRoadAnswer(Status, Status == ParcelAnswerStatus.Ok && Road is not null ? Road with { Language = language } : null));
     }
 
     public Task<ParcelAnswer> IncomingAsync(string key, CancellationToken cancellationToken) =>

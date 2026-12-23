@@ -14194,6 +14194,76 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/parcels/{id}/road": {
+      "get": {
+        "tags": [
+          "Parcels"
+        ],
+        "operationId": "getParcelRoad",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParcelRoadView"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/parcels/{id}/label": {
       "put": {
         "tags": [
@@ -29330,6 +29400,88 @@
             ]
           }
         }
+      },
+      "ParcelRoadView": {
+        "required": [
+          "language",
+          "stops",
+          "askedAt",
+          "size",
+          "volumeWeight"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParcelStop"
+            }
+          },
+          "askedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "size": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "volumeWeight": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "ParcelStop": {
+        "required": [
+          "name",
+          "place",
+          "at",
+          "hasTime",
+          "when"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "place": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "hasTime": {
+            "type": "boolean"
+          },
+          "when": {
+            "$ref": "#/components/schemas/ParcelStopWhen"
+          }
+        }
+      },
+      "ParcelStopWhen": {
+        "enum": [
+          "passed",
+          "now",
+          "next"
+        ]
       },
       "PenaltyGiven": {
         "required": [

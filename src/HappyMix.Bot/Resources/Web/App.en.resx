@@ -3706,4 +3706,12 @@
   <data name="App_Vid_Use" xml:space="preserve"><value>Use this part</value></data>
   <data name="App_Vid_Working" xml:space="preserve"><value>Making the picture: {0}%</value></data>
   <data name="App_Vid_Unknown" xml:space="preserve"><value>This browser can’t open the video. Try an MP4 or WebM file.</value></data>
+  <data name="App_Parcels_Road" xml:space="preserve"><value>Route details</value></data>
+  <data name="App_Parcels_RoadNone" xml:space="preserve"><value>Nova Poshta shows no route for this parcel. It hides the route once a parcel is received.</value></data>
+  <data name="App_Parcels_RoadOld" xml:space="preserve"><value>The route as it was {0}. Nova Poshta doesn’t show a newer one.</value></data>
+  <data name="App_Parcels_RoadNow" xml:space="preserve"><value>Now</value></data>
+  <data name="App_Parcels_RoadNext" xml:space="preserve"><value>Still ahead</value></data>
+  <data name="App_Parcels_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} cm</value></data>
+  <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Weight by size</value></data>
 </root>

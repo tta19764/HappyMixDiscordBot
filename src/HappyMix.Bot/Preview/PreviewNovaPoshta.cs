@@ -25,6 +25,8 @@ internal sealed class PreviewNovaPoshta : DelegatingHandler
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        if (request.RequestUri is { Host: "api.novapost.com" } road)
+            return Road(road.Segments[^1], request.Headers.AcceptLanguage.ToString());
         if (request.RequestUri is not { Host: "api.novaposhta.ua" })
             return await base.SendAsync(request, cancellationToken);
         var question = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
@@ -34,6 +36,37 @@ internal sealed class PreviewNovaPoshta : DelegatingHandler
         return ((string?)question["apiKey"])!.StartsWith('0')
             ? Json(new JsonObject { ["success"] = false, ["data"] = new JsonArray(), ["errors"] = new JsonArray("API key expired") })
             : Answer(new JsonArray(new JsonObject { ["result"] = new JsonArray(Incoming("20450900000014"), Incoming("20450900000022")) }));
+    }
+
+    /// <summary>One that is received has no road any more, and neither has an unknown one.</summary>
+    private static HttpResponseMessage Road(string number, string language)
+    {
+        int code = Statuses[number[^1] is >= '0' and <= '9' ? number[^1] - '0' : 2].Code;
+        if (code is 3 or 9)
+            return new HttpResponseMessage(code == 3 ? HttpStatusCode.NotFound : HttpStatusCode.UnprocessableEntity) { Content = new StringContent("{}") };
+        var (dnipro, kharkiv) = language switch { "uk" => ("Дніпро", "Харків"), "ru" => ("Днепр", "Харьков"), _ => ("Dnipro", "Kharkiv") };
+        (string En, string Uk, string Ru, string Place, double Hours)[] steps =
+        [
+            ("The sender created the parcel but hasn’t sent it yet", "Відправник оформив посилку, але ще не відправив", "Отправитель оформил посылку, но ещё не отправил", dnipro, -27),
+            ("Accepted at branch 7", "Прийняли у відділенні 7", "Приняли в отделении 7", dnipro, -26),
+            ("Left the branch", "Виїхала з відділення", "Выехала из отделения", dnipro, -25),
+            ("Arrived at the depot", "Прибула в депо", "Прибыла в депо", dnipro, -24.4),
+            ("Left the sorting centre", "Виїхала з сортувального центру", "Выехала из сортировочного центра", dnipro, -10),
+            ("Arrived at the depot", "Прибула в депо", "Прибыла в депо", kharkiv, -4),
+            ("Will leave the depot", "Виїде з адресного депо", "Выедет из адресного депо", kharkiv, 1),
+            ("Will arrive at the parcel locker", "Прибуде до поштомату", "Прибудет в почтомат", kharkiv, 4)
+        ];
+        int now = code switch { 1 => 0, 7 or 8 => 7, _ => 5 };
+        return Json(new JsonObject
+        {
+            ["number"] = number, ["parcels"] = new JsonArray(new JsonObject { ["length"] = 30, ["width"] = 20, ["height"] = 12, ["volumetric_weight"] = 1.8 }),
+            ["tracking"] = new JsonArray(steps.Select((step, index) => (JsonNode)new JsonObject
+            {
+                ["event_name"] = language switch { "uk" => step.Uk, "ru" => step.Ru, _ => step.En }, ["settlement_name"] = step.Place,
+                ["event_status"] = index < now ? "passed" : index == now ? "now" : "future",
+                ["date"] = DateTimeOffset.UtcNow.AddHours(step.Hours + (now == 7 ? -5 : 0)).ToString("O", CultureInfo.InvariantCulture)
+            }).ToArray())
+        });
     }
 
     private static JsonObject Tracked(string number, bool details)

@@ -10,6 +10,7 @@ import { useText } from '@/lib/useText';
 import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { nameOf, parcelParts, phaseTones, spaced, stepOf } from './parts';
+import { Road } from './Road';
 
 export function ParcelRow({
   parcel,
@@ -113,6 +114,7 @@ export function ParcelRow({
               <Button onClick={onEdit}>{t('Parcels_AddPhone')}</Button>
             </div>
           )}
+          {known && <Road parcel={parcel} />}
           <p className="mt-3 flex flex-wrap items-center gap-2 text-caption text-text-subtle">
             {parcel.paid && <Badge tone="good">{t('Parcels_Paid')}</Badge>}
             {parcel.checkedAt ? t('Parcels_CheckedAgo', format.ago(parcel.checkedAt)) : t('Parcels_NotChecked')}

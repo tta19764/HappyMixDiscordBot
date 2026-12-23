@@ -30,7 +30,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"parcels/{Guid.Empty}/road", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
         $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>

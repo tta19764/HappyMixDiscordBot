@@ -151,14 +151,65 @@ public sealed class ParcelTests
         Assert.Equal(ParcelAnswerStatus.Failed, (await Client("<html>").TrackAsync([(One, null)], default)).Status);
     }
 
-    private static NovaPoshtaClient Client(string answer) => new(new OneAnswer(answer), new MovableClock(), NullLogger<NovaPoshtaClient>.Instance);
+    [Fact]
+    public async Task ReadsTheRoad()
+    {
+        var answer = await Client("""
+            {"number":"20450000000001","parcels":[{"length":30,"width":"20","height":12.5,"volumetric_weight":1.8}],"tracking":[
+            {"code":"1","event":"Accepted","event_name":"Прийняли у відділенні 7","event_status":"passed","date":"2026-12-22 15:11:00","settlement_name":"Дніпро"},
+            {"code":"5","event":"Arrival","event_name":"Прибула в депо","event_status":"now","date":"2026-12-23T13:52:00+02:00","settlement_name":"Харків"},
+            {"code":"5","event":"Hidden","event_name":"","event_status":"future","date":""},
+            {"code":"9","event":"ReceivedDoorsFuture","event_name":"Кур’єр доставить","event_status":"future","date":"2026-12-23T18:00:00+02:00","settlement_name":null}]}
+            """).RoadAsync(One, "uk", default);
+        var road = answer.Road!;
+        Assert.Equal(("uk", "30×20×12.5", 1.8m), (road.Language, road.Size, road.VolumeWeight));
+        Assert.Equal([ParcelStopWhen.Passed, ParcelStopWhen.Now, ParcelStopWhen.Next], road.Stops.Select(stop => stop.When));
+        Assert.Equal(new DateTimeOffset(2026, 12, 22, 13, 11, 0, TimeSpan.Zero), road.Stops[0].At!.Value.ToUniversalTime());
+        Assert.Equal(new DateTimeOffset(2026, 12, 23, 11, 52, 0, TimeSpan.Zero), road.Stops[1].At);
+        Assert.Equal(("Харків", true, false), (road.Stops[1].Place, road.Stops[1].HasTime, road.Stops[2].HasTime));
 
-    private sealed class OneAnswer(string body) : HttpMessageHandler, IHttpClientFactory
+        Assert.Equal(new ParcelRoadAnswer(ParcelAnswerStatus.Ok, null), await Client("{}", HttpStatusCode.UnprocessableEntity).RoadAsync(One, "uk", default));
+        Assert.Equal(ParcelAnswerStatus.Failed, (await Client("<html>").RoadAsync(One, "uk", default)).Status);
+        Assert.Equal(ParcelAnswerStatus.Failed, (await Client("{}", HttpStatusCode.TooManyRequests).RoadAsync(One, "uk", default)).Status);
+    }
+
+    [Fact]
+    public async Task KeepsTheLastRoadSeen()
+    {
+        using var fixture = await Fixture.CreateAsync();
+        fixture.Tracker.Codes[One] = 5;
+        var id = (await fixture.Sender.Send(new AddParcelCommand(Me, Guild, One, null, null))).Value.Id;
+        Task<HappyMix.Domain.Abstractions.Result<ParcelRoad?>> Ask(ulong who = Me, string language = "uk") => fixture.Sender.Send(new AskParcelRoadCommand(who, id, language));
+        Assert.True((await Ask(Friend)).IsFailure);
+        Assert.Null((await Ask()).Value);
+        fixture.Tracker.Status = ParcelAnswerStatus.Failed;
+        Assert.True((await Ask()).IsFailure);
+
+        fixture.Tracker.Status = ParcelAnswerStatus.Ok;
+        fixture.Tracker.Road = new ParcelRoad("uk", new DateTimeOffset(2026, 12, 23, 12, 0, 0, TimeSpan.Zero), [new ParcelStop("Прибула", "Харків", null, true, ParcelStopWhen.Now)], null, null);
+        Assert.Single((await Ask()).Value!.Stops);
+        int asked = fixture.Tracker.RoadQuestions.Count;
+        await Ask();
+        Assert.Equal(asked, fixture.Tracker.RoadQuestions.Count);
+
+        // Another language asks again; without an answer or a road the last one stays, also after an ordinary check.
+        fixture.Tracker.Road = null;
+        fixture.Tracker.Codes[One] = 9;
+        await fixture.CheckAsync();
+        Assert.Equal("Прибула", (await Ask(language: "en")).Value!.Stops[0].Name);
+        fixture.Tracker.Status = ParcelAnswerStatus.Failed;
+        Assert.Equal("uk", (await Ask(language: "en")).Value!.Language);
+        Assert.Equal(asked + 2, fixture.Tracker.RoadQuestions.Count);
+    }
+
+    private static NovaPoshtaClient Client(string answer, HttpStatusCode status = HttpStatusCode.OK) => new(new OneAnswer(answer, status), new MovableClock(), NullLogger<NovaPoshtaClient>.Instance);
+
+    private sealed class OneAnswer(string body, HttpStatusCode status) : HttpMessageHandler, IHttpClientFactory
     {
         public HttpClient CreateClient(string name) => new(this, false);
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
+            Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
     }
 
     private sealed class MovableClock : IClock

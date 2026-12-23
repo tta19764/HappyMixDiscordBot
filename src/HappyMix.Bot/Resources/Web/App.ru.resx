@@ -3706,4 +3706,12 @@
   <data name="App_Vid_Use" xml:space="preserve"><value>Взять эту часть</value></data>
   <data name="App_Vid_Working" xml:space="preserve"><value>Создаём картинку: {0}%</value></data>
   <data name="App_Vid_Unknown" xml:space="preserve"><value>Этот браузер не может открыть видео. Попробуйте файл MP4 или WebM.</value></data>
+  <data name="App_Parcels_Road" xml:space="preserve"><value>Детали маршрута</value></data>
+  <data name="App_Parcels_RoadNone" xml:space="preserve"><value>Новая Почта не показывает маршрут этой посылки. После получения посылки маршрут исчезает.</value></data>
+  <data name="App_Parcels_RoadOld" xml:space="preserve"><value>Маршрут, каким он был {0}. Более нового Новая Почта не показывает.</value></data>
+  <data name="App_Parcels_RoadNow" xml:space="preserve"><value>Сейчас</value></data>
+  <data name="App_Parcels_RoadNext" xml:space="preserve"><value>Ещё впереди</value></data>
+  <data name="App_Parcels_Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} см</value></data>
+  <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Объёмный вес</value></data>
 </root>

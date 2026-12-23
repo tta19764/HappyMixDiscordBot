@@ -21,6 +21,19 @@ internal sealed class SqliteParcelStore(IDbContextFactory<HappyMixDbContext> fac
     public async Task<Parcel?> FindAsync(ulong userId, Guid id, CancellationToken cancellationToken = default) =>
         (await ListAsync(userId, cancellationToken)).FirstOrDefault(parcel => parcel.Id == id);
 
+    public async Task<ParcelRoad?> RoadAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        var rows = await db.Database.SqlQuery<string>($"SELECT Road AS Value FROM Parcels WHERE Id = {Text(id)} AND Road IS NOT NULL").ToListAsync(cancellationToken);
+        return rows.Count == 0 ? null : JsonSerializer.Deserialize<ParcelRoad>(rows[0], Json);
+    }
+
+    public async Task SaveRoadAsync(Guid id, ParcelRoad road, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE Parcels SET Road = {JsonSerializer.Serialize(road, Json)} WHERE Id = {Text(id)}", cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Parcel>> OnTheWayAsync(CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);

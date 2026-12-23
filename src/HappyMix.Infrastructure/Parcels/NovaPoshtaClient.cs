@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -12,13 +13,14 @@ namespace HappyMix.Infrastructure.Parcels;
 /// <summary>
 /// Nova Poshta's JSON API. Tracking (<c>TrackingDocument/getStatusDocuments</c>) is public. The list of a key owner's
 /// incoming parcels (<c>InternetDocument/getIncomingDocumentsByPhone</c>) isn't in their documentation, so it may stop
-/// working; pasted numbers don't depend on it. Values come as text or numbers, and empty ones as "", 0 or year 1.
+/// working. Neither is the road (<c>shipments/tracking</c>), which their own tracking page reads without a key. Pasted numbers don't depend on it. Values come as text or numbers, and empty ones as "", 0 or year 1.
 /// </summary>
 internal sealed partial class NovaPoshtaClient(IHttpClientFactory clients, IClock clock, ILogger<NovaPoshtaClient> logger) : IParcelTracker
 {
     public const string HttpClientName = "nova-poshta";
     private const int Days = 30, Most = 100;
     private static readonly Uri Address = new("https://api.novaposhta.ua/v2.0/json/");
+    private static readonly Uri Roads = new("https://api.novapost.com/site/v.1.0/shipments/tracking/");
     private static readonly TimeZoneInfo Kyiv = TimeZoneInfo.TryFindSystemTimeZoneById("Europe/Kyiv", out var zone) ? zone : TimeZoneInfo.FindSystemTimeZoneById("Europe/Kiev");
     private static readonly string[] Formats =
         ["yyyy-MM-dd HH:mm:ss", "dd-MM-yyyy HH:mm:ss", "dd.MM.yyyy HH:mm:ss", "HH:mm dd.MM.yyyy", "yyyy-MM-dd", "dd-MM-yyyy", "dd.MM.yyyy"];
@@ -43,6 +45,39 @@ internal sealed partial class NovaPoshtaClient(IHttpClientFactory clients, ICloc
         // The list is one level deeper than in other answers.
         var items = data.SelectMany(group => group["result"] is JsonArray result ? result.OfType<JsonObject>() : []).ToArray();
         return new ParcelAnswer(status, States(items, item => Incoming(item)));
+    }
+
+    public async Task<ParcelRoadAnswer> RoadAsync(string number, string language, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var client = clients.CreateClient(HttpClientName);
+            using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(Roads, Uri.EscapeDataString(number)));
+            request.Headers.AcceptLanguage.ParseAdd(language);
+            using var response = await client.SendAsync(request, cancellationToken);
+            // Unknown and received parcels.
+            if (response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.UnprocessableEntity)
+                return new ParcelRoadAnswer(ParcelAnswerStatus.Ok, null);
+            response.EnsureSuccessStatusCode();
+            var answer = JsonNode.Parse(await response.Content.ReadAsStringAsync(cancellationToken)) as JsonObject;
+            var steps = answer?["tracking"] is JsonArray list ? list.OfType<JsonObject>().ToArray() : [];
+            // The hour a courier comes is a guess until they have the parcel.
+            bool courier = steps.Any(step => Text(step, "event") == "LoadingCourier" && Text(step, "event_status") == "now");
+            var stops = steps.Where(step => Text(step, "event_name") is not null).Select(step => new ParcelStop(Text(step, "event_name")!, Text(step, "settlement_name"),
+                Moment(step, "date"), courier || Text(step, "event") != "ReceivedDoorsFuture",
+                Text(step, "event_status") switch { "now" => ParcelStopWhen.Now, "future" => ParcelStopWhen.Next, _ => ParcelStopWhen.Passed })).ToArray();
+            if (stops.Length == 0)
+                return new ParcelRoadAnswer(ParcelAnswerStatus.Ok, null);
+            var box = answer!["parcels"] is JsonArray { Count: > 0 } parcels ? parcels[0] as JsonObject : null;
+            string? size = box is not null && Money(box, "length") is { } length && Money(box, "width") is { } width && Money(box, "height") is { } height
+                ? string.Create(CultureInfo.InvariantCulture, $"{length:0.#}×{width:0.#}×{height:0.#}") : null;
+            return new ParcelRoadAnswer(ParcelAnswerStatus.Ok, new ParcelRoad(language, clock.UtcNow, stops, size, box is null ? null : Money(box, "volumetric_weight")));
+        }
+        catch (Exception error) when (error is HttpRequestException or JsonException || (error is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        {
+            LogRefused(logger, "shipments/tracking", error.Message);
+            return new ParcelRoadAnswer(ParcelAnswerStatus.Failed, null);
+        }
     }
 
     private async Task<(ParcelAnswerStatus Status, JsonObject[] Data)> AskAsync(string key, string model, string method, JsonObject properties, CancellationToken cancellationToken)
@@ -117,6 +152,14 @@ internal sealed partial class NovaPoshtaClient(IHttpClientFactory clients, ICloc
         if (!DateTime.TryParseExact(Text(item, name), Formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var local) || local.Year < 2000)
             return null;
         return new DateTimeOffset(local, Kyiv.GetUtcOffset(local));
+    }
+
+    /// <summary>A time with its own offset, or else one in Kyiv.</summary>
+    private static DateTimeOffset? Moment(JsonObject item, string name)
+    {
+        if (!DateTime.TryParse(Text(item, name), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var at) || at.Year < 2000)
+            return null;
+        return at.Kind == DateTimeKind.Unspecified ? new DateTimeOffset(at, Kyiv.GetUtcOffset(at)) : new DateTimeOffset(at).ToUniversalTime();
     }
 
     private static DateOnly? Day(JsonObject item, string name) => At(item, name) is { } at ? DateOnly.FromDateTime(at.DateTime) : null;

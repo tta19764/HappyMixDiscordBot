@@ -56,6 +56,7 @@ export const shapes = define({
   flag: ['M6 3v18', ['M6 5h12l-2.5 4 2.5 4H6', 'draw']],
   globe: ['M12 3a9 9 0 100 18 9 9 0 000-18z', 'M3 12h18', ['M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18', 'draw']],
   parcel: ['M4 8l8-4 8 4v9l-8 4-8-4z', ['M4 8l8 4 8-4M12 12v9', 'draw'], ['M8 6l8 4v3', 'lift']],
+  truck: [['M2 6h12v10H2zM14 9h4l4 4v3h-8z', 'slide-right'], 'M5 17h3v3H5zM16 17h3v3h-3z'],
   availability: [
     'M4 6h16v14H4z',
     'M4 10h16',

@@ -40,6 +40,31 @@ test('parcels are listed, added, renamed and removed', async ({ page }) => {
   await expect(renamed).toHaveCount(0);
 });
 
+test('the route of a parcel opens step by step', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/parcels`);
+  const main = page.getByRole('main');
+  const moving = main.getByRole('article').filter({ hasText: '20 4501 0000 0022' });
+  await expect(moving.getByRole('listitem').filter({ hasText: 'Accepted at branch 7' })).toHaveCount(0);
+  await moving.getByText('Route details').click();
+  const steps = moving.locator('details').getByRole('listitem');
+  await expect(steps).toHaveCount(8);
+  // Newest first, with what is still ahead on top.
+  await expect(steps.first()).toContainText('Will arrive at the parcel locker');
+  await expect(moving.locator('details [aria-current=step]')).toContainText('Arrived at the depotKharkiv');
+  await expect(moving.getByText('30×20×12 cm')).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await moving.scrollIntoViewIfNeeded();
+  await shot(page, 'parcels-road', true);
+  await moving.getByText('Route details').click();
+  await expect(steps.first()).toBeHidden();
+  // Nova Poshta hides the route of a received one.
+  await main.getByRole('link', { name: /^Received/ }).click();
+  const received = main.getByRole('article', { name: 'Books' });
+  await received.getByText('Route details').click();
+  await expect(received.getByText(/shows no route for this parcel/)).toBeVisible();
+});
+
 test('a phone and a key bring more, and both can be taken back', async ({ page }) => {
   await signIn(page);
   await page.goto(`${app}/parcels/details`);
