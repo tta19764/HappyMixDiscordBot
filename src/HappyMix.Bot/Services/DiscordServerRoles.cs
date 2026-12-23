@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Discord;
 using Discord.Net;
 using Discord.WebSocket;
@@ -19,7 +20,7 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
             ? members.Values.Select(member => new RoleHolder(member.Id, member.DisplayName, member.IsBot, member.Roles)).ToArray()
             : guild.Users.Select(user => new RoleHolder(user.Id, user.DisplayName, user.IsBot, user.Roles.Where(role => !role.IsEveryone).Select(role => role.Id).ToArray())).ToArray();
         var channels = guild.Channels.Where(channel => channel is not SocketThreadChannel)
-            .SelectMany(channel => channel.PermissionOverwrites.Where(rule => rule.TargetType == PermissionTarget.Role).Select(rule => rule.TargetId))
+            .SelectMany(channel => RoleRules(channel).Select(rule => rule.TargetId))
             .CountBy(id => id).ToDictionary();
         return new RoleCensus(guildId, guild.OwnerId, discord.CurrentUser.Id, guild.Roles.OrderByDescending(role => role.Position).ThenBy(role => role.Id)
             .Select(role => new GuildRole(role.Id, role.Name, role.Colors.PrimaryColor.RawValue == 0 ? null
@@ -45,7 +46,7 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
         {
             await PlaceAsync(guild, adminId, created.Id, original.Id, cancellationToken);
             foreach (var channel in guild.Channels.Where(channel => channel is not SocketThreadChannel))
-                foreach (var rule in channel.PermissionOverwrites.Where(rule => rule.TargetType == PermissionTarget.Role && rule.TargetId == original.Id))
+                foreach (var rule in RoleRules(channel).Where(rule => rule.TargetId == original.Id))
                     await channel.AddPermissionOverwriteAsync(created, new OverwritePermissions(rule.Permissions.AllowValue & ~without, rule.Permissions.DenyValue), Because(guild, adminId, cancellationToken));
         }
         catch
@@ -165,6 +166,10 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
             await directory.Forget(guildId);
         }
     }
+
+    /// <summary>What a channel allows and denies roles. Discord.Net never fills in the rules of channels of a kind it doesn't know, and reading those throws.</summary>
+    internal static IEnumerable<Overwrite> RoleRules(SocketGuildChannel channel) =>
+        channel.PermissionOverwrites is null or ImmutableArray<Overwrite> { IsDefault: true } ? [] : channel.PermissionOverwrites.Where(rule => rule.TargetType == PermissionTarget.Role);
 
     private static Color Read(string? color) => color is null ? Color.Default : new Color(Convert.ToUInt32(color[1..], 16));
 
