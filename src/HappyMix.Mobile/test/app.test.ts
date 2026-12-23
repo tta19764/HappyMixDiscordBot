@@ -44,3 +44,16 @@ it('shows days and times in the time zone of the server', () => {
   expect(format.dateOf('2026-12-23T22:05:00Z')).toBe('2026-12-24');
   expect(format.hourNow(now)).toBe(23);
 });
+
+it('shows ranges, lengths and how long ago something was', () => {
+  const format = createFormat(createText('en'), 'Europe/Kyiv');
+  const now = new Date('2026-12-23T21:30:00Z');
+  expect(format.range('2026-12-24', '2026-12-24')).toBe('24 Dec 2026');
+  expect(format.range('2026-12-24', '2026-12-29')).toBe('24 Dec – 29 Dec 2026');
+  expect(format.range('2026-12-24', '2027-01-03')).toBe('24 Dec 2026 – 3 Jan 2027');
+  expect(format.month('2026-12-31')).toBe('December');
+  expect(format.duration('2026-12-23T20:10:00Z', now)).toBe(format.span(80));
+  expect(format.ago('2026-12-23T21:29:40Z', now)).toBe(createText('en')('Ago_Now'));
+  expect(format.ago('2026-12-22T21:29:00Z', now)).toBe(createText('en')('Ago_Yesterday'));
+  expect(format.hryvnias(868.56)).toBe('868.56 ₴');
+});

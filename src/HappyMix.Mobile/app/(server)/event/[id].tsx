@@ -14,7 +14,19 @@ import { GoingButtons } from '../../../src/GoingButtons';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
-import { Badge, Button, Card, Icon, Loaded, Picture, Screen, Sheet, type Tone, Txt } from '../../../src/ui';
+import {
+  BackButton,
+  Badge,
+  Button,
+  Card,
+  Icon,
+  Loaded,
+  PersonRow,
+  Screen,
+  Sheet,
+  type Tone,
+  Txt,
+} from '../../../src/ui';
 
 const statuses = {
   pending: ['Ev_NotConfirmed', 'plain'],
@@ -23,7 +35,6 @@ const statuses = {
 } as const satisfies Record<PlanEventDetails['date']['status'], [TextKey, Tone]>;
 
 export default function Event() {
-  const t = useText();
   const { queries } = useServer();
   const { id, date } = useLocalSearchParams<{ id: string; date?: string }>();
   const query = useQuery({
@@ -33,14 +44,7 @@ export default function Event() {
   });
   return (
     <Screen onRefresh={query.refetch}>
-      <Button
-        kind="quiet"
-        icon="previous"
-        style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/events'))}
-      >
-        {t('Plan_Back')}
-      </Button>
+      <BackButton to="/events" />
       <Loaded query={query}>{(event) => <Details event={event} />}</Loaded>
     </Screen>
   );
@@ -48,7 +52,7 @@ export default function Event() {
 
 function Details({ event }: { event: PlanEventDetails }) {
   const t = useText();
-  const { person, format, session } = useServer();
+  const { person, format } = useServer();
   const answer = useEventAnswer();
   const { eventId, title, date } = event;
   const [badge, tone] = statuses[date.status];
@@ -104,12 +108,7 @@ function Details({ event }: { event: PlanEventDetails }) {
                 <Badge tone={listTone}>{people.length}</Badge>
               </View>
               {people.map(({ userId }) => (
-                <View key={userId} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-                  <Picture id={userId} name={person(userId).name} url={person(userId).avatarUrl} />
-                  <Txt lines={1} style={{ flex: 1 }}>
-                    {`${person(userId).name}${userId === session.userId ? ` (${t('Plan_You')})` : ''}`}
-                  </Txt>
-                </View>
+                <PersonRow key={userId} id={userId} />
               ))}
             </View>
           )

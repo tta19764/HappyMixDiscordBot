@@ -6,8 +6,11 @@ Russian). Some patch versions only fixed a release and have no section here.
 
 ## Unreleased: Android app, first part
 
-- `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes. Starting events and votes, usual weeks, admin pages and settings are on the site.
+- `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes.
+- Groups in the app: finding, joining and starting them, plans, members, games, watchlists and own messages. The calendar with celebrations and vacations, and parcels with their route.
+- Starting events and votes, usual weeks, group settings and stats, admin pages and settings are on the site.
 - Phone sign-in (`/phone/sign-in`, `POST/DELETE /api/v1/phone/sign-in`, `PhoneSignIns`): the browser brings back a code that works once and only with the app's secret; the token is saved as a hash and ends after 90 days without use. Requests with it need no antiforgery token, and a wrong one never falls back to the cookie.
+- The site's rules for groups, the calendar and parcels moved out of its pages (`rules.ts`, `days.ts`, `lib/dates.ts`), so the app uses the same ones.
 - CI checks the app, and the workflow "Android app" builds an APK for testing.
 - One migration, `AddPhoneSignIns`; it only adds. No new required settings.
 

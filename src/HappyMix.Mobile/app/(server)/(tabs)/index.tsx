@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { Children, type ReactNode, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import {
   answerJoinRequest,
@@ -13,13 +13,14 @@ import {
   type HomeVoiceRoom,
   type HomeVote,
 } from '@/api/generated';
+import { groupImage } from '@/groups/rules';
 import { listNeeds, type Need } from '@/home/listNeeds';
 import { optionLabel, useChange, useEventAnswer, useVote } from '../../../src/changes';
 import { GoingButtons } from '../../../src/GoingButtons';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
-import { Avatars, Badge, Button, Card, Loaded, Picture, Screen, type Tone, Txt } from '../../../src/ui';
+import { Avatars, Badge, Button, Card, Loaded, Picture, Rows, Screen, type Tone, Txt } from '../../../src/ui';
 
 /** The blocks the app has, in the order the member chose on the site. */
 const known = ['needs', 'next', 'groups', 'voice', 'free'] as const;
@@ -229,18 +230,6 @@ function NextBlock() {
   );
 }
 
-/** A line between the rows of a card. */
-function Rows({ children }: { children: ReactNode[] }) {
-  const colors = useColors();
-  return (
-    <Card style={{ padding: 0 }}>
-      {Children.map(children, (row, index) => (
-        <View style={{ borderTopWidth: index ? 1 : 0, borderColor: colors.border }}>{row}</View>
-      ))}
-    </Card>
-  );
-}
-
 function NextRow({
   at,
   title,
@@ -317,7 +306,7 @@ function MatchRow({ match }: { match: HomeMatch }) {
 function GroupsBlock() {
   const t = useText();
   const colors = useColors();
-  const { queries, format } = useServer();
+  const { server, queries, format } = useServer();
   return (
     <Section<HomeGroupCard[]>
       title="Block_groups"
@@ -327,8 +316,13 @@ function GroupsBlock() {
       {(data) => (
         <Rows>
           {data.map((group) => (
-            <View key={group.id} style={{ flexDirection: 'row', gap: 12, padding: 14, alignItems: 'center' }}>
-              <Picture id={group.id} name={group.name} size={40} square />
+            <Pressable
+              key={group.id}
+              accessibilityRole="link"
+              onPress={() => router.push({ pathname: '/group/[id]', params: { id: group.id } })}
+              style={{ flexDirection: 'row', gap: 12, padding: 14, alignItems: 'center' }}
+            >
+              <Picture id={group.id} name={group.name} url={groupImage(server.id, group)} size={40} square />
               <View style={{ flex: 1 }}>
                 <Txt bold lines={1}>
                   {group.name}
@@ -341,7 +335,7 @@ function GroupsBlock() {
                       : t.count('Members', group.members)}
                 </Txt>
               </View>
-            </View>
+            </Pressable>
           ))}
         </Rows>
       )}

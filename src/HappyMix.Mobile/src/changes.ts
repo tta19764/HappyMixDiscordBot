@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { type DataTag, type QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   answerEvent,
   answerVote,
@@ -26,27 +26,78 @@ export const optionLabel = (
       ? t(`Play_Option_${option.position}` as TextKey)
       : option.label;
 
+type SetData = <D>(key: { queryKey: DataTag<QueryKey, D, Error> }, change: (old: D) => D) => void;
+
 /** Something sent to the server, with what it says afterwards and which parts it makes old. */
-export function useChange<V = void>({
+export function useChange<V = void, R = unknown>({
   send,
+  show,
   done,
+  undo,
+  after,
   parts,
 }: {
-  send: (value: V) => Promise<unknown>;
-  done?: (value: V) => string;
+  send: (value: V) => Promise<R>;
+  /** Changes the screen at once; it goes back when the server refuses. */
+  show?: (value: V, set: SetData) => void;
+  done?: (value: V, result: R) => string;
+  undo?: (value: V) => (() => Promise<unknown>) | undefined;
+  after?: (value: V, result: R) => void;
   parts: string[][];
 }) {
   const t = useText();
   const toast = useToast();
   const cache = useQueryClient();
   const { queries } = useServer();
+  const refresh = () =>
+    Promise.all(parts.map((part) => cache.invalidateQueries({ queryKey: [...queries.key, ...part] })));
+  const fail = (error: Error) => toast({ text: error.message || t('Error_Save'), bad: true });
   return useMutation({
     mutationFn: send,
-    onError: (error) => toast({ text: error.message || t('Error_Save'), bad: true }),
-    onSuccess: (_, value) => {
-      if (done) toast({ text: done(value) });
+    onMutate: async (value) => {
+      const before: [QueryKey, unknown][] = [];
+      if (show) await Promise.all(parts.map((part) => cache.cancelQueries({ queryKey: [...queries.key, ...part] })));
+      show?.(value, ({ queryKey }, change) => {
+        const old = cache.getQueryData(queryKey);
+        if (old === undefined) return;
+        before.push([queryKey, old]);
+        cache.setQueryData<unknown>(queryKey, change(old as never));
+      });
+      return before;
     },
-    onSettled: () => Promise.all(parts.map((part) => cache.invalidateQueries({ queryKey: [...queries.key, ...part] }))),
+    onError: (error, _, before) => {
+      for (const [key, data] of before ?? []) cache.setQueryData(key, data);
+      fail(error);
+    },
+    onSuccess: (result, value) => {
+      const back = undo?.(value);
+      if (done)
+        toast({
+          text: done(value, result),
+          undo: back && (() => void back().catch(fail).finally(refresh)),
+        });
+      after?.(value, result);
+    },
+    onSettled: refresh,
+  });
+}
+
+/** A change of a group. Discord may refuse the role that comes with it; the change itself is saved then. */
+export function useGroupChange<V = void>({
+  done,
+  parts = [['groups'], ['home']],
+  ...options
+}: Omit<Parameters<typeof useChange<V>>[0], 'parts'> & { parts?: string[][] }) {
+  const t = useText();
+  return useChange<V>({
+    parts,
+    ...options,
+    done:
+      done &&
+      ((value, result) =>
+        (result as { data?: { roleSyncFailed?: boolean } } | undefined)?.data?.roleSyncFailed
+          ? t('Grp_RoleFailed')
+          : done(value, result)),
   });
 }
 

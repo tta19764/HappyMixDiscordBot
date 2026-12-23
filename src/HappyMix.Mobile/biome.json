@@ -23,7 +23,7 @@
         "noReactNativeRawText": {
           "level": "error",
           "options": {
-            "skip": ["Txt", "Button", "Badge"]
+            "skip": ["Txt", "Button", "Badge", "SiteButton"]
           }
         }
       }

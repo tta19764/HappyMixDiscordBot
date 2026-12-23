@@ -77,6 +77,68 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'plan', 'hours', 'days'],
       queryFn: async () => (await api.getMyDays({ path, throwOnError: true })).data,
     }),
+    groupList: queryOptions({
+      queryKey: [...key, 'groups', 'list'],
+      queryFn: async () => (await api.getGroups({ path, throwOnError: true })).data,
+    }),
+    group: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'page'],
+        queryFn: async () => (await api.getGroup({ path: { ...path, groupId }, throwOnError: true })).data,
+        // Games seen through Steam change without a message to the page.
+        refetchInterval: 60 * seconds,
+      }),
+    groupWeek: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'week'],
+        queryFn: async () => (await api.getGroupWeek({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
+    watchlist: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'watchlist'],
+        queryFn: async () => (await api.getGroupWatchlist({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
+    media: (kind: string, text: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'media', kind, text],
+        queryFn: async ({ signal }) =>
+          (await api.findMedia({ path, query: { kind, text }, signal, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+        enabled: text.length > 1,
+      }),
+    /** The calendar from one day to another. */
+    calendar: (from: string, to: string) =>
+      queryOptions({
+        queryKey: [...key, 'calendar', 'days', from, to],
+        queryFn: async () => (await api.getCalendar({ path, query: { from, to }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    celebrations: queryOptions({
+      queryKey: [...key, 'calendar', 'celebrations'],
+      queryFn: async () => (await api.getCelebrations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    vacations: queryOptions({
+      queryKey: [...key, 'calendar', 'vacations'],
+      queryFn: async () => (await api.getVacations({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    parcels: queryOptions({
+      queryKey: [...key, 'parcels'],
+      queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    parcelRoad: (id: string) =>
+      queryOptions({
+        queryKey: [...key, 'parcels', id, 'road'],
+        queryFn: async () => (await api.getParcelRoad({ path: { ...path, id }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    groupNotifications: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'notifications'],
+        queryFn: async () => (await api.getGroupNotifications({ path: { ...path, groupId }, throwOnError: true })).data,
+      }),
   };
 };
 

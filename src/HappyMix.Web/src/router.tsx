@@ -31,7 +31,8 @@ import { type EsportsGame, EsportsPage, esportsGames } from './esports/EsportsPa
 import { GamesPage } from './features/GamesPage';
 import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
 import { GroupPage } from './groups/GroupPage';
-import { GroupsPage, type GroupView, groupViews } from './groups/GroupsPage';
+import { GroupsPage } from './groups/GroupsPage';
+import { type GroupView, groupViews } from './groups/rules';
 import { HomePage } from './home/HomePage';
 import { type ItemChoice, readChoice } from './inventory/filter';
 import { InventoryPage } from './inventory/InventoryPage';

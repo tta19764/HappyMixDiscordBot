@@ -4,19 +4,17 @@ import { Pressable, View } from 'react-native';
 import { type DayHours, type HourSpan, resetMyDay, saveMyDay } from '@/api/generated';
 import { type Brush, dayEnd, paint } from '@/plan/spans';
 import { useChange } from '../../../src/changes';
+import { DayBar } from '../../../src/DayBar';
 import { noon } from '../../../src/format';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
-import { type Colors, useColors } from '../../../src/theme';
-import { Button, Card, Icon, Loaded, Screen, Segments, Sheet, Txt } from '../../../src/ui';
+import { useColors } from '../../../src/theme';
+import { Button, Card, Icon, Loaded, Screen, Segments, Sheet, Stepper, Txt } from '../../../src/ui';
 
 const kinds = { free: 'Hours_Free', maybe: 'Hours_Maybe', doNotDisturb: 'Hours_Quiet' } as const satisfies Record<
   Brush,
   TextKey
 >;
-const kindColor = (colors: Colors, kind: HourSpan['kind']) =>
-  ({ free: colors.mint, maybe: colors.warn, doNotDisturb: colors.danger, voice: colors.slate })[kind];
-
 export default function Hours() {
   const t = useText();
   const { queries } = useServer();
@@ -66,21 +64,7 @@ function DayRow({ day, today, onPress }: { day: DayHours; today: boolean; onPres
         </Txt>
         <Icon name="pencil" size={16} color={colors.subtle} />
       </View>
-      <View style={{ height: 10, borderRadius: 5, backgroundColor: colors.surface2, overflow: 'hidden' }}>
-        {day.spans.map((span) => (
-          <View
-            key={span.from}
-            style={{
-              position: 'absolute',
-              top: 0,
-              bottom: 0,
-              left: `${(span.from / dayEnd) * 100}%`,
-              width: `${((span.to - span.from) / dayEnd) * 100}%`,
-              backgroundColor: kindColor(colors, span.kind),
-            }}
-          />
-        ))}
-      </View>
+      <DayBar spans={day.spans} />
       <Txt size="small" tone="muted">
         {summary}
       </Txt>
@@ -185,44 +169,13 @@ function Time({
   most: number;
   onChange: (value: number) => void;
 }) {
-  const t = useText();
   const { format } = useServer();
-  const colors = useColors();
-  const button = (by: number, name: string, sign: string) => {
-    const next = value + by;
-    const off = next < least || next > most;
-    return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${label}: ${name}`}
-        accessibilityState={{ disabled: off }}
-        disabled={off}
-        onPress={() => onChange(next)}
-        style={{
-          width: 48,
-          height: 48,
-          borderRadius: 8,
-          borderWidth: 1,
-          borderColor: colors.borderStrong,
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: off ? 0.35 : 1,
-        }}
-      >
-        <Txt size="heading">{sign}</Txt>
-      </Pressable>
-    );
-  };
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-      <Txt tone="muted" style={{ flex: 1 }}>
-        {label}
-      </Txt>
-      {button(-step, t('Mobile_Earlier'), '−')}
-      <Txt bold style={{ width: 56, textAlign: 'center' }}>
-        {format.minutes(value)}
-      </Txt>
-      {button(step, t('Mobile_Later'), '+')}
-    </View>
+    <Stepper
+      label={label}
+      shown={format.minutes(value)}
+      less={value - step >= least ? () => onChange(value - step) : undefined}
+      more={value + step <= most ? () => onChange(value + step) : undefined}
+    />
   );
 }

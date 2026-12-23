@@ -1,11 +1,14 @@
 # HappyMix for Android
 
-The members' part of HappyMix as an app: Home, events, votes and this week's hours. Expo and React Native. Admin pages,
-settings and starting events or votes are on the site, which the app opens.
+The members' part of HappyMix as an app: Home, events, votes, this week's hours, groups, the calendar and parcels. Expo
+and React Native. Admin pages, settings, stats and starting events or votes are on the site, which the app opens.
 
 - `app/` has the screens (Expo Router), `src/` everything they share.
 - `@/…` is the site's source (`../HappyMix.Web/src`): the generated API client, the texts, the icons and a few rules
   without page code. Texts of the app itself are `App_Mobile_*` in the bot's `App.*.resx`.
+
+Keep the versions of native libraries that `npx expo install --check` asks for: newer ones can break the Android build,
+and CI's `mobile` job doesn't build it.
 
 ## Commands
 

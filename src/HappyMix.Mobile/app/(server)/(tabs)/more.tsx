@@ -1,19 +1,24 @@
 import { useQuery } from '@tanstack/react-query';
-import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { serversQuery } from '../../../src/queries';
 import { useServer, useText } from '../../../src/server';
 import { setLanguage, setServer, setTheme, signOut, useSettings } from '../../../src/session';
 import { type Language, languages } from '../../../src/text';
 import { themes } from '../../../src/theme';
-import { Button, Card, Picture, Screen, Segments, Txt } from '../../../src/ui';
+import { Button, Card, Icon, Picture, Rows, Screen, Segments, SiteButton, Txt } from '../../../src/ui';
 
+const pages = [
+  ['/groups', 'Area_Groups', 'groups'],
+  ['/calendar', 'Calendar_Title', 'calendar'],
+  ['/parcels', 'Parcels_Title', 'parcel'],
+] as const;
 const themeNames = { system: 'Theme_System', dark: 'Theme_Dark', light: 'Theme_Light' } as const;
 
 export default function More() {
   const t = useText();
-  const { site, language, theme } = useSettings();
+  const { language, theme } = useSettings();
   const { server, session, person } = useServer();
   const { data: servers = [] } = useQuery(serversQuery);
   const [leaving, setLeaving] = useState(false);
@@ -31,6 +36,20 @@ export default function More() {
           </Txt>
         </View>
       </View>
+      <Rows>
+        {pages.map(([href, label, icon]) => (
+          <Pressable
+            key={label}
+            accessibilityRole="link"
+            onPress={() => router.push(href)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 54, paddingHorizontal: 16 }}
+          >
+            <Icon name={icon} />
+            <Txt style={{ flex: 1 }}>{t(label)}</Txt>
+            <Icon name="next" size={16} />
+          </Pressable>
+        ))}
+      </Rows>
       {servers.length > 1 && (
         <Card style={{ gap: 10 }}>
           <Txt bold>{t('SwitchServer')}</Txt>
@@ -57,9 +76,7 @@ export default function More() {
       </Card>
       <Card style={{ gap: 10 }}>
         <Txt tone="muted">{t('Mobile_SiteHint')}</Txt>
-        <Button icon="external" onPress={() => void WebBrowser.openBrowserAsync(`${site}/app/servers/${server.id}`)}>
-          {t('Mobile_OpenSite')}
-        </Button>
+        <SiteButton path="">{t('Mobile_OpenSite')}</SiteButton>
       </Card>
       <Button
         kind="danger"

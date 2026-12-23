@@ -1,9 +1,9 @@
+import { noon } from '@/lib/dates';
 import type { T } from './text';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 
-/** The middle of a date (2026-12-24), so that showing it in any time zone keeps the date. */
-export const noon = (date: string) => new Date(`${date}T12:00:00Z`);
+export { noon };
 
 /** Dates and times in the reader's language and the server's time zone. A smaller copy of the site's: the phone's engine lacks parts of Intl. */
 export function createFormat(t: T, timeZone: string) {
@@ -17,6 +17,17 @@ export function createFormat(t: T, timeZone: string) {
   const dayMonth = part({ day: 'numeric', month: 'long' });
   const fullDay = part({ weekday: 'long', day: 'numeric', month: 'long' });
   const shortDate = part({ weekday: 'short', day: 'numeric', month: 'short' });
+  const dayShortMonth = part({ day: 'numeric', month: 'short' });
+  const date = part({ day: 'numeric', month: 'short', year: 'numeric' });
+  const month = part({ month: 'long' });
+  const shortWeekday = part({ weekday: 'short' });
+  const number = (value: number, digits = 0) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  const span = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    if (hours === 0) return t('Minutes', minutes);
+    return minutes % 60 === 0 ? t('Hours', number(hours)) : t('HoursMinutes', number(hours), minutes % 60);
+  };
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone,
     year: 'numeric',
@@ -49,6 +60,37 @@ export function createFormat(t: T, timeZone: string) {
       if (days === 0) return t('Today');
       if (days === 1) return t('Tomorrow');
       return days > 1 && days < 7 ? capital(weekday(at)) : dayMonth(at);
+    },
+    number,
+    /** Hryvnias; the phone's engine doesn't know the short sign on every version. */
+    hryvnias: (value: number) => `${number(value, 2)} ₴`,
+    dayMonth,
+    dayShortMonth,
+    date,
+    /** The name of the month of a date (2026-12-24). */
+    month: (day: string) => capital(month(noon(day))),
+    shortWeekday: (day: string) => capital(shortWeekday(noon(day))),
+    /** Two dates (2026-12-24) as 24 Dec 2026 – 3 Jan 2027; one when they are the same. */
+    range(from: string, to: string) {
+      if (from === to) return date(noon(from));
+      const first = from.slice(0, 4) === to.slice(0, 4) ? dayShortMonth : date;
+      return `${first(noon(from))} – ${date(noon(to))}`;
+    },
+    /** A date and time; the year instead of the time when it is long ago. */
+    moment: (at: string | Date, now = new Date()) =>
+      Math.abs(daysAway(at, now)) > 300 ? date(at) : `${dayMonth(at)}, ${time(at)}`,
+    /** 1 h 20 min. */
+    span,
+    duration: (from: string | Date, now = new Date()) =>
+      span(Math.max(1, Math.floor((now.getTime() - new Date(from).getTime()) / 60_000))),
+    ago(at: string | Date, now = new Date()) {
+      const minutes = Math.floor((now.getTime() - new Date(at).getTime()) / 60_000);
+      if (minutes < 1) return t('Ago_Now');
+      if (minutes < 60) return t('Ago_Minutes', minutes);
+      const days = -daysAway(at, now);
+      if (days === 0) return t('Ago_Hours', Math.floor(minutes / 60));
+      if (days === 1) return t('Ago_Yesterday');
+      return days > 300 ? date(at) : dayMonth(at);
     },
     /** Minutes of a day as 09:30; 24:00 is the end of the day. */
     minutes: (value: number) =>

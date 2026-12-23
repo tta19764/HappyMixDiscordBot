@@ -19,6 +19,7 @@ import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { useGroupChange } from './parts';
+import { nextStep } from './rules';
 
 export const statuses: Record<WatchStatus, TextKey> = {
   watching: 'Watch_Watching',
@@ -36,16 +37,6 @@ const unchanged: WatchTitleChange = {
   next: false,
   notice: null,
 };
-
-/** The one next thing to do with a title. */
-export function nextStep(title: Pick<WatchTitle, 'status' | 'kind' | 'episode' | 'season' | 'seasons'>) {
-  if (title.status === 'planned' || title.status === 'dropped') return 'start';
-  if (title.status === 'watched') return undefined;
-  if (title.kind === 'film') return 'film';
-  const season = title.seasons.find((item) => item.number === title.season);
-  const last = title.seasons.every((item) => item.number <= title.season);
-  return season && last && title.episode >= season.episodes ? 'last' : 'episode';
-}
 
 /** A group's list, or one's own: that one says for each title what is known about it elsewhere. */
 type Notes = (title: WatchTitle) => string | undefined;

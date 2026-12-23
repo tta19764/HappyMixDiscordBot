@@ -19,10 +19,7 @@ import { PersonButton } from '@/people/PersonCard';
 import { inputClass } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { ActionMenu, Block, Confirm, useGroupChange } from './parts';
-
-export const everyone = (group: Pick<Group, 'organizerId' | 'members'>) => [
-  ...new Set([group.organizerId, ...group.members]),
-];
+import { everyone } from './rules';
 
 export function MembersTab({ group }: { group: Group }) {
   const t = useText();

@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import type { GroupCard, GroupMatch } from '@/api/generated';
 import { frames, move, place } from '@/components/crop';
-import { marked } from './GamesTab';
-import { findGroups } from './GroupsPage';
+import { findGroups, marked } from './rules';
 import { together } from './stats';
 import { gameEntry } from './steam';
 

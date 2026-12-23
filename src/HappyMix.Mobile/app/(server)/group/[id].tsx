@@ -1,0 +1,189 @@
+import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+import { type GroupPage, type GroupSharingChoice, setGroupSharing } from '@/api/generated';
+import { isMine } from '@/groups/rules';
+import { useGroupChange } from '../../../src/changes';
+import { Games } from '../../../src/group/Games';
+import { Members } from '../../../src/group/Members';
+import { Messages } from '../../../src/group/Messages';
+import { Overview } from '../../../src/group/Overview';
+import { Plan } from '../../../src/group/Plan';
+import { Cover, GroupTile, JoinButton, Tags } from '../../../src/group/parts';
+import { Watchlist } from '../../../src/group/Watchlist';
+import { useServer, useText } from '../../../src/server';
+import {
+  BackButton,
+  Badge,
+  Button,
+  Card,
+  Loaded,
+  Screen,
+  Section,
+  Segments,
+  Sheet,
+  SiteButton,
+  Toggle,
+  Txt,
+} from '../../../src/ui';
+
+const tabs = {
+  overview: 'Grp_Overview',
+  plan: 'Area_Plan',
+  members: 'Members_Title',
+  games: 'Area_Games',
+  watchlist: 'Watch_Title',
+  messages: 'Note_Title',
+} as const;
+type Tab = keyof typeof tabs;
+
+export default function Group() {
+  const { queries } = useServer();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const query = useQuery(queries.group(id));
+  const week = useQuery({ ...queries.groupWeek(id), enabled: false });
+  const watchlist = useQuery({ ...queries.watchlist(id), enabled: false });
+  return (
+    <Screen
+      onRefresh={() =>
+        Promise.all([query.refetch(), week.data && week.refetch(), watchlist.data && watchlist.refetch()])
+      }
+    >
+      <BackButton to="/groups" />
+      <Loaded query={query}>{(group) => <Page key={group.id} group={group} />}</Loaded>
+    </Screen>
+  );
+}
+
+function Page({ group }: { group: GroupPage }) {
+  const t = useText();
+  const { queries, person } = useServer();
+  const { data: votes } = useQuery(queries.votes);
+  const [chosen, setTab] = useState<Tab>('overview');
+  const mine = isMine(group);
+  const inside = mine || group.canSeeMembers;
+  const waiting: Partial<Record<Tab, number>> = {
+    plan: votes?.open.filter((vote) => vote.groupId === group.id && vote.canVote && vote.mine.length === 0).length,
+    members: group.canManage ? group.asking.length : 0,
+    games: group.canManage ? group.suggestions.length : 0,
+  };
+  const shown = (Object.keys(tabs) as Tab[]).filter((tab) =>
+    tab === 'watchlist' ? group.hasWatchlist : tab !== 'messages' || mine,
+  );
+  // A tab can go away while it is open.
+  const tab = shown.includes(chosen) ? chosen : 'overview';
+  return (
+    <>
+      <Header group={group} />
+      {inside ? (
+        <>
+          <Segments
+            value={tab}
+            onChange={setTab}
+            options={shown.map((value) => ({
+              value,
+              label: `${t(tabs[value])}${waiting[value] ? ` (${waiting[value]})` : ''}`,
+            }))}
+          />
+          {tab === 'overview' && <Overview group={group} votes={votes?.open} />}
+          {tab === 'plan' && <Plan group={group} votes={votes} />}
+          {tab === 'members' && <Members group={group} />}
+          {tab === 'games' && <Games group={group} />}
+          {tab === 'watchlist' && <Watchlist groupId={group.id} />}
+          {tab === 'messages' && <Messages group={group} />}
+          {tab === 'overview' && group.statsGames.length > 0 && (
+            <SiteButton icon="stats" path={`groups/${group.id}/stats`}>
+              {`${t('Stat_Title')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}
+            </SiteButton>
+          )}
+        </>
+      ) : (
+        <Section title={t('Members_Title')}>
+          <Txt tone="muted">{t.count('Grp_Outside', group.memberCount)}</Txt>
+          <Txt size="small" tone="subtle">
+            {`${t('Ev_Organizer')}: ${person(group.organizerId).name}`}
+          </Txt>
+        </Section>
+      )}
+    </>
+  );
+}
+
+function Header({ group }: { group: GroupPage }) {
+  const t = useText();
+  const [sharing, setSharing] = useState(false);
+  return (
+    <Card style={{ padding: 0, overflow: 'hidden' }}>
+      <Cover group={group} height={120} />
+      <View style={{ padding: 16, gap: 12 }}>
+        <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+          <GroupTile group={group} size={56} />
+          <Txt size="title" style={{ flex: 1 }}>
+            {group.name}
+          </Txt>
+        </View>
+        {group.description && <Txt tone="muted">{group.description}</Txt>}
+        <Badge tone={group.open ? 'good' : 'plain'}>{t(group.open ? 'Grp_Open' : 'Grp_ByInvitation')}</Badge>
+        <Tags tags={group.tags} />
+        {isMine(group) ? (
+          <SiteButton path={`events/new?groupId=${group.id}`}>{t('Grp_PlanEvent')}</SiteButton>
+        ) : (
+          group.open && <JoinButton group={group} />
+        )}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {group.sharing && (
+            <Button style={{ flex: 1 }} onPress={() => setSharing(true)}>
+              {t('Grp_Share')}
+            </Button>
+          )}
+          {group.canManage && (
+            <SiteButton style={{ flex: 1 }} icon="settings" path={`groups/${group.id}/settings`}>
+              {t('Settings')}
+            </SiteButton>
+          )}
+        </View>
+      </View>
+      {group.sharing && <Sharing group={group} now={group.sharing} open={sharing} close={() => setSharing(false)} />}
+    </Card>
+  );
+}
+
+function Sharing({
+  group,
+  now,
+  open,
+  close,
+}: {
+  group: GroupPage;
+  now: GroupSharingChoice;
+  open: boolean;
+  close: () => void;
+}) {
+  const t = useText();
+  const { server, queries } = useServer();
+  const change = useGroupChange<GroupSharingChoice>({
+    send: (body) => setGroupSharing({ path: { guildId: server.id, groupId: group.id }, body, throwOnError: true }),
+    show: (sharing, set) => set(queries.group(group.id), (page) => ({ ...page, sharing })),
+  });
+  return (
+    <Sheet open={open} close={close} title={t('Grp_Share')}>
+      <Txt size="small" tone="muted">
+        {t('Grp_ShareLead')}
+      </Txt>
+      <Toggle
+        label={t('Grp_SharePlaying')}
+        hint={t('Grp_SharePlayingHint')}
+        value={now.playing}
+        onChange={(playing) => change.mutate({ ...now, playing })}
+      />
+      <Toggle
+        label={t('Grp_ShareStats')}
+        hint={t('Grp_ShareStatsHint')}
+        value={now.stats}
+        onChange={(stats) => change.mutate({ ...now, stats })}
+      />
+      <SiteButton path="my-games">{t('Games_Title')}</SiteButton>
+    </Sheet>
+  );
+}

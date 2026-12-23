@@ -1,15 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { PlanEvent } from '@/api/generated';
 import { useEventAnswer } from '../../../src/changes';
 import { GoingButtons } from '../../../src/GoingButtons';
 import { useServer, useText } from '../../../src/server';
-import { useSettings } from '../../../src/session';
 import type { TextKey } from '../../../src/text';
-import { Avatars, Badge, Button, Card, Empty, Loaded, Screen, Segments, Txt } from '../../../src/ui';
+import { Avatars, Badge, Card, Empty, Loaded, Screen, Segments, SiteButton, Txt } from '../../../src/ui';
 
 const labels = {
   all: 'Ev_All',
@@ -27,8 +25,7 @@ const matches: Record<Filter, (event: PlanEvent) => boolean> = {
 
 export default function Events() {
   const t = useText();
-  const { site } = useSettings();
-  const { server, queries, format } = useServer();
+  const { queries, format } = useServer();
   const query = useQuery(queries.events);
   const [filter, setFilter] = useState<Filter>('all');
   return (
@@ -57,12 +54,7 @@ export default function Events() {
           });
         }}
       </Loaded>
-      <Button
-        icon="external"
-        onPress={() => void WebBrowser.openBrowserAsync(`${site}/app/servers/${server.id}/events/new`)}
-      >
-        {`${t('Action_NewEvent')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}
-      </Button>
+      <SiteButton path="events/new">{`${t('Action_NewEvent')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}</SiteButton>
     </Screen>
   );
 }
