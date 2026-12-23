@@ -4,6 +4,10 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.5 fix of pages with roles
+
+- Fixed: `DiscordServerRoles` threw "default instance of ImmutableArray" on servers with a channel whose permission rules Discord.Net never filled in, which broke Members, member cards and Roles and rights. Such a channel now counts as having no rules. No migrations.
+
 ## v0.3.4 roles and rights, parcel routes and more backgrounds
 
 - Backgrounds of the server: administrators add up to 24 pictures or GIFs under Settings > Coins (`ServerBackgrounds`, `GET/POST/PUT/DELETE backgrounds`), as large as the server's limit for GIFs. Members pick one in their mini profile (`Scene`) instead of colors or a picture; removing one brings those back.
