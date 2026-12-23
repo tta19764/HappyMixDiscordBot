@@ -14,8 +14,7 @@ namespace HappyMix.Application.Tests;
 public sealed class GuildSettingsModuleTests
 {
     private static readonly string[] SettingsCommands =
-        ["add-team", "broadcasts", "channel", "create-channel", "notifications", "organizer-role", "ping-role", "reminder", "remove-team", "reset-catalog", "reset-channel", "set", "show",
-            "team-catalog", "teams", "timezone", "twitch"];
+        ["channel", "notifications", "show"];
 
     [Fact]
     public async Task DiscordDiscoversSettingsCommandsWithAdministratorAndGuildPreconditions()
@@ -26,13 +25,9 @@ public sealed class GuildSettingsModuleTests
         using var services = new ServiceCollection().AddLogging().AddApplication()
             .AddSingleton(database.Services.GetRequiredService<IOptions<PandaScoreOptions>>())
             .AddSingleton(database.Services.GetRequiredService<IOptions<DiscordOptions>>())
-            .AddSingleton<HappyMix.Bot.Services.NotificationChannels>()
             .BuildServiceProvider();
         var module = await interactions.AddModuleAsync<GuildSettingsModule>(services);
 
-        var languages = module.SlashCommands.Single(command => command.Name == "broadcasts").Parameters
-            .Single(parameter => parameter.Name == "language").Choices.Select(choice => choice.Name);
-        Assert.Equal(["Community default", "English", "Українська", "Русский"], languages);
         Assert.Equal(SettingsCommands, module.SlashCommands.Select(command => command.Name).Order());
         Assert.Equal(GuildPermission.Administrator, module.DefaultMemberPermissions);
         Assert.Contains(module.Preconditions.OfType<RequireUserPermissionAttribute>(),

@@ -61,13 +61,13 @@ internal sealed class GroupQueries(IGuildGroupStore groups, IAccountLinkStore ac
         return Result.Success(saved.Where(group => group.Name.Contains(query.Search, StringComparison.OrdinalIgnoreCase))
             .Where(group => query.Action switch
             {
-                "join" or "decline" => group.Invites.Contains(actor.UserId),
-                // Open groups the person isn't in and hasn't asked to join yet; then the ones they did ask.
+                "join" => group.Invites.Contains(actor.UserId),
+                // Open groups the person isn't in and hasn't asked to join yet.
                 "request-join" => group.Open && !links.Includes(group.Members, actor.UserId) && !links.Same(group.OrganizerId, actor.UserId)
                     && !(group.JoinRequests ?? []).Any(id => links.Same(id, actor.UserId)),
-                "withdraw-request" => (group.JoinRequests ?? []).Any(id => links.Same(id, actor.UserId)),
-                // Groups the person belongs to: suggesting games and following the watchlist.
+                // Groups the person belongs to: suggesting games and following the watchlist. Moderators see everyone's hours too.
                 "suggest-game" or "watch-show" or "watch-next" or "watch-finish" => links.Includes(group.Members, actor.UserId) || links.Same(group.OrganizerId, actor.UserId),
+                "availability" => actor.CanModerate || links.Includes(group.Members, actor.UserId) || links.Same(group.OrganizerId, actor.UserId),
                 "leave" => !links.Same(group.OrganizerId, actor.UserId) && links.Includes(group.Members, actor.UserId),
                 _ => actor.CanModerate || links.Same(group.OrganizerId, actor.UserId)
             }).Take(25).Select(group => group.Name).ToArray());

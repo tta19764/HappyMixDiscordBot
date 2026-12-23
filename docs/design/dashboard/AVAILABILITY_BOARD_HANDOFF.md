@@ -116,9 +116,9 @@ are rejected, including rollover between Sunday and Monday. Ranges in different 
 retain their own recurrence rules.
 
 The dashboard lists every range with its time zone and a definite/tentative badge. Remove one
-range or clear a whole weekday. Discord mirrors this with `tentative` on availability save
-commands and `/availability remove-weekly day start timezone`; copy the exact zone from
-`/availability timetable`. Use `/availability list` and `/availability remove` for dated ranges.
+range or clear a whole weekday. Discord mirrors this with `tentative` on its availability
+commands, and `/availability clear-day` clears a weekday;
+`/availability timetable` shows the schedule. Use `/availability list` and `/availability remove` for dated ranges.
 Weekly command output is paginated.
 
 The group board distinguishes tentative ranges with amber dashed borders and text labels.

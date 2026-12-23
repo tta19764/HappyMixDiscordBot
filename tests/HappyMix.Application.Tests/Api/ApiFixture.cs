@@ -337,7 +337,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     {
         public string DefaultTimeZone => "Europe/Kyiv";
         public string Translate(string messageOrKey, params object[] arguments) => messageOrKey;
-        public IReadOnlyList<CommandGroup> Commands() => [new("general", "Basics", [new("ping", "Checks the bot", "", [])])];
+        public IReadOnlyList<CommandGroup> Commands(bool administrator) => [new("general", "Basics", [new("help", "Shows the commands", "", [])])];
         public Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken) => Task.FromResult(appId == "730" ? "https://shared.akamai.steamstatic.com/730.jpg" : null);
     }
 

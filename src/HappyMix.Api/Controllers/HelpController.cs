@@ -9,7 +9,7 @@ namespace HappyMix.Api.Controllers;
 public sealed class HelpController : ApiController
 {
     [HttpGet("commands", Name = "getCommands")]
-    public ActionResult<IReadOnlyList<CommandGroup>> Commands(ulong guildId) => Ok(Host.Commands());
+    public ActionResult<IReadOnlyList<CommandGroup>> Commands(ulong guildId) => Ok(Host.Commands(Member.Administrator));
 
     /// <summary>The picture of a Steam game that isn't at the usual address. Browsers keep the answer for a day.</summary>
     [HttpGet("game-pictures/{appId}")]

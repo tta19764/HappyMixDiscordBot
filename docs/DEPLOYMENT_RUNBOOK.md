@@ -30,7 +30,7 @@ The server uses the workflow's short-lived, read-only `GITHUB_TOKEN` to pull the
 7. The deploy job joins Tailscale as `tag:happymix-ci`, verifies the saved SSH host key, stages the release under `/opt/happymix/releases`, and passes only an immutable image reference, commit and workflow run number to the deployment script.
 8. A short planned outage occurs during replacement. The script pulls before stopping the old container, takes an offline snapshot of the full data volume, then starts the new container. The first empty volume also gets a valid empty snapshot.
 9. Startup must produce both the Discord connection and successful PandaScore synchronization log signals within 150 seconds, without a container restart. Otherwise the job fails and stops the new container. It does not automatically roll an old image back after migrations may have run.
-10. Confirm `/ping` in Discord. Observe real schedule/notification behavior and then verify a container restart retains recorded history.
+10. Confirm `/help` in Discord. Observe real schedule/notification behavior and then verify a container restart retains recorded history.
 
 Successful code deployment alone does not establish Always Free billing eligibility, reboot recovery or off-VM backup recovery. Day 2 remains partial until those checks are completed.
 
@@ -55,7 +55,7 @@ From the current release directory:
 docker compose -p happymix --env-file image.env -f compose.production.yaml restart bot
 ```
 
-Verify `/ping`, successful synchronization and absence of repeated recorded announcements. Reboot through the administrator account/Oracle console and verify recovery again. Do not manually stop the service before the reboot check: `unless-stopped` intentionally respects a manually stopped service. Keep the same explicit `happymix-data` volume and channel ID. Do not use `down -v` or prune volumes.
+Verify `/help`, successful synchronization and absence of repeated recorded announcements. Reboot through the administrator account/Oracle console and verify recovery again. Do not manually stop the service before the reboot check: `unless-stopped` intentionally respects a manually stopped service. Keep the same explicit `happymix-data` volume and channel ID. Do not use `down -v` or prune volumes.
 
 ## Backup and recovery
 

@@ -52,7 +52,7 @@ handler would refuse. Moderator = Discord **Manage Server** or **Administrator**
   the same "doesn't exist or you don't have access" answer.
 - Revoked or already-resolved invitations can't be accepted, by name or by DM token.
 - If a change saves but Discord role sync fails, the page says so and points moderators to
-  **Groups → Discord role repair** or `/group repair-roles`.
+  **Groups → Discord role repair**.
 
 ## Data and migration
 

@@ -292,6 +292,11 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
 
     public static bool IsPrivate(string steamId) => steamId.EndsWith("04", StringComparison.Ordinal);
 
+    /// <summary>CSFloat's cheapest listing with this float or a lower one, in dollars. The better the float, the more it costs; the best ones aren't for sale.</summary>
+    public static decimal? ListingPrice(string marketHashName, double wear) =>
+        wear >= 0.01 && Catalog.FirstOrDefault(entry => entry.Name == marketHashName) is { } entry
+            ? decimal.Truncate(entry.Price * 80 * (1 + (decimal)(1 - wear) / 4)) / 100 : null;
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var uri = request.RequestUri;
@@ -299,16 +304,15 @@ internal sealed class PreviewSteamMarket : DelegatingHandler
             return Task.FromResult(Json(new JsonArray(new JsonObject { ["cc"] = "USD", ["rate"] = 41.82 }, new JsonObject { ["cc"] = "EUR", ["rate"] = 43.65 })));
         if (uri is { Host: "csfloat.com", AbsolutePath: "/api/v1/listings" })
         {
-            // The better the float, the more it costs. The best ones aren't for sale.
             var wanted = System.Web.HttpUtility.ParseQueryString(uri.Query);
             double wear = double.Parse(wanted["max_float"]!, CultureInfo.InvariantCulture);
-            var entry = Catalog.FirstOrDefault(entry => entry.Name == wanted["market_hash_name"]);
+            string name = wanted["market_hash_name"]!;
             return Task.FromResult(Json(new JsonObject
             {
-                ["data"] = entry is null || wear < 0.01 ? new JsonArray() : new JsonArray(new JsonObject
+                ["data"] = ListingPrice(name, wear) is not { } price ? new JsonArray() : new JsonArray(new JsonObject
                 {
-                    ["id"] = "1", ["price"] = (long)(entry.Price * 80 * (1 + (decimal)(1 - wear) / 4)),
-                    ["item"] = new JsonObject { ["market_hash_name"] = entry.Name, ["float_value"] = wear }
+                    ["id"] = "1", ["price"] = (long)(price * 100),
+                    ["item"] = new JsonObject { ["market_hash_name"] = name, ["float_value"] = wear }
                 })
             }));
         }
