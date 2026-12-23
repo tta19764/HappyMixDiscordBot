@@ -46,7 +46,7 @@ export function PhoneBar() {
   const [shown, setShown] = useState<'plan' | 'games' | 'more'>('more');
   const all = areasFor(server.id, server.administrator, session.botOwner);
   const inBar = all.filter((area) => ['home', 'plan', 'groups', 'games'].includes(area.key));
-  const rest = all.filter((area) => ['server', 'me', 'admin'].includes(area.key));
+  const rest = all.filter((area) => ['server', 'me', 'other', 'admin'].includes(area.key));
   const show = (key: 'plan' | 'games' | 'more') => {
     setShown(key);
     setOpen(key);

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Parcels_BadNumber" xml:space="preserve"><value>Type the number as on the receipt: 14 digits, or letters and digits for a parcel from abroad.</value></data>
+  <data name="Parcels_BadPhone" xml:space="preserve"><value>Type a Ukrainian phone number, like 050 123 45 67.</value></data>
+  <data name="Parcels_BadKey" xml:space="preserve"><value>That doesn’t look like an API key: it has 32 letters and digits. Copy all of it.</value></data>
+  <data name="Parcels_KeyRejected" xml:space="preserve"><value>Nova Poshta didn’t take this key. Check that you copied all of it and that it hasn’t expired.</value></data>
+  <data name="Parcels_NoAnswer" xml:space="preserve"><value>Nova Poshta isn’t answering right now. Try again in a few minutes.</value></data>
+  <data name="Parcels_TooMany" xml:space="preserve"><value>You follow the most parcels already. Remove one first.</value></data>
+  <data name="Parcels_Twice" xml:space="preserve"><value>You follow this parcel already.</value></data>
+  <data name="Parcels_Gone" xml:space="preserve"><value>This parcel isn’t on your list any more.</value></data>
+  <data name="Parcels_JustChecked" xml:space="preserve"><value>Checked less than a minute ago. Try again shortly.</value></data>
+  <data name="Parcels_JustSent" xml:space="preserve"><value>A message was sent less than a minute ago. Look in your Discord DMs.</value></data>
+  <data name="Parcels_DmClosed" xml:space="preserve"><value>Discord didn’t deliver the message. Allow direct messages from members of this server in its privacy settings, then try again.</value></data>
+  <data name="Parcels_Dm_Found" xml:space="preserve"><value>📦 New parcel for you: {0}</value></data>
+  <data name="Parcels_Dm_Moving" xml:space="preserve"><value>🚚 On its way: {0}</value></data>
+  <data name="Parcels_Dm_Ready" xml:space="preserve"><value>✅ Ready to pick up: {0}</value></data>
+  <data name="Parcels_Dm_Received" xml:space="preserve"><value>🎉 Received: {0}</value></data>
+  <data name="Parcels_Dm_Problem" xml:space="preserve"><value>⚠️ Something is wrong with {0}</value></data>
+  <data name="Parcels_Dm_KeyStopped" xml:space="preserve"><value>🔑 Your Nova Poshta key stopped working</value></data>
+  <data name="Parcels_Dm_KeyStoppedBody" xml:space="preserve"><value>New parcels aren’t found automatically any more. Those already on your list are still checked. Add a new key on the Parcels page.</value></data>
+  <data name="Parcels_Dm_Test" xml:space="preserve"><value>👋 Parcel messages work</value></data>
+  <data name="Parcels_Dm_TestBody" xml:space="preserve"><value>This is where I’ll write when something changes with your parcels.</value></data>
+  <data name="Parcels_Dm_Point" xml:space="preserve"><value>Where</value></data>
+  <data name="Parcels_Dm_Expected" xml:space="preserve"><value>Expected</value></data>
+  <data name="Parcels_Dm_Goods" xml:space="preserve"><value>Pay for the goods</value></data>
+  <data name="Parcels_Dm_Delivery" xml:space="preserve"><value>Pay for delivery</value></data>
+  <data name="Parcels_Dm_PaidStorage" xml:space="preserve"><value>Storage costs money from</value></data>
+  <data name="Parcels_Dm_Track" xml:space="preserve"><value>Nova Poshta</value></data>
+  <data name="Parcels_Dm_Open" xml:space="preserve"><value>My parcels</value></data>
+</root>

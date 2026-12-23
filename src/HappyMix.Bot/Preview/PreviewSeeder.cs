@@ -315,6 +315,17 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 HappyMix.Application.Abstractions.Inventory.InventoryGame.Dota2, "Golden Basher Blades", 20m, now, null), stoppingToken);
         }
 
+        // Parcels in every state; two have the phone, so they show what is inside.
+        var parcels = services.GetRequiredService<HappyMix.Application.Abstractions.Parcels.IParcelStore>();
+        if (await parcels.AccessAsync(P(0), stoppingToken) is null && (await parcels.ListAsync(P(0), stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var send = services.GetRequiredService<MediatR.ISender>();
+            foreach (var (number, label, phone) in new (string, string?, string?)[]
+                     { ("20450100000015", "New keyboard", "0501234567"), ("20450100000022", null, "0501234567"), ("20450100000034", "Gift for Anna", null), ("20450100000046", "Books", null) })
+                await send.Send(new HappyMix.Application.Parcels.AddParcelCommand(P(0), Guild, number, label, phone), stoppingToken);
+        }
+
         // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all
         // three languages. Also fills a preview database seeded before the catalog existed.
         if ((await inventory.CatalogAsync("en", stoppingToken)).Tags.Count == 0)

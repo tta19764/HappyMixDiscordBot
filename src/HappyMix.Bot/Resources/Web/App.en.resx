@@ -3028,4 +3028,132 @@
   <data name="App_Cfg_members_pictureSize" xml:space="preserve"><value>Largest GIF</value></data>
   <data name="App_Cfg_members_pictureSize_Hint" xml:space="preserve"><value>Large ones load slowly on a phone.</value></data>
   <data name="App_Cfg_Unit_megabytes" xml:space="preserve"><value>MB</value></data>
+  <data name="App_Area_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Parcels_Title" xml:space="preserve"><value>Parcels</value></data>
+  <data name="App_Help_Parcels" xml:space="preserve"><value>Where your Nova Poshta parcels are, and a Discord message when one can be picked up.</value></data>
+  <data name="App_Job_check_parcels" xml:space="preserve"><value>Parcels</value></data>
+  <data name="App_Job_check_parcels_Hint" xml:space="preserve"><value>Asks Nova Poshta about members’ parcels and tells them what changed.</value></data>
+  <data name="App_Parcels_Lead" xml:space="preserve"><value>Follow your Nova Poshta parcels. Only you see this page, not even administrators.</value></data>
+  <data name="App_Parcels_OnTheWay" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_History" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Details" xml:space="preserve"><value>More details</value></data>
+  <data name="App_Parcels_Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="App_Parcels_Add" xml:space="preserve"><value>Add a parcel</value></data>
+  <data name="App_Parcels_AddLead" xml:space="preserve"><value>The number is on the receipt, in the shop’s message or in the Nova Poshta app.</value></data>
+  <data name="App_Parcels_Number" xml:space="preserve"><value>Tracking number</value></data>
+  <data name="App_Parcels_Label" xml:space="preserve"><value>Name (optional)</value></data>
+  <data name="App_Parcels_LabelExample" xml:space="preserve"><value>New keyboard</value></data>
+  <data name="App_Parcels_ParcelPhone" xml:space="preserve"><value>Phone on the parcel (optional)</value></data>
+  <data name="App_Parcels_ParcelPhoneSaved" xml:space="preserve"><value>Your saved phone {0} is used. Fill this in only when the parcel is for another one.</value></data>
+  <data name="App_Parcels_ParcelPhoneWhy" xml:space="preserve"><value>With the sender’s or receiver’s phone you also see what is inside and what to pay.</value></data>
+  <data name="App_Parcels_Added" xml:space="preserve"><value>Following {0}</value></data>
+  <data name="App_Parcels_AddedUnknown" xml:space="preserve"><value>Added. Nova Poshta doesn’t know this number yet; it may appear later.</value></data>
+  <data name="App_Parcels_Check" xml:space="preserve"><value>Check now</value></data>
+  <data name="App_Parcels_Checked" xml:space="preserve"><value>Parcels are up to date</value></data>
+  <data name="App_Parcels_Every" xml:space="preserve"><value>Checked every {0}.</value></data>
+  <data name="App_Parcels_Empty" xml:space="preserve"><value>No parcels on the way</value></data>
+  <data name="App_Parcels_EmptyBody" xml:space="preserve"><value>Add a tracking number above, or let HappyMix find your parcels with your Nova Poshta key.</value></data>
+  <data name="App_Parcels_FindMine" xml:space="preserve"><value>Find my parcels automatically</value></data>
+  <data name="App_Parcels_HistoryEmpty" xml:space="preserve"><value>Nothing received yet</value></data>
+  <data name="App_Parcels_HistoryBody" xml:space="preserve"><value>Parcels move here when you pick them up and stay for 60 days.</value></data>
+  <data name="App_Parcels_Phase_notFound" xml:space="preserve"><value>Not found yet</value></data>
+  <data name="App_Parcels_Phase_created" xml:space="preserve"><value>Label created</value></data>
+  <data name="App_Parcels_Phase_moving" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_Phase_courier" xml:space="preserve"><value>With the courier</value></data>
+  <data name="App_Parcels_Phase_ready" xml:space="preserve"><value>Ready to pick up</value></data>
+  <data name="App_Parcels_Phase_received" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Phase_problem" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="App_Parcels_Step_created" xml:space="preserve"><value>Created</value></data>
+  <data name="App_Parcels_Step_moving" xml:space="preserve"><value>On the way</value></data>
+  <data name="App_Parcels_Step_ready" xml:space="preserve"><value>Arrived</value></data>
+  <data name="App_Parcels_Step_received" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_Expected" xml:space="preserve"><value>Expected</value></data>
+  <data name="App_Parcels_Point" xml:space="preserve"><value>Pick up at</value></data>
+  <data name="App_Parcels_Goods" xml:space="preserve"><value>Pay for the goods</value></data>
+  <data name="App_Parcels_Delivery" xml:space="preserve"><value>Delivery</value></data>
+  <data name="App_Parcels_DeliveryBySender" xml:space="preserve"><value>the sender pays</value></data>
+  <data name="App_Parcels_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="App_Parcels_Contents" xml:space="preserve"><value>Inside</value></data>
+  <data name="App_Parcels_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="App_Parcels_Kg" xml:space="preserve"><value>{0} kg</value></data>
+  <data name="App_Parcels_Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="App_Parcels_ReceivedAt" xml:space="preserve"><value>Received</value></data>
+  <data name="App_Parcels_PaidStorage" xml:space="preserve"><value>Storage costs money from</value></data>
+  <data name="App_Parcels_CheckedAgo" xml:space="preserve"><value>Checked {0}</value></data>
+  <data name="App_Parcels_NotChecked" xml:space="preserve"><value>Nova Poshta hasn’t answered yet</value></data>
+  <data name="App_Parcels_MissingDetails" xml:space="preserve"><value>Add the phone on the parcel to see what is inside and what to pay.</value></data>
+  <data name="App_Parcels_WrongPhone" xml:space="preserve"><value>The phone doesn’t match this parcel, so what is inside and what to pay is hidden.</value></data>
+  <data name="App_Parcels_AddPhone" xml:space="preserve"><value>Add a phone</value></data>
+  <data name="App_Parcels_ByKey" xml:space="preserve"><value>Found by your key</value></data>
+  <data name="App_Parcels_Open" xml:space="preserve"><value>Open on Nova Poshta</value></data>
+  <data name="App_Parcels_Actions" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="App_Parcels_Copy" xml:space="preserve"><value>Copy the number</value></data>
+  <data name="App_Parcels_Copied" xml:space="preserve"><value>Number copied</value></data>
+  <data name="App_Parcels_Change" xml:space="preserve"><value>Name and phone</value></data>
+  <data name="App_Parcels_Changed" xml:space="preserve"><value>Saved</value></data>
+  <data name="App_Parcels_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Parcels_Removed" xml:space="preserve"><value>{0} removed</value></data>
+  <data name="App_Parcels_OwnPhoneNow" xml:space="preserve"><value>This parcel has a phone of its own. Type another one to replace it.</value></data>
+  <data name="App_Parcels_ForgetPhone" xml:space="preserve"><value>Forget the phone</value></data>
+  <data name="App_Parcels_LevelsTitle" xml:space="preserve"><value>How much you see</value></data>
+  <data name="App_Parcels_LevelsLead" xml:space="preserve"><value>Nova Poshta tells more to whoever can show the parcel is theirs. Each step adds to the one before.</value></data>
+  <data name="App_Parcels_Level1" xml:space="preserve"><value>Only the number</value></data>
+  <data name="App_Parcels_Level1Body" xml:space="preserve"><value>Status, cities, branch, expected date and the price of delivery.</value></data>
+  <data name="App_Parcels_Level2" xml:space="preserve"><value>Number and phone</value></data>
+  <data name="App_Parcels_Level2Body" xml:space="preserve"><value>Also what is inside and how much to pay for the goods.</value></data>
+  <data name="App_Parcels_Level3" xml:space="preserve"><value>Your Nova Poshta key</value></data>
+  <data name="App_Parcels_Level3Body" xml:space="preserve"><value>All of that, and new parcels appear by themselves. No numbers to paste.</value></data>
+  <data name="App_Parcels_Works" xml:space="preserve"><value>Works without setup</value></data>
+  <data name="App_Parcels_On" xml:space="preserve"><value>On</value></data>
+  <data name="App_Parcels_Off" xml:space="preserve"><value>Not set up</value></data>
+  <data name="App_Parcels_Stopped" xml:space="preserve"><value>Stopped working</value></data>
+  <data name="App_Parcels_PhoneTitle" xml:space="preserve"><value>Your phone</value></data>
+  <data name="App_Parcels_PhoneLead" xml:space="preserve"><value>Saved once and used for every parcel you add. Use the number the parcels are sent to. For a parcel sent to someone else, set their phone on that parcel only.</value></data>
+  <data name="App_Parcels_PhoneNow" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="App_Parcels_PhoneField" xml:space="preserve"><value>Phone number</value></data>
+  <data name="App_Parcels_PhoneSave" xml:space="preserve"><value>Save the phone</value></data>
+  <data name="App_Parcels_PhoneSaved" xml:space="preserve"><value>Phone saved and parcels checked again</value></data>
+  <data name="App_Parcels_PhoneForgotten" xml:space="preserve"><value>Phone forgotten</value></data>
+  <data name="App_Parcels_PhoneSafe" xml:space="preserve"><value>It is stored encrypted and sent only to Nova Poshta. A phone alone can’t list anyone’s parcels.</value></data>
+  <data name="App_Parcels_KeyTitle" xml:space="preserve"><value>Find parcels automatically</value></data>
+  <data name="App_Parcels_KeyLead" xml:space="preserve"><value>With a key from your own Nova Poshta account, HappyMix sees parcels sent to you. It takes about two minutes, once.</value></data>
+  <data name="App_Parcels_KeyStep1" xml:space="preserve"><value>Open the Security page of your Nova Poshta account and sign in with your phone.</value></data>
+  <data name="App_Parcels_KeyStep2" xml:space="preserve"><value>Press «Створити ключ» and then «Створити».</value></data>
+  <data name="App_Parcels_KeyStep3" xml:space="preserve"><value>Copy the new key. Don’t use the one called «Мобільний додаток»: it looks like it belongs to your phone app.</value></data>
+  <data name="App_Parcels_KeyStep4" xml:space="preserve"><value>Paste it here. HappyMix tries it before saving.</value></data>
+  <data name="App_Parcels_KeyOpen" xml:space="preserve"><value>Open Nova Poshta</value></data>
+  <data name="App_Parcels_KeyField" xml:space="preserve"><value>API key</value></data>
+  <data name="App_Parcels_KeySave" xml:space="preserve"><value>Connect</value></data>
+  <data name="App_Parcels_KeyReplace" xml:space="preserve"><value>Replace the key</value></data>
+  <data name="App_Parcels_KeyAdded_one" xml:space="preserve"><value>Connected. {0} parcel added</value></data>
+  <data name="App_Parcels_KeyAdded_few" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyAdded_many" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyAdded_other" xml:space="preserve"><value>Connected. {0} parcels added</value></data>
+  <data name="App_Parcels_KeyWorks" xml:space="preserve"><value>Your key works. New parcels appear here and in your messages.</value></data>
+  <data name="App_Parcels_KeyDead" xml:space="preserve"><value>Nova Poshta doesn’t take your key any more. It may have expired or been deleted. Create a new one and paste it below.</value></data>
+  <data name="App_Parcels_KeyRemove" xml:space="preserve"><value>Remove the key</value></data>
+  <data name="App_Parcels_KeyRemoved" xml:space="preserve"><value>Key removed. Your parcels stay on the list</value></data>
+  <data name="App_Parcels_KeySafe" xml:space="preserve"><value>Good to know before you connect</value></data>
+  <data name="App_Parcels_KeySafe1" xml:space="preserve"><value>The key is stored encrypted and never shown again, not even to you or administrators.</value></data>
+  <data name="App_Parcels_KeySafe2" xml:space="preserve"><value>HappyMix only reads your incoming parcels. The key itself can do more, such as creating shipments, so treat it like a password.</value></data>
+  <data name="App_Parcels_KeySafe3" xml:space="preserve"><value>You can delete the key at Nova Poshta at any time and HappyMix loses access at once.</value></data>
+  <data name="App_Parcels_KeySafe4" xml:space="preserve"><value>Nova Poshta doesn’t describe this way of listing parcels officially. If it stops working, pasted numbers still do.</value></data>
+  <data name="App_Parcels_MsgWhere" xml:space="preserve"><value>Where to tell you</value></data>
+  <data name="App_Parcels_MsgDm" xml:space="preserve"><value>Discord direct message</value></data>
+  <data name="App_Parcels_MsgDmHint" xml:space="preserve"><value>Waits while you have do-not-disturb on.</value></data>
+  <data name="App_Parcels_MsgBell" xml:space="preserve"><value>Bell on this site</value></data>
+  <data name="App_Parcels_MsgTest" xml:space="preserve"><value>Send me a test message</value></data>
+  <data name="App_Parcels_MsgTestHint" xml:space="preserve"><value>Shows whether Discord lets the bot write to you.</value></data>
+  <data name="App_Parcels_MsgTestSent" xml:space="preserve"><value>Sent. Look in your Discord DMs</value></data>
+  <data name="App_Parcels_MsgWhat" xml:space="preserve"><value>What to tell you</value></data>
+  <data name="App_Parcels_MsgFound" xml:space="preserve"><value>A new parcel was found</value></data>
+  <data name="App_Parcels_MsgFoundHint" xml:space="preserve"><value>Only with your Nova Poshta key.</value></data>
+  <data name="App_Parcels_MsgMoving" xml:space="preserve"><value>It is on the way or with the courier</value></data>
+  <data name="App_Parcels_MsgReady" xml:space="preserve"><value>It can be picked up</value></data>
+  <data name="App_Parcels_MsgReadyHint" xml:space="preserve"><value>With the branch and what to pay.</value></data>
+  <data name="App_Parcels_MsgReceived" xml:space="preserve"><value>It was received</value></data>
+  <data name="App_Parcels_MsgReceivedHint" xml:space="preserve"><value>Useful when someone else picks it up.</value></data>
+  <data name="App_Parcels_MsgProblem" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="App_Parcels_MsgProblemHint" xml:space="preserve"><value>Refused, sent back or not delivered.</value></data>
+  <data name="App_Parcels_MsgNone" xml:space="preserve"><value>You get no messages: both places are off.</value></data>
 </root>

@@ -38,6 +38,8 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeAdministration Administration { get; } = new();
     public FakeJobs Jobs { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
+    public Parcels.FakeTracker Tracker { get; } = new();
+    public Parcels.FakeParcelNotifier ParcelNotifier { get; } = new();
     public FakeEsports Matches { get; } = new();
     public FakeNews News { get; } = new();
     public FakeMeta Meta { get; } = new();
@@ -67,6 +69,9 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
             .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat);
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)
+            .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
+            .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>();
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)

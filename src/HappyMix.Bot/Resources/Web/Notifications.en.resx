@@ -48,4 +48,10 @@
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} joined with a guest invite: temporary until they leave voice</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Your availability differs from when you are usually in voice: check the suggested hours</value></data>
 <data name="Notice_PriceAlert" xml:space="preserve"><value>{0} is down to {1} (your target {2})</value></data>
+  <data name="Notice_ParcelFound" xml:space="preserve"><value>New parcel for you: {0}</value></data>
+  <data name="Notice_ParcelMoving" xml:space="preserve"><value>{0} is on its way</value></data>
+  <data name="Notice_ParcelReady" xml:space="preserve"><value>{0} is ready to pick up: {1}</value></data>
+  <data name="Notice_ParcelReceived" xml:space="preserve"><value>{0} was received</value></data>
+  <data name="Notice_ParcelProblem" xml:space="preserve"><value>Something is wrong with the parcel {0}</value></data>
+  <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Your Nova Poshta key stopped working: add a new one</value></data>
 </root>

@@ -48,4 +48,10 @@
 <data name="Notice_NewcomerGuestJoined" xml:space="preserve"><value>{0} присоединился по гостевому приглашению: временный, пока не выйдет из голосового</value></data>
 <data name="Notice_VoiceSuggestion" xml:space="preserve"><value>Ваша доступность отличается от того, когда вы обычно в голосовом: посмотрите предложенные часы</value></data>
 <data name="Notice_PriceAlert" xml:space="preserve"><value>{0} подешевел до {1} (ваша цель {2})</value></data>
+  <data name="Notice_ParcelFound" xml:space="preserve"><value>Новая посылка для вас: {0}</value></data>
+  <data name="Notice_ParcelMoving" xml:space="preserve"><value>{0}: посылка в пути</value></data>
+  <data name="Notice_ParcelReady" xml:space="preserve"><value>{0}: можно забирать. {1}</value></data>
+  <data name="Notice_ParcelReceived" xml:space="preserve"><value>{0}: посылка получена</value></data>
+  <data name="Notice_ParcelProblem" xml:space="preserve"><value>Что-то не так с посылкой {0}</value></data>
+  <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Ваш ключ Новой почты больше не работает: добавьте новый</value></data>
 </root>

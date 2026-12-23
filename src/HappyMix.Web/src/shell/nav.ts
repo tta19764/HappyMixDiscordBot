@@ -11,7 +11,7 @@ export interface Page {
   ownerOnly?: boolean;
 }
 
-export type AreaKey = 'home' | 'plan' | 'groups' | 'games' | 'server' | 'me' | 'admin';
+export type AreaKey = 'home' | 'plan' | 'groups' | 'games' | 'server' | 'me' | 'other' | 'admin';
 
 export interface Area {
   key: AreaKey;
@@ -22,7 +22,7 @@ export interface Area {
 
 export const homeHref = (server: string) => `/app/servers/${server}`;
 
-/** The seven areas of the menu and their pages. The admin area is for administrators. */
+/** The eight areas of the menu and their pages. The admin area is for administrators. */
 export const areas = (server: string): Area[] => [
   {
     key: 'home',
@@ -83,6 +83,12 @@ export const areas = (server: string): Area[] => [
       { label: 'Inv_Title', icon: 'backpack', href: `${homeHref(server)}/inventory`, help: 'Help_Inventory' },
       { label: 'Page_Accounts', icon: 'links', href: `${homeHref(server)}/me/accounts`, help: 'Help_Accounts' },
     ],
+  },
+  {
+    key: 'other',
+    label: 'Area_Other',
+    icon: 'other',
+    pages: [{ label: 'Parcels_Title', icon: 'parcel', href: `${homeHref(server)}/parcels`, help: 'Help_Parcels' }],
   },
   {
     key: 'admin',

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Parcels_BadNumber" xml:space="preserve"><value>Введите номер, как на чеке: 14 цифр, или буквы и цифры для посылки из-за границы.</value></data>
+  <data name="Parcels_BadPhone" xml:space="preserve"><value>Введите украинский номер телефона, например 050 123 45 67.</value></data>
+  <data name="Parcels_BadKey" xml:space="preserve"><value>Это не похоже на ключ API: в нём 32 буквы и цифры. Скопируйте его целиком.</value></data>
+  <data name="Parcels_KeyRejected" xml:space="preserve"><value>Новая почта не приняла этот ключ. Проверьте, что он скопирован целиком и что его срок не истёк.</value></data>
+  <data name="Parcels_NoAnswer" xml:space="preserve"><value>Новая почта сейчас не отвечает. Попробуйте через несколько минут.</value></data>
+  <data name="Parcels_TooMany" xml:space="preserve"><value>Вы уже следите за максимальным числом посылок. Сначала уберите одну.</value></data>
+  <data name="Parcels_Twice" xml:space="preserve"><value>Вы уже следите за этой посылкой.</value></data>
+  <data name="Parcels_Gone" xml:space="preserve"><value>Этой посылки уже нет в вашем списке.</value></data>
+  <data name="Parcels_JustChecked" xml:space="preserve"><value>Проверено меньше минуты назад. Попробуйте чуть позже.</value></data>
+  <data name="Parcels_JustSent" xml:space="preserve"><value>Сообщение отправлено меньше минуты назад. Проверьте личные сообщения в Discord.</value></data>
+  <data name="Parcels_DmClosed" xml:space="preserve"><value>Discord не доставил сообщение. Разрешите личные сообщения от участников этого сервера в настройках приватности и попробуйте ещё раз.</value></data>
+  <data name="Parcels_Dm_Found" xml:space="preserve"><value>📦 Новая посылка для вас: {0}</value></data>
+  <data name="Parcels_Dm_Moving" xml:space="preserve"><value>🚚 В пути: {0}</value></data>
+  <data name="Parcels_Dm_Ready" xml:space="preserve"><value>✅ Можно забирать: {0}</value></data>
+  <data name="Parcels_Dm_Received" xml:space="preserve"><value>🎉 Получено: {0}</value></data>
+  <data name="Parcels_Dm_Problem" xml:space="preserve"><value>⚠️ Что-то не так с посылкой {0}</value></data>
+  <data name="Parcels_Dm_KeyStopped" xml:space="preserve"><value>🔑 Ваш ключ Новой почты больше не работает</value></data>
+  <data name="Parcels_Dm_KeyStoppedBody" xml:space="preserve"><value>Новые посылки больше не находятся автоматически. Те, что уже в списке, проверяются дальше. Добавьте новый ключ на странице «Посылки».</value></data>
+  <data name="Parcels_Dm_Test" xml:space="preserve"><value>👋 Сообщения о посылках работают</value></data>
+  <data name="Parcels_Dm_TestBody" xml:space="preserve"><value>Сюда я буду писать, когда что-то изменится с вашими посылками.</value></data>
+  <data name="Parcels_Dm_Point" xml:space="preserve"><value>Куда</value></data>
+  <data name="Parcels_Dm_Expected" xml:space="preserve"><value>Ожидается</value></data>
+  <data name="Parcels_Dm_Goods" xml:space="preserve"><value>Оплатить товар</value></data>
+  <data name="Parcels_Dm_Delivery" xml:space="preserve"><value>Оплатить доставку</value></data>
+  <data name="Parcels_Dm_PaidStorage" xml:space="preserve"><value>Платное хранение с</value></data>
+  <data name="Parcels_Dm_Track" xml:space="preserve"><value>Новая почта</value></data>
+  <data name="Parcels_Dm_Open" xml:space="preserve"><value>Мои посылки</value></data>
+</root>
