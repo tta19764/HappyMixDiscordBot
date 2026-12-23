@@ -2,39 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { serverQueries } from '@/api/queries';
 import { renew } from './renew';
-
-/** Which parts of the page a live message from the bot makes old. */
-const topics: Record<string, string[][]> = {
-  polls: [['groups'], ['home', 'needs'], ['navigation'], ['plan', 'votes']],
-  events: [
-    ['groups'],
-    ['home', 'needs'],
-    ['home', 'next'],
-    ['home', 'groups'],
-    ['navigation'],
-    ['plan', 'events'],
-    ['plan', 'event'],
-    ['plan', 'hours'],
-  ],
-  availability: [['groups'], ['home', 'free'], ['plan', 'hours']],
-  clips: [
-    ['home', 'clips'],
-    ['clips', 'list'],
-  ],
-  groups: [['groups'], ['home', 'groups'], ['home', 'needs'], ['plan', 'groups'], ['cards'], ['navigation']],
-  playing: [['groups'], ['home', 'voice'], ['members', 'all'], ['cards'], ['my-games', 'play']],
-  statuses: [['members', 'all'], ['cards']],
-  people: [['people'], ['members'], ['cards'], ['profiles'], ['leaderboard'], ['membership'], ['account-links']],
-  roles: [['roles'], ['cards'], ['members'], ['settings']],
-  calendar: [['calendar']],
-  news: [['news']],
-  coins: [['coins'], ['esports'], ['soundpad'], ['home', 'yours'], ['navigation']],
-  backgrounds: [['backgrounds'], ['cards']],
-  looks: [['people'], ['looks'], ['coins'], ['home', 'yours'], ['navigation']],
-  soundpad: [['home', 'soundpad'], ['soundpad']],
-  voice: [['home', 'voice'], ['home', 'soundpad'], ['soundpad'], ['members', 'all'], ['cards'], ['home', 'groups']],
-  newcomers: [['navigation'], ['membership']],
-};
+import { topics } from './topics';
 
 /** Keeps the page current through the bot's event stream; the browser reconnects by itself. */
 export function useLive(serverId: string) {

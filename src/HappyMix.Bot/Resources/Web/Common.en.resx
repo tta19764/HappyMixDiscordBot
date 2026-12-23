@@ -596,4 +596,9 @@
   <data name="Dev_OpenInventory" xml:space="preserve">
     <value>Inventory</value>
   </data>
+<data name="Phone_Title" xml:space="preserve"><value>Open the HappyMix app?</value></data>
+<data name="Phone_Lead" xml:space="preserve"><value>You're signed in as {0}. The app will use this account.</value></data>
+<data name="Phone_Continue" xml:space="preserve"><value>Open the app</value></data>
+<data name="Phone_Warning" xml:space="preserve"><value>Only continue if you just tapped Sign in in the HappyMix app.</value></data>
+<data name="Phone_Other" xml:space="preserve"><value>Use another account</value></data>
 </root>

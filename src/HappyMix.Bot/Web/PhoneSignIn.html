@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{culture}}" data-theme="{{theme}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{Phone_Title}}</title>
+    <link rel="icon" type="image/svg+xml" href="/happymix.svg?v={{version}}">
+    <link rel="stylesheet" href="/css/login.css?v={{version}}">
+</head>
+<body>
+<main class="login">
+    <div class="card">
+        <img class="mark" src="/happymix.svg?v={{version}}" alt="">
+        <div>
+            <h1>{{Phone_Title}}</h1>
+            <p class="lead">{{Phone_Lead}}</p>
+        </div>
+        <form method="post" action="/phone/sign-in">
+            <input type="hidden" name="{{tokenName}}" value="{{token}}">
+            <input type="hidden" name="challenge" value="{{challenge}}">
+            <input type="hidden" name="state" value="{{state}}">
+            <button class="discord">{{Phone_Continue}}</button>
+        </form>
+        <p class="privacy">{{Phone_Warning}}</p>
+    </div>
+    <form class="languages" method="post" action="/logout">
+        <input type="hidden" name="{{tokenName}}" value="{{token}}">
+        <input type="hidden" name="returnUrl" value="{{here}}">
+        <button>{{Phone_Other}}</button>
+    </form>
+</main>
+</body>
+</html>

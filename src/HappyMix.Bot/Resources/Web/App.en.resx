@@ -3714,4 +3714,16 @@
   <data name="App_Parcels_Size" xml:space="preserve"><value>Size</value></data>
   <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} cm</value></data>
   <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Weight by size</value></data>
+<data name="App_Mobile_Lead" xml:space="preserve"><value>Your server’s events, votes and free hours. Sign in with Discord in the browser.</value></data>
+<data name="App_Mobile_SignIn" xml:space="preserve"><value>Sign in with Discord</value></data>
+<data name="App_Mobile_Address" xml:space="preserve"><value>HappyMix address</value></data>
+<data name="App_Mobile_AddressHint" xml:space="preserve"><value>The address where you open HappyMix in the browser.</value></data>
+<data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Enter an address that starts with https://.</value></data>
+<data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Couldn’t sign in. Try again.</value></data>
+<data name="App_Mobile_OpenSite" xml:space="preserve"><value>Open the site</value></data>
+<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Everything else is on the site for now.</value></data>
+<data name="App_Mobile_Later" xml:space="preserve"><value>Later</value></data>
+<data name="App_Mobile_Earlier" xml:space="preserve"><value>Earlier</value></data>
+<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Start on the site</value></data>
+<data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>
 </root>

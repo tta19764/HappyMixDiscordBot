@@ -85,7 +85,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         {
             options.LoginPath = "/login";
             options.AnswerApiCallsWithStatusCodes();
-        });
+        }).AddPhoneSignIns();
         var app = fixture.app = builder.Build();
         app.UseHappyMixApiErrors();
         app.UseRouting();

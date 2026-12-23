@@ -2472,6 +2472,15 @@ export type PhasmophobiaGuide = {
     maps: Array<MapEntry>;
 };
 
+export type PhoneCode = {
+    code: string;
+    verifier: string;
+};
+
+export type PhoneToken = {
+    token: string;
+};
+
 export type PinnedPage = {
     path: string;
     label: string;
@@ -11737,6 +11746,70 @@ export type GetServersResponses = {
 };
 
 export type GetServersResponse = GetServersResponses[keyof GetServersResponses];
+
+export type SignOutPhoneData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/sign-in';
+};
+
+export type SignOutPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SignOutPhoneError = SignOutPhoneErrors[keyof SignOutPhoneErrors];
+
+export type SignOutPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SignInPhoneData = {
+    body: PhoneCode;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/sign-in';
+};
+
+export type SignInPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SignInPhoneError = SignInPhoneErrors[keyof SignInPhoneErrors];
+
+export type SignInPhoneResponses = {
+    /**
+     * OK
+     */
+    200: PhoneToken;
+};
+
+export type SignInPhoneResponse = SignInPhoneResponses[keyof SignInPhoneResponses];
 
 export type GetSettingsData = {
     body?: never;

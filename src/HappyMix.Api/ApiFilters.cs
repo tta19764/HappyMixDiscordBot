@@ -22,7 +22,7 @@ internal sealed class ApiRulesAttribute : Attribute, IAsyncAuthorizationFilter, 
         // Signed-out callers are answered 401 by [Authorize].
         if (context.Result is not null || http.User.Identity?.IsAuthenticated != true)
             return;
-        if (HttpMethods.IsGet(http.Request.Method) || HttpMethods.IsHead(http.Request.Method))
+        if (HttpMethods.IsGet(http.Request.Method) || HttpMethods.IsHead(http.Request.Method) || PhoneSignIns.IsPhone(http.User))
             return;
         if (!await http.RequestServices.GetRequiredService<IAntiforgery>().IsRequestValidAsync(http))
             context.Result = Problem(http, StatusCodes.Status400BadRequest, "antiforgery");

@@ -596,4 +596,9 @@
   <data name="Dev_OpenInventory" xml:space="preserve">
     <value>Инвентарь</value>
   </data>
+<data name="Phone_Title" xml:space="preserve"><value>Открыть приложение HappyMix?</value></data>
+<data name="Phone_Lead" xml:space="preserve"><value>Вы вошли как {0}. Приложение будет использовать этот аккаунт.</value></data>
+<data name="Phone_Continue" xml:space="preserve"><value>Открыть приложение</value></data>
+<data name="Phone_Warning" xml:space="preserve"><value>Продолжайте, только если вы только что нажали «Войти» в приложении HappyMix.</value></data>
+<data name="Phone_Other" xml:space="preserve"><value>Другой аккаунт</value></data>
 </root>

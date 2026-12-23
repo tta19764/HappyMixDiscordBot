@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## Unreleased: Android app, first part
+
+- `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes. Starting events and votes, usual weeks, admin pages and settings are on the site.
+- Phone sign-in (`/phone/sign-in`, `POST/DELETE /api/v1/phone/sign-in`, `PhoneSignIns`): the browser brings back a code that works once and only with the app's secret; the token is saved as a hash and ends after 90 days without use. Requests with it need no antiforgery token, and a wrong one never falls back to the cookie.
+- CI checks the app, and the workflow "Android app" builds an APK for testing.
+- One migration, `AddPhoneSignIns`; it only adds. No new required settings.
+
 ## v0.3.5 fix of pages with roles
 
 - Fixed: `DiscordServerRoles` threw "default instance of ImmutableArray" on servers with a channel whose permission rules Discord.Net never filled in, which broke Members, member cards and Roles and rights. Such a channel now counts as having no rules. No migrations.

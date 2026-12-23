@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Web;
 /// </summary>
 internal static partial class LoginPage
 {
-    private static readonly string Template = Read();
+    private static readonly string Template = Read("Login.html"), PhoneTemplate = Read("PhoneSignIn.html");
 
     /// <param name="theme">"light", "dark" or null for the computer's own.</param>
     /// <param name="token">The antiforgery field's name and value.</param>
@@ -34,9 +34,25 @@ internal static partial class LoginPage
         }));
     }
 
-    private static string Read()
+    /// <summary>The page that asks before the phone app gets in.</summary>
+    public static string RenderPhone(IStringLocalizer<DashboardResources> text, string name, string challenge, string state, string? theme, (string Name, string Value) token) =>
+        Placeholder().Replace(PhoneTemplate, match => HtmlEncoder.Default.Encode(match.Groups[1].Value switch
+        {
+            "culture" => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "theme" => theme is "light" or "dark" ? theme : "",
+            "version" => LiveHub.Version,
+            "challenge" => challenge,
+            "state" => state,
+            "here" => $"/phone/sign-in?challenge={challenge}&state={state}",
+            "tokenName" => token.Name,
+            "token" => token.Value,
+            "Phone_Lead" => text["Phone_Lead", name].Value,
+            var key => text[key].Value
+        }));
+
+    private static string Read(string file)
     {
-        using var stream = typeof(LoginPage).Assembly.GetManifestResourceStream("HappyMix.Bot.Web.Login.html")
+        using var stream = typeof(LoginPage).Assembly.GetManifestResourceStream("HappyMix.Bot.Web." + file)
             ?? throw new InvalidOperationException("The sign-in page is missing.");
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();

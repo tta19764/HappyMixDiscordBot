@@ -279,6 +279,7 @@ or a command's description has no Ukrainian or Russian translation (`Resources/W
 - `src/HappyMix.Infrastructure` implements Application abstractions for external concerns.
 - `src/HappyMix.Api` is the dashboard's JSON API (`/api/v1`) and serves the site. It knows nothing of Discord.Net.
 - `src/HappyMix.Web` is the dashboard: React and TypeScript, built into `src/HappyMix.Bot/spa`.
+- `src/HappyMix.Mobile` is the Android app for members (Expo); see its README.
 - `src/HappyMix.Bot` is the Discord.Net adapter and composition root.
 - `tests/HappyMix.Application.Tests` contains application unit tests.
 

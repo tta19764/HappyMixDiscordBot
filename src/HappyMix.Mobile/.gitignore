@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+# Made by "expo prebuild" from app.json.
+/android/
+/ios/
+*.keystore
+*.jks

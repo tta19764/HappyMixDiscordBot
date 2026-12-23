@@ -3714,4 +3714,16 @@
   <data name="App_Parcels_Size" xml:space="preserve"><value>Размер</value></data>
   <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} см</value></data>
   <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Объёмный вес</value></data>
+<data name="App_Mobile_Lead" xml:space="preserve"><value>События, голосования и свободные часы вашего сервера. Войдите через Discord в браузере.</value></data>
+<data name="App_Mobile_SignIn" xml:space="preserve"><value>Войти через Discord</value></data>
+<data name="App_Mobile_Address" xml:space="preserve"><value>Адрес HappyMix</value></data>
+<data name="App_Mobile_AddressHint" xml:space="preserve"><value>Адрес, по которому вы открываете HappyMix в браузере.</value></data>
+<data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Введите адрес, который начинается с https://.</value></data>
+<data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Не удалось войти. Попробуйте ещё раз.</value></data>
+<data name="App_Mobile_OpenSite" xml:space="preserve"><value>Открыть сайт</value></data>
+<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Всё остальное пока на сайте.</value></data>
+<data name="App_Mobile_Later" xml:space="preserve"><value>Позже</value></data>
+<data name="App_Mobile_Earlier" xml:space="preserve"><value>Раньше</value></data>
+<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Начать на сайте</value></data>
+<data name="App_Mobile_Hours" xml:space="preserve"><value>Часы</value></data>
 </root>

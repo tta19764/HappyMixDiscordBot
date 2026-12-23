@@ -47,6 +47,7 @@ if (enabled)
                 ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
             options.AnswerApiCallsWithStatusCodes();
         })
+        .AddPhoneSignIns()
         .AddOAuth("Discord", options =>
         {
             options.ClientId = web["ClientId"] ?? "";
