@@ -86,12 +86,18 @@ test('exact times are typed for a day and copied', async ({ page }) => {
   await page.getByRole('button', { name: 'Copy Monday' }).click();
   await expect(sheet.getByRole('button', { name: 'Monday', exact: true })).toBeDisabled();
   await sheet.getByRole('button', { name: 'Wednesday' }).click();
+  // The copy is saved late, so the message of the first change is still there when Undo is pressed.
+  await page.route('**/availability/week', async (route) => {
+    await page.waitForTimeout(700);
+    await route.continue();
+  });
   await sheet.getByRole('button', { name: 'Copy', exact: true }).click();
   await expect(page.getByText('18:30–24', { exact: true })).toHaveCount(2);
   expect(await fits(page)).toBe(true);
   // Undo takes back the last step only: the copy.
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByText('18:30–24', { exact: true })).toHaveCount(1);
+  await page.unrouteAll({ behavior: 'wait' });
   await page.request.put(url, { headers, data: { days: before.days } });
 });
 

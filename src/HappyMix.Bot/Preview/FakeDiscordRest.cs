@@ -76,6 +76,11 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
                 return Ok(await world.CreateRoleAsync(Read(body)));
             case ("PATCH", ["guilds", var id, "roles", var role]) when id == guild:
                 return await world.ChangeRoleAsync(role, Read(body)) is { } changed ? Ok(changed) : Error(HttpStatusCode.NotFound, 10011, "Unknown Role");
+            case ("PATCH", ["guilds", var id, "roles"]) when id == guild:
+                await world.MoveRolesAsync(JsonNode.Parse(body ?? "[]") as JsonArray ?? []);
+                return Ok(world.Roles());
+            case ("PUT", ["channels", _, "permissions", _]):
+                return NoContent();
             case ("DELETE", ["guilds", var id, "roles", var role]) when id == guild:
                 await world.DeleteRoleAsync(U(role));
                 return NoContent();

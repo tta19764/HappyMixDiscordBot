@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { RolePerson, RoleRow, RolesPage } from '@/api/generated';
-import { canFold, changes, inView, merged, sources, strongRights, tickedRights, whoCan } from './model';
+import { astray, canFold, changes, inView, merged, sources, strongRights, tickedRights, whoCan } from './model';
 
 const role = (id: string, extra: string[], rest: Partial<RoleRow> = {}): RoleRow => ({
   id,
@@ -18,7 +18,13 @@ const role = (id: string, extra: string[], rest: Partial<RoleRow> = {}): RoleRow
   choice: 'auto',
   block: null,
   canGive: true,
-  ownerOf: null,
+  original: null,
+  label: false,
+  look: null,
+  lookChoice: null,
+  set: null,
+  strays: false,
+  above: null,
   ...rest,
 });
 const person = (userId: string, roles: string[], rights: string[], owner = false): RolePerson => ({
@@ -51,6 +57,7 @@ const page: RolesPage = {
   ],
   advice: [],
   presets: [],
+  looks: [],
 };
 const [first, second] = page.people as [RolePerson, RolePerson];
 
@@ -84,4 +91,9 @@ test('views and changes', () => {
   expect(page.roles.filter((item) => inView(item, 'strong', strong)).map(({ id }) => id)).toEqual(['admin', 'mod']);
   expect(inView(role('a', [], { people: [], kind: 'separator' }), 'unused', strong)).toBe(false);
   expect(changes(['1', '2'], ['2', '3'])).toEqual({ add: ['3'], remove: ['1'] });
+});
+
+test('a role is compared with its set, whatever everybody has', () => {
+  expect(astray(['speak', 'ban'], ['kick'], ['speak'])).toEqual({ more: ['ban'], less: ['kick'] });
+  expect(astray(['speak', 'kick'], ['kick'], ['speak'])).toEqual({ more: [], less: [] });
 });

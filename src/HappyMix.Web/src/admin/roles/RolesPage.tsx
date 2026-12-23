@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import type { RolesPage as Page, RoleRow } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
@@ -7,13 +7,13 @@ import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-import { RoleChips, RoleDot } from '@/people/RoleChips';
+import { RoleChips, RoleDot, useRoleLook } from '@/people/RoleChips';
 import { Avatars, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note, PageHead, Tabs } from '../parts';
 import { Advice } from './Advice';
 import { inView, ownRoles, type RoleView, strongRights, views } from './model';
-import { type Dialog, KindBadge, useRoleName } from './parts';
+import { type Dialog, KindBadge, setId, useRoleName, useSetName } from './parts';
 import { RoleDialogs } from './RoleDialogs';
 
 const tabs: [string | undefined, TextKey][] = [
@@ -144,7 +144,7 @@ function Roles({ page, show }: { page: Page; show: (dialog: Dialog) => void }) {
           <ul className="divide-y divide-border">
             {found.map((role) => (
               <li key={role.id}>
-                <RoleLine role={role} strong={strong} onClick={() => show({ kind: 'edit', role })} />
+                <RoleLine page={page} role={role} strong={strong} onClick={() => show({ kind: 'edit', role })} />
               </li>
             ))}
           </ul>
@@ -154,9 +154,22 @@ function Roles({ page, show }: { page: Page; show: (dialog: Dialog) => void }) {
   );
 }
 
-function RoleLine({ role, strong, onClick }: { role: RoleRow; strong: Set<string>; onClick: () => void }) {
+function RoleLine({
+  page,
+  role,
+  strong,
+  onClick,
+}: {
+  page: Page;
+  role: RoleRow;
+  strong: Set<string>;
+  onClick: () => void;
+}) {
   const t = useText();
   const roleName = useRoleName();
+  const setName = useSetName();
+  const dress = useRoleLook();
+  const followed = page.presets.find((preset) => setId(preset) === role.set);
   const powers = role.extra.filter((right) => strong.has(right)).length;
   const facts = [
     role.kind !== 'everyone' && role.people.length > 0 && t.count('Role_PeopleCount', role.people.length),
@@ -164,6 +177,7 @@ function RoleLine({ role, strong, onClick }: { role: RoleRow; strong: Set<string
       ? t('Role_AllRights')
       : role.extra.length > 0 && t.count('Role_RightsCount', role.extra.length),
     powers > 0 && !role.extra.includes('administrator') && t.count('Role_StrongCount', powers),
+    followed && t('Role_IsSet', setName(followed)),
     role.kind !== 'everyone' && t(role.shown ? 'Role_IsShown' : 'Role_IsHidden'),
   ].filter(Boolean);
   return (
@@ -171,8 +185,14 @@ function RoleLine({ role, strong, onClick }: { role: RoleRow; strong: Set<string
       <RoleDot color={role.color} className="size-3" />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="max-w-full truncate font-medium">{roleName(role)}</span>
+          <span
+            className={cn('max-w-full truncate font-medium', dress(role.look), role.look && 'rounded-control px-2')}
+            style={role.color ? ({ '--role': role.color } as CSSProperties) : undefined}
+          >
+            {roleName(role)}
+          </span>
           {role.kind !== 'everyone' && <KindBadge role={role} />}
+          {role.strays && <Badge tone="warn">{t('Role_Strays')}</Badge>}
         </span>
         <span className="block text-small text-text-subtle">{facts.join(' · ')}</span>
       </span>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { deleteRole, mergeRole, type RoleRow, type RolesPage } from '@/api/generated';
+import { deleteRole, mergeRole, type RoleRow, type RolesPage, raiseLabel } from '@/api/generated';
 import { Confirm } from '@/groups/parts';
 import { useText } from '@/lib/useText';
 import { Field, inputClass, useChange } from '@/plan/parts';
@@ -30,6 +30,7 @@ export function RoleDialogs({
   }
   if (dialog.kind === 'edit') return <RoleSheet page={page} {...dialog} open={open} close={close} show={show} />;
   if (dialog.kind === 'delete') return <Delete roles={dialog.roles} open={open} close={close} />;
+  if (dialog.kind === 'raise') return <Raise {...dialog} open={open} close={close} />;
   return <Merge from={dialog.from} into={dialog.into} open={open} close={close} />;
 }
 
@@ -61,6 +62,30 @@ function Delete({ roles, open, close }: { roles: RoleRow[]; open: boolean; close
       <p>{people === 0 ? t('Role_NobodyHas') : t.count('Role_WillLose', people)}</p>
       {people > 0 && rights.length > 0 && <Note tone="warn">{t('Role_WithRights', names(rights))}</Note>}
       {roles.some((role) => role.channels > 0) && <Note tone="warn">{t('Role_ChannelRules')}</Note>}
+    </Confirm>
+  );
+}
+
+function Raise({ role, above, open, close }: { role: RoleRow; above: RoleRow; open: boolean; close: () => void }) {
+  const t = useText();
+  const { server } = useServer();
+  const change = useChange({
+    send: () => raiseLabel({ path: { guildId: server.id, roleId: role.id }, throwOnError: true }),
+    done: 'Role_Raised',
+    refresh: touched,
+    after: close,
+  });
+  return (
+    <Confirm
+      open={open}
+      close={close}
+      title={t('Role_RaiseTitle', role.name, above.name)}
+      action={t('Role_RaiseAction')}
+      busy={change.isPending}
+      onConfirm={() => change.mutate()}
+    >
+      <p>{t('Role_RaiseBody')}</p>
+      <Note tone="warn">{t('Role_RaiseWarn')}</Note>
     </Confirm>
   );
 }

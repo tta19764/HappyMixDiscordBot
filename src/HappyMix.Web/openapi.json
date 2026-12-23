@@ -1221,6 +1221,227 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/backgrounds": {
+      "get": {
+        "tags": [
+          "Backgrounds"
+        ],
+        "operationId": "getBackgrounds",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/backgrounds/{id}": {
+      "put": {
+        "tags": [
+          "Backgrounds"
+        ],
+        "operationId": "renameBackground",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackgroundName"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackgroundName"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackgroundName"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Backgrounds"
+        ],
+        "operationId": "removeBackground",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/bot/settings": {
       "get": {
         "tags": [
@@ -15408,6 +15629,118 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/roles/{roleId}/set": {
+      "put": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "resetRole",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/roles/{roleId}/raise": {
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "raiseLabel",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/roles/{roleId}/people": {
       "put": {
         "tags": [
@@ -18827,6 +19160,41 @@
           "tentative": {
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "BackgroundName": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "BackgroundsPage": {
+        "required": [
+          "own",
+          "megabytes",
+          "max"
+        ],
+        "type": "object",
+        "properties": {
+          "own": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerBackground"
+            }
+          },
+          "megabytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "max": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -25817,6 +26185,7 @@
           "place",
           "pictureAt",
           "banner",
+          "scene",
           "roles",
           "titles",
           "free",
@@ -25880,6 +26249,12 @@
             "format": "date-time"
           },
           "banner": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "scene": {
             "type": [
               "null",
               "string"
@@ -26034,6 +26409,12 @@
                 "$ref": "#/components/schemas/MemberCardPlace"
               }
             ]
+          },
+          "scene": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -26148,6 +26529,12 @@
               {
                 "$ref": "#/components/schemas/MemberCardPlace"
               }
+            ]
+          },
+          "scene": {
+            "type": [
+              "null",
+              "string"
             ]
           }
         }
@@ -30347,13 +30734,25 @@
       "RightsPreview": {
         "required": [
           "remove",
+          "add",
           "own",
+          "original",
+          "makes",
+          "shares",
           "stuck",
-          "lacking"
+          "lacking",
+          "closed"
         ],
         "type": "object",
         "properties": {
           "remove": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "add": {
             "type": "array",
             "items": {
               "pattern": "^[0-9]+$",
@@ -30366,6 +30765,23 @@
               "type": "string"
             }
           },
+          "original": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "makes": {
+            "type": "boolean"
+          },
+          "shares": {
+            "type": "boolean"
+          },
           "stuck": {
             "type": "array",
             "items": {
@@ -30375,6 +30791,13 @@
           "lacking": {
             "type": "array",
             "items": {
+              "type": "string"
+            }
+          },
+          "closed": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
               "type": "string"
             }
           }
@@ -30482,6 +30905,8 @@
           "riskyEveryone",
           "riskyRole",
           "manyAdministrators",
+          "labelRights",
+          "strays",
           "repeats",
           "unused",
           "empty",
@@ -30493,7 +30918,8 @@
           "id",
           "name",
           "color",
-          "administrator"
+          "administrator",
+          "look"
         ],
         "type": "object",
         "properties": {
@@ -30512,6 +30938,12 @@
           },
           "administrator": {
             "type": "boolean"
+          },
+          "look": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -30581,6 +31013,18 @@
           },
           "shown": {
             "$ref": "#/components/schemas/RoleShown"
+          },
+          "set": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "look": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -30701,7 +31145,13 @@
           "choice",
           "block",
           "canGive",
-          "ownerOf"
+          "original",
+          "label",
+          "look",
+          "lookChoice",
+          "set",
+          "strays",
+          "above"
         ],
         "type": "object",
         "properties": {
@@ -30775,7 +31225,42 @@
           "canGive": {
             "type": "boolean"
           },
-          "ownerOf": {
+          "original": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "label": {
+            "type": "boolean"
+          },
+          "look": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lookChoice": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "set": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "strays": {
+            "type": "boolean"
+          },
+          "above": {
             "pattern": "^[0-9]+$",
             "type": [
               "null",
@@ -30805,7 +31290,8 @@
           "roles",
           "people",
           "advice",
-          "presets"
+          "presets",
+          "looks"
         ],
         "type": "object",
         "properties": {
@@ -30853,6 +31339,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RolePreset"
+            }
+          },
+          "looks": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           }
         }
@@ -31062,6 +31554,22 @@
           },
           "complete": {
             "type": "boolean"
+          }
+        }
+      },
+      "ServerBackground": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -31500,6 +32008,20 @@
           }
         }
       },
+      "SetInput": {
+        "required": [
+          "set"
+        ],
+        "type": "object",
+        "properties": {
+          "set": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SettingKind": {
         "enum": [
           "toggle",
@@ -31637,6 +32159,7 @@
           "roleId",
           "name",
           "color",
+          "look",
           "pricePerHour",
           "canGive",
           "renters",
@@ -31655,6 +32178,12 @@
             ]
           },
           "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "look": {
             "type": [
               "null",
               "string"
@@ -33901,6 +34430,9 @@
     },
     {
       "name": "Availability"
+    },
+    {
+      "name": "Backgrounds"
     },
     {
       "name": "Bot"

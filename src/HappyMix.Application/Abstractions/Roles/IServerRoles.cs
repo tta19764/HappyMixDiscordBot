@@ -34,6 +34,15 @@ public interface IServerRoles
 
     Task<ulong> CreateAsync(ulong guildId, ulong adminId, RoleDraft role, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Makes a role that stands in for another: right below it, with the same rules in channels. What <paramref name="without"/> names isn't allowed
+    /// by those rules either. When a step is refused nothing is left behind.
+    /// </summary>
+    Task<ulong> CreateCopyAsync(ulong guildId, ulong adminId, GuildRole original, RoleDraft role, ulong without, CancellationToken cancellationToken = default);
+
+    /// <summary>Moves a role right below another one that is higher now.</summary>
+    Task MoveBelowAsync(ulong guildId, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken = default);
+
     /// <summary>Sends only what is different from <paramref name="before"/>.</summary>
     Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default);
 

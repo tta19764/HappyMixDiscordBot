@@ -9,8 +9,13 @@ namespace HappyMix.Api.Controllers;
 
 /// <param name="Color">Like #a1b2c3; null for none.</param>
 /// <param name="Rights">Keys from the page's catalog.</param>
+/// <param name="Set">The set of rights it follows.</param>
+/// <param name="Look">One of the page's looks, "none", or null for the usual one.</param>
 public sealed record RoleInput([Required, StringLength(100)] string Name, [MaxLength(7)] string? Color, bool Hoisted, bool Mentionable, [Required, MaxLength(60)] IReadOnlyList<string> Rights,
-    RoleShown Shown);
+    RoleShown Shown, [MaxLength(40)] string? Set = null, [MaxLength(20)] string? Look = null);
+
+/// <param name="Set">The key of a ready set or the id of a saved one; null for the one the role follows.</param>
+public sealed record SetInput([MaxLength(40)] string? Set);
 
 /// <summary>The role that was saved.</summary>
 public sealed record SavedRole(ulong Id);
@@ -54,6 +59,18 @@ public sealed class RolesController(ISender sender) : ApiController
     public async Task<IActionResult> Merge(ulong guildId, ulong roleId, MergeInput input, CancellationToken cancellationToken) =>
         Done(await sender.Send(new MergeRolesCommand(guildId, UserId, roleId, input.Into), cancellationToken));
 
+    /// <summary>Gives the role exactly the rights of a set and makes it follow that set.</summary>
+    [HttpPut("{roleId}/set", Name = "resetRole")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Reset(ulong guildId, ulong roleId, SetInput input, CancellationToken cancellationToken) =>
+        Done(await sender.Send(new ResetRoleCommand(guildId, UserId, roleId, input.Set), cancellationToken));
+
+    /// <summary>Moves a label right below the administrators' roles in Discord.</summary>
+    [HttpPost("{roleId}/raise", Name = "raiseLabel")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Raise(ulong guildId, ulong roleId, CancellationToken cancellationToken) =>
+        Done(await sender.Send(new RaiseLabelCommand(guildId, UserId, roleId), cancellationToken));
+
     [HttpPut("{roleId}/people", Name = "setRolePeople")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> People(ulong guildId, ulong roleId, RoleChangesInput input, CancellationToken cancellationToken) =>
@@ -91,7 +108,7 @@ public sealed class RolesController(ISender sender) : ApiController
         Done(await sender.Send(new RemoveRolePresetCommand(guildId, presetId), cancellationToken));
 
     private async Task<ActionResult<SavedRole>> SaveAsync(ulong guildId, ulong? roleId, RoleInput role, CancellationToken cancellationToken) =>
-        Answer(await sender.Send(new SaveRoleCommand(guildId, UserId, roleId, role.Name, role.Color, role.Hoisted, role.Mentionable, role.Rights, role.Shown), cancellationToken),
+        Answer(await sender.Send(new SaveRoleCommand(guildId, UserId, roleId, role.Name, role.Color, role.Hoisted, role.Mentionable, role.Rights, role.Shown, role.Set, role.Look), cancellationToken),
             id => new SavedRole(id));
 
     private IActionResult Done(Result result) => result.IsSuccess ? NoContent() : Refused(result.Error);

@@ -74,6 +74,80 @@ test('one member gets exactly the chosen rights, and loses them again', async ({
   await expect(line).not.toContainText('strong right');
 });
 
+test('one right is taken from one moderator, who stays a moderator on profiles', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/roles/people`);
+  const line = page.getByRole('button', { name: /Anna Shevchenko/ });
+  await line.click();
+  const sheet = page.getByRole('dialog');
+  const kick = sheet.getByRole('checkbox', { name: 'Kick people' });
+  await sheet.getByRole('button', { name: 'Rights', exact: true }).click();
+  await sheet.getByText('People and order').click();
+  await kick.uncheck();
+  const outcome = sheet.getByRole('region', { name: 'What will change' });
+  await expect(outcome).toContainText('Moderator without: Kick people');
+  await shot(page, 'person-take-right');
+  await sheet.getByRole('button', { name: 'Save' }).click();
+  await expect(line).toContainText('Moderator · HappyMix');
+  await page.goto(`${app}/people`);
+  await expect(page.getByRole('button', { name: /Anna Shevchenko/ }).first()).toContainText('Moderator');
+
+  // The role itself comes back with the right, and the copy goes.
+  await page.goto(`${app}/roles/people`);
+  await line.click();
+  await sheet.getByRole('button', { name: 'Rights', exact: true }).click();
+  await sheet.getByText('People and order').click();
+  await kick.check();
+  await expect(outcome).toContainText('Gets');
+  await sheet.getByRole('button', { name: 'Save' }).click();
+  await expect(line).not.toContainText('HappyMix');
+  await expect(line).toContainText('Moderator');
+});
+
+test('a role follows a set, and one that decorates gets a look', async ({ page }, { project }) => {
+  const name = `Judge ${project.name}`;
+  await signIn(page);
+  await page.goto(`${app}/roles`);
+  const line = page.getByRole('button', { name: new RegExp(`^${name}`) });
+  const sheet = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'New role' }).click();
+  await sheet.getByRole('textbox', { name: 'Name', exact: true }).fill(name);
+  await sheet.getByRole('button', { name: 'Helper', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Create role' }).click();
+  await line.click();
+  await expect(sheet.getByText('The rights are the same as in the set.')).toBeVisible();
+  await sheet.getByText('People and order').click();
+  await sheet.getByRole('checkbox', { name: 'Ban people' }).check();
+  await expect(sheet.getByText('More than the set: Ban people.')).toBeVisible();
+  await shot(page, 'role-set');
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(line).toContainText('Not like its set');
+  await page.goto(`${app}/roles/advice`);
+  const advice = page.getByRole('listitem').filter({ has: page.getByRole('button', { name, exact: true }) });
+  await advice.getByRole('button', { name: 'Reset to the set' }).click();
+  await expect(page.getByText('The role has the rights of its set again.')).toBeVisible();
+
+  await page.goto(`${app}/roles`);
+  await expect(line).toContainText('set: Helper');
+  await line.click();
+  await page.getByRole('button', { name: 'More actions' }).click();
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await sheet.getByRole('button', { name: 'Delete' }).click();
+  await expect(line).toHaveCount(0);
+  await page.getByRole('button', { name: /^Movie buff/ }).click();
+  await sheet.getByRole('radio', { name: 'Spectrum' }).check();
+  await sheet.getByRole('radio', { name: 'Spectrum' }).scrollIntoViewIfNeeded();
+  await shot(page, 'role-look');
+  await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('The role is saved.')).toBeVisible();
+  await page.goto(`${app}/people/${people.anna}`);
+  await expect(page.locator('.role-look-spectrum').first()).toContainText('Movie buff');
+  await shot(page, 'role-look-profile');
+  await page.goto(`${app}/coins/shop`);
+  await expect(page.locator('.role-look').first()).toBeVisible();
+  await shot(page, 'role-look-shop');
+});
+
 test('advice finds repeated and unused roles, and can be put aside', async ({ page }) => {
   await signIn(page, 'oleh', 'uk');
   await page.goto(`${app}/roles/advice`);

@@ -130,6 +130,16 @@ export type AvailabilityWindow = {
     tentative?: boolean;
 };
 
+export type BackgroundName = {
+    name: string;
+};
+
+export type BackgroundsPage = {
+    own: Array<ServerBackground>;
+    megabytes: number;
+    max: number;
+};
+
 export type BetInput = {
     seriesId: number;
     teamId: number;
@@ -1723,6 +1733,7 @@ export type MemberCard = {
     place: null | MemberCardPlace;
     pictureAt: null | string;
     banner: null | string;
+    scene: null | string;
     roles: Array<RoleBadge>;
     titles: Array<MemberCardTitle>;
     free: null | MemberCardFree;
@@ -1744,6 +1755,7 @@ export type MemberCardChoices = {
     full?: boolean;
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
+    scene?: null | string;
 };
 
 export type MemberCardFree = {
@@ -1771,6 +1783,7 @@ export type MemberCardInput = {
     full?: boolean;
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
+    scene?: null | string;
 };
 
 export type MemberCardPlace = {
@@ -2731,9 +2744,14 @@ export type RightsInput = {
 
 export type RightsPreview = {
     remove: Array<string>;
+    add: Array<string>;
     own: Array<string>;
+    original: null | string;
+    makes: boolean;
+    shares: boolean;
     stuck: Array<string>;
     lacking: Array<string>;
+    closed: Array<string>;
 };
 
 export type RiotRecord = {
@@ -2760,13 +2778,14 @@ export type RoleAdvice = {
     dismissed: boolean;
 };
 
-export type RoleAdviceKind = 'riskyEveryone' | 'riskyRole' | 'manyAdministrators' | 'repeats' | 'unused' | 'empty' | 'outOfReach';
+export type RoleAdviceKind = 'riskyEveryone' | 'riskyRole' | 'manyAdministrators' | 'labelRights' | 'strays' | 'repeats' | 'unused' | 'empty' | 'outOfReach';
 
 export type RoleBadge = {
     id: string;
     name: string;
     color: null | string;
     administrator: boolean;
+    look: null | string;
 };
 
 export type RoleBlock = 'noRight' | 'app' | 'aboveBot' | 'aboveYou';
@@ -2783,6 +2802,8 @@ export type RoleInput = {
     mentionable: boolean;
     rights: Array<string>;
     shown: RoleShown;
+    set?: null | string;
+    look?: null | string;
 };
 
 export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
@@ -2819,7 +2840,13 @@ export type RoleRow = {
     choice: RoleShown;
     block: null | RoleBlock;
     canGive: boolean;
-    ownerOf: null | string;
+    original: null | string;
+    label: boolean;
+    look: null | string;
+    lookChoice: null | string;
+    set: null | string;
+    strays: boolean;
+    above: null | string;
 };
 
 export type RoleShown = 'auto' | 'always' | 'never';
@@ -2834,6 +2861,7 @@ export type RolesPage = {
     people: Array<RolePerson>;
     advice: Array<RoleAdvice>;
     presets: Array<RolePreset>;
+    looks: Array<string>;
 };
 
 export type RoleUse = {
@@ -2881,6 +2909,11 @@ export type ServerActivity = {
     members: Array<ActiveMember>;
     channels: Array<ActiveChannel>;
     complete: boolean;
+};
+
+export type ServerBackground = {
+    id: string;
+    name: string;
 };
 
 export type ServerDetails = {
@@ -2979,6 +3012,10 @@ export type Session = {
     lastServerId: null | string;
 };
 
+export type SetInput = {
+    set: null | string;
+};
+
 export type SettingKind = 'toggle' | 'number' | 'choice' | 'channel' | 'role' | 'roles' | 'timeZone' | 'teams' | 'twitchChannels' | 'words' | 'order' | 'teamNames';
 
 export type SettingsChange = {
@@ -3015,6 +3052,7 @@ export type ShopShelf = {
     roleId: string;
     name: null | string;
     color: null | string;
+    look: null | string;
     pricePerHour: number;
     canGive: boolean;
     renters: number;
@@ -4123,6 +4161,113 @@ export type RemoveWorkHoursErrors = {
 export type RemoveWorkHoursError = RemoveWorkHoursErrors[keyof RemoveWorkHoursErrors];
 
 export type RemoveWorkHoursResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetBackgroundsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/backgrounds';
+};
+
+export type GetBackgroundsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBackgroundsError = GetBackgroundsErrors[keyof GetBackgroundsErrors];
+
+export type GetBackgroundsResponses = {
+    /**
+     * OK
+     */
+    200: BackgroundsPage;
+};
+
+export type GetBackgroundsResponse = GetBackgroundsResponses[keyof GetBackgroundsResponses];
+
+export type RemoveBackgroundData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/backgrounds/{id}';
+};
+
+export type RemoveBackgroundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveBackgroundError = RemoveBackgroundErrors[keyof RemoveBackgroundErrors];
+
+export type RemoveBackgroundResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RenameBackgroundData = {
+    body: BackgroundName;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/backgrounds/{id}';
+};
+
+export type RenameBackgroundErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RenameBackgroundError = RenameBackgroundErrors[keyof RenameBackgroundErrors];
+
+export type RenameBackgroundResponses = {
     /**
      * No Content
      */
@@ -10957,6 +11102,58 @@ export type MergeRoleErrors = {
 export type MergeRoleError = MergeRoleErrors[keyof MergeRoleErrors];
 
 export type MergeRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ResetRoleData = {
+    body: SetInput;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}/set';
+};
+
+export type ResetRoleErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type ResetRoleError = ResetRoleErrors[keyof ResetRoleErrors];
+
+export type ResetRoleResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RaiseLabelData = {
+    body?: never;
+    path: {
+        guildId: string;
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/{roleId}/raise';
+};
+
+export type RaiseLabelErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RaiseLabelError = RaiseLabelErrors[keyof RaiseLabelErrors];
+
+export type RaiseLabelResponses = {
     /**
      * No Content
      */

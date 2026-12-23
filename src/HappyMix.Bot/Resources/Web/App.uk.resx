@@ -1007,7 +1007,7 @@
   <data name="App_Cfg_esports_weeklyDota_Hint" xml:space="preserve"><value>Матчі команд, за якими ви стежите.</value></data>
   <data name="App_Cfg_Invalid" xml:space="preserve"><value>Одне зі значень недопустиме. Нічого не збережено. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="App_Cfg_Shop" xml:space="preserve"><value>Ролі в магазині</value></data>
-  <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Учасники орендують їх за монети погодинно. Зміни тут зберігаються одразу.</value></data>
+  <data name="App_Cfg_ShopHint" xml:space="preserve"><value>Учасники орендують їх за монети погодинно. Тут можуть бути лише ролі без прав. Зміни тут зберігаються одразу.</value></data>
   <data name="App_Cfg_ShopEmpty" xml:space="preserve"><value>Ролей ще немає.</value></data>
   <data name="App_Cfg_ShopPrice" xml:space="preserve"><value>Монет за годину для {0}</value></data>
   <data name="App_Cfg_ShopPerHour" xml:space="preserve"><value>монет за годину</value></data>
@@ -3422,7 +3422,6 @@
   <data name="App_Role_ByGroup" xml:space="preserve"><value>Дається разом із групою</value></data>
   <data name="App_Role_NotGiven" xml:space="preserve"><value>Тут її не можна дати чи забрати</value></data>
   <data name="App_Role_Rented" xml:space="preserve"><value>Орендована за монети, зникне з орендою</value></data>
-  <data name="App_Role_PersonalOf" xml:space="preserve"><value>Ця роль тримає права лише однієї людини: {0}. Змініть їх на вкладці «Люди».</value></data>
   <data name="App_Role_UsedBy" xml:space="preserve"><value>HappyMix використовує цю роль:</value></data>
   <data name="App_Role_Use_group" xml:space="preserve"><value>група</value></data>
   <data name="App_Role_Use_news" xml:space="preserve"><value>новини ігор</value></data>
@@ -3451,7 +3450,7 @@
   <data name="App_Role_Kind_boosterHint" xml:space="preserve"><value>Discord дає її тим, хто бустить сервер.</value></data>
   <data name="App_Role_Kind_groupHint" xml:space="preserve"><value>Її мають усі в групі HappyMix.</value></data>
   <data name="App_Role_Kind_newsHint" xml:space="preserve"><value>HappyMix згадує її, коли є новини ігор.</value></data>
-  <data name="App_Role_Kind_personalHint" xml:space="preserve"><value>Вона тримає власні права одного учасника.</value></data>
+  <data name="App_Role_Kind_personalHint" xml:space="preserve"><value>HappyMix створив її, щоб дати людям саме їхні права.</value></data>
   <data name="App_Role_Kind_separatorHint" xml:space="preserve"><value>Лінія, що ділить список у Discord.</value></data>
   <data name="App_Role_Kind_staffHint" xml:space="preserve"><value>Дає права на сервер або інших людей.</value></data>
   <data name="App_Role_Kind_shopHint" xml:space="preserve"><value>Її орендують за монети.</value></data>
@@ -3619,4 +3618,85 @@
   <data name="App_Role_Deleted_few" xml:space="preserve"><value>{0} ролі видалено.</value></data>
   <data name="App_Role_Deleted_many" xml:space="preserve"><value>{0} ролей видалено.</value></data>
   <data name="App_Role_Deleted_other" xml:space="preserve"><value>{0} ролі видалено.</value></data>
+  <data name="App_Role_Set" xml:space="preserve"><value>Дотримується набору</value></data>
+  <data name="App_Role_SetNone" xml:space="preserve"><value>Жодного</value></data>
+  <data name="App_Role_SetHint" xml:space="preserve"><value>HappyMix скаже, коли права вже не такі, як у наборі, і одним натисканням поверне їх.</value></data>
+  <data name="App_Role_SetOk" xml:space="preserve"><value>Права такі самі, як у наборі.</value></data>
+  <data name="App_Role_SetMore" xml:space="preserve"><value>Понад набір: {0}.</value></data>
+  <data name="App_Role_SetLess" xml:space="preserve"><value>Бракує з набору: {0}.</value></data>
+  <data name="App_Role_Reset" xml:space="preserve"><value>Повернути до набору</value></data>
+  <data name="App_Role_ResetDone" xml:space="preserve"><value>Роль знову має права свого набору.</value></data>
+  <data name="App_Role_TakeRights" xml:space="preserve"><value>Забрати права</value></data>
+  <data name="App_Role_RightsTaken" xml:space="preserve"><value>Тепер роль лише прикрашає.</value></data>
+  <data name="App_Role_Strays" xml:space="preserve"><value>Не як у наборі</value></data>
+  <data name="App_Role_IsSet" xml:space="preserve"><value>набір: {0}</value></data>
+  <data name="App_Role_LabelRights" xml:space="preserve"><value>Платні ролі лише прикрашають, тож не можуть мати прав.</value></data>
+  <data name="App_Role_Look" xml:space="preserve"><value>Вигляд у панелі</value></data>
+  <data name="App_Role_LookHint" xml:space="preserve"><value>У самому Discord його не видно.</value></data>
+  <data name="App_RoleLook_auto" xml:space="preserve"><value>Звичайний</value></data>
+  <data name="App_RoleLook_none" xml:space="preserve"><value>Простий</value></data>
+  <data name="App_RoleLook_shine" xml:space="preserve"><value>Полиск</value></data>
+  <data name="App_RoleLook_orbit" xml:space="preserve"><value>Орбіта</value></data>
+  <data name="App_RoleLook_pulse" xml:space="preserve"><value>Пульс</value></data>
+  <data name="App_RoleLook_flow" xml:space="preserve"><value>Потік</value></data>
+  <data name="App_RoleLook_stars" xml:space="preserve"><value>Зорі</value></data>
+  <data name="App_RoleLook_gold" xml:space="preserve"><value>Золото</value></data>
+  <data name="App_RoleLook_spectrum" xml:space="preserve"><value>Веселка</value></data>
+  <data name="App_Role_Raise" xml:space="preserve"><value>Підняти в Discord під адміністраторів</value></data>
+  <data name="App_Role_RaiseTitle" xml:space="preserve"><value>Підняти {0} одразу під {1}?</value></data>
+  <data name="App_Role_RaiseBody" xml:space="preserve"><value>Панель і так показує мітки одразу після адміністраторів. Це підніме роль і в Discord.</value></data>
+  <data name="App_Role_RaiseWarn" xml:space="preserve"><value>Discord дозволяє діяти лише на тих, чия найвища роль нижча. Модератори, нижчі за цю роль, не зможуть виганяти, банити чи давати тайм-аут тим, хто її має. Також її колір переважить кольори нижчих ролей.</value></data>
+  <data name="App_Role_RaiseAction" xml:space="preserve"><value>Підняти</value></data>
+  <data name="App_Role_Raised" xml:space="preserve"><value>Роль піднято в Discord.</value></data>
+  <data name="App_Role_StandsFor" xml:space="preserve"><value>HappyMix створив її замість ролі {0}, без прав: {1}. Її мають усі, кому потрібні ці самі права.</value></data>
+  <data name="App_Role_OnlyRights" xml:space="preserve"><value>HappyMix створив її, щоб дати саме ці права. Змінюйте їх на вкладці «Люди».</value></data>
+  <data name="App_Role_Gets" xml:space="preserve"><value>Отримує</value></data>
+  <data name="App_Role_GetsCopy" xml:space="preserve"><value>{0} без прав: {1}. У профілях виглядає так само.</value></data>
+  <data name="App_Role_CopyMade" xml:space="preserve"><value>Цю роль створить HappyMix. Її матимуть і інші, у кого заберуть ті самі права.</value></data>
+  <data name="App_Role_CopyShared" xml:space="preserve"><value>HappyMix уже має таку роль, тож нової не буде.</value></data>
+  <data name="App_Role_Closes" xml:space="preserve"><value>Ці ролі ще й відкривали чи закривали канали, і це зникне разом із ними: {0}.</value></data>
+  <data name="App_Advice_labelRights" xml:space="preserve"><value>Мітки, що дають права</value></data>
+  <data name="App_Advice_labelRightsBody" xml:space="preserve"><value>Мітка чи платна роль має лише прикрашати, а ці дають права кожному, хто їх отримає.</value></data>
+  <data name="App_Advice_strays" xml:space="preserve"><value>Не як у наборі</value></data>
+  <data name="App_Advice_straysBody" xml:space="preserve"><value>Хтось змінив права цих ролей, тож вони відрізняються від свого набору.</value></data>
+  <data name="App_Scene_Title" xml:space="preserve"><value>Фони сервера</value></data>
+  <data name="App_Scene_Hint" xml:space="preserve"><value>Він замінює ваші кольори й зображення. Без фону вони повернуться.</value></data>
+  <data name="App_Scene_none" xml:space="preserve"><value>Без фону</value></data>
+  <data name="App_Bg_Title" xml:space="preserve"><value>Фони для профілів</value></data>
+  <data name="App_Bg_Hint" xml:space="preserve"><value>Додайте власні рухомі чи звичайні зображення. Усі учасники зможуть поставити їх у профіль.</value></data>
+  <data name="App_Bg_Add" xml:space="preserve"><value>Додати фон</value></data>
+  <data name="App_Bg_Choose" xml:space="preserve"><value>Вибрати фон</value></data>
+  <data name="App_Bg_Limits" xml:space="preserve"><value>GIF, WebP, PNG або JPEG до {0} МБ · {1} з {2}</value></data>
+  <data name="App_Bg_Added" xml:space="preserve"><value>Фон додано.</value></data>
+  <data name="App_Bg_Renamed" xml:space="preserve"><value>Фон перейменовано.</value></data>
+  <data name="App_Bg_Removed" xml:space="preserve"><value>Фон прибрано.</value></data>
+  <data name="App_Bg_NameOf" xml:space="preserve"><value>Назва фону {0}</value></data>
+  <data name="App_Bg_Remove" xml:space="preserve"><value>Прибрати {0}</value></data>
+  <data name="App_Bg_RemoveAsk" xml:space="preserve"><value>Прибрати {0}?</value></data>
+  <data name="App_Bg_RemoveBody" xml:space="preserve"><value>Профілі з цим фоном повернуться до власних кольорів чи зображення.</value></data>
+  <data name="App_Bg_BadName" xml:space="preserve"><value>Назва має містити від 1 до 40 символів.</value></data>
+  <data name="App_Bg_Full" xml:space="preserve"><value>Місця для нових фонів немає. Спершу приберіть якийсь.</value></data>
+  <data name="App_Bg_TooLarge" xml:space="preserve"><value>Цей файл більший, ніж дозволяє сервер.</value></data>
+  <data name="App_Bg_Gone" xml:space="preserve"><value>Цього фону вже немає.</value></data>
+  <data name="App_Look_frame_ice" xml:space="preserve"><value>Крига</value></data>
+  <data name="App_Look_frame_thorns" xml:space="preserve"><value>Терен</value></data>
+  <data name="App_Look_frame_neon" xml:space="preserve"><value>Неонові трубки</value></data>
+  <data name="App_Look_frame_runes" xml:space="preserve"><value>Руни</value></data>
+  <data name="App_Look_badge_sword" xml:space="preserve"><value>Меч</value></data>
+  <data name="App_Look_badge_anchor" xml:space="preserve"><value>Якір</value></data>
+  <data name="App_Look_badge_target" xml:space="preserve"><value>Мішень</value></data>
+  <data name="App_Look_badge_pickaxe" xml:space="preserve"><value>Кайло</value></data>
+  <data name="App_Look_badge_potion" xml:space="preserve"><value>Зілля</value></data>
+  <data name="App_Look_badge_ghost" xml:space="preserve"><value>Привид</value></data>
+  <data name="App_Look_name_candy" xml:space="preserve"><value>Цукерка</value></data>
+  <data name="App_Look_name_frost" xml:space="preserve"><value>Іній</value></data>
+  <data name="App_Look_name_spectrum" xml:space="preserve"><value>Веселка</value></data>
+  <data name="App_Look_plate_sakura" xml:space="preserve"><value>Сакура</value></data>
+  <data name="App_Look_plate_forest" xml:space="preserve"><value>Ліс</value></data>
+  <data name="App_Look_plate_storm" xml:space="preserve"><value>Буря</value></data>
+  <data name="App_Look_effect_rain" xml:space="preserve"><value>Дощ</value></data>
+  <data name="App_Look_effect_bubbles" xml:space="preserve"><value>Бульбашки</value></data>
+  <data name="App_Look_effect_leaves" xml:space="preserve"><value>Листопад</value></data>
+  <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Світлячки</value></data>
+  <data name="App_Look_effect_confetti" xml:space="preserve"><value>Конфеті</value></data>
 </root>

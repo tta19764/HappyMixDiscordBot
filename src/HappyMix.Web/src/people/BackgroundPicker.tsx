@@ -16,14 +16,14 @@ const middle: MemberCardPlace = { x: 0.5, y: 0.5, zoom: 1 };
 const megabyte = 1024 * 1024;
 
 /** Whether a file is a GIF or a WebP with several pictures. */
-async function moves(file: Blob) {
+export async function moves(file: Blob) {
   const head = new Uint8Array(await file.slice(0, 21).arrayBuffer());
   const text = String.fromCharCode(...head);
   return text.startsWith('GIF8') || (text.slice(8, 16) === 'WEBPVP8X' && ((head[20] ?? 0) & 2) !== 0);
 }
 
 /** A still picture, not larger than it can show. */
-async function flat(file: Blob) {
+export async function flat(file: Blob) {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
   const canvas = Object.assign(document.createElement('canvas'), {

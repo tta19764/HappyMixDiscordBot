@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { dismissRoleAdvice, type RoleAdvice, type RoleRow, type RolesPage } from '@/api/generated';
+import { dismissRoleAdvice, type RoleAdvice, type RoleRow, type RolesPage, resetRole } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Badge, Bar, Button, Card, type Tone } from '@/components/ui';
 import { Block } from '@/groups/parts';
@@ -9,7 +9,7 @@ import { Avatars, Empty, More, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note } from '../parts';
 import { canFold, ownRoles, whoCan } from './model';
-import { type Dialog, RoleButton, useRightNames } from './parts';
+import { type Dialog, RoleButton, touched, useRightNames } from './parts';
 
 const tones: Record<RoleAdvice['level'], Tone> = { risk: 'live', tidy: 'warn', info: 'plain' };
 
@@ -147,6 +147,8 @@ function Fix({
       )
     );
   }
+  if (kind === 'strays' || kind === 'labelRights')
+    return !first.block && <Reset role={first} label={kind === 'labelRights'} />;
   if (kind === 'unused' || kind === 'empty')
     return (
       !first.block &&
@@ -165,6 +167,28 @@ function Fix({
         {t('Role_EditRights')}
       </Button>
     )
+  );
+}
+
+/** Brings the rights back to the set the role follows. For a label that set has none. */
+function Reset({ role, label }: { role: RoleRow; label: boolean }) {
+  const t = useText();
+  const { server } = useServer();
+  const change = useChange({
+    send: () =>
+      resetRole({
+        path: { guildId: server.id, roleId: role.id },
+        body: { set: label ? 'display' : null },
+        throwOnError: true,
+      }),
+    done: label ? 'Role_RightsTaken' : 'Role_ResetDone',
+    refresh: touched,
+  });
+  return (
+    <Button busy={change.isPending} onClick={() => change.mutate()}>
+      <Icon name="refresh" />
+      {t(label ? 'Role_TakeRights' : 'Role_Reset')}
+    </Button>
   );
 }
 

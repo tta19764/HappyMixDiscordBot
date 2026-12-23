@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   createRole,
+  type RolePreset,
   type RoleRow,
   type RoleShown,
   type RolesPage,
@@ -15,11 +16,22 @@ import { type Action, ActionMenu, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
+import { RoleChip } from '@/people/RoleChips';
 import { Field, inputClass, More, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note } from '../parts';
-import { canFold, changes, sameSet } from './model';
-import { type Dialog, PeoplePicker, Presets, RightsPicker, touched, useRoleName } from './parts';
+import { astray, canFold, changes, sameSet } from './model';
+import {
+  type Dialog,
+  PeoplePicker,
+  Presets,
+  RightsPicker,
+  setId,
+  touched,
+  useRightNames,
+  useRoleName,
+  useSetName,
+} from './parts';
 
 // Discord's own choice of colors.
 const colors = ['#1abc9c', '#2ecc71', '#3498db', '#9b59b6', '#e91e63', '#f1c40f', '#e67e22', '#e74c3c'];
@@ -30,6 +42,8 @@ const start = (role: RoleRow | undefined) => ({
   hoisted: role?.hoisted ?? false,
   mentionable: role?.mentionable ?? false,
   shown: role?.choice ?? ('auto' as RoleShown),
+  set: role?.set ?? null,
+  look: role?.lookChoice ?? null,
 });
 
 /** One role: its look, its rights and its people. Without a role it makes a new one, maybe like another. */
@@ -49,7 +63,7 @@ export function RoleSheet({
   show: (dialog: Dialog) => void;
 }) {
   const t = useText();
-  const { server, person } = useServer();
+  const { server, person, format } = useServer();
   const roleName = useRoleName();
   const from = role ?? like;
   const [look, setLook] = useState(() => start(from));
@@ -58,6 +72,20 @@ export function RoleSheet({
   // A new role that was made while its people were refused isn't made twice.
   const made = useRef(role?.id);
   const everyone = role?.id === page.everyoneId;
+  const everyones = page.roles.find(({ id }) => id === page.everyoneId)?.rights ?? [];
+  // Labels and paid roles only decorate.
+  const paid = role?.kind === 'shop';
+  const plain = rights.every((right) => everyones.includes(right));
+  const label = role ? role.label || (role.kind === 'staff' && plain) : plain;
+  const above = page.roles.find(({ id }) => id === role?.above);
+  const original = page.roles.find(({ id }) => id === role?.original);
+  const names = useRightNames();
+  const change = (next: string[], set = look.set) => {
+    setRights(next);
+    const gives = next.some((right) => !everyones.includes(right));
+    // A role with rights is no longer only for show.
+    setLook({ ...look, set: set === 'display' && gives ? null : set });
+  };
   const blocked = role?.block ?? null;
   const giving = role ? role.canGive : page.canManage;
   const moved = changes(role?.people ?? [], people);
@@ -90,6 +118,9 @@ export function RoleSheet({
                 onSelect: () => show({ kind: 'merge', from: [role], into: targets }),
               } as const,
             ]
+          : []),
+        ...(above
+          ? [{ label: t('Role_Raise'), icon: 'up', onSelect: () => show({ kind: 'raise', role, above }) } as const]
           : []),
         ...(!blocked && !everyone && role.uses.length === 0
           ? [
@@ -178,14 +209,45 @@ export function RoleSheet({
             </p>
           </div>
         )}
+        {!everyone && label && (
+          <Looks
+            page={page}
+            name={look.name}
+            color={look.color}
+            paid={paid || role?.kind === 'booster'}
+            value={look.look}
+            onChange={(value) => setLook({ ...look, look: value })}
+          />
+        )}
         <fieldset disabled={!!blocked} className={cn('min-w-0 space-y-3', blocked && 'opacity-60')}>
-          {!everyone && <Presets page={page} value={rights} onChoose={setRights} />}
+          {!everyone && (
+            <>
+              <Presets
+                page={paid ? { ...page, presets: page.presets.filter(({ key }) => key === 'display') } : page}
+                value={rights}
+                onChoose={(next, preset) => change(next, setId(preset))}
+              />
+              <Follow
+                page={page}
+                rights={rights}
+                everyones={everyones}
+                value={look.set}
+                onChange={(set) => setLook({ ...look, set })}
+                reset={(preset) => change(preset.rights, setId(preset))}
+              />
+              {paid && <Note>{t('Role_LabelRights')}</Note>}
+            </>
+          )}
           <RightsPicker
             page={page}
             value={rights}
-            onChange={setRights}
+            onChange={(next) => change(next)}
             off={(right) =>
-              !page.canGrant.includes(right) && !rights.includes(right) ? t('Role_BotLacks') : undefined
+              paid && !rights.includes(right)
+                ? t('Role_LabelRights')
+                : !page.canGrant.includes(right) && !rights.includes(right)
+                  ? t('Role_BotLacks')
+                  : undefined
             }
           />
           {rights.length > 0 && !everyone && <SavePreset rights={rights} />}
@@ -210,7 +272,18 @@ export function RoleSheet({
         )}
         {!everyone &&
           (role?.kind === 'personal' ? (
-            role.ownerOf && <Note>{t('Role_PersonalOf', person(role.ownerOf).name)}</Note>
+            <div className="space-y-3">
+              <Note>
+                {original
+                  ? t(
+                      'Role_StandsFor',
+                      original.name,
+                      names(original.extra.filter((right) => !role.extra.includes(right))),
+                    )
+                  : t('Role_OnlyRights')}
+              </Note>
+              <p className="text-small text-text-muted">{format.list(role.people.map((id) => person(id).name))}</p>
+            </div>
           ) : (
             <div>
               <PeoplePicker
@@ -229,6 +302,113 @@ export function RoleSheet({
           ))}
       </div>
     </Sheet>
+  );
+}
+
+/** Which set the role follows, and how far it is from it. */
+function Follow({
+  page,
+  rights,
+  everyones,
+  value,
+  onChange,
+  reset,
+}: {
+  page: RolesPage;
+  rights: string[];
+  everyones: string[];
+  value: string | null;
+  onChange: (set: string | null) => void;
+  reset: (preset: RolePreset) => void;
+}) {
+  const t = useText();
+  const names = useRightNames();
+  const setName = useSetName();
+  const followed = page.presets.find((preset) => setId(preset) === value);
+  const { more, less } = astray(rights, followed?.rights ?? [], everyones);
+  // A role that only decorates can't follow one with rights, and the other way round.
+  const free = page.presets.filter(
+    (preset) => preset.key !== 'display' || rights.every((right) => everyones.includes(right)),
+  );
+  return (
+    <div>
+      <Field label={t('Role_Set')}>
+        <select value={value ?? ''} onChange={(event) => onChange(event.target.value || null)} className={inputClass}>
+          <option value="">{t('Role_SetNone')}</option>
+          {free.map((preset) => (
+            <option key={setId(preset)} value={setId(preset)}>
+              {setName(preset)}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <div aria-live="polite" className="mt-1.5">
+        {!followed ? (
+          <p className="text-caption text-text-subtle">{t('Role_SetHint')}</p>
+        ) : more.length + less.length === 0 ? (
+          <p className="text-caption text-text-subtle">{t('Role_SetOk')}</p>
+        ) : (
+          <Note tone="warn">
+            {more.length > 0 && <span className="block">{t('Role_SetMore', names(more))}</span>}
+            {less.length > 0 && <span className="block">{t('Role_SetLess', names(less))}</span>}
+            <Button className="mt-2" onClick={() => reset(followed)}>
+              {t('Role_Reset')}
+            </Button>
+          </Note>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** How the dashboard dresses a label or a paid role. */
+function Looks({
+  page,
+  name,
+  color,
+  paid,
+  value,
+  onChange,
+}: {
+  page: RolesPage;
+  name: string;
+  color: string | null;
+  paid: boolean;
+  value: string | null;
+  onChange: (look: string | null) => void;
+}) {
+  const t = useText();
+  return (
+    <fieldset>
+      <legend className="mb-2 text-small font-medium">{t('Role_Look')}</legend>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {[null, 'none', ...page.looks].map((look) => (
+          <label
+            key={look ?? 'auto'}
+            className="relative flex min-h-16 cursor-pointer flex-col items-start justify-between gap-1.5 rounded-control border border-border bg-surface p-2 hover:border-border-hover has-checked:border-brand has-checked:ring-1 has-checked:ring-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+          >
+            <input
+              type="radio"
+              name="role-look"
+              checked={value === look}
+              onChange={() => onChange(look)}
+              aria-label={t(`RoleLook_${look ?? 'auto'}` as TextKey)}
+              className="absolute inset-0 cursor-pointer opacity-0"
+            />
+            <RoleChip
+              name={name.trim() || t('Role_Name')}
+              color={color}
+              look={look === 'none' ? null : (look ?? (paid ? 'orbit' : 'shine'))}
+              className="max-w-full"
+            />
+            <span aria-hidden="true" className="text-caption text-text-muted">
+              {t(`RoleLook_${look ?? 'auto'}` as TextKey)}
+            </span>
+          </label>
+        ))}
+      </div>
+      <p className="mt-1.5 text-caption text-text-subtle">{t('Role_LookHint')}</p>
+    </fieldset>
   );
 }
 

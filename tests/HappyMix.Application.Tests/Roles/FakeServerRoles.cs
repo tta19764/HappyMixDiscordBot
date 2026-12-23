@@ -36,6 +36,23 @@ internal sealed class FakeServerRoles : IServerRoles
         return Task.FromResult(id);
     }
 
+    /// <summary>For each copy, the role it was made from and the rights its channel rules may not give.</summary>
+    public Dictionary<ulong, (ulong Original, ulong Without)> CopiedChannels { get; } = [];
+
+    public async Task<ulong> CreateCopyAsync(ulong guildId, ulong adminId, GuildRole original, RoleDraft role, ulong without, CancellationToken cancellationToken = default)
+    {
+        ulong id = await CreateAsync(guildId, adminId, role, cancellationToken);
+        Roles[id] = Roles[id] with { Position = original.Position - 1, Channels = original.Channels };
+        CopiedChannels[id] = (original.Id, without);
+        return id;
+    }
+
+    public Task MoveBelowAsync(ulong guildId, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken = default)
+    {
+        Roles[roleId] = Roles[roleId] with { Position = Roles[upperId].Position - 1 };
+        return Task.CompletedTask;
+    }
+
     public Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default)
     {
         Roles[before.Id] = before with { Name = role.Name, Color = role.Color, Hoisted = role.Hoisted, Mentionable = role.Mentionable, Rights = role.Rights };

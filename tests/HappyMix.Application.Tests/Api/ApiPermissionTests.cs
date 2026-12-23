@@ -30,7 +30,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
         $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>
@@ -82,6 +82,8 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "calendar/celebrations/Easter/shown", new { shown = false }, true),
         (HttpMethod.Post, "roles", new { name = "x", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
         (HttpMethod.Put, "roles/60", new { name = "Captain", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
+        (HttpMethod.Put, "roles/60/set", new { set = "display" }, true),
+        (HttpMethod.Post, "roles/60/raise", null, true),
         (HttpMethod.Put, "roles/60/people", new { add = new[] { "1" }, remove = Array.Empty<string>() }, true),
         (HttpMethod.Put, "roles/people/1", new { add = Array.Empty<string>(), remove = new[] { "60" } }, true),
         (HttpMethod.Post, "roles/people/1/rights/preview", new { rights = new[] { "kickMembers" } }, true),
@@ -125,6 +127,9 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "card/picture", null, false),
         (HttpMethod.Delete, "card/picture", null, false),
         (HttpMethod.Delete, "members/1/card/picture", null, true),
+        (HttpMethod.Post, "backgrounds?name=x", null, true),
+        (HttpMethod.Put, $"backgrounds/{Guid.Empty}", new { name = "x" }, true),
+        (HttpMethod.Delete, $"backgrounds/{Guid.Empty}", null, true),
         (HttpMethod.Put, "card", new { hidden = new[] { "voice" } }, false),
         (HttpMethod.Put, "home/layout", new { order = new[] { "clips" }, hidden = new[] { "yours:coins" } }, false),
         (HttpMethod.Put, "home/layout/default", new { order = new[] { "clips" }, hidden = Array.Empty<string>() }, true),
@@ -314,8 +319,8 @@ public sealed class ApiPermissionTests
         foreach (var (method, path, body, _) in Writes.Where(write => write.AdminOnly))
         {
             var response = await SendAsync(client, method, path, body);
-            // Only the bot's owners change someone else's choices, and these tests have no sound to change, no clips, no invites and no accounts to link.
-            bool refused = allowed && (path is "membership/invites" or "account-links" or "clips/none" || path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && path.Contains("/sounds/", StringComparison.Ordinal));
+            // Only the bot's owners change someone else's choices, and these tests have no sound to change, no clips, no invites, no accounts to link and no backgrounds.
+            bool refused = allowed && (path is "backgrounds?name=x" or "membership/invites" or "account-links" or "clips/none" || path.StartsWith("settings/members", StringComparison.Ordinal) || method == HttpMethod.Put && (path.Contains("/sounds/", StringComparison.Ordinal) || path.StartsWith("backgrounds/", StringComparison.Ordinal)));
             Assert.Equal((path, allowed && !refused), (path, response.IsSuccessStatusCode));
             if (!allowed)
                 Assert.Equal("not-an-administrator", await CodeAsync(response));

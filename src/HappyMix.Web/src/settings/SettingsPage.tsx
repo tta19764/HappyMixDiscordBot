@@ -20,6 +20,7 @@ import type { TextKey } from '@/lib/i18n';
 import { type T, useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { Backgrounds } from './Backgrounds';
 import { Bans } from './Bans';
 import { OrderList, TeamList, TwitchList } from './GameLists';
 import { LooksForAdmins } from './LooksForAdmins';
@@ -209,6 +210,7 @@ export function Settings({
             {section === 'coins' && !search.trim() && (
               <>
                 <LooksForAdmins values={values} />
+                <Backgrounds />
                 <Shop page={page} />
               </>
             )}

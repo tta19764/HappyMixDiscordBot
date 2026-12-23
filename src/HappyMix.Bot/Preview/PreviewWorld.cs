@@ -284,6 +284,24 @@ public sealed class PreviewWorld
         return role;
     }
 
+    /// <summary>Puts roles in other places of the list.</summary>
+    public async Task MoveRolesAsync(JsonArray places)
+    {
+        foreach (var place in places.OfType<JsonObject>())
+        {
+            JsonObject? role;
+            lock (_gate)
+            {
+                role = _roles.Find(item => (string?)item["id"] == place["id"]?.ToString());
+                if (role is null || place["position"] is not { } position)
+                    continue;
+                role["position"] = position.DeepClone();
+                role = (JsonObject)role.DeepClone();
+            }
+            await TellAsync("GUILD_ROLE_UPDATE", role);
+        }
+    }
+
     private static void Write(JsonObject role, JsonObject? wanted)
     {
         foreach (string key in new[] { "name", "hoist", "mentionable" })

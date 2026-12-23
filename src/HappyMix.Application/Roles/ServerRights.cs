@@ -67,7 +67,7 @@ public static class RolePresets
 {
     public static readonly IReadOnlyList<(string Key, ulong Rights)> All =
     [
-        ("display", 0),
+        (Display, 0),
         ("host", Of("createEvents", "manageEvents", "moveMembers", "prioritySpeaker", "mentionEveryone", "sendPolls")),
         ("helper", Of("manageMessages", "pinMessages", "manageThreads", "timeoutMembers", "muteMembers", "moveMembers")),
         ("moderator", Of("manageMessages", "pinMessages", "manageThreads", "timeoutMembers", "muteMembers", "deafenMembers", "moveMembers", "kickMembers", "banMembers",
@@ -75,6 +75,18 @@ public static class RolePresets
         ("builder", Of("manageChannels", "manageExpressions", "createExpressions", "manageWebhooks", "manageEvents", "createEvents")),
         ("administrator", ServerRights.Administrator)
     ];
+
+    /// <summary>The rights of a ready set by its key or of a saved one by its id; null when there is none.</summary>
+    public static ulong? Rights(string set, IReadOnlyList<Abstractions.Roles.SavedPreset> saved)
+    {
+        foreach (var (key, rights) in All)
+            if (key == set)
+                return rights;
+        return Guid.TryParse(set, out var id) ? saved.FirstOrDefault(preset => preset.Id == id)?.Rights : null;
+    }
+
+    /// <summary>The set without any rights.</summary>
+    public const string Display = "display";
 
     private static ulong Of(params string[] keys) => ServerRights.Bits(keys) ?? throw new InvalidOperationException("A preset names an unknown right.");
 }

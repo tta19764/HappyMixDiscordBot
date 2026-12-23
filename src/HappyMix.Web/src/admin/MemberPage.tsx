@@ -196,9 +196,12 @@ function Roles({ memberId, roles }: { memberId: string; roles: { name: string; c
   const { data: page } = useQuery(queries.roles);
   const member = page?.people.find(({ userId }) => userId === memberId);
   const known = member && page?.roles.filter((role) => member.roles.includes(role.id));
-  const list = (items: { name: string; color: string | null }[]) => (
+  const list = (items: { name: string; color: string | null; look?: string | null }[]) => (
     <ul className="flex flex-wrap gap-1.5">
-      <RoleChips roles={items.map((role, index) => ({ ...role, id: String(index), administrator: false }))} max={99} />
+      <RoleChips
+        roles={items.map((role, index) => ({ look: null, ...role, id: String(index), administrator: false }))}
+        max={99}
+      />
     </ul>
   );
   const shown = known?.filter((role) => member?.badges.includes(role.id)) ?? roles;

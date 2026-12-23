@@ -29,6 +29,7 @@ const topics: Record<string, string[][]> = {
   calendar: [['calendar']],
   news: [['news']],
   coins: [['coins'], ['esports'], ['soundpad'], ['home', 'yours'], ['navigation']],
+  backgrounds: [['backgrounds'], ['cards']],
   looks: [['people'], ['looks'], ['coins'], ['home', 'yours'], ['navigation']],
   soundpad: [['home', 'soundpad'], ['soundpad']],
   voice: [['home', 'voice'], ['home', 'soundpad'], ['soundpad'], ['members', 'all'], ['cards'], ['home', 'groups']],

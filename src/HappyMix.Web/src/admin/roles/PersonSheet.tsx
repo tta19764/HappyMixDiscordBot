@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { type RolePerson, type RolesPage, setPersonRights, setPersonRoles } from '@/api/generated';
+import { type RightsPreview, type RolePerson, type RolesPage, setPersonRights, setPersonRoles } from '@/api/generated';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -213,14 +213,22 @@ function Outcome({
   page,
   old,
   remove,
+  add,
   own,
+  original,
+  makes,
+  shares,
   stuck,
   lacking,
-}: { page: RolesPage; old: boolean } & Record<'remove' | 'own' | 'stuck' | 'lacking', string[]>) {
+  closed,
+}: { page: RolesPage; old: boolean } & RightsPreview) {
   const t = useText();
   const { format } = useServer();
   const names = useRightNames();
-  const roles = remove.map((id) => page.roles.find((role) => role.id === id)?.name ?? id);
+  const role = (id: string | null) => page.roles.find((item) => item.id === id);
+  const roles = (ids: string[]) => format.list(ids.map((id) => role(id)?.name ?? id));
+  const base = role(original);
+  const less = base?.extra.filter((right) => !own.includes(right)) ?? [];
   return (
     <section
       aria-label={t('Role_Outcome')}
@@ -229,14 +237,22 @@ function Outcome({
     >
       <h3 className="mb-2 font-medium">{t('Role_Outcome')}</h3>
       <ul className="space-y-2">
-        {roles.length > 0 && (
+        {remove.length > 0 && (
           <Effect tone="warn" label={t('Role_Loses')}>
-            {format.list(roles)}
+            {roles(remove)}
           </Effect>
         )}
-        {own.length > 0 && (
-          <Effect tone="good" label={t('Role_OwnRole')}>
-            {names(own)}
+        {add.length > 0 && (
+          <Effect tone="good" label={t('Role_Gets')}>
+            {roles(add)}
+          </Effect>
+        )}
+        {(own.length > 0 || base) && (
+          <Effect tone="good" label={t(base ? 'Role_Gets' : 'Role_OwnRole')}>
+            {base ? t('Role_GetsCopy', base.name, names(less)) : names(own)}
+            {(makes || shares) && (
+              <span className="block text-text-subtle">{t(makes ? 'Role_CopyMade' : 'Role_CopyShared')}</span>
+            )}
           </Effect>
         )}
         {stuck.length > 0 && (
@@ -249,7 +265,10 @@ function Outcome({
             {names(lacking)}
           </Effect>
         )}
-        {remove.length + own.length + stuck.length + lacking.length === 0 && <li>{t('Role_OwnRoleGoes')}</li>}
+        {closed.length > 0 && <li className="text-text-muted">{t('Role_Closes', roles(closed))}</li>}
+        {remove.length + add.length + own.length + stuck.length + lacking.length === 0 && !base && (
+          <li>{t('Role_OwnRoleGoes')}</li>
+        )}
       </ul>
     </section>
   );

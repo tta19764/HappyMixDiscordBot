@@ -473,6 +473,10 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'coins', 'penalties'],
       queryFn: async () => (await api.getPenalties({ path, throwOnError: true })).data,
     }),
+    backgrounds: queryOptions({
+      queryKey: [...key, 'backgrounds'],
+      queryFn: async () => (await api.getBackgrounds({ path, throwOnError: true })).data,
+    }),
     looks: queryOptions({
       queryKey: [...key, 'looks', 'mine'],
       queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,

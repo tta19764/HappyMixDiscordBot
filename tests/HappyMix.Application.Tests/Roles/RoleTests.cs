@@ -56,7 +56,7 @@ public sealed class RoleTests
         has[2] = [.. roles.Select(role => role.Id)];
         var book = Book(roles, has, uses: [(11, new RoleUse(RoleUseKind.Group, "Night stack")), (12, new RoleUse(RoleUseKind.News, "Dota 2"))],
             notes: new RoleNotes(new Dictionary<ulong, bool> { [18] = false, [19] = true }, new Dictionary<ulong, ulong>(), new HashSet<string>(), []));
-        Assert.Equal(["Moderator", "Gold", "Booster", "Alerts"], book.Badges(2).Select(badge => badge.Name));
+        Assert.Equal(["Gold", "Booster", "Moderator", "Alerts"], book.Badges(2).Select(badge => badge.Name));
         Assert.Equal((RoleKind.Group, RoleKind.News, RoleKind.Common, RoleKind.Access), (book.Kind(roles[1]), book.Kind(roles[2]), book.Kind(roles[3]), book.Kind(roles[4])));
         Assert.Empty(book.Badges(1));
     }
@@ -89,15 +89,57 @@ public sealed class RoleTests
     {
         GuildRole[] roles = [Role(10, "Moderator", 30, Kick | Ban), Role(11, "Kicker", 20, Kick), Role(12, "High", 60, Messages), Role(13, "Coach", 10, 0), Role(14, "Rented", 9, Ban)];
         var book = Book(roles, new() { [1] = [], [2] = [10, 11, 13], [3] = [12], [4] = [14] }, rented: [(4, 14)]);
-        // Moderator goes because of Ban, Kick stays through Kicker, and Manage Messages comes from a role of their own.
+        // Moderator goes because of Ban, and a copy of it without Ban takes its place.
         var plan = RightsPlanner.Plan(book, book.Member(2)!, View | Kick | Messages, 1);
         Assert.Equal([10UL], plan.Remove);
-        Assert.Equal((Messages, 0UL, 0UL), (plan.Own, plan.Stuck, plan.Lacking));
+        Assert.Equal((Kick | Messages, 10UL, 0UL, 0UL), (plan.Own, plan.Base, plan.Stuck, plan.Lacking));
+        // Kicker already gives all that is left, so nothing is made.
+        plan = RightsPlanner.Plan(book, book.Member(2)!, View | Kick, 1);
+        Assert.Equal((null, null, 0), (plan.Own, plan.Shared, plan.Add.Count));
         // What everybody has, what a role above HappyMix gives and what is paid for can't be taken.
         Assert.Equal(View | Messages, RightsPlanner.Plan(book, book.Member(3)!, 0, 1).Stuck);
         Assert.Equal((0, View | Ban), (RightsPlanner.Plan(book, book.Member(4)!, 0, 1).Remove.Count, RightsPlanner.Plan(book, book.Member(4)!, 0, 1).Stuck));
         // Administrator alone stands for everything.
         Assert.Equal(Administrator, RightsPlanner.Plan(book, book.Member(2)!, Administrator, 1).Own);
+    }
+
+    [Fact]
+    public void TakingOneRightUsesWhatIsThereBeforeMakingARole()
+    {
+        GuildRole[] roles = [Role(10, "Moderator", 30, Kick | Ban) with { Channels = 2 }, Role(11, "Kicker", 20, Kick), Role(12, "Trainee", 15, Kick | Messages), Role(13, "Moderator · HappyMix", 29, Kick),
+            Role(14, "Judge", 14, Ban | Messages), Role(15, "Paid kicks", 13, Ban)];
+        var notes = new RoleNotes(new Dictionary<ulong, bool>(), new Dictionary<ulong, ulong> { [3] = 13 }, new HashSet<string>(), []) { Copies = new Dictionary<ulong, ulong> { [13] = 10 } };
+        var book = Book(roles, new() { [1] = [], [2] = [10], [3] = [13], [4] = [12], [5] = [14] }, uses: [(15, new RoleUse(RoleUseKind.Shop, null))], notes: notes);
+        // Moderator opens channels, so its copy fits better than Kicker, and somebody else has that copy already.
+        var plan = RightsPlanner.Plan(book, book.Member(2)!, View | Kick, 1);
+        Assert.Equal((Kick, 10UL, 13UL, 0), (plan.Own, plan.Base, plan.Shared, plan.Add.Count));
+        // Without rules in channels a role with exactly these rights does.
+        Assert.Equal([11UL], RightsPlanner.Plan(book, book.Member(4)!, View | Kick, 1).Add);
+        // A paid role is never given for its rights.
+        plan = RightsPlanner.Plan(book, book.Member(5)!, View | Ban, 1);
+        Assert.Equal((Ban, 14UL, null, 0), (plan.Own, plan.Base, plan.Shared, plan.Add.Count));
+        // With all its rights back, the role itself returns.
+        plan = RightsPlanner.Plan(book, book.Member(3)!, View | Kick | Ban, 1);
+        Assert.Equal((null, null), (plan.Own, plan.Shared));
+        Assert.Equal([10UL], plan.Add);
+        // On profiles the copy is still a moderator.
+        Assert.Equal("Moderator", Assert.Single(book.Badges(3)).Name);
+    }
+
+    [Fact]
+    public void LabelsAndPaidRolesComeRightAfterAdministrators()
+    {
+        GuildRole[] roles = [Role(10, "Moderator", 40, Kick), Role(11, "Admin", 30, Administrator), Role(12, "Coach", 20, 0), Role(13, "Gold", 10, 0), Role(14, "Plain", 9, 0), Role(15, "Bad label", 8, Kick)];
+        var notes = new RoleNotes(new Dictionary<ulong, bool>(), new Dictionary<ulong, ulong>(), new HashSet<string>(), [])
+        { Looks = new Dictionary<ulong, string> { [14] = RoleLooks.None, [10] = "gold" }, Sets = new Dictionary<ulong, string> { [15] = "display", [10] = "moderator" } };
+        var book = Book(roles, new() { [1] = [], [2] = [10, 11, 12, 13, 14] }, uses: [(13, new RoleUse(RoleUseKind.Shop, null))], notes: notes);
+        Assert.Equal([("Admin", null), ("Coach", RoleLooks.Label), ("Gold", RoleLooks.Paid), ("Plain", null), ("Moderator", null)], book.Badges(2).Select(badge => (badge.Name, badge.Look)));
+        var advice = RoleAdvisor.Advise(book, Now);
+        Assert.Equal([15UL], advice.Single(item => item.Kind == RoleAdviceKind.LabelRights).Roles);
+        Assert.Equal([10UL], advice.Single(item => item.Kind == RoleAdviceKind.Strays).Roles);
+        // Under the lowest administrators' role; the labels are there already.
+        Assert.Null(book.Above(roles[2], 1));
+        Assert.Equal(11UL, Book([Role(11, "Admin", 30, Administrator), Role(10, "Moderator", 20, Kick), Role(12, "Coach", 10, 0)], new() { [1] = [], [2] = [12] }).Above(Role(12, "Coach", 10, 0), 1)?.Id);
     }
 
     [Fact]
@@ -110,6 +152,7 @@ public sealed class RoleTests
         {
             var texts = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(folder.FullName, "src", "HappyMix.Web", "src", "texts", $"{language}.json")))!;
             Assert.All(ServerRights.All.Select(right => "Right_" + right.Key).Concat(RolePresets.All.Select(preset => "Preset_" + preset.Key))
+                .Concat(RoleLooks.All.Append(RoleLooks.None).Select(look => "RoleLook_" + look))
                 .Concat(Enum.GetNames<RoleKind>().Select(kind => "Role_Kind_" + JsonNamingPolicy.CamelCase.ConvertName(kind)))
                 .Concat(Enum.GetNames<RoleAdviceKind>().Select(kind => "Advice_" + JsonNamingPolicy.CamelCase.ConvertName(kind))), key => Assert.Contains(key, texts.Keys));
         }
@@ -206,17 +249,33 @@ public sealed class RoleTests
         var preview = await (await admin.PostAsJsonAsync(rights + "/preview", new RightsInput(["viewChannels", "kickMembers"]), ApiJson.Options)).Content.ReadFromJsonAsync<RightsPreview>(ApiJson.Options);
         Assert.Equal([Moderator], preview!.Remove);
         Assert.Equal(["kickMembers"], preview.Own);
+        Assert.Equal((Moderator, true, false), (preview.Original, preview.Makes, preview.Shares));
         Assert.Contains(Moderator, fixture.Roles.Has[Organizer]);
 
         await OkAsync(admin.PutAsJsonAsync(rights, new RightsInput(["viewChannels", "kickMembers"]), ApiJson.Options));
         ulong own = Assert.Single(fixture.Roles.Has[Organizer], id => id >= 1000);
         Assert.Equal(Kick, fixture.Roles.Roles[own].Rights);
         Assert.DoesNotContain(Moderator, fixture.Roles.Has[Organizer]);
-        Assert.DoesNotContain((await CardAsync(admin, Organizer)).Roles, role => role.Id == own);
+        // It stands right below Moderator, keeps its channels closed for what was taken, and profiles still say Moderator.
+        Assert.Equal((Moderator, Ban | Messages), fixture.Roles.CopiedChannels[own]);
+        Assert.Equal("Moderator", (await CardAsync(admin, Organizer)).Roles.Single(role => role.Id == own).Name);
+        // The next one who loses the same rights shares the role, and it stays while anybody has it.
+        fixture.Roles.Has[Member].Add(Moderator);
+        string others = Base + $"roles/people/{Member}/rights";
+        await OkAsync(admin.PutAsJsonAsync(others, new RightsInput(["viewChannels", "kickMembers"]), ApiJson.Options));
+        Assert.Contains(own, fixture.Roles.Has[Member]);
+        // What Moderator gets later, its copy gets too, but not what was taken from it.
+        await OkAsync(admin.PutAsJsonAsync(Base + $"roles/{Moderator}", new RoleInput("Moderator", null, false, false, ["kickMembers", "banMembers", "manageMessages", "moveMembers"], RoleShown.Auto), ApiJson.Options));
+        Assert.Equal(Kick | 1UL << 24, fixture.Roles.Roles[own].Rights);
+        await OkAsync(admin.PutAsJsonAsync(Base + $"roles/{Moderator}", new RoleInput("Moderator", null, false, false, ["kickMembers", "banMembers", "manageMessages"], RoleShown.Auto), ApiJson.Options));
+        await OkAsync(admin.PutAsJsonAsync(others, new RightsInput(["viewChannels"]), ApiJson.Options));
+        Assert.Contains(own, fixture.Roles.Roles.Keys);
         // Nobody else can get it.
         await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/people/{Member}", new RoleChangesInput([own], []), ApiJson.Options), "Roles.NotGiven");
 
         await OkAsync(admin.PutAsJsonAsync(rights, new RightsInput(["viewChannels", "banMembers"]), ApiJson.Options));
+        Assert.DoesNotContain(own, fixture.Roles.Roles.Keys);
+        own = Assert.Single(fixture.Roles.Has[Organizer], id => id >= 1000);
         Assert.Equal(Ban, fixture.Roles.Roles[own].Rights);
         await OkAsync(admin.PutAsJsonAsync(rights, new RightsInput(["viewChannels"]), ApiJson.Options));
         Assert.DoesNotContain(own, fixture.Roles.Roles.Keys);
@@ -226,6 +285,37 @@ public sealed class RoleTests
         int before = fixture.Roles.Roles.Count;
         await RefusedAsync(admin.PutAsJsonAsync(rights, new RightsInput(["kickMembers"]), ApiJson.Options), "Roles.Refused");
         Assert.Equal(before, fixture.Roles.Roles.Count);
+    }
+
+    [Fact]
+    public async Task ARoleFollowsASetAndLabelsNeverGetRights()
+    {
+        await using var fixture = await CreateAsync();
+        var admin = await fixture.SignInAsync(Admin);
+        async Task<RoleRow> RowAsync(ulong id) => (await PageAsync(admin)).Roles.Single(role => role.Id == id);
+        await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/{Moderator}/set", new SetInput(null), ApiJson.Options), "Roles.NoSet");
+        await OkAsync(admin.PutAsJsonAsync(Base + $"roles/{Moderator}/set", new SetInput("helper"), ApiJson.Options));
+        Assert.Equal(("helper", false), ((await RowAsync(Moderator)).Set, (await RowAsync(Moderator)).Strays));
+        // Somebody changes it in Discord; one request brings it back.
+        ulong rights = fixture.Roles.Roles[Moderator].Rights;
+        fixture.Roles.Roles[Moderator] = fixture.Roles.Roles[Moderator] with { Rights = rights | Ban };
+        Assert.True((await RowAsync(Moderator)).Strays);
+        await OkAsync(admin.PutAsJsonAsync(Base + $"roles/{Moderator}/set", new SetInput(null), ApiJson.Options));
+        Assert.Equal((rights, false), (fixture.Roles.Roles[Moderator].Rights, (await RowAsync(Moderator)).Strays));
+
+        // A label with a look of its own can't get rights, nor can a paid role.
+        await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/{Captain}", new RoleInput("Captain", null, false, false, ["kickMembers"], RoleShown.Auto, "display"), ApiJson.Options), "Roles.LabelOnly");
+        await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/{Captain}", new RoleInput("Captain", null, false, false, [], RoleShown.Auto, null, "fireworks"), ApiJson.Options), "Roles.Invalid");
+        await OkAsync(admin.PutAsJsonAsync(Base + $"roles/{Captain}", new RoleInput("Captain", null, false, false, [], RoleShown.Auto, "display", "gold"), ApiJson.Options));
+        Assert.Equal("gold", (await CardAsync(admin, Member)).Roles.Single().Look);
+        await fixture.Services.GetRequiredService<ICoinStore>().SetShopRoleAsync(Server, Captain, 5);
+        await RefusedAsync(admin.PutAsJsonAsync(Base + $"roles/{Captain}", new RoleInput("Captain", null, false, false, ["kickMembers"], RoleShown.Auto), ApiJson.Options), "Roles.LabelOnly");
+
+        // It moves above Moderator, right below whoever asks for it.
+        Assert.Equal(Head, (await RowAsync(Captain)).Above);
+        await OkAsync(admin.PostAsync(Base + $"roles/{Captain}/raise", null));
+        Assert.True(fixture.Roles.Roles[Captain].Position > fixture.Roles.Roles[Moderator].Position);
+        await RefusedAsync(admin.PostAsync(Base + $"roles/{Moderator}/raise", null), "Roles.Invalid");
     }
 
     [Fact]

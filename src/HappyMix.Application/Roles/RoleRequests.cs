@@ -16,9 +16,16 @@ public enum RoleShown { Auto, Always, Never }
 /// <param name="Choice">What an administrator decided about that.</param>
 /// <param name="Block">Why it can't be changed here; null when it can.</param>
 /// <param name="CanGive">Whether it can be given and taken here.</param>
-/// <param name="OwnerOf">The member whose own rights it carries.</param>
+/// <param name="Original">The role it stands for with fewer rights, when HappyMix made it for that.</param>
+/// <param name="Label">It only decorates: a paid role or one without rights.</param>
+/// <param name="Look">How the dashboard dresses it; null for plain.</param>
+/// <param name="LookChoice">What an administrator chose, "none" included; null for the usual look.</param>
+/// <param name="Set">The set it follows: the key of a ready one or the id of a saved one.</param>
+/// <param name="Strays">Its rights aren't those of the set any more.</param>
+/// <param name="Above">The role it can be moved right below in Discord, to stand under the administrators; only for labels.</param>
 public sealed record RoleRow(ulong Id, string Name, string? Color, bool Hoisted, bool Mentionable, RoleKind Kind, IReadOnlyList<string> Rights, IReadOnlyList<string> Extra,
-    IReadOnlyList<ulong> People, int Channels, IReadOnlyList<RoleUse> Uses, bool Shown, RoleShown Choice, RoleBlock? Block, bool CanGive, ulong? OwnerOf);
+    IReadOnlyList<ulong> People, int Channels, IReadOnlyList<RoleUse> Uses, bool Shown, RoleShown Choice, RoleBlock? Block, bool CanGive, ulong? Original,
+    bool Label, string? Look, string? LookChoice, string? Set, bool Strays, ulong? Above);
 
 /// <param name="Roles">Highest first.</param>
 /// <param name="Badges">The ones profiles show.</param>
@@ -34,14 +41,20 @@ public sealed record RolePreset(Guid? Id, string? Key, string? Name, IReadOnlyLi
 /// <param name="Complete">False when Discord didn't give the whole member list.</param>
 /// <param name="CanGrant">The rights HappyMix has itself; it can't give others.</param>
 public sealed record RolesPage(bool CanManage, bool Complete, ulong EveryoneId, IReadOnlyList<string> CanGrant, IReadOnlyList<ServerRight> Catalog, IReadOnlyList<RoleRow> Roles,
-    IReadOnlyList<RolePerson> People, IReadOnlyList<RoleAdvice> Advice, IReadOnlyList<RolePreset> Presets);
+    IReadOnlyList<RolePerson> People, IReadOnlyList<RoleAdvice> Advice, IReadOnlyList<RolePreset> Presets, IReadOnlyList<string> Looks);
 
 /// <summary>What will happen when someone gets exactly the chosen rights.</summary>
 /// <param name="Remove">Roles they lose.</param>
-/// <param name="Own">The rights their own role will hold.</param>
+/// <param name="Add">Roles of the server they get, because those fit exactly.</param>
+/// <param name="Own">The rights of the role HappyMix makes for this.</param>
+/// <param name="Original">The role that one stands for, with its look and channels.</param>
+/// <param name="Makes">Whether HappyMix has to make a role; false too when one that was made for somebody else is the same.</param>
+/// <param name="Shares">They get a role that was made for somebody else.</param>
 /// <param name="Stuck">Rights that stay although they weren't chosen.</param>
 /// <param name="Lacking">Chosen rights HappyMix can't give.</param>
-public sealed record RightsPreview(IReadOnlyList<ulong> Remove, IReadOnlyList<string> Own, IReadOnlyList<string> Stuck, IReadOnlyList<string> Lacking);
+/// <param name="Closed">Roles whose channel rules they lose.</param>
+public sealed record RightsPreview(IReadOnlyList<ulong> Remove, IReadOnlyList<ulong> Add, IReadOnlyList<string> Own, ulong? Original, bool Makes, bool Shares, IReadOnlyList<string> Stuck,
+    IReadOnlyList<string> Lacking, IReadOnlyList<ulong> Closed);
 
 public sealed record GetRolesPageQuery(ulong GuildId, ulong AdminId) : IQuery<RolesPage>;
 
@@ -49,8 +62,19 @@ public sealed record GetRolesPageQuery(ulong GuildId, ulong AdminId) : IQuery<Ro
 public sealed record GetRoleBadgesQuery(ulong GuildId) : IQuery<IReadOnlyDictionary<ulong, IReadOnlyList<RoleBadge>>>;
 
 /// <param name="RoleId">Null for a new role.</param>
+/// <param name="Set">The set it follows from now on; null for none.</param>
+/// <param name="Look">One of <see cref="RoleLooks"/>, "none", or null for the usual one.</param>
 public sealed record SaveRoleCommand(ulong GuildId, ulong AdminId, ulong? RoleId, string Name, string? Color, bool Hoisted, bool Mentionable, IReadOnlyList<string> Rights,
-    RoleShown Shown) : ICommand<ulong>;
+    RoleShown Shown, string? Set = null, string? Look = null) : ICommand<ulong>;
+
+/// <summary>Gives a role exactly the rights of a set, and makes it follow that set. Without a set, the one it follows already.</summary>
+public sealed record ResetRoleCommand(ulong GuildId, ulong AdminId, ulong RoleId, string? Set) : ICommand;
+
+/// <summary>Moves a label right below the administrators' roles in Discord.</summary>
+public sealed record RaiseLabelCommand(ulong GuildId, ulong AdminId, ulong RoleId) : ICommand;
+
+/// <summary>Looks of roles by id, for showing them without the rest.</summary>
+public sealed record GetRoleLooksQuery(ulong GuildId) : IQuery<IReadOnlyDictionary<ulong, string>>;
 
 public sealed record DeleteRoleCommand(ulong GuildId, ulong AdminId, ulong RoleId) : ICommand;
 
@@ -75,7 +99,8 @@ public sealed record RemoveRolePresetCommand(ulong GuildId, Guid Id) : ICommand;
 internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord, IRoleStore store, IClock clock) : IQueryHandler<GetRolesPageQuery, RolesPage>,
     IQueryHandler<GetRoleBadgesQuery, IReadOnlyDictionary<ulong, IReadOnlyList<RoleBadge>>>, ICommandHandler<SaveRoleCommand, ulong>, ICommandHandler<DeleteRoleCommand>,
     ICommandHandler<MergeRolesCommand>, ICommandHandler<SetRolePeopleCommand>, ICommandHandler<SetPersonRolesCommand>, IQueryHandler<PreviewRightsQuery, RightsPreview>,
-    ICommandHandler<SetPersonRightsCommand>, ICommandHandler<DismissRoleAdviceCommand>, ICommandHandler<SaveRolePresetCommand>, ICommandHandler<RemoveRolePresetCommand>
+    ICommandHandler<SetPersonRightsCommand>, ICommandHandler<DismissRoleAdviceCommand>, ICommandHandler<SaveRolePresetCommand>, ICommandHandler<RemoveRolePresetCommand>,
+    ICommandHandler<ResetRoleCommand>, ICommandHandler<RaiseLabelCommand>, IQueryHandler<GetRoleLooksQuery, IReadOnlyDictionary<ulong, string>>
 {
     private const int MaxName = 100, MaxPresets = 20, MaxPresetName = 40;
 
@@ -83,25 +108,27 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
         Invalid = new("Roles.Invalid", "Roles_Invalid"), NoMember = new("Roles.NoMember", "Roles_NoMember"), Lacking = new("Roles.Lacking", "Roles_Lacking"),
         InUse = new("Roles.InUse", "Roles_InUse"), HasChannels = new("Roles.HasChannels", "Roles_HasChannels"), NotGiven = new("Roles.NotGiven", "Roles_NotGiven"),
         Rented = new("Roles.Rented", "Roles_Rented"), Owner = new("Roles.Owner", "Roles_Owner"), Refused = new("Roles.Refused", "Roles_Refused"),
-        Partly = new("Roles.Partly", "Roles_Partly"), PresetInvalid = new("Roles.Preset", "Roles_Preset");
+        Partly = new("Roles.Partly", "Roles_Partly"), PresetInvalid = new("Roles.Preset", "Roles_Preset"),
+        LabelOnly = new("Roles.LabelOnly", "Roles_LabelOnly"), NoSet = new("Roles.NoSet", "Roles_NoSet");
 
     public async Task<Result<RolesPage>> Handle(GetRolesPageQuery query, CancellationToken cancellationToken)
     {
         if (await books.OpenAsync(query.GuildId, false, cancellationToken) is not { } book)
             return Result.Failure<RolesPage>(Unavailable);
         var (census, notes) = (book.Census, book.Notes);
-        var owners = notes.Personal.ToDictionary(pair => pair.Value, pair => pair.Key);
         var rows = census.Roles.Select(role => new RoleRow(role.Id, role.Name, role.Color, role.Hoisted, role.Mentionable, book.Kind(role), ServerRights.Keys(role.Rights),
             ServerRights.Keys(book.Extra(role)), role.Id == census.GuildId ? [] : book.Holders(role.Id).Select(person => person.Id).ToArray(), role.Channels, book.Uses[role.Id].ToArray(),
             book.Shown(role), notes.Shown.TryGetValue(role.Id, out bool shown) ? shown ? RoleShown.Always : RoleShown.Never : RoleShown.Auto,
-            book.Block(role, query.AdminId), book.CanGive(role, query.AdminId), owners.TryGetValue(role.Id, out ulong owner) ? owner : null)).ToArray();
+            book.Block(role, query.AdminId), book.CanGive(role, query.AdminId), book.Original(role.Id)?.Id, book.Label(role), book.Look(role),
+            notes.Looks.GetValueOrDefault(role.Id), book.SetRights(role.Id) is null ? null : notes.Sets[role.Id], book.Strays(role),
+            book.Label(role) && book.Block(role, query.AdminId) is null ? book.Above(role, query.AdminId)?.Id : null)).ToArray();
         var people = book.People.OrderBy(person => person.Name, StringComparer.CurrentCultureIgnoreCase).Select(person => new RolePerson(person.Id, person.Id == census.OwnerId,
             census.Roles.Where(role => person.Roles.Contains(role.Id)).Select(role => role.Id).ToArray(), book.Badges(person.Id).Select(badge => badge.Id).ToArray(),
             ServerRights.Keys(book.RightsOf(person.Id)), person.Roles.Where(role => book.Rented(person.Id, role)).ToArray())).ToArray();
         var presets = RolePresets.All.Select(preset => new RolePreset(null, preset.Key, null, ServerRights.Keys(preset.Rights)))
             .Concat(notes.Presets.Select(preset => new RolePreset(preset.Id, null, preset.Name, ServerRights.Keys(preset.Rights)))).ToArray();
         return new RolesPage((book.BotRights & ServerRights.ManageRoles) != 0, census.Complete, census.GuildId, ServerRights.Keys(book.BotRights), ServerRights.All, rows, people,
-            RoleAdvisor.Advise(book, clock.UtcNow), presets);
+            RoleAdvisor.Advise(book, clock.UtcNow), presets, RoleLooks.All);
     }
 
     public async Task<Result<IReadOnlyDictionary<ulong, IReadOnlyList<RoleBadge>>>> Handle(GetRoleBadgesQuery query, CancellationToken cancellationToken) =>
@@ -111,10 +138,13 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
     public async Task<Result<ulong>> Handle(SaveRoleCommand command, CancellationToken cancellationToken)
     {
         string name = command.Name.Trim();
-        if (name.Length is 0 or > MaxName || command.Color is { } color && !Hex().IsMatch(color) || ServerRights.Bits(command.Rights) is not { } rights)
+        if (name.Length is 0 or > MaxName || command.Color is { } color && !Hex().IsMatch(color) || ServerRights.Bits(command.Rights) is not { } rights
+            || command.Look is { } look && look != RoleLooks.None && !RoleLooks.All.Contains(look))
             return Result.Failure<ulong>(Invalid);
         if (await books.OpenAsync(command.GuildId, true, cancellationToken) is not { } book)
             return Result.Failure<ulong>(Unavailable);
+        if (command.Set is { } set && RolePresets.Rights(set, book.Notes.Presets) is null)
+            return Result.Failure<ulong>(NoSet);
         GuildRole? before = null;
         if (command.RoleId is { } roleId)
         {
@@ -134,6 +164,10 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
         }
         else if ((book.BotRights & ServerRights.ManageRoles) == 0)
             return Result.Failure<ulong>(Blocked(RoleBlock.NoRight));
+        // Labels and paid roles only decorate: they never gain rights.
+        ulong gained = rights & ~(before?.Rights ?? 0) & ~book.Everyone;
+        if (before is not null && gained != 0 && book.Uses[before.Id].Any(use => use.Kind == RoleUseKind.Shop) || command.Set == RolePresets.Display && (rights & ServerRights.Known & ~book.Everyone) != 0)
+            return Result.Failure<ulong>(LabelOnly);
         if ((rights & ~(before?.Rights ?? 0) & ~book.BotRights) != 0)
             return Result.Failure<ulong>(Lacking);
         return await ChangeAsync(async () =>
@@ -150,7 +184,12 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
                 id = before.Id;
             }
             if (id != command.GuildId)
+            {
                 await ShowAsync(command, id, cancellationToken);
+                await store.SetFollowedAsync(command.GuildId, id, command.Set, cancellationToken);
+            }
+            if (before is not null)
+                await FollowAsync(book, command.AdminId, before, draft, cancellationToken);
             return Result.Success(id);
         }, Result.Failure<ulong>);
     }
@@ -217,9 +256,10 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
 
     public async Task<Result<RightsPreview>> Handle(PreviewRightsQuery query, CancellationToken cancellationToken)
     {
-        var (_, _, plan, error) = await PlanAsync(query.GuildId, query.AdminId, query.UserId, query.Rights, false, cancellationToken);
-        return plan is null ? Result.Failure<RightsPreview>(error ?? Invalid)
-            : new RightsPreview(plan.Remove, ServerRights.Keys(plan.Own), ServerRights.Keys(plan.Stuck), ServerRights.Keys(plan.Lacking));
+        var (book, _, plan, error) = await PlanAsync(query.GuildId, query.AdminId, query.UserId, query.Rights, false, cancellationToken);
+        return plan is null || book is null ? Result.Failure<RightsPreview>(error ?? Invalid)
+            : new RightsPreview(plan.Remove, plan.Add, ServerRights.Keys(plan.Own ?? 0), plan.Base, plan.Own is not null && plan.Shared is null, plan.Shared is { } role && !IsTheirs(book, query.UserId, role),
+                ServerRights.Keys(plan.Stuck), ServerRights.Keys(plan.Lacking), plan.Closed);
     }
 
     public async Task<Result> Handle(SetPersonRightsCommand command, CancellationToken cancellationToken)
@@ -231,36 +271,26 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
         if (plan.Lacking != 0)
             return Result.Failure(Lacking);
         var own = book.Notes.Personal.TryGetValue(userId, out ulong personal) ? book.Role(personal) : null;
-        if ((own is not null || plan.Own != 0) && (book.BotRights & ServerRights.ManageRoles) == 0)
+        if ((own is not null || plan.Own is not null) && (book.BotRights & ServerRights.ManageRoles) == 0)
             return Result.Failure(Blocked(RoleBlock.NoRight));
-        if (own is not null && book.Block(own, adminId) is { } block)
+        if (own is not null && plan.Shared != own.Id && book.Block(own, adminId) is { } block)
             return Result.Failure(Blocked(block));
         return await ChangeAsync(async () =>
         {
-            ulong? created = null;
-            var add = new List<ulong>();
-            if (plan.Own != 0)
+            ulong? created = null, target = plan.Shared;
+            if (plan.Own is { } holds && target is null)
             {
-                if (own is null)
-                {
-                    created = await discord.CreateAsync(guildId, adminId, new RoleDraft(OwnName(member.Name), null, false, false, plan.Own), cancellationToken);
-                    await store.SetPersonalAsync(guildId, userId, created, cancellationToken);
-                    add.Add(created.Value);
-                }
-                else
-                {
-                    // Nobody else may gain from a role that carries one member's rights.
-                    if (book.Census.Members.Where(other => other.Id != userId && other.Roles.Contains(own.Id)).Select(other => new RoleChange(other.Id, [], [own.Id])).ToArray() is { Length: > 0 } others
-                        && (await discord.ChangeMembersAsync(guildId, adminId, others, cancellationToken)).Count > 0)
-                        return Result.Failure(Partly);
-                    if (own.Rights != plan.Own)
-                        await discord.UpdateAsync(guildId, adminId, own, new RoleDraft(own.Name, own.Color, own.Hoisted, own.Mentionable, plan.Own), cancellationToken);
-                    if (!member.Roles.Contains(own.Id))
-                        add.Add(own.Id);
-                }
+                var original = plan.Base is { } id ? book.Role(id) : null;
+                target = created = original is null
+                    ? await discord.CreateAsync(guildId, adminId, new RoleDraft(OwnName(member.Name), null, false, false, holds), cancellationToken)
+                    : await discord.CreateCopyAsync(guildId, adminId, original, new RoleDraft(OwnName(original.Name), original.Color, original.Hoisted, false, holds),
+                        book.Extra(original) & ~holds, cancellationToken);
+                if (original is not null)
+                    await store.SetCopyAsync(guildId, created.Value, original.Id, cancellationToken);
             }
-            if ((add.Count > 0 || plan.Remove.Count > 0)
-                && (await discord.ChangeMembersAsync(guildId, adminId, [new RoleChange(userId, add, plan.Remove)], cancellationToken)).Count > 0)
+            ulong[] add = plan.Add.Concat(target is { } made ? [made] : []).Where(id => !member.Roles.Contains(id)).ToArray();
+            ulong[] remove = plan.Remove.Concat(own is not null && own.Id != target ? [own.Id] : []).Where(member.Roles.Contains).ToArray();
+            if (add.Length + remove.Length > 0 && (await discord.ChangeMembersAsync(guildId, adminId, [new RoleChange(userId, add, remove)], cancellationToken)).Count > 0)
             {
                 if (created is { } unneeded)
                 {
@@ -269,7 +299,9 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
                 }
                 return Result.Failure(Refused);
             }
-            if (plan.Own == 0 && own is not null)
+            await store.SetPersonalAsync(guildId, userId, target, cancellationToken);
+            // The role they had goes too, unless somebody else shares it.
+            if (own is not null && own.Id != target && IsTheirs(book, userId, own.Id))
             {
                 await discord.DeleteAsync(guildId, adminId, own.Id, cancellationToken);
                 await store.ForgetAsync(guildId, own.Id, cancellationToken);
@@ -277,6 +309,10 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
             return Result.Success();
         }, Result.Failure);
     }
+
+    /// <summary>Whether nobody else has the role HappyMix made.</summary>
+    private static bool IsTheirs(RoleBook book, ulong userId, ulong roleId) =>
+        book.Notes.Personal.All(pair => pair.Value != roleId || pair.Key == userId) && book.Census.Members.All(member => member.Id == userId || !member.Roles.Contains(roleId));
 
     public async Task<Result> Handle(DismissRoleAdviceCommand command, CancellationToken cancellationToken)
     {
@@ -302,8 +338,53 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
         return Result.Success();
     }
 
-    private Task ShowAsync(SaveRoleCommand command, ulong roleId, CancellationToken cancellationToken) =>
-        store.SetShownAsync(command.GuildId, roleId, command.Shown == RoleShown.Auto ? null : command.Shown == RoleShown.Always, cancellationToken);
+    private async Task ShowAsync(SaveRoleCommand command, ulong roleId, CancellationToken cancellationToken)
+    {
+        await store.SetShownAsync(command.GuildId, roleId, command.Shown == RoleShown.Auto ? null : command.Shown == RoleShown.Always, cancellationToken);
+        await store.SetLookAsync(command.GuildId, roleId, command.Look, cancellationToken);
+    }
+
+    /// <summary>Copies of a role keep up with it: they get and lose the same rights and look the same, but never become administrators this way.</summary>
+    private async Task FollowAsync(RoleBook book, ulong adminId, GuildRole before, RoleDraft now, CancellationToken cancellationToken)
+    {
+        ulong gained = now.Rights & ~before.Rights & ~ServerRights.Administrator, lost = before.Rights & ~now.Rights;
+        foreach (var copy in book.Made.Where(role => book.Original(role.Id) == before && book.Block(role, adminId) is null))
+            await discord.UpdateAsync(book.Census.GuildId, adminId, copy, new RoleDraft(OwnName(now.Name), now.Color, now.Hoisted, false, (copy.Rights | gained) & ~lost), cancellationToken);
+    }
+
+    public async Task<Result> Handle(ResetRoleCommand command, CancellationToken cancellationToken)
+    {
+        if (await books.OpenAsync(command.GuildId, true, cancellationToken) is not { } book)
+            return Result.Failure(Unavailable);
+        if (book.Role(command.RoleId) is not { } role)
+            return Result.Failure(Gone);
+        // A paid role has only one set that fits it.
+        string? set = command.Set ?? book.Notes.Sets.GetValueOrDefault(role.Id) ?? (book.Kind(role) == RoleKind.Shop ? RolePresets.Display : null);
+        if (role.Id == command.GuildId || set is null || RolePresets.Rights(set, book.Notes.Presets) is not { } rights)
+            return Result.Failure(NoSet);
+        var shown = book.Notes.Shown.TryGetValue(role.Id, out bool chosen) ? chosen ? RoleShown.Always : RoleShown.Never : RoleShown.Auto;
+        var saved = await Handle(new SaveRoleCommand(command.GuildId, command.AdminId, role.Id, role.Name, role.Color, role.Hoisted, role.Mentionable, ServerRights.Keys(rights), shown, set,
+            book.Notes.Looks.GetValueOrDefault(role.Id)), cancellationToken);
+        return saved.IsSuccess ? Result.Success() : Result.Failure(saved.Error);
+    }
+
+    public async Task<Result> Handle(RaiseLabelCommand command, CancellationToken cancellationToken)
+    {
+        var (book, role, error) = await FindAsync(command.GuildId, command.AdminId, command.RoleId, cancellationToken);
+        if (error is not null || book is null || role is null || role.Id == command.GuildId || !book.Label(role))
+            return Result.Failure(error ?? Invalid);
+        if (book.Above(role, command.AdminId) is not { } upper)
+            return Result.Success();
+        return await ChangeAsync(async () =>
+        {
+            await discord.MoveBelowAsync(command.GuildId, command.AdminId, role.Id, upper.Id, cancellationToken);
+            return Result.Success();
+        }, Result.Failure);
+    }
+
+    public async Task<Result<IReadOnlyDictionary<ulong, string>>> Handle(GetRoleLooksQuery query, CancellationToken cancellationToken) =>
+        Result.Success<IReadOnlyDictionary<ulong, string>>(await books.OpenAsync(query.GuildId, false, cancellationToken) is { } book
+            ? book.Census.Roles.Select(role => (role.Id, Look: book.Look(role))).Where(item => item.Look is not null).ToDictionary(item => item.Id, item => item.Look!) : new Dictionary<ulong, string>());
 
     private async Task<Result> GiveAsync(RoleBook book, ulong adminId, IReadOnlyList<RoleChange> changes, CancellationToken cancellationToken)
     {
@@ -318,7 +399,7 @@ internal sealed partial class RoleHandlers(RoleBooks books, IServerRoles discord
                     return Result.Failure(Gone);
                 if (book.Block(role, adminId) is { } block)
                     return Result.Failure(Blocked(block));
-                // A personal role is only for its member.
+                // One that HappyMix made is only for those it was made for.
                 bool foreign = change.Add.Contains(id) && book.Kind(role) == RoleKind.Personal && book.Notes.Personal.GetValueOrDefault(member.Id) != id;
                 if (!book.CanGive(role, adminId) || foreign)
                     return Result.Failure(NotGiven);

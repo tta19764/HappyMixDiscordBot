@@ -20,6 +20,7 @@ export type Dialog =
   | { kind: 'edit'; role?: RoleRow; like?: RoleRow }
   | { kind: 'delete'; roles: RoleRow[] }
   | { kind: 'merge'; from: RoleRow[]; into: RoleRow[] }
+  | { kind: 'raise'; role: RoleRow; above: RoleRow }
   | { kind: 'person'; userId: string };
 
 export const useRightNames = () => {
@@ -34,6 +35,14 @@ export function KindBadge({ role }: { role: RoleRow }) {
   const t = useText();
   return <Badge tone={tones[role.kind]}>{t(`Role_Kind_${role.kind}`)}</Badge>;
 }
+
+/** What names a set: the key of a ready one, the id of a saved one. */
+export const setId = (preset: RolePreset) => preset.id ?? preset.key ?? '';
+
+export const useSetName = () => {
+  const t = useText();
+  return (preset: RolePreset) => preset.name ?? t(`Preset_${preset.key}` as TextKey);
+};
 
 export const useRoleName = () => {
   const t = useText();
@@ -129,9 +138,10 @@ export function Presets({
   page: RolesPage;
   value: string[];
   base?: string[];
-  onChoose: (rights: string[]) => void;
+  onChoose: (rights: string[], preset: RolePreset) => void;
 }) {
   const t = useText();
+  const setName = useSetName();
   const { server } = useServer();
   const remove = useChange<string>({
     send: (presetId) => removeRolePreset({ path: { guildId: server.id, presetId }, throwOnError: true }),
@@ -146,13 +156,13 @@ export function Presets({
       <div className="flex flex-wrap gap-2">
         {page.presets.map((preset) => (
           <button
-            key={preset.id ?? preset.key}
+            key={setId(preset)}
             type="button"
             aria-pressed={preset === chosen}
-            onClick={() => onChoose(whole(preset))}
+            onClick={() => onChoose(whole(preset), preset)}
             className={chip}
           >
-            {preset.name ?? t(`Preset_${preset.key}` as TextKey)}
+            {setName(preset)}
           </button>
         ))}
       </div>

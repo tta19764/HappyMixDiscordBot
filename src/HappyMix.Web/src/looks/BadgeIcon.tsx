@@ -48,6 +48,42 @@ const badges: Record<string, { color: string; move: string; path: string; lines?
     path: 'M12 3a3.7 3.7 0 0 1 3.2 5.6 3.7 3.7 0 1 1-1.7 6.4h-3a3.7 3.7 0 1 1-1.7-6.4A3.7 3.7 0 0 1 12 3z',
     lines: 'M12 11.5c0 4 .8 6.5 3 9.5',
   },
+  'badge-sword': {
+    color: 'slate',
+    move: 'i-tilt',
+    path: 'M20.5 3.5l-1 5L9.5 18.5 5.5 14.5 15.5 4.5z',
+    lines: 'M4 12.5l7.5 7.5M7 17l-3.5 3.5',
+  },
+  'badge-anchor': {
+    color: 'sky',
+    move: 'i-tilt',
+    path: 'M12 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
+    lines: 'M12 7.5V21M8 11h8M4 13.5c.5 4.5 3.5 7.5 8 7.5s7.5-3 8-7.5',
+  },
+  'badge-target': {
+    color: 'coral',
+    move: 'i-pop',
+    path: 'M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14z',
+    lines: 'M12 2v5M12 17v5M2 12h5M17 12h5M12 12h.01',
+  },
+  'badge-pickaxe': {
+    color: 'amber',
+    move: 'i-tilt',
+    path: 'M5 5.5C10 2 17 3.5 20 12c.4 1.2.3 2.5 0 4C17.5 10.5 13.5 6.5 5 5.5z',
+    lines: 'M14.5 8.5L4 20',
+  },
+  'badge-potion': {
+    color: 'mint',
+    move: 'i-tilt',
+    path: 'M9.5 3.5h5v5l4.6 8.2a2.5 2.5 0 0 1-2.2 3.8H7.1a2.5 2.5 0 0 1-2.2-3.8L9.5 8.5z',
+    lines: 'M8 3.5h8M7 14.5h10M10.5 17.5h.01',
+  },
+  'badge-ghost': {
+    color: 'violet',
+    move: 'i-lift',
+    path: 'M12 3a7 7 0 0 0-7 7v10.5l2.5-2 2.3 2 2.2-2 2.2 2 2.3-2 2.5 2V10a7 7 0 0 0-7-7z',
+    lines: 'M9.5 10.5h.01M14.5 10.5h.01',
+  },
   'badge-mic': {
     color: 'mint',
     move: 'i-pop',

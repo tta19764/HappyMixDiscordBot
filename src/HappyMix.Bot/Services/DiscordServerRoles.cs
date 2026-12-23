@@ -37,6 +37,50 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
         return created.Id;
     });
 
+    public Task<ulong> CreateCopyAsync(ulong guildId, ulong adminId, GuildRole original, RoleDraft role, ulong without, CancellationToken cancellationToken = default) => RunAsync(guildId, async guild =>
+    {
+        var created = await ((IGuild)guild).CreateRoleAsync(role.Name, new GuildPermissions(role.Rights), new RoleColors(Read(role.Color)), role.Hoisted, role.Mentionable,
+            Because(guild, adminId, cancellationToken));
+        try
+        {
+            await PlaceAsync(guild, adminId, created.Id, original.Id, cancellationToken);
+            foreach (var channel in guild.Channels.Where(channel => channel is not SocketThreadChannel))
+                foreach (var rule in channel.PermissionOverwrites.Where(rule => rule.TargetType == PermissionTarget.Role && rule.TargetId == original.Id))
+                    await channel.AddPermissionOverwriteAsync(created, new OverwritePermissions(rule.Permissions.AllowValue & ~without, rule.Permissions.DenyValue), Because(guild, adminId, cancellationToken));
+        }
+        catch
+        {
+            // Half a copy would close channels to people, so it goes. This runs even when the request was cancelled.
+            await created.DeleteAsync(Because(guild, adminId, CancellationToken.None));
+            throw;
+        }
+        LogChange(logger, adminId, "created a copy as", created.Id, guildId, role.Rights);
+        return created.Id;
+    });
+
+    public Task MoveBelowAsync(ulong guildId, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken = default) => RunAsync(guildId, async guild =>
+    {
+        await PlaceAsync(guild, adminId, roleId, upperId, cancellationToken);
+        LogChange(logger, adminId, "moved", roleId, guildId, guild.GetRole(roleId)?.Permissions.RawValue ?? 0);
+        return true;
+    });
+
+    /// <summary>The roles between move one place down and the role takes the highest of their places, so nothing above changes.</summary>
+    private async Task PlaceAsync(SocketGuild guild, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken)
+    {
+        // The live connection may not know a new role yet.
+        var all = ((await discord.Rest.GetGuildAsync(guild.Id, Because(guild, adminId, cancellationToken)))?.Roles ?? []).ToList();
+        if (all.Find(role => role.Id == upperId) is not { } upper || all.Find(role => role.Id == roleId) is not { } moved)
+            throw new ServerRoleException("The role is gone.");
+        var between = all.Where(role => role.Id != roleId && role.Position >= moved.Position && role.Position < upper.Position && role.Id != guild.Id).OrderBy(role => role.Position)
+            .ThenByDescending(role => role.Id).ToArray();
+        int[] places = between.Append(moved).Select(role => role.Position).Order().ToArray();
+        var order = between.Append(moved).Select((role, index) => (role, place: places[index])).Where(item => item.role.Position != item.place)
+            .Select(item => new ReorderRoleProperties(item.role.Id, item.place)).ToArray();
+        if (order.Length > 0)
+            await guild.ReorderRolesAsync(order, Because(guild, adminId, cancellationToken));
+    }
+
     public Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default) => RunAsync(guildId, async guild =>
     {
         if (guild.GetRole(before.Id) is not { } found)

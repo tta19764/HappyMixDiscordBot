@@ -30,6 +30,13 @@ export const sameSet = (one: readonly string[], other: readonly string[]) =>
 export const toggled = (list: readonly string[], item: string) =>
   list.includes(item) ? list.filter((other) => other !== item) : [...list, item];
 
+/** How a role's rights differ from those of a set. What everybody has makes no difference. */
+export function astray(rights: readonly string[], set: readonly string[], everyone: readonly string[]) {
+  const beyond = (list: readonly string[], other: readonly string[]) =>
+    list.filter((right) => !other.includes(right) && !everyone.includes(right));
+  return { more: beyond(rights, set), less: beyond(set, rights) };
+}
+
 /** What changed between two lists. */
 export const changes = (before: readonly string[], now: readonly string[]) => ({
   add: now.filter((id) => !before.includes(id)),

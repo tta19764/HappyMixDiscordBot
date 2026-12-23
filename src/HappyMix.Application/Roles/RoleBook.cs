@@ -16,7 +16,8 @@ public enum RoleUseKind { Group, News, Shop, Organizers, MatchPing }
 public sealed record RoleUse(RoleUseKind Kind, string? Name);
 
 /// <summary>A role as profiles show it.</summary>
-public sealed record RoleBadge(ulong Id, string Name, string? Color, bool Administrator);
+/// <param name="Look">One of <see cref="RoleLooks"/>, or null.</param>
+public sealed record RoleBadge(ulong Id, string Name, string? Color, bool Administrator, string? Look);
 
 /// <summary>Why an administrator can't change a role here.</summary>
 public enum RoleBlock { NoRight, App, AboveBot, AboveYou }
@@ -45,12 +46,32 @@ public sealed partial class RoleBook
         People = census.Members.Where(member => !member.IsBot).ToArray();
         botTop = Top(census.BotId);
         BotRights = RightsOf(census.BotId);
+        Made = notes.Personal.Values.Concat(notes.Copies.Keys).Distinct().Select(Role).OfType<GuildRole>().ToArray();
     }
 
     public RoleCensus Census { get; }
     public RoleNotes Notes { get; }
     public ILookup<ulong, RoleUse> Uses { get; }
     public IReadOnlyList<RoleHolder> People { get; }
+
+    /// <summary>Roles HappyMix made to give members exactly their rights.</summary>
+    public IReadOnlyList<GuildRole> Made { get; }
+
+    /// <summary>The role a copy stands for; null for other roles.</summary>
+    public GuildRole? Original(ulong copyId) => Notes.Copies.TryGetValue(copyId, out ulong original) ? Role(original) : null;
+
+    /// <summary>A role that only decorates: paid for, with coins or by boosting, or without any rights of its own.</summary>
+    public bool Label(GuildRole role) => Kind(role) is RoleKind.Shop || Kind(role) is RoleKind.Display or RoleKind.Booster && Extra(role) == 0;
+
+    /// <summary>Only labels are dressed up, so that they stand out from roles that mean something.</summary>
+    public string? Look(GuildRole role) => !Label(role) ? null : Notes.Looks.GetValueOrDefault(role.Id) is { } chosen ? chosen == RoleLooks.None ? null : chosen
+        : Kind(role) == RoleKind.Display ? RoleLooks.Label : RoleLooks.Paid;
+
+    /// <summary>The rights of the set the role follows; null when it follows none, or the set is gone.</summary>
+    public ulong? SetRights(ulong roleId) => Notes.Sets.GetValueOrDefault(roleId) is { } set ? RolePresets.Rights(set, Notes.Presets) : null;
+
+    /// <summary>What the role gives, compared with its set: rights everybody has make no difference.</summary>
+    public bool Strays(GuildRole role) => SetRights(role.Id) is { } rights && (rights & ~Everyone) != Extra(role);
 
     /// <summary>Rights that everybody has.</summary>
     public ulong Everyone { get; }
@@ -86,14 +107,14 @@ public sealed partial class RoleBook
             return RoleKind.Group;
         if (uses.Contains(RoleUseKind.News))
             return RoleKind.News;
-        if (Notes.Personal.Values.Contains(role.Id))
+        if (Made.Contains(role))
             return RoleKind.Personal;
         if (IsSeparator(role.Name))
             return RoleKind.Separator;
-        if ((Extra(role) & ServerRights.Strong & ~Mention) != 0)
-            return RoleKind.Staff;
         if (uses.Contains(RoleUseKind.Shop))
             return RoleKind.Shop;
+        if ((Extra(role) & ServerRights.Strong & ~Mention) != 0)
+            return RoleKind.Staff;
         if (uses.Contains(RoleUseKind.MatchPing) || AlertName().IsMatch(role.Name))
             return RoleKind.Alerts;
         if (People.Count >= CommonFrom && Holders(role.Id).Count >= People.Count * CommonShare)
@@ -104,12 +125,30 @@ public sealed partial class RoleBook
     /// <summary>Whether profiles show it when nobody decided otherwise.</summary>
     public static bool Tells(RoleKind kind) => kind is RoleKind.Booster or RoleKind.Staff or RoleKind.Shop or RoleKind.Display;
 
-    public bool Shown(GuildRole role) => role.Id != Census.GuildId && (Notes.Shown.TryGetValue(role.Id, out bool chosen) ? chosen : Tells(Kind(role)));
+    public bool Shown(GuildRole role) => role.Id != Census.GuildId && (Notes.Shown.TryGetValue(role.Id, out bool chosen) ? chosen
+        : Original(role.Id) is { } original ? Shown(original) : Tells(Kind(role)));
 
-    /// <summary>The roles worth showing next to someone's name, highest first; two with the same name count once.</summary>
+    /// <summary>
+    /// The roles worth showing next to someone's name: the administrators', then labels and paid ones, then the others, each highest first.
+    /// Two with the same name count once. A copy shows as the role it stands for.
+    /// </summary>
     public IReadOnlyList<RoleBadge> Badges(ulong userId) => members.GetValueOrDefault(userId) is not { } member ? []
-        : Census.Roles.Where(role => member.Roles.Contains(role.Id) && Shown(role)).DistinctBy(role => NameKey(role.Name))
-            .Select(role => new RoleBadge(role.Id, role.Name, role.Color, (role.Rights & ServerRights.Administrator) != 0)).ToArray();
+        : Census.Roles.Where(role => member.Roles.Contains(role.Id) && Shown(role)).Select(role => (role, face: Original(role.Id) ?? role)).DistinctBy(item => NameKey(item.face.Name))
+            .OrderBy(item => IsAdministrator(item.role) ? 0 : Label(item.role) ? 1 : 2)
+            .Select(item => new RoleBadge(item.role.Id, item.face.Name, item.face.Color, IsAdministrator(item.role), Look(item.face))).ToArray();
+
+    public static bool IsAdministrator(GuildRole role) => (role.Rights & ServerRights.Administrator) != 0;
+
+    /// <summary>
+    /// The role a label goes right below to stand under the administrators in Discord: the lowest of theirs, HappyMix's own and,
+    /// unless it is the owner who moves it, the highest one of whoever does. Null when it stands there already or higher.
+    /// </summary>
+    public GuildRole? Above(GuildRole label, ulong adminId)
+    {
+        var own = adminId == Census.OwnerId ? null : Top(adminId);
+        var upper = Census.Roles.Where(role => role.Origin == RoleOrigin.Server && IsAdministrator(role)).Append(botTop).Append(own).OfType<GuildRole>().MinBy(role => role.Position);
+        return upper is not null && Census.Roles.Any(role => role.Position < upper.Position && role.Position > label.Position && !Label(role)) ? upper : null;
+    }
 
     /// <summary>Discord lets one change only roles below one's own highest, and HappyMix must not get around that for anybody.</summary>
     public RoleBlock? Block(GuildRole role, ulong adminId)

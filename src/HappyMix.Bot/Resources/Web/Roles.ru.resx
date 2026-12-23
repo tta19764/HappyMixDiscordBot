@@ -23,4 +23,6 @@
   <data name="Roles_BlockApp" xml:space="preserve"><value>Этой ролью управляет приложение или сам Discord.</value></data>
   <data name="Roles_BlockAboveBot" xml:space="preserve"><value>Эта роль выше роли HappyMix. Поднимите роль HappyMix в Discord.</value></data>
   <data name="Roles_BlockAboveYou" xml:space="preserve"><value>Эта роль не ниже вашей самой высокой, поэтому вы не можете её изменить.</value></data>
+  <data name="Roles_LabelOnly" xml:space="preserve"><value>Метки и платные роли только украшают, поэтому у них не может быть прав.</value></data>
+  <data name="Roles_NoSet" xml:space="preserve"><value>Сначала выберите набор прав для этой роли.</value></data>
 </root>

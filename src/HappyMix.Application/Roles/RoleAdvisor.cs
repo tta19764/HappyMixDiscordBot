@@ -10,6 +10,10 @@ public enum RoleAdviceKind
     /// <summary>More than half of the people have a role with strong rights.</summary>
     RiskyRole,
     ManyAdministrators,
+    /// <summary>Labels and paid roles must only decorate, but this one gives rights.</summary>
+    LabelRights,
+    /// <summary>The role no longer has the rights of the set it follows.</summary>
+    Strays,
     /// <summary>Roles with the same name, the same people or the same strong rights.</summary>
     Repeats,
     /// <summary>Nobody has it and nothing needs it.</summary>
@@ -52,6 +56,14 @@ public static class RoleAdvisor
             Add(RoleAdviceKind.RiskyEveryone, given == RoleBook.Mention ? AdviceLevel.Tidy : AdviceLevel.Risk, [census.GuildId], rights: given, people: book.People.Count);
         }
         var own = census.Roles.Where(role => role.Id != census.GuildId && role.Origin == RoleOrigin.Server).ToArray();
+        foreach (var role in own)
+        {
+            bool label = book.Kind(role) == RoleKind.Shop || book.Notes.Sets.GetValueOrDefault(role.Id) == RolePresets.Display;
+            if (label && book.Extra(role) is > 0 and var extra)
+                Add(RoleAdviceKind.LabelRights, (extra & ServerRights.Strong) != 0 ? AdviceLevel.Risk : AdviceLevel.Tidy, [role.Id], rights: extra, people: book.Holders(role.Id).Count);
+            else if (book.Strays(role))
+                Add(RoleAdviceKind.Strays, AdviceLevel.Tidy, [role.Id], people: book.Holders(role.Id).Count);
+        }
         // Without the whole member list, who has what is a guess, and nobody should delete a role over a guess.
         if (census.Complete)
         {
