@@ -4,7 +4,7 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
-## v0.3.3 item preview, parcels and profile looks
+## v0.3.3 item preview, calendar, parcels and profile looks
 
 - Inventory, CS2 prices from Steam or CSFloat (`prices=csFloat`, `ICsFloatPrices`: CSFloat's public price list, no key). With `CsFloat__ApiKey` each item gets CSFloat's cheapest listing with the same float or a lower one (`ICsFloatListings`, `RefreshFloatPricesCommand`: 20 per run of the inventory job, each again after a day, `FloatPrices`). CSFloat gives a key only after a purchase or sale there; without one it is the lowest price of each kind. Value, chart and alerts stay on Steam's prices.
 - Item preview (`ItemSheet`): float, pattern, stickers and charm of each copy, read from Steam's inventory (`InventoryPieces`, `ItemInspection`); Inspect in game; SteamAnalyst's 3D viewer in a frame, a light and a full one, loaded only when chosen (`ISkinViewer`). It needs `SteamAnalyst__EmbedKey`, a public `pk_3d_` key limited to the dashboard's domain; without it there are no 3D buttons.
@@ -13,7 +13,8 @@ Russian). Some patch versions only fixed a release and have no section here.
 - Weekly titles pay coins (`coins.weeklyTitle`, 100 unless changed, 0 for none), saved together with the title. `PriceBetsCommand` gives open bets without a coefficient the bookmakers' one once there is one.
 - More changes reach open pages at once (`LiveTopics`); lists and buttons show when they wait. An opened menu group scrolls into view.
 - Parcels (`/parcels`, `ParcelsController`): a member follows Nova Poshta parcels by number; the `check-parcels` job asks every 30 minutes (`NovaPoshtaClient`, public tracking) and tells what changed by DM, held during do-not-disturb, and in the bell. A phone adds contents and costs. The member's own API key finds incoming parcels through a method that isn't in Nova Poshta's documentation, so that part may stop working. Phones and keys are encrypted with the dashboard's key ring (`Dashboard:KeyDirectory`); losing it means entering them again. Up to 40 on the way per member; received and removed ones go after 60 days.
-- Six migrations, `AddProfileStyles` to `AddParcels`; they only add, and make CS2 inventories due for a read. No new required settings.
+- Calendar (`/calendar`, `CalendarController`): a month with celebrations, members' birthdays and vacations. HappyMix's own celebrations are in `CelebrationCatalog` (27 Ukrainian, 38 international; Orthodox Easter and Trinity are counted), their names and explanations in the `App_Day_*` and `App_DayAbout_*` texts. Any member adds celebrations, every year or once (up to 200 per server), and changes their own; administrators change any added one and turn any celebration on or off for the server. Vacations are per server, up to a year long and 20 per member; administrators can remove them. Nothing is posted in Discord.
+- Seven migrations, `AddProfileStyles` to `AddCalendar`; they only add, and make CS2 inventories due for a read. No new required settings.
 
 ## v0.3.2 price changes
 

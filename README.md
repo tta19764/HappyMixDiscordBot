@@ -24,6 +24,7 @@ Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architect
 | **Games** | My games with Steam import and Want / Can / Won't marks, one play timeline from Steam and Discord, game news channels from Steam, and the top games of the server. |
 | **Stats** | Opt-in Dota 2, CS2 and League of Legends cards, games members played together, weekly summaries, a leaderboard and weekly titles. |
 | **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, CS2 items at Steam or CSFloat prices, price alerts by DM and the queue of prices being refreshed. |
+| **Calendar** | Ukrainian and international celebrations with a short explanation, members' birthdays and vacations by month. Members add celebrations and their own vacations; administrators turn celebrations on and off. |
 | **Parcels** | Nova Poshta parcels by tracking number, checked every half an hour, with a DM and a bell notice when one moves, arrives or has a problem. A phone adds what is inside and what to pay; the member's own API key finds new parcels by itself. Phones and keys are stored encrypted, and only the member sees the page. |
 | **Game pages** | Dota 2 meta builds, League of Legends mastery, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
 | **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, group stages, playoffs and team pages. |

@@ -83,6 +83,8 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   await main.getByRole('button', { name: 'New position' }).click();
   await main.getByRole('textbox', { name: 'English' }).fill(name);
   const map = main.getByRole('img', { name: 'Mirage' });
+  // Until its picture is here the map has no height.
+  await expect.poll(async () => (await map.boundingBox())?.height ?? 0).toBeGreaterThan(100);
   // Not under the bars of the phone.
   await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
   const box = await map.boundingBox();

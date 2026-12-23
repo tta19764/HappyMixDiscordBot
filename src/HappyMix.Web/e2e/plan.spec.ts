@@ -168,7 +168,7 @@ test('administrators open the heat map of any member', async ({ page }) => {
 test('links from before the move still open their page', async ({ page }) => {
   await signIn(page);
   await page.goto(app);
-  await page.getByRole('link', { name: 'Calendar' }).first().click();
+  await page.getByRole('main').getByRole('link', { name: 'All events' }).click();
   await expect(page).toHaveURL(`${app}/events`);
 });
 

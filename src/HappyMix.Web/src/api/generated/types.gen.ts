@@ -200,7 +200,47 @@ export type BusySpan = {
     title: null | string;
 };
 
+export type CalendarBirthday = {
+    userId: string;
+    date: string;
+};
+
+export type CalendarView = {
+    today: string;
+    celebrations: Array<CelebrationCard>;
+    birthdays: Array<CalendarBirthday>;
+    vacations: Array<VacationCard>;
+};
+
 export type CardFree = 'now' | 'later' | 'notToday';
+
+export type CelebrationCard = {
+    id: string;
+    kind: CelebrationKind;
+    date: string;
+    shown: boolean;
+    name: null | string;
+    about: null | string;
+    addedBy: null | string;
+    month: number;
+    day: number;
+    year: null | number;
+    canChange: boolean;
+};
+
+export type CelebrationInput = {
+    name: string;
+    about: null | string;
+    month: number;
+    day: number;
+    year: null | number;
+};
+
+export type CelebrationKind = 'ukrainian' | 'international' | 'own';
+
+export type CelebrationShown = {
+    shown: boolean;
+};
 
 export type ChangedDates = {
     dates: number;
@@ -3107,6 +3147,25 @@ export type UtilityScanReport = {
 
 export type UtilitySide = 't' | 'ct';
 
+export type VacationCard = {
+    id: string;
+    userId: string;
+    from: string;
+    to: string;
+    note: null | string;
+};
+
+export type VacationInput = {
+    from: string;
+    to: string;
+    note: null | string;
+};
+
+export type VacationList = {
+    today: string;
+    vacations: Array<VacationCard>;
+};
+
 export type ValueChanges = {
     day: null | number;
     week: null | number;
@@ -4182,6 +4241,350 @@ export type GetLimitsResponses = {
 };
 
 export type GetLimitsResponse = GetLimitsResponses[keyof GetLimitsResponses];
+
+export type GetCalendarData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        from?: string;
+        to?: string;
+    };
+    url: '/api/v1/servers/{guildId}/calendar';
+};
+
+export type GetCalendarErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCalendarError = GetCalendarErrors[keyof GetCalendarErrors];
+
+export type GetCalendarResponses = {
+    /**
+     * OK
+     */
+    200: CalendarView;
+};
+
+export type GetCalendarResponse = GetCalendarResponses[keyof GetCalendarResponses];
+
+export type GetCelebrationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations';
+};
+
+export type GetCelebrationsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCelebrationsError = GetCelebrationsErrors[keyof GetCelebrationsErrors];
+
+export type GetCelebrationsResponses = {
+    /**
+     * OK
+     */
+    200: Array<CelebrationCard>;
+};
+
+export type GetCelebrationsResponse = GetCelebrationsResponses[keyof GetCelebrationsResponses];
+
+export type AddCelebrationData = {
+    body: CelebrationInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations';
+};
+
+export type AddCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddCelebrationError = AddCelebrationErrors[keyof AddCelebrationErrors];
+
+export type AddCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveCelebrationData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}';
+};
+
+export type RemoveCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveCelebrationError = RemoveCelebrationErrors[keyof RemoveCelebrationErrors];
+
+export type RemoveCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveCelebrationData = {
+    body: CelebrationInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}';
+};
+
+export type SaveCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveCelebrationError = SaveCelebrationErrors[keyof SaveCelebrationErrors];
+
+export type SaveCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type ShowCelebrationData = {
+    body: CelebrationShown;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/celebrations/{id}/shown';
+};
+
+export type ShowCelebrationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type ShowCelebrationError = ShowCelebrationErrors[keyof ShowCelebrationErrors];
+
+export type ShowCelebrationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetVacationsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations';
+};
+
+export type GetVacationsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetVacationsError = GetVacationsErrors[keyof GetVacationsErrors];
+
+export type GetVacationsResponses = {
+    /**
+     * OK
+     */
+    200: VacationList;
+};
+
+export type GetVacationsResponse = GetVacationsResponses[keyof GetVacationsResponses];
+
+export type AddVacationData = {
+    body: VacationInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations';
+};
+
+export type AddVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddVacationError = AddVacationErrors[keyof AddVacationErrors];
+
+export type AddVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveVacationData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations/{id}';
+};
+
+export type RemoveVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveVacationError = RemoveVacationErrors[keyof RemoveVacationErrors];
+
+export type RemoveVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveVacationData = {
+    body: VacationInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/calendar/vacations/{id}';
+};
+
+export type SaveVacationErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveVacationError = SaveVacationErrors[keyof SaveVacationErrors];
+
+export type SaveVacationResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetClipsData = {
     body?: never;

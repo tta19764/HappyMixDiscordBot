@@ -1,4 +1,5 @@
 using HappyMix.Application.Activity;
+using HappyMix.Application.Calendar;
 using HappyMix.Application.Clips;
 using HappyMix.Application.Coins;
 using HappyMix.Application.Events;
@@ -101,6 +102,12 @@ internal static class LiveTopics
         SaveOutplayedClipsCommand item when response is Result<int> { Value: > 0 } => [new(item.GuildId, "clips")],
         RemoveMessageClipsCommand item => [new(item.GuildId, "clips")],
         RemoveClipCommand item => [new(item.GuildId, "clips")],
+
+        SaveCelebrationCommand item => [new(item.GuildId, "calendar", 1)],
+        RemoveCelebrationCommand item => [new(item.GuildId, "calendar", 1)],
+        ShowCelebrationCommand item => [new(item.GuildId, "calendar", 1)],
+        SaveVacationCommand item => [new(item.GuildId, "calendar", 1)],
+        RemoveVacationCommand item => [new(item.GuildId, "calendar", 1)],
 
         CreateGameNewsCommand item => [new(item.GuildId, "news")],
         DeleteGameNewsCommand item => [new(item.GuildId, "news")],

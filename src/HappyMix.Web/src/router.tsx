@@ -20,6 +20,7 @@ import { SettingsPage } from '@/settings/SettingsPage';
 import { SoundsPage } from '@/settings/SoundsPage';
 import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
+import { CalendarPage } from './calendar/CalendarPage';
 import { ClipsPage } from './clips/ClipsPage';
 import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
 import { CoinsPage } from './coins/CoinsPage';
@@ -273,6 +274,11 @@ const inventory = createRoute({
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
   component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
 });
+const calendar = createRoute({
+  getParentRoute: () => server,
+  path: 'calendar/{-$tab}',
+  component: () => <CalendarPage tab={calendar.useParams().tab} />,
+});
 const parcels = createRoute({
   getParentRoute: () => server,
   path: 'parcels/{-$tab}',
@@ -418,6 +424,7 @@ export const createAppRouter = (queries: QueryClient) =>
         help,
         myGames,
         inventory,
+        calendar,
         parcels,
         clips,
         coins,

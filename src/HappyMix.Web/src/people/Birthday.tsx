@@ -16,7 +16,7 @@ import { Choice, Field, inputClass, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { alertTimes, daysIn } from './birthdays';
 
-const refresh = [['profiles'], ['home'], ['members', 'birthdays']];
+const refresh = [['profiles'], ['home'], ['members', 'birthdays'], ['calendar']];
 
 /** The day of the birthday; on one's own page also changing it, and messages about other people's. */
 export function BirthdayBlock({ profile }: { profile: MemberProfilePage }) {

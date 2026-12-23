@@ -30,6 +30,7 @@ export function createFormat(t: T, timeZone: string) {
   const number = new Intl.NumberFormat(locale);
   const shortDate = part({ weekday: 'short', day: 'numeric', month: 'short' });
   const date = part({ day: 'numeric', month: 'short', year: 'numeric' });
+  const dateRange = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone });
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const weekdayOf = (style: 'long' | 'short', at: Date) =>
     capital(new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(at));
@@ -72,6 +73,8 @@ export function createFormat(t: T, timeZone: string) {
     seconds: (value: number) => span(Math.floor(value / 60)),
     dayMonth,
     dayShortMonth,
+    /** Two dates (2026-12-24) as 24 Dec – 3 Jan 2027; one when they are the same. */
+    range: (from: string, to: string) => (from === to ? date(noon(from)) : dateRange.formatRange(noon(from), noon(to))),
     /** The name of a month, 1 to 12. */
     month: (value: number) =>
       capital(
