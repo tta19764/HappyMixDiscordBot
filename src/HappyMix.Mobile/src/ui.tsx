@@ -22,8 +22,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { type IconName, type Shape, shapes } from '@/components/icons';
 import { headers } from './api';
-import { along } from './color';
-import { BadgeIcon, Frame, fonts, nameColors, Plate, useWorn } from './looks';
+import { BadgeIcon, Frame, fonts, Plate, useNameColor, useWorn } from './looks';
 import { useServer, useText } from './server';
 import { useSettings } from './session';
 import { type Colors, colorOf, useColors } from './theme';
@@ -216,19 +215,18 @@ export function PersonName({
   size?: keyof typeof sizes;
   bold?: boolean;
 }) {
-  const colors = useColors();
   const { person } = useServer();
   const { name } = person(id);
   const worn = useWorn(id);
-  const blend = nameColors(colors, worn?.name, !!worn?.plate);
+  const colorAt = useNameColor(worn?.name, !!worn?.plate);
   const letters = Array.from(name);
   const text = (
     <Txt lines={lines} size={size} bold={bold} style={{ flexShrink: 1 }}>
       <Text style={worn?.font ? fonts[worn.font] : undefined}>
-        {blend
+        {colorAt
           ? letters.map((letter, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a letter is only known by its place.
-              <Text key={index} style={{ color: along(blend, index / Math.max(1, letters.length - 1)) }}>
+              <Text key={index} style={{ color: colorAt(index / Math.max(1, letters.length - 1)) }}>
                 {letter}
               </Text>
             ))

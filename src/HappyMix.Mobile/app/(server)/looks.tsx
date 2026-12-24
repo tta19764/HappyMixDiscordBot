@@ -6,7 +6,7 @@ import { kinds, lookText, nothing } from '@/looks/kinds';
 import { asSeen } from '@/people/card';
 import { useChange } from '../../src/changes';
 import { Sample } from '../../src/LookSample';
-import { Worn } from '../../src/looks';
+import { Moves, Worn } from '../../src/looks';
 import { MiniCard } from '../../src/profile/CardHead';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
@@ -139,7 +139,9 @@ function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPr
         backgroundColor: colors.surface,
       }}
     >
-      <Sample look={look} />
+      <Moves>
+        <Sample look={look} />
+      </Moves>
       <Txt size="small" bold lines={1}>
         {t(lookText(look.id))}
       </Txt>

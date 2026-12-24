@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { MemberCard, MemberCardPlace } from '@/api/generated';
 import { cardPicture, has } from '@/people/card';
 import { clear } from '../color';
-import { Blend, Effect, useWorn } from '../looks';
+import { Blend, Effect, Moves, useWorn } from '../looks';
 import { Badges, NowLines, RankFacts } from '../person';
 import { useServer, useText } from '../server';
 import { type Colors, colorOf, named, useColors } from '../theme';
@@ -52,32 +52,34 @@ export function CardHead({ card, children }: { card: MemberCard; children?: Reac
     </>
   );
   return (
-    <Card style={{ padding: 0, overflow: 'hidden' }}>
-      {card.full && (
-        <View style={StyleSheet.absoluteFill}>
-          {background}
-          <View style={{ flex: 1, marginTop: top, backgroundColor: clear(colors.surface, 0.86) }} />
+    <Moves>
+      <Card style={{ padding: 0, overflow: 'hidden' }}>
+        {card.full && (
+          <View style={StyleSheet.absoluteFill}>
+            {background}
+            <View style={{ flex: 1, marginTop: top, backgroundColor: clear(colors.surface, 0.86) }} />
+          </View>
+        )}
+        {effect && <Effect look={effect} />}
+        <View style={{ height: top, overflow: 'hidden' }}>{!card.full && background}</View>
+        <View style={{ padding: 16, gap: 10 }}>
+          <View
+            style={{
+              marginTop: -52,
+              alignSelf: 'flex-start',
+              borderWidth: 4,
+              borderColor: card.full ? 'transparent' : colors.surface,
+              borderRadius: 44,
+            }}
+          >
+            <Picture id={card.userId} name={name} url={avatarUrl} size={76} />
+          </View>
+          <PersonName id={card.userId} size="title" lines={2} />
+          {card.about && <Txt tone={card.full ? 'text' : 'muted'}>{card.about}</Txt>}
+          {children}
         </View>
-      )}
-      {effect && <Effect look={effect} />}
-      <View style={{ height: top, overflow: 'hidden' }}>{!card.full && background}</View>
-      <View style={{ padding: 16, gap: 10 }}>
-        <View
-          style={{
-            marginTop: -52,
-            alignSelf: 'flex-start',
-            borderWidth: 4,
-            borderColor: card.full ? 'transparent' : colors.surface,
-            borderRadius: 44,
-          }}
-        >
-          <Picture id={card.userId} name={name} url={avatarUrl} size={76} />
-        </View>
-        <PersonName id={card.userId} size="title" lines={2} />
-        {card.about && <Txt tone={card.full ? 'text' : 'muted'}>{card.about}</Txt>}
-        {children}
-      </View>
-    </Card>
+      </Card>
+    </Moves>
   );
 }
 
