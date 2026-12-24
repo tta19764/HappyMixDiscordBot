@@ -4,7 +4,7 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
-## Unreleased
+## v0.3.8 streaks, places, hero combos and the whole Android app
 
 - The app starts events and votes, and has the usual week and everyone's free hours.
 - New in the app: members with what they want to play and birthdays, profiles, the leaderboard, coins (history, appeals, renting roles, bets), esports with bets, and the soundpad. Links to these pages open there. Penalties and playoffs too.
@@ -19,7 +19,7 @@ Russian). Some patch versions only fixed a release and have no section here.
 - The map is OpenStreetMap's (`places/map.ts`, no library or key), shared by the site and the app; browsers and phones load its pictures from `tile.openstreetmap.org`. Names are looked up in Nominatim by the bot, at most one question a second (`PlaceFinder`), which also follows short Google Maps links, only between Google's addresses. The app asks for the location permission (`expo-location`) at the first press.
 - Hero combos (`/games/dota-2/combos`, `HeroCombosController`, on the site and in the app): the Dota 2 heroes that win together, 2 to 5 of them, by lane or positions, with chosen heroes, by rank, and ordered by strength, by how much better they do together than apart, or by their lane. Needs `Stratz__ApiKey`, like the hero meta.
 - Pairs are counted by STRATZ (`matchUp` and `laneOutcome`, the last one or two full weeks of the patch, about 17 requests once a day for each rank someone opens). Bigger combos are estimated from their pairs (`HeroCombos.cs`) and marked so.
-- One migration, `AddPlaces`; it only adds. No new required settings.
+- Two migrations, `AddPlaces` and `AddStreaks`; they only add. No new required settings.
 - Only the site has videos as backgrounds and the approval of a link between two Discord accounts.
 - A few rules of the site moved out of its pages (`rankName.ts`, `boards.ts`, `coins/kinds.ts`, `colorOf.ts`, `looks/kinds.ts`, `looks/badges.ts`, `settings/words.ts`, `home/words.ts`, `lib/schemes.ts`), so the app uses the same ones.
 - The workflow "Android app" signs the APK with the app's own key once `tools/new-app-key.ps1` has made one (secrets `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`), and gives every build a higher version code, so Android takes it as an update.

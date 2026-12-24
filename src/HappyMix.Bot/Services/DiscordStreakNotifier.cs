@@ -76,7 +76,11 @@ internal sealed partial class DiscordStreakNotifier(DiscordSocketClient discord,
         var options = new RequestOptions { CancelToken = cancellationToken };
         try
         {
-            if ((discord.GetChannel(message.ChannelId) ?? (IChannel?)await discord.Rest.GetChannelAsync(message.ChannelId, options)) is IMessageChannel channel)
+            // Private chats aren't among the channels that Discord.Net knows, so the chat with the member is opened again.
+            var channel = discord.GetChannel(message.ChannelId) as IMessageChannel;
+            if (channel is null && await discord.Rest.GetUserAsync(streak.UserId, options) is { } user)
+                channel = await user.CreateDMChannelAsync(options);
+            if (channel?.Id == message.ChannelId)
                 await change(channel, message.MessageId, options);
         }
         catch (Exception error) when (Expected(error, cancellationToken))
