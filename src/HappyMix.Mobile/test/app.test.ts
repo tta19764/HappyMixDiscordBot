@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createFormat } from '../src/format';
 import { readLink } from '../src/links';
+import { pushKinds, withKind } from '../src/pushKinds';
 import { readSite, toBase64Url } from '../src/site';
 import { createText, pluralForm } from '../src/text';
 
@@ -73,4 +74,14 @@ describe('where a notification leads', () => {
   it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>
     expect(readLink(url)).toEqual({ serverId: null, screen: null }),
   );
+});
+
+describe('what comes to the phone', () => {
+  const choices = { kinds: pushKinds.map(({ kind }) => kind), repeats: false };
+  it('turns one kind off and on', () => {
+    const less = withKind(choices, 'votes', false);
+    expect(less.kinds).toHaveLength(choices.kinds.length - 1);
+    expect(less.kinds).not.toContain('votes');
+    expect(withKind(withKind(less, 'votes', true), 'votes', true).kinds).toHaveLength(choices.kinds.length);
+  });
 });

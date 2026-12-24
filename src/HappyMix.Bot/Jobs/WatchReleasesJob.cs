@@ -75,11 +75,11 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                     Format.Sanitize(groupName), string.Join(' ', mention.Select(user => MentionUtils.MentionUser(user))))
                     + (item.Url is { } link ? $"\n<{link}>" : ""), mention, cancel))
                 written.UnionWith(mention);
-            // Whom Discord told, in a message or by name in the group's channel, the phone doesn't tell again.
+            // Whom Discord told, in a message or by name in the group's channel, the phone doesn't tell again unless they want that.
             foreach (var (guild, user) in tell)
                 await notices.AddAsync(guild, user, "EpisodeOut", [item.Title, episode],
                     item.GuildId != 0 ? $"/groups/{item.GuildId}/{item.GroupId}#watchlist" : $"/profile/{guild}/watch#watchlist",
-                    $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", !written.Contains(user), null, cancel);
+                    $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", true, null, written, cancel);
         }
     }
 

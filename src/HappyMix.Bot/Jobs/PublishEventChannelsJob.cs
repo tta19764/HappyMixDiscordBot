@@ -96,13 +96,11 @@ internal sealed partial class PublishEventChannelsJob(DiscordSocketClient discor
                     continue;
                 await routes.MarkSentAsync(key);
                 string group = (await sender.Send(new GetEventGroupsQuery(guildId, member), cancellationToken)).Value.FirstOrDefault(item => item.Id == groupId)?.Name ?? "";
-                if (await messages.WriteAsync(new GroupNotice(GroupNoticeKind.EventReminder, guildId, groupId, group, member, details.Event.OrganizerId,
-                    details.Event.Title, details.Event.Id, occurrence.Start), cancellationToken))
-                    continue;
-                // Their messages are closed: the phone reminds them instead.
+                bool written = await messages.WriteAsync(new GroupNotice(GroupNoticeKind.EventReminder, guildId, groupId, group, member, details.Event.OrganizerId,
+                    details.Event.Title, details.Event.Id, occurrence.Start), cancellationToken);
                 int minutes = Math.Max(1, (int)Math.Round((occurrence.Start - now).TotalMinutes));
                 phones.Send(new(guildId, member, "EventReminder", [details.Event.Title, minutes.ToString(CultureInfo.InvariantCulture)],
-                    $"/events/{guildId}/{details.Event.Id}?date={occurrence.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}"));
+                    $"/events/{guildId}/{details.Event.Id}?date={occurrence.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}", Told: written ? [member] : null));
             }
     }
 

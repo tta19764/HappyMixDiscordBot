@@ -29,10 +29,12 @@ installs updates only when they are signed with the same key, and anyone can sig
 ## Notifications
 
 The bot sends what goes into the bell to phones too (`PhonePushes`), and reminders of events to those who asked for them.
-What already reaches the person as a
-Discord message isn't sent again, and Nova Poshta's own app tells about parcels. Nothing is sent during do-not-disturb. The words go through Google's Firebase, which has no other way around it. Each kind
-has an Android category (`src/push.ts`), which people switch in the phone's settings. Without the two files below everything
-else works, and the app doesn't offer notifications.
+By default a phone gets only what the
+dashboard alone tells: not what the bot wrote to the person in Discord, not starts of matches, which are posted in a
+channel, and not parcels, which Nova Poshta's own app tells about. More > Choose what to show changes that for all phones
+of the person (`PushChoices`). Each kind is an Android category too (`src/pushKinds.ts`). Nothing is sent during
+do-not-disturb. The words go through Google's Firebase, which has no other way around it. Without the two files below
+everything else works, and the app doesn't offer notifications.
 
 1. Make a project at https://console.firebase.google.com (free; Analytics isn't needed) and add an Android app with the
    package name `app.happymix.mobile`. Download `google-services.json`.

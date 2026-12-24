@@ -2485,6 +2485,7 @@ export type PhonePushAddress = {
 export type PhonePushState = {
     available: boolean;
     on: boolean;
+    choices: PushChoices;
 };
 
 export type PhoneToken = {
@@ -2735,6 +2736,13 @@ export type PropertyRecord = {
     currency: InventoryCurrency;
     inventories: Array<InventoryRecord>;
 };
+
+export type PushChoices = {
+    kinds: Array<PushKind>;
+    repeats: boolean;
+};
+
+export type PushKind = 'events' | 'votes' | 'groups' | 'coins' | 'clips' | 'birthdays' | 'matches' | 'parcels' | 'admin' | 'other';
 
 export type QuietInput = {
     first: null | string;
@@ -11910,6 +11918,37 @@ export type SavePhonePushErrors = {
 export type SavePhonePushError = SavePhonePushErrors[keyof SavePhonePushErrors];
 
 export type SavePhonePushResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SavePushChoicesData = {
+    body: PushChoices;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push/choices';
+};
+
+export type SavePushChoicesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePushChoicesError = SavePushChoicesErrors[keyof SavePushChoicesErrors];
+
+export type SavePushChoicesResponses = {
     /**
      * No Content
      */

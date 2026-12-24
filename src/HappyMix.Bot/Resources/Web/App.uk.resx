@@ -3730,7 +3730,14 @@
 <data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Почати на сайті</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Сповіщення на цьому телефоні</value></data>
-<data name="App_Mobile_PushHint" xml:space="preserve"><value>Те, що не приходить вам повідомленням у Discord: голосування, запрошення та інші новини. Про посилки повідомляє застосунок Нової пошти. Поки ввімкнено «Не турбувати», нічого не надходить.</value></data>
+<data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Запити, відповіді, пропозиції та нові серії</value></data>
+<data name="App_Mobile_PushCoins" xml:space="preserve"><value>Монети, ставки й титули</value></data>
+<data name="App_Mobile_PushMatches" xml:space="preserve"><value>Початок матчів</value></data>
+<data name="App_Mobile_PushMatchesHint" xml:space="preserve"><value>Також публікується в Discord-каналі сервера</value></data>
+<data name="App_Mobile_PushParcelsHint" xml:space="preserve"><value>Про них повідомляє й застосунок Нової пошти</value></data>
+<data name="App_Mobile_PushRepeats" xml:space="preserve"><value>Також те, що надсилає Discord</value></data>
+<data name="App_Mobile_PushRepeatsHint" xml:space="preserve"><value>Із вибраного вище, також те, що бот уже написав вам в особисті повідомлення</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>Те, про що повідомляє лише сайт, тож нічого не приходить двічі. Під час «Не турбувати» тихо.</value></data>
 <data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android не дозволяє HappyMix показувати сповіщення. Дозвольте їх у налаштуваннях телефону.</value></data>
 <data name="App_Mobile_PushFailed" xml:space="preserve"><value>Не вдалося ввімкнути сповіщення. Спробуйте ще раз.</value></data>
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Вибрати, що показувати</value></data>

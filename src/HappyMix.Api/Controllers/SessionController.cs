@@ -25,7 +25,8 @@ public sealed record PhoneToken(string Token);
 
 /// <param name="Available">Whether HappyMix can send notifications at all.</param>
 /// <param name="On">Whether this phone gets them.</param>
-public sealed record PhonePushState(bool Available, bool On);
+/// <param name="Choices">What the person wants on their phones.</param>
+public sealed record PhonePushState(bool Available, bool On, PushChoices Choices);
 
 /// <param name="Address">The address Firebase gave the app.</param>
 /// <param name="Language">What the notifications are written in.</param>
@@ -82,7 +83,8 @@ public sealed class SessionController(IDashboardDiscord discord, IAntiforgery an
     /// <summary>Whether this phone shows notifications.</summary>
     [HttpGet("phone/push", Name = "getPhonePush")]
     public async Task<ActionResult<PhonePushState>> PhonePush(CancellationToken cancellationToken) =>
-        new PhonePushState(pushes.Available, PhoneSignIns.KeyOf(Request) is { } key && await pushPhones.HasAsync(key, cancellationToken));
+        new PhonePushState(pushes.Available, PhoneSignIns.KeyOf(Request) is { } key && await pushPhones.HasAsync(key, cancellationToken),
+            await pushPhones.GetChoicesAsync(UserId, cancellationToken));
 
     /// <summary>Turns notifications on for this phone, or saves its new address or language.</summary>
     [HttpPut("phone/push", Name = "savePhonePush")]
@@ -94,6 +96,15 @@ public sealed class SessionController(IDashboardDiscord discord, IAntiforgery an
         if (PhoneSignIns.KeyOf(Request) is not { } key)
             return ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status400BadRequest, "phone-only");
         await pushPhones.SetAsync(key, phone.Address, phone.Language, cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>What comes to this person's phones.</summary>
+    [HttpPut("phone/push/choices", Name = "savePushChoices")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> SavePushChoices(PushChoices choices, CancellationToken cancellationToken)
+    {
+        await pushPhones.SaveChoicesAsync(UserId, choices, cancellationToken);
         return NoContent();
     }
 

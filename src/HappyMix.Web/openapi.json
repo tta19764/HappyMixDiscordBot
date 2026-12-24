@@ -17143,6 +17143,72 @@
         }
       }
     },
+    "/api/v1/phone/push/choices": {
+      "put": {
+        "tags": [
+          "Session"
+        ],
+        "operationId": "savePushChoices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushChoices"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushChoices"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushChoices"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/settings": {
       "get": {
         "tags": [
@@ -29964,7 +30030,8 @@
       "PhonePushState": {
         "required": [
           "available",
-          "on"
+          "on",
+          "choices"
         ],
         "type": "object",
         "properties": {
@@ -29973,6 +30040,9 @@
           },
           "on": {
             "type": "boolean"
+          },
+          "choices": {
+            "$ref": "#/components/schemas/PushChoices"
           }
         }
       },
@@ -31047,6 +31117,38 @@
             }
           }
         }
+      },
+      "PushChoices": {
+        "required": [
+          "kinds",
+          "repeats"
+        ],
+        "type": "object",
+        "properties": {
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushKind"
+            }
+          },
+          "repeats": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PushKind": {
+        "enum": [
+          "events",
+          "votes",
+          "groups",
+          "coins",
+          "clips",
+          "birthdays",
+          "matches",
+          "parcels",
+          "admin",
+          "other"
+        ]
       },
       "QuietInput": {
         "required": [

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace HappyMix.Infrastructure.Persistence.Migrations;
 
-/// <summary>Where a signed-in phone gets notifications. Signing out deletes it.</summary>
+/// <summary>Where a signed-in phone gets notifications, which signing out deletes, and what each person wants there.</summary>
 [DbContext(typeof(HappyMixDbContext))]
 [Migration("20270112000100_AddPhonePushes")]
 internal sealed class AddPhonePushes : Migration
@@ -17,7 +17,12 @@ internal sealed class AddPhonePushes : Migration
             Address TEXT NOT NULL UNIQUE,
             Language TEXT NOT NULL
         );
+        CREATE TABLE PushChoices (
+            UserId TEXT NOT NULL PRIMARY KEY,
+            Kinds TEXT NOT NULL,
+            Repeats INTEGER NOT NULL
+        );
         """);
 
-    protected override void Down(MigrationBuilder migrationBuilder) => migrationBuilder.Sql("DROP TABLE PhonePushes;");
+    protected override void Down(MigrationBuilder migrationBuilder) => migrationBuilder.Sql("DROP TABLE PushChoices; DROP TABLE PhonePushes;");
 }

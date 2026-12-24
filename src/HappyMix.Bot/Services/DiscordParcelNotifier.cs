@@ -17,8 +17,7 @@ internal sealed record HeldParcel(ulong GuildId, ParcelMessage Message, Guid? Pa
 
 /// <summary>
 /// Tells members about their parcels: a direct message that waits for do-not-disturb to end, and a notice in the
-/// dashboard's bell. Only the member sees either. Phones stay silent about parcels, because Nova Poshta's own app tells it
-/// better; only a key that stopped working is HappyMix's own news.
+/// dashboard's bell. Only the member sees either.
 /// </summary>
 internal sealed partial class DiscordParcelNotifier(DiscordSocketClient discord, ISender sender, IParcelStore store, DashboardNotices notices,
     IOptions<CommunityDefaults> community, IConfiguration configuration, ILogger<DiscordParcelNotifier> logger) : IParcelNotifier, IHeldMessageSender
@@ -32,7 +31,7 @@ internal sealed partial class DiscordParcelNotifier(DiscordSocketClient discord,
         bool written = notice.Dm && await WriteAsync(notice, cancellationToken);
         if (notice.Bell)
             await notices.AddAsync(notice.GuildId, notice.UserId, "Parcel" + notice.Message, notice.Parcel is { } about ? [Name(about), Place(about)] : [],
-                Page(notice.GuildId, notice.Message), null, notice.Message == ParcelMessage.KeyStopped && !written, null, cancellationToken);
+                Page(notice.GuildId, notice.Message), null, true, null, written ? [notice.UserId] : null, cancellationToken);
     }
 
     /// <summary>Whether the message was sent, or waits for do-not-disturb to end.</summary>

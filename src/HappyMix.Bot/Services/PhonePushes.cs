@@ -13,8 +13,8 @@ namespace HappyMix.Bot.Services;
 
 /// <summary>
 /// Puts the bell's notices on phones, one after another in the background. Do-not-disturb wins: during it nothing is sent,
-/// and the notice stays in the bell. What already reaches the person as a Discord message, or from Nova Poshta's own app,
-/// isn't sent here at all: whoever adds the notice says so.
+/// and the notice stays in the bell. Each person chooses the kinds, and whether to get
+/// here what the bot already wrote to them in Discord.
 /// </summary>
 internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePushStore phones, IQuietStore quiet, IStringLocalizer<DashboardResources> text,
     IServiceProvider services, TimeProvider clock, ILogger<PhonePushes> logger) : BackgroundService, IPhonePushes
@@ -47,8 +47,10 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
     internal async Task DeliverAsync(PhonePush push, CancellationToken cancellationToken)
     {
         bool one = push.Audience is not (NoticeAudience.Everyone or NoticeAudience.Admins);
+        var kind = PushChoices.KindOf(push.Kind);
         var now = clock.GetUtcNow();
-        var found = (await phones.ListAsync(one ? push.Audience : null, now - PhoneSignIns.Lifetime, cancellationToken)).Where(phone => push.Except?.Contains(phone.UserId) != true).ToArray();
+        var found = (await phones.ListAsync(one ? push.Audience : null, now - PhoneSignIns.Lifetime, cancellationToken)).Where(phone => push.Except?.Contains(phone.UserId) != true
+            && phone.Choices.Kinds.Contains(kind) && (phone.Choices.Repeats || push.Told?.Contains(phone.UserId) != true)).ToArray();
         if (found.Length == 0)
             return;
         var schedules = await quiet.GetManyAsync(found.Select(phone => phone.UserId).Distinct().ToArray());
@@ -72,7 +74,7 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
     {
         ["title"] = server,
         ["message"] = Text(push, language),
-        ["channelId"] = ChannelOf(push.Kind),
+        ["channelId"] = JsonNamingPolicy.CamelCase.ConvertName(PushChoices.KindOf(push.Kind).ToString()),
         ["body"] = JsonSerializer.Serialize(new { guildId = push.GuildId.ToString(CultureInfo.InvariantCulture), url = push.Url })
     };
 
@@ -91,15 +93,6 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
     }
 
     private static TimeSpan Keep(string kind) => kind == "EventReminder" ? TimeSpan.FromMinutes(15) : TimeSpan.FromDays(1);
-
-    /// <summary>The Android category it belongs to; the app makes these (src/push.ts) and people switch them in the phone's settings.</summary>
-    internal static string ChannelOf(string kind) => kind switch
-    {
-        _ when kind.StartsWith("Event", StringComparison.Ordinal) => "events",
-        _ when kind.StartsWith("Poll", StringComparison.Ordinal) || kind == "AppealVote" => "votes",
-        _ when kind.StartsWith("Group", StringComparison.Ordinal) || kind == "EpisodeOut" => "groups",
-        _ => "other"
-    };
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't show the {Kind} notice of server {GuildId} on phones")]
     private static partial void LogFailed(ILogger logger, string kind, ulong guildId, Exception error);

@@ -79,7 +79,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
             foreach (var birthday in await birthdays.ListForAsync(people.Keys.ToArray(), cancel))
                 if (birthday.Next(today) == today)
                     await notices.AddAsync(guild.Id, NoticeAudience.Everyone, "BirthdayToday", [people[birthday.UserId].DisplayName],
-                        $"/members/{guild.Id}?tab=birthdays", $"birthday:{birthday.UserId}:{today.Year}", true, written[guild.Id].ToArray(), cancel);
+                        $"/members/{guild.Id}?tab=birthdays", $"birthday:{birthday.UserId}:{today.Year}", true, null, written[guild.Id].ToArray(), cancel);
         }
     }
 

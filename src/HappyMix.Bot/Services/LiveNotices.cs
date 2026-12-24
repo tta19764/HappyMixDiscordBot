@@ -67,7 +67,7 @@ internal sealed class LiveNoticeBehavior<TRequest, TResponse>(LiveHub hub, Dashb
         string question = poll.Question.Length > 120 ? poll.Question[..117] + "…" : poll.Question;
         if (poll.Everyone && poll.GroupId is null)
         {
-            await notices.AddAsync(guildId, NoticeAudience.Everyone, kind, [question], url, $"{kind}:{poll.Id}", true, [poll.CreatorId], cancellationToken);
+            await notices.AddAsync(guildId, NoticeAudience.Everyone, kind, [question], url, $"{kind}:{poll.Id}", true, [poll.CreatorId], null, cancellationToken);
             return;
         }
         IEnumerable<ulong> members = poll.Audience;
@@ -106,10 +106,10 @@ internal sealed class NoticingEventNotifier(DiscordEventNotifier inner, Dashboar
                 EventNotificationKind.Confirmed => "EventConfirmed",
                 _ => "EventCanceled"
             };
-            // The phone tells only what Discord can't: a message that waits for a reconnect still comes there.
+            // A message that waits for a reconnect still comes in Discord.
             string date = item.Occurrence.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
             await notices.AddAsync(item.Event.GuildId, item.UserId, kind, [item.Event.Title, date], $"/events/{item.Event.GuildId}/{item.Event.Id}",
-                $"{kind}:{item.Event.Id}:{item.Occurrence.Date:yyyyMMdd}:{item.UserId}", wanted && outcome == EventDeliveryOutcome.Undeliverable, null, cancellationToken);
+                $"{kind}:{item.Event.Id}:{item.Occurrence.Date:yyyyMMdd}:{item.UserId}", wanted, null, outcome == EventDeliveryOutcome.Undeliverable ? null : [item.UserId], cancellationToken);
             hub.Refresh(item.Event.GuildId, "events");
         }
         return outcome;
@@ -126,6 +126,6 @@ internal sealed class NoticingGroupNotifier(DiscordGroupNotifier inner, Dashboar
         bool written = wanted && await inner.WriteAsync(notice, cancellationToken);
         string actor = discord.GetGuild(notice.GuildId)?.GetUser(notice.ActorId)?.DisplayName ?? "—";
         await notices.AddAsync(notice.GuildId, notice.RecipientId, "Group" + notice.Kind, [notice.GroupName, actor, notice.Detail ?? ""],
-            $"/groups/{notice.GuildId}/{notice.GroupId}", null, wanted && !written, null, cancellationToken);
+            $"/groups/{notice.GuildId}/{notice.GroupId}", null, wanted, null, written ? [notice.RecipientId] : null, cancellationToken);
     }
 }

@@ -113,12 +113,13 @@ public sealed class LiveHub(TimeProvider? clock = null)
 public sealed partial class DashboardNotices(IDashboardNoticeStore store, LiveHub hub, IPhonePushes phones, TimeProvider clock, ILogger<DashboardNotices> logger)
 {
     public Task AddAsync(ulong guildId, ulong audience, string kind, IReadOnlyList<string> args, string? url, string? key = null,
-        CancellationToken cancellationToken = default) => AddAsync(guildId, audience, kind, args, url, key, true, null, cancellationToken);
+        CancellationToken cancellationToken = default) => AddAsync(guildId, audience, kind, args, url, key, true, null, null, cancellationToken);
 
-    /// <param name="push">False for what the person doesn't want to be told about, or hears about elsewhere: it is only in the bell.</param>
-    /// <param name="except">Whoever did it, and people who get a Discord message about it; their phones stay silent.</param>
+    /// <param name="push">False for what the person doesn't want to be told about: it is only in the bell.</param>
+    /// <param name="except">Whoever did it; their phones stay silent.</param>
+    /// <param name="told">Who gets a Discord message about it; their phones stay silent unless they want both.</param>
     public async Task AddAsync(ulong guildId, ulong audience, string kind, IReadOnlyList<string> args, string? url, string? key, bool push, IReadOnlyCollection<ulong>? except,
-        CancellationToken cancellationToken)
+        IReadOnlyCollection<ulong>? told, CancellationToken cancellationToken)
     {
         try
         {
@@ -126,7 +127,7 @@ public sealed partial class DashboardNotices(IDashboardNoticeStore store, LiveHu
                 return;
             hub.Notify(guildId, audience);
             if (push)
-                phones.Send(new PhonePush(guildId, audience, kind, args, url, except));
+                phones.Send(new PhonePush(guildId, audience, kind, args, url, except, told));
         }
         catch (Exception error) when (error is InvalidOperationException or Microsoft.Data.Sqlite.SqliteException or OperationCanceledException)
         {
@@ -139,10 +140,10 @@ public sealed partial class DashboardNotices(IDashboardNoticeStore store, LiveHu
         CancellationToken cancellationToken = default) => AddAsync(guildId, members, kind, args, url, null, cancellationToken);
 
     public async Task AddAsync(ulong guildId, IEnumerable<ulong> members, string kind, IReadOnlyList<string> args, string? url,
-        IReadOnlyCollection<ulong>? except, CancellationToken cancellationToken)
+        IReadOnlyCollection<ulong>? told, CancellationToken cancellationToken)
     {
         foreach (ulong member in members.Distinct())
-            await AddAsync(guildId, member, kind, args, url, null, true, except, cancellationToken);
+            await AddAsync(guildId, member, kind, args, url, null, true, null, told, cancellationToken);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't add the {Kind} notice in server {GuildId}: {Reason}")]

@@ -2,13 +2,28 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
+import { type PushChoices, savePushChoices } from '@/api/generated';
 import { canPush, turnOffPush, turnOnPush } from '../../../src/push';
+import { pushKinds, withKind } from '../../../src/pushKinds';
 import { pushQuery, serversQuery } from '../../../src/queries';
 import { useServer, useText } from '../../../src/server';
 import { setLanguage, setServer, setTheme, signOut, useSettings } from '../../../src/session';
 import { type Language, languages } from '../../../src/text';
 import { themes } from '../../../src/theme';
-import { Button, Card, Icon, Picture, Rows, Screen, Segments, SiteButton, Toggle, Txt } from '../../../src/ui';
+import {
+  Button,
+  Card,
+  Icon,
+  Picture,
+  Rows,
+  Screen,
+  Segments,
+  Sheet,
+  SiteButton,
+  Toggle,
+  Txt,
+  useToast,
+} from '../../../src/ui';
 
 const pages = [
   ['/groups', 'Area_Groups', 'groups'],
@@ -95,7 +110,7 @@ export default function More() {
   );
 }
 
-/** Notifications of this phone. What kinds of them show is Android's own setting. */
+/** Notifications of this phone, and what comes to all phones of this person. */
 function Push() {
   const t = useText();
   const cache = useQueryClient();
@@ -108,13 +123,14 @@ function Push() {
     },
     onSettled: () => cache.invalidateQueries({ queryKey: pushQuery.queryKey }),
   });
+  const [choosing, setChoosing] = useState(false);
   if (!push?.available) return null;
   const denied = change.data === 'denied';
   return (
     <Card style={{ gap: 10 }}>
       <Toggle
         label={t('Mobile_Push')}
-        hint={t('Mobile_PushHint')}
+        hint={push.choices.repeats ? undefined : t('Mobile_PushHint')}
         value={change.isPending ? change.variables : push.on}
         disabled={change.isPending}
         onChange={(on) => change.mutate(on)}
@@ -124,11 +140,62 @@ function Push() {
           {t(denied ? 'Mobile_PushDenied' : 'Mobile_PushFailed')}
         </Txt>
       )}
-      {(push.on || denied) && (
+      {denied && (
         <Button icon="settings" onPress={() => void Linking.openSettings()}>
-          {t('Mobile_PushKinds')}
+          {t('Settings')}
         </Button>
       )}
+      {push.on && <Button onPress={() => setChoosing(true)}>{t('Mobile_PushKinds')}</Button>}
+      <Kinds open={choosing} close={() => setChoosing(false)} choices={push.choices} />
     </Card>
+  );
+}
+
+/** Which kinds of notices come to the phones. */
+function Kinds({ open, close, choices }: { open: boolean; close: () => void; choices: PushChoices }) {
+  const t = useText();
+  const toast = useToast();
+  const cache = useQueryClient();
+  const { data: servers = [] } = useQuery(serversQuery);
+  const save = useMutation({
+    // One after another, so the last choice is the one that stays.
+    scope: { id: 'push-choices' },
+    mutationFn: (body: PushChoices) => savePushChoices({ body, throwOnError: true }),
+    onError: () => {
+      toast({ text: t('Error_Save'), bad: true });
+      void cache.invalidateQueries({ queryKey: pushQuery.queryKey });
+    },
+  });
+  // From the newest choices and not from what is drawn: two quick presses may come before the screen is drawn again.
+  const choose = (change: (now: PushChoices) => PushChoices) => {
+    const now = cache.getQueryData(pushQuery.queryKey);
+    if (!now) return;
+    const next = change(now.choices);
+    cache.setQueryData(pushQuery.queryKey, { ...now, choices: next });
+    save.mutate(next);
+  };
+  const administrator = servers.some((item) => item.administrator);
+  return (
+    <Sheet open={open} close={close} title={t('Mobile_PushKinds')}>
+      {pushKinds.map(
+        ({ kind, label, hint }) =>
+          (kind !== 'admin' || administrator) && (
+            <Toggle
+              key={kind}
+              label={t(label)}
+              hint={hint && t(hint)}
+              value={choices.kinds.includes(kind)}
+              onChange={(on) => choose((now) => withKind(now, kind, on))}
+            />
+          ),
+      )}
+      <Toggle
+        label={t('Mobile_PushRepeats')}
+        hint={t('Mobile_PushRepeatsHint')}
+        value={choices.repeats}
+        onChange={(repeats) => choose((now) => ({ ...now, repeats }))}
+      />
+      <Button onPress={close}>{t('Close')}</Button>
+    </Sheet>
   );
 }

@@ -62,6 +62,15 @@ public sealed class PhoneSignInTests
         Assert.True(await OnAsync(phone));
         Assert.Equal([$"{Member} phone uk"], await PhonesAsync());
 
+        var choices = (await phone.GetFromJsonAsync<JsonElement>(push)).GetProperty("choices");
+        Assert.DoesNotContain("parcels", choices.GetProperty("kinds").EnumerateArray().Select(kind => kind.GetString()));
+        Assert.False(choices.GetProperty("repeats").GetBoolean());
+        Assert.Equal(HttpStatusCode.NoContent, (await phone.PutAsJsonAsync(push + "/choices", new { kinds = "parcels".Split(' '), repeats = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await phone.PutAsJsonAsync(push + "/choices", new { kinds = "nothing".Split(' '), repeats = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await phone.PutAsJsonAsync(push + "/choices", new { repeats = true })).StatusCode);
+        choices = (await phone.GetFromJsonAsync<JsonElement>(push)).GetProperty("choices");
+        Assert.Equal("parcels", Assert.Single(choices.GetProperty("kinds").EnumerateArray()).GetString());
+
         // Someone else signs in on the same phone.
         var next = await PhoneAsync(fixture, Admin);
         await next.PutAsJsonAsync(push, new { address = "phone", language = "en" });

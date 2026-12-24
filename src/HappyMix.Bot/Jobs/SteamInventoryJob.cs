@@ -54,7 +54,7 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
                     card.Build(), cancel);
             }
             await notices.AddAsync(watch.GuildId, watch.UserId, "PriceAlert", [watch.MarketHashName, price, target], $"/inventory/{watch.GuildId}#alerts",
-                $"price-alert:{watch.Id:N}:{DateTimeOffset.UtcNow:yyyyMMddHH}", !written, null, cancel);
+                $"price-alert:{watch.Id:N}:{DateTimeOffset.UtcNow:yyyyMMddHH}", true, null, written ? [watch.UserId] : null, cancel);
         }
     }
 

@@ -3730,7 +3730,14 @@
 <data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Start on the site</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Notifications on this phone</value></data>
-<data name="App_Mobile_PushHint" xml:space="preserve"><value>What doesn’t reach you in a Discord message: votes, invitations and other news. Nova Poshta’s own app tells about parcels. Nothing comes while your do-not-disturb is on.</value></data>
+<data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Requests, answers, suggestions and new episodes</value></data>
+<data name="App_Mobile_PushCoins" xml:space="preserve"><value>Coins, bets and titles</value></data>
+<data name="App_Mobile_PushMatches" xml:space="preserve"><value>Starts of matches</value></data>
+<data name="App_Mobile_PushMatchesHint" xml:space="preserve"><value>Also posted in the server’s Discord channel</value></data>
+<data name="App_Mobile_PushParcelsHint" xml:space="preserve"><value>Nova Poshta’s own app tells about them too</value></data>
+<data name="App_Mobile_PushRepeats" xml:space="preserve"><value>Also what Discord sends me</value></data>
+<data name="App_Mobile_PushRepeatsHint" xml:space="preserve"><value>Of the kinds above, also what the bot already wrote to you in a direct message</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>What only the dashboard tells you, so nothing comes twice. Quiet during your do-not-disturb.</value></data>
 <data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android doesn’t let HappyMix show notifications. Allow them in the phone’s settings.</value></data>
 <data name="App_Mobile_PushFailed" xml:space="preserve"><value>Couldn’t turn on notifications. Try again.</value></data>
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Choose what to show</value></data>

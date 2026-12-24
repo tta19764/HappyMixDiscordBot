@@ -3,13 +3,14 @@ import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useEffect } from 'react';
-import { removePhonePush, savePhonePush } from '@/api/generated';
+import { type PushKind, removePhonePush, savePhonePush } from '@/api/generated';
 import { readLink } from './links';
+import { pushKinds } from './pushKinds';
 import { pushQuery, serversQuery } from './queries';
 import { useServer, useText } from './server';
 import { onForget, setServer, useSettings } from './session';
 import { storage } from './storage';
-import type { T, TextKey } from './text';
+import type { T } from './text';
 
 export type PushResult = 'on' | 'denied' | 'failed';
 
@@ -24,13 +25,8 @@ Notifications.setNotificationHandler({
   }),
 });
 
-/** Android's categories, which people switch in the phone's settings. PhonePushes.ChannelOf picks one for each notice. */
-const channels: Record<string, TextKey> = {
-  events: 'Events',
-  votes: 'Mobile_PushVotes',
-  groups: 'Area_Groups',
-  other: 'Mobile_PushOther',
-};
+/** One Android category for each kind, so people can also give them sounds in the phone's settings. */
+const loud: PushKind[] = ['events', 'votes', 'groups', 'parcels', 'admin'];
 
 const save = (t: T, address: unknown) =>
   savePhonePush({ body: { address: String(address), language: t.language }, throwOnError: true });
@@ -42,10 +38,10 @@ onForget(() => Notifications.unregisterForNotificationsAsync());
 export async function turnOnPush(t: T): Promise<PushResult> {
   try {
     // Android 13 asks the person only once there is a category.
-    for (const [id, name] of Object.entries(channels))
-      await Notifications.setNotificationChannelAsync(id, {
-        name: t(name),
-        importance: Notifications.AndroidImportance[id === 'other' ? 'LOW' : 'HIGH'],
+    for (const { kind, label } of pushKinds)
+      await Notifications.setNotificationChannelAsync(kind, {
+        name: t(label),
+        importance: Notifications.AndroidImportance[loud.includes(kind) ? 'HIGH' : 'LOW'],
       });
     const { granted } = await Notifications.requestPermissionsAsync();
     if (!granted) return 'denied';
