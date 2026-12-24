@@ -384,21 +384,28 @@ export function Section({ title, aside, children }: { title: string; aside?: Rea
   );
 }
 
+/** Someone, whose page opens when pressed. */
 export function PersonRow({ id, note, children }: { id: string; note?: string; children?: ReactNode }) {
   const t = useText();
   const { person, session } = useServer();
   const { name, avatarUrl } = person(id);
   return (
     <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', minHeight: 44 }}>
-      <Picture id={id} name={name} url={avatarUrl} size={36} />
-      <View style={{ flex: 1 }}>
-        <Txt lines={1}>{`${name}${id === session.userId ? ` (${t('Plan_You')})` : ''}`}</Txt>
-        {note ? (
-          <Txt size="small" tone="subtle">
-            {note}
-          </Txt>
-        ) : null}
-      </View>
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => router.push({ pathname: '/person/[id]', params: { id } })}
+        style={{ flex: 1, flexDirection: 'row', gap: 12, alignItems: 'center' }}
+      >
+        <Picture id={id} name={name} url={avatarUrl} size={36} />
+        <View style={{ flex: 1 }}>
+          <Txt lines={1}>{`${name}${id === session.userId ? ` (${t('Plan_You')})` : ''}`}</Txt>
+          {note ? (
+            <Txt size="small" tone="subtle">
+              {note}
+            </Txt>
+          ) : null}
+        </View>
+      </Pressable>
       {children}
     </View>
   );

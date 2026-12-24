@@ -3727,7 +3727,6 @@
 <data name="App_Mobile_SiteHint" xml:space="preserve"><value>Everything else is on the site for now.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Later</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Earlier</value></data>
-<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Start on the site</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Notifications on this phone</value></data>
 <data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Requests, answers, suggestions and new episodes</value></data>

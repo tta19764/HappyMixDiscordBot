@@ -1,14 +1,6 @@
 import type { LeaderboardKind } from '@/api/generated';
-import type { IconName } from '@/components/icons';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
-
-export const boardIcons: Record<LeaderboardKind, IconName> = {
-  voice: 'voice',
-  messages: 'news',
-  games: 'games',
-  dotaWinrate: 'trophy',
-};
 
 /** Points as people read them: hours, messages, or a share of matches won. */
 export function useScore() {

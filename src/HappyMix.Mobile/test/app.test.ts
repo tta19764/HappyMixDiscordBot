@@ -58,6 +58,9 @@ it('shows ranges, lengths and how long ago something was', () => {
   expect(format.ago('2026-12-23T21:29:40Z', now)).toBe(createText('en')('Ago_Now'));
   expect(format.ago('2026-12-22T21:29:00Z', now)).toBe(createText('en')('Ago_Yesterday'));
   expect(format.hryvnias(868.56)).toBe('868.56 ₴');
+  expect([5, -20, 0].map(format.signed)).toEqual(['+5', '−20', '0']);
+  expect([format.weekdayName('monday'), format.weekdayName('sunday', true)]).toEqual(['Monday', 'Sun']);
+  expect(format.played(1234)).toBe(format.span(21 * 60));
 });
 
 describe('where a notification leads', () => {
@@ -69,6 +72,12 @@ describe('where a notification leads', () => {
     ['/groups/100/g1', { pathname: '/group/[id]', params: { id: 'g1' } }],
     ['/app/servers/100/parcels/details', '/parcels'],
     ['/coins/100?tab=looks', null],
+    ['/coins/100?tab=bets', { pathname: '/coins', params: { tab: 'bets' } }],
+    ['/app/servers/100/coins', '/coins'],
+    ['/app/servers/100/people/42', { pathname: '/person/[id]', params: { id: '42' } }],
+    ['/app/servers/100/people/42/inventory', null],
+    ['/app/servers/100/people/birthdays', '/people'],
+    ['/app/servers/100/esports/cs2/playoffs', null],
   ])('%s', (url, screen) => expect(readLink(url)).toEqual({ serverId: '100', screen }));
 
   it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>

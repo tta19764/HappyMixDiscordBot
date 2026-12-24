@@ -4,7 +4,6 @@ import { PageHead, Tabs } from '@/admin/parts';
 import { type CoinLine, type CoinsPage as Coins, rentRole, type ShopShelf, stopRental } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card, LinkButton } from '@/components/ui';
 import { Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
@@ -16,6 +15,7 @@ import { Empty, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Bets } from './Bets';
 import { Board } from './Board';
+import { icons, kinds } from './kinds';
 import { Looks } from './Looks';
 import { Penalties } from './Penalties';
 import { AppealBadge, refresh, useAppeal } from './parts';
@@ -181,32 +181,6 @@ function Earning({ coins: { earning } }: { coins: Coins }) {
   );
 }
 
-const icons: Record<string, IconName> = {
-  activity: 'voice',
-  title: 'trophy',
-  rent: 'shield',
-  penalty: 'close',
-  'appeal-refund': 'check',
-  look: 'star',
-  sound: 'sound',
-  vote: 'votes',
-  bet: 'trophy',
-  'bet-win': 'trophy',
-  'bet-refund': 'trophy',
-};
-const kinds = {
-  activity: 'Coin_Kind_activity',
-  title: 'Coin_Kind_title',
-  rent: 'Coin_Kind_rent',
-  penalty: 'Coin_Kind_penalty',
-  'appeal-refund': 'Coin_Kind_appealRefund',
-  look: 'Coin_Kind_look',
-  sound: 'Coin_Kind_sound',
-  vote: 'Coin_Kind_vote',
-  bet: 'Coin_Kind_bet',
-  'bet-win': 'Coin_Kind_betWin',
-  'bet-refund': 'Coin_Kind_betRefund',
-} as const satisfies Record<string, TextKey>;
 const step = 25;
 
 function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number }) {

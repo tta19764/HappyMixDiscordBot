@@ -1,27 +1,22 @@
 import type { ReactNode } from 'react';
-import type { HomeTitle, MemberCard } from '@/api/generated';
+import type { MemberCard } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
-import { GameIcon, RankPicture, rankName, rankPictures } from '@/components/GameRank';
+import { GameIcon, RankPicture, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { rankName } from '@/components/rankName';
 import { Badge } from '@/components/ui';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
+import { titleKeys } from '@/server/boards';
 import { useServer } from '@/shell/ServerContext';
 import { Backdrop, type Background, overPicture } from './Backdrop';
 import { has, parts } from './card';
 import { RoleChips } from './RoleChips';
-
-export const titleKeys: Record<HomeTitle['kind'], 'Voice' | 'Messages' | 'Games' | 'DotaWinrate'> = {
-  voice: 'Voice',
-  messages: 'Messages',
-  games: 'Games',
-  dotaWinrate: 'DotaWinrate',
-};
 
 /** What the mini profile says about someone, without its buttons. A picture given here isn't saved yet. */
 export function CardView({ card, still, picture }: { card: MemberCard; still?: boolean; picture?: Background | null }) {

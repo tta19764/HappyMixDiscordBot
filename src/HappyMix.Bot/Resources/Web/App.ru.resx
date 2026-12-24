@@ -3727,7 +3727,6 @@
 <data name="App_Mobile_SiteHint" xml:space="preserve"><value>Всё остальное пока на сайте.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Позже</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раньше</value></data>
-<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Начать на сайте</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Часы</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Уведомления на этом телефоне</value></data>
 <data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Запросы, ответы, предложения и новые серии</value></data>

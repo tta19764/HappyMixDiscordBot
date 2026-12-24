@@ -3727,7 +3727,6 @@
 <data name="App_Mobile_SiteHint" xml:space="preserve"><value>Усе інше поки що на сайті.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Пізніше</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раніше</value></data>
-<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Почати на сайті</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Сповіщення на цьому телефоні</value></data>
 <data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Запити, відповіді, пропозиції та нові серії</value></data>

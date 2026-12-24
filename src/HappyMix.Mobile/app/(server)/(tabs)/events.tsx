@@ -7,7 +7,7 @@ import { useEventAnswer } from '../../../src/changes';
 import { GoingButtons } from '../../../src/GoingButtons';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
-import { Avatars, Badge, Card, Empty, Loaded, Screen, Segments, SiteButton, Txt } from '../../../src/ui';
+import { Avatars, Badge, Button, Card, Empty, Loaded, Screen, Segments, Txt } from '../../../src/ui';
 
 const labels = {
   all: 'Ev_All',
@@ -31,6 +31,9 @@ export default function Events() {
   return (
     <Screen onRefresh={query.refetch}>
       <Txt size="title">{t('Events')}</Txt>
+      <Button kind="primary" icon="plus" onPress={() => router.push('/new-event')}>
+        {t('Action_NewEvent')}
+      </Button>
       <Segments
         value={filter}
         onChange={setFilter}
@@ -54,7 +57,6 @@ export default function Events() {
           });
         }}
       </Loaded>
-      <SiteButton path="events/new">{`${t('Action_NewEvent')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}</SiteButton>
     </Screen>
   );
 }

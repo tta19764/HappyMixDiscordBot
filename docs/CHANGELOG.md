@@ -6,6 +6,9 @@ Russian). Some patch versions only fixed a release and have no section here.
 
 ## Unreleased
 
+- The app starts events and votes, and has the usual week and everyone's free hours.
+- New in the app: members with what they want to play and birthdays, profiles, the leaderboard, coins (history, appeals, renting roles, bets), esports with bets, and the soundpad. Links to these pages open there. Looks, penalties, playoffs and inventories open on the site.
+- A few rules of the site moved out of its pages (`rankName.ts`, `boards.ts`, `coins/kinds.ts`), so the app uses the same ones.
 - The workflow "Android app" signs the APK with the app's own key once `tools/new-app-key.ps1` has made one (secrets `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`), and gives every build a higher version code, so Android takes it as an update.
 
 ## v0.3.7 Android app, first part

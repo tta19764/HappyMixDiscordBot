@@ -1,7 +1,8 @@
 import type { HomeYours } from '@/api/generated';
-import { GameIcon, RankPicture, rankName, rankPictures } from '@/components/GameRank';
+import { GameIcon, RankPicture, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { rankName } from '@/components/rankName';
 import { Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';

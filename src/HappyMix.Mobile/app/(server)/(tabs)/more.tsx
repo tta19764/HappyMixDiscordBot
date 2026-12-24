@@ -27,6 +27,11 @@ import {
 
 const pages = [
   ['/groups', 'Area_Groups', 'groups'],
+  ['/people', 'Members_Title', 'me'],
+  ['/leaderboard', 'Lb_Title', 'leaderboard'],
+  ['/coins', 'Coins_Title', 'coin'],
+  ['/esports', 'Esports_Title', 'trophy'],
+  ['/soundpad', 'Pad_Title', 'sound'],
   ['/calendar', 'Calendar_Title', 'calendar'],
   ['/parcels', 'Parcels_Title', 'parcel'],
 ] as const;
@@ -41,7 +46,11 @@ export default function More() {
   const me = person(session.userId);
   return (
     <Screen>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => router.push({ pathname: '/person/[id]', params: { id: me.id } })}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}
+      >
         <Picture id={me.id} name={me.name} url={me.avatarUrl} size={52} />
         <View style={{ flex: 1 }}>
           <Txt size="title" lines={1}>
@@ -51,7 +60,8 @@ export default function More() {
             {server.name}
           </Txt>
         </View>
-      </View>
+        <Icon name="next" size={16} />
+      </Pressable>
       <Rows>
         {pages.map(([href, label, icon]) => (
           <Pressable

@@ -1,9 +1,11 @@
+import type { DayOfWeek } from '@/api/generated';
 import { noon } from '@/lib/dates';
 import type { T } from './text';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 
 export { noon };
+export const weekdays: DayOfWeek[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 /** Dates and times in the reader's language and the server's time zone. A smaller copy of the site's: the phone's engine lacks parts of Intl. */
 export function createFormat(t: T, timeZone: string) {
@@ -62,6 +64,15 @@ export function createFormat(t: T, timeZone: string) {
       return days > 1 && days < 7 ? capital(weekday(at)) : dayMonth(at);
     },
     number,
+    percent: (value: number) => `${Math.round(value)}%`,
+    /** +35 or −20. */
+    signed: (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${number(Math.abs(value))}`,
+    seconds: (value: number) => span(Math.floor(value / 60)),
+    /** Time in a game: whole hours once there are many. */
+    played: (minutes: number) => span(minutes < 600 ? Math.max(1, Math.round(minutes)) : Math.round(minutes / 60) * 60),
+    /** The name of a day of the week. */
+    weekdayName: (day: DayOfWeek, short = false) =>
+      capital((short ? shortWeekday : weekday)(new Date(Date.UTC(2024, 0, weekdays.indexOf(day) + 1, 12)))),
     /** Hryvnias; the phone's engine doesn't know the short sign on every version. */
     hryvnias: (value: number) => `${number(value, 2)} ₴`,
     dayMonth,

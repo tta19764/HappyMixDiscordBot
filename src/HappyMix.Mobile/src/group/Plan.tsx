@@ -9,7 +9,7 @@ import { noon } from '../format';
 import { GoingButtons } from '../GoingButtons';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
-import { Badge, Bar, Card, Loaded, Section, SiteButton, Txt } from '../ui';
+import { Badge, Bar, Button, Card, Loaded, Section, Txt } from '../ui';
 import { VoteCard } from '../VoteCard';
 
 const hour = (value: number) => `${String(value).padStart(2, '0')}:00`;
@@ -36,7 +36,8 @@ function Week({ group, week }: { group: GroupPage; week: GroupWeek }) {
   const day = week.days.find((item) => item.date === date) ?? week.days[0];
   const best = Math.max(0, ...(day?.freeByHour ?? []));
   const bestHour = day?.freeByHour.indexOf(best) ?? 0;
-  const newEvent = (on: string, from: number) => `events/new?groupId=${group.id}&date=${on}&from=${from * 60}`;
+  const plan = (date: string, from: number) =>
+    router.push({ pathname: '/new-event', params: { groupId: group.id, date, from: String(from * 60) } });
   return (
     <>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}>
@@ -78,7 +79,7 @@ function Week({ group, week }: { group: GroupPage; week: GroupWeek }) {
             {`${best > 0 ? t('Grp_MostFree', hour(bestHour), best, group.memberCount) : `${t('Board_EmptyTitle')}.`} ${t('Hours_Zone', week.timeZone)}.`}
           </Txt>
           <FreeBoard day={day} total={group.memberCount} />
-          {best > 0 && <SiteButton path={newEvent(day.date, bestHour)}>{t('Grp_PlanAt', hour(bestHour))}</SiteButton>}
+          {best > 0 && <Button onPress={() => plan(day.date, bestHour)}>{t('Grp_PlanAt', hour(bestHour))}</Button>}
         </Section>
       )}
       <Txt size="heading">{t('Grp_ComingUp')}</Txt>
@@ -97,7 +98,7 @@ function Week({ group, week }: { group: GroupPage; week: GroupWeek }) {
                   {t('New_FreeAll', time.free, group.memberCount)}
                 </Txt>
               </View>
-              <SiteButton path={newEvent(time.date, time.fromHour)}>{t('Grp_Plan')}</SiteButton>
+              <Button onPress={() => plan(time.date, time.fromHour)}>{t('Grp_Plan')}</Button>
             </View>
           ))}
         </Section>

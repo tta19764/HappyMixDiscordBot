@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { type GroupPage, type GroupSharingChoice, setGroupSharing } from '@/api/generated';
@@ -127,7 +127,17 @@ function Header({ group }: { group: GroupPage }) {
         <Badge tone={group.open ? 'good' : 'plain'}>{t(group.open ? 'Grp_Open' : 'Grp_ByInvitation')}</Badge>
         <Tags tags={group.tags} />
         {isMine(group) ? (
-          <SiteButton path={`events/new?groupId=${group.id}`}>{t('Grp_PlanEvent')}</SiteButton>
+          <>
+            <Button
+              icon="calendar"
+              onPress={() => router.push({ pathname: '/new-event', params: { groupId: group.id } })}
+            >
+              {t('Grp_PlanEvent')}
+            </Button>
+            <Button icon="votes" onPress={() => router.push({ pathname: '/new-vote', params: { groupId: group.id } })}>
+              {t('Vote_Start')}
+            </Button>
+          </>
         ) : (
           group.open && <JoinButton group={group} />
         )}
