@@ -15,23 +15,12 @@ import { frames, type Placement } from '@/components/crop';
 import { groupCover, groupImage } from '@/groups/rules';
 import { useGroupChange } from '../../src/changes';
 import { cropped, type LocalPicture, middle, pickPicture, sendFile } from '../../src/files';
+import { LoadedPage } from '../../src/LoadedPage';
 import { PictureMover } from '../../src/PictureMover';
 import { useServer, useText } from '../../src/server';
 import type { TextKey } from '../../src/text';
 import { useColors } from '../../src/theme';
-import {
-  BackButton,
-  Button,
-  Input,
-  Loaded,
-  Screen,
-  Section,
-  Sheet,
-  Toggle,
-  Txt,
-  useSource,
-  useToast,
-} from '../../src/ui';
+import { BackButton, Button, Input, Screen, Section, Sheet, Toggle, Txt, useSource, useToast } from '../../src/ui';
 
 const maxTags = 8;
 const builtIn = ['games', 'series', 'films', 'anime'];
@@ -41,7 +30,11 @@ type Chosen = { file: LocalPicture; at: Placement } | 'removed';
 export default function GroupSettings() {
   const { queries } = useServer();
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <Loaded query={useQuery(queries.group(id))}>{(group) => <Settings key={group.id} group={group} />}</Loaded>;
+  return (
+    <LoadedPage query={useQuery(queries.group(id))} back={{ pathname: '/group/[id]', params: { id } }}>
+      {(group) => <Settings key={group.id} group={group} />}
+    </LoadedPage>
+  );
 }
 
 /** A group's name, tags, pictures and who may ask to join. One button saves it all. */

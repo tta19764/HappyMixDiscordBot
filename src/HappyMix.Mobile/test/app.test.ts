@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { areasFor, homeHref } from '@/shell/nav';
 import { along, clear, mix } from '../src/color';
 import { createFormat } from '../src/format';
 import { readLink } from '../src/links';
@@ -111,7 +112,27 @@ describe('where a notification leads', () => {
     ['/app/servers/100/news/games', { pathname: '/news', params: { tab: 'games' } }],
     ['/app/servers/100/people/birthdays', '/people'],
     ['/app/servers/100/esports/cs2/playoffs', { pathname: '/esports', params: { game: 'cs2', tab: 'playoffs' } }],
+    ['/app/servers/100/settings', '/settings'],
+    ['/settings/100/soundpad', '/sounds'],
+    ['/app/servers/100/settings/members/7', { pathname: '/member-record', params: { id: '7' } }],
+    ['/newcomers/100', '/membership'],
+    ['/app/servers/100/roles/advice', { pathname: '/roles', params: { tab: 'advice' } }],
+    ['/app/servers/100/roles/people?member=7', { pathname: '/role-person', params: { id: '7' } }],
+    [
+      '/app/servers/100/games/cs2/lineups?map=mirage',
+      { pathname: '/games', params: { game: 'cs2', tab: 'lineups', map: 'mirage' } },
+    ],
+    ['/app/servers/100/games', '/games'],
+    ['/app/servers/100/help/commands', { pathname: '/help', params: { tab: 'commands' } }],
+    ['/events/100/new', '/new-event'],
+    ['/votes/100#votes-server-new', '/new-vote'],
+    ['/app/servers/100/groups?new=1', { pathname: '/groups', params: { new: '1' } }],
   ])('%s', (url, screen) => expect(readLink(url)).toEqual({ serverId: '100', screen }));
+
+  it('has a screen for every page of the menu', () => {
+    for (const { pages } of areasFor('100', true, true))
+      for (const { href } of pages) if (href !== homeHref('100')) expect(readLink(href).screen, href).not.toBeNull();
+  });
 
   it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>
     expect(readLink(url)).toEqual({ serverId: null, screen: null }),

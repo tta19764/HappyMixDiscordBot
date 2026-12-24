@@ -8,9 +8,12 @@ import {
   confirmEventDate,
   confirmEventSeries,
   type PlanEventDetails,
+  setEventOrganizer,
 } from '@/api/generated';
 import { useChange, useEventAnswer } from '../../../src/changes';
+import { EventPosts } from '../../../src/EventPosts';
 import { GoingButtons } from '../../../src/GoingButtons';
+import { Choice } from '../../../src/pickers';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
@@ -22,6 +25,7 @@ import {
   Icon,
   Loaded,
   PersonRow,
+  Picture,
   Screen,
   Sheet,
   type Tone,
@@ -52,7 +56,7 @@ export default function Event() {
 
 function Details({ event }: { event: PlanEventDetails }) {
   const t = useText();
-  const { person, format } = useServer();
+  const { server, person, format } = useServer();
   const answer = useEventAnswer();
   const { eventId, title, date } = event;
   const [badge, tone] = statuses[date.status];
@@ -96,6 +100,7 @@ function Details({ event }: { event: PlanEventDetails }) {
         </Card>
       )}
       {event.isOrganizer && open && <Organizer event={event} />}
+      {(event.isOrganizer || server.administrator) && <EventPosts eventId={eventId} />}
       {event.description && <Txt>{event.description}</Txt>}
       {event.dates.length > 1 && <Dates event={event} />}
       {lists.map(([label, listTone, value]) => {
@@ -160,6 +165,7 @@ function Organizer({ event }: { event: PlanEventDetails }) {
   const t = useText();
   const { server } = useServer();
   const [canceling, setCanceling] = useState(false);
+  const [handing, setHanding] = useState(false);
   const { eventId, date } = event;
   const path = { guildId: server.id, eventId };
   const repeats = event.recurrence !== 'once';
@@ -197,6 +203,10 @@ function Organizer({ event }: { event: PlanEventDetails }) {
           {t('Ev_ConfirmAll', pending)}
         </Button>
       )}
+      <Button disabled={event.people.length < 2} onPress={() => setHanding(true)}>
+        {t('Ev_HandOver')}
+      </Button>
+      {handing && <HandOver event={event} close={() => setHanding(false)} />}
       <Button kind="danger" onPress={() => setCanceling(true)}>
         {t(repeats ? 'Ev_CancelDateMore' : 'Ev_CancelMore')}
       </Button>
@@ -217,5 +227,52 @@ function Organizer({ event }: { event: PlanEventDetails }) {
         <Button onPress={() => setCanceling(false)}>{t('Ev_Keep')}</Button>
       </Sheet>
     </Card>
+  );
+}
+
+/** Gives the event to someone else who is invited; those who come are first. */
+function HandOver({ event, close }: { event: PlanEventDetails; close: () => void }) {
+  const t = useText();
+  const { server, person } = useServer();
+  const [chosen, setChosen] = useState<string>();
+  const people = event.people
+    .filter((item) => item.userId !== event.organizerId)
+    .sort((a, b) => Number(b.answer ?? 0) - Number(a.answer ?? 0));
+  const handOver = useChange<string>({
+    send: (userId) =>
+      setEventOrganizer({
+        path: { guildId: server.id, eventId: event.eventId },
+        body: { userId },
+        throwOnError: true,
+      }),
+    done: (userId) => t('Ev_DoneHandOver', person(userId).name),
+    after: close,
+    parts: planParts,
+  });
+  return (
+    <Sheet open close={close} title={t('Ev_HandOver')}>
+      <Txt tone="muted">{t('Ev_HandOverBody')}</Txt>
+      {people.map(({ userId, answer }) => {
+        const { name, avatarUrl } = person(userId);
+        return (
+          <Choice
+            key={userId}
+            label={name}
+            hint={answer === true ? t('Ev_Going') : undefined}
+            selected={chosen === userId}
+            before={<Picture id={userId} name={name} url={avatarUrl} size={32} />}
+            onPress={() => setChosen(userId)}
+          />
+        );
+      })}
+      <Button
+        kind="primary"
+        busy={handOver.isPending}
+        disabled={!chosen}
+        onPress={() => chosen && handOver.mutate(chosen)}
+      >
+        {chosen ? t('Ev_HandOverTo', person(chosen).name) : t('Ev_HandOver')}
+      </Button>
+    </Sheet>
   );
 }

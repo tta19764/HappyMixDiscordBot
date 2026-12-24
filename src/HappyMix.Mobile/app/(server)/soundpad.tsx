@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { callSoundpadBot, type PadSound, playSound, type SoundpadPage, sendSoundpadBotAway } from '@/api/generated';
 import { arrange, type Order, orders } from '@/soundpad/sounds';
 import { useChange } from '../../src/changes';
+import { SoundPicture } from '../../src/SoundPicture';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
 import {
@@ -15,13 +16,13 @@ import {
   Input,
   Loaded,
   PersonRow,
-  Picture,
   Rows,
   Screen,
   Section,
   Segments,
   Txt,
 } from '../../src/ui';
+import { useWait } from '../../src/useWait';
 
 const parts = [['soundpad'], ['home'], ['navigation']];
 
@@ -47,23 +48,6 @@ export default function Soundpad() {
       </Loaded>
     </Screen>
   );
-}
-
-/** Seconds left until the next sound may be played, starting again with every answer of the server. */
-function useWait(pad: SoundpadPage) {
-  const [wait, setWait] = useState(pad.cooldownLeft);
-  useEffect(() => {
-    const until = Date.now() + pad.cooldownLeft * 1000;
-    setWait(pad.cooldownLeft);
-    if (pad.cooldownLeft <= 0) return;
-    const timer = setInterval(() => {
-      const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
-      setWait(left);
-      if (left === 0) clearInterval(timer);
-    }, 500);
-    return () => clearInterval(timer);
-  }, [pad]);
-  return wait;
 }
 
 function Board({ pad }: { pad: SoundpadPage }) {
@@ -192,9 +176,6 @@ function Stage({ pad, wait }: { pad: SoundpadPage; wait: number }) {
   );
 }
 
-/** A server's own emoji is written as <:name:id>, or <a:name:id> when it moves. */
-const emojiId = (text: string) => text.match(/^<a?:\w+:(\d+)>$/)?.[1];
-
 function Sound({
   sound,
   ready,
@@ -208,12 +189,7 @@ function Sound({
 }) {
   const t = useText();
   const colors = useColors();
-  const { server } = useServer();
   const price = sound.price > 0 ? t.count('Coins', sound.price) : t('Sound_Free');
-  const custom = sound.emoji ? emojiId(sound.emoji) : undefined;
-  const url = sound.hasPicture
-    ? `/api/v1/servers/${server.id}/soundpad/sounds/${sound.id}/picture`
-    : custom && `https://cdn.discordapp.com/emojis/${custom}.webp?size=48`;
   return (
     <Pressable
       accessibilityRole="button"
@@ -236,13 +212,7 @@ function Sound({
         opacity: ready || playing ? 1 : 0.6,
       })}
     >
-      {url ? (
-        <Picture id={sound.id} name={sound.name} url={url} size={26} square />
-      ) : sound.emoji ? (
-        <Txt size="heading">{sound.emoji}</Txt>
-      ) : (
-        <Icon name="sound" color={colors.subtle} />
-      )}
+      <SoundPicture sound={sound} size={26} />
       <View style={{ flex: 1 }}>
         <Txt size="small" bold lines={2}>
           {sound.name}

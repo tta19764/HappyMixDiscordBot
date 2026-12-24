@@ -7,7 +7,7 @@ import { connect, onSignedOut, setApiLanguage } from './api';
 import { readSite, toBase64Url } from './site';
 import { storage } from './storage';
 import { isLanguage, type Language } from './text';
-import type { Theme } from './theme';
+import { isTheme, type Theme } from './theme';
 
 interface Settings {
   status: 'starting' | 'out' | 'in';
@@ -66,7 +66,7 @@ export async function start() {
     site: address,
     serverId: serverId ?? null,
     ...(isLanguage(language) ? { language } : {}),
-    ...(theme === 'dark' || theme === 'light' ? { theme } : {}),
+    ...(isTheme(theme) ? { theme } : {}),
     othersLooks: looks !== 'off',
   });
 }

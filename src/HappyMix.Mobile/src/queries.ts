@@ -23,6 +23,9 @@ export const pushQuery = queryOptions({
   staleTime: Number.POSITIVE_INFINITY,
 });
 
+/** Which lines of the log show. */
+export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
+
 /** What the price changes of an inventory are compared with. */
 export interface ChangeChoice {
   days: number;
@@ -342,6 +345,198 @@ export const serverQueries = (guildId: string) => {
         getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
         placeholderData: keepPreviousData,
         staleTime: 60 * seconds,
+      }),
+    roles: queryOptions({
+      queryKey: [...key, 'roles'],
+      queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    /** What giving someone exactly these rights would change. */
+    rightsPreview: (memberId: string, rights: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'roles', 'preview', memberId, rights],
+        queryFn: async () =>
+          (await api.previewRights({ path: { ...path, memberId }, body: { rights }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
+      }),
+    happening: queryOptions({
+      queryKey: [...key, 'home', 'happening'],
+      queryFn: async () => (await api.getHomeHappening({ path, throwOnError: true })).data,
+      // Scores of live matches are fetched by the bot every minute.
+      refetchInterval: 60 * seconds,
+    }),
+    week: queryOptions({
+      queryKey: [...key, 'home', 'week'],
+      queryFn: async () => (await api.getHomeWeek({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    homeSoundpad: queryOptions({
+      queryKey: [...key, 'home', 'soundpad'],
+      queryFn: async () => (await api.getHomeSoundpad({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
+    homeClips: queryOptions({
+      queryKey: [...key, 'home', 'clips'],
+      queryFn: async () => (await api.getHomeClips({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    navigation: queryOptions({
+      queryKey: [...key, 'navigation'],
+      queryFn: async () => (await api.getNavigation({ path, throwOnError: true })).data,
+    }),
+    notices: queryOptions({
+      queryKey: [...key, 'notices'],
+      queryFn: async () => (await api.getNotices({ path, throwOnError: true })).data,
+    }),
+    pins: queryOptions({
+      queryKey: [...key, 'pins'],
+      queryFn: async () => (await api.getPins({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    commands: queryOptions({
+      queryKey: [...key, 'commands'],
+      queryFn: async () => (await api.getCommands({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    eventNotifications: (eventId: string) =>
+      queryOptions({
+        queryKey: [...key, 'event-notifications', eventId],
+        queryFn: async () => (await api.getEventNotifications({ path: { ...path, eventId }, throwOnError: true })).data,
+      }),
+    voiceMap: (memberId?: string) =>
+      queryOptions({
+        queryKey: [...key, 'plan', 'voice', memberId ?? ''],
+        queryFn: async () => (await api.getVoiceMap({ path, query: { memberId }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    settings: queryOptions({
+      queryKey: [...key, 'settings'],
+      queryFn: async () => (await api.getSettings({ path, throwOnError: true })).data,
+    }),
+    botSettings: queryOptions({
+      queryKey: [...key, 'bot', 'settings'],
+      queryFn: async () => (await api.getBotSettings({ path, throwOnError: true })).data,
+    }),
+    sounds: queryOptions({
+      queryKey: [...key, 'settings', 'sounds'],
+      queryFn: async () => (await api.getSounds({ path, throwOnError: true })).data,
+    }),
+    teams: (game: string, text: string) =>
+      queryOptions({
+        queryKey: [...key, 'teams', game, text],
+        queryFn: async ({ signal }) =>
+          (await api.findTeams({ path: { ...path, game }, query: { text }, signal, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+        enabled: text.length > 1,
+        placeholderData: keepPreviousData,
+      }),
+    looksForAdmins: queryOptions({
+      queryKey: [...key, 'looks', 'manage'],
+      queryFn: async () => (await api.getLooksForAdmins({ path, throwOnError: true })).data,
+    }),
+    shopRoles: queryOptions({
+      queryKey: [...key, 'roles', 'for-sale'],
+      queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
+    }),
+    serverStats: (game: api.StatsGame) =>
+      queryOptions({
+        queryKey: [...key, 'game-stats', game],
+        queryFn: async () => (await api.getServerStats({ path: { ...path, game }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    dotaMeta: (query: { position?: number; rank?: api.MetaRank; patch?: api.MetaPatch }) =>
+      queryOptions({
+        queryKey: [...key, 'dota-meta', query],
+        queryFn: async () => (await api.getDotaMeta({ path, query, throwOnError: true })).data,
+        staleTime: 600 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    metaPosts: queryOptions({
+      queryKey: [...key, 'meta-posts'],
+      queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,
+    }),
+    lineups: queryOptions({
+      queryKey: [...key, 'lineups', 'all'],
+      queryFn: async () => (await api.getLineups({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    lineupChannels: queryOptions({
+      queryKey: [...key, 'lineups', 'channels'],
+      queryFn: async () => (await api.getLineupChannels({ path, throwOnError: true })).data,
+      // While old messages are read, the counts grow.
+      refetchInterval: (query) => (query.state.data?.scan?.running ? 3 * seconds : false),
+    }),
+    phasmophobia: queryOptions({
+      queryKey: [...key, 'phasmophobia'],
+      queryFn: async () => (await api.getPhasmophobia({ path, throwOnError: true })).data,
+      // Built into the bot.
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    phasmoData: queryOptions({
+      queryKey: [...key, 'phasmophobia-data'],
+      queryFn: async () => (await api.getPhasmoData({ path, throwOnError: true })).data,
+      staleTime: 600 * seconds,
+    }),
+    activity: (days?: number) =>
+      queryOptions({
+        queryKey: [...key, 'activity', days ?? 'all'],
+        queryFn: async () => (await api.getActivity({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    idle: (days: number) =>
+      queryOptions({
+        queryKey: [...key, 'activity', 'idle', days],
+        queryFn: async () => (await api.getIdle({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    membership: queryOptions({
+      queryKey: [...key, 'membership'],
+      queryFn: async () => (await api.getMembership({ path, throwOnError: true })).data,
+    }),
+    accountLinks: queryOptions({
+      queryKey: [...key, 'account-links'],
+      queryFn: async () => (await api.getAccountLinks({ path, throwOnError: true })).data,
+    }),
+    linkPreview: (primaryId: string, alternateId: string) =>
+      queryOptions({
+        queryKey: [...key, 'account-links', primaryId, alternateId],
+        queryFn: async () =>
+          (await api.previewAccountLink({ path, query: { primaryId, alternateId }, throwOnError: true })).data,
+      }),
+    logs: (query: LogChoice) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'logs', query],
+        queryFn: async ({ pageParam }) =>
+          (await api.getLogs({ path, query: { ...query, before: pageParam }, throwOnError: true })).data,
+        initialPageParam: undefined as number | undefined,
+        getNextPageParam: (last) => (last.hasMore ? last.lines.at(-1)?.id : undefined),
+        placeholderData: keepPreviousData,
+      }),
+    jobs: queryOptions({
+      queryKey: [...key, 'bot', 'jobs'],
+      queryFn: async () => (await api.getJobs({ path, throwOnError: true })).data,
+      refetchInterval: 10 * seconds,
+    }),
+    queues: queryOptions({
+      queryKey: [...key, 'bot', 'queues'],
+      queryFn: async () => (await api.getQueues({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
+    limits: queryOptions({
+      queryKey: [...key, 'bot', 'limits'],
+      queryFn: async () => (await api.getLimits({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    memberChoices: queryOptions({
+      queryKey: [...key, 'settings', 'members'],
+      queryFn: async () => (await api.getMemberChoices({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    memberRecord: (memberId: string) =>
+      queryOptions({
+        queryKey: [...key, 'settings', 'members', memberId],
+        queryFn: async () => (await api.getMemberRecord({ path: { ...path, memberId }, throwOnError: true })).data,
       }),
     myActivity: (days?: number) =>
       queryOptions({

@@ -1,6 +1,6 @@
-import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import {
   answerJoinRequest,
@@ -15,18 +15,27 @@ import {
 } from '@/api/generated';
 import { groupImage } from '@/groups/rules';
 import { listNeeds, type Need } from '@/home/listNeeds';
+import { gameName, showsRiotRank } from '@/home/words';
 import { optionLabel, useChange, useEventAnswer, useVote } from '../../../src/changes';
 import { GoingButtons } from '../../../src/GoingButtons';
+import { RiotNotice } from '../../../src/games/Rank';
+import { type Block, isBlock } from '../../../src/home/blocks';
+import { ClipsBlock } from '../../../src/home/Clips';
+import { HappeningBlock } from '../../../src/home/Happening';
+import { Section } from '../../../src/home/Section';
+import { SoundpadBlock } from '../../../src/home/Soundpad';
+import { WeekBlock } from '../../../src/home/Week';
+import { YoursBlock } from '../../../src/home/Yours';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
 import {
-  Avatars,
   Badge,
   Button,
   Card,
+  IconButton,
   Loaded,
-  PersonName,
+  PersonRow,
   Picture,
   Rows,
   Screen,
@@ -34,68 +43,111 @@ import {
   Txt,
 } from '../../../src/ui';
 
-/** The blocks the app has, in the order the member chose on the site. */
-const known = ['needs', 'next', 'groups', 'voice', 'free'] as const;
-type Block = (typeof known)[number];
-
 export default function Home() {
   const t = useText();
   const cache = useQueryClient();
   const { queries, session, person, format } = useServer();
   const layout = useQuery(queries.layout);
   const { data: needs } = useQuery(queries.needs);
+  const hidden = new Set(layout.data?.hidden);
+  const { data: yours } = useQuery({ ...queries.yours, enabled: !!layout.data && !hidden.has('yours') });
   const hour = format.hourNow();
   const greeting =
     hour >= 5 && hour < 12 ? 'Greeting_Morning' : hour >= 12 && hour < 18 ? 'Greeting_Day' : 'Greeting_Evening';
   const waiting = needs && listNeeds(needs).length;
   return (
     <Screen onRefresh={() => cache.invalidateQueries({ queryKey: [...queries.key, 'home'] })}>
-      <View>
-        <Txt size="title">{t(greeting, person(session.userId).name)}</Txt>
-        {waiting !== undefined && (
-          <Txt size="small" tone="muted">
-            {waiting === 0 ? t('Waiting_zero') : t.count('Waiting', waiting)}
-          </Txt>
-        )}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+        <View style={{ flex: 1 }}>
+          <Txt size="title">{t(greeting, person(session.userId).name)}</Txt>
+          {waiting !== undefined && (
+            <Txt size="small" tone="muted">
+              {waiting === 0 ? t('Waiting_zero') : t.count('Waiting', waiting)}
+            </Txt>
+          )}
+        </View>
+        <IconButton icon="search" label={t('Search')} onPress={() => router.push('/search')} />
+        <Bell />
       </View>
       <Loaded query={layout}>
-        {({ order, hidden }) =>
-          order
-            .filter((key): key is Block => known.includes(key as Block) && !hidden.includes(key))
-            .map((key) => <HomeBlock key={key} block={key} />)
-        }
+        {({ order }) => {
+          const shown = order.filter(isBlock).filter((key) => !hidden.has(key));
+          return shown.length === 0 ? (
+            <Txt tone="muted">{t('Home_Empty')}</Txt>
+          ) : (
+            shown.map((key) => <HomeBlock key={key} block={key} hidden={hidden} />)
+          );
+        }}
       </Loaded>
+      {layout.data && (
+        <Button kind="quiet" icon="pencil" onPress={() => router.push('/edit-home')}>
+          {t('EditHome')}
+        </Button>
+      )}
+      {showsRiotRank(yours, hidden) && <RiotNotice />}
     </Screen>
   );
 }
 
-function HomeBlock({ block }: { block: Block }) {
-  if (block === 'needs') return <NeedsBlock />;
-  if (block === 'next') return <NextBlock />;
-  if (block === 'groups') return <GroupsBlock />;
-  return block === 'voice' ? <VoiceBlock /> : <FreeBlock />;
-}
-
-/** A block with nothing to show takes no place. */
-function Section<D>({
-  title,
-  query,
-  isEmpty,
-  children,
-}: {
-  title: TextKey;
-  query: UseQueryResult<D>;
-  isEmpty: (data: D) => boolean;
-  children: (data: D) => ReactNode;
-}) {
+function Bell() {
   const t = useText();
-  if (query.data !== undefined && isEmpty(query.data)) return null;
+  const colors = useColors();
+  const { queries } = useServer();
+  const { data } = useQuery(queries.notices);
+  const unread = data?.unread ?? 0;
   return (
-    <View style={{ gap: 10, marginTop: 8 }}>
-      <Txt size="heading">{t(title)}</Txt>
-      <Loaded query={query}>{children}</Loaded>
+    <View>
+      <IconButton
+        icon="bell"
+        label={unread > 0 ? t.count('Notices_New', unread) : t('Notices')}
+        onPress={() => router.push('/notices')}
+      />
+      {unread > 0 && (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: 2,
+            right: 0,
+            minWidth: 18,
+            paddingHorizontal: 4,
+            borderRadius: 9,
+            alignItems: 'center',
+            backgroundColor: colors.warn,
+          }}
+        >
+          <Txt size="caption" bold style={{ color: colors.bg }}>
+            {unread > 99 ? '99+' : unread}
+          </Txt>
+        </View>
+      )}
     </View>
   );
+}
+
+function HomeBlock({ block, hidden }: { block: Block; hidden: ReadonlySet<string> }) {
+  switch (block) {
+    case 'yours':
+      return <YoursBlock hidden={hidden} />;
+    case 'needs':
+      return <NeedsBlock />;
+    case 'happening':
+      return <HappeningBlock />;
+    case 'next':
+      return <NextBlock />;
+    case 'groups':
+      return <GroupsBlock />;
+    case 'week':
+      return <WeekBlock />;
+    case 'voice':
+      return <VoiceBlock />;
+    case 'soundpad':
+      return <SoundpadBlock />;
+    case 'free':
+      return <FreeBlock />;
+    case 'clips':
+      return <ClipsBlock />;
+  }
 }
 
 function NeedsBlock() {
@@ -220,6 +272,7 @@ function NextBlock() {
   return (
     <Section<HomeNext>
       title="Block_next"
+      link={['Ev_AllEvents', '/events']}
       query={useQuery(queries.next)}
       isEmpty={(data) => data.events.length + data.matches.length === 0}
     >
@@ -307,11 +360,19 @@ function EventRow({ event }: { event: HomeEvent }) {
 function MatchRow({ match }: { match: HomeMatch }) {
   const t = useText();
   return (
-    <NextRow
-      at={match.start ?? ''}
-      title={match.teams.map((team) => team.name).join(' – ')}
-      note={[match.league, match.bestOf && t('Next_BestOf', match.bestOf)].filter(Boolean).join(', ')}
-    />
+    <Pressable
+      accessibilityRole="link"
+      onPress={() => router.push({ pathname: '/esports', params: { game: match.game } })}
+    >
+      <NextRow
+        at={match.start ?? ''}
+        title={match.teams.map((team) => team.name).join(' – ')}
+        note={[gameName(match.game), match.league, match.bestOf && t('Next_BestOf', match.bestOf)]
+          .filter(Boolean)
+          .join(', ')}
+        badge={match.bet ? t('Next_BetOn', t.count('Coins', match.bet.amount), match.bet.team) : undefined}
+      />
+    </Pressable>
   );
 }
 
@@ -322,42 +383,50 @@ function GroupsBlock() {
   return (
     <Section<HomeGroupCard[]>
       title="Block_groups"
+      link={['Groups_All', '/groups']}
       query={useQuery(queries.groups)}
-      isEmpty={(data) => data.length === 0}
+      isEmpty={() => false}
     >
-      {(data) => (
-        <Rows>
-          {data.map((group) => (
-            <Pressable
-              key={group.id}
-              accessibilityRole="link"
-              onPress={() => router.push({ pathname: '/group/[id]', params: { id: group.id } })}
-              style={{ flexDirection: 'row', gap: 12, padding: 14, alignItems: 'center' }}
-            >
-              <Picture id={group.id} name={group.name} url={groupImage(server.id, group)} size={40} square />
-              <View style={{ flex: 1 }}>
-                <Txt bold lines={1}>
-                  {group.name}
-                </Txt>
-                <Txt size="small" style={{ color: group.inVoice.length > 0 ? colors.mint : colors.muted }} lines={1}>
-                  {group.inVoice.length > 0
-                    ? t.count('Groups_InVoice', group.inVoice.length)
-                    : group.eventTitle && group.eventStart
-                      ? `${group.eventTitle}, ${format.day(group.eventStart)} ${format.time(group.eventStart)}`
-                      : t.count('Members', group.members)}
-                </Txt>
-              </View>
-            </Pressable>
-          ))}
-        </Rows>
-      )}
+      {(data) =>
+        data.length === 0 ? (
+          <Card style={{ gap: 12 }}>
+            <Txt tone="muted">{t('Groups_Empty')}</Txt>
+            <Button onPress={() => router.push('/groups')}>{t('Groups_Find')}</Button>
+          </Card>
+        ) : (
+          <Rows>
+            {data.map((group) => (
+              <Pressable
+                key={group.id}
+                accessibilityRole="link"
+                onPress={() => router.push({ pathname: '/group/[id]', params: { id: group.id } })}
+                style={{ flexDirection: 'row', gap: 12, padding: 14, alignItems: 'center' }}
+              >
+                <Picture id={group.id} name={group.name} url={groupImage(server.id, group)} size={40} square />
+                <View style={{ flex: 1 }}>
+                  <Txt bold lines={1}>
+                    {group.name}
+                  </Txt>
+                  <Txt size="small" style={{ color: group.inVoice.length > 0 ? colors.mint : colors.muted }} lines={1}>
+                    {group.inVoice.length > 0
+                      ? t.count('Groups_InVoice', group.inVoice.length)
+                      : group.eventTitle && group.eventStart
+                        ? `${group.eventTitle}, ${format.day(group.eventStart)} ${format.time(group.eventStart)}`
+                        : t.count('Members', group.members)}
+                  </Txt>
+                </View>
+              </Pressable>
+            ))}
+          </Rows>
+        )
+      }
     </Section>
   );
 }
 
 function VoiceBlock() {
   const t = useText();
-  const { queries, person } = useServer();
+  const { queries, format } = useServer();
   return (
     <Section<HomeVoiceRoom[]> title="Block_voice" query={useQuery(queries.voice)} isEmpty={(data) => data.length === 0}>
       {(data) =>
@@ -366,17 +435,16 @@ function VoiceBlock() {
             <Txt size="small" bold>
               {room.name}
             </Txt>
-            {room.people.map((item) => (
-              <View key={item.userId} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-                <Picture id={item.userId} name={person(item.userId).name} url={person(item.userId).avatarUrl} />
-                <View style={{ flex: 1 }}>
-                  <PersonName id={item.userId} />
-                  <Txt size="caption" tone="muted" lines={1}>
-                    {item.game ?? t('Voice_Talking')}
-                  </Txt>
-                </View>
-              </View>
-            ))}
+            {room.people.map((item) => {
+              const since = item.gameSince ?? item.joinedAt;
+              return (
+                <PersonRow
+                  key={item.userId}
+                  id={item.userId}
+                  note={[item.game ?? t('Voice_Talking'), since && format.duration(since)].filter(Boolean).join(', ')}
+                />
+              );
+            })}
           </Card>
         ))
       }
@@ -387,24 +455,38 @@ function VoiceBlock() {
 function FreeBlock() {
   const t = useText();
   const { queries, format } = useServer();
+  const at = (hours: number) => format.minutes(Math.round(hours * 60) % 1440);
   return (
-    <Section<HomeFree> title="Block_free" query={useQuery(queries.free)} isEmpty={(data) => data.people.length === 0}>
-      {(data) => (
-        <Card style={{ gap: 10 }}>
-          <Avatars ids={data.people.map((item) => item.userId)} most={8} />
-          {data.best && (
-            <Txt size="small" tone="muted">
-              {t.count(
-                'Free_Best',
-                data.bestCount,
-                format.minutes(Math.round(data.best.start * 60) % 1440),
-                format.minutes(Math.round(data.best.end * 60) % 1440),
-                data.bestCount,
-              )}
-            </Txt>
-          )}
-        </Card>
-      )}
+    <Section<HomeFree>
+      title="Block_free"
+      link={['Availability', '/hours']}
+      query={useQuery(queries.free)}
+      isEmpty={(data) => data.people.length === 0}
+    >
+      {(data) => {
+        const more = data.total - data.people.length;
+        return (
+          <Card style={{ gap: 10 }}>
+            {data.people.map(({ userId, spans }) => (
+              <PersonRow
+                key={userId}
+                id={userId}
+                note={spans.map((span) => t('Free_Range', at(span.start), at(span.end))).join(', ')}
+              />
+            ))}
+            {data.best && (
+              <Txt size="small" tone="mint">
+                {t.count('Free_Best', data.bestCount, at(data.best.start), at(data.best.end), data.bestCount)}
+              </Txt>
+            )}
+            {more > 0 && (
+              <Txt size="small" tone="muted">
+                {t.count('Free_More', more)}
+              </Txt>
+            )}
+          </Card>
+        );
+      }}
     </Section>
   );
 }

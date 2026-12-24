@@ -3,13 +3,18 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { type PushChoices, savePushChoices } from '@/api/generated';
+import { schemes, schemeText } from '@/lib/schemes';
+import { areasFor } from '@/shell/nav';
+import { MenuRow } from '../../../src/MenuRow';
+import { useOpen } from '../../../src/open';
+import { Select } from '../../../src/pickers';
+import { usePins } from '../../../src/pins';
 import { canPush, turnOffPush, turnOnPush } from '../../../src/push';
 import { pushKinds, withKind } from '../../../src/pushKinds';
 import { pushQuery, serversQuery } from '../../../src/queries';
 import { useServer, useText } from '../../../src/server';
 import { setLanguage, setOthersLooks, setServer, setTheme, signOut, useSettings } from '../../../src/session';
 import { type Language, languages } from '../../../src/text';
-import { themes } from '../../../src/theme';
 import {
   Button,
   Card,
@@ -26,26 +31,14 @@ import {
   useToast,
 } from '../../../src/ui';
 
-const pages = [
-  ['/groups', 'Area_Groups', 'groups'],
-  ['/people', 'Members_Title', 'me'],
-  ['/leaderboard', 'Lb_Title', 'leaderboard'],
-  ['/coins', 'Coins_Title', 'coin'],
-  ['/esports', 'Esports_Title', 'trophy'],
-  ['/soundpad', 'Pad_Title', 'sound'],
-  ['/clips', 'Clips_Title', 'clips'],
-  ['/news', 'GameNews_Title', 'news'],
-  ['/my-games', 'Games_Title', 'games'],
-  ['/inventory', 'Inv_Title', 'backpack'],
-  ['/calendar', 'Calendar_Title', 'calendar'],
-  ['/parcels', 'Parcels_Title', 'parcel'],
-] as const;
-const themeNames = { system: 'Theme_System', dark: 'Theme_Dark', light: 'Theme_Light' } as const;
-
 export default function More() {
   const t = useText();
   const { language, theme, othersLooks } = useSettings();
-  const { server, session, person } = useServer();
+  const { server, session, person, queries } = useServer();
+  const { data: counts } = useQuery(queries.navigation);
+  const { pins } = usePins();
+  const open = useOpen();
+  const areas = areasFor(server.id, server.administrator, session.botOwner);
   const { data: servers = [] } = useQuery(serversQuery);
   const [leaving, setLeaving] = useState(false);
   const me = person(session.userId);
@@ -65,20 +58,51 @@ export default function More() {
         </View>
         <Icon name="next" size={16} />
       </Pressable>
+      {pins.length > 0 && (
+        <>
+          <Txt size="heading">{t('Pinned')}</Txt>
+          <Rows>
+            {pins.map((pin) => (
+              <MenuRow key={pin.path} icon="pin" title={pin.label} onPress={() => open(pin.path)} />
+            ))}
+          </Rows>
+        </>
+      )}
       <Rows>
-        {pages.map(([href, label, icon]) => (
-          <Pressable
-            key={label}
-            accessibilityRole="link"
-            onPress={() => router.push(href)}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 54, paddingHorizontal: 16 }}
-          >
-            <Icon name={icon} />
-            <Txt style={{ flex: 1 }}>{t(label)}</Txt>
-            <Icon name="next" size={16} />
-          </Pressable>
-        ))}
+        <MenuRow icon="search" title={t('Search')} onPress={() => router.push('/search')} />
+        {areas
+          .filter(({ key }) => !['home', 'plan', 'admin'].includes(key))
+          .flatMap((area) =>
+            area.pages.map((page) => (
+              <MenuRow
+                key={page.href}
+                icon={page.icon}
+                title={t(page.label)}
+                count={area.key === 'groups' ? counts?.groups : undefined}
+                onPress={() => open(page.href)}
+              />
+            )),
+          )}
+        <MenuRow icon="help" title={t('Help')} onPress={() => router.push('/help')} />
       </Rows>
+      {areas
+        .filter(({ key }) => key === 'admin')
+        .map((area) => (
+          <View key={area.key} style={{ gap: 10 }}>
+            <Txt size="heading">{t(area.label)}</Txt>
+            <Rows>
+              {area.pages.map((page) => (
+                <MenuRow
+                  key={page.href}
+                  icon={page.icon}
+                  title={t(page.label)}
+                  count={page.icon === 'newcomer' ? counts?.admin : undefined}
+                  onPress={() => open(page.href)}
+                />
+              ))}
+            </Rows>
+          </View>
+        ))}
       {servers.length > 1 && (
         <Card style={{ gap: 10 }}>
           <Txt bold>{t('SwitchServer')}</Txt>
@@ -97,18 +121,21 @@ export default function More() {
           options={(Object.keys(languages) as Language[]).map((value) => ({ value, label: languages[value] }))}
         />
         <Txt bold>{t('Theme')}</Txt>
-        <Segments
-          value={theme}
-          onChange={setTheme}
-          options={themes.map((value) => ({ value, label: t(themeNames[value]) }))}
-        />
+        <View style={{ flexDirection: 'row' }}>
+          <Select
+            label={t('Theme')}
+            value={theme}
+            onChange={setTheme}
+            options={[
+              { value: 'system', label: t('Theme_System') },
+              ...schemes.map((scheme) => ({ value: scheme.value, label: t(schemeText(scheme)) })),
+            ]}
+          />
+        </View>
         <Toggle label={t('Looks_Others')} hint={t('Looks_OthersHint')} value={othersLooks} onChange={setOthersLooks} />
       </Card>
       {canPush && <Push />}
-      <Card style={{ gap: 10 }}>
-        <Txt tone="muted">{t('Mobile_SiteHint')}</Txt>
-        <SiteButton path="">{t('Mobile_OpenSite')}</SiteButton>
-      </Card>
+      <SiteButton path="">{t('Mobile_OpenSite')}</SiteButton>
       <Button
         kind="danger"
         icon="logout"

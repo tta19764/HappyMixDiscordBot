@@ -10,7 +10,7 @@ import { useServer } from '@/shell/ServerContext';
 import { arrange } from './arrange';
 import { listNeeds } from './needs';
 import { blocks } from './registry';
-import { showsRiotRank } from './YoursStrip';
+import { showsRiotRank } from './words';
 
 const EditHome = lazy(() => import('./EditHome'));
 

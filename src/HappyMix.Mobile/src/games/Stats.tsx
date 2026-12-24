@@ -411,12 +411,3 @@ export function Lists({ matches }: { matches: GroupStatsPage['matches'] }) {
     </>
   );
 }
-
-/** Riot asks for these exact words where its pictures are shown, so they are not translated. */
-export const RiotNotice = () => (
-  <Txt size="caption" tone="subtle">
-    HappyMix isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially
-    involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or
-    registered trademarks of Riot Games, Inc.
-  </Txt>
-);

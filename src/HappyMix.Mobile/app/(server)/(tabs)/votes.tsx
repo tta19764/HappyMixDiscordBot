@@ -29,7 +29,9 @@ export default function Votes() {
           votes[view].length === 0 ? (
             <Empty title={t(view === 'open' ? 'Vote_EmptyTitle' : 'Vote_NoResults')} />
           ) : (
-            votes[view].map((vote) => <VoteCard key={vote.pollId} vote={vote} ended={view === 'ended'} />)
+            votes[view].map((vote) => (
+              <VoteCard key={vote.pollId} vote={vote} ended={view === 'ended'} coins={votes.coins} />
+            ))
           )
         }
       </Loaded>

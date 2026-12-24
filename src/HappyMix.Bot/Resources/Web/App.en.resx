@@ -3724,7 +3724,6 @@
 <data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Enter an address that starts with https://.</value></data>
 <data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Couldn’t sign in. Try again.</value></data>
 <data name="App_Mobile_OpenSite" xml:space="preserve"><value>Open the site</value></data>
-<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Everything else is on the site for now.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Later</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Earlier</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>

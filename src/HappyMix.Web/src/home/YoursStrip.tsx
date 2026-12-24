@@ -2,15 +2,13 @@ import type { HomeYours } from '@/api/generated';
 import { GameIcon, RankPicture, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
-import { rankName } from '@/components/rankName';
 import { Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { availableItems, tileOf, type YoursItem } from './words';
 
-export const yoursItems = ['coins', 'items', 'dota', 'cs2', 'lol'] as const;
-export type YoursItem = (typeof yoursItems)[number];
 const itemIcons: Record<YoursItem, IconName> = {
   coins: 'coin',
   items: 'backpack',
@@ -26,21 +24,6 @@ export const ItemIcon = ({ item, className }: { item: YoursItem; className?: str
     <Icon name={itemIcons[item]} className={cn('size-4.5', className)} />
   );
 
-/** The tiles this person has: their games only, and no coins or items where those are off or not linked. */
-export const availableItems = (yours: HomeYours) => yoursItems.filter((item) => yours[item] !== null);
-
-/** Whether a League rank is on the page: Riot wants its notice there. */
-export const showsRiotRank = (yours: HomeYours | undefined, hidden: ReadonlySet<string>) =>
-  !!yours?.lol?.tier && !hidden.has('yours') && !hidden.has('yours:lol');
-
-interface Tile {
-  href: string;
-  value: string;
-  note: string;
-  /** Up or down since before. */
-  trend?: number;
-}
-
 const nothing: ReadonlySet<string> = new Set();
 
 export function YoursStrip({
@@ -54,59 +37,12 @@ export function YoursStrip({
 }) {
   const t = useText();
   const { server, format } = useServer();
-  const record = (wins: number, losses: number, key: TextKey) =>
-    wins + losses === 0 ? t('Yours_NoGames') : t(key, format.number(wins), format.number(losses));
-
-  const describe = (item: YoursItem): Tile | null => {
-    const { coins, coinsToday, items, itemsChange, currency, dota, cs2, lol } = data;
-    if (item === 'coins' && coins !== null)
-      return {
-        href: `/app/servers/${server.id}/coins`,
-        value: format.number(coins),
-        note: coinsToday === 0 ? t('Yours_CoinsNone') : t('Yours_CoinsToday', format.signed(coinsToday)),
-        trend: coinsToday,
-      };
-    if (item === 'items' && items !== null)
-      return {
-        href: `/app/servers/${server.id}/inventory`,
-        value: format.money(items, currency),
-        note: itemsChange ? t('Yours_ItemsChange', format.money(itemsChange, currency, true)) : t('Yours_ItemsSame'),
-        trend: itemsChange ?? 0,
-      };
-    if (item === 'dota' && dota)
-      return {
-        href: `/app/servers/${server.id}/games/dota-2`,
-        value: rankName(t, format, item, data),
-        note: record(dota.wins, dota.losses, 'Yours_Month'),
-      };
-    if (item === 'cs2' && cs2)
-      return {
-        href: `/app/servers/${server.id}/games/cs2`,
-        value: rankName(t, format, item, data),
-        note: [
-          cs2.elo && t('Yours_Elo', format.number(cs2.elo)),
-          cs2.winRate !== null && t('Yours_Winrate', format.percent(cs2.winRate)),
-        ]
-          .filter(Boolean)
-          .join(', '),
-      };
-    if (item === 'lol' && lol)
-      return {
-        href: `/app/servers/${server.id}/games/league-of-legends`,
-        value: rankName(t, format, item, data),
-        note: lol.tier
-          ? `${t('Yours_Points', lol.points)}, ${record(lol.wins, lol.losses, 'Yours_Season')}`
-          : 'League of Legends',
-      };
-    return null;
-  };
-
   const tiles = availableItems(data).filter((item) => !hidden.has(`yours:${item}`));
   return (
     <section aria-label={t(label)}>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] md:gap-4">
         {tiles.map((item, index) => {
-          const tile = describe(item);
+          const tile = tileOf(t, format, data, item);
           if (!tile) return null;
           const pictures = rankPictures(item, data);
           // An odd last tile fills its row on a phone.
@@ -114,7 +50,10 @@ export function YoursStrip({
           return (
             <li key={item} className={cn('flex', wide && 'max-md:col-span-2')}>
               <Card className="flex w-full transition-colors duration-120 hover:border-border-hover">
-                <a href={tile.href} className="icon-host min-w-0 flex-1 rounded-card px-4 py-3.5">
+                <a
+                  href={`/app/servers/${server.id}/${tile.page}`}
+                  className="icon-host min-w-0 flex-1 rounded-card px-4 py-3.5"
+                >
                   {pictures.length > 0 && (
                     // Beside the name on a phone, beside the name and the rank where there is room.
                     <RankPicture pictures={pictures} className="float-right -mt-1 ml-2 size-8 md:mt-0 md:size-13" />

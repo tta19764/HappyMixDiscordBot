@@ -23,13 +23,12 @@ export const middle: Placement = { x: 0.5, y: 0.5, zoom: 1 };
 const bytesOf = async (uri: string) =>
   Platform.OS === 'web' ? new Uint8Array(await (await fetch(uri)).arrayBuffer()) : new File(uri).bytes();
 
-/** Sends a file as it is. The generated client only sends text, so this asks the server itself. */
-export async function sendFile<R = unknown>(url: string, file: LocalFile, method: 'PUT' | 'POST' = 'PUT') {
-  const body = await bytesOf(file.uri);
+/** The generated client only sends text, so files ask the server themselves. */
+async function send<R>(url: string, method: 'PUT' | 'POST', body: BodyInit, type?: string) {
   const response = await fetch(`${client.getConfig().baseUrl}${url}`, {
     method,
-    headers: { ...headers(), 'Content-Type': file.type },
-    body: body as unknown as BodyInit,
+    headers: { ...headers(), ...(type && { 'Content-Type': type }) },
+    body,
     credentials: 'omit',
   });
   const text = await response.text();
@@ -41,6 +40,26 @@ export async function sendFile<R = unknown>(url: string, file: LocalFile, method
   }
   if (!response.ok) throw new ApiError(response.status, answer as ProblemDetails | undefined);
   return answer as R;
+}
+
+/** Sends a file as it is. */
+export const sendFile = async <R = unknown>(url: string, file: LocalFile, method: 'PUT' | 'POST' = 'PUT') =>
+  send<R>(url, method, (await bytesOf(file.uri)) as unknown as BodyInit, file.type);
+
+/** Sends a form with files in it; what is undefined stays out. */
+export async function sendForm<R = unknown>(
+  url: string,
+  fields: Record<string, string | number | boolean | LocalFile | undefined>,
+  method: 'PUT' | 'POST',
+) {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) {
+    if (value === undefined) continue;
+    if (typeof value !== 'object') form.append(name, String(value));
+    else if (Platform.OS === 'web') form.append(name, await (await fetch(value.uri)).blob(), value.name ?? 'file');
+    else form.append(name, new File(value.uri) as unknown as Blob);
+  }
+  return send<R>(url, method, form);
 }
 
 /** A still picture as WebP, not larger than it needs to be. */

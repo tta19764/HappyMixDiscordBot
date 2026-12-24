@@ -15,14 +15,13 @@ import { Slider } from '@/components/Slider';
 import { Badge, Bar, Card, LinkButton, type Tone } from '@/components/ui';
 import { GroupTile } from '@/groups/tile';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
-import { gameName } from './HappeningBlock';
 import { HeaderLink, Section } from './Section';
 import { useSlidersMove } from './useSlidersMove';
+import { boardNames, boardScore, gameName } from './words';
 
 const stripes = ['bg-c-coral', 'bg-c-violet', 'bg-c-pink', 'bg-c-mint', 'bg-c-amber'];
 
@@ -206,13 +205,6 @@ function GroupCard({ group }: { group: HomeGroupCard }) {
   );
 }
 
-const boardNames: Record<HomeWeekBoard['kind'], TextKey> = {
-  voice: 'Week_Voice',
-  messages: 'Week_Messages',
-  games: 'Week_Games',
-  dotaWinrate: 'Week_DotaWinrate',
-};
-
 export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
   const t = useText();
   const { server, person, format } = useServer();
@@ -223,7 +215,6 @@ export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
     >
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 xl:grid-cols-3">
         {data.map((board) => {
-          const timed = board.kind === 'voice' || board.kind === 'games';
           const best = Math.max(...board.top.map((rank) => rank.score), 1);
           return (
             <li key={board.kind}>
@@ -240,11 +231,7 @@ export function WeekBlock({ data }: { data: HomeWeekBoard[] }) {
                           {rank.isMe ? t('You') : person(rank.userId).name}
                           {rank.place > 3 && `, ${t('Week_Place', rank.place)}`}
                         </PersonButton>
-                        <span className="font-mono">
-                          {timed
-                            ? format.number(rank.score / 3600, rank.score < 36_000 ? 1 : 0)
-                            : format.number(Math.round(rank.score))}
-                        </span>
+                        <span className="font-mono">{boardScore(format, board, rank.score)}</span>
                       </span>
                       <Bar value={rank.score / best} tone={rank.isMe ? 'info' : 'plain'} />
                     </li>

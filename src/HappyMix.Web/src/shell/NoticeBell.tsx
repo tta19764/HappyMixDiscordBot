@@ -4,25 +4,12 @@ import { useState } from 'react';
 import { readNotices } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icons';
 import { menuPopup } from '@/components/menu';
 import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { noticeIcon } from './noticeIcon';
 import { useServer } from './ServerContext';
-
-const icons: [prefix: string, icon: IconName][] = [
-  ['Newcomer', 'newcomer'],
-  ['Event', 'events'],
-  ['Group', 'groups'],
-  ['Poll', 'votes'],
-  ['Clip', 'clips'],
-  ['BirthdayToday', 'cake'],
-  ['TitleWon', 'trophy'],
-  ['MatchStarted', 'shield'],
-  ['PostFailed', 'logs'],
-];
-const iconOf = (kind: string) => icons.find(([prefix]) => kind.startsWith(prefix))?.[1] ?? 'bell';
 
 /** The bell: opening it marks everything as seen; what was new stays marked until it closes. */
 export function NoticeBell({ className, align = 'end' }: { className?: string; align?: 'start' | 'end' }) {
@@ -75,7 +62,7 @@ export function NoticeBell({ className, align = 'end' }: { className?: string; a
                       className="icon-host flex gap-3 rounded-control px-2.5 py-2.5 text-small hover:bg-hover"
                     >
                       <Icon
-                        name={iconOf(notice.kind)}
+                        name={noticeIcon(notice.kind)}
                         className={fresh.has(notice.id) ? 'text-warn' : 'text-text-subtle'}
                       />
                       <span className="min-w-0 flex-1">

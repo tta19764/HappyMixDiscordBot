@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Fold, Note } from '@/admin/parts';
-import type { DotaLane, DotaMetaPage, MetaHeroRow, MetaPatch, MetaRank, MetaSort } from '@/api/generated';
+import type { DotaMetaPage, MetaHeroRow, MetaPatch, MetaRank, MetaSort } from '@/api/generated';
 import { Bar, Card } from '@/components/ui';
 import { Pick } from '@/groups/MatchRow';
 import { Block } from '@/groups/parts';
@@ -10,26 +10,8 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { lanes, metaOrders, metaPatches, metaPositions, metaRanks, metaSorts, pickRates } from './names';
 
-export const metaRanks: Record<MetaRank, TextKey> = {
-  all: 'Meta_Rank_All',
-  heraldGuardian: 'Meta_Rank_HeraldGuardian',
-  crusaderArchon: 'Meta_Rank_CrusaderArchon',
-  legendAncient: 'Meta_Rank_LegendAncient',
-  divineImmortal: 'Meta_Rank_DivineImmortal',
-};
-export const metaPatches: Record<MetaPatch, TextKey> = {
-  current: 'Meta_Patch_Current',
-  lastWeek: 'Meta_Patch_LastWeek',
-};
-export const metaSorts: Record<MetaSort, TextKey> = {
-  score: 'Meta_Sort_Score',
-  winRate: 'Meta_Sort_WinRate',
-  pickRate: 'Meta_Sort_PickRate',
-};
-const positions: TextKey[] = ['Meta_Pos_0', 'Meta_Pos_1', 'Meta_Pos_2', 'Meta_Pos_3', 'Meta_Pos_4', 'Meta_Pos_5'];
-const lanes: Record<DotaLane, TextKey> = { safe: 'Meta_Lane_Safe', mid: 'Meta_Lane_Mid', off: 'Meta_Lane_Off' };
-const pickRates = [0, 0.5, 1, 2, 3, 5];
 const keysOf = <Key extends string>(record: Record<Key, TextKey>) => Object.keys(record) as Key[];
 
 /** The strongest heroes of the patch, by role and rank. */
@@ -54,7 +36,7 @@ export function DotaMeta() {
                 <Segments
                   label={t('Meta_Role')}
                   value={String(filter.position ?? meta.position)}
-                  options={positions.map((label, value) => ({ value: String(value), label: t(label) }))}
+                  options={metaPositions.map((label, value) => ({ value: String(value), label: t(label) }))}
                   onChange={(value) => setFilter({ ...filter, position: Number(value) })}
                 />
               </div>
@@ -93,12 +75,6 @@ export function DotaMeta() {
   );
 }
 
-const orders: Record<MetaSort, (hero: MetaHeroRow) => number> = {
-  score: (hero) => hero.score ?? 0,
-  winRate: (hero) => hero.winRate,
-  pickRate: (hero) => hero.pickRate ?? 0,
-};
-
 function Heroes({ meta, heroes }: { meta: DotaMetaPage; heroes: MetaHeroRow[] }) {
   const t = useText();
   const { format } = useServer();
@@ -107,7 +83,7 @@ function Heroes({ meta, heroes }: { meta: DotaMetaPage; heroes: MetaHeroRow[] })
   const [text, setText] = useState('');
   const ranked = heroes
     .filter((hero) => (hero.pickRate ?? 0) >= least)
-    .toSorted((one, other) => orders[sort](other) - orders[sort](one))
+    .toSorted((one, other) => metaOrders[sort](other) - metaOrders[sort](one))
     .map((hero, index) => ({ hero, place: index + 1 }))
     .filter(({ hero }) => hero.name.toLocaleLowerCase().includes(text.trim().toLocaleLowerCase()));
   const most = Math.max(1, ...heroes.map((hero) => hero.pickRate ?? 0));

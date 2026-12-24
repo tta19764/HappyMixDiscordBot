@@ -2,14 +2,23 @@ import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import type { PlanVote } from '@/api/generated';
+import { buyExtraVotes, endVote, type PlanVote, type PlanVoteCoins } from '@/api/generated';
 import { nextChoice, winners } from '@/plan/choice';
-import { optionLabel, useVote } from './changes';
+import { optionLabel, useChange, useVote } from './changes';
 import { useServer, useText } from './server';
 import { useColors } from './theme';
-import { Badge, Bar, Button, Card, Icon, Txt } from './ui';
+import { Badge, Bar, Button, Card, Confirm, Icon, Txt } from './ui';
 
-export function VoteCard({ vote, ended = false }: { vote: PlanVote; ended?: boolean }) {
+export function VoteCard({
+  vote,
+  ended = false,
+  coins,
+}: {
+  vote: PlanVote;
+  ended?: boolean;
+  /** What extra votes cost here, where they are sold. */
+  coins?: PlanVoteCoins | null;
+}) {
   const t = useText();
   const colors = useColors();
   const { person, session, format } = useServer();
@@ -89,6 +98,71 @@ export function VoteCard({ vote, ended = false }: { vote: PlanVote; ended?: bool
           {t('Vote_InDiscord')}
         </Button>
       )}
+      {open && vote.coinVotes && coins && <Extra vote={vote} coins={coins} />}
+      {!ended && vote.canEnd && <EndNow vote={vote} />}
     </Card>
+  );
+}
+
+const parts = [['plan', 'votes'], ['home', 'needs'], ['groups'], ['navigation']];
+
+function EndNow({ vote }: { vote: PlanVote }) {
+  const t = useText();
+  const { server } = useServer();
+  const [asking, setAsking] = useState(false);
+  const end = useChange({
+    send: () => endVote({ path: { guildId: server.id, pollId: vote.pollId }, throwOnError: true }),
+    done: () => t('Vote_DoneEnd'),
+    after: () => setAsking(false),
+    parts,
+  });
+  return (
+    <>
+      <Button kind="quiet" onPress={() => setAsking(true)}>
+        {t('Vote_End')}
+      </Button>
+      <Confirm
+        open={asking}
+        close={() => setAsking(false)}
+        title={t('Vote_EndTitle')}
+        body={`${vote.question}\n\n${t('Vote_EndBody')}`}
+        action={t('Vote_End')}
+        busy={end.isPending}
+        onConfirm={() => end.mutate()}
+      />
+    </>
+  );
+}
+
+/** Extra votes for coins. They can't be sold back, so the price is on the button. */
+function Extra({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins }) {
+  const t = useText();
+  const { server } = useServer();
+  const next = vote.extra + 1;
+  const cost = coins.price * (next ** 2 - vote.extra ** 2);
+  const buy = useChange({
+    send: () =>
+      buyExtraVotes({ path: { guildId: server.id, pollId: vote.pollId }, body: { extra: next }, throwOnError: true }),
+    done: () => t('Vote_DoneExtra'),
+    parts: [...parts, ['coins'], ['home', 'yours']],
+  });
+  return (
+    <>
+      <Txt size="small" tone="subtle">
+        {`${vote.extra > 0 ? t.count('Vote_ExtraHave', vote.extra) : t('Vote_ExtraHint')} ${t.count('Vote_Balance', coins.balance)}`}
+      </Txt>
+      {vote.extra >= coins.maxExtra ? (
+        <Badge>{t('Vote_ExtraMost')}</Badge>
+      ) : (
+        <Button
+          icon="coin"
+          busy={buy.isPending}
+          disabled={vote.mine.length === 0 || cost > coins.balance}
+          onPress={() => buy.mutate()}
+        >
+          {t.count('Vote_ExtraBuy', cost)}
+        </Button>
+      )}
+    </>
   );
 }

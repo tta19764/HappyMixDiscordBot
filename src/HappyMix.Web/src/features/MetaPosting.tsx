@@ -21,14 +21,8 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Choice, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { metaPatches, metaRanks, metaSorts } from './DotaMeta';
+import { metaPatches, metaRanks, metaSchedules, metaSorts } from './names';
 
-const schedules: Record<MetaSchedule, [TextKey, TextKey]> = {
-  off: ['Gf_PostOff', 'Gf_PostOffHelp'],
-  daily: ['Meta_Schedule_Daily', 'Gf_PostDailyHelp'],
-  everyTwoDays: ['Meta_Schedule_EveryTwoDays', 'Gf_PostTwoHelp'],
-  weekly: ['Meta_Schedule_Weekly', 'Gf_PostWeeklyHelp'],
-};
 const refresh = [['meta-posts']];
 
 /** Where and when the meta is posted in Discord. */
@@ -88,11 +82,11 @@ function Form({ page }: { page: MetaPostsPage }) {
     <div className="page-in grid items-start gap-5 xl:grid-cols-2">
       <Block title={t('Gf_PostWhen')}>
         <fieldset aria-label={t('Gf_PostWhen')} className="grid auto-rows-fr gap-2 sm:grid-cols-2">
-          {(Object.keys(schedules) as MetaSchedule[]).map((key) => (
+          {(Object.keys(metaSchedules) as MetaSchedule[]).map((key) => (
             <Choice key={key} aria-pressed={posts.schedule === key} onClick={() => set({ schedule: key })}>
               <span className="min-w-0">
-                <span className="block font-medium">{t(schedules[key][0])}</span>
-                <span className="block text-small text-text-muted">{t(schedules[key][1])}</span>
+                <span className="block font-medium">{t(metaSchedules[key][0])}</span>
+                <span className="block text-small text-text-muted">{t(metaSchedules[key][1])}</span>
               </span>
             </Choice>
           ))}

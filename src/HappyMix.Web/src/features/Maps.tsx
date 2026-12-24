@@ -8,20 +8,8 @@ import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { inputClass } from '@/plan/parts';
-import { difficultyNames } from './Finder';
 import { SourceLink } from './Ghosts';
-
-const sizes: Record<string, TextKey> = { small: 'Ph_Small', medium: 'Ph_Medium', large: 'Ph_Large' };
-const items: Record<string, TextKey> = {
-  mirror: 'Ph_Cursed_mirror',
-  musicbox: 'Ph_Cursed_musicbox',
-  ouija: 'Ph_Cursed_ouija',
-  circle: 'Ph_Cursed_circle',
-  tarot: 'Ph_Cursed_tarot',
-  voodoo: 'Ph_Cursed_voodoo',
-  monkeypaw: 'Ph_Cursed_monkeypaw',
-};
-const difficulties = ['amateur', 'intermediate', 'professional', 'nightmare', 'insanity'];
+import { cursedItems, difficultyNames, hidingDifficulties, mapSizes } from './names';
 
 /** Maps to choose from by size, and everything known about the chosen one. */
 export function Maps({ maps }: { maps: MapEntry[] }) {
@@ -29,7 +17,7 @@ export function Maps({ maps }: { maps: MapEntry[] }) {
   const [chosen, setChosen] = useState(maps[0]?.id);
   const map = maps.find(({ id }) => id === chosen) ?? maps[0];
   if (!map) return null;
-  const groups = Object.keys(sizes)
+  const groups = Object.keys(mapSizes)
     .map((size) => ({ size, maps: maps.filter((item) => item.size === size) }))
     .filter((group) => group.maps.length > 0);
   return (
@@ -41,7 +29,7 @@ export function Maps({ maps }: { maps: MapEntry[] }) {
         className={cn(inputClass, 'lg:hidden')}
       >
         {groups.map((group) => (
-          <optgroup key={group.size} label={t(sizes[group.size] ?? 'Ph_Map')}>
+          <optgroup key={group.size} label={t(mapSizes[group.size] ?? 'Ph_Map')}>
             {group.maps.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
@@ -53,7 +41,7 @@ export function Maps({ maps }: { maps: MapEntry[] }) {
       <nav aria-label={t('Ph_Maps')} className="space-y-4 max-lg:hidden">
         {groups.map((group) => (
           <div key={group.size}>
-            <h2 className="mb-2 text-small font-medium text-text-subtle">{t(sizes[group.size] ?? 'Ph_Map')}</h2>
+            <h2 className="mb-2 text-small font-medium text-text-subtle">{t(mapSizes[group.size] ?? 'Ph_Map')}</h2>
             <ul className="space-y-1.5">
               {group.maps.map(({ id, name }) => (
                 <li key={id}>
@@ -79,7 +67,7 @@ export function Maps({ maps }: { maps: MapEntry[] }) {
 function Chosen({ map }: { map: MapEntry }) {
   const t = useText();
   const [open, setOpen] = useState<MapPicture>();
-  const named = (item: string) => t(items[item] ?? 'Ph_Cursed');
+  const named = (item: string) => t(cursedItems[item] ?? 'Ph_Cursed');
   const cursed = map.cursed.map((place) => ({
     ...place,
     picture: place.picture && { ...place.picture, label: named(place.item) },
@@ -92,7 +80,7 @@ function Chosen({ map }: { map: MapEntry }) {
   ].filter((picture) => picture !== null);
   const show = (large: string | undefined) => setOpen(pictures.find((picture) => picture.large === large));
   const facts: [TextKey, string | number][] = [
-    ['Ph_Size', t(sizes[map.size] ?? 'Ph_Map')],
+    ['Ph_Size', t(mapSizes[map.size] ?? 'Ph_Map')],
     ['Ph_Floors', map.floors],
     ['Ph_Rooms', map.rooms],
     ['Ph_Hiding', map.hidingRooms.length],
@@ -132,10 +120,10 @@ function Chosen({ map }: { map: MapEntry }) {
             <p className="mb-2 text-small text-text-muted">{t('Ph_HidingOpen')}</p>
             <ul className="grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-5">
               {map.hidingOpen.map((count, index) => (
-                <li key={difficulties[index]} className="rounded-control border border-border-strong px-3 py-2">
+                <li key={hidingDifficulties[index]} className="rounded-control border border-border-strong px-3 py-2">
                   <b className="block text-heading font-semibold">{count}</b>
                   <span className="block truncate text-caption text-text-subtle">
-                    {t(difficultyNames[difficulties[index] ?? ''] ?? 'Ph_Diff_custom')}
+                    {t(difficultyNames[hidingDifficulties[index] ?? ''] ?? 'Ph_Diff_custom')}
                   </span>
                 </li>
               ))}

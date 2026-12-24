@@ -5,24 +5,12 @@ import { changeLook, type LookKind, type LooksPage, type LookTile, rentLook } fr
 import { kinds, lookText, nothing } from '@/looks/kinds';
 import { asSeen } from '@/people/card';
 import { useChange } from '../../src/changes';
-import { BadgeIcon, Effect, Worn } from '../../src/looks';
+import { Sample } from '../../src/LookSample';
+import { Worn } from '../../src/looks';
 import { MiniCard } from '../../src/profile/CardHead';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
-import {
-  BackButton,
-  Badge,
-  Bar,
-  Button,
-  Empty,
-  IconButton,
-  Loaded,
-  PersonName,
-  Picture,
-  Screen,
-  Toggle,
-  Txt,
-} from '../../src/ui';
+import { BackButton, Badge, Bar, Button, Empty, IconButton, Loaded, Screen, Toggle, Txt } from '../../src/ui';
 
 const parts = [['coins'], ['home', 'yours'], ['navigation'], ['people'], ['looks']];
 
@@ -173,39 +161,6 @@ function Tile({ look, chosen, onPress }: { look: LookTile; chosen: boolean; onPr
         </Txt>
       )}
     </Pressable>
-  );
-}
-
-/** What a look is like, on one's own picture and name. */
-function Sample({ look: { id, kind } }: { look: LookTile }) {
-  const colors = useColors();
-  const { session, person } = useServer();
-  const { name, avatarUrl } = person(session.userId);
-  return (
-    <Worn value={() => ({ ...nothing, [kind]: id })}>
-      <View
-        importantForAccessibility="no-hide-descendants"
-        style={{
-          height: 84,
-          paddingHorizontal: 8,
-          borderRadius: 8,
-          overflow: 'hidden',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: colors.surface2,
-        }}
-      >
-        {kind === 'frame' ? (
-          <Picture id={session.userId} name={name} url={avatarUrl} size={52} />
-        ) : kind === 'badge' ? (
-          <BadgeIcon look={id} size={36} />
-        ) : kind === 'effect' ? (
-          <Effect look={id} />
-        ) : (
-          <PersonName id={session.userId} size="heading" />
-        )}
-      </View>
-    </Worn>
   );
 }
 

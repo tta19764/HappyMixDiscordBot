@@ -3724,7 +3724,6 @@
 <data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Введіть адресу, що починається з https://.</value></data>
 <data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Не вдалося ввійти. Спробуйте ще раз.</value></data>
 <data name="App_Mobile_OpenSite" xml:space="preserve"><value>Відкрити сайт</value></data>
-<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Усе інше поки що на сайті.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Пізніше</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раніше</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>

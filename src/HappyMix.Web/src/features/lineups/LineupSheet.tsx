@@ -14,7 +14,8 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Field, inputClass, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { kindLooks, kinds, refresh } from './Library';
+import { kindLooks, utilityKinds } from '../names';
+import { refresh } from './Library';
 import { MapBoard, MapShape, placed, Throw } from './MapBoard';
 import { spotAt } from './shapes';
 
@@ -158,7 +159,7 @@ export function LineupSheet({
         <fieldset>
           <legend className="mb-1.5 text-small font-medium">{t('Ln_Grenade')}</legend>
           <div className="grid grid-cols-3 gap-2">
-            {kinds.map((value) => (
+            {utilityKinds.map((value) => (
               <button
                 key={value}
                 type="button"

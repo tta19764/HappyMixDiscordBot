@@ -39,6 +39,7 @@ import {
   Toggle,
   Txt,
 } from '../../../src/ui';
+import { MemberVoice, VoiceHours, VoiceSuggestion } from '../../../src/Voice';
 
 const kinds = { free: 'Hours_Free', maybe: 'Hours_Maybe', doNotDisturb: 'Hours_Quiet' } as const satisfies Record<
   Brush,
@@ -77,7 +78,17 @@ export default function Hours() {
           )}
         </Loaded>
       )}
-      {view === 'week' && <Loaded query={week}>{(data) => <UsualWeek week={data} />}</Loaded>}
+      {view === 'week' && (
+        <Loaded query={week}>
+          {(data) => (
+            <>
+              <VoiceSuggestion week={data} />
+              <UsualWeek week={data} />
+              <VoiceHours />
+            </>
+          )}
+        </Loaded>
+      )}
       {view === 'everyone' && (
         <>
           <DateField label={t('Calendar_Date')} value={date} least={format.dateOf(new Date())} onChange={setDate} />
@@ -417,6 +428,7 @@ function QuietDates({ quiet, today }: { quiet: QuietPeriod[]; today: string }) {
 function Everyone({ board }: { board: PlanBoard }) {
   const t = useText();
   const { session, person, format } = useServer();
+  const [member, setMember] = useState<string>();
   const shown = board.rows
     .filter((row) => row.spans.length > 0)
     .sort(
@@ -448,7 +460,13 @@ function Everyone({ board }: { board: PlanBoard }) {
             <PersonRow
               id={row.userId}
               note={row.spans.map((span) => `${format.minutes(span.from)}–${format.minutes(span.to)}`).join(', ')}
-            />
+            >
+              <IconButton
+                icon="voice"
+                label={t('Voice_TitleOf', person(row.userId).name)}
+                onPress={() => setMember(row.userId)}
+              />
+            </PersonRow>
             <DayBar spans={row.spans} />
           </View>
         ))}
@@ -459,6 +477,7 @@ function Everyone({ board }: { board: PlanBoard }) {
         </Txt>
       )}
       <Zone name={board.timeZone} />
+      {member && <MemberVoice memberId={member} close={() => setMember(undefined)} />}
     </>
   );
 }

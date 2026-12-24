@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { score } from './SearchDialog';
+import { score } from './score';
 
 test('search finds words in any order and in any case', () => {
   expect(score('Oleh Kovalenko', 'kov ol')).toBeGreaterThan(0);

@@ -19,3 +19,12 @@ export function rankName(
   if (game === 'lol' && lol?.tier) return [t(`Lol_${lol.tier}` as TextKey), lol.division].filter(Boolean).join(' ');
   return t('Yours_Unranked');
 }
+
+/** The names of the pictures that make up someone's rank, bottom one first; none while unranked. */
+export function rankParts(game: string, { dota, cs2, lol }: Ranks): string[] {
+  // Immortal has no stars.
+  if (game === 'dota' && dota?.medal)
+    return [`dota-${dota.medal}`, ...(dota.medal < 8 && dota.stars > 0 ? [`star-${dota.stars}`] : [])];
+  if (game === 'cs2' && cs2?.level) return [`faceit-${cs2.level}`];
+  return game === 'lol' && lol?.tier ? [`lol-${lol.tier.toLowerCase()}`] : [];
+}

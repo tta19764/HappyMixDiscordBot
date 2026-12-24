@@ -8,18 +8,11 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Check, Empty, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { Evidence, evidenceLook } from './Evidence';
+import { Evidence } from './Evidence';
 import { type Fit, impossible, judge, type Mark, type Marks } from './fit';
 import { GhostSheet } from './Ghosts';
+import { difficultyNames, evidenceLook } from './names';
 
-export const difficultyNames: Record<string, TextKey> = {
-  amateur: 'Ph_Diff_amateur',
-  intermediate: 'Ph_Diff_intermediate',
-  professional: 'Ph_Diff_professional',
-  nightmare: 'Ph_Diff_nightmare',
-  insanity: 'Ph_Diff_insanity',
-  custom: 'Ph_Diff_custom',
-};
 const custom = 'custom';
 
 /** Mark what you found and what isn't there; the ghosts that still fit stay. */

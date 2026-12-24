@@ -7,10 +7,13 @@ Russian). Some patch versions only fixed a release and have no section here.
 ## Unreleased
 
 - The app starts events and votes, and has the usual week and everyone's free hours.
-- New in the app: members with what they want to play and birthdays, profiles, the leaderboard, coins (history, appeals, renting roles, bets), esports with bets, and the soundpad. Links to these pages open there. Penalties and playoffs open on the site.
-- Also new in the app: clips (filters, favorites, sharing), news of games, my games with marks and play time, and inventories with prices, changes, price alerts and the leaderboard. Game accounts, own stats, price checks and choosing new items for alerts by search are on the site.
-- The app shows people's looks (still, not moving; More has the switch for other people's) and has the page to try them on and rent them. One's own profile has activity, the birthday with alerts, the watchlist and what the mini profile shows; a new picture for it is chosen on the site.
-- A few rules of the site moved out of its pages (`rankName.ts`, `boards.ts`, `coins/kinds.ts`, `colorOf.ts`, `looks/kinds.ts`, `looks/badges.ts`), so the app uses the same ones.
+- New in the app: members with what they want to play and birthdays, profiles, the leaderboard, coins (history, appeals, renting roles, bets), esports with bets, and the soundpad. Links to these pages open there. Penalties and playoffs too.
+- Also new in the app: clips (filters, favorites, sharing), news of games, my games with marks and play time, and inventories with prices, changes, price alerts and the leaderboard. Game accounts, own and group stats, price checks, trade links and alerts by search too.
+- The app shows people's looks (still, not moving; More has the switch for other people's) and has the page to try them on and rent them. One's own profile has activity, the birthday with alerts, the watchlist and what the mini profile shows, and a new picture is chosen on the phone and moved into place.
+- The app has the rest of the dashboard: group settings, the games pages (metas, lineups, positions, mastery, ghosts, maps), the voice map with work hours, posts of an event and handing it over, ending votes and extra votes, the bell, search with pins, help, every block of Home and their order, and all colour themes.
+- For administrators the app has activity, newcomers, linked accounts, logs, members' records, roles and rights, every server setting with the shop, looks, backgrounds and bans, and the sounds with cutting. The developer's page and the bot's settings are for its owner.
+- Only the site has videos as backgrounds and the approval of a link between two Discord accounts.
+- A few rules of the site moved out of its pages (`rankName.ts`, `boards.ts`, `coins/kinds.ts`, `colorOf.ts`, `looks/kinds.ts`, `looks/badges.ts`, `settings/words.ts`, `home/words.ts`, `lib/schemes.ts`), so the app uses the same ones.
 - The workflow "Android app" signs the APK with the app's own key once `tools/new-app-key.ps1` has made one (secrets `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`), and gives every build a higher version code, so Android takes it as an update.
 
 ## v0.3.7 Android app, first part

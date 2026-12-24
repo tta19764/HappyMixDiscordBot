@@ -37,8 +37,10 @@ export function findEmoji(own: ServerEmoji[], search: string, most = 120): Emoji
 export function pastedEmoji(text: string): string | undefined {
   const emoji = text.trim();
   if (/^<a?:\w{2,32}:\d{15,21}>$/.test(emoji)) return emoji;
-  const parts = [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(emoji)];
-  return parts.length === 1 && /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(emoji)
-    ? emoji
-    : undefined;
+  // The phone's engine may not cut a text into what a person sees as letters.
+  const single =
+    'Segmenter' in Intl
+      ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(emoji)].length === 1
+      : Array.from(emoji).length <= 8 && !/[\s\w]{2}/.test(emoji);
+  return single && /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(emoji) ? emoji : undefined;
 }

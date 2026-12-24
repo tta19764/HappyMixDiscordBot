@@ -1,10 +1,10 @@
 # HappyMix for Android
 
-The members' part of HappyMix as an app: Home, events, votes, free hours, groups, members and their profiles, the
-leaderboard, coins, looks, esports with bets, the soundpad, clips, news, own games, inventories, own activity, the
-calendar and parcels. Expo and React Native. Game accounts, new pictures for one's profile, playoffs, settings, stats and
-admin pages are on the site, which the app opens. Clips play in the browser inside the app. Looks stand still (`looks.tsx`
-draws what `looks.css` does on the site).
+The dashboard as an app, with the same pages: planning, groups, members, coins, esports, the soundpad, clips, news, games,
+inventories, the calendar, parcels, and for administrators activity, newcomers, roles, linked accounts, logs, settings
+and sounds. Expo and React Native. Only the site has: videos as backgrounds, and approving a link between two Discord
+accounts, which belongs in the other account's browser. Clips play in the browser inside the app. Looks and sliders
+stand still (`looks.tsx` draws what `looks.css` does on the site), and `palettes.ts` has the colours of `themes.css`.
 
 - `app/` has the screens (Expo Router), `src/` everything they share.
 - `@/…` is the site's source (`../HappyMix.Web/src`): the generated API client, the texts, the icons and a few rules

@@ -14,7 +14,8 @@ import { useChange } from '../changes';
 import { useServer, useText } from '../server';
 import { Button, Card, Confirm, Empty, Loaded, Section, Toggle, Txt } from '../ui';
 import { Matches } from './Matches';
-import { GameChoice, PlayerCard, RiotNotice } from './Stats';
+import { RiotNotice } from './Rank';
+import { GameChoice, PlayerCard } from './Stats';
 
 const parts = [['my-games'], ['profiles'], ['cards'], ['home'], ['groups']];
 

@@ -1,21 +1,7 @@
 import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icons';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-
-const looks: Record<string, { label: TextKey; icon: IconName; color: string }> = {
-  emf: { label: 'Ph_Ev_emf', icon: 'emf', color: 'text-c-coral' },
-  dots: { label: 'Ph_Ev_dots', icon: 'dots', color: 'text-c-mint' },
-  uv: { label: 'Ph_Ev_uv', icon: 'uv', color: 'text-c-violet' },
-  freezing: { label: 'Ph_Ev_freezing', icon: 'freezing', color: 'text-c-sky' },
-  orb: { label: 'Ph_Ev_orb', icon: 'orb', color: 'text-c-slate' },
-  writing: { label: 'Ph_Ev_writing', icon: 'writing', color: 'text-c-amber' },
-  spiritbox: { label: 'Ph_Ev_spiritbox', icon: 'spiritbox', color: 'text-c-pink' },
-};
-const unknown = { label: 'Ph_Evidence', icon: 'ghost', color: 'text-text-muted' } as const;
-
-export const evidenceLook = (id: string) => looks[id] ?? unknown;
+import { evidenceLook } from './names';
 
 /** One evidence: its icon in its own color and its name. */
 export function Evidence({

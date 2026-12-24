@@ -6,13 +6,11 @@ import type { IconName } from '@/components/icons';
 import { Slider } from '@/components/Slider';
 import { Badge, Card, LinkButton, type Tone } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
 import { useSlidersMove } from './useSlidersMove';
-
-export const gameName = (slug: string) => (slug === 'cs2' ? 'CS2' : 'Dota 2');
+import { birthdayText, gameName, titleKeys, titleLine } from './words';
 
 export function HappeningBlock({ data }: { data: HomeHappening }) {
   const t = useText();
@@ -126,33 +124,13 @@ function Hero({ id, title, children }: { id: string; title: string; children: Re
   );
 }
 
-const titleKeys: Record<HomeTitle['kind'], TextKey> = {
-  voice: 'Title_Voice_week',
-  messages: 'Title_Messages_week',
-  games: 'Title_Games_week',
-  dotaWinrate: 'Title_DotaWinrate_week',
-};
-
 function TitleCard({ title }: { title: HomeTitle }) {
   const t = useText();
   const { person, format } = useServer();
-  const line = () => {
-    if (title.kind === 'dotaWinrate') {
-      const [rate = '0', matches = '0'] = title.value.split('/');
-      return t('Happening_WinrateLine', format.percent(Number(rate)), matches);
-    }
-    const value = Number(title.value);
-    if (title.kind === 'messages') return t.count('Happening_MessagesLine', value, format.number(value));
-    const time =
-      value >= 3600
-        ? t('Hours', format.number(Math.round(value / 3600)))
-        : t('Minutes', Math.max(1, Math.round(value / 60)));
-    return t(title.kind === 'voice' ? 'Happening_VoiceLine' : 'Happening_GamesLine', time);
-  };
   return (
     <Frame icon="trophy" label={t('Happening_Title')} badge={t('Needs_New')} tone="warn">
       <Hero id={title.userId} title={`${person(title.userId).name}: ${t(titleKeys[title.kind])}`}>
-        {line()}
+        {titleLine(t, format, title)}
       </Hero>
     </Frame>
   );
@@ -171,16 +149,7 @@ function BirthdayCard({ birthday }: { birthday: HomeBirthday }) {
       badge={format.day(day)}
       tone={birthday.inDays === 0 ? 'warn' : 'plain'}
     >
-      <Hero
-        id={birthday.userId}
-        title={
-          birthday.inDays === 0
-            ? t('Happening_BirthdayToday', name)
-            : birthday.inDays === 1
-              ? t('Happening_BirthdayTomorrow', name)
-              : t('Happening_BirthdaySoon', name, format.dayMonth(day))
-        }
-      >
+      <Hero id={birthday.userId} title={birthdayText(t, birthday, name, format.dayMonth(day))}>
         {t('Happening_BirthdayHelp')}
       </Hero>
     </Frame>
