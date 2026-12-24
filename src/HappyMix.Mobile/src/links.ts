@@ -13,6 +13,7 @@ const areas: Record<string, Href> = {
   groups: '/groups',
   parcels: '/parcels',
   calendar: '/calendar',
+  places: '/places',
   availability: '/hours',
   people: '/people',
   leaderboard: '/leaderboard',
@@ -87,6 +88,7 @@ export function readLink(link: string): Target {
       serverId,
       screen: { pathname: '/games', params: { game: id, ...(parts[5] && { tab: parts[5] }), ...all } },
     };
+  if (area === 'places' && id) return { serverId, screen: { pathname: '/place/[id]', params: { id } } };
   if (area === 'events' && id)
     return { serverId, screen: { pathname: '/event/[id]', params: date ? { id, date } : { id } } };
   // Older links name the part after the #.

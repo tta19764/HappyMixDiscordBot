@@ -573,6 +573,11 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getVacations({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    places: queryOptions({
+      queryKey: [...key, 'places'],
+      queryFn: async () => (await api.getPlaces({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     parcels: queryOptions({
       queryKey: [...key, 'parcels'],
       queryFn: async () => (await api.getParcels({ path, throwOnError: true })).data,

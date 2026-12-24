@@ -9,6 +9,7 @@ using HappyMix.Application.Home;
 using HappyMix.Application.Live;
 using HappyMix.Application.Looks;
 using HappyMix.Application.News;
+using HappyMix.Application.Places;
 using HappyMix.Application.Plan;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Quiet;
@@ -112,6 +113,14 @@ internal static class LiveTopics
         ShowCelebrationCommand item => [new(item.GuildId, "calendar", 1)],
         SaveVacationCommand item => [new(item.GuildId, "calendar", 1)],
         RemoveVacationCommand item => [new(item.GuildId, "calendar", 1)],
+
+        AddPlaceCommand item => [new(item.GuildId, "places", 1)],
+        ChangePlaceCommand item => [new(item.GuildId, "places", 1)],
+        RemovePlaceCommand item => [new(item.GuildId, "places", 1)],
+        AddVisitCommand item => [new(item.GuildId, "places", 1)],
+        ChangeVisitCommand item => [new(item.GuildId, "places", 1)],
+        RemoveVisitCommand item => [new(item.GuildId, "places", 1)],
+        LeaveVisitCommand item => [new(item.GuildId, "places", 1)],
 
         SaveRoleCommand item => [new(item.GuildId, "roles", 1)],
         ResetRoleCommand item => [new(item.GuildId, "roles", 1)],

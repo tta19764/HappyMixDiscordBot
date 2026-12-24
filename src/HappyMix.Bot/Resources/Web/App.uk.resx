@@ -3331,6 +3331,7 @@
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 грудня 1948 року ООН ухвалила Загальну декларацію прав людини.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Календар</value></data>
   <data name="App_Help_Calendar" xml:space="preserve"><value>Свята з коротким поясненням, дні народження учасників і хто коли у відпустці.</value></data>
+  <data name="App_Help_Places" xml:space="preserve"><value>Місця, де ви були, на мапі: зірки, відгуки, ціни та хто там був.</value></data>
   <data name="App_Calendar_Lead" xml:space="preserve"><value>Свята, дні народження та відпустки на сервері.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Місяць</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Свята</value></data>
@@ -3741,4 +3742,67 @@
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Вибрати, що показувати</value></data>
 <data name="App_Mobile_PushVotes" xml:space="preserve"><value>Голосування</value></data>
 <data name="App_Mobile_PushOther" xml:space="preserve"><value>Інше</value></data>
+  <data name="App_Places_Title" xml:space="preserve"><value>Місця</value></data>
+  <data name="App_Places_Lead" xml:space="preserve"><value>Де ми були і як там. Це бачать усі на сервері.</value></data>
+  <data name="App_Places_Map" xml:space="preserve"><value>Мапа місць</value></data>
+  <data name="App_Places_Add" xml:space="preserve"><value>Додати місце</value></data>
+  <data name="App_Places_Find" xml:space="preserve"><value>Посилання Google Maps, назва або адреса</value></data>
+  <data name="App_Places_FindButton" xml:space="preserve"><value>Знайти</value></data>
+  <data name="App_Places_HereNow" xml:space="preserve"><value>Я зараз тут</value></data>
+  <data name="App_Places_HereHint" xml:space="preserve"><value>Ваше місцезнаходження зчитується один раз, коли ви натискаєте кнопку.</value></data>
+  <data name="App_Places_NoLocation" xml:space="preserve"><value>Не вдалося дізнатися ваше місцезнаходження. Дозвольте це в налаштуваннях або натисніть точку на мапі.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Нічого не знайдено. Натисніть точку на мапі.</value></data>
+  <data name="App_Places_PickPoint" xml:space="preserve"><value>Або натисніть точку на мапі.</value></data>
+  <data name="App_Places_Near" xml:space="preserve"><value>{0} уже є на мапі тут.</value></data>
+  <data name="App_Places_VisitThere" xml:space="preserve"><value>Додати мій візит туди</value></data>
+  <data name="App_Places_Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="App_Places_Kind" xml:space="preserve"><value>Тип</value></data>
+  <data name="App_Places_Price" xml:space="preserve"><value>Ціна</value></data>
+  <data name="App_Places_Price_1" xml:space="preserve"><value>Дешево</value></data>
+  <data name="App_Places_Price_2" xml:space="preserve"><value>Середньо</value></data>
+  <data name="App_Places_Price_3" xml:space="preserve"><value>Дорого</value></data>
+  <data name="App_Places_NoPrice" xml:space="preserve"><value>Не вказано</value></data>
+  <data name="App_Places_Day" xml:space="preserve"><value>Коли</value></data>
+  <data name="App_Places_Stars" xml:space="preserve"><value>Зірки</value></data>
+  <data name="App_Places_StarsOf" xml:space="preserve"><value>{0} з 5 зірок</value></data>
+  <data name="App_Places_Review" xml:space="preserve"><value>Відгук (необов’язково)</value></data>
+  <data name="App_Places_With" xml:space="preserve"><value>Хто ще там був (необов’язково)</value></data>
+  <data name="App_Places_WithPeople" xml:space="preserve"><value>Разом із: {0}</value></data>
+  <data name="App_Places_AddVisit" xml:space="preserve"><value>Я теж тут був / була</value></data>
+  <data name="App_Places_ChangeVisit" xml:space="preserve"><value>Змінити мій візит</value></data>
+  <data name="App_Places_RemoveVisit" xml:space="preserve"><value>Прибрати візит</value></data>
+  <data name="App_Places_ChangePlace" xml:space="preserve"><value>Змінити місце</value></data>
+  <data name="App_Places_RemovePlace" xml:space="preserve"><value>Прибрати місце</value></data>
+  <data name="App_Places_RemoveSure" xml:space="preserve"><value>Візити та відгуки теж буде прибрано. Це не можна скасувати.</value></data>
+  <data name="App_Places_Removed" xml:space="preserve"><value>Прибрано</value></data>
+  <data name="App_Places_Saved" xml:space="preserve"><value>Збережено</value></data>
+  <data name="App_Places_NotThere" xml:space="preserve"><value>Мене там не було</value></data>
+  <data name="App_Places_LeftVisit" xml:space="preserve"><value>Вас більше немає в цьому візиті</value></data>
+  <data name="App_Places_OpenGoogle" xml:space="preserve"><value>Відкрити в Google Maps</value></data>
+  <data name="App_Places_Visits" xml:space="preserve"><value>Візитів: {0}</value></data>
+  <data name="App_Places_NoVisits" xml:space="preserve"><value>Зараз тут немає візитів.</value></data>
+  <data name="App_Places_AllKinds" xml:space="preserve"><value>Усі типи</value></data>
+  <data name="App_Places_AllPrices" xml:space="preserve"><value>Будь-яка ціна</value></data>
+  <data name="App_Places_Everyone" xml:space="preserve"><value>Усіх учасників</value></data>
+  <data name="App_Places_Who" xml:space="preserve"><value>Хто там був</value></data>
+  <data name="App_Places_Search" xml:space="preserve"><value>Знайти місце</value></data>
+  <data name="App_Places_Empty" xml:space="preserve"><value>Місць ще немає</value></data>
+  <data name="App_Places_EmptyBody" xml:space="preserve"><value>Додайте перше: вставте посилання Google Maps або натисніть точку на мапі.</value></data>
+  <data name="App_Places_NothingMatches" xml:space="preserve"><value>Жодне місце не підходить під ці фільтри</value></data>
+  <data name="App_Places_AddedBy" xml:space="preserve"><value>Місце додано: {0}</value></data>
+  <data name="App_Places_ZoomIn" xml:space="preserve"><value>Наблизити</value></data>
+  <data name="App_Places_ZoomOut" xml:space="preserve"><value>Віддалити</value></data>
+  <data name="App_Places_ShowAll" xml:space="preserve"><value>Показати всі місця</value></data>
+  <data name="App_Places_Several" xml:space="preserve"><value>{0} місць поруч</value></data>
+  <data name="App_Places_Actions" xml:space="preserve"><value>Дії: {0}</value></data>
+  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Кав’ярня</value></data>
+  <data name="App_Places_Kind_restaurant" xml:space="preserve"><value>Ресторан</value></data>
+  <data name="App_Places_Kind_bar" xml:space="preserve"><value>Бар</value></data>
+  <data name="App_Places_Kind_fun" xml:space="preserve"><value>Розваги</value></data>
+  <data name="App_Places_Kind_culture" xml:space="preserve"><value>Культура</value></data>
+  <data name="App_Places_Kind_nature" xml:space="preserve"><value>Природа</value></data>
+  <data name="App_Places_Kind_city" xml:space="preserve"><value>Місто</value></data>
+  <data name="App_Places_Kind_shop" xml:space="preserve"><value>Магазин</value></data>
+  <data name="App_Places_Kind_stay" xml:space="preserve"><value>Житло</value></data>
+  <data name="App_Places_Kind_other" xml:space="preserve"><value>Інше</value></data>
 </root>

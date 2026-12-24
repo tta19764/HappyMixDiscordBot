@@ -90,6 +90,7 @@ export const areas = (server: string): Area[] => [
     icon: 'other',
     pages: [
       { label: 'Calendar_Title', icon: 'calendar', href: `${homeHref(server)}/calendar`, help: 'Help_Calendar' },
+      { label: 'Places_Title', icon: 'map', href: `${homeHref(server)}/places`, help: 'Help_Places' },
       { label: 'Parcels_Title', icon: 'parcel', href: `${homeHref(server)}/parcels`, help: 'Help_Parcels' },
     ],
   },

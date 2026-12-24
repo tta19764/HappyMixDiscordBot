@@ -591,6 +591,13 @@ export type FollowedTeam = {
     imageUrl: null | string;
 };
 
+export type FoundPlace = {
+    name: null | string;
+    address: null | string;
+    latitude: number;
+    longitude: number;
+};
+
 export type GameDataCheck = {
     id: string;
     checkedOn: string;
@@ -2217,6 +2224,11 @@ export type NewParcelKey = {
     key: string;
 };
 
+export type NewPlaceInput = {
+    place: PlaceInput;
+    visit: VisitInput;
+};
+
 export type NewRiot = {
     riotId: string;
     region: string;
@@ -2500,6 +2512,38 @@ export type PinnedPage = {
 export type PinnedPageInput = {
     path: string;
     label: string;
+};
+
+export type PlaceAdded = {
+    id: string;
+};
+
+export type PlaceCard = {
+    id: string;
+    name: string;
+    kind: PlaceKind;
+    price: null | number;
+    latitude: number;
+    longitude: number;
+    addedBy: string;
+    stars: null | number;
+    visits: Array<VisitCard>;
+    canChange: boolean;
+    canRemove: boolean;
+};
+
+export type PlaceInput = {
+    name: string;
+    kind: PlaceKind;
+    price: null | number;
+    latitude: number;
+    longitude: number;
+};
+
+export type PlaceKind = 'cafe' | 'restaurant' | 'bar' | 'fun' | 'culture' | 'nature' | 'city' | 'shop' | 'stay' | 'other';
+
+export type PlaceSearch = {
+    text: string;
 };
 
 export type PlanBoard = {
@@ -3398,6 +3442,22 @@ export type ValueDay = {
     total: number;
     cs2: number;
     dota2: number;
+};
+
+export type VisitCard = {
+    id: string;
+    userId: string;
+    day: string;
+    stars: number;
+    text: null | string;
+    with: Array<string>;
+};
+
+export type VisitInput = {
+    day: string;
+    stars: number;
+    text: null | string;
+    with: null | Array<string>;
 };
 
 export type VoiceCheck = {
@@ -10836,6 +10896,315 @@ export type TestParcelMessageErrors = {
 export type TestParcelMessageError = TestParcelMessageErrors[keyof TestParcelMessageErrors];
 
 export type TestParcelMessageResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetPlacesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places';
+};
+
+export type GetPlacesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPlacesError = GetPlacesErrors[keyof GetPlacesErrors];
+
+export type GetPlacesResponses = {
+    /**
+     * OK
+     */
+    200: Array<PlaceCard>;
+};
+
+export type GetPlacesResponse = GetPlacesResponses[keyof GetPlacesResponses];
+
+export type AddPlaceData = {
+    body: NewPlaceInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places';
+};
+
+export type AddPlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddPlaceError = AddPlaceErrors[keyof AddPlaceErrors];
+
+export type AddPlaceResponses = {
+    /**
+     * OK
+     */
+    200: PlaceAdded;
+};
+
+export type AddPlaceResponse = AddPlaceResponses[keyof AddPlaceResponses];
+
+export type FindPlacesData = {
+    body: PlaceSearch;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/find';
+};
+
+export type FindPlacesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type FindPlacesError = FindPlacesErrors[keyof FindPlacesErrors];
+
+export type FindPlacesResponses = {
+    /**
+     * OK
+     */
+    200: Array<FoundPlace>;
+};
+
+export type FindPlacesResponse = FindPlacesResponses[keyof FindPlacesResponses];
+
+export type RemovePlaceData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}';
+};
+
+export type RemovePlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemovePlaceError = RemovePlaceErrors[keyof RemovePlaceErrors];
+
+export type RemovePlaceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SavePlaceData = {
+    body: PlaceInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}';
+};
+
+export type SavePlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePlaceError = SavePlaceErrors[keyof SavePlaceErrors];
+
+export type SavePlaceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AddVisitData = {
+    body: VisitInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}/visits';
+};
+
+export type AddVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddVisitError = AddVisitErrors[keyof AddVisitErrors];
+
+export type AddVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveVisitData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}';
+};
+
+export type RemoveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveVisitError = RemoveVisitErrors[keyof RemoveVisitErrors];
+
+export type RemoveVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveVisitData = {
+    body: VisitInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}';
+};
+
+export type SaveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveVisitError = SaveVisitErrors[keyof SaveVisitErrors];
+
+export type SaveVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type LeaveVisitData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}/me';
+};
+
+export type LeaveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type LeaveVisitError = LeaveVisitErrors[keyof LeaveVisitErrors];
+
+export type LeaveVisitResponses = {
     /**
      * No Content
      */

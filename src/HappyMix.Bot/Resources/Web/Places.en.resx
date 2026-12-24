@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Places_NoName" xml:space="preserve"><value>Type a name for the place.</value></data>
+  <data name="Places_BadPoint" xml:space="preserve"><value>That spot isn’t on the map. Choose it again.</value></data>
+  <data name="Places_BadVisit" xml:space="preserve"><value>Check the visit: 1 to 5 stars, and the day can’t be in the future.</value></data>
+  <data name="Places_TooMany" xml:space="preserve"><value>There are too many already.</value></data>
+  <data name="Places_Gone" xml:space="preserve"><value>It isn’t on the map any more.</value></data>
+  <data name="Places_NotYours" xml:space="preserve"><value>Only the person who added it can do that.</value></data>
+  <data name="Places_OthersBeen" xml:space="preserve"><value>Others have visits there, so only an administrator can remove the place.</value></data>
+  <data name="Places_NoAnswer" xml:space="preserve"><value>The search didn’t answer. Try again, or press the spot on the map.</value></data>
+</root>

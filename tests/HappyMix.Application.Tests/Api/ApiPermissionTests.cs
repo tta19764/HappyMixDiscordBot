@@ -25,7 +25,7 @@ public sealed class ApiPermissionTests
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -96,6 +96,14 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, "calendar/vacations", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Put, "calendar/vacations/00000000-0000-0000-0000-000000000001", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Delete, "calendar/vacations/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "places/find", new { text = "https://example.com" }, false),
+        (HttpMethod.Post, "places", new { place = new { name = "x", kind = "cafe", latitude = 99.0, longitude = 0.0 }, visit = new { day = "2026-12-20", stars = 0 } }, false),
+        (HttpMethod.Put, "places/00000000-0000-0000-0000-000000000001", new { name = "x", kind = "cafe", latitude = 99.0, longitude = 0.0 }, false),
+        (HttpMethod.Delete, "places/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "places/00000000-0000-0000-0000-000000000001/visits", new { day = "2026-12-20", stars = 0 }, false),
+        (HttpMethod.Put, "places/visits/00000000-0000-0000-0000-000000000001", new { day = "2026-12-20", stars = 0 }, false),
+        (HttpMethod.Delete, "places/visits/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Delete, "places/visits/00000000-0000-0000-0000-000000000001/me", null, false),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
         (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
         (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),
