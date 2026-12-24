@@ -4,6 +4,10 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## Unreleased
+
+- The workflow "Android app" signs the APK with the app's own key once `tools/new-app-key.ps1` has made one (secrets `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`), and gives every build a higher version code, so Android takes it as an update.
+
 ## v0.3.7 Android app, first part
 
 - `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes.

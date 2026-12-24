@@ -23,8 +23,12 @@ and CI's `mobile` job doesn't build it.
 ## APK
 
 The workflow "Android app" builds one as the artifact `happymix-android`, with the repository variable `HAPPYMIX_SITE`
-as the site. It is signed with Expo's public test key. Make a key of your own before giving the app to members: Android
-installs updates only when they are signed with the same key, and anyone can sign with the test one.
+as the site. It is signed with the app's own key, or with Expo's public test key while there is none; the run's summary
+says which. Never give an APK with the test key to members: anyone can sign with it.
+
+`tools/new-app-key.ps1` makes the key once, saves it as the secrets `ANDROID_KEYSTORE` and `ANDROID_KEYSTORE_PASSWORD`, and
+leaves a copy in the folder `HappyMix app key` of your user. Back that folder up: Android installs updates only when they
+are signed with the same key. A phone that has the app with the test key must uninstall it first.
 
 ## Notifications
 
