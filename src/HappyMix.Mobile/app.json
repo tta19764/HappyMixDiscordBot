@@ -32,6 +32,7 @@
       "expo-secure-store",
       "expo-localization",
       "expo-web-browser",
+      ["expo-image-picker", { "cameraPermission": false, "microphonePermission": false }],
       ["expo-notifications", { "icon": "./assets/notification.png", "color": "#72ddb4" }],
       [
         "expo-splash-screen",

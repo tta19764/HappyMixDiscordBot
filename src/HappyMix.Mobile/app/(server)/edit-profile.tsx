@@ -6,11 +6,16 @@ import {
   type BackgroundsPage,
   type MemberCard,
   type MemberCardChoices,
+  type MemberCardPlace,
+  type MemberCardRules,
   removeMyCardPicture,
   saveMyCard,
 } from '@/api/generated';
-import { asSeen, cardColors, has, maxAbout, partIcons, parts, plain, sceneSrc } from '@/people/card';
+import { frames } from '@/components/crop';
+import { asSeen, cardColors, cardPicture, has, maxAbout, partIcons, parts, plain, sceneSrc } from '@/people/card';
 import { useChange } from '../../src/changes';
+import { type LocalPicture, middle, pickPicture, sendFile } from '../../src/files';
+import { PictureMover } from '../../src/PictureMover';
 import { Covering, colorValue, MiniCard } from '../../src/profile/CardHead';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
@@ -23,9 +28,10 @@ import {
   Screen,
   Section,
   Segments,
-  SiteButton,
   Toggle,
   Txt,
+  useSource,
+  useToast,
 } from '../../src/ui';
 
 /** What one's own mini profile shows, with the result above the choices. */
@@ -34,13 +40,14 @@ export default function EditProfile() {
   const { server, session, queries } = useServer();
   const query = useQuery(queries.card(session.userId));
   const [choices, setChoices] = useState<MemberCardChoices>();
-  const [withoutPicture, setWithoutPicture] = useState(false);
+  const [chosen, setChosen] = useState<LocalPicture | 'removed'>();
   const now = choices ?? query.data?.mine ?? plain;
   const save = useChange({
     parts: [['cards']],
     send: async () => {
       const path = { guildId: server.id };
-      if (withoutPicture) await removeMyCardPicture({ path, throwOnError: true });
+      if (chosen === 'removed') await removeMyCardPicture({ path, throwOnError: true });
+      else if (chosen) await sendFile(`/api/v1/servers/${server.id}/card/picture`, chosen);
       if (choices) await saveMyCard({ path, body: now, throwOnError: true });
     },
     done: () => t('Card_Saved'),
@@ -49,12 +56,7 @@ export default function EditProfile() {
   return (
     <Screen
       footer={
-        <Button
-          kind="primary"
-          busy={save.isPending}
-          disabled={!choices && !withoutPicture}
-          onPress={() => save.mutate()}
-        >
+        <Button kind="primary" busy={save.isPending} disabled={!choices && !chosen} onPress={() => save.mutate()}>
           {t('Plan_Save')}
         </Button>
       }
@@ -63,15 +65,7 @@ export default function EditProfile() {
       <Txt size="title">{t('Card_Mine')}</Txt>
       <Txt tone="muted">{t('Card_Lead')}</Txt>
       <Loaded query={query}>
-        {(card) => (
-          <Choices
-            card={card}
-            now={now}
-            onChange={setChoices}
-            withoutPicture={withoutPicture}
-            onPicture={setWithoutPicture}
-          />
-        )}
+        {(card) => <Choices card={card} now={now} onChange={setChoices} chosen={chosen} onPicture={setChosen} />}
       </Loaded>
     </Screen>
   );
@@ -81,20 +75,21 @@ function Choices({
   card,
   now,
   onChange,
-  withoutPicture,
+  chosen,
   onPicture,
 }: {
   card: MemberCard;
   now: MemberCardChoices;
   onChange: (choices: MemberCardChoices) => void;
-  withoutPicture: boolean;
-  onPicture: (without: boolean) => void;
+  chosen: LocalPicture | 'removed' | undefined;
+  onPicture: (chosen: LocalPicture | 'removed' | undefined) => void;
 }) {
   const t = useText();
   const { queries } = useServer();
   const { data: backgrounds } = useQuery(queries.backgrounds);
   const about = now.about ?? '';
-  const seen = { ...asSeen(card, now), ...(withoutPicture && { pictureAt: null }) };
+  // A picture that isn't sent yet shows in its own frame below.
+  const seen = { ...asSeen(card, now), ...(chosen && { pictureAt: null }) };
   const banner = card.rules?.discordBanner;
   return (
     <>
@@ -118,14 +113,14 @@ function Choices({
         />
       )}
       {card.rules && !seen.banner && !seen.scene && (
-        <Section title={t('Set_Background')}>
-          {card.pictureAt && (
-            <Button icon={withoutPicture ? 'refresh' : 'close'} onPress={() => onPicture(!withoutPicture)}>
-              {t(withoutPicture ? 'Set_Keep' : 'Watch_Remove')}
-            </Button>
-          )}
-          <SiteButton path="me">{t(card.pictureAt ? 'Set_Another' : 'Set_Choose')}</SiteButton>
-        </Section>
+        <Background
+          card={card}
+          rules={card.rules}
+          chosen={chosen}
+          place={now.place ?? null}
+          onPicture={onPicture}
+          onPlace={(place) => onChange({ ...now, place })}
+        />
       )}
       <Section title={t('Card_Where')}>
         <Segments
@@ -179,6 +174,68 @@ function Choices({
         ))}
       </Section>
     </>
+  );
+}
+
+/** One's own picture or GIF and the part of it that shows. */
+function Background({
+  card,
+  rules,
+  chosen,
+  place,
+  onPicture,
+  onPlace,
+}: {
+  card: MemberCard;
+  rules: MemberCardRules;
+  chosen: LocalPicture | 'removed' | undefined;
+  place: MemberCardPlace | null;
+  onPicture: (chosen: LocalPicture | 'removed' | undefined) => void;
+  onPlace: (place: MemberCardPlace | null) => void;
+}) {
+  const t = useText();
+  const toast = useToast();
+  const { server } = useServer();
+  const saved = useSource(card.pictureAt && cardPicture(server.id, { ...card, banner: null, scene: null })?.src);
+  const source = chosen ? (chosen === 'removed' ? undefined : { uri: chosen.uri }) : saved;
+  const pick = async () => {
+    const picked = await pickPicture({ moving: rules.movingPictures, megabytes: rules.megabytes });
+    if (!picked) return;
+    if (typeof picked === 'string') {
+      toast({ text: picked === 'tooLarge' ? t('Card_TooLarge', rules.megabytes) : t('Set_NotPicture'), bad: true });
+      return;
+    }
+    if (picked.stopped) toast({ text: t('Card_StillOnly') });
+    onPicture(picked.picture);
+    onPlace(null);
+  };
+  return (
+    <Section title={t('Set_Background')}>
+      <Txt size="small" tone="subtle">
+        {rules.movingPictures ? t('Card_MovingHint', rules.megabytes) : t('Card_PictureHint')}
+      </Txt>
+      {source && (
+        <PictureMover
+          key={source.uri}
+          source={source}
+          frame={frames.card}
+          at={place ?? middle}
+          onChange={({ x, y, zoom }) => onPlace({ x, y, zoom })}
+        />
+      )}
+      <Button icon="up" onPress={() => void pick()}>
+        {t(source ? 'Set_Another' : 'Set_Choose')}
+      </Button>
+      {chosen && card.pictureAt ? (
+        <Button onPress={() => onPicture(undefined)}>{t('Set_Keep')}</Button>
+      ) : (
+        source && (
+          <Button kind="danger" onPress={() => onPicture(card.pictureAt ? 'removed' : undefined)}>
+            {t('Watch_Remove')}
+          </Button>
+        )
+      )}
+    </Section>
   );
 }
 

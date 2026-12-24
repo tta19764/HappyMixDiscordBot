@@ -286,6 +286,63 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getLeaderboard({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    myGameAccounts: queryOptions({
+      queryKey: [...key, 'my-games', 'accounts'],
+      queryFn: async () => (await api.getMyGameAccounts({ path, throwOnError: true })).data,
+    }),
+    myStats: queryOptions({
+      queryKey: [...key, 'my-games', 'stats'],
+      queryFn: async () => (await api.getMyStats({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    groupStats: (groupId: string) =>
+      queryOptions({
+        queryKey: [...key, 'groups', groupId, 'stats'],
+        queryFn: async () => (await api.getGroupStats({ path: { ...path, groupId }, throwOnError: true })).data,
+        staleTime: 300 * seconds,
+      }),
+    myAccounts: queryOptions({
+      queryKey: [...key, 'my-accounts', 'list'],
+      queryFn: async () => (await api.getMyAccounts({ path, throwOnError: true })).data,
+    }),
+    unlinkPreview: (accountId: string) =>
+      queryOptions({
+        queryKey: [...key, 'my-accounts', 'unlink', accountId],
+        queryFn: async () => (await api.previewUnlink({ path: { ...path, accountId }, throwOnError: true })).data,
+        retry: false,
+      }),
+    esportsStages: (game: string) =>
+      queryOptions({
+        queryKey: [...key, 'esports', game, 'stages'],
+        queryFn: async () => (await api.getEsportsStages({ path: { ...path, game }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    penalties: queryOptions({
+      queryKey: [...key, 'coins', 'penalties'],
+      queryFn: async () => (await api.getPenalties({ path, throwOnError: true })).data,
+    }),
+    inventoryQueue: (mine: boolean) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'queue', mine],
+        queryFn: async () => (await api.getInventoryQueue({ path, query: { mine }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
+      }),
+    marketItems: ({ q, tags, ...choice }: ItemChoice) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'inventory', 'market', { ...choice, q, tags }],
+        queryFn: async ({ pageParam: page }) =>
+          (
+            await api.getMarketItems({
+              path,
+              query: { ...choice, search: q, tags: tags?.split(','), page },
+              throwOnError: true,
+            })
+          ).data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        staleTime: 60 * seconds,
+      }),
     myActivity: (days?: number) =>
       queryOptions({
         queryKey: [...key, 'my-activity', days ?? 'all'],

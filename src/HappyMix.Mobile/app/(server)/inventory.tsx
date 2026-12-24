@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
 import {
   type InventoryCurrency,
+  type InventoryGame,
   type InventorySummary,
   type ItemAlert,
   type ItemAlerts,
@@ -33,6 +34,8 @@ import {
 } from '@/inventory/filter';
 import { useChange } from '../../src/changes';
 import { noon, symbols } from '../../src/format';
+import { Checks } from '../../src/inventory/Checks';
+import { TradeButtons, TradeLinks } from '../../src/inventory/Trade';
 import { Select } from '../../src/pickers';
 import { ItemPicture, visit } from '../../src/pictures';
 import type { ChangeChoice } from '../../src/queries';
@@ -55,7 +58,6 @@ import {
   Section,
   Segments,
   Sheet,
-  SiteButton,
   Toggle,
   Txt,
 } from '../../src/ui';
@@ -69,6 +71,7 @@ const tabs = {
   changes: 'Inv_Changes',
   alerts: 'Inv_Alerts',
   board: 'Inv_Board',
+  accounts: 'Inv_Checks',
 } as const;
 type Tab = keyof typeof tabs;
 const inventoryParts = [['inventory'], ['home'], ['notices']];
@@ -88,7 +91,7 @@ function Inventory({ asked }: { asked: string | undefined }) {
   const member = asked === session.userId ? undefined : asked;
   const [tab, setTab] = useState<Tab>(first && first in tabs ? (first as Tab) : 'overview');
   const inventory = useQuery(queries.inventory(member));
-  const shown = (Object.keys(tabs) as Tab[]).filter((key) => !member || (key !== 'alerts' && key !== 'board'));
+  const shown = (Object.keys(tabs) as Tab[]).filter((key) => !member || !['alerts', 'board', 'accounts'].includes(key));
   return (
     <Screen onRefresh={inventory.refetch}>
       <BackButton to="/more" />
@@ -104,8 +107,14 @@ function Inventory({ asked }: { asked: string | undefined }) {
             summary.accounts.length === 0 ? (
               <>
                 <Empty title={t('Inv_NoSteam')} body={summary.isMine ? t('Inv_NoSteamBody') : undefined} />
-                {summary.isMine && <SiteButton path="my-games/accounts">{t('Mg_LinkSteam')}</SiteButton>}
+                {summary.isMine && (
+                  <Button icon="links" onPress={() => router.push('/accounts')}>
+                    {t('Mg_LinkSteam')}
+                  </Button>
+                )}
               </>
+            ) : tab === 'accounts' ? (
+              <Checks accounts={summary.accounts} />
             ) : tab === 'changes' ? (
               <Changes member={member} />
             ) : tab === 'overview' ? (
@@ -157,7 +166,6 @@ function Overview({
     parts: [['inventory'], ['home']],
     send: (value) => saveCurrency({ path: { guildId: server.id }, body: { currency: value }, throwOnError: true }),
   });
-  const trades = member ? summary.accounts.filter(({ tradeUrl }) => tradeUrl) : [];
   return (
     <>
       <Card style={{ gap: 12 }}>
@@ -188,11 +196,7 @@ function Overview({
           options={currencies.map((value) => ({ value, label: `${symbols[value]} ${value.toUpperCase()}` }))}
         />
       </Card>
-      {trades.map(({ id, name, tradeUrl }) => (
-        <Button key={id} kind="primary" icon="external" onPress={() => tradeUrl && visit(tradeUrl)}>
-          {trades.length > 1 ? t('Inv_TradeWith', name) : t('Inv_Trade')}
-        </Button>
-      ))}
+      {member && <TradeButtons accounts={summary.accounts} />}
       {games.map((game) => (
         <Pressable key={game} accessibilityRole="button" onPress={() => open(game)}>
           <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -233,7 +237,7 @@ function Overview({
           <Section title={t('Inv_Who')}>
             <ShareToggle shares={summary.sharesValue} />
           </Section>
-          <SiteButton path="inventory/accounts">{t('Inv_Checks')}</SiteButton>
+          <TradeLinks accounts={summary.accounts} shares={summary.sharesValue} />
         </>
       )}
     </>
@@ -356,6 +360,7 @@ function ItemRow({ item, note, children }: { item: SteamItem; note: string; chil
   );
 }
 
+const marketOrders = ['value', 'cheap', 'name'] as const;
 const periods = ['1', '7', '30'] as const;
 
 /** Which items became more or less expensive, and by how much. */
@@ -476,15 +481,55 @@ function ChangeRow({ change, currency, dated }: { change: ItemChange; currency: 
   );
 }
 
-function Items({ member, game }: { member: string | undefined; game: 'cs2' | 'dota2' | undefined }) {
+/** For an item nobody here has. */
+function ByName({ onPick }: { onPick: (item: AlertFor) => void }) {
+  const t = useText();
+  const [game, setGame] = useState<InventoryGame>('cs2');
+  const [name, setName] = useState('');
+  const marketName = name.trim();
+  return (
+    <Section title={t('Inv_ByName')}>
+      <Txt size="small" tone="muted">
+        {t('Inv_ByNameHint')}
+      </Txt>
+      <Segments value={game} onChange={setGame} options={games.map((value) => ({ value, label: gameNames[value] }))} />
+      <Input
+        label={t('Inv_MarketName')}
+        value={name}
+        onChangeText={setName}
+        maxLength={200}
+        placeholder="AK-47 | Redline (Field-Tested)"
+      />
+      <Button
+        icon="bell"
+        disabled={!marketName}
+        onPress={() => onPick({ game, marketName, name: marketName, imageUrl: null, price: null })}
+      >
+        {t('Inv_SetPrice')}
+      </Button>
+    </Section>
+  );
+}
+
+/** Someone's items, or everything that is known on the market, to choose one for an alert. */
+function Items({
+  member,
+  game: only,
+  market,
+}: {
+  member: string | undefined;
+  game: InventoryGame | undefined;
+  market?: boolean;
+}) {
   const t = useText();
   const { queries, format } = useServer();
-  const [choice, setChoice] = useState<ItemChoice>({ game });
+  const [choice, setChoice] = useState<ItemChoice>({ game: only });
+  const game = choice.game;
   const [text, setText] = useState('');
   const [alert, setAlert] = useState<AlertFor>();
   const q = useDebounced(text.trim()) || undefined;
   const wanted = { ...choice, q };
-  const query = useInfiniteQuery(queries.inventoryItems(member, wanted));
+  const query = useInfiniteQuery(market ? queries.marketItems(wanted) : queries.inventoryItems(member, wanted));
   const [first] = query.data?.pages ?? [];
   const items = query.data?.pages.flatMap((page) => page.items) ?? [];
   const currency = first?.money.shown ?? 'usd';
@@ -499,7 +544,20 @@ function Items({ member, game }: { member: string | undefined; game: 'cs2' | 'do
       .join(' · ');
   return (
     <>
-      {game === 'cs2' && (
+      {market && (
+        <Segments
+          value={game ?? 'all'}
+          onChange={(next) =>
+            // Steam's tags belong to a game, so another one starts anew.
+            setChoice({ sort: choice.sort, game: next === 'all' ? undefined : next })
+          }
+          options={[
+            { value: 'all' as const, label: t('Inv_All') },
+            ...games.map((value) => ({ value, label: gameNames[value] })),
+          ]}
+        />
+      )}
+      {game === 'cs2' && !market && (
         <Segments
           value={choice.prices ?? 'steam'}
           onChange={(prices) => setChoice({ ...choice, prices: prices === 'steam' ? undefined : prices })}
@@ -515,14 +573,19 @@ function Items({ member, game }: { member: string | undefined; game: 'cs2' | 'do
           label={t('Mg_Sort')}
           value={choice.sort ?? 'value'}
           onChange={(sort) => setChoice({ ...choice, sort: sort === 'value' ? undefined : sort })}
-          options={orders.map((value) => ({ value, label: t(`Inv_Sort_${value}`) }))}
+          options={(market ? marketOrders : orders).map((value) => ({
+            value,
+            label: t(market && value === 'value' ? 'Inv_Sort_price' : `Inv_Sort_${value}`),
+          }))}
         />
-        <Select
-          label={t('Ev_Show')}
-          value={choice.show ?? 'all'}
-          onChange={(show) => setChoice({ ...choice, show: show === 'all' ? undefined : show })}
-          options={states.map((value) => ({ value, label: t(`Inv_Show_${value}`) }))}
-        />
+        {!market && (
+          <Select
+            label={t('Ev_Show')}
+            value={choice.show ?? 'all'}
+            onChange={(show) => setChoice({ ...choice, show: show === 'all' ? undefined : show })}
+            options={states.map((value) => ({ value, label: t(`Inv_Show_${value}`) }))}
+          />
+        )}
         {game &&
           first?.facets
             .filter(({ category }) => mainFilters[game].includes(category))
@@ -549,8 +612,8 @@ function Items({ member, game }: { member: string | undefined; game: 'cs2' | 'do
         {() =>
           items.length === 0 ? (
             <Empty
-              title={t(isNarrowed(wanted) ? 'Inv_NoMatch' : 'Inv_ItemsEmpty')}
-              body={isNarrowed(wanted) ? undefined : t('Inv_ItemsEmptyBody')}
+              title={t(isNarrowed(wanted) ? 'Inv_NoMatch' : market ? 'Inv_PickEmpty' : 'Inv_ItemsEmpty')}
+              body={isNarrowed(wanted) ? undefined : t(market ? 'Inv_PickEmptyBody' : 'Inv_ItemsEmptyBody')}
             />
           ) : (
             <>
@@ -559,7 +622,7 @@ function Items({ member, game }: { member: string | undefined; game: 'cs2' | 'do
                   {t('Inv_CsFloatMissing')}
                 </Txt>
               )}
-              {first && (
+              {first && !market && (
                 <Txt size="small" tone="muted">
                   {summary(first)}
                 </Txt>
@@ -744,7 +807,10 @@ function AlertList({ data }: { data: ItemAlerts }) {
           </View>
         </Card>
       ))}
-      <SiteButton path="inventory/alerts">{t('Inv_AddAlert')}</SiteButton>
+      <Txt size="heading">{t('Inv_AddAlert')}</Txt>
+      <Txt tone="muted">{data.alerts.length >= data.limit ? t('Inv_AlertsFull') : t('Inv_AddAlertLead')}</Txt>
+      <Items market member={undefined} game={undefined} />
+      <ByName onPick={setEditing} />
       {editing && (
         <AlertSheet key={editing.marketName} item={editing} money={data.money} close={() => setEditing(undefined)} />
       )}

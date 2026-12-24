@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -11,6 +12,7 @@ import {
 } from '@/api/generated';
 import { byDay, record, share, wouldPay } from '@/esports/series';
 import { useChange } from '../../src/changes';
+import { Stages } from '../../src/esports/Stages';
 import { noon } from '../../src/format';
 import { Choice } from '../../src/pickers';
 import { useServer, useText } from '../../src/server';
@@ -28,25 +30,27 @@ import {
   Section,
   Segments,
   Sheet,
-  SiteButton,
   Txt,
 } from '../../src/ui';
 
 type Game = 'cs2' | 'dota-2';
-type Tab = 'week' | 'teams';
+type Tab = 'week' | 'playoffs' | 'teams';
 
 /** The followed teams of one game: this week, and each team's results. */
 export default function Esports() {
   const t = useText();
   const { queries } = useServer();
-  const [game, setGame] = useState<Game>('cs2');
-  const [tab, setTab] = useState<Tab>('week');
+  const { game: first, tab: asked } = useLocalSearchParams<{ game?: string; tab?: string }>();
+  const [game, setGame] = useState<Game>(first === 'dota-2' ? first : 'cs2');
+  const [tab, setTab] = useState<Tab>(asked === 'playoffs' || asked === 'teams' ? asked : 'week');
   const [team, setTeam] = useState<number>();
   const [betting, setBetting] = useState<EsportsSeries>();
   const week = useQuery({ ...queries.esportsWeek(game), enabled: tab === 'week' });
   const teams = useQuery({ ...queries.esportsTeams(game, team), enabled: tab === 'teams' });
+  const playoffs = useQuery({ ...queries.esportsStages(game), enabled: tab === 'playoffs' });
+  const shown = { week, teams, playoffs }[tab];
   return (
-    <Screen onRefresh={tab === 'week' ? week.refetch : teams.refetch}>
+    <Screen onRefresh={shown.refetch}>
       <BackButton to="/more" />
       <Txt size="title">{t('Esports_Title')}</Txt>
       <Segments
@@ -65,21 +69,23 @@ export default function Esports() {
         onChange={setTab}
         options={[
           { value: 'week', label: t('Es_Week') },
+          { value: 'playoffs', label: t('Es_Playoffs') },
           { value: 'teams', label: t('Es_Teams') },
         ]}
       />
       {tab === 'week' ? (
         <Loaded query={week}>{(data) => <Week key={game} week={data} onBet={setBetting} />}</Loaded>
+      ) : tab === 'playoffs' ? (
+        <Loaded query={playoffs}>{(data) => <Stages key={game} page={data} onBet={setBetting} />}</Loaded>
       ) : (
         <Loaded query={teams}>{(data) => <Teams data={data} choose={setTeam} onBet={setBetting} />}</Loaded>
       )}
-      <SiteButton path={`esports/${game}/playoffs`}>{t('Es_Playoffs')}</SiteButton>
       {betting && (
         <BetSheet
           key={betting.id}
           game={game}
           series={betting}
-          balance={(tab === 'week' ? week : teams).data?.balance ?? 0}
+          balance={shown.data?.balance ?? 0}
           close={() => setBetting(undefined)}
         />
       )}

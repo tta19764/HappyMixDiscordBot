@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import {
-  appealPenalty,
   type BetState,
   type CoinLine,
   type CoinPeriod,
@@ -14,7 +13,9 @@ import {
   stopRental,
 } from '@/api/generated';
 import { icons, kinds } from '@/coins/kinds';
+import { AppealBadge, useAppeal } from '../../src/appeal';
 import { useChange } from '../../src/changes';
+import { Penalties } from '../../src/Penalties';
 import { useServer, useText } from '../../src/server';
 import type { TextKey } from '../../src/text';
 import { useColors } from '../../src/theme';
@@ -38,7 +39,13 @@ import {
   Txt,
 } from '../../src/ui';
 
-const tabs = { mine: 'Coin_Tab_mine', shop: 'Coin_Tab_shop', bets: 'Coin_Tab_bets', board: 'Coin_Tab_board' } as const;
+const tabs = {
+  mine: 'Coin_Tab_mine',
+  shop: 'Coin_Tab_shop',
+  bets: 'Coin_Tab_bets',
+  board: 'Coin_Tab_board',
+  penalties: 'Coin_Tab_penalties',
+} as const;
 type Tab = keyof typeof tabs;
 const parts = [['coins'], ['home', 'yours'], ['navigation']];
 
@@ -60,7 +67,9 @@ export default function Coins() {
               <Segments
                 value={tab}
                 onChange={setTab}
-                options={(Object.keys(tabs) as Tab[]).map((value) => ({ value, label: t(tabs[value]) }))}
+                options={(Object.keys(tabs) as Tab[])
+                  .filter((value) => value !== 'penalties' || server.administrator)
+                  .map((value) => ({ value, label: t(tabs[value]) }))}
               />
               {tab === 'mine' && (
                 <>
@@ -71,6 +80,7 @@ export default function Coins() {
               {tab === 'shop' && <Shop coins={coins} />}
               {tab === 'bets' && <Bets bets={coins.bets} />}
               {tab === 'board' && <Board />}
+              {tab === 'penalties' && server.administrator && <Penalties appealDays={coins.appealDays} />}
             </>
           ) : (
             <Empty title={t('Coin_Off')} body={t(server.administrator ? 'Coin_OffAdmin' : 'Coin_OffBody')} />
@@ -150,15 +160,9 @@ const step = 25;
 function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number }) {
   const t = useText();
   const colors = useColors();
-  const { server, person, format } = useServer();
+  const { person, format } = useServer();
   const [shown, setShown] = useState(step);
-  const [asked, setAsked] = useState<CoinLine>();
-  const appeal = useChange<CoinLine>({
-    send: ({ id }) => appealPenalty({ path: { guildId: server.id }, body: { entryId: id }, throwOnError: true }),
-    done: () => t('Coin_Appealed'),
-    after: () => setAsked(undefined),
-    parts: [...parts, ['plan', 'votes']],
-  });
+  const appeal = useAppeal(appealDays);
   if (lines.length === 0) return <Empty title={t('Coin_NoHistory')} body={t('Coin_NoHistoryBody')} />;
   const about = (line: CoinLine) =>
     line.kind === 'look' && line.note
@@ -187,33 +191,15 @@ function History({ lines, appealDays }: { lines: CoinLine[]; appealDays: number 
               </Txt>
             </View>
             {line.appeal === 'possible' ? (
-              <Button onPress={() => setAsked(line)}>{t('Coin_Appeal')}</Button>
+              <Button onPress={() => appeal.ask(line)}>{t('Coin_Appeal')}</Button>
             ) : (
-              line.appeal && (
-                <Badge tone={line.appeal === 'overturned' ? 'good' : line.appeal === 'open' ? 'info' : 'plain'}>
-                  {t(`Coin_Appeal_${line.appeal}`)}
-                </Badge>
-              )
+              <AppealBadge state={line.appeal} />
             )}
           </View>
         ))}
       </Rows>
       {lines.length > shown && <Button onPress={() => setShown(shown + step)}>{t('Mg_More')}</Button>}
-      {asked && (
-        <Confirm
-          open
-          close={() => setAsked(undefined)}
-          title={t('Coin_AppealAsk')}
-          body={[
-            t('Coin_AppealBody'),
-            t('Coin_AppealRisk', t.count('Coins', -asked.amount)),
-            t('Coin_AppealOnce', appealDays),
-          ].join('\n\n')}
-          action={t('Coin_Appeal')}
-          busy={appeal.isPending}
-          onConfirm={() => appeal.mutate(asked)}
-        />
-      )}
+      {appeal.dialog}
     </>
   );
 }

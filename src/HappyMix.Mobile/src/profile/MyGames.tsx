@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { type MyProfile, saveMyStatsSharing } from '@/api/generated';
 import { useChange } from '../changes';
 import { useServer, useText } from '../server';
-import { Badge, Button, Confirm, Picture, Section, SiteButton, Toggle, Txt } from '../ui';
+import { Badge, Button, Confirm, Picture, Section, Toggle, Txt } from '../ui';
 
 /** Game accounts and whether stats are shared. */
 export function MyGames({ mine }: { mine: MyProfile }) {
@@ -54,7 +54,9 @@ export function MyGames({ mine }: { mine: MyProfile }) {
       <Button icon="games" onPress={() => router.push('/my-games')}>
         {t('Games_Title')}
       </Button>
-      <SiteButton path="me/accounts">{t('Prof_Accounts')}</SiteButton>
+      <Button icon="links" onPress={() => router.push('/accounts')}>
+        {t('Prof_Accounts')}
+      </Button>
       <Confirm
         open={asking}
         close={() => setAsking(false)}

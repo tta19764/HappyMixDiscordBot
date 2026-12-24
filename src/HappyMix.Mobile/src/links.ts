@@ -27,17 +27,21 @@ const areas: Record<string, Href> = {
   profile: '/me',
 };
 
-/** Parts of the app's areas that only the site has. */
-const onSite = ['penalties', 'playoffs', 'accounts', 'links', 'stats'];
 /** Parts of an area that open at once. */
 const tabs: Record<string, string[]> = {
-  coins: ['shop', 'bets', 'board'],
+  coins: ['shop', 'bets', 'board', 'penalties'],
   news: ['games'],
-  'my-games': ['play'],
+  'my-games': ['play', 'stats'],
   clips: ['favorites', 'mine', 'my-favorites'],
   me: ['watchlist'],
-  inventory: ['items', 'cs2', 'dota2', 'changes', 'alerts', 'board'],
+  inventory: ['items', 'cs2', 'dota2', 'changes', 'alerts', 'board', 'accounts'],
 };
+const groupTabs = ['plan', 'members', 'games', 'stats', 'watchlist'];
+
+const esports = (game: string, tab = ''): Href => ({
+  pathname: '/esports',
+  params: { game, ...(['playoffs', 'teams'].includes(tab) && { tab }) },
+});
 
 /** Where a notice of the site leads in the app: /events/{server}/{event}, /app/servers/{server}/parcels and so on. */
 export function readLink(url: string): Target {
@@ -51,14 +55,25 @@ export function readLink(url: string): Target {
   if (!area || !serverId || !/^\d+$/.test(serverId)) return { serverId: null, screen: null };
   if (area === 'events' && id)
     return { serverId, screen: { pathname: '/event/[id]', params: date ? { id, date } : { id } } };
-  if (area === 'groups' && id) return { serverId, screen: { pathname: '/group/[id]', params: { id } } };
   // Older links name the part after the #.
   const tab = search.get('tab') ?? (tabs[area]?.includes(hash) ? hash : parts.at(-1)) ?? '';
+  if (area === 'groups' && id) {
+    if (tab === 'settings') return { serverId, screen: { pathname: '/group-settings', params: { id } } };
+    const part = tab === 'notifications' ? 'messages' : groupTabs.includes(tab) ? tab : undefined;
+    return { serverId, screen: { pathname: '/group/[id]', params: part ? { id, tab: part } : { id } } };
+  }
+  // Someone approves a link between accounts in the other account's browser.
+  if (parts.includes('approve')) return { serverId, screen: null };
+  if ((area === 'me' && tab === 'accounts') || tab === 'links')
+    return { serverId, screen: { pathname: '/accounts', params: { tab: 'discord' } } };
+  if ((area === 'my-games' || area === 'games') && tab === 'accounts') return { serverId, screen: '/accounts' };
+  if (area === 'games' && tab === 'stats')
+    return { serverId, screen: { pathname: '/my-games', params: { tab: 'stats' } } };
+  if (area === 'esports' && id) return { serverId, screen: esports(id, parts.at(-1)) };
   if (area === 'coins' && tab === 'looks') return { serverId, screen: '/looks' };
-  // The watch list has two names, and links between accounts are on the site.
+  // The watch list has two names.
   if (area === 'profile' && tab === 'watch')
     return { serverId, screen: { pathname: '/me', params: { tab: 'watchlist' } } };
-  if (onSite.includes(tab) || parts.includes('accounts')) return { serverId, screen: null };
   const clip = search.get('clip') ?? /^clip-(.+)$/.exec(hash)?.[1];
   if (area === 'clips' && clip)
     return { serverId, screen: { pathname: '/clips', params: { clip: decodeURIComponent(clip) } } };

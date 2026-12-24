@@ -13,24 +13,7 @@ import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { useGroupChange } from './parts';
-
-const numberNames: Record<StatNumber, TextKey> = {
-  kda: 'Stat_kda',
-  killDeath: 'Stat_killDeath',
-  damagePerRound: 'Stat_damagePerRound',
-  headshots: 'Stat_headshots',
-  mvps: 'Stat_mvps',
-  goldPerMinute: 'Stat_goldPerMinute',
-  xpPerMinute: 'Stat_xpPerMinute',
-  netWorth: 'Stat_netWorth',
-  lastHits: 'Stat_lastHits',
-  denies: 'Stat_denies',
-  heroDamage: 'Stat_heroDamage',
-  creepsPerMinute: 'Stat_creepsPerMinute',
-  creeps: 'Stat_creeps',
-  gold: 'Stat_gold',
-  damage: 'Stat_damage',
-};
+import { matchKinds, numberNames, numberText } from './statNames';
 
 /** The name of a number and how it is written. */
 export function useNumbers() {
@@ -38,12 +21,7 @@ export function useNumbers() {
   const { format } = useServer();
   return {
     name: (kind: StatNumber) => t(numberNames[kind]),
-    value: (kind: StatNumber, value: number) => {
-      if (kind === 'headshots') return format.percent(value);
-      if (kind === 'kda' || kind === 'creepsPerMinute' || kind === 'damagePerRound') return format.number(value, 1);
-      if (kind === 'killDeath') return format.number(value, 2);
-      return value >= 10_000 ? `${format.number(value / 1000, 1)}k` : format.number(Math.round(value));
-    },
+    value: (kind: StatNumber, value: number) => numberText(format, kind, value),
   };
 }
 
@@ -70,14 +48,6 @@ export function Pick({ name, url, className }: { name: string; url: string | nul
   );
 }
 
-const kinds: Record<string, TextKey> = {
-  ranked: 'Stat_Ranked',
-  normal: 'Stat_Normal',
-  turbo: 'Stat_Turbo',
-  aram: 'Stat_Aram',
-  arena: 'Stat_Arena',
-};
-
 /** One game together, or one's own without a group; it opens to the scoreboard. */
 export function MatchRow({
   groupId,
@@ -94,7 +64,7 @@ export function MatchRow({
   const t = useText();
   const { person, format } = useServer();
   const ours = match.players.filter((player) => player.userId);
-  const kind = match.kind && kinds[match.kind] ? t(kinds[match.kind] as TextKey) : null;
+  const kind = match.kind && matchKinds[match.kind] ? t(matchKinds[match.kind] as TextKey) : null;
   const mode =
     league || !match.mode ? null : match.mode.replaceAll('_', ' ').replace(/^./, (first) => first.toUpperCase());
   const [title, ...rest] = [match.map, kind, mode].filter(Boolean);

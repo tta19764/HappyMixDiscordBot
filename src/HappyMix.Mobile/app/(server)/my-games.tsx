@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import {
@@ -20,6 +20,7 @@ import { marks, pick, places, type Sort, sorts } from '@/games/list';
 import { gameEntry } from '@/groups/steam';
 import { useChange } from '../../src/changes';
 import { noon } from '../../src/format';
+import { MyStats } from '../../src/games/MyStats';
 import { Choice, Select } from '../../src/pickers';
 import { GamePicture } from '../../src/pictures';
 import { useServer, useText } from '../../src/server';
@@ -39,7 +40,6 @@ import {
   Section,
   Segments,
   Sheet,
-  SiteButton,
   Toggle,
   Txt,
 } from '../../src/ui';
@@ -50,16 +50,17 @@ const markNames = { want: 'Grp_Want', can: 'Grp_Can', wont: 'Grp_Wont' } as cons
 const parts = [['my-games'], ['members'], ['groups'], ['profiles'], ['home']];
 const playParts = [...parts, ['leaderboard'], ['cards']];
 
-/** One's own games: the list with marks, and what one plays. Accounts and stats are on the site. */
+/** One's own games: the list with marks, and what one plays, and one's stats. */
 export default function MyGames() {
   const t = useText();
   const { queries } = useServer();
   const { tab: asked } = useLocalSearchParams<{ tab?: string }>();
-  const [tab, setTab] = useState<'list' | 'play'>(asked === 'play' ? 'play' : 'list');
+  const [tab, setTab] = useState<'list' | 'play' | 'stats'>(asked === 'play' || asked === 'stats' ? asked : 'list');
   const games = useQuery(queries.myGames);
   const play = useQuery({ ...queries.myPlay, enabled: tab === 'play' });
+  const stats = useQuery({ ...queries.myStats, enabled: tab === 'stats' });
   return (
-    <Screen onRefresh={tab === 'play' ? play.refetch : games.refetch}>
+    <Screen onRefresh={{ play, stats, list: games }[tab].refetch}>
       <BackButton to="/more" />
       <Txt size="title">{t('Games_Title')}</Txt>
       <Segments
@@ -68,9 +69,12 @@ export default function MyGames() {
         options={[
           { value: 'list', label: t('Mg_List') },
           { value: 'play', label: t('Mg_Play') },
+          { value: 'stats', label: t('Mg_Stats') },
         ]}
       />
-      {tab === 'play' ? (
+      {tab === 'stats' ? (
+        <MyStats />
+      ) : tab === 'play' ? (
         <Loaded query={play}>
           {(data) => (
             <>
@@ -83,8 +87,9 @@ export default function MyGames() {
       ) : (
         <Loaded query={games}>{(list) => <List list={list} />}</Loaded>
       )}
-      <SiteButton path="my-games/accounts">{t('Mg_Accounts')}</SiteButton>
-      <SiteButton path="my-games/stats">{t('Mg_Stats')}</SiteButton>
+      <Button icon="links" onPress={() => router.push('/accounts')}>
+        {t('Mg_Accounts')}
+      </Button>
     </Screen>
   );
 }
