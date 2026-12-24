@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
 import { Bar, Card } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

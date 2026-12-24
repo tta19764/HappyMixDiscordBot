@@ -8,7 +8,7 @@ import {
   revokeAccountRequest,
   unlinkAccount,
 } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useChange } from '../changes';
 import { useServer, useText } from '../server';
 import { useSettings } from '../session';

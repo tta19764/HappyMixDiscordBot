@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { rightGroups, sameSet, toggled } from '@/admin/roles/model';
 import { type RolePreset, type RoleRow, type RolesPage, removeRolePreset } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useChange } from '../changes';
 import { clear } from '../color';
 import { Blend } from '../looks';

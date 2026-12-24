@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { findAramPlayers, findServerAram, type GroupMatch, type GroupMatchPlayer } from '@/api/generated';
 import { matchKinds, numberNames, numberText } from '@/groups/statNames';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useGroupChange } from '../changes';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';

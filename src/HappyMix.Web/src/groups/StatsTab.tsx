@@ -14,7 +14,7 @@ import { RankPicture, RiotNotice, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';

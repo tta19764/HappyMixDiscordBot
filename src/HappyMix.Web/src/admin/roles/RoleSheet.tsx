@@ -14,7 +14,7 @@ import { Sheet } from '@/components/Sheet';
 import { Button, IconButton } from '@/components/ui';
 import { type Action, ActionMenu, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { RoleChip } from '@/people/RoleChips';
 import { Field, inputClass, More, Segments, useChange } from '@/plan/parts';

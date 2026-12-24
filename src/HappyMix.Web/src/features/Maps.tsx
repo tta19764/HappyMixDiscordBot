@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon';
 import { IconButton } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { inputClass } from '@/plan/parts';
 import { SourceLink } from './Ghosts';

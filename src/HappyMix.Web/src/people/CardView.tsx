@@ -9,12 +9,13 @@ import { rankName } from '@/components/rankName';
 import { Badge } from '@/components/ui';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { titleKeys } from '@/server/boards';
 import { useServer } from '@/shell/ServerContext';
-import { Backdrop, type Background, overPicture } from './Backdrop';
+import { Backdrop, overPicture } from './Backdrop';
+import type { Background } from './card';
 import { has, parts } from './card';
 import { RoleChips } from './RoleChips';
 

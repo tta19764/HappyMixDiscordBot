@@ -3,7 +3,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { PageHead, Tabs } from '@/admin/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { AccountsTab } from './AccountsTab';

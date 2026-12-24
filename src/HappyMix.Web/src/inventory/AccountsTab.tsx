@@ -4,7 +4,7 @@ import type { AccountCheck, InventoryLine, InventorySteamAccount, PriceReason } 
 import { Icon } from '@/components/Icon';
 import { Badge, LinkButton, type Tone } from '@/components/ui';
 import { Block } from '@/groups/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

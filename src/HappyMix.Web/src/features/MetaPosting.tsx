@@ -17,7 +17,7 @@ import { Button } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import { noon, weekdays } from '@/lib/format';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Choice, Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

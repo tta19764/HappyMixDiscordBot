@@ -1,5 +1,5 @@
 import type { StreakCard, StreakInput, StreaksPage, StreakTarget } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export const streakParts = [['streaks']];
 

@@ -1,4 +1,5 @@
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
+import type { ClipSearch } from '@/clips/choice';
 import type { ComboFilter } from '@/features/combos';
 import { setCsrfToken } from './client';
 import * as api from './generated';
@@ -15,8 +16,6 @@ export interface ChangeChoice {
   game?: api.InventoryGame;
   sort: api.ChangeOrder;
 }
-
-export type ClipSearch = Omit<NonNullable<api.GetClipsData['query']>, 'page'>;
 
 export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
 

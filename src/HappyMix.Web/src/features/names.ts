@@ -9,7 +9,7 @@ import type {
   UtilityKind,
 } from '@/api/generated';
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export const metaRanks: Record<MetaRank, TextKey> = {
   all: 'Meta_Rank_All',

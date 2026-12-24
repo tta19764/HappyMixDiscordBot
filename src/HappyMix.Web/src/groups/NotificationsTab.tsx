@@ -10,7 +10,7 @@ import {
   testGroupChannel,
 } from '@/api/generated';
 import { Button, Card } from '@/components/ui';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

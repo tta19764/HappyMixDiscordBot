@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { View } from 'react-native';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
 import { Badge, Button, Loaded, Txt } from '../ui';

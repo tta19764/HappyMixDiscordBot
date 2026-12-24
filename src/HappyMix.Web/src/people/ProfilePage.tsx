@@ -14,7 +14,7 @@ import { Block, Confirm, Toggle } from '@/groups/parts';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { YoursStrip } from '@/home/YoursStrip';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Dressed } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';

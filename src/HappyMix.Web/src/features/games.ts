@@ -1,6 +1,6 @@
 import type { StatsGame } from '@/api/generated';
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export interface GameTab {
   /** Its part of the address; the first tab has none. */

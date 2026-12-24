@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { type ClipItem, deleteClip, markClip } from '@/api/generated';
-import type { ClipSearch } from '@/api/queries';
+import type { ClipSearch } from '@/clips/choice';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { IconButton } from '@/components/ui';

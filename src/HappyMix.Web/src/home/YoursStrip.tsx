@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { availableItems, tileOf, type YoursItem } from './words';

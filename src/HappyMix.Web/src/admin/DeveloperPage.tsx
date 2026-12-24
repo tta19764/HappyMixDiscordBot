@@ -15,7 +15,7 @@ import { GameIcon } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Field, inputClass, Loaded, useChange } from '@/plan/parts';
 import { Settings } from '@/settings/SettingsPage';

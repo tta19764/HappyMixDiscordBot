@@ -17,7 +17,7 @@ import { GamePicture } from '@/games/GamePicture';
 import { ActionMenu, Confirm } from '@/groups/parts';
 import { gameEntry } from '@/groups/steam';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { Avatars, Check, Choice, Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';

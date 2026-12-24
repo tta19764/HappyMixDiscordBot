@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { canFold, ownRoles, whoCan } from '@/admin/roles/model';
 import { dismissRoleAdvice, type RoleAdvice, type RoleRow, type RolesPage, resetRole } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useChange } from '../changes';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';

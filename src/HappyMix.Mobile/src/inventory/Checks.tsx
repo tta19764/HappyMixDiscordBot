@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import type { AccountCheck, InventorySteamAccount, PriceReason } from '@/api/generated';
 import { gameNames } from '@/inventory/filter';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useServer, useText } from '../server';
 import { Badge, Button, Card, Facts, Loaded, Section, Segments, type Tone, Txt } from '../ui';
 

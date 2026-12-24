@@ -3,7 +3,7 @@ import { dismissRoleAdvice, type RoleAdvice, type RoleRow, type RolesPage, reset
 import { Icon } from '@/components/Icon';
 import { Badge, Bar, Button, Card, type Tone } from '@/components/ui';
 import { Block } from '@/groups/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Avatars, Empty, More, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

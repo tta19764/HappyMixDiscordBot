@@ -9,7 +9,7 @@ import { rankName } from '@/components/rankName';
 import { Badge, Card, LinkButton } from '@/components/ui';
 import { GamePicture } from '@/games/GamePicture';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { CardEffect } from '@/looks/Dressed';

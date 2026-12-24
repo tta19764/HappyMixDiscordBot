@@ -1,5 +1,5 @@
 import { PageHead, Tabs } from '@/admin/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { CelebrationsTab } from './CelebrationsTab';
 import { MonthTab } from './MonthTab';

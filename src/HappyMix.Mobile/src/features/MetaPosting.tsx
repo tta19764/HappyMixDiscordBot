@@ -10,7 +10,7 @@ import {
   saveMetaPosts,
 } from '@/api/generated';
 import { metaPatches, metaRanks, metaSchedules, metaSorts } from '@/features/names';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useChange } from '../changes';
 import { weekdays } from '../format';
 import { Choice, Select } from '../pickers';

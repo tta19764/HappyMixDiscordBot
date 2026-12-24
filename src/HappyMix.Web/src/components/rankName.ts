@@ -1,5 +1,5 @@
 import type { HomeYours } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export type Ranks = Pick<HomeYours, 'dota' | 'cs2' | 'lol'>;
 type Text = (key: TextKey, ...values: (string | number)[]) => string;

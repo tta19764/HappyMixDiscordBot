@@ -1,6 +1,6 @@
 import { type MemberChoices, type MemberChoicesList, setMemberPlay, setMemberStats } from '@/api/generated';
 import { Confirm, Toggle } from '@/groups/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

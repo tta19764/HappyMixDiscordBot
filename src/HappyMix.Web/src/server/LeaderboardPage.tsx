@@ -13,7 +13,7 @@ import { Icon } from '@/components/Icon';
 import { Bar } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { CardEffect } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';

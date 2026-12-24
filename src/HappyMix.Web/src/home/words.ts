@@ -1,6 +1,6 @@
 import type { HomeBirthday, HomeTitle, HomeWeekBoard, HomeYours } from '@/api/generated';
 import { rankName } from '@/components/rankName';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 type T = ((key: TextKey, ...values: (string | number)[]) => string) & {
   count: (key: TextKey, count: number, ...values: (string | number)[]) => string;

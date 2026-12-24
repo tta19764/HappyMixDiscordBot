@@ -7,7 +7,8 @@ import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { type Background, MovingPicture } from './Backdrop';
+import { MovingPicture } from './Backdrop';
+import type { Background } from './card';
 import { isMoving } from './moving';
 import { isVideo } from './video';
 

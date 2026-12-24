@@ -1,5 +1,5 @@
 import type { ComboSort, MetaRank } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { metaPositions } from './names';
 
 export interface ComboFilter {

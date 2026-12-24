@@ -6,7 +6,7 @@ import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { Avatars, DayStrip, Empty, Loaded, PlanFrame, Segments } from './parts';

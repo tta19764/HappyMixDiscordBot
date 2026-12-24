@@ -4,7 +4,7 @@ import { PageHead, Tabs } from '@/admin/parts';
 import { checkParcels, type ParcelCard, type ParcelList } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Button, LinkButton } from '@/components/ui';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Empty, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

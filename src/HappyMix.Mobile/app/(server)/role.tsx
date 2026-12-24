@@ -13,7 +13,7 @@ import {
   saveRolePreset,
   setRolePeople,
 } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useChange } from '../../src/changes';
 import { Select } from '../../src/pickers';
 import { type Dialog, RoleDialog } from '../../src/roles/Dialogs';

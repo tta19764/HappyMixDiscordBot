@@ -1,5 +1,5 @@
 import type { PlaceInput, PlaceKind, VisitInput } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PeoplePicker } from '@/plan/PeoplePicker';
 import { Field, inputClass, More } from '@/plan/parts';

@@ -5,7 +5,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { RoleChips, RoleDot, useRoleLook } from '@/people/RoleChips';
 import { Avatars, Empty, inputClass, Loaded, Segments } from '@/plan/parts';

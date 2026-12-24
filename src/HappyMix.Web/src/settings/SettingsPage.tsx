@@ -8,7 +8,7 @@ import { Icon } from '@/components/Icon';
 import { Badge, Button, Card } from '@/components/ui';
 import { Confirm, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

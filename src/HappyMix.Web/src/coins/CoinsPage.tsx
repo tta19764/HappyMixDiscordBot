@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
 import { Badge, Bar, Button, Card, LinkButton } from '@/components/ui';
 import { Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { lookText } from '@/looks/kinds';
 import { RoleChip } from '@/people/RoleChips';

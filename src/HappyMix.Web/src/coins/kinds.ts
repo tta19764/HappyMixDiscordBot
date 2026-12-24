@@ -1,5 +1,5 @@
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 /** What brought or took coins: its picture and its name. */
 export const icons: Record<string, IconName> = {

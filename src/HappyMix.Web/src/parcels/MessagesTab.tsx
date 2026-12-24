@@ -3,7 +3,7 @@ import { type ParcelList, type ParcelMessages, saveParcelMessages, testParcelMes
 import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui';
 import { Block, Toggle } from '@/groups/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

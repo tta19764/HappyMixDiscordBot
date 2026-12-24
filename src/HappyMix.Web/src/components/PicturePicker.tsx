@@ -2,7 +2,7 @@ import { type ComponentProps, type PointerEvent, useEffect, useRef, useState } f
 import { toast } from 'sonner';
 import { client } from '@/api/generated/client.gen';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { move, type Placement, place, type Size } from './crop';
 import { Icon } from './Icon';

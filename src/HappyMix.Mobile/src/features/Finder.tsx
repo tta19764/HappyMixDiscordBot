@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import type { Ghost, PhasmophobiaGuide } from '@/api/generated';
 import { type Fit, impossible, judge, type Mark, type Marks } from '@/features/fit';
 import { difficultyNames, evidenceLook } from '@/features/names';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { Select } from '../pickers';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';

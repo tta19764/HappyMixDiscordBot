@@ -1,5 +1,5 @@
 import type { GroupStatsCard, StatCardState, StatNumber, StatsGame } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 type Text = (key: TextKey, ...values: (string | number)[]) => string;
 interface Numbers {

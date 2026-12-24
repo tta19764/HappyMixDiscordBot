@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import type { DotaMetaPage, MetaHeroRow, MetaPatch, MetaRank, MetaSort } from '@/api/generated';
 import { lanes, metaOrders, metaPatches, metaPositions, metaRanks, metaSorts, pickRates } from '@/features/names';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { Pick } from '../games/Stats';
 import { Select } from '../pickers';
 import { visit } from '../pictures';

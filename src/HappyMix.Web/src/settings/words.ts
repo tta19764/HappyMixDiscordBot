@@ -1,6 +1,6 @@
 import type { ServerName, SettingsPage as ServerPage, ServerSetting } from '@/api/generated';
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { releaseChannel, releaseServer } from './values';
 
 type T = ((key: TextKey, ...values: (string | number)[]) => string) & { language: string };
