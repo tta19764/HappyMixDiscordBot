@@ -1,8 +1,9 @@
 # HappyMix for Android
 
 The members' part of HappyMix as an app: Home, events, votes, free hours, groups, members and their profiles, the
-leaderboard, coins, esports with bets, the soundpad, the calendar and parcels. Expo and React Native. Clips, news, own
-games and inventory, looks, playoffs, activity, settings, stats and admin pages are on the site, which the app opens.
+leaderboard, coins, esports with bets, the soundpad, clips, news, own games, inventories, the calendar and parcels. Expo
+and React Native. Game accounts, looks, playoffs, activity, settings, stats and admin pages are on the site, which the app
+opens. Clips play in the browser inside the app.
 
 - `app/` has the screens (Expo Router), `src/` everything they share.
 - `@/…` is the site's source (`../HappyMix.Web/src`): the generated API client, the texts, the icons and a few rules

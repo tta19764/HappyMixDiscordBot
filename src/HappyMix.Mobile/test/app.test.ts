@@ -58,6 +58,8 @@ it('shows ranges, lengths and how long ago something was', () => {
   expect(format.ago('2026-12-23T21:29:40Z', now)).toBe(createText('en')('Ago_Now'));
   expect(format.ago('2026-12-22T21:29:00Z', now)).toBe(createText('en')('Ago_Yesterday'));
   expect(format.hryvnias(868.56)).toBe('868.56 ₴');
+  expect(format.price(1234.5, 'usd')).toBe('$1,234.50');
+  expect(format.money(-1234.5, 'uah', true)).toBe('−₴1,235');
   expect([5, -20, 0].map(format.signed)).toEqual(['+5', '−20', '0']);
   expect([format.weekdayName('monday'), format.weekdayName('sunday', true)]).toEqual(['Monday', 'Sun']);
   expect(format.played(1234)).toBe(format.span(21 * 60));
@@ -75,7 +77,14 @@ describe('where a notification leads', () => {
     ['/coins/100?tab=bets', { pathname: '/coins', params: { tab: 'bets' } }],
     ['/app/servers/100/coins', '/coins'],
     ['/app/servers/100/people/42', { pathname: '/person/[id]', params: { id: '42' } }],
-    ['/app/servers/100/people/42/inventory', null],
+    ['/app/servers/100/people/42/inventory/cs2', { pathname: '/inventory', params: { member: '42' } }],
+    ['/inventory/100#alerts', { pathname: '/inventory', params: { tab: 'alerts' } }],
+    ['/app/servers/100/inventory/accounts', null],
+    ['/clips/100#clip-a%2Db', { pathname: '/clips', params: { clip: 'a-b' } }],
+    ['/clips/100/favorites#clip-x1', { pathname: '/clips', params: { clip: 'x1' } }],
+    ['/games/100', '/my-games'],
+    ['/app/servers/100/my-games/accounts', null],
+    ['/app/servers/100/news/games', { pathname: '/news', params: { tab: 'games' } }],
     ['/app/servers/100/people/birthdays', '/people'],
     ['/app/servers/100/esports/cs2/playoffs', null],
   ])('%s', (url, screen) => expect(readLink(url)).toEqual({ serverId: '100', screen }));

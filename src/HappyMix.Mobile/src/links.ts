@@ -18,14 +18,28 @@ const areas: Record<string, Href> = {
   coins: '/coins',
   esports: '/esports',
   soundpad: '/soundpad',
+  clips: '/clips',
+  news: '/news',
+  games: '/my-games',
+  'my-games': '/my-games',
+  inventory: '/inventory',
 };
 
 /** Parts of the app's areas that only the site has. */
-const onSite = ['looks', 'penalties', 'playoffs', 'inventory'];
+const onSite = ['looks', 'penalties', 'playoffs', 'accounts', 'stats'];
+/** Parts of an area that open at once. */
+const tabs: Record<string, string[]> = {
+  coins: ['shop', 'bets', 'board'],
+  news: ['games'],
+  'my-games': ['play'],
+  clips: ['favorites', 'mine', 'my-favorites'],
+  inventory: ['items', 'cs2', 'dota2', 'changes', 'alerts', 'board'],
+};
 
 /** Where a notice of the site leads in the app: /events/{server}/{event}, /app/servers/{server}/parcels and so on. */
 export function readLink(url: string): Target {
-  const [address = '', rest = ''] = (url.split('#')[0] ?? '').split('?');
+  const [page = '', hash = ''] = url.split('#');
+  const [address = '', rest = ''] = page.split('?');
   const search = new URLSearchParams(rest);
   const date = search.get('date');
   const parts = address.split('/').filter(Boolean);
@@ -35,11 +49,17 @@ export function readLink(url: string): Target {
   if (area === 'events' && id)
     return { serverId, screen: { pathname: '/event/[id]', params: date ? { id, date } : { id } } };
   if (area === 'groups' && id) return { serverId, screen: { pathname: '/group/[id]', params: { id } } };
-  const tab = search.get('tab') ?? parts.at(-1) ?? '';
+  // Older links name the part after the #.
+  const tab = search.get('tab') ?? (tabs[area]?.includes(hash) ? hash : parts.at(-1)) ?? '';
   if (onSite.includes(tab)) return { serverId, screen: null };
+  const clip = search.get('clip') ?? /^clip-(.+)$/.exec(hash)?.[1];
+  if (area === 'clips' && clip)
+    return { serverId, screen: { pathname: '/clips', params: { clip: decodeURIComponent(clip) } } };
+  if (area === 'people' && id && parts.includes('inventory'))
+    return { serverId, screen: { pathname: '/inventory', params: { member: id } } };
   if (area === 'people' && id && /^\d+$/.test(id))
     return { serverId, screen: { pathname: '/person/[id]', params: { id } } };
-  if (area === 'coins' && ['shop', 'bets', 'board'].includes(tab))
-    return { serverId, screen: { pathname: '/coins', params: { tab } } };
-  return { serverId, screen: areas[area] ?? null };
+  const screen = areas[area] ?? null;
+  if (screen && tabs[area]?.includes(tab)) return { serverId, screen: { pathname: screen, params: { tab } } as Href };
+  return { serverId, screen };
 }

@@ -32,6 +32,10 @@ const pages = [
   ['/coins', 'Coins_Title', 'coin'],
   ['/esports', 'Esports_Title', 'trophy'],
   ['/soundpad', 'Pad_Title', 'sound'],
+  ['/clips', 'Clips_Title', 'clips'],
+  ['/news', 'GameNews_Title', 'news'],
+  ['/my-games', 'Games_Title', 'games'],
+  ['/inventory', 'Inv_Title', 'backpack'],
   ['/calendar', 'Calendar_Title', 'calendar'],
   ['/parcels', 'Parcels_Title', 'parcel'],
 ] as const;

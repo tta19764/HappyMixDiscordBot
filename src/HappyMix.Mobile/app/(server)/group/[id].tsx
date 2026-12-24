@@ -193,7 +193,14 @@ function Sharing({
         value={now.stats}
         onChange={(stats) => change.mutate({ ...now, stats })}
       />
-      <SiteButton path="my-games">{t('Games_Title')}</SiteButton>
+      <Button
+        onPress={() => {
+          close();
+          router.push('/my-games');
+        }}
+      >
+        {t('Games_Title')}
+      </Button>
     </Sheet>
   );
 }

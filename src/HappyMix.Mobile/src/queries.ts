@@ -1,5 +1,6 @@
-import { keepPreviousData, queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
 import * as api from '@/api/generated';
+import type { ItemChoice } from '@/inventory/filter';
 
 const seconds = 1000;
 
@@ -21,6 +22,13 @@ export const pushQuery = queryOptions({
   queryFn: async () => (await api.getPhonePush({ throwOnError: true })).data,
   staleTime: Number.POSITIVE_INFINITY,
 });
+
+/** What the price changes of an inventory are compared with. */
+export interface ChangeChoice {
+  days: number;
+  game?: api.InventoryGame;
+  sort: api.ChangeOrder;
+}
 
 /** The same keys as on the site, because live messages name parts by them (topics.ts). */
 export const serverQueries = (guildId: string) => {
@@ -105,6 +113,87 @@ export const serverQueries = (guildId: string) => {
         queryKey: [...key, 'groups', groupId, 'watchlist'],
         queryFn: async () => (await api.getGroupWatchlist({ path: { ...path, groupId }, throwOnError: true })).data,
       }),
+    news: queryOptions({
+      queryKey: [...key, 'news', 'games'],
+      queryFn: async () => (await api.getNews({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    newsPosts: queryOptions({
+      queryKey: [...key, 'news', 'posts'],
+      queryFn: async () => (await api.getNewsPosts({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    myGames: queryOptions({
+      queryKey: [...key, 'my-games', 'list'],
+      queryFn: async () => (await api.getMyGames({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    myPlay: queryOptions({
+      queryKey: [...key, 'my-games', 'play'],
+      queryFn: async () => (await api.getMyPlay({ path, throwOnError: true })).data,
+      refetchInterval: 60 * seconds,
+    }),
+    clipList: (choice: Omit<NonNullable<api.GetClipsData['query']>, 'page'>) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'clips', 'list', choice],
+        queryFn: async ({ pageParam: page }) =>
+          (await api.getClips({ path, query: { ...choice, page }, throwOnError: true })).data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        // A clip taken off the favorites stays until the list is opened again.
+        staleTime: 0,
+        refetchOnWindowFocus: false,
+      }),
+    clip: (clipId: string) =>
+      queryOptions({
+        queryKey: [...key, 'clips', 'one', clipId],
+        queryFn: async () => (await api.getClip({ path: { ...path, clipId }, throwOnError: true })).data,
+        retry: false,
+      }),
+    clipChannels: queryOptions({
+      queryKey: [...key, 'clip-channels'],
+      queryFn: async () => (await api.getClipChannels({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    inventory: (member?: string) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'of', member ?? ''],
+        queryFn: async () => (await api.getInventory({ path, query: { member }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    itemChanges: (member: string | undefined, choice: ChangeChoice) =>
+      queryOptions({
+        queryKey: [...key, 'inventory', 'changes', member ?? '', choice],
+        queryFn: async () =>
+          (await api.getItemChanges({ path, query: { member, ...choice }, throwOnError: true })).data,
+        placeholderData: keepPreviousData,
+        staleTime: 60 * seconds,
+      }),
+    inventoryItems: (member: string | undefined, { q, tags, ...choice }: ItemChoice) =>
+      infiniteQueryOptions({
+        queryKey: [...key, 'inventory', 'items', member ?? '', { ...choice, q, tags }],
+        queryFn: async ({ pageParam: page }) =>
+          (
+            await api.getInventoryItems({
+              path,
+              query: { ...choice, search: q, tags: tags?.split(','), member, page },
+              throwOnError: true,
+            })
+          ).data,
+        initialPageParam: 1,
+        getNextPageParam: (last, _, page) => (last.hasMore ? page + 1 : undefined),
+        placeholderData: keepPreviousData,
+        staleTime: 60 * seconds,
+      }),
+    itemAlerts: queryOptions({
+      queryKey: [...key, 'inventory', 'alerts'],
+      queryFn: async () => (await api.getItemAlerts({ path, throwOnError: true })).data,
+    }),
+    inventoryBoard: queryOptions({
+      queryKey: [...key, 'inventory', 'board'],
+      queryFn: async () => (await api.getInventoryBoard({ path, throwOnError: true })).data,
+    }),
     media: (kind: string, text: string) =>
       queryOptions({
         queryKey: [...key, 'plan', 'media', kind, text],

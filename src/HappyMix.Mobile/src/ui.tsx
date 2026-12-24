@@ -1,4 +1,3 @@
-import type { UseQueryResult } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { type Href, router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
@@ -325,14 +324,20 @@ export function Screen({ onRefresh, children }: { onRefresh?: () => Promise<unkn
 }
 
 /** What a query brought, a spinner until then, or a way to try again. Old data stays when loading it again fails. */
-export function Loaded<D>({ query, children }: { query: UseQueryResult<D>; children: (data: D) => ReactNode }) {
+export function Loaded<D>({
+  query,
+  children,
+}: {
+  query: { data: D | undefined; isError: boolean; error: Error | null; refetch: () => Promise<unknown> };
+  children: (data: D) => ReactNode;
+}) {
   const t = useText();
   const colors = useColors();
   if (query.data !== undefined) return children(query.data);
   if (query.isError)
     return (
       <Card style={{ gap: 12 }}>
-        <Txt tone="muted">{query.error.message || t('Error_Block')}</Txt>
+        <Txt tone="muted">{query.error?.message || t('Error_Block')}</Txt>
         <Button icon="refresh" onPress={() => void query.refetch()}>
           {t('Error_Retry')}
         </Button>

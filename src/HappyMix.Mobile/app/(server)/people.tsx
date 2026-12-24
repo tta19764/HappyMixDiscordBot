@@ -10,6 +10,7 @@ import { useColors } from '../../src/theme';
 import {
   BackButton,
   Badge,
+  Button,
   Card,
   Empty,
   Input,
@@ -19,7 +20,6 @@ import {
   Rows,
   Screen,
   Segments,
-  SiteButton,
   Txt,
 } from '../../src/ui';
 import { useDebounced } from '../../src/useDebounced';
@@ -164,7 +164,9 @@ function Games() {
           )
         }
       </Loaded>
-      <SiteButton path="my-games">{t('Ppl_MyGames')}</SiteButton>
+      <Button icon="games" onPress={() => router.push('/my-games')}>
+        {t('Ppl_MyGames')}
+      </Button>
     </>
   );
 }

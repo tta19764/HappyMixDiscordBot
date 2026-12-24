@@ -6,7 +6,7 @@ import { dayEnd } from '@/plan/spans';
 import { weekdays } from './format';
 import { useServer, useText } from './server';
 import { useColors } from './theme';
-import { Icon, Input, Picture, Stepper, Txt } from './ui';
+import { Icon, Input, Picture, Sheet, Stepper, Txt } from './ui';
 
 /** One of several big answers, with whatever belongs in it. */
 export function Choice({
@@ -59,6 +59,64 @@ export function Choice({
       {after}
       {selected && <Icon name="check" size={18} color={colors.mint} />}
     </Pressable>
+  );
+}
+
+/** One of many: a button with the chosen one, and a panel with all of them. Goes into a row, two next to each other. */
+export function Select<V extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: V;
+  options: { value: V; label: string; hint?: string; before?: ReactNode }[];
+  onChange: (value: V) => void;
+}) {
+  const colors = useColors();
+  const [open, setOpen] = useState(false);
+  const chosen = options.find((option) => option.value === value);
+  return (
+    <>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label}: ${chosen?.label ?? ''}`}
+        onPress={() => setOpen(true)}
+        style={{
+          flexGrow: 1,
+          flexBasis: '45%',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 8,
+          minHeight: 46,
+          paddingHorizontal: 12,
+          borderRadius: 8,
+          borderWidth: 1,
+          borderColor: colors.borderStrong,
+        }}
+      >
+        <Txt size="small" lines={1} style={{ flex: 1 }}>
+          {chosen?.label ?? label}
+        </Txt>
+        <Icon name="chevron" size={16} color={colors.subtle} />
+      </Pressable>
+      <Sheet open={open} close={() => setOpen(false)} title={label}>
+        {options.map((option) => (
+          <Choice
+            key={option.value}
+            label={option.label}
+            hint={option.hint}
+            before={option.before}
+            selected={option.value === value}
+            onPress={() => {
+              setOpen(false);
+              onChange(option.value);
+            }}
+          />
+        ))}
+      </Sheet>
+    </>
   );
 }
 
