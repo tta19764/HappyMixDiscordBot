@@ -45,8 +45,10 @@ export function together(matches: GroupMatch[]): Together {
       }
   }
   const most = (ids: string[]) => {
-    const counts = Map.groupBy(ids, (id) => id);
-    return [...counts].toSorted((a, b) => b[1].length - a[1].length)[0]?.[0] ?? null;
+    // The phone's engine has no Map.groupBy.
+    const counts = new Map<string, number>();
+    for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+    return [...counts].toSorted((a, b) => b[1] - a[1])[0]?.[0] ?? null;
   };
   return {
     won,

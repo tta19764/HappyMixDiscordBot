@@ -48,4 +48,6 @@ public interface IHeroMetaSource
 {
     bool Enabled { get; }
     Task<StatsFetch<HeroMeta>> GetHeroMetaAsync(MetaFilter filter, CancellationToken cancellationToken);
+    /// <summary>How every two heroes do on one team; about twenty requests, so the answer is worth keeping.</summary>
+    Task<StatsFetch<HeroPairs>> GetHeroPairsAsync(MetaRank rank, CancellationToken cancellationToken);
 }

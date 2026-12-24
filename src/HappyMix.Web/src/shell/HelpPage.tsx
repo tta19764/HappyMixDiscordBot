@@ -6,7 +6,7 @@ import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Badge } from '@/components/ui';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded } from '@/plan/parts';
 import { areasFor, homeHref } from './nav';

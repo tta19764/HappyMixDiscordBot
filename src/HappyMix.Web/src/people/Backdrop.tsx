@@ -3,12 +3,7 @@ import type { MemberCard, MemberCardPlace } from '@/api/generated';
 import { cn } from '@/lib/cn';
 import { useStill } from '@/lib/useStill';
 import { useServer } from '@/shell/ServerContext';
-import { cardFill, cardPicture } from './card';
-
-export interface Background {
-  src: string;
-  place?: MemberCardPlace | null;
-}
+import { type Background, cardFill, cardPicture } from './card';
 
 /** The part of a picture that someone chose; it always covers its frame, whatever the shape. */
 export const placed = (place?: MemberCardPlace | null): CSSProperties | undefined => {

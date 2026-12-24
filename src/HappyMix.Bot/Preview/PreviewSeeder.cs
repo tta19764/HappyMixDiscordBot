@@ -4,6 +4,8 @@ using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Application.Abstractions.Places;
+using HappyMix.Application.Abstractions.Streaks;
 using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
@@ -337,6 +339,46 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
             await calendar.SaveCelebrationAsync(new(Guid.NewGuid(), Guild, P(1), "HappyMix birthday", "The day our server opened.", day.Month, Math.Min(day.Day, 28), null), stoppingToken);
             await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(2), day.AddDays(-2), day.AddDays(5), "Carpathians"), stoppingToken);
             await calendar.SaveVacationAsync(new(Guid.NewGuid(), Guild, P(6), day.AddDays(12), day.AddDays(25), null), stoppingToken);
+        }
+
+        // Places in and around Kharkiv with visits, one of them far away.
+        var places = services.GetRequiredService<HappyMix.Application.Abstractions.Places.IPlaceStore>();
+        if ((await places.PlacesAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var day = DateOnly.FromDateTime(now.UtcDateTime);
+            foreach (var (name, kind, price, latitude, longitude, visits) in new (string, PlaceKind, int?, double, double, (int Who, int Days, int Stars, string? Text, int[] With)[])[]
+                     {
+                         ("Coffee on Sumska", PlaceKind.Cafe, 1, 49.99885, 36.23391, [(1, 3, 5, "The best raf in town, and quiet in the morning.", [0, 2]), (2, 20, 4, null, [])]),
+                         ("Shevchenko Garden", PlaceKind.Nature, null, 50.00242, 36.23256, [(0, 12, 5, "We walked here after the tournament.", [1, 3, 4])]),
+                         ("Pizza by the Opera", PlaceKind.Restaurant, 2, 50.00065, 36.23148, [(3, 30, 3, "Good pizza, slow service.", [0])]),
+                         ("Old Hem", PlaceKind.Bar, 2, 49.99132, 36.23102, [(4, 45, 4, "Rock music all night.", [])]),
+                         ("Lviv", PlaceKind.City, 2, 49.84190, 24.03160, [(0, 120, 5, "Three days are not enough.", [2])])
+                     })
+            {
+                var place = new Place(Guid.NewGuid(), Guild, P(visits[0].Who), name, kind, price, latitude, longitude);
+                await places.SavePlaceAsync(place, stoppingToken);
+                foreach (var visit in visits)
+                    await places.SaveVisitAsync(new(Guid.NewGuid(), place.Id, P(visit.Who), day.AddDays(-visit.Days), visit.Stars, visit.Text, visit.With.Select(P).ToArray()), stoppingToken);
+            }
+        }
+
+        // Streaks of the first two people: one goes on, one has its reminders off.
+        var streaks = services.GetRequiredService<HappyMix.Application.Abstractions.Streaks.IStreakStore>();
+        for (int who = 0; who < 2; who++)
+        {
+            if ((await streaks.ListAsync(Guild, P(who), stoppingToken)).Count > 0)
+                continue;
+            Seeding();
+            var day = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, HappyMix.Application.Guilds.LocalTimes.FindZone("Europe/Kyiv")!).DateTime);
+            var tiktok = new Streak(Guid.NewGuid(), Guild, P(who), "TikTok", 18 * 60, 60, StreakTarget.Message, null, true, 40, day.AddDays(-9));
+            await streaks.SaveAsync(tiktok, stoppingToken);
+            for (int back = 9; back > 0; back--)
+                await streaks.SetDayAsync(tiktok.Id, day.AddDays(-back), true, stoppingToken);
+            var duolingo = new Streak(Guid.NewGuid(), Guild, P(who), "Duolingo", 9 * 60 + 30, 0, StreakTarget.App, null, false, 0, day.AddDays(-6));
+            await streaks.SaveAsync(duolingo, stoppingToken);
+            foreach (int back in new[] { 6, 5, 3 })
+                await streaks.SetDayAsync(duolingo.Id, day.AddDays(-back), true, stoppingToken);
         }
 
         // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all

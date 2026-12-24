@@ -4,6 +4,26 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.8 streaks, places, hero combos and the whole Android app
+
+- The app starts events and votes, and has the usual week and everyone's free hours.
+- New in the app: members with what they want to play and birthdays, profiles, the leaderboard, coins (history, appeals, renting roles, bets), esports with bets, and the soundpad. Links to these pages open there. Penalties and playoffs too.
+- Also new in the app: clips (filters, favorites, sharing), news of games, my games with marks and play time, and inventories with prices, changes, price alerts and the leaderboard. Game accounts, own and group stats, price checks, trade links and alerts by search too.
+- The app shows people's looks (moving on profiles and the Looks page, still in lists and for those whose phone has animations off; More has the switch for other people's) and has the page to try them on and rent them. One's own profile has activity, the birthday with alerts, the watchlist and what the mini profile shows, and a new picture is chosen on the phone and moved into place.
+- The app has the rest of the dashboard: group settings, the games pages (metas, lineups, positions, mastery, ghosts, maps), the voice map with work hours, posts of an event and handing it over, ending votes and extra votes, the bell, search with pins, help, every block of Home and their order, and all colour themes.
+- For administrators the app has activity, newcomers, linked accounts, logs, members' records, roles and rights, every server setting with the shop, looks, backgrounds and bans, and the sounds with cutting. The developer's page and the bot's settings are for its owner.
+- Pages of the app that sort lists, such as one's own profile, no longer close it: the phone's JavaScript engine lacks `toSorted`.
+- A screen of the app that fails shows its error and "Try again"; the app stays open.
+- Streaks (`/streaks`, `StreaksController`, `RemindStreaksJob`, on the site and in the app): any member adds something they do every day, such as a TikTok streak, with the days it has gone on, the first reminder of the day, how often it repeats until the day is marked as done, and where it comes: a private message, a channel where both the member and the bot can write (only they are mentioned), or the app and the bell. Discord reminders have a button that marks the day, and a newer one replaces the older. Do-not-disturb puts reminders off, and they stop at midnight in the server's time zone. Members mark the days themselves, as HappyMix can't look into other apps.
+- Places (`/places`, `PlacesController`, on the site and in the app): a map of where members have been, with visits of 1 to 5 stars, a review, the day and who was there too, the place's type and price, and filters by them. Members add a place by a Google Maps link, coordinates, a name and address (the address alone is asked when OpenStreetMap doesn't know the name), a press on the map, or "I'm here now", which reads the location once. Everyone on the server sees all of it. Someone marked on a visit can take themselves off it for good; a place that others have visited is removed only by an administrator.
+- The map is OpenStreetMap's (`places/map.ts`, no library or key), shared by the site and the app; browsers and phones load its pictures from `tile.openstreetmap.org`. Names are looked up in Nominatim by the bot, at most one question a second (`PlaceFinder`), which also follows short Google Maps links, only between Google's addresses. The app asks for the location permission (`expo-location`) at the first press.
+- Hero combos (`/games/dota-2/combos`, `HeroCombosController`, on the site and in the app): the Dota 2 heroes that win together, 2 to 5 of them, by lane or positions, with chosen heroes, by rank, and ordered by strength, by how much better they do together than apart, or by their lane. Needs `Stratz__ApiKey`, like the hero meta.
+- Pairs are counted by STRATZ (`matchUp` and `laneOutcome`, the last one or two full weeks of the patch, about 17 requests once a day for each rank someone opens). Bigger combos are estimated from their pairs (`HeroCombos.cs`) and marked so.
+- Two migrations, `AddPlaces` and `AddStreaks`; they only add. No new required settings.
+- Only the site has videos as backgrounds and the approval of a link between two Discord accounts.
+- A few rules of the site moved out of its pages (`rankName.ts`, `boards.ts`, `coins/kinds.ts`, `colorOf.ts`, `looks/kinds.ts`, `looks/badges.ts`, `settings/words.ts`, `home/words.ts`, `lib/schemes.ts`), so the app uses the same ones.
+- The workflow "Android app" signs the APK with the app's own key once `tools/new-app-key.ps1` has made one (secrets `ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`), and gives every build a higher version code, so Android takes it as an update.
+
 ## v0.3.7 Android app, first part
 
 - `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes.

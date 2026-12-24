@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { type GroupPage, type GroupSharingChoice, setGroupSharing } from '@/api/generated';
@@ -11,6 +11,7 @@ import { Messages } from '../../../src/group/Messages';
 import { Overview } from '../../../src/group/Overview';
 import { Plan } from '../../../src/group/Plan';
 import { Cover, GroupTile, JoinButton, Tags } from '../../../src/group/parts';
+import { Stats } from '../../../src/group/Stats';
 import { Watchlist } from '../../../src/group/Watchlist';
 import { useServer, useText } from '../../../src/server';
 import {
@@ -23,7 +24,6 @@ import {
   Section,
   Segments,
   Sheet,
-  SiteButton,
   Toggle,
   Txt,
 } from '../../../src/ui';
@@ -33,6 +33,7 @@ const tabs = {
   plan: 'Area_Plan',
   members: 'Members_Title',
   games: 'Area_Games',
+  stats: 'Stat_Title',
   watchlist: 'Watch_Title',
   messages: 'Note_Title',
 } as const;
@@ -40,27 +41,28 @@ type Tab = keyof typeof tabs;
 
 export default function Group() {
   const { queries } = useServer();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, tab } = useLocalSearchParams<{ id: string; tab?: string }>();
   const query = useQuery(queries.group(id));
   const week = useQuery({ ...queries.groupWeek(id), enabled: false });
   const watchlist = useQuery({ ...queries.watchlist(id), enabled: false });
+  const stats = useQuery({ ...queries.groupStats(id), enabled: false });
   return (
     <Screen
       onRefresh={() =>
-        Promise.all([query.refetch(), week.data && week.refetch(), watchlist.data && watchlist.refetch()])
+        Promise.all([query, ...[week, watchlist, stats].filter(({ data }) => data)].map((item) => item.refetch()))
       }
     >
       <BackButton to="/groups" />
-      <Loaded query={query}>{(group) => <Page key={group.id} group={group} />}</Loaded>
+      <Loaded query={query}>{(group) => <Page key={`${group.id}-${tab}`} group={group} asked={tab} />}</Loaded>
     </Screen>
   );
 }
 
-function Page({ group }: { group: GroupPage }) {
+function Page({ group, asked = '' }: { group: GroupPage; asked?: string }) {
   const t = useText();
   const { queries, person } = useServer();
   const { data: votes } = useQuery(queries.votes);
-  const [chosen, setTab] = useState<Tab>('overview');
+  const [chosen, setTab] = useState<Tab>(asked in tabs ? (asked as Tab) : 'overview');
   const mine = isMine(group);
   const inside = mine || group.canSeeMembers;
   const waiting: Partial<Record<Tab, number>> = {
@@ -69,7 +71,11 @@ function Page({ group }: { group: GroupPage }) {
     games: group.canManage ? group.suggestions.length : 0,
   };
   const shown = (Object.keys(tabs) as Tab[]).filter((tab) =>
-    tab === 'watchlist' ? group.hasWatchlist : tab !== 'messages' || mine,
+    tab === 'watchlist'
+      ? group.hasWatchlist
+      : tab === 'stats'
+        ? group.statsGames.length > 0
+        : tab !== 'messages' || mine,
   );
   // A tab can go away while it is open.
   const tab = shown.includes(chosen) ? chosen : 'overview';
@@ -92,11 +98,7 @@ function Page({ group }: { group: GroupPage }) {
           {tab === 'games' && <Games group={group} />}
           {tab === 'watchlist' && <Watchlist groupId={group.id} />}
           {tab === 'messages' && <Messages group={group} />}
-          {tab === 'overview' && group.statsGames.length > 0 && (
-            <SiteButton icon="stats" path={`groups/${group.id}/stats`}>
-              {`${t('Stat_Title')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}
-            </SiteButton>
-          )}
+          {tab === 'stats' && <Stats group={group} />}
         </>
       ) : (
         <Section title={t('Members_Title')}>
@@ -127,7 +129,17 @@ function Header({ group }: { group: GroupPage }) {
         <Badge tone={group.open ? 'good' : 'plain'}>{t(group.open ? 'Grp_Open' : 'Grp_ByInvitation')}</Badge>
         <Tags tags={group.tags} />
         {isMine(group) ? (
-          <SiteButton path={`events/new?groupId=${group.id}`}>{t('Grp_PlanEvent')}</SiteButton>
+          <>
+            <Button
+              icon="calendar"
+              onPress={() => router.push({ pathname: '/new-event', params: { groupId: group.id } })}
+            >
+              {t('Grp_PlanEvent')}
+            </Button>
+            <Button icon="votes" onPress={() => router.push({ pathname: '/new-vote', params: { groupId: group.id } })}>
+              {t('Vote_Start')}
+            </Button>
+          </>
         ) : (
           group.open && <JoinButton group={group} />
         )}
@@ -138,9 +150,13 @@ function Header({ group }: { group: GroupPage }) {
             </Button>
           )}
           {group.canManage && (
-            <SiteButton style={{ flex: 1 }} icon="settings" path={`groups/${group.id}/settings`}>
+            <Button
+              style={{ flex: 1 }}
+              icon="settings"
+              onPress={() => router.push({ pathname: '/group-settings', params: { id: group.id } })}
+            >
               {t('Settings')}
-            </SiteButton>
+            </Button>
           )}
         </View>
       </View>
@@ -183,7 +199,14 @@ function Sharing({
         value={now.stats}
         onChange={(stats) => change.mutate({ ...now, stats })}
       />
-      <SiteButton path="my-games">{t('Games_Title')}</SiteButton>
+      <Button
+        onPress={() => {
+          close();
+          router.push('/my-games');
+        }}
+      >
+        {t('Games_Title')}
+      </Button>
     </Sheet>
   );
 }

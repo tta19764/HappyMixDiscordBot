@@ -1,6 +1,6 @@
 import type { StatsGame } from '@/api/generated';
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export interface GameTab {
   /** Its part of the address; the first tab has none. */
@@ -32,6 +32,7 @@ export const featureGames: FeatureGame[] = [
     tabs: [
       { label: 'Gf_ServerStats', icon: 'stats' },
       { key: 'meta', label: 'Meta_Tab', icon: 'trophy' },
+      { key: 'combos', label: 'Cb_Tab', icon: 'groups' },
       { key: 'posting', label: 'Meta_Posting', icon: 'bell', admin: true },
     ],
   },

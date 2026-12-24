@@ -16,7 +16,7 @@ import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, type Tone } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { noon } from '@/lib/format';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';

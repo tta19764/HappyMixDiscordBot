@@ -1,7 +1,7 @@
 import type { CelebrationCard, CelebrationKind } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import type { Tone } from '@/components/ui';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import type { T } from '@/lib/useText';
 
 export { addMonths, calendarParts, type Entry, entriesIn, entriesOn, pickedDate, weeksOf } from './days';

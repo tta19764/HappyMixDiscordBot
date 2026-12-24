@@ -58,7 +58,7 @@ export function useLive(site: string, serverId: string) {
     const handle = ({ event, data }: LiveEvent) => {
       // Whatever was told while there was no connection is missing here.
       if (event === 'hello') refresh([[]]);
-      else if (event === 'notify') refresh([['home', 'needs'], ['groups']]);
+      else if (event === 'notify') refresh([['notices'], ['navigation'], ['home', 'needs'], ['groups'], ['coins']]);
       else if (event === 'refresh') refresh(topics[data] ?? []);
     };
     const listen = async () => {

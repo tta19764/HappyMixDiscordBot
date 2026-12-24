@@ -1,6 +1,7 @@
 name: Android app
 
-# Builds an APK for trying the app on a phone. It is signed with Expo's public test key, so don't hand it out as a release.
+# Builds an APK. With the secrets that tools/new-app-key.ps1 makes, it is signed with the app's own key. Without them it has
+# Expo's public test key and is only for trying the app: don't hand it out.
 on:
   workflow_dispatch:
   push:
@@ -37,12 +38,35 @@ jobs:
           GOOGLE_SERVICES_JSON: ${{ vars.GOOGLE_SERVICES_JSON }}
         run: printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
       - run: npx expo prebuild --platform android --no-install
+        env:
+          # Android takes only a higher number as an update.
+          APP_VERSION_CODE: ${{ github.run_number }}
       - name: Build
         # Nearly every phone from the last years is arm64.
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"
           cd android
           ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      - name: Sign with the app's own key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
+          apk="$(ls android/app/build/outputs/apk/release/*.apk)"
+          if [ -z "$KEYSTORE" ]; then
+            echo "Signed with the public **test key**: only for trying the app." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          store="$RUNNER_TEMP/app.p12"
+          trap 'rm -f "$store"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$store"
+          "$tools/apksigner" sign --ks "$store" --ks-type PKCS12 --ks-pass env:KEYSTORE_PASSWORD "$apk"
+          rm -f "$apk.idsig"
+          echo "Signed with the app's own key:" >> "$GITHUB_STEP_SUMMARY"
+          "$tools/apksigner" verify --print-certs "$apk" | grep -m1 'SHA-256' | tee -a "$GITHUB_STEP_SUMMARY"
+          "$tools/apksigner" verify --print-certs "$apk" | grep -q 'CN=HappyMix'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: happymix-android

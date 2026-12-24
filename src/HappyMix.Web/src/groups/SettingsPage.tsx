@@ -13,7 +13,7 @@ import { Icon } from '@/components/Icon';
 import { type Picture, PicturePicker, upload } from '@/components/PicturePicker';
 import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Field, inputClass } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

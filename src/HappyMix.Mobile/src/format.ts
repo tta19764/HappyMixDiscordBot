@@ -1,9 +1,12 @@
+import type { DayOfWeek, InventoryCurrency } from '@/api/generated';
 import { noon } from '@/lib/dates';
 import type { T } from './text';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 
 export { noon };
+export const symbols: Record<InventoryCurrency, string> = { usd: '$', eur: '€', uah: '₴' };
+export const weekdays: DayOfWeek[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 /** Dates and times in the reader's language and the server's time zone. A smaller copy of the site's: the phone's engine lacks parts of Intl. */
 export function createFormat(t: T, timeZone: string) {
@@ -23,6 +26,14 @@ export function createFormat(t: T, timeZone: string) {
   const shortWeekday = part({ weekday: 'short' });
   const number = (value: number, digits = 0) =>
     new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  /** Money with its sign where the language puts it; the phone's engine doesn't know every short sign. */
+  const amount = (value: number, currency: string, least: number, most: number, signed = false) => {
+    const digits = new Intl.NumberFormat(locale, { minimumFractionDigits: least, maximumFractionDigits: most });
+    const size = digits.format(Math.abs(value));
+    const symbol = symbols[currency.toLowerCase() as InventoryCurrency] ?? currency;
+    const sign = value < 0 ? '−' : signed && value > 0 ? '+' : '';
+    return t.language === 'en' ? `${sign}${symbol}${size}` : `${sign}${size}\u00a0${symbol}`;
+  };
   const span = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
     if (hours === 0) return t('Minutes', minutes);
@@ -62,6 +73,20 @@ export function createFormat(t: T, timeZone: string) {
       return days > 1 && days < 7 ? capital(weekday(at)) : dayMonth(at);
     },
     number,
+    percent: (value: number) => `${Math.round(value)}%`,
+    /** +35 or −20. */
+    signed: (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${number(Math.abs(value))}`,
+    seconds: (value: number) => span(Math.floor(value / 60)),
+    /** Time in a game: whole hours once there are many. */
+    played: (minutes: number) => span(minutes < 600 ? Math.max(1, Math.round(minutes)) : Math.round(minutes / 60) * 60),
+    /** The name of a day of the week. */
+    weekdayName: (day: DayOfWeek, short = false) =>
+      capital((short ? shortWeekday : weekday)(new Date(Date.UTC(2024, 0, weekdays.indexOf(day) + 1, 12)))),
+    /** The exact price of one thing. */
+    price: (value: number, currency: string, signed?: boolean) => amount(value, currency, 2, 2, signed),
+    /** A sum: whole once it is large. */
+    money: (value: number, currency: string, signed?: boolean) =>
+      amount(value, currency, 0, Math.abs(value) >= 100 ? 0 : 2, signed),
     /** Hryvnias; the phone's engine doesn't know the short sign on every version. */
     hryvnias: (value: number) => `${number(value, 2)} ₴`,
     dayMonth,

@@ -1,5 +1,5 @@
 import type { IconName } from '@/components/icons';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 
 export interface Page {
   label: TextKey;
@@ -81,6 +81,7 @@ export const areas = (server: string): Area[] => [
       { label: 'Profile_Title', icon: 'me', href: `${homeHref(server)}/me`, help: 'Help_Profile' },
       { label: 'Games_Title', icon: 'games', href: `${homeHref(server)}/my-games`, help: 'Help_MyGames' },
       { label: 'Inv_Title', icon: 'backpack', href: `${homeHref(server)}/inventory`, help: 'Help_Inventory' },
+      { label: 'Streaks_Title', icon: 'flame', href: `${homeHref(server)}/streaks`, help: 'Help_Streaks' },
       { label: 'Page_Accounts', icon: 'links', href: `${homeHref(server)}/me/accounts`, help: 'Help_Accounts' },
     ],
   },
@@ -90,6 +91,7 @@ export const areas = (server: string): Area[] => [
     icon: 'other',
     pages: [
       { label: 'Calendar_Title', icon: 'calendar', href: `${homeHref(server)}/calendar`, help: 'Help_Calendar' },
+      { label: 'Places_Title', icon: 'map', href: `${homeHref(server)}/places`, help: 'Help_Places' },
       { label: 'Parcels_Title', icon: 'parcel', href: `${homeHref(server)}/parcels`, help: 'Help_Parcels' },
     ],
   },

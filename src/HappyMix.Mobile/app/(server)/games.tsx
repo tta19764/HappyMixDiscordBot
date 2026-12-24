@@ -1,0 +1,109 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+import { type FeatureGame, featureGames } from '@/features/games';
+import { DotaMeta } from '../../src/features/DotaMeta';
+import { HeroCombos } from '../../src/features/HeroCombos';
+import { LineupChannels } from '../../src/features/lineups/LineupChannels';
+import { Lineups } from '../../src/features/lineups/Lineups';
+import { Mastery } from '../../src/features/Mastery';
+import { MetaPosting } from '../../src/features/MetaPosting';
+import { Phasmophobia } from '../../src/features/Phasmophobia';
+import { ServerStats } from '../../src/features/ServerStats';
+import { GamePicture } from '../../src/pictures';
+import { useServer, useText } from '../../src/server';
+import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
+
+/** What the queries of these pages start with, for pulling down. */
+const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data'];
+
+/** Every game with pages of its own, or one of them. */
+export default function GamesScreen() {
+  const { game: key, tab, map } = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
+  const { queries } = useServer();
+  const cache = useQueryClient();
+  const game = featureGames.find((item) => item.key === key);
+  return (
+    <Screen
+      onRefresh={() => Promise.all(fresh.map((part) => cache.invalidateQueries({ queryKey: [...queries.key, part] })))}
+    >
+      <BackButton to={game ? '/games' : '/more'} />
+      {game ? <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} /> : <Games />}
+    </Screen>
+  );
+}
+
+function useTabs() {
+  const { server } = useServer();
+  return (game: FeatureGame) => game.tabs.filter((tab) => !tab.admin || server.administrator);
+}
+
+function Games() {
+  const t = useText();
+  const tabsOf = useTabs();
+  return (
+    <>
+      <Txt size="title">{t('Features_Title')}</Txt>
+      <Txt tone="muted">{t('Gf_Lead')}</Txt>
+      {featureGames.map((game) => (
+        <Card key={game.key} style={{ gap: 12 }}>
+          <GamePicture url={game.picture} appId={game.appId} width="100%" />
+          <View style={{ gap: 4 }}>
+            <Txt size="heading">{game.name}</Txt>
+            <Txt size="small" tone="muted">
+              {t(game.lead)}
+            </Txt>
+          </View>
+          {tabsOf(game).map((tab) => (
+            <Button
+              key={tab.label}
+              icon={tab.icon}
+              onPress={() =>
+                router.push({ pathname: '/games', params: { game: game.key, ...(tab.key && { tab: tab.key }) } })
+              }
+            >
+              {t(tab.label)}
+            </Button>
+          ))}
+        </Card>
+      ))}
+    </>
+  );
+}
+
+function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; wanted?: string }) {
+  const t = useText();
+  const tabs = useTabs()(game);
+  const [tab, setTab] = useState(asked);
+  const [map, setMap] = useState(wanted);
+  const open = tabs.find((item) => item.key === tab)?.key;
+  return (
+    <>
+      <Txt size="title">{game.name}</Txt>
+      <Txt tone="muted">{t(game.lead)}</Txt>
+      <Segments
+        value={open ?? ''}
+        onChange={(key) => setTab(key || undefined)}
+        options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
+      />
+      {game.key === 'phasmophobia' ? (
+        <Phasmophobia tab={open} />
+      ) : open === 'meta' ? (
+        <DotaMeta />
+      ) : open === 'combos' ? (
+        <HeroCombos />
+      ) : open === 'posting' ? (
+        <MetaPosting />
+      ) : open === 'lineups' || open === 'positions' ? (
+        <Lineups view={open} map={map} onMap={setMap} onSpots={() => setTab('positions')} />
+      ) : open === 'channels' ? (
+        <LineupChannels />
+      ) : open === 'mastery' ? (
+        <Mastery />
+      ) : (
+        game.stats && <ServerStats game={game.stats} />
+      )}
+    </>
+  );
+}

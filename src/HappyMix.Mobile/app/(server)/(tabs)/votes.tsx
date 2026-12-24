@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useServer, useText } from '../../../src/server';
-import { Empty, Loaded, Screen, Segments, SiteButton, Txt } from '../../../src/ui';
+import { Button, Empty, Loaded, Screen, Segments, Txt } from '../../../src/ui';
 import { VoteCard } from '../../../src/VoteCard';
 
 export default function Votes() {
@@ -12,6 +13,9 @@ export default function Votes() {
   return (
     <Screen onRefresh={query.refetch}>
       <Txt size="title">{t('Polls_Title')}</Txt>
+      <Button kind="primary" icon="plus" onPress={() => router.push('/new-vote')}>
+        {t('Vote_Start')}
+      </Button>
       <Segments
         value={view}
         onChange={setView}
@@ -25,11 +29,12 @@ export default function Votes() {
           votes[view].length === 0 ? (
             <Empty title={t(view === 'open' ? 'Vote_EmptyTitle' : 'Vote_NoResults')} />
           ) : (
-            votes[view].map((vote) => <VoteCard key={vote.pollId} vote={vote} ended={view === 'ended'} />)
+            votes[view].map((vote) => (
+              <VoteCard key={vote.pollId} vote={vote} ended={view === 'ended'} coins={votes.coins} />
+            ))
           )
         }
       </Loaded>
-      <SiteButton path="votes">{`${t('Vote_Start')}: ${t('Mobile_OpenSite').toLocaleLowerCase()}`}</SiteButton>
     </Screen>
   );
 }

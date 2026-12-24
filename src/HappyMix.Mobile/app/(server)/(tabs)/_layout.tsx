@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@/components/icons';
 import { listNeeds } from '@/home/listNeeds';
+import { caught } from '../../../src/Catch';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
@@ -25,6 +26,7 @@ export default function TabsLayout() {
   const waiting = needs ? listNeeds(needs).length : 0;
   return (
     <Tabs
+      screenLayout={caught}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.mint,

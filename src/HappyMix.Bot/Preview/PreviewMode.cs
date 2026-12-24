@@ -63,6 +63,9 @@ public static class PreviewMode
         // Nova Poshta: made-up parcels for the Parcels page.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewNovaPoshta())));
+        // OpenStreetMap's search and Google's short links, for adding places.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewPlaces())));
         // And Steam inventories and market prices: a small made-up catalog for the inventory page.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamMarket())));

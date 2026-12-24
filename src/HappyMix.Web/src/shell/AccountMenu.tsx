@@ -8,6 +8,7 @@ import { menuItem, menuLabel, menuPopup } from '@/components/menu';
 import { cn } from '@/lib/cn';
 import { type Language, languages, switchTexts } from '@/lib/i18n';
 import { postForm } from '@/lib/postForm';
+import { schemeText } from '@/lib/schemes';
 import { type Scheme, schemes, setTheme, useTheme } from '@/lib/theme';
 import { useText } from '@/lib/useText';
 import { showOthersLooks, useOthersLooks } from '@/looks/worn';
@@ -17,8 +18,7 @@ import { ThemeSwatch } from './ThemeSwatch';
 
 export const useSchemeName = () => {
   const t = useText();
-  return (scheme: Scheme) =>
-    t(scheme.name ? `Theme_${scheme.value}` : scheme.base === 'dark' ? 'Theme_Dark' : 'Theme_Light');
+  return (scheme: Scheme) => t(schemeText(scheme));
 };
 
 /** Changes the language here and, through the same cookie, on the current site. */

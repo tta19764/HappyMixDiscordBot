@@ -47,10 +47,9 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
     internal async Task DeliverAsync(PhonePush push, CancellationToken cancellationToken)
     {
         bool one = push.Audience is not (NoticeAudience.Everyone or NoticeAudience.Admins);
-        var kind = PushChoices.KindOf(push.Kind);
         var now = clock.GetUtcNow();
         var found = (await phones.ListAsync(one ? push.Audience : null, now - PhoneSignIns.Lifetime, cancellationToken)).Where(phone => push.Except?.Contains(phone.UserId) != true
-            && phone.Choices.Kinds.Contains(kind) && (phone.Choices.Repeats || push.Told?.Contains(phone.UserId) != true)).ToArray();
+            && phone.Choices.Wants(push.Kind) && (phone.Choices.Repeats || push.Told?.Contains(phone.UserId) != true)).ToArray();
         if (found.Length == 0)
             return;
         var schedules = await quiet.GetManyAsync(found.Select(phone => phone.UserId).Distinct().ToArray());
@@ -92,7 +91,12 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
         }
     }
 
-    private static TimeSpan Keep(string kind) => kind == "EventReminder" ? TimeSpan.FromMinutes(15) : TimeSpan.FromDays(1);
+    private static TimeSpan Keep(string kind) => kind switch
+    {
+        "EventReminder" => TimeSpan.FromMinutes(15),
+        PushChoices.StreakReminder => TimeSpan.FromHours(1),
+        _ => TimeSpan.FromDays(1)
+    };
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Couldn't show the {Kind} notice of server {GuildId} on phones")]
     private static partial void LogFailed(ILogger logger, string kind, ulong guildId, Exception error);

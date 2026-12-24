@@ -13,7 +13,7 @@ import { Icon } from '@/components/Icon';
 import { Badge, Bar, Button, Card } from '@/components/ui';
 import { Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

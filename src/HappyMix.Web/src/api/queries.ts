@@ -1,4 +1,6 @@
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
+import type { ClipSearch } from '@/clips/choice';
+import type { ComboFilter } from '@/features/combos';
 import { setCsrfToken } from './client';
 import * as api from './generated';
 
@@ -14,8 +16,6 @@ export interface ChangeChoice {
   game?: api.InventoryGame;
   sort: api.ChangeOrder;
 }
-
-export type ClipSearch = Omit<NonNullable<api.GetClipsData['query']>, 'page'>;
 
 export type LogChoice = Omit<NonNullable<api.GetLogsData['query']>, 'before' | 'after'>;
 
@@ -520,6 +520,13 @@ export const serverQueries = (guildId: string) => {
         staleTime: 600 * seconds,
         placeholderData: keepPreviousData,
       }),
+    heroCombos: (query: ComboFilter) =>
+      queryOptions({
+        queryKey: [...key, 'hero-combos', query],
+        queryFn: async () => (await api.getHeroCombos({ path, query, throwOnError: true })).data,
+        staleTime: 600 * seconds,
+        placeholderData: keepPreviousData,
+      }),
     metaPosts: queryOptions({
       queryKey: [...key, 'meta-posts'],
       queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,
@@ -572,6 +579,16 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'calendar', 'vacations'],
       queryFn: async () => (await api.getVacations({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
+    }),
+    places: queryOptions({
+      queryKey: [...key, 'places'],
+      queryFn: async () => (await api.getPlaces({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
+    streaks: queryOptions({
+      queryKey: [...key, 'streaks'],
+      queryFn: async () => (await api.getStreaks({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
     }),
     parcels: queryOptions({
       queryKey: [...key, 'parcels'],

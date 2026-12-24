@@ -18,7 +18,7 @@ import { Bar, Button, Card, Empty, IconButton, Input, Loaded, Segments, Sheet, S
 import { useDebounced } from '../useDebounced';
 import { Poster } from './Games';
 
-const statuses: Record<WatchStatus, TextKey> = {
+export const statuses: Record<WatchStatus, TextKey> = {
   watching: 'Watch_Watching',
   planned: 'Watch_Planned',
   watched: 'Watch_Watched',

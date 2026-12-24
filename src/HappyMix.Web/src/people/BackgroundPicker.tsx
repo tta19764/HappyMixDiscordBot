@@ -7,7 +7,9 @@ import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { type Background, MovingPicture } from './Backdrop';
+import { MovingPicture } from './Backdrop';
+import type { Background } from './card';
+import { isMoving } from './moving';
 import { isVideo } from './video';
 
 const VideoCut = lazy(() => import('./VideoCut'));
@@ -19,11 +21,7 @@ const middle: MemberCardPlace = { x: 0.5, y: 0.5, zoom: 1 };
 const megabyte = 1024 * 1024;
 
 /** Whether a file is a GIF or a WebP with several pictures. */
-export async function moves(file: Blob) {
-  const head = new Uint8Array(await file.slice(0, 21).arrayBuffer());
-  const text = String.fromCharCode(...head);
-  return text.startsWith('GIF8') || (text.slice(8, 16) === 'WEBPVP8X' && ((head[20] ?? 0) & 2) !== 0);
-}
+export const moves = async (file: Blob) => isMoving(new Uint8Array(await file.slice(0, 21).arrayBuffer()));
 
 /** A still picture, not larger than it can show. */
 export async function flat(file: Blob) {

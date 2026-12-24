@@ -2,7 +2,8 @@ import { screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import type { HomeYours } from '@/api/generated';
 import { renderInServer } from '@/test/render';
-import { showsRiotRank, YoursStrip } from './YoursStrip';
+import { showsRiotRank } from './words';
+import { YoursStrip } from './YoursStrip';
 
 const yours: HomeYours = {
   coins: 584,

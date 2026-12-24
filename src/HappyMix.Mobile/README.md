@@ -1,7 +1,10 @@
 # HappyMix for Android
 
-The members' part of HappyMix as an app: Home, events, votes, this week's hours, groups, the calendar and parcels. Expo
-and React Native. Admin pages, settings, stats and starting events or votes are on the site, which the app opens.
+The dashboard as an app, with the same pages: planning, groups, members, coins, esports, the soundpad, clips, news, games,
+inventories, the calendar, parcels, and for administrators activity, newcomers, roles, linked accounts, logs, settings
+and sounds. Expo and React Native. Only the site has: videos as backgrounds, and approving a link between two Discord
+accounts, which belongs in the other account's browser. Clips play in the browser inside the app. Looks and sliders
+stand still (`looks.tsx` draws what `looks.css` does on the site), and `palettes.ts` has the colours of `themes.css`.
 
 - `app/` has the screens (Expo Router), `src/` everything they share.
 - `@/…` is the site's source (`../HappyMix.Web/src`): the generated API client, the texts, the icons and a few rules
@@ -23,8 +26,12 @@ and CI's `mobile` job doesn't build it.
 ## APK
 
 The workflow "Android app" builds one as the artifact `happymix-android`, with the repository variable `HAPPYMIX_SITE`
-as the site. It is signed with Expo's public test key. Make a key of your own before giving the app to members: Android
-installs updates only when they are signed with the same key, and anyone can sign with the test one.
+as the site. It is signed with the app's own key, or with Expo's public test key while there is none; the run's summary
+says which. Never give an APK with the test key to members: anyone can sign with it.
+
+`tools/new-app-key.ps1` makes the key once, saves it as the secrets `ANDROID_KEYSTORE` and `ANDROID_KEYSTORE_PASSWORD`, and
+leaves a copy in the folder `HappyMix app key` of your user. Back that folder up: Android installs updates only when they
+are signed with the same key. A phone that has the app with the test key must uninstall it first.
 
 ## Notifications
 

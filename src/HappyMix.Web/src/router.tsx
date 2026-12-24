@@ -42,6 +42,7 @@ import { NewsPage } from './news/NewsPage';
 import { ParcelsPage } from './parcels/ParcelsPage';
 import { ApproveAccountPage } from './people/ApproveAccountPage';
 import { MyProfilePage, ProfilePage } from './people/ProfilePage';
+import { PlacesPage } from './places/PlacesPage';
 import { AvailabilityPage } from './plan/AvailabilityPage';
 import { EventPage } from './plan/EventPage';
 import { EventsPage } from './plan/EventsPage';
@@ -55,6 +56,7 @@ import { Message } from './shell/Message';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 import { SoundpadPage } from './soundpad/SoundpadPage';
+import { StreaksPage } from './streaks/StreaksPage';
 
 const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   component: Outlet,
@@ -289,6 +291,16 @@ const calendar = createRoute({
   path: 'calendar/{-$tab}',
   component: () => <CalendarPage tab={calendar.useParams().tab} />,
 });
+const streaks = createRoute({
+  getParentRoute: () => server,
+  path: 'streaks',
+  component: StreaksPage,
+});
+const places = createRoute({
+  getParentRoute: () => server,
+  path: 'places/{-$place}',
+  component: () => <PlacesPage open={places.useParams().place} />,
+});
 const parcels = createRoute({
   getParentRoute: () => server,
   path: 'parcels/{-$tab}',
@@ -432,6 +444,8 @@ export const createAppRouter = (queries: QueryClient) =>
         myGames,
         inventory,
         calendar,
+        places,
+        streaks,
         parcels,
         clips,
         coins,

@@ -1,23 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { useBlocker } from '@tanstack/react-router';
 import { type ReactNode, useEffect, useId, useState } from 'react';
-import {
-  createGameChannel,
-  postEsportsWeek,
-  type ServerName,
-  type SettingsPage as ServerPage,
-  type ServerSetting,
-  saveSettings,
-} from '@/api/generated';
+import { createGameChannel, postEsportsWeek, type ServerSetting, saveSettings } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { GameIcon } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
-import type { IconName } from '@/components/icons';
 import { Badge, Button, Card } from '@/components/ui';
 import { Confirm, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
-import { type T, useText } from '@/lib/useText';
+import type { TextKey } from '@/lib/textKey';
+import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Backgrounds } from './Backgrounds';
@@ -36,27 +28,7 @@ import {
   releaseServer,
   type Values,
 } from './values';
-
-/** What the controls need to know. The bot's own settings also choose among servers. */
-export type Page = ServerPage & { servers?: ServerName[] };
-
-/** Texts are named after the setting: Cfg_coins_voice and Cfg_coins_voice_Hint. Both games share theirs. */
-const sectionIcons: Record<string, IconName> = {
-  members: 'groups',
-  leaderboard: 'leaderboard',
-  events: 'events',
-  clips: 'clips',
-  coins: 'coin',
-  soundpad: 'sound',
-  esports: 'trophy',
-  community: 'groups',
-  logs: 'logs',
-  releases: 'news',
-};
-const textKey = (key: string, end = '') =>
-  `Cfg_${key.replace(/^(cs2|dota2)\./, 'game.').replaceAll('.', '_')}${end}` as TextKey;
-
-const games = ['cs2', 'dota2'];
+import { choiceText, gameSections, noChannel, type Page, sectionIcons, textKey, valueText, wrongText } from './words';
 
 /** Parts of a section with a page of their own. */
 const more: Record<string, [TextKey, TextKey, string]> = {
@@ -142,7 +114,7 @@ export function Settings({
   const shown = search.trim() ? settings.filter((setting) => matches(words(setting), search.trim())) : settings;
   // A game has many settings: those that do nothing right now only show up in a search.
   const matters = ({ section, parent }: ServerSetting) =>
-    !!search.trim() || !games.includes(section) || !parent?.startsWith(section) || values[parent] === 'true';
+    !!search.trim() || !gameSections.includes(section) || !parent?.startsWith(section) || values[parent] === 'true';
   const sections = [...Map.groupBy(shown.filter(matters), (setting) => setting.section)];
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
@@ -154,7 +126,7 @@ export function Settings({
             onClick={() => document.getElementById(`cfg-${section}`)?.scrollIntoView({ behavior: 'smooth' })}
             className="icon-host flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-control border border-border bg-surface px-3 py-1.5 text-left text-small font-medium text-text-muted transition-colors duration-120 hover:border-border-hover hover:bg-hover hover:text-text"
           >
-            {games.includes(section) ? (
+            {gameSections.includes(section) ? (
               <GameIcon game={section === 'cs2' ? 'cs2' : 'dota'} className="size-5 shrink-0 rounded-control" />
             ) : (
               <Icon name={sectionIcons[section] ?? 'settings'} className="shrink-0" />
@@ -188,7 +160,7 @@ export function Settings({
             className="page-in scroll-mt-6 p-4 md:p-5"
           >
             <h2 id={`cfg-${section}-title`} className="mb-1 flex items-center gap-2 text-heading font-semibold">
-              {games.includes(section) && (
+              {gameSections.includes(section) && (
                 <GameIcon game={section === 'cs2' ? 'cs2' : 'dota'} className="size-6 rounded-control" />
               )}
               {t(textKey(section))}
@@ -338,15 +310,7 @@ function Row({ page, setting, values, onChange }: RowProps) {
         />
         {wrong && (
           <p role="alert" className="mt-1 text-small text-danger">
-            {setting.kind === 'number'
-              ? t('Cfg_WrongNumber', setting.min ?? 0, setting.max ?? 0)
-              : t(
-                  setting.kind === 'teamNames'
-                    ? 'Cfg_WrongNames'
-                    : setting.unit === 'language'
-                      ? 'Cfg_WrongLanguages'
-                      : 'Cfg_WrongWords',
-                )}
+            {wrongText(t, setting)}
           </p>
         )}
       </div>
@@ -422,7 +386,7 @@ function Control({
               ))}
             </>,
           )}
-          {games.includes(setting.section) && !value && <NewChannel game={setting.section} />}
+          {gameSections.includes(setting.section) && !value && <NewChannel game={setting.section} />}
         </>
       );
     case 'timeZone':
@@ -529,52 +493,6 @@ function Control({
         </div>
       );
     }
-  }
-}
-
-const languages: Record<string, string> = { en: 'English', uk: 'Українська', ru: 'Русский' };
-const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-function choiceText(t: T, page: Page, setting: ServerSetting, choice: string) {
-  if (setting.key === releaseServer)
-    return (
-      page.servers?.find(({ id }) => id === choice)?.name ?? t(choice === '0' ? 'Cfg_OnlyServer' : 'Cfg_ServerGone')
-    );
-  if (setting.key.endsWith('.language'))
-    return choice ? (languages[choice] ?? choice) : t('Cfg_LanguageUsual', languages[setting.inherited ?? ''] ?? '');
-  const day = weekdays.indexOf(choice);
-  if (day < 0) return t(textKey(`${setting.key}.${choice}`));
-  // 1 January 2023 was a Sunday.
-  return new Intl.DateTimeFormat(t.language, { weekday: 'long', timeZone: 'UTC' }).format(Date.UTC(2023, 0, 1 + day));
-}
-
-/** What happens while no channel is chosen. */
-function noChannel(t: T, page: Page, { key }: ServerSetting) {
-  if (key === releaseChannel) return t('Cfg_NoReleases');
-  if (key === 'coins.penaltyChannel') return t('Cfg_NoChannel');
-  if (key.endsWith('2.channel')) return t('Cfg_ServerChannel');
-  if (key === 'esports.weeklyChannel') return t('Cfg_AnnouncementChannel');
-  return page.defaultChannel ? t('Cfg_BotDefaultNamed', page.defaultChannel) : t('Cfg_BotDefault');
-}
-
-/** A setting's default in words. */
-function valueText(t: T, page: Page, setting: ServerSetting) {
-  const value = setting.default;
-  switch (setting.kind) {
-    case 'toggle':
-      return t(value === 'true' ? 'Cfg_On' : 'Cfg_Off');
-    case 'choice':
-      return choiceText(t, page, setting, value);
-    case 'channel':
-      return noChannel(t, page, setting);
-    case 'roles':
-      return t('Cfg_NoRoles');
-    case 'role':
-      return t('Cfg_NoPing');
-    case 'order':
-      return t('Cfg_OrderUsual');
-    default:
-      return value;
   }
 }
 

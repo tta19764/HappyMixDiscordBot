@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Badge, Button, buttonClass, Skeleton, type Tone } from '@/components/ui';
 import { Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Segments } from '@/plan/parts';

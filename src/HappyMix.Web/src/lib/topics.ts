@@ -22,6 +22,8 @@ export const topics: Record<string, string[][]> = {
   people: [['people'], ['members'], ['cards'], ['profiles'], ['leaderboard'], ['membership'], ['account-links']],
   roles: [['roles'], ['cards'], ['members'], ['settings']],
   calendar: [['calendar']],
+  places: [['places']],
+  streaks: [['streaks']],
   news: [['news']],
   coins: [['coins'], ['esports'], ['soundpad'], ['home', 'yours'], ['navigation']],
   backgrounds: [['backgrounds'], ['cards']],

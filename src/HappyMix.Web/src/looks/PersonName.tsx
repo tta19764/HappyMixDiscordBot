@@ -3,7 +3,8 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { BadgeIcon } from './BadgeIcon';
-import { lookText, useWorn } from './worn';
+import { lookText } from './kinds';
+import { useWorn } from './worn';
 
 /**
  * Someone's name in the colors and the font, on the plate and with the badge they rented. On one line a long name is cut and the badge stays;

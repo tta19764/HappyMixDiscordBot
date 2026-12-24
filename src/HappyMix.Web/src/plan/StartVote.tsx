@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { uuid } from '@/lib/uuid';

@@ -203,6 +203,7 @@ public sealed class PhonePushTests
 
     [Theory]
     [InlineData("EventReminder", PushKind.Events)]
+    [InlineData("StreakReminder", PushKind.Events)]
     [InlineData("PollEnded", PushKind.Votes)]
     [InlineData("AppealVote", PushKind.Votes)]
     [InlineData("AppealUpheld", PushKind.Coins)]

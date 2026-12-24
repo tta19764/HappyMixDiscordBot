@@ -18,6 +18,7 @@ public static class BotJobs
         new("publish-event-channels", 1, 1, 5),
         new("publish-polls", 1, 1, 10),
         new("release-held-messages", 1, 1, 15),
+        new("remind-streaks", 1, 1, 10),
         new("send-birthday-alerts", 15, 5, 60),
         new("sync-steam-playing", 2, 2, 5),
         new("sweep-playing", 5, 1, 15),

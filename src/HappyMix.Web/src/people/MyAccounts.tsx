@@ -14,7 +14,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Badge, Button } from '@/components/ui';
 import { Block, Confirm } from '@/groups/parts';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { inputClass, Loaded, useChange } from '@/plan/parts';

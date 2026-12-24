@@ -1,5 +1,6 @@
-import type { ClipView } from '@/api/generated';
-import type { ClipSearch } from '@/api/queries';
+import type { ClipView, GetClipsData } from '@/api/generated';
+
+export type ClipSearch = Omit<NonNullable<GetClipsData['query']>, 'page'>;
 
 /** The filters of the clips, as they stand in the address. */
 export interface ClipChoice {

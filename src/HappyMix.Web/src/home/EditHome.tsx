@@ -25,11 +25,12 @@ import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { blocks } from './registry';
-import { availableItems, ItemIcon, yoursItems } from './YoursStrip';
+import { availableItems, yoursItems } from './words';
+import { ItemIcon } from './YoursStrip';
 
 /** Hides and reorders the blocks of Home, hides single tiles of "About you", and lets the sliders move or not. */
 export default function EditHome({

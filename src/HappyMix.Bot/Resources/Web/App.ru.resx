@@ -2913,7 +2913,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Спросите, во что играть, что купить или посмотреть. Ответить можно и в Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Задайте обычную неделю и меняйте отдельные дни. Отметьте часы, когда вас не беспокоить.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>Люди, с которыми вы играете или смотрите: общее свободное время, игры, список просмотра, статистика, голосования и события. Уведомления каждая группа настраивает сама.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Инструменты для Dota 2, CS2, League of Legends и Phasmophobia: ранги, матчи, сильные герои, раскидки гранат и поиск призрака.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Инструменты для Dota 2, CS2, League of Legends и Phasmophobia: ранги, матчи, сильные герои и комбинации, раскидки гранат и поиск призрака.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Матчи, форма, плей-офф и групповые таблицы команд, за которыми следит сервер.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
@@ -3331,6 +3331,7 @@
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 декабря 1948 года ООН приняла Всеобщую декларацию прав человека.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Календарь</value></data>
   <data name="App_Help_Calendar" xml:space="preserve"><value>Праздники с коротким пояснением, дни рождения участников и кто когда в отпуске.</value></data>
+  <data name="App_Help_Places" xml:space="preserve"><value>Места, где вы были, на карте: звёзды, отзывы, цены и кто там был.</value></data>
   <data name="App_Calendar_Lead" xml:space="preserve"><value>Праздники, дни рождения и отпуска на сервере.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Месяц</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Праздники</value></data>
@@ -3724,10 +3725,8 @@
 <data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Введите адрес, который начинается с https://.</value></data>
 <data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Не удалось войти. Попробуйте ещё раз.</value></data>
 <data name="App_Mobile_OpenSite" xml:space="preserve"><value>Открыть сайт</value></data>
-<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Всё остальное пока на сайте.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Позже</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Раньше</value></data>
-<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Начать на сайте</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Часы</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Уведомления на этом телефоне</value></data>
 <data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Запросы, ответы, предложения и новые серии</value></data>
@@ -3743,4 +3742,139 @@
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Выбрать, что показывать</value></data>
 <data name="App_Mobile_PushVotes" xml:space="preserve"><value>Голосования</value></data>
 <data name="App_Mobile_PushOther" xml:space="preserve"><value>Другое</value></data>
+  <data name="App_Places_Title" xml:space="preserve"><value>Места</value></data>
+  <data name="App_Places_Lead" xml:space="preserve"><value>Где мы были и как там. Это видят все на сервере.</value></data>
+  <data name="App_Places_Map" xml:space="preserve"><value>Карта мест</value></data>
+  <data name="App_Places_Add" xml:space="preserve"><value>Добавить место</value></data>
+  <data name="App_Places_Find" xml:space="preserve"><value>Ссылка Google Maps или название и адрес</value></data>
+  <data name="App_Places_FindButton" xml:space="preserve"><value>Найти</value></data>
+  <data name="App_Places_HereNow" xml:space="preserve"><value>Я сейчас здесь</value></data>
+  <data name="App_Places_HereHint" xml:space="preserve"><value>Ваше местоположение считывается один раз, когда вы нажимаете кнопку.</value></data>
+  <data name="App_Places_NoLocation" xml:space="preserve"><value>Не удалось узнать ваше местоположение. Разрешите это в настройках или нажмите точку на карте.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Ничего не найдено. Попробуйте только адрес с номером дома или нажмите точку на карте.</value></data>
+  <data name="App_Places_PickPoint" xml:space="preserve"><value>Или нажмите точку на карте.</value></data>
+  <data name="App_Places_Near" xml:space="preserve"><value>{0} уже есть на карте здесь.</value></data>
+  <data name="App_Places_VisitThere" xml:space="preserve"><value>Добавить мой визит туда</value></data>
+  <data name="App_Places_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Places_Kind" xml:space="preserve"><value>Тип</value></data>
+  <data name="App_Places_Price" xml:space="preserve"><value>Цена</value></data>
+  <data name="App_Places_Price_1" xml:space="preserve"><value>Дёшево</value></data>
+  <data name="App_Places_Price_2" xml:space="preserve"><value>Средне</value></data>
+  <data name="App_Places_Price_3" xml:space="preserve"><value>Дорого</value></data>
+  <data name="App_Places_NoPrice" xml:space="preserve"><value>Не указано</value></data>
+  <data name="App_Places_Day" xml:space="preserve"><value>Когда</value></data>
+  <data name="App_Places_Stars" xml:space="preserve"><value>Звёзды</value></data>
+  <data name="App_Places_StarsOf" xml:space="preserve"><value>{0} из 5 звёзд</value></data>
+  <data name="App_Places_Review" xml:space="preserve"><value>Отзыв (необязательно)</value></data>
+  <data name="App_Places_With" xml:space="preserve"><value>Кто ещё там был (необязательно)</value></data>
+  <data name="App_Places_WithPeople" xml:space="preserve"><value>Вместе с: {0}</value></data>
+  <data name="App_Places_AddVisit" xml:space="preserve"><value>Я тоже здесь был / была</value></data>
+  <data name="App_Places_ChangeVisit" xml:space="preserve"><value>Изменить мой визит</value></data>
+  <data name="App_Places_RemoveVisit" xml:space="preserve"><value>Убрать визит</value></data>
+  <data name="App_Places_ChangePlace" xml:space="preserve"><value>Изменить место</value></data>
+  <data name="App_Places_RemovePlace" xml:space="preserve"><value>Убрать место</value></data>
+  <data name="App_Places_RemoveSure" xml:space="preserve"><value>Визиты и отзывы тоже будут убраны. Это нельзя отменить.</value></data>
+  <data name="App_Places_Removed" xml:space="preserve"><value>Убрано</value></data>
+  <data name="App_Places_Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="App_Places_NotThere" xml:space="preserve"><value>Меня там не было</value></data>
+  <data name="App_Places_LeftVisit" xml:space="preserve"><value>Вас больше нет в этом визите</value></data>
+  <data name="App_Places_OpenGoogle" xml:space="preserve"><value>Открыть в Google Maps</value></data>
+  <data name="App_Places_Visits" xml:space="preserve"><value>Визитов: {0}</value></data>
+  <data name="App_Places_NoVisits" xml:space="preserve"><value>Сейчас здесь нет визитов.</value></data>
+  <data name="App_Places_AllKinds" xml:space="preserve"><value>Все типы</value></data>
+  <data name="App_Places_AllPrices" xml:space="preserve"><value>Любая цена</value></data>
+  <data name="App_Places_Everyone" xml:space="preserve"><value>Всех участников</value></data>
+  <data name="App_Places_Who" xml:space="preserve"><value>Кто там был</value></data>
+  <data name="App_Places_Search" xml:space="preserve"><value>Найти место</value></data>
+  <data name="App_Places_Empty" xml:space="preserve"><value>Мест ещё нет</value></data>
+  <data name="App_Places_EmptyBody" xml:space="preserve"><value>Добавьте первое: вставьте ссылку Google Maps или нажмите точку на карте.</value></data>
+  <data name="App_Places_NothingMatches" xml:space="preserve"><value>Ни одно место не подходит под эти фильтры</value></data>
+  <data name="App_Places_AddedBy" xml:space="preserve"><value>Место добавлено: {0}</value></data>
+  <data name="App_Places_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>
+  <data name="App_Places_ZoomOut" xml:space="preserve"><value>Отдалить</value></data>
+  <data name="App_Places_ShowAll" xml:space="preserve"><value>Показать все места</value></data>
+  <data name="App_Places_Several" xml:space="preserve"><value>{0} мест рядом</value></data>
+  <data name="App_Places_Actions" xml:space="preserve"><value>Действия: {0}</value></data>
+  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Кафе</value></data>
+  <data name="App_Places_Kind_restaurant" xml:space="preserve"><value>Ресторан</value></data>
+  <data name="App_Places_Kind_bar" xml:space="preserve"><value>Бар</value></data>
+  <data name="App_Places_Kind_fun" xml:space="preserve"><value>Развлечения</value></data>
+  <data name="App_Places_Kind_culture" xml:space="preserve"><value>Культура</value></data>
+  <data name="App_Places_Kind_nature" xml:space="preserve"><value>Природа</value></data>
+  <data name="App_Places_Kind_city" xml:space="preserve"><value>Город</value></data>
+  <data name="App_Places_Kind_shop" xml:space="preserve"><value>Магазин</value></data>
+  <data name="App_Places_Kind_stay" xml:space="preserve"><value>Жильё</value></data>
+  <data name="App_Places_Kind_other" xml:space="preserve"><value>Другое</value></data>
+  <data name="App_Cb_Tab" xml:space="preserve"><value>Комбинации героев</value></data>
+  <data name="App_Cb_Size" xml:space="preserve"><value>Героев в комбинации</value></data>
+  <data name="App_Cb_Lane" xml:space="preserve"><value>Линия</value></data>
+  <data name="App_Cb_Lane_any" xml:space="preserve"><value>Любая</value></data>
+  <data name="App_Cb_Lane_safe" xml:space="preserve"><value>Лёгкая линия 1 + 5</value></data>
+  <data name="App_Cb_Lane_off" xml:space="preserve"><value>Сложная линия 3 + 4</value></data>
+  <data name="App_Cb_Lane_mid" xml:space="preserve"><value>Мид + поддержка 2 + 4</value></data>
+  <data name="App_Cb_Lane_cores" xml:space="preserve"><value>Коры 1 + 2 + 3</value></data>
+  <data name="App_Cb_Positions" xml:space="preserve"><value>Позиции, которые должны быть заняты</value></data>
+  <data name="App_Cb_With" xml:space="preserve"><value>С этими героями</value></data>
+  <data name="App_Cb_AddHero" xml:space="preserve"><value>Добавить героя</value></data>
+  <data name="App_Cb_RemoveHero" xml:space="preserve"><value>Убрать {0}</value></data>
+  <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Сильнейшие</value></data>
+  <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Лучше вместе</value></data>
+  <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Лучшая линия</value></data>
+  <data name="App_Cb_WinRate" xml:space="preserve"><value>Победы</value></data>
+  <data name="App_Cb_Estimate" xml:space="preserve"><value>Оценка побед</value></data>
+  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункта от игры вместе</value></data>
+  <data name="App_Cb_Games" xml:space="preserve"><value>Игр вместе: {0}</value></data>
+  <data name="App_Cb_LeastGames" xml:space="preserve"><value>у каждой пары от {0} игр</value></data>
+  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Линия: выиграно {0}%, проиграно {1}%</value></data>
+  <data name="App_Cb_None" xml:space="preserve"><value>Нет подходящих комбинаций</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Выберите меньше позиций или других героев. Двум героям нужно не меньше 100 игр вместе.</value></data>
+  <data name="App_Cb_Unavailable" xml:space="preserve"><value>Комбинации сейчас недоступны</value></data>
+  <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>Для них боту нужен ключ STRATZ. Его может добавить владелец бота.</value></data>
+  <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>Как находятся комбинации</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Два героя посчитаны по настоящим играм: как часто они побеждали в одной команде и как прошла их общая линия. Пары с малым числом игр приближены к тому, что герои выигрывают и без этого, поэтому везучая пара не будет первой.</value></data>
+  <data name="App_Cb_Explain2" xml:space="preserve"><value>Трое и больше героев редко попадают в одну команду, поэтому их победы оценены: как часто выигрывает каждый герой и что добавляет каждая пара среди них. Это для сравнения комбинаций, а не обещание.</value></data>
+  <data name="App_Cb_Explain3" xml:space="preserve"><value>«Лучше вместе» показывает героев, которые вместе выигрывают больше, чем по отдельности, даже если они не сильнейшие. Герой подходит на позицию, если играет там не меньше десятой части игр, и двое не занимают одну.</value></data>
+  <data name="App_Cb_Explain4" xml:space="preserve"><value>Данные: STRATZ, последние одна-две полные недели текущего патча, обновляются раз в день. Среди них есть и нерейтинговые игры.</value></data>
+  <data name="App_Streaks_Title" xml:space="preserve"><value>Серии</value></data>
+  <data name="App_Help_Streaks" xml:space="preserve"><value>Напоминания о том, что вы делаете каждый день, например серия в TikTok, пока не скажете, что сделано.</value></data>
+  <data name="App_Streaks_Lead" xml:space="preserve"><value>То, что вы делаете каждый день: серия в TikTok с другом, урок языка, что угодно. HappyMix напоминает, пока вы не отметите день. Эту страницу видите только вы.</value></data>
+  <data name="App_Streaks_Add" xml:space="preserve"><value>Добавить серию</value></data>
+  <data name="App_Streaks_Change" xml:space="preserve"><value>Изменить серию</value></data>
+  <data name="App_Streaks_Name" xml:space="preserve"><value>Что</value></data>
+  <data name="App_Streaks_NameHint" xml:space="preserve"><value>HappyMix не видит другие приложения, поэтому каждый день отмечаете вы сами.</value></data>
+  <data name="App_Streaks_DaysNow" xml:space="preserve"><value>Дней подряд, без сегодня</value></data>
+  <data name="App_Streaks_Remind" xml:space="preserve"><value>Напоминать</value></data>
+  <data name="App_Streaks_First" xml:space="preserve"><value>Первое напоминание</value></data>
+  <data name="App_Streaks_FirstHint" xml:space="preserve"><value>По часовому поясу сервера. В полночь напоминания прекращаются.</value></data>
+  <data name="App_Streaks_Again" xml:space="preserve"><value>Снова, пока не сделано</value></data>
+  <data name="App_Streaks_Every_0" xml:space="preserve"><value>Нет, раз в день</value></data>
+  <data name="App_Streaks_Every_15" xml:space="preserve"><value>Каждые 15 минут</value></data>
+  <data name="App_Streaks_Every_30" xml:space="preserve"><value>Каждые 30 минут</value></data>
+  <data name="App_Streaks_Every_60" xml:space="preserve"><value>Каждый час</value></data>
+  <data name="App_Streaks_Every_120" xml:space="preserve"><value>Каждые 2 часа</value></data>
+  <data name="App_Streaks_Every_180" xml:space="preserve"><value>Каждые 3 часа</value></data>
+  <data name="App_Streaks_Where" xml:space="preserve"><value>Куда</value></data>
+  <data name="App_Streaks_Message" xml:space="preserve"><value>Личное сообщение в Discord</value></data>
+  <data name="App_Streaks_App" xml:space="preserve"><value>Приложение HappyMix и колокольчик</value></data>
+  <data name="App_Streaks_ChannelHint" xml:space="preserve"><value>Его видят все в канале, но упоминают только вас.</value></data>
+  <data name="App_Streaks_NoChannel" xml:space="preserve"><value>Канал больше недоступен, поэтому приходят личные сообщения.</value></data>
+  <data name="App_Streaks_From" xml:space="preserve"><value>С {0}</value></data>
+  <data name="App_Streaks_Off" xml:space="preserve"><value>Напоминания выключены</value></data>
+  <data name="App_Streaks_Done" xml:space="preserve"><value>Сегодня сделано</value></data>
+  <data name="App_Streaks_MarkDone" xml:space="preserve"><value>Отметить сегодня</value></data>
+  <data name="App_Streaks_NotDone" xml:space="preserve"><value>Сегодня ещё не сделано</value></data>
+  <data name="App_Streaks_DayDone" xml:space="preserve"><value>{0}: сделано</value></data>
+  <data name="App_Streaks_DayMissed" xml:space="preserve"><value>{0}: не сделано</value></data>
+  <data name="App_Streaks_Saved" xml:space="preserve"><value>Серия сохранена</value></data>
+  <data name="App_Streaks_Remove" xml:space="preserve"><value>Удалить серию</value></data>
+  <data name="App_Streaks_RemoveAsk" xml:space="preserve"><value>Её дни тоже будут удалены. Это нельзя отменить.</value></data>
+  <data name="App_Streaks_Removed" xml:space="preserve"><value>Серия удалена</value></data>
+  <data name="App_Streaks_Empty" xml:space="preserve"><value>Серий пока нет</value></data>
+  <data name="App_Streaks_EmptyBody" xml:space="preserve"><value>Добавьте первую, выберите время напоминания и отмечайте каждый день.</value></data>
+  <data name="App_Job_remind_streaks" xml:space="preserve"><value>Напоминания о сериях</value></data>
+  <data name="App_Job_remind_streaks_Hint" xml:space="preserve"><value>Напоминает участникам о сериях дня, пока они их не отметят.</value></data>
+  <data name="App_Streaks_Days_one" xml:space="preserve"><value>{0} день подряд</value></data>
+  <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дня подряд</value></data>
+  <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} дней подряд</value></data>
+  <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дня подряд</value></data>
 </root>

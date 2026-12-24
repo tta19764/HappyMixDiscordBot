@@ -10,24 +10,16 @@ import {
 } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
-import { Badge, Button, Card, IconButton, type Tone } from '@/components/ui';
+import { Badge, Button, Card, IconButton } from '@/components/ui';
 import { type Action, ActionMenu, Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Empty, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { kindLooks, utilityKinds } from '../names';
 import { LineupSheet } from './LineupSheet';
 import { MapBoard, MapShape, placed, Throw } from './MapBoard';
 
-export const kindLooks: Record<UtilityKind, [TextKey, Tone]> = {
-  smoke: ['Ln_smoke', 'plain'],
-  flash: ['Ln_flash', 'info'],
-  molotov: ['Ln_molotov', 'warn'],
-  grenade: ['Ln_HighExplosive', 'good'],
-  decoy: ['Ln_decoy', 'plain'],
-};
-export const kinds = Object.keys(kindLooks) as UtilityKind[];
 export const refresh = [['lineups']];
 
 const same = (one: string | null, other: string | null | undefined) =>
@@ -114,7 +106,7 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
           value={kind}
           options={[
             { value: 'any', label: t('Ln_AnyGrenade') },
-            ...kinds.map((value) => ({ value, label: t(kindLooks[value][0]) })),
+            ...utilityKinds.map((value) => ({ value, label: t(kindLooks[value][0]) })),
           ]}
           onChange={setKind}
         />

@@ -5,9 +5,7 @@ import {
   type GroupStatsCard,
   type GroupStatsPage,
   type GroupStatsPages,
-  type HomeYours,
   refreshMyStats,
-  type StatCardState,
   type StatNumber,
   type StatsGame,
 } from '@/api/generated';
@@ -16,7 +14,7 @@ import { RankPicture, RiotNotice, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
@@ -24,14 +22,8 @@ import { Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { MatchRow, Pick, useNumbers } from './MatchRow';
 import { Block, useGroupChange } from './parts';
+import { gameNames, rankOf, rate, roleName, states } from './statNames';
 import { together } from './stats';
-
-export const gameNames: Record<StatsGame, string> = {
-  dota2: 'Dota 2',
-  cs2: 'Counter-Strike 2',
-  lol: 'League of Legends',
-};
-const rate = (won: number, games: number) => (games === 0 ? 0 : (won / games) * 100);
 
 export function StatsTab({ group }: { group: Group }) {
   const { queries } = useServer();
@@ -132,14 +124,6 @@ function Summary({ matches }: { matches: GroupStatsPage['matches'] }) {
   );
 }
 
-export const states: Record<Exclude<StatCardState, 'ready' | 'notShared'>, TextKey> = {
-  noAccount: 'Stat_NoAccount',
-  private: 'Stat_Private',
-  waiting: 'Stat_WaitingState',
-  failed: 'Stat_Failed',
-  turnedOff: 'Stat_TurnedOff',
-};
-
 export function Players({ page }: { page: GroupStatsPage }) {
   const t = useText();
   const { person, format } = useServer();
@@ -197,34 +181,11 @@ export function Players({ page }: { page: GroupStatsPage }) {
 function useRank() {
   const t = useText();
   const { format } = useServer();
-  return (game: StatsGame, { dota, cs2, lol }: GroupStatsCard) => {
-    const name =
-      game === 'dota2'
-        ? dota?.medal
-          ? `${t(`Dota_Medal_${dota.medal}` as TextKey)} ${dota.place ? `#${format.number(dota.place)}` : dota.medal < 8 ? dota.stars : ''}`
-          : null
-        : game === 'cs2'
-          ? cs2?.level && t('Yours_FaceitLevel', cs2.level)
-          : lol?.tier && [t(`Lol_${lol.tier}` as TextKey), lol.division].filter(Boolean).join(' ');
-    const note =
-      game === 'cs2'
-        ? cs2?.elo && t('Yours_Elo', format.number(cs2.elo))
-        : game === 'lol' && lol?.tier && t('Yours_Points', lol.points);
-    // Higher is better, for sorting.
-    const order =
-      game === 'dota2'
-        ? (dota?.medal ?? 0) * 10 + (dota?.stars ?? 0)
-        : game === 'cs2'
-          ? (cs2?.elo ?? 0)
-          : tiers.indexOf(lol?.tier ?? '') * 1000 +
-            'IV III II I'.split(' ').indexOf(lol?.division ?? '') * 100 +
-            (lol?.points ?? 0);
-    const pictures = rankPictures(game === 'dota2' ? 'dota' : game, { dota, cs2, lol } as HomeYours);
-    return { name: name || t('Yours_Unranked'), note: note || null, order, pictures };
+  return (game: StatsGame, card: GroupStatsCard) => {
+    const pictures = rankPictures(game === 'dota2' ? 'dota' : game, card);
+    return { ...rankOf(t, format, game, card), pictures };
   };
 }
-const tiers = 'IRON BRONZE SILVER GOLD PLATINUM EMERALD DIAMOND MASTER GRANDMASTER CHALLENGER'.split(' ');
-
 function Form({ value }: { value: string }) {
   const t = useText();
   if (!value) return null;
@@ -378,16 +339,10 @@ const Line = ({ name, children }: { name: string; children: ReactNode }) => (
   </div>
 );
 
-/** Services write roles as MIDDLE or safe_lane. */
-const roleName = (role: string) => {
-  const words = role.replaceAll('_', ' ').toLowerCase();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-};
-
 function PlayersTable({ game, cards }: { game: StatsGame; cards: GroupStatsCard[] }) {
   const t = useText();
   const { person, format } = useServer();
-  const rankOf = useRank();
+  const rankFor = useRank();
   const { name, value } = useNumbers();
   const [sort, setSort] = useState<{ by: string; up: boolean }>({ by: 'rank', up: false });
   const numbers = [...new Set(cards.flatMap((card) => card.numbers.map((item) => item.kind)))];
@@ -402,9 +357,9 @@ function PlayersTable({ game, cards }: { game: StatsGame; cards: GroupStatsCard[
     {
       key: 'rank',
       label: t('Stat_Rank'),
-      order: (card) => rankOf(game, card).order,
+      order: (card) => rankFor(game, card).order,
       cell: (card) => {
-        const rank = rankOf(game, card);
+        const rank = rankFor(game, card);
         return (
           <span className="flex items-center gap-2">
             {rank.pictures.length > 0 && <RankPicture pictures={rank.pictures} className="size-7" />}

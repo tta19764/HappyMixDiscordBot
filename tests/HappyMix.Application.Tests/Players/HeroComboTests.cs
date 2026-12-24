@@ -1,0 +1,110 @@
+using System.Text.Json;
+using HappyMix.Application.Abstractions.Stats;
+using HappyMix.Application.Stats;
+using HappyMix.Infrastructure.Stats;
+
+namespace HappyMix.Application.Tests.Players;
+
+public sealed class HeroComboTests
+{
+    /// <summary>Twenty heroes, four for each position; every pair wins half of its games unless told otherwise.</summary>
+    private static HeroPairs Pairs(params (int One, int Other, int Games, int Wins)[] special)
+    {
+        var heroes = Enumerable.Range(1, 20).Select(id => new PairHero(id, "Hero " + id, null, Enumerable.Range(0, 5).Select(role => role == (id - 1) / 4 ? 1000 : 0).ToArray())).ToArray();
+        var pairs = from one in heroes
+                    from other in heroes
+                    where one.HeroId < other.HeroId
+                    let own = special.FirstOrDefault(item => item.One == one.HeroId && item.Other == other.HeroId)
+                    select own.One > 0 ? new HeroPair(one.HeroId, other.HeroId, own.Games, own.Wins, 1000, 400, 300) : new HeroPair(one.HeroId, other.HeroId, 5000, 2500, 0, 0, 0);
+        return new HeroPairs(DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch, heroes, pairs.ToArray());
+    }
+
+    private static ComboFilter Filter(int size, int[]? roles = null, int[]? heroes = null, ComboSort sort = ComboSort.Strength) => new(size, roles ?? [], heroes ?? [], MetaRank.All, sort);
+    private static int[] Ids(HeroCombo combo) => combo.Heroes.Select(hero => hero.Hero.HeroId).ToArray();
+
+    [Fact]
+    public void AProvenPairIsAboveALuckyOne()
+    {
+        // 1 + 17 won 70 of 110 games, 1 + 18 won 57% of 8,000.
+        var found = HeroCombos.Find(Pairs((1, 17, 110, 70), (1, 18, 8000, 4560)), Filter(2));
+        Assert.Equal([1, 18], Ids(found[0]));
+        Assert.Equal((57, 8000), (found[0].WinRate, found[0].Games));
+        Assert.InRange(found[0].Synergy, 3, 7);
+        Assert.Equal(HeroCombos.Shown, found.Count);
+    }
+
+    [Fact]
+    public void RolesAreFilledByHeroesWhoPlayThem()
+    {
+        var found = HeroCombos.Find(Pairs(), Filter(2, roles: [3, 4]));
+        Assert.Equal(16, found.Count);
+        Assert.All(found, combo => Assert.Equal([3, 4], combo.Heroes.Select(hero => hero.Position)));
+        // Two carries don't fit one team, and three heroes cover the wanted roles whoever the third is.
+        Assert.DoesNotContain(HeroCombos.Find(Pairs((1, 2, 5000, 4000)), Filter(2)), combo => Ids(combo) is [1, 2]);
+        Assert.All(HeroCombos.Find(Pairs(), Filter(3, roles: [1, 5])), combo => Assert.Equal((1, 5), (combo.Heroes[0].Position, combo.Heroes[^1].Position)));
+    }
+
+    [Fact]
+    public void BiggerCombosAreMadeOfStrongPairs()
+    {
+        var pairs = Pairs((1, 5, 9000, 5130), (1, 9, 9000, 5130), (5, 9, 9000, 5130));
+        var three = HeroCombos.Find(pairs, Filter(3));
+        Assert.Equal([1, 5, 9], Ids(three[0]));
+        Assert.InRange(three[0].WinRate, 57, 70);
+        Assert.Null(three[0].Pair);
+        var five = HeroCombos.Find(pairs, Filter(5));
+        Assert.Equal([1, 2, 3, 4, 5], five[0].Heroes.Select(hero => hero.Position));
+        Assert.Subset(Ids(five[0]).ToHashSet(), new HashSet<int> { 1, 5, 9 });
+        // The list isn't one combo with another last hero each time.
+        Assert.All(five.Skip(1), combo => Assert.True(Ids(combo).Intersect(Ids(five[0])).Count() < 4));
+    }
+
+    [Fact]
+    public void ChosenHeroesAreInEveryCombo()
+    {
+        Assert.All(HeroCombos.Find(Pairs(), Filter(4, heroes: [7, 20])), combo => Assert.Subset(Ids(combo).ToHashSet(), new HashSet<int> { 7, 20 }));
+        // One position for both, a hero nobody knows, and heroes who never met.
+        Assert.Empty(HeroCombos.Find(Pairs(), Filter(3, heroes: [1, 2])));
+        Assert.Empty(HeroCombos.Find(Pairs(), Filter(2, heroes: [999])));
+        Assert.Empty(HeroCombos.Find(Pairs((1, 5, 20, 20)), Filter(2, heroes: [1, 5])));
+    }
+
+    [Fact]
+    public void LanesOrderOnlyPairsThatShareOne()
+    {
+        var found = HeroCombos.Find(Pairs((1, 17, 5000, 2500), (9, 13, 5000, 2500)), Filter(2, sort: ComboSort.Lane));
+        Assert.Equal(2, found.Count);
+        Assert.All(found, combo => Assert.Equal(1000, combo.Pair!.Lanes));
+    }
+
+    [Fact]
+    public void StratzIsAskedForWholeWeeksOfTheCurrentPatch()
+    {
+        var now = new DateTimeOffset(2026, 12, 24, 15, 0, 0, TimeSpan.Zero);
+        var last = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero).ToUnixTimeSeconds();
+        Assert.Equal([last, last - 7 * 86400], GameStatsDirectory.PairWeeks(now, now.AddDays(-60)));
+        Assert.Equal([last], GameStatsDirectory.PairWeeks(now, now.AddDays(-12)));
+        string query = GameStatsDirectory.StratzPairsQuery([41], [last], MetaRank.DivineImmortal);
+        Assert.Contains($"matchUp(heroId: 41, week: {last}, bracketBasicIds: [DIVINE_IMMORTAL], take: 200) {{ with {{ heroId2 matchCount winCount }} }}", query, StringComparison.Ordinal);
+        Assert.Contains("isWith: true) { heroId2 matchCount winCount stompWinCount lossCount stompLossCount }", query, StringComparison.Ordinal);
+        Assert.DoesNotContain("bracket", GameStatsDirectory.StratzPairsQuery([41], [last], MetaRank.All), StringComparison.Ordinal);
+        Assert.Contains("positionIds: [POSITION_5], bracketIds: [HERALD, GUARDIAN]", GameStatsDirectory.StratzRolesQuery(MetaRank.HeraldGuardian), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void PairsAreReadOnceFromBothHeroesAndWeeks()
+    {
+        using var answer = JsonDocument.Parse("""
+            { "data": { "heroStats": {
+              "g41_2970": [{ "with": [{ "heroId2": 74, "matchCount": 100, "winCount": 60 }] }], "g41_2969": [{ "with": [{ "heroId2": 74, "matchCount": 50, "winCount": 20 }] }],
+              "g74_2970": [{ "with": [{ "heroId2": 41, "matchCount": 100, "winCount": 60 }, { "heroId2": 1, "matchCount": 7, "winCount": 3 }] }], "g74_2969": null,
+              "l41_2970": [{ "heroId2": 74, "matchCount": 40, "winCount": 10, "stompWinCount": 5, "lossCount": 8, "stompLossCount": 2 }]
+            } } }
+            """);
+        Assert.Equal([new HeroPair(1, 74, 7, 3, 0, 0, 0), new HeroPair(41, 74, 150, 80, 40, 15, 10)], GameStatsDirectory.ParseStratzPairs([answer.RootElement]));
+
+        using var roles = JsonDocument.Parse("""{ "data": { "heroStats": { "p1": [{ "week": 2970, "heroId": 41, "matchCount": 9 }, { "week": 2960, "heroId": 41, "matchCount": 5 }], "p3": [{ "week": 1796256000, "heroId": 41, "matchCount": 4 }] } } }""");
+        var hero = Assert.Single(GameStatsDirectory.ParseStratzRoles(roles.RootElement, new Dictionary<int, (string, string?)> { [41] = ("Faceless Void", null) }, [2970L * 7 * 86400]));
+        Assert.Equal([9, 0, 4, 0, 0], hero.Roles);
+    }
+}

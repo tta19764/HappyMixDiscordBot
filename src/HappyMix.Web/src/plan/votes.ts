@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { answerVote, type PlanVote, type PlanVotes } from '@/api/generated';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { type T, useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { withChoice } from './choice';

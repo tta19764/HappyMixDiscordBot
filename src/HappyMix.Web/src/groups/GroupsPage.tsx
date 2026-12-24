@@ -10,12 +10,12 @@ import {
   takeBackGroupRequest,
 } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { colorOf } from '@/components/Avatar';
+import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Avatars, Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

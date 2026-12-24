@@ -374,6 +374,35 @@ export type CoinsPage = {
     bets: Array<MyBet>;
 };
 
+export type ComboHeroChoice = {
+    id: number;
+    name: string;
+    imageUrl: null | string;
+};
+
+export type ComboLane = {
+    won: number;
+    lost: number;
+    games: number;
+};
+
+export type ComboMember = {
+    id: number;
+    name: string;
+    imageUrl: null | string;
+    position: number;
+};
+
+export type ComboRow = {
+    heroes: Array<ComboMember>;
+    winRate: number;
+    synergy: number;
+    games: number;
+    lane: null | ComboLane;
+};
+
+export type ComboSort = 'strength' | 'synergy' | 'lane';
+
 export type CommandGroup = {
     name: string;
     about: string;
@@ -589,6 +618,13 @@ export type FollowedTeam = {
     acronym: null | string;
     location: null | string;
     imageUrl: null | string;
+};
+
+export type FoundPlace = {
+    name: null | string;
+    address: null | string;
+    latitude: number;
+    longitude: number;
 };
 
 export type GameDataCheck = {
@@ -957,6 +993,18 @@ export type GuestInviteInput = {
     channelId: string;
     uses: number;
     hours: number;
+};
+
+export type HeroCombosPage = {
+    enabled: boolean;
+    estimated: boolean;
+    since: null | string;
+    fetchedAt: null | string;
+    matches: number;
+    heroes: Array<ComboHeroChoice>;
+    combos: Array<ComboRow>;
+    failed: boolean;
+    reason: null | string;
 };
 
 export type HomeAnswer = 'waiting' | 'going' | 'organizer';
@@ -2217,6 +2265,11 @@ export type NewParcelKey = {
     key: string;
 };
 
+export type NewPlaceInput = {
+    place: PlaceInput;
+    visit: VisitInput;
+};
+
 export type NewRiot = {
     riotId: string;
     region: string;
@@ -2500,6 +2553,38 @@ export type PinnedPage = {
 export type PinnedPageInput = {
     path: string;
     label: string;
+};
+
+export type PlaceAdded = {
+    id: string;
+};
+
+export type PlaceCard = {
+    id: string;
+    name: string;
+    kind: PlaceKind;
+    price: null | number;
+    latitude: number;
+    longitude: number;
+    addedBy: string;
+    stars: null | number;
+    visits: Array<VisitCard>;
+    canChange: boolean;
+    canRemove: boolean;
+};
+
+export type PlaceInput = {
+    name: string;
+    kind: PlaceKind;
+    price: null | number;
+    latitude: number;
+    longitude: number;
+};
+
+export type PlaceKind = 'cafe' | 'restaurant' | 'bar' | 'fun' | 'culture' | 'nature' | 'city' | 'shop' | 'stay' | 'other';
+
+export type PlaceSearch = {
+    text: string;
 };
 
 export type PlanBoard = {
@@ -3276,6 +3361,46 @@ export type SteamRecord = {
     dotaId: null | number;
 };
 
+export type StreakCard = {
+    id: string;
+    name: string;
+    days: number;
+    doneToday: boolean;
+    firstAt: number;
+    every: number;
+    target: StreakTarget;
+    channelId: null | string;
+    channelName: null | string;
+    enabled: boolean;
+    week: Array<StreakDay>;
+};
+
+export type StreakDay = {
+    day: string;
+    done: boolean;
+    canMark: boolean;
+};
+
+export type StreakInput = {
+    name: string;
+    firstAt: number;
+    every: number;
+    target: StreakTarget;
+    channelId: null | string;
+    enabled: boolean;
+    days: number;
+};
+
+export type StreaksPage = {
+    today: string;
+    streaks: Array<StreakCard>;
+    channels: Array<TextChannel>;
+    intervals: Array<number>;
+    most: number;
+};
+
+export type StreakTarget = 'message' | 'app' | 'channel';
+
 export type TeamStake = {
     teamId: number;
     staked: number;
@@ -3398,6 +3523,22 @@ export type ValueDay = {
     total: number;
     cs2: number;
     dota2: number;
+};
+
+export type VisitCard = {
+    id: string;
+    userId: string;
+    day: string;
+    stars: number;
+    text: null | string;
+    with: Array<string>;
+};
+
+export type VisitInput = {
+    day: string;
+    stars: number;
+    text: null | string;
+    with: null | Array<string>;
 };
 
 export type VoiceCheck = {
@@ -7194,6 +7335,47 @@ export type GetCommandsResponses = {
 
 export type GetCommandsResponse = GetCommandsResponses[keyof GetCommandsResponses];
 
+export type GetHeroCombosData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        roles?: Array<number>;
+        heroes?: Array<number>;
+        size?: number;
+        rank?: MetaRank;
+        sort?: ComboSort;
+    };
+    url: '/api/v1/servers/{guildId}/games/dota2/combos';
+};
+
+export type GetHeroCombosErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetHeroCombosError = GetHeroCombosErrors[keyof GetHeroCombosErrors];
+
+export type GetHeroCombosResponses = {
+    /**
+     * OK
+     */
+    200: HeroCombosPage;
+};
+
+export type GetHeroCombosResponse = GetHeroCombosResponses[keyof GetHeroCombosResponses];
+
 export type GetHomeLayoutData = {
     body?: never;
     path: {
@@ -10842,6 +11024,315 @@ export type TestParcelMessageResponses = {
     204: unknown;
 };
 
+export type GetPlacesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places';
+};
+
+export type GetPlacesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPlacesError = GetPlacesErrors[keyof GetPlacesErrors];
+
+export type GetPlacesResponses = {
+    /**
+     * OK
+     */
+    200: Array<PlaceCard>;
+};
+
+export type GetPlacesResponse = GetPlacesResponses[keyof GetPlacesResponses];
+
+export type AddPlaceData = {
+    body: NewPlaceInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places';
+};
+
+export type AddPlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddPlaceError = AddPlaceErrors[keyof AddPlaceErrors];
+
+export type AddPlaceResponses = {
+    /**
+     * OK
+     */
+    200: PlaceAdded;
+};
+
+export type AddPlaceResponse = AddPlaceResponses[keyof AddPlaceResponses];
+
+export type FindPlacesData = {
+    body: PlaceSearch;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/find';
+};
+
+export type FindPlacesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type FindPlacesError = FindPlacesErrors[keyof FindPlacesErrors];
+
+export type FindPlacesResponses = {
+    /**
+     * OK
+     */
+    200: Array<FoundPlace>;
+};
+
+export type FindPlacesResponse = FindPlacesResponses[keyof FindPlacesResponses];
+
+export type RemovePlaceData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}';
+};
+
+export type RemovePlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemovePlaceError = RemovePlaceErrors[keyof RemovePlaceErrors];
+
+export type RemovePlaceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SavePlaceData = {
+    body: PlaceInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}';
+};
+
+export type SavePlaceErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePlaceError = SavePlaceErrors[keyof SavePlaceErrors];
+
+export type SavePlaceResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AddVisitData = {
+    body: VisitInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/{id}/visits';
+};
+
+export type AddVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type AddVisitError = AddVisitErrors[keyof AddVisitErrors];
+
+export type AddVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveVisitData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}';
+};
+
+export type RemoveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveVisitError = RemoveVisitErrors[keyof RemoveVisitErrors];
+
+export type RemoveVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveVisitData = {
+    body: VisitInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}';
+};
+
+export type SaveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveVisitError = SaveVisitErrors[keyof SaveVisitErrors];
+
+export type SaveVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type LeaveVisitData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/places/visits/{id}/me';
+};
+
+export type LeaveVisitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type LeaveVisitError = LeaveVisitErrors[keyof LeaveVisitErrors];
+
+export type LeaveVisitResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
 export type GetMemberProfileData = {
     body?: never;
     path: {
@@ -12651,6 +13142,228 @@ export type TestVoiceResponses = {
 };
 
 export type TestVoiceResponse = TestVoiceResponses[keyof TestVoiceResponses];
+
+export type GetStreaksData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks';
+};
+
+export type GetStreaksErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetStreaksError = GetStreaksErrors[keyof GetStreaksErrors];
+
+export type GetStreaksResponses = {
+    /**
+     * OK
+     */
+    200: StreaksPage;
+};
+
+export type GetStreaksResponse = GetStreaksResponses[keyof GetStreaksResponses];
+
+export type AddStreakData = {
+    body: StreakInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks';
+};
+
+export type AddStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddStreakError = AddStreakErrors[keyof AddStreakErrors];
+
+export type AddStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveStreakData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}';
+};
+
+export type RemoveStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveStreakError = RemoveStreakErrors[keyof RemoveStreakErrors];
+
+export type RemoveStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveStreakData = {
+    body: StreakInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}';
+};
+
+export type SaveStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveStreakError = SaveStreakErrors[keyof SaveStreakErrors];
+
+export type SaveStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type UnmarkStreakDayData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+        day: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}/days/{day}';
+};
+
+export type UnmarkStreakDayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UnmarkStreakDayError = UnmarkStreakDayErrors[keyof UnmarkStreakDayErrors];
+
+export type UnmarkStreakDayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type MarkStreakDayData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+        day: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}/days/{day}';
+};
+
+export type MarkStreakDayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type MarkStreakDayError = MarkStreakDayErrors[keyof MarkStreakDayErrors];
+
+export type MarkStreakDayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetVotesData = {
     body?: never;

@@ -81,7 +81,7 @@ function inventoryAddress(server: string, member: string | undefined, rest: stri
     ] as const)
       if (value) next.set(key, value);
   }
-  const query = next.size > 0 ? `?${next}` : '';
+  const query = String(next) && `?${next}`;
   return `/app/servers/${server}/${member ? `people/${member}/` : ''}inventory${open ? `/${open}` : ''}${query}`;
 }
 
@@ -145,7 +145,7 @@ export function newAddress(href: string) {
       ['clip', clip && decodeURIComponent(clip)],
     ] as const)
       if (value) next.set(key, value);
-    return `/app/servers/${server}/clips${view}${next.size > 0 ? `?${next}` : ''}`;
+    return `/app/servers/${server}/clips${view}${String(next) && `?${next}`}`;
   }
   const coins = /^\/coins\/(\d+)\/?(?:\?(?:.*&)?tab=(shop|looks|board|bets|penalties)\b.*|[?#].*)?$/.exec(href);
   if (coins) return `/app/servers/${coins[1]}/coins${coins[2] ? `/${coins[2]}` : ''}`;

@@ -12,7 +12,7 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { BackLink, Empty, inputClass, Loaded, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

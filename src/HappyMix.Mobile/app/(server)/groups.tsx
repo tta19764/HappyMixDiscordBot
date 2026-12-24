@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { answerGroupInvitation, createGroup, type GroupCard } from '@/api/generated';
+import { answerGroupInvitation, createGroup, type GroupCard, repairAllGroupRoles } from '@/api/generated';
 import { findGroups, type GroupView, groupViews, isMine } from '@/groups/rules';
 import { gameEntry } from '@/groups/steam';
 import { useGroupChange } from '../../src/changes';
@@ -18,6 +18,7 @@ import {
   Empty,
   Input,
   Loaded,
+  Menu,
   Screen,
   Segments,
   Sheet,
@@ -29,17 +30,32 @@ const names = { mine: 'Grp_Mine', open: 'Grp_OpenOnes', all: 'Ev_All' } as const
 
 export default function Groups() {
   const t = useText();
-  const { queries } = useServer();
+  const { server, queries } = useServer();
   const query = useQuery(queries.groupList);
   const [text, setText] = useState('');
   const [asked, setAsked] = useState<GroupView>();
-  const [starting, setStarting] = useState(false);
+  const { new: asksNew } = useLocalSearchParams<{ new?: string }>();
+  const [starting, setStarting] = useState(asksNew === '1');
+  const repair = useGroupChange({
+    send: () => repairAllGroupRoles({ path: { guildId: server.id }, throwOnError: true }),
+    done: () => t('Grp_DoneRepairAll'),
+  });
   // Someone without groups sees the ones they can join.
   const view = asked ?? (query.data?.groups.some(isMine) === false ? 'open' : 'mine');
   return (
     <Screen onRefresh={query.refetch}>
       <BackButton to="/more" />
-      <Txt size="title">{t('Area_Groups')}</Txt>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Txt size="title" style={{ flex: 1 }}>
+          {t('Area_Groups')}
+        </Txt>
+        {query.data?.canModerate && (
+          <Menu
+            label={t('Area_More')}
+            actions={[{ label: t('Grp_RepairAll'), icon: 'refresh', onPress: () => repair.mutate() }]}
+          />
+        )}
+      </View>
       <Loaded query={query}>
         {({ groups, canCreate }) => {
           const found = findGroups(groups, view, text);

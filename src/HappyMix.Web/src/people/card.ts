@@ -1,7 +1,11 @@
-import type { MemberCard, MemberCardChoices } from '@/api/generated';
-import { colorOf } from '@/components/Avatar';
+import type { MemberCard, MemberCardChoices, MemberCardPlace } from '@/api/generated';
+import { colorOf } from '@/components/colorOf';
 import type { IconName } from '@/components/icons';
-import type { Background } from './Backdrop';
+
+export interface Background {
+  src: string;
+  place?: MemberCardPlace | null;
+}
 
 export const parts = ['free', 'game', 'voice', 'stats', 'roles', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];

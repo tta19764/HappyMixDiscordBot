@@ -13,15 +13,15 @@ import { Icon } from '@/components/Icon';
 import { Bar } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { CardEffect } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';
-import { titleKeys } from '@/people/CardView';
 import { PersonButton } from '@/people/PersonCard';
 import { Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { type Board, boardIcons, boardOf, boards, useScore } from './ranking';
+import { boardIcons, titleKeys } from './boards';
+import { type Board, boardOf, boards, useScore } from './ranking';
 
 export interface LeaderboardSearch {
   board?: Board;

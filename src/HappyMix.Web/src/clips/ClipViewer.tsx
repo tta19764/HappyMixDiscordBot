@@ -2,7 +2,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { useQuery } from '@tanstack/react-query';
 import type { KeyboardEvent } from 'react';
 import type { ClipItem } from '@/api/generated';
-import type { ClipSearch } from '@/api/queries';
+import type { ClipSearch } from '@/clips/choice';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { IconButton, LinkButton, Skeleton } from '@/components/ui';

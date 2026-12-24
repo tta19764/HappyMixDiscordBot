@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Badge, Bar, Button, Card, LinkButton, type Tone } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PersonButton } from '@/people/PersonCard';
 import { optionLabel } from '@/plan/votes';

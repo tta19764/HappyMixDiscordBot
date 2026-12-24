@@ -1,12 +1,10 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import type en from '@/texts/en.json';
+
+export type { TextKey } from './textKey';
 
 export const languages = { en: 'English', uk: 'Українська', ru: 'Русский' } as const;
 export type Language = keyof typeof languages;
-/** Every text key; plural forms (Members_one, Members_few…) are asked for without their ending. */
-export type TextKey = keyof typeof en | PluralKey<keyof typeof en>;
-type PluralKey<K extends string> = K extends `${infer Base}_other` ? Base : never;
 
 const load: Record<Language, () => Promise<{ default: Record<string, string> }>> = {
   en: () => import('@/texts/en.json'),

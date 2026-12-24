@@ -2913,7 +2913,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, grenade lineups and a ghost finder.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
@@ -3331,6 +3331,7 @@
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>The UN adopted the Universal Declaration of Human Rights on 10 December 1948.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Calendar</value></data>
   <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, and who is on vacation when.</value></data>
+  <data name="App_Help_Places" xml:space="preserve"><value>Places you have been to on a map, with stars, reviews, prices and who was there.</value></data>
   <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Month</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Celebrations</value></data>
@@ -3724,10 +3725,8 @@
 <data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Enter an address that starts with https://.</value></data>
 <data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Couldn’t sign in. Try again.</value></data>
 <data name="App_Mobile_OpenSite" xml:space="preserve"><value>Open the site</value></data>
-<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Everything else is on the site for now.</value></data>
 <data name="App_Mobile_Later" xml:space="preserve"><value>Later</value></data>
 <data name="App_Mobile_Earlier" xml:space="preserve"><value>Earlier</value></data>
-<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Start on the site</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Notifications on this phone</value></data>
 <data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Requests, answers, suggestions and new episodes</value></data>
@@ -3743,4 +3742,139 @@
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Choose what to show</value></data>
 <data name="App_Mobile_PushVotes" xml:space="preserve"><value>Votes</value></data>
 <data name="App_Mobile_PushOther" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Places_Title" xml:space="preserve"><value>Places</value></data>
+  <data name="App_Places_Lead" xml:space="preserve"><value>Where we have been and what it was like. Everyone on the server sees it.</value></data>
+  <data name="App_Places_Map" xml:space="preserve"><value>Map of places</value></data>
+  <data name="App_Places_Add" xml:space="preserve"><value>Add a place</value></data>
+  <data name="App_Places_Find" xml:space="preserve"><value>Google Maps link, or name and address</value></data>
+  <data name="App_Places_FindButton" xml:space="preserve"><value>Find</value></data>
+  <data name="App_Places_HereNow" xml:space="preserve"><value>I’m here now</value></data>
+  <data name="App_Places_HereHint" xml:space="preserve"><value>Your location is read once, when you press the button.</value></data>
+  <data name="App_Places_NoLocation" xml:space="preserve"><value>Your location couldn’t be read. Allow it in the settings, or press the spot on the map.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Nothing was found. Try only the address with the house number, or press the spot on the map.</value></data>
+  <data name="App_Places_PickPoint" xml:space="preserve"><value>Or press the spot on the map.</value></data>
+  <data name="App_Places_Near" xml:space="preserve"><value>{0} is already on the map here.</value></data>
+  <data name="App_Places_VisitThere" xml:space="preserve"><value>Add my visit there</value></data>
+  <data name="App_Places_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Places_Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="App_Places_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="App_Places_Price_1" xml:space="preserve"><value>Cheap</value></data>
+  <data name="App_Places_Price_2" xml:space="preserve"><value>Medium</value></data>
+  <data name="App_Places_Price_3" xml:space="preserve"><value>Expensive</value></data>
+  <data name="App_Places_NoPrice" xml:space="preserve"><value>Not said</value></data>
+  <data name="App_Places_Day" xml:space="preserve"><value>When</value></data>
+  <data name="App_Places_Stars" xml:space="preserve"><value>Stars</value></data>
+  <data name="App_Places_StarsOf" xml:space="preserve"><value>{0} of 5 stars</value></data>
+  <data name="App_Places_Review" xml:space="preserve"><value>Review (optional)</value></data>
+  <data name="App_Places_With" xml:space="preserve"><value>Who was there too (optional)</value></data>
+  <data name="App_Places_WithPeople" xml:space="preserve"><value>Together with {0}</value></data>
+  <data name="App_Places_AddVisit" xml:space="preserve"><value>I was here too</value></data>
+  <data name="App_Places_ChangeVisit" xml:space="preserve"><value>Change my visit</value></data>
+  <data name="App_Places_RemoveVisit" xml:space="preserve"><value>Remove the visit</value></data>
+  <data name="App_Places_ChangePlace" xml:space="preserve"><value>Change the place</value></data>
+  <data name="App_Places_RemovePlace" xml:space="preserve"><value>Remove the place</value></data>
+  <data name="App_Places_RemoveSure" xml:space="preserve"><value>Its visits and reviews are removed too. This can’t be undone.</value></data>
+  <data name="App_Places_Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="App_Places_Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="App_Places_NotThere" xml:space="preserve"><value>I wasn’t there</value></data>
+  <data name="App_Places_LeftVisit" xml:space="preserve"><value>You are no longer on that visit</value></data>
+  <data name="App_Places_OpenGoogle" xml:space="preserve"><value>Open in Google Maps</value></data>
+  <data name="App_Places_Visits" xml:space="preserve"><value>Visits: {0}</value></data>
+  <data name="App_Places_NoVisits" xml:space="preserve"><value>No visits here now.</value></data>
+  <data name="App_Places_AllKinds" xml:space="preserve"><value>All types</value></data>
+  <data name="App_Places_AllPrices" xml:space="preserve"><value>Any price</value></data>
+  <data name="App_Places_Everyone" xml:space="preserve"><value>Everyone’s</value></data>
+  <data name="App_Places_Who" xml:space="preserve"><value>Who was there</value></data>
+  <data name="App_Places_Search" xml:space="preserve"><value>Find a place</value></data>
+  <data name="App_Places_Empty" xml:space="preserve"><value>No places yet</value></data>
+  <data name="App_Places_EmptyBody" xml:space="preserve"><value>Add the first one: paste a Google Maps link or press the spot on the map.</value></data>
+  <data name="App_Places_NothingMatches" xml:space="preserve"><value>No place fits these filters</value></data>
+  <data name="App_Places_AddedBy" xml:space="preserve"><value>Added by {0}</value></data>
+  <data name="App_Places_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="App_Places_ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="App_Places_ShowAll" xml:space="preserve"><value>Show all places</value></data>
+  <data name="App_Places_Several" xml:space="preserve"><value>{0} places close together</value></data>
+  <data name="App_Places_Actions" xml:space="preserve"><value>Actions for {0}</value></data>
+  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Café</value></data>
+  <data name="App_Places_Kind_restaurant" xml:space="preserve"><value>Restaurant</value></data>
+  <data name="App_Places_Kind_bar" xml:space="preserve"><value>Bar</value></data>
+  <data name="App_Places_Kind_fun" xml:space="preserve"><value>Entertainment</value></data>
+  <data name="App_Places_Kind_culture" xml:space="preserve"><value>Culture</value></data>
+  <data name="App_Places_Kind_nature" xml:space="preserve"><value>Nature</value></data>
+  <data name="App_Places_Kind_city" xml:space="preserve"><value>City</value></data>
+  <data name="App_Places_Kind_shop" xml:space="preserve"><value>Shop</value></data>
+  <data name="App_Places_Kind_stay" xml:space="preserve"><value>Place to stay</value></data>
+  <data name="App_Places_Kind_other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Cb_Tab" xml:space="preserve"><value>Hero combos</value></data>
+  <data name="App_Cb_Size" xml:space="preserve"><value>Heroes in a combo</value></data>
+  <data name="App_Cb_Lane" xml:space="preserve"><value>Lane</value></data>
+  <data name="App_Cb_Lane_any" xml:space="preserve"><value>Any</value></data>
+  <data name="App_Cb_Lane_safe" xml:space="preserve"><value>Safe lane 1 + 5</value></data>
+  <data name="App_Cb_Lane_off" xml:space="preserve"><value>Hard lane 3 + 4</value></data>
+  <data name="App_Cb_Lane_mid" xml:space="preserve"><value>Mid + support 2 + 4</value></data>
+  <data name="App_Cb_Lane_cores" xml:space="preserve"><value>Cores 1 + 2 + 3</value></data>
+  <data name="App_Cb_Positions" xml:space="preserve"><value>Positions that have to be filled</value></data>
+  <data name="App_Cb_With" xml:space="preserve"><value>With these heroes</value></data>
+  <data name="App_Cb_AddHero" xml:space="preserve"><value>Add a hero</value></data>
+  <data name="App_Cb_RemoveHero" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Strongest</value></data>
+  <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Better together</value></data>
+  <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Best lane</value></data>
+  <data name="App_Cb_WinRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="App_Cb_Estimate" xml:space="preserve"><value>Estimated win rate</value></data>
+  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} points from playing together</value></data>
+  <data name="App_Cb_Games" xml:space="preserve"><value>{0} games together</value></data>
+  <data name="App_Cb_LeastGames" xml:space="preserve"><value>every pair has {0} games or more</value></data>
+  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Lane: won {0}%, lost {1}%</value></data>
+  <data name="App_Cb_None" xml:space="preserve"><value>No combos fit</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Choose fewer positions or other heroes. Two heroes need at least 100 games together.</value></data>
+  <data name="App_Cb_Unavailable" xml:space="preserve"><value>Combos aren't available right now</value></data>
+  <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>The bot needs a STRATZ key for them. Its owner can add one.</value></data>
+  <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>How combos are found</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Two heroes are counted from real games: how often they won on one team, and how their lane went when they shared it. Pairs with few games are drawn towards what the two heroes win anyway, so a lucky pair doesn't lead.</value></data>
+  <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
+  <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
+  <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
+  <data name="App_Streaks_Title" xml:space="preserve"><value>Streaks</value></data>
+  <data name="App_Help_Streaks" xml:space="preserve"><value>Reminders for things you do every day, like a TikTok streak, until you say it’s done.</value></data>
+  <data name="App_Streaks_Lead" xml:space="preserve"><value>Things you do every day: a TikTok streak with a friend, a language lesson, anything. HappyMix reminds you until you mark the day as done. Only you see this page.</value></data>
+  <data name="App_Streaks_Add" xml:space="preserve"><value>Add a streak</value></data>
+  <data name="App_Streaks_Change" xml:space="preserve"><value>Change the streak</value></data>
+  <data name="App_Streaks_Name" xml:space="preserve"><value>What</value></data>
+  <data name="App_Streaks_NameHint" xml:space="preserve"><value>HappyMix can’t look into other apps, so you mark each day yourself.</value></data>
+  <data name="App_Streaks_DaysNow" xml:space="preserve"><value>Days in a row, without today</value></data>
+  <data name="App_Streaks_Remind" xml:space="preserve"><value>Remind me</value></data>
+  <data name="App_Streaks_First" xml:space="preserve"><value>First reminder</value></data>
+  <data name="App_Streaks_FirstHint" xml:space="preserve"><value>In the server’s time zone. Reminders stop at midnight.</value></data>
+  <data name="App_Streaks_Again" xml:space="preserve"><value>Again, until it’s done</value></data>
+  <data name="App_Streaks_Every_0" xml:space="preserve"><value>No, once a day</value></data>
+  <data name="App_Streaks_Every_15" xml:space="preserve"><value>Every 15 minutes</value></data>
+  <data name="App_Streaks_Every_30" xml:space="preserve"><value>Every 30 minutes</value></data>
+  <data name="App_Streaks_Every_60" xml:space="preserve"><value>Every hour</value></data>
+  <data name="App_Streaks_Every_120" xml:space="preserve"><value>Every 2 hours</value></data>
+  <data name="App_Streaks_Every_180" xml:space="preserve"><value>Every 3 hours</value></data>
+  <data name="App_Streaks_Where" xml:space="preserve"><value>Where</value></data>
+  <data name="App_Streaks_Message" xml:space="preserve"><value>Private message in Discord</value></data>
+  <data name="App_Streaks_App" xml:space="preserve"><value>HappyMix app and the bell</value></data>
+  <data name="App_Streaks_ChannelHint" xml:space="preserve"><value>Everyone in the channel sees it, but only you are mentioned.</value></data>
+  <data name="App_Streaks_NoChannel" xml:space="preserve"><value>The channel isn’t available any more, so private messages come instead.</value></data>
+  <data name="App_Streaks_From" xml:space="preserve"><value>From {0}</value></data>
+  <data name="App_Streaks_Off" xml:space="preserve"><value>Reminders are off</value></data>
+  <data name="App_Streaks_Done" xml:space="preserve"><value>Done today</value></data>
+  <data name="App_Streaks_MarkDone" xml:space="preserve"><value>Mark today as done</value></data>
+  <data name="App_Streaks_NotDone" xml:space="preserve"><value>Not done today yet</value></data>
+  <data name="App_Streaks_DayDone" xml:space="preserve"><value>{0}: done</value></data>
+  <data name="App_Streaks_DayMissed" xml:space="preserve"><value>{0}: not done</value></data>
+  <data name="App_Streaks_Saved" xml:space="preserve"><value>The streak is saved</value></data>
+  <data name="App_Streaks_Remove" xml:space="preserve"><value>Remove the streak</value></data>
+  <data name="App_Streaks_RemoveAsk" xml:space="preserve"><value>Its days are removed too. This can’t be undone.</value></data>
+  <data name="App_Streaks_Removed" xml:space="preserve"><value>The streak is removed</value></data>
+  <data name="App_Streaks_Empty" xml:space="preserve"><value>No streaks yet</value></data>
+  <data name="App_Streaks_EmptyBody" xml:space="preserve"><value>Add one, choose when to be reminded, and mark each day when it’s done.</value></data>
+  <data name="App_Job_remind_streaks" xml:space="preserve"><value>Streak reminders</value></data>
+  <data name="App_Job_remind_streaks_Hint" xml:space="preserve"><value>Reminds members of the day’s streaks until they mark them as done.</value></data>
+  <data name="App_Streaks_Days_one" xml:space="preserve"><value>{0} day in a row</value></data>
+  <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} days in a row</value></data>
 </root>

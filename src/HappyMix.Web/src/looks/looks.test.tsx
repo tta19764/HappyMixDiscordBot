@@ -2,8 +2,9 @@ import { screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import { Avatar } from '@/components/Avatar';
 import { renderInServer } from '@/test/render';
+import { nothing } from './kinds';
 import { PersonName } from './PersonName';
-import { nothing, showOthersLooks, useWorn, Worn } from './worn';
+import { showOthersLooks, useWorn, Worn } from './worn';
 
 afterEach(() => showOthersLooks(true));
 

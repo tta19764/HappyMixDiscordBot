@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Fold } from '@/admin/parts';
-import type { Ghost, GhostEntry, GhostFact, MechanicKind } from '@/api/generated';
+import type { Ghost, GhostEntry, GhostFact } from '@/api/generated';
 import { Sheet } from '@/components/Sheet';
-import { Badge, Button, Card, type Tone } from '@/components/ui';
+import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass } from '@/plan/parts';
-import { Evidence, evidenceLook } from './Evidence';
+import { Evidence } from './Evidence';
+import { evidenceLook, mechanicKinds } from './names';
 
 /** Every ghost with how to tell it apart. */
 export function Ghosts({ ghosts }: { ghosts: GhostEntry[] }) {
@@ -92,13 +92,6 @@ function EvidenceList({ ghost }: { ghost: Ghost }) {
   );
 }
 
-const kinds: Record<MechanicKind, [TextKey, TextKey, Tone]> = {
-  guaranteed: ['Ph_Kind_guaranteed', 'Ph_Kind_guaranteed_Help', 'good'],
-  conditional: ['Ph_Kind_conditional', 'Ph_Kind_conditional_Help', 'info'],
-  random: ['Ph_Kind_random', 'Ph_Kind_random_Help', 'warn'],
-  statistical: ['Ph_Kind_statistical', 'Ph_Kind_statistical_Help', 'plain'],
-};
-
 /** Everything known about one ghost, beside the page. */
 export function GhostSheet({ ghost, close }: { ghost: Ghost | undefined; close: () => void }) {
   const t = useText();
@@ -131,7 +124,7 @@ export function GhostSheet({ ghost, close }: { ghost: Ghost | undefined; close: 
           <Texts title={t('Ph_Unverified')} texts={shown.unverified} />
           <Fold title={t('Ph_KindsTitle')}>
             <dl className="space-y-3">
-              {Object.values(kinds).map(([label, help, tone]) => (
+              {Object.values(mechanicKinds).map(([label, help, tone]) => (
                 <div key={label}>
                   <dt>
                     <Badge tone={tone}>{t(label)}</Badge>
@@ -194,7 +187,7 @@ function Facts({ title, facts }: { title: string; facts: GhostFact[] }) {
         <ul className="space-y-2.5 text-small text-text-muted">
           {facts.map(({ text, kind }) => (
             <li key={text} className="flex flex-col items-start gap-1">
-              <Badge tone={kinds[kind][2]}>{t(kinds[kind][0])}</Badge>
+              <Badge tone={mechanicKinds[kind][2]}>{t(mechanicKinds[kind][0])}</Badge>
               {text}
             </li>
           ))}

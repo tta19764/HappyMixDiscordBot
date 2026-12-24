@@ -1,5 +1,5 @@
 import type { DayOfWeek, VoiceWork } from '@/api/generated';
-import { weekdays } from '@/lib/format';
+import { weekdays } from '@/lib/dates';
 import { toMinutes } from './spans';
 
 export interface WorkGroup {

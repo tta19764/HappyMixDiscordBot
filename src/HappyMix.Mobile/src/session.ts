@@ -7,7 +7,7 @@ import { connect, onSignedOut, setApiLanguage } from './api';
 import { readSite, toBase64Url } from './site';
 import { storage } from './storage';
 import { isLanguage, type Language } from './text';
-import type { Theme } from './theme';
+import { isTheme, type Theme } from './theme';
 
 interface Settings {
   status: 'starting' | 'out' | 'in';
@@ -15,6 +15,8 @@ interface Settings {
   serverId: string | null;
   language: Language;
   theme: Theme;
+  /** Whether to show what other people wear. */
+  othersLooks: boolean;
 }
 
 /** What the browser is asked with; kept on the phone because Android may close the app meanwhile. */
@@ -34,6 +36,7 @@ let settings: Settings = {
   serverId: null,
   language: isLanguage(deviceLanguage) ? deviceLanguage : 'en',
   theme: 'system',
+  othersLooks: true,
 };
 const listeners = new Set<() => void>();
 function update(next: Partial<Settings>) {
@@ -53,8 +56,8 @@ export const useSettings = () =>
   );
 
 export async function start() {
-  const [token, site, serverId, language, theme] = await Promise.all(
-    ['token', 'site', 'server', 'language', 'theme'].map((key) => storage.get(key).catch(() => null)),
+  const [token, site, serverId, language, theme, looks] = await Promise.all(
+    ['token', 'site', 'server', 'language', 'theme', 'looks'].map((key) => storage.get(key).catch(() => null)),
   );
   const address = site || settings.site;
   if (token && address) connect(address, token);
@@ -63,7 +66,8 @@ export async function start() {
     site: address,
     serverId: serverId ?? null,
     ...(isLanguage(language) ? { language } : {}),
-    ...(theme === 'dark' || theme === 'light' ? { theme } : {}),
+    ...(isTheme(theme) ? { theme } : {}),
+    othersLooks: looks !== 'off',
   });
 }
 
@@ -74,6 +78,10 @@ export function setLanguage(language: Language) {
 export function setTheme(theme: Theme) {
   update({ theme });
   void storage.set('theme', theme);
+}
+export function setOthersLooks(othersLooks: boolean) {
+  update({ othersLooks });
+  void storage.set('looks', othersLooks ? 'on' : 'off');
 }
 export function setServer(serverId: string) {
   update({ serverId });

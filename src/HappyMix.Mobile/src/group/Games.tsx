@@ -10,6 +10,7 @@ import {
   type GroupPageGame,
   markGroupGame,
   removeGroupGame,
+  updateGroupGame,
 } from '@/api/generated';
 import { marked } from '@/groups/rules';
 import { gameEntry } from '@/groups/steam';
@@ -145,6 +146,7 @@ function GameCard({ group, game }: { group: GroupPage; game: GroupPageGame }) {
   const t = useText();
   const { server, session, person, queries } = useServer();
   const path = { guildId: server.id, groupId: group.id, gameId: game.id };
+  const [editing, setEditing] = useState(false);
   const mine = marks.find(([mark]) => game[mark].includes(session.userId))?.[0];
   const mark = useGroupChange<GamePreference>({
     send: (value) => markGroupGame({ path, body: { mark: value }, throwOnError: true }),
@@ -174,10 +176,14 @@ function GameCard({ group, game }: { group: GroupPage; game: GroupPageGame }) {
         {group.canManage && (
           <Menu
             label={t('Grp_ActionsFor', game.name)}
-            actions={[{ label: t('Hours_Remove'), icon: 'close', danger: true, onPress: () => remove.mutate() }]}
+            actions={[
+              { label: t('Grp_EditGame'), icon: 'pencil', onPress: () => setEditing(true) },
+              { label: t('Hours_Remove'), icon: 'close', danger: true, onPress: () => remove.mutate() },
+            ]}
           />
         )}
       </View>
+      {editing && <EditGame path={path} game={game} close={() => setEditing(false)} />}
       {group.sharing && (
         <Segments
           value={mine}
@@ -191,6 +197,45 @@ function GameCard({ group, game }: { group: GroupPage; game: GroupPageGame }) {
           : t(game.can.length + game.wont.length > 0 ? 'Grp_NobodyWants' : 'Grp_NobodyAnswered')}
       </Txt>
     </Card>
+  );
+}
+
+function EditGame({
+  path,
+  game,
+  close,
+}: {
+  path: { guildId: string; groupId: string; gameId: string };
+  game: GroupPageGame;
+  close: () => void;
+}) {
+  const t = useText();
+  const [name, setName] = useState(game.name);
+  const [steam, setSteam] = useState(game.provider === 'steam' ? (game.externalId ?? '') : '');
+  const save = useGroupChange({
+    send: () =>
+      updateGroupGame({
+        path,
+        body: { name: name.trim(), steam: steam.trim() || null, provider: null, externalId: null },
+        throwOnError: true,
+      }),
+    done: () => t('Plan_Saved'),
+    after: close,
+  });
+  return (
+    <Sheet open close={close} title={t('Grp_EditGame')}>
+      <Input label={t('Start_GameName')} value={name} maxLength={80} onChangeText={setName} />
+      <Input
+        label={t('Grp_Steam')}
+        hint={t('Grp_SteamHint')}
+        value={steam}
+        onChangeText={setSteam}
+        autoCapitalize="none"
+      />
+      <Button kind="primary" busy={save.isPending} disabled={!name.trim()} onPress={() => save.mutate()}>
+        {t('Plan_Save')}
+      </Button>
+    </Sheet>
   );
 }
 

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Places_NoName" xml:space="preserve"><value>Напишите название места.</value></data>
+  <data name="Places_BadPoint" xml:space="preserve"><value>Этой точки нет на карте. Выберите её ещё раз.</value></data>
+  <data name="Places_BadVisit" xml:space="preserve"><value>Проверьте визит: от 1 до 5 звёзд, и день не может быть в будущем.</value></data>
+  <data name="Places_TooMany" xml:space="preserve"><value>Их уже слишком много.</value></data>
+  <data name="Places_Gone" xml:space="preserve"><value>Этого уже нет на карте.</value></data>
+  <data name="Places_NotYours" xml:space="preserve"><value>Это может сделать только тот, кто это добавил.</value></data>
+  <data name="Places_OthersBeen" xml:space="preserve"><value>Там есть визиты других, поэтому убрать место может только администратор.</value></data>
+  <data name="Places_NoAnswer" xml:space="preserve"><value>Поиск не ответил. Попробуйте ещё раз или нажмите точку на карте.</value></data>
+</root>

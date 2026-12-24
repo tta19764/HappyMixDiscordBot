@@ -65,6 +65,14 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelStore, SqliteParcelStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Calendar.ICalendarStore, SqliteCalendarStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Roles.IRoleStore, SqliteRoleStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceStore, SqlitePlaceStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakStore, SqliteStreakStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceFinder, HappyMix.Infrastructure.Places.PlaceFinder>();
+        services.AddHttpClient(HappyMix.Infrastructure.Places.PlaceFinder.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(10);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0 (+https://github.com/tta19764/HappyMixDiscordBot)");
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         services.AddHttpClient(HappyMix.Infrastructure.Parcels.NovaPoshtaClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
         services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker, HappyMix.Infrastructure.Parcels.NovaPoshtaClient>();
         services.AddSingleton<HappyMix.Application.Abstractions.Notifications.IDashboardNoticeStore, SqliteDashboardNoticeStore>();

@@ -4,13 +4,13 @@ import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import { Button, Card, LinkButton, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import type { TextKey } from '@/lib/i18n';
+import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { arrange } from './arrange';
 import { listNeeds } from './needs';
 import { blocks } from './registry';
-import { showsRiotRank } from './YoursStrip';
+import { showsRiotRank } from './words';
 
 const EditHome = lazy(() => import('./EditHome'));
 

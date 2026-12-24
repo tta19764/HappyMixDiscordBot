@@ -19,13 +19,13 @@ public sealed class ApiPermissionTests
         "", "people", "commands", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
-        "games/stats/cs2", "games/dota2/meta", "games/phasmophobia", "games/cs2/lineups",
+        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -96,6 +96,19 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, "calendar/vacations", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Put, "calendar/vacations/00000000-0000-0000-0000-000000000001", new { from = "2026-12-24", to = "2026-12-20" }, false),
         (HttpMethod.Delete, "calendar/vacations/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "places/find", new { text = "https://example.com" }, false),
+        (HttpMethod.Post, "places", new { place = new { name = "x", kind = "cafe", latitude = 99.0, longitude = 0.0 }, visit = new { day = "2026-12-20", stars = 0 } }, false),
+        (HttpMethod.Put, "places/00000000-0000-0000-0000-000000000001", new { name = "x", kind = "cafe", latitude = 99.0, longitude = 0.0 }, false),
+        (HttpMethod.Delete, "places/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Post, "places/00000000-0000-0000-0000-000000000001/visits", new { day = "2026-12-20", stars = 0 }, false),
+        (HttpMethod.Put, "places/visits/00000000-0000-0000-0000-000000000001", new { day = "2026-12-20", stars = 0 }, false),
+        (HttpMethod.Delete, "places/visits/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Delete, "places/visits/00000000-0000-0000-0000-000000000001/me", null, false),
+        (HttpMethod.Post, "streaks", new { name = "x", firstAt = 0, every = 7, target = "message", enabled = true, days = 0 }, false),
+        (HttpMethod.Put, "streaks/00000000-0000-0000-0000-000000000001", new { name = "x", firstAt = 0, every = 0, target = "message", enabled = true, days = 0 }, false),
+        (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001", null, false),
+        (HttpMethod.Put, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
+        (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
         (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
         (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),

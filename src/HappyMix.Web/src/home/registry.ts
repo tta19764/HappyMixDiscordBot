@@ -6,7 +6,8 @@ import { HappeningBlock } from './HappeningBlock';
 import { NeedsBlock } from './NeedsBlock';
 import { listNeeds } from './needs';
 import { SoundpadBlock } from './SoundpadBlock';
-import { availableItems, YoursStrip } from './YoursStrip';
+import { availableItems } from './words';
+import { YoursStrip } from './YoursStrip';
 
 export interface BlockProps<T> {
   data: T;

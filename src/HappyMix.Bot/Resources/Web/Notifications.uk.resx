@@ -57,4 +57,5 @@
   <data name="Notice_ParcelReceived" xml:space="preserve"><value>{0}: посилку отримано</value></data>
   <data name="Notice_ParcelProblem" xml:space="preserve"><value>Щось не так із посилкою {0}</value></data>
   <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Ваш ключ Нової пошти більше не працює: додайте новий</value></data>
+  <data name="Notice_StreakReminder" xml:space="preserve"><value>🔥 {0}: сьогодні ще не зроблено. Днів поспіль: {1}</value></data>
 </root>
