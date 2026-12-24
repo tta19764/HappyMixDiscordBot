@@ -230,6 +230,8 @@ public sealed class GameFeatureTests
 
     internal sealed class FakeHeroSource : IHeroMetaSource
     {
+        public Task<StatsFetch<HeroPairs>> GetHeroPairsAsync(MetaRank rank, CancellationToken cancellationToken) => throw new NotSupportedException();
+
         public bool Enabled { get; set; }
         public bool Fail { get; set; }
         public List<MetaFilter> Asked { get; } = [];

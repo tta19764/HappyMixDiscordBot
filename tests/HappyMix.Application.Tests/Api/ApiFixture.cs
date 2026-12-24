@@ -456,6 +456,17 @@ internal sealed class ApiFixture : IAsyncDisposable
     /// <summary>STRATZ and OpenDota with two heroes, and Steam with a Phasmophobia patch newer than any check.</summary>
     internal sealed class FakeMeta : IDotaMetaSource, IHeroMetaSource, HappyMix.Application.Phasmophobia.IGamePatches
     {
+        public int PairsAsked { get; private set; }
+
+        public Task<StatsFetch<HeroPairs>> GetHeroPairsAsync(MetaRank rank, CancellationToken cancellationToken)
+        {
+            PairsAsked++;
+            return Task.FromResult(Down ? new StatsFetch<HeroPairs>(StatsStatus.Error, null, "STRATZ is down.")
+                : new StatsFetch<HeroPairs>(StatsStatus.Ok, new HeroPairs(DateTimeOffset.UtcNow.AddDays(-9), DateTimeOffset.UtcNow,
+                    [new PairHero(41, "Faceless Void", null, [900, 0, 100, 0, 0]), new PairHero(74, "Invoker", null, [0, 800, 0, 200, 0]), new PairHero(26, "Lion", null, [0, 0, 0, 500, 500])],
+                    [new HeroPair(41, 74, 2000, 1160, 10, 5, 5), new HeroPair(26, 41, 2000, 1000, 1000, 500, 300), new HeroPair(26, 74, 2000, 980, 0, 0, 0)])));
+        }
+
         public bool Enabled { get; set; } = true;
         public bool Down { get; set; }
 

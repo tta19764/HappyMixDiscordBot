@@ -2913,7 +2913,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Запитайте, у що грати, що купити чи подивитися. Відповісти можна й у Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Задайте звичайний тиждень і змінюйте окремі дні. Позначте години, коли вас не турбувати.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>Люди, з якими ви граєте чи дивитеся: спільний вільний час, ігри, список перегляду, статистика, голосування й події. Сповіщення кожна група налаштовує сама.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Інструменти для Dota 2, CS2, League of Legends і Phasmophobia: ранги, матчі, сильні герої, розкиди гранат і пошук привида.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Інструменти для Dota 2, CS2, League of Legends і Phasmophobia: ранги, матчі, сильні герої та комбінації, розкиди гранат і пошук привида.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Матчі, форма, плейоф і групові таблиці команд, за якими стежить сервер.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Новини Steam про вибрані ігри. Підпишіться на гру, щоб вас згадували, коли є новини.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Усі кліпи, опубліковані на сервері, в одному місці. Зберігайте улюблені й публікуйте знову в іншому каналі.</value></data>
@@ -3805,4 +3805,34 @@
   <data name="App_Places_Kind_shop" xml:space="preserve"><value>Магазин</value></data>
   <data name="App_Places_Kind_stay" xml:space="preserve"><value>Житло</value></data>
   <data name="App_Places_Kind_other" xml:space="preserve"><value>Інше</value></data>
+  <data name="App_Cb_Tab" xml:space="preserve"><value>Комбінації героїв</value></data>
+  <data name="App_Cb_Size" xml:space="preserve"><value>Героїв у комбінації</value></data>
+  <data name="App_Cb_Lane" xml:space="preserve"><value>Лінія</value></data>
+  <data name="App_Cb_Lane_any" xml:space="preserve"><value>Будь-яка</value></data>
+  <data name="App_Cb_Lane_safe" xml:space="preserve"><value>Легка лінія 1 + 5</value></data>
+  <data name="App_Cb_Lane_off" xml:space="preserve"><value>Складна лінія 3 + 4</value></data>
+  <data name="App_Cb_Lane_mid" xml:space="preserve"><value>Мід + підтримка 2 + 4</value></data>
+  <data name="App_Cb_Lane_cores" xml:space="preserve"><value>Кори 1 + 2 + 3</value></data>
+  <data name="App_Cb_Positions" xml:space="preserve"><value>Позиції, які мають бути зайняті</value></data>
+  <data name="App_Cb_With" xml:space="preserve"><value>З цими героями</value></data>
+  <data name="App_Cb_AddHero" xml:space="preserve"><value>Додати героя</value></data>
+  <data name="App_Cb_RemoveHero" xml:space="preserve"><value>Прибрати {0}</value></data>
+  <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Найсильніші</value></data>
+  <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Краще разом</value></data>
+  <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Найкраща лінія</value></data>
+  <data name="App_Cb_WinRate" xml:space="preserve"><value>Перемоги</value></data>
+  <data name="App_Cb_Estimate" xml:space="preserve"><value>Оцінка перемог</value></data>
+  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункти від гри разом</value></data>
+  <data name="App_Cb_Games" xml:space="preserve"><value>Ігор разом: {0}</value></data>
+  <data name="App_Cb_LeastGames" xml:space="preserve"><value>у кожної пари від {0} ігор</value></data>
+  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Лінія: виграно {0}%, програно {1}%</value></data>
+  <data name="App_Cb_None" xml:space="preserve"><value>Немає відповідних комбінацій</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Виберіть менше позицій або інших героїв. Двом героям потрібно щонайменше 100 ігор разом.</value></data>
+  <data name="App_Cb_Unavailable" xml:space="preserve"><value>Комбінації зараз недоступні</value></data>
+  <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>Для них боту потрібен ключ STRATZ. Його може додати власник бота.</value></data>
+  <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>Як знаходяться комбінації</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Двох героїв пораховано за справжніми іграми: як часто вони перемагали в одній команді та як минула їхня спільна лінія. Пари з малою кількістю ігор наближено до того, що герої виграють і без цього, тож щаслива пара не буде першою.</value></data>
+  <data name="App_Cb_Explain2" xml:space="preserve"><value>Троє й більше героїв рідко трапляються в одній команді, тому їхні перемоги оцінено: як часто виграє кожен герой і що додає кожна пара серед них. Це для порівняння комбінацій, а не обіцянка.</value></data>
+  <data name="App_Cb_Explain3" xml:space="preserve"><value>«Краще разом» показує героїв, які разом виграють більше, ніж окремо, навіть якщо вони не найсильніші. Герой підходить на позицію, якщо грає там щонайменше десяту частину ігор, і двоє не займають одну.</value></data>
+  <data name="App_Cb_Explain4" xml:space="preserve"><value>Дані: STRATZ, останні один-два повні тижні поточного патчу, оновлюються раз на день. Серед них є й нерейтингові ігри.</value></data>
 </root>

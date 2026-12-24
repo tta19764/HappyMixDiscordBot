@@ -49,6 +49,32 @@ public sealed class GameFeaturesTests
     }
 
     [Fact]
+    public async Task CombosAreFoundByRolesAndHeroesAndKeptWhenStratzIsDown()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var pairs = await GetAsync<HeroCombosPage>(client, "games/dota2/combos");
+        Assert.Equal((true, false, false, 3), (pairs.Enabled, pairs.Estimated, pairs.Failed, pairs.Heroes.Count));
+        Assert.Equal(["Faceless Void", "Invoker"], pairs.Combos[0].Heroes.Select(hero => hero.Name));
+        Assert.Equal((58, 2000, null), (pairs.Combos[0].WinRate, pairs.Combos[0].Games, pairs.Combos[0].Lane));
+
+        var safe = Assert.Single((await GetAsync<HeroCombosPage>(client, "games/dota2/combos?roles=1&roles=5")).Combos);
+        Assert.Equal([("Faceless Void", 1), ("Lion", 5)], safe.Heroes.Select(hero => (hero.Name, hero.Position)));
+        Assert.Equal(new ComboLane(50, 30, 1000), safe.Lane);
+        Assert.Equal(2, (await GetAsync<HeroCombosPage>(client, "games/dota2/combos?heroes=74")).Combos.Count);
+        var three = await GetAsync<HeroCombosPage>(client, "games/dota2/combos?size=3");
+        Assert.True(three.Estimated);
+        Assert.Equal(3, Assert.Single(three.Combos).Heroes.Count);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "games/dota2/combos?size=6")).StatusCode);
+        Assert.Equal(1, fixture.Meta.PairsAsked);
+
+        fixture.Meta.Down = true;
+        var down = await GetAsync<HeroCombosPage>(client, "games/dota2/combos?rank=divineImmortal");
+        Assert.Equal((true, true, null, 0), (down.Enabled, down.Failed, down.Reason, down.Combos.Count));
+        Assert.Equal("STRATZ is down.", (await GetAsync<HeroCombosPage>(await fixture.SignInAsync(Admin), "games/dota2/combos?rank=divineImmortal")).Reason);
+    }
+
+    [Fact]
     public async Task AdministratorsChooseWhereTheMetaIsPosted()
     {
         await using var fixture = await CreateAsync();

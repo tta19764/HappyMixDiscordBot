@@ -1,5 +1,6 @@
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
 import * as api from '@/api/generated';
+import type { ComboFilter } from '@/features/combos';
 import type { ItemChoice } from '@/inventory/filter';
 
 const seconds = 1000;
@@ -453,6 +454,13 @@ export const serverQueries = (guildId: string) => {
       queryOptions({
         queryKey: [...key, 'dota-meta', query],
         queryFn: async () => (await api.getDotaMeta({ path, query, throwOnError: true })).data,
+        staleTime: 600 * seconds,
+        placeholderData: keepPreviousData,
+      }),
+    heroCombos: (query: ComboFilter) =>
+      queryOptions({
+        queryKey: [...key, 'hero-combos', query],
+        queryFn: async () => (await api.getHeroCombos({ path, query, throwOnError: true })).data,
         staleTime: 600 * seconds,
         placeholderData: keepPreviousData,
       }),

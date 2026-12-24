@@ -1,0 +1,246 @@
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { Fold, Note } from '@/admin/parts';
+import type { ComboRow, HeroCombosPage, MetaRank } from '@/api/generated';
+import { Icon } from '@/components/Icon';
+import { Card } from '@/components/ui';
+import { Pick } from '@/groups/MatchRow';
+import { cn } from '@/lib/cn';
+import { useText } from '@/lib/useText';
+import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
+import { useServer } from '@/shell/ServerContext';
+import {
+  type ComboFilter,
+  comboLaneKeys,
+  comboLanes,
+  comboPositions,
+  comboSizes,
+  comboSorts,
+  firstCombos,
+  laneOf,
+  positionName,
+  resized,
+  sortsFor,
+  withHero,
+  withLane,
+  withPosition,
+} from './combos';
+import { metaRanks } from './names';
+
+/** Heroes that win together: how many, on which lanes and with whom is chosen. */
+export function HeroCombos() {
+  const { queries } = useServer();
+  const [filter, setFilter] = useState(firstCombos);
+  return (
+    <Loaded query={useQuery(queries.heroCombos(filter))} skeleton="h-120">
+      {(page) => <Combos page={page} filter={filter} onChange={setFilter} />}
+    </Loaded>
+  );
+}
+
+function Combos({
+  page,
+  filter,
+  onChange,
+}: {
+  page: HeroCombosPage;
+  filter: ComboFilter;
+  onChange: (filter: ComboFilter) => void;
+}) {
+  const t = useText();
+  const { format } = useServer();
+  if (!page.enabled) return <Empty title={t('Cb_Unavailable')} body={t('Cb_NeedsStratz')} />;
+  return (
+    <div className="page-in space-y-5">
+      {page.failed && (
+        <Note tone="warn">
+          {t(page.fetchedAt ? 'Gf_MetaOld' : 'Cb_Unavailable')}
+          {page.reason && ` ${t('Gf_MetaReason', page.reason)}`}
+        </Note>
+      )}
+      <Choices page={page} filter={filter} onChange={onChange} />
+      {page.combos.length > 0 ? (
+        <Card className="overflow-hidden">
+          <ol>
+            {page.combos.map((combo, index) => (
+              <Combo
+                key={combo.heroes.map((hero) => hero.id).join()}
+                combo={combo}
+                place={index + 1}
+                estimated={page.estimated}
+              />
+            ))}
+          </ol>
+        </Card>
+      ) : (
+        page.fetchedAt && <Empty title={t('Cb_None')} body={t('Cb_NoneBody')} />
+      )}
+      {page.fetchedAt && (
+        <p className="text-small text-text-muted">
+          {t(
+            'Meta_Scope',
+            format.number(page.matches),
+            page.since ? format.dayMonth(page.since) : '—',
+            format.ago(page.fetchedAt),
+          )}
+        </p>
+      )}
+      <Fold title={t('Cb_ExplainTitle')}>
+        <div className="max-w-prose space-y-3 text-text-muted">
+          {(['Cb_Explain1', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
+            <p key={key}>{t(key)}</p>
+          ))}
+        </div>
+      </Fold>
+    </div>
+  );
+}
+
+function Choices({
+  page,
+  filter,
+  onChange,
+}: {
+  page: HeroCombosPage;
+  filter: ComboFilter;
+  onChange: (filter: ComboFilter) => void;
+}) {
+  const t = useText();
+  const chosen = filter.heroes.flatMap((id) => page.heroes.find((hero) => hero.id === id) ?? []);
+  return (
+    <Card className="space-y-4 p-4">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
+        <Labelled label={t('Cb_Size')}>
+          <Segments
+            label={t('Cb_Size')}
+            value={String(filter.size)}
+            options={comboSizes.map((size) => ({ value: String(size), label: size }))}
+            onChange={(size) => onChange(resized(filter, Number(size)))}
+          />
+        </Labelled>
+        <Labelled label={t('Cb_Lane')}>
+          <Segments
+            label={t('Cb_Lane')}
+            value={laneOf(filter.roles)}
+            options={comboLaneKeys.map((lane) => ({ value: lane, label: t(comboLanes[lane].label) }))}
+            onChange={(lane) => onChange(withLane(filter, lane))}
+          />
+        </Labelled>
+        <Field label={t('Meta_RankLabel')} className="max-sm:w-full">
+          <select
+            value={filter.rank}
+            onChange={(event) => onChange({ ...filter, rank: event.target.value as MetaRank })}
+            className={inputClass}
+          >
+            {(Object.keys(metaRanks) as MetaRank[]).map((rank) => (
+              <option key={rank} value={rank}>
+                {t(metaRanks[rank])}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+      <Labelled label={t('Cb_Positions')}>
+        <fieldset aria-label={t('Cb_Positions')} className="flex flex-wrap gap-2">
+          {comboPositions.map((position) => (
+            <button
+              key={position}
+              type="button"
+              aria-pressed={filter.roles.includes(position)}
+              onClick={() => onChange(withPosition(filter, position))}
+              className="min-h-8 rounded-control border border-border-strong px-3 text-small font-medium text-text-muted transition-colors duration-120 hover:bg-hover hover:text-text aria-pressed:border-brand aria-pressed:text-text aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset max-md:min-h-10"
+            >
+              {t(positionName(position))}
+            </button>
+          ))}
+        </fieldset>
+      </Labelled>
+      <div className="flex flex-wrap items-end gap-3">
+        <Field label={t('Cb_With')} className="max-sm:w-full">
+          <select
+            value=""
+            disabled={filter.heroes.length >= 5}
+            onChange={(event) => onChange(withHero(filter, Number(event.target.value)))}
+            className={inputClass}
+          >
+            <option value="">{t('Cb_AddHero')}</option>
+            {page.heroes
+              .filter((hero) => !filter.heroes.includes(hero.id))
+              .map((hero) => (
+                <option key={hero.id} value={hero.id}>
+                  {hero.name}
+                </option>
+              ))}
+          </select>
+        </Field>
+        {chosen.map((hero) => (
+          <button
+            key={hero.id}
+            type="button"
+            aria-label={t('Cb_RemoveHero', hero.name)}
+            onClick={() => onChange(withHero(filter, hero.id))}
+            className="flex min-h-10 items-center gap-2 rounded-control border border-border-strong pr-2 pl-1.5 text-small font-medium hover:border-border-hover hover:bg-hover max-md:min-h-11"
+          >
+            <Pick name={hero.name} url={hero.imageUrl} />
+            {hero.name}
+            <Icon name="close" className="text-text-subtle" />
+          </button>
+        ))}
+      </div>
+      <Segments
+        label={t('Meta_SortLabel')}
+        value={filter.sort}
+        options={sortsFor(filter.size).map((sort) => ({ value: sort, label: t(comboSorts[sort]) }))}
+        onChange={(sort) => onChange({ ...filter, sort })}
+      />
+    </Card>
+  );
+}
+
+const Labelled = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <div className="min-w-0 max-w-full">
+    <span className="mb-1.5 block text-small font-medium">{label}</span>
+    {children}
+  </div>
+);
+
+function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; estimated: boolean }) {
+  const t = useText();
+  const { format } = useServer();
+  return (
+    <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 gap-y-2 border-t border-border px-4 py-3 first:border-t-0 md:grid-cols-[1.75rem_minmax(0,1fr)_15rem] md:items-center">
+      <span className="pt-1.5 text-right text-small text-text-subtle tabular-nums md:pt-0">{place}</span>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        {combo.heroes.map((hero) => (
+          <li key={hero.id} className="flex min-w-0 items-center gap-2">
+            <Pick name={hero.name} url={hero.imageUrl} className="h-9 w-16" />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{hero.name}</span>
+              <span className="block text-caption text-text-subtle">{t(positionName(hero.position))}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="text-small max-md:col-start-2">
+        <p className="flex items-baseline gap-2">
+          <b className={cn('text-body font-semibold tabular-nums', combo.winRate >= 50 && 'text-mint')}>
+            {estimated && '≈ '}
+            {format.number(combo.winRate, 1)}%
+          </b>
+          <span className="text-caption text-text-subtle">{t(estimated ? 'Cb_Estimate' : 'Cb_WinRate')}</span>
+        </p>
+        <p className="text-caption text-text-muted">
+          {t('Cb_Synergy', `${combo.synergy > 0 ? '+' : ''}${format.number(combo.synergy, 1)}`)}
+        </p>
+        <p className="text-caption text-text-subtle">
+          {t(estimated ? 'Cb_LeastGames' : 'Cb_Games', format.number(combo.games))}
+        </p>
+        {combo.lane && (
+          <p className="text-caption text-text-subtle">
+            {t('Cb_LaneResult', format.number(combo.lane.won), format.number(combo.lane.lost))}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}

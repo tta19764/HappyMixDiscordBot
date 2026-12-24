@@ -7409,6 +7409,118 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/dota2/combos": {
+      "get": {
+        "tags": [
+          "HeroCombos"
+        ],
+        "operationId": "getHeroCombos",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "roles",
+            "in": "query",
+            "schema": {
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          {
+            "name": "heroes",
+            "in": "query",
+            "schema": {
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "maximum": 5,
+              "minimum": 2,
+              "type": "integer",
+              "format": "int32",
+              "default": 2
+            }
+          },
+          {
+            "name": "rank",
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "$ref": "#/components/schemas/MetaRank"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "default": "strength",
+              "$ref": "#/components/schemas/ComboSort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeroCombosPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/home/layout": {
       "get": {
         "tags": [
@@ -21255,6 +21367,126 @@
           }
         }
       },
+      "ComboHeroChoice": {
+        "required": [
+          "id",
+          "name",
+          "imageUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ComboLane": {
+        "required": [
+          "won",
+          "lost",
+          "games"
+        ],
+        "type": "object",
+        "properties": {
+          "won": {
+            "type": "number",
+            "format": "double"
+          },
+          "lost": {
+            "type": "number",
+            "format": "double"
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ComboMember": {
+        "required": [
+          "id",
+          "name",
+          "imageUrl",
+          "position"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ComboRow": {
+        "required": [
+          "heroes",
+          "winRate",
+          "synergy",
+          "games",
+          "lane"
+        ],
+        "type": "object",
+        "properties": {
+          "heroes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComboMember"
+            }
+          },
+          "winRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "synergy": {
+            "type": "number",
+            "format": "double"
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lane": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ComboLane"
+              }
+            ]
+          }
+        }
+      },
+      "ComboSort": {
+        "enum": [
+          "strength",
+          "synergy",
+          "lane"
+        ]
+      },
       "CommandGroup": {
         "required": [
           "name",
@@ -23920,6 +24152,67 @@
           "hours": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "HeroCombosPage": {
+        "required": [
+          "enabled",
+          "estimated",
+          "since",
+          "fetchedAt",
+          "matches",
+          "heroes",
+          "combos",
+          "failed",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "fetchedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "matches": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "heroes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComboHeroChoice"
+            }
+          },
+          "combos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComboRow"
+            }
+          },
+          "failed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -35986,6 +36279,9 @@
     },
     {
       "name": "Help"
+    },
+    {
+      "name": "HeroCombos"
     },
     {
       "name": "Home"

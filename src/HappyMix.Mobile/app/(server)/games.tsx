@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { type FeatureGame, featureGames } from '@/features/games';
 import { DotaMeta } from '../../src/features/DotaMeta';
+import { HeroCombos } from '../../src/features/HeroCombos';
 import { LineupChannels } from '../../src/features/lineups/LineupChannels';
 import { Lineups } from '../../src/features/lineups/Lineups';
 import { Mastery } from '../../src/features/Mastery';
@@ -90,6 +91,8 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
         <Phasmophobia tab={open} />
       ) : open === 'meta' ? (
         <DotaMeta />
+      ) : open === 'combos' ? (
+        <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'lineups' || open === 'positions' ? (

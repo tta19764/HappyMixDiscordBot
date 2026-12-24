@@ -463,6 +463,163 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         }
     }
 
+    /// <summary>Heroes asked about in one request: STRATZ counts requests, not the fields in them.</summary>
+    internal const int PairHeroes = 8;
+    private const int PairRequestsAtOnce = 3;
+    private const long WeekSeconds = 7 * 86400;
+
+    public async Task<StatsFetch<HeroPairs>> GetHeroPairsAsync(MetaRank rank, CancellationToken cancellationToken)
+    {
+        if (StratzKey is not { } key)
+            return new(StatsStatus.NoAccount, null, "Stratz__ApiKey isn't set on the server.");
+        try
+        {
+            var names = await HeroesAsync(cancellationToken);
+            var now = DateTimeOffset.UtcNow;
+            var weeks = PairWeeks(now, (await CurrentPatchAsync(cancellationToken))?.Date);
+            using var turns = new SemaphoreSlim(PairRequestsAtOnce);
+            async Task<JsonDocument> AskAsync(string query)
+            {
+                await turns.WaitAsync(cancellationToken);
+                try
+                {
+                    return await StratzAsync(key, query, cancellationToken);
+                }
+                finally
+                {
+                    turns.Release();
+                }
+            }
+
+            var roles = AskAsync(StratzRolesQuery(rank));
+            var parts = names.Keys.Order().Chunk(PairHeroes).Select(heroes => AskAsync(StratzPairsQuery(heroes, weeks, rank))).ToArray();
+            // Every answer is awaited even when one fails, so none is left without an owner.
+            await Task.WhenAll(parts.Append(roles));
+            var documents = parts.Select(part => part.Result).ToArray();
+            try
+            {
+                using var positions = await roles;
+                var pairs = ParseStratzPairs(documents.Select(document => document.RootElement));
+                return pairs.Count == 0
+                    ? new(StatsStatus.Error, null, "STRATZ has no games of hero pairs for the last full week yet.")
+                    : new(StatsStatus.Ok, new HeroPairs(DateTimeOffset.FromUnixTimeSeconds(weeks[^1]), now, ParseStratzRoles(positions.RootElement, names, weeks), pairs));
+            }
+            finally
+            {
+                foreach (var document in documents)
+                    document.Dispose();
+            }
+        }
+        catch (Exception error) when (Reason("STRATZ", error) is { } reason)
+        {
+            LogLookupFailed(logger, "STRATZ hero pairs", reason);
+            return new(StatsStatus.Error, null, reason);
+        }
+    }
+
+    /// <summary>
+    /// The last full week, and the one before when it was played on the current patch too; the newest first.
+    /// STRATZ counts weeks from 1970, so they start on Thursdays.
+    /// </summary>
+    internal static long[] PairWeeks(DateTimeOffset now, DateTimeOffset? patched)
+    {
+        long last = (now.ToUnixTimeSeconds() / WeekSeconds - 1) * WeekSeconds;
+        return patched is { } since && since.ToUnixTimeSeconds() > last - WeekSeconds ? [last] : [last, last - WeekSeconds];
+    }
+
+    private static string? BasicBracket(MetaRank rank) => rank switch
+    {
+        MetaRank.HeraldGuardian => "HERALD_GUARDIAN",
+        MetaRank.CrusaderArchon => "CRUSADER_ARCHON",
+        MetaRank.LegendAncient => "LEGEND_ANCIENT",
+        MetaRank.DivineImmortal => "DIVINE_IMMORTAL",
+        _ => null
+    };
+
+    /// <summary>For each hero and week: the games with every other hero on the team, and the lanes with them.</summary>
+    internal static string StratzPairsQuery(IEnumerable<int> heroes, IReadOnlyList<long> weeks, MetaRank rank)
+    {
+        string ranks = BasicBracket(rank) is { } bracket ? $", bracketBasicIds: [{bracket}]" : "";
+        var fields = from hero in heroes
+                     from week in weeks
+                     let name = string.Create(CultureInfo.InvariantCulture, $"{hero}_{week / WeekSeconds}")
+                     let filter = string.Create(CultureInfo.InvariantCulture, $"heroId: {hero}, week: {week}{ranks}")
+                     select $"g{name}: matchUp({filter}, take: 200) {{ with {{ heroId2 matchCount winCount }} }} "
+                         + $"l{name}: laneOutcome({filter}, isWith: true) {{ heroId2 matchCount winCount stompWinCount lossCount stompLossCount }}";
+        return $"{{ heroStats {{ {string.Join(' ', fields)} }} }}";
+    }
+
+    internal static string StratzRolesQuery(MetaRank rank)
+    {
+        string ranks = Brackets(rank) is { Length: > 0 } brackets ? $", bracketIds: [{string.Join(", ", brackets)}]" : "";
+        return $"{{ heroStats {{ {string.Join(' ', Enumerable.Range(1, 5).Select(position => string.Create(CultureInfo.InvariantCulture,
+            $"p{position}: winWeek(gameModeIds: [ALL_PICK_RANKED], groupBy: HERO_ID, positionIds: [POSITION_{position}]{ranks}) {{ week heroId matchCount }}")))} }} }}";
+    }
+
+    /// <summary>Both heroes of a pair tell about it; the side that counted more games is kept.</summary>
+    internal static IReadOnlyList<HeroPair> ParseStratzPairs(IEnumerable<JsonElement> answers)
+    {
+        var games = new Dictionary<(int Hero, int Other), (int Games, int Wins)>();
+        var lanes = new Dictionary<(int Hero, int Other), (int Games, int Wins, int Losses)>();
+        foreach (var field in answers.SelectMany(answer => answer.GetProperty("data").GetProperty("heroStats").EnumerateObject()))
+        {
+            if (field.Value.ValueKind != JsonValueKind.Array)
+                continue;
+            int hero = int.Parse(field.Name.AsSpan(1, field.Name.IndexOf('_', StringComparison.Ordinal) - 1), CultureInfo.InvariantCulture);
+            bool lane = field.Name[0] == 'l';
+            var rows = lane ? field.Value.EnumerateArray() : field.Value.EnumerateArray()
+                .SelectMany(item => item.TryGetProperty("with", out var with) && with.ValueKind == JsonValueKind.Array ? with.EnumerateArray() : Enumerable.Empty<JsonElement>());
+            foreach (var row in rows)
+            {
+                if (Int(row, "heroId2") is not { } other || other <= 0 || other == hero)
+                    continue;
+                int count = Int(row, "matchCount") ?? 0, wins = Int(row, "winCount") ?? 0;
+                if (lane)
+                {
+                    var known = lanes.GetValueOrDefault((hero, other));
+                    lanes[(hero, other)] = (known.Games + count, known.Wins + wins + (Int(row, "stompWinCount") ?? 0),
+                        known.Losses + (Int(row, "lossCount") ?? 0) + (Int(row, "stompLossCount") ?? 0));
+                }
+                else
+                {
+                    var known = games.GetValueOrDefault((hero, other));
+                    games[(hero, other)] = (known.Games + count, known.Wins + wins);
+                }
+            }
+        }
+        return games.Keys.Select(pair => pair.Hero < pair.Other ? pair : (Hero: pair.Other, Other: pair.Hero)).Distinct().Select(pair =>
+        {
+            var (hero, other) = pair;
+            var one = games.GetValueOrDefault((hero, other));
+            var two = games.GetValueOrDefault((other, hero));
+            var (count, wins) = one.Games >= two.Games ? one : two;
+            var first = lanes.GetValueOrDefault((hero, other));
+            var second = lanes.GetValueOrDefault((other, hero));
+            var lane = first.Games >= second.Games ? first : second;
+            return new HeroPair(hero, other, count, wins, lane.Games, lane.Wins, lane.Losses);
+        }).Where(pair => pair.Games > 0).OrderBy(pair => pair.One).ThenBy(pair => pair.Other).ToArray();
+    }
+
+    internal static IReadOnlyList<PairHero> ParseStratzRoles(JsonElement answer, IReadOnlyDictionary<int, (string Name, string? Image)> names, IReadOnlyList<long> weeks)
+    {
+        var data = answer.GetProperty("data").GetProperty("heroStats");
+        var numbers = weeks.Select(week => week / WeekSeconds).ToHashSet();
+        var counts = names.Keys.ToDictionary(hero => hero, _ => new int[5]);
+        for (int position = 0; position < 5; position++)
+        {
+            if (!data.TryGetProperty(string.Create(CultureInfo.InvariantCulture, $"p{position + 1}"), out var rows) || rows.ValueKind != JsonValueKind.Array)
+                continue;
+            foreach (var row in rows.EnumerateArray())
+            {
+                // A week comes as its number or as the time it started.
+                long week = (long)(Number(row, "week") ?? 0);
+                if (Int(row, "heroId") is { } hero && counts.TryGetValue(hero, out var roles) && numbers.Contains(week > 1_000_000 ? week / WeekSeconds : week))
+                    roles[position] += Int(row, "matchCount") ?? 0;
+            }
+        }
+        return names.Select(hero => new PairHero(hero.Key, hero.Value.Name, hero.Value.Image, counts[hero.Key])).OrderBy(hero => hero.Name, StringComparer.Ordinal).ToArray();
+    }
+
     /// <summary>Posts a GraphQL query to STRATZ; a failed answer or a GraphQL error becomes a <see cref="LookupFailedException"/>.</summary>
     private async Task<JsonDocument> StratzAsync(string key, string query, CancellationToken cancellationToken)
     {

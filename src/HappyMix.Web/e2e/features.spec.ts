@@ -39,6 +39,32 @@ test('the server’s stats and the hero meta', async ({ page }) => {
   expect(await fits(page)).toBe(true);
 });
 
+test('hero combos by size, lane and hero', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/dota-2/combos`);
+  const combos = page.getByRole('main').getByRole('listitem').filter({ hasText: 'from playing together' });
+  await expect(combos.first()).toContainText('games together');
+  await page.getByRole('combobox', { name: 'With these heroes' }).selectOption({ label: 'Faceless Void' });
+  await expect(combos.first()).toContainText('Invoker');
+  await expect(combos.first()).toContainText('Lane: won');
+  expect(await fits(page)).toBe(true);
+  await page.getByRole('button', { name: 'Remove Faceless Void' }).click();
+
+  await page.getByRole('button', { name: 'Hard lane 3 + 4' }).click();
+  await expect(combos.first()).toContainText('3 · Offlane');
+  await expect(combos.first()).toContainText('4 · Soft support');
+  await page.getByRole('button', { name: 'Best lane' }).click();
+  // A third position needs a third hero, and three have no lane of their own.
+  await page.getByRole('button', { name: '1 · Carry' }).click();
+  await expect(page.getByRole('button', { name: '3', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Best lane' })).toHaveCount(0);
+  await expect(combos.first()).toContainText('Estimated win rate');
+  await page.getByRole('button', { name: '5', exact: true }).click();
+  await expect(combos.first().getByRole('listitem')).toHaveCount(5);
+  expect(await fits(page)).toBe(true);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/combos-${test.info().project.name}.png` });
+});
+
 test('evidence leaves the ghosts that fit', async ({ page }) => {
   await signIn(page, 'anna');
   await page.goto(`${app}/games/phasmophobia`);

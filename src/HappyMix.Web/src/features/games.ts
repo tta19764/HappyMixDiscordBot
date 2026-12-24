@@ -32,6 +32,7 @@ export const featureGames: FeatureGame[] = [
     tabs: [
       { label: 'Gf_ServerStats', icon: 'stats' },
       { key: 'meta', label: 'Meta_Tab', icon: 'trophy' },
+      { key: 'combos', label: 'Cb_Tab', icon: 'groups' },
       { key: 'posting', label: 'Meta_Posting', icon: 'bell', admin: true },
     ],
   },

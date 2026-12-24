@@ -7,6 +7,7 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { DotaMeta } from './DotaMeta';
 import { type FeatureGame, featureGames } from './games';
+import { HeroCombos } from './HeroCombos';
 import { LineupChannels } from './lineups/LineupChannels';
 import { Lineups } from './lineups/Lineups';
 import { Mastery } from './Mastery';
@@ -100,6 +101,8 @@ function Game({ game, tab, map }: { game: FeatureGame; tab: string | undefined; 
         <Phasmophobia tab={open} />
       ) : open === 'meta' ? (
         <DotaMeta />
+      ) : open === 'combos' ? (
+        <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
       ) : open === 'lineups' || open === 'positions' ? (

@@ -2913,7 +2913,7 @@
   <data name="App_Help_Votes" xml:space="preserve"><value>Ask what to play, buy or watch. Votes can also be answered in Discord.</value></data>
   <data name="App_Help_Availability" xml:space="preserve"><value>Set your usual week and change single days. Mark hours when you don’t want to be disturbed.</value></data>
   <data name="App_Help_Groups" xml:space="preserve"><value>People you play or watch with: shared free time, games, a watchlist, stats, votes and events. Each group picks its own notifications.</value></data>
-  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes, grenade lineups and a ghost finder.</value></data>
+  <data name="App_Help_Games" xml:space="preserve"><value>Tools for Dota 2, CS2, League of Legends and Phasmophobia: ranks, matches, strong heroes and combos, grenade lineups and a ghost finder.</value></data>
   <data name="App_Help_Esports" xml:space="preserve"><value>Matches, form, playoffs and group tables of the teams this server follows.</value></data>
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
@@ -3805,4 +3805,34 @@
   <data name="App_Places_Kind_shop" xml:space="preserve"><value>Shop</value></data>
   <data name="App_Places_Kind_stay" xml:space="preserve"><value>Place to stay</value></data>
   <data name="App_Places_Kind_other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Cb_Tab" xml:space="preserve"><value>Hero combos</value></data>
+  <data name="App_Cb_Size" xml:space="preserve"><value>Heroes in a combo</value></data>
+  <data name="App_Cb_Lane" xml:space="preserve"><value>Lane</value></data>
+  <data name="App_Cb_Lane_any" xml:space="preserve"><value>Any</value></data>
+  <data name="App_Cb_Lane_safe" xml:space="preserve"><value>Safe lane 1 + 5</value></data>
+  <data name="App_Cb_Lane_off" xml:space="preserve"><value>Hard lane 3 + 4</value></data>
+  <data name="App_Cb_Lane_mid" xml:space="preserve"><value>Mid + support 2 + 4</value></data>
+  <data name="App_Cb_Lane_cores" xml:space="preserve"><value>Cores 1 + 2 + 3</value></data>
+  <data name="App_Cb_Positions" xml:space="preserve"><value>Positions that have to be filled</value></data>
+  <data name="App_Cb_With" xml:space="preserve"><value>With these heroes</value></data>
+  <data name="App_Cb_AddHero" xml:space="preserve"><value>Add a hero</value></data>
+  <data name="App_Cb_RemoveHero" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Strongest</value></data>
+  <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Better together</value></data>
+  <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Best lane</value></data>
+  <data name="App_Cb_WinRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="App_Cb_Estimate" xml:space="preserve"><value>Estimated win rate</value></data>
+  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} points from playing together</value></data>
+  <data name="App_Cb_Games" xml:space="preserve"><value>{0} games together</value></data>
+  <data name="App_Cb_LeastGames" xml:space="preserve"><value>every pair has {0} games or more</value></data>
+  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Lane: won {0}%, lost {1}%</value></data>
+  <data name="App_Cb_None" xml:space="preserve"><value>No combos fit</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Choose fewer positions or other heroes. Two heroes need at least 100 games together.</value></data>
+  <data name="App_Cb_Unavailable" xml:space="preserve"><value>Combos aren't available right now</value></data>
+  <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>The bot needs a STRATZ key for them. Its owner can add one.</value></data>
+  <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>How combos are found</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Two heroes are counted from real games: how often they won on one team, and how their lane went when they shared it. Pairs with few games are drawn towards what the two heroes win anyway, so a lucky pair doesn't lead.</value></data>
+  <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
+  <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
+  <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
 </root>

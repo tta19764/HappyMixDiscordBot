@@ -374,6 +374,35 @@ export type CoinsPage = {
     bets: Array<MyBet>;
 };
 
+export type ComboHeroChoice = {
+    id: number;
+    name: string;
+    imageUrl: null | string;
+};
+
+export type ComboLane = {
+    won: number;
+    lost: number;
+    games: number;
+};
+
+export type ComboMember = {
+    id: number;
+    name: string;
+    imageUrl: null | string;
+    position: number;
+};
+
+export type ComboRow = {
+    heroes: Array<ComboMember>;
+    winRate: number;
+    synergy: number;
+    games: number;
+    lane: null | ComboLane;
+};
+
+export type ComboSort = 'strength' | 'synergy' | 'lane';
+
 export type CommandGroup = {
     name: string;
     about: string;
@@ -964,6 +993,18 @@ export type GuestInviteInput = {
     channelId: string;
     uses: number;
     hours: number;
+};
+
+export type HeroCombosPage = {
+    enabled: boolean;
+    estimated: boolean;
+    since: null | string;
+    fetchedAt: null | string;
+    matches: number;
+    heroes: Array<ComboHeroChoice>;
+    combos: Array<ComboRow>;
+    failed: boolean;
+    reason: null | string;
 };
 
 export type HomeAnswer = 'waiting' | 'going' | 'organizer';
@@ -7253,6 +7294,47 @@ export type GetCommandsResponses = {
 };
 
 export type GetCommandsResponse = GetCommandsResponses[keyof GetCommandsResponses];
+
+export type GetHeroCombosData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        roles?: Array<number>;
+        heroes?: Array<number>;
+        size?: number;
+        rank?: MetaRank;
+        sort?: ComboSort;
+    };
+    url: '/api/v1/servers/{guildId}/games/dota2/combos';
+};
+
+export type GetHeroCombosErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetHeroCombosError = GetHeroCombosErrors[keyof GetHeroCombosErrors];
+
+export type GetHeroCombosResponses = {
+    /**
+     * OK
+     */
+    200: HeroCombosPage;
+};
+
+export type GetHeroCombosResponse = GetHeroCombosResponses[keyof GetHeroCombosResponses];
 
 export type GetHomeLayoutData = {
     body?: never;
