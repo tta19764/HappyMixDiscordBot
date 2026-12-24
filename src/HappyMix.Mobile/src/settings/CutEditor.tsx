@@ -26,6 +26,12 @@ export function CutEditor({
   const player = useAudioPlayer(source, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
   const [part, setPart] = useState<Part>();
+  const [failed, setFailed] = useState(false);
+  // The player tells about an error once, and its next news has none.
+  useEffect(() => {
+    const watch = player.addListener('playbackStatusUpdate', ({ error }) => error && setFailed(true));
+    return () => watch.remove();
+  }, [player]);
   const changed = useRef(onChange);
   changed.current = onChange;
   const length = Number.isFinite(status.duration) ? status.duration : 0;
@@ -42,7 +48,7 @@ export function CutEditor({
   if (!part)
     return (
       <Txt size="small" tone="muted">
-        {status.error ? t(saved ? 'Snd_CutUnknown' : 'Snd_CutNoPreview', most) : t('Loading')}
+        {failed || status.error ? t(saved ? 'Snd_CutUnknown' : 'Snd_CutNoPreview', most) : t('Loading')}
       </Txt>
     );
   const move = (grip: Grip, by: number) => {
@@ -116,9 +122,6 @@ export function CutEditor({
       <Button icon={status.playing ? 'pause' : 'play'} onPress={listen}>
         {t(status.playing ? 'Snd_CutStop' : 'Snd_CutListen')}
       </Button>
-      <Txt size="caption" tone="subtle">
-        {t('Snd_CutHint', most)}
-      </Txt>
     </View>
   );
 }
