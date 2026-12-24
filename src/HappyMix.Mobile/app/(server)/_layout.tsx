@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { View } from 'react-native';
+import { caught } from '../../src/Catch';
 import { usePush } from '../../src/push';
 import { serverQueries, serversQuery, sessionQuery } from '../../src/queries';
 import { ServerProvider, useText } from '../../src/server';
@@ -26,7 +27,10 @@ export default function ServerLayout() {
     return (
       <ServerProvider key={details.data.id} server={details.data} session={session.data}>
         <Push />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        <Stack
+          screenLayout={caught}
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}
+        />
       </ServerProvider>
     );
   const failed = [session, servers, details].find((query) => query.isError) ?? servers;
