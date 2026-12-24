@@ -2472,6 +2472,26 @@ export type PhasmophobiaGuide = {
     maps: Array<MapEntry>;
 };
 
+export type PhoneCode = {
+    code: string;
+    verifier: string;
+};
+
+export type PhonePushAddress = {
+    address: string;
+    language: string;
+};
+
+export type PhonePushState = {
+    available: boolean;
+    on: boolean;
+    choices: PushChoices;
+};
+
+export type PhoneToken = {
+    token: string;
+};
+
 export type PinnedPage = {
     path: string;
     label: string;
@@ -2716,6 +2736,13 @@ export type PropertyRecord = {
     currency: InventoryCurrency;
     inventories: Array<InventoryRecord>;
 };
+
+export type PushChoices = {
+    kinds: Array<PushKind>;
+    repeats: boolean;
+};
+
+export type PushKind = 'events' | 'votes' | 'groups' | 'coins' | 'clips' | 'birthdays' | 'matches' | 'parcels' | 'admin' | 'other';
 
 export type QuietInput = {
     first: null | string;
@@ -11737,6 +11764,196 @@ export type GetServersResponses = {
 };
 
 export type GetServersResponse = GetServersResponses[keyof GetServersResponses];
+
+export type SignOutPhoneData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/sign-in';
+};
+
+export type SignOutPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SignOutPhoneError = SignOutPhoneErrors[keyof SignOutPhoneErrors];
+
+export type SignOutPhoneResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SignInPhoneData = {
+    body: PhoneCode;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/sign-in';
+};
+
+export type SignInPhoneErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SignInPhoneError = SignInPhoneErrors[keyof SignInPhoneErrors];
+
+export type SignInPhoneResponses = {
+    /**
+     * OK
+     */
+    200: PhoneToken;
+};
+
+export type SignInPhoneResponse = SignInPhoneResponses[keyof SignInPhoneResponses];
+
+export type RemovePhonePushData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type RemovePhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemovePhonePushError = RemovePhonePushErrors[keyof RemovePhonePushErrors];
+
+export type RemovePhonePushResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetPhonePushData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type GetPhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhonePushError = GetPhonePushErrors[keyof GetPhonePushErrors];
+
+export type GetPhonePushResponses = {
+    /**
+     * OK
+     */
+    200: PhonePushState;
+};
+
+export type GetPhonePushResponse = GetPhonePushResponses[keyof GetPhonePushResponses];
+
+export type SavePhonePushData = {
+    body: PhonePushAddress;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push';
+};
+
+export type SavePhonePushErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePhonePushError = SavePhonePushErrors[keyof SavePhonePushErrors];
+
+export type SavePhonePushResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SavePushChoicesData = {
+    body: PushChoices;
+    path?: never;
+    query?: never;
+    url: '/api/v1/phone/push/choices';
+};
+
+export type SavePushChoicesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SavePushChoicesError = SavePushChoicesErrors[keyof SavePushChoicesErrors];
+
+export type SavePushChoicesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetSettingsData = {
     body?: never;

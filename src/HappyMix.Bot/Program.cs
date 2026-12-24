@@ -47,6 +47,7 @@ if (enabled)
                 ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
             options.AnswerApiCallsWithStatusCodes();
         })
+        .AddPhoneSignIns()
         .AddOAuth("Discord", options =>
         {
             options.ClientId = web["ClientId"] ?? "";
@@ -89,6 +90,7 @@ if (enabled)
         .SetDefaultCulture("en")
         .AddSupportedCultures("en", "uk", "ru")
         .AddSupportedUICultures("en", "uk", "ru"));
+    app.UseErrorPages();
     // Files asked for with a version (?v=) never change under the same address: browsers keep them a year.
     app.UseStaticFiles(new StaticFileOptions
     {

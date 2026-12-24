@@ -22,6 +22,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Web\Login.html" LogicalName="HappyMix.Bot.Web.Login.html" />
+    <EmbeddedResource Include="Web\Error.html" LogicalName="HappyMix.Bot.Web.Error.html" />
+    <EmbeddedResource Include="Web\PhoneSignIn.html" LogicalName="HappyMix.Bot.Web.PhoneSignIn.html" />
   </ItemGroup>
 
   <ItemGroup>

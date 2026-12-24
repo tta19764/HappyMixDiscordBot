@@ -272,6 +272,9 @@
   <data name="App_NoServers_Title" xml:space="preserve"><value>No servers yet</value></data>
   <data name="App_NoServers_Body" xml:space="preserve"><value>Join a Discord server that uses HappyMix, then come back.</value></data>
   <data name="App_NotFound_Title" xml:space="preserve"><value>This page doesn’t exist</value></data>
+  <data name="App_NotFound_Body" xml:space="preserve"><value>The link may be old or incomplete.</value></data>
+  <data name="App_Refused_Title" xml:space="preserve"><value>This page isn’t for you</value></data>
+  <data name="App_Refused_Body" xml:space="preserve"><value>It is only for this server’s administrators or HappyMix’s owner.</value></data>
   <data name="App_BackHome" xml:space="preserve"><value>Back to Home</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Everything on Home is hidden.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>It’s quiet here. Plan something for the evening?</value></data>
@@ -3714,4 +3717,30 @@
   <data name="App_Parcels_Size" xml:space="preserve"><value>Size</value></data>
   <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} cm</value></data>
   <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Weight by size</value></data>
+<data name="App_Mobile_Lead" xml:space="preserve"><value>Your server’s events, votes and free hours. Sign in with Discord in the browser.</value></data>
+<data name="App_Mobile_SignIn" xml:space="preserve"><value>Sign in with Discord</value></data>
+<data name="App_Mobile_Address" xml:space="preserve"><value>HappyMix address</value></data>
+<data name="App_Mobile_AddressHint" xml:space="preserve"><value>The address where you open HappyMix in the browser.</value></data>
+<data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Enter an address that starts with https://.</value></data>
+<data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Couldn’t sign in. Try again.</value></data>
+<data name="App_Mobile_OpenSite" xml:space="preserve"><value>Open the site</value></data>
+<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Everything else is on the site for now.</value></data>
+<data name="App_Mobile_Later" xml:space="preserve"><value>Later</value></data>
+<data name="App_Mobile_Earlier" xml:space="preserve"><value>Earlier</value></data>
+<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Start on the site</value></data>
+<data name="App_Mobile_Hours" xml:space="preserve"><value>Hours</value></data>
+<data name="App_Mobile_Push" xml:space="preserve"><value>Notifications on this phone</value></data>
+<data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Requests, answers, suggestions and new episodes</value></data>
+<data name="App_Mobile_PushCoins" xml:space="preserve"><value>Coins, bets and titles</value></data>
+<data name="App_Mobile_PushMatches" xml:space="preserve"><value>Starts of matches</value></data>
+<data name="App_Mobile_PushMatchesHint" xml:space="preserve"><value>Also posted in the server’s Discord channel</value></data>
+<data name="App_Mobile_PushParcelsHint" xml:space="preserve"><value>Nova Poshta’s own app tells about them too</value></data>
+<data name="App_Mobile_PushRepeats" xml:space="preserve"><value>Also what Discord sends me</value></data>
+<data name="App_Mobile_PushRepeatsHint" xml:space="preserve"><value>Of the kinds above, also what the bot already wrote to you in a direct message</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>What only the dashboard tells you, so nothing comes twice. Quiet during your do-not-disturb.</value></data>
+<data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android doesn’t let HappyMix show notifications. Allow them in the phone’s settings.</value></data>
+<data name="App_Mobile_PushFailed" xml:space="preserve"><value>Couldn’t turn on notifications. Try again.</value></data>
+<data name="App_Mobile_PushKinds" xml:space="preserve"><value>Choose what to show</value></data>
+<data name="App_Mobile_PushVotes" xml:space="preserve"><value>Votes</value></data>
+<data name="App_Mobile_PushOther" xml:space="preserve"><value>Other</value></data>
 </root>

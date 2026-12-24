@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "HappyMix",
+    "slug": "happymix",
+    "scheme": "happymix",
+    "version": "0.1.0",
+    "platforms": ["android", "web"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#121417",
+    "android": {
+      "package": "app.happymix.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#262049"
+      },
+      "permissions": ["INTERNET"],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      "expo-web-browser",
+      ["expo-notifications", { "icon": "./assets/notification.png", "color": "#72ddb4" }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive.png",
+          "backgroundColor": "#121417",
+          "imageWidth": 180
+        }
+      ]
+    ]
+  }
+}

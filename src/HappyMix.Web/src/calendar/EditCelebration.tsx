@@ -5,11 +5,7 @@ import { Button } from '@/components/ui';
 import { useText } from '@/lib/useText';
 import { Check, Field, inputClass, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { calendarParts } from './parts';
-
-/** 29 February of every year needs a leap year to be picked in. */
-const dateOf = ({ month, day, date, year }: CelebrationCard) =>
-  !year && month === 2 && day === 29 ? '2028-02-29' : date;
+import { calendarParts, pickedDate } from './parts';
 
 /** A celebration of the server's own: a new one, or one to change. */
 export function EditCelebration({ celebration, close }: { celebration?: CelebrationCard; close: () => void }) {
@@ -17,7 +13,7 @@ export function EditCelebration({ celebration, close }: { celebration?: Celebrat
   const { server, format } = useServer();
   const [name, setName] = useState(celebration?.name ?? '');
   const [about, setAbout] = useState(celebration?.about ?? '');
-  const [date, setDate] = useState(celebration ? dateOf(celebration) : format.dateOf(new Date()));
+  const [date, setDate] = useState(celebration ? pickedDate(celebration) : format.dateOf(new Date()));
   const [yearly, setYearly] = useState(!celebration?.year);
   const save = useChange({
     refresh: calendarParts,

@@ -1,0 +1,50 @@
+name: Android app
+
+# Builds an APK for trying the app on a phone. It is signed with Expo's public test key, so don't hand it out as a release.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/**", "fix/**"]
+    paths:
+      - src/HappyMix.Mobile/**
+      - .github/workflows/android.yml
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: src/HappyMix.Mobile
+    env:
+      # The site's address, as a repository variable. Without it the app asks for the address.
+      EXPO_PUBLIC_SITE: ${{ vars.HAPPYMIX_SITE }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/HappyMix.Mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # Firebase's file for the app, which notifications need. Not a secret: every APK has these values inside.
+      - name: Add google-services.json
+        if: vars.GOOGLE_SERVICES_JSON != ''
+        env:
+          GOOGLE_SERVICES_JSON: ${{ vars.GOOGLE_SERVICES_JSON }}
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build
+        # Nearly every phone from the last years is arm64.
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          cd android
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: happymix-android
+          path: src/HappyMix.Mobile/android/app/build/outputs/apk/release/*.apk
+          retention-days: 14

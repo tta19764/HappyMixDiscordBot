@@ -13,13 +13,12 @@ internal sealed class SqliteDashboardNoticeStore(IDbContextFactory<HappyMixDbCon
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         string json = JsonSerializer.Serialize(args);
-        int added = await db.Database.ExecuteSqlInterpolatedAsync($"""
+        // The id comes from the same statement: a second one may get another connection, which knows nothing of this row.
+        return (await db.Database.SqlQuery<long>($"""
             INSERT OR IGNORE INTO DashboardNotices (GuildId, Audience, Kind, Args, Url, CreatedUtc, Key)
             VALUES ({Id(guildId)}, {Id(audience)}, {kind}, {json}, {url}, {at.ToUnixTimeSeconds()}, {key})
-            """, cancellationToken);
-        if (added == 0)
-            return 0;
-        return (await db.Database.SqlQuery<long>($"SELECT last_insert_rowid() AS Value").ToListAsync(cancellationToken)).First();
+            RETURNING Id AS Value
+            """).ToListAsync(cancellationToken)).FirstOrDefault();
     }
 
     public async Task<NoticeInbox> InboxAsync(ulong guildId, ulong userId, bool admin, int take, CancellationToken cancellationToken = default)

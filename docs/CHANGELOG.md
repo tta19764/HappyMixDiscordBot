@@ -4,6 +4,19 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.7 Android app, first part
+
+- `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes.
+- Groups in the app: finding, joining and starting them, plans, members, games, watchlists and own messages. The calendar with celebrations and vacations, and parcels with their route.
+- Starting events and votes, usual weeks, group settings and stats, admin pages and settings are on the site.
+- Phone sign-in (`/phone/sign-in`, `POST/DELETE /api/v1/phone/sign-in`, `PhoneSignIns`): the browser brings back a code that works once and only with the app's secret; the token is saved as a hash and ends after 90 days without use. Requests with it need no antiforgery token, and a wrong one never falls back to the cookie.
+- Notifications in the app (`PhonePushes`, `FirebaseMessaging`, `GET/PUT/DELETE /api/v1/phone/push`): the bell's notices and reminders of events, in the app's language, never during do-not-disturb. Each person chooses among ten kinds (`PushChoices`, `PUT /api/v1/phone/push/choices`). By default a phone gets what only the dashboard tells: a notice whose Discord message was sent (or waits), or that named the person in the group's channel, comes only with "Also what Discord sends me", and starts of matches and parcels are off. A phone's address is kept with its sign-in and deleted with it. Off until `Firebase__ServiceAccount` is set and the APK is built with `GOOGLE_SERVICES_JSON`; the app's README has the steps.
+- Pages for 404 and 403 in three languages instead of the browser's empty one (`ErrorPages`, `Error.html`), in the site too: members who open an admin page read that it is for administrators.
+- Fixed: the bell's store could take a new notice for a repeat (`last_insert_rowid()` on another connection), so open tabs weren't told about it.
+- The site's rules for groups, the calendar and parcels moved out of its pages (`rules.ts`, `days.ts`, `lib/dates.ts`), so the app uses the same ones.
+- CI checks the app, and the workflow "Android app" builds an APK for testing.
+- Two migrations, `AddPhoneSignIns` and `AddPhonePushes`; they only add. No new required settings.
+
 ## v0.3.6 shorter role lists
 
 - Fixed: a member's roles on Roles and rights leave out roles of groups and game news; so do the People tab and the choice of a role to merge into.

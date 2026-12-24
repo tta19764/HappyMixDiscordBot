@@ -52,6 +52,12 @@ form { display: grid; gap: 1rem; }
   transition: background-color 120ms;
 }
 .discord:hover { background: #4752c4; }
+.code { color: var(--subtle); font-weight: 600; }
+.home {
+  display: flex; align-items: center; justify-content: center; min-height: 3rem; border: 1px solid var(--border-strong); border-radius: 4px;
+  color: var(--text); font-weight: 600; text-decoration: none; transition: background-color 120ms;
+}
+.home:hover { background: var(--hover); border-color: var(--border-hover); }
 .remember { display: flex; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--border-strong); border-radius: 4px; cursor: pointer; }
 .remember:hover { background: var(--hover); border-color: var(--border-hover); }
 .remember input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0.1875rem 0 0; accent-color: #5865f2; }

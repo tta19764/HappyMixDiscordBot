@@ -86,7 +86,7 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
     {
         var inbox = await notices.InboxAsync(guildId, UserId, Member.Administrator, NoticesShown, cancellationToken);
         return new NoticeList(inbox.Notices.Select(notice => new Notice(notice.Id, notice.Kind,
-            Host.Translate("Notice_" + notice.Kind, notice.Args.Select(Argument).ToArray()), notice.Url, notice.At, notice.Id > inbox.ReadUpTo)).ToArray(), inbox.Unread);
+            NoticeText.Of(notice.Kind, notice.Args, Host.Translate), notice.Url, notice.At, notice.Id > inbox.ReadUpTo)).ToArray(), inbox.Unread);
     }
 
     /// <summary>Opening the bell marks everything in it as seen.</summary>
@@ -97,9 +97,4 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
         await notices.MarkReadAsync(guildId, UserId, cancellationToken);
         return NoContent();
     }
-
-    /// <summary>Dates are kept as yyyy-MM-dd and titles as text keys.</summary>
-    private object Argument(string value) =>
-        DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ? day.ToString("d MMMM", CultureInfo.CurrentCulture)
-            : value.StartsWith("Title_", StringComparison.Ordinal) || value.StartsWith("App_Look_", StringComparison.Ordinal) ? Host.Translate(value) : value;
 }

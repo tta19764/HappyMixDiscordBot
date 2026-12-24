@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { createFormat } from '../src/format';
+import { readLink } from '../src/links';
+import { pushKinds, withKind } from '../src/pushKinds';
+import { readSite, toBase64Url } from '../src/site';
+import { createText, pluralForm } from '../src/text';
+
+describe('the site address', () => {
+  it.each([
+    ['happymix.example.com', 'https://happymix.example.com'],
+    [' https://happymix.example.com/app/servers/1 ', 'https://happymix.example.com'],
+    ['http://10.0.2.2:5190', 'http://10.0.2.2:5190'],
+  ])('reads %s', (typed, site) => expect(readSite(typed)).toBe(site));
+
+  it.each([
+    '',
+    'http://happymix.example.com',
+    'ftp://happymix.example.com',
+    'https://me:secret@example.com',
+    'https://',
+  ])('refuses %s', (typed) => expect(readSite(typed)).toBeNull());
+});
+
+it('writes base64 for addresses', () => expect(toBase64Url('a+b/c==')).toBe('a-b_c'));
+
+describe('texts', () => {
+  it('has the same plural forms as Intl', () => {
+    for (const language of ['en', 'uk', 'ru'] as const) {
+      const rules = new Intl.PluralRules(language);
+      for (let count = 0; count <= 125; count++)
+        expect([language, count, pluralForm(language, count)]).toEqual([language, count, rules.select(count)]);
+    }
+  });
+
+  it('fills in values', () => {
+    expect(createText('en')('Ev_GoingOf', 2, 5)).toBe('2 of 5 going');
+    expect(createText('en').count('Next_PeopleGoing', 3)).toBe('3 going');
+  });
+});
+
+it('shows days and times in the time zone of the server', () => {
+  const format = createFormat(createText('en'), 'Europe/Kyiv');
+  const now = new Date('2026-12-23T21:30:00Z');
+  expect(format.time('2026-12-23T22:05:00Z')).toBe('00:05');
+  expect(format.day('2026-12-23T22:05:00Z', now)).toBe('Tomorrow');
+  expect(format.dateOf('2026-12-23T22:05:00Z')).toBe('2026-12-24');
+  expect(format.hourNow(now)).toBe(23);
+});
+
+it('shows ranges, lengths and how long ago something was', () => {
+  const format = createFormat(createText('en'), 'Europe/Kyiv');
+  const now = new Date('2026-12-23T21:30:00Z');
+  expect(format.range('2026-12-24', '2026-12-24')).toBe('24 Dec 2026');
+  expect(format.range('2026-12-24', '2026-12-29')).toBe('24 Dec – 29 Dec 2026');
+  expect(format.range('2026-12-24', '2027-01-03')).toBe('24 Dec 2026 – 3 Jan 2027');
+  expect(format.month('2026-12-31')).toBe('December');
+  expect(format.duration('2026-12-23T20:10:00Z', now)).toBe(format.span(80));
+  expect(format.ago('2026-12-23T21:29:40Z', now)).toBe(createText('en')('Ago_Now'));
+  expect(format.ago('2026-12-22T21:29:00Z', now)).toBe(createText('en')('Ago_Yesterday'));
+  expect(format.hryvnias(868.56)).toBe('868.56 ₴');
+});
+
+describe('where a notification leads', () => {
+  const event = { pathname: '/event/[id]', params: { id: 'e1' } };
+  it.each([
+    ['/events/100/e1', event],
+    ['/events/100/e1?date=2026-12-24', { ...event, params: { id: 'e1', date: '2026-12-24' } }],
+    ['/votes/100#poll-7', '/votes'],
+    ['/groups/100/g1', { pathname: '/group/[id]', params: { id: 'g1' } }],
+    ['/app/servers/100/parcels/details', '/parcels'],
+    ['/coins/100?tab=looks', null],
+  ])('%s', (url, screen) => expect(readLink(url)).toEqual({ serverId: '100', screen }));
+
+  it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>
+    expect(readLink(url)).toEqual({ serverId: null, screen: null }),
+  );
+});
+
+describe('what comes to the phone', () => {
+  const choices = { kinds: pushKinds.map(({ kind }) => kind), repeats: false };
+  it('turns one kind off and on', () => {
+    const less = withKind(choices, 'votes', false);
+    expect(less.kinds).toHaveLength(choices.kinds.length - 1);
+    expect(less.kinds).not.toContain('votes');
+    expect(withKind(withKind(less, 'votes', true), 'votes', true).kinds).toHaveLength(choices.kinds.length);
+  });
+});

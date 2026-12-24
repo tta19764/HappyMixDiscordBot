@@ -272,6 +272,9 @@
   <data name="App_NoServers_Title" xml:space="preserve"><value>Поки немає серверів</value></data>
   <data name="App_NoServers_Body" xml:space="preserve"><value>Приєднайтеся до Discord-сервера з HappyMix і поверніться сюди.</value></data>
   <data name="App_NotFound_Title" xml:space="preserve"><value>Такої сторінки немає</value></data>
+  <data name="App_NotFound_Body" xml:space="preserve"><value>Можливо, посилання застаріле або неповне.</value></data>
+  <data name="App_Refused_Title" xml:space="preserve"><value>Ця сторінка не для вас</value></data>
+  <data name="App_Refused_Body" xml:space="preserve"><value>Вона лише для адміністраторів сервера або власника HappyMix.</value></data>
   <data name="App_BackHome" xml:space="preserve"><value>На головну</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Усе на головній приховано.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>Тут тихо. Заплануємо щось на вечір?</value></data>
@@ -3714,4 +3717,30 @@
   <data name="App_Parcels_Size" xml:space="preserve"><value>Розмір</value></data>
   <data name="App_Parcels_Cm" xml:space="preserve"><value>{0} см</value></data>
   <data name="App_Parcels_VolumeWeight" xml:space="preserve"><value>Об’ємна вага</value></data>
+<data name="App_Mobile_Lead" xml:space="preserve"><value>Події, голосування та вільні години вашого сервера. Увійдіть через Discord у браузері.</value></data>
+<data name="App_Mobile_SignIn" xml:space="preserve"><value>Увійти через Discord</value></data>
+<data name="App_Mobile_Address" xml:space="preserve"><value>Адреса HappyMix</value></data>
+<data name="App_Mobile_AddressHint" xml:space="preserve"><value>Адреса, за якою ви відкриваєте HappyMix у браузері.</value></data>
+<data name="App_Mobile_AddressWrong" xml:space="preserve"><value>Введіть адресу, що починається з https://.</value></data>
+<data name="App_Mobile_SignInFailed" xml:space="preserve"><value>Не вдалося ввійти. Спробуйте ще раз.</value></data>
+<data name="App_Mobile_OpenSite" xml:space="preserve"><value>Відкрити сайт</value></data>
+<data name="App_Mobile_SiteHint" xml:space="preserve"><value>Усе інше поки що на сайті.</value></data>
+<data name="App_Mobile_Later" xml:space="preserve"><value>Пізніше</value></data>
+<data name="App_Mobile_Earlier" xml:space="preserve"><value>Раніше</value></data>
+<data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Почати на сайті</value></data>
+<data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>
+<data name="App_Mobile_Push" xml:space="preserve"><value>Сповіщення на цьому телефоні</value></data>
+<data name="App_Mobile_PushGroupsHint" xml:space="preserve"><value>Запити, відповіді, пропозиції та нові серії</value></data>
+<data name="App_Mobile_PushCoins" xml:space="preserve"><value>Монети, ставки й титули</value></data>
+<data name="App_Mobile_PushMatches" xml:space="preserve"><value>Початок матчів</value></data>
+<data name="App_Mobile_PushMatchesHint" xml:space="preserve"><value>Також публікується в Discord-каналі сервера</value></data>
+<data name="App_Mobile_PushParcelsHint" xml:space="preserve"><value>Про них повідомляє й застосунок Нової пошти</value></data>
+<data name="App_Mobile_PushRepeats" xml:space="preserve"><value>Також те, що надсилає Discord</value></data>
+<data name="App_Mobile_PushRepeatsHint" xml:space="preserve"><value>Із вибраного вище, також те, що бот уже написав вам в особисті повідомлення</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>Те, про що повідомляє лише сайт, тож нічого не приходить двічі. Під час «Не турбувати» тихо.</value></data>
+<data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android не дозволяє HappyMix показувати сповіщення. Дозвольте їх у налаштуваннях телефону.</value></data>
+<data name="App_Mobile_PushFailed" xml:space="preserve"><value>Не вдалося ввімкнути сповіщення. Спробуйте ще раз.</value></data>
+<data name="App_Mobile_PushKinds" xml:space="preserve"><value>Вибрати, що показувати</value></data>
+<data name="App_Mobile_PushVotes" xml:space="preserve"><value>Голосування</value></data>
+<data name="App_Mobile_PushOther" xml:space="preserve"><value>Інше</value></data>
 </root>

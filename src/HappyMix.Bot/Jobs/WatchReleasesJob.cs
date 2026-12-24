@@ -46,6 +46,8 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             string text = NotificationText.Get(language, "Watch_ReleaseDm", Format.Sanitize(item.Title), episode, where)
                 + (item.Url is { } url ? $"\n<{url}>" : "");
             var mention = new List<ulong>();
+            var tell = new List<(ulong Guild, ulong User)>();
+            var written = new HashSet<ulong>();
             foreach (ulong user in release.Audience)
             {
                 if (!told.Add((user, item.Source, item.ExternalId, release.Episode.Season, release.Episode.Number)))
@@ -55,7 +57,10 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                 if (personal ? delivery.Personal == PersonalEpisodeMode.Off : delivery.Mode == EpisodeDeliveryMode.Off)
                     continue;
                 if (personal ? delivery.Personal == PersonalEpisodeMode.DmAndBell : delivery.Mode == EpisodeDeliveryMode.Dm)
-                    await SendAsync(user, text, cancel);
+                {
+                    if (await SendAsync(user, text, cancel))
+                        written.Add(user);
+                }
                 else if (!personal)
                     mention.Add(user);
                 // A personal list has no server: its bell is the one where the person chose, or else the first they share with the bot.
@@ -63,49 +68,57 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                     : delivery.GuildId is { } chosen && discord.GetGuild(chosen)?.GetUser(user) is not null ? chosen
                     : discord.Guilds.OrderBy(server => server.Id).FirstOrDefault(server => server.GetUser(user) is not null)?.Id ?? 0;
                 if (guild != 0)
-                    await notices.AddAsync(guild, user, "EpisodeOut", [item.Title, episode],
-                        item.GuildId != 0 ? $"/groups/{item.GuildId}/{item.GroupId}#watchlist" : $"/profile/{guild}/watch#watchlist",
-                        $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", cancel);
+                    tell.Add((guild, user));
             }
-            if (mention.Count > 0 && release.GroupName is { } groupName)
-                await PostToGroupAsync(item, NotificationText.Get(language, "Watch_ReleaseChannel", Format.Sanitize(item.Title), episode,
+            if (mention.Count > 0 && release.GroupName is { } groupName
+                && await PostToGroupAsync(item, NotificationText.Get(language, "Watch_ReleaseChannel", Format.Sanitize(item.Title), episode,
                     Format.Sanitize(groupName), string.Join(' ', mention.Select(user => MentionUtils.MentionUser(user))))
-                    + (item.Url is { } link ? $"\n<{link}>" : ""), mention, cancel);
+                    + (item.Url is { } link ? $"\n<{link}>" : ""), mention, cancel))
+                written.UnionWith(mention);
+            // Whom Discord told, in a message or by name in the group's channel, the phone doesn't tell again unless they want that.
+            foreach (var (guild, user) in tell)
+                await notices.AddAsync(guild, user, "EpisodeOut", [item.Title, episode],
+                    item.GuildId != 0 ? $"/groups/{item.GuildId}/{item.GroupId}#watchlist" : $"/profile/{guild}/watch#watchlist",
+                    $"episode:{item.Id:N}:{release.Episode.Season}:{release.Episode.Number}", true, null, written, cancel);
         }
     }
 
     /// <summary>One post in the group's notification channel, pinging only the people who chose it; no channel, no post.</summary>
-    private async Task PostToGroupAsync(WatchItem item, string text, List<ulong> people, CancellationToken cancellationToken)
+    private async Task<bool> PostToGroupAsync(WatchItem item, string text, List<ulong> people, CancellationToken cancellationToken)
     {
         if (await groupChannels.GetEffectiveAsync(item.GuildId, "group", item.GroupId) is not { Route: { Enabled: true, Episodes: true } route })
-            return;
+            return false;
         ulong channelId = route.Channel();
         if (discord.GetChannel(channelId) is not IMessageChannel channel)
-            return;
+            return false;
         try
         {
             await channel.SendMessageAsync(text, allowedMentions: new AllowedMentions { UserIds = people },
                 options: new RequestOptions { CancelToken = cancellationToken });
+            return true;
         }
         catch (Discord.Net.HttpException error)
         {
             LogChannelNotSent(logger, channelId, error);
+            return false;
         }
     }
 
-    private async Task SendAsync(ulong recipient, string text, CancellationToken cancellationToken)
+    private async Task<bool> SendAsync(ulong recipient, string text, CancellationToken cancellationToken)
     {
         try
         {
             var user = await discord.Rest.GetUserAsync(recipient, new RequestOptions { CancelToken = cancellationToken });
             if (user is null)
-                return;
+                return false;
             var channel = await user.CreateDMChannelAsync(new RequestOptions { CancelToken = cancellationToken });
             await channel.SendMessageAsync(text, allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
+            return true;
         }
         catch (Discord.Net.HttpException error)
         {
             LogNotSent(logger, recipient, error);
+            return false;
         }
     }
 

@@ -65,6 +65,8 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
     /// <summary>From the birthday hour in each server's time zone, everyone's bell shows whose birthday it is today (once per birthday and year).</summary>
     private async Task NoticeTodayAsync(DateTimeOffset now, CancellationToken cancel)
     {
+        // People who get a message on the day itself don't need it on the phone too.
+        var written = (await birthdays.AlertsAsync(cancel)).Where(alert => alert.DaysBefore == 0).ToLookup(alert => alert.GuildId, alert => alert.UserId);
         foreach (var guild in discord.Guilds)
         {
             var settings = (await sender.Send(new GetGuildSettingsQuery(guild.Id), cancel)).Value;
@@ -77,7 +79,7 @@ internal sealed partial class SendBirthdayAlertsJob(DiscordSocketClient discord,
             foreach (var birthday in await birthdays.ListForAsync(people.Keys.ToArray(), cancel))
                 if (birthday.Next(today) == today)
                     await notices.AddAsync(guild.Id, NoticeAudience.Everyone, "BirthdayToday", [people[birthday.UserId].DisplayName],
-                        $"/members/{guild.Id}?tab=birthdays", $"birthday:{birthday.UserId}:{today.Year}", cancel);
+                        $"/members/{guild.Id}?tab=birthdays", $"birthday:{birthday.UserId}:{today.Year}", true, null, written[guild.Id].ToArray(), cancel);
         }
     }
 

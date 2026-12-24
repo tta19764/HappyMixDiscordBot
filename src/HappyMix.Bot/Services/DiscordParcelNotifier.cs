@@ -28,16 +28,20 @@ internal sealed partial class DiscordParcelNotifier(DiscordSocketClient discord,
 
     public async Task TellAsync(ParcelNotice notice, CancellationToken cancellationToken)
     {
+        bool written = notice.Dm && await WriteAsync(notice, cancellationToken);
         if (notice.Bell)
             await notices.AddAsync(notice.GuildId, notice.UserId, "Parcel" + notice.Message, notice.Parcel is { } about ? [Name(about), Place(about)] : [],
-                Page(notice.GuildId, notice.Message), null, cancellationToken);
-        if (!notice.Dm)
-            return;
+                Page(notice.GuildId, notice.Message), null, true, null, written ? [notice.UserId] : null, cancellationToken);
+    }
+
+    /// <summary>Whether the message was sent, or waits for do-not-disturb to end.</summary>
+    private async Task<bool> WriteAsync(ParcelNotice notice, CancellationToken cancellationToken)
+    {
         // A newer message about the same parcel replaces the one that waits.
         string payload = JsonSerializer.Serialize(new HeldParcel(notice.GuildId, notice.Message, notice.Parcel?.Id), HeldKinds.Json);
         if ((await sender.Send(new HoldIfQuietCommand(notice.UserId, Kind, notice.Parcel?.Id.ToString("N") ?? "key", payload), cancellationToken)).Value)
-            return;
-        await SendAsync(notice.UserId, notice.GuildId, notice.Message, notice.Parcel, cancellationToken);
+            return true;
+        return await SendAsync(notice.UserId, notice.GuildId, notice.Message, notice.Parcel, cancellationToken);
     }
 
     public Task<bool> TestAsync(ulong userId, CancellationToken cancellationToken) => SendAsync(userId, null, ParcelMessage.Test, null, cancellationToken);

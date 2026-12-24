@@ -1,17 +1,15 @@
 import { useMemo } from 'react';
 import type { DayOfWeek } from '@/api/generated';
+import { noon } from './dates';
 import { type T, useText } from './useText';
+
+export { addDays, noon } from './dates';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 const minute = 60_000;
 
 /** Monday first, as everywhere on the site. */
 export const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
-/** The middle of a date (2026-12-24), so that showing it in any time zone keeps the date. */
-export const noon = (date: string) => new Date(`${date}T12:00:00Z`);
-export const addDays = (date: string, days: number) =>
-  new Date(noon(date).getTime() + days * 86_400_000).toISOString().slice(0, 10);
-
 /** Dates, times and numbers in the reader's language and the server's time zone. */
 export function createFormat(t: T, timeZone: string) {
   const locale = locales[t.language];

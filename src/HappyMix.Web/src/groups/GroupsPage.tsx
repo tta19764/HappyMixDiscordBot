@@ -20,24 +20,11 @@ import { useText } from '@/lib/useText';
 import { Avatars, Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { ActionMenu, Toggle, useGroupChange } from './parts';
+import { findGroups, type GroupView, groupViews, isMine } from './rules';
 import { gameEntry } from './steam';
 import { GroupTile, groupCover, groupHref } from './tile';
 
-export const groupViews = ['mine', 'open', 'all'] as const;
-export type GroupView = (typeof groupViews)[number];
 const viewNames: Record<GroupView, TextKey> = { mine: 'Grp_Mine', open: 'Grp_OpenOnes', all: 'Ev_All' };
-
-export const isMine = (group: Pick<Group, 'relation'>) => group.relation === 'member' || group.relation === 'organizer';
-
-export function findGroups(groups: Group[], view: GroupView, text: string) {
-  const search = text.trim().toLocaleLowerCase();
-  return groups.filter(
-    (group) =>
-      group.relation !== 'invited' &&
-      (view === 'all' || (view === 'mine' ? isMine(group) : group.open && !isMine(group))) &&
-      [group.name, group.description, ...group.tags, ...group.games].join('\n').toLocaleLowerCase().includes(search),
-  );
-}
 
 export function GroupsPage({ view: asked, starting }: { view: GroupView | undefined; starting: boolean }) {
   const t = useText();

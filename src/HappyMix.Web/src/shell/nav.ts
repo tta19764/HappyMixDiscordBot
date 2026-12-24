@@ -115,6 +115,14 @@ export const areas = (server: string): Area[] => [
   },
 ];
 
+/** Whether this person may open the page: the admin pages are for administrators, and the developer's for the bot's owner. */
+export function mayOpen(pathname: string, administrator: boolean, botOwner: boolean) {
+  const page = pathname.match(/\/servers\/[^/]+\/([^/]+)/)?.[1] ?? '';
+  if (page === 'developer') return botOwner;
+  return administrator || !adminPages.has(page);
+}
+const adminPages = new Set(['settings', 'activity', 'membership', 'roles', 'account-links', 'logs']);
+
 /** The areas and pages this person may open. */
 export const areasFor = (server: string, administrator: boolean, botOwner: boolean) =>
   areas(server)

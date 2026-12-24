@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+expo-env.d.ts
+# Made by "expo prebuild" from app.json.
+/android/
+/ios/
+*.keystore
+*.jks
+# From the Firebase console; the workflow writes it from the variable GOOGLE_SERVICES_JSON.
+google-services.json

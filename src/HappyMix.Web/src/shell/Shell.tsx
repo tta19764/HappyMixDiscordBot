@@ -1,9 +1,11 @@
-import { Outlet } from '@tanstack/react-router';
+import { Outlet, useLocation } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLive } from '@/lib/live';
 import { useText } from '@/lib/useText';
 import { PersonCards } from '@/people/PersonCard';
 import { LoadingLine } from './LoadingLine';
+import { Refused } from './Message';
+import { mayOpen } from './nav';
 import { PhoneBar, PhoneTop } from './PhoneBars';
 import { useServer } from './ServerContext';
 import { Sidebar } from './Sidebar';
@@ -13,7 +15,8 @@ const SearchDialog = lazy(() => import('./SearchDialog'));
 /** The frame around every page of a server. */
 export function Shell() {
   const t = useText();
-  const { server } = useServer();
+  const { server, session } = useServer();
+  const { pathname } = useLocation();
   const [searching, setSearching] = useState(false);
   // Search loads the first time it is opened.
   const [searched, setSearched] = useState(false);
@@ -53,7 +56,7 @@ export function Shell() {
           tabIndex={-1}
           className="page-in mx-auto max-w-7xl px-4 pt-2 pb-28 outline-none md:px-10 md:pt-8 md:pb-12"
         >
-          <Outlet />
+          {mayOpen(pathname, server.administrator, session.botOwner) ? <Outlet /> : <Refused />}
         </main>
       </div>
       <PhoneBar />

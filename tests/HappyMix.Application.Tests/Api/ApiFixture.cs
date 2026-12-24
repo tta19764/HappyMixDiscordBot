@@ -38,6 +38,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeAdministration Administration { get; } = new();
     public Roles.FakeServerRoles Roles { get; } = new();
     public FakeJobs Jobs { get; } = new();
+    public FakePushes Pushes { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
     public Parcels.FakeTracker Tracker { get; } = new();
@@ -79,13 +80,14 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)
             .AddSingleton<IServerAdministration>(fixture.Administration).AddSingleton<IJobSchedule>(fixture.Jobs)
+            .AddSingleton<HappyMix.Application.Abstractions.Notifications.IPhonePushes>(fixture.Pushes)
             .AddSingleton<IEventNotifier, NoEvents>().AddSingleton<IGroupNotifier, NoGroups>()
             .AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundpadVoice>(new HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeVoice { In = { [Admin] = 70 } }).AddSingleton<HappyMix.Application.Abstractions.Soundpad.ISoundCodec, HappyMix.Application.Tests.Soundpad.SoundpadTests.FakeCodec>();
         builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {
             options.LoginPath = "/login";
             options.AnswerApiCallsWithStatusCodes();
-        });
+        }).AddPhoneSignIns();
         var app = fixture.app = builder.Build();
         app.UseHappyMixApiErrors();
         app.UseRouting();
@@ -122,6 +124,12 @@ internal sealed class ApiFixture : IAsyncDisposable
         // Only this fixture's own temporary folder.
         if (Directory.Exists(folder))
             Directory.Delete(folder, recursive: true);
+    }
+
+    internal sealed class FakePushes : HappyMix.Application.Abstractions.Notifications.IPhonePushes
+    {
+        public bool Available { get; set; } = true;
+        public void Send(HappyMix.Application.Abstractions.Notifications.PhonePush push) { }
     }
 
     internal sealed class FakeDiscord : IDashboardDiscord

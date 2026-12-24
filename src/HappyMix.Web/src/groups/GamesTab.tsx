@@ -19,6 +19,7 @@ import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { ActionMenu, Block, useGroupChange } from './parts';
+import { marked } from './rules';
 import { gameEntry } from './steam';
 
 const marks: [GamePreference, TextKey][] = [
@@ -26,13 +27,6 @@ const marks: [GamePreference, TextKey][] = [
   ['can', 'Grp_Can'],
   ['wont', 'Grp_Wont'],
 ];
-
-/** A member has one answer per game. */
-export const marked = (game: GroupPageGame, me: string, mark: GamePreference): GroupPageGame => {
-  const others = (ids: string[]) => ids.filter((id) => id !== me);
-  const next = { ...game, want: others(game.want), can: others(game.can), wont: others(game.wont) };
-  return { ...next, [mark]: [...next[mark], me] };
-};
 
 export function GamesTab({ group }: { group: Group }) {
   const t = useText();

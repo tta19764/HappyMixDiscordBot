@@ -21,6 +21,7 @@
 <data name="Notice_EventInvite" xml:space="preserve"><value>You’re invited to {0} on {1}</value></data>
 <data name="Notice_EventConfirmed" xml:space="preserve"><value>{0} on {1} is confirmed</value></data>
 <data name="Notice_EventCanceled" xml:space="preserve"><value>{0} on {1} was cancelled</value></data>
+<data name="Notice_EventReminder"><value>{0} starts in {1} min</value></data>
 <data name="Notice_GroupJoinRequested" xml:space="preserve"><value>{1} asked to join {0}</value></data>
 <data name="Notice_GroupJoinApproved" xml:space="preserve"><value>You’re in {0} now</value></data>
 <data name="Notice_GroupJoinDeclined" xml:space="preserve"><value>Your request to join {0} was declined</value></data>

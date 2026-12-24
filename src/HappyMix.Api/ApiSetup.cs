@@ -74,13 +74,12 @@ public static class ApiSetup
         return mvc;
     }
 
-    /// <summary>API calls get 401 and 403 where pages are sent to the sign-in page.</summary>
+    /// <summary>API calls get 401 where pages are sent to the sign-in page. Refused is 403 for both; there is no page to be sent to.</summary>
     public static void AnswerApiCallsWithStatusCodes(this CookieAuthenticationOptions options)
     {
         var login = options.Events.OnRedirectToLogin;
-        var denied = options.Events.OnRedirectToAccessDenied;
         options.Events.OnRedirectToLogin = context => IsApi(context.Request) ? StatusAsync(context.Response, StatusCodes.Status401Unauthorized) : login(context);
-        options.Events.OnRedirectToAccessDenied = context => IsApi(context.Request) ? StatusAsync(context.Response, StatusCodes.Status403Forbidden) : denied(context);
+        options.Events.OnRedirectToAccessDenied = context => StatusAsync(context.Response, StatusCodes.Status403Forbidden);
     }
 
     /// <summary>Unknown addresses and unexpected errors under /api are answered with ProblemDetails, never with a page.</summary>
