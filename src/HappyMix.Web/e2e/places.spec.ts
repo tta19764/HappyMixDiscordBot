@@ -54,11 +54,11 @@ test('a place is added by a link, reviewed, changed and removed', async ({ page,
   await main.getByRole('button', { name: 'Add a place' }).click();
   const sheet = page.getByRole('dialog');
   await expect(sheet.getByRole('button', { name: 'Save' })).toBeDisabled();
-  await sheet.getByLabel('Google Maps link, name or address').fill('https://maps.app.goo.gl/abc');
+  await sheet.getByLabel('Google Maps link, or name and address').fill('https://maps.app.goo.gl/abc');
   await sheet.getByRole('button', { name: 'Find' }).click();
   await expect(sheet.getByLabel('Name', { exact: true })).toHaveValue('Kharkiv Zoo');
   await expect(sheet.locator('[data-picked]')).toBeVisible();
-  await sheet.getByLabel('Google Maps link, name or address').fill('square');
+  await sheet.getByLabel('Google Maps link, or name and address').fill('square');
   await sheet.getByRole('button', { name: 'Find' }).click();
   await sheet.getByRole('button', { name: /^Freedom Square/ }).click();
   await expect(sheet.getByLabel('Name', { exact: true })).toHaveValue('Freedom Square');
@@ -124,7 +124,7 @@ test('a press on the map picks a spot, and a place that is there is offered', as
   const map = sheet.getByRole('application');
   await map.click({ position: { x: 20, y: 200 } });
   await expect(sheet.locator('[data-picked]')).toBeVisible();
-  await sheet.getByLabel('Google Maps link, name or address').fill('49.99885, 36.23391');
+  await sheet.getByLabel('Google Maps link, or name and address').fill('49.99885, 36.23391');
   await sheet.getByRole('button', { name: 'Find' }).click();
   await expect(sheet.getByText('Coffee on Sumska is already on the map here.')).toBeVisible();
   await sheet.getByRole('button', { name: 'Add my visit there' }).click();

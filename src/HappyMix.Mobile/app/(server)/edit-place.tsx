@@ -37,13 +37,17 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
   const [visit, setVisit] = useState(() => newVisit(format.dateOf(new Date())));
   const [text, setText] = useState('');
   const [found, setFound] = useState<FoundPlace[]>();
+  const [filled, setFilled] = useState('');
   const twin = !place && point && alreadyThere(places, point);
 
   const take = ({ latitude, longitude }: Point, name = '') => {
     setPoint({ latitude, longitude });
     setLook({ latitude, longitude });
     setFound(undefined);
-    if (name && !place) setAbout((old) => ({ ...old, name }));
+    if (!name || place) return;
+    // A name someone typed themselves stays.
+    if (!about.name.trim() || about.name === filled) setAbout({ ...about, name });
+    setFilled(name);
   };
   const find = useMutation({
     mutationFn: async () =>

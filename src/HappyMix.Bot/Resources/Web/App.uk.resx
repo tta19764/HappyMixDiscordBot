@@ -3746,12 +3746,12 @@
   <data name="App_Places_Lead" xml:space="preserve"><value>Де ми були і як там. Це бачать усі на сервері.</value></data>
   <data name="App_Places_Map" xml:space="preserve"><value>Мапа місць</value></data>
   <data name="App_Places_Add" xml:space="preserve"><value>Додати місце</value></data>
-  <data name="App_Places_Find" xml:space="preserve"><value>Посилання Google Maps, назва або адреса</value></data>
+  <data name="App_Places_Find" xml:space="preserve"><value>Посилання Google Maps або назва й адреса</value></data>
   <data name="App_Places_FindButton" xml:space="preserve"><value>Знайти</value></data>
   <data name="App_Places_HereNow" xml:space="preserve"><value>Я зараз тут</value></data>
   <data name="App_Places_HereHint" xml:space="preserve"><value>Ваше місцезнаходження зчитується один раз, коли ви натискаєте кнопку.</value></data>
   <data name="App_Places_NoLocation" xml:space="preserve"><value>Не вдалося дізнатися ваше місцезнаходження. Дозвольте це в налаштуваннях або натисніть точку на мапі.</value></data>
-  <data name="App_Places_NothingFound" xml:space="preserve"><value>Нічого не знайдено. Натисніть точку на мапі.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Нічого не знайдено. Спробуйте лише адресу з номером будинку або натисніть точку на мапі.</value></data>
   <data name="App_Places_PickPoint" xml:space="preserve"><value>Або натисніть точку на мапі.</value></data>
   <data name="App_Places_Near" xml:space="preserve"><value>{0} уже є на мапі тут.</value></data>
   <data name="App_Places_VisitThere" xml:space="preserve"><value>Додати мій візит туди</value></data>

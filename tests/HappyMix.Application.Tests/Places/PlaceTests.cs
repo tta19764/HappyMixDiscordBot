@@ -143,6 +143,33 @@ public sealed class PlaceTests
         Assert.Null(await finder.FindAsync("something else", "uk"));
     }
 
+    [Theory]
+    [InlineData("\"Мені би м'яса\" вулиця Григорія Сковороди, 74, Харків, 61000", "Мені би м'яса", "вулиця Григорія Сковороди, 74, Харків, 61000")]
+    [InlineData("Мені би м’яса, вул. Сковороди 74, Харків", "Мені би м’яса", "вул. Сковороди 74, Харків")]
+    [InlineData("Coffee, Sumska St 1, Kharkiv", "Coffee", "Sumska St 1, Kharkiv")]
+    [InlineData("Мені би м'яса, Харків", null, null)]
+    [InlineData("вулиця Сумська, Харків", null, null)]
+    [InlineData("Derzhprom", null, null)]
+    public void ANameBeforeAnAddressIsToldApart(string text, string? name, string? address) =>
+        Assert.Equal((name, address), PlaceFinder.Split(text) is [var first, ..] ? first : (null, (string?)null));
+
+    [Fact]
+    public async Task AnAddressIsFoundWithANameThatTheMapDoesNotKnow()
+    {
+        var web = new FakeWeb(_ => null)
+        {
+            Answer = address => Uri.UnescapeDataString(address.Query).EndsWith("q=Sumska St 1, Kharkiv", StringComparison.Ordinal)
+                ? """[{"name":"Shop","display_name":"Shop, 1, Sumska Street, Kharkiv","lat":"50.5002","lon":"36.5001"},{"name":"","display_name":"1, Sumska Street, Kharkiv","lat":"50.5","lon":"36.5"}]""" : "[]"
+        };
+        using var finder = new PlaceFinder(web, TimeProvider.System, NullLogger<PlaceFinder>.Instance);
+        var place = new FoundPlace("Coffee", "1, Sumska Street, Kharkiv", 50.5, 36.5);
+        Assert.Equal(place, Assert.Single((await finder.FindAsync("Coffee, Sumska St 1, Kharkiv", "en"))!));
+        // What Google Maps' Share button gives on a phone leads to such an address too.
+        Assert.Equal(place, Assert.Single((await finder.FindAsync("https://maps.google.com?q=Coffee,+Sumska+St+1,+Kharkiv&ftid=0x0:0x0", "en"))!));
+        Assert.Equal(2, web.Asked.Count(address => address.Host == "nominatim.openstreetmap.org"));
+        Assert.Empty((await finder.FindAsync("Coffee, Kharkiv", "en"))!);
+    }
+
     private static async Task<Guid> AddAsync(HttpClient client, VisitInput visit)
     {
         var answer = await client.PostAsJsonAsync(Base + "places", new NewPlaceInput(Cafe, visit), ApiJson.Options);
@@ -161,6 +188,7 @@ public sealed class PlaceTests
     {
         public List<Uri> Asked { get; } = [];
         public string? Body { get; set; }
+        public Func<Uri, string>? Answer { get; init; }
 
         public HttpClient CreateClient(string name) => new(this, false);
 
@@ -173,10 +201,10 @@ public sealed class PlaceTests
                 answer.StatusCode = HttpStatusCode.Found;
                 answer.Headers.Location = new Uri(next);
             }
-            else if (Body is not null)
+            else if ((Answer?.Invoke(request.RequestUri!) ?? Body) is { } body)
             {
                 answer.StatusCode = HttpStatusCode.OK;
-                answer.Content = new StringContent(Body);
+                answer.Content = new StringContent(body);
             }
             return Task.FromResult(answer);
         }

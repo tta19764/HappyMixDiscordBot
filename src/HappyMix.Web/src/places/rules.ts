@@ -58,9 +58,11 @@ export const alreadyThere = (places: PlaceCard[], point: Point) =>
     .filter(({ away }) => away < 40)
     .sort((a, b) => a.away - b.away)[0]?.place;
 
-/** A short name for something that was found: its own, or the start of its address. */
-export const nameFound = ({ name, address }: FoundPlace) =>
-  (name ?? address?.split(',')[0] ?? '').trim().slice(0, mostName);
+/** A short name for something that was found: its own, or the start of its address, where a house number needs its street. */
+export function nameFound({ name, address }: FoundPlace) {
+  const [first = '', street] = (address ?? '').split(',').map((part) => part.trim());
+  return (name ?? (street && /^\d/.test(first) ? `${street}, ${first}` : first)).trim().slice(0, mostName);
+}
 
 export const newVisit = (today: string): VisitInput => ({ day: today, stars: 0, text: '', with: [] });
 export const visitOf = ({ day, stars, text, with: members }: VisitCard): VisitInput => ({

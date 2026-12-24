@@ -3746,12 +3746,12 @@
   <data name="App_Places_Lead" xml:space="preserve"><value>Where we have been and what it was like. Everyone on the server sees it.</value></data>
   <data name="App_Places_Map" xml:space="preserve"><value>Map of places</value></data>
   <data name="App_Places_Add" xml:space="preserve"><value>Add a place</value></data>
-  <data name="App_Places_Find" xml:space="preserve"><value>Google Maps link, name or address</value></data>
+  <data name="App_Places_Find" xml:space="preserve"><value>Google Maps link, or name and address</value></data>
   <data name="App_Places_FindButton" xml:space="preserve"><value>Find</value></data>
   <data name="App_Places_HereNow" xml:space="preserve"><value>I’m here now</value></data>
   <data name="App_Places_HereHint" xml:space="preserve"><value>Your location is read once, when you press the button.</value></data>
   <data name="App_Places_NoLocation" xml:space="preserve"><value>Your location couldn’t be read. Allow it in the settings, or press the spot on the map.</value></data>
-  <data name="App_Places_NothingFound" xml:space="preserve"><value>Nothing was found. Press the spot on the map instead.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Nothing was found. Try only the address with the house number, or press the spot on the map.</value></data>
   <data name="App_Places_PickPoint" xml:space="preserve"><value>Or press the spot on the map.</value></data>
   <data name="App_Places_Near" xml:space="preserve"><value>{0} is already on the map here.</value></data>
   <data name="App_Places_VisitThere" xml:space="preserve"><value>Add my visit there</value></data>

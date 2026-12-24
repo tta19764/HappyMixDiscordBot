@@ -118,6 +118,7 @@ describe('places', () => {
 
   it('have short names and stars', () => {
     expect(nameFound({ name: null, address: 'Sumska St 1, Kharkiv', ...kharkiv })).toBe('Sumska St 1');
+    expect(nameFound({ name: null, address: '74, Sumska Street, Kharkiv', ...kharkiv })).toBe('Sumska Street, 74');
     expect(starsText(3.5)).toBe('★★★★☆');
   });
 });
