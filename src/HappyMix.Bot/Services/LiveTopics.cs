@@ -10,6 +10,7 @@ using HappyMix.Application.Live;
 using HappyMix.Application.Looks;
 using HappyMix.Application.News;
 using HappyMix.Application.Places;
+using HappyMix.Application.Streaks;
 using HappyMix.Application.Plan;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Quiet;
@@ -114,6 +115,9 @@ internal static class LiveTopics
         SaveVacationCommand item => [new(item.GuildId, "calendar", 1)],
         RemoveVacationCommand item => [new(item.GuildId, "calendar", 1)],
 
+        SaveStreakCommand item => [new(item.GuildId, "streaks")],
+        RemoveStreakCommand item => [new(item.GuildId, "streaks")],
+        MarkStreakCommand item => [new(item.GuildId, "streaks")],
         AddPlaceCommand item => [new(item.GuildId, "places", 1)],
         ChangePlaceCommand item => [new(item.GuildId, "places", 1)],
         RemovePlaceCommand item => [new(item.GuildId, "places", 1)],

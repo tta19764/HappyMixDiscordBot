@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Streaks_NoName" xml:space="preserve"><value>Type what the streak is, up to 60 characters.</value></data>
+  <data name="Streaks_Wrong" xml:space="preserve"><value>Check the time, how often to remind and the days.</value></data>
+  <data name="Streaks_NoChannel" xml:space="preserve"><value>Choose a channel where both you and HappyMix can write.</value></data>
+  <data name="Streaks_TooMany" xml:space="preserve"><value>You have too many streaks. Remove one first.</value></data>
+  <data name="Streaks_Gone" xml:space="preserve"><value>This streak isn’t there any more.</value></data>
+  <data name="Streaks_WrongDay" xml:space="preserve"><value>Only today and yesterday can be marked.</value></data>
+  <data name="Streaks_NotYours" xml:space="preserve"><value>This is someone else’s streak. Start your own in the dashboard.</value></data>
+  <data name="Streaks_Dm_NotDone" xml:space="preserve"><value>Not done today yet.</value></data>
+  <data name="Streaks_Dm_Days" xml:space="preserve"><value>Days in a row: {0}</value></data>
+  <data name="Streaks_Dm_Done" xml:space="preserve"><value>Done today</value></data>
+  <data name="Streaks_Dm_DoneNow" xml:space="preserve"><value>✅ Done</value></data>
+  <data name="Streaks_Dm_Open" xml:space="preserve"><value>My streaks</value></data>
+  <data name="Streaks_Dm_NoChannel" xml:space="preserve"><value>HappyMix or you can’t write in the channel you chose, so this came here.</value></data>
+</root>

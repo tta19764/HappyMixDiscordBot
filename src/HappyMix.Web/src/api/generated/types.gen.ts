@@ -3361,6 +3361,46 @@ export type SteamRecord = {
     dotaId: null | number;
 };
 
+export type StreakCard = {
+    id: string;
+    name: string;
+    days: number;
+    doneToday: boolean;
+    firstAt: number;
+    every: number;
+    target: StreakTarget;
+    channelId: null | string;
+    channelName: null | string;
+    enabled: boolean;
+    week: Array<StreakDay>;
+};
+
+export type StreakDay = {
+    day: string;
+    done: boolean;
+    canMark: boolean;
+};
+
+export type StreakInput = {
+    name: string;
+    firstAt: number;
+    every: number;
+    target: StreakTarget;
+    channelId: null | string;
+    enabled: boolean;
+    days: number;
+};
+
+export type StreaksPage = {
+    today: string;
+    streaks: Array<StreakCard>;
+    channels: Array<TextChannel>;
+    intervals: Array<number>;
+    most: number;
+};
+
+export type StreakTarget = 'message' | 'app' | 'channel';
+
 export type TeamStake = {
     teamId: number;
     staked: number;
@@ -13102,6 +13142,228 @@ export type TestVoiceResponses = {
 };
 
 export type TestVoiceResponse = TestVoiceResponses[keyof TestVoiceResponses];
+
+export type GetStreaksData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks';
+};
+
+export type GetStreaksErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetStreaksError = GetStreaksErrors[keyof GetStreaksErrors];
+
+export type GetStreaksResponses = {
+    /**
+     * OK
+     */
+    200: StreaksPage;
+};
+
+export type GetStreaksResponse = GetStreaksResponses[keyof GetStreaksResponses];
+
+export type AddStreakData = {
+    body: StreakInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks';
+};
+
+export type AddStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddStreakError = AddStreakErrors[keyof AddStreakErrors];
+
+export type AddStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveStreakData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}';
+};
+
+export type RemoveStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveStreakError = RemoveStreakErrors[keyof RemoveStreakErrors];
+
+export type RemoveStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SaveStreakData = {
+    body: StreakInput;
+    path: {
+        guildId: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}';
+};
+
+export type SaveStreakErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveStreakError = SaveStreakErrors[keyof SaveStreakErrors];
+
+export type SaveStreakResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type UnmarkStreakDayData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+        day: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}/days/{day}';
+};
+
+export type UnmarkStreakDayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type UnmarkStreakDayError = UnmarkStreakDayErrors[keyof UnmarkStreakDayErrors];
+
+export type UnmarkStreakDayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type MarkStreakDayData = {
+    body?: never;
+    path: {
+        guildId: string;
+        id: string;
+        day: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/streaks/{id}/days/{day}';
+};
+
+export type MarkStreakDayErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type MarkStreakDayError = MarkStreakDayErrors[keyof MarkStreakDayErrors];
+
+export type MarkStreakDayResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetVotesData = {
     body?: never;

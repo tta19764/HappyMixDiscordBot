@@ -5,6 +5,7 @@ using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Events;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Places;
+using HappyMix.Application.Abstractions.Streaks;
 using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
@@ -360,6 +361,24 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 foreach (var visit in visits)
                     await places.SaveVisitAsync(new(Guid.NewGuid(), place.Id, P(visit.Who), day.AddDays(-visit.Days), visit.Stars, visit.Text, visit.With.Select(P).ToArray()), stoppingToken);
             }
+        }
+
+        // Streaks of the first two people: one goes on, one has its reminders off.
+        var streaks = services.GetRequiredService<HappyMix.Application.Abstractions.Streaks.IStreakStore>();
+        for (int who = 0; who < 2; who++)
+        {
+            if ((await streaks.ListAsync(Guild, P(who), stoppingToken)).Count > 0)
+                continue;
+            Seeding();
+            var day = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, HappyMix.Application.Guilds.LocalTimes.FindZone("Europe/Kyiv")!).DateTime);
+            var tiktok = new Streak(Guid.NewGuid(), Guild, P(who), "TikTok", 18 * 60, 60, StreakTarget.Message, null, true, 40, day.AddDays(-9));
+            await streaks.SaveAsync(tiktok, stoppingToken);
+            for (int back = 9; back > 0; back--)
+                await streaks.SetDayAsync(tiktok.Id, day.AddDays(-back), true, stoppingToken);
+            var duolingo = new Streak(Guid.NewGuid(), Guild, P(who), "Duolingo", 9 * 60 + 30, 0, StreakTarget.App, null, false, 0, day.AddDays(-6));
+            await streaks.SaveAsync(duolingo, stoppingToken);
+            foreach (int back in new[] { 6, 5, 3 })
+                await streaks.SetDayAsync(duolingo.Id, day.AddDays(-back), true, stoppingToken);
         }
 
         // The item catalog for the game item search: every catalog item held again (with Steam's tags) and named in all

@@ -43,6 +43,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeListings Listings { get; } = new();
     public Parcels.FakeTracker Tracker { get; } = new();
     public Parcels.FakeParcelNotifier ParcelNotifier { get; } = new();
+    public Streaks.FakeStreakNotifier StreakNotifier { get; } = new();
     public FakeEsports Matches { get; } = new();
     public FakeNews News { get; } = new();
     public FakeMeta Meta { get; } = new();
@@ -75,7 +76,8 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings);
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
-            .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>();
+            .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>()
+            .AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakNotifier>(fixture.StreakNotifier);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)

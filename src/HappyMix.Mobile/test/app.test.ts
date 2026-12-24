@@ -92,6 +92,7 @@ describe('where a notification leads', () => {
     ['/profile/100', '/me'],
     ['/profile/100/watch#watchlist', { pathname: '/me', params: { tab: 'watchlist' } }],
     ['/app/servers/100/places', '/places'],
+    ['/app/servers/100/streaks', '/streaks'],
     ['/app/servers/100/places/7', { pathname: '/place/[id]', params: { id: '7' } }],
     ['/profile/100/links', { pathname: '/accounts', params: { tab: 'discord' } }],
     ['/app/servers/100/me/watchlist', { pathname: '/me', params: { tab: 'watchlist' } }],

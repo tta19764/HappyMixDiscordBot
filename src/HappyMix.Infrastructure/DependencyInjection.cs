@@ -66,6 +66,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Calendar.ICalendarStore, SqliteCalendarStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Roles.IRoleStore, SqliteRoleStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceStore, SqlitePlaceStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakStore, SqliteStreakStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceFinder, HappyMix.Infrastructure.Places.PlaceFinder>();
         services.AddHttpClient(HappyMix.Infrastructure.Places.PlaceFinder.HttpClientName, client =>
         {

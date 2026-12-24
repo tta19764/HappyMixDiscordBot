@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Streaks_NoName" xml:space="preserve"><value>Напишіть, що це за серія, до 60 символів.</value></data>
+  <data name="Streaks_Wrong" xml:space="preserve"><value>Перевірте час, частоту нагадувань і кількість днів.</value></data>
+  <data name="Streaks_NoChannel" xml:space="preserve"><value>Виберіть канал, у якому можете писати і ви, і HappyMix.</value></data>
+  <data name="Streaks_TooMany" xml:space="preserve"><value>У вас забагато серій. Спершу видаліть якусь.</value></data>
+  <data name="Streaks_Gone" xml:space="preserve"><value>Цієї серії вже немає.</value></data>
+  <data name="Streaks_WrongDay" xml:space="preserve"><value>Позначити можна лише сьогодні та вчора.</value></data>
+  <data name="Streaks_NotYours" xml:space="preserve"><value>Це чужа серія. Свою можна почати на сайті.</value></data>
+  <data name="Streaks_Dm_NotDone" xml:space="preserve"><value>Сьогодні ще не зроблено.</value></data>
+  <data name="Streaks_Dm_Days" xml:space="preserve"><value>Днів поспіль: {0}</value></data>
+  <data name="Streaks_Dm_Done" xml:space="preserve"><value>Сьогодні зроблено</value></data>
+  <data name="Streaks_Dm_DoneNow" xml:space="preserve"><value>✅ Зроблено</value></data>
+  <data name="Streaks_Dm_Open" xml:space="preserve"><value>Мої серії</value></data>
+  <data name="Streaks_Dm_NoChannel" xml:space="preserve"><value>HappyMix або ви не можете писати у вибраному каналі, тому нагадування прийшло сюди.</value></data>
+</root>

@@ -3835,4 +3835,46 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
+  <data name="App_Streaks_Title" xml:space="preserve"><value>Streaks</value></data>
+  <data name="App_Help_Streaks" xml:space="preserve"><value>Reminders for things you do every day, like a TikTok streak, until you say it’s done.</value></data>
+  <data name="App_Streaks_Lead" xml:space="preserve"><value>Things you do every day: a TikTok streak with a friend, a language lesson, anything. HappyMix reminds you until you mark the day as done. Only you see this page.</value></data>
+  <data name="App_Streaks_Add" xml:space="preserve"><value>Add a streak</value></data>
+  <data name="App_Streaks_Change" xml:space="preserve"><value>Change the streak</value></data>
+  <data name="App_Streaks_Name" xml:space="preserve"><value>What</value></data>
+  <data name="App_Streaks_NameHint" xml:space="preserve"><value>HappyMix can’t look into other apps, so you mark each day yourself.</value></data>
+  <data name="App_Streaks_DaysNow" xml:space="preserve"><value>Days in a row, without today</value></data>
+  <data name="App_Streaks_Remind" xml:space="preserve"><value>Remind me</value></data>
+  <data name="App_Streaks_First" xml:space="preserve"><value>First reminder</value></data>
+  <data name="App_Streaks_FirstHint" xml:space="preserve"><value>In the server’s time zone. Reminders stop at midnight.</value></data>
+  <data name="App_Streaks_Again" xml:space="preserve"><value>Again, until it’s done</value></data>
+  <data name="App_Streaks_Every_0" xml:space="preserve"><value>No, once a day</value></data>
+  <data name="App_Streaks_Every_15" xml:space="preserve"><value>Every 15 minutes</value></data>
+  <data name="App_Streaks_Every_30" xml:space="preserve"><value>Every 30 minutes</value></data>
+  <data name="App_Streaks_Every_60" xml:space="preserve"><value>Every hour</value></data>
+  <data name="App_Streaks_Every_120" xml:space="preserve"><value>Every 2 hours</value></data>
+  <data name="App_Streaks_Every_180" xml:space="preserve"><value>Every 3 hours</value></data>
+  <data name="App_Streaks_Where" xml:space="preserve"><value>Where</value></data>
+  <data name="App_Streaks_Message" xml:space="preserve"><value>Private message in Discord</value></data>
+  <data name="App_Streaks_App" xml:space="preserve"><value>HappyMix app and the bell</value></data>
+  <data name="App_Streaks_ChannelHint" xml:space="preserve"><value>Everyone in the channel sees it, but only you are mentioned.</value></data>
+  <data name="App_Streaks_NoChannel" xml:space="preserve"><value>The channel isn’t available any more, so private messages come instead.</value></data>
+  <data name="App_Streaks_From" xml:space="preserve"><value>From {0}</value></data>
+  <data name="App_Streaks_Off" xml:space="preserve"><value>Reminders are off</value></data>
+  <data name="App_Streaks_Done" xml:space="preserve"><value>Done today</value></data>
+  <data name="App_Streaks_MarkDone" xml:space="preserve"><value>Mark today as done</value></data>
+  <data name="App_Streaks_NotDone" xml:space="preserve"><value>Not done today yet</value></data>
+  <data name="App_Streaks_DayDone" xml:space="preserve"><value>{0}: done</value></data>
+  <data name="App_Streaks_DayMissed" xml:space="preserve"><value>{0}: not done</value></data>
+  <data name="App_Streaks_Saved" xml:space="preserve"><value>The streak is saved</value></data>
+  <data name="App_Streaks_Remove" xml:space="preserve"><value>Remove the streak</value></data>
+  <data name="App_Streaks_RemoveAsk" xml:space="preserve"><value>Its days are removed too. This can’t be undone.</value></data>
+  <data name="App_Streaks_Removed" xml:space="preserve"><value>The streak is removed</value></data>
+  <data name="App_Streaks_Empty" xml:space="preserve"><value>No streaks yet</value></data>
+  <data name="App_Streaks_EmptyBody" xml:space="preserve"><value>Add one, choose when to be reminded, and mark each day when it’s done.</value></data>
+  <data name="App_Job_remind_streaks" xml:space="preserve"><value>Streak reminders</value></data>
+  <data name="App_Job_remind_streaks_Hint" xml:space="preserve"><value>Reminds members of the day’s streaks until they mark them as done.</value></data>
+  <data name="App_Streaks_Days_one" xml:space="preserve"><value>{0} day in a row</value></data>
+  <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} days in a row</value></data>
 </root>

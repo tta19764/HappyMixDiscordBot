@@ -56,6 +56,7 @@ import { Message } from './shell/Message';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 import { SoundpadPage } from './soundpad/SoundpadPage';
+import { StreaksPage } from './streaks/StreaksPage';
 
 const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   component: Outlet,
@@ -290,6 +291,11 @@ const calendar = createRoute({
   path: 'calendar/{-$tab}',
   component: () => <CalendarPage tab={calendar.useParams().tab} />,
 });
+const streaks = createRoute({
+  getParentRoute: () => server,
+  path: 'streaks',
+  component: StreaksPage,
+});
 const places = createRoute({
   getParentRoute: () => server,
   path: 'places/{-$place}',
@@ -439,6 +445,7 @@ export const createAppRouter = (queries: QueryClient) =>
         inventory,
         calendar,
         places,
+        streaks,
         parcels,
         clips,
         coins,

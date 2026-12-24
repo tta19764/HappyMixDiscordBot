@@ -10,12 +10,17 @@ public sealed record PushChoices(IReadOnlyList<PushKind> Kinds, bool Repeats)
     /// <summary>What only the dashboard tells: matches are posted in a Discord channel, and Nova Poshta's own app tells about parcels.</summary>
     public static PushChoices Default { get; } = new(Enum.GetValues<PushKind>().Except([PushKind.Matches, PushKind.Parcels]).ToArray(), false);
 
+    /// <summary>Whether a notice goes to the person's phones. A streak's reminder always does: they chose the phone for that very streak.</summary>
+    public bool Wants(string notice) => notice == StreakReminder || Kinds.Contains(KindOf(notice));
+
+    public const string StreakReminder = "StreakReminder";
+
     /// <summary>Where a notice belongs. A stopped key is HappyMix's own news, not a parcel's.</summary>
     public static PushKind KindOf(string notice)
     {
         ArgumentNullException.ThrowIfNull(notice);
         bool Is(string start) => notice.StartsWith(start, StringComparison.Ordinal);
-        return Is("Event") ? PushKind.Events
+        return Is("Event") || notice == StreakReminder ? PushKind.Events
             : Is("Poll") || notice == "AppealVote" ? PushKind.Votes
             : Is("Group") || notice == "EpisodeOut" ? PushKind.Groups
             : Is("Bet") || Is("Rent") || Is("Look") || Is("Title") || Is("Appeal") ? PushKind.Coins

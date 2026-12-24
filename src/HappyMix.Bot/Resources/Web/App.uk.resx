@@ -3835,4 +3835,46 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Троє й більше героїв рідко трапляються в одній команді, тому їхні перемоги оцінено: як часто виграє кожен герой і що додає кожна пара серед них. Це для порівняння комбінацій, а не обіцянка.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>«Краще разом» показує героїв, які разом виграють більше, ніж окремо, навіть якщо вони не найсильніші. Герой підходить на позицію, якщо грає там щонайменше десяту частину ігор, і двоє не займають одну.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Дані: STRATZ, останні один-два повні тижні поточного патчу, оновлюються раз на день. Серед них є й нерейтингові ігри.</value></data>
+  <data name="App_Streaks_Title" xml:space="preserve"><value>Серії</value></data>
+  <data name="App_Help_Streaks" xml:space="preserve"><value>Нагадування про те, що ви робите щодня, як-от серія в TikTok, доки не скажете, що зроблено.</value></data>
+  <data name="App_Streaks_Lead" xml:space="preserve"><value>Те, що ви робите щодня: серія в TikTok із другом, урок мови, будь-що. HappyMix нагадує, доки ви не позначите день. Цю сторінку бачите лише ви.</value></data>
+  <data name="App_Streaks_Add" xml:space="preserve"><value>Додати серію</value></data>
+  <data name="App_Streaks_Change" xml:space="preserve"><value>Змінити серію</value></data>
+  <data name="App_Streaks_Name" xml:space="preserve"><value>Що</value></data>
+  <data name="App_Streaks_NameHint" xml:space="preserve"><value>HappyMix не бачить інших застосунків, тож кожен день позначаєте ви самі.</value></data>
+  <data name="App_Streaks_DaysNow" xml:space="preserve"><value>Днів поспіль, без сьогодні</value></data>
+  <data name="App_Streaks_Remind" xml:space="preserve"><value>Нагадувати</value></data>
+  <data name="App_Streaks_First" xml:space="preserve"><value>Перше нагадування</value></data>
+  <data name="App_Streaks_FirstHint" xml:space="preserve"><value>За часовим поясом сервера. Опівночі нагадування припиняються.</value></data>
+  <data name="App_Streaks_Again" xml:space="preserve"><value>Знову, доки не зроблено</value></data>
+  <data name="App_Streaks_Every_0" xml:space="preserve"><value>Ні, раз на день</value></data>
+  <data name="App_Streaks_Every_15" xml:space="preserve"><value>Кожні 15 хвилин</value></data>
+  <data name="App_Streaks_Every_30" xml:space="preserve"><value>Кожні 30 хвилин</value></data>
+  <data name="App_Streaks_Every_60" xml:space="preserve"><value>Щогодини</value></data>
+  <data name="App_Streaks_Every_120" xml:space="preserve"><value>Кожні 2 години</value></data>
+  <data name="App_Streaks_Every_180" xml:space="preserve"><value>Кожні 3 години</value></data>
+  <data name="App_Streaks_Where" xml:space="preserve"><value>Куди</value></data>
+  <data name="App_Streaks_Message" xml:space="preserve"><value>Приватне повідомлення в Discord</value></data>
+  <data name="App_Streaks_App" xml:space="preserve"><value>Застосунок HappyMix і дзвіночок</value></data>
+  <data name="App_Streaks_ChannelHint" xml:space="preserve"><value>Його бачать усі в каналі, але згадують лише вас.</value></data>
+  <data name="App_Streaks_NoChannel" xml:space="preserve"><value>Канал більше недоступний, тому приходять приватні повідомлення.</value></data>
+  <data name="App_Streaks_From" xml:space="preserve"><value>З {0}</value></data>
+  <data name="App_Streaks_Off" xml:space="preserve"><value>Нагадування вимкнено</value></data>
+  <data name="App_Streaks_Done" xml:space="preserve"><value>Сьогодні зроблено</value></data>
+  <data name="App_Streaks_MarkDone" xml:space="preserve"><value>Позначити сьогодні</value></data>
+  <data name="App_Streaks_NotDone" xml:space="preserve"><value>Сьогодні ще не зроблено</value></data>
+  <data name="App_Streaks_DayDone" xml:space="preserve"><value>{0}: зроблено</value></data>
+  <data name="App_Streaks_DayMissed" xml:space="preserve"><value>{0}: не зроблено</value></data>
+  <data name="App_Streaks_Saved" xml:space="preserve"><value>Серію збережено</value></data>
+  <data name="App_Streaks_Remove" xml:space="preserve"><value>Видалити серію</value></data>
+  <data name="App_Streaks_RemoveAsk" xml:space="preserve"><value>Її дні теж буде видалено. Це не можна скасувати.</value></data>
+  <data name="App_Streaks_Removed" xml:space="preserve"><value>Серію видалено</value></data>
+  <data name="App_Streaks_Empty" xml:space="preserve"><value>Серій ще немає</value></data>
+  <data name="App_Streaks_EmptyBody" xml:space="preserve"><value>Додайте першу, виберіть час нагадування й позначайте кожен день.</value></data>
+  <data name="App_Job_remind_streaks" xml:space="preserve"><value>Нагадування про серії</value></data>
+  <data name="App_Job_remind_streaks_Hint" xml:space="preserve"><value>Нагадує учасникам про серії дня, доки вони їх не позначать.</value></data>
+  <data name="App_Streaks_Days_one" xml:space="preserve"><value>{0} день поспіль</value></data>
+  <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дні поспіль</value></data>
+  <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} днів поспіль</value></data>
+  <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дні поспіль</value></data>
 </root>

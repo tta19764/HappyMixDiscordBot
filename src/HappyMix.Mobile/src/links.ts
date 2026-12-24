@@ -14,6 +14,7 @@ const areas: Record<string, Href> = {
   parcels: '/parcels',
   calendar: '/calendar',
   places: '/places',
+  streaks: '/streaks',
   availability: '/hours',
   people: '/people',
   leaderboard: '/leaderboard',
