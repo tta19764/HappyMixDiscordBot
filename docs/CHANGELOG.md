@@ -4,7 +4,7 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
-## Unreleased: Android app, first part
+## v0.3.7 Android app, first part
 
 - `src/HappyMix.Mobile` (Expo, React Native): Home, events, votes and this week's hours, in three languages and two themes.
 - Groups in the app: finding, joining and starting them, plans, members, games, watchlists and own messages. The calendar with celebrations and vacations, and parcels with their route.
