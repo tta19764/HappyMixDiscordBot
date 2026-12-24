@@ -29,7 +29,6 @@ const channels: Record<string, TextKey> = {
   events: 'Events',
   votes: 'Mobile_PushVotes',
   groups: 'Area_Groups',
-  parcels: 'Parcels_Title',
   other: 'Mobile_PushOther',
 };
 

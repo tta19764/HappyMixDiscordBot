@@ -272,6 +272,9 @@
   <data name="App_NoServers_Title" xml:space="preserve"><value>Поки немає серверів</value></data>
   <data name="App_NoServers_Body" xml:space="preserve"><value>Приєднайтеся до Discord-сервера з HappyMix і поверніться сюди.</value></data>
   <data name="App_NotFound_Title" xml:space="preserve"><value>Такої сторінки немає</value></data>
+  <data name="App_NotFound_Body" xml:space="preserve"><value>Можливо, посилання застаріле або неповне.</value></data>
+  <data name="App_Refused_Title" xml:space="preserve"><value>Ця сторінка не для вас</value></data>
+  <data name="App_Refused_Body" xml:space="preserve"><value>Вона лише для адміністраторів сервера або власника HappyMix.</value></data>
   <data name="App_BackHome" xml:space="preserve"><value>На головну</value></data>
   <data name="App_Home_Empty" xml:space="preserve"><value>Усе на головній приховано.</value></data>
   <data name="App_Home_Quiet" xml:space="preserve"><value>Тут тихо. Заплануємо щось на вечір?</value></data>
@@ -3727,7 +3730,7 @@
 <data name="App_Mobile_NewOnSite" xml:space="preserve"><value>Почати на сайті</value></data>
 <data name="App_Mobile_Hours" xml:space="preserve"><value>Години</value></data>
 <data name="App_Mobile_Push" xml:space="preserve"><value>Сповіщення на цьому телефоні</value></data>
-<data name="App_Mobile_PushHint" xml:space="preserve"><value>Події, голосування, групи й посилки. Поки ввімкнено «Не турбувати», нічого не надходить.</value></data>
+<data name="App_Mobile_PushHint" xml:space="preserve"><value>Те, що не приходить вам повідомленням у Discord: голосування, запрошення та інші новини. Про посилки повідомляє застосунок Нової пошти. Поки ввімкнено «Не турбувати», нічого не надходить.</value></data>
 <data name="App_Mobile_PushDenied" xml:space="preserve"><value>Android не дозволяє HappyMix показувати сповіщення. Дозвольте їх у налаштуваннях телефону.</value></data>
 <data name="App_Mobile_PushFailed" xml:space="preserve"><value>Не вдалося ввімкнути сповіщення. Спробуйте ще раз.</value></data>
 <data name="App_Mobile_PushKinds" xml:space="preserve"><value>Вибрати, що показувати</value></data>

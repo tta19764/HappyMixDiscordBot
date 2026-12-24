@@ -1,8 +1,8 @@
 namespace HappyMix.Application.Abstractions.Notifications;
 
 /// <summary>Something to show on phones. <see cref="Audience"/>, <see cref="Kind"/>, <see cref="Args"/> and <see cref="Url"/> are those of a <see cref="DashboardNotice"/>.</summary>
-/// <param name="Except">Whoever did it doesn't need to hear about it.</param>
-public sealed record PhonePush(ulong GuildId, ulong Audience, string Kind, IReadOnlyList<string> Args, string? Url, ulong? Except = null);
+/// <param name="Except">Whoever did it, and people who get a Discord message about it: their phones stay silent.</param>
+public sealed record PhonePush(ulong GuildId, ulong Audience, string Kind, IReadOnlyList<string> Args, string? Url, IReadOnlyCollection<ulong>? Except = null);
 
 /// <summary>Shows notices on the phones that asked for them. Best effort, and never slows down the one who caused the notice.</summary>
 public interface IPhonePushes

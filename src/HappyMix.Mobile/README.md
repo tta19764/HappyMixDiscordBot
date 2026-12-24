@@ -29,7 +29,8 @@ installs updates only when they are signed with the same key, and anyone can sig
 ## Notifications
 
 The bot sends what goes into the bell to phones too (`PhonePushes`), and reminders of events to those who asked for them.
-Nothing is sent during do-not-disturb. The words go through Google's Firebase, which has no other way around it. Each kind
+What already reaches the person as a
+Discord message isn't sent again, and Nova Poshta's own app tells about parcels. Nothing is sent during do-not-disturb. The words go through Google's Firebase, which has no other way around it. Each kind
 has an Android category (`src/push.ts`), which people switch in the phone's settings. Without the two files below everything
 else works, and the app doesn't offer notifications.
 

@@ -2,13 +2,18 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Dashboard;
+using HappyMix.Application.Abstractions.Events;
+using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Notifications;
+using HappyMix.Application.Abstractions.Parcels;
 using HappyMix.Application.Abstractions.Profiles;
 using HappyMix.Application.Abstractions.Quiet;
 using HappyMix.Application.Tests.Api;
 using HappyMix.Bot.Services;
 using HappyMix.Bot.Web;
+using MediatR;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,7 +58,7 @@ public sealed class PhonePushTests
         await test.AddPhoneAsync(Admin, "admin", "en");
         await test.AddPhoneAsync(Outsider, "outsider", "en");
 
-        await test.Pushes.DeliverAsync(new(Server, NoticeAudience.Everyone, "PollStarted", ["Map?"], null, Except: Admin), default);
+        await test.Pushes.DeliverAsync(new(Server, NoticeAudience.Everyone, "PollStarted", ["Map?"], null, [Admin]), default);
         await test.Pushes.DeliverAsync(new(Server, NoticeAudience.Admins, "NewcomerJoined", ["Anna"], null), default);
 
         Assert.Equal(["member New vote: Map?", "admin Anna joined the server and waits in the queue"],
@@ -85,6 +90,86 @@ public sealed class PhonePushTests
     }
 
     [Theory]
+    [InlineData(ParcelMessage.Ready, false)]
+    [InlineData(ParcelMessage.Moving, false)]
+    [InlineData(ParcelMessage.KeyStopped, true)]
+    public async Task ParcelsStayInTheBellAndPhonesHearOnlyOfTheKey(ParcelMessage message, bool pushed)
+    {
+        await using var told = await Told.CreateAsync();
+        var notifier = ActivatorUtilities.CreateInstance<DiscordParcelNotifier>(told.Services);
+        await notifier.TellAsync(new(Member, Server, message, null, Dm: true, Bell: true), default);
+        Assert.Equal(1, await told.BellAsync());
+        Assert.Equal(pushed ? 1 : 0, told.Phones.Sent.Count);
+    }
+
+    [Theory]
+    [InlineData(false, 1)] // Discord didn't take the message, so the phone tells.
+    [InlineData(true, 0)]  // The message waits for do-not-disturb to end.
+    public async Task AGroupNoticeIsPushedOnlyWithoutADiscordMessage(bool quiet, int pushes)
+    {
+        await using var told = await Told.CreateAsync();
+        var now = DateTimeOffset.UtcNow;
+        if (quiet)
+            await told.Services.GetRequiredService<IQuietStore>().AddDatesAsync(Member, [new QuietDates(Guid.NewGuid(), now.AddHours(-1), now.AddHours(1))]);
+        var notifier = ActivatorUtilities.CreateInstance<NoticingGroupNotifier>(told.Services, ActivatorUtilities.CreateInstance<DiscordGroupNotifier>(told.Services));
+        await notifier.NotifyAsync(new(GroupNoticeKind.JoinApproved, Server, Guid.NewGuid(), "Chess", Member, Admin), default);
+        Assert.Equal(1, await told.BellAsync());
+        Assert.Equal(pushes, told.Phones.Sent.Count);
+    }
+
+    [Fact]
+    public async Task AnEventMessageThatDiscordWillStillGetIsNotPushed()
+    {
+        await using var told = await Told.CreateAsync();
+        var now = DateTimeOffset.UtcNow;
+        var item = new GuildEvent(Guid.NewGuid(), Server, Admin, null, "Movie", null, "UTC", new(2026, 12, 24), new(20, 0), 60, EventRecurrence.Once, [], null, now, null);
+        var occurrence = new EventOccurrence(item.Id, item.StartDate, now.AddDays(1), now.AddDays(1).AddHours(1), OccurrenceStatus.Pending, null, null);
+        var notifier = ActivatorUtilities.CreateInstance<NoticingEventNotifier>(told.Services, ActivatorUtilities.CreateInstance<DiscordEventNotifier>(told.Services));
+        Assert.Equal(EventDeliveryOutcome.RetryLater, await notifier.SendAsync(new(item, occurrence, Member, EventNotificationKind.Invite, 0), default));
+        Assert.Equal(1, await told.BellAsync());
+        Assert.Empty(told.Phones.Sent);
+    }
+
+    /// <summary>The bot's own notifiers with a Discord that isn't connected, so no message can be sent.</summary>
+    private sealed class Told : IAsyncDisposable
+    {
+        private ApiFixture database = null!;
+        private readonly DiscordSocketClient discord = new();
+        private ServiceProvider services = null!;
+
+        public SentPushes Phones { get; } = new();
+        public IServiceProvider Services => services;
+
+        public static async Task<Told> CreateAsync()
+        {
+            var told = new Told { database = await ApiFixture.CreateAsync() };
+            var stores = told.database.Services;
+            told.services = new ServiceCollection().AddLogging().AddOptions().Configure<CommunityDefaults>(_ => { })
+                .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build()).AddSingleton(TimeProvider.System).AddSingleton(told.discord)
+                .AddSingleton(stores.GetRequiredService<ISender>()).AddSingleton(stores.GetRequiredService<IQuietStore>())
+                .AddSingleton(stores.GetRequiredService<IParcelStore>()).AddSingleton(stores.GetRequiredService<IDashboardNoticeStore>())
+                .AddSingleton<IPhonePushes>(told.Phones).AddSingleton<LiveHub>().AddSingleton<DashboardNotices>().BuildServiceProvider();
+            return told;
+        }
+
+        public async Task<int> BellAsync() => (await database.Services.GetRequiredService<IDashboardNoticeStore>().InboxAsync(Server, Member, false, 10)).Notices.Count;
+
+        public async ValueTask DisposeAsync()
+        {
+            await services.DisposeAsync();
+            await discord.DisposeAsync();
+            await database.DisposeAsync();
+        }
+    }
+
+    private sealed class SentPushes : IPhonePushes
+    {
+        public List<PhonePush> Sent { get; } = [];
+        public bool Available => true;
+        public void Send(PhonePush push) => Sent.Add(push);
+    }
+
+    [Theory]
     [InlineData(null)]
     [InlineData("not a key")]
     [InlineData("{\"project_id\":\"p\"}")]
@@ -98,7 +183,7 @@ public sealed class PhonePushTests
     [InlineData("EventReminder", "events")]
     [InlineData("PollEnded", "votes")]
     [InlineData("GroupJoinRequested", "groups")]
-    [InlineData("ParcelReady", "parcels")]
+    [InlineData("ParcelKeyStopped", "other")]
     [InlineData("BetWon", "other")]
     public void EachKindHasItsCategory(string kind, string channel) => Assert.Equal(channel, PhonePushes.ChannelOf(kind));
 

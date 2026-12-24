@@ -13,7 +13,8 @@ namespace HappyMix.Bot.Services;
 
 /// <summary>
 /// Puts the bell's notices on phones, one after another in the background. Do-not-disturb wins: during it nothing is sent,
-/// and the notice stays in the bell.
+/// and the notice stays in the bell. What already reaches the person as a Discord message, or from Nova Poshta's own app,
+/// isn't sent here at all: whoever adds the notice says so.
 /// </summary>
 internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePushStore phones, IQuietStore quiet, IStringLocalizer<DashboardResources> text,
     IServiceProvider services, TimeProvider clock, ILogger<PhonePushes> logger) : BackgroundService, IPhonePushes
@@ -47,7 +48,7 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
     {
         bool one = push.Audience is not (NoticeAudience.Everyone or NoticeAudience.Admins);
         var now = clock.GetUtcNow();
-        var found = (await phones.ListAsync(one ? push.Audience : null, now - PhoneSignIns.Lifetime, cancellationToken)).Where(phone => phone.UserId != push.Except).ToArray();
+        var found = (await phones.ListAsync(one ? push.Audience : null, now - PhoneSignIns.Lifetime, cancellationToken)).Where(phone => push.Except?.Contains(phone.UserId) != true).ToArray();
         if (found.Length == 0)
             return;
         var schedules = await quiet.GetManyAsync(found.Select(phone => phone.UserId).Distinct().ToArray());
@@ -97,7 +98,6 @@ internal sealed partial class PhonePushes(FirebaseMessaging firebase, IPhonePush
         _ when kind.StartsWith("Event", StringComparison.Ordinal) => "events",
         _ when kind.StartsWith("Poll", StringComparison.Ordinal) || kind == "AppealVote" => "votes",
         _ when kind.StartsWith("Group", StringComparison.Ordinal) || kind == "EpisodeOut" => "groups",
-        _ when kind.StartsWith("Parcel", StringComparison.Ordinal) => "parcels",
         _ => "other"
     };
 

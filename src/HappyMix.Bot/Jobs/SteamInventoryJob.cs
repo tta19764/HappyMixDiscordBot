@@ -42,6 +42,7 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
                 target = Price(watch.Target, watch.Currency);
             }
             string url = InventoryValuation.MarketUrl(watch.Game, watch.MarketHashName);
+            bool written = false;
             if (discord.ConnectionState == ConnectionState.Connected)
             {
                 // The text, plus a card with the item's picture that links to its market page.
@@ -49,11 +50,11 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
                     .WithColor(new Color(0x72ddb4));
                 if (InventoryValuation.IconUrl(alert.Icon, 256) is { } picture && picture.StartsWith("https://", StringComparison.Ordinal))
                     card.WithThumbnailUrl(picture);
-                await SendAsync(watch.UserId, NotificationText.Get(language, "Inv_AlertDm", Format.Sanitize(watch.MarketHashName), game, price, target),
+                written = await SendAsync(watch.UserId, NotificationText.Get(language, "Inv_AlertDm", Format.Sanitize(watch.MarketHashName), game, price, target),
                     card.Build(), cancel);
             }
             await notices.AddAsync(watch.GuildId, watch.UserId, "PriceAlert", [watch.MarketHashName, price, target], $"/inventory/{watch.GuildId}#alerts",
-                $"price-alert:{watch.Id:N}:{DateTimeOffset.UtcNow:yyyyMMddHH}", cancel);
+                $"price-alert:{watch.Id:N}:{DateTimeOffset.UtcNow:yyyyMMddHH}", !written, null, cancel);
         }
     }
 
@@ -64,19 +65,21 @@ internal sealed partial class SteamInventoryJob(DiscordSocketClient discord, ISe
         return currency switch { InventoryCurrency.Uah => number + " ₴", InventoryCurrency.Eur => "€" + number, _ => "$" + number };
     }
 
-    private async Task SendAsync(ulong recipient, string text, Embed card, CancellationToken cancellationToken)
+    private async Task<bool> SendAsync(ulong recipient, string text, Embed card, CancellationToken cancellationToken)
     {
         try
         {
             var user = await discord.Rest.GetUserAsync(recipient, new RequestOptions { CancelToken = cancellationToken });
             if (user is null)
-                return;
+                return false;
             var channel = await user.CreateDMChannelAsync(new RequestOptions { CancelToken = cancellationToken });
             await channel.SendMessageAsync(text, embed: card, allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
+            return true;
         }
         catch (Discord.Net.HttpException error)
         {
             LogNotSent(logger, recipient, error);
+            return false;
         }
     }
 

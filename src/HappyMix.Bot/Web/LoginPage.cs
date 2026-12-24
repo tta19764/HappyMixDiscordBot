@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Web;
 /// </summary>
 internal static partial class LoginPage
 {
-    private static readonly string Template = Read("Login.html"), PhoneTemplate = Read("PhoneSignIn.html");
+    private static readonly string Template = Read("Login.html"), PhoneTemplate = Read("PhoneSignIn.html"), ErrorTemplate = Read("Error.html");
 
     /// <param name="theme">"light", "dark" or null for the computer's own.</param>
     /// <param name="token">The antiforgery field's name and value.</param>
@@ -47,6 +47,19 @@ internal static partial class LoginPage
             "tokenName" => token.Name,
             "token" => token.Value,
             "Phone_Lead" => text["Phone_Lead", name].Value,
+            var key => text[key].Value
+        }));
+
+    /// <param name="status">403 or 404.</param>
+    public static string RenderError(IStringLocalizer<DashboardResources> text, int status, string? theme) =>
+        Placeholder().Replace(ErrorTemplate, match => HtmlEncoder.Default.Encode(match.Groups[1].Value switch
+        {
+            "culture" => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            "theme" => theme is "light" or "dark" ? theme : "",
+            "version" => LiveHub.Version,
+            "status" => status.ToString(CultureInfo.InvariantCulture),
+            "title" => text[status == StatusCodes.Status403Forbidden ? "App_Refused_Title" : "App_NotFound_Title"].Value,
+            "body" => text[status == StatusCodes.Status403Forbidden ? "App_Refused_Body" : "App_NotFound_Body"].Value,
             var key => text[key].Value
         }));
 

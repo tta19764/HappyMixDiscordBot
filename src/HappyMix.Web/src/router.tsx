@@ -8,7 +8,7 @@ import {
   Outlet,
   redirect,
 } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 import { ActivityPage } from '@/admin/ActivityPage';
 import { DeveloperPage } from '@/admin/DeveloperPage';
 import { LinksPage } from '@/admin/LinksPage';
@@ -51,6 +51,7 @@ import { LeaderboardPage, type LeaderboardSearch } from './server/LeaderboardPag
 import { MembersPage } from './server/MembersPage';
 import { type Board, boards } from './server/ranking';
 import { HelpPage } from './shell/HelpPage';
+import { Message } from './shell/Message';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
 import { SoundpadPage } from './soundpad/SoundpadPage';
@@ -99,7 +100,7 @@ const start = createRoute({
     const server = await lastServer(context.queries);
     if (server) throw redirect({ to: '/servers/$serverId', params: { serverId: server.id }, replace: true });
   },
-  component: () => <Message title="NoServers_Title" body="NoServers_Body" />,
+  component: () => <Alone title="NoServers_Title" body="NoServers_Body" />,
 });
 
 const server = createRoute({
@@ -351,28 +352,24 @@ const availability = createRoute({
   component: () => <AvailabilityPage view={availability.useSearch().view} />,
 });
 
-function Message({
-  title,
-  body,
-  action,
-}: {
-  title: 'NotFound_Title' | 'NoServer_Title' | 'NoServers_Title';
-  body?: 'NoServer_Body' | 'NoServers_Body';
-  action?: ReactNode;
-}) {
-  const t = useText();
+function Alone(message: ComponentProps<typeof Message>) {
   return (
     <main className="mx-auto grid min-h-dvh max-w-md content-center gap-3 p-6">
-      <h1 className="text-display font-semibold">{t(title)}</h1>
-      {body && <p className="text-text-muted">{t(body)}</p>}
-      {action && <div className="mt-2">{action}</div>}
+      <Message {...message} />
     </main>
   );
 }
 
 function NotFound() {
   const t = useText();
-  return <Message title="NotFound_Title" action={<LinkButton href="/app">{t('BackHome')}</LinkButton>} />;
+  return (
+    <Alone
+      code={404}
+      title="NotFound_Title"
+      body="NotFound_Body"
+      action={<LinkButton href="/app">{t('BackHome')}</LinkButton>}
+    />
+  );
 }
 
 /** No such server, not a member of it, or a page that couldn't load. */
@@ -380,7 +377,7 @@ function ServerFailed({ error, reset }: ErrorComponentProps) {
   const t = useText();
   if (error instanceof ApiError && [400, 403, 404].includes(error.status))
     return (
-      <Message
+      <Alone
         title="NoServer_Title"
         body="NoServer_Body"
         action={<LinkButton href="/">{t('SwitchServer')}</LinkButton>}

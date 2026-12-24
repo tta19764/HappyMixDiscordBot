@@ -19,13 +19,16 @@ internal sealed partial class DiscordGroupNotifier(DiscordSocketClient discord, 
 {
     public string Kind => HeldKinds.Group;
 
-    public async Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken)
+    public Task NotifyAsync(GroupNotice notice, CancellationToken cancellationToken) => WriteAsync(notice, cancellationToken);
+
+    /// <summary>Whether the message was sent, or waits for the recipient's do-not-disturb to end.</summary>
+    public async Task<bool> WriteAsync(GroupNotice notice, CancellationToken cancellationToken)
     {
         string key = $"{notice.GroupId:N}:{notice.Kind}:{notice.ActorId}:{notice.SuggestionId:N}";
         if ((await sender.Send(new HoldIfQuietCommand(notice.RecipientId, Kind, key,
                 System.Text.Json.JsonSerializer.Serialize(notice, HeldKinds.Json)), cancellationToken)).Value)
-            return;
-        await DeliverAsync(notice, cancellationToken);
+            return true;
+        return await DeliverAsync(notice, cancellationToken);
     }
 
     public async Task<HeldDelivery> SendAsync(HeldMessage message, CancellationToken cancellationToken)
