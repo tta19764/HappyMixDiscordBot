@@ -286,6 +286,20 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getLeaderboard({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    myActivity: (days?: number) =>
+      queryOptions({
+        queryKey: [...key, 'my-activity', days ?? 'all'],
+        queryFn: async () => (await api.getMyActivity({ path, query: { days }, throwOnError: true })).data,
+        staleTime: 60 * seconds,
+      }),
+    backgrounds: queryOptions({
+      queryKey: [...key, 'backgrounds'],
+      queryFn: async () => (await api.getBackgrounds({ path, throwOnError: true })).data,
+    }),
+    looks: queryOptions({
+      queryKey: [...key, 'looks', 'mine'],
+      queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,
+    }),
     profile: (memberId: string) =>
       queryOptions({
         queryKey: [...key, 'profiles', memberId],

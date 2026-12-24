@@ -3,8 +3,9 @@ import { Avatar } from '@/components/Avatar';
 import { useServer } from '@/shell/ServerContext';
 import { BadgeIcon } from './BadgeIcon';
 import { Effect } from './Dressed';
+import { nothing } from './kinds';
 import { PersonName } from './PersonName';
-import { nothing, Worn } from './worn';
+import { Worn } from './worn';
 
 /** What a look is like, on one's own picture and name. It moves when its tile is pointed at. */
 export function Sample({ id, kind }: { id: string; kind: LookKind }) {

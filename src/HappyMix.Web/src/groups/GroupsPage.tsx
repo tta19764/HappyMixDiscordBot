@@ -10,7 +10,7 @@ import {
   takeBackGroupRequest,
 } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { colorOf } from '@/components/Avatar';
+import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, IconButton } from '@/components/ui';

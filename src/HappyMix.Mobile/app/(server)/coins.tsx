@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import {
@@ -34,7 +34,6 @@ import {
   Screen,
   Section,
   Segments,
-  SiteButton,
   type Tone,
   Txt,
 } from '../../src/ui';
@@ -287,7 +286,9 @@ function Shop({ coins }: { coins: CoinsPage }) {
           </Card>
         );
       })}
-      <SiteButton path="coins/looks">{t('Looks_Tab')}</SiteButton>
+      <Button icon="star" onPress={() => router.push('/looks')}>
+        {t('Looks_Tab')}
+      </Button>
       {stopping && (
         <Confirm
           open

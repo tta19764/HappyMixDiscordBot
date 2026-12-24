@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { PlanEvent } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { colorOf } from '@/components/Avatar';
+import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';

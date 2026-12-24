@@ -23,16 +23,19 @@ const areas: Record<string, Href> = {
   games: '/my-games',
   'my-games': '/my-games',
   inventory: '/inventory',
+  me: '/me',
+  profile: '/me',
 };
 
 /** Parts of the app's areas that only the site has. */
-const onSite = ['looks', 'penalties', 'playoffs', 'accounts', 'stats'];
+const onSite = ['penalties', 'playoffs', 'accounts', 'links', 'stats'];
 /** Parts of an area that open at once. */
 const tabs: Record<string, string[]> = {
   coins: ['shop', 'bets', 'board'],
   news: ['games'],
   'my-games': ['play'],
   clips: ['favorites', 'mine', 'my-favorites'],
+  me: ['watchlist'],
   inventory: ['items', 'cs2', 'dota2', 'changes', 'alerts', 'board'],
 };
 
@@ -51,7 +54,11 @@ export function readLink(url: string): Target {
   if (area === 'groups' && id) return { serverId, screen: { pathname: '/group/[id]', params: { id } } };
   // Older links name the part after the #.
   const tab = search.get('tab') ?? (tabs[area]?.includes(hash) ? hash : parts.at(-1)) ?? '';
-  if (onSite.includes(tab)) return { serverId, screen: null };
+  if (area === 'coins' && tab === 'looks') return { serverId, screen: '/looks' };
+  // The watch list has two names, and links between accounts are on the site.
+  if (area === 'profile' && tab === 'watch')
+    return { serverId, screen: { pathname: '/me', params: { tab: 'watchlist' } } };
+  if (onSite.includes(tab) || parts.includes('accounts')) return { serverId, screen: null };
   const clip = search.get('clip') ?? /^clip-(.+)$/.exec(hash)?.[1];
   if (area === 'clips' && clip)
     return { serverId, screen: { pathname: '/clips', params: { clip: decodeURIComponent(clip) } } };

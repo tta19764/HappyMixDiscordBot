@@ -7,13 +7,14 @@ import { canPush, turnOffPush, turnOnPush } from '../../../src/push';
 import { pushKinds, withKind } from '../../../src/pushKinds';
 import { pushQuery, serversQuery } from '../../../src/queries';
 import { useServer, useText } from '../../../src/server';
-import { setLanguage, setServer, setTheme, signOut, useSettings } from '../../../src/session';
+import { setLanguage, setOthersLooks, setServer, setTheme, signOut, useSettings } from '../../../src/session';
 import { type Language, languages } from '../../../src/text';
 import { themes } from '../../../src/theme';
 import {
   Button,
   Card,
   Icon,
+  PersonName,
   Picture,
   Rows,
   Screen,
@@ -43,7 +44,7 @@ const themeNames = { system: 'Theme_System', dark: 'Theme_Dark', light: 'Theme_L
 
 export default function More() {
   const t = useText();
-  const { language, theme } = useSettings();
+  const { language, theme, othersLooks } = useSettings();
   const { server, session, person } = useServer();
   const { data: servers = [] } = useQuery(serversQuery);
   const [leaving, setLeaving] = useState(false);
@@ -52,14 +53,12 @@ export default function More() {
     <Screen>
       <Pressable
         accessibilityRole="link"
-        onPress={() => router.push({ pathname: '/person/[id]', params: { id: me.id } })}
+        onPress={() => router.push('/me')}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}
       >
         <Picture id={me.id} name={me.name} url={me.avatarUrl} size={52} />
         <View style={{ flex: 1 }}>
-          <Txt size="title" lines={1}>
-            {me.name}
-          </Txt>
+          <PersonName id={me.id} size="title" />
           <Txt size="small" tone="muted">
             {server.name}
           </Txt>
@@ -103,6 +102,7 @@ export default function More() {
           onChange={setTheme}
           options={themes.map((value) => ({ value, label: t(themeNames[value]) }))}
         />
+        <Toggle label={t('Looks_Others')} hint={t('Looks_OthersHint')} value={othersLooks} onChange={setOthersLooks} />
       </Card>
       {canPush && <Push />}
       <Card style={{ gap: 10 }}>

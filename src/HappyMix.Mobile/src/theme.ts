@@ -61,6 +61,10 @@ export function useTheme() {
 }
 export const useColors = () => useTheme().colors;
 
+/** A colour by the site's name for it; it calls the warning one amber. */
+export const named = (colors: Colors, name: string): string | undefined =>
+  name === 'amber' ? colors.warn : colors[name as keyof Colors];
+
 /** The same colour for the same id every time, as on the site. */
 export function colorOf(colors: Colors, id: string) {
   let sum = 0;

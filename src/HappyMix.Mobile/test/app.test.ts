@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { along, clear, mix } from '../src/color';
 import { createFormat } from '../src/format';
 import { readLink } from '../src/links';
 import { pushKinds, withKind } from '../src/pushKinds';
@@ -65,6 +66,19 @@ it('shows ranges, lengths and how long ago something was', () => {
   expect(format.played(1234)).toBe(format.span(21 * 60));
 });
 
+it('blends colours as the site does', () => {
+  expect(mix('#ffffff', '#000000', 0.4)).toBe('#666666');
+  expect([-1, 0, 0.25, 0.5, 1, 2].map((at) => along(['#000000', '#ff0000', '#0000ff'], at))).toEqual([
+    '#000000',
+    '#000000',
+    '#800000',
+    '#ff0000',
+    '#0000ff',
+    '#0000ff',
+  ]);
+  expect(clear('#ffffff', 0.86)).toBe('#ffffffdb');
+});
+
 describe('where a notification leads', () => {
   const event = { pathname: '/event/[id]', params: { id: 'e1' } };
   it.each([
@@ -73,7 +87,12 @@ describe('where a notification leads', () => {
     ['/votes/100#poll-7', '/votes'],
     ['/groups/100/g1', { pathname: '/group/[id]', params: { id: 'g1' } }],
     ['/app/servers/100/parcels/details', '/parcels'],
-    ['/coins/100?tab=looks', null],
+    ['/coins/100?tab=looks', '/looks'],
+    ['/profile/100', '/me'],
+    ['/profile/100/watch#watchlist', { pathname: '/me', params: { tab: 'watchlist' } }],
+    ['/profile/100/links', null],
+    ['/app/servers/100/me/watchlist', { pathname: '/me', params: { tab: 'watchlist' } }],
+    ['/app/servers/100/me/accounts/approve/7', null],
     ['/coins/100?tab=bets', { pathname: '/coins', params: { tab: 'bets' } }],
     ['/app/servers/100/coins', '/coins'],
     ['/app/servers/100/people/42', { pathname: '/person/[id]', params: { id: '42' } }],

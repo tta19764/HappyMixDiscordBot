@@ -1,5 +1,5 @@
 import type { ActivityDay } from '@/api/generated';
-import { addDays } from '@/lib/format';
+import { addDays } from '@/lib/dates';
 
 /** Every day (UTC) up to today, also those without activity. */
 export function everyDay(days: ActivityDay[], count: number, today = new Date()): ActivityDay[] {

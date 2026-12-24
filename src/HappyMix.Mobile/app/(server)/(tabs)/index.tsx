@@ -20,7 +20,19 @@ import { GoingButtons } from '../../../src/GoingButtons';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
-import { Avatars, Badge, Button, Card, Loaded, Picture, Rows, Screen, type Tone, Txt } from '../../../src/ui';
+import {
+  Avatars,
+  Badge,
+  Button,
+  Card,
+  Loaded,
+  PersonName,
+  Picture,
+  Rows,
+  Screen,
+  type Tone,
+  Txt,
+} from '../../../src/ui';
 
 /** The blocks the app has, in the order the member chose on the site. */
 const known = ['needs', 'next', 'groups', 'voice', 'free'] as const;
@@ -358,7 +370,7 @@ function VoiceBlock() {
               <View key={item.userId} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                 <Picture id={item.userId} name={person(item.userId).name} url={person(item.userId).avatarUrl} />
                 <View style={{ flex: 1 }}>
-                  <Txt lines={1}>{person(item.userId).name}</Txt>
+                  <PersonName id={item.userId} />
                   <Txt size="caption" tone="muted" lines={1}>
                     {item.game ?? t('Voice_Talking')}
                   </Txt>

@@ -9,7 +9,7 @@ import { Block, Confirm } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/i18n';
 import { useText } from '@/lib/useText';
-import { lookText } from '@/looks/worn';
+import { lookText } from '@/looks/kinds';
 import { RoleChip } from '@/people/RoleChips';
 import { Empty, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';

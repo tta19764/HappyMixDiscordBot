@@ -22,6 +22,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { type IconName, type Shape, shapes } from '@/components/icons';
 import { headers } from './api';
+import { along } from './color';
+import { BadgeIcon, Frame, fonts, nameColors, Plate, useWorn } from './looks';
 import { useServer, useText } from './server';
 import { useSettings } from './session';
 import { type Colors, colorOf, useColors } from './theme';
@@ -187,8 +189,69 @@ export function useSource(url: string | null | undefined) {
   return url.startsWith('/') ? { uri: `${site}${url}`, headers: headers() } : { uri: url };
 }
 
-/** A picture, or initials on a colour when there is none or it doesn't load. The name is next to it as text. */
-export function Picture({
+/** A picture, or initials on a colour, in the frame the person wears. The name is next to it as text. */
+export function Picture(props: { id: string; name: string; url?: string | null; size?: number; square?: boolean }) {
+  const { id, size = 32, square } = props;
+  const frame = useWorn(id)?.frame;
+  if (!frame || square) return <Bare {...props} />;
+  return (
+    <View style={{ width: size, height: size }}>
+      <Bare {...props} />
+      <Frame look={frame} size={size} />
+    </View>
+  );
+}
+
+/** Someone's name in the colours and the font, on the plate and with the badge they wear. */
+export function PersonName({
+  id,
+  after = '',
+  lines = 1,
+  size = 'body',
+  bold,
+}: {
+  id: string;
+  after?: string;
+  lines?: number;
+  size?: keyof typeof sizes;
+  bold?: boolean;
+}) {
+  const colors = useColors();
+  const { person } = useServer();
+  const { name } = person(id);
+  const worn = useWorn(id);
+  const blend = nameColors(colors, worn?.name, !!worn?.plate);
+  const letters = Array.from(name);
+  const text = (
+    <Txt lines={lines} size={size} bold={bold} style={{ flexShrink: 1 }}>
+      <Text style={worn?.font ? fonts[worn.font] : undefined}>
+        {blend
+          ? letters.map((letter, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: a letter is only known by its place.
+              <Text key={index} style={{ color: along(blend, index / Math.max(1, letters.length - 1)) }}>
+                {letter}
+              </Text>
+            ))
+          : name}
+      </Text>
+      {after}
+    </Txt>
+  );
+  if (!worn?.badge && !worn?.plate) return text;
+  return (
+    <View style={{ flexDirection: 'row' }}>
+      <Plate look={worn.plate}>
+        <View style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          {text}
+          {worn.badge && <BadgeIcon look={worn.badge} size={sizes[size].fontSize * 1.1} />}
+        </View>
+      </Plate>
+    </View>
+  );
+}
+
+/** Initials stand in when there is no picture or it doesn't load. */
+function Bare({
   id,
   name,
   url,
@@ -292,7 +355,16 @@ export function Segments<V extends string>({
 }
 
 /** A scrolling screen; pulling it down loads it again. */
-export function Screen({ onRefresh, children }: { onRefresh?: () => Promise<unknown>; children: ReactNode }) {
+export function Screen({
+  onRefresh,
+  footer,
+  children,
+}: {
+  onRefresh?: () => Promise<unknown>;
+  /** Stays in reach under what scrolls. */
+  footer?: ReactNode;
+  children: ReactNode;
+}) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
@@ -304,7 +376,12 @@ export function Screen({ onRefresh, children }: { onRefresh?: () => Promise<unkn
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScrollView
         style={{ flex: 1, backgroundColor: colors.bg }}
-        contentContainerStyle={{ padding: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 32, gap: 16 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingTop: insets.top + 16,
+          paddingBottom: footer ? 24 : insets.bottom + 32,
+          gap: 16,
+        }}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh && (
@@ -319,6 +396,20 @@ export function Screen({ onRefresh, children }: { onRefresh?: () => Promise<unkn
       >
         {children}
       </ScrollView>
+      {footer && (
+        <View
+          style={{
+            padding: 16,
+            paddingBottom: insets.bottom + 16,
+            gap: 10,
+            borderTopWidth: 1,
+            borderColor: colors.border,
+            backgroundColor: colors.surface,
+          }}
+        >
+          {footer}
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -403,7 +494,7 @@ export function PersonRow({ id, note, children }: { id: string; note?: string; c
       >
         <Picture id={id} name={name} url={avatarUrl} size={36} />
         <View style={{ flex: 1 }}>
-          <Txt lines={1}>{`${name}${id === session.userId ? ` (${t('Plan_You')})` : ''}`}</Txt>
+          <PersonName id={id} after={id === session.userId ? ` (${t('Plan_You')})` : ''} />
           {note ? (
             <Txt size="small" tone="subtle">
               {note}

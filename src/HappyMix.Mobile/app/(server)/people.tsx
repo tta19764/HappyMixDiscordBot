@@ -15,6 +15,7 @@ import {
   Empty,
   Input,
   Loaded,
+  PersonName,
   PersonRow,
   Picture,
   Rows,
@@ -103,7 +104,7 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
           <Picture id={member.userId} name={name} url={avatarUrl} size={44} />
           <View style={{ flex: 1 }}>
-            <Txt bold lines={1}>{`${name}${member.userId === session.userId ? ` (${t('Plan_You')})` : ''}`}</Txt>
+            <PersonName id={member.userId} bold after={member.userId === session.userId ? ` (${t('Plan_You')})` : ''} />
             {presence && (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: dots[member.presence] }} />

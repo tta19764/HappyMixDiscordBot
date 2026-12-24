@@ -1,5 +1,5 @@
 import type { MemberCard, MemberCardChoices } from '@/api/generated';
-import { colorOf } from '@/components/Avatar';
+import { colorOf } from '@/components/colorOf';
 import type { IconName } from '@/components/icons';
 import type { Background } from './Backdrop';
 

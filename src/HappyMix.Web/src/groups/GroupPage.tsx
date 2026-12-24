@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { type GroupPage as Group, setGroupSharing } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { colorOf } from '@/components/Avatar';
+import { colorOf } from '@/components/colorOf';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
