@@ -4,6 +4,7 @@ using HappyMix.Api;
 using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Groups;
+using HappyMix.Application.Phasmophobia;
 using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
@@ -167,6 +168,9 @@ public sealed class GameFeaturesTests
         // The Mimic shows Ghost Orbs even when the contract gives no evidence.
         Assert.Equal(["orb"], guide.Ghosts.Single(ghost => ghost.Ghost.Id == "mimic").Shown.First(sets => sets is { Count: 0, Forced: true }).Sets.Single());
         Assert.All(guide.Maps, map => Assert.NotEmpty(map.Cursed));
+        var maps = await GetAsync<PhasmoMap[]>(client, "games/phasmophobia/maps");
+        Assert.Equal(guide.Maps.Select(map => map.Id), maps.Select(map => map.Id));
+        Assert.All(maps, map => Assert.NotEmpty(map.Plans));
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync(Base + "games/phasmophobia/data")).StatusCode);
         Assert.All((await GetAsync<PhasmoData>(await fixture.SignInAsync(Admin), "games/phasmophobia/data")).Checks, check => Assert.True(check.NeedsCheck));
     }

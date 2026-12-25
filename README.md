@@ -4,7 +4,7 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.3.10**
+Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.3.11**
 (December 24, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
@@ -29,7 +29,7 @@ Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architect
 | **Places** | A map (OpenStreetMap) of where members have been, with stars, reviews, prices and who was there. Places are added by a Google Maps link, a name and address, a press on the map, or one's location at that moment. Everyone on the server sees them. |
 | **Streaks** | Reminders for things a member does every day, such as a TikTok streak: the first time, how often it repeats until the member marks the day as done, and where it comes (a private message, a channel, or the app). Only the member sees the page. |
 | **Parcels** | Nova Poshta parcels by tracking number, checked every half an hour, with a DM and a bell notice when one moves, arrives or has a problem. Route details show every step of the way, past and expected. A phone adds what is inside and what to pay; the member's own API key finds new parcels by itself. Phones and keys are stored encrypted, and only the member sees the page. |
-| **Game pages** | Dota 2 meta builds and hero combos of 2 to 5 by lane, position and rank, League of Legends mastery, a CS2 utility (grenade lineup) library with map positions, and a Phasmophobia evidence finder and maps. |
+| **Game pages** | Dota 2 meta builds and hero combos of 2 to 5 by lane, position and rank, League of Legends mastery, a CS2 utility (grenade lineup) library with map positions, FACEIT map picks, Elo history and opponents, and a Phasmophobia evidence finder and maps with floor plans. |
 | **Esports** | Followed Dota 2 and CS2 teams: schedules, reminders, live and result posts with Twitch links, a weekly post, group stages, playoffs and team pages. |
 | **Coins** | Earn coins for activity and weekly titles, rent roles, picture frames, badges, name colors and card effects, earn looks by titles and activity, bet on esports series (coefficients from members' bets or from bookmakers through OddsLink), penalties with appeals decided by vote, and a coin leaderboard. |
 | **Soundpad** | Call the bot into your voice channel and play short sounds paid with coins, from the dashboard or `/soundpad`; admins upload the sounds and set prices, limits and who may use it. |

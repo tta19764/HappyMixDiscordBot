@@ -1,5 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { View } from 'react-native';
+import type { PhasmophobiaGuide } from '@/api/generated';
+import { type Notes, noNotes } from '@/features/fit';
 import type { TextKey } from '@/lib/textKey';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
@@ -9,22 +12,42 @@ import { Ghosts } from './Ghosts';
 import { Maps } from './Maps';
 import { Fold } from './parts';
 
-export function Phasmophobia({ tab }: { tab: string | undefined }) {
+/** The marks of this contract; a look at a map or another screen doesn't lose them. */
+let kept = noNotes;
+
+/** Reads the marks each time it opens, as another screen may have changed them. */
+function Search({ guide }: { guide: PhasmophobiaGuide }) {
+  const [notes, setNotes] = useState(kept);
+  const note = (next: Notes) => {
+    kept = next;
+    setNotes(next);
+  };
+  return <Finder guide={guide} notes={notes} setNotes={note} />;
+}
+
+export function Phasmophobia({
+  tab,
+  map,
+  onMap,
+}: {
+  tab: string | undefined;
+  map: string | undefined;
+  onMap: (map: string) => void;
+}) {
   const { queries, server } = useServer();
+  const guide = useQuery(queries.phasmophobia);
   return (
     <>
-      <Loaded query={useQuery(queries.phasmophobia)}>
-        {(guide) =>
-          tab === 'ghosts' ? (
-            <Ghosts ghosts={guide.ghosts} />
-          ) : tab === 'maps' ? (
-            <Maps maps={guide.maps} />
-          ) : (
-            <Finder guide={guide} />
-          )
-        }
-      </Loaded>
-      {server.administrator && <DataReport />}
+      {tab === 'maps' ? (
+        <Maps map={map} onMap={onMap} />
+      ) : (
+        <Loaded query={guide}>
+          {(data) =>
+            tab === 'ghosts' ? <Ghosts ghosts={data.ghosts} evidence={data.evidence} /> : <Search guide={data} />
+          }
+        </Loaded>
+      )}
+      {server.administrator && !(tab === 'maps' && map) && <DataReport />}
     </>
   );
 }

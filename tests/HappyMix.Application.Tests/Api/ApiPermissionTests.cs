@@ -19,7 +19,7 @@ public sealed class ApiPermissionTests
         "", "people", "commands", "navigation", "pins", "bar", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
-        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
+        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",

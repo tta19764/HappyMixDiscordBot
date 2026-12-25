@@ -166,8 +166,64 @@ test('evidence leaves the ghosts that fit', async ({ page }) => {
   await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.getByRole('heading', { name: 'Banshee' })).toBeVisible();
   expect(await fits(page)).toBe(true);
-  await page.getByRole('link', { name: 'Maps' }).click();
-  await expect(page.getByRole('heading', { name: 'Cursed possessions' })).toBeVisible();
+});
+
+test('what the ghost did rules others out, and the marks stay while looking around', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/phasmophobia`);
+  await page.getByText('Did it do something special?').click();
+  await page.getByRole('button', { name: 'Left a six-finger handprint' }).click();
+  await expect(page.getByRole('status')).toContainText('Still possible: 2 of');
+  await expect(page.getByRole('heading', { name: 'Obake' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Mimic' })).toBeVisible();
+  await expect(page.getByText('Never does this: Left a six-finger handprint').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Ghosts', exact: true }).click();
+  await page.getByRole('button', { name: 'Ghost Orb', exact: true }).click();
+  await page.getByRole('button', { name: 'Freezing Temperatures', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Hantu' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Obake' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Find the ghost' }).click();
+  await expect(page.getByRole('status')).toContainText('Still possible: 2 of');
+});
+
+test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/phasmophobia/maps`);
+  const main = page.getByRole('main');
+  await main.getByRole('searchbox').fill('morgue');
+  await expect(main.getByRole('heading', { level: 2 })).toHaveCount(1);
+  await main.getByRole('searchbox').fill('');
+  await main.getByRole('button', { name: 'Large' }).click();
+  await expect(main.getByRole('heading', { name: 'Brownstone High School' })).toBeVisible();
+  await main.getByRole('button', { name: 'All', exact: true }).click();
+  await main.getByRole('link', { name: /6 Tanglewood Drive/ }).click();
+  await expect(page).toHaveURL(/maps\?map=tanglewood$/);
+  const plan = main.getByTestId('plan');
+  await plan.locator('[data-room="Garage"]').click();
+  const garage = main.getByRole('region', { name: 'Garage' });
+  await expect(garage).toContainText('The fuse box can be here');
+  await expect(garage).toContainText('Monkey Paw');
+  await main.getByRole('button', { name: /^Fuse box/ }).click();
+  await expect(plan.locator('[data-mark="fuse"]')).toHaveCount(0);
+  await main.getByRole('button', { name: 'Zoom in' }).click();
+  expect(await fits(page)).toBe(true);
+  // A thing in a list opens its floor.
+  await main.getByRole('button', { name: /^Ouija Board/ }).click();
+  await expect(main.getByRole('region', { name: 'Basement' })).toContainText('Summoning Circle');
+  await expect(main.getByRole('button', { name: 'Basement', pressed: true })).toBeVisible();
+  await main.getByRole('link', { name: 'All maps' }).click();
+  await expect(main.getByRole('heading', { name: 'Point Hope' })).toBeVisible();
+});
+
+test('a restricted version of a map is kept in the address', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/phasmophobia/maps?map=prison`);
+  const main = page.getByRole('main');
+  await main.getByRole('combobox', { name: 'Version' }).selectOption('Restricted: first floor');
+  await expect(page).toHaveURL(/map=prison&part=first/);
+  await page.reload();
+  await expect(main.getByRole('combobox', { name: 'Room' })).toBeVisible();
+  await expect(main.getByRole('combobox', { name: 'Room' }).getByRole('option', { name: 'Cafeteria' })).toHaveCount(0);
   expect(await fits(page)).toBe(true);
 });
 
