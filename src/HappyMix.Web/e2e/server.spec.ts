@@ -10,7 +10,7 @@ test('everyone on the server is listed, and a member opens as a mini profile', a
   await expect(tile).toHaveCount(1);
   await expect(tile).toContainText(/Last 30 days: |Quiet in the last 30 days/);
   await tile.click();
-  await expect(page.getByRole('dialog').getByText('Anna Shevchenko')).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('Anna Shevchenko', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByLabel('Find a member').fill('nobody has this name');
   await expect(page.getByText('Nobody matches')).toBeVisible();
