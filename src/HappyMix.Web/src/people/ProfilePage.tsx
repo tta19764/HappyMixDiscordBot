@@ -161,7 +161,7 @@ function RemovePicture({ card }: { card: MemberCard }) {
     send: () => removeMemberPicture({ path: { guildId: server.id, memberId: card.userId }, throwOnError: true }),
     done: 'Card_PictureRemoved',
     after: () => setOpen(false),
-    refresh: [['cards']],
+    refresh: [['cards'], ['members', 'all']],
   });
   return (
     <>

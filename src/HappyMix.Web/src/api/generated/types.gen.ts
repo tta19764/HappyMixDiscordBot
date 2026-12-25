@@ -3076,6 +3076,13 @@ export type ServerMember = {
     dota: null | HomeDota;
     cs2: null | HomeCs2;
     lol: null | HomeLol;
+    color: null | string;
+    color2: null | string;
+    full: boolean;
+    place: null | MemberCardPlace;
+    pictureAt: null | string;
+    banner: null | string;
+    scene: null | string;
 };
 
 export type ServerMembers = {
@@ -7346,6 +7353,7 @@ export type GetHeroCombosData = {
         size?: number;
         rank?: MetaRank;
         sort?: ComboSort;
+        losing?: boolean;
     };
     url: '/api/v1/servers/{guildId}/games/dota2/combos';
 };
@@ -12088,6 +12096,76 @@ export type SavePinsResponses = {
 };
 
 export type SavePinsResponse = SavePinsResponses[keyof SavePinsResponses];
+
+export type GetBarData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bar';
+};
+
+export type GetBarErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBarError = GetBarErrors[keyof GetBarErrors];
+
+export type GetBarResponses = {
+    /**
+     * OK
+     */
+    200: Array<string>;
+};
+
+export type GetBarResponse = GetBarResponses[keyof GetBarResponses];
+
+export type SaveBarData = {
+    body: Array<string>;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/bar';
+};
+
+export type SaveBarErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type SaveBarError = SaveBarErrors[keyof SaveBarErrors];
+
+export type SaveBarResponses = {
+    /**
+     * OK
+     */
+    200: Array<string>;
+};
+
+export type SaveBarResponse = SaveBarResponses[keyof SaveBarResponses];
 
 export type GetNoticesData = {
     body?: never;

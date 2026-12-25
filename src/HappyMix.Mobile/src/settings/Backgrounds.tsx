@@ -10,7 +10,7 @@ import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Button, Confirm, Input, Loaded, Section, Sheet, Txt, useToast } from '../ui';
 
-const parts = [['backgrounds'], ['cards']];
+const parts = [['backgrounds'], ['cards'], ['members', 'all']];
 const maxName = 40;
 
 /** Backgrounds that everyone here can put on their profile. */

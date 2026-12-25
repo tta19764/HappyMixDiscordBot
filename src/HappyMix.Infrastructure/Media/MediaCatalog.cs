@@ -119,32 +119,62 @@ internal sealed partial class MediaCatalog(IHttpClientFactory clients, IDbContex
         }
     }
 
+    private static readonly TimeSpan EpisodesAge = TimeSpan.FromHours(1), EpisodesRetry = TimeSpan.FromMinutes(2), EpisodesPatience = TimeSpan.FromSeconds(20),
+        EpisodesBack = TimeSpan.FromDays(60), EpisodesAhead = TimeSpan.FromDays(14);
+
+    private sealed record Aired(Task<MediaEpisode[]> Episodes, DateTimeOffset Until);
+    private readonly Dictionary<MediaRef, Aired> _aired = [];
+
+    /// <summary>
+    /// Asks about a show once an hour, whoever wants to know. Someone who stops waiting leaves the question open, so the
+    /// next one finds the answer; when the catalog fails, what it said before stays.
+    /// </summary>
     public async Task<IReadOnlyList<MediaEpisode>> EpisodesAsync(MediaRef reference, DateTimeOffset from, DateTimeOffset to, CancellationToken cancellationToken)
     {
+        Aired known;
+        lock (_aired)
+        {
+            var now = clock.UtcNow;
+            if (_aired.TryGetValue(reference, out var saved) && (saved.Until > now || !saved.Episodes.IsCompleted))
+                known = saved;
+            else
+                _aired[reference] = known = new Aired(AskEpisodesAsync(reference, saved is { Episodes.IsCompletedSuccessfully: true } ? saved.Episodes.Result : []), now + EpisodesAge);
+        }
+        return (await known.Episodes.WaitAsync(cancellationToken)).Where(episode => episode.AirsAt >= from && episode.AirsAt <= to).ToArray();
+    }
+
+    private async Task<MediaEpisode[]> AskEpisodesAsync(MediaRef reference, MediaEpisode[] before)
+    {
+        // Never under the lock of the one who asks.
+        await Task.Yield();
+        var (from, to) = (clock.UtcNow - EpisodesBack, clock.UtcNow + EpisodesAhead);
+        using var patience = new CancellationTokenSource(EpisodesPatience);
         try
         {
             switch (reference.Source)
             {
                 case "tvmaze":
                 {
-                    using var document = await GetJsonAsync($"https://api.tvmaze.com/shows/{Uri.EscapeDataString(reference.ExternalId)}/episodes", cancellationToken);
+                    using var document = await GetJsonAsync($"https://api.tvmaze.com/shows/{Uri.EscapeDataString(reference.ExternalId)}/episodes", patience.Token);
                     return ParseTvMazeEpisodes(document.RootElement, from, to);
                 }
                 case "anilist" when int.TryParse(reference.ExternalId, NumberStyles.None, CultureInfo.InvariantCulture, out int id):
                 {
                     using var document = await AniListAsync(
                         "query ($id: Int, $from: Int, $to: Int) { Page(perPage: 25) { airingSchedules(mediaId: $id, airingAt_greater: $from, airingAt_lesser: $to, sort: TIME) { episode airingAt } } }",
-                        new { id, from = from.ToUnixTimeSeconds(), to = to.ToUnixTimeSeconds() }, cancellationToken);
+                        new { id, from = from.ToUnixTimeSeconds(), to = to.ToUnixTimeSeconds() }, patience.Token);
                     return ParseAniListEpisodes(document.RootElement);
                 }
                 default:
                     return [];
             }
         }
-        catch (Exception error) when (IsLookupFailure(error, cancellationToken))
+        catch (Exception error) when (IsLookupFailure(error, CancellationToken.None))
         {
             LogLookupFailed(logger, reference.Source, error.GetType().Name);
-            return [];
+            lock (_aired)
+                _aired[reference] = new Aired(Task.FromResult(before), clock.UtcNow + EpisodesRetry);
+            return before;
         }
     }
 

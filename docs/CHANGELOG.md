@@ -4,6 +4,22 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.9 backgrounds of members, winning combos and places from Google Maps
+
+- The bar at the bottom of a phone, on the site and in the app, has Home, Games, Esports, Groups, Profile and More. Each member puts four pages of the menu in it under More → Bottom bar (`GET/PUT /api/v1/servers/{id}/bar`, one choice for both); the other pages are under More. Events, votes and free hours moved there by default.
+- The members page, on the site and in the app, shows each member's mini profile background: a picture, a GIF, their Discord banner, one of the server's backgrounds or their colors, on top or behind the whole card as they chose. `GET /api/v1/servers/{id}/members` has the fields for it (`color`, `color2`, `full`, `place`, `pictureAt`, `banner`, `scene`).
+- Hero combos list only those that win at least 50% of their games; a checkbox shows the others too (`losing=true`). Lane results are rounded to whole percents.
+- Adding a place has "Look in Google Maps", which opens Google's own search for the typed words; it is free and needs no key. The link from Share, or the page's address, gives the name and the exact spot. A house that OpenStreetMap knows twice is listed once.
+- Google's Places API isn't used: it has a free amount and a daily limit can be set, but its terms forbid showing its places on another map than Google's and keeping their names and addresses.
+- In the app, frames, plates and moving names move wherever they are shown, while they are on the screen and the phone doesn't ask for less motion. One timer for all of them checks what can be seen.
+- Every page has a small moving drawing (`shell/scenes.ts`, plain data that the site and the app both draw). It shows while the page or its first part loads, after 0.25–0.3 s, and beside the text of an empty page, where it plays four times. With less motion asked for it stands still. A page that opens slides in a little; in the app the pages of the bottom bar come from the side of their button.
+- The bot keeps its database connections open (`Pooling`). It opened the file for every question, and a page asks dozens: the members page took 190 ms on the sample server and takes about 25.
+- New episodes for Home are asked about once an hour per show, all shows at the same time, and a catalog that fails doesn't take known ones away (`MediaCatalog.EpisodesAsync`). Home waits for them 1.5 s at most.
+- The site's scripts and styles are sent compressed (copies made by `scripts/compress.mjs` at build time), and so are pages and API answers. Each page's script is a file of its own; the rest come one by one once the first page stands, unless the browser saves data.
+- The site and the app keep loaded data for 30 minutes and 2 hours, so going back shows it at once while it is asked again. The app also writes it to its private cache folder when it goes to the background and starts with it; signing out, an update and a week without opening the app remove it. Logs, the developer's page and search are never written.
+- When an administrator deletes a background, whoever used it no longer sees it on their own profile or has trouble saving the profile.
+- No migrations and no new settings.
+
 ## v0.3.8 streaks, places, hero combos and the whole Android app
 
 - The app starts events and votes, and has the usual week and everyone's free hours.

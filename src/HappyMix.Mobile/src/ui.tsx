@@ -22,7 +22,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { type IconName, type Shape, shapes } from '@/components/icons';
 import { headers } from './api';
-import { BadgeIcon, Frame, fonts, Plate, useNameColor, useWorn } from './looks';
+import { BadgeIcon, Frame, fonts, Moves, nameMoves, Plate, useNameColor, useWorn } from './looks';
+import { Coming, Scene } from './Scene';
 import { useServer, useText } from './server';
 import { useSettings } from './session';
 import { type Colors, colorOf, useColors } from './theme';
@@ -201,20 +202,25 @@ export function Picture(props: { id: string; name: string; url?: string | null; 
   );
 }
 
-/** Someone's name in the colours and the font, on the plate and with the badge they wear. */
-export function PersonName({
-  id,
-  after = '',
-  lines = 1,
-  size = 'body',
-  bold,
-}: {
+interface NameProps {
   id: string;
   after?: string;
   lines?: number;
   size?: keyof typeof sizes;
   bold?: boolean;
-}) {
+}
+
+/** Someone's name in the colours and the font, on the plate and with the badge they wear. */
+export function PersonName(props: NameProps) {
+  if (!nameMoves(useWorn(props.id))) return <DressedName {...props} />;
+  return (
+    <Moves style={{ flexShrink: 1 }}>
+      <DressedName {...props} />
+    </Moves>
+  );
+}
+
+function DressedName({ id, after = '', lines = 1, size = 'body', bold }: NameProps) {
   const { person } = useServer();
   const { name } = person(id);
   const worn = useWorn(id);
@@ -421,7 +427,6 @@ export function Loaded<D>({
   children: (data: D) => ReactNode;
 }) {
   const t = useText();
-  const colors = useColors();
   if (query.data !== undefined) return children(query.data);
   if (query.isError)
     return (
@@ -432,18 +437,21 @@ export function Loaded<D>({
         </Button>
       </Card>
     );
-  return <ActivityIndicator color={colors.mint} style={{ margin: 32 }} />;
+  return <Coming />;
 }
 
 export function Empty({ title, body }: { title: string; body?: string }) {
   return (
-    <Card style={{ gap: 4 }}>
-      <Txt bold>{title}</Txt>
-      {body && (
-        <Txt size="small" tone="muted">
-          {body}
-        </Txt>
-      )}
+    <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Scene width={84} times={4} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Txt bold>{title}</Txt>
+        {body && (
+          <Txt size="small" tone="muted">
+            {body}
+          </Txt>
+        )}
+      </View>
     </Card>
   );
 }
@@ -753,8 +761,12 @@ export function SiteButton({
   );
 }
 
+/** Whether the page is one of the bar at the bottom: there is nothing to go back to. */
+export const InBar = createContext(false);
+
 export function BackButton({ to }: { to: Href }) {
   const t = useText();
+  if (use(InBar)) return null;
   return (
     <Button
       kind="quiet"

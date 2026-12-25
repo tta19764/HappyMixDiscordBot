@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import type { PlaceCard } from '@/api/generated';
-import { dragged, googleMaps, marksOf, metres, onMap, pointAt, startView, tilesOf, viewOf, zoomed } from './map';
+import {
+  dragged,
+  googleMaps,
+  googleSearch,
+  marksOf,
+  metres,
+  onMap,
+  pointAt,
+  startView,
+  tilesOf,
+  viewOf,
+  zoomed,
+} from './map';
 import { alreadyThere, everyPlace, nameFound, placesFor, starsText } from './rules';
 
 const kharkiv = { latitude: 49.9935, longitude: 36.2304 };
@@ -73,6 +85,9 @@ describe('the map', () => {
 
   it('measures and links to Google Maps', () => {
     expect(metres(kharkiv, lviv) / 1000).toBeCloseTo(885, -2);
+    expect(googleSearch(' Мені би, 74 & Co ')).toMatch(/\?api=1&query=%D0%9C[^ &]*%2C%2074%20%26%20Co$/);
+    expect(googleSearch('https://maps.app.goo.gl/abc')).toBeNull();
+    expect(googleSearch('49.5, 36.25')).toBeNull();
     expect(googleMaps(kharkiv)).toBe('https://www.google.com/maps/search/?api=1&query=49.993500%2C36.230400');
   });
 });

@@ -15,10 +15,35 @@ import { type Colors, named, useColors } from './theme';
  * yet shows as nothing.
  */
 
-const Moving = createContext(false);
+/** Null outside of what is watched. */
+const Moving = createContext<boolean | null>(null);
 
-/** Looks move only in here, while they can be seen and the phone doesn't ask for less motion. In lists they stand. */
-export function Moves({ children }: { children: ReactNode }) {
+const looking = new Set<() => void>();
+let timer: ReturnType<typeof setInterval> | undefined;
+
+/** Nothing tells when a view scrolls out of the screen, so one timer for all of them asks where they are. */
+function watch(look: () => void) {
+  looking.add(look);
+  timer ??= setInterval(() => {
+    for (const one of looking) one();
+  }, 400);
+  look();
+  return () => {
+    looking.delete(look);
+    if (looking.size > 0) return;
+    clearInterval(timer);
+    timer = undefined;
+  };
+}
+
+/** Looks move only in here, while they can be seen and the phone doesn't ask for less motion. */
+export function Moves({ style, children }: { style?: ViewStyle; children: ReactNode }) {
+  // Inside of something that is watched already, that decides.
+  if (use(Moving) !== null) return style ? <View style={style}>{children}</View> : children;
+  return <Watched style={style}>{children}</Watched>;
+}
+
+function Watched({ style, children }: { style?: ViewStyle; children: ReactNode }) {
   const front = useIsFocused();
   const still = useReducedMotion();
   const on = front && !still;
@@ -27,14 +52,12 @@ export function Moves({ children }: { children: ReactNode }) {
   const { height } = useWindowDimensions();
   useEffect(() => {
     if (!on) return;
-    // Nothing tells when a view scrolls out of the screen, so look where it is now and then.
-    const look = () => place.current?.measureInWindow((_, top, __, tall) => setSeen(top < height && top + tall > 0));
-    look();
-    const timer = setInterval(look, 400);
-    return () => clearInterval(timer);
+    return watch(() =>
+      place.current?.measureInWindow((_, top, __, tall) => setSeen(tall > 0 && top < height && top + tall > 0)),
+    );
   }, [on, height]);
   return (
-    <View ref={place} collapsable={false}>
+    <View ref={place} collapsable={false} style={style}>
       <Moving value={on && seen}>{children}</Moving>
     </View>
   );
@@ -365,7 +388,9 @@ export function Frame({ look, size }: { look: string; size: number }) {
   const over = (width - size) / 2;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', top: -over, left: -over, width, height: width }}>
-      <Drawing look={look} />
+      <Moves style={{ flex: 1 }}>
+        <Drawing look={look} />
+      </Moves>
     </View>
   );
 }
@@ -440,6 +465,10 @@ function useRound(seconds: number) {
   }, [seconds]);
   return moment;
 }
+
+/** Whether something about a name moves, so that it has to be watched. */
+export const nameMoves = (worn: WornLooks | null) =>
+  !!worn?.plate || worn?.name === 'name-shine' || worn?.name === 'name-spectrum';
 
 /** The color of a letter by its place in the name, from 0 to 1. */
 export function useNameColor(look: string | null | undefined, onPlate: boolean) {

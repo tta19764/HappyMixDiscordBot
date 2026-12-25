@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { type PushChoices, savePushChoices } from '@/api/generated';
 import { schemes, schemeText } from '@/lib/schemes';
-import { areasFor } from '@/shell/nav';
+import { outsideBar } from '@/shell/bar';
+import { ChooseBar, useBar, useWaiting } from '../../../src/bar';
 import { MenuRow } from '../../../src/MenuRow';
 import { useOpen } from '../../../src/open';
 import { Select } from '../../../src/pickers';
@@ -34,11 +35,13 @@ import {
 export default function More() {
   const t = useText();
   const { language, theme, othersLooks } = useSettings();
-  const { server, session, person, queries } = useServer();
-  const { data: counts } = useQuery(queries.navigation);
+  const { server, session, person } = useServer();
+  const bar = useBar();
+  const waitingOn = useWaiting();
+  const [choosing, setChoosing] = useState(false);
   const { pins } = usePins();
   const open = useOpen();
-  const areas = areasFor(server.id, server.administrator, session.botOwner);
+  const areas = outsideBar(bar.areas, bar.pages);
   const { data: servers = [] } = useQuery(serversQuery);
   const [leaving, setLeaving] = useState(false);
   const me = person(session.userId);
@@ -71,14 +74,14 @@ export default function More() {
       <Rows>
         <MenuRow icon="search" title={t('Search')} onPress={() => router.push('/search')} />
         {areas
-          .filter(({ key }) => !['home', 'plan', 'admin'].includes(key))
+          .filter(({ key }) => key !== 'admin')
           .flatMap((area) =>
             area.pages.map((page) => (
               <MenuRow
                 key={page.href}
                 icon={page.icon}
                 title={t(page.label)}
-                count={area.key === 'groups' ? counts?.groups : undefined}
+                count={waitingOn(page)}
                 onPress={() => open(page.href)}
               />
             )),
@@ -96,7 +99,7 @@ export default function More() {
                   key={page.href}
                   icon={page.icon}
                   title={t(page.label)}
-                  count={page.icon === 'newcomer' ? counts?.admin : undefined}
+                  count={waitingOn(page)}
                   onPress={() => open(page.href)}
                 />
               ))}
@@ -132,6 +135,10 @@ export default function More() {
             ]}
           />
         </View>
+        <Button icon="settings" onPress={() => setChoosing(true)}>
+          {t('Bar_Title')}
+        </Button>
+        <ChooseBar open={choosing} close={() => setChoosing(false)} />
         <Toggle label={t('Looks_Others')} hint={t('Looks_OthersHint')} value={othersLooks} onChange={setOthersLooks} />
       </Card>
       {canPush && <Push />}

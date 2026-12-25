@@ -3,11 +3,11 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { PlanEvent } from '@/api/generated';
-import { useEventAnswer } from '../../../src/changes';
-import { GoingButtons } from '../../../src/GoingButtons';
-import { useServer, useText } from '../../../src/server';
-import type { TextKey } from '../../../src/text';
-import { Avatars, Badge, Button, Card, Empty, Loaded, Screen, Segments, Txt } from '../../../src/ui';
+import { useEventAnswer } from '../../src/changes';
+import { GoingButtons } from '../../src/GoingButtons';
+import { useServer, useText } from '../../src/server';
+import type { TextKey } from '../../src/text';
+import { Avatars, BackButton, Badge, Button, Card, Empty, Loaded, Screen, Segments, Txt } from '../../src/ui';
 
 const labels = {
   all: 'Ev_All',
@@ -30,6 +30,7 @@ export default function Events() {
   const [filter, setFilter] = useState<Filter>('all');
   return (
     <Screen onRefresh={query.refetch}>
+      <BackButton to="/more" />
       <Txt size="title">{t('Events')}</Txt>
       <Button kind="primary" icon="plus" onPress={() => router.push('/new-event')}>
         {t('Action_NewEvent')}

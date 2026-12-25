@@ -6,7 +6,9 @@ namespace HappyMix.Application.Stats;
 /// <param name="Size">2 to 5 heroes.</param>
 /// <param name="Roles">Positions 1 to 5 that the combo has to fill; the other heroes take any.</param>
 /// <param name="Heroes">Heroes that have to be in it.</param>
-public sealed record ComboFilter(int Size, IReadOnlyCollection<int> Roles, IReadOnlyCollection<int> Heroes, MetaRank Rank = MetaRank.All, ComboSort Sort = ComboSort.Strength);
+/// <param name="Losing">Also combos that win less than half of their games.</param>
+public sealed record ComboFilter(int Size, IReadOnlyCollection<int> Roles, IReadOnlyCollection<int> Heroes, MetaRank Rank = MetaRank.All, ComboSort Sort = ComboSort.Strength,
+    bool Losing = false);
 
 /// <param name="Position">Where the hero plays in this combo, 1 to 5.</param>
 public sealed record ComboHero(PairHero Hero, int Position);
@@ -95,6 +97,9 @@ public static class HeroCombos
         IEnumerable<HeroCombo> found = drafts.OrderByDescending(Order).ThenBy(draft => Key(draft.Heroes, null)).Select(Finished);
         if (filter.Sort == ComboSort.Lane)
             found = found.Where(combo => combo.Pair is { } pair && pair.Lanes >= LeastLanes);
+        // As the page rounds it, so that 50.0% is never missing.
+        if (!filter.Losing)
+            found = found.Where(combo => Math.Round(combo.WinRate, 1) >= 50);
         return Different(found, filter).Take(Shown).ToArray();
 
         Draft? Add(Draft draft, int hero)

@@ -81,6 +81,15 @@ public sealed class ServerController(ISender sender, IDashboardDiscord discord, 
     public async Task<ActionResult<IReadOnlyList<PinnedPage>>> SavePins(ulong guildId, IReadOnlyList<PinnedPageInput> pages, CancellationToken cancellationToken) =>
         Answer(await sender.Send(new SavePinnedPagesCommand(guildId, UserId, pages.Select(page => new PinnedPage(page.Path, page.Label)).ToArray()), cancellationToken));
 
+    /// <summary>The pages in the bar at the bottom of a phone, on the site and in the app; empty for the usual ones.</summary>
+    [HttpGet("bar", Name = "getBar")]
+    public async Task<ActionResult<IReadOnlyList<string>>> Bar(ulong guildId, CancellationToken cancellationToken) =>
+        Answer(await sender.Send(new GetBarQuery(guildId, UserId), cancellationToken));
+
+    [HttpPut("bar", Name = "saveBar")]
+    public async Task<ActionResult<IReadOnlyList<string>>> SaveBar(ulong guildId, IReadOnlyList<string> pages, CancellationToken cancellationToken) =>
+        Answer(await sender.Send(new SaveBarCommand(guildId, UserId, pages), cancellationToken));
+
     [HttpGet("notices", Name = "getNotices")]
     public async Task<ActionResult<NoticeList>> Notices(ulong guildId, CancellationToken cancellationToken)
     {

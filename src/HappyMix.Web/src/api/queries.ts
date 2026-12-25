@@ -224,6 +224,11 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'navigation'],
       queryFn: async () => (await api.getNavigation({ path, throwOnError: true })).data,
     }),
+    bar: queryOptions({
+      queryKey: [...key, 'bar'],
+      queryFn: async () => (await api.getBar({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
     pins: queryOptions({
       queryKey: [...key, 'pins'],
       queryFn: async () => (await api.getPins({ path, throwOnError: true })).data,

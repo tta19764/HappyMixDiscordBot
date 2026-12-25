@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
-import { Button, Card, Skeleton, Spinner } from '@/components/ui';
+import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { addDays, noon } from '@/lib/format';
 import { renew } from '@/lib/renew';
@@ -12,6 +12,7 @@ import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { NavLink } from '@/shell/NavLink';
 import { areas } from '@/shell/nav';
+import { Coming, Scene } from '@/shell/Scene';
 import { useServer } from '@/shell/ServerContext';
 import { useCounts } from '@/shell/useCounts';
 
@@ -239,12 +240,15 @@ export function More({ label, children }: { label?: string; children: ReactNode 
 
 export function Empty({ title, body, children }: { title: string; body?: string; children?: ReactNode }) {
   return (
-    <Card className="space-y-3 p-5">
-      <div>
-        <h2 className="font-semibold">{title}</h2>
-        {body && <p className="mt-1 max-w-prose text-text-muted">{body}</p>}
+    <Card className="flex flex-wrap items-center gap-x-6 gap-y-4 p-5">
+      <Scene times={4} className="w-24 shrink-0" />
+      <div className="min-w-0 flex-1 basis-56 space-y-3">
+        <div>
+          <h2 className="font-semibold">{title}</h2>
+          {body && <p className="mt-1 max-w-prose text-text-muted">{body}</p>}
+        </div>
+        {children}
       </div>
-      {children}
     </Card>
   );
 }
@@ -271,14 +275,7 @@ export function Loaded<Data>({
         </Button>
       </Card>
     );
-  return (
-    <div role="status" aria-label={t('Loading')}>
-      <div className="relative">
-        <Skeleton className={skeleton} />
-        <Spinner className="late absolute inset-0 m-auto size-8 text-text-subtle" />
-      </div>
-    </div>
-  );
+  return <Coming skeleton={skeleton} />;
 }
 
 /** Sends one change, shows the server's reason when it refuses, and refreshes what it touched. */

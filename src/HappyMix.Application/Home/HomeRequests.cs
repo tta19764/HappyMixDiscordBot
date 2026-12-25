@@ -121,7 +121,7 @@ internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IC
     IQueryHandler<GetHomeYoursQuery, HomeYours>, IQueryHandler<GetHomeClipsQuery, IReadOnlyList<HomeClip>>
 {
     private const int EveningStart = 18, EveningEnd = 24, FreePeople = 5, Clips = 12;
-    private static readonly TimeSpan EpisodeAge = TimeSpan.FromDays(3), MatchLead = TimeSpan.FromDays(7), CatalogPatience = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan EpisodeAge = TimeSpan.FromDays(3), MatchLead = TimeSpan.FromDays(7), CatalogPatience = TimeSpan.FromSeconds(1.5);
 
     public async Task<Result<HomeHappening>> Handle(GetHomeHappeningQuery query, CancellationToken cancellationToken)
     {
@@ -319,28 +319,30 @@ internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IC
     {
         var now = clock.UtcNow;
         var links = await accountLinks.LoadAsync(actor.GuildId);
-        var found = new List<HomeEpisode>();
-        // The catalog answers from its cache most of the time; a slow answer never holds up the block.
+        // The catalog remembers what it was told; a slow answer never holds up the block, and is there the next time.
         using var patience = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         patience.CancelAfter(CatalogPatience);
+        var watching = new List<(GuildGroup Group, WatchItem Item)>();
         foreach (var group in (await groupStore.ListAsync(actor.GuildId)).Where(group => links.Includes(group.Members, actor.UserId)))
-        foreach (var item in (await watch.ListAsync(actor.GuildId, group.Id)).Where(item => item.Status == WatchStatus.Watching && item.Kind is "series" or "anime"))
+            watching.AddRange((await watch.ListAsync(actor.GuildId, group.Id)).Where(item => item.Status == WatchStatus.Watching && item.Kind is "series" or "anime")
+                .Select(item => (group, item)));
+        var found = (await Task.WhenAll(watching.Select(async pair =>
         {
+            var (group, item) = pair;
             if (item.Source is not { } source || item.ExternalId is not { } id)
-                continue;
+                return null;
             try
             {
                 var latest = (await catalog.EpisodesAsync(new MediaRef(source, id), now - EpisodeAge, now, patience.Token))
                     .Where(episode => episode.AirsAt <= now && (item.Kind == "anime" || episode.Season > item.Season
                         || (episode.Season == item.Season && episode.Number >= item.Episode))).MaxBy(episode => episode.AirsAt);
-                if (latest is not null)
-                    found.Add(new HomeEpisode(group.Id, group.Name, item.Title, latest.Season, latest.Number, latest.AirsAt, item.Season, item.Episode));
+                return latest is null ? null : new HomeEpisode(group.Id, group.Name, item.Title, latest.Season, latest.Number, latest.AirsAt, item.Season, item.Episode);
             }
             catch (Exception error) when (error is HttpRequestException || (error is OperationCanceledException && !cancellationToken.IsCancellationRequested))
             {
-                return found;
+                return null;
             }
-        }
+        }))).OfType<HomeEpisode>();
         return found.OrderByDescending(episode => episode.AirsAt).Take(4).ToArray();
     }
 

@@ -14,11 +14,11 @@ import {
 } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
-import { Button } from '@/components/ui';
+import { Button, LinkButton } from '@/components/ui';
 import { useText } from '@/lib/useText';
 import { Choice, Field, inputClass, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import type { Point } from './map';
+import { googleSearch, type Point } from './map';
 import { PlaceMap } from './PlaceMap';
 import { PlaceFields, VisitFields } from './parts';
 import { alreadyThere, goodVisit, nameFound, newVisit, placeParts, sentVisit, visitOf } from './rules';
@@ -113,6 +113,7 @@ export function EditPlace({
     done: 'Places_Saved',
     after: close,
   });
+  const inGoogle = googleSearch(text);
   const ready = Boolean(point && about.name.trim() && (place || goodVisit(visit)));
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -161,6 +162,16 @@ export function EditPlace({
             ))}
           </ul>
         )}
+        {found && found.length > 0 && <p className="text-small text-text-muted">{t('Places_OnlyHouse')}</p>}
+        <div>
+          {inGoogle && (
+            <LinkButton href={inGoogle} target="_blank" rel="noreferrer" className="w-full">
+              <Icon name="external" />
+              {t('Places_SearchGoogle')}
+            </LinkButton>
+          )}
+          <p className="mt-1 text-caption text-text-subtle">{t('Places_GoogleHint')}</p>
+        </div>
         <div>
           <Button busy={here.isPending} onClick={() => here.mutate()} className="w-full">
             <Icon name="pin" />

@@ -47,6 +47,15 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   await page.getByRole('combobox', { name: 'With these heroes' }).selectOption({ label: 'Faceless Void' });
   await expect(combos.first()).toContainText('Invoker');
   await expect(combos.first()).toContainText('Lane: won');
+  // Only those that win at least half of their games, until the others are asked for.
+  const rates = async () => {
+    const all = await combos.locator('b').allTextContents();
+    return all.map((rate) => Number.parseFloat(rate));
+  };
+  await expect.poll(async () => Math.min(...(await rates()))).toBeGreaterThanOrEqual(50);
+  await page.getByRole('checkbox', { name: 'Also show combos that win less than half' }).check();
+  await expect.poll(async () => Math.min(...(await rates()))).toBeLessThan(50);
+  await page.getByRole('checkbox', { name: 'Also show combos that win less than half' }).uncheck();
   expect(await fits(page)).toBe(true);
   await page.getByRole('button', { name: 'Remove Faceless Void' }).click();
 

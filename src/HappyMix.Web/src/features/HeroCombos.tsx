@@ -7,7 +7,7 @@ import { Card } from '@/components/ui';
 import { Pick } from '@/groups/MatchRow';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
+import { Check, Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import {
   type ComboFilter,
@@ -187,12 +187,19 @@ function Choices({
           </button>
         ))}
       </div>
-      <Segments
-        label={t('Meta_SortLabel')}
-        value={filter.sort}
-        options={sortsFor(filter.size).map((sort) => ({ value: sort, label: t(comboSorts[sort]) }))}
-        onChange={(sort) => onChange({ ...filter, sort })}
-      />
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Segments
+          label={t('Meta_SortLabel')}
+          value={filter.sort}
+          options={sortsFor(filter.size).map((sort) => ({ value: sort, label: t(comboSorts[sort]) }))}
+          onChange={(sort) => onChange({ ...filter, sort })}
+        />
+        <Check
+          label={t('Cb_Losing')}
+          checked={filter.losing}
+          onChange={(event) => onChange({ ...filter, losing: event.target.checked })}
+        />
+      </div>
     </Card>
   );
 }
@@ -237,7 +244,7 @@ function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; es
         </p>
         {combo.lane && (
           <p className="text-caption text-text-subtle">
-            {t('Cb_LaneResult', format.number(combo.lane.won), format.number(combo.lane.lost))}
+            {t('Cb_LaneResult', format.number(combo.lane.won, 0), format.number(combo.lane.lost, 0))}
           </p>
         )}
       </div>

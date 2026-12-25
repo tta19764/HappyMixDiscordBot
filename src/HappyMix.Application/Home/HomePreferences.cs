@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Domain.Abstractions;
@@ -42,12 +43,18 @@ public sealed record GetPinnedPagesQuery(ulong GuildId, ulong UserId) : IQuery<I
 
 public sealed record SavePinnedPagesCommand(ulong GuildId, ulong UserId, IReadOnlyList<PinnedPage> Pages) : ICommand<IReadOnlyList<PinnedPage>>;
 
-internal sealed class HomePreferenceHandlers(IDashboardPreferenceStore store) :
+/// <summary>The pages between Home and More in the bar at the bottom of a phone, as "groups" or "me/accounts"; empty for the usual ones.</summary>
+public sealed record GetBarQuery(ulong GuildId, ulong UserId) : IQuery<IReadOnlyList<string>>;
+
+public sealed record SaveBarCommand(ulong GuildId, ulong UserId, IReadOnlyList<string> Pages) : ICommand<IReadOnlyList<string>>;
+
+internal sealed partial class HomePreferenceHandlers(IDashboardPreferenceStore store) :
     IQueryHandler<GetHomeLayoutQuery, HomeLayout>, ICommandHandler<SaveHomeLayoutCommand, HomeLayout>,
-    IQueryHandler<GetPinnedPagesQuery, IReadOnlyList<PinnedPage>>, ICommandHandler<SavePinnedPagesCommand, IReadOnlyList<PinnedPage>>
+    IQueryHandler<GetPinnedPagesQuery, IReadOnlyList<PinnedPage>>, ICommandHandler<SavePinnedPagesCommand, IReadOnlyList<PinnedPage>>,
+    IQueryHandler<GetBarQuery, IReadOnlyList<string>>, ICommandHandler<SaveBarCommand, IReadOnlyList<string>>
 {
-    internal const string LayoutKey = "home-layout", PinsKey = "pins";
-    internal const int MaxPins = 8, MaxPath = 200, MaxLabel = 60;
+    internal const string LayoutKey = "home-layout", PinsKey = "pins", BarKey = "phone-bar";
+    internal const int MaxPins = 8, MaxBar = 4, MaxPath = 200, MaxLabel = 60;
 
     private sealed record SavedLayout(string[] Order, string[] Hidden, bool SlidersMove = true);
 
@@ -81,6 +88,21 @@ internal sealed class HomePreferenceHandlers(IDashboardPreferenceStore store) :
         await store.SaveAsync(command.GuildId, command.UserId, PinsKey, pages.Length == 0 ? null : JsonSerializer.Serialize(pages), cancellationToken);
         return Result.Success<IReadOnlyList<PinnedPage>>(pages);
     }
+
+    public async Task<Result<IReadOnlyList<string>>> Handle(GetBarQuery query, CancellationToken cancellationToken) =>
+        Result.Success<IReadOnlyList<string>>(Read<string[]>(await store.GetAsync(query.GuildId, query.UserId, BarKey, cancellationToken)) ?? []);
+
+    public async Task<Result<IReadOnlyList<string>>> Handle(SaveBarCommand command, CancellationToken cancellationToken)
+    {
+        var pages = command.Pages.Distinct().ToArray();
+        if (pages.Length > MaxBar || !pages.All(page => BarPage().IsMatch(page)))
+            return Result.Failure<IReadOnlyList<string>>(new ErrorDescriptor("Bar.Invalid", "Bar_Invalid"));
+        await store.SaveAsync(command.GuildId, command.UserId, BarKey, pages.Length == 0 ? null : JsonSerializer.Serialize(pages), cancellationToken);
+        return Result.Success<IReadOnlyList<string>>(pages);
+    }
+
+    [GeneratedRegex(@"^[a-z-]{1,30}(/[a-z-]{1,30})?\z")]
+    private static partial Regex BarPage();
 
     /// <summary>Only addresses on this site: a pin must never lead somewhere else.</summary>
     private static bool IsLocal(string path) => path.Length is > 1 and <= MaxPath && path[0] == '/' && path[1] is not ('/' or '\\') && !path.Any(char.IsControl);

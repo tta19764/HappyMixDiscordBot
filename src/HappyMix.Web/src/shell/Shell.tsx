@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from '@tanstack/react-router';
+import { Outlet, useLocation, useMatches } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLive } from '@/lib/live';
 import { useText } from '@/lib/useText';
@@ -9,6 +9,7 @@ import { mayOpen } from './nav';
 import { PhoneBar, PhoneTop } from './PhoneBars';
 import { useServer } from './ServerContext';
 import { Sidebar } from './Sidebar';
+import { useNextPages } from './useNextPages';
 
 const SearchDialog = lazy(() => import('./SearchDialog'));
 
@@ -17,10 +18,12 @@ export function Shell() {
   const t = useText();
   const { server, session } = useServer();
   const { pathname } = useLocation();
+  const page = useMatches({ select: (matches) => matches.at(-1)?.routeId });
   const [searching, setSearching] = useState(false);
   // Search loads the first time it is opened.
   const [searched, setSearched] = useState(false);
   useLive(server.id);
+  useNextPages();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -54,9 +57,12 @@ export function Shell() {
         <main
           id="page"
           tabIndex={-1}
-          className="page-in mx-auto max-w-7xl px-4 pt-2 pb-28 outline-none md:px-10 md:pt-8 md:pb-12"
+          className="mx-auto max-w-7xl px-4 pt-2 pb-28 outline-none md:px-10 md:pt-8 md:pb-12"
         >
-          {mayOpen(pathname, server.administrator, session.botOwner) ? <Outlet /> : <Refused />}
+          {/* Every page comes in anew; the tabs of one page don't. */}
+          <div key={page} className="page-enter">
+            {mayOpen(pathname, server.administrator, session.botOwner) ? <Outlet /> : <Refused />}
+          </div>
         </main>
       </div>
       <PhoneBar />

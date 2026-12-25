@@ -16,15 +16,16 @@ import {
   saveMyWeek,
 } from '@/api/generated';
 import { type Brush, dayEnd, freeByHour, paint, toTime } from '@/plan/spans';
-import { useChange } from '../../../src/changes';
-import { DayBar } from '../../../src/DayBar';
-import { noon } from '../../../src/format';
-import { DateField } from '../../../src/MonthGrid';
-import { TimeStepper, WeekdayPicker } from '../../../src/pickers';
-import { useServer, useText } from '../../../src/server';
-import type { TextKey } from '../../../src/text';
-import { useColors } from '../../../src/theme';
+import { useChange } from '../../src/changes';
+import { DayBar } from '../../src/DayBar';
+import { noon } from '../../src/format';
+import { DateField } from '../../src/MonthGrid';
+import { TimeStepper, WeekdayPicker } from '../../src/pickers';
+import { useServer, useText } from '../../src/server';
+import type { TextKey } from '../../src/text';
+import { useColors } from '../../src/theme';
 import {
+  BackButton,
   Button,
   Card,
   Empty,
@@ -38,8 +39,8 @@ import {
   Sheet,
   Toggle,
   Txt,
-} from '../../../src/ui';
-import { MemberVoice, VoiceHours, VoiceSuggestion } from '../../../src/Voice';
+} from '../../src/ui';
+import { MemberVoice, VoiceHours, VoiceSuggestion } from '../../src/Voice';
 
 const kinds = { free: 'Hours_Free', maybe: 'Hours_Maybe', doNotDisturb: 'Hours_Quiet' } as const satisfies Record<
   Brush,
@@ -62,6 +63,7 @@ export default function Hours() {
   const board = useQuery({ ...queries.board({}, date), enabled: view === 'everyone' });
   return (
     <Screen onRefresh={{ days, week, everyone: board }[view].refetch}>
+      <BackButton to="/more" />
       <Txt size="title">{t('Availability')}</Txt>
       <Segments
         value={view}

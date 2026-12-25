@@ -47,7 +47,7 @@ export default function EditCard({ open, onOpenChange }: { open: boolean; onOpen
     },
     done: 'Card_Saved',
     after: () => onOpenChange(false),
-    refresh: [['cards']],
+    refresh: [['cards'], ['members', 'all']],
     show: (_, set) => set(queries.card(session.userId), (card) => ({ ...card, mine: now })),
   });
   return (

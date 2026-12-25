@@ -6,9 +6,9 @@ import { useText } from '../../src/server';
 import { BackButton, Screen, Segments, Txt } from '../../src/ui';
 
 /** One's own accounts: in games, and other Discord ones. */
-export default function Accounts() {
+export default function Accounts({ first }: { first?: 'discord' }) {
   const t = useText();
-  const { tab: asked } = useLocalSearchParams<{ tab?: string }>();
+  const { tab: asked = first } = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<'games' | 'discord'>(asked === 'discord' ? 'discord' : 'games');
   return (
     <Screen>

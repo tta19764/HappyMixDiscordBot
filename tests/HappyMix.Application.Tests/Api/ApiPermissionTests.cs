@@ -16,7 +16,7 @@ public sealed class ApiPermissionTests
 {
     private static readonly string[] Reads =
     [
-        "", "people", "commands", "navigation", "pins", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
+        "", "people", "commands", "navigation", "pins", "bar", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
         "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/cs2/lineups",
@@ -56,6 +56,7 @@ public sealed class ApiPermissionTests
     private static readonly (HttpMethod Method, string Path, object? Body, bool AdminOnly)[] Writes =
     [
         (HttpMethod.Put, "pins", Array.Empty<object>(), false),
+        (HttpMethod.Put, "bar", Array.Empty<string>(), false),
         (HttpMethod.Post, "notices/read", null, false),
         (HttpMethod.Put, "me/birthday", new { month = 2, day = 30 }, false),
         (HttpMethod.Delete, "me/birthday", null, false),
@@ -392,6 +393,26 @@ public sealed class ApiPermissionTests
         Assert.Contains("/login?ReturnUrl=%2Fvotes%2F100", Location(await signedOut.GetAsync("/votes/100")), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("page.js", "gzip, deflate, br", "br", "file.br", "text/javascript")]
+    [InlineData("page.js", "gzip", "gzip", "file.gz", "text/javascript")]
+    [InlineData("page.js", "br;q=0, gzip", "gzip", "file.gz", "text/javascript")]
+    [InlineData("page.js", null, null, "file", "text/javascript")]
+    [InlineData("font.woff2", "br", null, "font", "font/woff2")]
+    public async Task ScriptsAreSentCompressed(string file, string? accepts, string? encoding, string body, string type)
+    {
+        await using var fixture = await ApiFixture.CreateAsync();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/app/assets/" + file);
+        if (accepts is not null)
+            request.Headers.Add("Accept-Encoding", accepts);
+        var answer = await (await fixture.SignInAsync(null)).SendAsync(request);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal(encoding, answer.Content.Headers.ContentEncoding.SingleOrDefault());
+        Assert.Equal(type, answer.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(body, await answer.Content.ReadAsStringAsync());
+        Assert.True(answer.Headers.CacheControl?.MaxAge > TimeSpan.FromDays(300));
+    }
+
     [Fact]
     public void ThePageGetsTheLanguageAndTheme()
     {
@@ -470,6 +491,22 @@ public sealed class ApiPermissionTests
         Assert.Equal(("clips", "server"), await ReadAsync(member));
         Assert.Equal(HttpStatusCode.UnprocessableEntity,
             (await SendAsync(member, HttpMethod.Put, "home/layout", new { order = List("yours:coins"), hidden = Array.Empty<string>() })).StatusCode);
+    }
+
+    [Fact]
+    public async Task TheBarOfAPhoneIsEachMembersOwn()
+    {
+        await using var fixture = await CreateAsync();
+        var (client, other) = (await fixture.SignInAsync(Member), await fixture.SignInAsync(Admin));
+        async Task<string[]> ReadAsync(HttpClient of) => (await of.GetFromJsonAsync<string[]>(Url("bar")))!;
+        Assert.Empty(await ReadAsync(client));
+        await SendAsync(client, HttpMethod.Put, "bar", List("me/accounts", "groups", "groups"));
+        Assert.Equal(["me/accounts", "groups"], await ReadAsync(client));
+        Assert.Empty(await ReadAsync(other));
+        foreach (var wrong in new[] { List("//evil.example"), List("a", "b", "c", "d", "e") })
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, (await SendAsync(client, HttpMethod.Put, "bar", wrong)).StatusCode);
+        await SendAsync(client, HttpMethod.Put, "bar", Array.Empty<string>());
+        Assert.Empty(await ReadAsync(client));
     }
 
     [Theory]

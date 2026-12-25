@@ -52,6 +52,8 @@ internal sealed class SqliteTestDatabase : IDisposable
             provider.Dispose();
         }
 
+        // Connections stay open for the next question; Windows deletes no file that is open.
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
         // Only this fixture's verified, unique temporary directory is ever removed.
         if (Directory.Exists(_directory))
         {

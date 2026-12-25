@@ -13,12 +13,11 @@ import { useText } from '@/lib/useText';
 import { Empty, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { BetSheet } from './BetSheet';
+import { type EsportsGame, esportsGames } from './games';
 import { Failure, SeriesCard, TeamLogo } from './parts';
 import { Stages, TeamStages } from './Stages';
 import { byDay, record, share } from './series';
 
-export const esportsGames = ['cs2', 'dota-2'] as const;
-export type EsportsGame = (typeof esportsGames)[number];
 const names: Record<EsportsGame, string> = { cs2: 'CS2', 'dota-2': 'Dota 2' };
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Es_Week'],

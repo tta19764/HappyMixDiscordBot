@@ -16,6 +16,13 @@ internal sealed class SqliteCardPictureStore(IDbContextFactory<HappyMixDbContext
         return found.Count == 0 ? null : DateTimeOffset.FromUnixTimeSeconds(found[0]);
     }
 
+    public async Task<IReadOnlyDictionary<ulong, DateTimeOffset>> StampsAsync(ulong guildId, CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return (await db.Database.SqlQuery<Stamp>($"SELECT UserId, UpdatedUtc FROM CardPictures WHERE GuildId = {Id(guildId)}").ToListAsync(cancellationToken))
+            .ToDictionary(row => ulong.Parse(row.UserId, CultureInfo.InvariantCulture), row => DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
+    }
+
     public async Task<GroupImage?> GetAsync(ulong guildId, ulong userId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
@@ -39,5 +46,6 @@ internal sealed class SqliteCardPictureStore(IDbContextFactory<HappyMixDbContext
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
 
+    private sealed record Stamp(string UserId, long UpdatedUtc);
     private sealed record Row(string ContentType, byte[] Data, long UpdatedUtc);
 }
