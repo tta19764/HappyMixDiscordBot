@@ -1,4 +1,4 @@
-import type { ComboSort, MetaRank } from '@/api/generated';
+import type { ComboLane, ComboSort, MetaRank } from '@/api/generated';
 import type { TextKey } from '@/lib/textKey';
 import { metaPositions } from './names';
 
@@ -11,9 +11,12 @@ export interface ComboFilter {
   sort: ComboSort;
   /** Also combos that win less than half of their games. */
   losing: boolean;
+  /** How many games every pair needs together; without it the server asks for as many as still leave a list. */
+  games?: number;
 }
 
 export const comboSizes = [2, 3, 4, 5];
+export const comboGames = [100, 250, 500, 1000, 2000, 5000];
 export const comboPositions = [1, 2, 3, 4, 5];
 export const positionName = (position: number): TextKey => metaPositions[position] ?? 'Meta_Pos_0';
 export const firstCombos: ComboFilter = {
@@ -43,6 +46,13 @@ export const comboSorts: Record<ComboSort, TextKey> = {
 /** Only two heroes have a lane of their own. */
 export const sortsFor = (size: number): ComboSort[] =>
   size === 2 ? ['strength', 'synergy', 'lane'] : ['strength', 'synergy'];
+
+/** How a lane usually ends: its text, and the percent won, even and lost. */
+export function laneResult({ won, lost }: ComboLane): [TextKey, number, number, number] {
+  const [wins, losses] = [Math.round(won), Math.round(lost)];
+  const key = won - lost >= 5 ? 'Cb_LaneGood' : lost - won >= 5 ? 'Cb_LaneBad' : 'Cb_LaneEven';
+  return [key, wins, Math.max(0, 100 - wins - losses), losses];
+}
 
 /** The lane whose positions are chosen, if it is one of the list. */
 export const laneOf = (roles: number[]) =>

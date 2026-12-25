@@ -3833,13 +3833,18 @@
   <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункту від гри разом</value></data>
   <data name="App_Cb_Games" xml:space="preserve"><value>Ігор разом: {0}</value></data>
   <data name="App_Cb_LeastGames" xml:space="preserve"><value>у кожної пари від {0} ігор</value></data>
-  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Лінія: виграно {0}%, програно {1}%</value></data>
+  <data name="App_Cb_LaneGood" xml:space="preserve"><value>Лінію частіше виграють: виграно {0}%, рівно {1}%, програно {2}%</value></data>
+  <data name="App_Cb_LaneEven" xml:space="preserve"><value>Рівна лінія: виграно {0}%, рівно {1}%, програно {2}%</value></data>
+  <data name="App_Cb_LaneBad" xml:space="preserve"><value>Лінію частіше програють: виграно {0}%, рівно {1}%, програно {2}%</value></data>
+  <data name="App_Cb_MinGames" xml:space="preserve"><value>Щонайменше ігор разом</value></data>
+  <data name="App_Cb_MinGamesAuto" xml:space="preserve"><value>Автоматично: {0}</value></data>
+  <data name="App_Cb_ExplainLane" xml:space="preserve"><value>Лінія – це лише початок гри: хто був попереду, коли вона закінчилася. Рахуються ігри, де двоє стояли на одній лінії, і показується це від 200 таких ігор. Пара, яка програє лінію, але виграє багато ігор, набирає силу пізніше; для ранньої переваги беріть ту, що виграє лінію.</value></data>
   <data name="App_Cb_None" xml:space="preserve"><value>Немає відповідних комбінацій</value></data>
-  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Виберіть менше позицій чи інших героїв або покажіть і ті, що виграють менше половини ігор. Двом героям потрібно щонайменше 100 ігор разом.</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Виберіть менше позицій, інших героїв чи менше ігор разом або покажіть і ті, що виграють менше половини ігор.</value></data>
   <data name="App_Cb_Unavailable" xml:space="preserve"><value>Комбінації зараз недоступні</value></data>
   <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>Для них боту потрібен ключ STRATZ. Його може додати власник бота.</value></data>
   <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>Як знаходяться комбінації</value></data>
-  <data name="App_Cb_Explain1" xml:space="preserve"><value>Двох героїв пораховано за справжніми іграми: як часто вони перемагали в одній команді та як минула їхня спільна лінія. Пари з малою кількістю ігор наближено до того, що герої виграють і без цього, тож щаслива пара не буде першою.</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Двох героїв пораховано за справжніми іграми: як часто вони перемагали в одній команді. Для списку потрібно 1000 ігор разом, а де стільки майже ніхто не має – менше; кількість можна вибрати. Пари з малою кількістю ігор ще й наближено до того, що герої виграють і без цього, тож щаслива пара не буде першою.</value></data>
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Троє й більше героїв рідко трапляються в одній команді, тому їхні перемоги оцінено: як часто виграє кожен герой і що додає кожна пара серед них. Це для порівняння комбінацій, а не обіцянка.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>«Краще разом» показує героїв, які разом виграють більше, ніж окремо, навіть якщо вони не найсильніші. Герой підходить на позицію, якщо грає там щонайменше десяту частину ігор, і двоє не займають одну.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Дані: STRATZ, останні один-два повні тижні поточного патчу, оновлюються раз на день. Серед них є й нерейтингові ігри.</value></data>

@@ -11,6 +11,7 @@ import { Check, Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts'
 import { useServer } from '@/shell/ServerContext';
 import {
   type ComboFilter,
+  comboGames,
   comboLaneKeys,
   comboLanes,
   comboPositions,
@@ -18,6 +19,7 @@ import {
   comboSorts,
   firstCombos,
   laneOf,
+  laneResult,
   positionName,
   resized,
   sortsFor,
@@ -87,7 +89,7 @@ function Combos({
       )}
       <Fold title={t('Cb_ExplainTitle')}>
         <div className="max-w-prose space-y-3 text-text-muted">
-          {(['Cb_Explain1', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
+          {(['Cb_Explain1', 'Cb_ExplainLane', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
             <p key={key}>{t(key)}</p>
           ))}
         </div>
@@ -106,6 +108,7 @@ function Choices({
   onChange: (filter: ComboFilter) => void;
 }) {
   const t = useText();
+  const { format } = useServer();
   const chosen = filter.heroes.flatMap((id) => page.heroes.find((hero) => hero.id === id) ?? []);
   return (
     <Card className="space-y-4 p-4">
@@ -135,6 +138,20 @@ function Choices({
             {(Object.keys(metaRanks) as MetaRank[]).map((rank) => (
               <option key={rank} value={rank}>
                 {t(metaRanks[rank])}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={t('Cb_MinGames')} className="max-sm:w-full">
+          <select
+            value={filter.games ?? ''}
+            onChange={(event) => onChange({ ...filter, games: Number(event.target.value) || undefined })}
+            className={inputClass}
+          >
+            <option value="">{t('Cb_MinGamesAuto', format.number(page.leastGames))}</option>
+            {comboGames.map((games) => (
+              <option key={games} value={games}>
+                {format.number(games)}
               </option>
             ))}
           </select>
@@ -242,11 +259,7 @@ function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; es
         <p className="text-caption text-text-subtle">
           {t(estimated ? 'Cb_LeastGames' : 'Cb_Games', format.number(combo.games))}
         </p>
-        {combo.lane && (
-          <p className="text-caption text-text-subtle">
-            {t('Cb_LaneResult', format.number(combo.lane.won, 0), format.number(combo.lane.lost, 0))}
-          </p>
-        )}
+        {combo.lane && <p className="text-caption text-text-subtle">{t(...laneResult(combo.lane))}</p>}
       </div>
     </li>
   );

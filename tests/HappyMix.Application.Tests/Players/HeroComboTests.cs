@@ -20,13 +20,14 @@ public sealed class HeroComboTests
     }
 
     private static ComboFilter Filter(int size, int[]? roles = null, int[]? heroes = null, ComboSort sort = ComboSort.Strength) => new(size, roles ?? [], heroes ?? [], MetaRank.All, sort);
+    private static IReadOnlyList<HeroCombo> Find(HeroPairs pairs, ComboFilter filter) => HeroCombos.Find(pairs, filter).Combos;
     private static int[] Ids(HeroCombo combo) => combo.Heroes.Select(hero => hero.Hero.HeroId).ToArray();
 
     [Fact]
     public void AProvenPairIsAboveALuckyOne()
     {
         // 1 + 17 won 70 of 110 games, 1 + 18 won 57% of 8,000.
-        var found = HeroCombos.Find(Pairs((1, 17, 110, 70), (1, 18, 8000, 4560)), Filter(2));
+        var found = Find(Pairs((1, 17, 110, 70), (1, 18, 8000, 4560)), Filter(2));
         Assert.Equal([1, 18], Ids(found[0]));
         Assert.Equal((57, 8000), (found[0].WinRate, found[0].Games));
         Assert.InRange(found[0].Synergy, 3, 7);
@@ -36,23 +37,23 @@ public sealed class HeroComboTests
     [Fact]
     public void RolesAreFilledByHeroesWhoPlayThem()
     {
-        var found = HeroCombos.Find(Pairs(), Filter(2, roles: [3, 4]));
+        var found = Find(Pairs(), Filter(2, roles: [3, 4]));
         Assert.Equal(16, found.Count);
         Assert.All(found, combo => Assert.Equal([3, 4], combo.Heroes.Select(hero => hero.Position)));
         // Two carries don't fit one team, and three heroes cover the wanted roles whoever the third is.
-        Assert.DoesNotContain(HeroCombos.Find(Pairs((1, 2, 5000, 4000)), Filter(2)), combo => Ids(combo) is [1, 2]);
-        Assert.All(HeroCombos.Find(Pairs(), Filter(3, roles: [1, 5])), combo => Assert.Equal((1, 5), (combo.Heroes[0].Position, combo.Heroes[^1].Position)));
+        Assert.DoesNotContain(Find(Pairs((1, 2, 5000, 4000)), Filter(2)), combo => Ids(combo) is [1, 2]);
+        Assert.All(Find(Pairs(), Filter(3, roles: [1, 5])), combo => Assert.Equal((1, 5), (combo.Heroes[0].Position, combo.Heroes[^1].Position)));
     }
 
     [Fact]
     public void BiggerCombosAreMadeOfStrongPairs()
     {
         var pairs = Pairs((1, 5, 9000, 5130), (1, 9, 9000, 5130), (5, 9, 9000, 5130));
-        var three = HeroCombos.Find(pairs, Filter(3));
+        var three = Find(pairs, Filter(3));
         Assert.Equal([1, 5, 9], Ids(three[0]));
         Assert.InRange(three[0].WinRate, 57, 70);
         Assert.Null(three[0].Pair);
-        var five = HeroCombos.Find(pairs, Filter(5));
+        var five = Find(pairs, Filter(5));
         Assert.Equal([1, 2, 3, 4, 5], five[0].Heroes.Select(hero => hero.Position));
         Assert.Subset(Ids(five[0]).ToHashSet(), new HashSet<int> { 1, 5, 9 });
         // The list isn't one combo with another last hero each time.
@@ -62,26 +63,46 @@ public sealed class HeroComboTests
     [Fact]
     public void ChosenHeroesAreInEveryCombo()
     {
-        Assert.All(HeroCombos.Find(Pairs(), Filter(4, heroes: [7, 20])), combo => Assert.Subset(Ids(combo).ToHashSet(), new HashSet<int> { 7, 20 }));
+        Assert.All(Find(Pairs(), Filter(4, heroes: [7, 20])), combo => Assert.Subset(Ids(combo).ToHashSet(), new HashSet<int> { 7, 20 }));
         // One position for both, a hero nobody knows, and heroes who never met.
-        Assert.Empty(HeroCombos.Find(Pairs(), Filter(3, heroes: [1, 2])));
-        Assert.Empty(HeroCombos.Find(Pairs(), Filter(2, heroes: [999])));
-        Assert.Empty(HeroCombos.Find(Pairs((1, 5, 20, 20)), Filter(2, heroes: [1, 5])));
+        Assert.Empty(Find(Pairs(), Filter(3, heroes: [1, 2])));
+        Assert.Empty(Find(Pairs(), Filter(2, heroes: [999])));
+        Assert.Empty(Find(Pairs((1, 5, 20, 20)), Filter(2, heroes: [1, 5])));
     }
 
     [Fact]
     public void CombosThatLoseAreLeftOutUnlessAskedFor()
     {
         var pairs = Pairs((1, 17, 5000, 2400), (9, 13, 5000, 2600));
-        Assert.All(HeroCombos.Find(pairs, Filter(2, sort: ComboSort.Lane)), combo => Assert.Equal([9, 13], Ids(combo)));
-        Assert.Equal(2, HeroCombos.Find(pairs, Filter(2, sort: ComboSort.Lane) with { Losing = true }).Count);
-        Assert.Empty(HeroCombos.Find(pairs, Filter(2, heroes: [1, 17])));
+        Assert.All(Find(pairs, Filter(2, sort: ComboSort.Lane)), combo => Assert.Equal([9, 13], Ids(combo)));
+        Assert.Equal(2, Find(pairs, Filter(2, sort: ComboSort.Lane) with { Losing = true }).Count);
+        Assert.Empty(Find(pairs, Filter(2, heroes: [1, 17])));
+    }
+
+    [Fact]
+    public void CombosNeedManyGamesUnlessTooFewHaveThem()
+    {
+        // The strongest pair has 700 games together, the others 5,000.
+        var pairs = Pairs((1, 17, 700, 500));
+        var (found, games) = HeroCombos.Find(pairs, Filter(2));
+        Assert.Equal(1000, games);
+        Assert.DoesNotContain(found, combo => Ids(combo) is [1, 17]);
+        // Asked for by number, or when only these two are wanted.
+        (found, games) = HeroCombos.Find(pairs, Filter(2) with { Games = 500 });
+        Assert.Equal((500, 700), (games, found[0].Games));
+        Assert.Single(HeroCombos.Find(pairs, Filter(2, heroes: [1, 17])).Combos);
+        // A rank where everyone has few games still has a list, with as many as it can ask for.
+        var few = pairs with { Pairs = pairs.Pairs.Select(pair => pair with { Games = 300, Wins = 160 }).ToArray() };
+        (found, games) = HeroCombos.Find(few, Filter(3));
+        Assert.Equal(250, games);
+        Assert.NotEmpty(found);
+        Assert.Empty(HeroCombos.Find(few, Filter(2) with { Games = 1000 }).Combos);
     }
 
     [Fact]
     public void LanesOrderOnlyPairsThatShareOne()
     {
-        var found = HeroCombos.Find(Pairs((1, 17, 5000, 2500), (9, 13, 5000, 2500)), Filter(2, sort: ComboSort.Lane));
+        var found = Find(Pairs((1, 17, 5000, 2500), (9, 13, 5000, 2500)), Filter(2, sort: ComboSort.Lane));
         Assert.Equal(2, found.Count);
         Assert.All(found, combo => Assert.Equal(1000, combo.Pair!.Lanes));
     }

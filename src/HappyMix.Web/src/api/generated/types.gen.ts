@@ -1003,6 +1003,7 @@ export type HeroCombosPage = {
     matches: number;
     heroes: Array<ComboHeroChoice>;
     combos: Array<ComboRow>;
+    leastGames: number;
     failed: boolean;
     reason: null | string;
 };
@@ -7354,6 +7355,7 @@ export type GetHeroCombosData = {
         rank?: MetaRank;
         sort?: ComboSort;
         losing?: boolean;
+        games?: number;
     };
     url: '/api/v1/servers/{guildId}/games/dota2/combos';
 };

@@ -4,6 +4,13 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.10 hero combos with enough games
+
+- Hero combos ask for 1,000 games of every pair. When fewer than 10 combos have that many (high ranks, chosen heroes), they ask for 500, 250 and then 100. "At least this many games together" sets the number (`games=`), and the answer says which one was used (`leastGames`).
+- Lane results need 200 shared lanes instead of 50. They say whether the lane is usually won, even or usually lost (5 percent points apart), with all three parts, and the explanation has a paragraph about them.
+- The browser test that moves a profile picture waits until the picture has loaded. It had stopped the first release run of v0.3.9.
+- No migrations and no new settings.
+
 ## v0.3.9 backgrounds of members, winning combos and places from Google Maps
 
 - The bar at the bottom of a phone, on the site and in the app, has Home, Games, Esports, Groups, Profile and More. Each member puts four pages of the menu in it under More → Bottom bar (`GET/PUT /api/v1/servers/{id}/bar`, one choice for both); the other pages are under More. Events, votes and free hours moved there by default.

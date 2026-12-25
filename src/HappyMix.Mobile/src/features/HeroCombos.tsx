@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import type { ComboHeroChoice, ComboRow, HeroCombosPage, MetaRank } from '@/api/generated';
 import {
   type ComboFilter,
+  comboGames,
   comboLaneKeys,
   comboLanes,
   comboPositions,
@@ -11,6 +12,7 @@ import {
   comboSorts,
   firstCombos,
   laneOf,
+  laneResult,
   positionName,
   resized,
   sortsFor,
@@ -81,7 +83,7 @@ function Combos({ page, filter, onChange }: Props) {
         </Txt>
       )}
       <Fold title={t('Cb_ExplainTitle')}>
-        {(['Cb_Explain1', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
+        {(['Cb_Explain1', 'Cb_ExplainLane', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
           <Txt key={key} tone="muted">
             {t(key)}
           </Txt>
@@ -93,6 +95,7 @@ function Combos({ page, filter, onChange }: Props) {
 
 function Choices({ page, filter, onChange }: Props) {
   const t = useText();
+  const { format } = useServer();
   const [open, setOpen] = useState<'positions' | 'heroes'>();
   const names = filter.heroes.flatMap((id) => page.heroes.find((hero) => hero.id === id)?.name ?? []);
   return (
@@ -128,6 +131,15 @@ function Choices({ page, filter, onChange }: Props) {
           value={filter.rank}
           onChange={(rank) => onChange({ ...filter, rank })}
           options={(Object.keys(metaRanks) as MetaRank[]).map((value) => ({ value, label: t(metaRanks[value]) }))}
+        />
+        <Select
+          label={t('Cb_MinGames')}
+          value={String(filter.games ?? '')}
+          onChange={(games) => onChange({ ...filter, games: Number(games) || undefined })}
+          options={[
+            { value: '', label: t('Cb_MinGamesAuto', format.number(page.leastGames)) },
+            ...comboGames.map((games) => ({ value: String(games), label: format.number(games) })),
+          ]}
         />
       </View>
       <Segments
@@ -219,7 +231,7 @@ function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; es
           {[
             t('Cb_Synergy', `${combo.synergy > 0 ? '+' : ''}${format.number(combo.synergy, 1)}`),
             t(estimated ? 'Cb_LeastGames' : 'Cb_Games', format.number(combo.games)),
-            combo.lane && t('Cb_LaneResult', format.number(combo.lane.won, 0), format.number(combo.lane.lost, 0)),
+            combo.lane && t(...laneResult(combo.lane)),
           ]
             .filter(Boolean)
             .join(' · ')}

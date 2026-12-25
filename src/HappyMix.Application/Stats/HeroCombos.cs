@@ -7,8 +7,9 @@ namespace HappyMix.Application.Stats;
 /// <param name="Roles">Positions 1 to 5 that the combo has to fill; the other heroes take any.</param>
 /// <param name="Heroes">Heroes that have to be in it.</param>
 /// <param name="Losing">Also combos that win less than half of their games.</param>
+/// <param name="Games">How many games every pair needs together; null asks for as many as still leave a list.</param>
 public sealed record ComboFilter(int Size, IReadOnlyCollection<int> Roles, IReadOnlyCollection<int> Heroes, MetaRank Rank = MetaRank.All, ComboSort Sort = ComboSort.Strength,
-    bool Losing = false);
+    bool Losing = false, int? Games = null);
 
 /// <param name="Position">Where the hero plays in this combo, 1 to 5.</param>
 public sealed record ComboHero(PairHero Hero, int Position);
@@ -29,7 +30,11 @@ public static class HeroCombos
     /// <summary>Two heroes with fewer games together aren't called a combo.</summary>
     public const int LeastGames = 100;
     /// <summary>Two heroes with fewer lanes together have no lane numbers.</summary>
-    public const int LeastLanes = 50;
+    public const int LeastLanes = 200;
+    /// <summary>How many games are asked for, most first. Over 1,000 games luck moves a win rate by 3 points at most, over 200 by 7.</summary>
+    private static readonly int[] Steps = [1000, 500, 250, LeastGames];
+    /// <summary>A shorter list asks for fewer games.</summary>
+    private const int Enough = 10;
     /// <summary>A hero fits a position with at least this share of their games.</summary>
     private const double LeastShare = 0.1;
     /// <summary>
@@ -40,7 +45,19 @@ public static class HeroCombos
     /// <summary>The most promising combos of each size that the next hero is added to.</summary>
     private const int Kept = 3000;
 
-    public static IReadOnlyList<HeroCombo> Find(HeroPairs source, ComboFilter filter)
+    /// <summary>The combos, and how many games every pair in them has at least.</summary>
+    public static (IReadOnlyList<HeroCombo> Combos, int Games) Find(HeroPairs source, ComboFilter filter)
+    {
+        if (filter.Games is { } wanted)
+            return (Find(source, filter, Math.Max(wanted, LeastGames)), Math.Max(wanted, LeastGames));
+        // Few games are played on some ranks, and with some heroes.
+        foreach (int games in Steps)
+            if (Find(source, filter, games) is var found && (found.Length >= Enough || games == LeastGames))
+                return (found, games);
+        return ([], LeastGames);
+    }
+
+    private static HeroCombo[] Find(HeroPairs source, ComboFilter filter, int leastGames)
     {
         var heroes = source.Heroes.ToArray();
         int count = heroes.Length;
@@ -107,7 +124,7 @@ public static class HeroCombos
             double extra = draft.Together;
             foreach (int other in draft.Heroes)
             {
-                if (pairs[hero, other] is not { } pair || pair.Games < LeastGames)
+                if (pairs[hero, other] is not { } pair || pair.Games < leastGames)
                     return null;
                 extra += added[hero, other];
             }

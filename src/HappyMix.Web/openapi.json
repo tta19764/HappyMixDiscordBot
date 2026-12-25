@@ -7483,6 +7483,16 @@
               "type": "boolean",
               "default": false
             }
+          },
+          {
+            "name": "games",
+            "in": "query",
+            "schema": {
+              "maximum": 100000,
+              "minimum": 100,
+              "type": "integer",
+              "format": "int32"
+            }
           }
         ],
         "responses": {
@@ -24801,6 +24811,7 @@
           "matches",
           "heroes",
           "combos",
+          "leastGames",
           "failed",
           "reason"
         ],
@@ -24841,6 +24852,10 @@
             "items": {
               "$ref": "#/components/schemas/ComboRow"
             }
+          },
+          "leastGames": {
+            "type": "integer",
+            "format": "int32"
           },
           "failed": {
             "type": "boolean"

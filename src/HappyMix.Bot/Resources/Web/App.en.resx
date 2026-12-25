@@ -3833,13 +3833,18 @@
   <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} points from playing together</value></data>
   <data name="App_Cb_Games" xml:space="preserve"><value>{0} games together</value></data>
   <data name="App_Cb_LeastGames" xml:space="preserve"><value>every pair has {0} games or more</value></data>
-  <data name="App_Cb_LaneResult" xml:space="preserve"><value>Lane: won {0}%, lost {1}%</value></data>
+  <data name="App_Cb_LaneGood" xml:space="preserve"><value>Lane usually won: {0}% won, {1}% even, {2}% lost</value></data>
+  <data name="App_Cb_LaneEven" xml:space="preserve"><value>Even lane: {0}% won, {1}% even, {2}% lost</value></data>
+  <data name="App_Cb_LaneBad" xml:space="preserve"><value>Lane usually lost: {0}% won, {1}% even, {2}% lost</value></data>
+  <data name="App_Cb_MinGames" xml:space="preserve"><value>At least this many games together</value></data>
+  <data name="App_Cb_MinGamesAuto" xml:space="preserve"><value>Automatic: {0}</value></data>
+  <data name="App_Cb_ExplainLane" xml:space="preserve"><value>The lane is only the start of the game: which side was ahead when it ended. It counts the games where the two stood on the same lane, and shows from 200 of them. A pair that loses its lane but wins many games gets strong later; pick one that wins its lane for an early lead.</value></data>
   <data name="App_Cb_None" xml:space="preserve"><value>No combos fit</value></data>
-  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Choose fewer positions or other heroes, or show those that win less than half too. Two heroes need at least 100 games together.</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Choose fewer positions, other heroes or fewer games together, or show those that win less than half too.</value></data>
   <data name="App_Cb_Unavailable" xml:space="preserve"><value>Combos aren't available right now</value></data>
   <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>The bot needs a STRATZ key for them. Its owner can add one.</value></data>
   <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>How combos are found</value></data>
-  <data name="App_Cb_Explain1" xml:space="preserve"><value>Two heroes are counted from real games: how often they won on one team, and how their lane went when they shared it. Pairs with few games are drawn towards what the two heroes win anyway, so a lucky pair doesn't lead.</value></data>
+  <data name="App_Cb_Explain1" xml:space="preserve"><value>Two heroes are counted from real games: how often they won on one team. The list asks for 1,000 games together, and for fewer where hardly any pair has that many; you can choose the number. Pairs with few games are also drawn towards what the two heroes win anyway, so a lucky pair doesn't lead.</value></data>
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
