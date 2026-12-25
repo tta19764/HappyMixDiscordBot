@@ -42,19 +42,20 @@ public sealed record GhostEntry(Ghost Ghost, IReadOnlyList<EvidenceSets> Shown);
 /// <param name="Sets">Every set the contract can show for the ghost.</param>
 public sealed record EvidenceSets(int Count, bool Forced, IReadOnlyList<IReadOnlyList<string>> Sets);
 
-public sealed record MapPicture(string Label, string? Detail, string Small, string Large);
-
 /// <param name="Item">mirror, musicbox, ouija, circle, tarot, voodoo or monkeypaw.</param>
-public sealed record CursedPlace(string Item, string Place, MapPicture? Picture);
+/// <param name="Picture">Always empty; see <see cref="MapEntry"/>.</param>
+public sealed record CursedPlace(string Item, string Place, string? Picture);
 
-/// <param name="HidingOpen">Open hiding spots on Amateur, Intermediate, Professional, Nightmare and Insanity; empty when unknown.</param>
-/// <param name="CursedPicture">One picture with all cursed possessions, for maps without a picture of each.</param>
-public sealed record MapEntry(string Id, string Name, string Size, int Floors, int Rooms, string? FuseBox, IReadOnlyList<string> Tips, string Source, MapPicture? Plan, IReadOnlyList<string> HidingRooms,
-    IReadOnlyList<int> HidingOpen, IReadOnlyList<MapPicture> Hiding, IReadOnlyList<CursedPlace> Cursed, MapPicture? CursedPicture);
+/// <summary>
+/// The short facts of a map as apps installed before v0.3.11 read them; newer ones ask for the maps on their own. The
+/// pictures stay empty: the wiki's image server doesn't let other pages show them.
+/// </summary>
+public sealed record MapEntry(string Id, string Name, string Size, int Floors, int Rooms, string? FuseBox, IReadOnlyList<string> Tips, string Source, string? Plan, IReadOnlyList<string> HidingRooms,
+    IReadOnlyList<int> HidingOpen, IReadOnlyList<string> Hiding, IReadOnlyList<CursedPlace> Cursed, string? CursedPicture);
 
 public sealed record PhasmoDifficulty(string Id, int Evidence);
 
-public sealed record PhasmophobiaGuide(IReadOnlyList<string> Evidence, IReadOnlyList<PhasmoDifficulty> Difficulties, IReadOnlyList<GhostEntry> Ghosts, IReadOnlyList<MapEntry> Maps);
+public sealed record PhasmophobiaGuide(IReadOnlyList<string> Evidence, IReadOnlyList<PhasmoDifficulty> Difficulties, IReadOnlyList<GhostEntry> Ghosts, IReadOnlyList<Sighting> Sightings, IReadOnlyList<MapEntry> Maps);
 
 /// <summary>Whether the built-in Phasmophobia data was looked at after the newest patch.</summary>
 public sealed record PhasmoData(GamePatch? Patch, IReadOnlyList<DataCheckStatus> Checks);
@@ -143,7 +144,11 @@ public sealed class GameFeaturesController(ISender sender, IDashboardDiscord dis
     [HttpGet("phasmophobia", Name = "getPhasmophobia")]
     public ActionResult<PhasmophobiaGuide> Phasmophobia(ulong guildId) => Ok(new PhasmophobiaGuide(GhostDatabase.EvidenceTypes.Select(type => type.Id).ToArray(),
         GhostDatabase.Difficulties.Select(item => new PhasmoDifficulty(item.Id, item.EvidenceCount)).ToArray(),
-        GhostDatabase.For(CultureInfo.CurrentUICulture).Select(ghost => new GhostEntry(ghost, Shown(ghost))).ToArray(), MapDatabase.For(CultureInfo.CurrentUICulture).Select(Entry).ToArray()));
+        GhostDatabase.For(CultureInfo.CurrentUICulture).Select(ghost => new GhostEntry(ghost, Shown(ghost))).ToArray(), Sightings.All, MapDatabase.For(CultureInfo.CurrentUICulture).Select(Entry).ToArray()));
+
+    /// <summary>Every map with our own plans of its floors, where things are and how many hiding spots each difficulty leaves.</summary>
+    [HttpGet("phasmophobia/maps", Name = "getPhasmoMaps")]
+    public ActionResult<IReadOnlyList<PhasmoMap>> Maps(ulong guildId) => Ok(MapDatabase.For(CultureInfo.CurrentUICulture));
 
     [HttpGet("phasmophobia/data", Name = "getPhasmoData")]
     [ServerMember(Administrator = true)]
@@ -158,12 +163,8 @@ public sealed class GameFeaturesController(ISender sender, IDashboardDiscord dis
         select new EvidenceSets(count, forced, EvidenceFinder.ShownSets(ghost, new FinderInput(new Dictionary<string, EvidenceMark>(), count, forced))
             .Select(set => (IReadOnlyList<string>)set.Order(StringComparer.Ordinal).ToArray()).ToArray())).ToArray();
 
-    private static MapEntry Entry(PhasmoMap map) => new(map.Id, map.Name, map.Size, map.Floors, map.Rooms, map.FuseBox, map.Tips, map.Source, map.PlanImage is { } plan ? Picture(plan, map.Name, null, 900) : null,
-        map.HidingSpots, map.HidingCounts is { Count: 4 } counts ? [.. counts, 0] : [], map.HidingPictures.Select(spot => Picture(spot.Image, spot.Room, null)).ToArray(),
-        map.Cursed.OrderBy(spot => MapDatabase.CursedItems.ToList().IndexOf(spot.Item)).Select(spot => new CursedPlace(spot.Item, spot.Place, spot.Image is { } image ? Picture(image, spot.Item, spot.Place) : null)).ToArray(),
-        map.CursedImage is { } all ? Picture(all, map.Name, null, 900) : null);
-
-    private static MapPicture Picture(string path, string label, string? detail, int width = 480) => new(label, detail, MapDatabase.ImageUrl(path, width), MapDatabase.ImageUrl(path, 1600));
+    private static MapEntry Entry(PhasmoMap map) => new(map.Id, map.Name, map.Full.Size, map.Full.Floors, map.Full.RoomCount, string.Join(", ", map.Full.FuseBoxes.Select(spot => spot.Room).Distinct()), map.Tips,
+        map.Source, null, map.Full.Hiding, [.. map.Full.HidingOpen.Select(players => players[0]), 0], [], map.Full.Cursed.Select(spot => new CursedPlace(spot.Item, spot.Place, null)).ToArray(), null);
 
     private Task<Result<DotaMetaSettings>> SaveAsync(ulong guildId, MetaPosts input, CancellationToken cancellationToken) => sender.Send(new SaveDotaMetaCommand(guildId, input.Schedule, input.ChannelId, input.Day, input.Hour,
         input.Count, input.Rank, input.Patch, input.Sort, input.MinPickRate), cancellationToken);

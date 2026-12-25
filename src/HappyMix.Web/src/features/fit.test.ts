@@ -46,6 +46,14 @@ test('missing evidence rules a ghost out only when it would have to show it', ()
   expect(judge(spirit, { emf: 'found', writing: 'found' }, one).reason).toEqual({ why: 'count' });
 });
 
+test('something a ghost never does rules it out, after the evidence', () => {
+  const seen = [{ id: 'moved', rulesOut: ['goryo'] }];
+  expect(judge(goryo, {}, all, seen)).toMatchObject({ possible: false, reason: { why: 'seen', sighting: 'moved' } });
+  expect(judge(goryo, { writing: 'found' }, all, seen).reason?.why).toBe('lacks');
+  expect(judge(spirit, {}, all, seen).possible).toBe(true);
+  expect(impossible([spirit, goryo], ['dots'], {}, all, seen)).toEqual(['dots']);
+});
+
 test('evidence no possible ghost has is known to be useless', () => {
   expect(impossible([spirit, goryo], ['emf', 'dots', 'uv', 'orb', 'writing'], { emf: 'found' }, all)).toEqual(['orb']);
   expect(impossible([spirit, goryo], ['dots', 'writing'], { spiritbox: 'found' }, all)).toEqual(['dots']);

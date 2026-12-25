@@ -553,6 +553,11 @@ export const serverQueries = (guildId: string) => {
       // Built into the bot.
       staleTime: Number.POSITIVE_INFINITY,
     }),
+    phasmoMaps: queryOptions({
+      queryKey: [...key, 'phasmophobia-maps'],
+      queryFn: async () => (await api.getPhasmoMaps({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
     phasmoData: queryOptions({
       queryKey: [...key, 'phasmophobia-data'],
       queryFn: async () => (await api.getPhasmoData({ path, throwOnError: true })).data,

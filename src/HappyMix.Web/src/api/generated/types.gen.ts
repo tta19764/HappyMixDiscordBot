@@ -434,7 +434,13 @@ export type CurrencyChoice = {
 export type CursedPlace = {
     item: string;
     place: string;
-    picture: null | MapPicture;
+    picture: null | string;
+};
+
+export type CursedSpot = {
+    item: string;
+    room: string;
+    place: string;
 };
 
 export type DataCheckStatus = {
@@ -638,6 +644,11 @@ export type FoundPlace = {
     latitude: number;
     longitude: number;
     link?: null | string;
+};
+
+export type FuseBoxSpot = {
+    room: string;
+    place?: null | string;
 };
 
 export type GameDataCheck = {
@@ -1752,19 +1763,33 @@ export type MapEntry = {
     fuseBox: null | string;
     tips: Array<string>;
     source: string;
-    plan: null | MapPicture;
+    plan: null | string;
     hidingRooms: Array<string>;
     hidingOpen: Array<number>;
-    hiding: Array<MapPicture>;
+    hiding: Array<string>;
     cursed: Array<CursedPlace>;
-    cursedPicture: null | MapPicture;
+    cursedPicture: null | string;
 };
 
-export type MapPicture = {
-    label: string;
-    detail: null | string;
-    small: string;
-    large: string;
+export type MapLayout = {
+    id: string;
+    size: string;
+    floors: number;
+    roomCount: number;
+    open: null | Array<string>;
+    exits: Array<string>;
+    fuseBoxes: Array<FuseBoxSpot>;
+    cameras: number;
+    hiding: Array<string>;
+    hidingOpen: Array<Array<number>>;
+    doorsOpen: Array<number>;
+    cursed: Array<CursedSpot>;
+    noGhost: Array<string>;
+    noBone: Array<string>;
+    dim: Array<string>;
+    noLight: Array<string>;
+    noEvents: Array<string>;
+    lightLimit?: number;
 };
 
 export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
@@ -2532,10 +2557,22 @@ export type PhasmoDifficulty = {
     evidence: number;
 };
 
+export type PhasmoMap = {
+    id: string;
+    name: string;
+    unlockLevel: number;
+    source: string;
+    tips: Array<string>;
+    unheated: Array<string>;
+    plans: Array<PlanFloor>;
+    layouts: Array<MapLayout>;
+};
+
 export type PhasmophobiaGuide = {
     evidence: Array<string>;
     difficulties: Array<PhasmoDifficulty>;
     ghosts: Array<GhostEntry>;
+    sightings: Array<Sighting>;
     maps: Array<MapEntry>;
 };
 
@@ -2666,6 +2703,15 @@ export type PlanEventPerson = {
     withdrawn: boolean;
     afterConfirmation: boolean;
     notDelivered: boolean;
+};
+
+export type PlanFloor = {
+    level: number;
+    rows: Array<string>;
+    rooms: {
+        [key: string]: string;
+    };
+    area?: null | string;
 };
 
 export type PlanVote = {
@@ -3210,6 +3256,11 @@ export type ShopShelf = {
     canGive: boolean;
     renters: number;
     mine: null | MyRental;
+};
+
+export type Sighting = {
+    id: string;
+    rulesOut: Array<string>;
 };
 
 export type SlashCommand = {
@@ -6396,6 +6447,41 @@ export type GetPhasmophobiaResponses = {
 };
 
 export type GetPhasmophobiaResponse = GetPhasmophobiaResponses[keyof GetPhasmophobiaResponses];
+
+export type GetPhasmoMapsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/phasmophobia/maps';
+};
+
+export type GetPhasmoMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhasmoMapsError = GetPhasmoMapsErrors[keyof GetPhasmoMapsErrors];
+
+export type GetPhasmoMapsResponses = {
+    /**
+     * OK
+     */
+    200: Array<PhasmoMap>;
+};
+
+export type GetPhasmoMapsResponse = GetPhasmoMapsResponses[keyof GetPhasmoMapsResponses];
 
 export type GetPhasmoDataData = {
     body?: never;

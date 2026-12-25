@@ -73,9 +73,6 @@ export const cursedItems: Record<string, TextKey> = {
   voodoo: 'Ph_Cursed_voodoo',
   monkeypaw: 'Ph_Cursed_monkeypaw',
 };
-/** Whose open hiding places a map counts, in this order. */
-export const hidingDifficulties = ['amateur', 'intermediate', 'professional', 'nightmare', 'insanity'];
-
 const evidenceLooks: Record<string, { label: TextKey; icon: IconName; color: string }> = {
   emf: { label: 'Ph_Ev_emf', icon: 'emf', color: 'text-c-coral' },
   dots: { label: 'Ph_Ev_dots', icon: 'dots', color: 'text-c-mint' },

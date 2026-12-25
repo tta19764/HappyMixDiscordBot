@@ -90,3 +90,23 @@ public static class EvidenceFinder
         return new("count");
     }
 }
+
+/// <summary>
+/// Something a player saw the ghost do and the ghosts that can't do it. The Mimic is never among them: it copies others.
+/// </summary>
+public sealed record Sighting(string Id, IReadOnlyList<string> RulesOut);
+
+/// <summary>What the ghosts' own rules exclude, from their wiki pages (the texts are Ph_Seen_…).</summary>
+public static class Sightings
+{
+    public static readonly IReadOnlyList<Sighting> All =
+    [
+        new("salt", ["wraith"]), new("light", ["mare"]), new("fuseOn", ["hantu"]), new("fuseOff", ["jinn"]), new("male", ["banshee", "dayan"]), new("mist", ["oni", "kormos"]), new("singing", ["shade"]),
+        new("photo", ["phantom"]), new("dotsEye", ["goryo"]), new("moved", ["goryo"]), new("huntNear", ["shade"]), new("hidden", ["aswang"]),
+        Only("early", "demon", "dayan", "kormos", "obambo", "raiju", "thaye", "yokai", "onryo", "banshee", "mare", "gallu"), Only("incense", "demon"), new("incenseLong", ["spirit"]),
+        Only("fingers", "obake"), Only("shape", "obake"), Only("breath", "hantu"), Only("breathing", "deogen"), Only("scream", "banshee")
+    ];
+
+    private static Sighting Only(string id, params string[] ghosts) =>
+        new(id, GhostDatabase.Ghosts.Select(ghost => ghost.Id).Where(ghost => ghost != "mimic" && !ghosts.Contains(ghost)).ToArray());
+}

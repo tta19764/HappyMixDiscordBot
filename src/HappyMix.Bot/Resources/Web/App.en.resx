@@ -2741,8 +2741,6 @@
   <data name="App_Ph_Rooms" xml:space="preserve"><value>Rooms</value></data>
   <data name="App_Ph_Hiding" xml:space="preserve"><value>Hiding spots</value></data>
   <data name="App_Ph_Plan" xml:space="preserve"><value>Room plan</value></data>
-  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>How many are open on each difficulty</value></data>
-  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
   <data name="App_Ph_Cursed" xml:space="preserve"><value>Cursed possessions</value></data>
   <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Haunted Mirror</value></data>
   <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Music Box</value></data>
@@ -2752,10 +2750,82 @@
   <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
   <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
   <data name="App_Ph_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
-  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Look at the room plan. The site map in the truck shows it too, except on Nightmare and Insanity.</value></data>
   <data name="App_Ph_Tips" xml:space="preserve"><value>Tips</value></data>
-  <data name="App_Ph_MapSource" xml:space="preserve"><value>Places and pictures come from:</value></data>
-  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Open large: {0}</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>The facts come from the wiki. Photos of the places are there too:</value></data>
+  <data name="App_Ph_MapSearch" xml:space="preserve"><value>Find a map by name or room</value></data>
+  <data name="App_Ph_NoMaps" xml:space="preserve"><value>No such map</value></data>
+  <data name="App_Ph_AnySize" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ph_AllMaps" xml:space="preserve"><value>All maps</value></data>
+  <data name="App_Ph_Restricted" xml:space="preserve"><value>Restricted versions: {0}</value></data>
+  <data name="App_Ph_Layout" xml:space="preserve"><value>Version</value></data>
+  <data name="App_Ph_Layout_full" xml:space="preserve"><value>Whole map</value></data>
+  <data name="App_Ph_Layout_restricted" xml:space="preserve"><value>Restricted</value></data>
+  <data name="App_Ph_Layout_first" xml:space="preserve"><value>Restricted: first floor</value></data>
+  <data name="App_Ph_Layout_second" xml:space="preserve"><value>Restricted: second floor</value></data>
+  <data name="App_Ph_Layout_first_left" xml:space="preserve"><value>Restricted: first floor, left</value></data>
+  <data name="App_Ph_Layout_first_right" xml:space="preserve"><value>Restricted: first floor, right</value></data>
+  <data name="App_Ph_Layout_second_left" xml:space="preserve"><value>Restricted: second floor, left</value></data>
+  <data name="App_Ph_Layout_second_right" xml:space="preserve"><value>Restricted: second floor, right</value></data>
+  <data name="App_Ph_Layout_courtyard" xml:space="preserve"><value>Restricted: Courtyard</value></data>
+  <data name="App_Ph_Layout_male" xml:space="preserve"><value>Restricted: Male Wing</value></data>
+  <data name="App_Ph_Layout_female" xml:space="preserve"><value>Restricted: Female Wing</value></data>
+  <data name="App_Ph_Layout_hospital" xml:space="preserve"><value>Restricted: Hospital Wing</value></data>
+  <data name="App_Ph_Layout_restricted_wing" xml:space="preserve"><value>Restricted: Restricted Wing</value></data>
+  <data name="App_Ph_Unlock" xml:space="preserve"><value>Opens at level</value></data>
+  <data name="App_Ph_UnlockLevel" xml:space="preserve"><value>From level {0}</value></data>
+  <data name="App_Ph_Exits" xml:space="preserve"><value>Exits</value></data>
+  <data name="App_Ph_Cameras" xml:space="preserve"><value>CCTV cameras</value></data>
+  <data name="App_Ph_Lights" xml:space="preserve"><value>Lights on at once</value></data>
+  <data name="App_Ph_Floor" xml:space="preserve"><value>Floor {0}</value></data>
+  <data name="App_Ph_Basement" xml:space="preserve"><value>Basement</value></data>
+  <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Cabin, floor {0}</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough, and a mark shows the room, not the exact spot.</value></data>
+  <data name="App_Ph_Room" xml:space="preserve"><value>Room</value></data>
+  <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Choose a room, or press it on the plan</value></data>
+  <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="App_Ph_ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="App_Ph_Show" xml:space="preserve"><value>Show on the plan</value></data>
+  <data name="App_Ph_NeverGhost" xml:space="preserve"><value>Never the ghost's room</value></data>
+  <data name="App_Ph_Room_Exit" xml:space="preserve"><value>There is an exit here</value></data>
+  <data name="App_Ph_Room_Fuse" xml:space="preserve"><value>The fuse box can be here</value></data>
+  <data name="App_Ph_Room_Hiding" xml:space="preserve"><value>Hiding spots: {0}</value></data>
+  <data name="App_Ph_Room_NoGhost" xml:space="preserve"><value>The ghost never picks this room</value></data>
+  <data name="App_Ph_Room_NoBone" xml:space="preserve"><value>The bone is never here</value></data>
+  <data name="App_Ph_Room_NoLight" xml:space="preserve"><value>No light here protects sanity</value></data>
+  <data name="App_Ph_Room_Dim" xml:space="preserve"><value>Sanity drains a little even with the lights on</value></data>
+  <data name="App_Ph_Room_NoEvents" xml:space="preserve"><value>The ghost can't start an event on you here</value></data>
+  <data name="App_Ph_Room_Unheated" xml:space="preserve"><value>The fuse box doesn't warm it</value></data>
+  <data name="App_Ph_Room_Nothing" xml:space="preserve"><value>Nothing special here.</value></data>
+  <data name="App_Ph_ByDifficulty" xml:space="preserve"><value>By difficulty</value></data>
+  <data name="App_Ph_OpenFor" xml:space="preserve"><value>Open hiding spots for {0} players</value></data>
+  <data name="App_Ph_Doors" xml:space="preserve"><value>Doors open at the start</value></data>
+  <data name="App_Ph_FuseBoxHelp" xml:space="preserve"><value>One of these rooms has it. It is on at the start only on Amateur, and the map in the truck shows it on every difficulty except Nightmare and Insanity.</value></data>
+  <data name="App_Ph_CursedHelp" xml:space="preserve"><value>A contract usually has one of them, always in the same place.</value></data>
+  <data name="App_Ph_FilterEvidence" xml:space="preserve"><value>Shows this evidence</value></data>
+  <data name="App_Ph_Seen" xml:space="preserve"><value>Did it do something special?</value></data>
+  <data name="App_Ph_SeenHelp" xml:space="preserve"><value>Press what you saw. The Mimic always stays, because it copies the others.</value></data>
+  <data name="App_Ph_SeenCount" xml:space="preserve"><value>Chosen: {0}</value></data>
+  <data name="App_Ph_Out_seen" xml:space="preserve"><value>Never does this: {1}</value></data>
+  <data name="App_Ph_Seen_salt" xml:space="preserve"><value>Stepped in salt</value></data>
+  <data name="App_Ph_Seen_light" xml:space="preserve"><value>Turned a light on</value></data>
+  <data name="App_Ph_Seen_fuseOn" xml:space="preserve"><value>Turned the fuse box on</value></data>
+  <data name="App_Ph_Seen_fuseOff" xml:space="preserve"><value>Turned the fuse box off itself</value></data>
+  <data name="App_Ph_Seen_male" xml:space="preserve"><value>Looks like a man</value></data>
+  <data name="App_Ph_Seen_mist" xml:space="preserve"><value>Came at you as a ball of mist</value></data>
+  <data name="App_Ph_Seen_singing" xml:space="preserve"><value>Sang during an event</value></data>
+  <data name="App_Ph_Seen_photo" xml:space="preserve"><value>Stayed visible after a photo</value></data>
+  <data name="App_Ph_Seen_dotsEye" xml:space="preserve"><value>D.O.T.S. seen without a camera</value></data>
+  <data name="App_Ph_Seen_moved" xml:space="preserve"><value>Changed its room</value></data>
+  <data name="App_Ph_Seen_huntNear" xml:space="preserve"><value>Started a hunt with a player in its room</value></data>
+  <data name="App_Ph_Seen_hidden" xml:space="preserve"><value>Killed a player inside a closet or locker</value></data>
+  <data name="App_Ph_Seen_early" xml:space="preserve"><value>Hunted above 50% sanity, not a cursed hunt</value></data>
+  <data name="App_Ph_Seen_incense" xml:space="preserve"><value>Hunted within 90 s after incense</value></data>
+  <data name="App_Ph_Seen_incenseLong" xml:space="preserve"><value>Hunted 90–180 s after incense</value></data>
+  <data name="App_Ph_Seen_fingers" xml:space="preserve"><value>Left a six-finger handprint</value></data>
+  <data name="App_Ph_Seen_shape" xml:space="preserve"><value>Changed its look during a hunt</value></data>
+  <data name="App_Ph_Seen_breath" xml:space="preserve"><value>Freezing breath during a hunt</value></data>
+  <data name="App_Ph_Seen_breathing" xml:space="preserve"><value>Heavy breathing in the Spirit Box</value></data>
+  <data name="App_Ph_Seen_scream" xml:space="preserve"><value>Screamed in the Parabolic Microphone</value></data>
   <data name="App_Ph_DataOld" xml:space="preserve"><value>The game was updated after the facts were checked</value></data>
   <data name="App_Ph_DataOk" xml:space="preserve"><value>The facts match the latest game version</value></data>
   <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Only administrators see this</value></data>

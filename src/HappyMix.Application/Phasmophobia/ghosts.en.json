@@ -5,7 +5,7 @@
     "evidence": ["freezing", "writing", "dots"],
     "forcedEvidence": [],
     "extraEvidence": [],
-    "summary": "Cannot kill players inside official hiding spots, but marks the spot for its next hunt.",
+    "summary": "Cannot kill players inside official hiding spots, but goes to that spot on its next hunt.",
     "clues": [
       "Hiding in an official closet/locker ends the hunt if it paths to you",
       "Next hunt beelines straight to that marked hiding spot",
@@ -18,7 +18,7 @@
     "speed": {
       "base": "1.53 m/s",
       "conditional": [
-        { "text": "Accelerates faster than standard ghosts with line-of-sight, reaching up to 2.53 m/s.", "kind": "Guaranteed" }
+        { "text": "Speeds up 1.5 times faster than other ghosts when it sees a player: 2.53 m/s after 8.7 s instead of 13 s.", "kind": "Guaranteed" }
       ]
     },
     "strength": "Gains line-of-sight speed faster than most ghosts and remembers hiding spots that saved you.",
@@ -42,8 +42,8 @@
       { "text": "Only official hiding spots (closets, lockers) trigger the hunt-ending mechanic; improvised furniture hiding spots do not.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
+    "sources": ["https://phasmophobia.fandom.com/wiki/Aswang"],
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -83,15 +83,16 @@
       { "text": "If the target is outside the house during a hunt, it hunts normally and can kill anyone.", "kind": "Conditional" }
     ],
     "detection": [
-      "Listen with a Parabolic Microphone or Sound Sensor for the unique high-pitched Banshee wail.",
+      "Listen with a Parabolic Microphone or Sound Recorder for the unique Banshee scream (1 in 3 sounds).",
       "In multiplayer, have players stand in different spots during a hunt (with incense ready) to see if it completely ignores everyone except one person."
     ],
     "notes": [
-      { "text": "If the target is outside the building, a Banshee will behave like a normal ghost and kill other players.", "kind": "Guaranteed" }
+      { "text": "If the target is outside the building, a Banshee will behave like a normal ghost and kill other players.", "kind": "Guaranteed" },
+      { "text": "Always a female ghost.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Banshee", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -102,19 +103,19 @@
     "extraEvidence": [],
     "summary": "Speeds up when nearby players move and slows down when they stand completely still.",
     "clues": [
-      "Speeds up if players within 10 m are moving",
-      "Slows down when nearby players stand completely still",
+      "2.25 m/s and hunts at 65% when the nearest player within 10 m moves",
+      "1.2 m/s and hunts at 45% when that player stands still",
       "Always uses a female ghost model"
     ],
     "huntThreshold": {
-      "value": "Dynamic",
-      "notes": "Depends on player movement near the ghost."
+      "value": "45% / 50% / 65%",
+      "notes": "Nearest player within 10 m stands still: 45%; walks: 65%; nobody within 10 m: 50%."
     },
     "speed": {
-      "base": "1.7 m/s",
+      "base": "1.2 / 1.7 / 2.25 m/s",
       "conditional": [
-        { "text": "Becomes noticeably faster when players within ~10 m are moving.", "kind": "Guaranteed" },
-        { "text": "Slows down when nearby players stand completely still.", "kind": "Guaranteed" }
+        { "text": "2.25 m/s while the nearest player within 10 m is moving.", "kind": "Guaranteed" },
+        { "text": "1.2 m/s while the nearest player within 10 m stands still; 1.7 m/s if nobody is within 10 m.", "kind": "Guaranteed" }
       ]
     },
     "strength": "Punishes players who try to outrun or loop it while in motion.",
@@ -133,12 +134,12 @@
       "Rule out Dayan immediately if the ghost uses a male model."
     ],
     "notes": [
-      { "text": "Exact m/s values for its moving vs. still states are not yet confirmed on all wikis.", "kind": "Conditional" }
+      { "text": "The 10 m distance also counts through floors.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
-    "unverified": ["Exact m/s speed values for moving vs still states"]
+    "sources": ["https://phasmophobia.fandom.com/wiki/Dayan"],
+    "verifiedVersion": "0.21.1.0",
+    "unverified": []
   },
   {
     "id": "deildegast",
@@ -146,11 +147,11 @@
     "evidence": ["emf", "writing", "dots"],
     "forcedEvidence": [],
     "extraEvidence": [],
-    "summary": "Starts hunts at 3.0 m/s, slowing down by 0.1 m/s for each unique non-equipment item moved.",
+    "summary": "Hunts at 3.0 m/s, minus 0.1 m/s for each different object players have moved or used.",
     "clues": [
       "Starts hunts extremely fast (3.0 m/s) if nothing was disturbed",
       "No line-of-sight speed-up",
-      "Slows down by 0.1 m/s per unique non-equipment item moved since last hunt"
+      "Slows by 0.1 m/s per different prop, light switch, tap or fuse box used since the last hunt"
     ],
     "huntThreshold": {
       "value": "50%",
@@ -166,7 +167,8 @@
     "strength": "Extremely fast (3.0 m/s) at the start of a hunt if players have not disturbed household items.",
     "weakness": "Moving non-equipment items slows its next hunt, and it has no line-of-sight speed-up.",
     "abilities": [
-      { "text": "Speed resets to 3.0 m/s at the start of every new hunt, reduced by 0.1 m/s per unique non-equipment item interacted with since the previous hunt.", "kind": "Guaranteed" }
+      { "text": "Speed returns to 3.0 m/s after a hunt ends or a crucifix burns.", "kind": "Guaranteed" },
+      { "text": "Touches doors and light switches less often than other ghosts (10% instead of 25%).", "kind": "Statistical" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
@@ -179,11 +181,11 @@
       "Check if it fails to speed up when chasing you in line-of-sight."
     ],
     "notes": [
-      { "text": "Player equipment does not count toward the 0.1 m/s reduction; only non-equipment map props count.", "kind": "Guaranteed" }
+      { "text": "Throwable items, switches, taps and the fuse box count. Cursed items, doors and your equipment do not.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
+    "sources": ["https://phasmophobia.fandom.com/wiki/Deildegast"],
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -225,11 +227,11 @@
       "If a hunt starts above 70% sanity without cursed possessions, it is a Demon."
     ],
     "notes": [
-      { "text": "Thaye at full age can hunt at 75% sanity, so check smudge/hunt cooldowns to distinguish them.", "kind": "Guaranteed" }
+      { "text": "A young Thaye can hunt at 75% sanity, so check smudge and hunt cooldowns to tell them apart.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Demon", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -271,11 +273,12 @@
       "Stand within 1 m of the ghost and ask Spirit Box questions for the unique heavy breathing."
     ],
     "notes": [
-      { "text": "Spirit Box is forced on Nightmare and Insanity.", "kind": "Guaranteed" }
+      { "text": "Spirit Box is forced on Nightmare and Insanity.", "kind": "Guaranteed" },
+      { "text": "Does not appear until the host reaches level 30 or any prestige.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Deogen", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -287,40 +290,41 @@
     "summary": "Cycles between Normal, Enraged, and Weakened states when interacting with protective equipment.",
     "clues": [
       "Three states: Normal (50%), Enraged (60%), Weakened (40%)",
-      "Crucifixes, salt, and incense can shift its state",
-      "Speed and aggression change with its current state"
+      "Crucifixes, salt and incense make it angrier; a hunt while enraged leaves it weakened",
+      "Leaves salt untouched while enraged"
     ],
     "huntThreshold": {
       "value": "40% / 50% / 60%",
       "notes": "Weakened: 40%, Normal: 50%, Enraged: 60%."
     },
     "speed": {
-      "base": "1.7 m/s",
+      "base": "1.36 / 1.7 / 1.96 m/s",
       "conditional": [
-        { "text": "Speed shifts dynamically between its Normal, Enraged (faster), and Weakened (slower) states.", "kind": "Guaranteed" }
+        { "text": "Weakened 1.36 m/s, normal 1.7 m/s, enraged 1.96 m/s, plus normal line-of-sight speed-up.", "kind": "Guaranteed" }
       ]
     },
     "strength": "Becomes enraged with a higher hunt threshold (60%) and faster speed after certain defensive interactions.",
     "weakness": "Can enter a weakened state (40% hunt threshold, slower speed) depending on protective item interactions.",
     "abilities": [
-      { "text": "Burning a crucifix, being smudged with incense, or stepping in salt can trigger a state transition.", "kind": "Guaranteed" }
+      { "text": "A burned crucifix, incense or a salt step moves it one state up: weakened → normal → enraged.", "kind": "Guaranteed" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
     ],
     "hunt": [
-      { "text": "Hunt speed and threshold reflect whichever state (Normal, Enraged, Weakened) it is currently in.", "kind": "Guaranteed" }
+      { "text": "Enraged: crucifix range is 2 m shorter and incense blinds it for 4 s. Weakened: 1 m longer and 6 s.", "kind": "Guaranteed" },
+      { "text": "After a hunt in the enraged state it becomes weakened.", "kind": "Guaranteed" }
     ],
     "detection": [
       "Observe whether its hunt speed or sanity threshold shifts after burning a crucifix, stepping in salt, or being smudged."
     ],
     "notes": [
-      { "text": "Exact m/s values for Enraged and Weakened states are still being documented.", "kind": "Conditional" }
+      { "text": "It starts in the normal state.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
-    "unverified": ["Exact m/s values for Enraged and Weakened states"]
+    "sources": ["https://phasmophobia.fandom.com/wiki/Gallu"],
+    "verifiedVersion": "0.21.1.0",
+    "unverified": []
   },
   {
     "id": "goryo",
@@ -361,11 +365,12 @@
       "If you see D.O.T.S. with the naked eye or while someone is in the room, rule out Goryo."
     ],
     "notes": [
-      { "text": "D.O.T.S. Projector is forced on Nightmare and Insanity.", "kind": "Guaranteed" }
+      { "text": "D.O.T.S. Projector is forced on Nightmare and Insanity.", "kind": "Guaranteed" },
+      { "text": "The Monkey Paw wish for sanity does not move it to another room either.", "kind": "Guaranteed" }
     ],
     "distinctive": false,
     "sources": ["https://phasmophobia.fandom.com/wiki/Goryo", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -411,7 +416,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Hantu", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -457,7 +462,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Jinn", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -466,32 +471,33 @@
     "evidence": ["orb", "uv", "spiritbox"],
     "forcedEvidence": [],
     "extraEvidence": [],
-    "summary": "A visually blind ghost that hunts by sound, hearing sprinting from up to 30 m away.",
+    "summary": "A nearly blind ghost that hunts by sound: it hears footsteps up to 30 m away on its floor.",
     "clues": [
-      "Visually blind; tracks players by sound instead of line-of-sight",
+      "Sees you only if you move within 5 m of it",
       "Hears crouching (~10 m), walking (~15 m), and sprinting (~30 m)",
-      "Hunt threshold rises to 70% if a player sprints nearby"
+      "Hunts at 70% sanity if a player sprints in the same room"
     ],
     "huntThreshold": {
       "value": "50% (70% if sprinting)",
-      "notes": "50% default; increases to 70% if a player sprints near the ghost."
+      "notes": "50% by default; 70% if a player sprints in the same room."
     },
     "speed": {
       "base": "1.7 m/s",
       "conditional": [
-        { "text": "Accelerates up to 2.21 m/s when tracking player noise.", "kind": "Guaranteed" }
+        { "text": "Goes to a sound 1.3 times faster: 2.21 m/s.", "kind": "Guaranteed" }
       ]
     },
     "strength": "Detects footsteps and electronics from far away and hunts early (70%) if players sprint near it.",
     "weakness": "Visually blind; crouching and staying silent makes it much harder for it to find you.",
     "abilities": [
-      { "text": "Sprinting near the ghost raises its hunt threshold to 70%.", "kind": "Guaranteed" }
+      { "text": "A sprint in the same room raises its hunt threshold to 70%.", "kind": "Guaranteed" }
     ],
     "events": [
-      { "text": "Standard ghost event behaviour.", "kind": "Random" }
+      { "text": "Only standing and singing ghost events.", "kind": "Guaranteed" }
     ],
     "hunt": [
-      { "text": "Tracks players by sound: ~10 m crouched, ~15 m walking, ~30 m sprinting.", "kind": "Guaranteed" }
+      { "text": "Hears steps on the same floor: 10 m crouched, 15 m walking, 30 m sprinting.", "kind": "Guaranteed" },
+      { "text": "Kills only from very close (0.5 m) while it cannot see you.", "kind": "Guaranteed" }
     ],
     "detection": [
       "Stay crouched and silent in view of it (with incense ready) to test if it fails to see you visually.",
@@ -501,8 +507,8 @@
       { "text": "Active electronics still give away your position.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
+    "sources": ["https://phasmophobia.fandom.com/wiki/Kormos"],
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -548,7 +554,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Mare", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -561,7 +567,7 @@
     "clues": [
       "Speed scales from 1.5 m/s (high sanity) to 2.25 m/s (0% sanity)",
       "Spirit Box or Parabolic Mic response curses you (double sanity drain)",
-      "Incense blinds it for 7.5 s instead of 5 s during hunts"
+      "Incense blinds it for 7 s instead of 5 s during hunts"
     ],
     "huntThreshold": {
       "value": "50%",
@@ -574,26 +580,26 @@
       ]
     },
     "strength": "Becomes the fastest line-of-sight ghost at 0% sanity and curses players who hear it.",
-    "weakness": "Incense blinds it for 7.5 seconds during a hunt instead of 5 seconds.",
+    "weakness": "Incense blinds it for 7 seconds during a hunt instead of 5 seconds.",
     "abilities": [
-      { "text": "Curses any player who gets a Spirit Box response or hears a paranormal sound on the Parabolic Mic, doubling passive sanity drain.", "kind": "Guaranteed" }
+      { "text": "Curses a player who gets a Spirit Box answer, hears it on the Parabolic Mic or records with the Sound Recorder: sanity drains twice as fast, even in the light.", "kind": "Guaranteed" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
     ],
     "hunt": [
-      { "text": "Blinded by incense for 7.5 s (others: 5 s).", "kind": "Guaranteed" }
+      { "text": "Blinded by incense for 7 s (others: 5 s).", "kind": "Guaranteed" }
     ],
     "detection": [
       "Check if its hunt speed noticeably increases as your team's sanity drops (or after taking Sanity Medication, which slows it down).",
-      "Time how long it wanders blindly after being smudged during a hunt (7.5 s)."
+      "Time how long it wanders blindly after incense during a hunt (7 s)."
     ],
     "notes": [
       { "text": "Spirit Box is forced on Nightmare and Insanity. Taking Sanity Medication cures the curse.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Moroi", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -637,7 +643,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Myling", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -683,7 +689,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Obake", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -706,7 +712,7 @@
       "base": "1.45 / 1.96 m/s",
       "conditional": [
         { "text": "1.45 m/s in Calm state; 1.96 m/s in Aggressive state.", "kind": "Guaranteed" },
-        { "text": "Can swap states mid-hunt on its 2-minute timer.", "kind": "Guaranteed" }
+        { "text": "Starts calm. Switches 1 minute after the exit door first opens, then every 2 minutes, even mid-hunt.", "kind": "Guaranteed" }
       ]
     },
     "strength": "Can suddenly hunt at 65% sanity and move at 1.96 m/s during its Aggressive phase.",
@@ -718,7 +724,8 @@
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
     ],
     "hunt": [
-      { "text": "Speed can abruptly shift between 1.45 m/s and 1.96 m/s mid-hunt if the 2-minute timer ticks over.", "kind": "Conditional" }
+      { "text": "Speed can abruptly shift between 1.45 m/s and 1.96 m/s mid-hunt if the 2-minute timer ticks over.", "kind": "Conditional" },
+      { "text": "Hunts started in the aggressive state are 20% shorter.", "kind": "Guaranteed" }
     ],
     "detection": [
       "Listen for an abrupt mid-hunt speed change between 1.45 m/s and 1.96 m/s, or notice hunts alternating between 65% and 10% sanity.",
@@ -728,8 +735,8 @@
       { "text": "Unlike The Twins, Obambo's speed can change during a single hunt.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
-    "sources": ["https://phasmophobia.fandom.com/wiki/Ghost", "https://phasmopedia.com/en/"],
-    "verifiedVersion": "Winter's Jest",
+    "sources": ["https://phasmophobia.fandom.com/wiki/Obambo"],
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -775,7 +782,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Oni", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -791,8 +798,8 @@
       "Hunts at 60% sanity"
     ],
     "huntThreshold": {
-      "value": "60%",
-      "notes": "60% average team sanity, or any sanity on every 3rd blown-out flame."
+      "value": "60% (40% near a flame)",
+      "notes": "60%; 40% when a flame burns within 4 m on its floor; any sanity after every 3rd blown-out flame."
     },
     "speed": {
       "base": "1.7 m/s",
@@ -815,11 +822,11 @@
       "Place 3–4 lit firelights on top of a crucifix in the ghost room; if it blows out 3 flames and immediately burns the crucifix, it is an Onryo."
     ],
     "notes": [
-      { "text": "Dead players' flames do not count; only map/equipment firelights.", "kind": "Guaranteed" }
+      { "text": "The more players are dead, the more often it blows out flames.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Onryo", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -864,7 +871,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Phantom", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -904,11 +911,12 @@
       "Build a pile of 6–10 items in the ghost room; if it explodes the pile at once (or scatters it rapidly during a hunt), it is a Poltergeist."
     ],
     "notes": [
-      { "text": "Multi-throws can happen outside hunts and leave EMF 2/3.", "kind": "Guaranteed" }
+      { "text": "Multi-throws can happen outside hunts and leave EMF 2/3.", "kind": "Guaranteed" },
+      { "text": "Since v0.20 it can also just touch an object instead of throwing it.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Poltergeist", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -948,11 +956,11 @@
       "Leave an active flashlight or D.O.T.S. in a hallway and listen during a hunt for a sudden burst to 2.5 m/s only while passing that spot."
     ],
     "notes": [
-      { "text": "Thrown/dropped active flashlights, EMF readers, and Video Cameras all power the Raiju.", "kind": "Guaranteed" }
+      { "text": "Flashlights and EMF readers left on the floor count. Dropped cameras and dropped motion sensors do not.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Raiju", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -996,7 +1004,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Revenant", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1027,7 +1035,8 @@
       { "text": "Higher chance to appear as a shadow form during ghost events.", "kind": "Statistical" }
     ],
     "events": [
-      { "text": "Ghost event chance scales inversely with average sanity (0% at 100% sanity, 100% at <=50% sanity).", "kind": "Statistical" }
+      { "text": "Ghost event chance scales inversely with average sanity (0% at 100% sanity, 100% at <=50% sanity).", "kind": "Statistical" },
+      { "text": "Prefers mist (60%) and shadow events; never sings.", "kind": "Statistical" }
     ],
     "hunt": [
       { "text": "Cannot start a hunt while any living player is in the same room.", "kind": "Guaranteed" }
@@ -1040,7 +1049,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Shade", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1084,7 +1093,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Spirit", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1095,7 +1104,7 @@
     "extraEvidence": [],
     "summary": "Starts young, fast (2.75 m/s), and aggressive (75% hunt), then ages when players are nearby.",
     "clues": [
-      "Ages every 1–2 minutes while a player is in its room (up to 10 times)",
+      "Ages every 1–2 minutes while a player is in its room or within 3 m (up to 10 times)",
       "Young: 75% hunt, 2.75 m/s; Old: 15% hunt, 1.0 m/s",
       "Has no line-of-sight speed-up"
     ],
@@ -1113,7 +1122,7 @@
     "strength": "Very fast and hunts at 75% sanity at the start of the contract.",
     "weakness": "Weakens dramatically as it ages, eventually hunting only at 15% sanity and 1.0 m/s.",
     "abilities": [
-      { "text": "Attempts to age every 1–2 minutes; succeeds if at least one player is in the same room.", "kind": "Guaranteed" }
+      { "text": "First tries to age 1 minute after the exit door opens; it works if a player is in its room or within 3 m.", "kind": "Guaranteed" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
@@ -1126,11 +1135,11 @@
       "Ask its age on the Ouija Board twice, 2 minutes apart—if the age increases, it is a Thaye."
     ],
     "notes": [
-      { "text": "Aging only progresses while a player is in the ghost's current room.", "kind": "Guaranteed" }
+      { "text": "It does not age while everyone stays away from it.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Thaye", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1173,11 +1182,12 @@
       "On 1–3 evidence contracts, if you see Ghost Orbs alongside Spirit Box, UV, or Freezing, check for the other Mimic evidence or inconsistent hunt speeds between hunts."
     ],
     "notes": [
-      { "text": "Ghost Orbs do not count toward the difficulty's evidence limit.", "kind": "Guaranteed" }
+      { "text": "Ghost Orbs do not count toward the difficulty's evidence limit.", "kind": "Guaranteed" },
+      { "text": "A male Mimic never copies a Banshee or a Dayan.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/The_Mimic", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1199,7 +1209,7 @@
     "speed": {
       "base": "1.5 / 1.9 m/s",
       "conditional": [
-        { "text": "50% chance to hunt at 1.5 m/s (main) or 1.9 m/s (decoy), with standard LOS acceleration.", "kind": "Statistical" }
+        { "text": "50% chance to hunt at 1.5 m/s and 50% at 1.9 m/s; with line of sight up to 2.6 and 3.0 m/s.", "kind": "Statistical" }
       ]
     },
     "strength": "Can start hunts from a decoy location outside the main ghost room.",
@@ -1222,7 +1232,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/The_Twins", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1234,7 +1244,7 @@
     "summary": "Never steps in salt and can teleport directly to a random player, leaving EMF 2.",
     "clues": [
       "Never disturbs salt piles (zero footprints/salt steps)",
-      "Can teleport to a random player, leaving EMF 2 (or 25% EMF 5)",
+      "Can teleport to a random player, leaving EMF 2 (or EMF 5, 33%)",
       "Teleporting can start a hunt right on top of a player"
     ],
     "huntThreshold": {
@@ -1250,7 +1260,7 @@
     "strength": "Can teleport to any player anywhere on the map.",
     "weakness": "Never steps in salt, making it easy to rule out.",
     "abilities": [
-      { "text": "Can teleport within 3 m of a random player, generating EMF 2 (or 25% EMF 5).", "kind": "Random" }
+      { "text": "Can teleport to a random player outside hunts, leaving EMF 2 (or EMF 5, 33%).", "kind": "Random" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
@@ -1266,7 +1276,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Wraith", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1275,15 +1285,15 @@
     "evidence": ["spiritbox", "orb", "dots"],
     "forcedEvidence": [],
     "extraEvidence": [],
-    "summary": "Hunts at 80% sanity if players talk nearby, but is nearly deaf/blind to electronics beyond 2.5 m during hunts.",
+    "summary": "Hunts at 80% sanity if players talk in its room, but hears almost nothing beyond 2.5 m during hunts.",
     "clues": [
-      "Hunts at 80% sanity if a player talks within 2 m of it",
+      "Hunts at 80% sanity if a player talks in the same room",
       "During hunts, only hears voices or detects active electronics within 2.5 m",
       "Easy to test by speaking or flashing a light from >2.5 m away"
     ],
     "huntThreshold": {
       "value": "50% (80% if talking)",
-      "notes": "80% if a player speaks within 2 m of the ghost."
+      "notes": "80% if a player talks in the same room as the ghost."
     },
     "speed": {
       "base": "1.7 m/s",
@@ -1294,7 +1304,7 @@
     "strength": "Talking near it can trigger hunts as high as 80% sanity.",
     "weakness": "Only detects player voices and active electronics within 2.5 m during hunts.",
     "abilities": [
-      { "text": "Speaking within 2 m raises its hunt threshold to 80%.", "kind": "Guaranteed" }
+      { "text": "Talking in the same room raises its hunt threshold to 80%.", "kind": "Guaranteed" }
     ],
     "events": [
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
@@ -1310,7 +1320,7 @@
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Yokai", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   },
   {
@@ -1344,18 +1354,19 @@
       { "text": "Standard ghost event behaviour.", "kind": "Random" }
     ],
     "hunt": [
-      { "text": "Standard hunt behaviour.", "kind": "Guaranteed" }
+      { "text": "Opens and closes doors during hunts, and moves them faster than other ghosts.", "kind": "Guaranteed" }
     ],
     "detection": [
       "Watch for a door closing completely from fully open with a delayed click and no ghost event, especially the front door.",
-      "Smudge its room and place motion sensors outside the door—if it never leaves for 90 s, it may be a Yurei."
+      "Smudge its room and place motion sensors outside the door—if it never leaves for 90 s, it may be a Yurei.",
+      "A door that closes by itself during a hunt points to a Yurei: other ghosts do not close them."
     ],
     "notes": [
       { "text": "Other ghosts can touch doors, but only Yurei's ability shuts a door all the way with the delayed sound.", "kind": "Guaranteed" }
     ],
     "distinctive": true,
     "sources": ["https://phasmophobia.fandom.com/wiki/Yurei", "https://phasmo.wiki/ghosts"],
-    "verifiedVersion": "0.10+",
+    "verifiedVersion": "0.21.1.0",
     "unverified": []
   }
 ]

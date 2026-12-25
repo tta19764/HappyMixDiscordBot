@@ -4,6 +4,17 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.11 Phasmophobia maps with plans
+
+- Every map has a page (`/games/phasmophobia/maps?map=…&part=…`; the list is searched by name or room and filtered by size): plans of all floors with the fuse box, exits, hiding spots and cursed possessions to switch on and off, rooms that are never the ghost's, facts of a pressed room, open hiding spots and doors by difficulty, and tips. Restricted versions are layouts of the same map with their own open rooms, exits and spots.
+- The plans are our own drawings: grids of letters in `maps.en.json`, turned into outlines by `features/plan.ts`, which the site and the app share. Rooms and their neighbours follow the wiki; sizes are rough, and a mark shows the room, not the exact spot. Tests check that every room is in one piece and that every spot is in a room of its floor.
+- Map pictures no longer come from the wiki's image server. It asks browsers to prove they aren't bots, which a picture on another page can't do, so 185 of 239 didn't load. The wiki's plans and photos are its authors' work, so they are linked and not copied.
+- `GET /api/v1/games/phasmophobia/maps` has the full data. `GET …/phasmophobia` keeps the old map fields, without pictures, for Android apps installed before v0.3.11.
+- Data is checked against game v0.21.1.0 (17 December 2026) for all 30 ghosts and 13 maps with their restricted versions. Insanity has the same hiding spots as Nightmare; it was 0 before. Not confirmed: Ridgeview's fuse box places (from a plan of v0.15) and the side of Willow's basement fuse box.
+- The evidence finder has 20 sightings (`Sightings.All`), each with the ghosts it rules out; The Mimic is never ruled out by one. Marks stay while the reader looks at ghosts and maps. On a phone the number of possible ghosts stays in view.
+- Ghosts are filtered by evidence, and cards are shorter with the hunt sanity and speed.
+- No migrations and no new settings.
+
 ## v0.3.10 hero combos in Discord and names on the map
 
 - Members post hero combos in Discord: the first 3, 5 or 10 of the list as it is filtered, or one with every hero's and pair's own numbers (`POST /api/v1/servers/{id}/games/dota2/combos/posts`). Channels are those where both the member and the bot may write, the same as for clips; one post in 15 seconds per member. The message has the heroes' pictures, icons and positions, win rate, games, lane result, who shared it and a link to the page. It ends before Discord's 4,000 characters.

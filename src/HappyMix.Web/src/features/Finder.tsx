@@ -1,92 +1,107 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { Fold } from '@/admin/parts';
 import type { Ghost, PhasmophobiaGuide } from '@/api/generated';
 import { Icon } from '@/components/Icon';
-import { Button, Card, IconButton } from '@/components/ui';
+import { Badge, Button, IconButton } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
-import { Check, Empty, Segments } from '@/plan/parts';
+import { Check, Empty, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { Evidence } from './Evidence';
-import { type Fit, impossible, judge, type Mark, type Marks } from './fit';
-import { GhostSheet } from './Ghosts';
+import { type Fit, type Mark, type Notes, noNotes, sort } from './fit';
+import { GhostCard, GhostSheet } from './Ghosts';
 import { difficultyNames, evidenceLook } from './names';
 
-const custom = 'custom';
-
 /** Mark what you found and what isn't there; the ghosts that still fit stay. */
-export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
+export function Finder({
+  guide,
+  notes,
+  setNotes,
+}: {
+  guide: PhasmophobiaGuide;
+  notes: Notes;
+  setNotes: (notes: Notes) => void;
+}) {
   const t = useText();
   const { format } = useServer();
-  const [marks, setMarks] = useState<Marks>({});
-  const [difficulty, setDifficulty] = useState('professional');
-  const [count, setCount] = useState(3);
-  const [forced, setForced] = useState(true);
-  const [crossed, setCrossed] = useState<string[]>([]);
   const [open, setOpen] = useState<Ghost>();
-  const preset = guide.difficulties.find(({ id }) => id === difficulty);
-  const contract = preset && difficulty !== custom ? { count: preset.evidence, forced: true } : { count, forced };
-  const fits = guide.ghosts.map((entry) => judge(entry, marks, contract));
-  const possible = fits
-    .filter((item) => item.possible && !crossed.includes(item.entry.ghost.id))
-    .toSorted((one, other) => one.left.length - other.left.length);
-  const out = fits.filter((item) => !item.possible || crossed.includes(item.entry.ghost.id));
-  const useless = impossible(guide.ghosts, guide.evidence, marks, contract);
-  const touched = Object.values(marks).some(Boolean) || crossed.length > 0;
+  const results = useRef<HTMLDivElement>(null);
+  const change = (next: Partial<Notes>) => setNotes({ ...notes, ...next });
+  const { marks, difficulty, custom, seen, crossed } = notes;
+  const { contract, possible, out, useless, touched } = sort(guide, notes);
   const why = ({ reason, entry }: Fit) => {
     if (!reason) return t('Ph_Out_crossed');
-    const evidence = reason.evidence ? t(evidenceLook(reason.evidence).label) : '';
     if (reason.why === 'count') return t('Ph_Out_count', contract.count);
-    return t(`Ph_Out_${reason.why}` as TextKey, entry.ghost.name, evidence);
+    const what =
+      reason.why === 'seen'
+        ? t(`Ph_Seen_${reason.sighting}` as TextKey)
+        : reason.evidence
+          ? t(evidenceLook(reason.evidence).label)
+          : '';
+    return t(`Ph_Out_${reason.why}` as TextKey, entry.ghost.name, what);
   };
+  const choices = guide.difficulties.map((item) => (item.id === 'custom' ? { ...item, evidence: custom.count } : item));
+  if (!choices.some(({ id }) => id === 'custom')) choices.push({ id: 'custom', evidence: custom.count });
+  const named = (id: string) => t(difficultyNames[id] ?? 'Ph_Diff_custom');
+  const count = t('Ph_Possible', possible.length, guide.ghosts.length);
   return (
     <div className="page-in grid items-start gap-5 lg:grid-cols-[minmax(20rem,26rem)_minmax(0,1fr)]">
-      <div className="space-y-5 lg:sticky lg:top-4">
-        <Block title={t('Ph_Difficulty')}>
-          <fieldset aria-label={t('Ph_Difficulty')} className="grid auto-rows-fr grid-cols-2 gap-2">
-            {[...guide.difficulties.filter(({ id }) => id !== custom), { id: custom, evidence: count }].map((item) => (
+      <div className="space-y-5 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto">
+        <Block title={t('Ph_Difficulty')} className="max-md:p-3">
+          <select
+            aria-label={t('Ph_Difficulty')}
+            value={difficulty}
+            onChange={(event) => change({ difficulty: event.target.value })}
+            className={cn(inputClass, 'md:hidden')}
+          >
+            {choices.map(({ id, evidence }) => (
+              <option key={id} value={id}>
+                {named(id)} ({t('Ph_EvidenceCount', format.number(evidence))})
+              </option>
+            ))}
+          </select>
+          <fieldset aria-label={t('Ph_Difficulty')} className="grid auto-rows-fr grid-cols-2 gap-2 max-md:hidden">
+            {choices.map(({ id, evidence }) => (
               <button
-                key={item.id}
+                key={id}
                 type="button"
-                aria-pressed={difficulty === item.id}
-                onClick={() => setDifficulty(item.id)}
+                aria-pressed={difficulty === id}
+                onClick={() => change({ difficulty: id })}
                 className="min-h-14 rounded-control border border-border-strong px-3 py-2 text-left transition-colors duration-120 hover:border-border-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
               >
-                <span className="block font-medium">{t(difficultyNames[item.id] ?? 'Ph_Diff_custom')}</span>
+                <span className="block font-medium">{named(id)}</span>
                 <span className="block text-caption text-text-subtle">
-                  {t('Ph_EvidenceCount', format.number(item.evidence))}
+                  {t('Ph_EvidenceCount', format.number(evidence))}
                 </span>
               </button>
             ))}
           </fieldset>
-          {difficulty === custom && (
+          {difficulty === 'custom' && (
             <div className="mt-4 space-y-3">
               <Segments
                 fill
                 label={t('Ph_CustomCount')}
-                value={String(count)}
+                value={String(custom.count)}
                 options={['0', '1', '2', '3'].map((value) => ({ value, label: value }))}
-                onChange={(value) => setCount(Number(value))}
+                onChange={(value) => change({ custom: { ...custom, count: Number(value) } })}
               />
               <Check
                 label={t('Ph_ForcedRule')}
                 hint={t('Ph_ForcedHelp')}
-                checked={forced}
-                onChange={(event) => setForced(event.target.checked)}
+                checked={custom.forced}
+                onChange={(event) => change({ custom: { ...custom, forced: event.target.checked } })}
               />
             </div>
           )}
         </Block>
         <Block
           title={t('Ph_Evidence')}
+          className="max-md:p-3"
           aside={
             <Button
               disabled={!touched}
-              onClick={() => {
-                setMarks({});
-                setCrossed([]);
-              }}
+              onClick={() => setNotes({ ...noNotes, difficulty: notes.difficulty, custom: notes.custom })}
             >
               {t('Ph_Reset')}
             </Button>
@@ -100,58 +115,71 @@ export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
                 id={id}
                 mark={marks[id]}
                 useless={useless.includes(id)}
-                set={(mark) => setMarks({ ...marks, [id]: mark })}
+                set={(mark) => change({ marks: { ...marks, [id]: mark } })}
               />
             ))}
           </ul>
         </Block>
+        <Fold
+          title={t('Ph_Seen')}
+          aside={seen.length > 0 && <Badge tone="info">{t('Ph_SeenCount', seen.length)}</Badge>}
+        >
+          <p className="text-small text-text-muted">{t('Ph_SeenHelp')}</p>
+          <ul className="flex flex-wrap gap-2">
+            {guide.sightings.map(({ id }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  aria-pressed={seen.includes(id)}
+                  onClick={() =>
+                    change({ seen: seen.includes(id) ? seen.filter((item) => item !== id) : [...seen, id] })
+                  }
+                  className="min-h-9 rounded-control border border-border-strong px-2.5 py-1.5 text-left text-small transition-colors duration-120 hover:border-border-hover aria-pressed:border-brand aria-pressed:bg-surface-2 aria-pressed:font-medium aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset max-md:min-h-11"
+                >
+                  {t(`Ph_Seen_${id}` as TextKey)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+        <button
+          type="button"
+          onClick={() => results.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+          className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 flex min-h-12 w-full items-center justify-between rounded-card border border-border-strong bg-surface px-4 font-semibold shadow-float md:bottom-4 lg:hidden"
+        >
+          {count}
+          <Icon name="chevron" />
+        </button>
       </div>
-      <div className="space-y-5">
+      <div ref={results} className="scroll-mt-18 space-y-4 md:scroll-mt-4">
         <h2 role="status" className="text-heading font-semibold">
-          {t('Ph_Possible', possible.length, guide.ghosts.length)}
+          {count}
         </h2>
         {possible.length === 0 ? (
           <Empty title={t('Ph_None')} body={t('Ph_NoneBody')} />
         ) : (
-          <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+          <ul className="grid gap-3 sm:auto-rows-fr sm:grid-cols-2 2xl:grid-cols-3">
             {possible.map(({ entry: { ghost }, left }) => (
               <li key={ghost.id} className="flex min-w-0">
-                <Card className="flex w-full min-w-0 flex-col gap-3 p-3.5">
-                  <div className="flex items-center gap-2">
-                    <h3 className="min-w-0 flex-1 truncate font-semibold">{ghost.name}</h3>
+                <GhostCard
+                  ghost={ghost}
+                  evidence={left}
+                  heading={
+                    left.length > 0 ? t('Ph_StillToFind') : t(contract.count === 0 ? 'Ph_NothingToFind' : 'Ph_AllFound')
+                  }
+                  clues={1}
+                  show={() => setOpen(ghost)}
+                  aside={
                     <IconButton
                       label={t('Ph_CrossOut', ghost.name)}
                       title={t('Ph_CrossOutHelp')}
-                      onClick={() => setCrossed([...crossed, ghost.id])}
+                      onClick={() => change({ crossed: [...crossed, ghost.id] })}
+                      className="z-1 -mt-1.5 -mr-1.5 border-transparent"
                     >
                       <Icon name="close" />
                     </IconButton>
-                  </div>
-                  {left.length > 0 ? (
-                    <div>
-                      <p className="mb-1.5 text-caption text-text-subtle">{t('Ph_StillToFind')}</p>
-                      <ul className="space-y-1">
-                        {left.map((id) => (
-                          <li key={id}>
-                            <Evidence id={id} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <p className="text-small text-text-muted">
-                      {t(contract.count === 0 ? 'Ph_NothingToFind' : 'Ph_AllFound')}
-                    </p>
-                  )}
-                  {ghost.clues[0] && <p className="text-small text-text-muted">{ghost.clues[0]}</p>}
-                  <Button
-                    className="mt-auto w-full"
-                    onClick={() => setOpen(ghost)}
-                    aria-label={`${t('Ph_Details')}: ${ghost.name}`}
-                  >
-                    {t('Ph_Details')}
-                  </Button>
-                </Card>
+                  }
+                />
               </li>
             ))}
           </ul>
@@ -166,7 +194,7 @@ export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
                     <span className="w-32 font-medium text-text-muted line-through">{ghost.name}</span>
                     <span className="min-w-0 flex-1 basis-48 text-small text-text-muted">{why(item)}</span>
                     {!item.reason && (
-                      <Button onClick={() => setCrossed(crossed.filter((id) => id !== ghost.id))}>
+                      <Button onClick={() => change({ crossed: crossed.filter((id) => id !== ghost.id) })}>
                         {t('Ph_BringBack')}
                       </Button>
                     )}

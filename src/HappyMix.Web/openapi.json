@@ -5395,6 +5395,70 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/phasmophobia/maps": {
+      "get": {
+        "tags": [
+          "GameFeatures"
+        ],
+        "operationId": "getPhasmoMaps",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhasmoMap"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/games/phasmophobia/data": {
       "get": {
         "tags": [
@@ -22354,14 +22418,29 @@
             "type": "string"
           },
           "picture": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/MapPicture"
-              }
+            "type": [
+              "null",
+              "string"
             ]
+          }
+        }
+      },
+      "CursedSpot": {
+        "required": [
+          "item",
+          "room",
+          "place"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
           }
         }
       },
@@ -23274,6 +23353,23 @@
             "format": "double"
           },
           "link": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "FuseBoxSpot": {
+        "required": [
+          "room"
+        ],
+        "type": "object",
+        "properties": {
+          "room": {
+            "type": "string"
+          },
+          "place": {
             "type": [
               "null",
               "string"
@@ -28254,13 +28350,9 @@
             "type": "string"
           },
           "plan": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/MapPicture"
-              }
+            "type": [
+              "null",
+              "string"
             ]
           },
           "hidingRooms": {
@@ -28279,7 +28371,7 @@
           "hiding": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/MapPicture"
+              "type": "string"
             }
           },
           "cursed": {
@@ -28289,40 +28381,136 @@
             }
           },
           "cursedPicture": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/MapPicture"
-              }
-            ]
-          }
-        }
-      },
-      "MapPicture": {
-        "required": [
-          "label",
-          "detail",
-          "small",
-          "large"
-        ],
-        "type": "object",
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "detail": {
             "type": [
               "null",
               "string"
             ]
-          },
-          "small": {
+          }
+        }
+      },
+      "MapLayout": {
+        "required": [
+          "id",
+          "size",
+          "floors",
+          "roomCount",
+          "open",
+          "exits",
+          "fuseBoxes",
+          "cameras",
+          "hiding",
+          "hidingOpen",
+          "doorsOpen",
+          "cursed",
+          "noGhost",
+          "noBone",
+          "dim",
+          "noLight",
+          "noEvents"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string"
           },
-          "large": {
+          "size": {
             "type": "string"
+          },
+          "floors": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roomCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "open": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fuseBoxes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FuseBoxSpot"
+            }
+          },
+          "cameras": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hiding": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hidingOpen": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          },
+          "doorsOpen": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "cursed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CursedSpot"
+            }
+          },
+          "noGhost": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noBone": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dim": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noLight": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noEvents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lightLimit": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -31791,11 +31979,64 @@
           }
         }
       },
+      "PhasmoMap": {
+        "required": [
+          "id",
+          "name",
+          "unlockLevel",
+          "source",
+          "tips",
+          "unheated",
+          "plans",
+          "layouts"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unlockLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "source": {
+            "type": "string"
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unheated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanFloor"
+            }
+          },
+          "layouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapLayout"
+            }
+          }
+        }
+      },
       "PhasmophobiaGuide": {
         "required": [
           "evidence",
           "difficulties",
           "ghosts",
+          "sightings",
           "maps"
         ],
         "type": "object",
@@ -31816,6 +32057,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GhostEntry"
+            }
+          },
+          "sightings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sighting"
             }
           },
           "maps": {
@@ -32391,6 +32638,38 @@
           },
           "notDelivered": {
             "type": "boolean"
+          }
+        }
+      },
+      "PlanFloor": {
+        "required": [
+          "level",
+          "rows",
+          "rooms"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rooms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "area": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -34851,6 +35130,24 @@
                 "$ref": "#/components/schemas/MyRental"
               }
             ]
+          }
+        }
+      },
+      "Sighting": {
+        "required": [
+          "id",
+          "rulesOut"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rulesOut": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },

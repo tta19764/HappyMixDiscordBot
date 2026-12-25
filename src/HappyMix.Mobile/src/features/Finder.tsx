@@ -1,88 +1,81 @@
-import { useState } from 'react';
+import { type ComponentRef, use, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { Ghost, PhasmophobiaGuide } from '@/api/generated';
-import { type Fit, impossible, judge, type Mark, type Marks } from '@/features/fit';
+import { type Fit, type Mark, type Notes, noNotes, sort } from '@/features/fit';
 import { difficultyNames, evidenceLook } from '@/features/names';
 import type { TextKey } from '@/lib/textKey';
 import { Select } from '../pickers';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
-import { Button, Card, Empty, Icon, IconButton, Section, Segments, Toggle, Txt } from '../ui';
-import { Evidence, useEvidenceColor } from './Evidence';
-import { GhostSheet } from './Ghosts';
-
-const custom = 'custom';
+import { Badge, Button, Empty, Icon, IconButton, ScrollTo, Section, Segments, Toggle, Txt } from '../ui';
+import { useEvidenceColor } from './Evidence';
+import { GhostCard, GhostSheet } from './Ghosts';
+import { Fold } from './parts';
 
 /** Mark what you found and what isn't there; the ghosts that still fit stay. */
-export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
+export function Finder({
+  guide,
+  notes,
+  setNotes,
+}: {
+  guide: PhasmophobiaGuide;
+  notes: Notes;
+  setNotes: (notes: Notes) => void;
+}) {
   const t = useText();
   const { format } = useServer();
-  const [marks, setMarks] = useState<Marks>({});
-  const [difficulty, setDifficulty] = useState('professional');
-  const [count, setCount] = useState(3);
-  const [forced, setForced] = useState(true);
-  const [crossed, setCrossed] = useState<string[]>([]);
+  const colors = useColors();
+  const scrollTo = use(ScrollTo);
+  const results = useRef<ComponentRef<typeof View>>(null);
   const [open, setOpen] = useState<Ghost>();
-  const preset = guide.difficulties.find(({ id }) => id === difficulty);
-  const contract = preset && difficulty !== custom ? { count: preset.evidence, forced: true } : { count, forced };
-  const fits = guide.ghosts.map((entry) => judge(entry, marks, contract));
-  const possible = fits
-    .filter((item) => item.possible && !crossed.includes(item.entry.ghost.id))
-    .toSorted((one, other) => one.left.length - other.left.length);
-  const out = fits.filter((item) => !item.possible || crossed.includes(item.entry.ghost.id));
-  const useless = impossible(guide.ghosts, guide.evidence, marks, contract);
-  const touched = Object.values(marks).some(Boolean) || crossed.length > 0;
+  const change = (next: Partial<Notes>) => setNotes({ ...notes, ...next });
+  const { marks, difficulty, custom, seen, crossed } = notes;
+  const { contract, possible, out, useless, touched } = sort(guide, notes);
   const why = ({ reason, entry }: Fit) => {
     if (!reason) return t('Ph_Out_crossed');
-    const evidence = reason.evidence ? t(evidenceLook(reason.evidence).label) : '';
     if (reason.why === 'count') return t('Ph_Out_count', contract.count);
-    return t(`Ph_Out_${reason.why}` as TextKey, entry.ghost.name, evidence);
+    const what =
+      reason.why === 'seen'
+        ? t(`Ph_Seen_${reason.sighting}` as TextKey)
+        : reason.evidence
+          ? t(evidenceLook(reason.evidence).label)
+          : '';
+    return t(`Ph_Out_${reason.why}` as TextKey, entry.ghost.name, what);
   };
+  const choices = [...guide.difficulties.filter(({ id }) => id !== 'custom'), { id: 'custom', evidence: custom.count }];
+  const count = t('Ph_Possible', possible.length, guide.ghosts.length);
   return (
     <>
-      <Section title={t('Ph_Difficulty')}>
-        <View style={{ flexDirection: 'row' }}>
-          <Select
-            label={t('Ph_Difficulty')}
-            value={difficulty}
-            onChange={setDifficulty}
-            options={[...guide.difficulties.filter(({ id }) => id !== custom), { id: custom, evidence: count }].map(
-              (item) => ({
-                value: item.id,
-                label: t(difficultyNames[item.id] ?? 'Ph_Diff_custom'),
-                hint: t('Ph_EvidenceCount', format.number(item.evidence)),
-              }),
-            )}
+      <View style={{ flexDirection: 'row' }}>
+        <Select
+          label={t('Ph_Difficulty')}
+          value={difficulty}
+          onChange={(value) => change({ difficulty: value })}
+          options={choices.map(({ id, evidence }) => ({
+            value: id,
+            label: `${t(difficultyNames[id] ?? 'Ph_Diff_custom')} (${t('Ph_EvidenceCount', format.number(evidence))})`,
+          }))}
+        />
+      </View>
+      {difficulty === 'custom' && (
+        <Section title={t('Ph_CustomCount')}>
+          <Segments
+            value={String(custom.count)}
+            options={['0', '1', '2', '3'].map((value) => ({ value, label: value }))}
+            onChange={(value) => change({ custom: { ...custom, count: Number(value) } })}
           />
-        </View>
-        {difficulty === custom ? (
-          <>
-            <Txt size="small" bold>
-              {t('Ph_CustomCount')}
-            </Txt>
-            <Segments
-              value={String(count)}
-              options={['0', '1', '2', '3'].map((value) => ({ value, label: value }))}
-              onChange={(value) => setCount(Number(value))}
-            />
-            <Toggle label={t('Ph_ForcedRule')} hint={t('Ph_ForcedHelp')} value={forced} onChange={setForced} />
-          </>
-        ) : (
-          <Txt size="small" tone="subtle">
-            {t('Ph_EvidenceCount', format.number(contract.count))}
-          </Txt>
-        )}
-      </Section>
+          <Toggle
+            label={t('Ph_ForcedRule')}
+            hint={t('Ph_ForcedHelp')}
+            value={custom.forced}
+            onChange={(forced) => change({ custom: { ...custom, forced } })}
+          />
+        </Section>
+      )}
       <Section
         title={t('Ph_Evidence')}
         aside={
-          <Button
-            disabled={!touched}
-            onPress={() => {
-              setMarks({});
-              setCrossed([]);
-            }}
-          >
+          <Button disabled={!touched} onPress={() => setNotes({ ...noNotes, difficulty, custom })}>
             {t('Ph_Reset')}
           </Button>
         }
@@ -96,45 +89,65 @@ export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
             id={id}
             mark={marks[id]}
             useless={useless.includes(id)}
-            set={(mark) => setMarks({ ...marks, [id]: mark })}
+            set={(mark) => change({ marks: { ...marks, [id]: mark } })}
           />
         ))}
+        <Button icon="chevron" kind="primary" onPress={() => results.current && scrollTo(results.current)}>
+          {count}
+        </Button>
       </Section>
-      <Txt size="heading">{t('Ph_Possible', possible.length, guide.ghosts.length)}</Txt>
+      <Fold title={t('Ph_Seen')} aside={seen.length > 0 && <Badge tone="info">{t('Ph_SeenCount', seen.length)}</Badge>}>
+        <Txt size="small" tone="muted">
+          {t('Ph_SeenHelp')}
+        </Txt>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {guide.sightings.map(({ id }) => {
+            const on = seen.includes(id);
+            return (
+              <Pressable
+                key={id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+                onPress={() => change({ seen: on ? seen.filter((item) => item !== id) : [...seen, id] })}
+                style={{
+                  minHeight: 44,
+                  justifyContent: 'center',
+                  paddingHorizontal: 12,
+                  paddingVertical: 6,
+                  borderRadius: 8,
+                  borderWidth: 1,
+                  borderColor: on ? colors.mint : colors.borderStrong,
+                  backgroundColor: on ? colors.surface2 : 'transparent',
+                }}
+              >
+                <Txt size="small" bold={on}>
+                  {t(`Ph_Seen_${id}` as TextKey)}
+                </Txt>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Fold>
+      <View ref={results} collapsable={false}>
+        <Txt size="heading">{count}</Txt>
+      </View>
       {possible.length === 0 && <Empty title={t('Ph_None')} body={t('Ph_NoneBody')} />}
       {possible.map(({ entry: { ghost }, left }) => (
-        <Card key={ghost.id} style={{ gap: 10 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Txt bold style={{ flex: 1 }}>
-              {ghost.name}
-            </Txt>
+        <GhostCard
+          key={ghost.id}
+          ghost={ghost}
+          evidence={left}
+          heading={left.length > 0 ? t('Ph_StillToFind') : t(contract.count === 0 ? 'Ph_NothingToFind' : 'Ph_AllFound')}
+          clues={1}
+          show={() => setOpen(ghost)}
+          aside={
             <IconButton
               icon="close"
               label={t('Ph_CrossOut', ghost.name)}
-              onPress={() => setCrossed([...crossed, ghost.id])}
+              onPress={() => change({ crossed: [...crossed, ghost.id] })}
             />
-          </View>
-          {left.length > 0 ? (
-            <View style={{ gap: 6 }}>
-              <Txt size="caption" tone="subtle">
-                {t('Ph_StillToFind')}
-              </Txt>
-              {left.map((id) => (
-                <Evidence key={id} id={id} />
-              ))}
-            </View>
-          ) : (
-            <Txt size="small" tone="muted">
-              {t(contract.count === 0 ? 'Ph_NothingToFind' : 'Ph_AllFound')}
-            </Txt>
-          )}
-          {ghost.clues[0] && (
-            <Txt size="small" tone="muted">
-              {ghost.clues[0]}
-            </Txt>
-          )}
-          <Button onPress={() => setOpen(ghost)}>{t('Ph_Details')}</Button>
-        </Card>
+          }
+        />
       ))}
       {out.length > 0 && (
         <Section title={t('Ph_RuledOut', out.length)}>
@@ -151,7 +164,7 @@ export function Finder({ guide }: { guide: PhasmophobiaGuide }) {
                   </Txt>
                 </View>
                 {!item.reason && (
-                  <Button onPress={() => setCrossed(crossed.filter((id) => id !== ghost.id))}>
+                  <Button onPress={() => change({ crossed: crossed.filter((id) => id !== ghost.id) })}>
                     {t('Ph_BringBack')}
                   </Button>
                 )}
