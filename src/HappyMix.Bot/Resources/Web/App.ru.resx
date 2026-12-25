@@ -2992,7 +2992,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Все на сервере: кто свободен, во что играет и когда день рождения. Откройте карточку, чтобы узнать больше.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю, месяц или всё время.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю или всё время.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>Монеты вы зарабатываете активностью. Тратьте их на роли, облик и звуки и смотрите, куда они ушли. Штраф можно обжаловать.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Позовите бота в свой голосовой канал и включайте звуки за монеты. Послушать их здесь сначала можно бесплатно.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>Что видят о вас другие, ваша активность и настройки. Меняйте свой мини-профиль и его вид.</value></data>
@@ -4058,4 +4058,30 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дня подряд</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} дней подряд</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дня подряд</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Лёгкая линия</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Сложная линия</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Лес</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Роумер</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Верхняя линия</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Нижняя линия</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Поддержка</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Мини-профиль</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Страница профиля</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере. Чтобы приблизить, прокрутите над ней или разведите пальцы. Стрелки, + и - тоже работают.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Перетащите картинку сверху</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Перетащите картинку за словами</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Разместить за меня</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Как в мини-профиле</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>За словами</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Другая её часть</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>Та же, размытая</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>Одна на всё</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Ничего</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Приближение за словами</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Высота яркого верха</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Затемнение за словами</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>Как она заполняет карточку</value></data>
 </root>

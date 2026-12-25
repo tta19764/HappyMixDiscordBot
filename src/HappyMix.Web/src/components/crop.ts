@@ -11,11 +11,10 @@ export interface Size {
   height: number;
 }
 
-/** What is saved: a group's square picture and wide background, and the picture on a mini profile. */
+/** What is saved: a group's square picture and wide background. */
 export const frames = {
   image: { width: 640, height: 640 },
   background: { width: 1500, height: 500 },
-  card: { width: 960, height: 320 },
 };
 
 const size = (picture: Size, frame: Size, zoom: number) => {

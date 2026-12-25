@@ -1738,7 +1738,7 @@
   <data name="App_Prof_Now" xml:space="preserve"><value>Зараз</value></data>
   <data name="App_Prof_Ranks" xml:space="preserve"><value>Ранги в іграх</value></data>
   <data name="App_Prof_Games" xml:space="preserve"><value>Мої ігри</value></data>
-  <data name="App_Prof_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не привʼязано. Привʼяжіть його в «Моїх іграх», щоб додати бібліотеку й показувати ранги.</value></data>
+  <data name="App_Prof_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не прив’язано. Прив’яжіть його в «Моїх іграх», щоб додати бібліотеку й показувати ранги.</value></data>
   <data name="App_Prof_ShareStats" xml:space="preserve"><value>Показувати мою статистику</value></data>
   <data name="App_Prof_ShareStatsHint" xml:space="preserve"><value>Ваші групи бачать ваші ранги й матчі.</value></data>
   <data name="App_Prof_StatsOn" xml:space="preserve"><value>Тепер ваші групи бачать вашу статистику.</value></data>
@@ -1785,8 +1785,8 @@
   <data name="App_Bday_Before_other" xml:space="preserve"><value>За {0} дня</value></data>
   <data name="App_Bday_Own" xml:space="preserve"><value>Інша кількість днів до</value></data>
   <data name="App_Acc_You" xml:space="preserve"><value>Ви</value></data>
-  <data name="App_Acc_None" xml:space="preserve"><value>Інших акаунтів не привʼязано.</value></data>
-  <data name="App_Acc_New" xml:space="preserve"><value>Привʼязати ще один акаунт</value></data>
+  <data name="App_Acc_None" xml:space="preserve"><value>Інших акаунтів не прив’язано.</value></data>
+  <data name="App_Acc_New" xml:space="preserve"><value>Прив’язати ще один акаунт</value></data>
   <data name="App_Acc_FromMain" xml:space="preserve"><value>Нові посилання створює ваш основний акаунт, {0}.</value></data>
   <data name="App_Acc_Step1" xml:space="preserve"><value>Створіть посилання тут.</value></data>
   <data name="App_Acc_Step2" xml:space="preserve"><value>Відкрийте його, увійшовши в Discord з іншого акаунта. Найзручніше в приватному вікні.</value></data>
@@ -1799,20 +1799,20 @@
   <data name="App_Acc_Until" xml:space="preserve"><value>Діє один раз, до {0}</value></data>
   <data name="App_Acc_Revoke" xml:space="preserve"><value>Скасувати</value></data>
   <data name="App_Acc_Revoked" xml:space="preserve"><value>Посилання більше не діє.</value></data>
-  <data name="App_Acc_Effects" xml:space="preserve"><value>Що дає привʼязка</value></data>
+  <data name="App_Acc_Effects" xml:space="preserve"><value>Що дає прив’язка</value></data>
   <data name="App_Acc_Effect1" xml:space="preserve"><value>Групи, запрошення й організаторство спільні та рахуються один раз.</value></data>
   <data name="App_Acc_Effect2" xml:space="preserve"><value>Ваші години – один розклад. Зміна з будь-якого акаунта змінює його для обох.</value></data>
-  <data name="App_Acc_Effect3" xml:space="preserve"><value>Ролі груп у Discord отримує кожен привʼязаний акаунт.</value></data>
+  <data name="App_Acc_Effect3" xml:space="preserve"><value>Ролі груп у Discord отримує кожен прив’язаний акаунт.</value></data>
   <data name="App_Acc_Effect4" xml:space="preserve"><value>Дозволи Discord ніколи не спільні: вони залежать від акаунта, з якого ви увійшли.</value></data>
   <data name="App_Acc_Effect5" xml:space="preserve"><value>Це діє лише на цьому сервері.</value></data>
-  <data name="App_Acc_Unlink" xml:space="preserve"><value>Відвʼязати</value></data>
-  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Відвʼязати {0}?</value></data>
+  <data name="App_Acc_Unlink" xml:space="preserve"><value>Відв’язати</value></data>
+  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Відв’язати {0}?</value></data>
   <data name="App_Acc_Unlinked" xml:space="preserve"><value>Акаунти знову окремі.</value></data>
-  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Відвʼязано, але Discord не оновив ролі груп.</value></data>
+  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Відв’язано, але Discord не оновив ролі груп.</value></data>
   <data name="App_Acc_Keeps" xml:space="preserve"><value>{0} залишається в групах</value></data>
   <data name="App_Acc_Loses" xml:space="preserve"><value>{0} втрачає групи</value></data>
   <data name="App_Acc_Organizes" xml:space="preserve"><value>{0} і далі організовує</value></data>
-  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} зберігає спільні години. {1} повертає години, що були до привʼязки.</value></data>
+  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} зберігає спільні години. {1} повертає години, що були до прив’язки.</value></data>
   <data name="App_Prof_Board_voice" xml:space="preserve"><value>Голос</value></data>
   <data name="App_Prof_Board_messages" xml:space="preserve"><value>Повідомлення</value></data>
   <data name="App_Prof_Board_games" xml:space="preserve"><value>Ігри</value></data>
@@ -2992,7 +2992,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Новини Steam про вибрані ігри. Підпишіться на гру, щоб вас згадували, коли є новини.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Усі кліпи, опубліковані на сервері, в одному місці. Зберігайте улюблені й публікуйте знову в іншому каналі.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Усі на сервері: хто вільний, у що грає і коли день народження. Відкрийте картку, щоб дізнатися більше.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Хто попереду за часом у голосових каналах, повідомленнями, перемогами тощо: за тиждень, місяць або весь час.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Хто попереду за часом у голосових каналах, повідомленнями, перемогами тощо: за тиждень або весь час.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>Монети ви заробляєте активністю. Витрачайте їх на ролі, вигляд і звуки та дивіться, куди вони поділися. Штраф можна оскаржити.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Покличте бота у свій голосовий канал і вмикайте звуки за монети. Послухати їх тут спершу можна безкоштовно.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>Що бачать про вас інші, ваша активність і налаштування. Змінюйте свій мініпрофіль та його вигляд.</value></data>
@@ -4058,4 +4058,30 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дні поспіль</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} днів поспіль</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дні поспіль</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Легка лінія</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Середня лінія</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Складна лінія</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Ліс</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Роумер</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Верхня лінія</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Середня лінія</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Нижня лінія</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Підтримка</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Міні-профіль</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Сторінка профілю</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Перетягуйте картинку просто на прикладі. Щоб наблизити, прокрутіть над нею або розведіть пальці. Стрілки, + і - теж працюють.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Перетягуйте картинку просто на прикладі.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Перетягніть картинку зверху</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Перетягніть картинку за словами</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Розмістити за мене</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Як у міні-профілі</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>За словами</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Інша її частина</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>Та сама, розмита</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>Одна на все</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Нічого</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Наближення за словами</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Висота яскравого верху</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Затемнення за словами</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>Як вона заповнює картку</value></data>
 </root>

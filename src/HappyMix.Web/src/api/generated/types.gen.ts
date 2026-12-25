@@ -231,6 +231,8 @@ export type CalendarView = {
 
 export type CardFree = 'now' | 'later' | 'notToday';
 
+export type CardRest = 'none' | 'whole' | 'blur' | 'part';
+
 export type CelebrationCard = {
     id: string;
     kind: CelebrationKind;
@@ -1892,6 +1894,8 @@ export type MemberCard = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
+    wide: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
@@ -1917,6 +1921,8 @@ export type MemberCardChoices = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
 };
 
 export type MemberCardFree = {
@@ -1945,6 +1951,16 @@ export type MemberCardInput = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
+};
+
+export type MemberCardLayout = {
+    rest: CardRest;
+    top: MemberCardSpot;
+    under: MemberCardSpot;
+    height: number;
+    dark: number;
 };
 
 export type MemberCardPlace = {
@@ -1957,6 +1973,12 @@ export type MemberCardRules = {
     movingPictures: boolean;
     megabytes: number;
     discordBanner: null | string;
+};
+
+export type MemberCardSpot = {
+    x: number;
+    y: number;
+    zoom: number;
 };
 
 export type MemberCardTitle = {
@@ -3216,6 +3238,7 @@ export type ServerMember = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
