@@ -532,6 +532,19 @@ export const serverQueries = (guildId: string) => {
         staleTime: 600 * seconds,
         placeholderData: keepPreviousData,
       }),
+    faceit: queryOptions({
+      queryKey: [...key, 'faceit', 'players'],
+      queryFn: async () => (await api.getFaceit({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    faceitMaps: (members: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'faceit', 'maps', members.toSorted()],
+        queryFn: async () => (await api.getFaceitMaps({ path, query: { members }, throwOnError: true })).data,
+        enabled: members.length > 0,
+        staleTime: 300 * seconds,
+        placeholderData: keepPreviousData,
+      }),
     metaPosts: queryOptions({
       queryKey: [...key, 'meta-posts'],
       queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,
@@ -551,6 +564,11 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'phasmophobia'],
       queryFn: async () => (await api.getPhasmophobia({ path, throwOnError: true })).data,
       // Built into the bot.
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    phasmoMaps: queryOptions({
+      queryKey: [...key, 'phasmophobia-maps'],
+      queryFn: async () => (await api.getPhasmoMaps({ path, throwOnError: true })).data,
       staleTime: Number.POSITIVE_INFINITY,
     }),
     phasmoData: queryOptions({

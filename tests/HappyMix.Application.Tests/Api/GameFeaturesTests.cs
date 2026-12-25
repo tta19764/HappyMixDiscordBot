@@ -4,6 +4,7 @@ using HappyMix.Api;
 using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Groups;
+using HappyMix.Application.Phasmophobia;
 using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
@@ -97,6 +98,50 @@ public sealed class GameFeaturesTests
     }
 
     [Fact]
+    public async Task MembersSeeFaceitAndPostTheirMaps()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var store = fixture.Services.GetRequiredService<IGameStatsStore>();
+        const string steam = "76561198071723795";
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        await fixture.Services.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>().SaveSteamAsync(new(Member, steam, true, DateTimeOffset.UtcNow, null));
+        var card = new Cs2Profile("f-1", "mem ber", 8, 1600, 200, 52, 1.1, 45, [new Cs2Map("Mirage", 100, 60)]) { EloHistory = [new EloPoint(today.AddDays(-8), 1570), new EloPoint(today, 1600)] };
+        await store.SaveCachedAsync(new CachedStats(Member, StatsGame.Cs2, StatsStatus.Ok, System.Text.Json.JsonSerializer.Serialize(card, HappyMix.Application.Stats.GameStats.Json), DateTimeOffset.UtcNow) { SteamId = steam });
+        Assert.Empty((await GetAsync<FaceitPage>(client, "games/cs2/faceit")).Players);
+        Assert.Empty((await GetAsync<FaceitTeam>(client, $"games/cs2/faceit/maps?members={Member}")).Maps);
+
+        await store.SetSharingAsync(Member, true, DateTimeOffset.UtcNow);
+        var player = Assert.Single((await GetAsync<FaceitPage>(client, "games/cs2/faceit")).Players);
+        Assert.Equal((Member, 1600, 1531, 1751, 30), (player.UserId, player.Elo, player.LevelFrom, player.LevelTo, player.Week));
+        Assert.Equal("https://www.faceit.com/en/players/mem%20ber", player.Url);
+        Assert.Equal((2, 30), (player.History.Count, player.Month));
+        var team = await GetAsync<FaceitTeam>(client, $"games/cs2/faceit/maps?members={Member}&members={Admin}");
+        Assert.Equal((1600, "Mirage", 2), (team.Elo, team.Maps[0].Name, team.Marked));
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(Base + "games/cs2/faceit/maps")).StatusCode);
+
+        async Task<HttpStatusCode> PostAsync(FaceitMapsPostInput input) => (await client.PostAsJsonAsync(Base + "games/cs2/faceit/maps/posts", input, ApiJson.Options)).StatusCode;
+        Assert.Equal(HttpStatusCode.NoContent, await PostAsync(new(50, [Member])));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(new(51, [Member])));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(new(50, [Admin])));
+        Assert.Equal(HttpStatusCode.BadRequest, await PostAsync(new(50, [1, 2, 3, 4, 5, 6])));
+        Assert.Equal(Member, Assert.Single(fixture.FaceitPosts.Posts).Team.Single().UserId);
+    }
+
+    [Fact]
+    public async Task OnePersonCantAskForManyFaceitRooms()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        async Task<string> AskAsync(string link) =>
+            (await (await client.PostAsJsonAsync(Base + "games/cs2/faceit/room", new FaceitRoomInput(link), ApiJson.Options)).Content.ReadAsStringAsync());
+        Assert.Contains("Faceit.BadLink", await AskAsync("https://example.test"), StringComparison.Ordinal);
+        for (int i = 0; i < 9; i++)
+            Assert.Contains("Faceit.NoMatch", await AskAsync("1-0a1b2c3d-1111-2222-3333-444455556666"), StringComparison.Ordinal);
+        Assert.Contains("Faceit.Busy", await AskAsync("1-0a1b2c3d-1111-2222-3333-444455556666"), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task AdministratorsChooseWhereTheMetaIsPosted()
     {
         await using var fixture = await CreateAsync();
@@ -123,6 +168,9 @@ public sealed class GameFeaturesTests
         // The Mimic shows Ghost Orbs even when the contract gives no evidence.
         Assert.Equal(["orb"], guide.Ghosts.Single(ghost => ghost.Ghost.Id == "mimic").Shown.First(sets => sets is { Count: 0, Forced: true }).Sets.Single());
         Assert.All(guide.Maps, map => Assert.NotEmpty(map.Cursed));
+        var maps = await GetAsync<PhasmoMap[]>(client, "games/phasmophobia/maps");
+        Assert.Equal(guide.Maps.Select(map => map.Id), maps.Select(map => map.Id));
+        Assert.All(maps, map => Assert.NotEmpty(map.Plans));
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync(Base + "games/phasmophobia/data")).StatusCode);
         Assert.All((await GetAsync<PhasmoData>(await fixture.SignInAsync(Admin), "games/phasmophobia/data")).Checks, check => Assert.True(check.NeedsCheck));
     }

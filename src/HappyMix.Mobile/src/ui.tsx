@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { type Href, router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { Children, createContext, type ReactNode, use, useCallback, useRef, useState } from 'react';
+import { Children, type ComponentRef, createContext, type ReactNode, use, useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -378,6 +378,9 @@ export function Segments<V extends string>({
   );
 }
 
+/** Scrolls the screen to one of its parts. */
+export const ScrollTo = createContext<(part: ComponentRef<typeof View>) => void>(() => {});
+
 /** A scrolling screen; pulling it down loads it again. */
 export function Screen({
   onRefresh,
@@ -392,6 +395,14 @@ export function Screen({
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const content = useRef<ComponentRef<typeof View>>(null);
+  const scrollTo = useCallback((part: ComponentRef<typeof View>) => {
+    if (content.current)
+      part.measureLayout(content.current, (_, y) =>
+        scroll.current?.scrollTo({ y: Math.max(0, y - 12), animated: true }),
+      );
+  }, []);
   const refresh = () => {
     setBusy(true);
     void onRefresh?.().finally(() => setBusy(false));
@@ -399,13 +410,8 @@ export function Screen({
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScrollView
+        ref={scroll}
         style={{ flex: 1, backgroundColor: colors.bg }}
-        contentContainerStyle={{
-          padding: 16,
-          paddingTop: insets.top + 16,
-          paddingBottom: footer ? 24 : insets.bottom + 32,
-          gap: 16,
-        }}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh && (
@@ -418,7 +424,18 @@ export function Screen({
           )
         }
       >
-        {children}
+        <View
+          ref={content}
+          collapsable={false}
+          style={{
+            padding: 16,
+            paddingTop: insets.top + 16,
+            paddingBottom: footer ? 24 : insets.bottom + 32,
+            gap: 16,
+          }}
+        >
+          <ScrollTo value={scrollTo}>{children}</ScrollTo>
+        </View>
       </ScrollView>
       {footer && (
         <View

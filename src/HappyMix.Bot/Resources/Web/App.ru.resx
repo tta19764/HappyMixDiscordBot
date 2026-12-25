@@ -136,6 +136,7 @@
   <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>Без уровня</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
+  <data name="App_Yours_EloName" xml:space="preserve"><value>Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} побед</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Железо</value></data>
@@ -2741,8 +2742,6 @@
   <data name="App_Ph_Rooms" xml:space="preserve"><value>Комнаты</value></data>
   <data name="App_Ph_Hiding" xml:space="preserve"><value>Укрытия</value></data>
   <data name="App_Ph_Plan" xml:space="preserve"><value>План комнат</value></data>
-  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>Сколько открыто на каждой сложности</value></data>
-  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>На средней сложности и выше 3 или 4 игрока могут открыть ещё одно-два.</value></data>
   <data name="App_Ph_Cursed" xml:space="preserve"><value>Проклятые предметы</value></data>
   <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Проклятое зеркало</value></data>
   <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Музыкальная шкатулка</value></data>
@@ -2752,10 +2751,82 @@
   <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Кукла вуду</value></data>
   <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Обезьянья лапа</value></data>
   <data name="App_Ph_FuseBox" xml:space="preserve"><value>Щиток</value></data>
-  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Смотрите план комнат. Его также видно на карте в фургоне, кроме «Кошмара» и «Безумия».</value></data>
   <data name="App_Ph_Tips" xml:space="preserve"><value>Советы</value></data>
-  <data name="App_Ph_MapSource" xml:space="preserve"><value>Места и изображения взяты из:</value></data>
-  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Открыть крупно: {0}</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>Факты — из вики. Там есть и фото этих мест:</value></data>
+  <data name="App_Ph_MapSearch" xml:space="preserve"><value>Найти карту по названию или комнате</value></data>
+  <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такой карты нет</value></data>
+  <data name="App_Ph_AnySize" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Ph_AllMaps" xml:space="preserve"><value>Все карты</value></data>
+  <data name="App_Ph_Restricted" xml:space="preserve"><value>Ограниченных версий: {0}</value></data>
+  <data name="App_Ph_Layout" xml:space="preserve"><value>Версия</value></data>
+  <data name="App_Ph_Layout_full" xml:space="preserve"><value>Вся карта</value></data>
+  <data name="App_Ph_Layout_restricted" xml:space="preserve"><value>Ограниченная</value></data>
+  <data name="App_Ph_Layout_first" xml:space="preserve"><value>Ограниченная: первый этаж</value></data>
+  <data name="App_Ph_Layout_second" xml:space="preserve"><value>Ограниченная: второй этаж</value></data>
+  <data name="App_Ph_Layout_first_left" xml:space="preserve"><value>Ограниченная: первый этаж, слева</value></data>
+  <data name="App_Ph_Layout_first_right" xml:space="preserve"><value>Ограниченная: первый этаж, справа</value></data>
+  <data name="App_Ph_Layout_second_left" xml:space="preserve"><value>Ограниченная: второй этаж, слева</value></data>
+  <data name="App_Ph_Layout_second_right" xml:space="preserve"><value>Ограниченная: второй этаж, справа</value></data>
+  <data name="App_Ph_Layout_courtyard" xml:space="preserve"><value>Ограниченная: Courtyard</value></data>
+  <data name="App_Ph_Layout_male" xml:space="preserve"><value>Ограниченная: Male Wing</value></data>
+  <data name="App_Ph_Layout_female" xml:space="preserve"><value>Ограниченная: Female Wing</value></data>
+  <data name="App_Ph_Layout_hospital" xml:space="preserve"><value>Ограниченная: Hospital Wing</value></data>
+  <data name="App_Ph_Layout_restricted_wing" xml:space="preserve"><value>Ограниченная: Restricted Wing</value></data>
+  <data name="App_Ph_Unlock" xml:space="preserve"><value>Открывается на уровне</value></data>
+  <data name="App_Ph_UnlockLevel" xml:space="preserve"><value>С уровня {0}</value></data>
+  <data name="App_Ph_Exits" xml:space="preserve"><value>Выходы</value></data>
+  <data name="App_Ph_Cameras" xml:space="preserve"><value>Камеры наблюдения</value></data>
+  <data name="App_Ph_Lights" xml:space="preserve"><value>Ламп одновременно</value></data>
+  <data name="App_Ph_Floor" xml:space="preserve"><value>Этаж {0}</value></data>
+  <data name="App_Ph_Basement" xml:space="preserve"><value>Подвал</value></data>
+  <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Домик, этаж {0}</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные, а метка показывает комнату, а не точное место.</value></data>
+  <data name="App_Ph_Room" xml:space="preserve"><value>Комната</value></data>
+  <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Выберите комнату или нажмите её на плане</value></data>
+  <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>
+  <data name="App_Ph_ZoomOut" xml:space="preserve"><value>Отдалить</value></data>
+  <data name="App_Ph_Show" xml:space="preserve"><value>Показывать на плане</value></data>
+  <data name="App_Ph_NeverGhost" xml:space="preserve"><value>Никогда не комната призрака</value></data>
+  <data name="App_Ph_Room_Exit" xml:space="preserve"><value>Здесь есть выход</value></data>
+  <data name="App_Ph_Room_Fuse" xml:space="preserve"><value>Здесь может быть щиток</value></data>
+  <data name="App_Ph_Room_Hiding" xml:space="preserve"><value>Укрытий: {0}</value></data>
+  <data name="App_Ph_Room_NoGhost" xml:space="preserve"><value>Призрак никогда не выбирает эту комнату</value></data>
+  <data name="App_Ph_Room_NoBone" xml:space="preserve"><value>Кости здесь никогда нет</value></data>
+  <data name="App_Ph_Room_NoLight" xml:space="preserve"><value>Здесь нет света, который бережёт рассудок</value></data>
+  <data name="App_Ph_Room_Dim" xml:space="preserve"><value>Рассудок немного падает даже при свете</value></data>
+  <data name="App_Ph_Room_NoEvents" xml:space="preserve"><value>Призрак не может устроить вам здесь событие</value></data>
+  <data name="App_Ph_Room_Unheated" xml:space="preserve"><value>Щиток её не греет</value></data>
+  <data name="App_Ph_Room_Nothing" xml:space="preserve"><value>Здесь ничего особенного.</value></data>
+  <data name="App_Ph_ByDifficulty" xml:space="preserve"><value>По сложности</value></data>
+  <data name="App_Ph_OpenFor" xml:space="preserve"><value>Открытых укрытий на {0} игроков</value></data>
+  <data name="App_Ph_Doors" xml:space="preserve"><value>Открытых дверей в начале</value></data>
+  <data name="App_Ph_FuseBoxHelp" xml:space="preserve"><value>Он в одной из этих комнат. В начале включён только на «Любителе», а карта в фургоне показывает его на всех сложностях, кроме «Кошмара» и «Безумия».</value></data>
+  <data name="App_Ph_CursedHelp" xml:space="preserve"><value>На контракте обычно есть один из них, всегда в том же месте.</value></data>
+  <data name="App_Ph_FilterEvidence" xml:space="preserve"><value>Даёт эти улики</value></data>
+  <data name="App_Ph_Seen" xml:space="preserve"><value>Призрак сделал что-то особенное?</value></data>
+  <data name="App_Ph_SeenHelp" xml:space="preserve"><value>Нажмите то, что видели. Мимик всегда остаётся, потому что копирует других.</value></data>
+  <data name="App_Ph_SeenCount" xml:space="preserve"><value>Выбрано: {0}</value></data>
+  <data name="App_Ph_Out_seen" xml:space="preserve"><value>Никогда так не делает: {1}</value></data>
+  <data name="App_Ph_Seen_salt" xml:space="preserve"><value>Наступил в соль</value></data>
+  <data name="App_Ph_Seen_light" xml:space="preserve"><value>Включил свет</value></data>
+  <data name="App_Ph_Seen_fuseOn" xml:space="preserve"><value>Включил щиток</value></data>
+  <data name="App_Ph_Seen_fuseOff" xml:space="preserve"><value>Сам выключил щиток</value></data>
+  <data name="App_Ph_Seen_male" xml:space="preserve"><value>Выглядит как мужчина</value></data>
+  <data name="App_Ph_Seen_mist" xml:space="preserve"><value>Налетел клубком тумана</value></data>
+  <data name="App_Ph_Seen_singing" xml:space="preserve"><value>Пел во время события</value></data>
+  <data name="App_Ph_Seen_photo" xml:space="preserve"><value>Не исчез после фото</value></data>
+  <data name="App_Ph_Seen_dotsEye" xml:space="preserve"><value>D.O.T.S. видно без камеры</value></data>
+  <data name="App_Ph_Seen_moved" xml:space="preserve"><value>Сменил комнату</value></data>
+  <data name="App_Ph_Seen_huntNear" xml:space="preserve"><value>Начал охоту, когда игрок был в его комнате</value></data>
+  <data name="App_Ph_Seen_hidden" xml:space="preserve"><value>Убил игрока в шкафу или шкафчике</value></data>
+  <data name="App_Ph_Seen_early" xml:space="preserve"><value>Охотился при рассудке выше 50%, не из-за проклятого предмета</value></data>
+  <data name="App_Ph_Seen_incense" xml:space="preserve"><value>Охотился раньше чем через 90 с после благовоний</value></data>
+  <data name="App_Ph_Seen_incenseLong" xml:space="preserve"><value>Охотился через 90–180 с после благовоний</value></data>
+  <data name="App_Ph_Seen_fingers" xml:space="preserve"><value>Оставил отпечаток с шестью пальцами</value></data>
+  <data name="App_Ph_Seen_shape" xml:space="preserve"><value>Сменил облик во время охоты</value></data>
+  <data name="App_Ph_Seen_breath" xml:space="preserve"><value>Морозное дыхание во время охоты</value></data>
+  <data name="App_Ph_Seen_breathing" xml:space="preserve"><value>Тяжёлое дыхание в Spirit Box</value></data>
+  <data name="App_Ph_Seen_scream" xml:space="preserve"><value>Крик в параболическом микрофоне</value></data>
   <data name="App_Ph_DataOld" xml:space="preserve"><value>Игра обновилась после проверки данных</value></data>
   <data name="App_Ph_DataOk" xml:space="preserve"><value>Данные соответствуют последней версии игры</value></data>
   <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Это видят только администраторы</value></data>
@@ -3899,6 +3970,52 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Трое и больше героев редко попадают в одну команду, поэтому их победы оценены: как часто выигрывает каждый герой и что добавляет каждая пара среди них. Это для сравнения комбинаций, а не обещание.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>«Лучше вместе» показывает героев, которые вместе выигрывают больше, чем по отдельности, даже если они не сильнейшие. Герой подходит на позицию, если играет там не меньше десятой части игр, и двое не занимают одну.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Данные: STRATZ, последние одна-две полные недели текущего патча, обновляются раз в день. Среди них есть и нерейтинговые игры.</value></data>
+  <data name="App_Fc_Tab" xml:space="preserve"><value>Faceit</value></data>
+  <data name="App_Fc_Team" xml:space="preserve"><value>Карты для команды</value></data>
+  <data name="App_Fc_Room" xml:space="preserve"><value>Соперники</value></data>
+  <data name="App_Fc_Who" xml:space="preserve"><value>Кто играет</value></data>
+  <data name="App_Fc_WhoHint" xml:space="preserve"><value>До {0} участников.</value></data>
+  <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Выберите, кто играет</value></data>
+  <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Тогда увидите, какие карты брать, а какие банить.</value></data>
+  <data name="App_Fc_TeamElo" xml:space="preserve"><value>Среднее Elo: {0}</value></data>
+  <data name="App_Fc_Pick" xml:space="preserve"><value>Брать</value></data>
+  <data name="App_Fc_Ban" xml:space="preserve"><value>Банить</value></data>
+  <data name="App_Fc_Expected" xml:space="preserve"><value>ожидаемые победы</value></data>
+  <data name="App_Fc_NoGames" xml:space="preserve"><value>не играет</value></data>
+  <data name="App_Fc_PostLead" xml:space="preserve"><value>В сообщении будут команда, карты с числами и ваше имя.</value></data>
+  <data name="App_Fc_PostBy" xml:space="preserve"><value>От {0} · числа с FACEIT</value></data>
+  <data name="App_Fc_ExplainTitle" xml:space="preserve"><value>Как оцениваются карты</value></data>
+  <data name="App_Fc_NotHere" xml:space="preserve"><value>Вас нет в этом списке. Поделитесь статистикой и привяжите аккаунт Steam, с которым играете на FACEIT.</value></data>
+  <data name="App_Fc_Explain1" xml:space="preserve"><value>Каждый игрок добавляет свой процент побед на карте. Если игр там мало, он приближается к обычному для игрока, чуть ниже, поэтому три удачные игры не поднимут карту наверх. Карта получает среднее по команде.</value></data>
+  <data name="App_Fc_Explain2" xml:space="preserve"><value>Это оценка по всем матчам каждого на FACEIT за всё время, а не по вашим совместным играм.</value></data>
+  <data name="App_Fc_SortWeek" xml:space="preserve"><value>Прирост за 7 дней</value></data>
+  <data name="App_Fc_SortBy" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Fc_InWeek" xml:space="preserve"><value>{0} за 7 дней</value></data>
+  <data name="App_Fc_InMonth" xml:space="preserve"><value>{0} за 30 дней</value></data>
+  <data name="App_Fc_ToNext" xml:space="preserve"><value>{0} Elo до уровня {1}</value></data>
+  <data name="App_Fc_HistoryOf" xml:space="preserve"><value>Elo по дням: {0}</value></data>
+  <data name="App_Fc_HistoryEmpty" xml:space="preserve"><value>График появится завтра: FACEIT показывает только сегодняшнее Elo, поэтому HappyMix сохраняет его каждый день.</value></data>
+  <data name="App_Fc_HistoryNote" xml:space="preserve"><value>Сохраняется раз в день, до {0} дней.</value></data>
+  <data name="App_Fc_Link" xml:space="preserve"><value>Ссылка на матч FACEIT</value></data>
+  <data name="App_Fc_LinkHint" xml:space="preserve"><value>Скопируйте адрес комнаты матча, лучше до голосования за карту.</value></data>
+  <data name="App_Fc_Check" xml:space="preserve"><value>Проверить</value></data>
+  <data name="App_Fc_CheckAgain" xml:space="preserve"><value>Обновить</value></data>
+  <data name="App_Fc_Side" xml:space="preserve"><value>Ваша команда</value></data>
+  <data name="App_Fc_Us" xml:space="preserve"><value>Вы {0}</value></data>
+  <data name="App_Fc_Them" xml:space="preserve"><value>Они {0}</value></data>
+  <data name="App_Fc_VoteTitle" xml:space="preserve"><value>Карты против них</value></data>
+  <data name="App_Fc_Better" xml:space="preserve"><value>{0} в вашу пользу</value></data>
+  <data name="App_Fc_Worse" xml:space="preserve"><value>{0} в их пользу</value></data>
+  <data name="App_Fc_Even" xml:space="preserve"><value>поровну</value></data>
+  <data name="App_Fc_NoNumbers" xml:space="preserve"><value>нет данных</value></data>
+  <data name="App_Fc_Partly" xml:space="preserve"><value>FACEIT не дал чисел для {0} из игроков, поэтому карты считаются только по остальным.</value></data>
+  <data name="App_Fc_OnMap" xml:space="preserve"><value>Карта: {0}</value></data>
+  <data name="App_Fc_Status_voting" xml:space="preserve"><value>Голосование за карту</value></data>
+  <data name="App_Fc_Status_ready" xml:space="preserve"><value>Скоро начнётся</value></data>
+  <data name="App_Fc_Status_ongoing" xml:space="preserve"><value>Идёт</value></data>
+  <data name="App_Fc_Status_finished" xml:space="preserve"><value>Завершён</value></data>
+  <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Отменён</value></data>
+  <data name="App_Fc_Open" xml:space="preserve"><value>Открыть на FACEIT</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Серии</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Напоминания о том, что вы делаете каждый день, например серия в TikTok, пока не скажете, что сделано.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>То, что вы делаете каждый день: серия в TikTok с другом, урок языка, что угодно. HappyMix напоминает, пока вы не отметите день. Эту страницу видите только вы.</value></data>

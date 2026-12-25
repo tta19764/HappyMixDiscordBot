@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { type FeatureGame, featureGames } from '@/features/games';
 import { DotaMeta } from '../../src/features/DotaMeta';
+import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
 import { LineupChannels } from '../../src/features/lineups/LineupChannels';
 import { Lineups } from '../../src/features/lineups/Lineups';
@@ -16,7 +17,7 @@ import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data'];
+const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit'];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
@@ -28,7 +29,15 @@ export default function GamesScreen() {
     <Screen
       onRefresh={() => Promise.all(fresh.map((part) => cache.invalidateQueries({ queryKey: [...queries.key, part] })))}
     >
-      <BackButton to={game ? '/games' : '/more'} />
+      <BackButton
+        to={
+          game && map && game.key === 'phasmophobia'
+            ? { pathname: '/games', params: { game: game.key, tab: 'maps' } }
+            : game
+              ? '/games'
+              : '/more'
+        }
+      />
       {game ? <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} /> : <Games />}
     </Screen>
   );
@@ -84,17 +93,29 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
       <Txt tone="muted">{t(game.lead)}</Txt>
       <Segments
         value={open ?? ''}
-        onChange={(key) => setTab(key || undefined)}
+        onChange={(key) => {
+          // From one map its own tab leads back to all of them.
+          if (game.key === 'phasmophobia' && wanted)
+            router.replace({ pathname: '/games', params: { game: game.key, ...(key && { tab: key }) } });
+          else setTab(key || undefined);
+        }}
         options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
       />
       {game.key === 'phasmophobia' ? (
-        <Phasmophobia tab={open} />
+        <Phasmophobia
+          tab={open}
+          map={wanted}
+          // A screen of its own, so going back leads to the list.
+          onMap={(id) => router.push({ pathname: '/games', params: { game: game.key, tab: 'maps', map: id } })}
+        />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (
         <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
+      ) : open === 'faceit' ? (
+        <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups view={open} map={map} onMap={setMap} onSpots={() => setTab('positions')} />
       ) : open === 'channels' ? (

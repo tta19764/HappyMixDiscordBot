@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { Fold } from '@/admin/parts';
 import { Badge } from '@/components/ui';
 import type { TextKey } from '@/lib/textKey';
@@ -6,25 +7,39 @@ import { useText } from '@/lib/useText';
 import { Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Finder } from './Finder';
+import { noNotes } from './fit';
 import { Ghosts } from './Ghosts';
 import { Maps } from './Maps';
 
-export function Phasmophobia({ tab }: { tab: string | undefined }) {
+export function Phasmophobia({
+  tab,
+  map,
+  part,
+}: {
+  tab: string | undefined;
+  map: string | undefined;
+  part: string | undefined;
+}) {
   const { queries, server } = useServer();
+  // Kept here, so a look at a ghost or a map doesn't lose the marks.
+  const [notes, setNotes] = useState(noNotes);
+  const guide = useQuery(queries.phasmophobia);
   return (
     <div className="space-y-5">
-      <Loaded query={useQuery(queries.phasmophobia)} skeleton="h-120">
-        {(guide) =>
-          tab === 'ghosts' ? (
-            <Ghosts ghosts={guide.ghosts} />
-          ) : tab === 'maps' ? (
-            <Maps maps={guide.maps} />
-          ) : (
-            <Finder guide={guide} />
-          )
-        }
-      </Loaded>
-      {server.administrator && <DataReport />}
+      {tab === 'maps' ? (
+        <Maps map={map} part={part} />
+      ) : (
+        <Loaded query={guide} skeleton="h-120">
+          {(data) =>
+            tab === 'ghosts' ? (
+              <Ghosts ghosts={data.ghosts} evidence={data.evidence} />
+            ) : (
+              <Finder guide={data} notes={notes} setNotes={setNotes} />
+            )
+          }
+        </Loaded>
+      )}
+      {server.administrator && !map && <DataReport />}
     </div>
   );
 }

@@ -45,6 +45,7 @@ export const featureGames: FeatureGame[] = [
     stats: 'cs2',
     tabs: [
       { label: 'Gf_ServerStats', icon: 'stats' },
+      { key: 'faceit', label: 'Fc_Tab', icon: 'trophy' },
       { key: 'lineups', label: 'Ln_Lineups', icon: 'lineup' },
       { key: 'positions', label: 'Ln_Spots', icon: 'map' },
       { key: 'channels', label: 'Ln_Channels', icon: 'bell', admin: true },

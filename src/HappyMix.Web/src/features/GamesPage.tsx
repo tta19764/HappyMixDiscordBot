@@ -6,6 +6,7 @@ import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { DotaMeta } from './DotaMeta';
+import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
 import { HeroCombos } from './HeroCombos';
 import { LineupChannels } from './lineups/LineupChannels';
@@ -20,14 +21,17 @@ export function GamesPage({
   game: key,
   tab,
   map,
+  part,
 }: {
   game: string | undefined;
   tab: string | undefined;
-  /** The map of the lineups, kept in the address. */
+  /** The map of the lineups or of Phasmophobia, kept in the address. */
   map: string | undefined;
+  /** Which version of a Phasmophobia map. */
+  part: string | undefined;
 }) {
   const game = featureGames.find((item) => item.key === key);
-  return game ? <Game key={game.key} game={game} tab={tab} map={map} /> : <Games />;
+  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} /> : <Games />;
 }
 
 function useTabs() {
@@ -73,7 +77,17 @@ function Games() {
   );
 }
 
-function Game({ game, tab, map }: { game: FeatureGame; tab: string | undefined; map: string | undefined }) {
+function Game({
+  game,
+  tab,
+  map,
+  part,
+}: {
+  game: FeatureGame;
+  tab: string | undefined;
+  map: string | undefined;
+  part: string | undefined;
+}) {
   const t = useText();
   const { server } = useServer();
   const tabs = useTabs()(game);
@@ -94,17 +108,20 @@ function Game({ game, tab, map }: { game: FeatureGame; tab: string | undefined; 
         label={game.name}
         page={`games/${game.key}`}
         open={open}
-        search={map ? `?map=${map}` : ''}
+        // The Maps tab of Phasmophobia leads back to all of them.
+        search={map && game.key === 'cs2' ? `?map=${map}` : ''}
         items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
       />
       {game.key === 'phasmophobia' ? (
-        <Phasmophobia tab={open} />
+        <Phasmophobia tab={open} map={map} part={part} />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (
         <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
+      ) : open === 'faceit' ? (
+        <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups map={map} view={open} />
       ) : open === 'channels' ? (

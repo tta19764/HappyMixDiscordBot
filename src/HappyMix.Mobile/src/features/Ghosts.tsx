@@ -1,43 +1,117 @@
-import { useState } from 'react';
-import { View } from 'react-native';
+import { type ReactNode, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import type { Ghost, GhostEntry, GhostFact } from '@/api/generated';
+import { findGhosts } from '@/features/fit';
 import { evidenceLook, mechanicKinds } from '@/features/names';
 import { useText } from '../server';
+import { useColors } from '../theme';
 import { Badge, Button, Card, Empty, Facts, Input, Sheet, Txt } from '../ui';
 import { Evidence } from './Evidence';
 import { Dots, Fold, SourceLink } from './parts';
 
 /** Every ghost with how to tell it apart. */
-export function Ghosts({ ghosts }: { ghosts: GhostEntry[] }) {
+export function Ghosts({ ghosts, evidence }: { ghosts: GhostEntry[]; evidence: string[] }) {
   const t = useText();
+  const colors = useColors();
   const [text, setText] = useState('');
+  const [wanted, setWanted] = useState<string[]>([]);
   const [open, setOpen] = useState<Ghost>();
-  const wanted = text.trim().toLocaleLowerCase();
-  const found = ghosts.filter(
-    ({ ghost }) =>
-      ghost.name.toLocaleLowerCase().includes(wanted) ||
-      ghost.evidence.some((id) => t(evidenceLook(id).label).toLocaleLowerCase().includes(wanted)),
-  );
+  const found = findGhosts(ghosts, text, wanted, (id) => t(evidenceLook(id).label));
   return (
     <>
       <Input label={t('Ph_Search')} value={text} onChangeText={setText} />
+      <View accessibilityLabel={t('Ph_FilterEvidence')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {evidence.map((id) => {
+          const on = wanted.includes(id);
+          return (
+            <Pressable
+              key={id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              onPress={() => setWanted(on ? wanted.filter((item) => item !== id) : [...wanted, id])}
+              style={{
+                minHeight: 44,
+                justifyContent: 'center',
+                paddingHorizontal: 10,
+                borderRadius: 8,
+                borderWidth: 1,
+                borderColor: on ? colors.mint : colors.borderStrong,
+                backgroundColor: on ? colors.surface2 : 'transparent',
+              }}
+            >
+              <Evidence id={id} />
+            </Pressable>
+          );
+        })}
+      </View>
       {found.length === 0 && <Empty title={t('Ph_NoGhosts')} />}
       {found.map(({ ghost }) => (
-        <Card key={ghost.id} style={{ gap: 12 }}>
-          <Txt size="heading">{ghost.name}</Txt>
-          <EvidenceList ghost={ghost} />
-          <Dots texts={ghost.clues.slice(0, 3)} />
+        <GhostCard
+          key={ghost.id}
+          ghost={ghost}
+          evidence={[...ghost.evidence, ...ghost.extraEvidence.map((item) => item.evidence)]}
+          clues={2}
+          show={() => setOpen(ghost)}
+        />
+      ))}
+      <GhostSheet ghost={open} close={() => setOpen(undefined)} />
+    </>
+  );
+}
+
+/** A ghost in short: its evidence, when it hunts, how fast it is and how to know it. Pressing it opens the rest. */
+export function GhostCard({
+  ghost,
+  evidence,
+  heading,
+  clues,
+  show,
+  aside,
+}: {
+  ghost: Ghost;
+  evidence: string[];
+  heading?: string;
+  /** How many clues to show. */
+  clues: number;
+  show: () => void;
+  aside?: ReactNode;
+}) {
+  const t = useText();
+  const note = (id: string) =>
+    ghost.forcedEvidence.includes(id) ? t('Ph_Always') : ghost.evidence.includes(id) ? undefined : t('Ph_Fake');
+  return (
+    <View>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${t('Ph_Details')}: ${ghost.name}`} onPress={show}>
+        <Card style={{ gap: 8, padding: 14 }}>
+          <Txt bold style={aside ? { paddingRight: 40, paddingVertical: 4 } : undefined}>
+            {ghost.name}
+          </Txt>
+          {heading && (
+            <Txt size="caption" tone="subtle">
+              {heading}
+            </Txt>
+          )}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 6 }}>
+            {evidence.map((id) => (
+              <Evidence key={id} id={id} note={note(id)} />
+            ))}
+          </View>
+          {ghost.clues.slice(0, clues).map((clue) => (
+            <Txt key={clue} size="small" tone="muted">
+              {clue}
+            </Txt>
+          ))}
           <Facts
             facts={[
               [t('Ph_Hunts'), ghost.huntThreshold.value],
               [t('Ph_Speed'), ghost.speed.base],
             ]}
           />
-          <Button onPress={() => setOpen(ghost)}>{t('Ph_Details')}</Button>
         </Card>
-      ))}
-      <GhostSheet ghost={open} close={() => setOpen(undefined)} />
-    </>
+      </Pressable>
+      {/* Beside the card, not in it: a button inside another can't be reached with a screen reader. */}
+      {aside && <View style={{ position: 'absolute', top: 6, right: 6 }}>{aside}</View>}
+    </View>
   );
 }
 

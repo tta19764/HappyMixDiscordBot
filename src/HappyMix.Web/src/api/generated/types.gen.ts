@@ -434,7 +434,13 @@ export type CurrencyChoice = {
 export type CursedPlace = {
     item: string;
     place: string;
-    picture: null | MapPicture;
+    picture: null | string;
+};
+
+export type CursedSpot = {
+    item: string;
+    room: string;
+    place: string;
 };
 
 export type DataCheckStatus = {
@@ -481,6 +487,11 @@ export type DotaMetaPage = {
     lanes: Array<MetaLane>;
     failed: boolean;
     reason: null | string;
+};
+
+export type EloDay = {
+    day: string;
+    elo: number;
 };
 
 export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
@@ -618,6 +629,75 @@ export type ExtraVotes = {
     extra: number;
 };
 
+export type FaceitMapsPostInput = {
+    channelId: string;
+    members: Array<string>;
+};
+
+export type FaceitPage = {
+    enabled: boolean;
+    players: Array<FaceitPlayer>;
+    teamSize: number;
+    historyDays: number;
+};
+
+export type FaceitPlayer = {
+    userId: string;
+    faceitId: string;
+    nickname: string;
+    url: string;
+    level: null | number;
+    elo: null | number;
+    levelFrom: null | number;
+    levelTo: null | number;
+    matches: number;
+    winRate: null | number;
+    killDeath: null | number;
+    week: null | number;
+    month: null | number;
+    history: Array<EloDay>;
+    updatedAt: string;
+};
+
+export type FaceitRoomInput = {
+    link: string;
+};
+
+export type FaceitRoomMember = {
+    faceitId: string;
+    nickname: string;
+    url: string;
+    userId: null | string;
+    level: null | number;
+    elo: null | number;
+    known: boolean;
+    matches: number;
+    winRate: null | number;
+    killDeath: null | number;
+};
+
+export type FaceitRoomPage = {
+    matchId: string;
+    url: string;
+    status: string;
+    map: null | string;
+    teams: Array<FaceitRoomTeam>;
+    ours: null | number;
+};
+
+export type FaceitRoomTeam = {
+    name: string;
+    elo: null | number;
+    players: Array<FaceitRoomMember>;
+    maps: Array<TeamMap>;
+};
+
+export type FaceitTeam = {
+    elo: null | number;
+    maps: Array<TeamMap>;
+    marked: number;
+};
+
 export type FavoriteGame = {
     name: string;
     imageUrl: null | string;
@@ -638,6 +718,11 @@ export type FoundPlace = {
     latitude: number;
     longitude: number;
     link?: null | string;
+};
+
+export type FuseBoxSpot = {
+    room: string;
+    place?: null | string;
 };
 
 export type GameDataCheck = {
@@ -1752,19 +1837,33 @@ export type MapEntry = {
     fuseBox: null | string;
     tips: Array<string>;
     source: string;
-    plan: null | MapPicture;
+    plan: null | string;
     hidingRooms: Array<string>;
     hidingOpen: Array<number>;
-    hiding: Array<MapPicture>;
+    hiding: Array<string>;
     cursed: Array<CursedPlace>;
-    cursedPicture: null | MapPicture;
+    cursedPicture: null | string;
 };
 
-export type MapPicture = {
-    label: string;
-    detail: null | string;
-    small: string;
-    large: string;
+export type MapLayout = {
+    id: string;
+    size: string;
+    floors: number;
+    roomCount: number;
+    open: null | Array<string>;
+    exits: Array<string>;
+    fuseBoxes: Array<FuseBoxSpot>;
+    cameras: number;
+    hiding: Array<string>;
+    hidingOpen: Array<Array<number>>;
+    doorsOpen: Array<number>;
+    cursed: Array<CursedSpot>;
+    noGhost: Array<string>;
+    noBone: Array<string>;
+    dim: Array<string>;
+    noLight: Array<string>;
+    noEvents: Array<string>;
+    lightLimit?: number;
 };
 
 export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
@@ -2532,10 +2631,22 @@ export type PhasmoDifficulty = {
     evidence: number;
 };
 
+export type PhasmoMap = {
+    id: string;
+    name: string;
+    unlockLevel: number;
+    source: string;
+    tips: Array<string>;
+    unheated: Array<string>;
+    plans: Array<PlanFloor>;
+    layouts: Array<MapLayout>;
+};
+
 export type PhasmophobiaGuide = {
     evidence: Array<string>;
     difficulties: Array<PhasmoDifficulty>;
     ghosts: Array<GhostEntry>;
+    sightings: Array<Sighting>;
     maps: Array<MapEntry>;
 };
 
@@ -2666,6 +2777,15 @@ export type PlanEventPerson = {
     withdrawn: boolean;
     afterConfirmation: boolean;
     notDelivered: boolean;
+};
+
+export type PlanFloor = {
+    level: number;
+    rows: Array<string>;
+    rooms: {
+        [key: string]: string;
+    };
+    area?: null | string;
 };
 
 export type PlanVote = {
@@ -3212,6 +3332,11 @@ export type ShopShelf = {
     mine: null | MyRental;
 };
 
+export type Sighting = {
+    id: string;
+    rulesOut: Array<string>;
+};
+
 export type SlashCommand = {
     path: string;
     description: string;
@@ -3423,6 +3548,21 @@ export type StreaksPage = {
 };
 
 export type StreakTarget = 'message' | 'app' | 'channel';
+
+export type TeamMap = {
+    id: string;
+    name: string;
+    rating: number;
+    games: number;
+    players: Array<TeamMapPlayer>;
+};
+
+export type TeamMapPlayer = {
+    faceitId: string;
+    games: number;
+    winRate: null | number;
+    killDeath: null | number;
+};
 
 export type TeamStake = {
     teamId: number;
@@ -6099,6 +6239,154 @@ export type SaveEventNotificationsResponses = {
     204: unknown;
 };
 
+export type GetFaceitData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit';
+};
+
+export type GetFaceitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetFaceitError = GetFaceitErrors[keyof GetFaceitErrors];
+
+export type GetFaceitResponses = {
+    /**
+     * OK
+     */
+    200: FaceitPage;
+};
+
+export type GetFaceitResponse = GetFaceitResponses[keyof GetFaceitResponses];
+
+export type GetFaceitMapsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query: {
+        members: Array<string>;
+    };
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/maps';
+};
+
+export type GetFaceitMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetFaceitMapsError = GetFaceitMapsErrors[keyof GetFaceitMapsErrors];
+
+export type GetFaceitMapsResponses = {
+    /**
+     * OK
+     */
+    200: FaceitTeam;
+};
+
+export type GetFaceitMapsResponse = GetFaceitMapsResponses[keyof GetFaceitMapsResponses];
+
+export type PostFaceitMapsData = {
+    body: FaceitMapsPostInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/maps/posts';
+};
+
+export type PostFaceitMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostFaceitMapsError = PostFaceitMapsErrors[keyof PostFaceitMapsErrors];
+
+export type PostFaceitMapsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type FindFaceitRoomData = {
+    body: FaceitRoomInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/room';
+};
+
+export type FindFaceitRoomErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindFaceitRoomError = FindFaceitRoomErrors[keyof FindFaceitRoomErrors];
+
+export type FindFaceitRoomResponses = {
+    /**
+     * OK
+     */
+    200: FaceitRoomPage;
+};
+
+export type FindFaceitRoomResponse = FindFaceitRoomResponses[keyof FindFaceitRoomResponses];
+
 export type GetServerStatsData = {
     body?: never;
     path: {
@@ -6396,6 +6684,41 @@ export type GetPhasmophobiaResponses = {
 };
 
 export type GetPhasmophobiaResponse = GetPhasmophobiaResponses[keyof GetPhasmophobiaResponses];
+
+export type GetPhasmoMapsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/phasmophobia/maps';
+};
+
+export type GetPhasmoMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetPhasmoMapsError = GetPhasmoMapsErrors[keyof GetPhasmoMapsErrors];
+
+export type GetPhasmoMapsResponses = {
+    /**
+     * OK
+     */
+    200: Array<PhasmoMap>;
+};
+
+export type GetPhasmoMapsResponse = GetPhasmoMapsResponses[keyof GetPhasmoMapsResponses];
 
 export type GetPhasmoDataData = {
     body?: never;

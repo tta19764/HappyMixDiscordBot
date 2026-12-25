@@ -2,7 +2,6 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import Svg, { Polyline } from 'react-native-svg';
 import {
   type InventoryCurrency,
   type InventoryGame,
@@ -21,18 +20,9 @@ import {
   shareInventory,
   type ValueDay,
 } from '@/api/generated';
-import {
-  axis,
-  gameNames,
-  games,
-  type ItemChoice,
-  isNarrowed,
-  mainFilters,
-  orders,
-  states,
-  tagsOf,
-} from '@/inventory/filter';
+import { gameNames, games, type ItemChoice, isNarrowed, mainFilters, orders, states, tagsOf } from '@/inventory/filter';
 import { useChange } from '../../src/changes';
+import { DayLine } from '../../src/DayLine';
 import { noon, symbols } from '../../src/format';
 import { Checks } from '../../src/inventory/Checks';
 import { TradeButtons, TradeLinks } from '../../src/inventory/Trade';
@@ -40,7 +30,6 @@ import { Select } from '../../src/pickers';
 import { ItemPicture, visit } from '../../src/pictures';
 import type { ChangeChoice } from '../../src/queries';
 import { useServer, useText } from '../../src/server';
-import { useColors } from '../../src/theme';
 import {
   BackButton,
   Badge,
@@ -270,35 +259,17 @@ function ShareToggle({ shares }: { shares: boolean }) {
   );
 }
 
-const chartHeight = 140;
-
 /** The value day by day. The scale starts near the lowest value, so the line shows changes, not sizes. */
 function Chart({ days, currency }: { days: ValueDay[]; currency: InventoryCurrency }) {
   const t = useText();
-  const colors = useColors();
   const { format } = useServer();
   const [view, setView] = useState<'total' | 'cs2' | 'dota2'>('total');
-  const [first, last] = [days[0], days.at(-1)];
-  if (!first || !last || days.length < 2)
+  if (days.length < 2)
     return (
       <Section title={t('Inv_History')}>
         <Txt tone="muted">{t('Inv_HistoryEmpty')}</Txt>
       </Section>
     );
-  const { from, to } = axis(days.map((item) => item[view]));
-  const line = days
-    .map((item, index) => `${(index / (days.length - 1)) * 100},${100 - ((item[view] - from) / (to - from)) * 100}`)
-    .join(' ');
-  const ends = (left: string, right: string) => (
-    <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-      <Txt size="caption" tone="subtle">
-        {left}
-      </Txt>
-      <Txt size="caption" tone="subtle">
-        {right}
-      </Txt>
-    </View>
-  );
   return (
     <Section title={t('Inv_History')}>
       <Segments
@@ -310,31 +281,11 @@ function Chart({ days, currency }: { days: ValueDay[]; currency: InventoryCurren
           { value: 'dota2', label: 'Dota 2' },
         ]}
       />
-      <View
-        accessible
-        accessibilityLabel={`${t('Inv_History')}: ${format.money(first[view], currency)} – ${format.money(last[view], currency)}`}
-        style={{ gap: 4 }}
-      >
-        <Txt size="caption" tone="subtle">
-          {format.money(to, currency)}
-        </Txt>
-        <View style={{ height: chartHeight, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border }}>
-          <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <Polyline
-              points={line}
-              fill="none"
-              stroke={colors.mint}
-              strokeWidth={2}
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-          </Svg>
-        </View>
-        <Txt size="caption" tone="subtle">
-          {format.money(from, currency)}
-        </Txt>
-        {ends(format.dayShortMonth(noon(first.day)), format.dayShortMonth(noon(last.day)))}
-      </View>
+      <DayLine
+        days={days.map((item) => ({ day: item.day, value: item[view] }))}
+        label={t('Inv_History')}
+        text={(value) => format.money(value, currency)}
+      />
     </Section>
   );
 }

@@ -22,15 +22,18 @@ import { useChange } from '../changes';
 import { DateField } from '../MonthGrid';
 import { PeoplePicker, Select } from '../pickers';
 import { useServer, useText } from '../server';
+import { useColors } from '../theme';
 import { Button, Input, Sheet, Txt } from '../ui';
 
 /** "$$" with the signs up to four faint after it. */
 export function Price({ price }: { price: number }) {
   const t = useText();
+  const colors = useColors();
   return (
     <Text accessibilityLabel={t('Places_PriceOf', price)}>
       {priceSigns(price)}
-      <Text style={{ opacity: 0.35 }}>{priceSigns(prices.length - price)}</Text>
+      {/* Android ignores the opacity of a part of a text, so the rest has a fainter color. */}
+      <Text style={{ color: `${colors.subtle}59` }}>{priceSigns(prices.length - price)}</Text>
     </Text>
   );
 }

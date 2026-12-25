@@ -136,6 +136,7 @@
   <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>No level</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
+  <data name="App_Yours_EloName" xml:space="preserve"><value>Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} wins</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Iron</value></data>
@@ -2741,8 +2742,6 @@
   <data name="App_Ph_Rooms" xml:space="preserve"><value>Rooms</value></data>
   <data name="App_Ph_Hiding" xml:space="preserve"><value>Hiding spots</value></data>
   <data name="App_Ph_Plan" xml:space="preserve"><value>Room plan</value></data>
-  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>How many are open on each difficulty</value></data>
-  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>On Intermediate and above, 3 or 4 players can open one or two more.</value></data>
   <data name="App_Ph_Cursed" xml:space="preserve"><value>Cursed possessions</value></data>
   <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Haunted Mirror</value></data>
   <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Music Box</value></data>
@@ -2752,10 +2751,82 @@
   <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Voodoo Doll</value></data>
   <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Monkey Paw</value></data>
   <data name="App_Ph_FuseBox" xml:space="preserve"><value>Fuse box</value></data>
-  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Look at the room plan. The site map in the truck shows it too, except on Nightmare and Insanity.</value></data>
   <data name="App_Ph_Tips" xml:space="preserve"><value>Tips</value></data>
-  <data name="App_Ph_MapSource" xml:space="preserve"><value>Places and pictures come from:</value></data>
-  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Open large: {0}</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>The facts come from the wiki. Photos of the places are there too:</value></data>
+  <data name="App_Ph_MapSearch" xml:space="preserve"><value>Find a map by name or room</value></data>
+  <data name="App_Ph_NoMaps" xml:space="preserve"><value>No such map</value></data>
+  <data name="App_Ph_AnySize" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ph_AllMaps" xml:space="preserve"><value>All maps</value></data>
+  <data name="App_Ph_Restricted" xml:space="preserve"><value>Restricted versions: {0}</value></data>
+  <data name="App_Ph_Layout" xml:space="preserve"><value>Version</value></data>
+  <data name="App_Ph_Layout_full" xml:space="preserve"><value>Whole map</value></data>
+  <data name="App_Ph_Layout_restricted" xml:space="preserve"><value>Restricted</value></data>
+  <data name="App_Ph_Layout_first" xml:space="preserve"><value>Restricted: first floor</value></data>
+  <data name="App_Ph_Layout_second" xml:space="preserve"><value>Restricted: second floor</value></data>
+  <data name="App_Ph_Layout_first_left" xml:space="preserve"><value>Restricted: first floor, left</value></data>
+  <data name="App_Ph_Layout_first_right" xml:space="preserve"><value>Restricted: first floor, right</value></data>
+  <data name="App_Ph_Layout_second_left" xml:space="preserve"><value>Restricted: second floor, left</value></data>
+  <data name="App_Ph_Layout_second_right" xml:space="preserve"><value>Restricted: second floor, right</value></data>
+  <data name="App_Ph_Layout_courtyard" xml:space="preserve"><value>Restricted: Courtyard</value></data>
+  <data name="App_Ph_Layout_male" xml:space="preserve"><value>Restricted: Male Wing</value></data>
+  <data name="App_Ph_Layout_female" xml:space="preserve"><value>Restricted: Female Wing</value></data>
+  <data name="App_Ph_Layout_hospital" xml:space="preserve"><value>Restricted: Hospital Wing</value></data>
+  <data name="App_Ph_Layout_restricted_wing" xml:space="preserve"><value>Restricted: Restricted Wing</value></data>
+  <data name="App_Ph_Unlock" xml:space="preserve"><value>Opens at level</value></data>
+  <data name="App_Ph_UnlockLevel" xml:space="preserve"><value>From level {0}</value></data>
+  <data name="App_Ph_Exits" xml:space="preserve"><value>Exits</value></data>
+  <data name="App_Ph_Cameras" xml:space="preserve"><value>CCTV cameras</value></data>
+  <data name="App_Ph_Lights" xml:space="preserve"><value>Lights on at once</value></data>
+  <data name="App_Ph_Floor" xml:space="preserve"><value>Floor {0}</value></data>
+  <data name="App_Ph_Basement" xml:space="preserve"><value>Basement</value></data>
+  <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Cabin, floor {0}</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough, and a mark shows the room, not the exact spot.</value></data>
+  <data name="App_Ph_Room" xml:space="preserve"><value>Room</value></data>
+  <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Choose a room, or press it on the plan</value></data>
+  <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="App_Ph_ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="App_Ph_Show" xml:space="preserve"><value>Show on the plan</value></data>
+  <data name="App_Ph_NeverGhost" xml:space="preserve"><value>Never the ghost's room</value></data>
+  <data name="App_Ph_Room_Exit" xml:space="preserve"><value>There is an exit here</value></data>
+  <data name="App_Ph_Room_Fuse" xml:space="preserve"><value>The fuse box can be here</value></data>
+  <data name="App_Ph_Room_Hiding" xml:space="preserve"><value>Hiding spots: {0}</value></data>
+  <data name="App_Ph_Room_NoGhost" xml:space="preserve"><value>The ghost never picks this room</value></data>
+  <data name="App_Ph_Room_NoBone" xml:space="preserve"><value>The bone is never here</value></data>
+  <data name="App_Ph_Room_NoLight" xml:space="preserve"><value>No light here protects sanity</value></data>
+  <data name="App_Ph_Room_Dim" xml:space="preserve"><value>Sanity drains a little even with the lights on</value></data>
+  <data name="App_Ph_Room_NoEvents" xml:space="preserve"><value>The ghost can't start an event on you here</value></data>
+  <data name="App_Ph_Room_Unheated" xml:space="preserve"><value>The fuse box doesn't warm it</value></data>
+  <data name="App_Ph_Room_Nothing" xml:space="preserve"><value>Nothing special here.</value></data>
+  <data name="App_Ph_ByDifficulty" xml:space="preserve"><value>By difficulty</value></data>
+  <data name="App_Ph_OpenFor" xml:space="preserve"><value>Open hiding spots for {0} players</value></data>
+  <data name="App_Ph_Doors" xml:space="preserve"><value>Doors open at the start</value></data>
+  <data name="App_Ph_FuseBoxHelp" xml:space="preserve"><value>One of these rooms has it. It is on at the start only on Amateur, and the map in the truck shows it on every difficulty except Nightmare and Insanity.</value></data>
+  <data name="App_Ph_CursedHelp" xml:space="preserve"><value>A contract usually has one of them, always in the same place.</value></data>
+  <data name="App_Ph_FilterEvidence" xml:space="preserve"><value>Shows this evidence</value></data>
+  <data name="App_Ph_Seen" xml:space="preserve"><value>Did it do something special?</value></data>
+  <data name="App_Ph_SeenHelp" xml:space="preserve"><value>Press what you saw. The Mimic always stays, because it copies the others.</value></data>
+  <data name="App_Ph_SeenCount" xml:space="preserve"><value>Chosen: {0}</value></data>
+  <data name="App_Ph_Out_seen" xml:space="preserve"><value>Never does this: {1}</value></data>
+  <data name="App_Ph_Seen_salt" xml:space="preserve"><value>Stepped in salt</value></data>
+  <data name="App_Ph_Seen_light" xml:space="preserve"><value>Turned a light on</value></data>
+  <data name="App_Ph_Seen_fuseOn" xml:space="preserve"><value>Turned the fuse box on</value></data>
+  <data name="App_Ph_Seen_fuseOff" xml:space="preserve"><value>Turned the fuse box off itself</value></data>
+  <data name="App_Ph_Seen_male" xml:space="preserve"><value>Looks like a man</value></data>
+  <data name="App_Ph_Seen_mist" xml:space="preserve"><value>Came at you as a ball of mist</value></data>
+  <data name="App_Ph_Seen_singing" xml:space="preserve"><value>Sang during an event</value></data>
+  <data name="App_Ph_Seen_photo" xml:space="preserve"><value>Stayed visible after a photo</value></data>
+  <data name="App_Ph_Seen_dotsEye" xml:space="preserve"><value>D.O.T.S. seen without a camera</value></data>
+  <data name="App_Ph_Seen_moved" xml:space="preserve"><value>Changed its room</value></data>
+  <data name="App_Ph_Seen_huntNear" xml:space="preserve"><value>Started a hunt with a player in its room</value></data>
+  <data name="App_Ph_Seen_hidden" xml:space="preserve"><value>Killed a player inside a closet or locker</value></data>
+  <data name="App_Ph_Seen_early" xml:space="preserve"><value>Hunted above 50% sanity, not a cursed hunt</value></data>
+  <data name="App_Ph_Seen_incense" xml:space="preserve"><value>Hunted within 90 s after incense</value></data>
+  <data name="App_Ph_Seen_incenseLong" xml:space="preserve"><value>Hunted 90–180 s after incense</value></data>
+  <data name="App_Ph_Seen_fingers" xml:space="preserve"><value>Left a six-finger handprint</value></data>
+  <data name="App_Ph_Seen_shape" xml:space="preserve"><value>Changed its look during a hunt</value></data>
+  <data name="App_Ph_Seen_breath" xml:space="preserve"><value>Freezing breath during a hunt</value></data>
+  <data name="App_Ph_Seen_breathing" xml:space="preserve"><value>Heavy breathing in the Spirit Box</value></data>
+  <data name="App_Ph_Seen_scream" xml:space="preserve"><value>Screamed in the Parabolic Microphone</value></data>
   <data name="App_Ph_DataOld" xml:space="preserve"><value>The game was updated after the facts were checked</value></data>
   <data name="App_Ph_DataOk" xml:space="preserve"><value>The facts match the latest game version</value></data>
   <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Only administrators see this</value></data>
@@ -3899,6 +3970,52 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
+  <data name="App_Fc_Tab" xml:space="preserve"><value>Faceit</value></data>
+  <data name="App_Fc_Team" xml:space="preserve"><value>Maps for your team</value></data>
+  <data name="App_Fc_Room" xml:space="preserve"><value>Opponents</value></data>
+  <data name="App_Fc_Who" xml:space="preserve"><value>Who plays</value></data>
+  <data name="App_Fc_WhoHint" xml:space="preserve"><value>Up to {0} members.</value></data>
+  <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Choose who plays</value></data>
+  <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Then you’ll see which maps to pick and which to ban.</value></data>
+  <data name="App_Fc_TeamElo" xml:space="preserve"><value>Average Elo: {0}</value></data>
+  <data name="App_Fc_Pick" xml:space="preserve"><value>Pick</value></data>
+  <data name="App_Fc_Ban" xml:space="preserve"><value>Ban</value></data>
+  <data name="App_Fc_Expected" xml:space="preserve"><value>expected wins</value></data>
+  <data name="App_Fc_NoGames" xml:space="preserve"><value>no games</value></data>
+  <data name="App_Fc_PostLead" xml:space="preserve"><value>The team, the maps with their numbers and your name go into the message.</value></data>
+  <data name="App_Fc_PostBy" xml:space="preserve"><value>Shared by {0} · numbers from FACEIT</value></data>
+  <data name="App_Fc_ExplainTitle" xml:space="preserve"><value>How maps are rated</value></data>
+  <data name="App_Fc_NotHere" xml:space="preserve"><value>You aren’t in this list. Share your stats and link the Steam account that you use on FACEIT.</value></data>
+  <data name="App_Fc_Explain1" xml:space="preserve"><value>Each player adds their win rate on the map. With few games there it moves towards their usual win rate, a little lower, so three lucky games don’t put a map on top. The map gets the average of the team.</value></data>
+  <data name="App_Fc_Explain2" xml:space="preserve"><value>It is an estimate from everyone’s own FACEIT matches of all time, not from games you played together.</value></data>
+  <data name="App_Fc_SortWeek" xml:space="preserve"><value>Climb in 7 days</value></data>
+  <data name="App_Fc_SortBy" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Fc_InWeek" xml:space="preserve"><value>{0} in 7 days</value></data>
+  <data name="App_Fc_InMonth" xml:space="preserve"><value>{0} in 30 days</value></data>
+  <data name="App_Fc_ToNext" xml:space="preserve"><value>{0} Elo to level {1}</value></data>
+  <data name="App_Fc_HistoryOf" xml:space="preserve"><value>Elo by day: {0}</value></data>
+  <data name="App_Fc_HistoryEmpty" xml:space="preserve"><value>The graph starts tomorrow: FACEIT gives only today’s Elo, so HappyMix saves it every day.</value></data>
+  <data name="App_Fc_HistoryNote" xml:space="preserve"><value>Saved once a day, for {0} days.</value></data>
+  <data name="App_Fc_Link" xml:space="preserve"><value>Link to the FACEIT match</value></data>
+  <data name="App_Fc_LinkHint" xml:space="preserve"><value>Copy the address of the match room, best before the map vote.</value></data>
+  <data name="App_Fc_Check" xml:space="preserve"><value>Check</value></data>
+  <data name="App_Fc_CheckAgain" xml:space="preserve"><value>Refresh</value></data>
+  <data name="App_Fc_Side" xml:space="preserve"><value>Your team</value></data>
+  <data name="App_Fc_Us" xml:space="preserve"><value>You {0}</value></data>
+  <data name="App_Fc_Them" xml:space="preserve"><value>They {0}</value></data>
+  <data name="App_Fc_VoteTitle" xml:space="preserve"><value>Maps against them</value></data>
+  <data name="App_Fc_Better" xml:space="preserve"><value>{0} for you</value></data>
+  <data name="App_Fc_Worse" xml:space="preserve"><value>{0} for them</value></data>
+  <data name="App_Fc_Even" xml:space="preserve"><value>even</value></data>
+  <data name="App_Fc_NoNumbers" xml:space="preserve"><value>no numbers</value></data>
+  <data name="App_Fc_Partly" xml:space="preserve"><value>FACEIT gave no numbers for {0} of the players, so the maps count only the others.</value></data>
+  <data name="App_Fc_OnMap" xml:space="preserve"><value>Map: {0}</value></data>
+  <data name="App_Fc_Status_voting" xml:space="preserve"><value>Map vote</value></data>
+  <data name="App_Fc_Status_ready" xml:space="preserve"><value>Starting soon</value></data>
+  <data name="App_Fc_Status_ongoing" xml:space="preserve"><value>Being played</value></data>
+  <data name="App_Fc_Status_finished" xml:space="preserve"><value>Finished</value></data>
+  <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="App_Fc_Open" xml:space="preserve"><value>Open on FACEIT</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Streaks</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Reminders for things you do every day, like a TikTok streak, until you say it’s done.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>Things you do every day: a TikTok streak with a friend, a language lesson, anything. HappyMix reminds you until you mark the day as done. Only you see this page.</value></data>

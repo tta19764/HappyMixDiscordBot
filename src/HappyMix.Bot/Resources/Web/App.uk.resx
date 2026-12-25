@@ -136,6 +136,7 @@
   <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>Без рівня</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
+  <data name="App_Yours_EloName" xml:space="preserve"><value>Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} перемог</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Залізо</value></data>
@@ -2741,8 +2742,6 @@
   <data name="App_Ph_Rooms" xml:space="preserve"><value>Кімнати</value></data>
   <data name="App_Ph_Hiding" xml:space="preserve"><value>Схованки</value></data>
   <data name="App_Ph_Plan" xml:space="preserve"><value>План кімнат</value></data>
-  <data name="App_Ph_HidingOpen" xml:space="preserve"><value>Скільки відкрито на кожній складності</value></data>
-  <data name="App_Ph_HidingPlayers" xml:space="preserve"><value>На середній складності й вище 3 чи 4 гравці можуть відкрити ще одну-дві.</value></data>
   <data name="App_Ph_Cursed" xml:space="preserve"><value>Прокляті предмети</value></data>
   <data name="App_Ph_Cursed_mirror" xml:space="preserve"><value>Дзеркало з привидом</value></data>
   <data name="App_Ph_Cursed_musicbox" xml:space="preserve"><value>Музична скринька</value></data>
@@ -2752,10 +2751,82 @@
   <data name="App_Ph_Cursed_voodoo" xml:space="preserve"><value>Лялька вуду</value></data>
   <data name="App_Ph_Cursed_monkeypaw" xml:space="preserve"><value>Мавпяча лапа</value></data>
   <data name="App_Ph_FuseBox" xml:space="preserve"><value>Щиток</value></data>
-  <data name="App_Ph_FuseBoxUnknown" xml:space="preserve"><value>Дивіться план кімнат. Його також видно на карті у фургоні, крім «Кошмару» й «Безумства».</value></data>
   <data name="App_Ph_Tips" xml:space="preserve"><value>Поради</value></data>
-  <data name="App_Ph_MapSource" xml:space="preserve"><value>Місця й зображення взято з:</value></data>
-  <data name="App_Ph_OpenPicture" xml:space="preserve"><value>Відкрити великим: {0}</value></data>
+  <data name="App_Ph_MapSource" xml:space="preserve"><value>Факти — з вікі. Там є й фото цих місць:</value></data>
+  <data name="App_Ph_MapSearch" xml:space="preserve"><value>Знайти карту за назвою чи кімнатою</value></data>
+  <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такої карти немає</value></data>
+  <data name="App_Ph_AnySize" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Ph_AllMaps" xml:space="preserve"><value>Усі карти</value></data>
+  <data name="App_Ph_Restricted" xml:space="preserve"><value>Обмежених версій: {0}</value></data>
+  <data name="App_Ph_Layout" xml:space="preserve"><value>Версія</value></data>
+  <data name="App_Ph_Layout_full" xml:space="preserve"><value>Уся карта</value></data>
+  <data name="App_Ph_Layout_restricted" xml:space="preserve"><value>Обмежена</value></data>
+  <data name="App_Ph_Layout_first" xml:space="preserve"><value>Обмежена: перший поверх</value></data>
+  <data name="App_Ph_Layout_second" xml:space="preserve"><value>Обмежена: другий поверх</value></data>
+  <data name="App_Ph_Layout_first_left" xml:space="preserve"><value>Обмежена: перший поверх, ліворуч</value></data>
+  <data name="App_Ph_Layout_first_right" xml:space="preserve"><value>Обмежена: перший поверх, праворуч</value></data>
+  <data name="App_Ph_Layout_second_left" xml:space="preserve"><value>Обмежена: другий поверх, ліворуч</value></data>
+  <data name="App_Ph_Layout_second_right" xml:space="preserve"><value>Обмежена: другий поверх, праворуч</value></data>
+  <data name="App_Ph_Layout_courtyard" xml:space="preserve"><value>Обмежена: Courtyard</value></data>
+  <data name="App_Ph_Layout_male" xml:space="preserve"><value>Обмежена: Male Wing</value></data>
+  <data name="App_Ph_Layout_female" xml:space="preserve"><value>Обмежена: Female Wing</value></data>
+  <data name="App_Ph_Layout_hospital" xml:space="preserve"><value>Обмежена: Hospital Wing</value></data>
+  <data name="App_Ph_Layout_restricted_wing" xml:space="preserve"><value>Обмежена: Restricted Wing</value></data>
+  <data name="App_Ph_Unlock" xml:space="preserve"><value>Відкривається на рівні</value></data>
+  <data name="App_Ph_UnlockLevel" xml:space="preserve"><value>З рівня {0}</value></data>
+  <data name="App_Ph_Exits" xml:space="preserve"><value>Виходи</value></data>
+  <data name="App_Ph_Cameras" xml:space="preserve"><value>Камери спостереження</value></data>
+  <data name="App_Ph_Lights" xml:space="preserve"><value>Ламп водночас</value></data>
+  <data name="App_Ph_Floor" xml:space="preserve"><value>Поверх {0}</value></data>
+  <data name="App_Ph_Basement" xml:space="preserve"><value>Підвал</value></data>
+  <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Будиночок, поверх {0}</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш власний спрощений план: розміри приблизні, а позначка показує кімнату, а не точне місце.</value></data>
+  <data name="App_Ph_Room" xml:space="preserve"><value>Кімната</value></data>
+  <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Виберіть кімнату або натисніть її на плані</value></data>
+  <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Наблизити</value></data>
+  <data name="App_Ph_ZoomOut" xml:space="preserve"><value>Віддалити</value></data>
+  <data name="App_Ph_Show" xml:space="preserve"><value>Показувати на плані</value></data>
+  <data name="App_Ph_NeverGhost" xml:space="preserve"><value>Ніколи не кімната привида</value></data>
+  <data name="App_Ph_Room_Exit" xml:space="preserve"><value>Тут є вихід</value></data>
+  <data name="App_Ph_Room_Fuse" xml:space="preserve"><value>Тут може бути щиток</value></data>
+  <data name="App_Ph_Room_Hiding" xml:space="preserve"><value>Схованок: {0}</value></data>
+  <data name="App_Ph_Room_NoGhost" xml:space="preserve"><value>Привид ніколи не обирає цю кімнату</value></data>
+  <data name="App_Ph_Room_NoBone" xml:space="preserve"><value>Кістки тут ніколи немає</value></data>
+  <data name="App_Ph_Room_NoLight" xml:space="preserve"><value>Тут немає світла, яке береже розсудок</value></data>
+  <data name="App_Ph_Room_Dim" xml:space="preserve"><value>Розсудок трохи падає навіть зі світлом</value></data>
+  <data name="App_Ph_Room_NoEvents" xml:space="preserve"><value>Привид не може влаштувати вам тут подію</value></data>
+  <data name="App_Ph_Room_Unheated" xml:space="preserve"><value>Щиток її не гріє</value></data>
+  <data name="App_Ph_Room_Nothing" xml:space="preserve"><value>Тут нічого особливого.</value></data>
+  <data name="App_Ph_ByDifficulty" xml:space="preserve"><value>За складністю</value></data>
+  <data name="App_Ph_OpenFor" xml:space="preserve"><value>Відкритих схованок на {0} гравців</value></data>
+  <data name="App_Ph_Doors" xml:space="preserve"><value>Відчинених дверей на початку</value></data>
+  <data name="App_Ph_FuseBoxHelp" xml:space="preserve"><value>Він в одній із цих кімнат. На початку увімкнений лише на «Аматорі», а карта у фургоні показує його на всіх складностях, крім «Кошмару» та «Божевілля».</value></data>
+  <data name="App_Ph_CursedHelp" xml:space="preserve"><value>На контракті зазвичай є один із них, завжди в тому самому місці.</value></data>
+  <data name="App_Ph_FilterEvidence" xml:space="preserve"><value>Дає ці докази</value></data>
+  <data name="App_Ph_Seen" xml:space="preserve"><value>Привид зробив щось особливе?</value></data>
+  <data name="App_Ph_SeenHelp" xml:space="preserve"><value>Натисніть те, що бачили. Мімік завжди лишається, бо копіює інших.</value></data>
+  <data name="App_Ph_SeenCount" xml:space="preserve"><value>Вибрано: {0}</value></data>
+  <data name="App_Ph_Out_seen" xml:space="preserve"><value>Ніколи такого не робить: {1}</value></data>
+  <data name="App_Ph_Seen_salt" xml:space="preserve"><value>Наступив у сіль</value></data>
+  <data name="App_Ph_Seen_light" xml:space="preserve"><value>Увімкнув світло</value></data>
+  <data name="App_Ph_Seen_fuseOn" xml:space="preserve"><value>Увімкнув щиток</value></data>
+  <data name="App_Ph_Seen_fuseOff" xml:space="preserve"><value>Сам вимкнув щиток</value></data>
+  <data name="App_Ph_Seen_male" xml:space="preserve"><value>Має вигляд чоловіка</value></data>
+  <data name="App_Ph_Seen_mist" xml:space="preserve"><value>Налетів клубком туману</value></data>
+  <data name="App_Ph_Seen_singing" xml:space="preserve"><value>Співав під час події</value></data>
+  <data name="App_Ph_Seen_photo" xml:space="preserve"><value>Не зник після фото</value></data>
+  <data name="App_Ph_Seen_dotsEye" xml:space="preserve"><value>D.O.T.S. видно без камери</value></data>
+  <data name="App_Ph_Seen_moved" xml:space="preserve"><value>Змінив кімнату</value></data>
+  <data name="App_Ph_Seen_huntNear" xml:space="preserve"><value>Почав полювання, коли гравець був у його кімнаті</value></data>
+  <data name="App_Ph_Seen_hidden" xml:space="preserve"><value>Убив гравця в шафі чи шафці</value></data>
+  <data name="App_Ph_Seen_early" xml:space="preserve"><value>Полював за розсудку понад 50%, не через проклятий предмет</value></data>
+  <data name="App_Ph_Seen_incense" xml:space="preserve"><value>Полював раніше ніж за 90 с після пахощів</value></data>
+  <data name="App_Ph_Seen_incenseLong" xml:space="preserve"><value>Полював через 90–180 с після пахощів</value></data>
+  <data name="App_Ph_Seen_fingers" xml:space="preserve"><value>Лишив відбиток із шістьма пальцями</value></data>
+  <data name="App_Ph_Seen_shape" xml:space="preserve"><value>Змінив вигляд під час полювання</value></data>
+  <data name="App_Ph_Seen_breath" xml:space="preserve"><value>Морозний подих під час полювання</value></data>
+  <data name="App_Ph_Seen_breathing" xml:space="preserve"><value>Важке дихання у Spirit Box</value></data>
+  <data name="App_Ph_Seen_scream" xml:space="preserve"><value>Крик у параболічному мікрофоні</value></data>
   <data name="App_Ph_DataOld" xml:space="preserve"><value>Гра оновилася після перевірки даних</value></data>
   <data name="App_Ph_DataOk" xml:space="preserve"><value>Дані відповідають останній версії гри</value></data>
   <data name="App_Ph_DataAdmins" xml:space="preserve"><value>Це бачать лише адміністратори</value></data>
@@ -3899,6 +3970,52 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Троє й більше героїв рідко трапляються в одній команді, тому їхні перемоги оцінено: як часто виграє кожен герой і що додає кожна пара серед них. Це для порівняння комбінацій, а не обіцянка.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>«Краще разом» показує героїв, які разом виграють більше, ніж окремо, навіть якщо вони не найсильніші. Герой підходить на позицію, якщо грає там щонайменше десяту частину ігор, і двоє не займають одну.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Дані: STRATZ, останні один-два повні тижні поточного патчу, оновлюються раз на день. Серед них є й нерейтингові ігри.</value></data>
+  <data name="App_Fc_Tab" xml:space="preserve"><value>Faceit</value></data>
+  <data name="App_Fc_Team" xml:space="preserve"><value>Карти для команди</value></data>
+  <data name="App_Fc_Room" xml:space="preserve"><value>Суперники</value></data>
+  <data name="App_Fc_Who" xml:space="preserve"><value>Хто грає</value></data>
+  <data name="App_Fc_WhoHint" xml:space="preserve"><value>До {0} учасників.</value></data>
+  <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Виберіть, хто грає</value></data>
+  <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Тоді побачите, які карти брати, а які банити.</value></data>
+  <data name="App_Fc_TeamElo" xml:space="preserve"><value>Середнє Elo: {0}</value></data>
+  <data name="App_Fc_Pick" xml:space="preserve"><value>Брати</value></data>
+  <data name="App_Fc_Ban" xml:space="preserve"><value>Банити</value></data>
+  <data name="App_Fc_Expected" xml:space="preserve"><value>очікувані перемоги</value></data>
+  <data name="App_Fc_NoGames" xml:space="preserve"><value>не грає</value></data>
+  <data name="App_Fc_PostLead" xml:space="preserve"><value>У повідомленні будуть команда, карти з числами та ваше ім’я.</value></data>
+  <data name="App_Fc_PostBy" xml:space="preserve"><value>Від {0} · числа з FACEIT</value></data>
+  <data name="App_Fc_ExplainTitle" xml:space="preserve"><value>Як оцінюються карти</value></data>
+  <data name="App_Fc_NotHere" xml:space="preserve"><value>Вас немає в цьому списку. Поділіться статистикою та прив’яжіть акаунт Steam, з яким граєте на FACEIT.</value></data>
+  <data name="App_Fc_Explain1" xml:space="preserve"><value>Кожен гравець додає свій відсоток перемог на карті. Якщо ігор там мало, він наближається до звичайного для гравця, трохи нижчого, тож три вдалі гри не піднімуть карту нагору. Карта отримує середнє по команді.</value></data>
+  <data name="App_Fc_Explain2" xml:space="preserve"><value>Це оцінка за всіма матчами кожного на FACEIT за весь час, а не за вашими спільними іграми.</value></data>
+  <data name="App_Fc_SortWeek" xml:space="preserve"><value>Приріст за 7 днів</value></data>
+  <data name="App_Fc_SortBy" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Fc_InWeek" xml:space="preserve"><value>{0} за 7 днів</value></data>
+  <data name="App_Fc_InMonth" xml:space="preserve"><value>{0} за 30 днів</value></data>
+  <data name="App_Fc_ToNext" xml:space="preserve"><value>{0} Elo до рівня {1}</value></data>
+  <data name="App_Fc_HistoryOf" xml:space="preserve"><value>Elo за днями: {0}</value></data>
+  <data name="App_Fc_HistoryEmpty" xml:space="preserve"><value>Графік з’явиться завтра: FACEIT показує лише сьогоднішнє Elo, тож HappyMix зберігає його щодня.</value></data>
+  <data name="App_Fc_HistoryNote" xml:space="preserve"><value>Зберігається раз на день, до {0} днів.</value></data>
+  <data name="App_Fc_Link" xml:space="preserve"><value>Посилання на матч FACEIT</value></data>
+  <data name="App_Fc_LinkHint" xml:space="preserve"><value>Скопіюйте адресу кімнати матчу, найкраще до голосування за карту.</value></data>
+  <data name="App_Fc_Check" xml:space="preserve"><value>Перевірити</value></data>
+  <data name="App_Fc_CheckAgain" xml:space="preserve"><value>Оновити</value></data>
+  <data name="App_Fc_Side" xml:space="preserve"><value>Ваша команда</value></data>
+  <data name="App_Fc_Us" xml:space="preserve"><value>Ви {0}</value></data>
+  <data name="App_Fc_Them" xml:space="preserve"><value>Вони {0}</value></data>
+  <data name="App_Fc_VoteTitle" xml:space="preserve"><value>Карти проти них</value></data>
+  <data name="App_Fc_Better" xml:space="preserve"><value>{0} на вашу користь</value></data>
+  <data name="App_Fc_Worse" xml:space="preserve"><value>{0} на їхню користь</value></data>
+  <data name="App_Fc_Even" xml:space="preserve"><value>порівну</value></data>
+  <data name="App_Fc_NoNumbers" xml:space="preserve"><value>немає даних</value></data>
+  <data name="App_Fc_Partly" xml:space="preserve"><value>FACEIT не дав чисел для {0} з гравців, тож карти рахуються лише за рештою.</value></data>
+  <data name="App_Fc_OnMap" xml:space="preserve"><value>Карта: {0}</value></data>
+  <data name="App_Fc_Status_voting" xml:space="preserve"><value>Голосування за карту</value></data>
+  <data name="App_Fc_Status_ready" xml:space="preserve"><value>Скоро почнеться</value></data>
+  <data name="App_Fc_Status_ongoing" xml:space="preserve"><value>Триває</value></data>
+  <data name="App_Fc_Status_finished" xml:space="preserve"><value>Завершено</value></data>
+  <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Скасовано</value></data>
+  <data name="App_Fc_Open" xml:space="preserve"><value>Відкрити на FACEIT</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Серії</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Нагадування про те, що ви робите щодня, як-от серія в TikTok, доки не скажете, що зроблено.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>Те, що ви робите щодня: серія в TikTok із другом, урок мови, будь-що. HappyMix нагадує, доки ви не позначите день. Цю сторінку бачите лише ви.</value></data>

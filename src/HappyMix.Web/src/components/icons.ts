@@ -121,6 +121,10 @@ export const shapes = define({
   search: [['M5 5h10v10H5zM15 15l5 5', 'tilt']],
   ghost: [['M5 21V11a7 7 0 0 1 14 0v10l-3.5-2.5L12 21l-3.5-2.5z', 'lift'], 'M9.5 11h.01M14.5 11h.01'],
   map: ['M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z', ['M9 3v15M15 6v15', 'draw']],
+  bolt: [['M13 3L5 14h6l-1 7 9-11h-6z', 'pop']],
+  door: ['M4 21h16M7 21V3h10v18', ['M14 12h.01', 'pop']],
+  locker: ['M5 3h14v18H5zM12 3v18', ['M9.5 12h.01M14.5 12h.01', 'pop']],
+  eye: ['M2 12c3-4.5 6-7 10-7s7 2.5 10 7c-3 4.5-6 7-10 7s-7-2.5-10-7z', ['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'pop']],
   lineup: ['M4 20h16', ['M5 17C7 6 15 4 19 11', 'draw'], ['M17 11h4v4h-4z', 'pop']],
   emf: ['M7 3h10v18H7z', 'M10 17h4', ['M10 13V9', 'pop', 0], ['M12 13V7', 'pop', 1], ['M14 13V6', 'pop', 2]],
   dots: [
@@ -157,6 +161,7 @@ export const shapes = define({
   check: [['M5 12l5 5 9-10', 'draw']],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   plus: [['M12 5v14M5 12h14', 'pop']],
+  minus: ['M5 12h14'],
   copy: ['M4 4h11v3M4 4v11h3', ['M9 9h11v11H9z', 'lift']],
   pencil: [['M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'tilt']],
   monitor: ['M3 5h18v11H3z', 'M8 20h8', 'M12 16v4'],

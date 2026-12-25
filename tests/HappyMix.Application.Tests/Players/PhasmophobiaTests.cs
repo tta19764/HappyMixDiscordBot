@@ -141,6 +141,24 @@ public sealed class PhasmophobiaTests
     }
 
     [Fact]
+    public void SightingsNeverRuleOutTheMimicAndLeaveOthersPossible()
+    {
+        var known = GhostDatabase.Ghosts.Select(ghost => ghost.Id).ToHashSet();
+        Assert.Equal(Sightings.All.Count, Sightings.All.Select(sighting => sighting.Id).Distinct().Count());
+        foreach (var sighting in Sightings.All)
+        {
+            Assert.NotEmpty(sighting.RulesOut);
+            Assert.Subset(known, sighting.RulesOut.ToHashSet());
+            Assert.DoesNotContain("mimic", sighting.RulesOut);
+            Assert.True(sighting.RulesOut.Count <= known.Count - 2, sighting.Id);
+        }
+    }
+
+    [Fact]
+    public void EveryGhostWasCheckedForTheVersionTheReportNames() =>
+        Assert.All(GhostDatabase.Ghosts, ghost => Assert.Equal(PhasmoDataChecks.Ghosts.GameVersion, ghost.VerifiedVersion));
+
+    [Fact]
     public void RealDatabaseMimicAndForcedEvidenceWork()
     {
         var mimic = GhostDatabase.Find("mimic");

@@ -2,1082 +2,2098 @@
   {
     "id": "tanglewood",
     "name": "6 Tanglewood Drive",
-    "size": "small",
-    "floors": 2,
-    "rooms": 12,
-    "hidingSpots": [
-      "Foyer",
-      "Foyer",
-      "Hobby Room",
-      "Ensuite",
-      "Garage",
-      "Basement"
-    ],
-    "hidingCounts": [
-      6,
-      4,
-      3,
-      2
-    ],
-    "hidingImages": [
-      "2/23/Tanglewood_Foyer_1_available.png",
-      "a/ae/Tanglewood_Foyer_2_available.png",
-      "c/c7/Tanglewood_Hobby_Room_available.png",
-      "f/fa/Tanglewood_Ensuite_available.png",
-      "a/a3/Tanglewood_Garage_available.png",
-      "1/1e/Tanglewood_Basement_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Foyer, on the wall next to the Master Bedroom door",
-        "image": "6/63/Tanglewood-Mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Master Bedroom, in the attached closet",
-        "image": "a/a3/Tanglewood-Music2.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Basement, on the train table",
-        "image": "2/25/Tanglewood-Ouija2.png"
-      },
-      {
-        "item": "circle",
-        "place": "Basement",
-        "image": "4/44/Tanglewood-Circle2.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Living Room, on the table next to the couch",
-        "image": "4/4c/Tanglewood-Cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Nancy's Room, in front of the big teddy bear",
-        "image": "6/67/Tanglewood-Doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Garage, on the wheelbarrow",
-        "image": "7/73/Tanglewood-Paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 0,
+    "source": "https://phasmophobia.fandom.com/wiki/6_Tanglewood_Drive",
     "tips": [
       "Closet doors have slats: you can watch a hunting ghost through them, but it can't see you.",
       "Loop around the train table, the dining table, the car in the garage or the living room coffee table."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/6_Tanglewood_Drive",
-    "cursedImage": null,
-    "planImage": "c/cd/Rooms_Tanglewood.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "EEE..........",
+          "EEEM.........",
+          "EEEMLLLL=DDDD",
+          "MMMMLLLL=DDDD",
+          "MMMMLLLL=DDDD",
+          "MMMMLLLL=DDDD",
+          "MMMMLLLLDDDDD",
+          "MMMMLLLLDDDDD",
+          "NNNFFF.UUKKKK",
+          "NNNFFF.UUKKKK",
+          "NNNFFF.UUKKKK",
+          "NNNFFFGGGGGGG",
+          "BBBFFFGGGGGGG",
+          "BBBFFFGGGGGGG",
+          "HHHH..GGGGGGG",
+          "HHHH..GGGGGGG",
+          "HHHH..GGGGGGG"
+        ],
+        "rooms": {
+          "E": "Ensuite",
+          "M": "Master Bedroom",
+          "L": "Living Room",
+          "D": "Dining Room",
+          "N": "Nancy's Room",
+          "F": "Foyer",
+          "U": "Utility Room",
+          "K": "Kitchen",
+          "B": "Main Bathroom",
+          "H": "Hobby Room",
+          "G": "Garage"
+        }
+      },
+      { "level": 0, "rows": ["BBBBBB", "==BBBB", "==BBBB", "==BBBB", "==BBBB", "BBBBBB", "BBBBBB", "BBBBBB", "BBBBBB"], "rooms": {"B": "Basement"} }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 2,
+        "roomCount": 12,
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Garage"}, {"room": "Basement"}],
+        "cameras": 1,
+        "hiding": ["Foyer", "Foyer", "Hobby Room", "Ensuite", "Garage", "Basement"],
+        "hidingOpen": [[6, 6, 6], [4, 5, 6], [3, 4, 5], [2, 3, 4]],
+        "doorsOpen": [2, 4, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Foyer", "place": "Foyer, on the wall next to the Master Bedroom door" },
+          { "item": "musicbox", "room": "Master Bedroom", "place": "Master Bedroom, in the attached closet" },
+          { "item": "ouija", "room": "Basement", "place": "Basement, on the train table" },
+          { "item": "circle", "room": "Basement", "place": "Basement" },
+          { "item": "tarot", "room": "Living Room", "place": "Living Room, on the table next to the couch" },
+          { "item": "voodoo", "room": "Nancy's Room", "place": "Nancy's Room, in front of the big teddy bear" },
+          { "item": "monkeypaw", "room": "Garage", "place": "Garage, on the wheelbarrow" }
+        ],
+        "noGhost": [],
+        "noBone": ["Ensuite"],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "edgefield",
     "name": "42 Edgefield Road",
-    "size": "small",
-    "floors": 3,
-    "rooms": 16,
-    "hidingSpots": [
-      "Utility",
-      "Garage",
-      "Upstairs Hallway",
-      "Upstairs Hallway",
-      "Small Blue Bedroom",
-      "Large Blue Bedroom",
-      "Master Bedroom",
-      "Master Bedroom",
-      "Basement"
+    "unlockLevel": 2,
+    "source": "https://phasmophobia.fandom.com/wiki/42_Edgefield_Road",
+    "tips": [
+      "The garage door opens with the small remote on the cooler box next to the couch in the Garage. It locks during a hunt like the front door.",
+      "The Basement Office is locked: take the Basement Key from the Office upstairs.",
+      "Loop around the kitchen island, the dining table or the living room couch."
     ],
-    "hidingCounts": [
-      9,
-      6,
-      4,
-      2
-    ],
-    "hidingImages": [
-      "3/3c/Edgefield_Utility_available.png",
-      "0/05/Edgefield_Garage_available.png",
-      "c/c7/Edgefield_Upstairs_Hallway_1_available.png",
-      "4/4f/Edgefield_Upstairs_Hallway_2_available.png",
-      "d/d8/Edgefield_Small_Blue_Bedroom_available.png",
-      "4/42/Edgefield_Large_Blue_Bedroom_available.png",
-      "d/d6/Edgefield_Master_Bedroom_1_available.png",
-      "0/0b/Edgefield_Master_Bedroom_2_available.png",
-      "d/d8/Edgefield_Basement_available.png"
-    ],
-    "cursed": [
+    "unheated": [],
+    "plans": [
       {
-        "item": "mirror",
-        "place": "Hallway, in front of the stairs to the second floor",
-        "image": "f/fa/Hauntedmirror_edgefield_hallway.png"
+        "level": 1,
+        "rows": [
+          "UUU...TTDDDD.",
+          "UUU...TTDDDD.",
+          "KKKKKKTTDDDD.",
+          "KKKKKKHHDDDD.",
+          "KKKKKKHHDDDD.",
+          "KKKKKKH=DDDD.",
+          "LLLLLLH=GGGGG",
+          "LLLLLLH=GGGGG",
+          "LLLLLLHHGGGGG",
+          "LLLLLLHHGGGGG",
+          "LLLLLLHHGGGGG",
+          "LLLLLL..GGGGG"
+        ],
+        "rooms": { "U": "Utility", "T": "Toilet", "D": "Dining Room", "K": "Kitchen", "H": "Hallway", "L": "Living Room", "G": "Garage" }
       },
       {
-        "item": "musicbox",
-        "place": "Living Room, on the table with a lamp",
-        "image": "0/09/Musicbox_edgefield_livingroom.png"
+        "level": 2,
+        "rows": [
+          "SSSSBBBBNNNN..",
+          "SSSSBBBBNNNN..",
+          "SSSSHHHHNNNN..",
+          "SSSSHHHHNNNN..",
+          "PPPPHHHHOOOO..",
+          "PPPPHH==OOOO..",
+          "PPPPHH==OOOO..",
+          "PPPPHHHHMMMMMM",
+          "GGGGHHHHMMMMMM",
+          "GGGGHHHHMMMMMM",
+          "GGGGGHHHMMMMMM",
+          "GGGGG.HHMMMMMM"
+        ],
+        "rooms": {
+          "S": "Space Bedroom",
+          "B": "Bathroom",
+          "N": "Nursery",
+          "H": "Upstairs Hallway",
+          "P": "Princess Bedroom",
+          "O": "Office",
+          "G": "Gamer Bedroom",
+          "M": "Master Bedroom"
+        }
       },
       {
-        "item": "ouija",
-        "place": "Utility, under a metal rack",
-        "image": "f/fb/Ouija_edgefield_utility.png"
-      },
-      {
-        "item": "circle",
-        "place": "Basement, in the segmented room",
-        "image": "8/8f/Summoningcircle_edgefield_basement.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Foyer, on the table at the front",
-        "image": "6/65/Tarotcards_edgefield_hallway.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Large Blue Bedroom, on the bed",
-        "image": "d/d1/Voodoodoll_edgefield_largebluebedroom.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Nursery, on top of the blue dresser",
-        "image": "a/a0/Monkeypaw_edgefield.jpeg"
+        "level": 0,
+        "rows": [
+          "BBBBBB.",
+          "BBBBBB.",
+          "BBBBBB=",
+          "BBBBBB=",
+          "BBBBBB=",
+          "OOOBBBB",
+          "OOOBBBB",
+          "OOOBBBB"
+        ],
+        "rooms": { "B": "Basement", "O": "Basement Office" }
       }
     ],
-    "fuseBox": null,
-    "tips": [
-      "Unofficial spots that are never blocked: behind the cupboard at the end of the hallway, behind the living room bookshelf, behind the basement shelves."
-    ],
-    "source": "https://phasmophobia.fandom.com/wiki/42_Edgefield_Road",
-    "cursedImage": null,
-    "planImage": "8/8f/Rooms_Edgefield.png"
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 3,
+        "roomCount": 17,
+        "exits": ["Hallway", "Garage"],
+        "fuseBoxes": [{"room": "Garage"}, {"room": "Basement", "place": "In the storage corner, away from the stairs"}],
+        "cameras": 1,
+        "hiding": ["Kitchen", "Utility", "Upstairs Hallway", "Space Bedroom", "Princess Bedroom", "Master Bedroom", "Master Bedroom", "Basement"],
+        "hidingOpen": [[8, 8, 8], [5, 6, 7], [3, 4, 5], [1, 2, 3]],
+        "doorsOpen": [3, 7, 10],
+        "cursed": [
+          { "item": "mirror", "room": "Princess Bedroom", "place": "Princess Bedroom, on a dresser" },
+          { "item": "musicbox", "room": "Office", "place": "Office, on the desk" },
+          { "item": "ouija", "room": "Kitchen", "place": "Kitchen, on the island" },
+          { "item": "circle", "room": "Basement Office", "place": "Basement Office (locked: the key is in the Office)" },
+          { "item": "tarot", "room": "Living Room", "place": "Living Room, on the fireplace" },
+          { "item": "voodoo", "room": "Nursery", "place": "Nursery, on the ottoman" },
+          { "item": "monkeypaw", "room": "Gamer Bedroom", "place": "Gamer Bedroom, in a pizza box" }
+        ],
+        "noGhost": [],
+        "noBone": ["Basement Office"],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "ridgeview",
     "name": "10 Ridgeview Court",
-    "size": "small",
-    "floors": 3,
-    "rooms": 16,
-    "hidingSpots": [
-      "Living Room",
-      "Master Bedroom",
-      "Garage",
-      "Garage",
-      "Upstairs Hallway",
-      "Upstairs Hallway",
-      "Upstairs Hallway",
-      "Boy's Bedroom",
-      "Basement",
-      "Basement"
-    ],
-    "hidingCounts": null,
-    "hidingImages": [
-      "3/39/Ridgeview_Living_Room_available.png",
-      "8/81/Ridgeview_Master_Bedroom_available.png",
-      "e/e8/Ridgeview_Garage_1_available.png",
-      "8/8a/Ridgeview_Garage_2_available.png",
-      "7/75/Ridgeview_Upstairs_Hallway_1_available.png",
-      "7/76/Ridgeview_Upstairs_Hallway_2_available.png",
-      "5/5c/Ridgeview_Upstairs_Hallway_3_available.png",
-      "4/4d/Ridgeview_Boys_Bedroom_available.png",
-      "d/d9/Ridgeview_Basement_1_available.png",
-      "d/d0/Ridgeview_Basement_2_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Hallway, above the lamp near the stairs",
-        "image": "a/a8/Hauntedmirror_ridgeview_hallway_0.6.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Girls Bedroom, on the table",
-        "image": "3/36/Musicbox_ridgeview_girlsbedroom.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Utility, on the shelf",
-        "image": "f/f8/Ouija_ridgeview_utility.png"
-      },
-      {
-        "item": "circle",
-        "place": "Basement, in front of the stairs",
-        "image": "0/01/Summoningcircle_ridgeview_basement.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Foyer, on the table next to the entrance",
-        "image": "5/5d/Tarotcards_ridgeview_foyer_0.6.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Hallway, on the bench",
-        "image": "4/40/Voodoodoll_ridgeview_hallway.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Boys Bedroom, on a table",
-        "image": "6/64/Monkeypaw_ridgeview.jpg"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 2,
+    "source": "https://phasmophobia.fandom.com/wiki/10_Ridgeview_Court",
     "tips": [
       "Unofficial spots: behind the kitchen fridge, behind the hallway piano or computer.",
       "Loop around the dining table or the basement shelves (the shelves opposite a fuse box spot are easiest)."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/10_Ridgeview_Court",
-    "cursedImage": null,
-    "planImage": "5/51/Rooms_Ridgeview.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "GGGG...........",
+          "GGGG...........",
+          "GGGG...........",
+          "GGGG...........",
+          "GGGG...........",
+          "GGGG...........",
+          "GGGG........MMM",
+          "GGTTDD=FFKKKMMM",
+          "HHHHDD=FFKKKMMM",
+          "HHUUDDDFFKKKKMM",
+          "HH..DDDFFKKKKMM",
+          "....LLL.....MMM",
+          "....LLL.....MMM"
+        ],
+        "rooms": {
+          "G": "Garage",
+          "T": "Toilet",
+          "H": "Hallway",
+          "U": "Utility",
+          "D": "Dining Room",
+          "L": "Living Room",
+          "F": "Foyer",
+          "K": "Kitchen",
+          "M": "Master Bedroom"
+        }
+      },
+      {
+        "level": 2,
+        "rows": [
+          "..HBB......",
+          "TTHBB......",
+          "TTHBB......",
+          "TTHBB......",
+          "..H........",
+          "..HHHH==.WW",
+          "..HHHHHHHWW",
+          "..GGG.EEE..",
+          "..GGG.EEE.."
+        ],
+        "rooms": { "H": "Upstairs Hallway", "B": "Boy's Bedroom", "T": "Bathroom", "W": "Upstairs Toilet", "G": "Girl's Bedroom", "E": "Teen Boy's Bedroom" }
+      },
+      {
+        "level": 0,
+        "rows": [
+          "BBBBBBB",
+          "BBBBBBB",
+          "BBBBBBB",
+          "BBBBBBB",
+          "===BBBB",
+          "BBBBBBB",
+          "BBBBBBB",
+          "BBBBBBB",
+          "BBBBBBB"
+        ],
+        "rooms": { "B": "Basement" }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 3,
+        "roomCount": 16,
+        "exits": ["Foyer"],
+        "fuseBoxes": [
+          { "room": "Garage" },
+          { "room": "Basement", "place": "By the shelves on one side of the stairs" },
+          { "room": "Basement", "place": "On the other side of the stairs" }
+        ],
+        "cameras": 1,
+        "hiding": [
+          "Living Room",
+          "Master Bedroom",
+          "Garage",
+          "Garage",
+          "Upstairs Hallway",
+          "Upstairs Hallway",
+          "Upstairs Hallway",
+          "Boy's Bedroom",
+          "Basement",
+          "Basement"
+        ],
+        "hidingOpen": [[10, 10, 10], [5, 6, 7], [3, 4, 5], [2, 3, 4]],
+        "doorsOpen": [5, 10, 14],
+        "cursed": [
+          { "item": "mirror", "room": "Hallway", "place": "Hallway, above the lamp near the stairs" },
+          { "item": "musicbox", "room": "Girl's Bedroom", "place": "Girls Bedroom, on the table" },
+          { "item": "ouija", "room": "Utility", "place": "Utility, on the shelf" },
+          { "item": "circle", "room": "Basement", "place": "Basement, in front of the stairs" },
+          { "item": "tarot", "room": "Foyer", "place": "Foyer, on the table next to the entrance" },
+          { "item": "voodoo", "room": "Hallway", "place": "Hallway, on the bench" },
+          { "item": "monkeypaw", "room": "Boy's Bedroom", "place": "Boys Bedroom, on a table" }
+        ],
+        "noGhost": [],
+        "noBone": ["Foyer", "Upstairs Hallway"],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "nells-diner",
     "name": "Nell's Diner",
-    "size": "small",
-    "floors": 1,
-    "rooms": 14,
-    "hidingSpots": [
-      "Hallway",
-      "Break Room",
-      "Storage",
-      "Cooler Room"
-    ],
-    "hidingCounts": [
-      4,
-      4,
-      3,
-      2
-    ],
-    "hidingImages": [
-      "5/50/Nells_Hallway_available.png",
-      "c/cb/Nells_Break_Room_available.png",
-      "c/c0/Nells_Storage_available.png",
-      "f/fb/Nells_Cooler_Room_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Break Room",
-        "image": "f/f0/NellsDiner-Mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Manager's Office",
-        "image": "c/ca/NellsDiner-Box.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Janitors Closet",
-        "image": "4/44/NellsDiner-Ouija.png"
-      },
-      {
-        "item": "circle",
-        "place": "Men's Bathroom",
-        "image": "1/10/NellsDiner-Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Counter Area",
-        "image": "c/cc/NellsDiner-Tarot.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Dining Area",
-        "image": "9/96/NellsDiner-Voodoo.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Kitchen",
-        "image": "6/66/NellsDiner-Paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 5,
+    "source": "https://phasmophobia.fandom.com/wiki/Nell%27s_Diner",
     "tips": [
       "Loop around the kitchen island, the dining area or the counter.",
       "With the power on, the Cooler Room is cooled to 1 °C instead of heated: don't mistake it for freezing temperatures."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Nell%27s_Diner",
-    "cursedImage": null,
-    "planImage": "b/bd/Rooms_Nells_Diner.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "MMMHHBBBBBOOOO",
+          "MMMHHSSBBBOOOO",
+          "MMMHHSSBBBOOOO",
+          "WWWHHAAAAAAAAA",
+          "WWWHHAAAAAAAAA",
+          "WWWHHJJTTTCCAA",
+          "HHHHHJJTTTCCAA",
+          "HHHHHJJTTTCCKK",
+          "DDDDDDDKKKKKKK",
+          "DDDDDDDKKKKKKK",
+          "DDDDDDDKKKKKKK",
+          "DDDDDDDEEEEEEE",
+          "DDDDDDDEEEEEEE",
+          "DDDDDDDEEEEEEE",
+          "DDDDDDDEEEEEEE",
+          "DDDDDDDEEEEEEE",
+          "....FF........",
+          "....FF........"
+        ],
+        "rooms": {
+          "M": "Men's Bathroom",
+          "H": "Hallway",
+          "B": "Break Room",
+          "O": "Manager's Office",
+          "S": "Staff Bathroom",
+          "W": "Women's Bathroom",
+          "A": "Staff Hallway",
+          "J": "Janitor's Closet",
+          "T": "Storage",
+          "C": "Cooler Room",
+          "K": "Kitchen",
+          "D": "Dining Area",
+          "E": "Counter Area",
+          "F": "Foyer"
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 1,
+        "roomCount": 14,
+        "exits": ["Foyer", "Staff Hallway"],
+        "fuseBoxes": [{"room": "Janitor's Closet"}, {"room": "Staff Hallway"}, {"room": "Counter Area"}],
+        "cameras": 3,
+        "hiding": ["Hallway", "Break Room", "Storage", "Cooler Room"],
+        "hidingOpen": [[4, 4, 4], [2, 3, 4], [3, 4, 4], [2, 3, 4]],
+        "doorsOpen": [4, 8, 11],
+        "cursed": [
+          { "item": "mirror", "room": "Break Room", "place": "Break Room" },
+          { "item": "musicbox", "room": "Manager's Office", "place": "Manager's Office" },
+          { "item": "ouija", "room": "Janitor's Closet", "place": "Janitors Closet" },
+          { "item": "circle", "room": "Men's Bathroom", "place": "Men's Bathroom" },
+          { "item": "tarot", "room": "Counter Area", "place": "Counter Area" },
+          { "item": "voodoo", "room": "Dining Area", "place": "Dining Area" },
+          { "item": "monkeypaw", "room": "Kitchen", "place": "Kitchen" }
+        ],
+        "noGhost": ["Foyer"],
+        "noBone": ["Foyer"],
+        "dim": [],
+        "noLight": ["Foyer"],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "grafton",
     "name": "Grafton Farmhouse",
-    "size": "small",
-    "floors": 3,
-    "rooms": 14,
-    "hidingSpots": [
-      "Kitchen",
-      "Utility Room",
-      "Dining Room",
-      "Work Room",
-      "Upstairs Hallway",
-      "Master Bedroom",
-      "Child Bedroom",
-      "Twin Bedroom",
-      "Attic"
-    ],
-    "hidingCounts": [
-      9,
-      7,
-      5,
-      4
-    ],
-    "hidingImages": [
-      "6/66/Grafton_Kitchen_available.png",
-      "5/51/Grafton_Utility_available.png",
-      "c/c5/Grafton_Dining_Room_available.png",
-      "8/82/Grafton_Work_Room_available.png",
-      "8/8a/Grafton_Upstairs_Hallway_available.png",
-      "5/58/Grafton_Master_Bedroom_available.png",
-      "f/fa/Grafton_Child_Bedroom_available.png",
-      "a/a8/Grafton_Twin_Bedroom_available.png",
-      "f/f6/Grafton_Attic_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Master Bedroom",
-        "image": "e/e8/Grafton-Mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Twin Bedroom",
-        "image": "3/3d/Grafton-Box.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Attic",
-        "image": "3/3d/Grafton-Ouija.png"
-      },
-      {
-        "item": "circle",
-        "place": "Child Bedroom",
-        "image": "0/03/Grafton-Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Library",
-        "image": "7/7e/Grafton-Tarot.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Work Room",
-        "image": "1/1c/Grafton-Voodoo.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Dining Room",
-        "image": "3/30/Grafton-Paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 4,
+    "source": "https://phasmophobia.fandom.com/wiki/Grafton_Farmhouse",
     "tips": [
       "Loop around the kitchen island, the living room piano or the dining table.",
-      "Some rooms aren't warmed by the power and stay at the weather's temperature."
+      "The Foyer lamp is broken: switch on the lantern on the boxes by the stairs."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Grafton_Farmhouse",
-    "cursedImage": null,
-    "planImage": "3/37/Rooms_Grafton.png"
+    "unheated": ["Foyer", "Living Room", "Kitchen", "Utility Room", "Dining Room", "Library", "Upstairs Hallway", "Twin Bedroom", "Attic"],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "UUUUUDDDDLLLLL",
+          "UUUUUDDDDLLLLL",
+          "KKKKKDDDDLLLLL",
+          "KKKKKDDDDLLLLL",
+          "KKKKKDDDDLLLLL",
+          "KKKKKDDDDDDBBB",
+          "KKKKKDDDDDDBBB",
+          "VVVVVFF.WWWWWW",
+          "VVVVVFF=WWWWWW",
+          "VVVVVFF=WWWWWW",
+          "VVVVVFFFWWWWWW",
+          "VVVVVFFFWWWWWW",
+          "VVVV.........."
+        ],
+        "rooms": {
+          "U": "Utility Room",
+          "D": "Dining Room",
+          "L": "Library",
+          "K": "Kitchen",
+          "B": "Downstairs Bathroom",
+          "V": "Living Room",
+          "F": "Foyer",
+          "W": "Work Room"
+        }
+      },
+      {
+        "level": 2,
+        "rows": [
+          "......BBB.....",
+          "......BBBTTTTT",
+          "......BBBTTTTT",
+          "......BBBTTTTT",
+          "......BBBTTTT.",
+          "......BBBTTTT.",
+          "MMMMHHHHHHH===",
+          "MMMMHHHHHHH...",
+          "MMMMH..=HCCCCC",
+          "MMMMH..=HCCCCC",
+          "MMMMH...HCCCCC",
+          "MMMMH...HCCCCC",
+          "MMMM.........."
+        ],
+        "rooms": { "B": "Master Bathroom", "T": "Twin Bedroom", "M": "Master Bedroom", "H": "Upstairs Hallway", "C": "Child Bedroom" }
+      },
+      { "level": 3, "rows": [".AAAAAA.", "AAAAAAAA", "AAAAA..=", "AAAA...=", ".AA...=="], "rooms": {"A": "Attic"} }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 3,
+        "roomCount": 14,
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Utility Room"}, {"room": "Upstairs Hallway", "place": "By the attic stairs"}],
+        "cameras": 1,
+        "hiding": ["Kitchen", "Utility Room", "Dining Room", "Work Room", "Upstairs Hallway", "Master Bedroom", "Child Bedroom", "Twin Bedroom", "Attic"],
+        "hidingOpen": [[9, 9, 9], [7, 8, 9], [5, 6, 7], [4, 5, 6]],
+        "doorsOpen": [2, 4, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Master Bedroom", "place": "Master Bedroom" },
+          { "item": "musicbox", "room": "Twin Bedroom", "place": "Twin Bedroom" },
+          { "item": "ouija", "room": "Attic", "place": "Attic" },
+          { "item": "circle", "room": "Child Bedroom", "place": "Child Bedroom" },
+          { "item": "tarot", "room": "Library", "place": "Library" },
+          { "item": "voodoo", "room": "Work Room", "place": "Work Room" },
+          { "item": "monkeypaw", "room": "Dining Room", "place": "Dining Room" }
+        ],
+        "noGhost": [],
+        "noBone": [],
+        "dim": ["Foyer", "Attic"],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "willow",
     "name": "13 Willow Street",
-    "size": "small",
-    "floors": 2,
-    "rooms": 10,
-    "hidingSpots": [
-      "Living Room",
-      "Kitchen",
-      "Gym",
-      "Master Bedroom",
-      "Master Bedroom",
-      "Studio",
-      "Basement Bar",
-      "Basement Utility"
-    ],
-    "hidingCounts": [
-      8,
-      5,
-      3,
-      1
-    ],
-    "hidingImages": [
-      "2/2f/Willow_Living_Room_available.png",
-      "9/95/Willow_Kitchen_available.png",
-      "8/85/Willow_Gym_available.png",
-      "0/0b/Willow_Master_Bedroom_1_available.png",
-      "9/9a/Willow_Master_Bedroom_2_available.png",
-      "8/8f/Willow_Studio_available.png",
-      "6/61/Willow_Basement_Bar_available.png",
-      "d/da/Willow_Basement_Utility_available.png"
-    ],
-    "cursed": [
+    "unlockLevel": 6,
+    "source": "https://phasmophobia.fandom.com/wiki/13_Willow_Street",
+    "tips": ["Loop around the dining table or the living room couch."],
+    "unheated": [],
+    "plans": [
       {
-        "item": "mirror",
-        "place": "Gym, on the wall between the main room and the bathroom",
-        "image": "6/63/Willow-Mirror.png"
+        "level": 1,
+        "rows": [
+          "...MMMM...SSSS",
+          "...MMMM...SSSS",
+          "...MMMM...SSSS",
+          "...MMMMHHHSSSS",
+          "...MMMMHHHSSSS",
+          "....===HHBB...",
+          "....===HHBB...",
+          ".......HHBB...",
+          "......KKKKK...",
+          "GGGGGGKKKKK...",
+          "GGGGG.KKKKK...",
+          "GGGGG.KKKKK...",
+          "GGGGGLLLLLL...",
+          "GGGGGLLLLLL...",
+          "GGGGGLLLLLL...",
+          "GGGGGLLLLLL...",
+          "GGGGGLLLLLL..."
+        ],
+        "rooms": { "M": "Master Bedroom", "S": "Studio", "H": "Hallway", "B": "Bathroom", "K": "Kitchen", "G": "Gym", "L": "Living Room" }
       },
       {
-        "item": "musicbox",
-        "place": "Living Room, in a bookcase",
-        "image": "f/f0/Willow-MusicBox.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Basement Living Room, on a cabinet next to the Basement Utility door",
-        "image": "6/60/Willow-Ouija.png"
-      },
-      {
-        "item": "circle",
-        "place": "Kitchen",
-        "image": "5/5f/Willow-Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Basement Bar, on the end table between two armchairs",
-        "image": "3/38/Willow-Cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Master Bedroom, on the cat cave in a corner",
-        "image": "0/07/Willow-Voodoo.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Studio, in a bookcase",
-        "image": "3/3b/Willow-Monkey.png"
+        "level": 0,
+        "rows": [
+          "LLUUUUU",
+          "LLUUUUU",
+          "LL==BUU",
+          "LL==BUU",
+          "LLLBBBB",
+          "LLLBBBB",
+          "LLLBBBB",
+          "LLLBBBB",
+          "LLLBBBB"
+        ],
+        "rooms": { "L": "Basement Living Room", "U": "Basement Utility", "B": "Basement Bar" }
       }
     ],
-    "fuseBox": null,
-    "tips": [
-      "Loop around the dining table or the living room couch."
-    ],
-    "source": "https://phasmophobia.fandom.com/wiki/13_Willow_Street",
-    "cursedImage": null,
-    "planImage": "f/f6/Rooms_Willow.png"
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 2,
+        "roomCount": 10,
+        "exits": ["Living Room"],
+        "fuseBoxes": [{"room": "Gym"}, {"room": "Basement Utility", "place": "On the wall shared with the Basement Bar"}],
+        "cameras": 1,
+        "hiding": ["Living Room", "Kitchen", "Gym", "Master Bedroom", "Master Bedroom", "Studio", "Basement Bar", "Basement Utility"],
+        "hidingOpen": [[8, 8, 8], [5, 6, 7], [3, 4, 5], [1, 2, 3]],
+        "doorsOpen": [6, 14, 20],
+        "cursed": [
+          { "item": "mirror", "room": "Gym", "place": "Gym, on the wall between the main room and the bathroom" },
+          { "item": "musicbox", "room": "Living Room", "place": "Living Room, in a bookcase" },
+          { "item": "ouija", "room": "Basement Living Room", "place": "Basement Living Room, on a cabinet next to the Basement Utility door" },
+          { "item": "circle", "room": "Kitchen", "place": "Kitchen" },
+          { "item": "tarot", "room": "Basement Bar", "place": "Basement Bar, on the end table between two armchairs" },
+          { "item": "voodoo", "room": "Master Bedroom", "place": "Master Bedroom, on the cat cave in a corner" },
+          { "item": "monkeypaw", "room": "Studio", "place": "Studio, in a bookcase" }
+        ],
+        "noGhost": [],
+        "noBone": [],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "woodwind",
     "name": "Camp Woodwind",
-    "size": "small",
-    "floors": 1,
-    "rooms": 11,
-    "hidingSpots": [
-      "Campfire",
-      "Picnic Area",
-      "Picnic Area",
-      "Yellow Tent",
-      "Kids' Area",
-      "Kids' Area",
-      "Food Tent"
-    ],
-    "hidingCounts": [
-      7,
-      5,
-      3,
-      2
-    ],
-    "hidingImages": [
-      "3/39/CWW_Campfire_available.png",
-      "4/42/CWW_Picnic_1_available.png",
-      "1/1a/CWW_Picnic_2_available.png",
-      "5/55/CWW_Yellow_Tent_available.png",
-      "2/27/CWW_Kids_Area_1_available.png",
-      "6/65/CWW_Kids_Area_2_available.png",
-      "b/bc/CWW_Food_Tent_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Campfire, leaning on the tree with string lights",
-        "image": "d/d8/Woodwind_Mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Yellow Tent",
-        "image": "4/43/Woodwind_MusicBox.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Games Tent",
-        "image": "2/2e/Woodwind_Ouija.png"
-      },
-      {
-        "item": "circle",
-        "place": "Food Tent",
-        "image": "a/ab/Woodwind_Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Picnic Area, on a picnic table",
-        "image": "d/d2/Woodwind_Tarot.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "In front of the small cyan tent next to the Red Tent",
-        "image": "1/11/Woodwind_Voodoo.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Lovers Bench, left side, next to the marshmallow sticks",
-        "image": "9/9a/Woodwind_MonkeyPaw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 13,
+    "source": "https://phasmophobia.fandom.com/wiki/Camp_Woodwind",
     "tips": [
       "Risky spots the ghost often walks into: the cooler boxes by the White Tent, behind the boxes in the Food Tent, the barrels by the Games Tent.",
       "Safer: hide in the small tents."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Camp_Woodwind",
-    "cursedImage": null,
-    "planImage": "7/78/Rooms_Camp_Woodwind.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "..YYY..LLLLL...",
+          "..YYYLLLLLLLL..",
+          "..YYYLLLLLLLL..",
+          "..PPPBBB.LLLL..",
+          "WWWPPBBB.LLLL..",
+          "WWWPPBBBKKKKK..",
+          ".PPPPPPPKKKKRRR",
+          ".PPPPPPKKKKKRRR",
+          ".PPPCCCCKKKKRRR",
+          ".CCCCCCCCKKKTTT",
+          ".CCCCCCCCKKKTTT",
+          ".CCCCCCCFFF.TTT",
+          "..CCCCCCFFF....",
+          "..CCGGGGFFF....",
+          "....GGGG......."
+        ],
+        "rooms": {
+          "Y": "Yellow Tent",
+          "L": "Lovers' Bench",
+          "P": "Picnic Area",
+          "B": "Blue Tent",
+          "W": "White Tent",
+          "K": "Kids' Area",
+          "R": "Red Tent",
+          "C": "Campfire",
+          "T": "Bathroom",
+          "F": "Food Tent",
+          "G": "Games Tent"
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "small",
+        "floors": 1,
+        "roomCount": 11,
+        "exits": ["Campfire"],
+        "fuseBoxes": [{"room": "Kids' Area"}],
+        "cameras": 1,
+        "hiding": ["Campfire", "Picnic Area", "Picnic Area", "Yellow Tent", "Kids' Area", "Kids' Area", "Food Tent"],
+        "hidingOpen": [[7, 7, 7], [5, 6, 7], [3, 4, 5], [2, 3, 4]],
+        "doorsOpen": [2, 4, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Campfire", "place": "Campfire, leaning on the tree with string lights" },
+          { "item": "musicbox", "room": "Yellow Tent", "place": "Yellow Tent" },
+          { "item": "ouija", "room": "Games Tent", "place": "Games Tent" },
+          { "item": "circle", "room": "Food Tent", "place": "Food Tent" },
+          { "item": "tarot", "room": "Picnic Area", "place": "Picnic Area, on a picnic table" },
+          { "item": "voodoo", "room": "Kids' Area", "place": "In front of the small cyan tent next to the Red Tent" },
+          { "item": "monkeypaw", "room": "Lovers' Bench", "place": "Lovers Bench, left side, next to the marshmallow sticks" }
+        ],
+        "noGhost": [],
+        "noBone": [],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "point-hope",
     "name": "Point Hope",
-    "size": "medium",
-    "floors": 10,
-    "rooms": 16,
-    "hidingSpots": [
-      "Entry Hallway",
-      "Entry Bathroom",
-      "Living Room",
-      "Living Room",
-      "Living Room",
-      "Kitchen",
-      "Dining Room",
-      "Master Bedroom",
-      "Child Bedroom",
-      "Maintenance Room",
-      "Lantern Room Bottom"
-    ],
-    "hidingCounts": [
-      11,
-      8,
-      7,
-      5
-    ],
-    "hidingImages": [
-      "7/7e/PH_Entry_Hallway_available.png",
-      "9/96/PH_Entry_Bathroom_available.png",
-      "a/a7/PH_Living_Room_1_available.png",
-      "0/01/PH_Living_Room_2_available.png",
-      "9/91/PH_Living_Room_3_available.png",
-      "5/52/PH_Kitchen_available.png",
-      "5/58/PH_Dining_Room_available.png",
-      "8/88/PH_Master_Bedroom_available.png",
-      "d/da/PH_Child_Bedroom_available.png",
-      "1/12/PH_Maintenance_Room_available.png",
-      "4/48/PH_Lantern_Bottom_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Dining Room, beside a cupboard",
-        "image": "6/63/PH-Mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Master Bedroom, on the vanity table",
-        "image": "b/bc/PH-Box.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Games Room, on a shelf",
-        "image": "2/2c/PH-Ouija.png"
-      },
-      {
-        "item": "circle",
-        "place": "Bathroom floor",
-        "image": "5/5f/PH-Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Living Room, on the table between two couches",
-        "image": "2/2e/PH-Cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Child Bedroom, on a wooden chest of drawers",
-        "image": "6/62/PH-Doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Maintenance Room, on the desk with the wooden horse",
-        "image": "9/9d/PH-Paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 15,
+    "source": "https://phasmophobia.fandom.com/wiki/Point_Hope",
     "tips": [
       "A lighthouse: many small floors joined by one staircase, so the ghost is often close.",
-      "Restricted version: a small map using part of the lighthouse; cursed items are in other places."
+      "The central pillar on some floors is good for a short loop; the stairs quickly break the line of sight.",
+      "The game counts the Balcony as part of floor 9."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Point_Hope",
-    "cursedImage": null,
-    "planImage": "1/11/Rooms_Point_Hope.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          ".....LLLL.",
+          "BBH.LLLLLL",
+          "BBHLLLLLL=",
+          "BBHLLLLLL=",
+          "HHHLLLLLLL",
+          "HHH.LLLLLL",
+          ".....LLLL."
+        ],
+        "rooms": { "B": "Entry Bathroom", "H": "Entry Hallway", "L": "Living Room" }
+      },
+      { "level": 2, "rows": ["..KKK..", ".KKKK=.", "KKKKKK=", "=KKKKKK", "=KKKKKK", ".KKKKK.", "..KKK.."], "rooms": {"K": "Kitchen"} },
+      { "level": 3, "rows": ["..DDD..", ".DDDDD.", "DDDDDD=", "=DDDDD=", "=DDDDDD", ".DDDDD.", "..DDD.."], "rooms": {"D": "Dining Room"} },
+      { "level": 4, "rows": ["..GGG..", ".GGGGG.", "=GGGGG=", "=GGGGG=", "GGGGGGG", ".GGGGG.", "..GGG.."], "rooms": {"G": "Games Room"} },
+      {
+        "level": 5,
+        "rows": [
+          "..BBB..",
+          ".BBBBB.",
+          "BBBBBBB",
+          "BBBBBB=",
+          "HBBBBH=",
+          "HHHHHH.",
+          "..HHH.."
+        ],
+        "rooms": { "B": "Bathroom", "H": "Bathroom Hallway" }
+      },
+      {
+        "level": 6,
+        "rows": [
+          "..HHH..",
+          ".HHHHHH",
+          "=MMMMMH",
+          "=MMMMMM",
+          "MMMMMMM",
+          ".MMMMM.",
+          "..MMM.."
+        ],
+        "rooms": { "M": "Master Bedroom", "H": "Master Bedroom Hallway" }
+      },
+      {
+        "level": 7,
+        "rows": [
+          "..CCC..",
+          ".CCCCC.",
+          "HCCCCCC",
+          "HCCCCC=",
+          "HHCCCC=",
+          ".HHHH=.",
+          "..HH=.."
+        ],
+        "rooms": { "C": "Child Bedroom", "H": "Child Bedroom Hallway" }
+      },
+      { "level": 8, "rows": ["..MMM..", ".MMMMM.", "MMM=MMM", "MMM=MMM", "MMMMMM=", ".MMMMM.", "..MMM.."], "rooms": {"M": "Maintenance Room"} },
+      { "level": 9, "rows": ["..LLL..", ".LLLLL.", "LLL=LLL", "LLL=LLL", "=LLLLL=", ".=LLL=.", "..===.."], "rooms": {"L": "Lantern Room Bottom"} },
+      {
+        "level": 10,
+        "rows": [
+          "..BBB..",
+          ".BBBBB.",
+          "BBTTTBB",
+          "BBTTTBB",
+          "BBTT=BB",
+          ".BBBBB.",
+          "..BBB.."
+        ],
+        "rooms": { "B": "Balcony", "T": "Lantern Room Top" }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "medium",
+        "floors": 10,
+        "roomCount": 16,
+        "exits": ["Entry Hallway"],
+        "fuseBoxes": [
+          { "room": "Entry Hallway", "place": "In the entry house, next to the Living Room" },
+          { "room": "Kitchen" },
+          { "room": "Games Room" },
+          { "room": "Master Bedroom Hallway" }
+        ],
+        "cameras": 1,
+        "hiding": [
+          "Entry Hallway",
+          "Entry Bathroom",
+          "Living Room",
+          "Living Room",
+          "Living Room",
+          "Kitchen",
+          "Dining Room",
+          "Master Bedroom",
+          "Child Bedroom",
+          "Maintenance Room",
+          "Lantern Room Bottom"
+        ],
+        "hidingOpen": [[11, 11, 11], [8, 9, 10], [7, 8, 9], [5, 6, 7]],
+        "doorsOpen": [2, 4, 6],
+        "cursed": [
+          { "item": "mirror", "room": "Dining Room", "place": "Dining Room, beside a cupboard" },
+          { "item": "musicbox", "room": "Master Bedroom", "place": "Master Bedroom, on the vanity table" },
+          { "item": "ouija", "room": "Games Room", "place": "Games Room, on a shelf" },
+          { "item": "circle", "room": "Bathroom", "place": "Bathroom floor" },
+          { "item": "tarot", "room": "Living Room", "place": "Living Room, on the table between two couches" },
+          { "item": "voodoo", "room": "Child Bedroom", "place": "Child Bedroom, on a wooden chest of drawers" },
+          { "item": "monkeypaw", "room": "Maintenance Room", "place": "Maintenance Room, on the desk with the wooden horse" }
+        ],
+        "noGhost": ["Bathroom Hallway", "Master Bedroom Hallway", "Child Bedroom Hallway", "Balcony"],
+        "noBone": ["Lantern Room Top", "Maintenance Room", "Bathroom Hallway", "Master Bedroom Hallway", "Child Bedroom Hallway", "Balcony"],
+        "dim": [],
+        "noLight": ["Lantern Room Top", "Balcony"],
+        "noEvents": []
+      },
+      {
+        "id": "restricted",
+        "size": "small",
+        "floors": 3,
+        "roomCount": 5,
+        "open": ["Entry Bathroom", "Entry Hallway", "Living Room", "Kitchen", "Dining Room"],
+        "exits": ["Entry Hallway"],
+        "fuseBoxes": [{"room": "Entry Hallway", "place": "In the entry house, next to the Living Room"}, {"room": "Kitchen"}],
+        "cameras": 1,
+        "hiding": ["Entry Hallway", "Entry Bathroom", "Living Room", "Living Room", "Living Room", "Kitchen", "Dining Room"],
+        "hidingOpen": [[7, 7, 7], [5, 6, 7], [3, 4, 5], [1, 2, 3]],
+        "doorsOpen": [3, 6, 9],
+        "cursed": [
+          { "item": "mirror", "room": "Dining Room", "place": "Dining Room, beside a cupboard" },
+          { "item": "musicbox", "room": "Dining Room", "place": "Dining Room, on the sideboard" },
+          { "item": "ouija", "room": "Dining Room", "place": "Dining Room, under the ottoman" },
+          { "item": "circle", "room": "Kitchen", "place": "Kitchen floor" },
+          { "item": "tarot", "room": "Living Room", "place": "Living Room, on the table between two couches" },
+          { "item": "voodoo", "room": "Living Room", "place": "Living Room, on a chest below the stairs" },
+          { "item": "monkeypaw", "room": "Living Room", "place": "Living Room, on the table between two couches" }
+        ],
+        "noGhost": [],
+        "noBone": [],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "bleasdale",
     "name": "Bleasdale Farmhouse",
-    "size": "medium",
-    "floors": 3,
-    "rooms": 21,
-    "hidingSpots": [
-      "Foyer",
-      "Utility Room",
-      "Upstairs Hallway",
-      "Master Bedroom",
-      "Study",
-      "Attic Space",
-      "Attic Bedroom",
-      "Garden",
-      "Side Path"
-    ],
-    "hidingCounts": [
-      9,
-      8,
-      6,
-      5
-    ],
-    "hidingImages": [
-      "e/ef/Bleasdale_Foyer_available.png",
-      "e/e8/Bleasdale_Utility_available.png",
-      "1/18/Bleasdale_Upstairs_Hallway_available.png",
-      "4/4f/Bleasdale_Master_Bedroom_available.png",
-      "2/28/Bleasdale_Study_available.png",
-      "a/a9/Bleasdale_Attic_Space_available.png",
-      "c/c8/Bleasdale_Attic_Bedroom_available.png",
-      "a/ad/Bleasdale_Garden_available.png",
-      "f/fa/Bleasdale_Side_Path_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Trophy Room, by a cabinet",
-        "image": "8/8c/Bleasdalereworked_mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Tea Room, on the shelf",
-        "image": "6/60/Bleasdalereworked_box.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Living Room, next to a couch",
-        "image": "0/01/Bleasdalereworked_board.png"
-      },
-      {
-        "item": "circle",
-        "place": "Utility Room",
-        "image": "7/7a/Bleasdalereworked_circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Attic Bedroom, on the table",
-        "image": "7/7c/Bleasdalereworked_cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Master Bedroom, in front of the bed",
-        "image": "e/e0/Bleasdalereworked_doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Study, on a bookshelf",
-        "image": "a/a8/Bleasdalereworked_paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 4,
+    "source": "https://phasmophobia.fandom.com/wiki/Bleasdale_Farmhouse",
     "tips": [
       "Loop around the Trophy Room display cases, the dining table or the living room couches.",
       "The Garden Porch, Garden and Side Path are part of the investigation area."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Bleasdale_Farmhouse",
-    "cursedImage": null,
-    "planImage": "0/03/Rooms_Bleasdale.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "GGGGGGGGGGPPPP",
+          "GGGGGGGGGGPPPP",
+          "GGGGGGGGGGPPPP",
+          "GGGGGGDDDDLLLL",
+          "GGGGGGDDDDLLLL",
+          "SSEEEEDDDDLLLL",
+          "SSEEEEDDDDLLLL",
+          "SSBBEEKKKKLLLL",
+          "SSBBEEKKKKLLLL",
+          "SSUUUUTTTTFFF=",
+          "SSUUUUTTTTFFF=",
+          "SSUUUUTTTTFF=="
+        ],
+        "rooms": {
+          "G": "Garden",
+          "P": "Garden Porch",
+          "D": "Dining Room",
+          "L": "Living Room",
+          "S": "Side Path",
+          "E": "Side Entrance",
+          "B": "Downstairs Bathroom",
+          "K": "Kitchen",
+          "U": "Utility Room",
+          "T": "Tea Room",
+          "F": "Foyer"
+        }
+      },
+      {
+        "level": 2,
+        "rows": [
+          "....MMMMMMEEE",
+          "....MMMMMMEEE",
+          "SSSSMMMMMMWWW",
+          "SSSSMMMMMMWWW",
+          "SSSSHHHHHHHHH",
+          "SSSSHHHHHHHHH",
+          "=AAAHHTTT...=",
+          "BBBBHHTTT...=",
+          "BBBBHHTTT..=="
+        ],
+        "rooms": {
+          "M": "Master Bedroom",
+          "E": "En Suite Bathroom",
+          "S": "Study",
+          "W": "Walk-In Wardrobe",
+          "H": "Upstairs Hallway",
+          "A": "Attic Hallway",
+          "T": "Trophy Room",
+          "B": "Master Bathroom"
+        }
+      },
+      {
+        "level": 3,
+        "rows": [
+          "SSSSSSSBBB",
+          "SSSSSSSBBB",
+          "SSSSSSSBBB",
+          "=SSSSSSBBB",
+          "==SSSSSBBB",
+          "........BB",
+          "........BB"
+        ],
+        "rooms": { "S": "Attic Space", "B": "Attic Bedroom" }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "medium",
+        "floors": 3,
+        "roomCount": 21,
+        "exits": ["Foyer", "Side Path"],
+        "fuseBoxes": [{"room": "Garden Porch"}, {"room": "Utility Room"}, {"room": "Attic Hallway"}],
+        "cameras": 3,
+        "hiding": ["Foyer", "Utility Room", "Upstairs Hallway", "Master Bedroom", "Study", "Attic Space", "Attic Bedroom", "Garden", "Side Path"],
+        "hidingOpen": [[9, 9, 9], [8, 9, 9], [6, 7, 8], [5, 6, 7]],
+        "doorsOpen": [2, 3, 4],
+        "cursed": [
+          { "item": "mirror", "room": "Trophy Room", "place": "Trophy Room, by a cabinet" },
+          { "item": "musicbox", "room": "Tea Room", "place": "Tea Room, on the shelf" },
+          { "item": "ouija", "room": "Living Room", "place": "Living Room, next to a couch" },
+          { "item": "circle", "room": "Utility Room", "place": "Utility Room" },
+          { "item": "tarot", "room": "Attic Bedroom", "place": "Attic Bedroom, on the table" },
+          { "item": "voodoo", "room": "Master Bedroom", "place": "Master Bedroom, in front of the bed" },
+          { "item": "monkeypaw", "room": "Study", "place": "Study, on a bookshelf" }
+        ],
+        "noGhost": ["Attic Hallway"],
+        "noBone": ["Attic Hallway"],
+        "dim": [],
+        "noLight": [],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "prison",
     "name": "Prison",
-    "size": "medium",
-    "floors": 2,
-    "rooms": 31,
-    "hidingSpots": [
-      "Entrance",
-      "Cafeteria",
-      "Infirmary",
-      "Cafeteria Security"
+    "unlockLevel": 11,
+    "source": "https://phasmophobia.fandom.com/wiki/Prison",
+    "tips": [
+      "Very few official hiding spots: plan where to run before the first hunt.",
+      "Cells are safer than they look: the ghost can't see through their walls.",
+      "The switches of the Main Hallway are in Central Control."
     ],
-    "hidingCounts": [
-      4,
-      3,
-      2,
-      1
-    ],
-    "hidingImages": [
-      "6/6c/Prison_Entrance_available.png",
-      "7/7f/Prison_Cafeteria_available.png",
-      "0/0f/Prison_Infirmary_available.png",
-      "6/60/Prison_Cafeteria_Security_available.png"
-    ],
-    "cursed": [
+    "unheated": [],
+    "plans": [
       {
-        "item": "mirror",
-        "place": "Entrance hallway, under a row of chairs",
-        "image": "e/e6/Prison-Mirror.png"
+        "level": 1,
+        "rows": [
+          "BBBBBBB.............EEEEEEE.",
+          "BBB=BBB.............EEE=EEE.",
+          "AAB=BCC.............DDE=EFF.",
+          "AABBBCC.............DDEEEFF.",
+          "AABBBCC.............DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "AABBBCC..GGGGGGGGG..DDEEEFF.",
+          "..BBB....GGGGGGGGG....EEE...",
+          "..BBB....JJHHHIIIII...EEEKKK",
+          "..BBB....JJHHHIIIII...EEEKKK",
+          "..JJJJJJJJJJJJJJJJJJJJJJJKKK",
+          "..JJJJJJJJJJJJJJJJJJJJJJJKKK",
+          "..LLLLLLJJMMNNNQQQRRRR......",
+          "..LLLLLLJJMMNNNQQQRRRR......",
+          "..LLLLLLJJMMOOOQQQRRRR......",
+          "........==MMOOOQQQSSRR......",
+          "........==MMOOOQQQSSRR......",
+          "..........MMOOOQQQRRRR......",
+          "...........PPPPQQQRRRR==....",
+          "...........PPPPQQQRRRR==....",
+          "...........PPPPQQQRRRR==...."
+        ],
+        "rooms": {
+          "A": "A Block Bottom Left",
+          "B": "A Block Hallway",
+          "C": "A Block Bottom Right",
+          "D": "B Block Bottom Left",
+          "E": "B Block Hallway",
+          "F": "B Block Bottom Right",
+          "G": "Cafeteria",
+          "H": "Central Control",
+          "I": "Library",
+          "J": "Main Hallway",
+          "K": "Bathroom B",
+          "L": "Bathroom A",
+          "M": "Prisoner Visitation",
+          "N": "Visitation Security",
+          "O": "Public Visitation",
+          "P": "Inspection",
+          "Q": "Entrance",
+          "R": "Admin Hallway",
+          "S": "Reception"
+        }
       },
       {
-        "item": "musicbox",
-        "place": "Entrance hallway, in the black crate",
-        "image": "9/92/Prison-Music_.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Entrance hallway, on the floor behind the table with the crates",
-        "image": "8/81/Prison-Board.png"
-      },
-      {
-        "item": "circle",
-        "place": "Entrance hallway, at the end",
-        "image": "3/3b/Prison-Circle_.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Entrance hallway, in the blue crate",
-        "image": "d/dc/Prison-Cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Entrance hallway, on the table between the crates",
-        "image": "6/69/Prison-Doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Entrance hallway, beside the blue crate on the table",
-        "image": "d/d3/Monkeypaw_prison.jpg"
+        "level": 2,
+        "rows": [
+          "............................",
+          "...=...................=....",
+          "AAA=BBB.............CCC=DDD.",
+          "AAA.BBB.............CCC.DDD.",
+          "AAA.BBB.............CCC.DDD.",
+          "AAA.BBB.............CCC.DDD.",
+          "AAAABBB.............CCCCDDD.",
+          "AAA.BBB.............CCC.DDD.",
+          "AAA.BBB.............CCC.DDD.",
+          "AAA.BBB.......EEEE..CCC.DDD.",
+          "AAA.BBB.......EEEE..CCC.DDD.",
+          "AAA.BBB.......EEEE..CCC.DDD.",
+          "..............EEEE..........",
+          "......HHHFFFFFFF.GGG........",
+          "......HHHFFFGGGGGGGG........",
+          "......HHHFFFGGGGGGGG........",
+          ".........FFFGGGGGGGG........",
+          ".........FFFGGGGGGGG........",
+          ".........IIIIIIIILLL........",
+          ".........IIIIIIIILLL........",
+          ".........IIIIIIIILLL........",
+          ".........==JJJIIILLL........",
+          ".........==JJJIIILLL........",
+          ".........==KKKIIILLL........",
+          "...........KKKIIIIII==......",
+          "...........KKK...III==......"
+        ],
+        "rooms": {
+          "A": "A Block Top Left",
+          "B": "A Block Top Right",
+          "C": "B Block Top Left",
+          "D": "B Block Top Right",
+          "E": "Cafeteria Security",
+          "F": "Infirmary Hallway",
+          "G": "Infirmary",
+          "H": "Warden's Office",
+          "I": "Office Hallway",
+          "J": "Office Toilet",
+          "K": "Chief Security Office",
+          "L": "Main Office"
+        }
       }
     ],
-    "fuseBox": null,
-    "tips": [
-      "All cursed items are together in the entrance hallway.",
-      "Very few official hiding spots: plan where to run before the first hunt."
-    ],
-    "source": "https://phasmophobia.fandom.com/wiki/Prison",
-    "cursedImage": null,
-    "planImage": "0/04/Rooms_Prison.png"
+    "layouts": [
+      {
+        "id": "full",
+        "size": "medium",
+        "floors": 2,
+        "roomCount": 31,
+        "exits": ["Entrance", "A Block Hallway", "B Block Hallway"],
+        "fuseBoxes": [
+          { "room": "A Block Bottom Right" },
+          { "room": "Visitation Security" },
+          { "room": "Admin Hallway" },
+          { "room": "Warden's Office" },
+          { "room": "Chief Security Office" }
+        ],
+        "cameras": 11,
+        "hiding": ["Entrance", "Cafeteria", "Infirmary", "Cafeteria Security"],
+        "hidingOpen": [[4, 4, 4], [3, 4, 4], [2, 3, 4], [1, 2, 3]],
+        "doorsOpen": [6, 12, 18],
+        "cursed": [
+          { "item": "mirror", "room": "Entrance", "place": "Entrance hallway, under a row of chairs" },
+          { "item": "musicbox", "room": "Entrance", "place": "Entrance hallway, in the black crate" },
+          { "item": "ouija", "room": "Entrance", "place": "Entrance hallway, on the floor behind the table with the crates" },
+          { "item": "circle", "room": "Entrance", "place": "Entrance hallway, at the end" },
+          { "item": "tarot", "room": "Entrance", "place": "Entrance hallway, in the blue crate" },
+          { "item": "voodoo", "room": "Entrance", "place": "Entrance hallway, on the table between the crates" },
+          { "item": "monkeypaw", "room": "Entrance", "place": "Entrance hallway, beside the blue crate on the table" }
+        ],
+        "noGhost": ["Main Hallway", "Office Hallway"],
+        "noBone": ["B Block Hallway", "Infirmary Hallway", "Main Hallway", "Office Hallway"],
+        "dim": ["Entrance", "Main Hallway", "Cafeteria", "Office Hallway"],
+        "noLight": [],
+        "noEvents": []
+      },
+      {
+        "id": "first",
+        "size": "small",
+        "floors": 1,
+        "roomCount": 9,
+        "open": [
+          "Central Control",
+          "Main Hallway",
+          "Prisoner Visitation",
+          "Visitation Security",
+          "Public Visitation",
+          "Inspection",
+          "Entrance",
+          "Admin Hallway",
+          "Reception"
+        ],
+        "exits": ["Entrance"],
+        "fuseBoxes": [{"room": "Visitation Security"}, {"room": "Admin Hallway"}],
+        "cameras": 4,
+        "hiding": ["Entrance"],
+        "hidingOpen": [[1, 1, 1], [0, 1, 1], [0, 0, 1], [0, 0, 0]],
+        "doorsOpen": [3, 6, 8],
+        "cursed": [
+          { "item": "mirror", "room": "Entrance", "place": "Entrance hallway, under a row of chairs" },
+          { "item": "musicbox", "room": "Entrance", "place": "Entrance hallway, in the black crate" },
+          { "item": "ouija", "room": "Entrance", "place": "Entrance hallway, on the floor behind the table with the crates" },
+          { "item": "circle", "room": "Entrance", "place": "Entrance hallway, at the end" },
+          { "item": "tarot", "room": "Entrance", "place": "Entrance hallway, in the blue crate" },
+          { "item": "voodoo", "room": "Entrance", "place": "Entrance hallway, on the table between the crates" },
+          { "item": "monkeypaw", "room": "Entrance", "place": "Entrance hallway, beside the blue crate on the table" }
+        ],
+        "noGhost": ["Main Hallway"],
+        "noBone": ["Main Hallway"],
+        "dim": ["Entrance", "Main Hallway"],
+        "noLight": [],
+        "noEvents": []
+      },
+      {
+        "id": "second",
+        "size": "small",
+        "floors": 2,
+        "roomCount": 10,
+        "open": [
+          "Main Hallway",
+          "Entrance",
+          "Admin Hallway",
+          "Infirmary Hallway",
+          "Infirmary",
+          "Warden's Office",
+          "Office Hallway",
+          "Office Toilet",
+          "Chief Security Office",
+          "Main Office"
+        ],
+        "exits": ["Entrance"],
+        "fuseBoxes": [{"room": "Warden's Office"}, {"room": "Chief Security Office"}],
+        "cameras": 6,
+        "hiding": ["Entrance", "Infirmary"],
+        "hidingOpen": [[2, 2, 2], [1, 2, 2], [0, 1, 2], [0, 0, 1]],
+        "doorsOpen": [5, 10, 14],
+        "cursed": [
+          { "item": "mirror", "room": "Entrance", "place": "Entrance hallway, under a row of chairs" },
+          { "item": "musicbox", "room": "Entrance", "place": "Entrance hallway, in the black crate" },
+          { "item": "ouija", "room": "Entrance", "place": "Entrance hallway, on the floor behind the table with the crates" },
+          { "item": "circle", "room": "Entrance", "place": "Entrance hallway, at the end" },
+          { "item": "tarot", "room": "Entrance", "place": "Entrance hallway, in the blue crate" },
+          { "item": "voodoo", "room": "Entrance", "place": "Entrance hallway, on the table between the crates" },
+          { "item": "monkeypaw", "room": "Entrance", "place": "Entrance hallway, beside the blue crate on the table" }
+        ],
+        "noGhost": ["Main Hallway", "Office Hallway"],
+        "noBone": ["Infirmary Hallway", "Main Hallway", "Office Hallway"],
+        "dim": ["Entrance", "Admin Hallway", "Office Hallway"],
+        "noLight": ["Main Hallway"],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "maple-lodge",
     "name": "Maple Lodge Campsite",
-    "size": "medium",
-    "floors": 3,
-    "rooms": 28,
-    "hidingSpots": [
-      "Entrance",
-      "Campsite A",
-      "Campsite A",
-      "Campsite A",
-      "Campsite A",
-      "Campsite A",
-      "Staff Storage Area",
-      "Staff Storage Area",
-      "Campsite B",
-      "Campsite B",
-      "Campsite B",
-      "Campsite B",
-      "North East Path",
-      "Picnic Area",
-      "Cabin Bedroom"
-    ],
-    "hidingCounts": [
-      15,
-      11,
-      8,
-      4
-    ],
-    "hidingImages": [
-      "8/8d/MLC_Entrance_available.png",
-      "9/9e/MLC_Campsite_A_1_available.png",
-      "d/dc/MLC_Campsite_A_2_available.png",
-      "b/ba/MLC_Campsite_A_3_available.png",
-      "7/75/MLC_Campsite_A_4_available.png",
-      "8/8a/MLC_Campsite_A_5_available.png",
-      "1/18/MLC_Staff_Storage_1_available.png",
-      "e/ec/MLC_Staff_Storage_2_available.png",
-      "4/41/MLC_Campsite_B_1_available.png",
-      "6/6c/MLC_Campsite_B_2_available.png",
-      "9/9a/MLC_Campsite_B_3_available.png",
-      "3/31/MLC_Campsite_B_4_available.png",
-      "a/a5/MLC_North_East_Path_available.png",
-      "3/35/MLC_Picnic_available.png",
-      "4/4a/MLC_Cabin_Bedroom_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "mirror",
-        "place": "Reception Building",
-        "image": "8/8f/Maple-rework-mirror.png"
-      },
-      {
-        "item": "musicbox",
-        "place": "Campfire B, on a cut log",
-        "image": "8/8b/Maple-rework-musicbox.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Cleaning Closet, on the shelf",
-        "image": "9/95/Maple-rework-board.png"
-      },
-      {
-        "item": "circle",
-        "place": "Cabin Kitchen",
-        "image": "b/bb/Maple-rework-circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Picnic Area, on the table with poker cards",
-        "image": "0/07/Maple-rework-tarot-cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Campfire A, leaning against a log",
-        "image": "a/af/Maple-rework-doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Staff Storage Area, on a barrel",
-        "image": "3/3c/Maple-rework-paw.png"
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 13,
+    "source": "https://phasmophobia.fandom.com/wiki/Maple_Lodge_Campsite",
     "tips": [
       "Long loop: Reception Building, Campsite B and Staff Storage Area. Picnic tables loop too.",
-      "Restroom toilet stalls are decent hiding: the ghost rarely walks into them."
+      "Restroom toilet stalls are decent hiding: the ghost rarely walks into them.",
+      "The cabin key is under the mat by its door. Unlock the cabin before a hunt: you can't during one."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Maple_Lodge_Campsite",
-    "cursedImage": null,
-    "planImage": "b/bc/Rooms_Maple_Lodge.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          "........CC...EE...WWWWWWWWWWXXXX..",
+          ".....AAACCDDDEEAFFWWWWWWWWWWXXXX..",
+          "...AAAAAAADDDAAAFFWWWWWWWWWWXXXXXX",
+          "...AABBAAADDDAAAAAWWWWWWWWWWXXXX..",
+          ".AAAABBAAAAAAAAAAAIIWWWWWW==XXXX..",
+          ".AAAAAAAGGAAAAHHAAII........XXXX..",
+          "JJJJKLLLGGAAAAHHAAII........XXXX..",
+          "JJJJKLLL..AAAA....II........XXXX..",
+          "JJJJKLLL..AAAA....II..............",
+          "...MMMMOOMRRRRTTTTTT..............",
+          "...NNNMOOMRRRRUUTTTT..............",
+          "...NNNMMMMRRRRUUTTTT..............",
+          "...MQQQMPPSSSSTTTTTT..............",
+          "...MQQQMPPSSSSTTTTVV..............",
+          "...MQQQMMMSSSSTTTTVV..............",
+          "...MMMMMMMSSSSTTTTVV..............",
+          "...MMMMMMMSSSSTTTTTT.............."
+        ],
+        "rooms": {
+          "A": "Campsite B",
+          "B": "Black Tent",
+          "C": "Red Tent",
+          "D": "Campfire B",
+          "E": "Blue Tent",
+          "F": "Yellow Tent",
+          "G": "White Tent",
+          "H": "Grey Tent",
+          "I": "North East Path",
+          "J": "Female Toilets",
+          "K": "Cleaning Closet",
+          "L": "Male Toilets",
+          "M": "Campsite A",
+          "N": "Games Tent",
+          "O": "Green Tent",
+          "P": "Food Tent",
+          "Q": "Campfire A",
+          "R": "Reception Building",
+          "S": "Entrance",
+          "T": "Staff Storage Area",
+          "U": "Storage Tent 2",
+          "V": "Storage Tent 1",
+          "W": "Picnic Area",
+          "X": "Pier"
+        }
+      },
+      {
+        "level": 1,
+        "area": "cabin",
+        "rows": [
+          "...=.",
+          "PPPPP",
+          "LLLKK",
+          "LLLKK",
+          "LLLKK",
+          "LLL=="
+        ],
+        "rooms": { "P": "Picnic Area", "L": "Cabin Living Room", "K": "Cabin Kitchen" }
+      },
+      {
+        "level": 2,
+        "area": "cabin",
+        "rows": [
+          ".BB..",
+          "BBBBB",
+          "BBBBB",
+          "TTBB=",
+          "TTBB=",
+          "TTBBB"
+        ],
+        "rooms": { "B": "Cabin Bedroom", "T": "Cabin Bathroom" }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "medium",
+        "floors": 3,
+        "roomCount": 28,
+        "exits": ["Entrance"],
+        "fuseBoxes": [
+          { "room": "Male Toilets" },
+          { "room": "Campsite B", "place": "Behind the Reception Building" },
+          { "room": "North East Path" },
+          { "room": "Staff Storage Area" },
+          { "room": "Pier", "place": "By the cabin" }
+        ],
+        "cameras": 2,
+        "hiding": [
+          "Entrance",
+          "Campsite A",
+          "Campsite A",
+          "Campsite A",
+          "Campsite A",
+          "Campsite A",
+          "Staff Storage Area",
+          "Staff Storage Area",
+          "Campsite B",
+          "Campsite B",
+          "Campsite B",
+          "Campsite B",
+          "North East Path",
+          "Picnic Area",
+          "Cabin Bedroom"
+        ],
+        "hidingOpen": [[15, 15, 15], [11, 12, 13], [8, 9, 10], [4, 5, 6]],
+        "doorsOpen": [2, 4, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Reception Building", "place": "Reception Building" },
+          { "item": "musicbox", "room": "Campfire B", "place": "Campfire B, on a cut log" },
+          { "item": "ouija", "room": "Cleaning Closet", "place": "Cleaning Closet, on the shelf" },
+          { "item": "circle", "room": "Cabin Kitchen", "place": "Cabin Kitchen" },
+          { "item": "tarot", "room": "Picnic Area", "place": "Picnic Area, on the table with poker cards" },
+          { "item": "voodoo", "room": "Campfire A", "place": "Campfire A, leaning against a log" },
+          { "item": "monkeypaw", "room": "Staff Storage Area", "place": "Staff Storage Area, on a barrel" }
+        ],
+        "noGhost": ["Campsite A", "Campsite B", "North East Path"],
+        "noBone": ["Campsite A", "Campsite B", "North East Path"],
+        "dim": ["Campsite A", "Cleaning Closet"],
+        "noLight": ["Campfire A", "Campfire B"],
+        "noEvents": []
+      }
+    ]
   },
   {
     "id": "brownstone",
     "name": "Brownstone High School",
-    "size": "large",
-    "floors": 2,
-    "rooms": 64,
-    "hidingSpots": [
-      "Library",
-      "Classroom 6",
-      "Classroom 8",
-      "Classroom 11",
-      "Classroom 12",
-      "Classroom 15",
-      "Downstairs Boys' Bathroom",
-      "Downstairs Male Teachers' Bathroom",
-      "Downstairs Girls' Bathroom",
-      "Downstairs Female Teachers' Bathroom",
-      "Classroom 20",
-      "Classroom 27",
-      "Classroom 31",
-      "Classroom 33",
-      "Classroom 36",
-      "Science Classroom 3",
-      "Science Classroom 4",
-      "Upstairs Boys' Bathroom",
-      "Upstairs Male Teachers' Bathroom",
-      "Upstairs Girls' Bathroom",
-      "Upstairs Female Teachers' Bathroom"
+    "unlockLevel": 8,
+    "source": "https://phasmophobia.fandom.com/wiki/Brownstone_High_School",
+    "tips": [
+      "The map is big: staying far from the ghost is often safer than hiding.",
+      "The ghost walks through many teachers' desks, so don't loop around them."
     ],
-    "hidingCounts": [
-      21,
-      17,
-      13,
-      5
-    ],
-    "hidingImages": [
-      "0/01/BHS_Library_available.png",
-      "6/63/BHS_Classroom_6_available.png",
-      "1/15/BHS_Classroom_8_available.png",
-      "6/65/BHS_Classroom_11_available.png",
-      "0/02/BHS_Classroom_12_available.png",
-      "0/06/BHS_Classroom_15_available.png",
-      "9/90/BHS_Downstairs_Boys_available.png",
-      "a/aa/BHS_Downstairs_Male_available.png",
-      "a/a4/BHS_Downstairs_Girls_available.png",
-      "8/83/BHS_Downstairs_Female_available.png",
-      "c/c0/BHS_Classroom_20_available.png",
-      "9/96/BHS_Classroom_27_available.png",
-      "1/1d/BHS_Classroom_31_available.png",
-      "a/a2/BHS_Classroom_33_available.png",
-      "d/d1/BHS_Classroom_36_available.png",
-      "8/8d/BHS_Science_3_available.png",
-      "6/6a/BHS_Science_4_available.png",
-      "f/f0/BHS_Upstairs_Boys_available.png",
-      "c/c0/BHS_Upstairs_Male_available.png",
-      "e/ee/BHS_Upstairs_Girls_available.png",
-      "7/7f/BHS_Upstairs_Female_available.png"
-    ],
-    "cursed": [
+    "unheated": [],
+    "plans": [
       {
-        "item": "mirror",
-        "place": "Lobby, behind the right column",
-        "image": "1/11/School-Mirror.png"
+        "level": 1,
+        "rows": [
+          "AAMPPPPPPRRRQQQQQQNBB",
+          "AAMPPPPPRRRRRQQQQQNBB",
+          "CCMMMMMMRRRRRNNNNNNDD",
+          "CCMSSYYYRRRRRaaaTTNDD",
+          "EEMSSYYYRRRRRaaaTTNFF",
+          "EEMUUYYYRRRRRaaaWWNFF",
+          "GGMVVZZZRRRRRaaaXXNHH",
+          "GGMOOZZZRRRRRaaaOONHH",
+          "IIM=OZZZRRRRRaaa=ONJJ",
+          "IIOOOOOOOOOOOOOOOOOJJ",
+          "KKMbbccddeeeffgghhNLL",
+          "KKMbbccddeeeffgghhNLL",
+          ".........eee.........",
+          ".........eee........."
+        ],
+        "rooms": {
+          "A": "Classroom 17",
+          "B": "Classroom 11",
+          "C": "Classroom 16",
+          "D": "Classroom 10",
+          "E": "Classroom 15",
+          "F": "Classroom 9",
+          "G": "Classroom 14",
+          "H": "Classroom 8",
+          "I": "Classroom 13",
+          "J": "Classroom 7",
+          "K": "Classroom 12",
+          "L": "Classroom 6",
+          "M": "First Floor Left Corridor",
+          "N": "First Floor Right Corridor",
+          "O": "First Floor Main Corridor",
+          "P": "Science Classroom 2",
+          "Q": "Science Classroom",
+          "R": "Basketball Court",
+          "S": "Classroom 19",
+          "T": "Classroom 18",
+          "U": "Downstairs Male Teachers' Bathroom",
+          "V": "Downstairs Boys' Bathroom",
+          "W": "Downstairs Female Teachers' Bathroom",
+          "X": "Downstairs Girls' Bathroom",
+          "Y": "Girls' Locker Room",
+          "Z": "Boys' Locker Room",
+          "a": "Cafeteria",
+          "b": "Classroom 3",
+          "c": "Classroom 2",
+          "d": "Classroom 1",
+          "e": "Lobby",
+          "f": "Library",
+          "g": "Classroom 4",
+          "h": "Classroom 5"
+        }
       },
       {
-        "item": "musicbox",
-        "place": "Lobby, on a bench along the right wall",
-        "image": "1/1e/School-Music.png"
-      },
-      {
-        "item": "ouija",
-        "place": "Lobby, behind the left column",
-        "image": "a/a8/School-Board.png"
-      },
-      {
-        "item": "circle",
-        "place": "Lobby, at the end",
-        "image": "2/23/School-Circle.png"
-      },
-      {
-        "item": "tarot",
-        "place": "Lobby, on a bench along the left wall",
-        "image": "2/2b/School-Cards.png"
-      },
-      {
-        "item": "voodoo",
-        "place": "Lobby, on a bench at the end",
-        "image": "e/eb/School-Doll.png"
-      },
-      {
-        "item": "monkeypaw",
-        "place": "Lobby, on a box in front of the right column",
-        "image": "d/d9/Monkeypaw_brownstone.jpg"
+        "level": 2,
+        "rows": [
+          "AAMPPPPPP...QQQQQQNBB",
+          "AAMPPPPP.....QQQQQNBB",
+          "CCMMMOOO.....OOONNNDD",
+          "CCMRROOO.....OOOSSNDD",
+          "EEMRROOO.....OOOSSNFF",
+          "EEMTTOOO.....OOOVVNFF",
+          "GGMUUOOO.....OOOWWNHH",
+          "GGM==OOO.....OOO==NHH",
+          "IIM==OOO.....OOO==NJJ",
+          "IIOOOOOOOOOOOOOOOOOJJ",
+          "KKMXXYYZZaaabbccddNLL",
+          "KKMXXYYZZaaabbccddNLL",
+          ".........aaa.........",
+          ".........aaa........."
+        ],
+        "rooms": {
+          "A": "Classroom 37",
+          "B": "Classroom 31",
+          "C": "Classroom 36",
+          "D": "Classroom 30",
+          "E": "Classroom 35",
+          "F": "Classroom 29",
+          "G": "Classroom 34",
+          "H": "Classroom 28",
+          "I": "Classroom 33",
+          "J": "Classroom 27",
+          "K": "Classroom 32",
+          "L": "Classroom 26",
+          "M": "Second Floor Left Corridor",
+          "N": "Second Floor Right Corridor",
+          "O": "Second Floor Main Corridor",
+          "P": "Science Classroom 4",
+          "Q": "Science Classroom 3",
+          "R": "Storage Room 1",
+          "S": "Storage Room 2",
+          "T": "Upstairs Male Teachers' Bathroom",
+          "U": "Upstairs Boys' Bathroom",
+          "V": "Upstairs Female Teachers' Bathroom",
+          "W": "Upstairs Girls' Bathroom",
+          "X": "Classroom 22",
+          "Y": "Classroom 21",
+          "Z": "Classroom 20",
+          "a": "Lecture Hall",
+          "b": "Classroom 23",
+          "c": "Classroom 24",
+          "d": "Classroom 25"
+        }
       }
     ],
-    "fuseBox": null,
-    "tips": [
-      "All cursed items are in the Lobby (the Restricted versions use other places).",
-      "The map is big: staying far from the ghost is often safer than hiding."
-    ],
-    "source": "https://phasmophobia.fandom.com/wiki/Brownstone_High_School",
-    "cursedImage": null,
-    "planImage": "0/02/Rooms_Brownstone_High_School.png"
+    "layouts": [
+      {
+        "id": "full",
+        "size": "large",
+        "floors": 2,
+        "roomCount": 64,
+        "exits": ["Lobby", "First Floor Left Corridor", "First Floor Left Corridor", "First Floor Right Corridor", "First Floor Right Corridor"],
+        "fuseBoxes": [
+          { "room": "First Floor Main Corridor", "place": "By the left stairs" },
+          { "room": "First Floor Main Corridor", "place": "By the right stairs" },
+          { "room": "Storage Room 1" }
+        ],
+        "cameras": 15,
+        "hiding": [
+          "Library",
+          "Classroom 6",
+          "Classroom 8",
+          "Classroom 11",
+          "Classroom 12",
+          "Classroom 15",
+          "Downstairs Boys' Bathroom",
+          "Downstairs Male Teachers' Bathroom",
+          "Downstairs Girls' Bathroom",
+          "Downstairs Female Teachers' Bathroom",
+          "Classroom 20",
+          "Classroom 27",
+          "Classroom 31",
+          "Classroom 33",
+          "Classroom 36",
+          "Science Classroom 3",
+          "Science Classroom 4",
+          "Upstairs Boys' Bathroom",
+          "Upstairs Male Teachers' Bathroom",
+          "Upstairs Girls' Bathroom",
+          "Upstairs Female Teachers' Bathroom"
+        ],
+        "hidingOpen": [[21, 21, 21], [17, 18, 19], [13, 14, 15], [5, 6, 7]],
+        "doorsOpen": [6, 11, 17],
+        "cursed": [
+          { "item": "mirror", "room": "Lobby", "place": "Lobby, behind the right column" },
+          { "item": "musicbox", "room": "Lobby", "place": "Lobby, on a bench along the right wall" },
+          { "item": "ouija", "room": "Lobby", "place": "Lobby, behind the left column" },
+          { "item": "circle", "room": "Lobby", "place": "Lobby, at the end" },
+          { "item": "tarot", "room": "Lobby", "place": "Lobby, on a bench along the left wall" },
+          { "item": "voodoo", "room": "Lobby", "place": "Lobby, on a bench at the end" },
+          { "item": "monkeypaw", "room": "Lobby", "place": "Lobby, on a box in front of the right column" }
+        ],
+        "noGhost": [
+          "First Floor Main Corridor",
+          "First Floor Left Corridor",
+          "First Floor Right Corridor",
+          "Second Floor Main Corridor",
+          "Second Floor Left Corridor",
+          "Second Floor Right Corridor"
+        ],
+        "noBone": [
+          "Lobby",
+          "Basketball Court",
+          "Cafeteria",
+          "Lecture Hall",
+          "First Floor Main Corridor",
+          "First Floor Left Corridor",
+          "First Floor Right Corridor",
+          "Second Floor Main Corridor",
+          "Second Floor Left Corridor",
+          "Second Floor Right Corridor"
+        ],
+        "dim": [
+          "Lobby",
+          "First Floor Main Corridor",
+          "First Floor Left Corridor",
+          "First Floor Right Corridor",
+          "Basketball Court",
+          "Lecture Hall",
+          "Second Floor Main Corridor",
+          "Second Floor Left Corridor",
+          "Second Floor Right Corridor"
+        ],
+        "noLight": ["Classroom 10"],
+        "noEvents": [
+          "First Floor Main Corridor",
+          "First Floor Left Corridor",
+          "First Floor Right Corridor",
+          "Second Floor Main Corridor",
+          "Second Floor Left Corridor",
+          "Second Floor Right Corridor"
+        ]
+      },
+      {
+        "id": "first-left",
+        "size": "medium",
+        "floors": 1,
+        "roomCount": 12,
+        "open": [
+          "Classroom 14",
+          "Classroom 13",
+          "Classroom 12",
+          "First Floor Left Corridor",
+          "First Floor Main Corridor",
+          "Downstairs Male Teachers' Bathroom",
+          "Downstairs Boys' Bathroom",
+          "Boys' Locker Room",
+          "Classroom 3",
+          "Classroom 2",
+          "Classroom 1",
+          "Lobby"
+        ],
+        "exits": ["Lobby", "First Floor Left Corridor"],
+        "fuseBoxes": [{"room": "First Floor Main Corridor", "place": "By the stairs"}],
+        "cameras": 4,
+        "hiding": ["Classroom 12", "Downstairs Boys' Bathroom", "Downstairs Male Teachers' Bathroom"],
+        "hidingOpen": [[3, 3, 3], [0, 0, 1], [0, 0, 0], [0, 0, 0]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "Lobby", "place": "Lobby, behind the right column" },
+          { "item": "musicbox", "room": "Lobby", "place": "Lobby, on a bench along the right wall" },
+          { "item": "ouija", "room": "Lobby", "place": "Lobby, behind the left column" },
+          { "item": "circle", "room": "Lobby", "place": "Lobby, at the end" },
+          { "item": "tarot", "room": "Lobby", "place": "Lobby, on a bench along the left wall" },
+          { "item": "voodoo", "room": "Lobby", "place": "Lobby, on a bench at the end" },
+          { "item": "monkeypaw", "room": "Lobby", "place": "Lobby, on a box in front of the right column" }
+        ],
+        "noGhost": ["First Floor Main Corridor", "First Floor Left Corridor"],
+        "noBone": ["Lobby", "First Floor Main Corridor", "First Floor Left Corridor"],
+        "dim": ["Lobby", "First Floor Main Corridor", "First Floor Left Corridor"],
+        "noLight": [],
+        "noEvents": ["First Floor Main Corridor", "First Floor Left Corridor"]
+      },
+      {
+        "id": "first-right",
+        "size": "medium",
+        "floors": 1,
+        "roomCount": 12,
+        "open": [
+          "Classroom 9",
+          "Classroom 8",
+          "Classroom 7",
+          "Classroom 6",
+          "First Floor Right Corridor",
+          "First Floor Main Corridor",
+          "Downstairs Female Teachers' Bathroom",
+          "Downstairs Girls' Bathroom",
+          "Lobby",
+          "Library",
+          "Classroom 4",
+          "Classroom 5"
+        ],
+        "exits": ["Lobby", "First Floor Right Corridor"],
+        "fuseBoxes": [{"room": "First Floor Main Corridor", "place": "By the stairs"}],
+        "cameras": 4,
+        "hiding": ["Library", "Classroom 6", "Classroom 8", "Downstairs Girls' Bathroom", "Downstairs Female Teachers' Bathroom"],
+        "hidingOpen": [[5, 5, 5], [1, 2, 3], [0, 0, 0], [0, 0, 0]],
+        "doorsOpen": [2, 3, 4],
+        "cursed": [
+          { "item": "mirror", "room": "Lobby", "place": "Lobby, behind the right column" },
+          { "item": "musicbox", "room": "Lobby", "place": "Lobby, on a bench along the right wall" },
+          { "item": "ouija", "room": "Lobby", "place": "Lobby, behind the left column" },
+          { "item": "circle", "room": "Lobby", "place": "Lobby, at the end" },
+          { "item": "tarot", "room": "Lobby", "place": "Lobby, on a bench along the left wall" },
+          { "item": "voodoo", "room": "Lobby", "place": "Lobby, on a bench at the end" },
+          { "item": "monkeypaw", "room": "Lobby", "place": "Lobby, on a box in front of the right column" }
+        ],
+        "noGhost": ["First Floor Main Corridor", "First Floor Right Corridor"],
+        "noBone": ["Lobby", "First Floor Main Corridor", "First Floor Right Corridor"],
+        "dim": ["Lobby", "First Floor Main Corridor", "First Floor Right Corridor"],
+        "noLight": [],
+        "noEvents": ["First Floor Main Corridor", "First Floor Right Corridor"]
+      },
+      {
+        "id": "second-left",
+        "size": "medium",
+        "floors": 2,
+        "roomCount": 13,
+        "open": [
+          "First Floor Left Corridor",
+          "First Floor Main Corridor",
+          "Classroom 34",
+          "Classroom 33",
+          "Classroom 32",
+          "Second Floor Left Corridor",
+          "Second Floor Main Corridor",
+          "Upstairs Male Teachers' Bathroom",
+          "Upstairs Boys' Bathroom",
+          "Classroom 22",
+          "Classroom 21",
+          "Classroom 20",
+          "Lecture Hall"
+        ],
+        "exits": ["First Floor Left Corridor"],
+        "fuseBoxes": [{"room": "First Floor Main Corridor", "place": "By the stairs"}],
+        "cameras": 5,
+        "hiding": ["Classroom 20", "Classroom 33", "Upstairs Boys' Bathroom", "Upstairs Male Teachers' Bathroom"],
+        "hidingOpen": [[4, 4, 4], [0, 1, 2], [0, 0, 0], [0, 0, 0]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "musicbox", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "ouija", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "circle", "room": "Second Floor Main Corridor", "place": "Upstairs, in front of Classroom 21" },
+          { "item": "tarot", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "voodoo", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "monkeypaw", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" }
+        ],
+        "noGhost": ["First Floor Main Corridor", "First Floor Left Corridor", "Second Floor Main Corridor", "Second Floor Left Corridor"],
+        "noBone": ["Lecture Hall", "First Floor Main Corridor", "First Floor Left Corridor", "Second Floor Main Corridor", "Second Floor Left Corridor"],
+        "dim": ["First Floor Left Corridor", "Lecture Hall", "Second Floor Main Corridor", "Second Floor Left Corridor"],
+        "noLight": ["First Floor Main Corridor"],
+        "noEvents": ["First Floor Main Corridor", "First Floor Left Corridor", "Second Floor Main Corridor", "Second Floor Left Corridor"]
+      },
+      {
+        "id": "second-right",
+        "size": "medium",
+        "floors": 2,
+        "roomCount": 13,
+        "open": [
+          "First Floor Right Corridor",
+          "First Floor Main Corridor",
+          "Classroom 28",
+          "Classroom 27",
+          "Classroom 26",
+          "Second Floor Right Corridor",
+          "Second Floor Main Corridor",
+          "Upstairs Female Teachers' Bathroom",
+          "Upstairs Girls' Bathroom",
+          "Lecture Hall",
+          "Classroom 23",
+          "Classroom 24",
+          "Classroom 25"
+        ],
+        "exits": ["First Floor Right Corridor"],
+        "fuseBoxes": [{"room": "First Floor Main Corridor", "place": "By the stairs"}],
+        "cameras": 5,
+        "hiding": ["Classroom 27", "Upstairs Girls' Bathroom", "Upstairs Female Teachers' Bathroom"],
+        "hidingOpen": [[3, 3, 3], [0, 0, 1], [0, 0, 0], [0, 0, 0]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "musicbox", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "ouija", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "circle", "room": "Second Floor Main Corridor", "place": "Upstairs, in front of Classroom 24" },
+          { "item": "tarot", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "voodoo", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" },
+          { "item": "monkeypaw", "room": "First Floor Main Corridor", "place": "On the bench in front of the stairs" }
+        ],
+        "noGhost": ["First Floor Main Corridor", "First Floor Right Corridor", "Second Floor Main Corridor", "Second Floor Right Corridor"],
+        "noBone": ["Lecture Hall", "First Floor Main Corridor", "First Floor Right Corridor", "Second Floor Main Corridor", "Second Floor Right Corridor"],
+        "dim": ["First Floor Right Corridor", "Lecture Hall", "Second Floor Main Corridor", "Second Floor Right Corridor"],
+        "noLight": ["First Floor Main Corridor"],
+        "noEvents": ["First Floor Main Corridor", "First Floor Right Corridor", "Second Floor Main Corridor", "Second Floor Right Corridor"]
+      }
+    ]
   },
   {
     "id": "sunny-meadows",
     "name": "Sunny Meadows Mental Institution",
-    "size": "large",
-    "floors": 2,
-    "rooms": 69,
-    "hidingSpots": [
-      "Manager's Office",
-      "Infirmary",
-      "West Visitors' Room",
-      "Classroom",
-      "Utility Room",
-      "Servants' Room 2",
-      "Servant Dining Room",
-      "Boiler House",
-      "Male Room 1",
-      "Male Wing",
-      "Male Wing",
-      "Male Wing",
-      "Male Day Room",
-      "Male Dorm Room",
-      "Female Room 4",
-      "Female Wing",
-      "Female Wing",
-      "Female Day Room",
-      "Female Dorm Room",
-      "Basement Corridor",
-      "Matron Office",
-      "Basement Storage",
-      "Hospital Room 2",
-      "Operating Room",
-      "Morgue",
-      "Morgue",
-      "Basement East Corridor",
-      "Restricted Area"
-    ],
-    "hidingCounts": [
-      28,
-      26,
-      25,
-      23
-    ],
-    "hidingImages": [
-      "2/20/SM_Managers_available.png",
-      "b/b4/SM_Infirmary_available.png",
-      "c/c5/SM_West_Visitors_available.png",
-      "b/b9/SM_Classroom_available.png",
-      "c/c5/SM_Utility_available.png",
-      "a/a7/SM_Servants_Room_available.png",
-      "9/99/SM_Servants_Dining_available.png",
-      "3/33/SM_Boiler_available.png",
-      "7/77/SM_Male_Room_1_available.png",
-      "c/c9/SM_Male_Wing_1_available.png",
-      "0/01/SM_Male_Wing_2_available.png",
-      "d/db/SM_Male_Wing_3_available.png",
-      "3/34/SM_Male_Day_available.png",
-      "a/a2/SM_Male_Dorm_available.png",
-      "6/62/SM_Female_Room_4_available.png",
-      "8/85/SM_Female_Wing_1_available.png",
-      "a/a7/SM_Female_Wing_2_available.png",
-      "e/ee/SM_Female_Day_available.png",
-      "3/38/SM_Female_Dorm_available.png",
-      "3/32/SM_Basement_Corridor_available.png",
-      "1/12/SM_Matron_available.png",
-      "5/52/SM_Basement_Storage_available.png",
-      "6/64/SM_Hospital_Room_2_available.png",
-      "9/95/SM_Operating_available.png",
-      "2/2c/SM_Morgue_1_available.png",
-      "0/04/SM_Morgue_2_available.png",
-      "b/ba/SM_Basement_East_Corridor_available.png",
-      "d/d8/SM_Restricted_Area_available.png"
-    ],
-    "cursed": [
-      {
-        "item": "monkeypaw",
-        "place": "Chapel, at the foot of the large crucifix",
-        "image": null
-      },
-      {
-        "item": "circle",
-        "place": "Chapel, in the middle",
-        "image": null
-      },
-      {
-        "item": "mirror",
-        "place": "Chapel, around the Summoning Circle",
-        "image": null
-      },
-      {
-        "item": "musicbox",
-        "place": "Chapel, around the Summoning Circle",
-        "image": null
-      },
-      {
-        "item": "ouija",
-        "place": "Chapel, around the Summoning Circle",
-        "image": null
-      },
-      {
-        "item": "tarot",
-        "place": "Chapel, around the Summoning Circle",
-        "image": null
-      },
-      {
-        "item": "voodoo",
-        "place": "Chapel, around the Summoning Circle",
-        "image": null
-      }
-    ],
-    "fuseBox": null,
+    "unlockLevel": 17,
+    "source": "https://phasmophobia.fandom.com/wiki/Sunny_Meadows_Mental_Institution",
     "tips": [
       "When a hunt starts, the doors out of the ghost's wing lock if you're in the same wing: know the hiding spots in your wing.",
-      "All cursed items are in the Chapel."
+      "A cross on the wall that turned upside down means the ghost is near (not in the Chapel)."
     ],
-    "source": "https://phasmophobia.fandom.com/wiki/Sunny_Meadows_Mental_Institution",
-    "cursedImage": "1/14/Sunny_Meadows_Cursed_Possessions.png",
-    "planImage": "a/ae/Rooms_Sunny_Meadows.png"
+    "unheated": [],
+    "plans": [
+      {
+        "level": 1,
+        "rows": [
+          ".......................UUVVVVWW.......................",
+          ".......................UUVVVVWW.......................",
+          "..................bbb..UUVVVVWWZZaaa..................",
+          "..................bbbd.XXVVVVYYZZaaa..................",
+          "..................cccd.XXVVVVYYZZaaa..................",
+          "..................cccd.XXVVVVYYZZaaa..................",
+          "..................iiiddddddddddddlll..................",
+          "..................iiideeeeeeeeeedlll..................",
+          "..................jjjdeeeeeeeeeedmmm..................",
+          "..................jjjdeeeeeeeeeedmmm..................",
+          "..................jjjdeeeeeeeeeednnn..................",
+          "AAA...............kkkd..ffffffffdnnn...............SSS",
+          "AAACDDEEFFHHJJLLNNkkkdggffffffffdoooGGIIKKMMOOQQRRPSSS",
+          "AAACDDEEFFHHJJLLNNkkkdggffffffffdoooGGIIKKMMOOQQRRPSSS",
+          "BBBCCCCCCCCCCCCCCCCCCdddhhhhhhdddPPPPPPPPPPPPPPPPPPTTT",
+          "BBBCCCCCCCCCCCCCCCCCCdddhhhhhhdddPPPPPPPPPPPPPPPPPPTTT",
+          "BBB.....................ppqqrr.....................TTT",
+          "........................ppqqrr........................",
+          "......................ttttssuuuu......................",
+          "......................ttttssuuuu......................",
+          "..........................ss..........................",
+          "..........................ss..........................",
+          "..........................ss.........................."
+        ],
+        "rooms": {
+          "A": "Male Dorm Room",
+          "B": "Male Day Room",
+          "C": "Male Wing",
+          "D": "West Stairwell",
+          "E": "Male Bathroom",
+          "F": "Male Room 5",
+          "G": "Female Room 1",
+          "H": "Male Room 4",
+          "I": "Female Room 2",
+          "J": "Male Room 3",
+          "K": "Female Room 3",
+          "L": "Male Room 2",
+          "M": "Female Room 4",
+          "N": "Male Room 1",
+          "O": "Female Room 5",
+          "P": "Female Wing",
+          "Q": "Female Bathroom",
+          "R": "East Stairwell",
+          "S": "Female Dorm Room",
+          "T": "Female Day Room",
+          "U": "Scullery",
+          "V": "Kitchen",
+          "W": "Boiler House",
+          "X": "Servant Dining Room",
+          "Y": "Bake House",
+          "Z": "Wash House",
+          "a": "Laundry Room",
+          "b": "Dairy Store",
+          "c": "Food Store",
+          "d": "Courtyard Corridor",
+          "e": "Courtyard",
+          "f": "Chapel",
+          "g": "Infirmary",
+          "h": "Entrance Corridor",
+          "i": "West Foul Linen",
+          "j": "Classroom",
+          "k": "West Visitors' Room",
+          "l": "East Foul Linen",
+          "m": "Servants' Room 2",
+          "n": "East Visitors' Room",
+          "o": "Utility Room",
+          "p": "Left Entrance Stairwell",
+          "q": "Connecting Corridor",
+          "r": "Right Entrance Stairwell",
+          "s": "Foyer",
+          "t": "Manager's Office",
+          "u": "Waiting Room"
+        }
+      },
+      {
+        "level": 0,
+        "rows": [
+          "AAAACCDDDIIKKMMOOQQ...F...HHHH..................XXXYYY",
+          "AAAACCDDDIIKKMMOOQQEEEFGGGHHHH...VVV..JJLLNNPPRRXXXYYY",
+          "AAAACCDDDIIKKMMOOQQEEEFGGGHHHH...VVV..JJLLNNPPRRXXXYYY",
+          "AAAABBBBBBBBBBBBBBBBBBFFFFSSSSSSSUUUUWWWWWWWWWWWWWWWWW",
+          "AAAABBBBBBBBBBBBBBBBBBFFFFSSSSSSSUUUUWWWWWWWWWWWWWWWWW",
+          "..........................TTTSS.......................",
+          "..........................TTTSS......................."
+        ],
+        "rooms": {
+          "A": "Morgue",
+          "B": "Hospital Wing",
+          "C": "West Stairwell",
+          "D": "Operating Room",
+          "E": "Basement Storage",
+          "F": "Basement West Corridor",
+          "G": "Padded Room 1",
+          "H": "Matron Office",
+          "I": "Hospital Room 5",
+          "J": "Restricted Room 1",
+          "K": "Hospital Room 4",
+          "L": "Restricted Room 2",
+          "M": "Hospital Room 3",
+          "N": "Restricted Room 3",
+          "O": "Hospital Room 2",
+          "P": "Restricted Room 4",
+          "Q": "Hospital Room 1",
+          "R": "Restricted Room 5",
+          "S": "Basement Corridor",
+          "T": "Left Entrance Stairwell",
+          "U": "Basement East Corridor",
+          "V": "Padded Room 2",
+          "W": "Restricted Area",
+          "X": "Examination Room",
+          "Y": "East Stairwell"
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "id": "full",
+        "size": "large",
+        "floors": 2,
+        "roomCount": 69,
+        "exits": ["Foyer"],
+        "fuseBoxes": [
+          { "room": "Boiler House" },
+          { "room": "Courtyard" },
+          { "room": "Utility Room" },
+          { "room": "Foyer" },
+          { "room": "Basement Corridor", "place": "By the Left Entrance Stairwell" }
+        ],
+        "cameras": 8,
+        "hiding": [
+          "Manager's Office",
+          "Infirmary",
+          "West Visitors' Room",
+          "Classroom",
+          "Utility Room",
+          "Servants' Room 2",
+          "Servant Dining Room",
+          "Boiler House",
+          "Male Room 1",
+          "Male Wing",
+          "Male Wing",
+          "Male Wing",
+          "Male Day Room",
+          "Male Dorm Room",
+          "Female Room 4",
+          "Female Wing",
+          "Female Wing",
+          "Female Day Room",
+          "Female Dorm Room",
+          "Basement Corridor",
+          "Matron Office",
+          "Basement Storage",
+          "Hospital Room 2",
+          "Operating Room",
+          "Morgue",
+          "Morgue",
+          "Basement East Corridor",
+          "Restricted Area"
+        ],
+        "hidingOpen": [[28, 28, 28], [26, 27, 28], [25, 26, 27], [23, 24, 25]],
+        "doorsOpen": [5, 9, 13],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": [
+          "Foyer",
+          "Connecting Corridor",
+          "Courtyard Corridor",
+          "Male Wing",
+          "Female Wing",
+          "Basement Corridor",
+          "Basement West Corridor",
+          "Hospital Wing",
+          "Basement East Corridor",
+          "Restricted Area",
+          "Padded Room 1",
+          "Padded Room 2",
+          "Left Entrance Stairwell",
+          "Right Entrance Stairwell",
+          "West Stairwell",
+          "East Stairwell"
+        ],
+        "noBone": [
+          "Manager's Office",
+          "Waiting Room",
+          "Foyer",
+          "Connecting Corridor",
+          "Courtyard Corridor",
+          "Male Wing",
+          "Female Wing",
+          "Basement Corridor",
+          "Basement West Corridor",
+          "Hospital Wing",
+          "Basement East Corridor",
+          "Restricted Area",
+          "Padded Room 1",
+          "Padded Room 2",
+          "Left Entrance Stairwell",
+          "Right Entrance Stairwell",
+          "West Stairwell",
+          "East Stairwell"
+        ],
+        "dim": [
+          "Connecting Corridor",
+          "Courtyard Corridor",
+          "Classroom",
+          "Kitchen",
+          "Male Wing",
+          "Female Wing",
+          "Basement Corridor",
+          "Basement West Corridor",
+          "Hospital Wing",
+          "Morgue",
+          "Basement East Corridor",
+          "Restricted Area",
+          "Left Entrance Stairwell",
+          "Right Entrance Stairwell",
+          "West Stairwell",
+          "East Stairwell"
+        ],
+        "noLight": ["Chapel", "Courtyard", "Male Room 5", "Restricted Room 2"],
+        "noEvents": ["Courtyard Corridor", "Male Wing", "Female Wing", "Basement West Corridor", "Restricted Area"]
+      },
+      {
+        "id": "courtyard",
+        "size": "medium",
+        "floors": 1,
+        "roomCount": 17,
+        "open": [
+          "Laundry Room",
+          "Courtyard Corridor",
+          "Courtyard",
+          "Chapel",
+          "Infirmary",
+          "Entrance Corridor",
+          "West Foul Linen",
+          "Classroom",
+          "West Visitors' Room",
+          "East Foul Linen",
+          "Servants' Room 2",
+          "East Visitors' Room",
+          "Utility Room",
+          "Connecting Corridor",
+          "Foyer",
+          "Manager's Office",
+          "Waiting Room"
+        ],
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Courtyard"}, {"room": "Foyer"}, {"room": "Utility Room"}],
+        "cameras": 4,
+        "hiding": ["Manager's Office", "Infirmary", "West Visitors' Room", "Classroom", "Utility Room", "Servants' Room 2"],
+        "hidingOpen": [[6, 6, 6], [4, 5, 6], [3, 4, 5], [1, 2, 3]],
+        "doorsOpen": [2, 3, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": ["Connecting Corridor", "Courtyard Corridor"],
+        "noBone": ["Manager's Office", "Waiting Room", "Foyer", "Connecting Corridor", "Courtyard Corridor"],
+        "dim": ["Connecting Corridor", "Courtyard Corridor", "Classroom"],
+        "noLight": ["Chapel", "Courtyard"],
+        "noEvents": ["Courtyard Corridor"]
+      },
+      {
+        "id": "male",
+        "size": "medium",
+        "floors": 1,
+        "roomCount": 17,
+        "open": [
+          "Male Dorm Room",
+          "Male Day Room",
+          "Male Wing",
+          "Male Bathroom",
+          "Male Room 5",
+          "Male Room 4",
+          "Male Room 3",
+          "Male Room 2",
+          "Male Room 1",
+          "Courtyard Corridor",
+          "Chapel",
+          "Infirmary",
+          "Entrance Corridor",
+          "Connecting Corridor",
+          "Foyer",
+          "Manager's Office",
+          "Waiting Room"
+        ],
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Foyer"}],
+        "cameras": 4,
+        "hiding": ["Manager's Office", "Infirmary", "Male Room 1", "Male Wing", "Male Wing", "Male Wing", "Male Day Room", "Male Dorm Room"],
+        "hidingOpen": [[8, 8, 8], [6, 7, 8], [5, 6, 7], [3, 4, 5]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": ["Connecting Corridor", "Courtyard Corridor", "Male Wing"],
+        "noBone": ["Manager's Office", "Waiting Room", "Foyer", "Connecting Corridor", "Courtyard Corridor", "Male Wing"],
+        "dim": ["Connecting Corridor", "Courtyard Corridor", "Male Wing"],
+        "noLight": ["Chapel", "Male Room 5"],
+        "noEvents": ["Courtyard Corridor", "Male Wing"]
+      },
+      {
+        "id": "female",
+        "size": "medium",
+        "floors": 1,
+        "roomCount": 16,
+        "open": [
+          "Female Room 1",
+          "Female Room 2",
+          "Female Room 3",
+          "Female Room 4",
+          "Female Room 5",
+          "Female Wing",
+          "Female Bathroom",
+          "Female Dorm Room",
+          "Female Day Room",
+          "Courtyard Corridor",
+          "Chapel",
+          "Entrance Corridor",
+          "Connecting Corridor",
+          "Foyer",
+          "Manager's Office",
+          "Waiting Room"
+        ],
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Foyer"}],
+        "cameras": 4,
+        "hiding": ["Manager's Office", "Female Room 4", "Female Wing", "Female Wing", "Female Day Room", "Female Dorm Room"],
+        "hidingOpen": [[6, 6, 6], [4, 5, 6], [3, 4, 5], [1, 2, 3]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": ["Connecting Corridor", "Courtyard Corridor", "Female Wing"],
+        "noBone": ["Manager's Office", "Waiting Room", "Foyer", "Connecting Corridor", "Courtyard Corridor", "Female Wing"],
+        "dim": ["Connecting Corridor", "Courtyard Corridor", "Female Wing"],
+        "noLight": ["Chapel"],
+        "noEvents": ["Courtyard Corridor", "Female Wing"]
+      },
+      {
+        "id": "hospital",
+        "size": "medium",
+        "floors": 2,
+        "roomCount": 20,
+        "open": [
+          "Chapel",
+          "Entrance Corridor",
+          "Left Entrance Stairwell",
+          "Connecting Corridor",
+          "Foyer",
+          "Manager's Office",
+          "Waiting Room",
+          "Morgue",
+          "Hospital Wing",
+          "Operating Room",
+          "Basement Storage",
+          "Basement West Corridor",
+          "Padded Room 1",
+          "Matron Office",
+          "Hospital Room 5",
+          "Hospital Room 4",
+          "Hospital Room 3",
+          "Hospital Room 2",
+          "Hospital Room 1",
+          "Basement Corridor"
+        ],
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Foyer"}, {"room": "Basement Corridor", "place": "By the Left Entrance Stairwell"}],
+        "cameras": 4,
+        "hiding": ["Manager's Office", "Basement Corridor", "Matron Office", "Basement Storage", "Hospital Room 2", "Operating Room", "Morgue", "Morgue"],
+        "hidingOpen": [[8, 8, 8], [6, 7, 8], [5, 6, 7], [3, 4, 5]],
+        "doorsOpen": [2, 3, 5],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": ["Foyer", "Connecting Corridor", "Left Entrance Stairwell", "Basement Corridor", "Basement West Corridor", "Padded Room 1", "Hospital Wing"],
+        "noBone": [
+          "Manager's Office",
+          "Waiting Room",
+          "Foyer",
+          "Connecting Corridor",
+          "Left Entrance Stairwell",
+          "Basement Corridor",
+          "Basement West Corridor",
+          "Padded Room 1",
+          "Hospital Wing"
+        ],
+        "dim": ["Connecting Corridor", "Left Entrance Stairwell", "Basement Corridor", "Basement West Corridor", "Hospital Wing", "Morgue"],
+        "noLight": ["Chapel"],
+        "noEvents": ["Basement West Corridor"]
+      },
+      {
+        "id": "restricted-wing",
+        "size": "medium",
+        "floors": 2,
+        "roomCount": 18,
+        "open": [
+          "Chapel",
+          "Entrance Corridor",
+          "Left Entrance Stairwell",
+          "Connecting Corridor",
+          "Foyer",
+          "Manager's Office",
+          "Waiting Room",
+          "Matron Office",
+          "Restricted Room 1",
+          "Restricted Room 2",
+          "Restricted Room 3",
+          "Restricted Room 4",
+          "Restricted Room 5",
+          "Basement Corridor",
+          "Basement East Corridor",
+          "Padded Room 2",
+          "Restricted Area",
+          "Examination Room"
+        ],
+        "exits": ["Foyer"],
+        "fuseBoxes": [{"room": "Foyer"}, {"room": "Basement Corridor", "place": "By the Left Entrance Stairwell"}],
+        "cameras": 3,
+        "hiding": ["Manager's Office", "Basement Corridor", "Matron Office", "Basement East Corridor", "Restricted Area"],
+        "hidingOpen": [[5, 5, 5], [3, 4, 5], [2, 3, 4], [1, 2, 3]],
+        "doorsOpen": [1, 2, 3],
+        "cursed": [
+          { "item": "mirror", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "musicbox", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "ouija", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "circle", "room": "Chapel", "place": "Chapel, in the middle" },
+          { "item": "tarot", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "voodoo", "room": "Chapel", "place": "Chapel, around the Summoning Circle" },
+          { "item": "monkeypaw", "room": "Chapel", "place": "Chapel, at the foot of the large crucifix" }
+        ],
+        "noGhost": ["Connecting Corridor", "Left Entrance Stairwell", "Basement Corridor", "Basement East Corridor", "Padded Room 2", "Restricted Area"],
+        "noBone": [
+          "Manager's Office",
+          "Waiting Room",
+          "Foyer",
+          "Connecting Corridor",
+          "Left Entrance Stairwell",
+          "Basement Corridor",
+          "Basement East Corridor",
+          "Padded Room 2",
+          "Restricted Area"
+        ],
+        "dim": ["Connecting Corridor", "Left Entrance Stairwell", "Basement Corridor", "Basement East Corridor", "Restricted Area"],
+        "noLight": ["Chapel", "Restricted Room 2"],
+        "noEvents": ["Restricted Area"]
+      }
+    ]
   }
 ]

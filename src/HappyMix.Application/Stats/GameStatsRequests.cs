@@ -597,6 +597,12 @@ internal sealed partial class GameStatsHandlers(IGameStatsStore store, IGameStat
         if (directory.Cs2Enabled)
         {
             var cs2 = await directory.GetCs2Async(steamId, cancellationToken);
+            if (cs2.Profile is { } card)
+                cs2 = cs2 with
+                {
+                    Profile = Faceit.WithEloHistory(card, GameStats.Read<Cs2Profile>(previous.FirstOrDefault(item => item.Game == StatsGame.Cs2)),
+                        DateOnly.FromDateTime(now.UtcDateTime))
+                };
             await SaveAsync(userId, steamId, guildId, StatsGame.Cs2, cs2, previous, now);
             fetched++;
         }
