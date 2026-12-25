@@ -137,7 +137,9 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
             await using var body = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var answer = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
             var found = answer.RootElement.EnumerateArray().Select(item => new FoundPlace(
-                Text(item, "name"), Text(item, "display_name"), Number(Text(item, "lat")!), Number(Text(item, "lon")!))).ToArray();
+                Text(item, "name"), Text(item, "display_name"), Number(Text(item, "lat")!), Number(Text(item, "lon")!)))
+                // A house and its entrance have the same address; one of them is enough.
+                .DistinctBy(place => (place.Name, place.Address)).ToArray();
             if (kept.Count >= MostKept)
                 kept.Clear();
             return kept[key] = found;

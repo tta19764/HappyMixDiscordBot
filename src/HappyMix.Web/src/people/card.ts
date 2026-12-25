@@ -7,6 +7,12 @@ export interface Background {
   place?: MemberCardPlace | null;
 }
 
+/** What a background is made of; the list of members has it too. */
+export type Backed = Pick<
+  MemberCard,
+  'userId' | 'color' | 'color2' | 'full' | 'place' | 'pictureAt' | 'banner' | 'scene'
+>;
+
 export const parts = ['free', 'game', 'voice', 'stats', 'roles', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];
 export const partIcons: Record<CardPart, IconName> = {
@@ -26,7 +32,7 @@ export const colorValue = (color: string | null | undefined, id: string) =>
   color?.startsWith('#') ? color : `var(--hm-${color ? `c-${color}` : colorOf(id)?.slice(3)})`;
 
 /** The color behind a profile, or two that blend. */
-export const cardFill = ({ userId, color, color2 }: Pick<MemberCard, 'userId' | 'color' | 'color2'>) => {
+export const cardFill = ({ userId, color, color2 }: Pick<Backed, 'userId' | 'color' | 'color2'>) => {
   const first = colorValue(color, userId);
   return color2 ? `linear-gradient(120deg, ${first} 15%, ${colorValue(color2, userId)} 85%)` : first;
 };
@@ -49,7 +55,7 @@ export const maxAbout = 120;
 export const sceneSrc = (server: string, id: string) => `/api/v1/servers/${server}/backgrounds/${id}/picture`;
 
 /** The server background they chose, their Discord banner or a picture of their own. */
-export const cardPicture = (server: string, card: MemberCard): Background | null => {
+export const cardPicture = (server: string, card: Backed): Background | null => {
   if (card.scene) return { src: sceneSrc(server, card.scene) };
   if (card.banner) return { src: card.banner };
   if (!card.pictureAt) return null;

@@ -108,7 +108,7 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
     ICommandHandler<RemoveMemberPictureCommand>
 {
     internal const string Key = "card";
-    private static readonly MemberCardChoices Everything = new([], null, null);
+    internal static readonly MemberCardChoices Everything = new([], null, null);
 
     public async Task<Result<MemberCardChoices>> Handle(SaveMemberCardCommand command, CancellationToken cancellationToken)
     {

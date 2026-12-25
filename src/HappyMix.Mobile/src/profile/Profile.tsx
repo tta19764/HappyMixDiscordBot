@@ -85,7 +85,7 @@ function RemovePicture({ card }: { card: MemberCard }) {
   const { server, person } = useServer();
   const [open, setOpen] = useState(false);
   const remove = useChange({
-    parts: [['cards']],
+    parts: [['cards'], ['members', 'all']],
     send: () => removeMemberPicture({ path: { guildId: server.id, memberId: card.userId }, throwOnError: true }),
     done: () => t('Card_PictureRemoved'),
     after: () => setOpen(false),

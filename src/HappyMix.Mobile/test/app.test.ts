@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { barPages } from '@/shell/bar';
 import { areasFor, homeHref } from '@/shell/nav';
 import { along, clear, mix } from '../src/color';
 import { createFormat } from '../src/format';
@@ -135,6 +137,13 @@ describe('where a notification leads', () => {
   it('has a screen for every page of the menu', () => {
     for (const { pages } of areasFor('100', true, true))
       for (const { href } of pages) if (href !== homeHref('100')) expect(readLink(href).screen, href).not.toBeNull();
+  });
+
+  it('can show every page of the menu in the bar', () => {
+    // Read as text: the screens themselves need a phone.
+    const screens = readFileSync(new URL('../src/PlaceInBar.tsx', import.meta.url), 'utf8');
+    for (const { key } of barPages('100', areasFor('100', true, true)))
+      expect(screens, key).toMatch(new RegExp(`^  '?${key}'?: `, 'm'));
   });
 
   it.each(['', 'https://example.com/1', '/info'])('leaves %s alone', (url) =>

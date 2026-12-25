@@ -118,6 +118,11 @@ public sealed class MemberCardTests
         Assert.Equal(HttpStatusCode.OK, (await owner.PutAsJsonAsync(Base + "card", new MemberCardInput([], "Hi", "mint", "#a1b2c3", true, true, place), ApiJson.Options)).StatusCode);
         var card = await CardAsync(viewer, Organizer);
         Assert.Equal((fixture.Discord.Banners[Organizer], "#a1b2c3", true, place, null), (card.Banner, card.Color2, card.Full, card.Place, card.Rules));
+        // The list of members has the same background, and nothing for who chose none.
+        var members = (await viewer.GetFromJsonAsync<ServerMembers>(Base + "members", ApiJson.Options))!.Members;
+        var listed = members.Single(member => member.UserId == Organizer);
+        Assert.Equal((card.Banner, "mint", "#a1b2c3", true, place), (listed.Banner, listed.Color, listed.Color2, listed.Full, listed.Place));
+        Assert.Equal((null, null, null, null), members.Where(member => member.UserId == Member).Select(member => (member.Banner, member.Color, member.PictureAt, member.Scene)).Single());
 
         Assert.Equal(HttpStatusCode.Forbidden, (await viewer.DeleteAsync(Base + $"members/{Organizer}/card/picture")).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Base + $"members/{Organizer}/card/picture")).StatusCode);

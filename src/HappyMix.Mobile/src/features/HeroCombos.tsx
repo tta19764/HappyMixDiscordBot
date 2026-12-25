@@ -22,7 +22,7 @@ import { metaRanks } from '@/features/names';
 import { Pick } from '../games/Stats';
 import { Choice, Select } from '../pickers';
 import { useServer, useText } from '../server';
-import { Button, Empty, Input, Loaded, Rows, Segments, Sheet, Txt } from '../ui';
+import { Button, Empty, Input, Loaded, Rows, Segments, Sheet, Toggle, Txt } from '../ui';
 import { Fold, Warning } from './parts';
 
 /** Heroes that win together: how many, on which lanes and with whom is chosen. */
@@ -135,6 +135,7 @@ function Choices({ page, filter, onChange }: Props) {
         options={sortsFor(filter.size).map((value) => ({ value, label: t(comboSorts[value]) }))}
         onChange={(sort) => onChange({ ...filter, sort })}
       />
+      <Toggle label={t('Cb_Losing')} value={filter.losing} onChange={(losing) => onChange({ ...filter, losing })} />
       <Sheet open={open === 'positions'} close={() => setOpen(undefined)} title={t('Cb_Positions')}>
         {comboPositions.map((position) => (
           <Choice
@@ -218,7 +219,7 @@ function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; es
           {[
             t('Cb_Synergy', `${combo.synergy > 0 ? '+' : ''}${format.number(combo.synergy, 1)}`),
             t(estimated ? 'Cb_LeastGames' : 'Cb_Games', format.number(combo.games)),
-            combo.lane && t('Cb_LaneResult', format.number(combo.lane.won), format.number(combo.lane.lost)),
+            combo.lane && t('Cb_LaneResult', format.number(combo.lane.won, 0), format.number(combo.lane.lost, 0)),
           ]
             .filter(Boolean)
             .join(' · ')}

@@ -15,6 +15,9 @@
   <data name="App_Area_Me" xml:space="preserve"><value>Я</value></data>
   <data name="App_Area_Admin" xml:space="preserve"><value>Адмін</value></data>
   <data name="App_Area_More" xml:space="preserve"><value>Ще</value></data>
+  <data name="App_Bar_Title" xml:space="preserve"><value>Нижня панель</value></data>
+  <data name="App_Bar_Hint" xml:space="preserve"><value>«Головна» і «Ще» завжди на місці. Панель однакова на сайті та в застосунку.</value></data>
+  <data name="App_Bar_Place" xml:space="preserve"><value>Місце {0}</value></data>
   <data name="App_Menu" xml:space="preserve"><value>Меню</value></data>
   <data name="App_Page_Accounts" xml:space="preserve"><value>Мої акаунти</value></data>
   <data name="App_Page_LinkedAccounts" xml:space="preserve"><value>Пов’язані акаунти</value></data>
@@ -2960,6 +2963,7 @@
   <data name="Group_GameMissing" xml:space="preserve"><value>Цієї гри вже немає в групі.</value></data>
   <data name="Card_Invalid" xml:space="preserve"><value>Не вдалося зберегти міні-профіль. Оновіть сторінку й спробуйте ще раз.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Цю сторінку не можна закріпити.</value></data>
+  <data name="Bar_Invalid" xml:space="preserve"><value>Цю сторінку не можна додати на панель.</value></data>
   <data name="App_Cfg_coins_odds" xml:space="preserve"><value>Звідки беруться коефіцієнти</value></data>
   <data name="App_Cfg_coins_odds_Hint" xml:space="preserve"><value>За ставками учасників переможці ділять усе поставлене. З букмекерами коефіцієнт відомий одразу, а виграш платить сервер; матчі, яких у них немає, рахуються за ставками учасників. Потрібен ключ OddsLink у бота.</value></data>
   <data name="App_Cfg_coins_odds_players" xml:space="preserve"><value>Ставки учасників</value></data>
@@ -3751,7 +3755,10 @@
   <data name="App_Places_HereNow" xml:space="preserve"><value>Я зараз тут</value></data>
   <data name="App_Places_HereHint" xml:space="preserve"><value>Ваше місцезнаходження зчитується один раз, коли ви натискаєте кнопку.</value></data>
   <data name="App_Places_NoLocation" xml:space="preserve"><value>Не вдалося дізнатися ваше місцезнаходження. Дозвольте це в налаштуваннях або натисніть точку на мапі.</value></data>
-  <data name="App_Places_NothingFound" xml:space="preserve"><value>Нічого не знайдено. Спробуйте лише адресу з номером будинку або натисніть точку на мапі.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Нічого не знайдено. Знайдіть місце в Google Maps і вставте сюди його посилання або спробуйте лише адресу з номером будинку.</value></data>
+  <data name="App_Places_SearchGoogle" xml:space="preserve"><value>Шукати в Google Maps</value></data>
+  <data name="App_Places_GoogleHint" xml:space="preserve"><value>Наша мапа знає не всі місця. Якщо вашого немає, відкрийте його в Google Maps, натисніть «Поділитися», скопіюйте посилання та вставте його вище.</value></data>
+  <data name="App_Places_OnlyHouse" xml:space="preserve"><value>Є лише будинок? Виберіть його та впишіть назву місця самі.</value></data>
   <data name="App_Places_PickPoint" xml:space="preserve"><value>Або натисніть точку на мапі.</value></data>
   <data name="App_Places_Near" xml:space="preserve"><value>{0} уже є на мапі тут.</value></data>
   <data name="App_Places_VisitThere" xml:space="preserve"><value>Додати мій візит туди</value></data>
@@ -3820,14 +3827,15 @@
   <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Найсильніші</value></data>
   <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Краще разом</value></data>
   <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Найкраща лінія</value></data>
+  <data name="App_Cb_Losing" xml:space="preserve"><value>Показувати й ті, що виграють менше половини ігор</value></data>
   <data name="App_Cb_WinRate" xml:space="preserve"><value>Перемоги</value></data>
   <data name="App_Cb_Estimate" xml:space="preserve"><value>Оцінка перемог</value></data>
-  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункти від гри разом</value></data>
+  <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункту від гри разом</value></data>
   <data name="App_Cb_Games" xml:space="preserve"><value>Ігор разом: {0}</value></data>
   <data name="App_Cb_LeastGames" xml:space="preserve"><value>у кожної пари від {0} ігор</value></data>
   <data name="App_Cb_LaneResult" xml:space="preserve"><value>Лінія: виграно {0}%, програно {1}%</value></data>
   <data name="App_Cb_None" xml:space="preserve"><value>Немає відповідних комбінацій</value></data>
-  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Виберіть менше позицій або інших героїв. Двом героям потрібно щонайменше 100 ігор разом.</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Виберіть менше позицій чи інших героїв або покажіть і ті, що виграють менше половини ігор. Двом героям потрібно щонайменше 100 ігор разом.</value></data>
   <data name="App_Cb_Unavailable" xml:space="preserve"><value>Комбінації зараз недоступні</value></data>
   <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>Для них боту потрібен ключ STRATZ. Його може додати власник бота.</value></data>
   <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>Як знаходяться комбінації</value></data>

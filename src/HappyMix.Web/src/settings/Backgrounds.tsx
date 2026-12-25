@@ -16,7 +16,7 @@ import { inputClass, Loaded, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 
 const VideoCut = lazy(() => import('@/people/VideoCut'));
-const refresh = [['backgrounds'], ['cards']];
+const refresh = [['backgrounds'], ['cards'], ['members', 'all']];
 const maxName = 40;
 
 /** Backgrounds that everyone here can put on their profile. */

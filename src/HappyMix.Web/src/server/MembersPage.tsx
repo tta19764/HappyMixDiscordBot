@@ -14,6 +14,7 @@ import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { CardEffect } from '@/looks/Dressed';
 import { PersonName } from '@/looks/PersonName';
+import { Backdrop, overPicture } from '@/people/Backdrop';
 import { birthdayDate, InDays } from '@/people/Birthday';
 import { Badges, NowLines } from '@/people/CardView';
 import { profileHref } from '@/people/card';
@@ -144,12 +145,16 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
   return (
     <PersonButton
       id={member.userId}
-      className="relative isolate flex w-full flex-col gap-3 rounded-card border border-border bg-surface p-4 transition-colors duration-120 hover:border-border-hover hover:bg-hover"
+      className="relative isolate flex w-full flex-col gap-3 overflow-hidden rounded-card border border-border bg-surface p-4 pt-0 transition-colors duration-120 hover:border-border-hover hover:bg-hover"
+      style={overPicture(member)}
     >
       <CardEffect id={member.userId} />
+      <span className="-mx-4 -mb-3 flex flex-col">
+        <Backdrop card={member} plain="h-16" tall="h-16" />
+      </span>
       <span className="flex w-full items-center gap-3">
-        <span className="relative flex shrink-0">
-          <Avatar id={member.userId} name={name} url={avatarUrl} className="size-11" />
+        <span className="relative -mt-5 flex shrink-0 self-start">
+          <Avatar id={member.userId} name={name} url={avatarUrl} className="size-14" />
           {presence && (
             <span
               aria-hidden="true"
@@ -157,7 +162,7 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
             />
           )}
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="min-w-0 flex-1 pt-3">
           <PersonName id={member.userId} className="font-medium">
             {member.userId === session.userId && <span className="text-text-subtle">({t('Plan_You')})</span>}
           </PersonName>

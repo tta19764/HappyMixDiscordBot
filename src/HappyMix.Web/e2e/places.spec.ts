@@ -58,8 +58,12 @@ test('a place is added by a link, reviewed, changed and removed', async ({ page,
   await sheet.getByRole('button', { name: 'Find' }).click();
   await expect(sheet.getByLabel('Name', { exact: true })).toHaveValue('Kharkiv Zoo');
   await expect(sheet.locator('[data-picked]')).toBeVisible();
+  const google = sheet.getByRole('link', { name: 'Look in Google Maps' });
+  await expect(google).toHaveCount(0);
   await sheet.getByLabel('Google Maps link, or name and address').fill('square');
+  await expect(google).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=square');
   await sheet.getByRole('button', { name: 'Find' }).click();
+  await shot(page, 'place-find');
   await sheet.getByRole('button', { name: /^Freedom Square/ }).click();
   await expect(sheet.getByLabel('Name', { exact: true })).toHaveValue('Freedom Square');
   await sheet.getByRole('button', { name: 'I’m here now' }).click();

@@ -131,5 +131,11 @@ export function metres(a: Point, b: Point) {
   return 12_742_000 * Math.asin(Math.min(1, Math.sqrt(part)));
 }
 
+/** Google Maps looks for these words; free, and without a key. Null for a link or a point, which is read here. */
+export const googleSearch = (text: string) =>
+  text.trim().length < 2 || /^\s*https?:/i.test(text) || !/\p{L}/u.test(text)
+    ? null
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text.trim().slice(0, 200))}`;
+
 export const googleMaps = ({ latitude, longitude }: Point) =>
   `https://www.google.com/maps/search/?api=1&query=${latitude.toFixed(6)}%2C${longitude.toFixed(6)}`;

@@ -1,9 +1,9 @@
 import { type ComponentProps, type CSSProperties, useState } from 'react';
-import type { MemberCard, MemberCardPlace } from '@/api/generated';
+import type { MemberCardPlace } from '@/api/generated';
 import { cn } from '@/lib/cn';
 import { useStill } from '@/lib/useStill';
 import { useServer } from '@/shell/ServerContext';
-import { type Background, cardFill, cardPicture } from './card';
+import { type Backed, type Background, cardFill, cardPicture } from './card';
 
 /** The part of a picture that someone chose; it always covers its frame, whatever the shape. */
 export const placed = (place?: MemberCardPlace | null): CSSProperties | undefined => {
@@ -30,6 +30,8 @@ export function MovingPicture({
         src={src}
         alt=""
         draggable={false}
+        // One that is hidden would never load by itself, and its first frame is needed.
+        loading={still ? 'eager' : 'lazy'}
         {...look}
         className={cn(look.className, (still || broken === src) && 'hidden')}
         // Removed while the page was open: the colors under it show instead of a broken picture.
@@ -62,7 +64,7 @@ export function Backdrop({
   plain,
   tall,
 }: {
-  card: MemberCard;
+  card: Backed;
   /** One that isn't saved yet, or null for none. */
   picture?: Background | null;
   /** Classes for the height of the top without a picture, and with one. */
@@ -94,7 +96,7 @@ export function Backdrop({
 }
 
 /** For the words of a card with a picture behind them: the faint ones get stronger. */
-export const overPicture = (card: MemberCard): ComponentProps<'div'>['style'] =>
+export const overPicture = (card: Pick<Backed, 'full'>): ComponentProps<'div'>['style'] =>
   card.full
     ? ({
         '--hm-text-subtle': 'color-mix(in srgb, var(--hm-text) 85%, transparent)',

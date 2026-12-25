@@ -62,6 +62,15 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     const seen = await (await page.request.get(url)).json();
     expect(seen).toMatchObject({ about: 'Support main', color: 'mint', groups: [], mine: null });
     expect(seen.pictureAt).toBeTruthy();
+
+    // The list of members has the background too.
+    await page.goto(`${app}/people`);
+    const tile = page.getByRole('main').getByRole('listitem').filter({ hasText: 'Anna' }).first();
+    await tile.scrollIntoViewIfNeeded();
+    const shown = tile.locator('img[src*="/card/picture?v="]');
+    await expect.poll(() => shown.evaluate((one: HTMLImageElement) => one.naturalWidth)).toBe(400);
+    expect(await fits(page)).toBe(true);
+    await shot(page, 'members', true);
   } finally {
     const headers = await signIn(page, 'anna');
     await page.request.put(`/api/v1/servers/${server}/card`, { headers, data: before });

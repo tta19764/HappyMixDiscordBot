@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { useServer, useText } from '../../../src/server';
-import { Button, Empty, Loaded, Screen, Segments, Txt } from '../../../src/ui';
-import { VoteCard } from '../../../src/VoteCard';
+import { useServer, useText } from '../../src/server';
+import { BackButton, Button, Empty, Loaded, Screen, Segments, Txt } from '../../src/ui';
+import { VoteCard } from '../../src/VoteCard';
 
 export default function Votes() {
   const t = useText();
@@ -12,6 +12,7 @@ export default function Votes() {
   const [view, setView] = useState<'open' | 'ended'>('open');
   return (
     <Screen onRefresh={query.refetch}>
+      <BackButton to="/more" />
       <Txt size="title">{t('Polls_Title')}</Txt>
       <Button kind="primary" icon="plus" onPress={() => router.push('/new-vote')}>
         {t('Vote_Start')}

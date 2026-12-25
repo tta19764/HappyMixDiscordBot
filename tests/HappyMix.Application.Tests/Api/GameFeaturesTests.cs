@@ -61,7 +61,9 @@ public sealed class GameFeaturesTests
         var safe = Assert.Single((await GetAsync<HeroCombosPage>(client, "games/dota2/combos?roles=1&roles=5")).Combos);
         Assert.Equal([("Faceless Void", 1), ("Lion", 5)], safe.Heroes.Select(hero => (hero.Name, hero.Position)));
         Assert.Equal(new ComboLane(50, 30, 1000), safe.Lane);
-        Assert.Equal(2, (await GetAsync<HeroCombosPage>(client, "games/dota2/combos?heroes=74")).Combos.Count);
+        // One of the two pairs wins less than half of its games.
+        Assert.Single((await GetAsync<HeroCombosPage>(client, "games/dota2/combos?heroes=74")).Combos);
+        Assert.Equal(2, (await GetAsync<HeroCombosPage>(client, "games/dota2/combos?heroes=74&losing=true")).Combos.Count);
         var three = await GetAsync<HeroCombosPage>(client, "games/dota2/combos?size=3");
         Assert.True(three.Estimated);
         Assert.Equal(3, Assert.Single(three.Combos).Heroes.Count);

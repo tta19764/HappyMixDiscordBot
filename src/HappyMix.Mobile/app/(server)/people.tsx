@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import type { MembersGame, PresenceState, ServerMember, ServerMembers } from '@/api/generated';
 import { fits, type MemberView, offered } from '@/server/members';
 import { Badges, NowLines } from '../../src/person';
+import { BackedCard } from '../../src/profile/CardHead';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
 import {
@@ -100,15 +101,17 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
       accessibilityRole="link"
       onPress={() => router.push({ pathname: '/person/[id]', params: { id: member.userId } })}
     >
-      <Card style={{ gap: 10 }}>
+      <BackedCard card={member} plain={56} tall={56}>
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-          <Picture id={member.userId} name={name} url={avatarUrl} size={44} />
+          <View style={{ marginTop: -36, alignSelf: 'flex-start' }}>
+            <Picture id={member.userId} name={name} url={avatarUrl} size={56} />
+          </View>
           <View style={{ flex: 1 }}>
             <PersonName id={member.userId} bold after={member.userId === session.userId ? ` (${t('Plan_You')})` : ''} />
             {presence && (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: dots[member.presence] }} />
-                <Txt size="small" tone="subtle">
+                <Txt size="small" tone={member.full ? 'text' : 'subtle'}>
                   {t(`Ppl_Presence_${member.presence}`)}
                 </Txt>
               </View>
@@ -117,7 +120,7 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
         </View>
         <Badges card={member} roles={3} />
         <NowLines card={member} />
-      </Card>
+      </BackedCard>
     </Pressable>
   );
 }

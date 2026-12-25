@@ -39,6 +39,7 @@ async function openHome(page: Page, user: keyof typeof people = 'oleh', language
   // Start from the same place, whatever an earlier run left.
   for (const [path, data] of [
     ['pins', []],
+    ['bar', []],
     ['home/layout', { order: null, hidden: null }],
   ] as const)
     await page.request.put(`/api/v1/servers/${server}/${path}`, {
@@ -234,13 +235,46 @@ test.describe('on a phone', () => {
     await expect(block(page, 'Needs your answer')).toBeVisible();
     expect(await fits(page)).toBe(true);
     const bar = page.getByRole('navigation', { name: 'Menu' });
-    await bar.getByRole('button', { name: /^Plan/ }).click();
-    const sheet = page.getByRole('dialog', { name: 'Plan' });
-    await expect(sheet.getByRole('link', { name: 'Events' })).toHaveAttribute('href', `/app/servers/${server}/events`);
-    await page.keyboard.press('Escape');
-    await expect(sheet).toBeHidden();
+    const names = async () =>
+      (await bar.getByRole('link').allInnerTexts()).map((name) => name.replace(/\s*\d.*$/s, ''));
+    expect(await names()).toEqual(['Home', 'Games', 'Esports', 'Groups', 'Profile']);
+    await bar.getByRole('link', { name: 'Esports' }).click();
+    await expect(page).toHaveURL(new RegExp(`/app/servers/${server}/esports`));
+    await expect(bar.getByRole('link', { name: 'Esports' })).toHaveAttribute('aria-current', 'page');
     await bar.getByRole('button', { name: /^More/ }).click();
-    await expect(page.getByRole('dialog', { name: 'More' }).getByRole('link', { name: 'Leaderboard' })).toBeVisible();
+    const more = page.getByRole('dialog', { name: 'More' });
+    await expect(more.getByRole('link', { name: /^Events/ })).toHaveAttribute('href', `/app/servers/${server}/events`);
+    await expect(more.getByRole('link', { name: 'Leaderboard' })).toBeVisible();
+    // What is in the bar isn't here once more.
+    await expect(more.getByRole('link', { name: 'Esports' })).toHaveCount(0);
+  });
+
+  test('everyone chooses the pages of their bar', async ({ page }) => {
+    await openHome(page);
+    const bar = page.getByRole('navigation', { name: 'Menu' });
+    await bar.getByRole('button', { name: /^More/ }).click();
+    await page.getByRole('button', { name: 'Bottom bar' }).click();
+    const choose = page.getByRole('dialog', { name: 'Bottom bar' });
+    const saved = () =>
+      page.waitForResponse((answer) => answer.url().endsWith('/bar') && answer.request().method() === 'PUT');
+    let answer = saved();
+    await choose.getByLabel('Place 2').selectOption('Clips');
+    expect((await answer).status()).toBe(200);
+    // A page that is in the bar already changes places.
+    answer = saved();
+    await choose.getByLabel('Place 1').selectOption('Profile');
+    expect((await answer).status()).toBe(200);
+    await expect(choose.getByLabel('Place 4')).toHaveValue('games');
+    await page.reload();
+    await expect(bar.getByRole('link').nth(1)).toHaveText('Profile');
+    await expect(bar.getByRole('link').nth(2)).toHaveText('Clips');
+    await expect(bar.getByRole('link').nth(4)).toHaveText('Games');
+    await bar.getByRole('button', { name: /^More/ }).click();
+    await page.getByRole('button', { name: 'Bottom bar' }).click();
+    answer = saved();
+    await choose.getByRole('button', { name: 'Back to default' }).click();
+    expect((await answer).status()).toBe(200);
+    await expect(choose.getByLabel('Place 1')).toHaveValue('games');
   });
 
   test('a waiting row opens in place of the first card', async ({ page }) => {

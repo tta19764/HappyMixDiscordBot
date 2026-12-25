@@ -1,21 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { Tabs } from 'expo-router';
+import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@/components/icons';
 import { listNeeds } from '@/home/listNeeds';
+import { outsideBar } from '@/shell/bar';
+import { useBar, useWaiting } from '../../../src/bar';
 import { caught } from '../../../src/Catch';
 import { useServer, useText } from '../../../src/server';
-import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
 import { Icon } from '../../../src/ui';
-
-const tabs: [name: string, title: TextKey, icon: IconName][] = [
-  ['index', 'Area_Home', 'home'],
-  ['events', 'Events', 'events'],
-  ['votes', 'Polls_Title', 'votes'],
-  ['hours', 'Mobile_Hours', 'availability'],
-  ['more', 'Area_More', 'more'],
-];
 
 export default function TabsLayout() {
   const t = useText();
@@ -23,7 +17,24 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { queries } = useServer();
   const { data: needs } = useQuery(queries.needs);
-  const waiting = needs ? listNeeds(needs).length : 0;
+  const { areas, pages, ready } = useBar();
+  const waitingOn = useWaiting();
+  const atHome = needs ? listNeeds(needs).length : 0;
+  // Home already counts what needs an answer, so More tells only of the rest.
+  const inMore = outsideBar(areas, pages)
+    .flatMap((area) => area.pages)
+    .filter((page) => page.icon !== 'events' && page.icon !== 'votes')
+    .reduce((sum, page) => sum + waitingOn(page), 0);
+  const tabs: { name: string; title: string; icon: IconName; count: number }[] = [
+    { name: 'index', title: t('Area_Home'), icon: 'home', count: atHome },
+    ...pages.map((page, at) => ({
+      name: `place${at + 1}`,
+      title: ready ? t(page.short) : '',
+      icon: page.icon,
+      count: ready ? waitingOn(page) : 0,
+    })),
+    { name: 'more', title: t('Area_More'), icon: 'more', count: inMore },
+  ];
   return (
     <Tabs
       screenLayout={caught}
@@ -37,19 +48,41 @@ export default function TabsLayout() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
         },
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 15 },
+        tabBarItemStyle: { paddingHorizontal: 0 },
         tabBarBadgeStyle: { backgroundColor: colors.warn, color: colors.bg },
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
-      {tabs.map(([name, title, icon]) => (
+      {tabs.map(({ name, title, icon, count }) => (
         <Tabs.Screen
           key={name}
           name={name}
           options={{
-            title: t(title),
-            tabBarIcon: ({ color }) => <Icon name={icon} color={color as string} size={22} />,
-            tabBarBadge: name === 'index' && waiting > 0 ? waiting : undefined,
+            title,
+            tabBarLabel: ({ color }) => (
+              // Long names, such as "Киберспорт", get smaller instead of losing their end.
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+                maxFontSizeMultiplier={1.2}
+                style={{
+                  alignSelf: 'stretch',
+                  color,
+                  fontSize: 11,
+                  fontWeight: '500',
+                  lineHeight: 15,
+                  textAlign: 'center',
+                }}
+              >
+                {title}
+              </Text>
+            ),
+            tabBarIcon: ({ color }) =>
+              ready || name === 'index' || name === 'more' ? (
+                <Icon name={icon} color={color as string} size={22} />
+              ) : null,
+            tabBarBadge: count > 0 ? count : undefined,
           }}
         />
       ))}

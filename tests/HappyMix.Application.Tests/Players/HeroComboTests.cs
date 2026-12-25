@@ -70,6 +70,15 @@ public sealed class HeroComboTests
     }
 
     [Fact]
+    public void CombosThatLoseAreLeftOutUnlessAskedFor()
+    {
+        var pairs = Pairs((1, 17, 5000, 2400), (9, 13, 5000, 2600));
+        Assert.All(HeroCombos.Find(pairs, Filter(2, sort: ComboSort.Lane)), combo => Assert.Equal([9, 13], Ids(combo)));
+        Assert.Equal(2, HeroCombos.Find(pairs, Filter(2, sort: ComboSort.Lane) with { Losing = true }).Count);
+        Assert.Empty(HeroCombos.Find(pairs, Filter(2, heroes: [1, 17])));
+    }
+
+    [Fact]
     public void LanesOrderOnlyPairsThatShareOne()
     {
         var found = HeroCombos.Find(Pairs((1, 17, 5000, 2500), (9, 13, 5000, 2500)), Filter(2, sort: ComboSort.Lane));

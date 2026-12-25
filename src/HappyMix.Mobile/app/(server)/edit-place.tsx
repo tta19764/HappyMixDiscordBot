@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 import { addPlace, type FoundPlace, findPlaces, type PlaceCard, type PlaceInput, savePlace } from '@/api/generated';
-import type { Point } from '@/places/map';
+import { googleSearch, type Point } from '@/places/map';
 import { alreadyThere, goodVisit, nameFound, newVisit, placeParts, sentVisit } from '@/places/rules';
 import { useChange } from '../../src/changes';
 import { LoadedPage } from '../../src/LoadedPage';
@@ -83,6 +83,7 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
     after: (_, id) => (id ? router.replace({ pathname: '/place/[id]', params: { id } }) : router.back()),
   });
   const ready = Boolean(point && about.name.trim() && (place || goodVisit(visit)));
+  const inGoogle = googleSearch(text);
   const search = () => {
     if (text.trim().length > 1) find.mutate();
   };
@@ -138,6 +139,15 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
           onPress={() => take(one, nameFound(one))}
         />
       ))}
+      {found && found.length > 0 && <Txt tone="muted">{t('Places_OnlyHouse')}</Txt>}
+      {inGoogle && (
+        <Button icon="external" onPress={() => void Linking.openURL(inGoogle)}>
+          {t('Places_SearchGoogle')}
+        </Button>
+      )}
+      <Txt size="caption" tone="subtle">
+        {t('Places_GoogleHint')}
+      </Txt>
       <Txt size="small" tone="muted">
         {t('Places_PickPoint')}
       </Txt>

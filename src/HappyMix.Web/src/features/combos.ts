@@ -9,12 +9,21 @@ export interface ComboFilter {
   heroes: number[];
   rank: MetaRank;
   sort: ComboSort;
+  /** Also combos that win less than half of their games. */
+  losing: boolean;
 }
 
 export const comboSizes = [2, 3, 4, 5];
 export const comboPositions = [1, 2, 3, 4, 5];
 export const positionName = (position: number): TextKey => metaPositions[position] ?? 'Meta_Pos_0';
-export const firstCombos: ComboFilter = { size: 2, roles: [], heroes: [], rank: 'all', sort: 'strength' };
+export const firstCombos: ComboFilter = {
+  size: 2,
+  roles: [],
+  heroes: [],
+  rank: 'all',
+  sort: 'strength',
+  losing: false,
+};
 
 export type ComboLaneKey = 'any' | 'safe' | 'off' | 'mid' | 'cores';
 export const comboLanes: Record<ComboLaneKey, { label: TextKey; roles: number[] }> = {

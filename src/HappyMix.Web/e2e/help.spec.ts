@@ -6,7 +6,7 @@ const api = `/api/v1/servers/${server}`;
 test('Help says what each page is for and lists the Discord commands', async ({ page }) => {
   await signIn(page, 'anna');
   await page.goto(app);
-  if (test.info().project.name === 'phone') await page.getByRole('button', { name: 'More', exact: true }).click();
+  if (test.info().project.name === 'phone') await page.getByRole('button', { name: /^More/ }).click();
   await page.getByRole('link', { name: 'Help', exact: true }).click();
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Start here' })).toBeVisible();
@@ -75,7 +75,7 @@ test('a link is approved by the other account only', async ({ page }) => {
 test('signing out leads to a sign-in page that knows the way back', async ({ page }) => {
   await signIn(page, 'anna');
   await page.goto(`${app}/help`);
-  if (test.info().project.name === 'phone') await page.getByRole('button', { name: 'More', exact: true }).click();
+  if (test.info().project.name === 'phone') await page.getByRole('button', { name: /^More/ }).click();
   await page.getByRole('button', { name: 'Your account and settings', exact: true }).filter({ visible: true }).click();
   await page.getByRole('menuitem', { name: 'Sign out' }).click();
   await expect(page.getByRole('heading', { name: 'Sign in to HappyMix' })).toBeVisible();

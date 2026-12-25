@@ -4,6 +4,16 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.3.9 backgrounds of members, winning combos and places from Google Maps
+
+- The bar at the bottom of a phone, on the site and in the app, has Home, Games, Esports, Groups, Profile and More. Each member puts four pages of the menu in it under More → Bottom bar (`GET/PUT /api/v1/servers/{id}/bar`, one choice for both); the other pages are under More. Events, votes and free hours moved there by default.
+- The members page, on the site and in the app, shows each member's mini profile background: a picture, a GIF, their Discord banner, one of the server's backgrounds or their colors, on top or behind the whole card as they chose. `GET /api/v1/servers/{id}/members` has the fields for it (`color`, `color2`, `full`, `place`, `pictureAt`, `banner`, `scene`).
+- Hero combos list only those that win at least 50% of their games; a checkbox shows the others too (`losing=true`). Lane results are rounded to whole percents.
+- Adding a place has "Look in Google Maps", which opens Google's own search for the typed words; it is free and needs no key. The link from Share, or the page's address, gives the name and the exact spot. A house that OpenStreetMap knows twice is listed once.
+- Google's Places API isn't used: it has a free amount and a daily limit can be set, but its terms forbid showing its places on another map than Google's and keeping their names and addresses.
+- In the app, frames, plates and moving names move wherever they are shown, while they are on the screen and the phone doesn't ask for less motion. One timer for all of them checks what can be seen.
+- No migrations and no new settings.
+
 ## v0.3.8 streaks, places, hero combos and the whole Android app
 
 - The app starts events and votes, and has the usual week and everyone's free hours.

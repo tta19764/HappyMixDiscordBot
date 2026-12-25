@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { MemberCard, MemberCardPlace } from '@/api/generated';
-import { cardPicture, has } from '@/people/card';
+import { type Backed, cardPicture, has } from '@/people/card';
 import { clear } from '../color';
 import { Blend, Effect, Moves, useWorn } from '../looks';
 import { Badges, NowLines, RankFacts } from '../person';
@@ -32,14 +32,24 @@ export function Covering({ src, place }: { src: string; place?: MemberCardPlace 
   );
 }
 
-/** The top of someone's profile: their background, picture, name and what they wear. */
-export function CardHead({ card, children }: { card: MemberCard; children?: ReactNode }) {
+/** A card with someone's background on top or behind all of it, and what they wear there. */
+export function BackedCard({
+  card,
+  plain,
+  tall,
+  children,
+}: {
+  card: Backed;
+  /** The height of the top without a picture, and with one. */
+  plain: number;
+  tall: number;
+  children: ReactNode;
+}) {
   const colors = useColors();
-  const { server, person } = useServer();
-  const { name, avatarUrl } = person(card.userId);
+  const { server } = useServer();
   const effect = useWorn(card.userId)?.effect;
   const picture = cardPicture(server.id, card);
-  const top = picture ? 120 : 64;
+  const top = picture ? tall : plain;
   const first = colorValue(colors, card.color, card.userId);
   const background = (
     <>
@@ -62,24 +72,34 @@ export function CardHead({ card, children }: { card: MemberCard; children?: Reac
         )}
         {effect && <Effect look={effect} />}
         <View style={{ height: top, overflow: 'hidden' }}>{!card.full && background}</View>
-        <View style={{ padding: 16, gap: 10 }}>
-          <View
-            style={{
-              marginTop: -52,
-              alignSelf: 'flex-start',
-              borderWidth: 4,
-              borderColor: card.full ? 'transparent' : colors.surface,
-              borderRadius: 44,
-            }}
-          >
-            <Picture id={card.userId} name={name} url={avatarUrl} size={76} />
-          </View>
-          <PersonName id={card.userId} size="title" lines={2} />
-          {card.about && <Txt tone={card.full ? 'text' : 'muted'}>{card.about}</Txt>}
-          {children}
-        </View>
+        <View style={{ padding: 16, gap: 10 }}>{children}</View>
       </Card>
     </Moves>
+  );
+}
+
+/** The top of someone's profile: their background, picture, name and what they wear. */
+export function CardHead({ card, children }: { card: MemberCard; children?: ReactNode }) {
+  const colors = useColors();
+  const { person } = useServer();
+  const { name, avatarUrl } = person(card.userId);
+  return (
+    <BackedCard card={card} plain={64} tall={120}>
+      <View
+        style={{
+          marginTop: -52,
+          alignSelf: 'flex-start',
+          borderWidth: 4,
+          borderColor: card.full ? 'transparent' : colors.surface,
+          borderRadius: 44,
+        }}
+      >
+        <Picture id={card.userId} name={name} url={avatarUrl} size={76} />
+      </View>
+      <PersonName id={card.userId} size="title" lines={2} />
+      {card.about && <Txt tone={card.full ? 'text' : 'muted'}>{card.about}</Txt>}
+      {children}
+    </BackedCard>
   );
 }
 

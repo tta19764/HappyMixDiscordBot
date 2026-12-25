@@ -106,6 +106,7 @@ public sealed class PlaceTests
     [InlineData("https://www.google.com/maps/place/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2/data=!4m2!3m1!1s0x0:0x0", "Львів", null, null)]
     [InlineData("https://maps.google.com?q=Coffee,+Sumska+St+1&ftid=0x0:0x0", "Coffee, Sumska St 1", null, null)]
     [InlineData("https://www.google.com/maps/place/49.99,36.23/@50.1,36.4,17z", null, 49.99, 36.23)]
+    [InlineData("https://www.google.com/maps/place/%D0%9C%D0%B5%D0%BD%D1%96+%D0%B1%D0%B8+%D0%BC'%D1%8F%D1%81%D0%B0/@50.0030688,36.2472513,17z/data=!3m1!4b1!4m6!3m5!1s0x4127a0c2df3b4e5b:0x8f7a64180add1be2!8m2!3d50.0030688!4d36.2472513!16s%2Fg%2F11hbbzf906?entry=ttu", "Мені би м'яса", 50.0030688, 36.2472513)]
     [InlineData("https://www.google.com/maps", null, null, null)]
     public void GoogleMapsLinksAreRead(string link, string? name, double? latitude, double? longitude)
     {

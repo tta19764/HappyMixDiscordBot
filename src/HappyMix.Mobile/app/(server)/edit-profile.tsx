@@ -43,7 +43,7 @@ export default function EditProfile() {
   const [chosen, setChosen] = useState<LocalPicture | 'removed'>();
   const now = choices ?? query.data?.mine ?? plain;
   const save = useChange({
-    parts: [['cards']],
+    parts: [['cards'], ['members', 'all']],
     send: async () => {
       const path = { guildId: server.id };
       if (chosen === 'removed') await removeMyCardPicture({ path, throwOnError: true });

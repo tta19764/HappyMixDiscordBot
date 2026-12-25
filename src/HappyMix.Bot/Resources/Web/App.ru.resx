@@ -15,6 +15,9 @@
   <data name="App_Area_Me" xml:space="preserve"><value>Я</value></data>
   <data name="App_Area_Admin" xml:space="preserve"><value>Админ</value></data>
   <data name="App_Area_More" xml:space="preserve"><value>Ещё</value></data>
+  <data name="App_Bar_Title" xml:space="preserve"><value>Нижняя панель</value></data>
+  <data name="App_Bar_Hint" xml:space="preserve"><value>«Главная» и «Ещё» всегда на месте. Панель одинаковая на сайте и в приложении.</value></data>
+  <data name="App_Bar_Place" xml:space="preserve"><value>Место {0}</value></data>
   <data name="App_Menu" xml:space="preserve"><value>Меню</value></data>
   <data name="App_Page_Accounts" xml:space="preserve"><value>Мои аккаунты</value></data>
   <data name="App_Page_LinkedAccounts" xml:space="preserve"><value>Связанные аккаунты</value></data>
@@ -2960,6 +2963,7 @@
   <data name="Group_GameMissing" xml:space="preserve"><value>Этой игры уже нет в группе.</value></data>
   <data name="Card_Invalid" xml:space="preserve"><value>Не удалось сохранить мини-профиль. Обновите страницу и попробуйте ещё раз.</value></data>
   <data name="Pins_Invalid" xml:space="preserve"><value>Эту страницу нельзя закрепить.</value></data>
+  <data name="Bar_Invalid" xml:space="preserve"><value>Эту страницу нельзя добавить на панель.</value></data>
   <data name="App_Cfg_coins_odds" xml:space="preserve"><value>Откуда берутся коэффициенты</value></data>
   <data name="App_Cfg_coins_odds_Hint" xml:space="preserve"><value>По ставкам участников победители делят всё поставленное. С букмекерами коэффициент известен сразу, а выигрыш платит сервер; матчи, которых у них нет, считаются по ставкам участников. Нужен ключ OddsLink у бота.</value></data>
   <data name="App_Cfg_coins_odds_players" xml:space="preserve"><value>Ставки участников</value></data>
@@ -3751,7 +3755,10 @@
   <data name="App_Places_HereNow" xml:space="preserve"><value>Я сейчас здесь</value></data>
   <data name="App_Places_HereHint" xml:space="preserve"><value>Ваше местоположение считывается один раз, когда вы нажимаете кнопку.</value></data>
   <data name="App_Places_NoLocation" xml:space="preserve"><value>Не удалось узнать ваше местоположение. Разрешите это в настройках или нажмите точку на карте.</value></data>
-  <data name="App_Places_NothingFound" xml:space="preserve"><value>Ничего не найдено. Попробуйте только адрес с номером дома или нажмите точку на карте.</value></data>
+  <data name="App_Places_NothingFound" xml:space="preserve"><value>Ничего не найдено. Найдите место в Google Maps и вставьте сюда его ссылку или попробуйте только адрес с номером дома.</value></data>
+  <data name="App_Places_SearchGoogle" xml:space="preserve"><value>Искать в Google Maps</value></data>
+  <data name="App_Places_GoogleHint" xml:space="preserve"><value>Наша карта знает не все места. Если вашего нет, откройте его в Google Maps, нажмите «Поделиться», скопируйте ссылку и вставьте её выше.</value></data>
+  <data name="App_Places_OnlyHouse" xml:space="preserve"><value>Есть только здание? Выберите его и впишите название места сами.</value></data>
   <data name="App_Places_PickPoint" xml:space="preserve"><value>Или нажмите точку на карте.</value></data>
   <data name="App_Places_Near" xml:space="preserve"><value>{0} уже есть на карте здесь.</value></data>
   <data name="App_Places_VisitThere" xml:space="preserve"><value>Добавить мой визит туда</value></data>
@@ -3820,6 +3827,7 @@
   <data name="App_Cb_Sort_strength" xml:space="preserve"><value>Сильнейшие</value></data>
   <data name="App_Cb_Sort_synergy" xml:space="preserve"><value>Лучше вместе</value></data>
   <data name="App_Cb_Sort_lane" xml:space="preserve"><value>Лучшая линия</value></data>
+  <data name="App_Cb_Losing" xml:space="preserve"><value>Показывать и те, что выигрывают меньше половины игр</value></data>
   <data name="App_Cb_WinRate" xml:space="preserve"><value>Победы</value></data>
   <data name="App_Cb_Estimate" xml:space="preserve"><value>Оценка побед</value></data>
   <data name="App_Cb_Synergy" xml:space="preserve"><value>{0} пункта от игры вместе</value></data>
@@ -3827,7 +3835,7 @@
   <data name="App_Cb_LeastGames" xml:space="preserve"><value>у каждой пары от {0} игр</value></data>
   <data name="App_Cb_LaneResult" xml:space="preserve"><value>Линия: выиграно {0}%, проиграно {1}%</value></data>
   <data name="App_Cb_None" xml:space="preserve"><value>Нет подходящих комбинаций</value></data>
-  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Выберите меньше позиций или других героев. Двум героям нужно не меньше 100 игр вместе.</value></data>
+  <data name="App_Cb_NoneBody" xml:space="preserve"><value>Выберите меньше позиций или других героев либо покажите и те, что выигрывают меньше половины игр. Двум героям нужно не меньше 100 игр вместе.</value></data>
   <data name="App_Cb_Unavailable" xml:space="preserve"><value>Комбинации сейчас недоступны</value></data>
   <data name="App_Cb_NeedsStratz" xml:space="preserve"><value>Для них боту нужен ключ STRATZ. Его может добавить владелец бота.</value></data>
   <data name="App_Cb_ExplainTitle" xml:space="preserve"><value>Как находятся комбинации</value></data>
