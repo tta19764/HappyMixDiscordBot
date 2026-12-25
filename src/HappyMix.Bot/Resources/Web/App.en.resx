@@ -2756,6 +2756,35 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Find a map by name or room</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>No such map</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Mark the evidence, see who fits</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Evidence and habits of each</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Plans, hiding spots, fuse boxes</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Start with the evidence: mark the first one you find.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Small maps</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Few rooms: the ghost is quick to find.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Medium maps</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>More rooms to search and longer walks.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Large maps</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>More than 60 rooms: better with a team.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>This size in a restricted version</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Good first map</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Small and open from the first levels.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>What the colors mean</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Bedrooms and cells</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Kitchens and living rooms</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Bathrooms</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Offices and classrooms</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Garages and storage</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Corridors and stairs</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>Outside</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>House</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Farmhouse</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Diner</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Camp</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Lighthouse</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>Prison</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>School</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Hospital</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>All maps</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Restricted versions: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Version</value></data>
@@ -2780,7 +2809,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Floor {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Basement</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Cabin, floor {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough, and a mark shows the room, not the exact spot.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough. Furniture only shows what kind of room it is, and a mark shows the room, not the exact spot.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Room</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Choose a room, or press it on the plan</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>

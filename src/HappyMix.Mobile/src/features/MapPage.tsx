@@ -1,7 +1,8 @@
 import { type ComponentRef, type ReactNode, use, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { MapLayout, PhasmoMap } from '@/api/generated';
-import { cursedItems, mapSizes } from '@/features/names';
+import type { IconName } from '@/components/icons';
+import { cursedItems } from '@/features/names';
 import {
   allMarks,
   contentsOf,
@@ -16,13 +17,15 @@ import {
   totals,
   traitsOf,
 } from '@/features/plan';
+import { kindOf, kindsIn, roomKinds } from '@/features/rooms';
 import type { TextKey } from '@/lib/textKey';
 import { Select } from '../pickers';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
-import { Badge, Icon, ScrollTo, Section, Txt } from '../ui';
+import { Icon, ScrollTo, Section, Txt } from '../ui';
 import { PlanView, useMarkColor } from './PlanView';
 import { Dots, SourceLink } from './parts';
+import { KindSign, Legend, MapTags, Sign } from './Signs';
 
 /** Everything known about one map: its plan to look around, and where things are. */
 export function MapPage({ map }: { map: PhasmoMap }) {
@@ -32,11 +35,9 @@ export function MapPage({ map }: { map: PhasmoMap }) {
   if (!layout) return null;
   return (
     <>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Txt size="heading" style={{ flex: 1 }}>
-          {map.name}
-        </Txt>
-        <Badge>{t(mapSizes[layout.size] ?? 'Ph_Size')}</Badge>
+      <View style={{ gap: 6 }}>
+        <Txt size="heading">{map.name}</Txt>
+        <MapTags map={map} layout={layout} />
       </View>
       {map.layouts.length > 1 && (
         <View style={{ flexDirection: 'row' }}>
@@ -83,22 +84,22 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
     setRoom(wanted);
     if (top.current) scrollTo(top.current);
   };
-  const facts: [TextKey, number][] = [
-    ['Ph_Rooms', layout.roomCount],
-    ['Ph_Floors', layout.floors],
-    ['Ph_Exits', layout.exits.length],
-    ['Ph_Cameras', layout.cameras],
-    ['Ph_Lights', layout.lightLimit ?? 0],
-    ['Ph_Unlock', map.unlockLevel || 1],
+  const facts: [TextKey, number, IconName][] = [
+    ['Ph_Rooms', layout.roomCount, 'rooms'],
+    ['Ph_Floors', layout.floors, 'floors'],
+    ['Ph_Exits', layout.exits.length, 'door'],
+    ['Ph_Cameras', layout.cameras, 'monitor'],
+    ['Ph_Lights', layout.lightLimit ?? 0, 'sun'],
+    ['Ph_Unlock', map.unlockLevel || 1, 'star'],
   ];
   const places = (rooms: string[]) =>
     counted(rooms).map(({ room: where, count: times }) => (
-      <Row key={where} title={times > 1 ? `${where} ×${times}` : where} show={() => show(where)} />
+      <Row key={where} room={where} title={times > 1 ? `${where} ×${times}` : where} show={() => show(where)} />
     ));
   return (
     <>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {facts.map(([label, value]) => (
+        {facts.map(([label, value, icon]) => (
           <View
             key={label}
             style={{
@@ -114,7 +115,10 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
             <Txt size="caption" tone="subtle" style={{ flex: 1 }}>
               {t(label)}
             </Txt>
-            <Txt size="heading">{format.number(value)}</Txt>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+              <Icon name={icon} size={18} color={colors.subtle} />
+              <Txt size="heading">{format.number(value)}</Txt>
+            </View>
           </View>
         ))}
       </View>
@@ -148,6 +152,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
               </View>
             )}
           </PlanView>
+          <Legend kinds={kindsIn(roomsOf(floor, layout))} />
           <Txt size="caption" tone="subtle">
             {t('Ph_PlanHelp')}
           </Txt>
@@ -155,7 +160,11 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
             <Select
               label={t('Ph_ChooseRoom')}
               value={room ?? ''}
-              options={roomsOf(floor, layout).map((value) => ({ value, label: value }))}
+              options={roomsOf(floor, layout).map((value) => ({
+                value,
+                label: value,
+                hint: t(roomKinds[kindOf(value)].label),
+              }))}
               onChange={setRoom}
             />
           </View>
@@ -169,7 +178,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                 key={kind}
                 on={shown.includes(kind)}
                 flip={() => setShown(allMarks.filter((item) => shown.includes(item) !== (item === kind)))}
-                icon={<Icon name={markKinds[kind].icon} size={18} color={color(kind)} />}
+                icon={<Sign solid icon={markKinds[kind].icon} size={24} color={color(kind)} />}
                 label={t(markKinds[kind].label)}
                 count={count[kind]}
               />
@@ -178,7 +187,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
               <Mark
                 on={shade}
                 flip={() => setShade(!shade)}
-                icon={<Icon name="ghost" size={18} color={colors.subtle} />}
+                icon={<Sign icon="ghost" size={24} color={colors.subtle} />}
                 label={t('Ph_NeverGhost')}
                 count={layout.noGhost.length}
               />
@@ -192,7 +201,13 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
         </Txt>
         <View>
           {layout.cursed.map(({ item, room: where, place }) => (
-            <Row key={item} title={t(cursedItems[item] ?? 'Ph_Cursed')} detail={place} show={() => show(where)} />
+            <Row
+              key={item}
+              room={where}
+              title={t(cursedItems[item] ?? 'Ph_Cursed')}
+              detail={place}
+              show={() => show(where)}
+            />
           ))}
         </View>
       </Section>
@@ -202,7 +217,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
         </Txt>
         <View>
           {layout.fuseBoxes.map(({ room: where, place }) => (
-            <Row key={`${where} ${place}`} title={where} detail={place} show={() => show(where)} />
+            <Row key={`${where} ${place}`} room={where} title={where} detail={place} show={() => show(where)} />
           ))}
         </View>
       </Section>
@@ -272,7 +287,7 @@ function Mark({
 }
 
 /** A thing with its place; pressing it shows the room on the plan. */
-function Row({ title, detail, show }: { title: string; detail?: string | null; show: () => void }) {
+function Row({ room, title, detail, show }: { room: string; title: string; detail?: string | null; show: () => void }) {
   const colors = useColors();
   return (
     <Pressable
@@ -288,6 +303,7 @@ function Row({ title, detail, show }: { title: string; detail?: string | null; s
         borderColor: colors.border,
       }}
     >
+      <KindSign kind={kindOf(room)} />
       <View style={{ flex: 1 }}>
         <Txt>{title}</Txt>
         {detail ? (
@@ -318,7 +334,15 @@ function RoomFacts({ map, layout, room }: { map: PhasmoMap; layout: MapLayout; r
       accessibilityLiveRegion="polite"
       style={{ gap: 8, padding: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.text }}
     >
-      <Txt bold>{room}</Txt>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <KindSign kind={kindOf(room)} size={36} />
+        <View style={{ flex: 1 }}>
+          <Txt bold>{room}</Txt>
+          <Txt size="caption" tone="muted">
+            {t(roomKinds[kindOf(room)].label)}
+          </Txt>
+        </View>
+      </View>
       {things.length === 0 && traits.length === 0 && (
         <Txt size="small" tone="muted">
           {t('Ph_Room_Nothing')}
@@ -326,7 +350,7 @@ function RoomFacts({ map, layout, room }: { map: PhasmoMap; layout: MapLayout; r
       )}
       {things.map(({ kind, title, detail }) => (
         <View key={`${title} ${detail}`} style={{ flexDirection: 'row', gap: 10 }}>
-          <Icon name={markKinds[kind].icon} size={18} color={color(kind)} />
+          <Sign solid icon={markKinds[kind].icon} size={24} color={color(kind)} />
           <View style={{ flex: 1 }}>
             <Txt size="small">{title}</Txt>
             {detail ? (

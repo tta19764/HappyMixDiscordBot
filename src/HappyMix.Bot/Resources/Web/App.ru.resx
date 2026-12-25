@@ -2756,6 +2756,35 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Найти карту по названию или комнате</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такой карты нет</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Отметьте улики — увидите, кто подходит</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Улики и привычки каждого</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Планы, укрытия и щитки</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Начните с улик: отметьте первую, которую найдёте.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Маленькие карты</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Мало комнат: призрака легко найти.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Средние карты</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>Больше комнат для поиска и длиннее переходы.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Большие карты</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>Больше 60 комнат: лучше идти командой.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>Такой размер в ограниченной версии</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Хороша для начала</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Маленькая и открыта с первых уровней.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>Что означают цвета</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Спальни и камеры</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Кухни и гостиные</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванные и туалеты</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабинеты и классы</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражи и кладовые</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридоры и лестницы</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>На улице</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>Дом</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Кафе</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Лагерь</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Маяк</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>Тюрьма</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>Школа</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Больница</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>Все карты</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Ограниченных версий: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Версия</value></data>
@@ -2780,7 +2809,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Этаж {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Подвал</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Домик, этаж {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные, а метка показывает комнату, а не точное место.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные. Мебель лишь показывает, что это за комната, а метка — в какой комнате вещь, а не точное место.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Комната</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Выберите комнату или нажмите её на плане</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>

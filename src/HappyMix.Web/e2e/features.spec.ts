@@ -191,8 +191,13 @@ test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
   await page.goto(`${app}/games/phasmophobia/maps`);
   const main = page.getByRole('main');
   await main.getByRole('searchbox').fill('morgue');
-  await expect(main.getByRole('heading', { level: 2 })).toHaveCount(1);
+  await expect(main.getByRole('heading', { level: 3 })).toHaveCount(1);
   await main.getByRole('searchbox').fill('');
+  // By size, with the maps to begin with and what the colors mean.
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Small maps', 'Medium maps', 'Large maps']);
+  await expect(main.getByText('Good first map')).toHaveCount(3);
+  await expect(main.getByRole('list', { name: 'What the colors mean' })).toContainText('Bathrooms');
+  expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Large' }).click();
   await expect(main.getByRole('heading', { name: 'Brownstone High School' })).toBeVisible();
   await main.getByRole('button', { name: 'All', exact: true }).click();
@@ -203,6 +208,8 @@ test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
   const garage = main.getByRole('region', { name: 'Garage' });
   await expect(garage).toContainText('The fuse box can be here');
   await expect(garage).toContainText('Monkey Paw');
+  await expect(garage).toContainText('Garages and storage');
+  await expect(plan.locator('[data-furniture="Garage"]')).toHaveCount(1);
   await main.getByRole('button', { name: /^Fuse box/ }).click();
   await expect(plan.locator('[data-mark="fuse"]')).toHaveCount(0);
   await main.getByRole('button', { name: 'Zoom in' }).click();

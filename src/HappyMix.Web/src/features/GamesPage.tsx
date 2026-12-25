@@ -13,7 +13,7 @@ import { LineupChannels } from './lineups/LineupChannels';
 import { Lineups } from './lineups/Lineups';
 import { Mastery } from './Mastery';
 import { MetaPosting } from './MetaPosting';
-import { Phasmophobia } from './Phasmophobia';
+import { Phasmophobia, PhasmoTabs } from './Phasmophobia';
 import { ServerStats } from './ServerStats';
 
 /** Every game with pages of its own, or one of them. */
@@ -104,14 +104,17 @@ function Game({
           </LinkButton>
         }
       />
-      <Tabs
-        label={game.name}
-        page={`games/${game.key}`}
-        open={open}
-        // The Maps tab of Phasmophobia leads back to all of them.
-        search={map && game.key === 'cs2' ? `?map=${map}` : ''}
-        items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
-      />
+      {game.key === 'phasmophobia' ? (
+        <PhasmoTabs tabs={tabs} open={open} />
+      ) : (
+        <Tabs
+          label={game.name}
+          page={`games/${game.key}`}
+          open={open}
+          search={map ? `?map=${map}` : ''}
+          items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
+        />
+      )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia tab={open} map={map} part={part} />
       ) : open === 'meta' ? (
