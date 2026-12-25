@@ -220,6 +220,7 @@ public sealed class ApiPermissionTests
         (HttpMethod.Post, "coins/penalties", new { userId = "1", amount = 5, reason = "Spam" }, true),
         (HttpMethod.Put, "clips/none/favorite", new { server = false, favorite = true }, false),
         (HttpMethod.Post, "clips/none/posts", new { channelId = "50" }, false),
+        (HttpMethod.Post, "games/dota2/combos/posts", new { channelId = "50", size = 2, rank = "all", sort = "strength", losing = false, count = 5 }, false),
         (HttpMethod.Delete, "clips/none", null, true),
         (HttpMethod.Post, "clips/scan", null, true),
         (HttpMethod.Post, "groups", new { name = "x", open = false }, false),

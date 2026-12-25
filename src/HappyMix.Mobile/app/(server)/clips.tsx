@@ -24,8 +24,9 @@ import {
   viewOf,
   views,
 } from '@/clips/choice';
+import { ChannelSheet } from '../../src/ChannelSheet';
 import { useChange } from '../../src/changes';
-import { Choice, Select } from '../../src/pickers';
+import { Select } from '../../src/pickers';
 import { visit } from '../../src/pictures';
 import { useServer, useText } from '../../src/server';
 import type { TextKey } from '../../src/text';
@@ -37,7 +38,6 @@ import {
   Confirm,
   Empty,
   Icon,
-  Input,
   Loaded,
   Menu,
   PersonRow,
@@ -374,41 +374,16 @@ function ClipMenu({ clip, gone }: { clip: ClipItem; gone?: () => void }) {
 /** Shares a clip in a Discord channel where both the member and HappyMix may write. */
 function PostSheet({ clip, close }: { clip: ClipItem; close: () => void }) {
   const t = useText();
-  const { server, queries } = useServer();
-  const channels = useQuery(queries.clipChannels);
-  const [channel, setChannel] = useState<string>();
-  const [text, setText] = useState('');
-  const chosen = channels.data?.find(({ id }) => id === channel);
-  const search = text.trim().toLocaleLowerCase();
-  const post = useChange<string>({
-    parts: [],
-    send: (channelId) =>
-      postClip({ path: { guildId: server.id, clipId: clip.id }, body: { channelId }, throwOnError: true }),
-    done: () => t('Clp_Posted', `#${chosen?.name}`),
-    after: close,
-  });
+  const { server } = useServer();
   return (
-    <Sheet open close={close} title={t('Clp_Post')}>
-      <Txt size="small" tone="muted">
-        {t('Clp_PostLead')}
-      </Txt>
-      <Loaded query={channels}>
-        {(list) => (
-          <>
-            {list.length === 0 && <Empty title={t('Clp_NoChannels')} />}
-            {list.length > 8 && <Input label={t('Clp_FindChannel')} value={text} onChangeText={setText} />}
-            {list
-              .filter(({ name }) => name.toLocaleLowerCase().includes(search))
-              .map(({ id, name }) => (
-                <Choice key={id} label={`# ${name}`} selected={id === channel} onPress={() => setChannel(id)} />
-              ))}
-          </>
-        )}
-      </Loaded>
-      <Button kind="primary" busy={post.isPending} disabled={!chosen} onPress={() => chosen && post.mutate(chosen.id)}>
-        {chosen ? t('Clp_PostIn', `#${chosen.name}`) : t('Clp_PickChannel')}
-      </Button>
-    </Sheet>
+    <ChannelSheet
+      title={t('Clp_Post')}
+      lead={t('Clp_PostLead')}
+      send={(channelId) =>
+        postClip({ path: { guildId: server.id, clipId: clip.id }, body: { channelId }, throwOnError: true })
+      }
+      close={close}
+    />
   );
 }
 

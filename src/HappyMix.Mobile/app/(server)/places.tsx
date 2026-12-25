@@ -3,11 +3,20 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import type { PlaceCard } from '@/api/generated';
-import { everyPlace, type PlaceChoice, placeKinds, placesFor, prices } from '@/places/rules';
+import {
+  everyPlace,
+  groupText,
+  kindText,
+  type PlaceChoice,
+  placesFor,
+  priceSigns,
+  prices,
+  usedGroups,
+} from '@/places/rules';
 import { noon } from '../../src/format';
 import { Select } from '../../src/pickers';
 import { PlaceMap } from '../../src/places/PlaceMap';
-import { kindText, priceText, Stars } from '../../src/places/parts';
+import { Price, Stars } from '../../src/places/parts';
 import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Empty, Input, Loaded, Rows, Screen, Txt } from '../../src/ui';
 
@@ -59,7 +68,14 @@ function Found({ places }: { places: PlaceCard[] }) {
               value={choice.kind}
               options={[
                 { value: '' as const, label: t('Places_AllKinds') },
-                ...placeKinds.map((kind) => ({ value: kind, label: t(kindText(kind)) })),
+                ...usedGroups(places).flatMap(({ group, kinds }) => {
+                  const name = t(groupText(group));
+                  const all = { value: `all-${group}` as const, label: t('Places_AllOf', name), group: name };
+                  return [
+                    ...(kinds.length > 1 ? [all] : []),
+                    ...kinds.map((kind) => ({ value: kind, label: t(kindText(kind)), group: name })),
+                  ];
+                }),
               ]}
               onChange={(kind) => set({ kind })}
             />
@@ -68,7 +84,7 @@ function Found({ places }: { places: PlaceCard[] }) {
               value={choice.price}
               options={[
                 { value: '' as const, label: t('Places_AllPrices') },
-                ...prices.map((price) => ({ value: `${price}` as const, label: t(priceText(price)) })),
+                ...prices.map((price) => ({ value: `${price}` as const, label: priceSigns(price) })),
               ]}
               onChange={(price) => set({ price })}
             />
@@ -91,7 +107,9 @@ function Found({ places }: { places: PlaceCard[] }) {
             <Pressable key={place.id} accessibilityRole="link" onPress={() => open(place.id)} style={{ gap: 2 }}>
               <Txt bold>{place.name}</Txt>
               <Txt size="small" tone="muted">
-                {[t(kindText(place.kind)), place.price && t(priceText(place.price))].filter(Boolean).join(' · ')}
+                {t(kindText(place.kind))}
+                {place.price ? ' · ' : ''}
+                {place.price ? <Price price={place.price} /> : null}
               </Txt>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 10 }}>
                 {place.stars !== null && <Stars stars={place.stars} />}

@@ -46,9 +46,26 @@ public sealed partial class PreviewOutbox
             : "#" + ((string?)PreviewWorld.Channels().FirstOrDefault(item => (string?)item?["id"] == PreviewWorld.Id(channelId))?["name"] ?? channelId.ToString(System.Globalization.CultureInfo.InvariantCulture));
         var embeds = (body?["embeds"] as JsonArray ?? []).OfType<JsonObject>()
             .Select(embed => ((string?)embed["title"], (string?)embed["description"])).ToArray();
-        _messages.Enqueue(new Message(id, channelId, where, (string?)body?["content"], embeds, DateTimeOffset.UtcNow, edited));
+        _messages.Enqueue(new Message(id, channelId, where, Text(body), embeds, DateTimeOffset.UtcNow, edited));
         while (_messages.Count > 200)
             _messages.TryDequeue(out _);
+    }
+
+    /// <summary>The text of a message; one made of components has it in those.</summary>
+    private static string? Text(JsonObject? body)
+    {
+        var texts = new List<string>();
+        void Read(JsonNode? components)
+        {
+            foreach (var part in (components as JsonArray ?? []).OfType<JsonObject>())
+            {
+                if ((int?)part["type"] == 10 && (string?)part["content"] is { } text)
+                    texts.Add(text);
+                Read(part["components"]);
+            }
+        }
+        Read(body?["components"]);
+        return (string?)body?["content"] is { Length: > 0 } content || texts.Count == 0 ? (string?)body?["content"] : string.Join('\n', texts);
     }
 
     private static JsonObject Reply(ulong id, ulong channelId, JsonObject? body)

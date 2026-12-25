@@ -91,7 +91,13 @@ test('a GIF moves behind the whole profile, and an administrator can take it awa
     await sheet.getByLabel('Choose a picture: Background').setInputFiles('e2e/moving.gif');
     const mover = sheet.getByRole('img', { name: /^Drag the picture/ });
     await mover.focus();
-    await page.keyboard.press('ArrowUp');
+    // It moves only once the picture has loaded, which nothing on the page tells.
+    const picture = mover.locator('img');
+    const middle = await picture.getAttribute('style');
+    await expect(async () => {
+      await page.keyboard.press('ArrowUp');
+      expect(await picture.getAttribute('style')).not.toBe(middle);
+    }).toPass();
     await sheet.getByRole('slider', { name: 'Zoom' }).fill('150');
     await sheet.getByRole('button', { name: 'Behind everything' }).click();
     const [first, second] = [

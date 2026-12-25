@@ -1,15 +1,31 @@
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
+import type { PlaceKind } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
-import { type Box, dragged, type MapView, marksOf, onMap, type Point, pointAt, tilesOf, viewOf, zoomed } from './map';
-import { digitsOf } from './rules';
+import {
+  type Box,
+  dragged,
+  labelRoom,
+  labelWidth,
+  type MapView,
+  marksOf,
+  namedMarks,
+  onMap,
+  type Point,
+  pointAt,
+  tilesOf,
+  viewOf,
+  zoomed,
+} from './map';
+import { digitsOf, kindText } from './rules';
 
 interface MapPlace extends Point {
   id: string;
   name: string;
+  kind: PlaceKind;
   stars: number | null;
 }
 
@@ -128,6 +144,8 @@ export function PlaceMap({
     '=': () => zoomed(view, view.zoom + 1, box),
     '-': () => zoomed(view, view.zoom - 1, box),
   };
+  const marks = box.width > 0 ? marksOf(places, view, box) : [];
+  const named = namedMarks(marks, ({ name, kind }) => labelWidth(name, t(kindText(kind))), shown);
   const mark = picked && onMap(picked, view, box);
   const pin =
     'absolute z-10 inline-flex min-h-8 -translate-x-1/2 -translate-y-full items-center gap-1 rounded-full border-2 px-2.5 text-small font-semibold whitespace-nowrap shadow-float hover:z-20 focus-visible:z-20';
@@ -169,39 +187,50 @@ export function PlaceMap({
             />
           ))}
       </div>
-      {box.width > 0 &&
-        marksOf(places, view, box).map(({ x, y, places: here }) => {
-          const [first] = here;
-          if (!first) return null;
-          const open = here.some(({ id }) => id === shown);
-          const single = here.length === 1;
-          return (
-            <button
-              key={here.map(({ id }) => id).join()}
-              type="button"
-              disabled={!onOpen}
-              title={single ? first.name : here.map(({ name }) => name).join(', ')}
-              aria-label={single ? first.name : t('Places_Several', here.length)}
-              onClick={() => {
-                // Several at the very same spot never come apart, so the first one opens.
-                if (single || view.zoom >= 17.5) onOpen?.(first.id);
-                else change(viewOf(here, box, 18));
-              }}
-              style={{ left: x, top: y }}
-              className={cn(
-                pin,
-                open ? 'border-white bg-text text-bg' : 'border-white bg-brand text-brand-ink',
-                !single && 'min-w-9 justify-center',
-              )}
-            >
-              {single
-                ? first.stars === null
-                  ? '★'
-                  : `★ ${format.number(first.stars, digitsOf(first.stars))}`
-                : here.length}
-            </button>
-          );
-        })}
+      {marks.map(({ x, y, places: here }) => {
+        const [first] = here;
+        if (!first) return null;
+        const open = here.some(({ id }) => id === shown);
+        const single = here.length === 1;
+        const about = `${first.name}, ${t(kindText(first.kind))}`;
+        return (
+          <button
+            key={here.map(({ id }) => id).join()}
+            type="button"
+            disabled={!onOpen}
+            title={single ? about : here.map(({ name }) => name).join(', ')}
+            aria-label={single ? about : t('Places_Several', here.length)}
+            onClick={() => {
+              // Several at the very same spot never come apart, so the first one opens.
+              if (single || view.zoom >= 17.5) onOpen?.(first.id);
+              else change(viewOf(here, box, 18));
+            }}
+            style={{ left: x, top: y }}
+            className={cn(
+              pin,
+              open ? 'border-white bg-text text-bg' : 'border-white bg-brand text-brand-ink',
+              !single && 'min-w-9 justify-center',
+            )}
+          >
+            {single
+              ? first.stars === null
+                ? '★'
+                : `★ ${format.number(first.stars, digitsOf(first.stars))}`
+              : here.length}
+            {single && named.has(first.id) && (
+              <span
+                style={{ maxWidth: labelRoom.most }}
+                className="absolute top-full left-1/2 mt-1 w-max -translate-x-1/2 rounded-sm bg-surface/90 px-1.5 py-0.5 text-center leading-tight text-text shadow-float"
+              >
+                <span className="block truncate text-caption font-semibold">{first.name}</span>
+                <span className="block truncate text-[0.6875rem] font-normal text-text-muted">
+                  {t(kindText(first.kind))}
+                </span>
+              </span>
+            )}
+          </button>
+        );
+      })}
       {mark && (
         <span
           className="pointer-events-none absolute z-20 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-danger shadow-float"

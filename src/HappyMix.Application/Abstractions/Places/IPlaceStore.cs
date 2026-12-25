@@ -1,10 +1,21 @@
 namespace HappyMix.Application.Abstractions.Places;
 
-public enum PlaceKind { Cafe, Restaurant, Bar, Fun, Culture, Nature, City, Shop, Stay, Other }
+public enum PlaceKind
+{
+    Cafe, Bakery, Restaurant, Steakhouse, Pizza, Burger, Sushi, FastFood,
+    Bar, Pub, Beer, Cocktail, Wine, Hookah, NightClub,
+    Fun, Cinema, Bowling, Karaoke, GameClub, QuestRoom, Amusement, Sport,
+    Culture, Museum, Theatre, Concert,
+    Nature, Park, Beach, Viewpoint, Camping,
+    City, Landmark, Stay, Hotel, Apartment,
+    Shop, Mall, Market,
+    Other
+}
 
 /// <summary>A place on the server's map; everyone on the server sees it.</summary>
-/// <param name="Price">From 1 (cheap) to 3 (expensive); null when nobody said.</param>
-public sealed record Place(Guid Id, ulong GuildId, ulong AddedBy, string Name, PlaceKind Kind, int? Price, double Latitude, double Longitude);
+/// <param name="Price">From 1 (cheap) to 4 (very expensive), as Google Maps' dollar signs; null when nobody said.</param>
+/// <param name="Link">The Google Maps link it was found by, which opens the place itself and not only its point.</param>
+public sealed record Place(Guid Id, ulong GuildId, ulong AddedBy, string Name, PlaceKind Kind, int? Price, double Latitude, double Longitude, string? Link = null);
 
 /// <summary>One time a member was at a place, with what they thought of it.</summary>
 /// <param name="With">Members they said were there too, without those who removed themselves.</param>
@@ -35,7 +46,8 @@ public interface IPlaceStore
 
 /// <summary>Something found for a link or a text.</summary>
 /// <param name="Address">Where it is, in words; null when only the point is known.</param>
-public sealed record FoundPlace(string? Name, string? Address, double Latitude, double Longitude);
+/// <param name="Link">The Google Maps link it was found by.</param>
+public sealed record FoundPlace(string? Name, string? Address, double Latitude, double Longitude, string? Link = null);
 
 /// <summary>Finds places on the map by a Google Maps link, coordinates, a name or an address.</summary>
 public interface IPlaceFinder

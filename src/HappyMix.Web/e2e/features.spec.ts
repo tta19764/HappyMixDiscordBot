@@ -46,7 +46,7 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   await expect(combos.first()).toContainText('games together');
   await page.getByRole('combobox', { name: 'With these heroes' }).selectOption({ label: 'Faceless Void' });
   await expect(combos.first()).toContainText('Invoker');
-  await expect(combos.first()).toContainText('Lane: won');
+  await expect(combos.first()).toContainText(/% won, \d+% even, \d+% lost/);
   // Only those that win at least half of their games, until the others are asked for.
   const rates = async () => {
     const all = await combos.locator('b').allTextContents();
@@ -58,7 +58,23 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'Also show combos that win less than half' }).uncheck();
   expect(await fits(page)).toBe(true);
   await page.getByRole('button', { name: 'Remove Faceless Void' }).click();
+  // Pairs with few games are left out, and how many are needed can be chosen.
+  const games = async () =>
+    (await combos.allTextContents()).map((text) =>
+      Number(text.match(/([\d,]+) games together/)?.[1]?.replace(',', '')),
+    );
+  await expect.poll(async () => Math.min(...(await games()))).toBeGreaterThanOrEqual(1000);
+  await page.getByRole('combobox', { name: 'At least this many games together' }).selectOption('5000');
+  await expect.poll(async () => Math.min(...(await games()))).toBeGreaterThanOrEqual(5000);
+  await page.getByRole('combobox', { name: 'At least this many games together' }).selectOption('');
 
+  await page.getByRole('button', { name: 'Most games' }).click();
+  await expect
+    .poll(async () => {
+      const all = await games();
+      return all.length > 1 && all.every((count, index) => index === 0 || count <= (all[index - 1] ?? 0));
+    })
+    .toBe(true);
   await page.getByRole('button', { name: 'Hard lane 3 + 4' }).click();
   await expect(combos.first()).toContainText('3 · Offlane');
   await expect(combos.first()).toContainText('4 · Soft support');
@@ -72,6 +88,28 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   await expect(combos.first().getByRole('listitem')).toHaveCount(5);
   expect(await fits(page)).toBe(true);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/combos-${test.info().project.name}.png` });
+});
+
+test('hero combos are posted in a channel', async ({ page }, info) => {
+  // Someone else on each browser size: a member can post once in 15 seconds.
+  await signIn(page, info.project.name === 'phone' ? 'anna' : 'oleh');
+  await page.goto(`${app}/games/dota-2/combos`);
+  await page.getByRole('button', { name: 'Post in Discord' }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('button', { name: 'Pick a channel' })).toBeDisabled();
+  await sheet.getByRole('button', { name: '3', exact: true }).click();
+  await sheet.getByRole('listitem').first().getByRole('button').click();
+  await sheet.getByRole('button', { name: /^Post in #/ }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByText(/^Posted in #/)).toBeVisible();
+  // One combo at once after that is refused with a reason.
+  await page.getByRole('button', { name: 'Post this combo in Discord' }).first().click();
+  await sheet.getByRole('listitem').first().getByRole('button').click();
+  await sheet.getByRole('button', { name: /^Post in #/ }).click();
+  await expect(page.getByText('You have just posted', { exact: false })).toBeVisible();
+  await page.goto('/preview');
+  // In the community's language, with the heroes' and positions' icons.
+  await expect(page.locator('body')).toContainText(/Dota 2 · найкращі комбінації героїв[\s\S]*### 1\. <:d2h\d+:\d+> /);
 });
 
 test('evidence leaves the ghosts that fit', async ({ page }) => {

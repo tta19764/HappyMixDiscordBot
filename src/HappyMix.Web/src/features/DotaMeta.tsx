@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Fold, Note } from '@/admin/parts';
 import type { DotaMetaPage, MetaHeroRow, MetaPatch, MetaRank, MetaSort } from '@/api/generated';
+import { Icon } from '@/components/Icon';
 import { Bar, Card } from '@/components/ui';
 import { Pick } from '@/groups/MatchRow';
 import { Block } from '@/groups/parts';
@@ -10,7 +11,17 @@ import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { lanes, metaOrders, metaPatches, metaPositions, metaRanks, metaSorts, pickRates } from './names';
+import {
+  laneIcons,
+  lanes,
+  metaOrders,
+  metaPatches,
+  metaPositions,
+  metaRanks,
+  metaSorts,
+  pickRates,
+  positionIcons,
+} from './names';
 
 const keysOf = <Key extends string>(record: Record<Key, TextKey>) => Object.keys(record) as Key[];
 
@@ -36,7 +47,18 @@ export function DotaMeta() {
                 <Segments
                   label={t('Meta_Role')}
                   value={String(filter.position ?? meta.position)}
-                  options={metaPositions.map((label, value) => ({ value: String(value), label: t(label) }))}
+                  options={metaPositions.map((label, value) => {
+                    const icon = positionIcons[value];
+                    return {
+                      value: String(value),
+                      label: (
+                        <>
+                          {icon && <Icon name={icon} className="size-4.5" />}
+                          {t(label)}
+                        </>
+                      ),
+                    };
+                  })}
                   onChange={(value) => setFilter({ ...filter, position: Number(value) })}
                 />
               </div>
@@ -233,7 +255,7 @@ function Lanes({ meta }: { meta: DotaMetaPage }) {
     <>
       <div className="grid items-start gap-4 lg:grid-cols-3">
         {meta.lanes.map(({ lane, heroes }) => (
-          <Block key={lane} title={t(lanes[lane])}>
+          <Block key={lane} title={t(lanes[lane])} aside={<Icon name={laneIcons[lane]} className="text-text-subtle" />}>
             <ol className="space-y-3">
               {heroes.slice(0, 10).map((hero) => (
                 <li key={hero.id} className="flex items-center gap-3 text-small">

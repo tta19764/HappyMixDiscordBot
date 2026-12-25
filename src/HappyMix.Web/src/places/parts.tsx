@@ -1,13 +1,31 @@
 import type { PlaceInput, PlaceKind, VisitInput } from '@/api/generated';
-import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { PeoplePicker } from '@/plan/PeoplePicker';
 import { Field, inputClass, More } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { digitsOf, mostName, mostReview, mostWith, placeKinds, prices, starsText } from './rules';
+import {
+  digitsOf,
+  groupText,
+  kindText,
+  mostName,
+  mostReview,
+  mostWith,
+  placeGroups,
+  priceSigns,
+  prices,
+  starsText,
+} from './rules';
 
-export const kindText = (kind: PlaceKind) => `Places_Kind_${kind}` as TextKey;
-export const priceText = (price: number) => `Places_Price_${price}` as TextKey;
+/** "$$" with the signs up to four faint after it. */
+export function Price({ price }: { price: number }) {
+  const t = useText();
+  return (
+    <span role="img" aria-label={t('Places_PriceOf', price)} className="tabular-nums">
+      {priceSigns(price)}
+      <span className="opacity-35">{priceSigns(prices.length - price)}</span>
+    </span>
+  );
+}
 
 export function Stars({ stars }: { stars: number }) {
   const t = useText();
@@ -46,10 +64,14 @@ export function PlaceFields({
             onChange={(event) => onChange({ ...value, kind: event.target.value as PlaceKind })}
             className={inputClass}
           >
-            {placeKinds.map((kind) => (
-              <option key={kind} value={kind}>
-                {t(kindText(kind))}
-              </option>
+            {placeGroups.map(({ group, kinds }) => (
+              <optgroup key={group} label={t(groupText(group))}>
+                {kinds.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {t(kindText(kind))}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </Field>
@@ -62,7 +84,7 @@ export function PlaceFields({
             <option value="">{t('Places_NoPrice')}</option>
             {prices.map((price) => (
               <option key={price} value={price}>
-                {t(priceText(price))}
+                {priceSigns(price)}
               </option>
             ))}
           </select>

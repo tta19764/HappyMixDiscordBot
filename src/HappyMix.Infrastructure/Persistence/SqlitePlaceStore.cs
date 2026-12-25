@@ -10,14 +10,14 @@ internal sealed class SqlitePlaceStore(IDbContextFactory<HappyMixDbContext> fact
     public async Task<IReadOnlyList<Place>> PlacesAsync(ulong guildId, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        return (await db.Database.SqlQuery<PlaceRow>($"SELECT Id, AddedBy, Name, Kind, Price, Latitude, Longitude FROM Places WHERE GuildId = {Id(guildId)} ORDER BY Name")
+        return (await db.Database.SqlQuery<PlaceRow>($"SELECT Id, AddedBy, Name, Kind, Price, Latitude, Longitude, Link FROM Places WHERE GuildId = {Id(guildId)} ORDER BY Name")
             .ToListAsync(cancellationToken)).Select(row => Read(guildId, row)).ToArray();
     }
 
     public async Task<Place?> FindPlaceAsync(ulong guildId, Guid id, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        var rows = await db.Database.SqlQuery<PlaceRow>($"SELECT Id, AddedBy, Name, Kind, Price, Latitude, Longitude FROM Places WHERE GuildId = {Id(guildId)} AND Id = {id.ToString()}")
+        var rows = await db.Database.SqlQuery<PlaceRow>($"SELECT Id, AddedBy, Name, Kind, Price, Latitude, Longitude, Link FROM Places WHERE GuildId = {Id(guildId)} AND Id = {id.ToString()}")
             .ToListAsync(cancellationToken);
         return rows is [var row, ..] ? Read(guildId, row) : null;
     }
@@ -26,9 +26,10 @@ internal sealed class SqlitePlaceStore(IDbContextFactory<HappyMixDbContext> fact
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
-            INSERT INTO Places (Id, GuildId, AddedBy, Name, Kind, Price, Latitude, Longitude)
-            VALUES ({place.Id.ToString()}, {Id(place.GuildId)}, {Id(place.AddedBy)}, {place.Name}, {place.Kind.ToString()}, {place.Price}, {place.Latitude}, {place.Longitude})
-            ON CONFLICT (Id) DO UPDATE SET Name = excluded.Name, Kind = excluded.Kind, Price = excluded.Price, Latitude = excluded.Latitude, Longitude = excluded.Longitude
+            INSERT INTO Places (Id, GuildId, AddedBy, Name, Kind, Price, Latitude, Longitude, Link)
+            VALUES ({place.Id.ToString()}, {Id(place.GuildId)}, {Id(place.AddedBy)}, {place.Name}, {place.Kind.ToString()}, {place.Price}, {place.Latitude}, {place.Longitude}, {place.Link})
+            ON CONFLICT (Id) DO UPDATE SET Name = excluded.Name, Kind = excluded.Kind, Price = excluded.Price, Latitude = excluded.Latitude, Longitude = excluded.Longitude,
+                Link = excluded.Link
             """, cancellationToken);
     }
 
@@ -97,13 +98,13 @@ internal sealed class SqlitePlaceStore(IDbContextFactory<HappyMixDbContext> fact
 
     private static Place Read(ulong guildId, PlaceRow row) =>
         new(Guid.Parse(row.Id), guildId, Number(row.AddedBy), row.Name, Enum.TryParse<PlaceKind>(row.Kind, out var kind) ? kind : PlaceKind.Other,
-            (int?)row.Price, row.Latitude, row.Longitude);
+            (int?)row.Price, row.Latitude, row.Longitude, row.Link);
 
     private static string Id(ulong value) => value.ToString(CultureInfo.InvariantCulture);
     private static ulong Number(string value) => ulong.Parse(value, CultureInfo.InvariantCulture);
     private static string Day(DateOnly value) => value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-    private sealed record PlaceRow(string Id, string AddedBy, string Name, string Kind, long? Price, double Latitude, double Longitude);
+    private sealed record PlaceRow(string Id, string AddedBy, string Name, string Kind, long? Price, double Latitude, double Longitude, string? Link);
     private sealed record VisitRow(string Id, string PlaceId, string UserId, string Day, long Stars, string? Text);
     private sealed record CompanionRow(string VisitId, string UserId);
 }

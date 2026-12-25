@@ -393,6 +393,18 @@ export type ComboMember = {
     position: number;
 };
 
+export type ComboPostInput = {
+    channelId: string;
+    size: number;
+    roles: null | Array<number>;
+    heroes: null | Array<number>;
+    rank: MetaRank;
+    sort: ComboSort;
+    losing: boolean;
+    games: null | number;
+    count: number;
+};
+
 export type ComboRow = {
     heroes: Array<ComboMember>;
     winRate: number;
@@ -401,7 +413,7 @@ export type ComboRow = {
     lane: null | ComboLane;
 };
 
-export type ComboSort = 'strength' | 'synergy' | 'lane';
+export type ComboSort = 'strength' | 'synergy' | 'lane' | 'winRate' | 'games';
 
 export type CommandGroup = {
     name: string;
@@ -625,6 +637,7 @@ export type FoundPlace = {
     address: null | string;
     latitude: number;
     longitude: number;
+    link?: null | string;
 };
 
 export type GameDataCheck = {
@@ -1003,6 +1016,7 @@ export type HeroCombosPage = {
     matches: number;
     heroes: Array<ComboHeroChoice>;
     combos: Array<ComboRow>;
+    leastGames: number;
     failed: boolean;
     reason: null | string;
 };
@@ -2568,6 +2582,7 @@ export type PlaceCard = {
     longitude: number;
     addedBy: string;
     stars: null | number;
+    link: null | string;
     visits: Array<VisitCard>;
     canChange: boolean;
     canRemove: boolean;
@@ -2579,9 +2594,10 @@ export type PlaceInput = {
     price: null | number;
     latitude: number;
     longitude: number;
+    link?: null | string;
 };
 
-export type PlaceKind = 'cafe' | 'restaurant' | 'bar' | 'fun' | 'culture' | 'nature' | 'city' | 'shop' | 'stay' | 'other';
+export type PlaceKind = 'cafe' | 'bakery' | 'restaurant' | 'steakhouse' | 'pizza' | 'burger' | 'sushi' | 'fastFood' | 'bar' | 'pub' | 'beer' | 'cocktail' | 'wine' | 'hookah' | 'nightClub' | 'fun' | 'cinema' | 'bowling' | 'karaoke' | 'gameClub' | 'questRoom' | 'amusement' | 'sport' | 'culture' | 'museum' | 'theatre' | 'concert' | 'nature' | 'park' | 'beach' | 'viewpoint' | 'camping' | 'city' | 'landmark' | 'stay' | 'hotel' | 'apartment' | 'shop' | 'mall' | 'market' | 'other';
 
 export type PlaceSearch = {
     text: string;
@@ -7354,6 +7370,7 @@ export type GetHeroCombosData = {
         rank?: MetaRank;
         sort?: ComboSort;
         losing?: boolean;
+        games?: number;
     };
     url: '/api/v1/servers/{guildId}/games/dota2/combos';
 };
@@ -7383,6 +7400,43 @@ export type GetHeroCombosResponses = {
 };
 
 export type GetHeroCombosResponse = GetHeroCombosResponses[keyof GetHeroCombosResponses];
+
+export type PostHeroCombosData = {
+    body: ComboPostInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/dota2/combos/posts';
+};
+
+export type PostHeroCombosErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostHeroCombosError = PostHeroCombosErrors[keyof PostHeroCombosErrors];
+
+export type PostHeroCombosResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
 
 export type GetHomeLayoutData = {
     body?: never;

@@ -1,12 +1,24 @@
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
-import { type IconName, type Shape, shapes } from './icons';
+import { type IconName, isRole, type Shape, shapes } from './icons';
+
+const roles = import.meta.glob<string>('../assets/roles/*.png', { eager: true, query: '?url', import: 'default' });
 
 /**
  * An icon that moves once when the item around it (an element with the class "icon-host") is hovered or focused. The
  * text next to it says what it is, so screen readers skip it.
  */
 export function Icon({ name, className }: { name: IconName; className?: string }) {
+  if (isRole(name)) {
+    const mask = `url("${roles[`../assets/roles/${name}.png`]}") center / contain no-repeat`;
+    return (
+      <span
+        aria-hidden="true"
+        className={cn('inline-block size-5 shrink-0 bg-current', className)}
+        style={{ mask, WebkitMask: mask }}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 24 24"

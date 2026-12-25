@@ -2,13 +2,24 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { DotaMetaPage, MetaHeroRow, MetaPatch, MetaRank, MetaSort } from '@/api/generated';
-import { lanes, metaOrders, metaPatches, metaPositions, metaRanks, metaSorts, pickRates } from '@/features/names';
+import {
+  laneIcons,
+  lanes,
+  metaOrders,
+  metaPatches,
+  metaPositions,
+  metaRanks,
+  metaSorts,
+  pickRates,
+  positionIcons,
+} from '@/features/names';
 import type { TextKey } from '@/lib/textKey';
 import { Pick } from '../games/Stats';
 import { Select } from '../pickers';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
-import { Bar, Button, Empty, Input, Loaded, Rows, Section, Segments, Txt } from '../ui';
+import { useColors } from '../theme';
+import { Bar, Button, Empty, Icon, Input, Loaded, Rows, Section, Segments, Txt } from '../ui';
 import { Fold, Warning } from './parts';
 
 const keysOf = <Key extends string>(record: Record<Key, TextKey>) => Object.keys(record) as Key[];
@@ -37,7 +48,11 @@ export function DotaMeta() {
             <>
               <Segments
                 value={String(filter.position ?? meta.position)}
-                options={metaPositions.map((label, value) => ({ value: String(value), label: t(label) }))}
+                options={metaPositions.map((label, value) => ({
+                  value: String(value),
+                  label: t(label),
+                  icon: positionIcons[value],
+                }))}
                 onChange={(value) => setFilter({ ...filter, position: Number(value) })}
               />
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -170,11 +185,12 @@ const Builds = ({ hero }: { hero: MetaHeroRow }) => (
 function Lanes({ meta }: { meta: DotaMetaPage }) {
   const t = useText();
   const { format } = useServer();
+  const colors = useColors();
   if (meta.lanes.length === 0) return <Empty title={t('Gf_MetaNone')} body={t('Gf_MetaNoneBody')} />;
   return (
     <>
       {meta.lanes.map(({ lane, heroes }) => (
-        <Section key={lane} title={t(lanes[lane])}>
+        <Section key={lane} title={t(lanes[lane])} aside={<Icon name={laneIcons[lane]} color={colors.subtle} />}>
           {heroes.slice(0, 10).map((hero) => (
             <View key={hero.id} style={{ gap: 8 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>

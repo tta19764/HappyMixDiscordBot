@@ -57,13 +57,16 @@ export function EditPlace({
   );
   const [point, setPoint] = useState<Point | undefined>(place);
   const [look, setLook] = useState<Point | undefined>(place);
+  // Only while the spot is the one the link leads to.
+  const [link, setLink] = useState(place?.link ?? null);
   const [visit, setVisit] = useState(() => newVisit(format.dateOf(new Date())));
   const [text, setText] = useState('');
   const [found, setFound] = useState<FoundPlace[]>();
   const [filled, setFilled] = useState('');
   const twin = !place && point && alreadyThere(places, point);
 
-  const take = (next: Point, name = '') => {
+  const take = (next: Point, name = '', from: string | null = null) => {
+    setLink(from);
     setPoint({ latitude: next.latitude, longitude: next.longitude });
     setLook({ latitude: next.latitude, longitude: next.longitude });
     setFound(undefined);
@@ -77,7 +80,7 @@ export function EditPlace({
       (await findPlaces({ path: { guildId: server.id }, body: { text }, throwOnError: true })).data,
     onSuccess: (list) => {
       const [only] = list;
-      if (only && list.length === 1) take(only, nameFound(only));
+      if (only && list.length === 1) take(only, nameFound(only), only.link);
       else setFound(list);
     },
     onError: (error) => void toast.error(error.message || t('Error_Save')),
@@ -99,7 +102,7 @@ export function EditPlace({
   const save = useChange<Point>({
     refresh: placeParts,
     send: async (at) => {
-      const body = { ...about, latitude: at.latitude, longitude: at.longitude };
+      const body = { ...about, latitude: at.latitude, longitude: at.longitude, link };
       if (place) await savePlace({ path: { guildId: server.id, id: place.id }, body, throwOnError: true });
       else {
         const { data } = await addPlace({
@@ -152,7 +155,7 @@ export function EditPlace({
           <ul className="space-y-2">
             {found.map((one) => (
               <li key={`${one.latitude} ${one.longitude} ${one.address}`}>
-                <Choice onClick={() => take(one, nameFound(one))}>
+                <Choice onClick={() => take(one, nameFound(one), one.link)}>
                   <span className="min-w-0 text-left">
                     <span className="block font-medium wrap-anywhere">{nameFound(one)}</span>
                     <span className="block text-caption text-text-subtle wrap-anywhere">{one.address}</span>
@@ -188,9 +191,18 @@ export function EditPlace({
             places={places.filter(({ id }) => id !== place?.id)}
             look={look}
             picked={point}
-            onPick={setPoint}
+            onPick={(at) => {
+              setPoint(at);
+              setLink(null);
+            }}
             className="h-64"
           />
+          {link && (
+            <p role="status" className="mt-1.5 flex items-start gap-1.5 text-small text-mint">
+              <Icon name="check" />
+              {t('Places_LinkKept')}
+            </p>
+          )}
         </div>
         {twin && onThere && (
           <div role="status" className="space-y-2 rounded-control bg-warn-tint p-3 text-small">

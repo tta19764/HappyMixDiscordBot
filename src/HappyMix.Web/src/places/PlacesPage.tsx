@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { PageHead } from '@/admin/parts';
-import type { PlaceCard, PlaceKind } from '@/api/generated';
+import type { PlaceCard } from '@/api/generated';
 import { Icon } from '@/components/Icon';
 import { Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -13,8 +13,8 @@ import { useServer } from '@/shell/ServerContext';
 import { EditPlace, EditVisit } from './EditPlace';
 import { PlaceMap } from './PlaceMap';
 import { PlaceSheet } from './PlaceSheet';
-import { kindText, priceText, Stars } from './parts';
-import { everyPlace, type PlaceChoice, placeKinds, placesFor, prices } from './rules';
+import { Price, Stars } from './parts';
+import { everyPlace, groupText, kindText, type PlaceChoice, placesFor, priceSigns, prices, usedGroups } from './rules';
 
 /** Where the members have been, on a map, with their reviews. */
 export function PlacesPage({ open }: { open?: string }) {
@@ -85,14 +85,19 @@ function Places({ places, open, show }: { places: PlaceCard[]; open?: string; sh
           <select
             aria-label={t('Places_Kind')}
             value={choice.kind}
-            onChange={(event) => set({ kind: event.target.value as PlaceKind | '' })}
+            onChange={(event) => set({ kind: event.target.value as PlaceChoice['kind'] })}
             className={inputClass}
           >
             <option value="">{t('Places_AllKinds')}</option>
-            {placeKinds.map((kind) => (
-              <option key={kind} value={kind}>
-                {t(kindText(kind))}
-              </option>
+            {usedGroups(places).map(({ group, kinds }) => (
+              <optgroup key={group} label={t(groupText(group))}>
+                {kinds.length > 1 && <option value={`all-${group}`}>{t('Places_AllOf', t(groupText(group)))}</option>}
+                {kinds.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {t(kindText(kind))}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <select
@@ -104,7 +109,7 @@ function Places({ places, open, show }: { places: PlaceCard[]; open?: string; sh
             <option value="">{t('Places_AllPrices')}</option>
             {prices.map((price) => (
               <option key={price} value={price}>
-                {t(priceText(price))}
+                {priceSigns(price)}
               </option>
             ))}
           </select>
@@ -150,7 +155,13 @@ function Places({ places, open, show }: { places: PlaceCard[]; open?: string; sh
                   >
                     <span className="block font-medium wrap-anywhere">{place.name}</span>
                     <span className="mt-0.5 block text-small text-text-muted">
-                      {[t(kindText(place.kind)), place.price && t(priceText(place.price))].filter(Boolean).join(' · ')}
+                      {t(kindText(place.kind))}
+                      {place.price && (
+                        <>
+                          {' · '}
+                          <Price price={place.price} />
+                        </>
+                      )}
                     </span>
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 text-small">
                       {place.stars !== null && <Stars stars={place.stars} />}

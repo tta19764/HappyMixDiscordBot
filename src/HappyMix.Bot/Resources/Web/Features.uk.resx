@@ -145,4 +145,8 @@
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчів</value></data>
 <data name="Features_Cs2Maps" xml:space="preserve"><value>Мапи</value></data>
 <data name="Features_Cs2Map" xml:space="preserve"><value>Мапа</value></data>
+<data name="Combos_None" xml:space="preserve"><value>Немає відповідних комбінацій, тож публікувати нічого.</value></data>
+<data name="Combos_TooSoon" xml:space="preserve"><value>Ви щойно публікували. Зачекайте 15 секунд.</value></data>
+<data name="Combos_Failed" xml:space="preserve"><value>Discord не прийняв повідомлення. Спробуйте пізніше.</value></data>
+<data name="Combos_NoChannel" xml:space="preserve"><value>Ви або HappyMix не можете писати в цьому каналі.</value></data>
 </root>

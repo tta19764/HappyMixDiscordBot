@@ -8,7 +8,7 @@ namespace HappyMix.Application.Places;
 public sealed record VisitedPlace(Place Place, IReadOnlyList<PlaceVisit> Visits);
 
 /// <summary>What someone says about a place.</summary>
-public sealed record PlaceDetails(string? Name, PlaceKind Kind, int? Price, double Latitude, double Longitude);
+public sealed record PlaceDetails(string? Name, PlaceKind Kind, int? Price, double Latitude, double Longitude, string? Link = null);
 
 /// <summary>What someone says about a visit.</summary>
 public sealed record VisitDetails(DateOnly Day, int Stars, string? Text, IReadOnlyList<ulong> With);
@@ -148,7 +148,7 @@ internal sealed class PlaceHandlers(IPlaceStore store, IPlaceFinder finder) :
     private static ErrorDescriptor? Wrong(PlaceDetails place) =>
         string.IsNullOrWhiteSpace(place.Name) ? NoName
         : place.Latitude is not (>= -85 and <= 85) || place.Longitude is not (>= -180 and <= 180) ? BadPoint
-        : !Enum.IsDefined(place.Kind) || place.Price is < 1 or > 3 ? BadVisit
+        : !Enum.IsDefined(place.Kind) || place.Price is < 1 or > 4 ? BadVisit
         : null;
 
     // A day ahead of the server's: it may be tomorrow already where the member is.
@@ -156,7 +156,7 @@ internal sealed class PlaceHandlers(IPlaceStore store, IPlaceFinder finder) :
         visit.Stars is < 1 or > 5 || visit.Day > today.AddDays(1) || visit.Day.Year < 1950 || visit.With.Count > MostWith ? BadVisit : null;
 
     private static Place Filled(Guid id, ulong guildId, ulong addedBy, PlaceDetails place) =>
-        new(id, guildId, addedBy, place.Name!.Trim(), place.Kind, place.Price, place.Latitude, place.Longitude);
+        new(id, guildId, addedBy, place.Name!.Trim(), place.Kind, place.Price, place.Latitude, place.Longitude, GoogleMapsLink.Checked(place.Link));
 
     private static PlaceVisit Filled(Guid id, Guid placeId, ulong userId, VisitDetails visit) =>
         new(id, placeId, userId, visit.Day, visit.Stars, string.IsNullOrWhiteSpace(visit.Text) ? null : visit.Text.Trim(),

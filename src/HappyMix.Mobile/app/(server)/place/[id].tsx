@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { Linking, View } from 'react-native';
 import { leaveVisit, type PlaceCard, removePlace, removeVisit, type VisitCard } from '@/api/generated';
 import { googleMaps } from '@/places/map';
-import { placeParts } from '@/places/rules';
+import { kindText, placeParts } from '@/places/rules';
 import { useChange } from '../../../src/changes';
 import { noon } from '../../../src/format';
 import { LoadedPage } from '../../../src/LoadedPage';
 import { PlaceMap } from '../../../src/places/PlaceMap';
-import { EditVisit, kindText, priceText, Stars } from '../../../src/places/parts';
+import { EditVisit, Price, Stars } from '../../../src/places/parts';
 import { useServer, useText } from '../../../src/server';
 import {
   type Action,
@@ -86,7 +86,11 @@ function Place({ place, refresh, visiting }: { place: PlaceCard; refresh: () => 
           <Txt size="title">{place.name}</Txt>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
             <Badge>{t(kindText(place.kind))}</Badge>
-            {place.price && <Badge>{t(priceText(place.price))}</Badge>}
+            {place.price && (
+              <Badge>
+                <Price price={place.price} />
+              </Badge>
+            )}
             {place.stars !== null && <Stars stars={place.stars} number />}
           </View>
         </View>

@@ -1,23 +1,18 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import {
-  addVisit,
-  type PlaceCard,
-  type PlaceInput,
-  type PlaceKind,
-  saveVisit,
-  type VisitCard,
-  type VisitInput,
-} from '@/api/generated';
+import { Pressable, Text, View } from 'react-native';
+import { addVisit, type PlaceCard, type PlaceInput, saveVisit, type VisitCard, type VisitInput } from '@/api/generated';
 import {
   digitsOf,
   goodVisit,
+  groupText,
+  kindText,
   mostName,
   mostReview,
   mostWith,
   newVisit,
-  placeKinds,
+  placeGroups,
   placeParts,
+  priceSigns,
   prices,
   sentVisit,
   starsText,
@@ -27,11 +22,18 @@ import { useChange } from '../changes';
 import { DateField } from '../MonthGrid';
 import { PeoplePicker, Select } from '../pickers';
 import { useServer, useText } from '../server';
-import type { TextKey } from '../text';
 import { Button, Input, Sheet, Txt } from '../ui';
 
-export const kindText = (kind: PlaceKind) => `Places_Kind_${kind}` as TextKey;
-export const priceText = (price: number) => `Places_Price_${price}` as TextKey;
+/** "$$" with the signs up to four faint after it. */
+export function Price({ price }: { price: number }) {
+  const t = useText();
+  return (
+    <Text accessibilityLabel={t('Places_PriceOf', price)}>
+      {priceSigns(price)}
+      <Text style={{ opacity: 0.35 }}>{priceSigns(prices.length - price)}</Text>
+    </Text>
+  );
+}
 
 export function Stars({ stars, number }: { stars: number; number?: boolean }) {
   const t = useText();
@@ -64,7 +66,9 @@ export function PlaceFields({ value, onChange }: { value: About; onChange: (valu
         <Select
           label={t('Places_Kind')}
           value={value.kind}
-          options={placeKinds.map((kind) => ({ value: kind, label: t(kindText(kind)) }))}
+          options={placeGroups.flatMap(({ group, kinds }) =>
+            kinds.map((kind) => ({ value: kind, label: t(kindText(kind)), group: t(groupText(group)) })),
+          )}
           onChange={(kind) => onChange({ ...value, kind })}
         />
         <Select
@@ -72,7 +76,7 @@ export function PlaceFields({ value, onChange }: { value: About; onChange: (valu
           value={String(value.price ?? '')}
           options={[
             { value: '', label: `${t('Places_Price')}: ${t('Places_NoPrice')}` },
-            ...prices.map((price) => ({ value: String(price), label: t(priceText(price)) })),
+            ...prices.map((price) => ({ value: String(price), label: priceSigns(price) })),
           ]}
           onChange={(price) => onChange({ ...value, price: Number(price) || null })}
         />

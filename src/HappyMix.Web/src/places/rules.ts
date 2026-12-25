@@ -1,21 +1,40 @@
 import type { FoundPlace, PlaceCard, PlaceKind, VisitCard, VisitInput } from '@/api/generated';
+import type { TextKey } from '@/lib/textKey';
 import { metres, type Point } from './map';
 
 export const placeParts = [['places']];
 
-export const placeKinds: PlaceKind[] = [
-  'cafe',
-  'restaurant',
-  'bar',
-  'fun',
-  'culture',
-  'nature',
-  'city',
-  'shop',
-  'stay',
-  'other',
+export type PlaceGroup = 'food' | 'drinks' | 'fun' | 'culture' | 'nature' | 'travel' | 'shopping' | 'other';
+/** The types by group; the first of each is the general one. */
+export const placeGroups: { group: PlaceGroup; kinds: PlaceKind[] }[] = [
+  {
+    group: 'food',
+    kinds: ['restaurant', 'cafe', 'steakhouse', 'pizza', 'burger', 'sushi', 'fastFood', 'bakery'],
+  },
+  { group: 'drinks', kinds: ['bar', 'pub', 'beer', 'cocktail', 'wine', 'hookah', 'nightClub'] },
+  {
+    group: 'fun',
+    kinds: ['fun', 'cinema', 'bowling', 'karaoke', 'gameClub', 'questRoom', 'amusement', 'sport'],
+  },
+  { group: 'culture', kinds: ['culture', 'museum', 'theatre', 'concert'] },
+  { group: 'nature', kinds: ['nature', 'park', 'beach', 'viewpoint', 'camping'] },
+  { group: 'travel', kinds: ['city', 'landmark', 'stay', 'hotel', 'apartment'] },
+  { group: 'shopping', kinds: ['shop', 'mall', 'market'] },
+  { group: 'other', kinds: ['other'] },
 ];
-export const prices = [1, 2, 3] as const;
+export const kindText = (kind: PlaceKind) => `Places_Kind_${kind}` as TextKey;
+export const groupText = (group: PlaceGroup) => `Places_Group_${group}` as TextKey;
+/** Only the groups and types that some place has, for the filter. */
+export const usedGroups = (places: PlaceCard[]) => {
+  const used = new Set(places.map(({ kind }) => kind));
+  return placeGroups
+    .map(({ group, kinds }) => ({ group, kinds: kinds.filter((kind) => used.has(kind)) }))
+    .filter(({ kinds }) => kinds.length > 0);
+};
+
+export const prices = [1, 2, 3, 4] as const;
+/** "$$", as Google Maps shows it. */
+export const priceSigns = (price: number) => '$'.repeat(price);
 
 export const mostName = 80;
 export const mostReview = 1000;
@@ -29,12 +48,18 @@ export const digitsOf = (stars: number) => (Number.isInteger(stars) ? 0 : 1);
 
 export interface PlaceChoice {
   text: string;
-  kind: PlaceKind | '';
-  price: '' | '1' | '2' | '3';
+  /** One type, or every type of a group. */
+  kind: PlaceKind | `all-${PlaceGroup}` | '';
+  price: '' | `${(typeof prices)[number]}`;
   /** Someone who was there, by their own visit or someone else's. */
   who: string;
 }
 export const everyPlace: PlaceChoice = { text: '', kind: '', price: '', who: '' };
+
+const kindFits = (wanted: PlaceChoice['kind'], kind: PlaceKind) =>
+  !wanted ||
+  wanted === kind ||
+  placeGroups.some(({ group, kinds }) => wanted === `all-${group}` && kinds.includes(kind));
 
 /** The places that fit, the last visited first. */
 export function placesFor(places: PlaceCard[], { text, kind, price, who }: PlaceChoice) {
@@ -44,7 +69,7 @@ export function placesFor(places: PlaceCard[], { text, kind, price, who }: Place
     .filter(
       (place) =>
         place.name.toLocaleLowerCase().includes(search) &&
-        (!kind || place.kind === kind) &&
+        kindFits(kind, place.kind) &&
         (!price || place.price === Number(price)) &&
         (!who || place.visits.some((visit) => visit.userId === who || visit.with.includes(who))),
     )
