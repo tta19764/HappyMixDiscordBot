@@ -144,7 +144,7 @@ public sealed class UtilityClipTests
         var jungle = positions.Single(position => position.Name.Equals("Jungle", StringComparison.OrdinalIgnoreCase));
         Assert.True(jungle.BuiltIn);
         Assert.Equal("Джунглі", jungle.DisplayName("uk"));
-        Assert.Equal(jungle.Name, jungle.DisplayName("ru"));
+        Assert.Equal("Джангл", jungle.DisplayName("ru"));
         Assert.NotNull(jungle.Area);
         Assert.DoesNotContain(positions, position => position.Name == "Window");
         Assert.Contains(positions, position => position.Name == "Ledge" && !position.BuiltIn);

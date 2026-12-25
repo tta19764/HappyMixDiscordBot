@@ -65,6 +65,23 @@ public sealed class LineupsTests
     }
 
     [Fact]
+    public async Task MapsPlayedNowComeFirstWithTheirSpotsDrawn()
+    {
+        await using var fixture = await CreateAsync();
+        var member = await fixture.SignInAsync(Member);
+        await member.PostAsJsonAsync(Path, Smoke(landing: "Kitchen"), ApiJson.Options);
+        var page = await GetAsync<LineupsPage>(member);
+        Assert.All(page.Maps.Take(7), map => Assert.True(map is { InPool: true, GamePicture: true, OwnPicture: false, ImageUrl: not null }, map.Id));
+        Assert.All(page.Maps.Skip(7), map => Assert.True(map is { InPool: false, ImageUrl: null }, map.Id));
+        var mirage = page.Maps.Single(map => map.Id == "mirage");
+        Assert.All(mirage.Positions, position => Assert.True(position.Shape.Count > 2 && position.Zone is not null, position.Name));
+        // "Kitchen" was the name in earlier versions.
+        Assert.Equal("Market", page.Lineups.Single().Landing);
+        Assert.DoesNotContain(mirage.Positions, position => position.Name == "Kitchen");
+        Assert.Equal(HttpStatusCode.NotFound, (await member.GetAsync(Path + "/maps/train/image")).StatusCode);
+    }
+
+    [Fact]
     public async Task AdministratorsSetThePictureAndTheChannels()
     {
         await using var fixture = await CreateAsync();
@@ -76,11 +93,17 @@ public sealed class LineupsTests
         }
         Assert.Equal(HttpStatusCode.UnprocessableEntity, await PictureAsync([1, 2, 3]));
         Assert.Equal(HttpStatusCode.NoContent, await PictureAsync([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1]));
-        string address = (await MirageAsync(admin)).ImageUrl!;
+        var mirage = await MirageAsync(admin);
+        Assert.True(mirage is { OwnPicture: true, GamePicture: true });
+        // The game's shapes belong to its own picture.
+        Assert.All(mirage.Positions, position => Assert.Empty(position.Shape));
+        string address = mirage.ImageUrl!;
         Assert.Equal("image/png", (await admin.GetAsync(address)).Content.Headers.ContentType!.MediaType);
         Assert.Equal(HttpStatusCode.Forbidden, (await (await fixture.SignInAsync(Outsider)).GetAsync(address)).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Path + "/maps/mirage/image")).StatusCode);
-        Assert.Null((await MirageAsync(admin)).ImageUrl);
+        mirage = await MirageAsync(admin);
+        Assert.False(mirage.OwnPicture);
+        Assert.Equal("image/webp", (await admin.GetAsync(mirage.ImageUrl!)).Content.Headers.ContentType!.MediaType);
 
         var page = await GetAsync<LineupChannelsPage>(admin, "/channels");
         async Task<HttpStatusCode> SaveAsync(params MapChannel[] maps) =>

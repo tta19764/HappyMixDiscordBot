@@ -2863,6 +2863,17 @@
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показати все</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>Розкидок тут немає</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Виберіть іншу сторону чи гранату або додайте першу.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Зараз у Premier і FACEIT</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Інші карти</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>Сторона А</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Мід</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>Сторона Б</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>Сторона Т</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>Сторона КТ</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Інші місця</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Натисніть місце, щоб побачити його розкидки. Наблизьте карту, щоб бачити більше назв.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Додати для {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Кидають звідси</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>Звідки: {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Звідки, не вказано</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Чекають на сортування: {0}</value></data>
@@ -2898,18 +2909,25 @@
   <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фігури потрібно щонайменше 3 точки.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Позначено на карті.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Ще не позначено на карті.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Збережіть без фігури, щоб повернути готову.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Прибрати точку</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Очистити</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Приховати</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Знайти позицію</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>Такої позиції немає</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Розкидок: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>На карті</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Не на карті</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Приховати {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Видалити {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Її більше не можна буде вибрати. Розкидки, які її використовують, залишаться.</value></data>
   <data name="App_Ln_Picture" xml:space="preserve"><value>Зображення карти {0}</value></data>
   <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Зображення згори, наприклад радар: PNG, JPEG або WebP, до 4 МБ. Нове має бути з тим самим розташуванням, щоб позиції збігалися.</value></data>
+  <data name="App_Ln_ReadyPicture" xml:space="preserve"><value>Для цієї карти є готове зображення з усіма позиціями. Зі своїм зображенням позиції треба буде позначити самим.</value></data>
+  <data name="App_Ln_OwnPicture" xml:space="preserve"><value>Це зображення вашого сервера. Є також готове, з усіма позиціями.</value></data>
+  <data name="App_Ln_AddOwn" xml:space="preserve"><value>Додати своє зображення</value></data>
+  <data name="App_Ln_UseReady" xml:space="preserve"><value>Узяти готове</value></data>
+  <data name="App_Ln_UseReadyTitle" xml:space="preserve"><value>Узяти готове зображення?</value></data>
+  <data name="App_Ln_UseReadyBody" xml:space="preserve"><value>Ваше зображення й фігури на ньому буде видалено. Назви залишаться.</value></data>
   <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Зображення збережено</value></data>
   <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Зображення видалено</value></data>
   <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Замінити</value></data>

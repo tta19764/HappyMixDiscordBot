@@ -6,25 +6,23 @@ namespace HappyMix.Bot.Preview;
 
 internal sealed partial class PreviewSeeder
 {
-    /// <summary>Lineups on Mirage with a drawn picture of the map. Their videos are made up, so the player shows nothing.</summary>
+    /// <summary>
+    /// Lineups on the ready maps, and Anubis with a picture and shapes of the server's own. The videos are made up, so the player shows nothing.
+    /// </summary>
     private async Task SeedLineupsAsync(ulong[] people, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        const string map = "mirage";
+        const string map = "mirage", own = "anubis";
         var store = services.GetRequiredService<IUtilityStore>();
         if ((await store.ListAsync(Guild, cancellationToken)).Count > 0)
             return;
         (string Name, string? Uk, string? Ru, double X, double Y, double W, double H, byte Shade)[] places =
         [
-            ("A Site", "Плент A", "Плент A", 0.46, 0.68, 0.17, 0.17, 150), ("A Ramp", "Рампа", "Рампа", 0.66, 0.66, 0.16, 0.09, 120),
-            ("Palace", "Палац", "Дворец", 0.62, 0.84, 0.22, 0.08, 105), ("Jungle", "Джунглі", "Джунгли", 0.32, 0.55, 0.12, 0.11, 125),
-            ("Connector", "Конектор", "Коннектор", 0.43, 0.47, 0.07, 0.17, 110), ("Window", "Вікно", "Окно", 0.29, 0.4, 0.09, 0.1, 140),
-            ("Mid", "Мід", "Мид", 0.4, 0.38, 0.28, 0.08, 130), ("Top Mid", "Топ-мід", "Топ-мид", 0.7, 0.36, 0.12, 0.13, 118),
-            ("B Apartments", "Апартаменти", "Апартаменты", 0.3, 0.12, 0.42, 0.09, 115), ("B Site", "Плент B", "Плент B", 0.1, 0.16, 0.17, 0.17, 150),
-            ("CT Spawn", "Спавн CT", "Спавн CT", 0.12, 0.66, 0.16, 0.16, 100)
+            ("A Site", null, null, 0.46, 0.68, 0.17, 0.17, 150), ("Mid", null, null, 0.4, 0.38, 0.28, 0.08, 130),
+            ("B Site", null, null, 0.1, 0.16, 0.17, 0.17, 150), ("Our corner", "Наш куток", "Наш угол", 0.62, 0.84, 0.22, 0.08, 105)
         ];
-        await store.SetMapImageAsync(Guild, map, "image/png", MapPicture([.. places.Select(place => (place.X, place.Y, place.W, place.H, place.Shade))]), cancellationToken);
+        await store.SetMapImageAsync(Guild, own, "image/png", MapPicture([.. places.Select(place => (place.X, place.Y, place.W, place.H, place.Shade))]), cancellationToken);
         foreach (var (name, uk, ru, x, y, w, h, _) in places)
-            await store.SavePositionAsync(Guild, new UtilityPosition(map, name, uk, ru, PositionArea.Rect(x, y, w, h)), null, people[0], cancellationToken);
+            await store.SavePositionAsync(Guild, new UtilityPosition(own, name, uk, ru, PositionArea.Rect(x, y, w, h)), null, people[0], cancellationToken);
         (string Map, UtilitySide? Side, UtilityKind? Kind, string? Landing, string? From, int Person)[] made =
         [
             (map, UtilitySide.T, UtilityKind.Smoke, "Window", "Top Mid", 0), (map, UtilitySide.T, UtilityKind.Smoke, "Jungle", "A Ramp", 1), (map, UtilitySide.T, UtilityKind.Smoke, "Connector", "A Ramp", 1),

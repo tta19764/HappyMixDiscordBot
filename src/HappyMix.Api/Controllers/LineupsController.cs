@@ -4,6 +4,8 @@ using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Groups;
 using HappyMix.Application.Abstractions.Utility;
 using HappyMix.Application.Abstractions;
+using HappyMix.Application.Cs2;
+using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -17,9 +19,13 @@ public sealed record ShapePoint(double X, double Y);
 /// <param name="Label">The name in the reader's language.</param>
 /// <param name="Shape">Its corners as parts of the picture's width and height; empty when nobody drew it yet.</param>
 /// <param name="BuiltIn">One of the game's common callouts, which can be hidden but not removed.</param>
-public sealed record LineupPosition(string Name, string Label, string? NameUk, string? NameRu, IReadOnlyList<ShapePoint> Shape, bool BuiltIn);
+/// <param name="Zone">The part of the map it is in; null when nobody knows.</param>
+public sealed record LineupPosition(string Name, string Label, string? NameUk, string? NameRu, IReadOnlyList<ShapePoint> Shape, bool BuiltIn, MapZone? Zone);
 
-public sealed record LineupMap(string Id, string Name, string? ImageUrl, IReadOnlyList<LineupPosition> Positions);
+/// <param name="InPool">Played in Premier and on FACEIT now.</param>
+/// <param name="OwnPicture">The server added the picture itself.</param>
+/// <param name="GamePicture">There is a picture with all spots drawn, shown while the server has none of its own.</param>
+public sealed record LineupMap(string Id, string Name, bool InPool, string? ImageUrl, bool OwnPicture, bool GamePicture, IReadOnlyList<LineupPosition> Positions);
 
 /// <param name="Side">Empty, like the grenade and the landing, while nobody sorted the video.</param>
 /// <param name="EmbedUrl">The site's own player; null when the video can only be opened there.</param>
@@ -78,11 +84,19 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         var saved = await store.PositionsAsync(guildId, cancellationToken);
         var images = await store.MapImagesAsync(guildId, cancellationToken);
         var maps = MapIds(clips.Select(clip => clip.Map).Concat((await library.ChannelsAsync(guildId, cancellationToken)).Values));
-        return new LineupsPage(maps.Select(map => new LineupMap(map, UtilityMaps.NameOf(map),
-                images.TryGetValue(map, out var at) ? $"/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image?v={at.ToUnixTimeSeconds()}" : null,
-                UtilityMaps.Positions(map, saved).Select(position => new LineupPosition(position.Name, position.DisplayName(language), position.NameUk, position.NameRu,
-                    position.Area?.Points.Select(point => new ShapePoint(point.X, point.Y)).ToArray() ?? [], position.BuiltIn)).ToArray())).ToArray(),
-            clips.Select(clip => new Lineup(clip.Id, clip.Map, clip.Side, clip.Kind, clip.Landing, clip.ThrowFrom, clip.Provider, clip.Url, clip.EmbedUrl,
+        var positions = maps.ToDictionary(map => map, map => UtilityMaps.Positions(map, saved, images.ContainsKey(map)));
+        // Lineups saved with a name from an earlier version show the one used now.
+        string? Now(string map, string? name) => name is null || positions[map].Any(position => position.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+            ? name : UtilityMaps.CurrentName(map, name);
+        return new LineupsPage(maps.Select(map =>
+            {
+                string? version = images.TryGetValue(map, out var at) ? at.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture) : MapGuides.Find(map)?.Version;
+                return new LineupMap(map, UtilityMaps.NameOf(map), InPool(map),
+                    version is null ? null : $"/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image?v={version}", images.ContainsKey(map), MapGuides.Find(map) is not null,
+                    positions[map].Select(position => new LineupPosition(position.Name, position.DisplayName(language), position.NameUk, position.NameRu,
+                        position.Area?.Points.Select(point => new ShapePoint(point.X, point.Y)).ToArray() ?? [], position.BuiltIn, position.Zone)).ToArray());
+            }).ToArray(),
+            clips.Select(clip => new Lineup(clip.Id, clip.Map, clip.Side, clip.Kind, Now(clip.Map, clip.Landing), Now(clip.Map, clip.ThrowFrom), clip.Provider, clip.Url, clip.EmbedUrl,
                 clip is { ChannelId: { } channel, MessageId: { } message } ? $"https://discord.com/channels/{guildId}/{channel}/{message}" : null,
                 clip.AddedBy, clip.AddedAt, CanEdit(clip), CanRemove(clip))).ToArray());
     }
@@ -141,8 +155,9 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         var area = input.Shape.Count == 0 ? null : PositionArea.Parse(new PositionArea([.. input.Shape.Select(point => new MapPoint(point.X, point.Y))]).Shape);
         if (area is null && input.Shape.Count > 0)
             return Refused(new ErrorDescriptor("Lineups.Shape", "App_Ln_TooFewPoints"));
-        await store.SavePositionAsync(guildId, new UtilityPosition(mapId, name, UtilityMaps.CleanPosition(input.NameUk), UtilityMaps.CleanPosition(input.NameRu), area),
-            original, UserId, cancellationToken);
+        bool ownPicture = (await store.MapImagesAsync(guildId, cancellationToken)).ContainsKey(mapId);
+        await store.SavePositionAsync(guildId, UtilityMaps.OnlyChanges(
+            new UtilityPosition(mapId, name, UtilityMaps.CleanPosition(input.NameUk), UtilityMaps.CleanPosition(input.NameRu), area), ownPicture), original, UserId, cancellationToken);
         return NoContent();
     }
 
@@ -162,9 +177,13 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
 
     [HttpGet(ImagePath)]
     [ApiExplorerSettings(IgnoreApi = true)]
-    public async Task<IActionResult> Image(ulong guildId, [MaxLength(40)] string map, CancellationToken cancellationToken) =>
-        await store.MapImageAsync(guildId, UtilityMaps.IdFor(map), cancellationToken) is { } image
-            ? Pictures.Show(Response, new GroupImage(image.ContentType, image.Data, image.UpdatedAt)) : NotFound();
+    public async Task<IActionResult> Image(ulong guildId, [MaxLength(40)] string map, CancellationToken cancellationToken)
+    {
+        string mapId = UtilityMaps.IdFor(map);
+        if (await store.MapImageAsync(guildId, mapId, cancellationToken) is { } image)
+            return Pictures.Show(Response, new GroupImage(image.ContentType, image.Data, image.UpdatedAt));
+        return MapGuides.Find(mapId) is { } guide ? Pictures.Show(Response, new GroupImage("image/webp", guide.Picture, default)) : NotFound();
+    }
 
     /// <summary>The picture is the request's body: PNG, JPEG or WebP, up to 4 MB.</summary>
     [HttpPut(ImagePath)]
@@ -252,7 +271,9 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
     private async Task<UtilityClip?> FindAsync(ulong guildId, Guid id, CancellationToken cancellationToken) =>
         (await store.ListAsync(guildId, cancellationToken)).FirstOrDefault(clip => clip.Id == id);
 
-    /// <summary>The maps of the game first, then any other the server uses.</summary>
+    private static bool InPool(string map) => Faceit.StartPool.Any(played => played.Id == map);
+
+    /// <summary>The maps played now first, then the game's others, then any other the server uses.</summary>
     private static string[] MapIds(IEnumerable<string> used) =>
-        [.. UtilityMaps.Known.Select(map => map.Id).Concat(used.Where(map => map.Length > 0).Distinct().Order(StringComparer.Ordinal)).Distinct()];
+        [.. UtilityMaps.Known.Select(map => map.Id).OrderBy(map => !InPool(map)).Concat(used.Where(map => map.Length > 0).Distinct().Order(StringComparer.Ordinal)).Distinct()];
 }

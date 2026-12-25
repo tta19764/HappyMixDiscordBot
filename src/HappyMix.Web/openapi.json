@@ -28306,7 +28306,10 @@
         "required": [
           "id",
           "name",
+          "inPool",
           "imageUrl",
+          "ownPicture",
+          "gamePicture",
           "positions"
         ],
         "type": "object",
@@ -28317,11 +28320,20 @@
           "name": {
             "type": "string"
           },
+          "inPool": {
+            "type": "boolean"
+          },
           "imageUrl": {
             "type": [
               "null",
               "string"
             ]
+          },
+          "ownPicture": {
+            "type": "boolean"
+          },
+          "gamePicture": {
+            "type": "boolean"
           },
           "positions": {
             "type": "array",
@@ -28338,7 +28350,8 @@
           "nameUk",
           "nameRu",
           "shape",
-          "builtIn"
+          "builtIn",
+          "zone"
         ],
         "type": "object",
         "properties": {
@@ -28368,6 +28381,16 @@
           },
           "builtIn": {
             "type": "boolean"
+          },
+          "zone": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MapZone"
+              }
+            ]
           }
         }
       },
@@ -29181,6 +29204,16 @@
             "format": "int32"
           }
         }
+      },
+      "MapZone": {
+        "enum": [
+          "a",
+          "mid",
+          "b",
+          "t",
+          "ct",
+          null
+        ]
       },
       "MechanicKind": {
         "enum": [

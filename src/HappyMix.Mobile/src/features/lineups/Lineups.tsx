@@ -37,8 +37,9 @@ function Chosen({ page, view, map: wanted, onMap, onSpots }: Props & { page: Lin
           label={t('Ph_Map')}
           value={map.id}
           onChange={onMap}
-          options={page.maps.map(({ id, name }) => ({
+          options={page.maps.map(({ id, name, inPool }) => ({
             value: id,
+            group: t(inPool ? 'Ln_Pool' : 'Ln_OtherMaps'),
             label: view === 'lineups' && counts.get(id) ? `${name} (${counts.get(id)})` : name,
           }))}
         />

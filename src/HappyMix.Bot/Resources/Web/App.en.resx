@@ -2863,6 +2863,17 @@
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Show all</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>No lineups here</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Choose another side or grenade, or add the first one.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Premier and FACEIT now</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Other maps</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>A side</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Mid</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>B side</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>T side</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>CT side</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Other places</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Press a place to see its lineups. Zoom in to see more names.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Add one for {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Thrown from here</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>From {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Where from isn't set</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Waiting to be sorted: {0}</value></data>
@@ -2898,18 +2909,25 @@
   <data name="App_Ln_FewDots" xml:space="preserve"><value>A shape needs at least 3 dots.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Drawn on the map.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Not drawn on the map yet.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Save without a shape to get the ready one back.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Undo a dot</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Clear</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Hide</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Find a position</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>No such position</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Lineups: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>On the map</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Not on the map</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Hide {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Remove {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Nobody can choose it any more. Lineups that use it stay.</value></data>
   <data name="App_Ln_Picture" xml:space="preserve"><value>Picture of {0}</value></data>
   <data name="App_Ln_PictureHelp" xml:space="preserve"><value>A picture from above, such as the radar: PNG, JPEG or WebP, up to 4 MB. A new one should have the same layout, so the drawn positions still fit.</value></data>
+  <data name="App_Ln_ReadyPicture" xml:space="preserve"><value>This map has a ready picture with all positions drawn. With a picture of your own, you draw the positions yourselves.</value></data>
+  <data name="App_Ln_OwnPicture" xml:space="preserve"><value>This is your server's own picture. There is also a ready one with all positions drawn.</value></data>
+  <data name="App_Ln_AddOwn" xml:space="preserve"><value>Use my own picture</value></data>
+  <data name="App_Ln_UseReady" xml:space="preserve"><value>Use the ready one</value></data>
+  <data name="App_Ln_UseReadyTitle" xml:space="preserve"><value>Use the ready picture?</value></data>
+  <data name="App_Ln_UseReadyBody" xml:space="preserve"><value>Your picture and the shapes drawn on it are removed. The names stay.</value></data>
   <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Picture saved</value></data>
   <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Picture removed</value></data>
   <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Replace</value></data>

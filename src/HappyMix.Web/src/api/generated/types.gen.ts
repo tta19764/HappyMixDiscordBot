@@ -1678,7 +1678,10 @@ export type LineupInput = {
 export type LineupMap = {
     id: string;
     name: string;
+    inPool: boolean;
     imageUrl: null | string;
+    ownPicture: boolean;
+    gamePicture: boolean;
     positions: Array<LineupPosition>;
 };
 
@@ -1689,6 +1692,7 @@ export type LineupPosition = {
     nameRu: null | string;
     shape: Array<ShapePoint>;
     builtIn: boolean;
+    zone: null | MapZone;
 };
 
 export type LineupsPage = {
@@ -1865,6 +1869,8 @@ export type MapLayout = {
     noEvents: Array<string>;
     lightLimit?: number;
 };
+
+export type MapZone = 'a' | 'mid' | 'b' | 't' | 'ct';
 
 export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
 

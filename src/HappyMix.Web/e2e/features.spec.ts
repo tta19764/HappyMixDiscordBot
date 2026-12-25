@@ -233,12 +233,50 @@ test('lineups open from the map and can be watched', async ({ page }) => {
   const main = page.getByRole('main');
   await main.getByRole('button', { name: 'Window 1' }).click();
   await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
+  // Any place of the map can be pressed, and more names show when it is bigger.
+  const names = () => main.locator('[data-spot]').count();
+  const before = await names();
+  await main.getByRole('button', { name: 'Zoom in' }).click();
+  await expect.poll(names).toBeGreaterThan(before);
+  await main.getByRole('button', { name: 'Zoom out' }).click();
+  const map = main.getByRole('img', { name: 'Mirage' });
+  await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
+  const box = await map.boundingBox();
+  if (!box) throw new Error('The map has no size');
+  await page.mouse.click(box.x + box.width * 0.92, box.y + box.height * 0.28);
+  await expect(main.getByRole('heading', { name: /^T Spawn/ })).toBeVisible();
+  await main.getByRole('button', { name: 'Add one for T Spawn' }).click();
+  await expect(page.getByRole('combobox', { name: 'Lands at' })).toHaveValue('T Spawn');
+  await page.keyboard.press('Escape');
+  await main.getByRole('button', { name: 'Window 1' }).click();
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Watch: Window' }).click();
   await expect(page.getByRole('dialog', { name: 'Window' }).getByTitle('Window')).toBeVisible();
   await page.keyboard.press('Escape');
   // The channels are for administrators.
   await expect(main.getByRole('link', { name: 'Map channels' })).toHaveCount(0);
+});
+
+test('an own picture gives way to the ready one', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/positions?map=anubis`);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Picture of Anubis' })).toBeVisible();
+  // The desktop run has done it already.
+  const use = main.getByRole('button', { name: 'Use the ready one' });
+  if ((await use.count()) > 0) {
+    await expect(main.getByText('Not on the map').first()).toBeVisible();
+    await use.click();
+    await page
+      .getByRole('alertdialog')
+      .or(page.getByRole('dialog'))
+      .getByRole('button', { name: 'Use the ready one' })
+      .click();
+  }
+  await expect(main.getByRole('button', { name: 'Use my own picture' })).toBeVisible();
+  // Names of the server stay, its shapes don't.
+  await expect(main.getByRole('button', { name: 'Our corner Not on the map' })).toBeVisible();
+  await expect(main.getByText('Not on the map')).toHaveCount(1);
 });
 
 test('a position is drawn on the map and removed', async ({ page, isMobile }) => {
@@ -263,10 +301,10 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   await expect(main.getByText('Drawn on the map.')).toBeVisible();
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Save' }).click();
-  await main.getByRole('button', { name: `${name} On the map` }).click();
+  await main.getByRole('button', { name, exact: true }).click();
   await main.getByRole('button', { name: 'Remove', exact: true }).last().click();
   await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: 'Remove' }).click();
-  await expect(main.getByRole('button', { name: `${name} On the map` })).toHaveCount(0);
+  await expect(main.getByRole('button', { name, exact: true })).toHaveCount(0);
 });
 
 test('map channels are guessed until they are saved', async ({ page }) => {

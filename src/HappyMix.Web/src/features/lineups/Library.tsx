@@ -18,7 +18,8 @@ import { Empty, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { kindLooks, utilityKinds } from '../names';
 import { LineupSheet } from './LineupSheet';
-import { MapBoard, MapShape, placed, Throw } from './MapBoard';
+import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
+import { spotAt } from './shapes';
 
 export const refresh = [['lineups']];
 
@@ -34,7 +35,7 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
   const [spot, setSpot] = useState<string>();
   const [pointed, setPointed] = useState<Lineup>();
   const [playing, setPlaying] = useState<Lineup>();
-  const [editing, setEditing] = useState<Lineup | 'new'>();
+  const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
   const [removing, setRemoving] = useState<Lineup>();
   const remove = useChange<Lineup>({
     refresh,
@@ -60,6 +61,7 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
     }),
   );
   const shown = spot ? sorted.filter((lineup) => same(lineup.landing, spot)) : sorted;
+  const thrown = spot ? sorted.filter((lineup) => same(lineup.throwFrom, spot)) : [];
   const loose = map.imageUrl ? landings.filter((item) => item.shape.length === 0) : landings;
   const toggle = (name: string) => setSpot(same(name, spot) ? undefined : name);
   const actions = (lineup: Lineup): Action[] => [
@@ -87,6 +89,40 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
       {label(name)}
       <b className="font-semibold">{count}</b>
     </button>
+  );
+  const list = (lineups: Lineup[]) => (
+    <ul className="space-y-2">
+      {lineups.map((lineup) => (
+        <li key={lineup.id}>
+          <Card
+            onMouseEnter={() => setPointed(lineup)}
+            onMouseLeave={() => setPointed(undefined)}
+            onFocus={() => setPointed(lineup)}
+            onBlur={() => setPointed(undefined)}
+            className="flex items-center gap-3 p-3 transition-colors duration-120 hover:border-border-hover"
+          >
+            <IconButton
+              label={`${t('Ln_Watch')}: ${label(lineup.landing)}`}
+              onClick={() => setPlaying(lineup)}
+              className="size-11 border-border-strong"
+            >
+              <Icon name="play" />
+            </IconButton>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold">{label(lineup.landing)}</p>
+              <p className="truncate text-small text-text-muted">
+                {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
+              </p>
+              <p className="mt-1.5 flex gap-1.5">
+                {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
+                <Badge>{lineup.side?.toUpperCase()}</Badge>
+              </p>
+            </div>
+            <Menu lineup={lineup} name={label(lineup.landing)} actions={actions(lineup)} />
+          </Card>
+        </li>
+      ))}
+    </ul>
   );
   return (
     <>
@@ -120,30 +156,29 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
           {map.imageUrl ? (
             <MapBoard
               map={map}
-              className="mx-auto max-w-180"
-              over={landings
+              chosen={spot}
+              named={map.positions}
+              onPress={(point) => {
+                const found = spotAt(map.positions, point);
+                if (found) toggle(found.name);
+              }}
+              held={landings
                 .filter((item) => item.shape.length > 0)
-                .map((item) => (
-                  <span
-                    key={item.name}
-                    style={placed(item.shape)}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 has-aria-pressed:z-1"
-                  >
-                    {chip(
-                      item.name,
-                      item.count,
-                      'max-md:min-h-7 max-md:px-1.5 max-md:text-[0.6875rem] border-white/40 bg-black/75 text-white hover:border-white aria-pressed:border-c-amber aria-pressed:bg-black',
-                    )}
-                  </span>
-                ))}
+                .map((item) => ({
+                  ...item,
+                  label: label(item.name) ?? item.name,
+                  node: chip(
+                    item.name,
+                    item.count,
+                    'max-md:min-h-7 max-md:px-1.5 max-md:text-[0.6875rem] border-white/60 bg-black/80 text-white hover:border-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black',
+                  ),
+                }))}
             >
-              {landings.map((item) => (
-                <MapShape
-                  key={item.name}
-                  points={item.shape}
-                  look={same(item.name, pointed?.landing ?? spot) ? 'chosen' : 'spot'}
-                />
-              ))}
+              <AllShapes
+                positions={map.positions}
+                look={({ name }) => (landings.some((item) => same(item.name, name)) ? 'busy' : 'plain')}
+              />
+              <MapShape points={shape(pointed?.landing ?? spot ?? null)} look="chosen" />
               {pointed && (
                 <>
                   <MapShape points={shape(pointed.throwFrom)} look="from" />
@@ -164,6 +199,7 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
               )}
             </Card>
           )}
+          {map.imageUrl && <p className="mx-auto max-w-180 text-small text-text-muted">{t('Ln_PressHint')}</p>}
           {loose.length > 0 && (
             <div>
               {map.imageUrl && <p className="mb-2 text-small text-text-muted">{t('Ln_NotDrawn')}</p>}
@@ -190,40 +226,25 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
             {spot && <Button onClick={() => setSpot(undefined)}>{t('Ln_ShowAll')}</Button>}
           </div>
           {shown.length === 0 ? (
-            <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />
+            <>
+              <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />
+              {spot && (
+                <Button className="w-full" onClick={() => setEditing('here')}>
+                  <Icon name="plus" />
+                  {t('Ln_AddTo', label(spot) ?? '')}
+                </Button>
+              )}
+            </>
           ) : (
-            <ul className="space-y-2">
-              {shown.map((lineup) => (
-                <li key={lineup.id}>
-                  <Card
-                    onMouseEnter={() => setPointed(lineup)}
-                    onMouseLeave={() => setPointed(undefined)}
-                    onFocus={() => setPointed(lineup)}
-                    onBlur={() => setPointed(undefined)}
-                    className="flex items-center gap-3 p-3 transition-colors duration-120 hover:border-border-hover"
-                  >
-                    <IconButton
-                      label={`${t('Ln_Watch')}: ${label(lineup.landing)}`}
-                      onClick={() => setPlaying(lineup)}
-                      className="size-11 border-border-strong"
-                    >
-                      <Icon name="play" />
-                    </IconButton>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{label(lineup.landing)}</p>
-                      <p className="truncate text-small text-text-muted">
-                        {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
-                      </p>
-                      <p className="mt-1.5 flex gap-1.5">
-                        {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
-                        <Badge>{lineup.side?.toUpperCase()}</Badge>
-                      </p>
-                    </div>
-                    <Menu lineup={lineup} name={label(lineup.landing)} actions={actions(lineup)} />
-                  </Card>
-                </li>
-              ))}
-            </ul>
+            list(shown)
+          )}
+          {thrown.length > 0 && (
+            <>
+              <h3 className="pt-2 font-semibold">
+                {t('Ln_ThrownHere')} <span className="font-normal text-text-subtle">{thrown.length}</span>
+              </h3>
+              {list(thrown)}
+            </>
           )}
         </div>
       </div>
@@ -252,10 +273,11 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
       />
       {editing && (
         <LineupSheet
-          key={editing === 'new' ? editing : editing.id}
+          key={typeof editing === 'string' ? editing : editing.id}
           maps={page.maps}
           map={map.id}
-          lineup={editing === 'new' ? undefined : editing}
+          landing={editing === 'here' ? spot : undefined}
+          lineup={typeof editing === 'string' ? undefined : editing}
           close={() => setEditing(undefined)}
         />
       )}
