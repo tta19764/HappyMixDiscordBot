@@ -36,7 +36,31 @@ test('the server’s stats and the hero meta', async ({ page }) => {
   await page.getByRole('link', { name: 'Posting in Discord' }).click();
   await page.getByRole('button', { name: /^Every day/ }).click();
   await expect(page.getByRole('combobox', { name: 'Not before' })).toBeVisible();
+  await page.getByRole('button', { name: /^Once a week/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Day' }).getByRole('option')).toHaveCount(7);
   expect(await fits(page)).toBe(true);
+});
+
+test('a page that breaks says so and keeps the menu', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.route('**/games/dota2/meta/posts', (route) => route.fulfill({ json: { posts: null } }));
+  await page.goto(`${app}/games/dota-2/posting`);
+  await expect(page.getByText('This page broke')).toBeVisible();
+  await expect(page.getByText('No connection')).toHaveCount(0);
+  expect(await fits(page)).toBe(true);
+  // The menu still leads to another page.
+  await page.locator(`a[href="${app}"]:visible`).first().click();
+  await expect(page.getByText('This page broke')).toHaveCount(0);
+});
+
+test('without a connection the page says so, and trying again opens it', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.route('**/api/v1/session', (route) => route.abort());
+  await page.goto(`${app}/games/dota-2/posting`);
+  await expect(page.getByText('No connection to HappyMix')).toBeVisible({ timeout: 15_000 });
+  await page.unroute('**/api/v1/session');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Dota 2', level: 1 })).toBeVisible();
 });
 
 test('hero combos by size, lane and hero', async ({ page }) => {
