@@ -16,7 +16,7 @@ import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
-import { noon, weekdays } from '@/lib/format';
+import { weekdays } from '@/lib/format';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Choice, Field, inputClass, Loaded, useChange } from '@/plan/parts';
@@ -53,14 +53,6 @@ function Form({ page }: { page: MetaPostsPage }) {
     done: 'Gf_PostChannelMade',
   });
   const post = useChange({ refresh, send: () => postMetaNow({ path, throwOnError: true }), done: 'Gf_PostedNow' });
-  // Monday 4 January 2027 and the days after it.
-  const dayName = (index: number) =>
-    format.weekday(
-      noon(`2027-01-0${4 + index}`)
-        .toISOString()
-        .slice(0, 10),
-      'long',
-    );
   const needsChannel = posts.schedule !== 'off' && !posts.channelId;
   const select = <Key extends string>(
     label: TextKey,
@@ -100,9 +92,9 @@ function Form({ page }: { page: MetaPostsPage }) {
                   onChange={(event) => set({ day: event.target.value as DayOfWeek })}
                   className={inputClass}
                 >
-                  {weekdays.map((day, index) => (
+                  {weekdays.map((day) => (
                     <option key={day} value={day}>
-                      {dayName(index)}
+                      {format.weekday(day)}
                     </option>
                   ))}
                 </select>

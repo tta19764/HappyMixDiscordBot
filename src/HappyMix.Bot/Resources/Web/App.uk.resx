@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Не вдалося завантажити цю частину.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Спробувати ще раз</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Не вдалося зберегти. Спробуйте ще раз.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>Немає зв’язку з HappyMix. Пробуємо ще раз…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>Немає зв’язку з HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>Ця сторінка зламалася. Спробуйте ще раз або відкрийте іншу.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>Цей сервер недоступний</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>Ви і HappyMix маєте бути його учасниками.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>Поки немає серверів</value></data>

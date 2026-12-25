@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Couldn’t load this part.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Try again</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Couldn’t save. Try again.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>No connection to HappyMix. Trying again…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>No connection to HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>This page broke. Try again or open another one.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>This server isn’t available</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>You and HappyMix both need to be members of it.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>No servers yet</value></data>
