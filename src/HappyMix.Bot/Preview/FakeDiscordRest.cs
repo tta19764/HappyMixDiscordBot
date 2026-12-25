@@ -117,6 +117,14 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
             }
             case ("GET", ["guilds", var id, "invites"]) when id == guild:
                 return Ok(new JsonArray([.. invites.Select(invite => invite.DeepClone())]));
+            case ("GET", ["applications", _, "emojis"]):
+                return Ok(new JsonObject { ["items"] = new JsonArray() });
+            case ("POST", ["applications", _, "emojis"]):
+                return Ok(new JsonObject
+                {
+                    ["id"] = PreviewWorld.Id((ulong)Interlocked.Increment(ref nextEmoji)), ["name"] = (string?)Read(body)?["name"], ["roles"] = new JsonArray(),
+                    ["user"] = PreviewWorld.User(PreviewWorld.BotId), ["require_colons"] = true, ["managed"] = false, ["animated"] = false, ["available"] = true
+                });
             case (_, ["applications", ..]):
                 return method == "GET" || method == "PUT" ? Ok(new JsonArray()) : Ok(Read(body) ?? new JsonObject());
             case (_, ["interactions", ..]) or (_, ["webhooks", ..]):
@@ -127,6 +135,8 @@ internal sealed partial class FakeDiscordRest(PreviewWorld world, PreviewOutbox 
                 return NoContent();
         }
     }
+
+    private static long nextEmoji = 900_000_000_000_700_000;
 
     private static ulong U(string text) => ulong.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
 

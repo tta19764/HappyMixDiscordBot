@@ -12,8 +12,8 @@ import { useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { EditPlace, EditVisit } from './EditPlace';
 import { googleMaps } from './map';
-import { kindText, priceText, Stars } from './parts';
-import { digitsOf, placeParts } from './rules';
+import { Price, Stars } from './parts';
+import { digitsOf, kindText, placeParts } from './rules';
 
 /** A place with everyone's reviews. */
 export function PlaceSheet({ place, places, close }: { place: PlaceCard; places: PlaceCard[]; close: () => void }) {
@@ -64,7 +64,11 @@ export function PlaceSheet({ place, places, close }: { place: PlaceCard; places:
         <div className="min-w-0 flex-1 space-y-2">
           <p className="flex flex-wrap items-center gap-2">
             <Badge>{t(kindText(place.kind))}</Badge>
-            {place.price && <Badge>{t(priceText(place.price))}</Badge>}
+            {place.price && (
+              <Badge>
+                <Price price={place.price} />
+              </Badge>
+            )}
             {place.stars !== null && (
               <span>
                 <Stars stars={place.stars} /> {format.number(place.stars, digitsOf(place.stars))}

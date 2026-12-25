@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using HappyMix.Api;
 using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions.Places;
+using HappyMix.Application.Places;
 using HappyMix.Application.Tests.Api;
 using HappyMix.Infrastructure.Places;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -35,6 +36,34 @@ public sealed class PlaceTests
         seen = Assert.Single(await PlacesAsync(author));
         Assert.Equal(("Tea house", null, Member, true, true), (seen.Name, seen.Price, seen.AddedBy, seen.CanChange, seen.CanRemove));
     }
+
+    [Fact]
+    public async Task APlaceKeepsItsGoogleMapsLinkAndNoOther()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        const string link = "https://maps.app.goo.gl/abc";
+        var id = await AddAsync(client, new VisitInput(Day, 5, null, null), Cafe with { Kind = PlaceKind.Steakhouse, Price = 4, Link = link });
+        var seen = Assert.Single(await PlacesAsync(client));
+        Assert.Equal((PlaceKind.Steakhouse, 4, link), (seen.Kind, seen.Price, seen.Link));
+        await OkAsync(client.PutAsJsonAsync(Base + $"places/{id}", Cafe with { Link = "https://www.google.com/url?q=https://evil.example" }, ApiJson.Options));
+        Assert.Null(Assert.Single(await PlacesAsync(client)).Link);
+    }
+
+    [Theory]
+    [InlineData("https://maps.app.goo.gl/abc?g_st=ic", true)]
+    [InlineData("https://goo.gl/maps/abc", true)]
+    [InlineData("https://www.google.com.ua/maps/place/Zoo/", true)]
+    [InlineData("https://maps.google.com/?cid=123", true)]
+    [InlineData("https://goo.gl/abc", false)]
+    [InlineData("https://www.google.com/url?q=https://evil.example", false)]
+    [InlineData("https://maps.google.com/url?q=https://evil.example", false)]
+    [InlineData("https://google.com.evil.example/maps/", false)]
+    [InlineData("https://user@www.google.com/maps/", false)]
+    [InlineData("http://www.google.com/maps/", false)]
+    [InlineData("javascript:alert(1)", false)]
+    [InlineData(null, false)]
+    public void OnlyLinksToGoogleMapsAreKept(string? link, bool kept) => Assert.Equal(kept ? link : null, GoogleMapsLink.Checked(link));
 
     [Fact]
     public async Task APlaceWithVisitsOfOthersIsRemovedOnlyByAnAdministrator()
@@ -90,7 +119,7 @@ public sealed class PlaceTests
         var good = new VisitInput(Day, 5, null, null);
         foreach (var input in new NewPlaceInput[]
                  {
-                     new(Cafe with { Name = " " }, good), new(Cafe with { Latitude = 86 }, good), new(Cafe with { Longitude = -181 }, good), new(Cafe with { Price = 4 }, good),
+                     new(Cafe with { Name = " " }, good), new(Cafe with { Latitude = 86 }, good), new(Cafe with { Longitude = -181 }, good), new(Cafe with { Price = 5 }, good),
                      new(Cafe, good with { Stars = 0 }), new(Cafe, good with { Stars = 6 }), new(Cafe, good with { Day = Day.AddDays(10) })
                  })
             Assert.False((await client.PostAsJsonAsync(Base + "places", input, ApiJson.Options)).IsSuccessStatusCode);
@@ -124,7 +153,7 @@ public sealed class PlaceTests
             _ => null
         });
         using var finder = new PlaceFinder(web, TimeProvider.System, NullLogger<PlaceFinder>.Instance);
-        Assert.Equal(new FoundPlace("Zoo", null, 50.5, 36.5), Assert.Single((await finder.FindAsync("Zoo https://maps.app.goo.gl/good", "en"))!));
+        Assert.Equal(new FoundPlace("Zoo", null, 50.5, 36.5, "https://maps.app.goo.gl/good"), Assert.Single((await finder.FindAsync("Zoo https://maps.app.goo.gl/good", "en"))!));
         Assert.Empty((await finder.FindAsync("https://maps.app.goo.gl/bad", "en"))!);
         Assert.Empty((await finder.FindAsync("https://google.com.evil.example/maps/@1.5,2.5,3z", "en"))!);
         Assert.Empty((await finder.FindAsync("http://169.254.169.254/latest", "en"))!);
@@ -166,14 +195,14 @@ public sealed class PlaceTests
         var place = new FoundPlace("Coffee", "1, Sumska Street, Kharkiv", 50.5, 36.5);
         Assert.Equal(place, Assert.Single((await finder.FindAsync("Coffee, Sumska St 1, Kharkiv", "en"))!));
         // What Google Maps' Share button gives on a phone leads to such an address too.
-        Assert.Equal(place, Assert.Single((await finder.FindAsync("https://maps.google.com?q=Coffee,+Sumska+St+1,+Kharkiv&ftid=0x0:0x0", "en"))!));
+        Assert.Equal(place with { Link = "https://maps.google.com/?q=Coffee,+Sumska+St+1,+Kharkiv&ftid=0x0:0x0" }, Assert.Single((await finder.FindAsync("https://maps.google.com?q=Coffee,+Sumska+St+1,+Kharkiv&ftid=0x0:0x0", "en"))!));
         Assert.Equal(2, web.Asked.Count(address => address.Host == "nominatim.openstreetmap.org"));
         Assert.Empty((await finder.FindAsync("Coffee, Kharkiv", "en"))!);
     }
 
-    private static async Task<Guid> AddAsync(HttpClient client, VisitInput visit)
+    private static async Task<Guid> AddAsync(HttpClient client, VisitInput visit, PlaceInput? place = null)
     {
-        var answer = await client.PostAsJsonAsync(Base + "places", new NewPlaceInput(Cafe, visit), ApiJson.Options);
+        var answer = await client.PostAsJsonAsync(Base + "places", new NewPlaceInput(place ?? Cafe, visit), ApiJson.Options);
         Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
         return (await answer.Content.ReadFromJsonAsync<PlaceAdded>(ApiJson.Options))!.Id;
     }

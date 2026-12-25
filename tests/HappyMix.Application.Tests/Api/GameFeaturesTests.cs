@@ -77,6 +77,26 @@ public sealed class GameFeaturesTests
     }
 
     [Fact]
+    public async Task MembersPostCombosWhereTheyMayWrite()
+    {
+        await using var fixture = await CreateAsync();
+        var client = await fixture.SignInAsync(Member);
+        var list = new ComboPostInput(50, 2, [], [], MetaRank.All, ComboSort.WinRate, false, null, 5);
+        async Task<HttpStatusCode> PostAsync(ComboPostInput input) => (await client.PostAsJsonAsync(Base + "games/dota2/combos/posts", input, ApiJson.Options)).StatusCode;
+        Assert.Equal(HttpStatusCode.NoContent, await PostAsync(list));
+        Assert.Equal(HttpStatusCode.NoContent, await PostAsync(list with { Heroes = [41, 74], Losing = true, Games = 100, Count = 1 }));
+        Assert.Equal([2, 1], fixture.Combos.Posts.Select(post => post.Combos.Count));
+        Assert.All(fixture.Combos.Posts, post => Assert.Equal((50ul, Member), (post.ChannelId, post.UserId)));
+        // Another channel, nothing to post, and too many at once.
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(list with { ChannelId = 51 }));
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(list with { Heroes = [999] }));
+        Assert.Equal(HttpStatusCode.BadRequest, await PostAsync(list with { Count = 11 }));
+        Assert.Equal(2, fixture.Combos.Posts.Count);
+        fixture.Combos.Answer = ComboPosted.TooSoon;
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, await PostAsync(list));
+    }
+
+    [Fact]
     public async Task AdministratorsChooseWhereTheMetaIsPosted()
     {
         await using var fixture = await CreateAsync();

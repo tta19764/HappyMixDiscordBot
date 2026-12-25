@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { type ReactNode, useState } from 'react';
+import { Fragment, type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { DayOfWeek } from '@/api/generated';
 import { dayEnd } from '@/plan/spans';
@@ -71,7 +71,8 @@ export function Select<V extends string>({
 }: {
   label: string;
   value: V;
-  options: { value: V; label: string; hint?: string; before?: ReactNode }[];
+  /** Options of one group come one after another, under its name. */
+  options: { value: V; label: string; hint?: string; before?: ReactNode; group?: string }[];
   onChange: (value: V) => void;
 }) {
   const colors = useColors();
@@ -102,18 +103,24 @@ export function Select<V extends string>({
         <Icon name="chevron" size={16} color={colors.subtle} />
       </Pressable>
       <Sheet open={open} close={() => setOpen(false)} title={label}>
-        {options.map((option) => (
-          <Choice
-            key={option.value}
-            label={option.label}
-            hint={option.hint}
-            before={option.before}
-            selected={option.value === value}
-            onPress={() => {
-              setOpen(false);
-              onChange(option.value);
-            }}
-          />
+        {options.map((option, index) => (
+          <Fragment key={option.value}>
+            {option.group && option.group !== options[index - 1]?.group && (
+              <Txt size="small" tone="subtle" bold style={{ marginTop: 6 }}>
+                {option.group}
+              </Txt>
+            )}
+            <Choice
+              label={option.label}
+              hint={option.hint}
+              before={option.before}
+              selected={option.value === value}
+              onPress={() => {
+                setOpen(false);
+                onChange(option.value);
+              }}
+            />
+          </Fragment>
         ))}
       </Sheet>
     </>

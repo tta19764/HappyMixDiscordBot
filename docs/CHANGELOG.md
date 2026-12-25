@@ -4,12 +4,18 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
-## v0.3.10 hero combos with enough games
+## v0.3.10 hero combos in Discord and names on the map
 
+- Members post hero combos in Discord: the first 3, 5 or 10 of the list as it is filtered, or one with every hero's and pair's own numbers (`POST /api/v1/servers/{id}/games/dota2/combos/posts`). Channels are those where both the member and the bot may write, the same as for clips; one post in 15 seconds per member. The message has the heroes' pictures, icons and positions, win rate, games, lane result, who shared it and a link to the page. It ends before Discord's 4,000 characters.
+- Combos are also sorted by win rate (pairs) and by games (`sort=winRate`, `sort=games`).
+- Dota 2's own role icons stand for positions and lanes on the site and in the app (`assets/roles`), and as the bot's emojis `d2p1` to `d2p5` in posts. `tools/position-icons.mjs` makes both from the game's files.
+- Places keep the Google Maps link they were added by and open it (`link`; only Google Maps addresses are kept). Older places open the point until their link is pasted once. Choosing another spot drops the link.
+- Places have 41 types in 8 groups; a group can be chosen in the filter. Prices are 1 to 4 and shown as $ to $$$$.
+- The map shows each place's name and type under its mark where there is room for it.
 - Hero combos ask for 1,000 games of every pair. When fewer than 10 combos have that many (high ranks, chosen heroes), they ask for 500, 250 and then 100. "At least this many games together" sets the number (`games=`), and the answer says which one was used (`leastGames`).
 - Lane results need 200 shared lanes instead of 50. They say whether the lane is usually won, even or usually lost (5 percent points apart), with all three parts, and the explanation has a paragraph about them.
 - The browser test that moves a profile picture waits until the picture has loaded. It had stopped the first release run of v0.3.9.
-- No migrations and no new settings.
+- Migration `AddPlaceLinks`: `Places.Link`. No new settings.
 
 ## v0.3.9 backgrounds of members, winning combos and places from Google Maps
 

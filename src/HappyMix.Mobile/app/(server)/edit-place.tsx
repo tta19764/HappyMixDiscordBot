@@ -34,13 +34,16 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
   );
   const [point, setPoint] = useState<Point | undefined>(place);
   const [look, setLook] = useState<Point | undefined>(place);
+  // Only while the spot is the one the link leads to.
+  const [link, setLink] = useState(place?.link ?? null);
   const [visit, setVisit] = useState(() => newVisit(format.dateOf(new Date())));
   const [text, setText] = useState('');
   const [found, setFound] = useState<FoundPlace[]>();
   const [filled, setFilled] = useState('');
   const twin = !place && point && alreadyThere(places, point);
 
-  const take = ({ latitude, longitude }: Point, name = '') => {
+  const take = ({ latitude, longitude }: Point, name = '', from: string | null = null) => {
+    setLink(from);
     setPoint({ latitude, longitude });
     setLook({ latitude, longitude });
     setFound(undefined);
@@ -54,7 +57,7 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
       (await findPlaces({ path: { guildId: server.id }, body: { text }, throwOnError: true })).data,
     onSuccess: (list) => {
       const [only] = list;
-      if (only && list.length === 1) take(only, nameFound(only));
+      if (only && list.length === 1) take(only, nameFound(only), only.link);
       else setFound(list);
     },
     onError: (error) => toast({ text: error.message || t('Error_Save'), bad: true }),
@@ -67,7 +70,7 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
   const save = useChange<Point, string | undefined>({
     parts: placeParts,
     send: async (at) => {
-      const body = { ...about, latitude: at.latitude, longitude: at.longitude };
+      const body = { ...about, latitude: at.latitude, longitude: at.longitude, link };
       if (place) {
         await savePlace({ path: { guildId: server.id, id: place.id }, body, throwOnError: true });
         return undefined;
@@ -136,7 +139,7 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
           label={nameFound(one)}
           hint={one.address ?? undefined}
           selected={false}
-          onPress={() => take(one, nameFound(one))}
+          onPress={() => take(one, nameFound(one), one.link)}
         />
       ))}
       {found && found.length > 0 && <Txt tone="muted">{t('Places_OnlyHouse')}</Txt>}
@@ -156,8 +159,16 @@ function EditPlace({ place, places }: { place?: PlaceCard; places: PlaceCard[] }
         look={look}
         picked={point}
         height={280}
-        onPick={setPoint}
+        onPick={(at) => {
+          setPoint(at);
+          setLink(null);
+        }}
       />
+      {link && (
+        <Txt size="small" tone="mint">
+          {t('Places_LinkKept')}
+        </Txt>
+      )}
       {twin && (
         <Card style={{ gap: 10 }}>
           <Txt>{t('Places_Near', twin.name)}</Txt>

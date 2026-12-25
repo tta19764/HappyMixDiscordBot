@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using HappyMix.Application.Abstractions.Places;
+using HappyMix.Application.Places;
 using Microsoft.Extensions.Logging;
 
 namespace HappyMix.Infrastructure.Places;
@@ -28,7 +29,7 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
         // Shared from the app, a link comes with the place's name before it.
         if (Address().Match(text) is not { Success: true } link)
             return await SearchAsync(text, language, cancellationToken);
-        if (!Uri.TryCreate(link.Value, UriKind.Absolute, out var address) || !IsGoogle(address))
+        if (!Uri.TryCreate(link.Value, UriKind.Absolute, out var address) || !GoogleMapsLink.IsGoogle(address))
             return [];
         try
         {
@@ -40,7 +41,8 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
             return null;
         }
         var (name, found) = Read(address);
-        return found is not null ? [found] : name is null ? [] : await SearchAsync(name, language, cancellationToken);
+        var places = found is not null ? [found] : name is null ? [] : await SearchAsync(name, language, cancellationToken);
+        return GoogleMapsLink.Checked(link.Value) is { } kept ? places?.Select(place => place with { Link = kept }).ToArray() : places;
     }
 
     /// <summary>The name and the point in a long Google Maps link; either may be missing.</summary>
@@ -60,10 +62,6 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
         return (string.IsNullOrEmpty(name) ? null : name, found is null ? null : found with { Name = string.IsNullOrEmpty(name) ? null : name });
     }
 
-    private static bool IsGoogle(Uri address) =>
-        address.Scheme == Uri.UriSchemeHttps && address.IsDefaultPort &&
-        (address.Host is "maps.app.goo.gl" or "goo.gl" or "g.co" || GoogleHost().IsMatch(address.Host));
-
     private async Task<Uri> FollowAsync(Uri address, CancellationToken cancellationToken)
     {
         var client = clients.CreateClient(HttpClientName);
@@ -71,7 +69,7 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
         {
             // Google asks some visitors about cookies first; the page they wanted is in the address.
             if (address.Host.StartsWith("consent.", StringComparison.Ordinal) &&
-                ContinuePart().Match(address.Query) is { Success: true } wanted && Uri.TryCreate(Uri.UnescapeDataString(wanted.Groups[1].Value), UriKind.Absolute, out var page) && IsGoogle(page))
+                ContinuePart().Match(address.Query) is { Success: true } wanted && Uri.TryCreate(Uri.UnescapeDataString(wanted.Groups[1].Value), UriKind.Absolute, out var page) && GoogleMapsLink.IsGoogle(page))
                 address = page;
             if (Read(address).Found is not null || address.Host.StartsWith("www.", StringComparison.Ordinal))
                 break;
@@ -79,7 +77,7 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
             if (response.Headers.Location is not { } next)
                 break;
             next = new Uri(address, next);
-            if (!IsGoogle(next))
+            if (!GoogleMapsLink.IsGoogle(next))
                 break;
             address = next;
         }
@@ -180,9 +178,6 @@ internal sealed partial class PlaceFinder(IHttpClientFactory clients, TimeProvid
 
     [GeneratedRegex(@"https?://\S+", RegexOptions.IgnoreCase)]
     private static partial Regex Address();
-
-    [GeneratedRegex(@"^(www\.|maps\.|consent\.)?google\.(com|[a-z]{2}|com?\.[a-z]{2})$")]
-    private static partial Regex GoogleHost();
 
     [GeneratedRegex(@"^\s*[""«“„]([^""«»“”„]+)[""»”“](.+)$", RegexOptions.Singleline)]
     private static partial Regex QuotedName();

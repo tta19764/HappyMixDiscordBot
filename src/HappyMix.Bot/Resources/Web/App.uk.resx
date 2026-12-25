@@ -3765,9 +3765,6 @@
   <data name="App_Places_Name" xml:space="preserve"><value>Назва</value></data>
   <data name="App_Places_Kind" xml:space="preserve"><value>Тип</value></data>
   <data name="App_Places_Price" xml:space="preserve"><value>Ціна</value></data>
-  <data name="App_Places_Price_1" xml:space="preserve"><value>Дешево</value></data>
-  <data name="App_Places_Price_2" xml:space="preserve"><value>Середньо</value></data>
-  <data name="App_Places_Price_3" xml:space="preserve"><value>Дорого</value></data>
   <data name="App_Places_NoPrice" xml:space="preserve"><value>Не вказано</value></data>
   <data name="App_Places_Day" xml:space="preserve"><value>Коли</value></data>
   <data name="App_Places_Stars" xml:space="preserve"><value>Зірки</value></data>
@@ -3802,7 +3799,7 @@
   <data name="App_Places_ShowAll" xml:space="preserve"><value>Показати всі місця</value></data>
   <data name="App_Places_Several" xml:space="preserve"><value>{0} місць поруч</value></data>
   <data name="App_Places_Actions" xml:space="preserve"><value>Дії: {0}</value></data>
-  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Кав’ярня</value></data>
+  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Кав’ярня, кафе</value></data>
   <data name="App_Places_Kind_restaurant" xml:space="preserve"><value>Ресторан</value></data>
   <data name="App_Places_Kind_bar" xml:space="preserve"><value>Бар</value></data>
   <data name="App_Places_Kind_fun" xml:space="preserve"><value>Розваги</value></data>
@@ -3812,6 +3809,48 @@
   <data name="App_Places_Kind_shop" xml:space="preserve"><value>Магазин</value></data>
   <data name="App_Places_Kind_stay" xml:space="preserve"><value>Житло</value></data>
   <data name="App_Places_Kind_other" xml:space="preserve"><value>Інше</value></data>
+  <data name="App_Places_Kind_bakery" xml:space="preserve"><value>Пекарня, десерти</value></data>
+  <data name="App_Places_Kind_steakhouse" xml:space="preserve"><value>Стейк-бар, гриль</value></data>
+  <data name="App_Places_Kind_pizza" xml:space="preserve"><value>Піцерія</value></data>
+  <data name="App_Places_Kind_burger" xml:space="preserve"><value>Бургерна</value></data>
+  <data name="App_Places_Kind_sushi" xml:space="preserve"><value>Суші, азійська кухня</value></data>
+  <data name="App_Places_Kind_fastFood" xml:space="preserve"><value>Фастфуд</value></data>
+  <data name="App_Places_Kind_pub" xml:space="preserve"><value>Паб</value></data>
+  <data name="App_Places_Kind_beer" xml:space="preserve"><value>Крафтове пиво, пивоварня</value></data>
+  <data name="App_Places_Kind_cocktail" xml:space="preserve"><value>Коктейль-бар</value></data>
+  <data name="App_Places_Kind_wine" xml:space="preserve"><value>Винний бар</value></data>
+  <data name="App_Places_Kind_hookah" xml:space="preserve"><value>Кальянна</value></data>
+  <data name="App_Places_Kind_nightClub" xml:space="preserve"><value>Нічний клуб</value></data>
+  <data name="App_Places_Kind_cinema" xml:space="preserve"><value>Кінотеатр</value></data>
+  <data name="App_Places_Kind_bowling" xml:space="preserve"><value>Боулінг, більярд</value></data>
+  <data name="App_Places_Kind_karaoke" xml:space="preserve"><value>Караоке</value></data>
+  <data name="App_Places_Kind_gameClub" xml:space="preserve"><value>Комп’ютерний клуб</value></data>
+  <data name="App_Places_Kind_questRoom" xml:space="preserve"><value>Квест-кімната</value></data>
+  <data name="App_Places_Kind_amusement" xml:space="preserve"><value>Парк розваг, аквапарк</value></data>
+  <data name="App_Places_Kind_sport" xml:space="preserve"><value>Спорт</value></data>
+  <data name="App_Places_Kind_museum" xml:space="preserve"><value>Музей, галерея</value></data>
+  <data name="App_Places_Kind_theatre" xml:space="preserve"><value>Театр</value></data>
+  <data name="App_Places_Kind_concert" xml:space="preserve"><value>Концертний майданчик</value></data>
+  <data name="App_Places_Kind_park" xml:space="preserve"><value>Парк</value></data>
+  <data name="App_Places_Kind_beach" xml:space="preserve"><value>Пляж, озеро</value></data>
+  <data name="App_Places_Kind_viewpoint" xml:space="preserve"><value>Оглядовий майданчик</value></data>
+  <data name="App_Places_Kind_camping" xml:space="preserve"><value>Кемпінг</value></data>
+  <data name="App_Places_Kind_landmark" xml:space="preserve"><value>Визначне місце</value></data>
+  <data name="App_Places_Kind_hotel" xml:space="preserve"><value>Готель, хостел</value></data>
+  <data name="App_Places_Kind_apartment" xml:space="preserve"><value>Квартира, будинок</value></data>
+  <data name="App_Places_Kind_mall" xml:space="preserve"><value>Торговий центр</value></data>
+  <data name="App_Places_Kind_market" xml:space="preserve"><value>Ринок</value></data>
+  <data name="App_Places_Group_food" xml:space="preserve"><value>Їжа</value></data>
+  <data name="App_Places_Group_drinks" xml:space="preserve"><value>Напої та бари</value></data>
+  <data name="App_Places_Group_fun" xml:space="preserve"><value>Розваги</value></data>
+  <data name="App_Places_Group_culture" xml:space="preserve"><value>Культура</value></data>
+  <data name="App_Places_Group_nature" xml:space="preserve"><value>Природа</value></data>
+  <data name="App_Places_Group_travel" xml:space="preserve"><value>Подорожі</value></data>
+  <data name="App_Places_Group_shopping" xml:space="preserve"><value>Покупки</value></data>
+  <data name="App_Places_Group_other" xml:space="preserve"><value>Інше</value></data>
+  <data name="App_Places_AllOf" xml:space="preserve"><value>Усі: {0}</value></data>
+  <data name="App_Places_PriceOf" xml:space="preserve"><value>Ціна: {0} з 4</value></data>
+  <data name="App_Places_LinkKept" xml:space="preserve"><value>Посилання з Google Maps збережено: воно відкриє саме це місце.</value></data>
   <data name="App_Cb_Tab" xml:space="preserve"><value>Комбінації героїв</value></data>
   <data name="App_Cb_Size" xml:space="preserve"><value>Героїв у комбінації</value></data>
   <data name="App_Cb_Lane" xml:space="preserve"><value>Лінія</value></data>
@@ -3836,6 +3875,18 @@
   <data name="App_Cb_LaneGood" xml:space="preserve"><value>Лінію частіше виграють: виграно {0}%, рівно {1}%, програно {2}%</value></data>
   <data name="App_Cb_LaneEven" xml:space="preserve"><value>Рівна лінія: виграно {0}%, рівно {1}%, програно {2}%</value></data>
   <data name="App_Cb_LaneBad" xml:space="preserve"><value>Лінію частіше програють: виграно {0}%, рівно {1}%, програно {2}%</value></data>
+  <data name="App_Cb_WonOf" xml:space="preserve"><value>виграно {0} з {1} ігор</value></data>
+  <data name="App_Cb_WithAnyone" xml:space="preserve"><value>{0} перемог із будь-ким</value></data>
+  <data name="App_Cb_PostPairs" xml:space="preserve"><value>**Пари в ній**</value></data>
+  <data name="App_Cb_PostOne" xml:space="preserve"><value>Dota 2 · комбінація героїв</value></data>
+  <data name="App_Cb_PostMany" xml:space="preserve"><value>Dota 2 · найкращі комбінації героїв</value></data>
+  <data name="App_Cb_PostBy" xml:space="preserve"><value>Від {0} · STRATZ, з {1}</value></data>
+  <data name="App_Cb_Post" xml:space="preserve"><value>Опублікувати в Discord</value></data>
+  <data name="App_Cb_PostThis" xml:space="preserve"><value>Опублікувати цю комбінацію в Discord</value></data>
+  <data name="App_Cb_PostLead" xml:space="preserve"><value>З картинками героїв, їхніми позиціями та всіма числами. Під публікацією буде ваше ім’я.</value></data>
+  <data name="App_Cb_PostCount" xml:space="preserve"><value>Скільки комбінацій</value></data>
+  <data name="App_Cb_Sort_winRate" xml:space="preserve"><value>Відсоток перемог</value></data>
+  <data name="App_Cb_Sort_games" xml:space="preserve"><value>Найбільше ігор</value></data>
   <data name="App_Cb_MinGames" xml:space="preserve"><value>Щонайменше ігор разом</value></data>
   <data name="App_Cb_MinGamesAuto" xml:space="preserve"><value>Автоматично: {0}</value></data>
   <data name="App_Cb_ExplainLane" xml:space="preserve"><value>Лінія – це лише початок гри: хто був попереду, коли вона закінчилася. Рахуються ігри, де двоє стояли на одній лінії, і показується це від 200 таких ігор. Пара, яка програє лінію, але виграє багато ігор, набирає силу пізніше; для ранньої переваги беріть ту, що виграє лінію.</value></data>

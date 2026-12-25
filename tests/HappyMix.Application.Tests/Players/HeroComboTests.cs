@@ -1,6 +1,8 @@
 using System.Text.Json;
+using Discord;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Stats;
+using HappyMix.Bot.Services;
 using HappyMix.Infrastructure.Stats;
 
 namespace HappyMix.Application.Tests.Players;
@@ -97,6 +99,54 @@ public sealed class HeroComboTests
         Assert.Equal(250, games);
         Assert.NotEmpty(found);
         Assert.Empty(HeroCombos.Find(few, Filter(2) with { Games = 1000 }).Combos);
+    }
+
+    [Fact]
+    public void WinRateAndGamesOrderByTheNumbersShown()
+    {
+        var pairs = Pairs((1, 17, 1100, 700), (1, 18, 90_000, 52_000));
+        Assert.Equal([1, 17], Ids(Find(pairs, Filter(2, sort: ComboSort.WinRate))[0]));
+        Assert.Equal([1, 18], Ids(Find(pairs, Filter(2, sort: ComboSort.Games))[0]));
+        var three = Find(Pairs((1, 5, 9000, 4600), (1, 9, 8000, 4100), (5, 9, 7000, 3600)), Filter(3, sort: ComboSort.Games));
+        Assert.Equal([1, 5, 9], Ids(three[0]));
+        Assert.Equal(7000, three[0].Games);
+    }
+
+    [Fact]
+    public void APostHasPicturesPositionsAndAllNumbers()
+    {
+        var plain = Pairs((1, 17, 8000, 4560));
+        var pairs = plain with { Heroes = plain.Heroes.Select(hero => hero with { Image = $"https://pictures.test/{hero.HeroId}.png" }).ToArray() };
+        var icons = new Dictionary<int, string> { [1] = "<:d2h1:1>", [17] = "<:d2h17:2>" };
+        var roles = new Dictionary<int, string> { [1] = "<:d2p1:3>", [5] = "<:d2p5:4>" };
+        string Post(int count, ComboFilter filter, string language = "en")
+        {
+            var (combos, games) = HeroCombos.Find(pairs, filter);
+            var message = DiscordHeroComboPublisher.Message(new HeroComboPost(1, 2, 3, filter, pairs, combos.Take(count).ToArray(), games), language, icons, roles, "https://dash.test/combos");
+            var parts = message.Components.SelectMany(part => part is ContainerComponent box ? box.Components : [part]).ToArray();
+            var texts = parts.OfType<TextDisplayComponent>().Select(text => text.Content).ToArray();
+            Assert.InRange(texts.Sum(text => text.Length), 1, 4000);
+            Assert.InRange(parts.Length, 1, 39);
+            var pictures = parts.OfType<MediaGalleryComponent>().ToArray();
+            Assert.Equal(count is 3 ? 3 : 1, pictures.Length);
+            Assert.All(pictures, gallery => Assert.Equal(filter.Size, gallery.Items.Count));
+            Assert.DoesNotContain("App_", string.Concat(texts), StringComparison.Ordinal);
+            return string.Join('\n', texts);
+        }
+
+        string list = Post(10, Filter(2));
+        Assert.Contains("### 1. <:d2h1:1> Hero 1 + <:d2h17:2> Hero 17\n-# <:d2p1:3> 1 · Carry + <:d2p5:4> 5 · Hard support\n**57.0%**", list, StringComparison.Ordinal);
+        Assert.Contains("won 4,560 of 8,000 games", list, StringComparison.Ordinal);
+        Assert.Contains("40% won, 30% even, 30% lost", list, StringComparison.Ordinal);
+        Assert.Contains("### 10. ", list, StringComparison.Ordinal);
+        Assert.Contains("<@3>", list, StringComparison.Ordinal);
+        Assert.Contains("### 3. ", Post(3, Filter(5)), StringComparison.Ordinal);
+        string three = Post(1, Filter(3, heroes: [1, 17]));
+        Assert.Contains("**57.0%** · 8,000", three, StringComparison.Ordinal);
+        Assert.Contains("https://stratz.com/heroes/1", three, StringComparison.Ordinal);
+        Assert.Contains("57,0%", Post(1, Filter(2), "uk"), StringComparison.Ordinal);
+        Assert.All(Enumerable.Range(1, 5), position => Assert.True(HeroEmojis.PositionIcon(position).Length > 500));
+        Assert.Equal((41, -5, null), (HeroEmojis.HeroId("d2h41"), HeroEmojis.HeroId("d2p5"), HeroEmojis.HeroId("d2x1")));
     }
 
     [Fact]

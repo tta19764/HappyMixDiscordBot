@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { type IconName, type Shape, shapes } from '@/components/icons';
+import { type IconName, isRole, type RoleIcon, type Shape, shapes } from '@/components/icons';
 import { headers } from './api';
 import { BadgeIcon, Frame, fonts, Moves, nameMoves, Plate, useNameColor, useWorn } from './looks';
 import { Coming, Scene } from './Scene';
@@ -71,8 +71,25 @@ export function Txt({
   );
 }
 
+const roles: Record<RoleIcon, number> = {
+  pos1: require('../../HappyMix.Web/src/assets/roles/pos1.png'),
+  pos2: require('../../HappyMix.Web/src/assets/roles/pos2.png'),
+  pos3: require('../../HappyMix.Web/src/assets/roles/pos3.png'),
+  pos4: require('../../HappyMix.Web/src/assets/roles/pos4.png'),
+  pos5: require('../../HappyMix.Web/src/assets/roles/pos5.png'),
+};
+
 export function Icon({ name, size = 20, color }: { name: IconName; size?: number; color?: string }) {
   const colors = useColors();
+  if (isRole(name))
+    return (
+      <Image
+        source={roles[name]}
+        tintColor={color ?? colors.text}
+        accessible={false}
+        style={{ width: size, height: size }}
+      />
+    );
   return (
     <Svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color ?? colors.text} strokeWidth={1.75}>
       {(shapes[name] as Shape[]).map((shape) => {
@@ -323,7 +340,7 @@ export function Segments<V extends string>({
 }: {
   value: V | undefined;
   onChange: (value: V) => void;
-  options: { value: V; label: string }[];
+  options: { value: V; label: string; icon?: IconName }[];
 }) {
   const colors = useColors();
   return (
@@ -340,13 +357,16 @@ export function Segments<V extends string>({
               style={{
                 minHeight: 44,
                 paddingHorizontal: 14,
-                justifyContent: 'center',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 7,
                 borderRadius: 8,
                 borderWidth: 1,
                 borderColor: selected ? colors.borderStrong : colors.border,
                 backgroundColor: selected ? colors.surface2 : 'transparent',
               }}
             >
+              {option.icon && <Icon name={option.icon} size={18} color={selected ? colors.text : colors.muted} />}
               <Txt size="small" tone={selected ? 'text' : 'muted'} bold={selected}>
                 {option.label}
               </Txt>

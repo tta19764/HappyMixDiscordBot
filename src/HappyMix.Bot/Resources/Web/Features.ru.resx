@@ -145,4 +145,8 @@
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} матчей</value></data>
 <data name="Features_Cs2Maps" xml:space="preserve"><value>Карты</value></data>
 <data name="Features_Cs2Map" xml:space="preserve"><value>Карта</value></data>
+<data name="Combos_None" xml:space="preserve"><value>Нет подходящих комбинаций, публиковать нечего.</value></data>
+<data name="Combos_TooSoon" xml:space="preserve"><value>Вы только что публиковали. Подождите 15 секунд.</value></data>
+<data name="Combos_Failed" xml:space="preserve"><value>Discord не принял сообщение. Попробуйте позже.</value></data>
+<data name="Combos_NoChannel" xml:space="preserve"><value>Вы или HappyMix не можете писать в этом канале.</value></data>
 </root>

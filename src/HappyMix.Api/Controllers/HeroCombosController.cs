@@ -1,7 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using HappyMix.Application.Abstractions.Dashboard;
 using HappyMix.Application.Abstractions.Stats;
 using HappyMix.Application.Stats;
+using HappyMix.Domain.Abstractions;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HappyMix.Api.Controllers;
@@ -29,9 +32,15 @@ public sealed record ComboRow(IReadOnlyList<ComboMember> Heroes, double WinRate,
 public sealed record HeroCombosPage(bool Enabled, bool Estimated, DateTimeOffset? Since, DateTimeOffset? FetchedAt, long Matches,
     IReadOnlyList<ComboHeroChoice> Heroes, IReadOnlyList<ComboRow> Combos, int LeastGames, bool Failed, string? Reason);
 
+/// <summary>Combos to share: the first ones of a filter, or one alone when all its heroes are chosen.</summary>
+/// <param name="ChannelId">One of the channels from getClipChannels.</param>
+/// <param name="Count">How many; a long list ends earlier when Discord's message is full.</param>
+public sealed record ComboPostInput(ulong ChannelId, [Range(2, 5)] int Size, [MaxLength(5)] IReadOnlyList<int>? Roles, [MaxLength(5)] IReadOnlyList<int>? Heroes, MetaRank Rank, ComboSort Sort,
+    bool Losing, [Range(HeroCombos.LeastGames, 100_000)] int? Games, [Range(1, 10)] int Count);
+
 [Route("api/v1/servers/{guildId}/games/dota2/combos")]
 [ServerMember]
-public sealed class HeroCombosController(ISender sender) : ApiController
+public sealed class HeroCombosController(ISender sender, IDashboardDiscord discord) : ApiController
 {
     /// <param name="roles">Positions 1 to 5 the combo has to fill.</param>
     /// <param name="heroes">Heroes that have to be in it.</param>
@@ -42,10 +51,7 @@ public sealed class HeroCombosController(ISender sender) : ApiController
         CancellationToken cancellationToken, [Range(2, 5)] int size = 2, MetaRank rank = MetaRank.All, ComboSort sort = ComboSort.Strength, bool losing = false,
         [Range(HeroCombos.LeastGames, 100_000)] int? games = null)
     {
-        int[] positions = (roles ?? []).Where(role => role is >= 1 and <= 5).Distinct().Take(size).ToArray();
-        // Only two heroes have a lane of their own.
-        var filter = new ComboFilter(size, positions, (heroes ?? []).Distinct().Take(size).ToArray(), rank, size > 2 && sort == ComboSort.Lane ? ComboSort.Strength : sort, losing, games);
-        var found = (await sender.Send(new FindHeroCombosQuery(filter), cancellationToken)).Value;
+        var found = (await sender.Send(new FindHeroCombosQuery(Filter(size, roles, heroes, rank, sort, losing, games)), cancellationToken)).Value;
         return new HeroCombosPage(found.Enabled, size > 2, found.Pairs?.Since, found.Pairs?.FetchedAt, found.Pairs?.Matches ?? 0,
             found.Pairs?.Heroes.Select(hero => new ComboHeroChoice(hero.HeroId, hero.Name, hero.Image)).ToArray() ?? [],
             found.Combos.Select(combo => new ComboRow(combo.Heroes.Select(hero => new ComboMember(hero.Hero.HeroId, hero.Hero.Name, hero.Hero.Image, hero.Position)).ToArray(),
@@ -53,4 +59,22 @@ public sealed class HeroCombosController(ISender sender) : ApiController
                     ? new ComboLane(pair.LaneWins * 100.0 / pair.Lanes, pair.LaneLosses * 100.0 / pair.Lanes, pair.Lanes) : null)).ToArray(),
             found.Games, found.Error is not null, Member.Administrator ? found.Error : null);
     }
+
+    /// <summary>Posts combos in a Discord channel for the member.</summary>
+    [HttpPost("posts", Name = "postHeroCombos")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult> Post(ulong guildId, ComboPostInput input, CancellationToken cancellationToken)
+    {
+        if ((await discord.ClipPostChannelsAsync(guildId, UserId, cancellationToken)).All(channel => channel.Id != input.ChannelId))
+            return Refused(new ErrorDescriptor("Combos.NoChannel", "Combos_NoChannel"));
+        var posted = await sender.Send(new PostHeroCombosCommand(guildId, input.ChannelId, UserId,
+            Filter(input.Size, input.Roles, input.Heroes, input.Rank, input.Sort, input.Losing, input.Games), input.Count), cancellationToken);
+        return posted.IsSuccess ? NoContent() : Refused(posted.Error);
+    }
+
+    /// <summary>Only two heroes have a lane of their own.</summary>
+    private static ComboFilter Filter(int size, IReadOnlyList<int>? roles, IReadOnlyList<int>? heroes, MetaRank rank, ComboSort sort, bool losing, int? games) =>
+        new(size, (roles ?? []).Where(role => role is >= 1 and <= 5).Distinct().Take(size).ToArray(), (heroes ?? []).Distinct().Take(size).ToArray(), rank,
+            size > 2 && sort == ComboSort.Lane ? ComboSort.Strength : sort, losing, games);
 }

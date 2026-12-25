@@ -352,7 +352,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                          ("Coffee on Sumska", PlaceKind.Cafe, 1, 49.99885, 36.23391, [(1, 3, 5, "The best raf in town, and quiet in the morning.", [0, 2]), (2, 20, 4, null, [])]),
                          ("Shevchenko Garden", PlaceKind.Nature, null, 50.00242, 36.23256, [(0, 12, 5, "We walked here after the tournament.", [1, 3, 4])]),
                          ("Pizza by the Opera", PlaceKind.Restaurant, 2, 50.00065, 36.23148, [(3, 30, 3, "Good pizza, slow service.", [0])]),
-                         ("Old Hem", PlaceKind.Bar, 2, 49.99132, 36.23102, [(4, 45, 4, "Rock music all night.", [])]),
+                         ("Old Hem", PlaceKind.Pub, 3, 49.99132, 36.23102, [(4, 45, 4, "Rock music all night.", [])]),
                          ("Lviv", PlaceKind.City, 2, 49.84190, 24.03160, [(0, 120, 5, "Three days are not enough.", [2])])
                      })
             {

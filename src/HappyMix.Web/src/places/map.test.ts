@@ -4,8 +4,10 @@ import {
   dragged,
   googleMaps,
   googleSearch,
+  labelWidth,
   marksOf,
   metres,
+  namedMarks,
   onMap,
   pointAt,
   startView,
@@ -13,7 +15,7 @@ import {
   viewOf,
   zoomed,
 } from './map';
-import { alreadyThere, everyPlace, nameFound, placesFor, starsText } from './rules';
+import { alreadyThere, everyPlace, nameFound, placesFor, starsText, usedGroups } from './rules';
 
 const kharkiv = { latitude: 49.9935, longitude: 36.2304 };
 const lviv = { latitude: 49.8419, longitude: 24.0316 };
@@ -83,12 +85,27 @@ describe('the map', () => {
     expect(marksOf([kharkiv, near], { ...kharkiv, zoom: 18 }, box)).toHaveLength(2);
   });
 
+  it('names the marks that have room for it', () => {
+    const at = (id: string, x: number, y: number) => ({ x, y, places: [{ ...kharkiv, id }] });
+    const wide = () => 100;
+    expect([...namedMarks([at('a', 100, 100), at('b', 180, 100), at('c', 300, 100)], wide)]).toEqual(['a', 'c']);
+    // The open one is named before those around it.
+    expect([...namedMarks([at('a', 100, 100), at('b', 180, 100)], wide, 'b')]).toEqual(['b']);
+    // A name doesn't cover the mark under it, and several places at one mark have none.
+    expect(namedMarks([at('a', 100, 100), at('b', 100, 150)], wide)).toEqual(new Set(['b']));
+    const both = { x: 0, y: 0, places: [...at('a', 0, 0).places, ...at('b', 0, 0).places] };
+    expect(namedMarks([both], wide).size).toBe(0);
+    expect(labelWidth('Bar', 'Restaurant')).toBeLessThan(labelWidth('A very long name of a place'));
+  });
+
   it('measures and links to Google Maps', () => {
     expect(metres(kharkiv, lviv) / 1000).toBeCloseTo(885, -2);
     expect(googleSearch(' Мені би, 74 & Co ')).toMatch(/\?api=1&query=%D0%9C[^ &]*%2C%2074%20%26%20Co$/);
     expect(googleSearch('https://maps.app.goo.gl/abc')).toBeNull();
     expect(googleSearch('49.5, 36.25')).toBeNull();
     expect(googleMaps(kharkiv)).toBe('https://www.google.com/maps/search/?api=1&query=49.993500%2C36.230400');
+    const link = 'https://maps.app.goo.gl/abc';
+    expect(googleMaps({ ...kharkiv, link })).toBe(link);
   });
 });
 
@@ -102,6 +119,7 @@ describe('places', () => {
     addedBy: '1',
     stars: 5,
     visits: [{ id: 'v', userId: '1', day: '2026-12-01', stars: 5, text: null, with: ['2'] }],
+    link: null,
     canChange: false,
     canRemove: false,
     ...more,
@@ -121,6 +139,12 @@ describe('places', () => {
   it('are filtered, the last visited first', () => {
     expect(names({})).toEqual(['Bar', 'Coffee', 'Forest']);
     expect(names({ kind: 'nature' })).toEqual(['Forest']);
+    expect(names({ kind: 'all-drinks' })).toEqual(['Bar']);
+    expect(usedGroups(places).map(({ group, kinds }) => [group, ...kinds])).toEqual([
+      ['food', 'cafe'],
+      ['drinks', 'bar'],
+      ['nature', 'nature'],
+    ]);
     expect(names({ price: '3' })).toEqual(['Bar']);
     expect(names({ who: '2' })).toEqual(['Coffee']);
     expect(names({ text: ' cof ' })).toEqual(['Coffee']);

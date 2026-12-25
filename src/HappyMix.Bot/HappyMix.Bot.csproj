@@ -24,6 +24,8 @@
     <EmbeddedResource Include="Web\Login.html" LogicalName="HappyMix.Bot.Web.Login.html" />
     <EmbeddedResource Include="Web\Error.html" LogicalName="HappyMix.Bot.Web.Error.html" />
     <EmbeddedResource Include="Web\PhoneSignIn.html" LogicalName="HappyMix.Bot.Web.PhoneSignIn.html" />
+    <!-- Dota's position icons as emojis, made from the site's by tools/position-icons.mjs. -->
+    <EmbeddedResource Include="Resources\Dota\*.png" LogicalName="HappyMix.Bot.Dota.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

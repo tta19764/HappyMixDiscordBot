@@ -167,4 +167,8 @@ export const shapes = define({
   refresh: [['M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5', 'tilt']],
 });
 
-export type IconName = keyof typeof shapes;
+/** Dota 2's own icons of the positions 1 to 5, as pictures (assets/roles); the first three also stand for the lanes. */
+export type RoleIcon = 'pos1' | 'pos2' | 'pos3' | 'pos4' | 'pos5';
+export const isRole = (name: IconName): name is RoleIcon => !(name in shapes);
+
+export type IconName = keyof typeof shapes | RoleIcon;

@@ -145,4 +145,8 @@
 <data name="Features_Cs2Matches" xml:space="preserve"><value>{0} matches</value></data>
 <data name="Features_Cs2Maps" xml:space="preserve"><value>Maps</value></data>
 <data name="Features_Cs2Map" xml:space="preserve"><value>Map</value></data>
+<data name="Combos_None" xml:space="preserve"><value>No combos fit, so there is nothing to post.</value></data>
+<data name="Combos_TooSoon" xml:space="preserve"><value>You have just posted. Wait 15 seconds.</value></data>
+<data name="Combos_Failed" xml:space="preserve"><value>Discord didn’t accept the message. Try again later.</value></data>
+<data name="Combos_NoChannel" xml:space="preserve"><value>You or HappyMix can’t write in that channel.</value></data>
 </root>

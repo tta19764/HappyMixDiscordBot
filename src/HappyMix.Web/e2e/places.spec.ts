@@ -23,7 +23,9 @@ test('places are on the map, are filtered and open with their reviews', async ({
   expect(await fits(page)).toBe(true);
   await shot(page, 'places', true);
   await together.click();
-  await expect(main.getByRole('region').getByRole('button', { name: 'Old Hem' })).toBeVisible();
+  const mark = main.getByRole('region').getByRole('button', { name: 'Old Hem' });
+  await expect(mark).toBeVisible();
+  await expect(mark).toHaveAccessibleName('Old Hem, Pub');
 
   await main.getByLabel('Type').selectOption('cafe');
   await expect(list.filter({ hasText: 'Old Hem' })).toHaveCount(0);
@@ -68,8 +70,8 @@ test('a place is added by a link, reviewed, changed and removed', async ({ page,
   await expect(sheet.getByLabel('Name', { exact: true })).toHaveValue('Freedom Square');
   await sheet.getByRole('button', { name: 'I’m here now' }).click();
   await sheet.getByLabel('Name', { exact: true }).fill(name);
-  await sheet.getByLabel('Type').selectOption('nature');
-  await sheet.getByLabel('Price').selectOption('Cheap');
+  await sheet.getByLabel('Type').selectOption('beach');
+  await sheet.getByLabel('Price').selectOption('$');
   await sheet.getByRole('button', { name: '4 of 5 stars' }).click();
   await sheet.getByLabel('Review (optional)').fill('Warm water.');
   await sheet.getByText('Who was there too (optional)').click();

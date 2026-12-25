@@ -35,6 +35,8 @@ export const metaPositions: TextKey[] = [
   'Meta_Pos_4',
   'Meta_Pos_5',
 ];
+export const positionIcons: (IconName | undefined)[] = [undefined, 'pos1', 'pos2', 'pos3', 'pos4', 'pos5'];
+export const laneIcons: Record<DotaLane, IconName> = { safe: 'pos1', mid: 'pos2', off: 'pos3' };
 export const lanes: Record<DotaLane, TextKey> = { safe: 'Meta_Lane_Safe', mid: 'Meta_Lane_Mid', off: 'Meta_Lane_Off' };
 /** The least pick rates to choose from. */
 export const pickRates = [0, 0.5, 1, 2, 3, 5];

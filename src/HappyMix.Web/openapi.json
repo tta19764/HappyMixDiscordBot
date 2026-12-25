@@ -7539,6 +7539,93 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/dota2/combos/posts": {
+      "post": {
+        "tags": [
+          "HeroCombos"
+        ],
+        "operationId": "postHeroCombos",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComboPostInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComboPostInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComboPostInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/home/layout": {
       "get": {
         "tags": [
@@ -22087,6 +22174,70 @@
           }
         }
       },
+      "ComboPostInput": {
+        "required": [
+          "channelId",
+          "size",
+          "roles",
+          "heroes",
+          "rank",
+          "sort",
+          "losing",
+          "games",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roles": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "heroes": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "rank": {
+            "$ref": "#/components/schemas/MetaRank"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/ComboSort"
+          },
+          "losing": {
+            "type": "boolean"
+          },
+          "games": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "ComboRow": {
         "required": [
           "heroes",
@@ -22131,7 +22282,9 @@
         "enum": [
           "strength",
           "synergy",
-          "lane"
+          "lane",
+          "winRate",
+          "games"
         ]
       },
       "CommandGroup": {
@@ -23119,6 +23272,12 @@
           "longitude": {
             "type": "number",
             "format": "double"
+          },
+          "link": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -31779,6 +31938,7 @@
           "longitude",
           "addedBy",
           "stars",
+          "link",
           "visits",
           "canChange",
           "canRemove"
@@ -31820,6 +31980,12 @@
               "number"
             ],
             "format": "double"
+          },
+          "link": {
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "visits": {
             "type": "array",
@@ -31865,20 +32031,57 @@
           "longitude": {
             "type": "number",
             "format": "double"
+          },
+          "link": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
       "PlaceKind": {
         "enum": [
           "cafe",
+          "bakery",
           "restaurant",
+          "steakhouse",
+          "pizza",
+          "burger",
+          "sushi",
+          "fastFood",
           "bar",
+          "pub",
+          "beer",
+          "cocktail",
+          "wine",
+          "hookah",
+          "nightClub",
           "fun",
+          "cinema",
+          "bowling",
+          "karaoke",
+          "gameClub",
+          "questRoom",
+          "amusement",
+          "sport",
           "culture",
+          "museum",
+          "theatre",
+          "concert",
           "nature",
+          "park",
+          "beach",
+          "viewpoint",
+          "camping",
           "city",
-          "shop",
+          "landmark",
           "stay",
+          "hotel",
+          "apartment",
+          "shop",
+          "mall",
+          "market",
           "other"
         ]
       },

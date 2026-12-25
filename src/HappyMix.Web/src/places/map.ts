@@ -121,6 +121,35 @@ export function marksOf<P extends Point>(places: P[], view: MapView, box: Box, a
   return marks.filter(({ x, y }) => x > -apart && y > -apart && x < box.width + apart && y < box.height + apart);
 }
 
+/** How much room a name on the map gets, in pixels. */
+export const labelRoom = { most: 150, height: 38 };
+export const labelWidth = (...lines: string[]) =>
+  Math.min(labelRoom.most, 16 + 7.5 * Math.max(...lines.map((line) => line.length)));
+
+/** The marks with room under them for a name: it covers no other mark and no other name. The open one is first in turn. */
+export function namedMarks<P extends Point & { id: string }>(
+  marks: { x: number; y: number; places: P[] }[],
+  width: (place: P) => number,
+  open?: string,
+) {
+  type Area = { left: number; right: number; top: number; bottom: number };
+  const pins = marks.map(({ x, y }): Area => ({ left: x - 30, right: x + 30, top: y - 34, bottom: y }));
+  const names: Area[] = [];
+  const named = new Set<string>();
+  const apart = (a: Area, b: Area) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+  const turns = marks
+    .flatMap(({ x, y, places: [place, ...more] }) => (place && more.length === 0 ? [{ x, y, place }] : []))
+    .sort((a, b) => Number(b.place.id === open) - Number(a.place.id === open));
+  for (const { x, y, place } of turns) {
+    const half = width(place) / 2;
+    const area = { left: x - half, right: x + half, top: y + 1, bottom: y + labelRoom.height };
+    if (![...pins, ...names].every((other) => apart(area, other))) continue;
+    names.push(area);
+    named.add(place.id);
+  }
+  return named;
+}
+
 /** Metres between two points. */
 export function metres(a: Point, b: Point) {
   const rad = Math.PI / 180;
@@ -137,5 +166,6 @@ export const googleSearch = (text: string) =>
     ? null
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text.trim().slice(0, 200))}`;
 
-export const googleMaps = ({ latitude, longitude }: Point) =>
-  `https://www.google.com/maps/search/?api=1&query=${latitude.toFixed(6)}%2C${longitude.toFixed(6)}`;
+/** The place itself by the link it was added with; otherwise only its point. */
+export const googleMaps = ({ latitude, longitude, link }: Point & { link?: string | null }) =>
+  link ?? `https://www.google.com/maps/search/?api=1&query=${latitude.toFixed(6)}%2C${longitude.toFixed(6)}`;

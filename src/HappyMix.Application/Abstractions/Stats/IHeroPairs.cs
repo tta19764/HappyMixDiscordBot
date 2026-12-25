@@ -1,7 +1,8 @@
 namespace HappyMix.Application.Abstractions.Stats;
 
 /// <summary>What strong combos are ordered by: how likely they win, how much better the heroes do together than apart, or their lane.</summary>
-public enum ComboSort { Strength, Synergy, Lane }
+/// <summary>Strength is careful with few games; WinRate is the number as shown.</summary>
+public enum ComboSort { Strength, Synergy, Lane, WinRate, Games }
 
 /// <param name="Roles">Games of the hero at positions 1 to 5.</param>
 public sealed record PairHero(int HeroId, string Name, string? Image, IReadOnlyList<int> Roles);

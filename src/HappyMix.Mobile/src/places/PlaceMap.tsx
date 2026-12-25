@@ -1,12 +1,16 @@
 import { Image } from 'expo-image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, PanResponder, Pressable, View } from 'react-native';
+import type { PlaceKind } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import {
   type Box,
   dragged,
+  labelRoom,
+  labelWidth,
   type MapView,
   marksOf,
+  namedMarks,
   onMap,
   type Point,
   pointAt,
@@ -14,7 +18,7 @@ import {
   viewOf,
   zoomed,
 } from '@/places/map';
-import { digitsOf } from '@/places/rules';
+import { digitsOf, kindText } from '@/places/rules';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Icon, Txt } from '../ui';
@@ -22,6 +26,7 @@ import { Icon, Txt } from '../ui';
 interface MapPlace extends Point {
   id: string;
   name: string;
+  kind: PlaceKind;
   stars: number | null;
 }
 
@@ -105,6 +110,8 @@ export function PlaceMap({
     });
   }, []);
 
+  const marks = box.width > 0 ? marksOf(places, view, box, 52) : [];
+  const named = namedMarks(marks, ({ name, kind }) => labelWidth(name, t(kindText(kind))));
   const mark = picked && onMap(picked, view, box);
   return (
     <View
@@ -142,55 +149,76 @@ export function PlaceMap({
             ))}
         </View>
       </View>
-      {box.width > 0 &&
-        marksOf(places, view, box, 52).map(({ x, y, places: here }) => {
-          const [first] = here;
-          if (!first) return null;
-          const single = here.length === 1;
-          return (
-            <Pressable
-              key={here.map(({ id }) => id).join()}
-              accessibilityRole="button"
-              accessibilityLabel={single ? first.name : t('Places_Several', here.length)}
-              disabled={!onOpen}
-              hitSlop={6}
-              onPress={() => {
-                // Several at the very same spot never come apart, so the first one opens.
-                if (single || view.zoom >= 17.5) onOpen?.(first.id);
-                else setMoved(viewOf(here, box, 18));
-              }}
+      {marks.map(({ x, y, places: here }) => {
+        const [first] = here;
+        if (!first) return null;
+        const single = here.length === 1;
+        const label = single && named.has(first.id);
+        const width = label ? labelRoom.most : markWidth;
+        return (
+          <Pressable
+            key={here.map(({ id }) => id).join()}
+            accessibilityRole="button"
+            accessibilityLabel={single ? `${first.name}, ${t(kindText(first.kind))}` : t('Places_Several', here.length)}
+            disabled={!onOpen}
+            hitSlop={6}
+            onPress={() => {
+              // Several at the very same spot never come apart, so the first one opens.
+              if (single || view.zoom >= 17.5) onOpen?.(first.id);
+              else setMoved(viewOf(here, box, 18));
+            }}
+            style={{
+              position: 'absolute',
+              left: x - width / 2,
+              top: y - 34,
+              width,
+              alignItems: 'center',
+            }}
+          >
+            <View
               style={{
-                position: 'absolute',
-                left: x - markWidth / 2,
-                top: y - 34,
-                width: markWidth,
+                minHeight: 32,
+                minWidth: 32,
+                paddingHorizontal: 9,
                 alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 16,
+                borderWidth: 2,
+                borderColor: '#fff',
+                backgroundColor: colors.brand,
               }}
             >
+              <Txt size="small" bold tone="brandInk" lines={1}>
+                {single
+                  ? first.stars === null
+                    ? '★'
+                    : `★ ${format.number(first.stars, digitsOf(first.stars))}`
+                  : here.length}
+              </Txt>
+            </View>
+            {label && (
               <View
                 style={{
-                  minHeight: 32,
-                  minWidth: 32,
-                  paddingHorizontal: 9,
+                  maxWidth: labelRoom.most,
+                  marginTop: 3,
+                  paddingHorizontal: 6,
+                  paddingVertical: 1,
+                  borderRadius: 4,
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: 16,
-                  borderWidth: 2,
-                  borderColor: '#fff',
-                  backgroundColor: colors.brand,
+                  backgroundColor: colors.surface,
                 }}
               >
-                <Txt size="small" bold tone="brandInk" lines={1}>
-                  {single
-                    ? first.stars === null
-                      ? '★'
-                      : `★ ${format.number(first.stars, digitsOf(first.stars))}`
-                    : here.length}
+                <Txt size="caption" bold lines={1}>
+                  {first.name}
+                </Txt>
+                <Txt size="caption" tone="muted" lines={1} style={{ fontSize: 11, lineHeight: 14 }}>
+                  {t(kindText(first.kind))}
                 </Txt>
               </View>
-            </Pressable>
-          );
-        })}
+            )}
+          </Pressable>
+        );
+      })}
       {mark && (
         <View
           pointerEvents="none"

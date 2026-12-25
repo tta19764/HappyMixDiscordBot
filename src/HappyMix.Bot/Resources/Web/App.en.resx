@@ -3765,9 +3765,6 @@
   <data name="App_Places_Name" xml:space="preserve"><value>Name</value></data>
   <data name="App_Places_Kind" xml:space="preserve"><value>Type</value></data>
   <data name="App_Places_Price" xml:space="preserve"><value>Price</value></data>
-  <data name="App_Places_Price_1" xml:space="preserve"><value>Cheap</value></data>
-  <data name="App_Places_Price_2" xml:space="preserve"><value>Medium</value></data>
-  <data name="App_Places_Price_3" xml:space="preserve"><value>Expensive</value></data>
   <data name="App_Places_NoPrice" xml:space="preserve"><value>Not said</value></data>
   <data name="App_Places_Day" xml:space="preserve"><value>When</value></data>
   <data name="App_Places_Stars" xml:space="preserve"><value>Stars</value></data>
@@ -3802,7 +3799,7 @@
   <data name="App_Places_ShowAll" xml:space="preserve"><value>Show all places</value></data>
   <data name="App_Places_Several" xml:space="preserve"><value>{0} places close together</value></data>
   <data name="App_Places_Actions" xml:space="preserve"><value>Actions for {0}</value></data>
-  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Café</value></data>
+  <data name="App_Places_Kind_cafe" xml:space="preserve"><value>Café, coffee</value></data>
   <data name="App_Places_Kind_restaurant" xml:space="preserve"><value>Restaurant</value></data>
   <data name="App_Places_Kind_bar" xml:space="preserve"><value>Bar</value></data>
   <data name="App_Places_Kind_fun" xml:space="preserve"><value>Entertainment</value></data>
@@ -3812,6 +3809,48 @@
   <data name="App_Places_Kind_shop" xml:space="preserve"><value>Shop</value></data>
   <data name="App_Places_Kind_stay" xml:space="preserve"><value>Place to stay</value></data>
   <data name="App_Places_Kind_other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Places_Kind_bakery" xml:space="preserve"><value>Bakery, desserts</value></data>
+  <data name="App_Places_Kind_steakhouse" xml:space="preserve"><value>Steak bar, grill</value></data>
+  <data name="App_Places_Kind_pizza" xml:space="preserve"><value>Pizza place</value></data>
+  <data name="App_Places_Kind_burger" xml:space="preserve"><value>Burgers</value></data>
+  <data name="App_Places_Kind_sushi" xml:space="preserve"><value>Sushi, Asian food</value></data>
+  <data name="App_Places_Kind_fastFood" xml:space="preserve"><value>Fast food</value></data>
+  <data name="App_Places_Kind_pub" xml:space="preserve"><value>Pub</value></data>
+  <data name="App_Places_Kind_beer" xml:space="preserve"><value>Craft beer, brewery</value></data>
+  <data name="App_Places_Kind_cocktail" xml:space="preserve"><value>Cocktail bar</value></data>
+  <data name="App_Places_Kind_wine" xml:space="preserve"><value>Wine bar</value></data>
+  <data name="App_Places_Kind_hookah" xml:space="preserve"><value>Hookah place</value></data>
+  <data name="App_Places_Kind_nightClub" xml:space="preserve"><value>Night club</value></data>
+  <data name="App_Places_Kind_cinema" xml:space="preserve"><value>Cinema</value></data>
+  <data name="App_Places_Kind_bowling" xml:space="preserve"><value>Bowling, billiards</value></data>
+  <data name="App_Places_Kind_karaoke" xml:space="preserve"><value>Karaoke</value></data>
+  <data name="App_Places_Kind_gameClub" xml:space="preserve"><value>Computer club</value></data>
+  <data name="App_Places_Kind_questRoom" xml:space="preserve"><value>Quest room</value></data>
+  <data name="App_Places_Kind_amusement" xml:space="preserve"><value>Amusement or water park</value></data>
+  <data name="App_Places_Kind_sport" xml:space="preserve"><value>Sports</value></data>
+  <data name="App_Places_Kind_museum" xml:space="preserve"><value>Museum, gallery</value></data>
+  <data name="App_Places_Kind_theatre" xml:space="preserve"><value>Theatre</value></data>
+  <data name="App_Places_Kind_concert" xml:space="preserve"><value>Concert venue</value></data>
+  <data name="App_Places_Kind_park" xml:space="preserve"><value>Park</value></data>
+  <data name="App_Places_Kind_beach" xml:space="preserve"><value>Beach, lake</value></data>
+  <data name="App_Places_Kind_viewpoint" xml:space="preserve"><value>Viewpoint</value></data>
+  <data name="App_Places_Kind_camping" xml:space="preserve"><value>Camping</value></data>
+  <data name="App_Places_Kind_landmark" xml:space="preserve"><value>Sight</value></data>
+  <data name="App_Places_Kind_hotel" xml:space="preserve"><value>Hotel, hostel</value></data>
+  <data name="App_Places_Kind_apartment" xml:space="preserve"><value>Apartment, house</value></data>
+  <data name="App_Places_Kind_mall" xml:space="preserve"><value>Shopping mall</value></data>
+  <data name="App_Places_Kind_market" xml:space="preserve"><value>Market</value></data>
+  <data name="App_Places_Group_food" xml:space="preserve"><value>Food</value></data>
+  <data name="App_Places_Group_drinks" xml:space="preserve"><value>Drinks</value></data>
+  <data name="App_Places_Group_fun" xml:space="preserve"><value>Entertainment</value></data>
+  <data name="App_Places_Group_culture" xml:space="preserve"><value>Culture</value></data>
+  <data name="App_Places_Group_nature" xml:space="preserve"><value>Nature</value></data>
+  <data name="App_Places_Group_travel" xml:space="preserve"><value>Travel</value></data>
+  <data name="App_Places_Group_shopping" xml:space="preserve"><value>Shopping</value></data>
+  <data name="App_Places_Group_other" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Places_AllOf" xml:space="preserve"><value>All: {0}</value></data>
+  <data name="App_Places_PriceOf" xml:space="preserve"><value>Price: {0} of 4</value></data>
+  <data name="App_Places_LinkKept" xml:space="preserve"><value>The Google Maps link is saved: it will open exactly this place.</value></data>
   <data name="App_Cb_Tab" xml:space="preserve"><value>Hero combos</value></data>
   <data name="App_Cb_Size" xml:space="preserve"><value>Heroes in a combo</value></data>
   <data name="App_Cb_Lane" xml:space="preserve"><value>Lane</value></data>
@@ -3836,6 +3875,18 @@
   <data name="App_Cb_LaneGood" xml:space="preserve"><value>Lane usually won: {0}% won, {1}% even, {2}% lost</value></data>
   <data name="App_Cb_LaneEven" xml:space="preserve"><value>Even lane: {0}% won, {1}% even, {2}% lost</value></data>
   <data name="App_Cb_LaneBad" xml:space="preserve"><value>Lane usually lost: {0}% won, {1}% even, {2}% lost</value></data>
+  <data name="App_Cb_WonOf" xml:space="preserve"><value>won {0} of {1} games</value></data>
+  <data name="App_Cb_WithAnyone" xml:space="preserve"><value>{0} wins with anyone</value></data>
+  <data name="App_Cb_PostPairs" xml:space="preserve"><value>**Pairs in it**</value></data>
+  <data name="App_Cb_PostOne" xml:space="preserve"><value>Dota 2 · hero combo</value></data>
+  <data name="App_Cb_PostMany" xml:space="preserve"><value>Dota 2 · best hero combos</value></data>
+  <data name="App_Cb_PostBy" xml:space="preserve"><value>Shared by {0} · STRATZ, since {1}</value></data>
+  <data name="App_Cb_Post" xml:space="preserve"><value>Post in Discord</value></data>
+  <data name="App_Cb_PostThis" xml:space="preserve"><value>Post this combo in Discord</value></data>
+  <data name="App_Cb_PostLead" xml:space="preserve"><value>With pictures of the heroes, their positions and all the numbers. Your name is under it.</value></data>
+  <data name="App_Cb_PostCount" xml:space="preserve"><value>How many combos</value></data>
+  <data name="App_Cb_Sort_winRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="App_Cb_Sort_games" xml:space="preserve"><value>Most games</value></data>
   <data name="App_Cb_MinGames" xml:space="preserve"><value>At least this many games together</value></data>
   <data name="App_Cb_MinGamesAuto" xml:space="preserve"><value>Automatic: {0}</value></data>
   <data name="App_Cb_ExplainLane" xml:space="preserve"><value>The lane is only the start of the game: which side was ahead when it ended. It counts the games where the two stood on the same lane, and shows from 200 of them. A pair that loses its lane but wins many games gets strong later; pick one that wins its lane for an early lead.</value></data>

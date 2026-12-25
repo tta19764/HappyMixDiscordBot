@@ -145,19 +145,26 @@ public static class HeroCombos
         {
             ComboSort.Synergy => draft.Together,
             ComboSort.Lane when draft.Heroes is [var one, var other] => LaneScore(pairs[one, other]!),
+            ComboSort.WinRate when draft.Heroes is [var one, var other] => pairs[one, other]! is var pair ? (double)pair.Wins / pair.Games : 0,
+            ComboSort.Games => Least(draft),
             _ => draft.Apart + draft.Together
         };
+
+        int Least(Draft draft)
+        {
+            int least = int.MaxValue;
+            for (int first = 0; first < draft.Heroes.Length; first++)
+                for (int second = first + 1; second < draft.Heroes.Length; second++)
+                    least = Math.Min(least, pairs[draft.Heroes[first], draft.Heroes[second]]!.Games);
+            return least;
+        }
 
         HeroCombo Finished(Draft draft)
         {
             var own = draft.Heroes is [var one, var other] ? pairs[one, other] : null;
             double estimate = Chance(draft.Apart + draft.Together);
-            int least = int.MaxValue;
-            for (int first = 0; first < draft.Heroes.Length; first++)
-                for (int second = first + 1; second < draft.Heroes.Length; second++)
-                    least = Math.Min(least, pairs[draft.Heroes[first], draft.Heroes[second]]!.Games);
             return new HeroCombo(Placed(draft).OrderBy(hero => hero.Position).ToArray(), own is null ? estimate * 100 : own.Wins * 100.0 / own.Games,
-                (estimate - Chance(draft.Apart)) * 100, least, own);
+                (estimate - Chance(draft.Apart)) * 100, Least(draft), own);
         }
 
         // Every hero gets the position they play the most, as far as the others and the wanted positions allow.

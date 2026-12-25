@@ -1,9 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { View } from 'react-native';
-import type { ComboHeroChoice, ComboRow, HeroCombosPage, MetaRank } from '@/api/generated';
+import {
+  type ComboHeroChoice,
+  type ComboRow,
+  type HeroCombosPage,
+  type MetaRank,
+  postHeroCombos,
+} from '@/api/generated';
 import {
   type ComboFilter,
+  type ComboPost,
   comboGames,
   comboLaneKeys,
   comboLanes,
@@ -14,17 +21,22 @@ import {
   laneOf,
   laneResult,
   positionName,
+  postCounts,
+  postOf,
+  postOfOne,
   resized,
   sortsFor,
   withHero,
   withLane,
   withPosition,
 } from '@/features/combos';
-import { metaRanks } from '@/features/names';
+import { metaRanks, positionIcons } from '@/features/names';
+import { ChannelSheet } from '../ChannelSheet';
 import { Pick } from '../games/Stats';
 import { Choice, Select } from '../pickers';
 import { useServer, useText } from '../server';
-import { Button, Empty, Input, Loaded, Rows, Segments, Sheet, Toggle, Txt } from '../ui';
+import { useColors } from '../theme';
+import { Button, Empty, Icon, IconButton, Input, Loaded, Rows, Segments, Sheet, Toggle, Txt } from '../ui';
 import { Fold, Warning } from './parts';
 
 /** Heroes that win together: how many, on which lanes and with whom is chosen. */
@@ -46,7 +58,8 @@ interface Props {
 
 function Combos({ page, filter, onChange }: Props) {
   const t = useText();
-  const { format } = useServer();
+  const { format, server } = useServer();
+  const [posting, setPosting] = useState<ComboPost>();
   if (!page.enabled) return <Empty title={t('Cb_Unavailable')} body={t('Cb_NeedsStratz')} />;
   return (
     <>
@@ -59,16 +72,22 @@ function Combos({ page, filter, onChange }: Props) {
       )}
       <Choices page={page} filter={filter} onChange={onChange} />
       {page.combos.length > 0 ? (
-        <Rows>
-          {page.combos.map((combo, index) => (
-            <Combo
-              key={combo.heroes.map((hero) => hero.id).join()}
-              combo={combo}
-              place={index + 1}
-              estimated={page.estimated}
-            />
-          ))}
-        </Rows>
+        <>
+          <Button icon="news" onPress={() => setPosting(postOf(filter, 5))}>
+            {t('Cb_Post')}
+          </Button>
+          <Rows>
+            {page.combos.map((combo, index) => (
+              <Combo
+                key={combo.heroes.map((hero) => hero.id).join()}
+                combo={combo}
+                place={index + 1}
+                estimated={page.estimated}
+                onPost={() => setPosting(postOfOne(filter, combo))}
+              />
+            ))}
+          </Rows>
+        </>
       ) : (
         page.fetchedAt && <Empty title={t('Cb_None')} body={t('Cb_NoneBody')} />
       )}
@@ -81,6 +100,29 @@ function Combos({ page, filter, onChange }: Props) {
             format.ago(page.fetchedAt),
           )}
         </Txt>
+      )}
+      {posting && (
+        <ChannelSheet
+          title={t(posting.count === 1 ? 'Cb_PostThis' : 'Cb_Post')}
+          lead={t('Cb_PostLead')}
+          send={(channelId) =>
+            postHeroCombos({ path: { guildId: server.id }, body: { ...posting, channelId }, throwOnError: true })
+          }
+          close={() => setPosting(undefined)}
+        >
+          {posting.count > 1 && (
+            <>
+              <Txt size="small" bold>
+                {t('Cb_PostCount')}
+              </Txt>
+              <Segments
+                value={String(posting.count)}
+                options={postCounts.map((count) => ({ value: String(count), label: String(count) }))}
+                onChange={(count) => setPosting({ ...posting, count: Number(count) })}
+              />
+            </>
+          )}
+        </ChannelSheet>
       )}
       <Fold title={t('Cb_ExplainTitle')}>
         {(['Cb_Explain1', 'Cb_ExplainLane', 'Cb_Explain2', 'Cb_Explain3', 'Cb_Explain4'] as const).map((key) => (
@@ -113,7 +155,11 @@ function Choices({ page, filter, onChange }: Props) {
       </Txt>
       <Segments
         value={laneOf(filter.roles)}
-        options={comboLaneKeys.map((lane) => ({ value: lane, label: t(comboLanes[lane].label) }))}
+        options={comboLaneKeys.map((lane) => ({
+          value: lane,
+          label: t(comboLanes[lane].label),
+          icon: comboLanes[lane].icon,
+        }))}
         onChange={(lane) => onChange(withLane(filter, lane))}
       />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -153,6 +199,7 @@ function Choices({ page, filter, onChange }: Props) {
           <Choice
             key={position}
             label={t(positionName(position))}
+            before={<PositionIcon position={position} />}
             selected={filter.roles.includes(position)}
             onPress={() => onChange(withPosition(filter, position))}
           />
@@ -199,7 +246,23 @@ function Heroes({
   );
 }
 
-function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; estimated: boolean }) {
+function PositionIcon({ position }: { position: number }) {
+  const colors = useColors();
+  const icon = positionIcons[position];
+  return icon ? <Icon name={icon} size={18} color={colors.subtle} /> : null;
+}
+
+function Combo({
+  combo,
+  place,
+  estimated,
+  onPost,
+}: {
+  combo: ComboRow;
+  place: number;
+  estimated: boolean;
+  onPost: () => void;
+}) {
   const t = useText();
   const { format } = useServer();
   return (
@@ -214,18 +277,20 @@ function Combo({ combo, place, estimated }: { combo: ComboRow; place: number; es
             <Txt bold lines={1} style={{ flex: 1 }}>
               {hero.name}
             </Txt>
+            <PositionIcon position={hero.position} />
             <Txt size="caption" tone="subtle">
               {t(positionName(hero.position))}
             </Txt>
           </View>
         ))}
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Txt bold tone={combo.winRate >= 50 ? 'mint' : 'text'}>
             {`${estimated ? '≈ ' : ''}${format.number(combo.winRate, 1)}%`}
           </Txt>
           <Txt size="caption" tone="subtle" style={{ flex: 1 }}>
             {t(estimated ? 'Cb_Estimate' : 'Cb_WinRate')}
           </Txt>
+          <IconButton icon="news" label={t('Cb_PostThis')} onPress={onPost} />
         </View>
         <Txt size="small" tone="muted">
           {[

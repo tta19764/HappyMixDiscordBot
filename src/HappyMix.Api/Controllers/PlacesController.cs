@@ -14,16 +14,19 @@ namespace HappyMix.Api.Controllers;
 /// <param name="With">Members who were there too.</param>
 public sealed record VisitCard(Guid Id, ulong UserId, DateOnly Day, int Stars, string? Text, IReadOnlyList<ulong> With);
 
-/// <param name="Price">From 1 (cheap) to 3 (expensive); null when nobody said.</param>
+/// <param name="Price">From 1 (cheap) to 4 (very expensive); null when nobody said.</param>
+/// <param name="Link">Opens the place itself in Google Maps; null when it was added without a link.</param>
 /// <param name="Stars">What the visits give it together; null without visits.</param>
 /// <param name="Visits">The latest first.</param>
 /// <param name="CanChange">The reader may change it.</param>
 /// <param name="CanRemove">The reader may remove it: an administrator, or who added it while nobody else has a visit there.</param>
 public sealed record PlaceCard(Guid Id, string Name, PlaceKind Kind, int? Price, double Latitude, double Longitude, ulong AddedBy, double? Stars,
-    IReadOnlyList<VisitCard> Visits, bool CanChange, bool CanRemove);
+    string? Link, IReadOnlyList<VisitCard> Visits, bool CanChange, bool CanRemove);
 
-/// <param name="Price">From 1 (cheap) to 3 (expensive), or null.</param>
-public sealed record PlaceInput([Required, StringLength(80)] string Name, PlaceKind Kind, int? Price, double Latitude, double Longitude);
+/// <param name="Price">From 1 (cheap) to 4 (very expensive), or null.</param>
+/// <param name="Link">A Google Maps link of the place; other links aren't kept.</param>
+public sealed record PlaceInput([Required, StringLength(80)] string Name, PlaceKind Kind, int? Price, double Latitude, double Longitude,
+    [StringLength(GoogleMapsLink.MaxLength)] string? Link = null);
 
 public sealed record VisitInput(DateOnly Day, int Stars, [StringLength(1000)] string? Text, [MaxLength(20)] IReadOnlyList<ulong>? With);
 
@@ -99,7 +102,7 @@ public sealed class PlacesController(ISender sender, IDashboardDiscord discord, 
     public async Task<IActionResult> LeaveVisit(ulong guildId, Guid id, CancellationToken cancellationToken) =>
         Done(await sender.Send(new LeaveVisitCommand(guildId, UserId, id), cancellationToken));
 
-    private static PlaceDetails Details(PlaceInput input) => new(input.Name, input.Kind, input.Price, input.Latitude, input.Longitude);
+    private static PlaceDetails Details(PlaceInput input) => new(input.Name, input.Kind, input.Price, input.Latitude, input.Longitude, input.Link);
 
     /// <summary>Only people of the server can have been there too.</summary>
     private async Task<VisitDetails> DetailsAsync(ulong guildId, VisitInput input, CancellationToken cancellationToken)
@@ -127,7 +130,7 @@ public sealed class PlacesController(ISender sender, IDashboardDiscord discord, 
             .Select(visit => new VisitCard(visit.Id, visit.UserId, visit.Day, visit.Stars, visit.Text, visit.With.Where(people.Contains).ToArray())).ToArray();
         bool mine = place.AddedBy == UserId;
         return new PlaceCard(place.Id, place.Name, place.Kind, place.Price, place.Latitude, place.Longitude, place.AddedBy,
-            visits.Length == 0 ? null : Math.Round(visits.Average(visit => visit.Stars), 1), visits, Member.Administrator || mine,
+            visits.Length == 0 ? null : Math.Round(visits.Average(visit => visit.Stars), 1), place.Link, visits, Member.Administrator || mine,
             Member.Administrator || mine && item.Visits.All(visit => visit.UserId == UserId));
     }
 }
