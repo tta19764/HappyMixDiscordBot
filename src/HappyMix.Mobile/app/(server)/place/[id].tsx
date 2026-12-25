@@ -150,7 +150,7 @@ function Visit({ visit, onEdit }: { visit: VisitCard; onEdit: () => void }) {
   if (mine || server.administrator)
     actions.push({ icon: 'bin', label: t('Places_RemoveVisit'), onPress: () => remove.mutate(), danger: true });
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ padding: 14, gap: 6 }}>
       <PersonRow id={visit.userId} note={format.date(noon(visit.day))}>
         <Stars stars={visit.stars} />
         {actions.length > 0 && <Menu label={t('Places_Actions', person(visit.userId).name)} actions={actions} />}

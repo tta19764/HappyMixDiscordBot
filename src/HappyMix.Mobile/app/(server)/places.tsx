@@ -104,7 +104,12 @@ function Found({ places }: { places: PlaceCard[] }) {
       ) : (
         <Rows>
           {found.map((place) => (
-            <Pressable key={place.id} accessibilityRole="link" onPress={() => open(place.id)} style={{ gap: 2 }}>
+            <Pressable
+              key={place.id}
+              accessibilityRole="link"
+              onPress={() => open(place.id)}
+              style={{ padding: 14, gap: 2 }}
+            >
               <Txt bold>{place.name}</Txt>
               <Txt size="small" tone="muted">
                 {t(kindText(place.kind))}
