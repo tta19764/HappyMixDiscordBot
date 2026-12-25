@@ -532,6 +532,19 @@ export const serverQueries = (guildId: string) => {
         staleTime: 600 * seconds,
         placeholderData: keepPreviousData,
       }),
+    faceit: queryOptions({
+      queryKey: [...key, 'faceit', 'players'],
+      queryFn: async () => (await api.getFaceit({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    faceitMaps: (members: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'faceit', 'maps', members.toSorted()],
+        queryFn: async () => (await api.getFaceitMaps({ path, query: { members }, throwOnError: true })).data,
+        enabled: members.length > 0,
+        staleTime: 300 * seconds,
+        placeholderData: keepPreviousData,
+      }),
     metaPosts: queryOptions({
       queryKey: [...key, 'meta-posts'],
       queryFn: async () => (await api.getMetaPosts({ path, throwOnError: true })).data,

@@ -84,7 +84,24 @@ public sealed record Cs2Profile(string FaceitId, string Nickname, int? Level, in
     public string? Country { get; init; }
     public string? Region { get; init; }
     public string? Avatar { get; init; }
+    /// <summary>
+    /// One Elo per day, oldest first, built up by the bot's own refreshes (FACEIT only knows today's).
+    /// Kept for <see cref="HappyMix.Application.Stats.Faceit.HistoryDays"/>.
+    /// </summary>
+    public IReadOnlyList<EloPoint> EloHistory { get; init; } = [];
 }
+
+public sealed record EloPoint(DateOnly Day, int Elo);
+
+/// <summary>A FACEIT match with its two teams, also before it starts.</summary>
+/// <param name="Status">FACEIT's own word, like VOTING, READY, ONGOING or FINISHED.</param>
+/// <param name="Map">The chosen map; null while it isn't.</param>
+/// <param name="Pool">The maps of the vote; empty when FACEIT doesn't say.</param>
+public sealed record FaceitRoom(string MatchId, string Status, string? Map, IReadOnlyList<string> Pool, IReadOnlyList<FaceitSide> Sides);
+
+public sealed record FaceitSide(string Name, IReadOnlyList<FaceitRosterPlayer> Players);
+
+public sealed record FaceitRosterPlayer(string FaceitId, string Nickname, int? Level);
 
 /// <summary>
 /// A fetched card for one person and game. <see cref="Payload"/> is the profile as JSON when there is one;
@@ -234,4 +251,12 @@ public interface IGameStatsDirectory
     /// <summary>Every player of one match (STRATZ or OpenDota for Dota 2, FACEIT for CS2). One call per match.</summary>
     Task<StatsFetch<MatchDetail>> GetMatchDetailAsync(StatsGame game, string matchId, CancellationToken cancellationToken) =>
         Task.FromResult(new StatsFetch<MatchDetail>(StatsStatus.NoAccount, null, "Match details aren't available."));
+
+    /// <summary>A FACEIT match with its teams, also one that hasn't started.</summary>
+    Task<StatsFetch<FaceitRoom>> GetFaceitRoomAsync(string matchId, CancellationToken cancellationToken) =>
+        Task.FromResult(new StatsFetch<FaceitRoom>(StatsStatus.NoAccount, null, "FACEIT matches aren't available."));
+
+    /// <summary>The CS2 card of a FACEIT player who may not be linked here. Kept for half an hour.</summary>
+    Task<StatsFetch<Cs2Profile>> GetFaceitPlayerAsync(string faceitId, CancellationToken cancellationToken) =>
+        Task.FromResult(new StatsFetch<Cs2Profile>(StatsStatus.NoAccount, null, "FACEIT players aren't available."));
 }

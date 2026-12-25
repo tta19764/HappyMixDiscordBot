@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { type FeatureGame, featureGames } from '@/features/games';
 import { DotaMeta } from '../../src/features/DotaMeta';
+import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
 import { LineupChannels } from '../../src/features/lineups/LineupChannels';
 import { Lineups } from '../../src/features/lineups/Lineups';
@@ -16,7 +17,7 @@ import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data'];
+const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit'];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
@@ -95,6 +96,8 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
         <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
+      ) : open === 'faceit' ? (
+        <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups view={open} map={map} onMap={setMap} onSpots={() => setTab('positions')} />
       ) : open === 'channels' ? (

@@ -4816,6 +4816,320 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/cs2/faceit": {
+      "get": {
+        "tags": [
+          "Faceit"
+        ],
+        "operationId": "getFaceit",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaceitPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/cs2/faceit/maps": {
+      "get": {
+        "tags": [
+          "Faceit"
+        ],
+        "operationId": "getFaceitMaps",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "members",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maxItems": 5,
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaceitTeam"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/cs2/faceit/maps/posts": {
+      "post": {
+        "tags": [
+          "Faceit"
+        ],
+        "operationId": "postFaceitMaps",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitMapsPostInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitMapsPostInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitMapsPostInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/cs2/faceit/room": {
+      "post": {
+        "tags": [
+          "Faceit"
+        ],
+        "operationId": "findFaceitRoom",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitRoomInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitRoomInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaceitRoomInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaceitRoomPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/games/stats/{game}": {
       "get": {
         "tags": [
@@ -22561,6 +22875,23 @@
           }
         }
       },
+      "EloDay": {
+        "required": [
+          "day",
+          "elo"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "elo": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "EpisodeDeliveryMode": {
         "enum": [
           "groupChannel",
@@ -23179,6 +23510,343 @@
         "type": "object",
         "properties": {
           "extra": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FaceitMapsPostInput": {
+        "required": [
+          "channelId",
+          "members"
+        ],
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "FaceitPage": {
+        "required": [
+          "enabled",
+          "players",
+          "teamSize",
+          "historyDays"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaceitPlayer"
+            }
+          },
+          "teamSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "historyDays": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FaceitPlayer": {
+        "required": [
+          "userId",
+          "faceitId",
+          "nickname",
+          "url",
+          "level",
+          "elo",
+          "levelFrom",
+          "levelTo",
+          "matches",
+          "winRate",
+          "killDeath",
+          "week",
+          "month",
+          "history",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "faceitId": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "level": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "elo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "levelFrom": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "levelTo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "matches": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "winRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "killDeath": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "week": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "month": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EloDay"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "FaceitRoomInput": {
+        "required": [
+          "link"
+        ],
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string"
+          }
+        }
+      },
+      "FaceitRoomMember": {
+        "required": [
+          "faceitId",
+          "nickname",
+          "url",
+          "userId",
+          "level",
+          "elo",
+          "known",
+          "matches",
+          "winRate",
+          "killDeath"
+        ],
+        "type": "object",
+        "properties": {
+          "faceitId": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "elo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "known": {
+            "type": "boolean"
+          },
+          "matches": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "winRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "killDeath": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "FaceitRoomPage": {
+        "required": [
+          "matchId",
+          "url",
+          "status",
+          "map",
+          "teams",
+          "ours"
+        ],
+        "type": "object",
+        "properties": {
+          "matchId": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "map": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaceitRoomTeam"
+            }
+          },
+          "ours": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "FaceitRoomTeam": {
+        "required": [
+          "name",
+          "elo",
+          "players",
+          "maps"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "elo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaceitRoomMember"
+            }
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMap"
+            }
+          }
+        }
+      },
+      "FaceitTeam": {
+        "required": [
+          "elo",
+          "maps",
+          "marked"
+        ],
+        "type": "object",
+        "properties": {
+          "elo": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "maps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMap"
+            }
+          },
+          "marked": {
             "type": "integer",
             "format": "int32"
           }
@@ -35782,6 +36450,70 @@
           "channel"
         ]
       },
+      "TeamMap": {
+        "required": [
+          "id",
+          "name",
+          "rating",
+          "games",
+          "players"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "format": "double"
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMapPlayer"
+            }
+          }
+        }
+      },
+      "TeamMapPlayer": {
+        "required": [
+          "faceitId",
+          "games",
+          "winRate",
+          "killDeath"
+        ],
+        "type": "object",
+        "properties": {
+          "faceitId": {
+            "type": "string"
+          },
+          "games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "winRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "killDeath": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        }
+      },
       "TeamStake": {
         "required": [
           "teamId",
@@ -37351,6 +38083,9 @@
     },
     {
       "name": "Events"
+    },
+    {
+      "name": "Faceit"
     },
     {
       "name": "GameFeatures"

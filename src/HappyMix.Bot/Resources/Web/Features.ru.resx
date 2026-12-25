@@ -149,4 +149,10 @@
 <data name="Combos_TooSoon" xml:space="preserve"><value>Вы только что публиковали. Подождите 15 секунд.</value></data>
 <data name="Combos_Failed" xml:space="preserve"><value>Discord не принял сообщение. Попробуйте позже.</value></data>
 <data name="Combos_NoChannel" xml:space="preserve"><value>Вы или HappyMix не можете писать в этом канале.</value></data>
+  <data name="Faceit_NoTeam" xml:space="preserve"><value>Ни у кого из выбранных участников здесь нет чисел FACEIT.</value></data>
+  <data name="Faceit_BadLink" xml:space="preserve"><value>Это не ссылка на матч FACEIT. Скопируйте адрес комнаты матча.</value></data>
+  <data name="Faceit_NoMatch" xml:space="preserve"><value>FACEIT не показывает этот матч. Сразу после поиска может понадобиться минута.</value></data>
+  <data name="Faceit_NoPlayers" xml:space="preserve"><value>FACEIT ещё не показывает игроков этого матча. Попробуйте через минуту.</value></data>
+  <data name="Faceit_Down" xml:space="preserve"><value>FACEIT не отвечает. Попробуйте позже.</value></data>
+  <data name="Faceit_Busy" xml:space="preserve"><value>Слишком много матчей сразу. Подождите десять минут.</value></data>
 </root>

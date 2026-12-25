@@ -136,6 +136,7 @@
   <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>No level</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
+  <data name="App_Yours_EloName" xml:space="preserve"><value>Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} wins</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Iron</value></data>
@@ -3899,6 +3900,52 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Three heroes or more rarely meet in the same team, so their win rate is estimated: how often each hero wins, plus what every pair among them adds. Use it to compare combos, not as a promise.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>“Better together” shows heroes who win more as a team than apart, even if they aren't the strongest. A hero fits a position with at least a tenth of their games there, and no two heroes take the same one.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Data: STRATZ, the last one or two full weeks of the current patch, read once a day. Some unranked games are among them.</value></data>
+  <data name="App_Fc_Tab" xml:space="preserve"><value>Faceit</value></data>
+  <data name="App_Fc_Team" xml:space="preserve"><value>Maps for your team</value></data>
+  <data name="App_Fc_Room" xml:space="preserve"><value>Opponents</value></data>
+  <data name="App_Fc_Who" xml:space="preserve"><value>Who plays</value></data>
+  <data name="App_Fc_WhoHint" xml:space="preserve"><value>Up to {0} members.</value></data>
+  <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Choose who plays</value></data>
+  <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Then you’ll see which maps to pick and which to ban.</value></data>
+  <data name="App_Fc_TeamElo" xml:space="preserve"><value>Average Elo: {0}</value></data>
+  <data name="App_Fc_Pick" xml:space="preserve"><value>Pick</value></data>
+  <data name="App_Fc_Ban" xml:space="preserve"><value>Ban</value></data>
+  <data name="App_Fc_Expected" xml:space="preserve"><value>expected wins</value></data>
+  <data name="App_Fc_NoGames" xml:space="preserve"><value>no games</value></data>
+  <data name="App_Fc_PostLead" xml:space="preserve"><value>The team, the maps with their numbers and your name go into the message.</value></data>
+  <data name="App_Fc_PostBy" xml:space="preserve"><value>Shared by {0} · numbers from FACEIT</value></data>
+  <data name="App_Fc_ExplainTitle" xml:space="preserve"><value>How maps are rated</value></data>
+  <data name="App_Fc_NotHere" xml:space="preserve"><value>You aren’t in this list. Share your stats and link the Steam account that you use on FACEIT.</value></data>
+  <data name="App_Fc_Explain1" xml:space="preserve"><value>Each player adds their win rate on the map. With few games there it moves towards their usual win rate, a little lower, so three lucky games don’t put a map on top. The map gets the average of the team.</value></data>
+  <data name="App_Fc_Explain2" xml:space="preserve"><value>It is an estimate from everyone’s own FACEIT matches of all time, not from games you played together.</value></data>
+  <data name="App_Fc_SortWeek" xml:space="preserve"><value>Climb in 7 days</value></data>
+  <data name="App_Fc_SortBy" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Fc_InWeek" xml:space="preserve"><value>{0} in 7 days</value></data>
+  <data name="App_Fc_InMonth" xml:space="preserve"><value>{0} in 30 days</value></data>
+  <data name="App_Fc_ToNext" xml:space="preserve"><value>{0} Elo to level {1}</value></data>
+  <data name="App_Fc_HistoryOf" xml:space="preserve"><value>Elo by day: {0}</value></data>
+  <data name="App_Fc_HistoryEmpty" xml:space="preserve"><value>The graph starts tomorrow: FACEIT gives only today’s Elo, so HappyMix saves it every day.</value></data>
+  <data name="App_Fc_HistoryNote" xml:space="preserve"><value>Saved once a day, for {0} days.</value></data>
+  <data name="App_Fc_Link" xml:space="preserve"><value>Link to the FACEIT match</value></data>
+  <data name="App_Fc_LinkHint" xml:space="preserve"><value>Copy the address of the match room, best before the map vote.</value></data>
+  <data name="App_Fc_Check" xml:space="preserve"><value>Check</value></data>
+  <data name="App_Fc_CheckAgain" xml:space="preserve"><value>Refresh</value></data>
+  <data name="App_Fc_Side" xml:space="preserve"><value>Your team</value></data>
+  <data name="App_Fc_Us" xml:space="preserve"><value>You {0}</value></data>
+  <data name="App_Fc_Them" xml:space="preserve"><value>They {0}</value></data>
+  <data name="App_Fc_VoteTitle" xml:space="preserve"><value>Maps against them</value></data>
+  <data name="App_Fc_Better" xml:space="preserve"><value>{0} for you</value></data>
+  <data name="App_Fc_Worse" xml:space="preserve"><value>{0} for them</value></data>
+  <data name="App_Fc_Even" xml:space="preserve"><value>even</value></data>
+  <data name="App_Fc_NoNumbers" xml:space="preserve"><value>no numbers</value></data>
+  <data name="App_Fc_Partly" xml:space="preserve"><value>FACEIT gave no numbers for {0} of the players, so the maps count only the others.</value></data>
+  <data name="App_Fc_OnMap" xml:space="preserve"><value>Map: {0}</value></data>
+  <data name="App_Fc_Status_voting" xml:space="preserve"><value>Map vote</value></data>
+  <data name="App_Fc_Status_ready" xml:space="preserve"><value>Starting soon</value></data>
+  <data name="App_Fc_Status_ongoing" xml:space="preserve"><value>Being played</value></data>
+  <data name="App_Fc_Status_finished" xml:space="preserve"><value>Finished</value></data>
+  <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="App_Fc_Open" xml:space="preserve"><value>Open on FACEIT</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Streaks</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Reminders for things you do every day, like a TikTok streak, until you say it’s done.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>Things you do every day: a TikTok streak with a friend, a language lesson, anything. HappyMix reminds you until you mark the day as done. Only you see this page.</value></data>

@@ -281,6 +281,83 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         }
     }
 
+    /// <summary>Players of FACEIT rooms by id: the same people meet again, and each costs two calls.</summary>
+    private readonly ConcurrentDictionary<string, (DateTimeOffset At, Cs2Profile Profile)> faceitPlayers = new(StringComparer.Ordinal);
+    private static readonly TimeSpan FaceitPlayerFor = TimeSpan.FromMinutes(30);
+
+    public async Task<StatsFetch<FaceitRoom>> GetFaceitRoomAsync(string matchId, CancellationToken cancellationToken)
+    {
+        if (FaceitKey is not { } key)
+            return new(StatsStatus.NoAccount, null, "Faceit__ApiKey isn't set on the server, so CS2 stats are off.");
+        try
+        {
+            using var client = clients.CreateClient(FaceitClient);
+            using var match = await FaceitAsync(client, key, $"matches/{Uri.EscapeDataString(matchId)}", true, cancellationToken);
+            return match is null ? new(StatsStatus.NoAccount, null, $"FACEIT has no match {matchId}.") : new(StatsStatus.Ok, ParseFaceitRoom(matchId, match.RootElement));
+        }
+        catch (Exception error) when (Reason("FACEIT", error) is { } reason)
+        {
+            LogLookupFailed(logger, "FACEIT room", reason);
+            return new(StatsStatus.Error, null, reason);
+        }
+    }
+
+    public async Task<StatsFetch<Cs2Profile>> GetFaceitPlayerAsync(string faceitId, CancellationToken cancellationToken)
+    {
+        if (FaceitKey is not { } key)
+            return new(StatsStatus.NoAccount, null, "Faceit__ApiKey isn't set on the server, so CS2 stats are off.");
+        var now = DateTimeOffset.UtcNow;
+        if (faceitPlayers.TryGetValue(faceitId, out var kept) && now - kept.At < FaceitPlayerFor)
+            return new(StatsStatus.Ok, kept.Profile);
+        try
+        {
+            using var client = clients.CreateClient(FaceitClient);
+            string path = $"players/{Uri.EscapeDataString(faceitId)}";
+            using var player = await FaceitAsync(client, key, path, true, cancellationToken);
+            if (player is null)
+                return new(StatsStatus.NoAccount, null, $"FACEIT has no player {faceitId}.");
+            using var stats = await FaceitAsync(client, key, path + "/stats/cs2", true, cancellationToken);
+            var profile = ParseCs2(player.RootElement, stats?.RootElement);
+            foreach (var old in faceitPlayers.Where(item => now - item.Value.At >= FaceitPlayerFor))
+                faceitPlayers.TryRemove(old);
+            faceitPlayers[faceitId] = (now, profile);
+            return new(StatsStatus.Ok, profile);
+        }
+        catch (Exception error) when (Reason("FACEIT", error) is { } reason)
+        {
+            LogLookupFailed(logger, "FACEIT player", reason);
+            return new(StatsStatus.Error, null, reason);
+        }
+    }
+
+    /// <summary>
+    /// A match by its two "factions". FACEIT doesn't document the vote, so every part that is missing or different
+    /// is left out instead of failing.
+    /// </summary>
+    internal static FaceitRoom ParseFaceitRoom(string matchId, JsonElement match)
+    {
+        var sides = new List<FaceitSide>();
+        if (match.TryGetProperty("teams", out var teams) && teams.ValueKind == JsonValueKind.Object)
+            foreach (string name in (string[])["faction1", "faction2"])
+                if (teams.TryGetProperty(name, out var team) && team.ValueKind == JsonValueKind.Object)
+                    sides.Add(new FaceitSide(Text(team, "name") ?? "", team.TryGetProperty("roster", out var roster) && roster.ValueKind == JsonValueKind.Array
+                        ? roster.EnumerateArray().Where(player => Text(player, "player_id") is { Length: > 0 }).Take(10)
+                            .Select(player => new FaceitRosterPlayer(Text(player, "player_id")!, Text(player, "nickname") ?? "", Int(player, "game_skill_level"))).ToArray()
+                        : []));
+        string? map = null;
+        var pool = new List<string>();
+        if (match.TryGetProperty("voting", out var voting) && voting.ValueKind == JsonValueKind.Object
+            && voting.TryGetProperty("map", out var maps) && maps.ValueKind == JsonValueKind.Object)
+        {
+            if (maps.TryGetProperty("pick", out var picks) && picks.ValueKind == JsonValueKind.Array && picks.GetArrayLength() == 1 && picks[0].ValueKind == JsonValueKind.String)
+                map = picks[0].GetString();
+            if (maps.TryGetProperty("entities", out var entities) && entities.ValueKind == JsonValueKind.Array)
+                pool.AddRange(entities.EnumerateArray().Where(item => item.ValueKind == JsonValueKind.Object)
+                    .Select(item => Text(item, "class_name") ?? Text(item, "guid") ?? Text(item, "name")).OfType<string>());
+        }
+        return new FaceitRoom(matchId, Text(match, "status")?.ToUpperInvariant() ?? "", map, pool, sides);
+    }
+
     internal static string StratzMatchQuery(long matchId) =>
         $"{{ match(id: {matchId.ToString(CultureInfo.InvariantCulture)}) {{ id didRadiantWin gameMode lobbyType radiantKills direKills players {{ "
         + "steamAccountId isRadiant heroId kills deaths assists networth goldPerMinute experiencePerMinute numLastHits numDenies heroDamage "
@@ -1089,7 +1166,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
                         Headshots = Number(values, "Average Headshots %")
                     }
                     : null)
-                .OfType<Cs2Map>().Where(map => map.Matches > 0).OrderByDescending(map => map.Matches).Take(8).ToArray()
+                .OfType<Cs2Map>().Where(map => map.Matches > 0).OrderByDescending(map => map.Matches).DistinctBy(map => map.Name).Take(16).ToArray()
             : [];
         bool hasLife = lifetime.ValueKind == JsonValueKind.Object;
         string? recent = hasLife && lifetime.TryGetProperty("Recent Results", out var results) && results.ValueKind == JsonValueKind.Array

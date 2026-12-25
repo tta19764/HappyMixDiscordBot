@@ -168,6 +168,7 @@ public static class DependencyInjection
         services.AddSingleton<HeroEmojis>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IDotaMetaPublisher, DiscordDotaMetaPublisher>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IHeroComboPublisher, DiscordHeroComboPublisher>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Stats.IFaceitPublisher, DiscordFaceitPublisher>();
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordGroupNotifier>());
         services.AddSingleton<DiscordMatchAnnouncementPublisher>();
         services.AddSingleton<IGuildAnnouncementPublisher>(provider =>

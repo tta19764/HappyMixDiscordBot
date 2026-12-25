@@ -6,6 +6,7 @@ import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { DotaMeta } from './DotaMeta';
+import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
 import { HeroCombos } from './HeroCombos';
 import { LineupChannels } from './lineups/LineupChannels';
@@ -105,6 +106,8 @@ function Game({ game, tab, map }: { game: FeatureGame; tab: string | undefined; 
         <HeroCombos />
       ) : open === 'posting' ? (
         <MetaPosting />
+      ) : open === 'faceit' ? (
+        <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
         <Lineups map={map} view={open} />
       ) : open === 'channels' ? (

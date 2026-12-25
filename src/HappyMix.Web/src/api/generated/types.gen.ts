@@ -483,6 +483,11 @@ export type DotaMetaPage = {
     reason: null | string;
 };
 
+export type EloDay = {
+    day: string;
+    elo: number;
+};
+
 export type EpisodeDeliveryMode = 'groupChannel' | 'dm' | 'off';
 
 export type EpisodeNoticesInput = {
@@ -616,6 +621,75 @@ export type ExtraKind = 'sticker' | 'patch' | 'charm';
 
 export type ExtraVotes = {
     extra: number;
+};
+
+export type FaceitMapsPostInput = {
+    channelId: string;
+    members: Array<string>;
+};
+
+export type FaceitPage = {
+    enabled: boolean;
+    players: Array<FaceitPlayer>;
+    teamSize: number;
+    historyDays: number;
+};
+
+export type FaceitPlayer = {
+    userId: string;
+    faceitId: string;
+    nickname: string;
+    url: string;
+    level: null | number;
+    elo: null | number;
+    levelFrom: null | number;
+    levelTo: null | number;
+    matches: number;
+    winRate: null | number;
+    killDeath: null | number;
+    week: null | number;
+    month: null | number;
+    history: Array<EloDay>;
+    updatedAt: string;
+};
+
+export type FaceitRoomInput = {
+    link: string;
+};
+
+export type FaceitRoomMember = {
+    faceitId: string;
+    nickname: string;
+    url: string;
+    userId: null | string;
+    level: null | number;
+    elo: null | number;
+    known: boolean;
+    matches: number;
+    winRate: null | number;
+    killDeath: null | number;
+};
+
+export type FaceitRoomPage = {
+    matchId: string;
+    url: string;
+    status: string;
+    map: null | string;
+    teams: Array<FaceitRoomTeam>;
+    ours: null | number;
+};
+
+export type FaceitRoomTeam = {
+    name: string;
+    elo: null | number;
+    players: Array<FaceitRoomMember>;
+    maps: Array<TeamMap>;
+};
+
+export type FaceitTeam = {
+    elo: null | number;
+    maps: Array<TeamMap>;
+    marked: number;
 };
 
 export type FavoriteGame = {
@@ -3424,6 +3498,21 @@ export type StreaksPage = {
 
 export type StreakTarget = 'message' | 'app' | 'channel';
 
+export type TeamMap = {
+    id: string;
+    name: string;
+    rating: number;
+    games: number;
+    players: Array<TeamMapPlayer>;
+};
+
+export type TeamMapPlayer = {
+    faceitId: string;
+    games: number;
+    winRate: null | number;
+    killDeath: null | number;
+};
+
 export type TeamStake = {
     teamId: number;
     staked: number;
@@ -6098,6 +6187,154 @@ export type SaveEventNotificationsResponses = {
      */
     204: unknown;
 };
+
+export type GetFaceitData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit';
+};
+
+export type GetFaceitErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetFaceitError = GetFaceitErrors[keyof GetFaceitErrors];
+
+export type GetFaceitResponses = {
+    /**
+     * OK
+     */
+    200: FaceitPage;
+};
+
+export type GetFaceitResponse = GetFaceitResponses[keyof GetFaceitResponses];
+
+export type GetFaceitMapsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query: {
+        members: Array<string>;
+    };
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/maps';
+};
+
+export type GetFaceitMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetFaceitMapsError = GetFaceitMapsErrors[keyof GetFaceitMapsErrors];
+
+export type GetFaceitMapsResponses = {
+    /**
+     * OK
+     */
+    200: FaceitTeam;
+};
+
+export type GetFaceitMapsResponse = GetFaceitMapsResponses[keyof GetFaceitMapsResponses];
+
+export type PostFaceitMapsData = {
+    body: FaceitMapsPostInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/maps/posts';
+};
+
+export type PostFaceitMapsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostFaceitMapsError = PostFaceitMapsErrors[keyof PostFaceitMapsErrors];
+
+export type PostFaceitMapsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type FindFaceitRoomData = {
+    body: FaceitRoomInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/cs2/faceit/room';
+};
+
+export type FindFaceitRoomErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type FindFaceitRoomError = FindFaceitRoomErrors[keyof FindFaceitRoomErrors];
+
+export type FindFaceitRoomResponses = {
+    /**
+     * OK
+     */
+    200: FaceitRoomPage;
+};
+
+export type FindFaceitRoomResponse = FindFaceitRoomResponses[keyof FindFaceitRoomResponses];
 
 export type GetServerStatsData = {
     body?: never;

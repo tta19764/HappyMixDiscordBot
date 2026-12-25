@@ -235,16 +235,17 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         }
 
         // CS2: FACEIT cards for the seeded Steam accounts that PreviewFaceit knows, for the CS2 Members tab.
-        // (Seeded again when an older preview database has cards from before the form, ADR and streaks.)
+        // (Seeded again when an older preview database has cards from before the Elo of every day.)
         if ((await statsStore.ListCachedAsync([P(1)])).FirstOrDefault(item => item.Game == HappyMix.Application.Abstractions.Stats.StatsGame.Cs2) is not { Payload: { } cs2Payload }
-            || !cs2Payload.Contains("\"recent\"", StringComparison.Ordinal))
+            || !cs2Payload.Contains("\"eloHistory\":[{", StringComparison.Ordinal))
         {
             Seeding();
             var seededAt = DateTimeOffset.UtcNow;
             foreach (var (person, profile) in PreviewFaceit.Players)
                 await statsStore.SaveCachedAsync(new HappyMix.Application.Abstractions.Stats.CachedStats(P(person), HappyMix.Application.Abstractions.Stats.StatsGame.Cs2,
                     HappyMix.Application.Abstractions.Stats.StatsStatus.Ok,
-                    System.Text.Json.JsonSerializer.Serialize(profile, HappyMix.Application.Stats.GameStats.Json), seededAt)
+                    System.Text.Json.JsonSerializer.Serialize(PreviewFaceit.WithHistory(profile, person, DateOnly.FromDateTime(seededAt.UtcDateTime)),
+                        HappyMix.Application.Stats.GameStats.Json), seededAt)
                 {
                     SteamId = PreviewFaceit.SteamId(person),
                     SucceededAt = seededAt

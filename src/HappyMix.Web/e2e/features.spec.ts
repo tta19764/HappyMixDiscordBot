@@ -90,6 +90,43 @@ test('hero combos by size, lane and hero', async ({ page }) => {
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/combos-${test.info().project.name}.png` });
 });
 
+test('Faceit: maps for a team, Elo by day and the opponents', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.goto(`${app}/games/cs2/faceit`);
+  const main = page.getByRole('main');
+  // The reader is chosen already; someone else changes the average and the maps.
+  await expect(main.getByRole('button', { name: /^Oleh/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(main.getByText('Average Elo: 1,480')).toBeVisible();
+  await main.getByRole('button', { name: /^Anna/ }).click();
+  await expect(main.getByText('Average Elo: 1,685')).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'Mirage' })).toBeVisible();
+  await expect(main.getByText('Pick', { exact: true })).toHaveCount(2);
+  expect(await fits(page)).toBe(true);
+
+  await main.getByRole('button', { name: 'Elo', exact: true }).click();
+  await main.getByRole('button', { name: 'Elo by day: Oleh Kovalenko' }).click();
+  await expect(main.getByRole('slider', { name: 'Elo by day: Oleh Kovalenko' })).toHaveAttribute(
+    'aria-valuetext',
+    /1,480/,
+  );
+  await main.getByRole('button', { name: 'Climb in 7 days' }).click();
+  expect(await fits(page)).toBe(true);
+
+  await main.getByRole('button', { name: 'Opponents' }).click();
+  const link = main.getByRole('textbox', { name: 'Link to the FACEIT match' });
+  await link.fill('https://www.faceit.com/en/players/someone');
+  await main.getByRole('button', { name: 'Check' }).click();
+  await expect(page.getByText('This isn’t a link to a FACEIT match')).toBeVisible();
+  await link.fill('https://www.faceit.com/en/cs2/room/1-11111111-2222-3333-4444-555555555555');
+  await main.getByRole('button', { name: 'Check' }).click();
+  await expect(main.getByRole('button', { name: 'team_kateryna_clutch' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(main.getByText('Map vote', { exact: true })).toBeVisible();
+  await expect(main.getByRole('listitem').filter({ hasText: 'Nuke' })).toContainText('for you');
+  await main.getByRole('button', { name: 'team_tapko' }).click();
+  await expect(main.getByRole('listitem').filter({ hasText: 'Nuke' })).toContainText('for them');
+  expect(await fits(page)).toBe(true);
+});
+
 test('hero combos are posted in a channel', async ({ page }, info) => {
   // Someone else on each browser size: a member can post once in 15 seconds.
   await signIn(page, info.project.name === 'phone' ? 'anna' : 'oleh');

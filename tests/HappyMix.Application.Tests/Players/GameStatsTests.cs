@@ -239,6 +239,39 @@ public sealed class GameStatsTests
     }
 
     [Fact]
+    public async Task AFaceitRoomShowsBothTeamsAndTeachesTheMapPool()
+    {
+        const string Match = "1-0a1b2c3d-1111-2222-3333-444455556666";
+        using var fixture = await Fixture.CreateAsync();
+        var sender = fixture.Sender;
+        fixture.Stats.Faceit[KaiSteam] = new Cs2Profile("f-kai", "kai_aim", 8, 1850, 420, 54, 1.21, 48, [new Cs2Map("Mirage", 120, 58)]);
+        await sender.Send(new LinkSteamCommand(Kai, KaiSteam));
+        await sender.Send(new SetStatsSharingCommand(Kai, true));
+        fixture.Clock.Advance(TimeSpan.FromDays(1));
+        fixture.Stats.Faceit[KaiSteam] = fixture.Stats.Faceit[KaiSteam] with { Elo = 1875 };
+        await sender.Send(new RefreshGameStatsCommand());
+        var kai = Assert.Single((await sender.Send(new GetFaceitMembersQuery(Guild, [Kai, Mira]))).Value.Members);
+        Assert.Equal([1850, 1875], kai.Profile.EloHistory.Select(point => point.Elo));
+
+        Task<HappyMix.Domain.Abstractions.Result<FaceitRoomView>> Room(string link) => sender.Send(new GetFaceitRoomQuery(Guild, [Kai, Mira], Mira, link));
+        Assert.Equal("Faceit_BadLink", (await Room("https://www.faceit.com/en")).Error.Description);
+        Assert.Equal("Faceit_NoMatch", (await Room(Match)).Error.Description);
+        fixture.Stats.Room = new FaceitRoom(Match, "CONFIGURING", null, [], [new FaceitSide("a", []), new FaceitSide("b", [])]);
+        Assert.Equal("Faceit_NoPlayers", (await Room(Match)).Error.Description);
+
+        string[] pool = ["de_ancient", "de_anubis", "de_cbble", "de_dust2", "de_inferno", "de_mirage", "de_nuke"];
+        fixture.Stats.Room = new FaceitRoom(Match, "VOTING", null, pool, [new FaceitSide("them", [new("f-foe", "foe", 6), new("f-gone", "gone", 5)]), new FaceitSide("us", [new("f-kai", "kai_aim", 8)])]);
+        fixture.Stats.Players["f-foe"] = new Cs2Profile("f-foe", "foe", 6, 1300, 100, 48, 0.9, 40, [new Cs2Map("Nuke", 60, 62)]);
+        var room = (await Room("https://www.faceit.com/en/cs2/room/" + Match)).Value;
+        Assert.Equal(1, room.OurSide); // Mira isn't in it, Kai is.
+        Assert.Equal((null, true), (room.Sides[0].Players[1].Profile, room.Sides[0].Players[1].UserId is null));
+        Assert.Equal((Kai, 1875), (room.Sides[1].Players[0].UserId, room.Sides[1].Players[0].Profile!.Elo));
+        Assert.Equal(("nuke", "mirage"), (room.Sides[0].Maps[0].Id, room.Sides[1].Maps[0].Id));
+        Assert.DoesNotContain("f-kai", fixture.Stats.PlayersAsked); // A member's saved card is used.
+        Assert.Contains((await sender.Send(new GetFaceitMembersQuery(Guild, [Kai]))).Value.Pool, map => map.Id == "cbble");
+    }
+
+    [Fact]
     public async Task NothingIsFetchedOrShownUntilAMemberShares()
     {
         using var fixture = await Fixture.CreateAsync();
@@ -696,6 +729,20 @@ public sealed class GameStatsTests
             Task.FromResult(Faceit.TryGetValue(steamId64, out var faceit) && !Fail ? new StatsFetch<Cs2Profile>(StatsStatus.Ok, faceit)
                 : new StatsFetch<Cs2Profile>(Fail ? StatsStatus.Error : StatsStatus.NoAccount, null));
 
+        public FaceitRoom? Room { get; set; }
+        /// <summary>FACEIT players by their id; anyone else can't be read.</summary>
+        public Dictionary<string, Cs2Profile> Players { get; } = [];
+        public System.Collections.Concurrent.ConcurrentBag<string> PlayersAsked { get; } = [];
+
+        public Task<StatsFetch<FaceitRoom>> GetFaceitRoomAsync(string matchId, CancellationToken cancellationToken) =>
+            Task.FromResult(new StatsFetch<FaceitRoom>(Room is null ? StatsStatus.NoAccount : StatsStatus.Ok, Room));
+
+        public Task<StatsFetch<Cs2Profile>> GetFaceitPlayerAsync(string faceitId, CancellationToken cancellationToken)
+        {
+            PlayersAsked.Add(faceitId);
+            return Task.FromResult(Players.TryGetValue(faceitId, out var player) ? new StatsFetch<Cs2Profile>(StatsStatus.Ok, player) : new(StatsStatus.Error, null));
+        }
+
         /// <summary>Matches each person "played", by Discord account.</summary>
         public Dictionary<ulong, List<PlayerMatch>> Matches { get; } = [];
 
@@ -755,6 +802,7 @@ public sealed class GameStatsTests
                 .AddSingleton(storage.GetRequiredService<IAccountLinkStore>())
                 .AddSingleton(storage.GetRequiredService<IPlayerGameStore>())
                 .AddSingleton(storage.GetRequiredService<IGameStatsStore>())
+                .AddSingleton(storage.GetRequiredService<IGameFeatureStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton<ISteamDirectory>(new PlayerGameTests.FakeSteam())
                 .AddSingleton<IGameStatsDirectory>(fixture.Stats)

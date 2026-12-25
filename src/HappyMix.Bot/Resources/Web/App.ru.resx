@@ -136,6 +136,7 @@
   <data name="App_Yours_FaceitLevel" xml:space="preserve"><value>FACEIT {0}</value></data>
   <data name="App_Yours_FaceitNone" xml:space="preserve"><value>Без уровня</value></data>
   <data name="App_Yours_Elo" xml:space="preserve"><value>{0} Elo</value></data>
+  <data name="App_Yours_EloName" xml:space="preserve"><value>Elo</value></data>
   <data name="App_Yours_Winrate" xml:space="preserve"><value>{0} побед</value></data>
   <data name="App_Yours_Points" xml:space="preserve"><value>{0} LP</value></data>
   <data name="App_Lol_IRON" xml:space="preserve"><value>Железо</value></data>
@@ -3899,6 +3900,52 @@
   <data name="App_Cb_Explain2" xml:space="preserve"><value>Трое и больше героев редко попадают в одну команду, поэтому их победы оценены: как часто выигрывает каждый герой и что добавляет каждая пара среди них. Это для сравнения комбинаций, а не обещание.</value></data>
   <data name="App_Cb_Explain3" xml:space="preserve"><value>«Лучше вместе» показывает героев, которые вместе выигрывают больше, чем по отдельности, даже если они не сильнейшие. Герой подходит на позицию, если играет там не меньше десятой части игр, и двое не занимают одну.</value></data>
   <data name="App_Cb_Explain4" xml:space="preserve"><value>Данные: STRATZ, последние одна-две полные недели текущего патча, обновляются раз в день. Среди них есть и нерейтинговые игры.</value></data>
+  <data name="App_Fc_Tab" xml:space="preserve"><value>Faceit</value></data>
+  <data name="App_Fc_Team" xml:space="preserve"><value>Карты для команды</value></data>
+  <data name="App_Fc_Room" xml:space="preserve"><value>Соперники</value></data>
+  <data name="App_Fc_Who" xml:space="preserve"><value>Кто играет</value></data>
+  <data name="App_Fc_WhoHint" xml:space="preserve"><value>До {0} участников.</value></data>
+  <data name="App_Fc_NoneChosen" xml:space="preserve"><value>Выберите, кто играет</value></data>
+  <data name="App_Fc_NoneChosenBody" xml:space="preserve"><value>Тогда увидите, какие карты брать, а какие банить.</value></data>
+  <data name="App_Fc_TeamElo" xml:space="preserve"><value>Среднее Elo: {0}</value></data>
+  <data name="App_Fc_Pick" xml:space="preserve"><value>Брать</value></data>
+  <data name="App_Fc_Ban" xml:space="preserve"><value>Банить</value></data>
+  <data name="App_Fc_Expected" xml:space="preserve"><value>ожидаемые победы</value></data>
+  <data name="App_Fc_NoGames" xml:space="preserve"><value>не играет</value></data>
+  <data name="App_Fc_PostLead" xml:space="preserve"><value>В сообщении будут команда, карты с числами и ваше имя.</value></data>
+  <data name="App_Fc_PostBy" xml:space="preserve"><value>От {0} · числа с FACEIT</value></data>
+  <data name="App_Fc_ExplainTitle" xml:space="preserve"><value>Как оцениваются карты</value></data>
+  <data name="App_Fc_NotHere" xml:space="preserve"><value>Вас нет в этом списке. Поделитесь статистикой и привяжите аккаунт Steam, с которым играете на FACEIT.</value></data>
+  <data name="App_Fc_Explain1" xml:space="preserve"><value>Каждый игрок добавляет свой процент побед на карте. Если игр там мало, он приближается к обычному для игрока, чуть ниже, поэтому три удачные игры не поднимут карту наверх. Карта получает среднее по команде.</value></data>
+  <data name="App_Fc_Explain2" xml:space="preserve"><value>Это оценка по всем матчам каждого на FACEIT за всё время, а не по вашим совместным играм.</value></data>
+  <data name="App_Fc_SortWeek" xml:space="preserve"><value>Прирост за 7 дней</value></data>
+  <data name="App_Fc_SortBy" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Fc_InWeek" xml:space="preserve"><value>{0} за 7 дней</value></data>
+  <data name="App_Fc_InMonth" xml:space="preserve"><value>{0} за 30 дней</value></data>
+  <data name="App_Fc_ToNext" xml:space="preserve"><value>{0} Elo до уровня {1}</value></data>
+  <data name="App_Fc_HistoryOf" xml:space="preserve"><value>Elo по дням: {0}</value></data>
+  <data name="App_Fc_HistoryEmpty" xml:space="preserve"><value>График появится завтра: FACEIT показывает только сегодняшнее Elo, поэтому HappyMix сохраняет его каждый день.</value></data>
+  <data name="App_Fc_HistoryNote" xml:space="preserve"><value>Сохраняется раз в день, до {0} дней.</value></data>
+  <data name="App_Fc_Link" xml:space="preserve"><value>Ссылка на матч FACEIT</value></data>
+  <data name="App_Fc_LinkHint" xml:space="preserve"><value>Скопируйте адрес комнаты матча, лучше до голосования за карту.</value></data>
+  <data name="App_Fc_Check" xml:space="preserve"><value>Проверить</value></data>
+  <data name="App_Fc_CheckAgain" xml:space="preserve"><value>Обновить</value></data>
+  <data name="App_Fc_Side" xml:space="preserve"><value>Ваша команда</value></data>
+  <data name="App_Fc_Us" xml:space="preserve"><value>Вы {0}</value></data>
+  <data name="App_Fc_Them" xml:space="preserve"><value>Они {0}</value></data>
+  <data name="App_Fc_VoteTitle" xml:space="preserve"><value>Карты против них</value></data>
+  <data name="App_Fc_Better" xml:space="preserve"><value>{0} в вашу пользу</value></data>
+  <data name="App_Fc_Worse" xml:space="preserve"><value>{0} в их пользу</value></data>
+  <data name="App_Fc_Even" xml:space="preserve"><value>поровну</value></data>
+  <data name="App_Fc_NoNumbers" xml:space="preserve"><value>нет данных</value></data>
+  <data name="App_Fc_Partly" xml:space="preserve"><value>FACEIT не дал чисел для {0} из игроков, поэтому карты считаются только по остальным.</value></data>
+  <data name="App_Fc_OnMap" xml:space="preserve"><value>Карта: {0}</value></data>
+  <data name="App_Fc_Status_voting" xml:space="preserve"><value>Голосование за карту</value></data>
+  <data name="App_Fc_Status_ready" xml:space="preserve"><value>Скоро начнётся</value></data>
+  <data name="App_Fc_Status_ongoing" xml:space="preserve"><value>Идёт</value></data>
+  <data name="App_Fc_Status_finished" xml:space="preserve"><value>Завершён</value></data>
+  <data name="App_Fc_Status_cancelled" xml:space="preserve"><value>Отменён</value></data>
+  <data name="App_Fc_Open" xml:space="preserve"><value>Открыть на FACEIT</value></data>
   <data name="App_Streaks_Title" xml:space="preserve"><value>Серии</value></data>
   <data name="App_Help_Streaks" xml:space="preserve"><value>Напоминания о том, что вы делаете каждый день, например серия в TikTok, пока не скажете, что сделано.</value></data>
   <data name="App_Streaks_Lead" xml:space="preserve"><value>То, что вы делаете каждый день: серия в TikTok с другом, урок языка, что угодно. HappyMix напоминает, пока вы не отметите день. Эту страницу видите только вы.</value></data>

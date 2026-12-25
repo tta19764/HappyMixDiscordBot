@@ -8,8 +8,8 @@ namespace HappyMix.Bot.Preview;
 
 /// <summary>
 /// FACEIT's Data API for the preview (<c>open.faceit.com</c>): a few seeded Steam accounts have a made-up CS2 account
-/// with level, Elo, lifetime stats and maps; everyone else has none, and match history is empty. Every other request
-/// passes through.
+/// with level, Elo, lifetime stats and maps; everyone else has none, and match history is empty. One match room
+/// (<see cref="Room"/>) is in its map vote. Every other request passes through.
 /// </summary>
 internal sealed class PreviewFaceit : DelegatingHandler
 {
@@ -29,6 +29,52 @@ internal sealed class PreviewFaceit : DelegatingHandler
             { Wins = 734, LongestStreak = 15, CurrentStreak = 6, Recent = "WWWWW", Adr = 95.6, Country = "PL", Region = "EU" }
     };
 
+    /// <summary>The match of the preview: the members above and someone unknown against five strangers.</summary>
+    public const string Room = "1-11111111-2222-3333-4444-555555555555";
+
+    private static readonly Cs2Profile Friend = new("preview-friend", "a_friend", 6, 1300, 240, 50, 1.02, 45, [Map("Mirage", 90, 51, 1.03, 45), Map("Dust2", 60, 53, 1.05, 44)]);
+
+    private static readonly Cs2Profile[] Opponents =
+    [
+        new("preview-foe-0", "n1ghtfall", 8, 1690, 540, 53, 1.17, 49, [Map("Mirage", 210, 58, 1.22, 48), Map("Inferno", 130, 50, 1.10, 47), Map("Nuke", 40, 41, 0.97, 45)]),
+        new("preview-foe-1", "Sm0keCrisp", 7, 1510, 402, 51, 1.04, 44, [Map("Mirage", 160, 57, 1.10, 45), Map("Ancient", 70, 47, 0.96, 42), Map("Anubis", 55, 44, 0.92, 43)]),
+        new("preview-foe-2", "tapko", 9, 1820, 910, 54, 1.24, 55, [Map("Dust2", 300, 55, 1.27, 56), Map("Mirage", 220, 56, 1.25, 55), Map("Cache", 61, 59, 1.31, 54)]),
+        new("preview-foe-3", "B-rush-only", 6, 1290, 198, 48, 0.98, 41, [Map("Inferno", 80, 52, 1.03, 42), Map("Nuke", 44, 40, 0.88, 40)]),
+        new("preview-foe-4", "just.a.very.long.nickname", 7, 1460, 355, 50, 1.01, 46, [Map("Mirage", 120, 54, 1.06, 47), Map("Ancient", 66, 45, 0.95, 44)])
+    ];
+
+    private static Cs2Profile? ById(string path) => Players.Values.Append(Friend).Concat(Opponents).FirstOrDefault(item => path.Split('/').Contains(item.FaceitId));
+
+    /// <summary>The Elo of the last days, ending with today's: a made-up walk that is the same every time.</summary>
+    public static Cs2Profile WithHistory(Cs2Profile card, int person, DateOnly today)
+    {
+        int days = person == 3 ? 5 : 60, elo = card.Elo ?? 1000;
+        var points = new List<EloPoint> { new(today, elo) };
+        for (int back = 1; back < days; back++)
+        {
+            elo -= ((back * back * 3 + back * 7 + person * 13) % 11) switch { 0 or 4 or 9 => 25, 1 or 5 => -24, 2 or 7 => 26, 3 => 50, 6 or 8 => -22, _ => 0 };
+            points.Add(new EloPoint(today.AddDays(-back), elo));
+        }
+        points.Reverse();
+        return card with { EloHistory = points };
+    }
+
+    private static JsonObject Player(Cs2Profile found) => new()
+    {
+        ["player_id"] = found.FaceitId, ["nickname"] = found.Nickname,
+        ["country"] = found.Country?.ToLowerInvariant(),
+        ["games"] = new JsonObject { ["cs2"] = new JsonObject { ["skill_level"] = found.Level, ["faceit_elo"] = found.Elo, ["region"] = found.Region } }
+    };
+
+    private static JsonObject Team(string name, IEnumerable<Cs2Profile> players) => new()
+    {
+        ["name"] = name,
+        ["roster"] = new JsonArray(players.Select(player => (JsonNode)new JsonObject
+        {
+            ["player_id"] = player.FaceitId, ["nickname"] = player.Nickname, ["game_skill_level"] = player.Level
+        }).ToArray())
+    };
+
     private static Cs2Map Map(string name, int matches, double winRate, double kd, double headshots) =>
         new(name, matches, winRate) { Wins = (int)Math.Round(matches * winRate / 100), KillDeath = kd, Headshots = headshots };
 
@@ -43,13 +89,22 @@ internal sealed class PreviewFaceit : DelegatingHandler
         string path = Uri.UnescapeDataString(uri.AbsolutePath);
         var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
         if (path == "/data/v4/players" && Players.FirstOrDefault(item => SteamId(item.Key) == query["game_player_id"]).Value is { } found)
+            return Task.FromResult(Json(Player(found)));
+        if (path == "/data/v4/matches/" + Room)
             return Task.FromResult(Json(new JsonObject
             {
-                ["player_id"] = found.FaceitId, ["nickname"] = found.Nickname,
-                ["country"] = found.Country?.ToLowerInvariant(),
-                ["games"] = new JsonObject { ["cs2"] = new JsonObject { ["skill_level"] = found.Level, ["faceit_elo"] = found.Elo, ["region"] = found.Region } }
+                ["match_id"] = Room, ["status"] = "VOTING",
+                ["teams"] = new JsonObject { ["faction1"] = Team("team_tapko", Opponents), ["faction2"] = Team("team_kateryna_clutch", Players.Values.Append(Friend)) },
+                ["voting"] = new JsonObject
+                {
+                    ["map"] = new JsonObject
+                    {
+                        ["entities"] = new JsonArray(((string[])["de_ancient", "de_anubis", "de_cache", "de_dust2", "de_inferno", "de_mirage", "de_nuke"])
+                            .Select(map => (JsonNode)new JsonObject { ["class_name"] = map }).ToArray())
+                    }
+                }
             }));
-        if (path.EndsWith("/stats/cs2", StringComparison.Ordinal) && Players.Values.FirstOrDefault(item => path.Contains(item.FaceitId, StringComparison.Ordinal)) is { } stats)
+        if (path.EndsWith("/stats/cs2", StringComparison.Ordinal) && ById(path) is { } stats)
             return Task.FromResult(Json(new JsonObject
             {
                 ["lifetime"] = new JsonObject
@@ -69,6 +124,8 @@ internal sealed class PreviewFaceit : DelegatingHandler
                     }
                 }).ToArray())
             }));
+        if (path.StartsWith("/data/v4/players/", StringComparison.Ordinal) && path.Count(letter => letter == '/') == 4 && ById(path) is { } single)
+            return Task.FromResult(Json(Player(single)));
         if (path.EndsWith("/history", StringComparison.Ordinal))
             return Task.FromResult(Json(new JsonObject { ["items"] = new JsonArray() }));
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound) { Content = new StringContent("{}", Encoding.UTF8, "application/json") });

@@ -48,6 +48,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeNews News { get; } = new();
     public FakeMeta Meta { get; } = new();
     public FakeCombos Combos { get; } = new();
+    public FakeFaceit FaceitPosts { get; } = new();
     public ISender Sender => app.Services.GetRequiredService<ISender>();
     public IServiceProvider Services => app.Services;
     public string ContentRoot => folder;
@@ -77,7 +78,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
-            .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
+            .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<IFaceitPublisher>(fixture.FaceitPosts).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
             .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings);
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
@@ -473,6 +474,17 @@ internal sealed class ApiFixture : IAsyncDisposable
         {
             Posts.Add(post);
             return Task.FromResult(Answer);
+        }
+    }
+
+    internal sealed class FakeFaceit : IFaceitPublisher
+    {
+        public List<FaceitMapsPost> Posts { get; } = [];
+
+        public Task<FaceitPosted> PublishAsync(FaceitMapsPost post, CancellationToken cancellationToken)
+        {
+            Posts.Add(post);
+            return Task.FromResult(FaceitPosted.Posted);
         }
     }
 
