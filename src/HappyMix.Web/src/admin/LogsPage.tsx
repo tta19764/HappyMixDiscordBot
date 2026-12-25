@@ -3,13 +3,14 @@ import { useState } from 'react';
 import type { LogLine, LogSeverity } from '@/api/generated';
 import type { LogChoice } from '@/api/queries';
 import { Icon } from '@/components/Icon';
-import { Badge, Button, buttonClass, Skeleton, type Tone } from '@/components/ui';
+import { Badge, Button, buttonClass, type Tone } from '@/components/ui';
 import { Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useDebounced } from '@/lib/useDebounced';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Segments } from '@/plan/parts';
+import { Coming } from '@/shell/Scene';
 import { useServer } from '@/shell/ServerContext';
 import { Facts, Fold, Note, PageHead } from './parts';
 
@@ -121,9 +122,7 @@ export function LogsPage() {
             <Button onClick={() => void refetch()}>{t('Error_Retry')}</Button>
           </div>
         ) : (
-          <div role="status" aria-label={t('Loading')}>
-            <Skeleton className="h-96" />
-          </div>
+          <Coming skeleton="h-96" />
         )
       ) : lines.length === 0 ? (
         <Empty title={t('Log_None')} body={t('Log_NoneBody')} />

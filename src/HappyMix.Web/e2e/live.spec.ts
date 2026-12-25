@@ -86,10 +86,10 @@ test('what takes long shows that it is on its way', async ({ page }) => {
     await route.continue();
   });
   await page.goto(`${app}/leaderboard`);
-  await expect(page.locator('.spinner').first()).toBeVisible();
+  await expect(page.locator('[data-scene="leaderboard"]').first()).toBeVisible();
   await expect(page.getByRole('progressbar', { name: 'Loading' })).toBeAttached();
   await shot(page, 'loading');
-  await expect(page.locator('.spinner')).toHaveCount(0);
+  await expect(page.locator('main [role=status] [data-scene]')).toHaveCount(0);
 });
 
 test('the bell is on every page', async ({ page }) => {

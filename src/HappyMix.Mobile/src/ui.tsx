@@ -23,6 +23,7 @@ import Svg, { Path } from 'react-native-svg';
 import { type IconName, type Shape, shapes } from '@/components/icons';
 import { headers } from './api';
 import { BadgeIcon, Frame, fonts, Moves, nameMoves, Plate, useNameColor, useWorn } from './looks';
+import { Coming, Scene } from './Scene';
 import { useServer, useText } from './server';
 import { useSettings } from './session';
 import { type Colors, colorOf, useColors } from './theme';
@@ -426,7 +427,6 @@ export function Loaded<D>({
   children: (data: D) => ReactNode;
 }) {
   const t = useText();
-  const colors = useColors();
   if (query.data !== undefined) return children(query.data);
   if (query.isError)
     return (
@@ -437,18 +437,21 @@ export function Loaded<D>({
         </Button>
       </Card>
     );
-  return <ActivityIndicator color={colors.mint} style={{ margin: 32 }} />;
+  return <Coming />;
 }
 
 export function Empty({ title, body }: { title: string; body?: string }) {
   return (
-    <Card style={{ gap: 4 }}>
-      <Txt bold>{title}</Txt>
-      {body && (
-        <Txt size="small" tone="muted">
-          {body}
-        </Txt>
-      )}
+    <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <Scene width={84} times={4} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Txt bold>{title}</Txt>
+        {body && (
+          <Txt size="small" tone="muted">
+            {body}
+          </Txt>
+        )}
+      </View>
     </Card>
   );
 }

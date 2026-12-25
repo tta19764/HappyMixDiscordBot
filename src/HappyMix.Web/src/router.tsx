@@ -5,58 +5,74 @@ import {
   createRoute,
   createRouter,
   type ErrorComponentProps,
+  lazyRouteComponent,
   Outlet,
+  type RouteComponent,
   redirect,
 } from '@tanstack/react-router';
-import type { ComponentProps } from 'react';
-import { ActivityPage } from '@/admin/ActivityPage';
-import { DeveloperPage } from '@/admin/DeveloperPage';
-import { LinksPage } from '@/admin/LinksPage';
-import { LogsPage } from '@/admin/LogsPage';
-import { MemberPage } from '@/admin/MemberPage';
-import { MembershipPage } from '@/admin/MembershipPage';
-import { RolesPage } from '@/admin/roles/RolesPage';
-import { MembersPage as MemberChoicesPage } from '@/settings/MembersPage';
-import { SettingsPage } from '@/settings/SettingsPage';
-import { SoundsPage } from '@/settings/SoundsPage';
+import type { ComponentProps, ReactNode } from 'react';
 import { ApiError } from './api/client';
 import { serverQueries, serversQuery, sessionQuery } from './api/queries';
-import { CalendarPage } from './calendar/CalendarPage';
-import { ClipsPage } from './clips/ClipsPage';
 import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
-import { CoinsPage } from './coins/CoinsPage';
 import { Icon } from './components/Icon';
-import { Button, LinkButton, Skeleton } from './components/ui';
-import { type EsportsGame, EsportsPage, esportsGames } from './esports/EsportsPage';
-import { GamesPage } from './features/GamesPage';
-import { MyGamesPage, type SteamOutcome, steamOutcomes } from './games/MyGamesPage';
-import { GroupPage } from './groups/GroupPage';
-import { GroupsPage } from './groups/GroupsPage';
+import { Button, LinkButton } from './components/ui';
+import { type EsportsGame, esportsGames } from './esports/games';
+import { type SteamOutcome, steamOutcomes } from './games/steam';
 import { type GroupView, groupViews } from './groups/rules';
 import { HomePage } from './home/HomePage';
 import { type ItemChoice, readChoice } from './inventory/filter';
-import { InventoryPage } from './inventory/InventoryPage';
 import { routeOf } from './lib/address';
 import { useText } from './lib/useText';
-import { NewsPage } from './news/NewsPage';
-import { ParcelsPage } from './parcels/ParcelsPage';
-import { ApproveAccountPage } from './people/ApproveAccountPage';
-import { MyProfilePage, ProfilePage } from './people/ProfilePage';
-import { PlacesPage } from './places/PlacesPage';
-import { AvailabilityPage } from './plan/AvailabilityPage';
-import { EventPage } from './plan/EventPage';
-import { EventsPage } from './plan/EventsPage';
-import { NewEventPage, type NewEventStart } from './plan/NewEventPage';
-import { VotesPage } from './plan/VotesPage';
-import { LeaderboardPage, type LeaderboardSearch } from './server/LeaderboardPage';
-import { MembersPage } from './server/MembersPage';
+import type { NewEventStart } from './plan/NewEventPage';
+import type { LeaderboardSearch } from './server/LeaderboardPage';
 import { type Board, boards } from './server/ranking';
-import { HelpPage } from './shell/HelpPage';
 import { Message } from './shell/Message';
+import { PageComing } from './shell/Scene';
 import { ServerProvider } from './shell/ServerContext';
 import { Shell } from './shell/Shell';
-import { SoundpadPage } from './soundpad/SoundpadPage';
-import { StreaksPage } from './streaks/StreaksPage';
+
+/** Each page is a file of its own: it comes when a link to it is touched, or once the first page stands (Shell). */
+const ActivityPage = lazyRouteComponent(() => import('@/admin/ActivityPage'), 'ActivityPage');
+const ApproveAccountPage = lazyRouteComponent(() => import('./people/ApproveAccountPage'), 'ApproveAccountPage');
+const AvailabilityPage = lazyRouteComponent(() => import('./plan/AvailabilityPage'), 'AvailabilityPage');
+const CalendarPage = lazyRouteComponent(() => import('./calendar/CalendarPage'), 'CalendarPage');
+const ClipsPage = lazyRouteComponent(() => import('./clips/ClipsPage'), 'ClipsPage');
+const CoinsPage = lazyRouteComponent(() => import('./coins/CoinsPage'), 'CoinsPage');
+const DeveloperPage = lazyRouteComponent(() => import('@/admin/DeveloperPage'), 'DeveloperPage');
+const EsportsPage = lazyRouteComponent(() => import('./esports/EsportsPage'), 'EsportsPage');
+const EventPage = lazyRouteComponent(() => import('./plan/EventPage'), 'EventPage');
+const EventsPage = lazyRouteComponent(() => import('./plan/EventsPage'), 'EventsPage');
+const GamesPage = lazyRouteComponent(() => import('./features/GamesPage'), 'GamesPage');
+const GroupPage = lazyRouteComponent(() => import('./groups/GroupPage'), 'GroupPage');
+const GroupsPage = lazyRouteComponent(() => import('./groups/GroupsPage'), 'GroupsPage');
+const HelpPage = lazyRouteComponent(() => import('./shell/HelpPage'), 'HelpPage');
+const InventoryPage = lazyRouteComponent(() => import('./inventory/InventoryPage'), 'InventoryPage');
+const LeaderboardPage = lazyRouteComponent(() => import('./server/LeaderboardPage'), 'LeaderboardPage');
+const LinksPage = lazyRouteComponent(() => import('@/admin/LinksPage'), 'LinksPage');
+const LogsPage = lazyRouteComponent(() => import('@/admin/LogsPage'), 'LogsPage');
+const MemberChoicesPage = lazyRouteComponent(() => import('@/settings/MembersPage'), 'MembersPage');
+const MemberPage = lazyRouteComponent(() => import('@/admin/MemberPage'), 'MemberPage');
+const MembersPage = lazyRouteComponent(() => import('./server/MembersPage'), 'MembersPage');
+const MembershipPage = lazyRouteComponent(() => import('@/admin/MembershipPage'), 'MembershipPage');
+const MyGamesPage = lazyRouteComponent(() => import('./games/MyGamesPage'), 'MyGamesPage');
+const MyProfilePage = lazyRouteComponent(() => import('./people/ProfilePage'), 'MyProfilePage');
+const NewEventPage = lazyRouteComponent(() => import('./plan/NewEventPage'), 'NewEventPage');
+const NewsPage = lazyRouteComponent(() => import('./news/NewsPage'), 'NewsPage');
+const ParcelsPage = lazyRouteComponent(() => import('./parcels/ParcelsPage'), 'ParcelsPage');
+const PlacesPage = lazyRouteComponent(() => import('./places/PlacesPage'), 'PlacesPage');
+const ProfilePage = lazyRouteComponent(() => import('./people/ProfilePage'), 'ProfilePage');
+const RolesPage = lazyRouteComponent(() => import('@/admin/roles/RolesPage'), 'RolesPage');
+const SettingsPage = lazyRouteComponent(() => import('@/settings/SettingsPage'), 'SettingsPage');
+const SoundpadPage = lazyRouteComponent(() => import('./soundpad/SoundpadPage'), 'SoundpadPage');
+const SoundsPage = lazyRouteComponent(() => import('@/settings/SoundsPage'), 'SoundsPage');
+const StreaksPage = lazyRouteComponent(() => import('./streaks/StreaksPage'), 'StreaksPage');
+const VotesPage = lazyRouteComponent(() => import('./plan/VotesPage'), 'VotesPage');
+
+/** A page that takes something from its address; the files it needs load before it opens. */
+const page = (needs: { preload?: () => Promise<void> | undefined }[], component: () => ReactNode) =>
+  Object.assign(component, {
+    preload: async () => void (await Promise.all(needs.map((part) => part.preload?.()))),
+  }) as RouteComponent;
 
 const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   component: Outlet,
@@ -110,10 +126,8 @@ const server = createRoute({
   path: '/servers/$serverId',
   loader: ({ context, params }) => context.queries.ensureQueryData(serverQueries(params.serverId).details),
   pendingComponent: () => (
-    <div className="mx-auto max-w-7xl space-y-6 p-4 md:p-10">
-      <Skeleton className="h-12 w-80 max-w-full" />
-      <Skeleton className="h-28" />
-      <Skeleton className="h-56" />
+    <div className="mx-auto max-w-7xl p-4 md:p-10">
+      <PageComing />
     </div>
   ),
   errorComponent: ServerFailed,
@@ -148,22 +162,22 @@ const newEvent = createRoute({
     from: Number(search.from) >= 0 && Number(search.from) < 1440 ? Math.floor(Number(search.from)) : undefined,
     groupId: typeof search.groupId === 'string' ? search.groupId : undefined,
   }),
-  component: () => <NewEventPage start={newEvent.useSearch()} />,
+  component: page([NewEventPage], () => <NewEventPage start={newEvent.useSearch()} />),
 });
 const event = createRoute({
   getParentRoute: () => server,
   path: 'events/$eventId',
   validateSearch: (search: Record<string, unknown>): { date?: string } => ({ date: date(search.date) }),
-  component: () => {
+  component: page([EventPage], () => {
     const { eventId } = event.useParams();
     return <EventPage key={eventId} eventId={eventId} date={event.useSearch().date} />;
-  },
+  }),
 });
 const votes = createRoute({
   getParentRoute: () => server,
   path: 'votes',
   validateSearch: (search: Record<string, unknown>): { start?: number } => ({ start: search.start ? 1 : undefined }),
-  component: () => <VotesPage start={votes.useSearch().start === 1} />,
+  component: page([VotesPage], () => <VotesPage start={votes.useSearch().start === 1} />),
 });
 const groups = createRoute({
   getParentRoute: () => server,
@@ -172,18 +186,18 @@ const groups = createRoute({
     view: groupViews.find((view) => view === search.view),
     new: search.new ? 1 : undefined,
   }),
-  component: () => {
+  component: page([GroupsPage], () => {
     const { view, new: starting } = groups.useSearch();
     return <GroupsPage view={view} starting={starting === 1} />;
-  },
+  }),
 });
 const group = createRoute({
   getParentRoute: () => server,
   path: 'groups/$groupId/{-$tab}',
-  component: () => {
+  component: page([GroupPage], () => {
     const { groupId, tab } = group.useParams();
     return <GroupPage key={groupId} groupId={groupId} tab={tab} />;
-  },
+  }),
 });
 const settings = createRoute({ getParentRoute: () => server, path: 'settings', component: SettingsPage });
 const sounds = createRoute({ getParentRoute: () => server, path: 'settings/sounds', component: SoundsPage });
@@ -191,27 +205,27 @@ const members = createRoute({ getParentRoute: () => server, path: 'settings/memb
 const member = createRoute({
   getParentRoute: () => server,
   path: 'settings/members/$memberId',
-  component: () => {
+  component: page([MemberPage], () => {
     const { memberId } = member.useParams();
     return <MemberPage key={memberId} memberId={memberId} />;
-  },
+  }),
 });
 const activity = createRoute({
   getParentRoute: () => server,
   path: 'activity/{-$tab}',
-  component: () => <ActivityPage tab={activity.useParams().tab} />,
+  component: page([ActivityPage], () => <ActivityPage tab={activity.useParams().tab} />),
 });
 const membership = createRoute({
   getParentRoute: () => server,
   path: 'membership/{-$tab}',
-  component: () => <MembershipPage tab={membership.useParams().tab} />,
+  component: page([MembershipPage], () => <MembershipPage tab={membership.useParams().tab} />),
 });
 const roles = createRoute({
   getParentRoute: () => server,
   path: 'roles/{-$tab}',
   // Links from a member open their rights at once.
   validateSearch: (search: Record<string, unknown>): { member?: string } => ({ member: memberId(search.member) }),
-  component: () => <RolesPage tab={roles.useParams().tab} member={roles.useSearch().member} />,
+  component: page([RolesPage], () => <RolesPage tab={roles.useParams().tab} member={roles.useSearch().member} />),
 });
 const accountLinks = createRoute({
   getParentRoute: () => server,
@@ -221,27 +235,27 @@ const accountLinks = createRoute({
     primary: memberId(search.primary),
     alternate: memberId(search.alternate),
   }),
-  component: () => <LinksPage {...accountLinks.useSearch()} />,
+  component: page([LinksPage], () => <LinksPage {...accountLinks.useSearch()} />),
 });
 const logs = createRoute({ getParentRoute: () => server, path: 'logs', component: LogsPage });
 const developer = createRoute({
   getParentRoute: () => server,
   path: 'developer/{-$tab}',
-  component: () => <DeveloperPage tab={developer.useParams().tab} />,
+  component: page([DeveloperPage], () => <DeveloperPage tab={developer.useParams().tab} />),
 });
 const person = createRoute({
   getParentRoute: () => server,
   path: 'people/$memberId',
-  component: () => {
+  component: page([ProfilePage, MembersPage], (): ReactNode => {
     const { memberId } = person.useParams();
     // A name after /people is a tab of the page about everyone.
     return /^\d+$/.test(memberId) ? <ProfilePage key={memberId} memberId={memberId} /> : <MembersPage tab={memberId} />;
-  },
+  }),
 });
 const everyone = createRoute({
   getParentRoute: () => server,
   path: 'people',
-  component: () => <MembersPage tab={undefined} />,
+  component: page([MembersPage], () => <MembersPage tab={undefined} />),
 });
 const leaderboard = createRoute({
   getParentRoute: () => server,
@@ -250,12 +264,12 @@ const leaderboard = createRoute({
     board: Object.hasOwn(boards, String(search.board)) ? (search.board as Board) : undefined,
     period: search.period === 'all' ? 'all' : undefined,
   }),
-  component: () => <LeaderboardPage {...leaderboard.useSearch()} />,
+  component: page([LeaderboardPage], () => <LeaderboardPage {...leaderboard.useSearch()} />),
 });
 const me = createRoute({
   getParentRoute: () => server,
   path: 'me/{-$tab}',
-  component: () => <MyProfilePage tab={me.useParams().tab} />,
+  component: page([MyProfilePage], () => <MyProfilePage tab={me.useParams().tab} />),
 });
 const approveAccount = createRoute({
   getParentRoute: () => server,
@@ -263,14 +277,14 @@ const approveAccount = createRoute({
   validateSearch: (search: Record<string, unknown>): { t?: string } => ({
     t: search.t === undefined ? undefined : String(search.t),
   }),
-  component: () => (
+  component: page([ApproveAccountPage], () => (
     <ApproveAccountPage requestId={approveAccount.useParams().requestId} token={approveAccount.useSearch().t ?? ''} />
-  ),
+  )),
 });
 const help = createRoute({
   getParentRoute: () => server,
   path: 'help/{-$tab}',
-  component: () => <HelpPage tab={help.useParams().tab} />,
+  component: page([HelpPage], () => <HelpPage tab={help.useParams().tab} />),
 });
 const myGames = createRoute({
   getParentRoute: () => server,
@@ -278,18 +292,20 @@ const myGames = createRoute({
   validateSearch: (search: Record<string, unknown>): { steam?: SteamOutcome } => ({
     steam: Object.hasOwn(steamOutcomes, String(search.steam)) ? (search.steam as SteamOutcome) : undefined,
   }),
-  component: () => <MyGamesPage tab={myGames.useParams().tab} steam={myGames.useSearch().steam} />,
+  component: page([MyGamesPage], () => <MyGamesPage tab={myGames.useParams().tab} steam={myGames.useSearch().steam} />),
 });
 const inventory = createRoute({
   getParentRoute: () => server,
   path: 'inventory/{-$tab}',
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
-  component: () => <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />,
+  component: page([InventoryPage], () => (
+    <InventoryPage tab={inventory.useParams().tab} choice={inventory.useSearch()} />
+  )),
 });
 const calendar = createRoute({
   getParentRoute: () => server,
   path: 'calendar/{-$tab}',
-  component: () => <CalendarPage tab={calendar.useParams().tab} />,
+  component: page([CalendarPage], () => <CalendarPage tab={calendar.useParams().tab} />),
 });
 const streaks = createRoute({
   getParentRoute: () => server,
@@ -299,23 +315,23 @@ const streaks = createRoute({
 const places = createRoute({
   getParentRoute: () => server,
   path: 'places/{-$place}',
-  component: () => <PlacesPage open={places.useParams().place} />,
+  component: page([PlacesPage], () => <PlacesPage open={places.useParams().place} />),
 });
 const parcels = createRoute({
   getParentRoute: () => server,
   path: 'parcels/{-$tab}',
-  component: () => <ParcelsPage tab={parcels.useParams().tab} />,
+  component: page([ParcelsPage], () => <ParcelsPage tab={parcels.useParams().tab} />),
 });
 const clips = createRoute({
   getParentRoute: () => server,
   path: 'clips/{-$tab}',
   validateSearch: (search: Record<string, unknown>): ClipChoice => readClipChoice(search),
-  component: () => <ClipsPage tab={clips.useParams().tab} choice={clips.useSearch()} />,
+  component: page([ClipsPage], () => <ClipsPage tab={clips.useParams().tab} choice={clips.useSearch()} />),
 });
 const coins = createRoute({
   getParentRoute: () => server,
   path: 'coins/{-$tab}',
-  component: () => <CoinsPage tab={coins.useParams().tab} />,
+  component: page([CoinsPage], () => <CoinsPage tab={coins.useParams().tab} />),
 });
 const soundpad = createRoute({ getParentRoute: () => server, path: 'soundpad', component: SoundpadPage });
 const esports = createRoute({
@@ -324,11 +340,11 @@ const esports = createRoute({
   validateSearch: (search: Record<string, unknown>): { team?: number } => ({
     team: Number.isSafeInteger(Number(search.team)) && Number(search.team) > 0 ? Number(search.team) : undefined,
   }),
-  component: () => {
+  component: page([EsportsPage], () => {
     const { game, tab } = esports.useParams();
     const chosen = esportsGames.find((item): item is EsportsGame => item === game) ?? 'cs2';
     return <EsportsPage game={chosen} tab={tab} team={esports.useSearch().team} />;
-  },
+  }),
 });
 const games = createRoute({
   getParentRoute: () => server,
@@ -336,24 +352,24 @@ const games = createRoute({
   validateSearch: (search: Record<string, unknown>): { map?: string } => ({
     map: typeof search.map === 'string' && /^[a-z0-9]{1,40}$/.test(search.map) ? search.map : undefined,
   }),
-  component: () => {
+  component: page([GamesPage], () => {
     const { game, tab } = games.useParams();
     return <GamesPage game={game} tab={tab} map={games.useSearch().map} />;
-  },
+  }),
 });
 const news = createRoute({
   getParentRoute: () => server,
   path: 'news/{-$tab}',
-  component: () => <NewsPage tab={news.useParams().tab} />,
+  component: page([NewsPage], () => <NewsPage tab={news.useParams().tab} />),
 });
 const theirInventory = createRoute({
   getParentRoute: () => server,
   path: 'people/$memberId/inventory/{-$tab}',
   validateSearch: (search: Record<string, unknown>): ItemChoice => readChoice(search),
-  component: () => {
+  component: page([InventoryPage], () => {
     const { memberId, tab } = theirInventory.useParams();
     return <InventoryPage key={memberId} memberId={memberId} tab={tab} choice={theirInventory.useSearch()} />;
-  },
+  }),
 });
 const availability = createRoute({
   getParentRoute: () => server,
@@ -361,7 +377,7 @@ const availability = createRoute({
   validateSearch: (search: Record<string, unknown>): { view?: 'everyone' } => ({
     view: search.view === 'everyone' ? 'everyone' : undefined,
   }),
-  component: () => <AvailabilityPage view={availability.useSearch().view} />,
+  component: page([AvailabilityPage], () => <AvailabilityPage view={availability.useSearch().view} />),
 });
 
 function Alone(message: ComponentProps<typeof Message>) {
@@ -461,6 +477,10 @@ export const createAppRouter = (queries: QueryClient) =>
     defaultPreload: 'intent',
     // TanStack Query decides what is fresh.
     defaultPreloadStaleTime: 0,
+    // A page whose file is still on its way: its scene, where the page will stand.
+    defaultPendingComponent: PageComing,
+    defaultPendingMs: 200,
+    defaultPendingMinMs: 0,
     scrollRestoration: true,
   });
 

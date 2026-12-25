@@ -8,7 +8,7 @@ import { Empty, Loaded } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { BetSheet } from './BetSheet';
 import { Bracket } from './Bracket';
-import type { EsportsGame } from './EsportsPage';
+import type { EsportsGame } from './games';
 import { Failure, TeamLogo } from './parts';
 
 const titleOf = ({ name, season }: TournamentStages) => [name, season].filter(Boolean).join(' ');

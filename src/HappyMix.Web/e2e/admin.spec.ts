@@ -130,6 +130,10 @@ test('both clean-up lists are the same height', async ({ page, isMobile }) => {
   const card = (name: string) =>
     page.getByRole('heading', { name, exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded-card")][1]');
   await expect(card('Quiet channels')).toBeVisible();
+  // The page slides in when it opens.
+  await page
+    .locator('.page-enter')
+    .evaluate((element) => Promise.all(element.getAnimations().map((one) => one.finished)));
   const [members, channels] = await Promise.all([
     card('Inactive members').boundingBox(),
     card('Quiet channels').boundingBox(),

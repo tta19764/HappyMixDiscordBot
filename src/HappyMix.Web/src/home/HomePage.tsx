@@ -2,10 +2,11 @@ import { type UseQueryResult, useQueries, useQuery } from '@tanstack/react-query
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
-import { Button, Card, LinkButton, Skeleton } from '@/components/ui';
+import { Button, Card, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
+import { Coming } from '@/shell/Scene';
 import { useServer } from '@/shell/ServerContext';
 import { arrange } from './arrange';
 import { listNeeds } from './needs';
@@ -45,7 +46,7 @@ export function HomePage() {
         }}
       />
       {isPending ? (
-        <Skeleton className="h-58" />
+        <Coming skeleton="h-58" />
       ) : (
         <div className="space-y-8 md:space-y-9">
           {arrange(shown, (item) => item.block.area).map((row) =>
@@ -120,7 +121,7 @@ function BlockFrame({
   return (
     <section aria-label={title} aria-busy="true">
       {key !== 'yours' && <h2 className="mb-3 text-heading font-semibold">{title}</h2>}
-      <Skeleton className={block.height} />
+      <Coming skeleton={block.height} />
     </section>
   );
 }

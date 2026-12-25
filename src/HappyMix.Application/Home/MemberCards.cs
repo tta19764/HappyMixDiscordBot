@@ -152,16 +152,17 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         // Asked only when it can show: each question goes to Discord.
         string? banner = mine || choices.DiscordBanner ? await discord.BannerAsync(userId, cancellationToken) : null;
         var settings = mine ? await looks.GetSettingsAsync(guildId, cancellationToken) : null;
+        string? scene = await SceneAsync(guildId, choices.Scene, cancellationToken);
         var card = new MemberCard(userId, member.Administrator, (await sender.Send(new GetMembershipQuery(guildId), cancellationToken)).Value.Tier(userId),
             choices.About, choices.Color, choices.Color2, choices.Full, choices.Place, await pictures.StampAsync(guildId, userId, cancellationToken),
-            choices.DiscordBanner ? banner : null, await SceneAsync(guildId, choices.Scene, cancellationToken),
+            choices.DiscordBanner ? banner : null, scene,
             Shows("roles") ? (await sender.Send(new GetRoleBadgesQuery(guildId), cancellationToken)).Value.GetValueOrDefault(userId) ?? [] : [],
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],
             Shows("free") ? await FreeAsync(guildId, userId, defaultZone, cancellationToken) : null,
             game is null ? null : new MemberCardGame(game.Game, game.Started),
             Shows("voice") ? await VoiceAsync(guildId, userId, viewerId, cancellationToken) : null,
             Shows("groups") ? await GroupsAsync(guildId, userId, viewerId, cancellationToken) : [],
-            dota, cs2, lol, mine ? choices : null,
+            dota, cs2, lol, mine ? choices with { Scene = scene } : null,
             settings is null ? null : new MemberCardRules(settings.MovingPictures, settings.PictureMegabytes, banner));
         return Result.Success<MemberCard?>(card);
     }

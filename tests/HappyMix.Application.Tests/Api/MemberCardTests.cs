@@ -71,6 +71,10 @@ public sealed class MemberCardTests
         // Gone from profiles together with the background.
         await fixture.Services.GetRequiredService<IServerBackgroundStore>().RemoveAsync(Server, own.Id);
         Assert.Null((await CardAsync(viewer, Organizer)).Scene);
+        // Their own choices lose it too: the site shows them as they are, and saving refuses a background that is gone.
+        var mine = (await CardAsync(owner, Organizer)).Mine!;
+        Assert.Null(mine.Scene);
+        Assert.Equal(HttpStatusCode.OK, (await owner.PutAsJsonAsync(Base + "card", new MemberCardInput([], "Hello", null, Scene: mine.Scene), ApiJson.Options)).StatusCode);
     }
 
     [Fact]

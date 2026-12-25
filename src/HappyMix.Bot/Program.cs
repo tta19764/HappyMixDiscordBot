@@ -25,6 +25,13 @@ if (enabled)
             .SetApplicationName("HappyMix.Dashboard")
             .PersistKeysToFileSystem(new DirectoryInfo(keyDirectory));
 
+    // Answers are mostly repeated names of fields: a tenth of the size when compressed. The cookie isn't sent by other sites'
+    // pages (SameSite), so nobody can guess what is in an answer from its size.
+    builder.Services.AddResponseCompression(options =>
+    {
+        options.EnableForHttps = true;
+        options.MimeTypes = [.. Microsoft.AspNetCore.ResponseCompression.ResponseCompressionDefaults.MimeTypes, "application/problem+json", "image/svg+xml"];
+    });
     builder.Services.AddControllers().AddHappyMixApi();
     builder.Services.AddSingleton<IApiHost, DashboardApiHost>();
     builder.Services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IDashboardDiscord, DashboardDiscord>();
@@ -86,6 +93,8 @@ await using var app = builder.Build();
 if (enabled)
 {
     app.UseForwardedHeaders();
+    app.UseSiteFiles(app.Environment.ContentRootPath);
+    app.UseResponseCompression();
     app.UseRequestLocalization(new RequestLocalizationOptions()
         .SetDefaultCulture("en")
         .AddSupportedCultures("en", "uk", "ru")
@@ -100,7 +109,6 @@ if (enabled)
                 context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         }
     });
-    app.UseSiteFiles(app.Environment.ContentRootPath);
     app.UseHappyMixApiErrors();
     app.UseRouting();
     app.UseAuthentication();

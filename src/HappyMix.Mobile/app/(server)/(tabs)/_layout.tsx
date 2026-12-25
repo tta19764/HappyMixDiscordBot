@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Tabs } from 'expo-router';
 import { Text } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@/components/icons';
 import { listNeeds } from '@/home/listNeeds';
@@ -15,6 +16,7 @@ export default function TabsLayout() {
   const t = useText();
   const colors = useColors();
   const insets = useSafeAreaInsets();
+  const still = useReducedMotion();
   const { queries } = useServer();
   const { data: needs } = useQuery(queries.needs);
   const { areas, pages, ready } = useBar();
@@ -40,6 +42,8 @@ export default function TabsLayout() {
       screenLayout={caught}
       screenOptions={{
         headerShown: false,
+        // The next page comes from the side its button is on.
+        animation: still ? 'none' : 'shift',
         tabBarActiveTintColor: colors.mint,
         tabBarInactiveTintColor: colors.subtle,
         tabBarStyle: {

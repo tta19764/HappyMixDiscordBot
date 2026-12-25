@@ -58,6 +58,10 @@ internal sealed class ApiFixture : IAsyncDisposable
         var fixture = new ApiFixture();
         Directory.CreateDirectory(Path.Combine(fixture.folder, "spa"));
         await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "index.html"), "<!doctype html><html lang=\"en\"><body>the site</body></html>");
+        Directory.CreateDirectory(Path.Combine(fixture.folder, "spa", "assets"));
+        foreach (string ending in new[] { "", ".br", ".gz" })
+            await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "assets", "page.js" + ending), "file" + ending);
+        await File.WriteAllTextAsync(Path.Combine(fixture.folder, "spa", "assets", "font.woff2"), "font");
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Testing", ContentRootPath = fixture.folder });
         builder.WebHost.UseTestServer();
         builder.Logging.ClearProviders();
@@ -91,6 +95,7 @@ internal sealed class ApiFixture : IAsyncDisposable
             options.AnswerApiCallsWithStatusCodes();
         }).AddPhoneSignIns();
         var app = fixture.app = builder.Build();
+        app.UseSiteFiles(fixture.folder);
         app.UseHappyMixApiErrors();
         app.UseRouting();
         app.UseAuthentication();
@@ -123,6 +128,8 @@ internal sealed class ApiFixture : IAsyncDisposable
     {
         clients.ForEach(client => client.Dispose());
         await app.DisposeAsync();
+        // Connections stay open for the next question; Windows deletes no file that is open.
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
         // Only this fixture's own temporary folder.
         if (Directory.Exists(folder))
             Directory.Delete(folder, recursive: true);

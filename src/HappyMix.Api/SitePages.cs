@@ -4,7 +4,10 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Primitives;
+using Microsoft.Net.Http.Headers;
 
 namespace HappyMix.Api;
 
@@ -20,13 +23,45 @@ public static partial class SitePages
         string assets = System.IO.Path.Combine(contentRoot, Folder, "assets");
         if (!Directory.Exists(assets))
             return;
+        var types = new FileExtensionContentTypeProvider();
+        // The build leaves a compressed copy next to each script and style (scripts/compress.mjs): a quarter of the size.
+        app.Use((http, next) =>
+        {
+            if (http.Request.Path.StartsWithSegments(Path + "/assets", out var file) && file.Value is { } name && !name.Contains("..", StringComparison.Ordinal)
+                && (HttpMethods.IsGet(http.Request.Method) || HttpMethods.IsHead(http.Request.Method)))
+                foreach (var (encoding, ending) in Copies)
+                    if (Takes(http.Request.Headers.AcceptEncoding, encoding) && File.Exists(assets + name + ending))
+                    {
+                        http.Request.Path += ending;
+                        break;
+                    }
+            return next(http);
+        });
         app.UseStaticFiles(new StaticFileOptions
         {
             FileProvider = new PhysicalFileProvider(assets),
             RequestPath = Path + "/assets",
-            OnPrepareResponse = context => context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
+            ServeUnknownFileTypes = true,
+            OnPrepareResponse = context =>
+            {
+                var headers = context.Context.Response.Headers;
+                headers.CacheControl = "public, max-age=31536000, immutable";
+                foreach (var (encoding, ending) in Copies)
+                    if (context.File.Name.EndsWith(ending, StringComparison.Ordinal))
+                    {
+                        headers.ContentEncoding = encoding;
+                        headers.Vary = "Accept-Encoding";
+                        if (types.TryGetContentType(context.File.Name[..^ending.Length], out string? type))
+                            headers.ContentType = type;
+                    }
+            }
         });
     }
+
+    private static readonly (string Encoding, string Ending)[] Copies = [("br", ".br"), ("gzip", ".gz")];
+
+    private static bool Takes(StringValues accepted, string encoding) =>
+        StringWithQualityHeaderValue.TryParseList(accepted, out var list) && list.Any(item => item.Value.Equals(encoding, StringComparison.OrdinalIgnoreCase) && item.Quality != 0);
 
     /// <summary>
     /// Leads the addresses of the pages before <c>/app</c> to the pages that replaced them, so links in Discord, notices and

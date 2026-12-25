@@ -27,6 +27,7 @@ import Soundpad from '../app/(server)/soundpad';
 import Streaks from '../app/(server)/streaks';
 import Votes from '../app/(server)/votes';
 import { useBar } from './bar';
+import { PageKey } from './Scene';
 import { InBar, Screen } from './ui';
 
 /** The screens that can be in the bar, by the end of their address on the site. */
@@ -68,7 +69,9 @@ export function PlaceInBar({ place }: { place: number }) {
   if (!ready || !Page) return <Screen>{null}</Screen>;
   return (
     <InBar value={true}>
-      <Page key={key} />
+      <PageKey value={key}>
+        <Page key={key} />
+      </PageKey>
     </InBar>
   );
 }

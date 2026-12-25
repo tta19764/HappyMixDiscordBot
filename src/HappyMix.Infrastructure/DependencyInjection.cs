@@ -175,7 +175,8 @@ public static class DependencyInjection
             {
                 DataSource = path,
                 Mode = SqliteOpenMode.ReadWriteCreate,
-                Pooling = false,
+                // A page asks dozens of questions, and opening the file for each took most of the time.
+                Pooling = true,
                 DefaultTimeout = 30
             };
             options.UseSqlite(connection.ToString());

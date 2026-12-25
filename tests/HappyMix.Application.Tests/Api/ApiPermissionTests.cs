@@ -393,6 +393,26 @@ public sealed class ApiPermissionTests
         Assert.Contains("/login?ReturnUrl=%2Fvotes%2F100", Location(await signedOut.GetAsync("/votes/100")), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("page.js", "gzip, deflate, br", "br", "file.br", "text/javascript")]
+    [InlineData("page.js", "gzip", "gzip", "file.gz", "text/javascript")]
+    [InlineData("page.js", "br;q=0, gzip", "gzip", "file.gz", "text/javascript")]
+    [InlineData("page.js", null, null, "file", "text/javascript")]
+    [InlineData("font.woff2", "br", null, "font", "font/woff2")]
+    public async Task ScriptsAreSentCompressed(string file, string? accepts, string? encoding, string body, string type)
+    {
+        await using var fixture = await ApiFixture.CreateAsync();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/app/assets/" + file);
+        if (accepts is not null)
+            request.Headers.Add("Accept-Encoding", accepts);
+        var answer = await (await fixture.SignInAsync(null)).SendAsync(request);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal(encoding, answer.Content.Headers.ContentEncoding.SingleOrDefault());
+        Assert.Equal(type, answer.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(body, await answer.Content.ReadAsStringAsync());
+        Assert.True(answer.Headers.CacheControl?.MaxAge > TimeSpan.FromDays(300));
+    }
+
     [Fact]
     public void ThePageGetsTheLanguageAndTheme()
     {
