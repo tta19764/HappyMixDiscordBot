@@ -12,6 +12,7 @@ import { Mastery } from '../../src/features/Mastery';
 import { MetaPosting } from '../../src/features/MetaPosting';
 import { Phasmophobia } from '../../src/features/Phasmophobia';
 import { ServerStats } from '../../src/features/ServerStats';
+import { PhasmoTabs } from '../../src/features/Signs';
 import { GamePicture } from '../../src/pictures';
 import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
@@ -91,16 +92,23 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
     <>
       <Txt size="title">{game.name}</Txt>
       <Txt tone="muted">{t(game.lead)}</Txt>
-      <Segments
-        value={open ?? ''}
-        onChange={(key) => {
-          // From one map its own tab leads back to all of them.
-          if (game.key === 'phasmophobia' && wanted)
-            router.replace({ pathname: '/games', params: { game: game.key, ...(key && { tab: key }) } });
-          else setTab(key || undefined);
-        }}
-        options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
-      />
+      {game.key === 'phasmophobia' ? (
+        <PhasmoTabs
+          tabs={tabs}
+          open={open}
+          onChange={(key) => {
+            // From one map its own tab leads back to all of them.
+            if (wanted) router.replace({ pathname: '/games', params: { game: game.key, ...(key && { tab: key }) } });
+            else setTab(key);
+          }}
+        />
+      ) : (
+        <Segments
+          value={open ?? ''}
+          onChange={(key) => setTab(key || undefined)}
+          options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
+        />
+      )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia
           tab={open}

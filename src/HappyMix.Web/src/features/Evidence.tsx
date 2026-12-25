@@ -1,7 +1,7 @@
-import { Icon } from '@/components/Icon';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { evidenceLook } from './names';
+import { Sign } from './Signs';
 
 /** One evidence: its icon in its own color and its name. */
 export function Evidence({
@@ -18,7 +18,7 @@ export function Evidence({
   const { label, icon, color } = evidenceLook(id);
   return (
     <span className={cn('flex min-w-0 items-center gap-2 text-small', className)}>
-      <Icon name={icon} className={cn('size-4.5', color)} />
+      <Sign icon={icon} color={color} className="size-6" />
       <span className="truncate">{t(label)}</span>
       {note && <span className="shrink-0 text-caption text-text-subtle">({note})</span>}
     </span>

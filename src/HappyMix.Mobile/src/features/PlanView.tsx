@@ -3,10 +3,13 @@ import { ScrollView, View } from 'react-native';
 import Svg, { G, Path, Rect, Text } from 'react-native-svg';
 import type { MapLayout, PlanFloor } from '@/api/generated';
 import { type Shape, shapes } from '@/components/icons';
+import { furnish } from '@/features/furniture';
 import { draw, fontSize, type MarkKind, markKinds, marksOf, place } from '@/features/plan';
+import { kindOf } from '@/features/rooms';
 import { useText } from '../server';
 import { named, useColors } from '../theme';
 import { IconButton } from '../ui';
+import { useKindColor } from './Signs';
 
 /** The least and the most a cell of the plan is wide before it is zoomed. */
 const least = 11;
@@ -19,7 +22,7 @@ export function useMarkColor() {
   return (kind: MarkKind) => named(colors, markKinds[kind].color.replace('c-', '')) ?? colors.muted;
 }
 
-/** One floor to press rooms on and to zoom; fingers move it. Names show where they fit. */
+/** One floor from above to press rooms on and to zoom; fingers move it. Names show where they fit. */
 export function PlanView({
   floor,
   layout,
@@ -34,7 +37,7 @@ export function PlanView({
   layout: MapLayout;
   label: string;
   shown: MarkKind[];
-  /** Darkens the rooms the ghost never picks. */
+  /** Empties the rooms the ghost never picks and takes their color. */
   shade: boolean;
   chosen: string | undefined;
   choose: (room: string | undefined) => void;
@@ -44,6 +47,7 @@ export function PlanView({
   const t = useText();
   const colors = useColors();
   const color = useMarkColor();
+  const kindColor = useKindColor();
   const across = useRef<ComponentRef<typeof ScrollView>>(null);
   const down = useRef<ComponentRef<typeof ScrollView>>(null);
   const [width, setWidth] = useState(0);
@@ -133,22 +137,32 @@ export function PlanView({
                 viewBox={`${view.x * unit} ${view.y * unit} ${size.width} ${size.height}`}
               >
                 <G scale={unit}>
-                  {rooms.map((room) => (
-                    <Path
-                      key={room.name}
-                      d={room.path}
-                      {...line}
-                      opacity={room.open ? 1 : 0.25}
-                      fill={
-                        chosen === room.name
-                          ? colors.surface2
-                          : shade && layout.noGhost.includes(room.name)
-                            ? colors.borderStrong
-                            : colors.surface
-                      }
-                      onPress={room.open ? () => choose(room.name === chosen ? undefined : room.name) : undefined}
-                    />
-                  ))}
+                  {rooms.map((room) => {
+                    const empty = shade && layout.noGhost.includes(room.name);
+                    const ink = kindColor(kindOf(room.name));
+                    return (
+                      <G key={room.name}>
+                        <Path
+                          d={room.path}
+                          {...line}
+                          opacity={room.open ? 1 : 0.25}
+                          fill={empty ? colors.borderStrong : ink}
+                          fillOpacity={empty ? 1 : chosen === room.name ? 0.32 : 0.22}
+                          onPress={room.open ? () => choose(room.name === chosen ? undefined : room.name) : undefined}
+                        />
+                        {room.open && !empty && (
+                          <Path
+                            d={furnish(room.name, room.inside)}
+                            fill="none"
+                            stroke={ink}
+                            strokeOpacity={0.6}
+                            strokeWidth={1 / unit}
+                            pointerEvents="none"
+                          />
+                        )}
+                      </G>
+                    );
+                  })}
                   <Path d={stairs} {...line} fill="none" />
                   {outline && (
                     <Path
@@ -167,28 +181,35 @@ export function PlanView({
                       const { lines, marks } = place(room, marksOf(layout, room.name, shown), unit);
                       return (
                         <G key={room.name}>
-                          {lines.map((part) => (
-                            <Text
-                              key={part.y}
-                              x={part.x}
-                              y={part.y}
-                              textAnchor="middle"
-                              fontFamily="sans-serif"
-                              fontSize={fontSize}
-                              fill={colors.text}
-                            >
-                              {part.text}
-                            </Text>
-                          ))}
+                          {/* First its edge, which keeps the name readable over the furniture. */}
+                          {[colors.bg, undefined].map((edge) =>
+                            lines.map((part) => (
+                              <Text
+                                key={`${part.y} ${edge}`}
+                                x={part.x}
+                                y={part.y}
+                                textAnchor="middle"
+                                fontFamily="sans-serif"
+                                fontSize={fontSize}
+                                fill={edge ?? colors.text}
+                                stroke={edge}
+                                strokeOpacity={0.8}
+                                strokeWidth={edge && 4}
+                                strokeLinejoin="round"
+                              >
+                                {part.text}
+                              </Text>
+                            )),
+                          )}
                           {marks.map((mark) => (
                             <G key={mark.kind} x={mark.x} y={mark.y}>
                               <Rect
                                 width={mark.width}
                                 height={mark.size}
                                 rx={3}
-                                fill={colors.bg}
-                                stroke={color(mark.kind)}
-                                strokeWidth={1.25}
+                                fill={color(mark.kind)}
+                                stroke={colors.bg}
+                                strokeWidth={1}
                               />
                               <G x={mark.size * 0.14} y={mark.size * 0.14} scale={(mark.size * 0.72) / 24}>
                                 {(shapes[markKinds[mark.kind].icon as keyof typeof shapes] as Shape[]).map((shape) => {
@@ -198,8 +219,8 @@ export function PlanView({
                                       key={path}
                                       d={path}
                                       fill="none"
-                                      stroke={color(mark.kind)}
-                                      strokeWidth={2.25}
+                                      stroke={colors.bg}
+                                      strokeWidth={2.5}
                                       strokeLinecap="square"
                                     />
                                   );
@@ -212,8 +233,8 @@ export function PlanView({
                                   textAnchor="middle"
                                   fontFamily="sans-serif"
                                   fontSize={mark.size * 0.62}
-                                  fontWeight="600"
-                                  fill={color(mark.kind)}
+                                  fontWeight="700"
+                                  fill={colors.bg}
                                 >
                                   {mark.count}
                                 </Text>

@@ -1,6 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Fold } from '@/admin/parts';
 import type { Ghost, GhostEntry, GhostFact } from '@/api/generated';
+import { Icon } from '@/components/Icon';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -121,13 +122,19 @@ export function GhostCard({
         ))}
       </ul>
       <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-border pt-2 text-small">
-        <div>
-          <dt className="text-caption text-text-subtle">{t('Ph_Hunts')}</dt>
-          <dd className="font-medium">{ghost.huntThreshold.value}</dd>
+        <div className="flex gap-2">
+          <Icon name="ghost" className="size-4.5 text-text-subtle" />
+          <div className="min-w-0">
+            <dt className="text-caption text-text-subtle">{t('Ph_Hunts')}</dt>
+            <dd className="font-medium">{ghost.huntThreshold.value}</dd>
+          </div>
         </div>
-        <div>
-          <dt className="text-caption text-text-subtle">{t('Ph_Speed')}</dt>
-          <dd className="font-medium">{ghost.speed.base}</dd>
+        <div className="flex gap-2">
+          <Icon name="activity" className="size-4.5 text-text-subtle" />
+          <div className="min-w-0">
+            <dt className="text-caption text-text-subtle">{t('Ph_Speed')}</dt>
+            <dd className="font-medium">{ghost.speed.base}</dd>
+          </div>
         </div>
       </dl>
     </Card>

@@ -70,6 +70,17 @@ describe('colour schemes', () => {
         )
         .map((value) => Math.round(value).toString(16).padStart(2, '0'))
         .join('')}`;
+    // The signs and plans of Phasmophobia: an icon on 18% of its color, one cut out of its color, and the name of a
+    // room on up to 32% of the room's color.
+    const poorSigns = ['sky', 'pink', 'amber', 'coral', 'mint', 'violet', 'slate'].filter((name) => {
+      const color = own[`c-${name}`] ?? '';
+      return !(
+        contrast(color, blend(color, own.surface ?? '', 0.18)) >= 3 &&
+        contrast(own.bg ?? '', color) >= 4.5 &&
+        contrast(own.text ?? '', blend(color, own.sunken ?? '', 0.32)) >= 4.5
+      );
+    });
+    expect(poorSigns).toEqual([]);
     const names = ['sky', 'pink', 'amber', 'coral', 'mint', 'violet'].map((name) => own[`c-${name}`] ?? '');
     const poorPlates = names.flatMap((plate) =>
       names
