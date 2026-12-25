@@ -3032,7 +3032,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Everyone on the server: who is free, what they play and when their birthday is. Open a card to see more.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Who leads by time in voice, messages, wins and more, for the week, the month or all time.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Who leads by time in voice, messages, wins and more, for the week or all time.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>You earn coins by being active. Spend them on roles, looks and sounds, and see where they went. A penalty can be appealed.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Call the bot to your voice channel and play sounds for coins. Listening here first is free.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>What others see about you, your activity and your settings. Change your mini profile and how it looks.</value></data>
@@ -4098,4 +4098,30 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} days in a row</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} days in a row</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Safe lane</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Mid lane</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Off lane</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Jungle</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Roaming</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Top</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Mid</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Bot</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Support</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Mini profile</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Profile page</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Drag the picture right on the preview. To zoom, scroll over it or pinch it. The arrow keys, + and - work too.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Drag the picture right on the preview.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Drag the picture at the top</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Drag the picture behind the words</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Place it for me</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Same as the mini profile</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>Behind the words</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Another part of it</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>The same, blurred</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>One picture all over</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Nothing</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Zoom behind the words</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Height of the bright top</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Cover behind the words</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>How it fills the card</value></data>
 </root>

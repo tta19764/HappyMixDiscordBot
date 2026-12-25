@@ -48,7 +48,7 @@ function Games() {
   return (
     <>
       <PageHead title={t('Features_Title')} lead={t('Gf_Lead')} />
-      <ul className="page-in grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+      <ul className="page-in grid grid-cols-1 gap-4 sm:auto-rows-fr sm:grid-cols-2 2xl:grid-cols-4">
         {featureGames.map((game) => (
           <li key={game.key} className="flex min-w-0">
             <Card className="flex w-full min-w-0 flex-col overflow-hidden">

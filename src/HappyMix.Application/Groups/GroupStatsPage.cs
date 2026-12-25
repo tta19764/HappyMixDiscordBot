@@ -222,7 +222,7 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
         return new GroupStatsCard(card.UserId, label, StatCardState.Ready, null, new HomeCs2(cs2.Level, cs2.Elo, cs2.WinRate, cs2.Recent), null, null, true, cs2.Matches, cs2.Wins, cs2.WinRate,
             cs2.Recent ?? "", cs2.CurrentStreak is > 0 and var wins ? wins : -(cs2.Recent ?? "").TakeWhile(result => result == 'L').Count(),
             Known((StatNumber.KillDeath, cs2.KillDeath), (StatNumber.DamagePerRound, cs2.Adr), (StatNumber.Headshots, cs2.Headshots)),
-            cs2.Maps.Take(TopPicks).Select(map => new StatPick(MapName(map.Name), null, map.Matches, map.WinRate)).ToArray(), together.Games, together.Wins, BestWith(pairs, card.UserId), 0, 0, 0,
+            cs2.Maps.Take(TopPicks).Select(map => new StatPick(Faceit.NameOf(map.Name), null, map.Matches, map.WinRate)).ToArray(), together.Games, together.Wins, BestWith(pairs, card.UserId), 0, 0, 0,
             cs2.Nickname.Length > 0 ? [new("FACEIT", "https://www.faceit.com/en/players/" + Uri.EscapeDataString(cs2.Nickname)), .. shooter] : shooter, cached?.ShownAt);
     }
 
@@ -254,7 +254,7 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
     {
         bool shooter = recap.Game == StatsGame.Cs2;
         var first = recap.Players[0];
-        string? map = shooter && (recap.Detail?.Map ?? first.Pick) is { } code ? MapName(code) : null;
+        string? map = shooter && (recap.Detail?.Map ?? first.Pick) is { } code ? Faceit.NameOf(code) : null;
         var score = (first.Score ?? "").Split('/', StringSplitOptions.TrimEntries).Select(part => int.TryParse(part, NumberStyles.None, CultureInfo.InvariantCulture, out int value) ? (int?)value : null).ToArray();
         int? ours = score.Length == 2 ? score[0] : null, theirs = score.Length == 2 ? score[1] : null;
         GroupMatchPlayer[] players;
@@ -294,10 +294,4 @@ internal sealed partial class GroupStatsPageHandler(ISender sender, IGameStatsSt
             whole is null ? null : lines.Where(line => line.Ours).Sum(line => line.Kills), whole is null ? null : lines.Where(line => !line.Ours).Sum(line => line.Kills), whole is not null, lines);
     }
 
-    /// <summary>de_dust2 as Dust2.</summary>
-    internal static string MapName(string code)
-    {
-        string name = code.StartsWith("de_", StringComparison.Ordinal) || code.StartsWith("cs_", StringComparison.Ordinal) ? code[3..] : code;
-        return name.Length == 0 ? code : char.ToUpperInvariant(name[0]) + name[1..];
-    }
 }

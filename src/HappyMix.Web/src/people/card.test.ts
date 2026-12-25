@@ -11,6 +11,8 @@ const card: MemberCard = {
   color2: null,
   full: false,
   place: null,
+  layout: null,
+  wide: null,
   banner: null,
   scene: null,
   rules: null,

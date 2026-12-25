@@ -101,7 +101,7 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
       accessibilityRole="link"
       onPress={() => router.push({ pathname: '/person/[id]', params: { id: member.userId } })}
     >
-      <BackedCard card={member} plain={56} tall={56}>
+      <BackedCard card={member} plain={56} tall={56} low>
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
           <View style={{ marginTop: -36, alignSelf: 'flex-start' }}>
             <Picture id={member.userId} name={name} url={avatarUrl} size={56} />

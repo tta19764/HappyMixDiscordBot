@@ -39,7 +39,7 @@ export function Effect({ look }: { look: string }) {
 }
 
 /** The effect someone wears, behind the content of a card that is `relative isolate`. It is drawn only while on the screen. */
-export function CardEffect({ id }: { id: string }) {
+export function CardEffect({ id, className }: { id: string; className?: string }) {
   const effect = useWorn(id)?.effect;
   const place = useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = useState(false);
@@ -51,7 +51,11 @@ export function CardEffect({ id }: { id: string }) {
   }, [effect]);
   if (!effect) return null;
   return (
-    <span ref={place} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 rounded-[inherit]">
+    <span
+      ref={place}
+      aria-hidden="true"
+      className={cn('pointer-events-none absolute inset-0 -z-1 rounded-[inherit]', className)}
+    >
       {seen && <Effect look={effect} />}
     </span>
   );

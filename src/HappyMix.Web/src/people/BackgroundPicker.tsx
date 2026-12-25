@@ -1,14 +1,13 @@
-import { lazy, type PointerEvent, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import type { MemberCardPlace, MemberCardRules } from '@/api/generated';
+import type { MemberCardRules } from '@/api/generated';
 import { client } from '@/api/generated/client.gen';
-import { move, type Size } from '@/components/crop';
 import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { MovingPicture } from './Backdrop';
 import type { Background } from './card';
+import { type Looked, lookAt } from './lookAt';
 import { isMoving } from './moving';
 import { isVideo } from './video';
 
@@ -17,7 +16,6 @@ const VideoCut = lazy(() => import('./VideoCut'));
 /** A file that isn't sent yet, or the saved picture taken away. */
 export type Chosen = { file: Blob; url: string } | 'removed';
 
-const middle: MemberCardPlace = { x: 0.5, y: 0.5, zoom: 1 };
 const megabyte = 1024 * 1024;
 
 /** Whether a file is a GIF or a WebP with several pictures. */
@@ -49,21 +47,18 @@ export const sendBackground = (server: string, file: Blob) =>
     throwOnError: true,
   });
 
-/** One's own picture or GIF and the part of it that shows. */
+/** One's own picture or GIF. */
 export function BackgroundPicker({
   rules,
   saved,
   chosen,
-  place,
   onChoose,
-  onPlace,
 }: {
   rules: MemberCardRules;
   saved: Background | null;
   chosen: Chosen | undefined;
-  place: MemberCardPlace | null;
-  onChoose: (chosen: Chosen | undefined) => void;
-  onPlace: (place: MemberCardPlace) => void;
+  /** With what is in a new picture. */
+  onChoose: (chosen: Chosen | undefined, looked?: Looked) => void;
 }) {
   const t = useText();
   const input = useRef<HTMLInputElement>(null);
@@ -88,7 +83,8 @@ export function BackgroundPicker({
       // Opening it also tells whether it is a picture at all.
       const still = await flat(file);
       const kept = moving && rules.movingPictures ? file : still;
-      onChoose({ file: kept, url: URL.createObjectURL(kept) });
+      const url = URL.createObjectURL(kept);
+      onChoose({ file: kept, url }, await lookAt(url));
     } catch {
       toast.error(t('Set_NotPicture'));
     } finally {
@@ -125,9 +121,7 @@ export function BackgroundPicker({
           event.target.value = '';
         }}
       />
-      {src ? (
-        <Mover src={src} place={place ?? middle} onPlace={onPlace} />
-      ) : (
+      {!src && (
         <button
           type="button"
           aria-busy={reading}
@@ -143,7 +137,7 @@ export function BackgroundPicker({
         </button>
       )}
       {(src || chosen) && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className={cn('flex flex-wrap gap-2', !src && 'mt-3')}>
           {src && (
             <Button busy={reading} onClick={() => input.current?.click()}>
               {t('Set_Another')}
@@ -172,63 +166,5 @@ export function BackgroundPicker({
         </Suspense>
       )}
     </fieldset>
-  );
-}
-
-function Mover({
-  src,
-  place,
-  onPlace,
-}: {
-  src: string;
-  place: MemberCardPlace;
-  onPlace: (place: MemberCardPlace) => void;
-}) {
-  const t = useText();
-  const [size, setSize] = useState<Size>();
-  const shift = (frame: Element, dx: number, dy: number) =>
-    size && onPlace(move(size, { width: frame.clientWidth, height: frame.clientHeight }, place, dx, dy));
-  const drag = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId))
-      shift(event.currentTarget, event.movementX, event.movementY);
-  };
-  const arrows: Record<string, [number, number]> = {
-    ArrowLeft: [12, 0],
-    ArrowRight: [-12, 0],
-    ArrowUp: [0, 12],
-    ArrowDown: [0, -12],
-  };
-  return (
-    <div className="space-y-3">
-      <div
-        role="img"
-        aria-label={t('Set_MoveHint')}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: the arrow keys move the picture
-        tabIndex={0}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
-        onPointerMove={drag}
-        onKeyDown={(event) => {
-          const by = arrows[event.key];
-          if (!by) return;
-          event.preventDefault();
-          shift(event.currentTarget, ...by);
-        }}
-        className="aspect-3/1 w-full cursor-grab touch-none overflow-hidden rounded-card bg-surface-2 active:cursor-grabbing"
-      >
-        <MovingPicture src={src} place={place} onSize={setSize} />
-      </div>
-      <p className="text-small text-text-subtle">{t('Set_MoveHint')}</p>
-      <label className="flex items-center gap-3 text-small font-medium">
-        {t('Set_Zoom')}
-        <input
-          type="range"
-          min={100}
-          max={300}
-          value={place.zoom * 100}
-          onChange={(event) => onPlace({ ...place, zoom: Number(event.target.value) / 100 })}
-          className="min-h-10 flex-1 accent-brand"
-        />
-      </label>
-    </div>
   );
 }

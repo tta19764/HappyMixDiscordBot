@@ -100,7 +100,7 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
         <View style={{ flex: 1 }}>
           <PersonName id={card.userId} />
           <Txt size="small" tone="subtle">
-            {[card.label, card.role && roleName(card.role), rank.note].filter(Boolean).join(' · ')}
+            {[card.label, card.role && roleName(t, card.role), rank.note].filter(Boolean).join(' · ')}
           </Txt>
         </View>
         <Txt size="small" bold>
