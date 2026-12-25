@@ -124,6 +124,7 @@ export const shapes = define({
   bolt: [['M13 3L5 14h6l-1 7 9-11h-6z', 'pop']],
   door: ['M4 21h16M7 21V3h10v18', ['M14 12h.01', 'pop']],
   locker: ['M5 3h14v18H5zM12 3v18', ['M9.5 12h.01M14.5 12h.01', 'pop']],
+  whole: ['M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5'],
   eye: ['M2 12c3-4.5 6-7 10-7s7 2.5 10 7c-3 4.5-6 7-10 7s-7-2.5-10-7z', ['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'pop']],
   lineup: ['M4 20h16', ['M5 17C7 6 15 4 19 11', 'draw'], ['M17 11h4v4h-4z', 'pop']],
   emf: ['M7 3h10v18H7z', 'M10 17h4', ['M10 13V9', 'pop', 0], ['M12 13V7', 'pop', 1], ['M14 13V6', 'pop', 2]],

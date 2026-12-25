@@ -2838,7 +2838,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Последний патч: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Сейчас не удалось прочитать последний патч из Steam.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Раскидки</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Позиции на картах</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Карты</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Каналы карт</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Смок</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Флешка</value></data>
@@ -2856,8 +2856,7 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Открыть на сайте</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Смотреть</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>Это видео можно посмотреть только на его сайте.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>У этой карты ещё нет изображения</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Добавить изображение</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Для этой карты нет изображения</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Ещё не отмечены на карте:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Всё на {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показать всё</value></data>
@@ -2897,13 +2896,21 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Необязательно</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Выбрать на карте</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Нажмите на карту: сначала куда летит, потом откуда бросают.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Позициях на картах».</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Картах».</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Позиция сохранена</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Позиция удалена</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Нажимайте, чтобы поставить точки вокруг места, минимум 3, или протяните, чтобы нарисовать прямоугольник.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Нажмите место на карте, чтобы изменить его. Добавлять и менять позиции могут все.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Добавьте его ниже, чтобы отмечать на нём позиции.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>Его может добавить администратор. Названия можно менять уже сейчас.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Редактировать позиции</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Показывать названия</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Вся карта</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Часть карты</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Нажмите на место или выберите его в списке. Приближайте колёсиком, двумя пальцами или двойным нажатием.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Это место ещё никто не отметил на карте.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Раскидок сюда: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Раскидок отсюда: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>Посмотреть раскидки</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Её позиции могут быть только списком названий.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>Новая позиция</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Изменить позицию</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фигуры нужно минимум 3 точки.</value></data>
@@ -2920,21 +2927,6 @@
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Скрыть {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Удалить {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Её больше нельзя будет выбрать. Раскидки, которые её используют, останутся.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Изображение карты {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Изображение сверху, например радар: PNG, JPEG или WebP, до 4 МБ. Новое должно быть с тем же расположением, чтобы позиции совпадали.</value></data>
-  <data name="App_Ln_ReadyPicture" xml:space="preserve"><value>Для этой карты есть готовое изображение со всеми позициями. Со своим изображением позиции нужно будет отметить самим.</value></data>
-  <data name="App_Ln_OwnPicture" xml:space="preserve"><value>Это изображение вашего сервера. Есть и готовое, со всеми позициями.</value></data>
-  <data name="App_Ln_AddOwn" xml:space="preserve"><value>Добавить своё изображение</value></data>
-  <data name="App_Ln_UseReady" xml:space="preserve"><value>Взять готовое</value></data>
-  <data name="App_Ln_UseReadyTitle" xml:space="preserve"><value>Взять готовое изображение?</value></data>
-  <data name="App_Ln_UseReadyBody" xml:space="preserve"><value>Ваше изображение и фигуры на нём будут удалены. Названия останутся.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Изображение сохранено</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Изображение удалено</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Заменить</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Отправляем…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Удалить изображение?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>Отмеченные позиции останутся и появятся на следующем изображении.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Выберите изображение PNG, JPEG или WebP до 4 МБ.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Выберите канал, куда присылают видео каждой карты. Новые ссылки оттуда сами появятся на сайте.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Ещё ничего не сохранено. Эти каналы угаданы по названиям: проверьте и сохраните.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>Без канала</value></data>

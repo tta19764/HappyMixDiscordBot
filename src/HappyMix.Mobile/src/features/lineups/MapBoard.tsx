@@ -1,17 +1,51 @@
 import { Image } from 'expo-image';
-import { type ComponentRef, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { PanResponder, Pressable, ScrollView, View } from 'react-native';
+import { createContext, type ReactNode, use, useEffect, useMemo, useRef, useState } from 'react';
+import { type GestureResponderEvent, PanResponder, Pressable, View } from 'react-native';
+import {
+  GestureDetector,
+  GestureHandlerRootView,
+  usePanGesture,
+  usePinchGesture,
+  useSimultaneousGestures,
+} from 'react-native-gesture-handler';
+import Animated, {
+  type SharedValue,
+  useAnimatedReaction,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import Svg, { Path, Polygon } from 'react-native-svg';
+import { scheduleOnRN } from 'react-native-worklets';
 import type { LineupMap, LineupPosition, MapZone, ShapePoint } from '@/api/generated';
 import { layered, middle, type Named, placeNames, polygon, zones } from '@/features/lineups/shapes';
+import {
+  dragged,
+  kept,
+  most,
+  placed,
+  roughly,
+  type View as Seen,
+  seenFrom,
+  showing,
+  whole,
+  zoomed,
+} from '@/features/lineups/view';
 import { zoneLooks } from '@/features/names';
 import { useText } from '../../server';
 import { useColors } from '../../theme';
 import { IconButton, Txt, useSource } from '../../ui';
 
 const part = (value: number) => Math.min(1, Math.max(0, value));
-const steps = [1, 1.5, 2.25, 3.4];
 const sizes = { held: { letter: 7.4, around: 26, height: 28 }, other: { letter: 6, around: 8, height: 15 } };
+/** The map is drawn this much bigger than its frame, so it stays sharp when it comes closer. */
+const drawn = 2;
+/** Lines are drawn thicker, because all of the map is shown smaller than it is drawn. */
+export const thicker = 1.6;
+/** Milliseconds between two presses that are one double press. */
+const quick = 320;
+
+const Zoom = createContext<SharedValue<number> | null>(null);
 
 /** Something that always stands on its spot, such as a button. */
 export interface Held extends Named {
@@ -19,8 +53,9 @@ export interface Held extends Named {
 }
 
 /**
- * The map's picture with things drawn over it, to zoom and to move; points are parts of its width and height. Names of
- * spots show where they fit.
+ * The map's picture with things drawn over it; points are parts of its width and height. It zooms with two fingers, a
+ * double press and buttons, and moves with one finger when it is bigger than its frame. Names of spots show where they
+ * fit.
  */
 export function MapBoard({
   map,
@@ -29,7 +64,9 @@ export function MapBoard({
   held = [],
   named = [],
   chosen,
+  focus,
   faded,
+  above,
   onPress,
   onDraw,
 }: {
@@ -40,141 +77,173 @@ export function MapBoard({
   over?: ReactNode;
   held?: Held[];
   named?: LineupPosition[];
-  /** Its name always shows, and the map moves to it. */
+  /** Its name always shows. */
   chosen?: string | undefined;
+  /** The map goes to these points, and back to all of it without them. */
+  focus?: ShapePoint[] | undefined;
   faded?: boolean;
+  /** Beside the zoom buttons; which color is which part of the map without it. */
+  above?: ReactNode;
   onPress?: (point: ShapePoint) => void;
-  /** Where a finger went down and up. Neither the map nor the page scrolls while this is set. */
+  /** Where a finger went down and up. One finger doesn't move the map or the page while this is set. */
   onDraw?: ((from: ShapePoint, to: ShapePoint) => void) | undefined;
 }) {
   const t = useText();
   const colors = useColors();
   const source = useSource(map.imageUrl);
-  const across = useRef<ComponentRef<typeof ScrollView>>(null);
-  const down = useRef<ComponentRef<typeof ScrollView>>(null);
   const [ratio, setRatio] = useState<number>();
   const [width, setWidth] = useState(0);
-  const [step, setStep] = useState(0);
-  const zoom = steps[step] ?? 1;
   const height = width / (ratio ?? 1);
-  const size = { width: width * zoom, height: height * zoom };
-  const box = useRef(size);
-  box.current = size;
-  const draw = useRef(onDraw);
-  draw.current = onDraw;
-  const pressed = useRef({ x: 0, y: 0 });
-  /** How far the map is moved. */
-  const at = useRef({ x: 0, y: 0 });
-  const show = (x: number, y: number) => {
-    const to = {
-      x: Math.min(Math.max(0, x - width / 2), size.width - width),
-      y: Math.min(Math.max(0, y - height / 2), size.height - height),
-    };
-    across.current?.scrollTo({ x: to.x, animated: false });
-    down.current?.scrollTo({ y: to.y, animated: false });
-    at.current = to;
+  /** The zoom names are placed for, and whether the map is bigger than its frame. */
+  const [near, setNear] = useState(1);
+  const [bigger, setBigger] = useState(false);
+  const zoom = useSharedValue(1);
+  const left = useSharedValue(0);
+  const top = useSharedValue(0);
+  const now = (): Seen => seenFrom(zoom.get(), left.get(), top.get());
+  const go = (next: Seen) => {
+    const view = kept(next);
+    const place = placed(view);
+    zoom.set(withTiming(view.zoom, { duration: 300 }));
+    left.set(withTiming(place.left, { duration: 300 }));
+    top.set(withTiming(place.top, { duration: 300 }));
   };
-  // The middle of what is seen stays in the middle.
-  const before = useRef(zoom);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only zooming moves it.
+  useAnimatedReaction(
+    () => [roughly(zoom.get()), zoom.get() > 1.001 ? 1 : 0] as const,
+    (is, was) => {
+      if (is[0] !== was?.[0]) scheduleOnRN(setNear, is[0]);
+      if (is[1] !== was?.[1]) scheduleOnRN(setBigger, is[1] === 1);
+    },
+  );
+
+  const wanted = polygon(focus ?? []);
+  const went = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only other points move the map.
   useEffect(() => {
-    if (before.current === zoom) return;
-    const grown = zoom / before.current;
-    before.current = zoom;
-    const middle = { x: (at.current.x + width / 2) * grown, y: (at.current.y + height / 2) * grown };
-    const timer = setTimeout(() => show(middle.x, middle.y), 0);
-    return () => clearTimeout(timer);
-  }, [zoom]);
-  // A spot chosen in a list may be outside of what is seen.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only another spot moves the map.
-  useEffect(() => {
-    const shape = map.positions.find(({ name }) => name === chosen)?.shape ?? [];
-    if (zoom === 1 || shape.length === 0) return;
-    const { x, y } = middle(shape);
-    const [left, top] = [x * size.width - at.current.x, y * size.height - at.current.y];
-    if (left < 20 || left > width - 20 || top < 20 || top > height - 20) show(x * size.width, y * size.height);
-  }, [chosen]);
+    if (focus && wanted) go(showing(now(), focus));
+    else if (went.current) go(whole);
+    went.current = !!wanted;
+  }, [wanted]);
+
+  const start = useSharedValue({ view: whole, x: 0, y: 0 });
+  const pinching = useSharedValue(false);
+  const put = (view: Seen) => {
+    'worklet';
+    const place = placed(view);
+    zoom.set(view.zoom);
+    left.set(place.left);
+    top.set(place.top);
+  };
+  const pinch = usePinchGesture({
+    onActivate: (event) => {
+      'worklet';
+      pinching.set(true);
+      start.set({ view: seenFrom(zoom.get(), left.get(), top.get()), x: event.focalX, y: event.focalY });
+    },
+    onUpdate: (event) => {
+      'worklet';
+      const { view, x, y } = start.get();
+      const closer = zoomed(view, view.zoom * event.scale, { x: x / width, y: y / height });
+      put(dragged(closer, (event.focalX - x) / width, (event.focalY - y) / height));
+    },
+    onFinalize: () => {
+      'worklet';
+      pinching.set(false);
+    },
+  });
+  const pan = usePanGesture({
+    enabled: bigger && !onDraw,
+    // Sooner than the page starts to scroll.
+    minDistance: 4,
+    averageTouches: true,
+    onUpdate: (event) => {
+      'worklet';
+      if (pinching.get()) return;
+      put(dragged(seenFrom(zoom.get(), left.get(), top.get()), event.changeX / width, event.changeY / height));
+    },
+  });
+  const gesture = useSimultaneousGestures(pinch, pan);
+
+  /** The point of the map under a point of the frame. */
+  const under = (x: number, y: number): ShapePoint => {
+    const view = now();
+    return { x: part(view.x + (x / width - 0.5) / view.zoom), y: part(view.y + (y / height - 0.5) / view.zoom) };
+  };
+  const last = useRef<{ time: number; x: number; y: number; view: Seen; point: ShapePoint }>(undefined);
+  const press = ({ nativeEvent: { locationX: x, locationY: y, timestamp: time } }: GestureResponderEvent) => {
+    const before = last.current;
+    if (before && time - before.time < quick && Math.hypot(x - before.x, y - before.y) < 30) {
+      last.current = undefined;
+      go({ zoom: Math.max(2, before.view.zoom * 2), ...before.point });
+      return;
+    }
+    const point = under(x, y);
+    last.current = { time, x, y, view: now(), point };
+    onPress?.(point);
+  };
+  const draw = useRef({ onDraw, under });
+  draw.current = { onDraw, under };
   const drawing = useMemo(() => {
-    let from: ShapePoint = { x: 0, y: 0 };
+    let from = { x: 0, y: 0 };
     return PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: ({ nativeEvent: { locationX, locationY } }) => {
-        from = { x: part(locationX / box.current.width), y: part(locationY / box.current.height) };
+      onPanResponderGrant: ({ nativeEvent: { locationX: x, locationY: y } }) => {
+        from = { x, y };
       },
-      onPanResponderRelease: (_, { dx, dy }) =>
-        draw.current?.(from, {
-          x: part(from.x + dx / box.current.width),
-          y: part(from.y + dy / box.current.height),
-        }),
+      onPanResponderRelease: (_, { dx, dy }) => {
+        const { under } = draw.current;
+        draw.current.onDraw?.(under(from.x, from.y), under(from.x + dx, from.y + dy));
+      },
     });
   }, []);
-  const names = width > 0 && ratio ? placeNames<Named & { node?: ReactNode }>(held, named, size, sizes, chosen) : [];
-  const inside = (
-    <>
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>
-        <Image
-          source={source}
-          accessibilityLabel={map.name}
-          contentFit="fill"
-          onLoad={({ source: loaded }) => loaded.width && loaded.height && setRatio(loaded.width / loaded.height)}
-          style={{ width: '100%', height: '100%' }}
-        />
-        <Svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          width="100%"
-          height="100%"
-          style={{ position: 'absolute', left: 0, top: 0 }}
-        >
-          {children}
-        </Svg>
-      </View>
-      {names.map(({ name, label, x, y, node }) => (
-        <At key={name} point={{ x, y }} touchable={!!node}>
-          {node ?? (
-            <View
-              style={{
-                borderRadius: 3,
-                paddingHorizontal: 4,
-                backgroundColor: name === chosen ? '#000000' : 'rgba(0,0,0,0.65)',
-                opacity: faded ? 0.5 : 1,
-              }}
-            >
-              <Txt lines={1} style={{ fontSize: 10, lineHeight: 14, color: '#ffffff' }}>
-                {label}
-              </Txt>
-            </View>
-          )}
-        </At>
-      ))}
-      {over}
-    </>
-  );
+  const names =
+    width > 0 && ratio
+      ? placeNames<Named & { node?: ReactNode }>(
+          held,
+          named,
+          { width: width * near, height: height * near },
+          sizes,
+          chosen,
+        )
+      : [];
+  const moving = useAnimatedStyle(() => ({
+    transform: [{ translateX: left.get() * width }, { translateY: top.get() * height }, { scale: zoom.get() / drawn }],
+  }));
+  const window = useAnimatedStyle(() => ({
+    left: `${(-left.get() / zoom.get()) * 100}%`,
+    top: `${(-top.get() / zoom.get()) * 100}%`,
+    width: `${100 / zoom.get()}%`,
+    height: `${100 / zoom.get()}%`,
+  }));
+  const Surface = onDraw ? View : Pressable;
   const seen = zones.filter((zone) => map.positions.some((spot) => spot.zone === zone && spot.shape.length > 0));
   return (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-        <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 2 }}>
-          {seen.map((zone) => (
-            <View key={zone} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-              <ZoneDot zone={zone} />
-              <Txt size="caption" tone="muted">
-                {t(zoneLooks[zone][0])}
-              </Txt>
+        <View style={{ flex: 1 }}>
+          {above ?? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 2 }}>
+              {seen.map((zone) => (
+                <View key={zone} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <ZoneDot zone={zone} />
+                  <Txt size="caption" tone="muted">
+                    {t(zoneLooks[zone][0])}
+                  </Txt>
+                </View>
+              ))}
             </View>
-          ))}
+          )}
         </View>
-        <View style={{ opacity: step === 0 ? 0.35 : 1 }}>
-          <IconButton icon="minus" label={t('Ph_ZoomOut')} onPress={() => setStep(Math.max(0, step - 1))} />
+        <View style={{ opacity: bigger ? 1 : 0.35 }}>
+          <IconButton icon="minus" label={t('Ph_ZoomOut')} onPress={() => go(zoomed(now(), zoom.get() / 1.6))} />
         </View>
-        <View style={{ opacity: step === steps.length - 1 ? 0.35 : 1 }}>
-          <IconButton
-            icon="plus"
-            label={t('Ph_ZoomIn')}
-            onPress={() => setStep(Math.min(steps.length - 1, step + 1))}
-          />
+        <View style={{ opacity: near < most / 1.3 ? 1 : 0.35 }}>
+          <IconButton icon="plus" label={t('Ph_ZoomIn')} onPress={() => go(zoomed(now(), zoom.get() * 1.6))} />
+        </View>
+        <View style={{ opacity: bigger ? 1 : 0.35 }}>
+          <IconButton icon="whole" label={t('Ln_WholeMap')} onPress={() => go(whole)} />
         </View>
       </View>
       <View
@@ -185,52 +254,102 @@ export function MapBoard({
           borderRadius: 12,
           borderWidth: 1,
           borderColor: colors.borderStrong,
-          backgroundColor: colors.bg,
+          backgroundColor: '#15171b',
         }}
       >
         {width > 0 && (
-          <ScrollView
-            ref={down}
-            nestedScrollEnabled
-            scrollEnabled={step > 0 && !onDraw}
-            scrollEventThrottle={100}
-            onScroll={({ nativeEvent }) => {
-              at.current.y = nativeEvent.contentOffset.y;
-            }}
-            style={{ height }}
-          >
-            <ScrollView
-              ref={across}
-              horizontal
-              nestedScrollEnabled
-              scrollEnabled={step > 0 && !onDraw}
-              scrollEventThrottle={100}
-              onScroll={({ nativeEvent }) => {
-                at.current.x = nativeEvent.contentOffset.x;
-              }}
-            >
-              {onDraw ? (
-                <View {...drawing.panHandlers} style={size}>
-                  {inside}
-                </View>
-              ) : (
-                <Pressable
-                  disabled={!onPress}
-                  onPressIn={({ nativeEvent: { pageX, pageY } }) => {
-                    pressed.current = { x: pageX, y: pageY };
-                  }}
-                  onPress={({ nativeEvent: { locationX, locationY, pageX, pageY } }) => {
-                    // A finger that moved wanted to scroll.
-                    if (Math.hypot(pageX - pressed.current.x, pageY - pressed.current.y) < 12)
-                      onPress?.({ x: part(locationX / size.width), y: part(locationY / size.height) });
-                  }}
-                  style={size}
+          // Sheets are windows of their own, which need this around their gestures.
+          <GestureHandlerRootView style={{ width, height }}>
+            <GestureDetector gesture={gesture}>
+              <Surface
+                // A press and a drawing need different handlers.
+                key={onDraw ? 'draw' : 'press'}
+                // A pressable part would keep the touches for itself.
+                {...(onDraw ? drawing.panHandlers : { onPress: press })}
+                accessible={false}
+                style={{ width, height, overflow: 'hidden' }}
+              >
+                <Animated.View
+                  pointerEvents="box-none"
+                  style={[{ width: width * drawn, height: height * drawn, transformOrigin: [0, 0, 0] }, moving]}
                 >
-                  {inside}
-                </Pressable>
-              )}
-            </ScrollView>
-          </ScrollView>
+                  <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>
+                    <Image
+                      source={source}
+                      accessibilityLabel={map.name}
+                      contentFit="fill"
+                      onLoad={({ source: loaded }) =>
+                        loaded.width && loaded.height && setRatio(loaded.width / loaded.height)
+                      }
+                      style={{ width: '100%', height: '100%' }}
+                    />
+                    <Svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      width="100%"
+                      height="100%"
+                      style={{ position: 'absolute', left: 0, top: 0 }}
+                    >
+                      {children}
+                    </Svg>
+                  </View>
+                  <Zoom value={zoom}>
+                    {names.map(({ name, label, x, y, node }) => (
+                      <At key={name} point={{ x, y }} touchable={!!node}>
+                        {node ?? (
+                          <View
+                            style={{
+                              borderRadius: 3,
+                              paddingHorizontal: 4,
+                              backgroundColor: name === chosen ? '#000000' : 'rgba(0,0,0,0.65)',
+                              borderWidth: name === chosen ? 1 : 0,
+                              borderColor: '#ffffff',
+                              opacity: faded ? 0.5 : 1,
+                            }}
+                          >
+                            <Txt lines={1} style={{ fontSize: 10, lineHeight: 14, color: '#ffffff' }}>
+                              {label}
+                            </Txt>
+                          </View>
+                        )}
+                      </At>
+                    ))}
+                    {over}
+                  </Zoom>
+                </Animated.View>
+                {near > 1.3 && (
+                  <View
+                    pointerEvents="none"
+                    style={{
+                      position: 'absolute',
+                      left: 6,
+                      top: 6,
+                      width: 64,
+                      height: 64 / (ratio ?? 1),
+                      borderRadius: 4,
+                      overflow: 'hidden',
+                      borderWidth: 1,
+                      borderColor: 'rgba(255,255,255,0.4)',
+                      backgroundColor: 'rgba(0,0,0,0.8)',
+                    }}
+                  >
+                    <Image source={source} contentFit="fill" style={{ width: '100%', height: '100%' }} />
+                    <Animated.View
+                      style={[
+                        {
+                          position: 'absolute',
+                          borderWidth: 1.5,
+                          borderColor: '#ffffff',
+                          backgroundColor: 'rgba(255,255,255,0.15)',
+                        },
+                        window,
+                      ]}
+                    />
+                  </View>
+                )}
+              </Surface>
+            </GestureDetector>
+          </GestureHandlerRootView>
         )}
       </View>
     </View>
@@ -280,7 +399,7 @@ export function MapShape({
       fillOpacity={fill}
       stroke={color}
       strokeOpacity={look === 'faint' ? 0.5 : 1}
-      strokeWidth={line}
+      strokeWidth={line * thicker}
       vectorEffect="non-scaling-stroke"
     />
   );
@@ -307,24 +426,25 @@ export function Throw({ from, to }: { from: ShapePoint[]; to: ShapePoint[] }) {
       d={`M${start.x * 100} ${start.y * 100}Q${(start.x + end.x) * 50} ${(start.y + end.y) * 50 - 12} ${end.x * 100} ${end.y * 100}`}
       fill="none"
       stroke="#ffffff"
-      strokeWidth={3}
+      strokeWidth={3 * thicker}
       strokeLinecap="round"
       vectorEffect="non-scaling-stroke"
     />
   );
 }
 
-/** Centered on a point of the map. */
-export const At = ({ point, touchable, children }: { point: ShapePoint; touchable?: boolean; children: ReactNode }) => (
-  <View
-    pointerEvents={touchable ? 'box-none' : 'none'}
-    style={{
-      position: 'absolute',
-      left: `${point.x * 100}%`,
-      top: `${point.y * 100}%`,
-      transform: [{ translateX: '-50%' }, { translateY: '-50%' }],
-    }}
-  >
-    {children}
-  </View>
-);
+/** Centered on a point of the map, and as big at every zoom. */
+export function At({ point, touchable, children }: { point: ShapePoint; touchable?: boolean; children: ReactNode }) {
+  const zoom = use(Zoom);
+  const same = useAnimatedStyle(() => ({
+    transform: [{ translateX: '-50%' }, { translateY: '-50%' }, { scale: drawn / (zoom?.get() ?? drawn) }],
+  }));
+  return (
+    <Animated.View
+      pointerEvents={touchable ? 'box-none' : 'none'}
+      style={[{ position: 'absolute', left: `${point.x * 100}%`, top: `${point.y * 100}%` }, same]}
+    >
+      {children}
+    </Animated.View>
+  );
+}

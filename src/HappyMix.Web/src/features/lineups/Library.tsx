@@ -8,7 +8,6 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
-import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import { Badge, Button, Card, IconButton } from '@/components/ui';
 import { type Action, ActionMenu, Block, Confirm } from '@/groups/parts';
@@ -27,12 +26,12 @@ const same = (one: string | null, other: string | null | undefined) =>
   one !== null && other != null && one.toLocaleLowerCase() === other.toLocaleLowerCase();
 
 /** Press a spot on the map to see what is thrown there. */
-export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
+export function Library({ page, map, start }: { page: LineupsPage; map: LineupMap; start?: string | undefined }) {
   const t = useText();
   const { server } = useServer();
   const [side, setSide] = useState<UtilitySide | 'any'>('any');
   const [kind, setKind] = useState<UtilityKind | 'any'>('any');
-  const [spot, setSpot] = useState<string>();
+  const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [playing, setPlaying] = useState<Lineup>();
   const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
@@ -157,6 +156,8 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
             <MapBoard
               map={map}
               chosen={spot}
+              // The spot and everywhere it is thrown from.
+              focus={spot ? [spot, ...shown.map(({ throwFrom }) => throwFrom)].flatMap(shape) : undefined}
               named={map.positions}
               onPress={(point) => {
                 const found = spotAt(map.positions, point);
@@ -187,17 +188,7 @@ export function Library({ page, map }: { page: LineupsPage; map: LineupMap }) {
               )}
             </MapBoard>
           ) : (
-            <Card className="flex flex-wrap items-center gap-3 p-4">
-              <p className="min-w-0 flex-1 basis-60 text-text-muted">{t('Ln_NoPicture')}</p>
-              {server.administrator && (
-                <AppLink
-                  href={`/app/servers/${server.id}/games/cs2/positions?map=${map.id}`}
-                  className="flex min-h-10 items-center rounded-control border border-border-strong px-3 font-medium hover:border-border-hover hover:bg-hover"
-                >
-                  {t('Ln_AddPicture')}
-                </AppLink>
-              )}
-            </Card>
+            <p className="text-text-muted">{t('Ln_NoPicture')}</p>
           )}
           {map.imageUrl && <p className="mx-auto max-w-180 text-small text-text-muted">{t('Ln_PressHint')}</p>}
           {loose.length > 0 && (

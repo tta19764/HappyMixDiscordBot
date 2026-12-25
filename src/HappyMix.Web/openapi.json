@@ -10278,72 +10278,6 @@
         }
       }
     },
-    "/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image": {
-      "delete": {
-        "tags": [
-          "Lineups"
-        ],
-        "operationId": "removeMapImage",
-        "parameters": [
-          {
-            "name": "guildId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^[0-9]+$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "map",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "maxLength": 40,
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/servers/{guildId}/games/cs2/lineups/channels": {
       "get": {
         "tags": [
@@ -28308,8 +28242,6 @@
           "name",
           "inPool",
           "imageUrl",
-          "ownPicture",
-          "gamePicture",
           "positions"
         ],
         "type": "object",
@@ -28328,12 +28260,6 @@
               "null",
               "string"
             ]
-          },
-          "ownPicture": {
-            "type": "boolean"
-          },
-          "gamePicture": {
-            "type": "boolean"
           },
           "positions": {
             "type": "array",

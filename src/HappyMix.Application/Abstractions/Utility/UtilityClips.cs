@@ -146,9 +146,6 @@ public sealed record UtilityPosition(string Map, string Name, string? NameUk = n
         || (NameUk?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false) || (NameRu?.Contains(text, StringComparison.OrdinalIgnoreCase) ?? false);
 }
 
-/// <summary>A map picture a server uploaded, for drawing and showing positions.</summary>
-public sealed record UtilityMapImage(string Map, string ContentType, byte[] Data, DateTimeOffset UpdatedAt);
-
 /// <summary>A server's utility videos and the position names it added.</summary>
 public interface IUtilityStore
 {
@@ -176,17 +173,6 @@ public interface IUtilityStore
 
     /// <summary>Removes a position (a built-in callout is hidden instead). Lineups keep their landing name.</summary>
     Task RemovePositionAsync(ulong guildId, string map, string name, bool builtIn, ulong userId, CancellationToken cancellationToken);
-
-    /// <summary>When each map's picture was last changed, by map.</summary>
-    Task<IReadOnlyDictionary<string, DateTimeOffset>> MapImagesAsync(ulong guildId, CancellationToken cancellationToken);
-
-    Task<UtilityMapImage?> MapImageAsync(ulong guildId, string map, CancellationToken cancellationToken);
-
-    /// <summary>
-    /// Saves a map picture; null data removes it. Where the game's own picture shows without one, going from one
-    /// picture to the other clears the drawn shapes, because they only fit the picture they were drawn on.
-    /// </summary>
-    Task SetMapImageAsync(ulong guildId, string map, string? contentType, byte[]? data, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UtilityChannel>> ChannelsAsync(ulong guildId, CancellationToken cancellationToken);
 
@@ -250,18 +236,11 @@ public static class UtilityMaps
 
     public static readonly IReadOnlyList<MapInfo> Known =
     [
-        new("mirage", "Mirage", Callouts("mirage")), new("inferno", "Inferno", Callouts("inferno")),
-        new("dust2", "Dust II", Callouts("dust2"), "dust", "d2"), new("nuke", "Nuke", Callouts("nuke")),
-        new("ancient", "Ancient", Callouts("ancient")), new("anubis", "Anubis", Callouts("anubis")), new("cache", "Cache", Callouts("cache")),
-        new("train", "Train", ["A Site", "Ivy", "Connector", "Ladder Room", "Pop Dog", "Main", "Heaven", "B Site", "Upper B", "Lower B", "Ladder",
-            "CT Spawn", "T Spawn", "Old Bombsite", "Green Train"]),
-        new("overpass", "Overpass", ["A Site", "A Long", "Bathrooms", "Truck", "Bank", "Connector", "Monster", "Water", "Short", "B Site",
-            "Heaven", "Pillar", "Barrels", "CT Spawn", "Party", "Fountain"]),
-        new("vertigo", "Vertigo", ["A Site", "A Ramp", "Sandbags", "Headshot", "Mid", "Elevators", "B Site", "B Stairs", "Generator", "CT Spawn",
-            "T Spawn", "Scaffolding"])
+        Map("mirage", "Mirage"), Map("inferno", "Inferno"), Map("dust2", "Dust II", "dust", "d2"), Map("nuke", "Nuke"), Map("ancient", "Ancient"),
+        Map("anubis", "Anubis"), Map("cache", "Cache"), Map("train", "Train"), Map("overpass", "Overpass"), Map("vertigo", "Vertigo")
     ];
 
-    private static string[] Callouts(string map) => [.. MapGuides.Find(map)!.Spots.Select(spot => spot.Name)];
+    private static MapInfo Map(string id, string name, params string[] aliases) => new(id, name, [.. MapGuides.Find(id)!.Spots.Select(spot => spot.Name)], aliases);
 
     /// <summary>The known map a channel name is about ("mirage-utility" is Mirage); null when it isn't one.</summary>
     public static MapInfo? FromChannel(string channelName)
@@ -294,39 +273,36 @@ public static class UtilityMaps
 
     /// <summary>
     /// The map's positions: built-in callouts and the server's own, alphabetical; hidden callouts are left out. What the
-    /// server didn't change comes from the game's guide: names, zones, and shapes unless the server shows a picture of
-    /// its own, where they wouldn't fit.
+    /// server didn't change comes from the game's guide: names, zones and shapes.
     /// </summary>
-    public static IReadOnlyList<UtilityPosition> Positions(string map, IEnumerable<UtilityPosition> saved, bool ownPicture = false)
+    public static IReadOnlyList<UtilityPosition> Positions(string map, IEnumerable<UtilityPosition> saved)
     {
         var guide = MapGuides.Find(map);
-        var builtIn = (guide?.Spots.Select(spot => ownPicture ? spot with { Area = null } : spot)
-                ?? Known.FirstOrDefault(known => known.Id == map)?.Callouts.Select(name => new UtilityPosition(map, name, BuiltIn: true)) ?? [])
-            .ToDictionary(spot => spot.Name, StringComparer.OrdinalIgnoreCase);
+        var builtIn = (guide?.Spots ?? []).ToDictionary(spot => spot.Name, StringComparer.OrdinalIgnoreCase);
         var own = saved.Where(position => position.Map == map).GroupBy(position => position.Name, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
         return builtIn.Values.Select(spot => own.TryGetValue(spot.Name, out var row)
                 ? row with { BuiltIn = true, NameUk = row.NameUk ?? spot.NameUk, NameRu = row.NameRu ?? spot.NameRu, Area = row.Area ?? spot.Area, Zone = spot.Zone } : spot)
-            .Concat(own.Values.Where(row => !builtIn.ContainsKey(row.Name)).Select(row => ownPicture ? row : row with { Zone = ZoneAt(guide, row.Area) }))
+            .Concat(own.Values.Where(row => !builtIn.ContainsKey(row.Name)).Select(row => row with { Zone = ZoneAt(guide, row.Area) }))
             .Where(position => !position.Hidden)
             .OrderBy(position => position.Name, StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
     /// <summary>The zone of the spots around a shape of the server's own.</summary>
     private static MapZone? ZoneAt(MapGuide? guide, PositionArea? area) => area is null ? null
-        : guide?.Spots.Where(spot => spot.Area!.Contains(area.CenterX, area.CenterY)).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
+        : guide?.Spots.Where(spot => spot.Area?.Contains(area.CenterX, area.CenterY) == true).MinBy(spot => spot.Area!.W * spot.Area.H)?.Zone;
 
     /// <summary>
     /// What to save of a position: names and a shape that are the game's own are left out, so a better guide in a later
     /// version still reaches the server.
     /// </summary>
-    public static UtilityPosition OnlyChanges(UtilityPosition position, bool ownPicture) =>
+    public static UtilityPosition OnlyChanges(UtilityPosition position) =>
         MapGuides.Find(position.Map)?.Spots.FirstOrDefault(spot => spot.Name.Equals(position.Name, StringComparison.OrdinalIgnoreCase)) is not { } known ? position
         : position with
         {
             NameUk = position.NameUk == known.NameUk ? null : position.NameUk,
             NameRu = position.NameRu == known.NameRu ? null : position.NameRu,
-            Area = !ownPicture && position.Area?.Shape == known.Area!.Shape ? null : position.Area
+            Area = position.Area?.Shape == known.Area?.Shape ? null : position.Area
         };
 
     /// <summary>Names a position had in earlier versions; lineups may still be saved with them.</summary>

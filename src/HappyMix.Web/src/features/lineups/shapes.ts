@@ -145,6 +145,12 @@ export const byZone = (positions: LineupPosition[]) =>
 
 const plain = (text: string) => text.trim().toLocaleLowerCase();
 
+/** Whether a part of any of its names was typed. */
+export const called = (position: LineupPosition, text: string) =>
+  [position.label, position.name, position.nameUk, position.nameRu].some(
+    (name) => name && plain(name).includes(plain(text)),
+  );
+
 /** The spot people mean by a name in their own language or in English. */
 export const spotNamed = (positions: LineupPosition[], text: string) =>
   positions.find(({ label }) => plain(label) === plain(text)) ??

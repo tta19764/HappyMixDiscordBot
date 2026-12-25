@@ -340,7 +340,7 @@ export function Segments<V extends string>({
 }: {
   value: V | undefined;
   onChange: (value: V) => void;
-  options: { value: V; label: string; icon?: IconName }[];
+  options: { value: V; label: string; icon?: IconName; dot?: string }[];
 }) {
   const colors = useColors();
   return (
@@ -367,6 +367,7 @@ export function Segments<V extends string>({
               }}
             >
               {option.icon && <Icon name={option.icon} size={18} color={selected ? colors.text : colors.muted} />}
+              {option.dot && <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: option.dot }} />}
               <Txt size="small" tone={selected ? 'text' : 'muted'} bold={selected}>
                 {option.label}
               </Txt>

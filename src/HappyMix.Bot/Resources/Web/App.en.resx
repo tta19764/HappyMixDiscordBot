@@ -2838,7 +2838,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Latest patch: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>The latest patch couldn't be read from Steam right now.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Lineups</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Map positions</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Maps</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Map channels</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Smoke</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Flash</value></data>
@@ -2856,8 +2856,7 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Open on its site</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Watch</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>This video can only be watched on its site.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>This map has no picture yet</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Add a picture</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>There is no picture of this map</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Not placed on the map yet:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Everything on {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Show all</value></data>
@@ -2897,13 +2896,21 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Optional</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Choose on the map</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Press the map: first where it lands, then where it is thrown from.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>There is no position at that point. Write its name, or draw it under Map positions.</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>There is no position at that point. Write its name, or draw it under Maps.</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Position saved</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Position removed</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Press to put dots around the place, at least 3, or drag to draw a rectangle.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Press a place on the map to change it. Everyone can add and change positions.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Add one below to draw the positions on it.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>An administrator can add one. The names can be changed already.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Edit positions</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Show names</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Whole map</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Part of the map</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Press a place, or choose it in the list. Zoom with the mouse wheel, two fingers or a double press.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Nobody has drawn this place on the map yet.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Lineups landing here: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Lineups thrown from here: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>See the lineups</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Its positions can only be a list of names.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>New position</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Change the position</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>A shape needs at least 3 dots.</value></data>
@@ -2920,21 +2927,6 @@
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Hide {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Remove {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Nobody can choose it any more. Lineups that use it stay.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Picture of {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>A picture from above, such as the radar: PNG, JPEG or WebP, up to 4 MB. A new one should have the same layout, so the drawn positions still fit.</value></data>
-  <data name="App_Ln_ReadyPicture" xml:space="preserve"><value>This map has a ready picture with all positions drawn. With a picture of your own, you draw the positions yourselves.</value></data>
-  <data name="App_Ln_OwnPicture" xml:space="preserve"><value>This is your server's own picture. There is also a ready one with all positions drawn.</value></data>
-  <data name="App_Ln_AddOwn" xml:space="preserve"><value>Use my own picture</value></data>
-  <data name="App_Ln_UseReady" xml:space="preserve"><value>Use the ready one</value></data>
-  <data name="App_Ln_UseReadyTitle" xml:space="preserve"><value>Use the ready picture?</value></data>
-  <data name="App_Ln_UseReadyBody" xml:space="preserve"><value>Your picture and the shapes drawn on it are removed. The names stay.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Picture saved</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Picture removed</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Replace</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Sending…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Remove the picture?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>The drawn positions stay and show again with the next picture.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture of up to 4 MB.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Choose the channel where each map's videos are posted. New links there come to the site by themselves.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Nothing is saved yet. These were guessed by their names: check them and save.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>No channel</value></data>

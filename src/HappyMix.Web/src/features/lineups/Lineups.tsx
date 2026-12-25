@@ -11,16 +11,24 @@ import { Spots } from './Spots';
 type View = 'lineups' | 'positions';
 
 /** The server's grenade videos on a map, or the names and shapes of the map's spots. */
-export function Lineups({ map, view }: { map: string | undefined; view: View }) {
+export function Lineups({ map, spot, view }: { map: string | undefined; spot: string | undefined; view: View }) {
   const { queries } = useServer();
   return (
     <Loaded query={useQuery(queries.lineups)} skeleton="h-120">
-      {(page) => <Chosen page={page} wanted={map} view={view} />}
+      {(page) => <Chosen page={page} wanted={map} spot={spot} view={view} />}
     </Loaded>
   );
 }
 
-function Chosen({ page, wanted, view }: { page: LineupsPage; wanted: string | undefined; view: View }) {
+interface Props {
+  page: LineupsPage;
+  wanted: string | undefined;
+  /** The spot whose lineups were asked for. */
+  spot: string | undefined;
+  view: View;
+}
+
+function Chosen({ page, wanted, spot, view }: Props) {
   const t = useText();
   const { server, format } = useServer();
   const navigate = useNavigate();
@@ -90,7 +98,7 @@ function Chosen({ page, wanted, view }: { page: LineupsPage; wanted: string | un
         ))}
       </div>
       {view === 'lineups' ? (
-        <Library key={map.id} page={page} map={map} />
+        <Library key={`${map.id} ${spot}`} page={page} map={map} start={spot} />
       ) : (
         <Spots key={map.id} map={map} lineups={page.lineups} />
       )}

@@ -117,7 +117,7 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
       ) : open === 'faceit' ? (
         <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
-        <Lineups view={open} map={map} onMap={setMap} onSpots={() => setTab('positions')} />
+        <Lineups view={open} map={map} onMap={setMap} onLineups={() => setTab('lineups')} />
       ) : open === 'channels' ? (
         <LineupChannels />
       ) : open === 'mastery' ? (

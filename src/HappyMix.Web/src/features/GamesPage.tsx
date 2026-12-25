@@ -22,6 +22,7 @@ export function GamesPage({
   tab,
   map,
   part,
+  spot,
 }: {
   game: string | undefined;
   tab: string | undefined;
@@ -29,9 +30,10 @@ export function GamesPage({
   map: string | undefined;
   /** Which version of a Phasmophobia map. */
   part: string | undefined;
+  spot: string | undefined;
 }) {
   const game = featureGames.find((item) => item.key === key);
-  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} /> : <Games />;
+  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} /> : <Games />;
 }
 
 function useTabs() {
@@ -82,11 +84,13 @@ function Game({
   tab,
   map,
   part,
+  spot,
 }: {
   game: FeatureGame;
   tab: string | undefined;
   map: string | undefined;
   part: string | undefined;
+  spot: string | undefined;
 }) {
   const t = useText();
   const { server } = useServer();
@@ -123,7 +127,7 @@ function Game({
       ) : open === 'faceit' ? (
         <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
-        <Lineups map={map} view={open} />
+        <Lineups map={map} spot={spot} view={open} />
       ) : open === 'channels' ? (
         <LineupChannels />
       ) : open === 'mastery' ? (

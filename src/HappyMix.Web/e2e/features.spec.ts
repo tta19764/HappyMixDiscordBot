@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { app, fits, signIn } from './helpers';
 
 test('every game opens from the games page', async ({ page }) => {
@@ -238,16 +238,16 @@ test('lineups open from the map and can be watched', async ({ page }) => {
   const before = await names();
   await main.getByRole('button', { name: 'Zoom in' }).click();
   await expect.poll(names).toBeGreaterThan(before);
-  await main.getByRole('button', { name: 'Zoom out' }).click();
+  await main.getByRole('button', { name: 'Whole map' }).click();
   const map = main.getByRole('img', { name: 'Mirage' });
-  await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
-  const box = await map.boundingBox();
-  if (!box) throw new Error('The map has no size');
+  const box = await still(map);
   await page.mouse.click(box.x + box.width * 0.92, box.y + box.height * 0.28);
   await expect(main.getByRole('heading', { name: /^T Spawn/ })).toBeVisible();
   await main.getByRole('button', { name: 'Add one for T Spawn' }).click();
   await expect(page.getByRole('combobox', { name: 'Lands at' })).toHaveValue('T Spawn');
   await page.keyboard.press('Escape');
+  await main.getByRole('button', { name: 'Whole map' }).click();
+  await still(map);
   await main.getByRole('button', { name: 'Window 1' }).click();
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Watch: Window' }).click();
@@ -257,26 +257,85 @@ test('lineups open from the map and can be watched', async ({ page }) => {
   await expect(main.getByRole('link', { name: 'Map channels' })).toHaveCount(0);
 });
 
-test('an own picture gives way to the ready one', async ({ page }) => {
-  await signIn(page, 'oleh');
-  await page.goto(`${app}/games/cs2/positions?map=anubis`);
+/** Where the map stands after its movement ended; `center` puts it in the middle of the screen before. */
+async function still(map: Locator, center = true) {
+  // Until its picture is here the map is as high as wide.
+  await expect.poll(() => map.evaluate((picture: HTMLImageElement) => picture.naturalWidth)).toBeGreaterThan(0);
+  if (center) await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
+  // A movement begins a moment after the press.
+  await map.page().waitForTimeout(100);
+  let box = await map.boundingBox();
+  await expect
+    .poll(async () => {
+      const before = box;
+      box = await map.boundingBox();
+      return JSON.stringify(before) === JSON.stringify(box);
+    })
+    .toBe(true);
+  if (!box) throw new Error('The map has no size');
+  return box;
+}
+
+test('a map can be looked at and zoomed', async ({ page, isMobile }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { name: 'Picture of Anubis' })).toBeVisible();
-  // The desktop run has done it already.
-  const use = main.getByRole('button', { name: 'Use the ready one' });
-  if ((await use.count()) > 0) {
-    await expect(main.getByText('Not on the map').first()).toBeVisible();
-    await use.click();
-    await page
-      .getByRole('alertdialog')
-      .or(page.getByRole('dialog'))
-      .getByRole('button', { name: 'Use the ready one' })
-      .click();
+  const map = main.getByRole('img', { name: 'Mirage', exact: true });
+  // Nothing can be changed until the switch is on.
+  await expect(main.getByRole('switch', { name: 'Edit positions' })).not.toBeChecked();
+  await expect(main.getByRole('button', { name: 'New position' })).toHaveCount(0);
+  const all = await still(map);
+  // A place chosen in the list comes closer, and all of the map comes back.
+  await main.getByRole('button', { name: 'Palace', exact: true }).click();
+  await expect(main.getByRole('status').getByText('Palace', { exact: true })).toBeVisible();
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.5);
+  await main.getByRole('button', { name: 'Whole map' }).click();
+  const again = await still(map);
+  expect(again.width).toBeCloseTo(all.width, 0);
+  const at = { x: again.x + again.width * 0.3, y: again.y + again.height * 0.3 };
+  if (!isMobile) {
+    // The wheel zooms to the pointer: what is under it stays there.
+    await page.mouse.move(at.x, at.y);
+    // The page itself was scrolled just now.
+    await page.waitForTimeout(400);
+    await page.mouse.wheel(0, -200);
+    await page.mouse.wheel(0, -200);
+    await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.9);
+    const near = await still(map, false);
+    expect((at.x - near.x) / near.width).toBeCloseTo(0.3, 1);
+    expect((at.y - near.y) / near.height).toBeCloseTo(0.3, 1);
+    // It is dragged with the mouse, which isn't a press.
+    await page.mouse.down();
+    await page.mouse.move(at.x - 60, at.y - 40, { steps: 4 });
+    await page.mouse.up();
+    const dragged = await still(map, false);
+    expect(near.x - dragged.x).toBeCloseTo(60, 0);
+    await main.getByRole('button', { name: 'Whole map' }).click();
+    await still(map);
   }
-  await expect(main.getByRole('button', { name: 'Use my own picture' })).toBeVisible();
-  // Names of the server stay, its shapes don't.
-  await expect(main.getByRole('button', { name: 'Our corner Not on the map' })).toBeVisible();
-  await expect(main.getByText('Not on the map')).toHaveCount(1);
+  await page.mouse.dblclick(at.x, at.y);
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.9);
+  // Only one part of the map, without names.
+  await main.getByRole('group', { name: 'Part of the map' }).getByRole('button', { name: 'Mid' }).click();
+  await expect(main.getByRole('button', { name: 'Palace', exact: true })).toHaveCount(0);
+  await main.getByRole('switch', { name: 'Show names' }).click();
+  await expect(main.locator('[data-spot]')).toHaveCount(0);
+  await main.getByRole('button', { name: /^Window/ }).click();
+  expect(await fits(page)).toBe(true);
+  await main.getByRole('button', { name: 'See the lineups' }).click();
+  await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
+});
+
+test('every map has its picture', async ({ page }) => {
+  await signIn(page, 'anna');
+  for (const [id, name] of [
+    ['train', 'Train'],
+    ['overpass', 'Overpass'],
+    ['vertigo', 'Vertigo'],
+  ] as const) {
+    await page.goto(`${app}/games/cs2/positions?map=${id}`);
+    await still(page.getByRole('main').getByRole('img', { name, exact: true }));
+  }
 });
 
 test('a position is drawn on the map and removed', async ({ page, isMobile }) => {
@@ -284,15 +343,11 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   await signIn(page, 'oleh');
   await page.goto(`${app}/games/cs2/positions?map=mirage`);
   const main = page.getByRole('main');
+  await main.getByRole('switch', { name: 'Edit positions' }).click();
   await main.getByRole('button', { name: 'New position' }).click();
   await main.getByRole('textbox', { name: 'English' }).fill(name);
   const map = main.getByRole('img', { name: 'Mirage' });
-  // Until its picture is here the map has no height.
-  await expect.poll(async () => (await map.boundingBox())?.height ?? 0).toBeGreaterThan(100);
-  // Not under the bars of the phone.
-  await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
-  const box = await map.boundingBox();
-  if (!box) throw new Error('The map has no size');
+  const box = await still(map);
   const press = (x: number, y: number) => page.mouse.click(box.x + box.width * x, box.y + box.height * y);
   await press(0.85, 0.05);
   await press(0.95, 0.05);

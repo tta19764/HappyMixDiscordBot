@@ -1680,8 +1680,6 @@ export type LineupMap = {
     name: string;
     inPool: boolean;
     imageUrl: null | string;
-    ownPicture: boolean;
-    gamePicture: boolean;
     positions: Array<LineupPosition>;
 };
 
@@ -8853,40 +8851,6 @@ export type SaveLineupPositionErrors = {
 export type SaveLineupPositionError = SaveLineupPositionErrors[keyof SaveLineupPositionErrors];
 
 export type SaveLineupPositionResponses = {
-    /**
-     * No Content
-     */
-    204: unknown;
-};
-
-export type RemoveMapImageData = {
-    body?: never;
-    path: {
-        guildId: string;
-        map: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image';
-};
-
-export type RemoveMapImageErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-};
-
-export type RemoveMapImageError = RemoveMapImageErrors[keyof RemoveMapImageErrors];
-
-export type RemoveMapImageResponses = {
     /**
      * No Content
      */

@@ -23,9 +23,8 @@ public sealed record ShapePoint(double X, double Y);
 public sealed record LineupPosition(string Name, string Label, string? NameUk, string? NameRu, IReadOnlyList<ShapePoint> Shape, bool BuiltIn, MapZone? Zone);
 
 /// <param name="InPool">Played in Premier and on FACEIT now.</param>
-/// <param name="OwnPicture">The server added the picture itself.</param>
-/// <param name="GamePicture">There is a picture with all spots drawn, shown while the server has none of its own.</param>
-public sealed record LineupMap(string Id, string Name, bool InPool, string? ImageUrl, bool OwnPicture, bool GamePicture, IReadOnlyList<LineupPosition> Positions);
+/// <param name="ImageUrl">The map from above; null for a map only this server has.</param>
+public sealed record LineupMap(string Id, string Name, bool InPool, string? ImageUrl, IReadOnlyList<LineupPosition> Positions);
 
 /// <param name="Side">Empty, like the grenade and the landing, while nobody sorted the video.</param>
 /// <param name="EmbedUrl">The site's own player; null when the video can only be opened there.</param>
@@ -70,9 +69,8 @@ public sealed class LineupChannelsInput
 /// <summary>Counter-Strike 2 lineups: videos of grenades by map and spot, and the spots themselves.</summary>
 [Route("api/v1/servers/{guildId}/games/cs2/lineups")]
 [ServerMember]
-public sealed class LineupsController(IUtilityStore store, IUtilityLibrary library, IDashboardDiscord discord, TimeProvider clock) : ApiController
+public sealed class LineupsController(IUtilityStore store, IUtilityLibrary library, IDashboardDiscord discord) : ApiController
 {
-    private const string ImagePath = "maps/{map}/image";
     private static readonly ErrorDescriptor NoMap = new("Lineups.Map", "App_Ln_NoMap");
     private static readonly ErrorDescriptor NotYours = new("Lineups.NotYours", "App_Ln_NotYours");
 
@@ -82,20 +80,15 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         string language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var clips = await store.ListAsync(guildId, cancellationToken);
         var saved = await store.PositionsAsync(guildId, cancellationToken);
-        var images = await store.MapImagesAsync(guildId, cancellationToken);
         var maps = MapIds(clips.Select(clip => clip.Map).Concat((await library.ChannelsAsync(guildId, cancellationToken)).Values));
-        var positions = maps.ToDictionary(map => map, map => UtilityMaps.Positions(map, saved, images.ContainsKey(map)));
+        var positions = maps.ToDictionary(map => map, map => UtilityMaps.Positions(map, saved));
         // Lineups saved with a name from an earlier version show the one used now.
         string? Now(string map, string? name) => name is null || positions[map].Any(position => position.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
             ? name : UtilityMaps.CurrentName(map, name);
-        return new LineupsPage(maps.Select(map =>
-            {
-                string? version = images.TryGetValue(map, out var at) ? at.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture) : MapGuides.Find(map)?.Version;
-                return new LineupMap(map, UtilityMaps.NameOf(map), InPool(map),
-                    version is null ? null : $"/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image?v={version}", images.ContainsKey(map), MapGuides.Find(map) is not null,
-                    positions[map].Select(position => new LineupPosition(position.Name, position.DisplayName(language), position.NameUk, position.NameRu,
-                        position.Area?.Points.Select(point => new ShapePoint(point.X, point.Y)).ToArray() ?? [], position.BuiltIn, position.Zone)).ToArray());
-            }).ToArray(),
+        return new LineupsPage(maps.Select(map => new LineupMap(map, UtilityMaps.NameOf(map), InPool(map),
+                MapGuides.Find(map) is { } guide ? $"/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image?v={guide.Version}" : null,
+                positions[map].Select(position => new LineupPosition(position.Name, position.DisplayName(language), position.NameUk, position.NameRu,
+                    position.Area?.Points.Select(point => new ShapePoint(point.X, point.Y)).ToArray() ?? [], position.BuiltIn, position.Zone)).ToArray())).ToArray(),
             clips.Select(clip => new Lineup(clip.Id, clip.Map, clip.Side, clip.Kind, Now(clip.Map, clip.Landing), Now(clip.Map, clip.ThrowFrom), clip.Provider, clip.Url, clip.EmbedUrl,
                 clip is { ChannelId: { } channel, MessageId: { } message } ? $"https://discord.com/channels/{guildId}/{channel}/{message}" : null,
                 clip.AddedBy, clip.AddedAt, CanEdit(clip), CanRemove(clip))).ToArray());
@@ -155,9 +148,8 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         var area = input.Shape.Count == 0 ? null : PositionArea.Parse(new PositionArea([.. input.Shape.Select(point => new MapPoint(point.X, point.Y))]).Shape);
         if (area is null && input.Shape.Count > 0)
             return Refused(new ErrorDescriptor("Lineups.Shape", "App_Ln_TooFewPoints"));
-        bool ownPicture = (await store.MapImagesAsync(guildId, cancellationToken)).ContainsKey(mapId);
         await store.SavePositionAsync(guildId, UtilityMaps.OnlyChanges(
-            new UtilityPosition(mapId, name, UtilityMaps.CleanPosition(input.NameUk), UtilityMaps.CleanPosition(input.NameRu), area), ownPicture), original, UserId, cancellationToken);
+            new UtilityPosition(mapId, name, UtilityMaps.CleanPosition(input.NameUk), UtilityMaps.CleanPosition(input.NameRu), area)), original, UserId, cancellationToken);
         return NoContent();
     }
 
@@ -175,40 +167,11 @@ public sealed class LineupsController(IUtilityStore store, IUtilityLibrary libra
         return NoContent();
     }
 
-    [HttpGet(ImagePath)]
+    /// <param name="guildId">Read by <see cref="ServerMemberAttribute"/>.</param>
+    [HttpGet("maps/{map}/image")]
     [ApiExplorerSettings(IgnoreApi = true)]
-    public async Task<IActionResult> Image(ulong guildId, [MaxLength(40)] string map, CancellationToken cancellationToken)
-    {
-        string mapId = UtilityMaps.IdFor(map);
-        if (await store.MapImageAsync(guildId, mapId, cancellationToken) is { } image)
-            return Pictures.Show(Response, new GroupImage(image.ContentType, image.Data, image.UpdatedAt));
-        return MapGuides.Find(mapId) is { } guide ? Pictures.Show(Response, new GroupImage("image/webp", guide.Picture, default)) : NotFound();
-    }
-
-    /// <summary>The picture is the request's body: PNG, JPEG or WebP, up to 4 MB.</summary>
-    [HttpPut(ImagePath)]
-    [ServerMember(Administrator = true)]
-    [ApiExplorerSettings(IgnoreApi = true)]
-    [RequestSizeLimit(Pictures.MaxMapBytes)]
-    public async Task<IActionResult> SaveImage(ulong guildId, [MaxLength(40)] string map, CancellationToken cancellationToken)
-    {
-        string mapId = UtilityMaps.IdFor(map);
-        if (mapId.Length == 0)
-            return Refused(NoMap);
-        if (await Pictures.ReadAsync(Request, clock.GetUtcNow(), cancellationToken) is not { } image)
-            return Refused(new ErrorDescriptor("Lineups.Image", "App_Ln_BadPicture"));
-        await store.SetMapImageAsync(guildId, mapId, image.ContentType, image.Data, cancellationToken);
-        return NoContent();
-    }
-
-    [HttpDelete(ImagePath, Name = "removeMapImage")]
-    [ServerMember(Administrator = true)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> RemoveImage(ulong guildId, [MaxLength(40)] string map, CancellationToken cancellationToken)
-    {
-        await store.SetMapImageAsync(guildId, UtilityMaps.IdFor(map), null, null, cancellationToken);
-        return NoContent();
-    }
+    public IActionResult Image(ulong guildId, [MaxLength(40)] string map) =>
+        MapGuides.Find(UtilityMaps.IdFor(map)) is { } guide ? Pictures.Show(Response, new GroupImage("image/webp", guide.Picture, default)) : NotFound();
 
     /// <summary>Which channel holds which map's videos, and how far reading them got.</summary>
     [HttpGet("channels", Name = "getLineupChannels")]

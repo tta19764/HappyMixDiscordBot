@@ -1,18 +1,15 @@
-import { useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { useState } from 'react';
 import {
   type Lineup,
   type LineupMap,
   type LineupPosition,
   removeLineupPosition,
-  removeMapImage,
   type ShapePoint,
   saveLineupPosition,
 } from '@/api/generated';
-import { client } from '@/api/generated/client.gen';
 import { Icon } from '@/components/Icon';
-import { Badge, Button, Card } from '@/components/ui';
-import { Block, Confirm } from '@/groups/parts';
+import { Badge, Button } from '@/components/ui';
+import { Block, Confirm, Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, useChange } from '@/plan/parts';
@@ -20,7 +17,8 @@ import { useServer } from '@/shell/ServerContext';
 import { zoneLooks } from '../names';
 import { refresh } from './Library';
 import { AllShapes, MapBoard, MapShape, ZoneDot } from './MapBoard';
-import { byZone, mostPoints, polygon, rectangle, spotAt } from './shapes';
+import { MapLook } from './MapLook';
+import { byZone, called, mostPoints, polygon, rectangle, spotAt } from './shapes';
 
 interface Draft {
   original: string | null;
@@ -40,8 +38,23 @@ const draftOf = (position?: LineupPosition): Draft => ({
 /** Moving less than this is a press, not a rectangle. */
 const still = 0.02;
 
-/** A map's spots: their names in three languages and where they are. */
+/** A map to look at, and behind a switch the same map to change. */
 export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
+  const t = useText();
+  const [editing, setEditing] = useState(false);
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center border-b border-border pb-1">
+        <h2 className="min-w-0 flex-1 text-heading font-semibold">{map.name}</h2>
+        <Toggle label={t('Ln_EditSpots')} checked={editing} onChange={setEditing} />
+      </div>
+      {editing ? <EditSpots map={map} lineups={lineups} /> : <MapLook map={map} lineups={lineups} />}
+    </div>
+  );
+}
+
+/** A map's spots: their names in three languages and where they are. */
+function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
   const t = useText();
   const { server } = useServer();
   const [draft, setDraft] = useState<Draft>();
@@ -64,10 +77,7 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       close();
     },
   });
-  const wanted = text.trim().toLocaleLowerCase();
-  const found = map.positions.filter((position) =>
-    [position.name, position.nameUk, position.nameRu].some((name) => name?.toLocaleLowerCase().includes(wanted)),
-  );
+  const found = map.positions.filter((position) => called(position, text));
   const used = (name: string) =>
     lineups.filter(
       (lineup) => lineup.map === map.id && lineup.landing?.toLocaleLowerCase() === name.toLocaleLowerCase(),
@@ -80,8 +90,8 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
     else if (draft.shape.length < mostPoints) setDraft({ ...draft, shape: [...draft.shape, to] });
   };
   const others = map.positions.filter((position) => position.name !== draft?.original);
-  // Without a shape of the server's own, the one on the game's picture shows.
-  const returns = open?.builtIn && map.gamePicture && !map.ownPicture;
+  // Without a shape of the server's own, the ready one shows.
+  const returns = open?.builtIn;
   const few = draft && draft.shape.length > 0 && draft.shape.length < 3;
   return (
     <>
@@ -93,6 +103,7 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
                 map={map}
                 named={others}
                 faded={!!draft}
+                focus={open?.shape}
                 onPress={(point) => {
                   const spot = spotAt(map.positions, point);
                   if (spot) setDraft(draftOf(spot));
@@ -121,12 +132,8 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
               <p className="text-small text-text-muted">{t(draft ? 'Ln_DrawHint' : 'Ln_SpotsHint')}</p>
             </>
           ) : (
-            <Empty
-              title={t('Ln_NoPicture')}
-              body={t(server.administrator ? 'Ln_NoPictureAdmin' : 'Ln_NoPictureMember')}
-            />
+            <Empty title={t('Ln_NoPicture')} body={t('Ln_NoPictureBody')} />
           )}
-          {server.administrator && <MapPicture map={map} />}
         </div>
         {draft ? (
           <Block title={t(draft.original === null ? 'Ln_NewSpot' : 'Ln_EditSpot')} className="page-in">
@@ -259,90 +266,5 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
         <p>{t('Ln_RemoveSpotBody')}</p>
       </Confirm>
     </>
-  );
-}
-
-const most = 4 * 1024 * 1024;
-
-/** For administrators: the picture everything is drawn on. */
-function MapPicture({ map }: { map: LineupMap }) {
-  const t = useText();
-  const { server } = useServer();
-  const input = useRef<HTMLInputElement>(null);
-  /** The game's picture shows now. */
-  const ready = map.gamePicture && !map.ownPicture;
-  const [asking, setAsking] = useState(false);
-  const upload = useChange<File>({
-    refresh,
-    send: (file) =>
-      client.put({
-        url: `/api/v1/servers/${server.id}/games/cs2/lineups/maps/${map.id}/image`,
-        body: file,
-        bodySerializer: null,
-        headers: { 'Content-Type': file.type },
-        throwOnError: true,
-      }),
-    done: 'Ln_PictureSaved',
-  });
-  const remove = useChange({
-    refresh,
-    send: () => removeMapImage({ path: { guildId: server.id, map: map.id }, throwOnError: true }),
-    done: 'Ln_PictureRemoved',
-    after: () => setAsking(false),
-  });
-  return (
-    <Card className="space-y-3 p-4">
-      <div>
-        <h2 className="font-semibold">{t('Ln_Picture', map.name)}</h2>
-        <p className="mt-1 text-small text-text-muted">
-          {t(ready ? 'Ln_ReadyPicture' : map.gamePicture ? 'Ln_OwnPicture' : 'Ln_PictureHelp')}
-        </p>
-      </div>
-      <input
-        ref={input}
-        type="file"
-        aria-label={t('Ln_Picture', map.name)}
-        accept="image/png,image/jpeg,image/webp"
-        className="sr-only"
-        tabIndex={-1}
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          event.target.value = '';
-          if (!file) return;
-          if (file.size > most) toast.error(t('Ln_BadPicture'));
-          else upload.mutate(file);
-        }}
-      />
-      <div className="flex flex-wrap gap-2">
-        <Button className="flex-1" disabled={upload.isPending} onClick={() => input.current?.click()}>
-          <Icon name="picture" />
-          {t(
-            upload.isPending
-              ? 'Ln_Uploading'
-              : ready
-                ? 'Ln_AddOwn'
-                : map.imageUrl
-                  ? 'Ln_ReplacePicture'
-                  : 'Ln_AddPicture',
-          )}
-        </Button>
-        {map.ownPicture && (
-          <Button variant={map.gamePicture ? 'primary' : undefined} onClick={() => setAsking(true)}>
-            {!map.gamePicture && <Icon name="bin" />}
-            {t(map.gamePicture ? 'Ln_UseReady' : 'Ln_Remove')}
-          </Button>
-        )}
-      </div>
-      <Confirm
-        open={asking}
-        close={() => setAsking(false)}
-        title={t(map.gamePicture ? 'Ln_UseReadyTitle' : 'Ln_RemovePictureTitle')}
-        action={t(map.gamePicture ? 'Ln_UseReady' : 'Ln_Remove')}
-        busy={remove.isPending}
-        onConfirm={() => remove.mutate()}
-      >
-        <p>{t(map.gamePicture ? 'Ln_UseReadyBody' : 'Ln_RemovePictureBody')}</p>
-      </Confirm>
-    </Card>
   );
 }

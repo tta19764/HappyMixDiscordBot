@@ -7,11 +7,11 @@ namespace HappyMix.Application.Cs2;
 /// <summary>
 /// A map we know well: the game's own radar cut to the map (<see cref="Picture"/>, WebP) and its spots with the names
 /// players really say in each language and their shapes on that picture. <see cref="Old"/> leads from names used
-/// before to the ones used now, for lineups saved with them.
+/// before to the ones used now, for lineups saved with them. A few spots have a name but no shape yet.
 /// </summary>
 public sealed record MapGuide(string Id, IReadOnlyDictionary<string, string> Old, IReadOnlyList<UtilityPosition> Spots, byte[] Picture, string Version);
 
-/// <summary>The maps of Premier and FACEIT, read once from maps.json and the pictures beside it.</summary>
+/// <summary>All maps with lineups, read once from maps.json and the pictures beside it.</summary>
 public static class MapGuides
 {
     private static readonly Lazy<Dictionary<string, MapGuide>> All = new(Read);
@@ -40,5 +40,5 @@ public static class MapGuides
         ?? throw new InvalidOperationException($"{file} isn't in the program.");
 
     private sealed record SavedMap(string Id, Dictionary<string, string> Old, SavedSpot[] Spots);
-    private sealed record SavedSpot(string Name, string Uk, string Ru, string Zone, string Shape);
+    private sealed record SavedSpot(string Name, string Uk, string Ru, string Zone, string? Shape);
 }

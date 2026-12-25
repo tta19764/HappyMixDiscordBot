@@ -27,13 +27,13 @@ const atOnce = 20;
 const watch = (lineup: Lineup) => visit(lineup.embedUrl ?? lineup.url);
 
 /** Press a spot on the map to see what is thrown there. */
-export function Library({ page, map, onSpots }: { page: LineupsPage; map: LineupMap; onSpots: () => void }) {
+export function Library({ page, map, start }: { page: LineupsPage; map: LineupMap; start?: string | undefined }) {
   const t = useText();
   const colors = useColors();
   const { server, person, format } = useServer();
   const [side, setSide] = useState<UtilitySide | 'any'>('any');
   const [kind, setKind] = useState<UtilityKind | 'any'>('any');
-  const [spot, setSpot] = useState<string>();
+  const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [most, setMost] = useState(atOnce);
   const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
@@ -136,6 +136,8 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
         <MapBoard
           map={map}
           chosen={spot}
+          // The spot and everywhere it is thrown from.
+          focus={spot ? [spot, ...shown.map(({ throwFrom }) => throwFrom)].flatMap(shape) : undefined}
           named={map.positions}
           onPress={(point) => {
             const found = spotAt(map.positions, point);
@@ -185,10 +187,7 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
           )}
         </MapBoard>
       ) : (
-        <Card style={{ gap: 12 }}>
-          <Txt tone="muted">{t('Ln_NoPicture')}</Txt>
-          {server.administrator && <Button onPress={onSpots}>{t('Ln_AddPicture')}</Button>}
-        </Card>
+        <Txt tone="muted">{t('Ln_NoPicture')}</Txt>
       )}
       {map.imageUrl && (
         <Txt size="small" tone="muted">
