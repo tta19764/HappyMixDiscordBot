@@ -1,14 +1,14 @@
+import { lazy, Suspense } from 'react';
 import { PageHead, Tabs } from '@/admin/parts';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
-import { Card, LinkButton } from '@/components/ui';
+import { Card, LinkButton, Skeleton } from '@/components/ui';
 import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { Battlegrounds } from './BattlegroundsTab';
 import { CrewTab } from './barotrauma/CrewTab';
 import { ModsTab } from './barotrauma/ModsTab';
-import { WikiTab } from './barotrauma/WikiTab';
 import type { CardChoice } from './battlegrounds';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
@@ -20,6 +20,9 @@ import { Mastery } from './Mastery';
 import { MetaPosting } from './MetaPosting';
 import { Phasmophobia, PhasmoTabs } from './Phasmophobia';
 import { ServerStats } from './ServerStats';
+
+// The wiki brings its pictures along, so only those who open it load it.
+const WikiTab = lazy(() => import('./barotrauma/WikiTab'));
 
 /** Every game with pages of its own, or one of them. */
 export function GamesPage({
@@ -141,7 +144,9 @@ function Game({
         open === 'mods' ? (
           <ModsTab />
         ) : open === 'wiki' ? (
-          <WikiTab />
+          <Suspense fallback={<Skeleton className="h-96" />}>
+            <WikiTab />
+          </Suspense>
         ) : (
           <CrewTab />
         )
