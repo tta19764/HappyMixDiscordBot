@@ -1,12 +1,10 @@
 import type { ModRow, ModsAdded, ModsPage } from '@/api/generated';
-import type { useText } from '@/lib/useText';
+import type { Text } from '@/lib/textKey';
 
 export const modParts = [['barotrauma', 'mods']];
 export const workshop = (id: string) => `https://steamcommunity.com/sharedfiles/filedetails/?id=${id}`;
 export const makeCollection = 'https://steamcommunity.com/workshop/editcollection/?appid=602960';
 export const authorPage = (steamId: string) => `https://steamcommunity.com/profiles/${steamId}`;
-
-type Text = ReturnType<typeof useText>;
 
 export type Show = 'all' | 'mine' | 'others' | 'against';
 export const shows: Show[] = ['all', 'mine', 'others', 'against'];

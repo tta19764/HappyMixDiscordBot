@@ -1,5 +1,5 @@
 import type { CrewJob, RightGroup, RolePerson, RoleRow, RolesPage, RoleUse } from '@/api/generated';
-import type { T } from '@/lib/useText';
+import type { Text } from '@/lib/textKey';
 
 export const rightGroups: RightGroup[] = ['server', 'moderation', 'text', 'voice'];
 
@@ -16,7 +16,7 @@ export const ownRoles = (page: RolesPage) => page.roles.filter((role) => role.id
 export const follows = (role: RoleRow) => ['group', 'news', 'job'].includes(role.kind);
 
 /** What HappyMix uses a role for, with the group, game or job it belongs to. */
-export const usedFor = (t: T, { kind, name }: RoleUse) => {
+export const usedFor = (t: Text, { kind, name }: RoleUse) => {
   const what = t(`Role_Use_${kind}`);
   return name ? `${what} (${kind === 'job' ? t(`Baro_Job_${name as CrewJob}`) : name})` : what;
 };

@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { useIsFocused } from 'expo-router';
 import { type ComponentRef, createContext, type ReactNode, use, useEffect, useId, useRef, useState } from 'react';
-import { type TextStyle, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { processColor, type TextStyle, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import Animated, { type CSSAnimationProperties, steps, useReducedMotion } from 'react-native-reanimated';
 import Svg, { Defs, Line, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import type { WornLooks } from '@/api/generated';
@@ -95,6 +95,9 @@ export const useWorn = (id: string) => use(Worn)(id);
 
 const cover: ViewStyle = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 };
 
+/** How opaque a color is: react-native-svg takes that only on its own and forgets it in a color. */
+const opacityOf = (color: string) => ((Number(processColor(color)) >>> 24) & 255) / 255;
+
 /** Colors that blend from the left to the right or from the top down, behind what is next to it. */
 export function Blend({ colors, slant = false, down = false }: { colors: string[]; slant?: boolean; down?: boolean }) {
   const id = `blend${useId().replace(/\W/g, '')}`;
@@ -105,7 +108,7 @@ export function Blend({ colors, slant = false, down = false }: { colors: string[
           <LinearGradient id={id} x1="0" y1="0" x2={down ? '0' : '1'} y2={slant || down ? '1' : '0'}>
             {colors.map((color, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: the same color may come twice.
-              <Stop key={index} offset={index / (colors.length - 1)} stopColor={color} />
+              <Stop key={index} offset={index / (colors.length - 1)} stopColor={color} stopOpacity={opacityOf(color)} />
             ))}
           </LinearGradient>
         </Defs>

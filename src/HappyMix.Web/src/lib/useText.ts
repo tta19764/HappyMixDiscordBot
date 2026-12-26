@@ -1,8 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Language, TextKey } from './i18n';
-
-export type Text = (key: TextKey, ...values: (string | number)[]) => string;
+import type { Text } from './textKey';
 
 /** t('Key', a, b) fills {0} and {1}. t.count('Key', n, …) picks the plural form for n; {0} is n unless values are given. */
 export function useText() {
