@@ -4191,4 +4191,69 @@
   <data name="App_Guest_Reload" xml:space="preserve"><value>Попробовать ещё раз</value></data>
   <data name="App_Guest_Member" xml:space="preserve"><value>Открыть в HappyMix</value></data>
   <data name="App_Guest_Foot" xml:space="preserve"><value>Здесь видно только то, чем этот человек решил поделиться.</value></data>
+  <data name="App_Anime_Title" xml:space="preserve"><value>Аниме</value></data>
+  <data name="App_Help_Anime" xml:space="preserve"><value>Аниме, которое выходит сейчас, расписание новых серий по вашему времени, премьеры следующего сезона и все анонсы. Любое можно добавить в список просмотра.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Новые серии и премьеры по данным AniList.</value></data>
+  <data name="App_Anime_Now" xml:space="preserve"><value>Этот сезон</value></data>
+  <data name="App_Anime_Week" xml:space="preserve"><value>Расписание</value></data>
+  <data name="App_Anime_Next" xml:space="preserve"><value>Следующий сезон</value></data>
+  <data name="App_Anime_winter" xml:space="preserve"><value>Зима {0}</value></data>
+  <data name="App_Anime_spring" xml:space="preserve"><value>Весна {0}</value></data>
+  <data name="App_Anime_summer" xml:space="preserve"><value>Лето {0}</value></data>
+  <data name="App_Anime_autumn" xml:space="preserve"><value>Осень {0}</value></data>
+  <data name="App_Anime_View" xml:space="preserve"><value>Показать</value></data>
+  <data name="App_Anime_View_airing" xml:space="preserve"><value>Выходит</value></data>
+  <data name="App_Anime_View_finished" xml:space="preserve"><value>Завершено</value></data>
+  <data name="App_Anime_View_mine" xml:space="preserve"><value>В моих списках</value></data>
+  <data name="App_Anime_View_all" xml:space="preserve"><value>Всё</value></data>
+  <data name="App_Anime_Kind" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Anime_Kind_all" xml:space="preserve"><value>Все виды</value></data>
+  <data name="App_Anime_Kind_series" xml:space="preserve"><value>Сериалы</value></data>
+  <data name="App_Anime_Kind_shortSeries" xml:space="preserve"><value>Короткие серии</value></data>
+  <data name="App_Anime_Kind_film" xml:space="preserve"><value>Фильмы</value></data>
+  <data name="App_Anime_Kind_special" xml:space="preserve"><value>Спецвыпуски</value></data>
+  <data name="App_Anime_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Anime_Order_popular" xml:space="preserve"><value>Сначала популярные</value></data>
+  <data name="App_Anime_Order_soon" xml:space="preserve"><value>Сначала ближайшая серия</value></data>
+  <data name="App_Anime_Order_rating" xml:space="preserve"><value>Сначала с высокой оценкой</value></data>
+  <data name="App_Anime_Order_name" xml:space="preserve"><value>По названию</value></data>
+  <data name="App_Anime_Find" xml:space="preserve"><value>Найти название</value></data>
+  <data name="App_Anime_Eps_outOfTotal" xml:space="preserve"><value>Вышло серий: {0} из {1}</value></data>
+  <data name="App_Anime_Eps_out" xml:space="preserve"><value>Вышло серий: {0}, сколько будет, не объявлено</value></data>
+  <data name="App_Anime_Eps_outUnknown" xml:space="preserve"><value>Всего серий: {1}, сколько вышло, неизвестно</value></data>
+  <data name="App_Anime_Eps_unknown" xml:space="preserve"><value>Количество серий неизвестно</value></data>
+  <data name="App_Anime_Eps_total" xml:space="preserve"><value>Серий: {1}</value></data>
+  <data name="App_Anime_Eps_noTotal" xml:space="preserve"><value>Количество серий не объявлено</value></data>
+  <data name="App_Anime_Episode" xml:space="preserve"><value>Серия {0}</value></data>
+  <data name="App_Anime_EpisodeOf" xml:space="preserve"><value>Серия {0} из {1}</value></data>
+  <data name="App_Anime_NextAt" xml:space="preserve"><value>Серия {0}: {1}, {2}</value></data>
+  <data name="App_Anime_NoNext" xml:space="preserve"><value>Следующая серия: даты ещё нет</value></data>
+  <data name="App_Anime_Paused" xml:space="preserve"><value>Перерыв</value></data>
+  <data name="App_Anime_First" xml:space="preserve"><value>Премьера</value></data>
+  <data name="App_Anime_Last" xml:space="preserve"><value>Последняя серия</value></data>
+  <data name="App_Anime_IsOut" xml:space="preserve"><value>Вышла</value></data>
+  <data name="App_Anime_Started" xml:space="preserve"><value>Уже началось</value></data>
+  <data name="App_Anime_NoDay" xml:space="preserve"><value>{0}, день не объявлен</value></data>
+  <data name="App_Anime_NoDate" xml:space="preserve"><value>Даты ещё нет</value></data>
+  <data name="App_Anime_Zone" xml:space="preserve"><value>Когда серия выходит впервые, по вашему часовому поясу ({0}). Субтитры могут появиться позже.</value></data>
+  <data name="App_Anime_NoEpisodes" xml:space="preserve"><value>Новых серий нет</value></data>
+  <data name="App_Anime_Failed" xml:space="preserve"><value>AniList не отвечает</value></data>
+  <data name="App_Anime_FailedBody" xml:space="preserve"><value>Аниме берём оттуда. Попробуйте через несколько минут.</value></data>
+  <data name="App_Anime_Old" xml:space="preserve"><value>AniList сейчас не отвечает, поэтому это данные за {0}.</value></data>
+  <data name="App_Anime_None" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="App_Anime_NoneBody" xml:space="preserve"><value>Попробуйте другие фильтры.</value></data>
+  <data name="App_Anime_More" xml:space="preserve"><value>Показать ещё ({0})</value></data>
+  <data name="App_Anime_Add" xml:space="preserve"><value>Добавить в список просмотра: {0}</value></data>
+  <data name="App_Anime_AddTo" xml:space="preserve"><value>Добавить в список просмотра</value></data>
+  <data name="App_Anime_AddHint" xml:space="preserve"><value>Список сообщает о новых сериях. Список группы наполняют её организатор и модераторы.</value></data>
+  <data name="App_Anime_MyList" xml:space="preserve"><value>Мой список</value></data>
+  <data name="App_Anime_OnList" xml:space="preserve"><value>Уже в списке</value></data>
+  <data name="App_Anime_Added" xml:space="preserve"><value>Добавлено: {0}.</value></data>
+  <data name="App_Anime_Page" xml:space="preserve"><value>Открыть на AniList</value></data>
+  <data name="App_Anime_Announced" xml:space="preserve"><value>Анонсы</value></data>
+  <data name="App_Anime_AnnouncedHint" xml:space="preserve"><value>Всё, что анонсировано на AniList. Проверяется каждый день, эти данные за {0}.</value></data>
+  <data name="App_Anime_NoMonth" xml:space="preserve"><value>{0}, месяц не объявлен</value></data>
+  <data name="App_Anime_When" xml:space="preserve"><value>Когда</value></data>
+  <data name="App_Anime_When_all" xml:space="preserve"><value>Любое время</value></data>
+  <data name="App_Anime_Order_date" xml:space="preserve"><value>По дате</value></data>
 </root>

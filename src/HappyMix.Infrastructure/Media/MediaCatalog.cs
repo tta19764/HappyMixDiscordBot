@@ -375,10 +375,7 @@ internal sealed partial class MediaCatalog(IHttpClientFactory clients, IDbContex
     private async Task<JsonDocument> AniListAsync(string query, object? variables, CancellationToken cancellationToken)
     {
         using var client = clients.CreateClient(HttpClientName);
-        using var response = await client.PostAsJsonAsync("https://graphql.anilist.co", new { query, variables }, Json, cancellationToken);
-        response.EnsureSuccessStatusCode();
-        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        return await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        return await AniListApi.AskAsync(client, query, variables, cancellationToken);
     }
 
     private static MediaInfo? AniList(JsonElement anime)

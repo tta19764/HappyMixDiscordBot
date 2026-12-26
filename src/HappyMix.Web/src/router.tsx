@@ -35,6 +35,7 @@ import { Shell } from './shell/Shell';
 
 /** Each page is a file of its own: it comes when a link to it is touched, or once the first page stands (Shell). */
 const ActivityPage = lazyRouteComponent(() => import('@/admin/ActivityPage'), 'ActivityPage');
+const AnimePage = lazyRouteComponent(() => import('./anime/AnimePage'), 'AnimePage');
 const ApproveAccountPage = lazyRouteComponent(() => import('./people/ApproveAccountPage'), 'ApproveAccountPage');
 const AvailabilityPage = lazyRouteComponent(() => import('./plan/AvailabilityPage'), 'AvailabilityPage');
 const CalendarPage = lazyRouteComponent(() => import('./calendar/CalendarPage'), 'CalendarPage');
@@ -324,6 +325,11 @@ const parcels = createRoute({
   path: 'parcels/{-$tab}',
   component: page([ParcelsPage], () => <ParcelsPage tab={parcels.useParams().tab} />),
 });
+const anime = createRoute({
+  getParentRoute: () => server,
+  path: 'anime/{-$tab}',
+  component: page([AnimePage], () => <AnimePage tab={anime.useParams().tab} />),
+});
 const clips = createRoute({
   getParentRoute: () => server,
   path: 'clips/{-$tab}',
@@ -489,6 +495,7 @@ export const createAppRouter = (queries: QueryClient) =>
         places,
         streaks,
         parcels,
+        anime,
         clips,
         coins,
         soundpad,

@@ -4191,4 +4191,69 @@
   <data name="App_Guest_Reload" xml:space="preserve"><value>Спробувати ще раз</value></data>
   <data name="App_Guest_Member" xml:space="preserve"><value>Відкрити в HappyMix</value></data>
   <data name="App_Guest_Foot" xml:space="preserve"><value>Тут видно лише те, чим ця людина вирішила поділитися.</value></data>
+  <data name="App_Anime_Title" xml:space="preserve"><value>Аніме</value></data>
+  <data name="App_Help_Anime" xml:space="preserve"><value>Аніме, яке виходить зараз, розклад нових серій за вашим часом, прем’єри наступного сезону та всі анонси. Будь-яке можна додати до списку перегляду.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Нові серії та прем’єри за даними AniList.</value></data>
+  <data name="App_Anime_Now" xml:space="preserve"><value>Цей сезон</value></data>
+  <data name="App_Anime_Week" xml:space="preserve"><value>Розклад</value></data>
+  <data name="App_Anime_Next" xml:space="preserve"><value>Наступний сезон</value></data>
+  <data name="App_Anime_winter" xml:space="preserve"><value>Зима {0}</value></data>
+  <data name="App_Anime_spring" xml:space="preserve"><value>Весна {0}</value></data>
+  <data name="App_Anime_summer" xml:space="preserve"><value>Літо {0}</value></data>
+  <data name="App_Anime_autumn" xml:space="preserve"><value>Осінь {0}</value></data>
+  <data name="App_Anime_View" xml:space="preserve"><value>Показати</value></data>
+  <data name="App_Anime_View_airing" xml:space="preserve"><value>Виходить</value></data>
+  <data name="App_Anime_View_finished" xml:space="preserve"><value>Завершено</value></data>
+  <data name="App_Anime_View_mine" xml:space="preserve"><value>У моїх списках</value></data>
+  <data name="App_Anime_View_all" xml:space="preserve"><value>Усе</value></data>
+  <data name="App_Anime_Kind" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Anime_Kind_all" xml:space="preserve"><value>Усі види</value></data>
+  <data name="App_Anime_Kind_series" xml:space="preserve"><value>Серіали</value></data>
+  <data name="App_Anime_Kind_shortSeries" xml:space="preserve"><value>Короткі серії</value></data>
+  <data name="App_Anime_Kind_film" xml:space="preserve"><value>Фільми</value></data>
+  <data name="App_Anime_Kind_special" xml:space="preserve"><value>Спешли</value></data>
+  <data name="App_Anime_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Anime_Order_popular" xml:space="preserve"><value>Спершу популярні</value></data>
+  <data name="App_Anime_Order_soon" xml:space="preserve"><value>Спершу найближча серія</value></data>
+  <data name="App_Anime_Order_rating" xml:space="preserve"><value>Спершу з найвищою оцінкою</value></data>
+  <data name="App_Anime_Order_name" xml:space="preserve"><value>За назвою</value></data>
+  <data name="App_Anime_Find" xml:space="preserve"><value>Знайти назву</value></data>
+  <data name="App_Anime_Eps_outOfTotal" xml:space="preserve"><value>Вийшло серій: {0} з {1}</value></data>
+  <data name="App_Anime_Eps_out" xml:space="preserve"><value>Вийшло серій: {0}, скільки буде, не оголошено</value></data>
+  <data name="App_Anime_Eps_outUnknown" xml:space="preserve"><value>Усього серій: {1}, скільки вийшло, невідомо</value></data>
+  <data name="App_Anime_Eps_unknown" xml:space="preserve"><value>Кількість серій невідома</value></data>
+  <data name="App_Anime_Eps_total" xml:space="preserve"><value>Серій: {1}</value></data>
+  <data name="App_Anime_Eps_noTotal" xml:space="preserve"><value>Кількість серій не оголошено</value></data>
+  <data name="App_Anime_Episode" xml:space="preserve"><value>Серія {0}</value></data>
+  <data name="App_Anime_EpisodeOf" xml:space="preserve"><value>Серія {0} з {1}</value></data>
+  <data name="App_Anime_NextAt" xml:space="preserve"><value>Серія {0}: {1}, {2}</value></data>
+  <data name="App_Anime_NoNext" xml:space="preserve"><value>Наступна серія: дати ще немає</value></data>
+  <data name="App_Anime_Paused" xml:space="preserve"><value>Перерва</value></data>
+  <data name="App_Anime_First" xml:space="preserve"><value>Прем’єра</value></data>
+  <data name="App_Anime_Last" xml:space="preserve"><value>Остання серія</value></data>
+  <data name="App_Anime_IsOut" xml:space="preserve"><value>Вийшла</value></data>
+  <data name="App_Anime_Started" xml:space="preserve"><value>Уже почалося</value></data>
+  <data name="App_Anime_NoDay" xml:space="preserve"><value>{0}, день не оголошено</value></data>
+  <data name="App_Anime_NoDate" xml:space="preserve"><value>Дати ще немає</value></data>
+  <data name="App_Anime_Zone" xml:space="preserve"><value>Коли серія виходить уперше, за вашим часовим поясом ({0}). Субтитри можуть з’явитися пізніше.</value></data>
+  <data name="App_Anime_NoEpisodes" xml:space="preserve"><value>Нових серій немає</value></data>
+  <data name="App_Anime_Failed" xml:space="preserve"><value>AniList не відповідає</value></data>
+  <data name="App_Anime_FailedBody" xml:space="preserve"><value>Аніме беремо звідти. Спробуйте за кілька хвилин.</value></data>
+  <data name="App_Anime_Old" xml:space="preserve"><value>AniList зараз не відповідає, тож це дані за {0}.</value></data>
+  <data name="App_Anime_None" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="App_Anime_NoneBody" xml:space="preserve"><value>Спробуйте інші фільтри.</value></data>
+  <data name="App_Anime_More" xml:space="preserve"><value>Показати ще ({0})</value></data>
+  <data name="App_Anime_Add" xml:space="preserve"><value>Додати до списку перегляду: {0}</value></data>
+  <data name="App_Anime_AddTo" xml:space="preserve"><value>Додати до списку перегляду</value></data>
+  <data name="App_Anime_AddHint" xml:space="preserve"><value>Список сповіщає про нові серії. Список групи наповнюють її організатор і модератори.</value></data>
+  <data name="App_Anime_MyList" xml:space="preserve"><value>Мій список</value></data>
+  <data name="App_Anime_OnList" xml:space="preserve"><value>Уже в списку</value></data>
+  <data name="App_Anime_Added" xml:space="preserve"><value>Додано: {0}.</value></data>
+  <data name="App_Anime_Page" xml:space="preserve"><value>Відкрити на AniList</value></data>
+  <data name="App_Anime_Announced" xml:space="preserve"><value>Анонси</value></data>
+  <data name="App_Anime_AnnouncedHint" xml:space="preserve"><value>Усе, що анонсовано на AniList. Перевіряється щодня, ці дані за {0}.</value></data>
+  <data name="App_Anime_NoMonth" xml:space="preserve"><value>{0}, місяць не оголошено</value></data>
+  <data name="App_Anime_When" xml:space="preserve"><value>Коли</value></data>
+  <data name="App_Anime_When_all" xml:space="preserve"><value>Будь-коли</value></data>
+  <data name="App_Anime_Order_date" xml:space="preserve"><value>За датою</value></data>
 </root>

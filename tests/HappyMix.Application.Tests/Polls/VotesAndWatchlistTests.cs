@@ -45,6 +45,29 @@ public sealed class VotesAndWatchlistTests
     private static GroupActor Actor(ulong user) => new(Guild, user, false);
 
     [Fact]
+    public async Task AnAnimeOfTheSeasonGoesOnOnesOwnListOrAGroupsWithoutAskingTheCatalog()
+    {
+        using var fixture = await PollTests.Fixture.CreateAsync();
+        var group = await fixture.GroupAsync(Organizer, [Kai]);
+        var anime = new MediaRef("anilist", "1");
+        // The catalog knows no anime here; the season does.
+        var own = (await fixture.Sender.Send(new AddWatchItemCommand(Actor(Kai), PersonalWatchlist.IdFor(Kai), "anime", anime, null, null))).Value;
+        Assert.Equal(("Title 1", "anilist", "1", "anime"), (own.Title, own.Source, own.ExternalId, own.Kind));
+        Assert.True((await fixture.Sender.Send(new AddWatchItemCommand(Actor(Kai), group, "anime", anime, null, null))).IsFailure);
+        Assert.True((await fixture.Sender.Send(new AddWatchItemCommand(Actor(Organizer), group, "anime", anime, null, null))).IsSuccess);
+
+        var lists = (await fixture.Sender.Send(new HappyMix.Application.Anime.GetAnimeWatchlistsQuery(Actor(Kai)))).Value;
+        Assert.Equal([(PersonalWatchlist.IdFor(Kai), true, "1"), (group, false, "1")], lists.Select(list => (list.GroupId, list.CanAdd, Assert.Single(list.Titles))));
+        Assert.Null(lists[0].Name);
+        // Some anime are called by a whole sentence.
+        Assert.Equal(120, (await fixture.Sender.Send(new AddWatchItemCommand(Actor(Kai), PersonalWatchlist.IdFor(Kai), "anime", new MediaRef("anilist", "long"), null, null))).Value.Title.Length);
+        // One of the announced has begun since the answer.
+        Assert.Equal("3", Assert.Single((await fixture.Sender.Send(new HappyMix.Application.Anime.GetAnimeAnnouncedQuery())).Value.Titles).Title.Id);
+        // Someone outside the group sees only their own.
+        Assert.Empty(Assert.Single((await fixture.Sender.Send(new HappyMix.Application.Anime.GetAnimeWatchlistsQuery(Actor(999)))).Value).Titles);
+    }
+
+    [Fact]
     public async Task BareCatalogLinksBecomeOptionsWithDetails()
     {
         using var fixture = await PollTests.Fixture.CreateAsync();

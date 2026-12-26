@@ -623,6 +623,30 @@ export const serverQueries = (guildId: string) => {
         queryKey: [...key, 'coins', 'board', period],
         queryFn: async () => (await api.getCoinBoard({ path, query: { period }, throwOnError: true })).data,
       }),
+    animeNow: queryOptions({
+      queryKey: [...key, 'anime', 'now'],
+      queryFn: async () => (await api.getAnimeNow({ path, throwOnError: true })).data,
+      // An episode whose time has come counts as out.
+      staleTime: 60 * seconds,
+      refetchInterval: 300 * seconds,
+    }),
+    animeNext: queryOptions({
+      queryKey: [...key, 'anime', 'next'],
+      queryFn: async () => (await api.getAnimeNext({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    /** The server asks for these once a day. */
+    animeAnnounced: queryOptions({
+      queryKey: [...key, 'anime', 'announced'],
+      queryFn: async () => (await api.getAnimeAnnounced({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    /** Under the groups: it is renewed with their watchlists. */
+    animeWatchlists: queryOptions({
+      queryKey: [...key, 'groups', 'anime-watchlists'],
+      queryFn: async () => (await api.getAnimeWatchlists({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     esportsWeek: (game: string) =>
       queryOptions({
         queryKey: [...key, 'esports', game, 'week'],

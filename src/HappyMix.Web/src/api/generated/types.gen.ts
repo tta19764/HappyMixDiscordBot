@@ -77,6 +77,66 @@ export type AdviceInput = {
 
 export type AdviceLevel = 'risk' | 'tidy' | 'info';
 
+export type AnimeAnnouncedPage = {
+    titles: Array<AnimeCard>;
+    askedAt: null | string;
+    failed: boolean;
+};
+
+export type AnimeCard = {
+    id: string;
+    title: string;
+    otherTitle: null | string;
+    url: null | string;
+    imageUrl: null | string;
+    format: AnimeFormat;
+    state: AnimeState;
+    out: null | number;
+    total: null | number;
+    minutes: null | number;
+    next: null | AnimeNextEpisode;
+    starts: null | AnimeDay;
+    genres: Array<string>;
+    rating: null | number;
+};
+
+export type AnimeDay = {
+    year: number;
+    month: null | number;
+    day: null | number;
+};
+
+export type AnimeEpisode = {
+    animeId: string;
+    number: number;
+    at: string;
+};
+
+export type AnimeFormat = 'series' | 'shortSeries' | 'film' | 'special';
+
+export type AnimeNextEpisode = {
+    number: number;
+    at: string;
+};
+
+export type AnimeSeasonPage = {
+    season: SeasonName;
+    year: number;
+    titles: Array<AnimeCard>;
+    episodes: Array<AnimeEpisode>;
+    askedAt: null | string;
+    failed: boolean;
+};
+
+export type AnimeState = 'coming' | 'airing' | 'paused' | 'finished';
+
+export type AnimeWatchlist = {
+    groupId: string;
+    name: null | string;
+    canAdd: boolean;
+    titles: Array<string>;
+};
+
 export type AppealInput = {
     entryId: number;
 };
@@ -3189,6 +3249,8 @@ export type SavedRole = {
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
 
+export type SeasonName = 'winter' | 'spring' | 'summer' | 'autumn';
+
 export type SeriesBets = {
     open: boolean;
     teams: Array<TeamStake>;
@@ -4221,6 +4283,146 @@ export type DeleteIdleChannelsResponses = {
 };
 
 export type DeleteIdleChannelsResponse = DeleteIdleChannelsResponses[keyof DeleteIdleChannelsResponses];
+
+export type GetAnimeNowData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/now';
+};
+
+export type GetAnimeNowErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeNowError = GetAnimeNowErrors[keyof GetAnimeNowErrors];
+
+export type GetAnimeNowResponses = {
+    /**
+     * OK
+     */
+    200: AnimeSeasonPage;
+};
+
+export type GetAnimeNowResponse = GetAnimeNowResponses[keyof GetAnimeNowResponses];
+
+export type GetAnimeNextData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/next';
+};
+
+export type GetAnimeNextErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeNextError = GetAnimeNextErrors[keyof GetAnimeNextErrors];
+
+export type GetAnimeNextResponses = {
+    /**
+     * OK
+     */
+    200: AnimeSeasonPage;
+};
+
+export type GetAnimeNextResponse = GetAnimeNextResponses[keyof GetAnimeNextResponses];
+
+export type GetAnimeAnnouncedData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/announced';
+};
+
+export type GetAnimeAnnouncedErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeAnnouncedError = GetAnimeAnnouncedErrors[keyof GetAnimeAnnouncedErrors];
+
+export type GetAnimeAnnouncedResponses = {
+    /**
+     * OK
+     */
+    200: AnimeAnnouncedPage;
+};
+
+export type GetAnimeAnnouncedResponse = GetAnimeAnnouncedResponses[keyof GetAnimeAnnouncedResponses];
+
+export type GetAnimeWatchlistsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/watchlists';
+};
+
+export type GetAnimeWatchlistsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeWatchlistsError = GetAnimeWatchlistsErrors[keyof GetAnimeWatchlistsErrors];
+
+export type GetAnimeWatchlistsResponses = {
+    /**
+     * OK
+     */
+    200: Array<AnimeWatchlist>;
+};
+
+export type GetAnimeWatchlistsResponse = GetAnimeWatchlistsResponses[keyof GetAnimeWatchlistsResponses];
 
 export type GetMyWeekData = {
     body?: never;

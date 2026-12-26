@@ -20,6 +20,7 @@ const areas: Record<string, Href> = {
   leaderboard: '/leaderboard',
   coins: '/coins',
   esports: '/esports',
+  anime: '/anime',
   soundpad: '/soundpad',
   clips: '/clips',
   news: '/news',
@@ -40,6 +41,7 @@ const areas: Record<string, Href> = {
 
 /** Parts of an area that open at once. */
 const tabs: Record<string, string[]> = {
+  anime: ['week', 'next', 'announced'],
   coins: ['shop', 'bets', 'board', 'penalties'],
   news: ['games'],
   'my-games': ['play', 'stats'],
