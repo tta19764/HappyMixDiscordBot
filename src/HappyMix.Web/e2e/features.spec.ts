@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, test } from '@playwright/test';
 import { app, fits, signIn } from './helpers';
 
 test('every game opens from the games page', async ({ page }) => {
@@ -9,6 +9,8 @@ test('every game opens from the games page', async ({ page }) => {
     'Counter-Strike 2',
     'League of Legends',
     'Phasmophobia',
+    'Hearthstone Battlegrounds',
+    'Barotrauma',
   ]);
   // Posting the meta is for administrators.
   await expect(page.getByRole('link', { name: 'Posting in Discord' })).toHaveCount(0);
@@ -36,7 +38,31 @@ test('the server’s stats and the hero meta', async ({ page }) => {
   await page.getByRole('link', { name: 'Posting in Discord' }).click();
   await page.getByRole('button', { name: /^Every day/ }).click();
   await expect(page.getByRole('combobox', { name: 'Not before' })).toBeVisible();
+  await page.getByRole('button', { name: /^Once a week/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Day' }).getByRole('option')).toHaveCount(7);
   expect(await fits(page)).toBe(true);
+});
+
+test('a page that breaks says so and keeps the menu', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.route('**/games/dota2/meta/posts', (route) => route.fulfill({ json: { posts: null } }));
+  await page.goto(`${app}/games/dota-2/posting`);
+  await expect(page.getByText('This page broke')).toBeVisible();
+  await expect(page.getByText('No connection')).toHaveCount(0);
+  expect(await fits(page)).toBe(true);
+  // The menu still leads to another page.
+  await page.locator(`a[href="${app}"]:visible`).first().click();
+  await expect(page.getByText('This page broke')).toHaveCount(0);
+});
+
+test('without a connection the page says so, and trying again opens it', async ({ page }) => {
+  await signIn(page, 'oleh');
+  await page.route('**/api/v1/session', (route) => route.abort());
+  await page.goto(`${app}/games/dota-2/posting`);
+  await expect(page.getByText('No connection to HappyMix')).toBeVisible({ timeout: 15_000 });
+  await page.unroute('**/api/v1/session');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Dota 2', level: 1 })).toBeVisible();
 });
 
 test('hero combos by size, lane and hero', async ({ page }) => {
@@ -191,8 +217,13 @@ test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
   await page.goto(`${app}/games/phasmophobia/maps`);
   const main = page.getByRole('main');
   await main.getByRole('searchbox').fill('morgue');
-  await expect(main.getByRole('heading', { level: 2 })).toHaveCount(1);
+  await expect(main.getByRole('heading', { level: 3 })).toHaveCount(1);
   await main.getByRole('searchbox').fill('');
+  // By size, with the maps to begin with and what the colors mean.
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Small maps', 'Medium maps', 'Large maps']);
+  await expect(main.getByText('Good first map')).toHaveCount(3);
+  await expect(main.getByRole('list', { name: 'What the colors mean' })).toContainText('Bathrooms');
+  expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Large' }).click();
   await expect(main.getByRole('heading', { name: 'Brownstone High School' })).toBeVisible();
   await main.getByRole('button', { name: 'All', exact: true }).click();
@@ -203,6 +234,9 @@ test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
   const garage = main.getByRole('region', { name: 'Garage' });
   await expect(garage).toContainText('The fuse box can be here');
   await expect(garage).toContainText('Monkey Paw');
+  await expect(garage).toContainText('Garages and storage');
+  await expect(plan.locator('[data-furniture="Garage"]')).toHaveCount(1);
+  await expect(plan.locator('[data-stairs="down"]')).toHaveCount(1);
   await main.getByRole('button', { name: /^Fuse box/ }).click();
   await expect(plan.locator('[data-mark="fuse"]')).toHaveCount(0);
   await main.getByRole('button', { name: 'Zoom in' }).click();
@@ -233,6 +267,22 @@ test('lineups open from the map and can be watched', async ({ page }) => {
   const main = page.getByRole('main');
   await main.getByRole('button', { name: 'Window 1' }).click();
   await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
+  // Any place of the map can be pressed, and more names show when it is bigger.
+  const names = () => main.locator('[data-spot]').count();
+  const before = await names();
+  await main.getByRole('button', { name: 'Zoom in' }).click();
+  await expect.poll(names).toBeGreaterThan(before);
+  await main.getByRole('button', { name: 'Whole map' }).click();
+  const map = main.getByRole('img', { name: 'Mirage' });
+  const box = await still(map);
+  await page.mouse.click(box.x + box.width * 0.92, box.y + box.height * 0.28);
+  await expect(main.getByRole('heading', { name: /^T Spawn/ })).toBeVisible();
+  await main.getByRole('button', { name: 'Add one for T Spawn' }).click();
+  await expect(page.getByRole('combobox', { name: 'Lands at' })).toHaveValue('T Spawn');
+  await page.keyboard.press('Escape');
+  await main.getByRole('button', { name: 'Whole map' }).click();
+  await still(map);
+  await main.getByRole('button', { name: 'Window 1' }).click();
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Watch: Window' }).click();
   await expect(page.getByRole('dialog', { name: 'Window' }).getByTitle('Window')).toBeVisible();
@@ -241,20 +291,104 @@ test('lineups open from the map and can be watched', async ({ page }) => {
   await expect(main.getByRole('link', { name: 'Map channels' })).toHaveCount(0);
 });
 
+/** Where the map stands after its movement ended; `center` puts it in the middle of the screen before. */
+async function still(map: Locator, center = true) {
+  // Until its picture is here the map is as high as wide.
+  await expect.poll(() => map.evaluate((picture: HTMLImageElement) => picture.naturalWidth)).toBeGreaterThan(0);
+  if (center) await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
+  // A movement begins a moment after the press.
+  await map.page().waitForTimeout(100);
+  let box = await map.boundingBox();
+  // A slow computer can skip a few pictures of a movement, so it has to stand for a while.
+  let same = 0;
+  await expect
+    .poll(
+      async () => {
+        const before = box;
+        box = await map.boundingBox();
+        same = JSON.stringify(before) === JSON.stringify(box) ? same + 1 : 0;
+        return same;
+      },
+      { intervals: [100] },
+    )
+    .toBeGreaterThanOrEqual(4);
+  if (!box) throw new Error('The map has no size');
+  return box;
+}
+
+test('a map can be looked at and zoomed', async ({ page, isMobile }) => {
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
+  const main = page.getByRole('main');
+  const map = main.getByRole('img', { name: 'Mirage', exact: true });
+  // Nothing can be changed until the switch is on.
+  await expect(main.getByRole('switch', { name: 'Edit positions' })).not.toBeChecked();
+  await expect(main.getByRole('button', { name: 'New position' })).toHaveCount(0);
+  const all = await still(map);
+  // A place chosen in the list comes closer, and all of the map comes back.
+  await main.getByRole('button', { name: 'Palace', exact: true }).click();
+  await expect(main.getByRole('status').getByText('Palace', { exact: true })).toBeVisible();
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.5);
+  await main.getByRole('button', { name: 'Whole map' }).click();
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeCloseTo(all.width, 0);
+  const again = await still(map);
+  expect(again.width).toBeCloseTo(all.width, 0);
+  const at = { x: again.x + again.width * 0.3, y: again.y + again.height * 0.3 };
+  if (!isMobile) {
+    // The wheel zooms to the pointer: what is under it stays there.
+    await page.mouse.move(at.x, at.y);
+    // The page itself was scrolled just now.
+    await page.waitForTimeout(400);
+    await page.mouse.wheel(0, -200);
+    await page.mouse.wheel(0, -200);
+    await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.9);
+    const near = await still(map, false);
+    expect((at.x - near.x) / near.width).toBeCloseTo(0.3, 1);
+    expect((at.y - near.y) / near.height).toBeCloseTo(0.3, 1);
+    // It is dragged with the mouse, which isn't a press.
+    await page.mouse.down();
+    await page.mouse.move(at.x - 60, at.y - 40, { steps: 4 });
+    await page.mouse.up();
+    const dragged = await still(map, false);
+    expect(near.x - dragged.x).toBeCloseTo(60, 0);
+    await main.getByRole('button', { name: 'Whole map' }).click();
+    await still(map);
+  }
+  await page.mouse.dblclick(at.x, at.y);
+  await expect.poll(async () => (await map.boundingBox())?.width ?? 0).toBeGreaterThan(all.width * 1.9);
+  // Only one part of the map, without names.
+  await main.getByRole('group', { name: 'Part of the map' }).getByRole('button', { name: 'Mid' }).click();
+  await expect(main.getByRole('button', { name: 'Palace', exact: true })).toHaveCount(0);
+  await main.getByRole('switch', { name: 'Show names' }).click();
+  await expect(main.locator('[data-spot]')).toHaveCount(0);
+  await main.getByRole('button', { name: /^Window/ }).click();
+  expect(await fits(page)).toBe(true);
+  await main.getByRole('button', { name: 'See the lineups' }).click();
+  await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
+});
+
+test('every map has its picture', async ({ page }) => {
+  await signIn(page, 'anna');
+  for (const [id, name] of [
+    ['train', 'Train'],
+    ['overpass', 'Overpass'],
+    ['vertigo', 'Vertigo'],
+  ] as const) {
+    await page.goto(`${app}/games/cs2/positions?map=${id}`);
+    await still(page.getByRole('main').getByRole('img', { name, exact: true }));
+  }
+});
+
 test('a position is drawn on the map and removed', async ({ page, isMobile }) => {
   const name = `Test spot ${isMobile ? 'phone' : 'desktop'}`;
   await signIn(page, 'oleh');
   await page.goto(`${app}/games/cs2/positions?map=mirage`);
   const main = page.getByRole('main');
+  await main.getByRole('switch', { name: 'Edit positions' }).click();
   await main.getByRole('button', { name: 'New position' }).click();
   await main.getByRole('textbox', { name: 'English' }).fill(name);
   const map = main.getByRole('img', { name: 'Mirage' });
-  // Until its picture is here the map has no height.
-  await expect.poll(async () => (await map.boundingBox())?.height ?? 0).toBeGreaterThan(100);
-  // Not under the bars of the phone.
-  await map.evaluate((picture) => picture.scrollIntoView({ block: 'center' }));
-  const box = await map.boundingBox();
-  if (!box) throw new Error('The map has no size');
+  const box = await still(map);
   const press = (x: number, y: number) => page.mouse.click(box.x + box.width * x, box.y + box.height * y);
   await press(0.85, 0.05);
   await press(0.95, 0.05);
@@ -263,10 +397,14 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   await expect(main.getByText('Drawn on the map.')).toBeVisible();
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Save' }).click();
-  await main.getByRole('button', { name: `${name} On the map` }).click();
+  // The message covers what is under it, and it stays while the mouse rests on it.
+  await expect(page.getByText('Position saved')).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(page.getByText('Position saved')).toHaveCount(0, { timeout: 10_000 });
+  await main.getByRole('button', { name, exact: true }).click();
   await main.getByRole('button', { name: 'Remove', exact: true }).last().click();
   await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: 'Remove' }).click();
-  await expect(main.getByRole('button', { name: `${name} On the map` })).toHaveCount(0);
+  await expect(main.getByRole('button', { name, exact: true })).toHaveCount(0);
 });
 
 test('map channels are guessed until they are saved', async ({ page }) => {

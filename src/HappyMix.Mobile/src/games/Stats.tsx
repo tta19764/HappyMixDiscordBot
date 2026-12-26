@@ -5,11 +5,13 @@ import { Pressable, View } from 'react-native';
 import type { GroupStatsCard, GroupStatsPage, StatNumber, StatsGame } from '@/api/generated';
 import { gameNames, numberNames, numberText, rankOf, rate, roleName, states } from '@/groups/statNames';
 import { together } from '@/groups/stats';
+import { gameIcon, MapBadge, RoleIcon } from '../logos';
 import { Select } from '../pickers';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Bar, Card, Empty, Facts, PersonName, Picture, Section, Segments, Txt } from '../ui';
+import { RankPicture } from './Rank';
 
 /** Which game's numbers show. */
 export function GameChoice({
@@ -26,15 +28,15 @@ export function GameChoice({
     <Segments
       value={value}
       onChange={onChange}
-      options={games.map((game) => ({ value: game, label: gameNames[game] }))}
+      options={games.map((game) => ({ value: game, label: gameNames[game], icon: gameIcon(game, { size: 18 }) }))}
     />
   );
 }
 
-/** A hero's or a champion's picture. Champions are drawn square, heroes wide. */
-export function Pick({ url }: { url: string | null }) {
+/** The picture of a hero, a champion or a CS2 map. Champions are drawn square, heroes wide. */
+export function Pick({ url, name }: { url: string | null; name?: string | null }) {
   const colors = useColors();
-  if (!url) return null;
+  if (!url) return <MapBadge name={name} size={30} />;
   const square = url.includes('/champion/');
   return (
     <Image
@@ -99,13 +101,17 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
         <Picture id={card.userId} name={name} url={avatarUrl} size={40} />
         <View style={{ flex: 1 }}>
           <PersonName id={card.userId} />
-          <Txt size="small" tone="subtle">
-            {[card.label, card.role && roleName(card.role), rank.note].filter(Boolean).join(' · ')}
-          </Txt>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <RoleIcon role={card.role} />
+            <Txt size="small" tone="subtle" style={{ flexShrink: 1 }}>
+              {[card.label, card.role && roleName(t, card.role), rank.note].filter(Boolean).join(' · ')}
+            </Txt>
+          </View>
         </View>
         <Txt size="small" bold>
           {rank.name}
         </Txt>
+        <RankPicture game={game === 'dota2' ? 'dota' : game} ranks={card} size={40} />
       </Pressable>
       {winRate !== null && (
         <View style={{ gap: 8 }}>
@@ -149,7 +155,7 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
           </Txt>
           {card.top.map((pick) => (
             <View key={pick.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Pick url={pick.imageUrl} />
+              <Pick url={pick.imageUrl} name={pick.name} />
               <Txt size="small" lines={1} style={{ flex: 1 }}>
                 {pick.name}
               </Txt>

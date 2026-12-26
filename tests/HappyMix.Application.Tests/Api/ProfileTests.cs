@@ -7,6 +7,7 @@ using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Activity;
+using HappyMix.Application.Home;
 using Microsoft.Extensions.DependencyInjection;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 

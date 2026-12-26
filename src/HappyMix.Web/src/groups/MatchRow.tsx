@@ -7,6 +7,7 @@ import {
   type StatNumber,
 } from '@/api/generated';
 import { Icon } from '@/components/Icon';
+import { MapBadge } from '@/components/Logos';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
@@ -25,10 +26,10 @@ export function useNumbers() {
   };
 }
 
-/** A hero's or a champion's picture, for next to its name. Champions are drawn square, heroes wide. */
+/** The picture of a hero, a champion or a CS2 map, for next to its name. Champions are drawn square, heroes wide. */
 export function Pick({ name, url, className }: { name: string; url: string | null; className?: string }) {
   const [broken, setBroken] = useState(false);
-  if (!url) return null;
+  if (!url) return <MapBadge name={name} />;
   const square = url.includes('/champion/');
   return (
     <span
@@ -77,6 +78,7 @@ export function MatchRow({
             match.won === null ? 'bg-border-strong' : match.won ? 'bg-mint-fill' : 'bg-c-coral',
           )}
         />
+        <MapBadge name={match.map} />
         <span className="min-w-0 flex-1 basis-28">
           <span className="block font-semibold">{title ?? t('Stat_Match')}</span>
           <span className="block text-small text-text-subtle">

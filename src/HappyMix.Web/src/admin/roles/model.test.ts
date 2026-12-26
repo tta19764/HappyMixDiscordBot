@@ -106,9 +106,9 @@ test('views and changes', () => {
 });
 
 test('roles of groups and news are neither given by hand nor sold', () => {
-  const kinds = ['display', 'group', 'news', 'alerts', 'separator', 'personal'] as const;
+  const kinds = ['display', 'group', 'news', 'job', 'alerts', 'separator', 'personal'] as const;
   const roles = kinds.map((kind) => role(kind, [], { kind }));
-  expect(roles.filter(follows).map(({ id }) => id)).toEqual(['group', 'news']);
+  expect(roles.filter(follows).map(({ id }) => id)).toEqual(['group', 'news', 'job']);
   expect(roles.filter(forSale).map(({ id }) => id)).toEqual(['display']);
   expect(forSale(role('mod', ['kickMembers']))).toBe(false);
 });

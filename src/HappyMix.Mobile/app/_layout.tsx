@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApiError } from '../src/api';
 import { forgetScreens, keepScreens, restore } from '../src/keep';
@@ -49,21 +50,23 @@ export default function Root() {
   }, [colors.bg]);
   if (status === 'starting') return null;
   return (
-    <SafeAreaProvider>
-      <QueryClientProvider client={queries}>
-        <ToastProvider>
-          <StatusBar style={dark ? 'light' : 'dark'} />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-            <Stack.Protected guard={status === 'in'}>
-              <Stack.Screen name="(server)" />
-            </Stack.Protected>
-            <Stack.Protected guard={status === 'out'}>
-              <Stack.Screen name="sign-in" />
-            </Stack.Protected>
-            <Stack.Screen name="signed-in" />
-          </Stack>
-        </ToastProvider>
-      </QueryClientProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
+        <QueryClientProvider client={queries}>
+          <ToastProvider>
+            <StatusBar style={dark ? 'light' : 'dark'} />
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+              <Stack.Protected guard={status === 'in'}>
+                <Stack.Screen name="(server)" />
+              </Stack.Protected>
+              <Stack.Protected guard={status === 'out'}>
+                <Stack.Screen name="sign-in" />
+              </Stack.Protected>
+              <Stack.Screen name="signed-in" />
+            </Stack>
+          </ToastProvider>
+        </QueryClientProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -5,7 +5,9 @@ import { Pressable, View } from 'react-native';
 import { type MemberCard, type MemberProfilePage, removeMemberPicture } from '@/api/generated';
 import { groupImage } from '@/groups/rules';
 import { parts } from '@/people/card';
+import { behindWords } from '@/people/layout';
 import { useChange } from '../changes';
+import { RiotNotice } from '../games/Rank';
 import { Badges, NowLines, RankFacts, scoreText } from '../person';
 import { useServer, useText } from '../server';
 import { BackButton, Button, Confirm, Facts, Loaded, Picture, Screen, Section, Segments, Txt } from '../ui';
@@ -14,6 +16,7 @@ import { Birthday } from './Birthday';
 import { CardHead } from './CardHead';
 import { MyGames } from './MyGames';
 import { MyWatchlist } from './MyWatchlist';
+import { ShareSheet } from './ShareSheet';
 
 const tabs = { about: 'Prof_About', watchlist: 'Prof_Watchlist' } as const;
 type Tab = keyof typeof tabs;
@@ -60,12 +63,13 @@ export function Profile({ id, tab: asked }: { id: string; tab?: string }) {
 function Head({ card }: { card: MemberCard }) {
   const t = useText();
   const { server } = useServer();
+  const [sharing, setSharing] = useState(false);
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
-    <CardHead card={card}>
+    <CardHead card={card} shape="wide">
       <Badges card={card} roles={12} />
       {hidden.length > 0 && (
-        <Txt size="small" tone={card.full ? 'text' : 'subtle'}>
+        <Txt size="small" tone={behindWords(card, 'wide') ? 'text' : 'subtle'}>
           {t('Prof_Hidden', hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase()).join(', '))}
         </Txt>
       )}
@@ -74,6 +78,12 @@ function Head({ card }: { card: MemberCard }) {
           {t('Prof_Edit')}
         </Button>
       )}
+      {card.mine && (
+        <Button icon="share" onPress={() => setSharing(true)}>
+          {t('Share_Button')}
+        </Button>
+      )}
+      {sharing && <ShareSheet card={card} close={() => setSharing(false)} />}
       {!card.mine && server.administrator && (card.pictureAt || card.banner) && <RemovePicture card={card} />}
     </CardHead>
   );
@@ -127,6 +137,7 @@ function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage
       {ranks && (
         <Section title={t('Prof_Ranks')}>
           <RankFacts card={card} />
+          {card.lol?.tier && <RiotNotice />}
         </Section>
       )}
       {rankings.length > 0 && (

@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import AccountLinks from '../app/(server)/account-links';
 import Accounts from '../app/(server)/accounts';
 import Activity from '../app/(server)/activity';
+import Anime from '../app/(server)/anime';
 import Calendar from '../app/(server)/calendar';
 import Clips from '../app/(server)/clips';
 import Coins from '../app/(server)/coins';
@@ -50,6 +51,7 @@ const screens: Record<string, ComponentType> = {
   streaks: Streaks,
   'me/accounts': () => <Accounts first="discord" />,
   calendar: Calendar,
+  anime: Anime,
   places: Places,
   parcels: Parcels,
   settings: Settings,

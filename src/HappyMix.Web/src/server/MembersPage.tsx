@@ -150,7 +150,7 @@ function MemberTile({ member, presence, days }: { member: ServerMember; presence
     >
       <CardEffect id={member.userId} />
       <span className="-mx-4 -mb-3 flex flex-col">
-        <Backdrop card={member} plain="h-16" tall="h-16" />
+        <Backdrop card={member} plain="h-16" tall="h-16" low="4rem" />
       </span>
       <span className="flex w-full items-center gap-3">
         <span className="relative -mt-5 flex shrink-0 self-start">

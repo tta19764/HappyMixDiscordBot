@@ -1,6 +1,7 @@
 import type { CursedSpot, FuseBoxSpot, MapLayout, PhasmoMap, PlanFloor } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import type { TextKey } from '@/lib/textKey';
+import { isStairwell, kindOf } from './rooms';
 
 /** The plans of the maps, for the site and the app: outlines from the grid of letters, and what stands in each room. */
 
@@ -24,28 +25,46 @@ export interface Drawing {
   /** What to show: the open rooms with a little air around. */
   view: Box;
   rooms: Room[];
-  /** One line per step. */
-  stairs: string;
+  stairs: Stairs[];
+  /** Around everything indoors, the stairs too, so a gap between rooms doesn't read as a way out. */
+  walls: string;
 }
 
-const stairs = '=';
+export interface Stairs {
+  path: string;
+  /** One line per step, across the way up. */
+  steps: string;
+  inside: Box;
+  open: boolean;
+  /** A room of its own, that can be chosen. */
+  room?: string;
+}
+
+const stairsKey = '=';
+
+type Cell = [number, number];
 
 function cellsOf(rows: string[], key: string) {
-  const cells: [number, number][] = [];
+  const cells: Cell[] = [];
   for (const [y, row] of rows.entries()) for (let x = 0; x < row.length; x++) if (row[x] === key) cells.push([x, y]);
   return cells;
 }
 
-/** The outline of every cell with this letter, with its corners only. */
-function outline(rows: string[], key: string) {
-  const at = (x: number, y: number) => rows[y]?.[x] === key;
+const holds = (cells: Cell[]) => {
+  const there = new Set(cells.map(String));
+  return (x: number, y: number) => there.has(`${x},${y}`);
+};
+
+/** The outline of these cells together, with its corners only. */
+function outline(cells: Cell[]) {
+  const at = holds(cells);
   // Clockwise along each side that has another room behind it.
   const next = new Map<string, [number, number][]>();
   const side = (x: number, y: number, toX: number, toY: number) => {
     const from = `${x},${y}`;
     next.set(from, [...(next.get(from) ?? []), [toX, toY]]);
   };
-  for (const [x, y] of cellsOf(rows, key)) {
+  for (const [x, y] of cells) {
     if (!at(x, y - 1)) side(x, y, x + 1, y);
     if (!at(x + 1, y)) side(x + 1, y, x + 1, y + 1);
     if (!at(x, y + 1)) side(x + 1, y + 1, x, y + 1);
@@ -71,13 +90,14 @@ function outline(rows: string[], key: string) {
   return path;
 }
 
-function largestInside(rows: string[], key: string): Box {
+function largestInside(cells: Cell[]): Box {
+  const at = holds(cells);
   let best: Box = { x: 0, y: 0, width: 0, height: 0 };
-  for (const [x, y] of cellsOf(rows, key)) {
+  for (const [x, y] of cells) {
     let width = Number.POSITIVE_INFINITY;
-    for (let height = 1; rows[y + height - 1]?.[x] === key; height++) {
+    for (let height = 1; at(x, y + height - 1); height++) {
       let across = 0;
-      while (across < width && rows[y + height - 1]?.[x + across] === key) across++;
+      while (across < width && at(x + across, y + height - 1)) across++;
       width = across;
       if (width * height > best.width * best.height) best = { x, y, width, height };
     }
@@ -85,29 +105,99 @@ function largestInside(rows: string[], key: string): Box {
   return best;
 }
 
+/** Room for half of the wall at the edge of the plan. */
+const air = 0.15;
+
+const around = (x: number, y: number): Cell[] => [
+  [x, y - 1],
+  [x, y + 1],
+  [x - 1, y],
+  [x + 1, y],
+];
+const cut = (value: number) => Math.round(value * 100) / 100;
+
+/** Steps in every straight part of the stairs, each across its longer side. */
+function stepsOf(rows: string[], cells: Cell[]) {
+  let path = '';
+  let left = cells;
+  while (left.length > 0) {
+    const { x, y, width, height } = largestInside(left);
+    const part = left.filter(([cx, cy]) => cx >= x && cx < x + width && cy >= y && cy < y + height);
+    left = left.filter((cell) => !part.includes(cell));
+    // A square one goes on with the rest of the stairs, or to where there is a room.
+    const ends = { down: 0, across: 0 };
+    for (const [cx, cy] of part)
+      for (const [nx, ny] of around(cx, cy))
+        if ((rows[ny]?.[nx] ?? '.') !== '.' && !part.some(([px, py]) => px === nx && py === ny))
+          ends[nx === cx ? 'down' : 'across'] += rows[ny]?.[nx] === stairsKey ? 4 : 1;
+    const down = height === width ? ends.down >= ends.across : height > width;
+    for (let step = 1; step < (down ? height : width) * 3; step++)
+      path += down ? `M${x} ${cut(y + step / 3)}h${width}` : `M${cut(x + step / 3)} ${y}v${height}`;
+  }
+  return path;
+}
+
+/** Cells of stairs that touch are one flight. */
+function flightsOf(rows: string[]) {
+  const flights: Cell[][] = [];
+  const left = new Map(cellsOf(rows, stairsKey).map((cell) => [String(cell), cell]));
+  for (const [key, first] of left) {
+    left.delete(key);
+    const flight = [first];
+    for (const [x, y] of flight) for (const next of around(x, y)) if (left.delete(String(next))) flight.push(next);
+    flights.push(flight);
+  }
+  return flights;
+}
+
 /** A floor of a map; rooms that a Restricted version closes stay, faded, but don't decide what is shown. */
 export function draw({ rows, rooms }: PlanFloor, open?: string[] | null): Drawing {
   const drawn = Object.entries(rooms).map(([key, name]) => ({
     name,
-    path: outline(rows, key),
-    inside: largestInside(rows, key),
+    path: outline(cellsOf(rows, key)),
+    inside: largestInside(cellsOf(rows, key)),
     open: !open || open.includes(name),
   }));
   const shown = Object.entries(rooms)
     .filter(([, name]) => !open || open.includes(name))
     .flatMap(([key]) => cellsOf(rows, key));
-  if (!open) shown.push(...cellsOf(rows, stairs));
+  const flights = flightsOf(rows).map((cells) => {
+    const beside = cells
+      .flatMap(([x, y]) => around(x, y))
+      .map(([x, y]) => rooms[rows[y]?.[x] ?? ''])
+      .filter((name) => name !== undefined);
+    return {
+      cells,
+      open: !open || beside.some((name) => open.includes(name)),
+      indoors: beside.some((name) => kindOf(name) !== 'outside'),
+    };
+  });
+  const stairwells = Object.entries(rooms)
+    .filter(([, name]) => isStairwell(name))
+    .map(([key, room]) => ({ room, cells: cellsOf(rows, key), open: !open || open.includes(room) }));
+  if (!open) shown.push(...flights.flatMap(({ cells }) => cells));
+  const indoors = [
+    ...Object.entries(rooms)
+      .filter(([, name]) => (!open || open.includes(name)) && kindOf(name) !== 'outside')
+      .flatMap(([key]) => cellsOf(rows, key)),
+    ...flights.filter((flight) => flight.open && flight.indoors).flatMap(({ cells }) => cells),
+  ];
   const width = rows[0]?.length ?? 0;
   const left = Math.max(0, Math.min(...shown.map(([x]) => x)) - 1);
   const top = Math.max(0, Math.min(...shown.map(([, y]) => y)) - 1);
   const right = Math.min(width, Math.max(...shown.map(([x]) => x)) + 2);
   const bottom = Math.min(rows.length, Math.max(...shown.map(([, y]) => y)) + 2);
   return {
-    view: { x: left, y: top, width: right - left, height: bottom - top },
+    view: { x: left - air, y: top - air, width: right - left + 2 * air, height: bottom - top + 2 * air },
     rooms: drawn,
-    stairs: cellsOf(rows, stairs)
-      .map(([x, y]) => `M${x} ${y + 0.25}h1M${x} ${y + 0.75}h1`)
-      .join(''),
+    stairs: [...flights, ...stairwells].map(({ cells, open: free, ...flight }) => ({
+      room: 'room' in flight ? flight.room : undefined,
+      path: outline(cells),
+      steps: stepsOf(rows, cells),
+      inside: largestInside(cells),
+      open: free,
+    })),
+    walls: outline(indoors),
   };
 }
 
@@ -237,6 +327,45 @@ export function place(room: Room, marks: { kind: MarkKind; count: number }[], un
       y += size + gap / 2;
     }
   return placed;
+}
+
+export type Way = 'up' | 'down' | 'both';
+
+export const stairSigns: Record<Way, { icon: IconName; label: TextKey }> = {
+  up: { icon: 'stairs-up', label: 'Ph_StairsUp' },
+  down: { icon: 'stairs-down', label: 'Ph_StairsDown' },
+  both: { icon: 'stairs', label: 'Ph_Stairs' },
+};
+
+/** Where the stairs of a floor go. The plans don't say which are which on a floor between two others. */
+export function wayOf(map: PhasmoMap, floor: PlanFloor): Way {
+  const levels = map.plans.filter(({ area }) => (area ?? '') === (floor.area ?? '')).map(({ level }) => level);
+  const up = levels.some((level) => level > floor.level);
+  const down = levels.some((level) => level < floor.level);
+  return up === down ? 'both' : up ? 'up' : 'down';
+}
+
+export const hasStairs = (floor: PlanFloor, layout: MapLayout) =>
+  draw(floor, layout.open).stairs.some(({ open }) => open);
+
+/** Where the sign of the stairs goes, and their name under it when there is a place. In pixels, like `place`. */
+export function placeStairs({ inside }: Stairs, name: string, unit: number) {
+  const width = inside.width * unit;
+  const height = inside.height * unit;
+  const size = Math.max(10, Math.min(24, width * 0.7, height * 0.7));
+  const middle = inside.x * unit + width / 2;
+  const lines = wrap(name, Math.floor((width - 4) / letter));
+  const under = lines.length * lineHeight;
+  const named = lines.length > 0 && size + under + 6 <= height;
+  const top = inside.y * unit + (height - size - (named ? under + 2 : 0)) / 2;
+  return {
+    size,
+    x: middle - size / 2,
+    y: top,
+    lines: named
+      ? lines.map((text, index) => ({ text, x: middle, y: top + size + 2 + lineHeight * (index + 0.76) }))
+      : [],
+  };
 }
 
 /** The floors with a room to enter, from the top one down. */

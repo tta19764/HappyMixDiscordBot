@@ -2,7 +2,12 @@ import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { type CardChoice, readCards } from '@/features/battlegrounds';
 import { type FeatureGame, featureGames } from '@/features/games';
+import { Battlegrounds } from '../../src/features/BattlegroundsTab';
+import { Crew } from '../../src/features/barotrauma/Crew';
+import { Mods } from '../../src/features/barotrauma/Mods';
+import { Wiki } from '../../src/features/barotrauma/Wiki';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -12,16 +17,27 @@ import { Mastery } from '../../src/features/Mastery';
 import { MetaPosting } from '../../src/features/MetaPosting';
 import { Phasmophobia } from '../../src/features/Phasmophobia';
 import { ServerStats } from '../../src/features/ServerStats';
+import { PhasmoTabs } from '../../src/features/Signs';
 import { GamePicture } from '../../src/pictures';
 import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit'];
+const fresh = [
+  'game-stats',
+  'dota-meta',
+  'meta-posts',
+  'lineups',
+  'phasmophobia-data',
+  'faceit',
+  'battlegrounds',
+  'barotrauma',
+];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
-  const { game: key, tab, map } = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
+  const params = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
+  const { game: key, tab, map } = params;
   const { queries } = useServer();
   const cache = useQueryClient();
   const game = featureGames.find((item) => item.key === key);
@@ -38,7 +54,11 @@ export default function GamesScreen() {
               : '/more'
         }
       />
-      {game ? <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} /> : <Games />}
+      {game ? (
+        <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} cards={readCards(params)} />
+      ) : (
+        <Games />
+      )}
     </Screen>
   );
 }
@@ -81,7 +101,18 @@ function Games() {
   );
 }
 
-function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; wanted?: string }) {
+function Game({
+  game,
+  asked,
+  wanted,
+  cards,
+}: {
+  game: FeatureGame;
+  asked?: string;
+  wanted?: string;
+  /** What a link looks for among the Battlegrounds cards. */
+  cards: CardChoice;
+}) {
   const t = useText();
   const tabs = useTabs()(game);
   const [tab, setTab] = useState(asked);
@@ -91,16 +122,23 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
     <>
       <Txt size="title">{game.name}</Txt>
       <Txt tone="muted">{t(game.lead)}</Txt>
-      <Segments
-        value={open ?? ''}
-        onChange={(key) => {
-          // From one map its own tab leads back to all of them.
-          if (game.key === 'phasmophobia' && wanted)
-            router.replace({ pathname: '/games', params: { game: game.key, ...(key && { tab: key }) } });
-          else setTab(key || undefined);
-        }}
-        options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
-      />
+      {game.key === 'phasmophobia' ? (
+        <PhasmoTabs
+          tabs={tabs}
+          open={open}
+          onChange={(key) => {
+            // From one map its own tab leads back to all of them.
+            if (wanted) router.replace({ pathname: '/games', params: { game: game.key, ...(key && { tab: key }) } });
+            else setTab(key);
+          }}
+        />
+      ) : (
+        <Segments
+          value={open ?? ''}
+          onChange={(key) => setTab(key || undefined)}
+          options={tabs.map(({ key, label }) => ({ value: key ?? '', label: t(label) }))}
+        />
+      )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia
           tab={open}
@@ -108,6 +146,16 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
           // A screen of its own, so going back leads to the list.
           onMap={(id) => router.push({ pathname: '/games', params: { game: game.key, tab: 'maps', map: id } })}
         />
+      ) : game.key === 'battlegrounds' ? (
+        <Battlegrounds tab={open} asked={cards} />
+      ) : game.key === 'barotrauma' ? (
+        open === 'mods' ? (
+          <Mods />
+        ) : open === 'wiki' ? (
+          <Wiki />
+        ) : (
+          <Crew />
+        )
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (
@@ -117,7 +165,7 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
       ) : open === 'faceit' ? (
         <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
-        <Lineups view={open} map={map} onMap={setMap} onSpots={() => setTab('positions')} />
+        <Lineups view={open} map={map} onMap={setMap} onLineups={() => setTab('lineups')} />
       ) : open === 'channels' ? (
         <LineupChannels />
       ) : open === 'mastery' ? (

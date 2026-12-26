@@ -211,4 +211,6 @@
 <data name="HelpV034_161" xml:space="preserve"><value>Позначити поточну серію переглянутою й перейти до наступної.</value></data>
 <data name="HelpV034_162" xml:space="preserve"><value>Показати список перегляду групи й де ви зупинилися.</value></data>
 <data name="HelpV034_163" xml:space="preserve"><value>Показує перші 20 назв із сезоном і серією, на яких зупинилася група.</value></data>
+<data name="HelpV0312_1" xml:space="preserve"><value>Опублікувати свій профіль у цьому каналі з посиланням, яке відкриється будь-кому.</value></data>
+<data name="HelpV0312_2" xml:space="preserve"><value>Обрати, що видно, скопіювати посилання або вимкнути його можна кнопкою «Поділитися» на сторінці вашого профілю на сайті.</value></data>
 </root>

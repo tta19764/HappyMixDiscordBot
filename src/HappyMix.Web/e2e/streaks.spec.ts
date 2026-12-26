@@ -13,8 +13,13 @@ test('a streak is marked day by day', async ({ page }, info) => {
   expect(await fits(page)).toBe(true);
   await shot(page, 'streaks', true);
 
+  // The page shows it at once; a reload before the answer would cancel the change.
+  const saved = page.waitForResponse(
+    (answer) => answer.request().method() === 'PUT' && answer.url().includes('/streaks/'),
+  );
   await card.getByRole('button', { name: 'Mark today as done' }).click();
   await expect(card.getByText('50 days in a row')).toBeVisible();
+  await saved;
   await page.reload();
   const done = card.getByRole('button', { name: 'Done today' });
   await expect(done).toHaveAttribute('aria-pressed', 'true');

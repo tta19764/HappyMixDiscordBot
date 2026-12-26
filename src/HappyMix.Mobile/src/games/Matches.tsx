@@ -4,6 +4,7 @@ import { findAramPlayers, findServerAram, type GroupMatch, type GroupMatchPlayer
 import { matchKinds, numberNames, numberText } from '@/groups/statNames';
 import type { TextKey } from '@/lib/textKey';
 import { useGroupChange } from '../changes';
+import { MapBadge } from '../logos';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Badge, Button, Icon, Rows, Txt } from '../ui';
@@ -58,6 +59,7 @@ export function MatchRow({ match, groupId, everyone, league }: { match: GroupMat
             backgroundColor: match.won === null ? colors.borderStrong : match.won ? colors.mint : colors.danger,
           }}
         />
+        <MapBadge name={match.map} />
         <View style={{ flex: 1, gap: 6 }}>
           <View>
             <Txt bold>{title ?? t('Stat_Match')}</Txt>

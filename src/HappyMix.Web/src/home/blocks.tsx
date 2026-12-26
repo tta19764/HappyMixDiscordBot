@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type {
   HomeClip,
   HomeEvent,
@@ -13,6 +14,8 @@ import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import { Slider } from '@/components/Slider';
 import { Badge, Bar, Card, LinkButton, type Tone } from '@/components/ui';
+import { TeamLogo } from '@/esports/parts';
+import { GamePicture } from '@/games/GamePicture';
 import { GroupTile } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
@@ -63,6 +66,7 @@ function NextRow({
   note,
   badge,
   tone,
+  picture,
 }: {
   at: string;
   href: string;
@@ -71,6 +75,7 @@ function NextRow({
   note: string;
   badge: string | undefined;
   tone: Tone;
+  picture?: ReactNode;
 }) {
   const { format } = useServer();
   return (
@@ -85,6 +90,7 @@ function NextRow({
         <span className="block text-caption text-text-muted">{format.day(at)}</span>
       </span>
       <span className={cn('h-9 w-0.75 shrink-0', stripe)} />
+      {picture}
       <span className="flex min-w-0 flex-1 flex-col items-start gap-x-4 gap-y-1.5 md:flex-row md:items-center">
         <span className="w-full min-w-0 md:flex-1">
           <span className="block truncate font-medium">{title}</span>
@@ -128,6 +134,19 @@ function MatchRow({ match }: { match: HomeMatch }) {
       at={match.start}
       href={`/app/servers/${server.id}/esports/${match.game}`}
       stripe="bg-c-sky"
+      picture={
+        match.teams.some((team) => team.logoUrl) && (
+          <span className="flex shrink-0 gap-1.5 max-md:flex-col">
+            {match.teams.map((team) => (
+              <TeamLogo
+                key={team.name}
+                team={{ name: team.name, acronym: null, imageUrl: team.logoUrl }}
+                className="size-7 max-md:size-5"
+              />
+            ))}
+          </span>
+        )
+      }
       title={match.teams.map((team) => team.name).join(' – ')}
       note={[gameName(match.game), match.league, match.bestOf && t('Next_BestOf', match.bestOf)]
         .filter(Boolean)
@@ -287,13 +306,14 @@ export function VoiceBlock({ data }: { data: HomeVoiceRoom[] }) {
                       className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-control px-2 py-1 hover:bg-hover"
                     >
                       <Avatar id={item.userId} name={name} url={avatarUrl} />
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <PersonName id={item.userId} className="text-small" />
                         <span className="block truncate text-caption text-text-muted">
                           {item.game ?? t('Voice_Talking')}
                           {since && `, ${format.duration(since)}`}
                         </span>
                       </span>
+                      {item.gameImageUrl && <GamePicture url={item.gameImageUrl} className="w-14 rounded-[3px]" />}
                     </PersonButton>
                   </li>
                 );

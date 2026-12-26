@@ -2,7 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { type ReactNode, useRef, useState } from 'react';
 import type { MapLayout, PhasmoMap } from '@/api/generated';
 import { Icon } from '@/components/Icon';
-import { Badge } from '@/components/ui';
+import type { IconName } from '@/components/icons';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
@@ -10,7 +10,7 @@ import { useText } from '@/lib/useText';
 import { BackLink, inputClass, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { SourceLink } from './Ghosts';
-import { cursedItems, difficultyNames, mapSizes } from './names';
+import { cursedItems, difficultyNames } from './names';
 import { markColor, PlanView } from './PlanView';
 import {
   allMarks,
@@ -18,6 +18,7 @@ import {
   counted,
   floorName,
   floorsOf,
+  hasStairs,
   layoutNames,
   type MarkKind,
   mainFloor,
@@ -25,7 +26,10 @@ import {
   roomsOf,
   totals,
   traitsOf,
+  wayOf,
 } from './plan';
+import { kindOf, kindsIn, roomKinds } from './rooms';
+import { KindSign, Legend, MapTags, Sign } from './Signs';
 
 /** Everything known about one map: its plan to look around, and where things are. */
 export function MapPage({ map, part }: { map: PhasmoMap; part: string | undefined }) {
@@ -38,9 +42,9 @@ export function MapPage({ map, part }: { map: PhasmoMap; part: string | undefine
     <div className="page-in space-y-5">
       <div>
         <BackLink href={`/app/servers/${server.id}/games/phasmophobia/maps`}>{t('Ph_AllMaps')}</BackLink>
-        <div className="mt-1 flex flex-wrap items-center gap-3">
+        <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
           <h2 className="text-[1.375rem]/7 font-semibold">{map.name}</h2>
-          <Badge>{t(mapSizes[layout.size] ?? 'Ph_Size')}</Badge>
+          <MapTags map={map} layout={layout} />
         </div>
       </div>
       {map.layouts.length > 1 && (
@@ -97,24 +101,27 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
     setRoom(wanted);
     top.current?.scrollIntoView({ block: 'start' });
   };
-  const facts: [TextKey, string | number][] = [
-    ['Ph_Rooms', layout.roomCount],
-    ['Ph_Floors', layout.floors],
-    ['Ph_Exits', layout.exits.length],
-    ['Ph_Cameras', layout.cameras],
-    ['Ph_Lights', layout.lightLimit ?? 0],
-    ['Ph_Unlock', map.unlockLevel || 1],
+  const facts: [TextKey, number, IconName][] = [
+    ['Ph_Rooms', layout.roomCount, 'rooms'],
+    ['Ph_Floors', layout.floors, 'floors'],
+    ['Ph_Exits', layout.exits.length, 'door'],
+    ['Ph_Cameras', layout.cameras, 'monitor'],
+    ['Ph_Lights', layout.lightLimit ?? 0, 'sun'],
+    ['Ph_Unlock', map.unlockLevel || 1, 'star'],
   ];
   return (
     <div className="page-in space-y-5">
       <dl className="grid auto-rows-fr grid-cols-3 gap-2 md:gap-3 xl:grid-cols-6">
-        {facts.map(([label, value]) => (
+        {facts.map(([label, value, icon]) => (
           <div
             key={label}
             className="flex flex-col rounded-card border border-border bg-surface px-3 py-2.5 md:px-4 md:py-3"
           >
             <dt className="flex-1 text-caption text-text-subtle md:text-small">{t(label)}</dt>
-            <dd className="text-heading font-semibold">{value}</dd>
+            <dd className="flex items-center gap-2 text-heading font-semibold">
+              <Icon name={icon} className="text-text-subtle" />
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -126,6 +133,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                 key={level}
                 floor={floor}
                 layout={layout}
+                way={wayOf(map, floor)}
                 label={`${map.name}: ${name(floor)}`}
                 shown={shown}
                 shade={shade}
@@ -162,7 +170,12 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                   )
                 )}
               </PlanView>
-              <p className="mt-2 text-caption text-text-subtle">{t('Ph_PlanHelp')}</p>
+              <Legend
+                kinds={kindsIn(roomsOf(floor, layout))}
+                stairs={hasStairs(floor, layout) ? wayOf(map, floor) : undefined}
+                className="mt-3"
+              />
+              <p className="mt-3 text-caption text-text-subtle">{t('Ph_PlanHelp')}</p>
             </div>
             <div className="space-y-4">
               <select
@@ -172,8 +185,14 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                 className={inputClass}
               >
                 <option value="">{t('Ph_ChooseRoom')}</option>
-                {roomsOf(floor, layout).map((item) => (
-                  <option key={item}>{item}</option>
+                {kindsIn(roomsOf(floor, layout)).map((kind) => (
+                  <optgroup key={kind} label={t(roomKinds[kind].label)}>
+                    {roomsOf(floor, layout)
+                      .filter((item) => kindOf(item) === kind)
+                      .map((item) => (
+                        <option key={item}>{item}</option>
+                      ))}
+                  </optgroup>
                 ))}
               </select>
               {room && <RoomFacts map={map} layout={layout} room={room} />}
@@ -187,13 +206,13 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                       flip={() => setShown(allMarks.filter((item) => shown.includes(item) !== (item === kind)))}
                       aside={count[kind]}
                     >
-                      <Icon name={markKinds[kind].icon} className={markColor(kind)} />
+                      <Sign solid icon={markKinds[kind].icon} color={markColor(kind)} className="size-6" />
                       {t(markKinds[kind].label)}
                     </Toggle>
                   ))}
                   {layout.noGhost.length > 0 && (
                     <Toggle on={shade} flip={() => setShade(!shade)} aside={layout.noGhost.length}>
-                      <Icon name="ghost" className="text-text-subtle" />
+                      <Sign icon="ghost" color="text-text-subtle" className="size-6" />
                       {t('Ph_NeverGhost')}
                     </Toggle>
                   )}
@@ -289,7 +308,7 @@ const Toggle = ({
     type="button"
     aria-pressed={on}
     onClick={flip}
-    className="flex min-h-10 w-full items-center gap-2.5 rounded-control border border-border px-3 text-left text-small font-medium text-text-muted transition-colors duration-120 hover:border-border-hover aria-pressed:border-border-strong aria-pressed:bg-surface-2 aria-pressed:text-text max-md:min-h-11 [&:not([aria-pressed=true])_svg]:opacity-40"
+    className="flex min-h-10 w-full items-center gap-2.5 rounded-control border border-border px-3 text-left text-small font-medium text-text-muted transition-colors duration-120 hover:border-border-hover aria-pressed:border-border-strong aria-pressed:bg-surface-2 aria-pressed:text-text max-md:min-h-11 [&:not([aria-pressed=true])>span:first-child]:opacity-40"
   >
     {children}
     <span className="ml-auto text-text-subtle">{aside}</span>
@@ -319,6 +338,7 @@ function Row({
         title={`${t('Ph_Room')}: ${room}`}
         className="icon-host -mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center gap-3 rounded-control px-2 py-1.5 text-left transition-colors duration-120 hover:bg-hover"
       >
+        <KindSign kind={kindOf(room)} />
         <span className="min-w-0 flex-1">
           <span className="block font-medium">{title}</span>
           {detail && <span className="block text-small text-text-muted">{detail}</span>}
@@ -345,14 +365,20 @@ function RoomFacts({ map, layout, room }: { map: PhasmoMap; layout: MapLayout; r
   ];
   return (
     <section aria-label={room} aria-live="polite" className="rounded-control border border-brand p-3">
-      <h3 className="mb-2 font-semibold">{room}</h3>
+      <div className="mb-3 flex items-center gap-2.5">
+        <KindSign kind={kindOf(room)} className="size-9" />
+        <div className="min-w-0">
+          <h3 className="font-semibold">{room}</h3>
+          <p className="text-caption text-text-muted">{t(roomKinds[kindOf(room)].label)}</p>
+        </div>
+      </div>
       {things.length === 0 && traits.length === 0 && (
         <p className="text-small text-text-muted">{t('Ph_Room_Nothing')}</p>
       )}
       <ul className="space-y-2 text-small">
         {things.map(([kind, title, detail]) => (
           <li key={`${title} ${detail}`} className="flex gap-2.5">
-            <Icon name={markKinds[kind].icon} className={cn('size-4.5', markColor(kind))} />
+            <Sign solid icon={markKinds[kind].icon} color={markColor(kind)} className="size-6" />
             <span className="min-w-0">
               {title}
               {detail && <span className="block text-text-muted">{detail}</span>}

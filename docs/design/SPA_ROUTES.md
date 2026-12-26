@@ -111,7 +111,7 @@ The old pages were removed in v0.3.1. Addresses of pages lead to the new ones (`
 | [x] | `/game-features/{guildId}` | GET | `DashboardGameFeatures.GameFeatures` | `/app/servers/{id}/games` |
 | [x] | `/game-features/{guildId}/cs2/positions` | GET | `DashboardUtilityPositions.UtilityPositions` | `GET /api/v1/servers/{guildId}/games/cs2/lineups` |
 | [x] | `/game-features/{guildId}/cs2/positions/delete` | POST | `DashboardUtilityPositions.DeleteUtilityPosition` | `DELETE /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions` |
-| [x] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image` |
+| [x] | `/game-features/{guildId}/cs2/positions/image` | POST | `DashboardUtilityPositions.SaveUtilityMapImage` | removed in v0.4.1 |
 | [x] | `/game-features/{guildId}/cs2/positions/save` | POST | `DashboardUtilityPositions.SaveUtilityPosition` | `PUT /api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/positions` |
 | [x] | `/game-features/{guildId}/cs2/utility` | GET | `DashboardUtility.Utility` | `GET /api/v1/servers/{guildId}/games/cs2/lineups` |
 | [x] | `/game-features/{guildId}/cs2/utility/add` | POST | `DashboardUtility.AddUtility` | `POST /api/v1/servers/{guildId}/games/cs2/lineups` |

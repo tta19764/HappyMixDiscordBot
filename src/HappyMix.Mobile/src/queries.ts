@@ -228,6 +228,27 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getPlaces({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    crew: queryOptions({
+      queryKey: [...key, 'barotrauma', 'crew'],
+      queryFn: async () => (await api.getCrew({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    barotraumaWiki: queryOptions({
+      queryKey: [...key, 'barotrauma-wiki'],
+      queryFn: async () => (await api.getBarotraumaWiki({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
+    mods: (groupId?: string) =>
+      queryOptions({
+        queryKey: [...key, 'barotrauma', 'mods', groupId ?? null],
+        queryFn: async () => (await api.getMods({ path, query: { groupId }, throwOnError: true })).data,
+        staleTime: 30 * seconds,
+      }),
+    crewRoles: queryOptions({
+      queryKey: [...key, 'barotrauma', 'roles'],
+      queryFn: async () => (await api.getCrewRoles({ path, throwOnError: true })).data,
+      staleTime: 10 * seconds,
+    }),
     streaks: queryOptions({
       queryKey: [...key, 'streaks'],
       queryFn: async () => (await api.getStreaks({ path, throwOnError: true })).data,
@@ -518,6 +539,19 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getPhasmoData({ path, throwOnError: true })).data,
       staleTime: 600 * seconds,
     }),
+    battlegrounds: queryOptions({
+      queryKey: [...key, 'battlegrounds'],
+      queryFn: async () => (await api.getBattlegrounds({ path, throwOnError: true })).data,
+      staleTime: 600 * seconds,
+      // The very first time the bot is still reading them.
+      refetchInterval: (query) => (query.state.data && !query.state.data.build ? 10 * seconds : false),
+    }),
+    battlegroundsPatch: (build: number) =>
+      queryOptions({
+        queryKey: [...key, 'battlegrounds', 'patch', build],
+        queryFn: async () => (await api.getBattlegroundsPatch({ path: { ...path, build }, throwOnError: true })).data,
+        staleTime: Number.POSITIVE_INFINITY,
+      }),
     activity: (days?: number) =>
       queryOptions({
         queryKey: [...key, 'activity', days ?? 'all'],
@@ -593,6 +627,11 @@ export const serverQueries = (guildId: string) => {
       queryKey: [...key, 'looks', 'mine'],
       queryFn: async () => (await api.getLooks({ path, throwOnError: true })).data,
     }),
+    myShare: queryOptions({
+      queryKey: [...key, 'share'],
+      queryFn: async () => (await api.getMyProfileShare({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     profile: (memberId: string) =>
       queryOptions({
         queryKey: [...key, 'profiles', memberId],
@@ -618,6 +657,30 @@ export const serverQueries = (guildId: string) => {
         queryKey: [...key, 'coins', 'board', period],
         queryFn: async () => (await api.getCoinBoard({ path, query: { period }, throwOnError: true })).data,
       }),
+    animeNow: queryOptions({
+      queryKey: [...key, 'anime', 'now'],
+      queryFn: async () => (await api.getAnimeNow({ path, throwOnError: true })).data,
+      // An episode whose time has come counts as out.
+      staleTime: 60 * seconds,
+      refetchInterval: 300 * seconds,
+    }),
+    animeNext: queryOptions({
+      queryKey: [...key, 'anime', 'next'],
+      queryFn: async () => (await api.getAnimeNext({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    /** The server asks for these once a day. */
+    animeAnnounced: queryOptions({
+      queryKey: [...key, 'anime', 'announced'],
+      queryFn: async () => (await api.getAnimeAnnounced({ path, throwOnError: true })).data,
+      staleTime: 300 * seconds,
+    }),
+    /** Under the groups: it is renewed with their watchlists. */
+    animeWatchlists: queryOptions({
+      queryKey: [...key, 'groups', 'anime-watchlists'],
+      queryFn: async () => (await api.getAnimeWatchlists({ path, throwOnError: true })).data,
+      staleTime: 60 * seconds,
+    }),
     esportsWeek: (game: string) =>
       queryOptions({
         queryKey: [...key, 'esports', game, 'week'],

@@ -14,10 +14,10 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Field, inputClass, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { kindLooks, utilityKinds } from '../names';
+import { kindLooks, utilityKinds, zoneLooks } from '../names';
 import { refresh } from './Library';
-import { MapBoard, MapShape, placed, Throw } from './MapBoard';
-import { spotAt } from './shapes';
+import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
+import { byZone, spotAt, spotNamed } from './shapes';
 
 type End = 'landing' | 'throwFrom';
 
@@ -26,11 +26,14 @@ export function LineupSheet({
   maps,
   map: open,
   lineup,
+  landing,
   close,
 }: {
   maps: LineupMap[];
   map: string;
   lineup: Lineup | undefined;
+  /** Where a new one lands. */
+  landing?: string | undefined;
   close: () => void;
 }) {
   const t = useText();
@@ -40,16 +43,18 @@ export function LineupSheet({
   const [mapId, setMapId] = useState(lineup?.map ?? open);
   const [side, setSide] = useState<UtilitySide | undefined>(lineup?.side ?? undefined);
   const [kind, setKind] = useState<UtilityKind | undefined>(lineup?.kind ?? undefined);
+  const map = maps.find(({ id }) => id === mapId);
+  const positions = map?.positions ?? [];
+  /** What people read and write; the English name is saved. */
+  const label = (name: string | null | undefined) => (name ? (spotNamed(positions, name)?.label ?? name) : '');
   const [spots, setSpots] = useState<Record<End, string>>({
-    landing: lineup?.landing ?? '',
-    throwFrom: lineup?.throwFrom ?? '',
+    landing: label(lineup?.landing ?? landing),
+    throwFrom: label(lineup?.throwFrom),
   });
   const [end, setEnd] = useState<End>('landing');
   const [missed, setMissed] = useState(false);
-  const map = maps.find(({ id }) => id === mapId);
-  const shape = (name: string) =>
-    map?.positions.find((position) => position.name.toLocaleLowerCase() === name.trim().toLocaleLowerCase())?.shape ??
-    [];
+  const shape = (text: string) => spotNamed(positions, text)?.shape ?? [];
+  const nameOf = (text: string) => spotNamed(positions, text)?.name ?? text.trim();
   const path = { guildId: server.id };
   const save = useChange({
     refresh,
@@ -59,8 +64,8 @@ export function LineupSheet({
         map: mapId,
         side: side ?? null,
         kind: kind ?? null,
-        landing: spots.landing.trim(),
-        throwFrom: spots.throwFrom.trim() || null,
+        landing: nameOf(spots.landing),
+        throwFrom: nameOf(spots.throwFrom) || null,
       };
       return lineup
         ? saveLineup({ path: { ...path, id: lineup.id }, body, throwOnError: true })
@@ -70,10 +75,10 @@ export function LineupSheet({
     after: close,
   });
   const pick = (point: ShapePoint) => {
-    const found = spotAt(map?.positions ?? [], point);
+    const found = spotAt(positions, point);
     setMissed(!found);
     if (!found) return;
-    setSpots({ ...spots, [end]: found.name });
+    setSpots({ ...spots, [end]: found.label });
     // The throw usually comes next.
     if (end === 'landing') setEnd('throwFrom');
   };
@@ -175,11 +180,13 @@ export function LineupSheet({
         {field('landing')}
         {field('throwFrom')}
         <datalist id={list}>
-          {map?.positions.map(({ name, label }) => (
-            <option key={name} value={name}>
-              {label}
-            </option>
-          ))}
+          {byZone(positions).map(({ zone, positions: here }) =>
+            here.map((position) => (
+              <option key={position.name} value={position.label}>
+                {zone ? t(zoneLooks[zone][0]) : undefined}
+              </option>
+            )),
+          )}
         </datalist>
         {map?.imageUrl && (
           <div className="space-y-2">
@@ -193,27 +200,8 @@ export function LineupSheet({
               ]}
               onChange={setEnd}
             />
-            <MapBoard
-              map={map}
-              onUp={pick}
-              className="cursor-crosshair"
-              over={map.positions
-                .filter((position) => position.shape.length > 0)
-                .map((position) => (
-                  <span
-                    key={position.name}
-                    style={placed(position.shape)}
-                    className={cn(
-                      'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-[3px] bg-black/60 px-1 text-[0.625rem]/4 whitespace-nowrap text-white',
-                    )}
-                  >
-                    {position.label}
-                  </span>
-                ))}
-            >
-              {map.positions.map((position) => (
-                <MapShape key={position.name} points={position.shape} look="plain" />
-              ))}
+            <MapBoard map={map} onPress={pick} named={positions} chosen={spotNamed(positions, spots[end])?.name}>
+              <AllShapes positions={positions} look={() => 'plain'} />
               <MapShape points={shape(spots.throwFrom)} look="from" />
               <MapShape points={shape(spots.landing)} look="chosen" />
               <Throw from={shape(spots.throwFrom)} to={shape(spots.landing)} />

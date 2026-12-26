@@ -9,14 +9,14 @@ test('a look is tried on, put on for free by an administrator and taken off', as
   const tile = main.getByRole('button', { name: /^Stitched/ });
   await tile.click();
   const preview = main.getByRole('region', { name: 'How others see you' });
-  await expect(preview.locator('.look-cloth').first()).toBeVisible();
+  await expect(preview.locator('.look-on-stitch').first()).toBeVisible();
   const bar = main.getByRole('region', { name: 'Stitched' });
   // An earlier run may have left it.
   const free = bar.getByRole('button', { name: 'Put it on for free' });
   const again = bar.getByRole('button', { name: 'Put on' });
   await free.or(again).first().click();
   await expect(tile).toContainText('Worn');
-  await expect(page.locator('aside, nav').locator('.look-cloth').first()).toBeAttached();
+  await expect(page.locator('aside, nav').locator('.look-on-stitch').first()).toBeAttached();
   await bar.getByRole('button', { name: 'Take off' }).click();
   await expect(tile).toContainText('Yours');
   expect(await fits(page)).toBe(true);
@@ -45,11 +45,11 @@ test('a member sees what a look costs and is asked nothing for trying', async ({
   await signIn(page, 'anna');
   await page.goto(`${app}/coins/looks`);
   const main = page.getByRole('main');
-  await main.getByRole('button', { name: /^Snow/ }).click();
+  await main.getByRole('button', { name: /^Snow\b/ }).click();
   await expect(main.getByRole('button', { name: 'Rent for 100 coins' })).toBeVisible();
-  await expect(main.locator('.look-effect-snow').first()).toBeAttached();
+  await expect(main.locator('.look-effect.look-effect-snow').first()).toBeAttached();
   expect(await fits(page)).toBe(true);
-  await main.getByRole('button', { name: /^Snow/ }).click();
+  await main.getByRole('button', { name: /^Snow\b/ }).click();
   await expect(main.getByRole('button', { name: 'Rent for 100 coins' })).toHaveCount(0);
 });
 
@@ -83,7 +83,7 @@ test('with reduced motion looks stand still', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await signIn(page);
   await page.goto(`${app}/coins/looks`);
-  const spectrum = page.locator('.look-spectrum').first();
+  const spectrum = page.locator('.look-on-spectrum .look-turn').first();
   await expect(spectrum).toBeAttached();
   expect(await spectrum.evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
 });

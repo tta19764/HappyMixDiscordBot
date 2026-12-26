@@ -5,6 +5,7 @@ import { markStreakDay, type StreakCard, type StreakDay, unmarkStreakDay } from 
 import { everyText, markDay, streakParts } from '@/streaks/rules';
 import { useChange } from '../../src/changes';
 import { noon } from '../../src/format';
+import { brandIcon } from '../../src/logos';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
 import { BackButton, Badge, Button, Card, Empty, Icon, IconButton, Loaded, Screen, Txt } from '../../src/ui';
@@ -61,7 +62,9 @@ function Streak({ streak, today }: { streak: StreakCard; today: string }) {
   return (
     <Card style={{ gap: 14 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Icon name="flame" size={26} color={streak.doneToday ? colors.mint : colors.warn} />
+        {brandIcon(streak.name, { size: 26, color: streak.doneToday ? colors.mint : colors.warn }) ?? (
+          <Icon name="flame" size={26} color={streak.doneToday ? colors.mint : colors.warn} />
+        )}
         <View style={{ flex: 1 }}>
           <Txt size="heading">{streak.name}</Txt>
           <Txt tone="muted">{t.count('Streaks_Days', streak.days)}</Txt>

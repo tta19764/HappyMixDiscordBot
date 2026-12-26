@@ -212,6 +212,15 @@ export const scenes = {
     { d: `${ring(84, 62, 7)}M84 55v14M77 62h14`, move: 'spin', at: [84, 62] },
     { d: 'M20 74h12M48 74h12M76 74h12', move: 'road' },
   ],
+  anime: [
+    { d: 'M24 24h72v44H24z' },
+    { d: 'M60 24L46 10M60 24l14-14', move: 'sway' },
+    { d: ring(48, 43, 4), move: 'blink', bright: true },
+    { d: ring(72, 43, 4), move: 'blink', bright: true },
+    { d: 'M54 55c4 4 8 4 12 0' },
+    { d: 'M108 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', move: 'pulse', at: [108, 21], bright: true },
+    { d: 'M12 46l1.6 4 4 1.6-4 1.6L12 57l-1.6-3.8-4-1.6 4-1.6z', move: 'pulse', at: [12, 51], late: 0.5 },
+  ],
   settings: [
     { d: 'M20 22h80M20 42h80M20 62h80' },
     { d: 'M46 16v12', move: 'slide', bright: true },

@@ -16,6 +16,7 @@ import {
   unlinkMySteam,
 } from '@/api/generated';
 import { useChange } from '../changes';
+import { brandIcon } from '../logos';
 import { Select } from '../pickers';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
@@ -70,7 +71,11 @@ function Steam({ accounts, refresh }: { accounts: MyGameAccounts; refresh: () =>
   });
   const several = accounts.steam.length > 1;
   return (
-    <Section title="Steam" aside={<Badge>{t('Mg_Limit', accounts.steam.length, accounts.steamLimit)}</Badge>}>
+    <Section
+      title="Steam"
+      icon={brandIcon('steam')}
+      aside={<Badge>{t('Mg_Limit', accounts.steam.length, accounts.steamLimit)}</Badge>}
+    >
       <Txt size="small" tone="muted">
         {t('Mg_SteamLead')}
       </Txt>
@@ -268,7 +273,7 @@ function Discord({ accounts: { discord, steam, steamLimit } }: { accounts: MyGam
     done: () => t('Mg_LinkedDone'),
   });
   return (
-    <Section title="Discord">
+    <Section title="Discord" icon={brandIcon('discord')}>
       <Txt size="small" tone="muted">
         {t('Mg_DiscordLead')}
       </Txt>

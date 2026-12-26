@@ -2,6 +2,7 @@ import type { InfiniteData, UseInfiniteQueryResult } from '@tanstack/react-query
 import { useEffect, useState } from 'react';
 import type { ExactItem, InventorySteamAccount, ItemFacet, ItemPage, SteamItem } from '@/api/generated';
 import { Icon } from '@/components/Icon';
+import { GameName } from '@/components/Logos';
 import { Sheet } from '@/components/Sheet';
 import { Button, Card, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -67,7 +68,7 @@ export function ItemBrowser({ query, choice, change, picker, owner }: Props) {
             onChange={(game) => change({ ...choice, game: game === 'all' ? undefined : game, tags: undefined })}
             options={[
               { value: 'all' as const, label: t('Inv_All') },
-              ...games.map((game) => ({ value: game, label: gameNames[game] })),
+              ...games.map((game) => ({ value: game, label: <GameName game={game} name={gameNames[game]} /> })),
             ]}
           />
         )}

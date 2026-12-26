@@ -117,6 +117,9 @@ describe('where a notification leads', () => {
     ['/app/servers/100/news/games', { pathname: '/news', params: { tab: 'games' } }],
     ['/app/servers/100/people/birthdays', '/people'],
     ['/app/servers/100/esports/cs2/playoffs', { pathname: '/esports', params: { game: 'cs2', tab: 'playoffs' } }],
+    ['/app/servers/100/anime', '/anime'],
+    ['/app/servers/100/anime/next', { pathname: '/anime', params: { tab: 'next' } }],
+    ['/app/servers/100/anime/announced', { pathname: '/anime', params: { tab: 'announced' } }],
     ['/app/servers/100/settings', '/settings'],
     ['/settings/100/soundpad', '/sounds'],
     ['/app/servers/100/settings/members/7', { pathname: '/member-record', params: { id: '7' } }],
@@ -126,6 +129,10 @@ describe('where a notification leads', () => {
     [
       '/app/servers/100/games/cs2/lineups?map=mirage',
       { pathname: '/games', params: { game: 'cs2', tab: 'lineups', map: 'mirage' } },
+    ],
+    [
+      '/app/servers/100/games/battlegrounds?tier=2&type=beast&lobby=true',
+      { pathname: '/games', params: { game: 'battlegrounds', tier: '2', type: 'beast', lobby: 'true' } },
     ],
     ['/app/servers/100/games', '/games'],
     ['/app/servers/100/help/commands', { pathname: '/help', params: { tab: 'commands' } }],

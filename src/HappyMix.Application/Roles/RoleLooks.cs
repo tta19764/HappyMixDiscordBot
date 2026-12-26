@@ -9,5 +9,8 @@ public static class RoleLooks
     /// <summary>What a role has until somebody chooses.</summary>
     public const string Label = "shine", Paid = "orbit";
 
+    /// <summary>Roles of jobs in Barotrauma have looks of their own, such as job-captain, that nobody chooses.</summary>
+    public const string Job = "job-";
+
     public static readonly IReadOnlyList<string> All = [Label, Paid, "pulse", "flow", "stars", "gold", "spectrum"];
 }

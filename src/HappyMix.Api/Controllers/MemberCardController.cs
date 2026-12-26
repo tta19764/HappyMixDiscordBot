@@ -11,7 +11,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace HappyMix.Api.Controllers;
 
 public sealed record MemberCardInput([Required, MaxLength(20)] IReadOnlyList<string> Hidden, [MaxLength(500)] string? About, [MaxLength(20)] string? Color,
-    [MaxLength(20)] string? Color2 = null, bool Full = false, bool DiscordBanner = false, MemberCardPlace? Place = null, [MaxLength(40)] string? Scene = null);
+    [MaxLength(20)] string? Color2 = null, bool Full = false, bool DiscordBanner = false, MemberCardPlace? Place = null, [MaxLength(40)] string? Scene = null,
+    MemberCardLayout? Layout = null, MemberCardLayout? Wide = null);
 
 /// <summary>The mini profile that opens from a member's name, and what everyone lets their own show.</summary>
 [Route("api/v1/servers/{guildId}")]
@@ -27,7 +28,7 @@ public sealed class MemberCardController(ISender sender, ICardPictureStore pictu
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<MemberCardChoices>> Save(ulong guildId, MemberCardInput card, CancellationToken cancellationToken) =>
         Answer(await sender.Send(new SaveMemberCardCommand(guildId, UserId, new MemberCardChoices(card.Hidden, card.About, card.Color, card.Color2, card.Full,
-            card.DiscordBanner, card.Place, card.Scene)), cancellationToken));
+            card.DiscordBanner, card.Place, card.Scene, card.Layout, card.Wide)), cancellationToken));
 
     /// <summary>The picture on top of someone's mini profile.</summary>
     [HttpGet("members/{memberId}/card/picture")]

@@ -4,6 +4,7 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { BadgeIcon } from './BadgeIcon';
 import { lookText } from './kinds';
+import { pictureUrl, type Vars, whileSeen } from './pictures';
 import { useWorn } from './worn';
 
 /**
@@ -37,16 +38,18 @@ export function PersonName({
     </span>
   );
   const plate = worn?.plate && `look-plate look-${worn.plate} look-move`;
+  const tile = worn?.plate ? ({ '--tile': pictureUrl(worn.plate) } as Vars) : undefined;
+  const seen = worn?.plate || worn?.name ? whileSeen : undefined;
   if (wrap)
     return (
-      <span className={cn(plate, className)}>
+      <span ref={seen} className={cn(plate, className)} style={tile}>
         {name}
         {badge}
         {children}
       </span>
     );
   return (
-    <span className={cn('flex min-w-0 items-center gap-1.5', plate, className)}>
+    <span ref={seen} className={cn('flex min-w-0 items-center gap-1.5', plate, className)} style={tile}>
       <span className="truncate">{name}</span>
       {badge}
       {children && <span className="min-w-0 shrink-[99] truncate">{children}</span>}

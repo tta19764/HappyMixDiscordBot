@@ -91,7 +91,7 @@ public sealed class FaceitTests
     {
         var team = new[] { Player("a", 1500, 50, new Cs2Map("Mirage", 200, 60)), Player("b", 1700, 50, new Cs2Map("Nuke", 100, 40)) };
         var maps = Faceit.Rate(team, Faceit.StartPool);
-        var message = DiscordFaceitPublisher.Message(new FaceitMapsPost(1, 2, 3, team.Select((card, index) => new FaceitMember((ulong)index + 10, card, default)).ToArray(), maps), language, "https://dash.test/faceit");
+        var message = DiscordFaceitPublisher.Message(new FaceitMapsPost(1, 2, 3, team.Select((card, index) => new FaceitMember((ulong)index + 10, card, default)).ToArray(), maps), language, new Dictionary<string, string> { ["faceit-8"] = "<:rank_faceit_8:9>" }, "https://dash.test/faceit");
         string text = string.Join('\n', message.Components.OfType<Discord.ContainerComponent>().Single().Components.OfType<Discord.TextDisplayComponent>().Select(part => part.Content));
         Assert.Contains($"{pick} · **Mirage** · ≈ ", text, StringComparison.Ordinal);
         Assert.Contains("<@10> 60% (200) · <@11>", text, StringComparison.Ordinal);

@@ -18,24 +18,24 @@ public sealed class ApiPermissionTests
     [
         "", "people", "commands", "navigation", "pins", "bar", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
-        "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "news", "news/posts",
-        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
+        "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "anime/now", "anime/next", "anime/announced", "anime/watchlists", "news", "news/posts",
+        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/battlegrounds", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
-        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/activity?days=7", "me/accounts",
+        "availability/voice", "groups", "members/1/card", "members/1/profile", "me/share", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file", "barotrauma/wiki"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"parcels/{Guid.Empty}/road", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"parcels/{Guid.Empty}/road", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1", "games/battlegrounds/patches/1", "games/battlegrounds/pictures/none/art",
         $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["roles", "settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
-        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels"];
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels", "barotrauma/crew/roles"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
@@ -63,6 +63,9 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "me/birthday-alerts", new { days = new[] { 1 } }, false),
         (HttpMethod.Put, "me/episode-notices", new { mode = "off" }, false),
         (HttpMethod.Put, "me/stats", new { shares = false }, false),
+        (HttpMethod.Put, "me/share", new { parts = new[] { "x" } }, false),
+        (HttpMethod.Delete, "me/share", null, false),
+        (HttpMethod.Post, "me/share/posts", new { channelId = "1", parts = Array.Empty<string>() }, false),
         (HttpMethod.Put, "inventory/alerts", new { game = "cs2", marketName = "x", target = "1" }, false),
         (HttpMethod.Delete, "inventory/alerts/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Post, "inventory/alerts/00000000-0000-0000-0000-000000000001/restore", null, false),
@@ -110,6 +113,16 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Put, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
         (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
+        (HttpMethod.Put, "barotrauma/crew/me", new { jobs = new[] { "captain", "captain" } }, false),
+        (HttpMethod.Post, "barotrauma/mods", new { text = "nothing" }, false),
+        (HttpMethod.Delete, "barotrauma/mods/2559634234", null, false),
+        (HttpMethod.Put, "barotrauma/mods/order", new { modIds = Array.Empty<string>() }, false),
+        (HttpMethod.Put, "barotrauma/mods/2559634234/vote", new { @for = true }, false),
+        (HttpMethod.Put, "barotrauma/mods/mine", new { have = Array.Empty<string>(), haveNot = Array.Empty<string>() }, false),
+        (HttpMethod.Post, "barotrauma/mods/2559634234/notes", new { text = "Hello" }, false),
+        (HttpMethod.Delete, "barotrauma/mods/notes/0b0f3a56-2f0c-4d0e-9d3e-2f7a3b1c4d5e", null, false),
+        (HttpMethod.Put, "barotrauma/mods/collection", new { link = "" }, false),
+        (HttpMethod.Put, "barotrauma/crew/roles", new { jobs = Array.Empty<object>(), deleteUnused = false }, true),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
         (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
         (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),
@@ -159,8 +172,6 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, $"games/cs2/lineups/{Guid.Empty}", null, false),
         (HttpMethod.Put, "games/cs2/lineups/maps/mirage/positions", new { name = "New spot", shape = Array.Empty<object>() }, false),
         (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/positions?name=Window", null, true),
-        (HttpMethod.Put, "games/cs2/lineups/maps/mirage/image", (Func<HttpContent>)(() => new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), true),
-        (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/image", null, true),
         (HttpMethod.Put, "games/cs2/lineups/channels", new { maps = Array.Empty<object>() }, true),
         (HttpMethod.Post, "games/cs2/lineups/maps/mirage/channel", null, true),
         (HttpMethod.Post, "games/cs2/lineups/scan", null, true),
@@ -273,8 +284,10 @@ public sealed class ApiPermissionTests
     [Fact]
     public void EveryEndpointIsInTheseTests()
     {
-        var actions = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract)
-            .Where(type => type.Name != "SessionController")
+        var controllers = typeof(ApiSetup).Assembly.GetTypes().Where(type => typeof(ControllerBase).IsAssignableFrom(type) && !type.IsAbstract).ToArray();
+        // Nothing else answers people who aren't signed in; ProfileShareTests looks at what it says.
+        Assert.Equal(["SharedProfileController"], controllers.Where(type => type.GetCustomAttribute<Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute>() is not null).Select(type => type.Name));
+        var actions = controllers.Where(type => type.Name is not ("SessionController" or "SharedProfileController"))
             .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)).ToArray();
         Assert.Equal(actions.Length, Reads.Length + ReadsOfOne.Length + AdminReads.Length + Writes.Length + OwnerReads.Length + OwnerWrites.Length + List(LinkPreview, UnlinkPreview).Length);
         Assert.All(actions, action => Assert.NotNull(action.DeclaringType!.GetCustomAttribute<ServerMemberAttribute>()));

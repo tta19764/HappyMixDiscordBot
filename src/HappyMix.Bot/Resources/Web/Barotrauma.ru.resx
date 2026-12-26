@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="App_Baro_Job_captain" xml:space="preserve"><value>Капитан</value></data>
+  <data name="App_Baro_Job_engineer" xml:space="preserve"><value>Инженер</value></data>
+  <data name="App_Baro_Job_mechanic" xml:space="preserve"><value>Механик</value></data>
+  <data name="App_Baro_Job_securityOfficer" xml:space="preserve"><value>Офицер охраны</value></data>
+  <data name="App_Baro_Job_medicalDoctor" xml:space="preserve"><value>Врач</value></data>
+  <data name="App_Baro_Job_assistant" xml:space="preserve"><value>Помощник</value></data>
+  <data name="App_Baro_Duty_captain" xml:space="preserve"><value>Ведёт подлодку, читает сонар и отдаёт приказы.</value></data>
+  <data name="App_Baro_Duty_engineer" xml:space="preserve"><value>Следит за реактором и проводкой.</value></data>
+  <data name="App_Baro_Duty_mechanic" xml:space="preserve"><value>Заваривает пробоины, управляет помпами и чинит машины.</value></data>
+  <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Стреляет из орудий и защищает экипаж от чудовищ.</value></data>
+  <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Лечит раны, отравления и заражения.</value></data>
+  <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Помогает всем и умеет всего понемногу.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш экипаж, его моды и вики.</value></data>
+  <data name="App_Baro_Crew" xml:space="preserve"><value>Экипаж</value></data>
+  <data name="App_Baro_PickLead" xml:space="preserve"><value>Нажмите на должности, за которые играете, начиная с любимой, до {0}. Остальные – те, кого можете подменить.</value></data>
+  <data name="App_Baro_Pick" xml:space="preserve"><value>Выбрать: {0}</value></data>
+  <data name="App_Baro_Mine" xml:space="preserve"><value>{0}: ваш выбор номер {1}. Нажмите, чтобы убрать</value></data>
+  <data name="App_Baro_Main" xml:space="preserve"><value>Ваша должность</value></data>
+  <data name="App_Baro_Spare" xml:space="preserve"><value>Можете подменить</value></data>
+  <data name="App_Baro_Nobody" xml:space="preserve"><value>Пока никто не играет</value></data>
+  <data name="App_Baro_StandIn" xml:space="preserve"><value>{0}: можно подменить</value></data>
+  <data name="App_Baro_Full" xml:space="preserve"><value>У вас уже {0} должности. Сначала уберите одну.</value></data>
+  <data name="App_Baro_RoleFailed" xml:space="preserve"><value>Должность сохранена, но Discord не дал вам роль. Администратор может это проверить.</value></data>
+  <data name="App_Baro_Tonight" xml:space="preserve"><value>Кто плывёт сегодня?</value></data>
+  <data name="App_Baro_TonightLead" xml:space="preserve"><value>Уберите тех, кто не играет, и HappyMix найдёт место остальным.</value></data>
+  <data name="App_Baro_TonightEmpty" xml:space="preserve"><value>Ещё никто не выбрал должность. Будьте первым!</value></data>
+  <data name="App_Baro_Everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Baro_Missing" xml:space="preserve"><value>Не хватает: {0}</value></data>
+  <data name="App_Baro_Ready" xml:space="preserve"><value>Все посты заняты. Погружение!</value></data>
+  <data name="App_Baro_Roles" xml:space="preserve"><value>Роли в Discord</value></data>
+  <data name="App_Baro_RolesLead" xml:space="preserve"><value>Участники получают роль своей первой должности и теряют её, когда меняют выбор. В Discord ничего не изменится, пока вы не сохраните.</value></data>
+  <data name="App_Baro_RoleOff" xml:space="preserve"><value>Без роли</value></data>
+  <data name="App_Baro_RoleNew" xml:space="preserve"><value>Создать новую роль</value></data>
+  <data name="App_Baro_RoleName" xml:space="preserve"><value>Название новой роли</value></data>
+  <data name="App_Baro_RoleFor" xml:space="preserve"><value>Роль: {0}</value></data>
+  <data name="App_Baro_RoleChannels" xml:space="preserve"><value>Открывает каналы, у которых есть правила для этой роли</value></data>
+  <data name="App_Baro_AllNew" xml:space="preserve"><value>Создать все шесть</value></data>
+  <data name="App_Baro_AllOff" xml:space="preserve"><value>Выключить все</value></data>
+  <data name="App_Baro_Will" xml:space="preserve"><value>Что произойдёт</value></data>
+  <data name="App_Baro_WillMake" xml:space="preserve"><value>Новые роли без каких-либо прав: {0}</value></data>
+  <data name="App_Baro_WillUse" xml:space="preserve"><value>Используются имеющиеся роли: {0}</value></data>
+  <data name="App_Baro_WillStop" xml:space="preserve"><value>Больше не будут даваться: {0}</value></data>
+  <data name="App_Baro_WillNothing" xml:space="preserve"><value>Ничего не изменится.</value></data>
+  <data name="App_Baro_DeleteUnused" xml:space="preserve"><value>Также удалить созданные HappyMix роли, которые больше не даются</value></data>
+  <data name="App_Baro_RolesSaved" xml:space="preserve"><value>Роли готовы</value></data>
+  <data name="App_Baro_OwnNames" xml:space="preserve"><value>В игре нет украинского, поэтому названия здесь – собственный перевод HappyMix.</value></data>
+  <data name="Baro_WrongJobs" xml:space="preserve"><value>Выберите до трёх разных должностей.</value></data>
+  <data name="Baro_WrongRole" xml:space="preserve"><value>Эта роль не подходит: она даёт права, используется для другого, выше вашей или роли HappyMix либо выбрана дважды.</value></data>
+  <data name="Baro_WrongName" xml:space="preserve"><value>Название роли – от 1 до 100 символов.</value></data>
+  <data name="Baro_CrewTitle" xml:space="preserve"><value>Экипаж Barotrauma</value></data>
+  <data name="Baro_CrewLead" xml:space="preserve"><value>Выберите свою должность в меню ниже.</value></data>
+  <data name="Baro_PickMenu" xml:space="preserve"><value>Моя должность</value></data>
+  <data name="Baro_NoJob" xml:space="preserve"><value>Я не играю</value></data>
+  <data name="Baro_CanStandIn" xml:space="preserve"><value>могут подменить: {0}</value></data>
+  <data name="Baro_Open" xml:space="preserve"><value>Открыть экипаж</value></data>
+  <data name="App_Role_Kind_job" xml:space="preserve"><value>Должность</value></data>
+  <data name="App_Role_Kind_jobHint" xml:space="preserve"><value>Её имеют те, кто выбрал эту должность в Barotrauma.</value></data>
+  <data name="App_Role_Use_job" xml:space="preserve"><value>должность в Barotrauma</value></data>
+  <data name="App_Role_ByJob" xml:space="preserve"><value>Даётся вместе с должностью в Barotrauma</value></data>
+  <data name="HelpBaro_1" xml:space="preserve"><value>Показать экипаж Barotrauma и выбрать свою должность.</value></data>
+  <data name="HelpBaro_2" xml:space="preserve"><value>Команда /barotrauma crew показывает, кто на какой должности играет, и даёт выбрать свою в меню, а /barotrauma mods – список модов сервера со ссылками. Больше – на панели в разделе «Игры».</value></data>
+  <data name="App_Baro_Empty" xml:space="preserve"><value>Никого</value></data>
+  <data name="App_Baro_Mods" xml:space="preserve"><value>Моды</value></data>
+  <data name="App_Baro_ModsLead" xml:space="preserve"><value>Список, с которым играют все, в порядке загрузки: если два мода меняют одно и то же, действует верхний.</value></data>
+  <data name="App_Baro_ModsEmpty" xml:space="preserve"><value>В этом списке ещё нет модов.</value></data>
+  <data name="App_Baro_ModsEmptyLead" xml:space="preserve"><value>Вставьте ссылки из Мастерской Steam, целую коллекцию или список, сохранённый игрой.</value></data>
+  <data name="App_Baro_ModList" xml:space="preserve"><value>Чей список</value></data>
+  <data name="App_Baro_ModServer" xml:space="preserve"><value>Весь сервер</value></data>
+  <data name="App_Baro_ModAdd" xml:space="preserve"><value>Добавить моды</value></data>
+  <data name="App_Baro_ModAddOne" xml:space="preserve"><value>Добавить {0}</value></data>
+  <data name="App_Baro_ModAddText" xml:space="preserve"><value>Ссылки, номера или сохранённый список</value></data>
+  <data name="App_Baro_ModAddHint" xml:space="preserve"><value>Одна или много: ссылки на моды, ссылка на коллекцию или текст файла из папки ModLists игры.</value></data>
+  <data name="App_Baro_ModAddFile" xml:space="preserve"><value>Взять из файла</value></data>
+  <data name="App_Baro_ModAdded" xml:space="preserve"><value>Добавлено: {0}</value></data>
+  <data name="App_Baro_ModAlready" xml:space="preserve"><value>уже здесь: {0}</value></data>
+  <data name="App_Baro_ModWrong" xml:space="preserve"><value>не моды Barotrauma: {0}</value></data>
+  <data name="App_Baro_ModLeft" xml:space="preserve"><value>не поместилось: {0}</value></data>
+  <data name="App_Baro_ModOpen" xml:space="preserve"><value>{0} в Мастерской</value></data>
+  <data name="App_Baro_ModBy" xml:space="preserve"><value>автор {0}</value></data>
+  <data name="App_Baro_ModUpdated" xml:space="preserve"><value>обновлён {0}</value></data>
+  <data name="App_Baro_ModNoInfo" xml:space="preserve"><value>Steam ещё не ответил об этом моде.</value></data>
+  <data name="App_Baro_ModGone" xml:space="preserve"><value>Больше нет в Мастерской</value></data>
+  <data name="App_Baro_ModNeeds" xml:space="preserve"><value>Требует {0}, а его нет в списке</value></data>
+  <data name="App_Baro_ModHave" xml:space="preserve"><value>У меня есть</value></data>
+  <data name="App_Baro_ModHaveNamed" xml:space="preserve"><value>У меня есть {0}</value></data>
+  <data name="App_Baro_ModHaveAll" xml:space="preserve"><value>У меня есть все</value></data>
+  <data name="App_Baro_ModMine" xml:space="preserve"><value>У вас {0} из {1}</value></data>
+  <data name="App_Baro_ModCompare" xml:space="preserve"><value>Проверить мой список</value></data>
+  <data name="App_Baro_ModCompareLead" xml:space="preserve"><value>Выберите config_player.xml из папки игры или список, сохранённый в игре. HappyMix отметит, что у вас есть. С устройства отправляются только номера модов.</value></data>
+  <data name="App_Baro_ModCompared" xml:space="preserve"><value>У вас {0} из {1}. Отмечено.</value></data>
+  <data name="App_Baro_ModNoIds" xml:space="preserve"><value>В этом файле нет модов из Мастерской.</value></data>
+  <data name="App_Baro_ModFor" xml:space="preserve"><value>За</value></data>
+  <data name="App_Baro_ModAgainst" xml:space="preserve"><value>Против</value></data>
+  <data name="App_Baro_ModForNamed" xml:space="preserve"><value>Проголосовать за {0}</value></data>
+  <data name="App_Baro_ModAgainstNamed" xml:space="preserve"><value>Проголосовать против {0}</value></data>
+  <data name="App_Baro_ModNotes" xml:space="preserve"><value>Комментарии</value></data>
+  <data name="App_Baro_ModNotesNamed" xml:space="preserve"><value>Комментарии о {0}: {1}</value></data>
+  <data name="App_Baro_ModNoteText" xml:space="preserve"><value>Ваш комментарий</value></data>
+  <data name="App_Baro_ModNoteSend" xml:space="preserve"><value>Отправить</value></data>
+  <data name="App_Baro_ModNoteRemove" xml:space="preserve"><value>Убрать комментарий</value></data>
+  <data name="App_Baro_ModRemove" xml:space="preserve"><value>Убрать {0} из списка</value></data>
+  <data name="App_Baro_ModRemoveLead" xml:space="preserve"><value>Голоса и комментарии тоже исчезнут.</value></data>
+  <data name="App_Baro_ModRemoveYes" xml:space="preserve"><value>Убрать</value></data>
+  <data name="App_Baro_ModMove" xml:space="preserve"><value>Переместить {0}</value></data>
+  <data name="App_Baro_ModUp" xml:space="preserve"><value>{0}: выше</value></data>
+  <data name="App_Baro_ModDown" xml:space="preserve"><value>{0}: ниже</value></data>
+  <data name="App_Baro_ModFind" xml:space="preserve"><value>Найти мод</value></data>
+  <data name="App_Baro_ModShow" xml:space="preserve"><value>Показать</value></data>
+  <data name="App_Baro_ModShow_all" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Baro_ModShow_mine" xml:space="preserve"><value>Не хватает мне</value></data>
+  <data name="App_Baro_ModShow_others" xml:space="preserve"><value>Кому-то не хватает</value></data>
+  <data name="App_Baro_ModShow_against" xml:space="preserve"><value>Спорные</value></data>
+  <data name="App_Baro_ModNoneFound" xml:space="preserve"><value>По этим фильтрам ничего нет.</value></data>
+  <data name="App_Baro_ModOrderNote" xml:space="preserve"><value>Чтобы изменить порядок, уберите фильтры.</value></data>
+  <data name="App_Baro_ModTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="App_Baro_ModWho" xml:space="preserve"><value>Кто готов</value></data>
+  <data name="App_Baro_ModWhoLead" xml:space="preserve"><value>Выберите кого-то, чтобы увидеть только то, чего ему не хватает.</value></data>
+  <data name="App_Baro_ModReady" xml:space="preserve"><value>есть всё</value></data>
+  <data name="App_Baro_ModLacks" xml:space="preserve"><value>не хватает {0}</value></data>
+  <data name="App_Baro_ModGet" xml:space="preserve"><value>Получить те же моды</value></data>
+  <data name="App_Baro_ModStep1" xml:space="preserve"><value>Подпишитесь на моды в Steam: на все сразу через коллекцию или по одному из списка. Steam их скачает.</value></data>
+  <data name="App_Baro_ModStep2" xml:space="preserve"><value>Скачайте список и положите файл в папку ModLists в папке игры.</value></data>
+  <data name="App_Baro_ModStep3" xml:space="preserve"><value>В игре откройте «Моды», загрузите список и примените. Он включит те же моды в том же порядке.</value></data>
+  <data name="App_Baro_ModJoin" xml:space="preserve"><value>Просто заходите к другу? Игра сама предложит скачать моды сервера. Только моды с собственным кодом нужно сначала взять из Мастерской.</value></data>
+  <data name="App_Baro_ModFile" xml:space="preserve"><value>Скачать список</value></data>
+  <data name="App_Baro_ModFileDone" xml:space="preserve"><value>Сохранено: {0}</value></data>
+  <data name="App_Baro_ModCollection" xml:space="preserve"><value>Коллекция Steam</value></data>
+  <data name="App_Baro_ModCollectionNone" xml:space="preserve"><value>С коллекцией все подписываются на все моды одной кнопкой. Создайте её в Мастерской, добавьте эти моды и вставьте ссылку сюда.</value></data>
+  <data name="App_Baro_ModCollectionLink" xml:space="preserve"><value>Ссылка на коллекцию</value></data>
+  <data name="App_Baro_ModCollectionOpen" xml:space="preserve"><value>Открыть коллекцию</value></data>
+  <data name="App_Baro_ModCollectionMake" xml:space="preserve"><value>Создать коллекцию</value></data>
+  <data name="App_Baro_ModCollectionSame" xml:space="preserve"><value>В коллекции есть все моды из списка.</value></data>
+  <data name="App_Baro_ModCollectionMissing" xml:space="preserve"><value>В коллекции нет: {0}</value></data>
+  <data name="App_Baro_ModCollectionExtra" xml:space="preserve"><value>Ещё там есть моды, которых нет в списке: {0}</value></data>
+  <data name="App_Baro_ModCollectionTake" xml:space="preserve"><value>Добавить их в список</value></data>
+  <data name="App_Baro_ModCollectionForget" xml:space="preserve"><value>Забыть коллекцию</value></data>
+  <data name="Baro_ModsTitle" xml:space="preserve"><value>⚓ Моды Barotrauma</value></data>
+  <data name="Baro_ModsLead" xml:space="preserve"><value>Действует верхний мод. Приложенный файл — для папки ModLists в игре.</value></data>
+  <data name="Baro_ModsMore" xml:space="preserve"><value>…и ещё {0}</value></data>
+  <data name="Baro_OpenMods" xml:space="preserve"><value>Открыть список</value></data>
+  <data name="Baro_OpenCollection" xml:space="preserve"><value>Коллекция Steam</value></data>
+  <data name="Baro_ModsGroup" xml:space="preserve"><value>Этот список принадлежит группе, в которой вас нет.</value></data>
+  <data name="Baro_ModsNothing" xml:space="preserve"><value>В этом тексте нет ссылок на Мастерскую.</value></data>
+  <data name="Baro_ModsTooLong" xml:space="preserve"><value>Этот текст слишком длинный.</value></data>
+  <data name="Baro_ModsSteam" xml:space="preserve"><value>Steam не отвечает. Попробуйте через несколько минут.</value></data>
+  <data name="Baro_ModsNotYours" xml:space="preserve"><value>Убрать может только тот, кто добавил, организатор группы или модератор.</value></data>
+  <data name="Baro_ModsUnknown" xml:space="preserve"><value>Этого мода уже нет в списке.</value></data>
+  <data name="Baro_ModsNote" xml:space="preserve"><value>Напишите до 500 символов.</value></data>
+  <data name="Baro_ModsCollection" xml:space="preserve"><value>Это не публичная коллекция Steam.</value></data>
+  <data name="Baro_ModsChanged" xml:space="preserve"><value>Кто-то изменил список. Посмотрите его ещё раз.</value></data>
+  <data name="App_Baro_SizeKb" xml:space="preserve"><value>{0} КБ</value></data>
+  <data name="App_Baro_SizeMb" xml:space="preserve"><value>{0} МБ</value></data>
+  <data name="App_Baro_SizeGb" xml:space="preserve"><value>{0} ГБ</value></data>
+  <data name="App_Baro_ModSort" xml:space="preserve"><value>Порядок: действует верхний</value></data>
+  <data name="HelpBaro_3" xml:space="preserve"><value>Показать моды Barotrauma сервера и дать список, который загрузит игра.</value></data>
+  <data name="Baro_OpenWiki" xml:space="preserve"><value>Открыть вики</value></data>
+  <data name="HelpBaro_4" xml:space="preserve"><value>Найти что-то в вики Barotrauma.</value></data>
+  <data name="HelpBaro_5" xml:space="preserve"><value>Предмет, талант, недуг, существо или лодка.</value></data>
+  <data name="HelpBaro_6" xml:space="preserve"><value>Ваш экипаж Barotrauma, его моды и вики.</value></data>
+  <data name="App_Baro_Wiki" xml:space="preserve"><value>Вики</value></data>
+  <data name="App_Baro_WLead" xml:space="preserve"><value>Что сделать, чем лечить, кого бояться. Ищите на любом из трёх языков.</value></data>
+  <data name="App_Baro_WFind" xml:space="preserve"><value>Найти в вики</value></data>
+  <data name="App_Baro_WPart" xml:space="preserve"><value>Раздел вики</value></data>
+  <data name="App_Baro_WPart_jobs" xml:space="preserve"><value>Профессии и таланты</value></data>
+  <data name="App_Baro_WPart_items" xml:space="preserve"><value>Предметы</value></data>
+  <data name="App_Baro_WPart_afflictions" xml:space="preserve"><value>Недуги</value></data>
+  <data name="App_Baro_WPart_creatures" xml:space="preserve"><value>Существа</value></data>
+  <data name="App_Baro_WPart_submarines" xml:space="preserve"><value>Лодки</value></data>
+  <data name="App_Baro_WPart_talents" xml:space="preserve"><value>Таланты</value></data>
+  <data name="App_Baro_WDlc" xml:space="preserve"><value>Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcOnly" xml:space="preserve"><value>Только из Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcTitle" xml:space="preserve"><value>Новинка: Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcText" xml:space="preserve"><value>Дополнение от 2 декабря 2026 года: собственные аванпосты с фермами, ранчо и кухнями, Потомки со своими лодками и оружием, а ещё более сильные протезы.</value></data>
+  <data name="App_Baro_WDlcShow" xml:space="preserve"><value>Показать новое</value></data>
+  <data name="App_Baro_WKind" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Baro_WKind_all" xml:space="preserve"><value>Все виды</value></data>
+  <data name="App_Baro_WKind_medical" xml:space="preserve"><value>Лекарства</value></data>
+  <data name="App_Baro_WKind_weapon" xml:space="preserve"><value>Оружие и боеприпасы</value></data>
+  <data name="App_Baro_WKind_diving" xml:space="preserve"><value>Погружение</value></data>
+  <data name="App_Baro_WKind_material" xml:space="preserve"><value>Материалы</value></data>
+  <data name="App_Baro_WKind_electrical" xml:space="preserve"><value>Электрика</value></data>
+  <data name="App_Baro_WKind_alien" xml:space="preserve"><value>Инопланетное</value></data>
+  <data name="App_Baro_WKind_equipment" xml:space="preserve"><value>Снаряжение и одежда</value></data>
+  <data name="App_Baro_WKind_misc" xml:space="preserve"><value>Другое</value></data>
+  <data name="App_Baro_WAt_fabricator" xml:space="preserve"><value>Фабрикатор</value></data>
+  <data name="App_Baro_WAt_medicalfabricator" xml:space="preserve"><value>Медицинский фабрикатор</value></data>
+  <data name="App_Baro_WAt_vendingmachine" xml:space="preserve"><value>Торговый автомат</value></data>
+  <data name="App_Baro_WAt_electricianfabricator" xml:space="preserve"><value>Пост электрика</value></data>
+  <data name="App_Baro_WAt_biofuelfabricator" xml:space="preserve"><value>Фабрикатор биотоплива</value></data>
+  <data name="App_Baro_WAt_descendantfabricator" xml:space="preserve"><value>Фабрикатор (Потомки)</value></data>
+  <data name="App_Baro_WAt_chefsworkstation" xml:space="preserve"><value>Пост повара</value></data>
+  <data name="App_Baro_WSkill_helm" xml:space="preserve"><value>Управление</value></data>
+  <data name="App_Baro_WSkill_weapons" xml:space="preserve"><value>Оружие</value></data>
+  <data name="App_Baro_WSkill_mechanical" xml:space="preserve"><value>Механика</value></data>
+  <data name="App_Baro_WSkill_electrical" xml:space="preserve"><value>Электрика</value></data>
+  <data name="App_Baro_WSkill_medical" xml:space="preserve"><value>Медицина</value></data>
+  <data name="App_Baro_WJob_captain" xml:space="preserve"><value>Капитан</value></data>
+  <data name="App_Baro_WJob_engineer" xml:space="preserve"><value>Инженер</value></data>
+  <data name="App_Baro_WJob_mechanic" xml:space="preserve"><value>Механик</value></data>
+  <data name="App_Baro_WJob_securityofficer" xml:space="preserve"><value>Офицер охраны</value></data>
+  <data name="App_Baro_WJob_medicaldoctor" xml:space="preserve"><value>Врач</value></data>
+  <data name="App_Baro_WJob_assistant" xml:space="preserve"><value>Ассистент</value></data>
+  <data name="App_Baro_WPrice" xml:space="preserve"><value>{0} мк</value></data>
+  <data name="App_Baro_WCost" xml:space="preserve"><value>Цена</value></data>
+  <data name="App_Baro_WNotSold" xml:space="preserve"><value>В магазинах не продают</value></data>
+  <data name="App_Baro_WMade" xml:space="preserve"><value>Делается из</value></data>
+  <data name="App_Baro_WTime" xml:space="preserve"><value>{0} с</value></data>
+  <data name="App_Baro_WCount" xml:space="preserve"><value>выходит {0}</value></data>
+  <data name="App_Baro_WLearned" xml:space="preserve"><value>Нужен талант или чертёж</value></data>
+  <data name="App_Baro_WInto" xml:space="preserve"><value>Разбирается на</value></data>
+  <data name="App_Baro_WLottery" xml:space="preserve"><value>Только что-то из этого, как повезёт</value></data>
+  <data name="App_Baro_WUsedIn" xml:space="preserve"><value>Нужно для</value></data>
+  <data name="App_Baro_WTaughtBy" xml:space="preserve"><value>Учит талант</value></data>
+  <data name="App_Baro_WDrops" xml:space="preserve"><value>Падает с</value></data>
+  <data name="App_Baro_WCures" xml:space="preserve"><value>Лечит</value></data>
+  <data name="App_Baro_WTreat" xml:space="preserve"><value>Лечится</value></data>
+  <data name="App_Baro_WNoCure" xml:space="preserve"><value>Лекарства не помогут</value></data>
+  <data name="App_Baro_WFrom" xml:space="preserve"><value>Вызывают</value></data>
+  <data name="App_Baro_WHealth" xml:space="preserve"><value>Здоровье</value></data>
+  <data name="App_Baro_WHull" xml:space="preserve"><value>Удар по корпусу</value></data>
+  <data name="App_Baro_WEnter" xml:space="preserve"><value>Забирается внутрь</value></data>
+  <data name="App_Baro_WYes" xml:space="preserve"><value>Да</value></data>
+  <data name="App_Baro_WNo" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Baro_WGives" xml:space="preserve"><value>Вызывает</value></data>
+  <data name="App_Baro_WLoot" xml:space="preserve"><value>Добыча</value></data>
+  <data name="App_Baro_WSkills" xml:space="preserve"><value>Навыки в начале</value></data>
+  <data name="App_Baro_WGear" xml:space="preserve"><value>Начинает с</value></data>
+  <data name="App_Baro_WPick" xml:space="preserve"><value>Выберите {0} из {1}</value></data>
+  <data name="App_Baro_WUnlocks" xml:space="preserve"><value>Учит делать</value></data>
+  <data name="App_Baro_WTier" xml:space="preserve"><value>Уровень {0}</value></data>
+  <data name="App_Baro_WCrew" xml:space="preserve"><value>Экипаж</value></data>
+  <data name="App_Baro_WCargo" xml:space="preserve"><value>Грузовых ящиков</value></data>
+  <data name="App_Baro_WSize" xml:space="preserve"><value>Размер</value></data>
+  <data name="App_Baro_WMeters" xml:space="preserve"><value>{0} × {1} м</value></data>
+  <data name="App_Baro_WGuns" xml:space="preserve"><value>Мест для орудий</value></data>
+  <data name="App_Baro_WSub_scout" xml:space="preserve"><value>Разведывательная</value></data>
+  <data name="App_Baro_WSub_attack" xml:space="preserve"><value>Боевая</value></data>
+  <data name="App_Baro_WSub_transport" xml:space="preserve"><value>Транспортная</value></data>
+  <data name="App_Baro_WSub_shuttle" xml:space="preserve"><value>Шаттл</value></data>
+  <data name="App_Baro_WNone" xml:space="preserve"><value>В вики нет ничего похожего.</value></data>
+  <data name="App_Baro_WMore" xml:space="preserve"><value>Показать ещё ({0})</value></data>
+  <data name="App_Baro_WFound" xml:space="preserve"><value>Найдено: {0}</value></data>
+  <data name="App_Baro_WSource" xml:space="preserve"><value>Данные из игры {0} и Home &amp; Harbor {1}</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma принадлежит FakeFish, Undertow Games и Daedalic. Тексты наши.</value></data>
+  <data name="App_Baro_WApart" xml:space="preserve"><value>Можно получить, разобрав</value></data>
+</root>

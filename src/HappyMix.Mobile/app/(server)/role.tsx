@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { astray, canFold, changes, follows, sameSet } from '@/admin/roles/model';
+import { astray, canFold, changes, follows, sameSet, usedFor } from '@/admin/roles/model';
 import {
   createRole,
   type RolePreset,
@@ -131,9 +131,7 @@ function Editor({ page, role, like }: { page: RolesPage; role?: RoleRow; like?: 
   const targets = page.roles.filter(
     (other) => other.id !== role?.id && other.canGive && !follows(other) && other.kind !== 'personal',
   );
-  const used = role?.uses
-    .map((use) => (use.name ? `${t(`Role_Use_${use.kind}`)} (${use.name})` : t(`Role_Use_${use.kind}`)))
-    .join(', ');
+  const used = role?.uses.map((use) => usedFor(t, use)).join(', ');
   const actions: Action[] = [];
   if (role && page.canManage && !everyone)
     actions.push({
@@ -298,7 +296,7 @@ function Editor({ page, role, like }: { page: RolesPage; role?: RoleRow; like?: 
               onChange={setPeople}
               locked={(userId) =>
                 !giving
-                  ? t(role?.kind === 'group' ? 'Role_ByGroup' : 'Role_NotGiven')
+                  ? t(role?.kind === 'group' ? 'Role_ByGroup' : role?.kind === 'job' ? 'Role_ByJob' : 'Role_NotGiven')
                   : role && page.people.find((member) => member.userId === userId)?.rented.includes(role.id)
                     ? t('Role_Rented')
                     : undefined
