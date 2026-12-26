@@ -3048,6 +3048,7 @@
   <data name="App_Es_Left" xml:space="preserve"><value>На этот матч можно поставить ещё {0}.</value></data>
   <data name="App_Looks_Earned" xml:space="preserve"><value>Заработанные украшения</value></data>
   <data name="App_Looks_EarnedHint" xml:space="preserve"><value>Их нельзя купить. Достигните цели, и украшение ваше навсегда.</value></data>
+  <data name="App_Looks_Credits" xml:space="preserve"><value>Сделано со свободной графикой (CC0) авторов: {0}.</value></data>
   <data name="App_Looks_Progress" xml:space="preserve"><value>{0} из {1}</value></data>
   <data name="App_Looks_NotEarned" xml:space="preserve"><value>Вы ещё не заработали все эти украшения.</value></data>
   <data name="App_Looks_NotYet" xml:space="preserve"><value>Ещё не заработано</value></data>

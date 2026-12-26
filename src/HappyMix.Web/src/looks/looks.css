@@ -4,107 +4,40 @@
  */
 .look-frame {
   position: absolute;
-  inset: -12%;
+  /* Its pictures are 170 wide where the person's is 100. */
+  inset: -35%;
   pointer-events: none;
-
-  > * {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
+  contain: layout style;
 }
-
-/* The picture ends at 80.6% of the way from the middle. */
-.look-ring {
-  border-radius: 50%;
-  mask: radial-gradient(closest-side, transparent 79%, #000 80.5% 94%, transparent 95.5%);
+.look-frame i,
+.look-effect i {
+  display: block;
 }
-.look-gold {
-  background: conic-gradient(
-    from 20deg,
-    #7d5710,
-    #f7dc8c 12%,
-    #b98425 24%,
-    #fff3c4 36%,
-    #a87318 50%,
-    #f3cf73 62%,
-    #8a6015 74%,
-    #ffe9a6 88%,
-    #7d5710
-  );
+.look-layer {
+  position: absolute;
+  inset: 0;
 }
-.look-spectrum {
-  background: conic-gradient(
-    var(--hm-c-sky),
-    var(--hm-c-violet),
-    var(--hm-c-pink),
-    var(--hm-c-coral),
-    var(--hm-c-amber),
-    var(--hm-c-mint),
-    var(--hm-c-sky)
-  );
+.look-turn,
+.look-picture,
+.look-window,
+.look-strip {
+  width: 100%;
+  height: 100%;
 }
-.look-glow {
-  background: var(--hm-c-violet);
-  mask: radial-gradient(closest-side, transparent 79%, #000 80.5% 86%, transparent 87.5%);
+.look-picture {
+  background: center / 100% 100% no-repeat;
+  mask: center / 100% 100% no-repeat;
 }
-.look-halo {
-  border-radius: 50%;
-  box-shadow:
-    0 0 0.5em 0.1em var(--hm-c-violet),
-    0 0 1em 0.2em color-mix(in srgb, var(--hm-c-pink) 60%, transparent);
-  opacity: 0.75;
+/* A strip of pictures behind a window that shows one of them. */
+.look-window {
+  overflow: hidden;
 }
-.look-frame > .look-halo {
-  inset: 10%;
-  width: auto;
-  height: auto;
+.look-strip {
+  width: calc(var(--count) * 100%);
+  background: 0 0 / 100% 100% no-repeat;
 }
-.look-leaf {
-  fill: var(--hm-c-mint);
-}
-.look-leaf-dark {
-  fill: color-mix(in srgb, var(--hm-c-mint) 62%, #0b2f22);
-}
-.look-berry {
-  fill: var(--hm-c-amber);
-}
-.look-cloth {
-  stroke: color-mix(in srgb, var(--hm-c-coral) 38%, var(--hm-surface-2));
-}
-.look-thread {
-  stroke: var(--hm-c-coral);
-}
-.look-ice {
-  fill: color-mix(in srgb, var(--hm-c-sky) 45%, #fff);
-}
-.look-ice-dark {
-  fill: var(--hm-c-sky);
-}
-.look-tubes {
-  filter: drop-shadow(0 0 3px var(--hm-c-pink));
-}
-.look-star {
-  fill: #fff3c9;
-  stroke: #6b480a;
-  stroke-width: 1.3;
-  stroke-linejoin: round;
-}
-.look-sound > path {
-  stroke: var(--hm-c-mint);
-  transform-origin: center;
-
-  &:nth-child(2) {
-    stroke: var(--hm-c-sky);
-  }
-}
-.look-flame:not(.look-flame-0) {
-  opacity: 0;
-}
-.look-orbit {
-  transform-origin: center;
+.look-turn-swing {
+  transform-origin: 50% 84%;
 }
 
 /* Mixed with the text color, so that every theme keeps them easy to read (theme.test.ts checks it). */
@@ -133,12 +66,20 @@
 .look-name-legend {
   --from: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
   --to: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
-  background-image: linear-gradient(
-    90deg,
-    var(--from),
-    color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text)),
-    var(--to)
-  );
+  background-image:
+    linear-gradient(100deg, transparent 42%, var(--hm-text) 50%, transparent 58%),
+    linear-gradient(
+      90deg,
+      var(--from),
+      color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text)),
+      var(--to)
+    );
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
 }
 .look-name-candy {
   --from: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
@@ -195,6 +136,8 @@
   padding: 0.125rem 0.375rem;
   border-radius: 4px;
   background:
+    linear-gradient(90deg, transparent 9em, var(--one) 15em) 0 0 / 100% 100%,
+    var(--tile, none) 0 50% / 12em auto repeat-x,
     linear-gradient(100deg, var(--one), var(--two) 25%, var(--one) 50%, var(--two) 75%, var(--one)) 0 0 / 300% 100%;
   box-shadow: inset 2px 0 var(--plate-1);
   box-decoration-break: clone;
@@ -262,188 +205,103 @@
   border-radius: inherit;
   pointer-events: none;
 }
-/* Each flake is a column as tall as the card with a dot at its top, so it can fall by exactly one card. */
-:is(
-    .look-effect-snow,
-    .look-effect-embers,
-    .look-effect-stars,
-    .look-effect-coins,
-    .look-effect-rain,
-    .look-effect-bubbles,
-    .look-effect-leaves,
-    .look-effect-fireflies,
-    .look-effect-confetti
-  )
-  > i {
+.look-effect {
+  --look-sky: var(--hm-c-sky);
+  --look-mint: var(--hm-c-mint);
+  --look-amber: var(--hm-c-amber);
+  --look-coral: var(--hm-c-coral);
+  --look-pink: var(--hm-c-pink);
+  --look-violet: var(--hm-c-violet);
+  /* Almost white in the dark, blue on paper. */
+  --look-snow: light-dark(
+    color-mix(in srgb, var(--hm-c-sky) 72%, #fff),
+    color-mix(in srgb, var(--hm-c-sky) 28%, var(--hm-text))
+  );
+  container-type: size;
+}
+/* Each thing is a column as tall as the card with its picture at the top, so it can go through exactly one card. */
+.look-way {
   position: absolute;
   inset-block: 0;
-  width: calc(var(--size) * 5px);
   transform: translateY(var(--at));
-
-  &::before {
-    content: "";
-    display: block;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: currentColor;
-  }
 }
-.look-effect-snow {
-  color: color-mix(in srgb, var(--hm-c-sky) 55%, transparent);
+.look-way-fall {
+  rotate: 0deg;
 }
-.look-effect-stars {
-  color: var(--hm-c-amber);
-
-  > i {
-    width: calc(var(--size) * 11px);
-    opacity: 0.55;
-
-    &::before {
-      border-radius: 0;
-      clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
-    }
-    &:nth-child(3n)::before {
-      background: var(--hm-c-sky);
-    }
-  }
+.look-effect-rain .look-way-fall {
+  rotate: var(--turn);
 }
-.look-effect-coins {
-  color: color-mix(in srgb, var(--hm-c-amber) 40%, transparent);
-
-  > i {
-    width: calc(var(--size) * 10px);
-    opacity: 0.7;
-
-    &:nth-child(n)::before {
-      border: 1.5px solid var(--hm-c-amber);
-    }
-  }
+.look-own:not(.look-own-shoot) {
+  transform: rotate(var(--turn));
 }
-.look-effect-embers {
-  color: var(--hm-c-coral);
-
-  > i {
-    opacity: 0.6;
-
-    &:nth-child(n)::before {
-      border-radius: 1px;
-    }
-    &:nth-child(3n)::before {
-      background: var(--hm-c-amber);
-    }
-  }
+.look-own-shoot {
+  opacity: 0;
 }
-.look-effect-rain {
-  color: color-mix(in srgb, var(--hm-c-sky) 45%, transparent);
-
-  > i {
-    width: 1.5px;
-    rotate: 6deg;
-
-    &:nth-child(n)::before {
-      height: calc(var(--size) * 26px);
-      aspect-ratio: auto;
-      border-radius: 1px;
-    }
-  }
-}
-.look-effect-bubbles {
-  color: color-mix(in srgb, var(--hm-c-sky) 12%, transparent);
-
-  > i {
-    width: calc(var(--size) * 13px);
-
-    &:nth-child(n)::before {
-      border: 1.5px solid color-mix(in srgb, var(--hm-c-sky) 55%, transparent);
-    }
-  }
-}
-.look-effect-leaves {
-  color: color-mix(in srgb, var(--hm-c-amber) 60%, transparent);
-
-  > i {
-    width: calc(var(--size) * 11px);
-
-    &:nth-child(n)::before {
-      border-radius: 0 100% 0 100%;
-    }
-    &:nth-child(3n)::before {
-      background: color-mix(in srgb, var(--hm-c-coral) 60%, transparent);
-    }
-    &:nth-child(3n + 1)::before {
-      background: color-mix(in srgb, var(--hm-c-mint) 60%, transparent);
-    }
-  }
-}
-.look-effect-fireflies {
-  color: var(--hm-c-amber);
-
-  > i {
-    width: calc(var(--size) * 5px);
-    opacity: 0.6;
-
-    &:nth-child(n)::before {
-      box-shadow: 0 0 8px 2px color-mix(in srgb, var(--hm-c-amber) 60%, transparent);
-    }
-  }
-}
-.look-effect-confetti {
-  color: color-mix(in srgb, var(--hm-c-pink) 65%, transparent);
-
-  > i {
-    width: calc(var(--size) * 6px);
-
-    &:nth-child(n)::before {
-      height: calc(var(--size) * 11px);
-      aspect-ratio: auto;
-      border-radius: 1px;
-      rotate: 25deg;
-    }
-    &:nth-child(4n)::before {
-      background: color-mix(in srgb, var(--hm-c-sky) 65%, transparent);
-    }
-    &:nth-child(4n + 1)::before {
-      background: color-mix(in srgb, var(--hm-c-mint) 65%, transparent);
-      rotate: -40deg;
-    }
-    &:nth-child(4n + 2)::before {
-      background: color-mix(in srgb, var(--hm-c-amber) 65%, transparent);
-    }
-  }
-}
-.look-effect-grid > i {
+.look-band {
   position: absolute;
-  inset: auto -60% 0;
-  height: max(45%, 10rem);
-  overflow: hidden;
-  transform: perspective(9rem) rotateX(58deg);
-  transform-origin: bottom;
-  mask: linear-gradient(transparent, #000);
-  opacity: 0.4;
-
-  > i {
-    position: absolute;
-    inset: -2rem 0 0;
-    background:
-      linear-gradient(var(--hm-c-pink) 1.5px, transparent 1.5px) 0 0 / 100% 2rem,
-      linear-gradient(90deg, var(--hm-c-violet) 1.5px, transparent 1.5px) 50% 0 / 2rem 100%;
-  }
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  mask: 0 100% / 50% 100% repeat-x;
 }
-.look-effect-waves {
-  color: var(--hm-c-sky);
+.look-sun {
+  position: absolute;
+  bottom: 26%;
+  left: 50%;
+  width: min(17rem, 62%);
+  aspect-ratio: 300 / 170;
+  background: 50% 100% / 100% 100% no-repeat;
+  opacity: 0.34;
+  transform: translateX(-50%);
+}
+.look-floor {
+  position: absolute;
+  inset: 74% 0 0;
+  overflow: hidden;
+  background: linear-gradient(
+    color-mix(in srgb, var(--hm-c-pink) 34%, transparent),
+    color-mix(in srgb, var(--hm-c-violet) 10%, transparent)
+  );
+  opacity: 0.45;
 
   > svg {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: min(4.5rem, 45%);
-    opacity: 0.16;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--hm-c-violet);
+    stroke-width: 1.3;
   }
-  > :last-child {
-    height: min(3rem, 32%);
-    animation-direction: reverse;
+  > i {
+    position: absolute;
+    inset: 0;
+    border-top: 1.5px solid var(--hm-c-pink);
+    transform: translateY(var(--at));
   }
+}
+/* Small cards are read, not watched: fewer things there, and fainter ones. */
+@container (height < 15rem) {
+  .look-things {
+    opacity: 0.6;
+  }
+  .look-things > :nth-child(n + 13) {
+    display: none;
+  }
+}
+/* A tile of the shop is there to show them. */
+.look-sample .look-sun {
+  bottom: 45%;
+  opacity: 0.7;
+}
+.look-sample .look-floor {
+  top: 55%;
+  opacity: 0.75;
+}
+.look-sample .look-things {
+  opacity: 1;
+}
+.look-sample .look-things > * {
+  display: block;
 }
 
 /*
@@ -558,68 +416,75 @@
   .role-look-gold.look-move {
     animation: role-glint 2.6s ease-in-out infinite alternate;
   }
-  .look-spectrum.look-move,
-  .look-orbit.look-move,
-  .look-spin.look-move {
+  .look-move.look-move[data-away],
+  [data-away] .look-move.look-move {
+    animation-play-state: paused;
+  }
+  .look-turn-spin.look-move {
     animation: look-turn 7s linear infinite;
   }
-  .look-star.look-move {
-    animation: look-glint 2s ease-in-out infinite;
+  .look-turn-swing.look-move {
+    animation: look-swing 5s ease-in-out infinite alternate;
   }
-  .look-sound > .look-move {
-    animation: look-loud 900ms ease-in-out infinite alternate;
+  .look-turn-breathe.look-move {
+    animation: look-breathe 2.4s ease-in-out infinite alternate;
   }
-  .look-halo.look-move {
-    animation: look-breathe 1.8s ease-in-out infinite alternate;
+  .look-turn-twinkle.look-move {
+    animation: look-glint 4s ease-in-out infinite;
   }
-  .look-flame.look-move {
-    animation: look-flicker 540ms linear infinite;
+  .look-turn-flicker.look-move {
+    animation: look-flicker 5s linear infinite;
   }
-  .look-flame-1.look-move {
-    animation-delay: -360ms;
+  .look-strip.look-move {
+    animation: look-strip 1s steps(var(--count)) infinite;
   }
-  .look-flame-2.look-move {
-    animation-delay: -180ms;
+  .look-way-fall.look-move {
+    animation: look-fall 10s linear infinite;
+  }
+  .look-way-rise.look-move {
+    animation: look-rise 10s linear infinite;
+  }
+  .look-way-wander.look-move {
+    animation: look-wander 12s ease-in-out infinite;
+  }
+  .look-own-sway.look-move {
+    animation: look-sway 3s ease-in-out infinite alternate;
+  }
+  .look-own-tumble.look-move {
+    animation: look-tumble 4s ease-in-out infinite;
+  }
+  .look-own-twinkle.look-move {
+    animation: look-twinkle 3s ease-in-out infinite alternate;
+  }
+  .look-own-blink.look-move {
+    animation: look-blink 4s ease-in-out infinite;
+  }
+  .look-own-shoot.look-move {
+    animation: look-shoot 9s ease-in infinite;
+  }
+  .look-own-splash.look-move {
+    animation: look-splash 1s ease-out infinite;
+  }
+  .look-own-breathe.look-move {
+    animation: look-breathe 7s ease-in-out infinite alternate;
+  }
+  .look-band.look-move {
+    animation: look-drift 14s linear infinite;
+  }
+  .look-floor > .look-move {
+    animation: look-approach 1.5s linear infinite;
   }
   .look-name-shine.look-move {
     animation: look-shine 5s ease-in-out infinite;
   }
+  .look-name-legend.look-move {
+    animation: look-legend 6s ease-in-out infinite;
+  }
   .look-plate.look-move {
-    animation: look-pass 9s linear infinite;
-  }
-  :is(.look-effect-snow, .look-effect-coins, .look-effect-leaves, .look-effect-confetti) > .look-move {
-    animation: look-fall 10s linear infinite;
-  }
-  :is(.look-effect-embers, .look-effect-bubbles) > .look-move {
-    animation: look-rise 10s linear infinite;
-  }
-  .look-effect-rain > .look-move {
-    animation: look-rain 1.4s linear infinite;
-  }
-  .look-effect-fireflies > .look-move {
-    animation: look-wander 9s ease-in-out infinite;
+    animation: look-pass 18s linear infinite;
   }
   .look-name-spectrum.look-move {
     animation: look-slide 8s linear infinite;
-  }
-  .look-slow.look-move {
-    animation-duration: 40s;
-  }
-  .look-back.look-move {
-    animation-direction: reverse;
-    animation-duration: 11s;
-  }
-  .look-rune.look-move {
-    animation: look-breathe-only 2.8s ease-in-out infinite alternate;
-  }
-  .look-effect-stars > .look-move {
-    animation: look-twinkle 4s ease-in-out infinite;
-  }
-  .look-effect-grid .look-move {
-    animation: look-approach 2.4s linear infinite;
-  }
-  .look-effect-waves > .look-move {
-    animation: look-drift 14s linear infinite;
   }
 }
 
@@ -672,39 +537,9 @@
     box-shadow: 0 0 6px color-mix(in srgb, #f3cf73 60%, transparent);
   }
 }
-@keyframes look-rain {
-  from {
-    transform: translateY(-12%);
-  }
-  to {
-    transform: translateY(103%);
-  }
-}
-@keyframes look-wander {
-  0%,
-  100% {
-    transform: translate(0, var(--at));
-    opacity: 0.1;
-  }
-  25% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate(26px, calc(var(--at) - 9%));
-    opacity: 0.2;
-  }
-  75% {
-    opacity: 0.9;
-  }
-}
 @keyframes look-slide {
   to {
     background-position: -200% 0;
-  }
-}
-@keyframes look-breathe-only {
-  from {
-    opacity: 0.3;
   }
 }
 @keyframes look-turn {
@@ -712,34 +547,59 @@
     rotate: 360deg;
   }
 }
-@keyframes look-glint {
-  50% {
-    fill: #ffbe3d;
+@keyframes look-swing {
+  from {
+    transform: rotate(-2.2deg);
   }
-}
-@keyframes look-loud {
   to {
-    scale: 1.07;
+    transform: rotate(2.2deg);
   }
 }
 @keyframes look-breathe {
   from {
-    opacity: 0.4;
-    scale: 0.96;
+    opacity: 0.45;
+    scale: 0.97;
   }
   to {
-    opacity: 0.95;
-    scale: 1.03;
+    opacity: 1;
+    scale: 1.025;
   }
 }
-@keyframes look-flicker {
+@keyframes look-glint {
   0%,
-  33.2% {
-    opacity: 1;
-  }
-  33.3%,
+  45%,
   100% {
     opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1) rotate(10deg);
+  }
+}
+/* A tube that isn't sure whether to work. */
+@keyframes look-flicker {
+  0%,
+  61%,
+  64%,
+  67%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  62.5% {
+    opacity: 0.35;
+  }
+  65.5% {
+    opacity: 0.2;
+  }
+  95% {
+    opacity: 0.75;
+  }
+}
+@keyframes look-strip {
+  to {
+    transform: translateX(-100%);
   }
 }
 @keyframes look-shine {
@@ -752,44 +612,133 @@
     background-position: 0 0;
   }
 }
-/* One and a half turns of the pattern, which then looks as it did at the start. */
+@keyframes look-legend {
+  0%,
+  35% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  75%,
+  100% {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+/* The picture goes by one tile; the colors by one and a half turns, and then look as they did at the start. */
 @keyframes look-pass {
   to {
-    background-position: 75% 0;
+    background-position:
+      0 0,
+      -12em 50%,
+      75% 0;
   }
 }
 @keyframes look-fall {
   from {
-    transform: translate(0, -3%);
-  }
-  50% {
-    transform: translate(8px, 50%);
+    transform: translateY(calc(var(--size) * -1.6));
   }
   to {
-    transform: translate(0, 103%);
+    transform: translateY(calc(100% + var(--size) * 0.4));
   }
 }
 @keyframes look-rise {
   from {
-    transform: translate(0, 103%);
-    opacity: 0.75;
+    transform: translateY(100%);
   }
-  60% {
-    opacity: 0.5;
+  70% {
+    opacity: 0.7;
   }
   to {
-    transform: translate(12px, 10%);
+    transform: translateY(0);
     opacity: 0;
   }
 }
-@keyframes look-twinkle {
+@keyframes look-wander {
+  0%,
+  100% {
+    transform: translate(0, var(--at));
+  }
+  30% {
+    transform: translate(var(--drift), calc(var(--at) - 7%));
+  }
+  55% {
+    transform: translate(calc(var(--drift) * 0.4), calc(var(--at) - 13%));
+  }
+  80% {
+    transform: translate(calc(var(--drift) * -0.6), calc(var(--at) - 5%));
+  }
+}
+@keyframes look-sway {
+  from {
+    transform: translateX(calc(var(--drift) * -1)) rotate(calc(var(--turn) * -1));
+  }
+  to {
+    transform: translateX(var(--drift)) rotate(var(--turn));
+  }
+}
+@keyframes look-tumble {
+  from {
+    transform: perspective(120px) translateX(calc(var(--drift) * -1)) rotate(var(--turn)) rotate3d(1, 0.5, 0, 0deg);
+  }
   50% {
-    opacity: 0.1;
+    transform: perspective(120px) translateX(var(--drift)) rotate(calc(var(--turn) + 110deg))
+      rotate3d(1, 0.5, 0, 180deg);
+  }
+  to {
+    transform: perspective(120px) translateX(calc(var(--drift) * -1)) rotate(var(--turn)) rotate3d(1, 0.5, 0, 360deg);
+  }
+}
+@keyframes look-twinkle {
+  from {
+    opacity: 0.12;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes look-blink {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  35%,
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes look-shoot {
+  0%,
+  86% {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(0);
+  }
+  89% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(var(--drift));
+  }
+}
+@keyframes look-splash {
+  from {
+    opacity: 1;
+    transform: scale(0.15);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1);
   }
 }
 @keyframes look-approach {
   to {
-    transform: translateY(2rem);
+    transform: translateY(var(--next));
   }
 }
 @keyframes look-drift {

@@ -1,38 +1,96 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { depths, effects, rays, type Thing, type Tint } from './effects';
+import { pictureUrl, type Vars, whileSeen } from './pictures';
 import { useWorn } from './worn';
 
-const spots = Array.from({ length: 16 }, (_, index) => index);
-/** Spread evenly without looking like a grid. */
-const spread = (index: number, by: number) => `${Math.round(((index * by) % 1) * 1000) / 10}%`;
+/** Its own picture, or only its shape in a color of the theme. */
+const drawn = (picture: string, tint?: Tint): Vars =>
+  tint
+    ? { maskImage: pictureUrl(picture), backgroundColor: `var(--look-${tint})` }
+    : { backgroundImage: pictureUrl(picture) };
+
+function One({ thing }: { thing: Thing }) {
+  const { picture, tint, left, top, size, tall = 1, shown, way, seconds, late, own, ownSeconds = 0, strip } = thing;
+  const image = drawn(picture, tint);
+  const inside = strip ? (
+    <i className="look-window">
+      <i
+        className="look-strip look-move"
+        style={{ ...image, '--count': strip.count, animationDuration: `${strip.seconds}s` } as Vars}
+      />
+    </i>
+  ) : (
+    <i className="look-picture" style={image} />
+  );
+  return (
+    <i
+      className={`look-way look-way-${way} look-move`}
+      style={
+        {
+          left: `${left}%`,
+          width: size,
+          opacity: shown,
+          '--at': `${top}%`,
+          '--size': `${size * tall}px`,
+          '--drift': `${thing.drift ?? 0}px`,
+          '--turn': `${thing.turn ?? 0}deg`,
+          animationDuration: `${seconds}s`,
+          animationDelay: `${-late}s`,
+        } as Vars
+      }
+    >
+      <i
+        className={own ? `look-own look-own-${own} look-move` : 'look-own'}
+        style={{ height: size * tall, animationDuration: `${ownSeconds}s`, animationDelay: `${-late}s` }}
+      >
+        {inside}
+      </i>
+    </i>
+  );
+}
 
 export function Effect({ look }: { look: string }) {
+  const scene = effects[look];
+  if (!scene) return null;
   return (
-    <span aria-hidden="true" className={cn('look-effect', `look-${look}`)}>
-      {look === 'effect-grid' ? (
-        <i>
-          <i className="look-move" />
-        </i>
-      ) : look === 'effect-waves' ? (
-        [0, 1].map((wave) => (
-          <svg key={wave} aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none" className="look-move">
-            <path d="M0 20C25 4 75 4 100 20S175 36 200 20 275 4 300 20 375 36 400 20V40H0Z" fill="currentColor" />
-          </svg>
-        ))
-      ) : (
-        spots.map((index) => (
-          <i
-            key={index}
-            className="look-move"
-            style={{
-              left: spread(index, 0.618),
-              ['--at' as string]: spread(index, 0.755),
-              ['--size' as string]: 0.6 + ((index * 7) % 5) / 5,
-              animationDuration: look === 'effect-rain' ? `${1.1 + (index % 5) / 6}s` : `${8 + ((index * 5) % 7)}s`,
-              animationDelay: `-${(index * 3.7) % 14}s`,
-            }}
-          />
-        ))
+    <span ref={whileSeen} aria-hidden="true" className={cn('look-effect', `look-${look}`)}>
+      {scene.bands?.map(({ picture, tint, height, shown, seconds, back }) => (
+        <i
+          key={picture + height}
+          className="look-band look-move"
+          style={{
+            ...drawn(picture, tint),
+            height: `${height}%`,
+            opacity: shown,
+            animationDuration: `${seconds}s`,
+            animationDirection: back ? 'reverse' : undefined,
+          }}
+        />
+      ))}
+      <span className="look-things">
+        {scene.things.map((thing) => (
+          <One key={thing.id} thing={thing} />
+        ))}
+      </span>
+      {scene.floor && (
+        <>
+          <i className="look-sun" style={drawn('sun')} />
+          <i className="look-floor">
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {rays.map((x) => (
+                <line key={x} x1="50" y1="0" x2={x} y2="100" vectorEffect="non-scaling-stroke" />
+              ))}
+            </svg>
+            {depths.slice(1).map((next, index) => (
+              <i
+                key={next}
+                className="look-move"
+                style={{ '--at': `${depths[index]}%`, '--next': `${next}%` } as Vars}
+              />
+            ))}
+          </i>
+        </>
       )}
     </span>
   );
