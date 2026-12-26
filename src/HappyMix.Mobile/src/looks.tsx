@@ -636,7 +636,8 @@ export function Effect({ look, bright = false }: { look: string; bright?: boolea
           ))}
         </Move>
       ))}
-      {scene.things.map((thing) => (
+      {/* The shop shows ten small cards at once, and each thing that moves takes the phone's time. */}
+      {(bright ? scene.things.slice(0, 9) : scene.things).map((thing) => (
         <OneThing key={thing.id} thing={thing} tint={thing.tint && tints[thing.tint]} />
       ))}
       {scene.floor && <Floor colors={colors} bright={bright} />}
