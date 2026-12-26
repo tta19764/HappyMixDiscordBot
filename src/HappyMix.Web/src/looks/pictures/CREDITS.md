@@ -13,6 +13,8 @@ strips and saved as WebP.
 | Leaves                                    | [Leaf Masked Texture](https://opengameart.org/content/leaf-masked-texture)              | YCbCr                                           |
 | Runes frame                               | [4 summoning circles](https://opengameart.org/content/4-summoning-circles), circle7     | Luke.RUSTLTD                                    |
 
+The scenes of the Barotrauma jobs (`crew-*`) are drawn by `tools/crew-pictures.mjs`: nothing in them comes from the game.
+
 Everything else (such as gold, laurel, cat, wings, gears, fish, butterflies, lanterns, pixel fire and most nameplates) was drawn for HappyMix.
 
 Kenney's pack also credits the makers of filter templates: Indigo Ray, Craig Nisbet, Zoltan Erdokovy, Heliagon, ThreeDee,

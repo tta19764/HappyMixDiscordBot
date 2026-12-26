@@ -41,6 +41,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakePushes Pushes { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
+    public Barotrauma.FakeWorkshop Workshop { get; } = new();
     public Parcels.FakeTracker Tracker { get; } = new();
     public Parcels.FakeParcelNotifier ParcelNotifier { get; } = new();
     public Streaks.FakeStreakNotifier StreakNotifier { get; } = new();
@@ -84,7 +85,8 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
             .AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsSource>(fixture.Battlegrounds)
             .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<IFaceitPublisher>(fixture.FaceitPosts).AddSingleton<IProfilePublisher>(fixture.Profiles).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
-            .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings);
+            .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings)
+            .AddSingleton<HappyMix.Application.Abstractions.Barotrauma.IWorkshop>(fixture.Workshop);
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>()

@@ -21,6 +21,8 @@
     <EmbeddedResource Include="Phasmophobia\maps.ru.json" LogicalName="HappyMix.Phasmophobia.maps.ru.json" WithCulture="false" />
     <!-- Our own Ukrainian of the Hearthstone Battlegrounds cards, read by BattlegroundsUkrainian. -->
     <EmbeddedResource Include="Hearthstone\battlegrounds.uk.json" LogicalName="HappyMix.Hearthstone.battlegrounds.uk.json" WithCulture="false" />
+    <!-- The Barotrauma wiki, made by tools/baro-wiki.mjs, read by WikiDatabase. -->
+    <EmbeddedResource Include="Barotrauma\wiki.json" LogicalName="HappyMix.Barotrauma.wiki.json" WithCulture="false" />
     <!-- Counter-Strike 2 maps: the spots and the radar pictures, read by MapGuides. -->
     <EmbeddedResource Include="Cs2\maps.json" LogicalName="HappyMix.Cs2.maps.json" WithCulture="false" />
     <EmbeddedResource Include="Cs2\*.webp" LogicalName="HappyMix.Cs2.%(Filename)%(Extension)" WithCulture="false" />

@@ -5,6 +5,8 @@ import { View } from 'react-native';
 import { type CardChoice, readCards } from '@/features/battlegrounds';
 import { type FeatureGame, featureGames } from '@/features/games';
 import { Battlegrounds } from '../../src/features/BattlegroundsTab';
+import { Crew } from '../../src/features/barotrauma/Crew';
+import { Mods } from '../../src/features/barotrauma/Mods';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -20,7 +22,16 @@ import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit', 'battlegrounds'];
+const fresh = [
+  'game-stats',
+  'dota-meta',
+  'meta-posts',
+  'lineups',
+  'phasmophobia-data',
+  'faceit',
+  'battlegrounds',
+  'barotrauma',
+];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
@@ -136,6 +147,12 @@ function Game({
         />
       ) : game.key === 'battlegrounds' ? (
         <Battlegrounds tab={open} asked={cards} />
+      ) : game.key === 'barotrauma' ? (
+        open === 'mods' ? (
+          <Mods />
+        ) : (
+          <Crew />
+        )
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

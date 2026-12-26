@@ -23,6 +23,9 @@ export const middle: Placement = { x: 0.5, y: 0.5, zoom: 1 };
 const bytesOf = async (uri: string) =>
   Platform.OS === 'web' ? new Uint8Array(await (await fetch(uri)).arrayBuffer()) : new File(uri).bytes();
 
+/** What is written in a small text file. */
+export const textOf = async ({ uri }: LocalFile) => new TextDecoder().decode(await bytesOf(uri));
+
 /** The generated client only sends text, so files ask the server themselves. */
 async function send<R>(url: string, method: 'PUT' | 'POST', body: BodyInit, type?: string) {
   const response = await fetch(`${client.getConfig().baseUrl}${url}`, {

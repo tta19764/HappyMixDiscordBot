@@ -6,6 +6,8 @@ import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { Battlegrounds } from './BattlegroundsTab';
+import { CrewTab } from './barotrauma/CrewTab';
+import { ModsTab } from './barotrauma/ModsTab';
 import type { CardChoice } from './battlegrounds';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
@@ -134,6 +136,12 @@ function Game({
         <Phasmophobia tab={open} map={map} part={part} />
       ) : game.key === 'battlegrounds' ? (
         <Battlegrounds tab={open} choice={cards} />
+      ) : game.key === 'barotrauma' ? (
+        open === 'mods' ? (
+          <ModsTab />
+        ) : (
+          <CrewTab />
+        )
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

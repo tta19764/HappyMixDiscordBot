@@ -6,7 +6,9 @@ import { frames } from './frames';
 const files = readdirSync('src/looks/pictures').flatMap((file) => file.match(/^(.*)\.webp$/)?.[1] ?? []);
 const drawn = [
   ...Object.values(frames).flatMap((layers) => layers.map(({ picture }) => picture)),
-  ...Object.values(effects).flatMap(({ things, bands = [] }) => [...things, ...bands].map(({ picture }) => picture)),
+  ...Object.values(effects).flatMap(({ ground, things, bands = [] }) =>
+    [...(ground ? [ground] : []), ...things, ...bands].map(({ picture }) => picture),
+  ),
 ];
 
 it('has every picture that a frame or an effect asks for', () => {

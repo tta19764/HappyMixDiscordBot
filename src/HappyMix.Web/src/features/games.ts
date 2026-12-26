@@ -87,4 +87,15 @@ export const featureGames: FeatureGame[] = [
       { key: 'patches', label: 'Hs_Patches', icon: 'news' },
     ],
   },
+  {
+    key: 'barotrauma',
+    name: 'Barotrauma',
+    lead: 'Baro_Lead',
+    appId: '602960',
+    picture: null,
+    tabs: [
+      { label: 'Baro_Crew', icon: 'groups' },
+      { key: 'mods', label: 'Baro_Mods', icon: 'crate' },
+    ],
+  },
 ];

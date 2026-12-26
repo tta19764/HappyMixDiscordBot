@@ -1,10 +1,13 @@
+import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { rightGroups, sameSet, toggled } from '@/admin/roles/model';
 import { type RolePreset, type RoleRow, type RolesPage, removeRolePreset } from '@/api/generated';
 import type { TextKey } from '@/lib/textKey';
+import { effects } from '@/looks/effects';
 import { useChange } from '../changes';
 import { clear } from '../color';
+import { lookPictures } from '../lookPictures';
 import { Blend } from '../looks';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
@@ -50,6 +53,7 @@ export function RoleDot({ color, size = 10 }: { color: string | null; size?: num
 export function RoleChip({ name, color, look }: { name: string; color: string | null; look: string | null }) {
   const colors = useColors();
   const tone = look === 'gold' ? colors.warn : (color ?? colors.violet);
+  const work = look && effects[look]?.ground;
   const { sky, violet, pink, coral, warn, mint } = colors;
   const behind =
     look === 'spectrum'
@@ -76,6 +80,18 @@ export function RoleChip({ name, color, look }: { name: string; color: string | 
         overflow: 'hidden',
       }}
     >
+      {work && (
+        // What someone with this job sees at work, under the dot.
+        <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: 20 }}>
+          <Image
+            source={lookPictures[work.picture]}
+            contentFit="cover"
+            contentPosition={{ left: `${work.left}%`, top: `${work.top}%` }}
+            accessible={false}
+            style={{ width: '100%', height: '100%' }}
+          />
+        </View>
+      )}
       {behind && (
         <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, opacity: 0.28 }}>
           <Blend colors={behind} />

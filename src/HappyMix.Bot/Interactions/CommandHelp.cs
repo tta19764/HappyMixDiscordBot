@@ -20,6 +20,7 @@ internal static class CommandHelp
     internal static string Flow(string group) => group switch
     {
         "group" => "Create a group, invite a specific Discord account, and have that account accept. Members can then check rosters, games, and shared availability. The organizer or a moderator manages the group.",
+        "barotrauma" => "Use /barotrauma crew to see who plays what and pick your job from the menu, and /barotrauma mods for the server's mod list with links. More is on the dashboard under Games.",
         "game-news" => "Create a subscription by Steam App ID or store link. Anyone can subscribe to an existing game. Its kinds of news are chosen, and the subscription deleted, on the dashboard.",
         "notify" => "Organizers and administrators use /notify set to pick a group or event from the list and change only the options they supply. Events use their group's channel notifications until they get their own.",
         "vote" => "Use /vote create in the channel where people should vote, or /vote buy and /vote play to ask who will buy or play a game; pick a group to limit it to its members. Votes started on the dashboard appear in Discord too when a channel is chosen. Vote with the menu or buttons under the message.",

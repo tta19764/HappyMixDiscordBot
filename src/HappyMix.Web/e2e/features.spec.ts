@@ -10,6 +10,7 @@ test('every game opens from the games page', async ({ page }) => {
     'League of Legends',
     'Phasmophobia',
     'Hearthstone Battlegrounds',
+    'Barotrauma',
   ]);
   // Posting the meta is for administrators.
   await expect(page.getByRole('link', { name: 'Posting in Discord' })).toHaveCount(0);

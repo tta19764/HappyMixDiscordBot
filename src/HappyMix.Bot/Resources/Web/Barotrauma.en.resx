@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="App_Baro_Job_captain" xml:space="preserve"><value>Captain</value></data>
+  <data name="App_Baro_Job_engineer" xml:space="preserve"><value>Engineer</value></data>
+  <data name="App_Baro_Job_mechanic" xml:space="preserve"><value>Mechanic</value></data>
+  <data name="App_Baro_Job_securityOfficer" xml:space="preserve"><value>Security Officer</value></data>
+  <data name="App_Baro_Job_medicalDoctor" xml:space="preserve"><value>Medical Doctor</value></data>
+  <data name="App_Baro_Job_assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="App_Baro_Duty_captain" xml:space="preserve"><value>Steers the submarine, reads the sonar and gives orders.</value></data>
+  <data name="App_Baro_Duty_engineer" xml:space="preserve"><value>Keeps the reactor and the wiring alive.</value></data>
+  <data name="App_Baro_Duty_mechanic" xml:space="preserve"><value>Welds leaks, runs the pumps and repairs machines.</value></data>
+  <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Mans the guns and keeps monsters off the crew.</value></data>
+  <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Treats wounds, poisons and infections.</value></data>
+  <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Helps everybody with a little of everything.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Your crew, its mods and a wiki.</value></data>
+  <data name="App_Baro_Crew" xml:space="preserve"><value>Crew</value></data>
+  <data name="App_Baro_PickLead" xml:space="preserve"><value>Tap the jobs you play, your favorite first, up to {0}. The others are what you can stand in for.</value></data>
+  <data name="App_Baro_Pick" xml:space="preserve"><value>Pick {0}</value></data>
+  <data name="App_Baro_Mine" xml:space="preserve"><value>{0}: your choice number {1}. Tap to remove it</value></data>
+  <data name="App_Baro_Main" xml:space="preserve"><value>Your job</value></data>
+  <data name="App_Baro_Spare" xml:space="preserve"><value>Can stand in</value></data>
+  <data name="App_Baro_Nobody" xml:space="preserve"><value>Nobody plays it yet</value></data>
+  <data name="App_Baro_StandIn" xml:space="preserve"><value>{0} can stand in</value></data>
+  <data name="App_Baro_Full" xml:space="preserve"><value>You already have {0} jobs. Remove one first.</value></data>
+  <data name="App_Baro_RoleFailed" xml:space="preserve"><value>Your job is saved, but Discord didn’t give you the role. An administrator can check it.</value></data>
+  <data name="App_Baro_Tonight" xml:space="preserve"><value>Who sails tonight?</value></data>
+  <data name="App_Baro_TonightLead" xml:space="preserve"><value>Take off those who aren’t playing, and HappyMix finds a place for everyone else.</value></data>
+  <data name="App_Baro_TonightEmpty" xml:space="preserve"><value>Nobody has picked a job yet. Be the first!</value></data>
+  <data name="App_Baro_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Baro_Missing" xml:space="preserve"><value>Missing: {0}</value></data>
+  <data name="App_Baro_Ready" xml:space="preserve"><value>Every post is filled. Dive!</value></data>
+  <data name="App_Baro_Roles" xml:space="preserve"><value>Roles in Discord</value></data>
+  <data name="App_Baro_RolesLead" xml:space="preserve"><value>Members get the role of their first job and lose it when they change it. Nothing happens in Discord until you save.</value></data>
+  <data name="App_Baro_RoleOff" xml:space="preserve"><value>No role</value></data>
+  <data name="App_Baro_RoleNew" xml:space="preserve"><value>Make a new role</value></data>
+  <data name="App_Baro_RoleName" xml:space="preserve"><value>Name of the new role</value></data>
+  <data name="App_Baro_RoleFor" xml:space="preserve"><value>Role for {0}</value></data>
+  <data name="App_Baro_RoleChannels" xml:space="preserve"><value>Opens channels that have rules for this role</value></data>
+  <data name="App_Baro_AllNew" xml:space="preserve"><value>Make all six</value></data>
+  <data name="App_Baro_AllOff" xml:space="preserve"><value>Turn all off</value></data>
+  <data name="App_Baro_Will" xml:space="preserve"><value>What will happen</value></data>
+  <data name="App_Baro_WillMake" xml:space="preserve"><value>New roles without any rights: {0}</value></data>
+  <data name="App_Baro_WillUse" xml:space="preserve"><value>Existing roles used: {0}</value></data>
+  <data name="App_Baro_WillStop" xml:space="preserve"><value>No longer given: {0}</value></data>
+  <data name="App_Baro_WillNothing" xml:space="preserve"><value>Nothing changes.</value></data>
+  <data name="App_Baro_DeleteUnused" xml:space="preserve"><value>Also delete the roles HappyMix made that are no longer given</value></data>
+  <data name="App_Baro_RolesSaved" xml:space="preserve"><value>Roles are ready</value></data>
+  <data name="App_Baro_OwnNames" xml:space="preserve"><value>The game has no Ukrainian, so names here are HappyMix’s own translation.</value></data>
+  <data name="Baro_WrongJobs" xml:space="preserve"><value>Choose up to three different jobs.</value></data>
+  <data name="Baro_WrongRole" xml:space="preserve"><value>This role can’t stand for a job: it gives rights, is used for something else, is above your role or HappyMix’s, or was chosen twice.</value></data>
+  <data name="Baro_WrongName" xml:space="preserve"><value>A role’s name takes 1 to 100 characters.</value></data>
+  <data name="Baro_CrewTitle" xml:space="preserve"><value>Barotrauma crew</value></data>
+  <data name="Baro_CrewLead" xml:space="preserve"><value>Pick your job from the menu below.</value></data>
+  <data name="Baro_PickMenu" xml:space="preserve"><value>My job</value></data>
+  <data name="Baro_NoJob" xml:space="preserve"><value>I don’t play</value></data>
+  <data name="Baro_CanStandIn" xml:space="preserve"><value>can stand in: {0}</value></data>
+  <data name="Baro_Open" xml:space="preserve"><value>Open the crew</value></data>
+  <data name="App_Role_Kind_job" xml:space="preserve"><value>Job</value></data>
+  <data name="App_Role_Kind_jobHint" xml:space="preserve"><value>People who picked this job in Barotrauma have it.</value></data>
+  <data name="App_Role_Use_job" xml:space="preserve"><value>job in Barotrauma</value></data>
+  <data name="App_Role_ByJob" xml:space="preserve"><value>Comes with the job in Barotrauma</value></data>
+  <data name="HelpBaro_1" xml:space="preserve"><value>Show the Barotrauma crew and pick your job.</value></data>
+  <data name="HelpBaro_2" xml:space="preserve"><value>Use /barotrauma crew to see who plays what and pick your job from the menu, and /barotrauma mods for the server's mod list with links. More is on the dashboard under Games.</value></data>
+  <data name="App_Baro_Empty" xml:space="preserve"><value>Nobody</value></data>
+  <data name="App_Baro_Mods" xml:space="preserve"><value>Mods</value></data>
+  <data name="App_Baro_ModsLead" xml:space="preserve"><value>The list everyone plays with, in load order: when two mods change the same thing, the upper one wins.</value></data>
+  <data name="App_Baro_ModsEmpty" xml:space="preserve"><value>There are no mods in this list yet.</value></data>
+  <data name="App_Baro_ModsEmptyLead" xml:space="preserve"><value>Paste links from the Steam Workshop, a whole collection, or a list saved by the game.</value></data>
+  <data name="App_Baro_ModList" xml:space="preserve"><value>Whose list</value></data>
+  <data name="App_Baro_ModServer" xml:space="preserve"><value>Whole server</value></data>
+  <data name="App_Baro_ModAdd" xml:space="preserve"><value>Add mods</value></data>
+  <data name="App_Baro_ModAddOne" xml:space="preserve"><value>Add {0}</value></data>
+  <data name="App_Baro_ModAddText" xml:space="preserve"><value>Links, numbers or a saved list</value></data>
+  <data name="App_Baro_ModAddHint" xml:space="preserve"><value>One or many: links to mods, a link to a collection, or the text of a file from the game’s ModLists folder.</value></data>
+  <data name="App_Baro_ModAddFile" xml:space="preserve"><value>Take from a file</value></data>
+  <data name="App_Baro_ModAdded" xml:space="preserve"><value>Added: {0}</value></data>
+  <data name="App_Baro_ModAlready" xml:space="preserve"><value>already here: {0}</value></data>
+  <data name="App_Baro_ModWrong" xml:space="preserve"><value>not Barotrauma mods: {0}</value></data>
+  <data name="App_Baro_ModLeft" xml:space="preserve"><value>no room for {0}</value></data>
+  <data name="App_Baro_ModOpen" xml:space="preserve"><value>{0} in the Workshop</value></data>
+  <data name="App_Baro_ModBy" xml:space="preserve"><value>by {0}</value></data>
+  <data name="App_Baro_ModUpdated" xml:space="preserve"><value>updated {0}</value></data>
+  <data name="App_Baro_ModNoInfo" xml:space="preserve"><value>Steam hasn’t answered about this mod yet.</value></data>
+  <data name="App_Baro_ModGone" xml:space="preserve"><value>No longer in the Workshop</value></data>
+  <data name="App_Baro_ModNeeds" xml:space="preserve"><value>Needs {0}, which isn’t in the list</value></data>
+  <data name="App_Baro_ModHave" xml:space="preserve"><value>I have it</value></data>
+  <data name="App_Baro_ModHaveNamed" xml:space="preserve"><value>I have {0}</value></data>
+  <data name="App_Baro_ModHaveAll" xml:space="preserve"><value>I have them all</value></data>
+  <data name="App_Baro_ModMine" xml:space="preserve"><value>You have {0} of {1}</value></data>
+  <data name="App_Baro_ModCompare" xml:space="preserve"><value>Check my list</value></data>
+  <data name="App_Baro_ModCompareLead" xml:space="preserve"><value>Choose config_player.xml from the game’s folder, or a list you saved in the game. HappyMix marks what you have. Only the mods’ numbers leave your device.</value></data>
+  <data name="App_Baro_ModCompared" xml:space="preserve"><value>You have {0} of {1}. Marked.</value></data>
+  <data name="App_Baro_ModNoIds" xml:space="preserve"><value>There are no Workshop mods in this file.</value></data>
+  <data name="App_Baro_ModFor" xml:space="preserve"><value>For</value></data>
+  <data name="App_Baro_ModAgainst" xml:space="preserve"><value>Against</value></data>
+  <data name="App_Baro_ModForNamed" xml:space="preserve"><value>Vote for {0}</value></data>
+  <data name="App_Baro_ModAgainstNamed" xml:space="preserve"><value>Vote against {0}</value></data>
+  <data name="App_Baro_ModNotes" xml:space="preserve"><value>Comments</value></data>
+  <data name="App_Baro_ModNotesNamed" xml:space="preserve"><value>Comments about {0}: {1}</value></data>
+  <data name="App_Baro_ModNoteText" xml:space="preserve"><value>Your comment</value></data>
+  <data name="App_Baro_ModNoteSend" xml:space="preserve"><value>Send</value></data>
+  <data name="App_Baro_ModNoteRemove" xml:space="preserve"><value>Remove the comment</value></data>
+  <data name="App_Baro_ModRemove" xml:space="preserve"><value>Remove {0} from the list</value></data>
+  <data name="App_Baro_ModRemoveLead" xml:space="preserve"><value>Its votes and comments go too.</value></data>
+  <data name="App_Baro_ModRemoveYes" xml:space="preserve"><value>Remove</value></data>
+  <data name="App_Baro_ModMove" xml:space="preserve"><value>Move {0}</value></data>
+  <data name="App_Baro_ModUp" xml:space="preserve"><value>{0}: higher</value></data>
+  <data name="App_Baro_ModDown" xml:space="preserve"><value>{0}: lower</value></data>
+  <data name="App_Baro_ModFind" xml:space="preserve"><value>Find a mod</value></data>
+  <data name="App_Baro_ModShow" xml:space="preserve"><value>Show</value></data>
+  <data name="App_Baro_ModShow_all" xml:space="preserve"><value>All</value></data>
+  <data name="App_Baro_ModShow_mine" xml:space="preserve"><value>I’m missing</value></data>
+  <data name="App_Baro_ModShow_others" xml:space="preserve"><value>Someone is missing</value></data>
+  <data name="App_Baro_ModShow_against" xml:space="preserve"><value>Disputed</value></data>
+  <data name="App_Baro_ModNoneFound" xml:space="preserve"><value>Nothing here with these filters.</value></data>
+  <data name="App_Baro_ModOrderNote" xml:space="preserve"><value>Take the filters off to change the order.</value></data>
+  <data name="App_Baro_ModTotal" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="App_Baro_ModWho" xml:space="preserve"><value>Who is ready</value></data>
+  <data name="App_Baro_ModWhoLead" xml:space="preserve"><value>Pick someone to see only what they are missing.</value></data>
+  <data name="App_Baro_ModReady" xml:space="preserve"><value>has everything</value></data>
+  <data name="App_Baro_ModLacks" xml:space="preserve"><value>is missing {0}</value></data>
+  <data name="App_Baro_ModGet" xml:space="preserve"><value>Get the same mods</value></data>
+  <data name="App_Baro_ModStep1" xml:space="preserve"><value>Subscribe to the mods in Steam: all at once with the collection, or one by one from the list. Steam downloads them.</value></data>
+  <data name="App_Baro_ModStep2" xml:space="preserve"><value>Download the list and put the file into the ModLists folder in the game’s folder.</value></data>
+  <data name="App_Baro_ModStep3" xml:space="preserve"><value>In the game open Mods, load the list and apply. It turns on the same mods in the same order.</value></data>
+  <data name="App_Baro_ModJoin" xml:space="preserve"><value>Just joining a friend? The game offers to download the server’s mods by itself. Only mods with their own code must come from the Workshop first.</value></data>
+  <data name="App_Baro_ModFile" xml:space="preserve"><value>Download the list</value></data>
+  <data name="App_Baro_ModFileDone" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="App_Baro_ModCollection" xml:space="preserve"><value>Steam collection</value></data>
+  <data name="App_Baro_ModCollectionNone" xml:space="preserve"><value>With a collection everyone subscribes to all mods with one button. Make one in the Workshop, add these mods and paste its link here.</value></data>
+  <data name="App_Baro_ModCollectionLink" xml:space="preserve"><value>Link to the collection</value></data>
+  <data name="App_Baro_ModCollectionOpen" xml:space="preserve"><value>Open the collection</value></data>
+  <data name="App_Baro_ModCollectionMake" xml:space="preserve"><value>Make a collection</value></data>
+  <data name="App_Baro_ModCollectionSame" xml:space="preserve"><value>The collection has every mod of the list.</value></data>
+  <data name="App_Baro_ModCollectionMissing" xml:space="preserve"><value>The collection doesn’t have: {0}</value></data>
+  <data name="App_Baro_ModCollectionExtra" xml:space="preserve"><value>It also has mods that aren’t in the list: {0}</value></data>
+  <data name="App_Baro_ModCollectionTake" xml:space="preserve"><value>Add them to the list</value></data>
+  <data name="App_Baro_ModCollectionForget" xml:space="preserve"><value>Forget the collection</value></data>
+  <data name="Baro_ModsTitle" xml:space="preserve"><value>⚓ Barotrauma mods</value></data>
+  <data name="Baro_ModsLead" xml:space="preserve"><value>The upper mod wins. The attached file is for the game’s ModLists folder.</value></data>
+  <data name="Baro_ModsMore" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="Baro_OpenMods" xml:space="preserve"><value>Open the list</value></data>
+  <data name="Baro_OpenCollection" xml:space="preserve"><value>Steam collection</value></data>
+  <data name="Baro_ModsGroup" xml:space="preserve"><value>This list belongs to a group you aren’t in.</value></data>
+  <data name="Baro_ModsNothing" xml:space="preserve"><value>There are no Workshop links in this text.</value></data>
+  <data name="Baro_ModsTooLong" xml:space="preserve"><value>This text is too long.</value></data>
+  <data name="Baro_ModsSteam" xml:space="preserve"><value>Steam isn’t answering. Try again in a few minutes.</value></data>
+  <data name="Baro_ModsNotYours" xml:space="preserve"><value>Only who added it, the group’s organizer or a moderator can remove it.</value></data>
+  <data name="Baro_ModsUnknown" xml:space="preserve"><value>This mod isn’t in the list any more.</value></data>
+  <data name="Baro_ModsNote" xml:space="preserve"><value>Write up to 500 characters.</value></data>
+  <data name="Baro_ModsCollection" xml:space="preserve"><value>This isn’t a public Steam collection.</value></data>
+  <data name="Baro_ModsChanged" xml:space="preserve"><value>Someone changed the list. Look at it again.</value></data>
+  <data name="App_Baro_SizeKb" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="App_Baro_SizeMb" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="App_Baro_SizeGb" xml:space="preserve"><value>{0} GB</value></data>
+  <data name="App_Baro_ModSort" xml:space="preserve"><value>Load order: top wins</value></data>
+  <data name="HelpBaro_3" xml:space="preserve"><value>Show the server's Barotrauma mods, with a list the game can load.</value></data>
+  <data name="Baro_OpenWiki" xml:space="preserve"><value>Open the wiki</value></data>
+  <data name="HelpBaro_4" xml:space="preserve"><value>Look something up in the Barotrauma wiki.</value></data>
+  <data name="HelpBaro_5" xml:space="preserve"><value>An item, a talent, an illness, a creature or a submarine.</value></data>
+  <data name="HelpBaro_6" xml:space="preserve"><value>Your Barotrauma crew, its mods and a wiki.</value></data>
+  <data name="App_Baro_Wiki" xml:space="preserve"><value>Wiki</value></data>
+  <data name="App_Baro_WLead" xml:space="preserve"><value>What to make, what to treat, whom to fear. Search in any of the three languages.</value></data>
+  <data name="App_Baro_WFind" xml:space="preserve"><value>Find in the wiki</value></data>
+  <data name="App_Baro_WPart" xml:space="preserve"><value>Part of the wiki</value></data>
+  <data name="App_Baro_WPart_jobs" xml:space="preserve"><value>Jobs and talents</value></data>
+  <data name="App_Baro_WPart_items" xml:space="preserve"><value>Items</value></data>
+  <data name="App_Baro_WPart_afflictions" xml:space="preserve"><value>Illnesses</value></data>
+  <data name="App_Baro_WPart_creatures" xml:space="preserve"><value>Creatures</value></data>
+  <data name="App_Baro_WPart_submarines" xml:space="preserve"><value>Submarines</value></data>
+  <data name="App_Baro_WPart_talents" xml:space="preserve"><value>Talents</value></data>
+  <data name="App_Baro_WDlc" xml:space="preserve"><value>Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcOnly" xml:space="preserve"><value>Only from Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcTitle" xml:space="preserve"><value>New: Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcText" xml:space="preserve"><value>The expansion of 2 December 2026: outposts of your own with farms, ranches and kitchens, the Descendants with their submarines and weapons, and stronger prosthetics.</value></data>
+  <data name="App_Baro_WDlcShow" xml:space="preserve"><value>Show what's new</value></data>
+  <data name="App_Baro_WKind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Baro_WKind_all" xml:space="preserve"><value>All kinds</value></data>
+  <data name="App_Baro_WKind_medical" xml:space="preserve"><value>Medicine</value></data>
+  <data name="App_Baro_WKind_weapon" xml:space="preserve"><value>Weapons and ammo</value></data>
+  <data name="App_Baro_WKind_diving" xml:space="preserve"><value>Diving</value></data>
+  <data name="App_Baro_WKind_material" xml:space="preserve"><value>Materials</value></data>
+  <data name="App_Baro_WKind_electrical" xml:space="preserve"><value>Electrics</value></data>
+  <data name="App_Baro_WKind_alien" xml:space="preserve"><value>Alien</value></data>
+  <data name="App_Baro_WKind_equipment" xml:space="preserve"><value>Gear and clothes</value></data>
+  <data name="App_Baro_WKind_misc" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Baro_WAt_fabricator" xml:space="preserve"><value>Fabricator</value></data>
+  <data name="App_Baro_WAt_medicalfabricator" xml:space="preserve"><value>Medical fabricator</value></data>
+  <data name="App_Baro_WAt_vendingmachine" xml:space="preserve"><value>Vending machine</value></data>
+  <data name="App_Baro_WAt_electricianfabricator" xml:space="preserve"><value>Electrician's workstation</value></data>
+  <data name="App_Baro_WAt_biofuelfabricator" xml:space="preserve"><value>Biofuel fabricator</value></data>
+  <data name="App_Baro_WAt_descendantfabricator" xml:space="preserve"><value>Fabricator (Descendants)</value></data>
+  <data name="App_Baro_WAt_chefsworkstation" xml:space="preserve"><value>Chef's workstation</value></data>
+  <data name="App_Baro_WSkill_helm" xml:space="preserve"><value>Helm</value></data>
+  <data name="App_Baro_WSkill_weapons" xml:space="preserve"><value>Weapons</value></data>
+  <data name="App_Baro_WSkill_mechanical" xml:space="preserve"><value>Mechanical</value></data>
+  <data name="App_Baro_WSkill_electrical" xml:space="preserve"><value>Electrical</value></data>
+  <data name="App_Baro_WSkill_medical" xml:space="preserve"><value>Medical</value></data>
+  <data name="App_Baro_WJob_captain" xml:space="preserve"><value>Captain</value></data>
+  <data name="App_Baro_WJob_engineer" xml:space="preserve"><value>Engineer</value></data>
+  <data name="App_Baro_WJob_mechanic" xml:space="preserve"><value>Mechanic</value></data>
+  <data name="App_Baro_WJob_securityofficer" xml:space="preserve"><value>Security Officer</value></data>
+  <data name="App_Baro_WJob_medicaldoctor" xml:space="preserve"><value>Medical Doctor</value></data>
+  <data name="App_Baro_WJob_assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="App_Baro_WPrice" xml:space="preserve"><value>{0} mk</value></data>
+  <data name="App_Baro_WCost" xml:space="preserve"><value>Price</value></data>
+  <data name="App_Baro_WNotSold" xml:space="preserve"><value>Not sold in shops</value></data>
+  <data name="App_Baro_WMade" xml:space="preserve"><value>Made of</value></data>
+  <data name="App_Baro_WTime" xml:space="preserve"><value>{0} s</value></data>
+  <data name="App_Baro_WCount" xml:space="preserve"><value>makes {0}</value></data>
+  <data name="App_Baro_WLearned" xml:space="preserve"><value>Needs a talent or a blueprint</value></data>
+  <data name="App_Baro_WInto" xml:space="preserve"><value>Taken apart into</value></data>
+  <data name="App_Baro_WLottery" xml:space="preserve"><value>Only some of these, by chance</value></data>
+  <data name="App_Baro_WUsedIn" xml:space="preserve"><value>Used in</value></data>
+  <data name="App_Baro_WTaughtBy" xml:space="preserve"><value>Taught by</value></data>
+  <data name="App_Baro_WDrops" xml:space="preserve"><value>Dropped by</value></data>
+  <data name="App_Baro_WCures" xml:space="preserve"><value>Treats</value></data>
+  <data name="App_Baro_WTreat" xml:space="preserve"><value>Treated with</value></data>
+  <data name="App_Baro_WNoCure" xml:space="preserve"><value>No medicine helps</value></data>
+  <data name="App_Baro_WFrom" xml:space="preserve"><value>Comes from</value></data>
+  <data name="App_Baro_WHealth" xml:space="preserve"><value>Health</value></data>
+  <data name="App_Baro_WHull" xml:space="preserve"><value>Hit on the hull</value></data>
+  <data name="App_Baro_WEnter" xml:space="preserve"><value>Gets inside</value></data>
+  <data name="App_Baro_WYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="App_Baro_WNo" xml:space="preserve"><value>No</value></data>
+  <data name="App_Baro_WGives" xml:space="preserve"><value>Causes</value></data>
+  <data name="App_Baro_WLoot" xml:space="preserve"><value>Drops</value></data>
+  <data name="App_Baro_WSkills" xml:space="preserve"><value>Skills at the start</value></data>
+  <data name="App_Baro_WGear" xml:space="preserve"><value>Starts with</value></data>
+  <data name="App_Baro_WPick" xml:space="preserve"><value>Pick {0} of {1}</value></data>
+  <data name="App_Baro_WUnlocks" xml:space="preserve"><value>Teaches to make</value></data>
+  <data name="App_Baro_WTier" xml:space="preserve"><value>Tier {0}</value></data>
+  <data name="App_Baro_WCrew" xml:space="preserve"><value>Crew</value></data>
+  <data name="App_Baro_WCargo" xml:space="preserve"><value>Cargo crates</value></data>
+  <data name="App_Baro_WSize" xml:space="preserve"><value>Size</value></data>
+  <data name="App_Baro_WMeters" xml:space="preserve"><value>{0} × {1} m</value></data>
+  <data name="App_Baro_WGuns" xml:space="preserve"><value>Gun slots</value></data>
+  <data name="App_Baro_WSub_scout" xml:space="preserve"><value>Scout</value></data>
+  <data name="App_Baro_WSub_attack" xml:space="preserve"><value>Attack</value></data>
+  <data name="App_Baro_WSub_transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="App_Baro_WSub_shuttle" xml:space="preserve"><value>Shuttle</value></data>
+  <data name="App_Baro_WNone" xml:space="preserve"><value>Nothing like that in the wiki.</value></data>
+  <data name="App_Baro_WMore" xml:space="preserve"><value>Show more ({0})</value></data>
+  <data name="App_Baro_WFound" xml:space="preserve"><value>Found: {0}</value></data>
+  <data name="App_Baro_WSource" xml:space="preserve"><value>Facts from the game {0} and Home &amp; Harbor {1}</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma belongs to FakeFish, Undertow Games and Daedalic. The texts are HappyMix's own.</value></data>
+</root>

@@ -25,7 +25,7 @@ public sealed class ApiPermissionTests
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file", "barotrauma/wiki"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
@@ -35,7 +35,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads for administrators only.</summary>
     private static readonly string[] AdminReads = ["roles", "settings", "settings/cs2/teams?text=navi", "settings/soundpad/sounds", "settings/members", "settings/members/1",
-        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels"];
+        "logs?level=debug&period=all", "logs/file", "activity?days=7", "activity/idle?days=30", "membership", "account-links", "coins/penalties", "looks/manage", "games/dota2/meta/posts", "games/phasmophobia/data", "games/cs2/lineups/channels", "barotrauma/crew/roles"];
 
     /// <summary>Asks about two accounts these tests can't link.</summary>
     private const string LinkPreview = "account-links/preview?primaryId=1&alternateId=1";
@@ -113,6 +113,16 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Put, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
         (HttpMethod.Delete, "streaks/00000000-0000-0000-0000-000000000001/days/2026-12-20", null, false),
+        (HttpMethod.Put, "barotrauma/crew/me", new { jobs = new[] { "captain", "captain" } }, false),
+        (HttpMethod.Post, "barotrauma/mods", new { text = "nothing" }, false),
+        (HttpMethod.Delete, "barotrauma/mods/2559634234", null, false),
+        (HttpMethod.Put, "barotrauma/mods/order", new { modIds = Array.Empty<string>() }, false),
+        (HttpMethod.Put, "barotrauma/mods/2559634234/vote", new { @for = true }, false),
+        (HttpMethod.Put, "barotrauma/mods/mine", new { have = Array.Empty<string>(), haveNot = Array.Empty<string>() }, false),
+        (HttpMethod.Post, "barotrauma/mods/2559634234/notes", new { text = "Hello" }, false),
+        (HttpMethod.Delete, "barotrauma/mods/notes/0b0f3a56-2f0c-4d0e-9d3e-2f7a3b1c4d5e", null, false),
+        (HttpMethod.Put, "barotrauma/mods/collection", new { link = "" }, false),
+        (HttpMethod.Put, "barotrauma/crew/roles", new { jobs = Array.Empty<object>(), deleteUnused = false }, true),
         (HttpMethod.Put, "inventory/sharing", new { shares = true }, false),
         (HttpMethod.Put, "inventory/trade-link", new { link = "x" }, false),
         (HttpMethod.Delete, "inventory/trade-link/76561198000000001", null, false),

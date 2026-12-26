@@ -20,7 +20,7 @@ import { RoleChip } from '@/people/RoleChips';
 import { Field, inputClass, More, Segments, useChange } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { Note } from '../parts';
-import { astray, canFold, changes, follows, sameSet } from './model';
+import { astray, canFold, changes, follows, sameSet, usedFor } from './model';
 import {
   type Dialog,
   PeoplePicker,
@@ -170,10 +170,7 @@ export function RoleSheet({
         {blocked && <Note tone="warn">{t(`Role_Block_${blocked}`)}</Note>}
         {role && role.uses.length > 0 && (
           <Note>
-            {t('Role_UsedBy')}{' '}
-            {role.uses
-              .map((use) => (use.name ? `${t(`Role_Use_${use.kind}`)} (${use.name})` : t(`Role_Use_${use.kind}`)))
-              .join(', ')}
+            {t('Role_UsedBy')} {role.uses.map((use) => usedFor(t, use)).join(', ')}
           </Note>
         )}
         {!everyone && (
@@ -294,7 +291,7 @@ export function RoleSheet({
                 onChange={setPeople}
                 locked={(userId) =>
                   !giving
-                    ? t(role?.kind === 'group' ? 'Role_ByGroup' : 'Role_NotGiven')
+                    ? t(role?.kind === 'group' ? 'Role_ByGroup' : role?.kind === 'job' ? 'Role_ByJob' : 'Role_NotGiven')
                     : role && page.people.find((member) => member.userId === userId)?.rented.includes(role.id)
                       ? t('Role_Rented')
                       : undefined
