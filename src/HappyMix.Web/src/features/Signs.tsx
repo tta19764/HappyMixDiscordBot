@@ -6,6 +6,8 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { mapSizes } from './names';
+import type { Way } from './plan';
+import { stairSigns } from './plan';
 import { factsOf, isFirst, places, type RoomKind, roomKinds, sizeLook } from './rooms';
 
 /** The signs of the Phasmophobia pages: a color always comes with an icon and, near it, a name. */
@@ -51,7 +53,7 @@ export const KindSign = ({ kind, className }: { kind: RoomKind; className?: stri
 );
 
 /** What the colors of the rooms mean. */
-export function Legend({ kinds, className }: { kinds: RoomKind[]; className?: string }) {
+export function Legend({ kinds, stairs, className }: { kinds: RoomKind[]; stairs?: Way; className?: string }) {
   const t = useText();
   return (
     <ul aria-label={t('Ph_Legend')} className={cn('flex flex-wrap gap-x-4 gap-y-2', className)}>
@@ -61,6 +63,12 @@ export function Legend({ kinds, className }: { kinds: RoomKind[]; className?: st
           {t(roomKinds[kind].label)}
         </li>
       ))}
+      {stairs && (
+        <li className="flex items-center gap-2 text-small text-text-muted">
+          <Sign solid icon={stairSigns[stairs].icon} color="text-text" className="size-6" />
+          {t(stairSigns[stairs].label)}
+        </li>
+      )}
     </ul>
   );
 }

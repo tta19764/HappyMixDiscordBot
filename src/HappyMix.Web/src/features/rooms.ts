@@ -13,7 +13,7 @@ export const roomKinds: Record<RoomKind, { icon: IconName; label: TextKey; color
   bath: { icon: 'drop', label: 'Ph_RoomKind_bath', color: 'sky' },
   work: { icon: 'desk', label: 'Ph_RoomKind_work', color: 'pink' },
   storage: { icon: 'crate', label: 'Ph_RoomKind_storage', color: 'coral' },
-  hall: { icon: 'stairs', label: 'Ph_RoomKind_hall', color: 'slate' },
+  hall: { icon: 'corridor', label: 'Ph_RoomKind_hall', color: 'slate' },
   outside: { icon: 'tree', label: 'Ph_RoomKind_outside', color: 'mint' },
 };
 
@@ -33,6 +33,9 @@ const kindWords: [RegExp, RoomKind][] = [
   [/cooler|maintenance|lantern|work room/i, 'storage'],
 ];
 export const kindOf = (room: string): RoomKind => kindWords.find(([words]) => words.test(room))?.[1] ?? 'work';
+
+/** A room that is stairs itself. */
+export const isStairwell = (room: string) => /stairwell/i.test(room);
 
 /** The kinds on these floors, in the order of the legend. */
 export function kindsIn(rooms: string[]) {

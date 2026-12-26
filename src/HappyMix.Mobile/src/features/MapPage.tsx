@@ -9,6 +9,7 @@ import {
   counted,
   floorName,
   floorsOf,
+  hasStairs,
   layoutNames,
   type MarkKind,
   mainFloor,
@@ -16,6 +17,7 @@ import {
   roomsOf,
   totals,
   traitsOf,
+  wayOf,
 } from '@/features/plan';
 import { kindOf, kindsIn, roomKinds } from '@/features/rooms';
 import type { TextKey } from '@/lib/textKey';
@@ -128,6 +130,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
             key={level}
             floor={floor}
             layout={layout}
+            way={wayOf(map, floor)}
             label={`${map.name}: ${t(...floorName(floor))}`}
             shown={shown}
             shade={shade}
@@ -152,7 +155,10 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
               </View>
             )}
           </PlanView>
-          <Legend kinds={kindsIn(roomsOf(floor, layout))} />
+          <Legend
+            kinds={kindsIn(roomsOf(floor, layout))}
+            stairs={hasStairs(floor, layout) ? wayOf(map, floor) : undefined}
+          />
           <Txt size="caption" tone="subtle">
             {t('Ph_PlanHelp')}
           </Txt>

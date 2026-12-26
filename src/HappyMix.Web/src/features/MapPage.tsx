@@ -18,6 +18,7 @@ import {
   counted,
   floorName,
   floorsOf,
+  hasStairs,
   layoutNames,
   type MarkKind,
   mainFloor,
@@ -25,6 +26,7 @@ import {
   roomsOf,
   totals,
   traitsOf,
+  wayOf,
 } from './plan';
 import { kindOf, kindsIn, roomKinds } from './rooms';
 import { KindSign, Legend, MapTags, Sign } from './Signs';
@@ -131,6 +133,7 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                 key={level}
                 floor={floor}
                 layout={layout}
+                way={wayOf(map, floor)}
                 label={`${map.name}: ${name(floor)}`}
                 shown={shown}
                 shade={shade}
@@ -167,7 +170,11 @@ function Chosen({ map, layout }: { map: PhasmoMap; layout: MapLayout }) {
                   )
                 )}
               </PlanView>
-              <Legend kinds={kindsIn(roomsOf(floor, layout))} className="mt-3" />
+              <Legend
+                kinds={kindsIn(roomsOf(floor, layout))}
+                stairs={hasStairs(floor, layout) ? wayOf(map, floor) : undefined}
+                className="mt-3"
+              />
               <p className="mt-3 text-caption text-text-subtle">{t('Ph_PlanHelp')}</p>
             </div>
             <div className="space-y-4">

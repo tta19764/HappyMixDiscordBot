@@ -2775,7 +2775,10 @@
   <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванні й туалети</value></data>
   <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабінети та класи</value></data>
   <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражі та комори</value></data>
-  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридори та сходи</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридори та холи</value></data>
+  <data name="App_Ph_Stairs" xml:space="preserve"><value>Сходи</value></data>
+  <data name="App_Ph_StairsUp" xml:space="preserve"><value>Сходи вгору</value></data>
+  <data name="App_Ph_StairsDown" xml:space="preserve"><value>Сходи вниз</value></data>
   <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>Надворі</value></data>
   <data name="App_Ph_Place_house" xml:space="preserve"><value>Будинок</value></data>
   <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>

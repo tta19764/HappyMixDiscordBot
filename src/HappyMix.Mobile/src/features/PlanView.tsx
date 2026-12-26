@@ -2,9 +2,19 @@ import { type ComponentRef, type ReactNode, useEffect, useRef, useState } from '
 import { ScrollView, View } from 'react-native';
 import Svg, { G, Path, Rect, Text } from 'react-native-svg';
 import type { MapLayout, PlanFloor } from '@/api/generated';
-import { type Shape, shapes } from '@/components/icons';
+import { type IconName, type Shape, shapes } from '@/components/icons';
 import { furnish } from '@/features/furniture';
-import { draw, fontSize, type MarkKind, markKinds, marksOf, place } from '@/features/plan';
+import {
+  draw,
+  fontSize,
+  type MarkKind,
+  markKinds,
+  marksOf,
+  place,
+  placeStairs,
+  stairSigns,
+  type Way,
+} from '@/features/plan';
 import { kindOf } from '@/features/rooms';
 import { useText } from '../server';
 import { named, useColors } from '../theme';
@@ -22,10 +32,48 @@ export function useMarkColor() {
   return (kind: MarkKind) => named(colors, markKinds[kind].color.replace('c-', '')) ?? colors.muted;
 }
 
+/** An icon on the solid tile of a thing. */
+function Glyph({ icon, size }: { icon: IconName; size: number }) {
+  const colors = useColors();
+  return (
+    <G x={size * 0.14} y={size * 0.14} scale={(size * 0.72) / 24}>
+      {(shapes[icon as keyof typeof shapes] as Shape[]).map((shape) => {
+        const path = typeof shape === 'string' ? shape : shape[0];
+        return <Path key={path} d={path} fill="none" stroke={colors.bg} strokeWidth={2.5} strokeLinecap="square" />;
+      })}
+    </G>
+  );
+}
+
+/** First its edge, which keeps the name readable over the furniture. */
+function Name({ lines }: { lines: { text: string; x: number; y: number }[] }) {
+  const colors = useColors();
+  return [colors.bg, undefined].map((edge) =>
+    lines.map((part) => (
+      <Text
+        key={`${part.y} ${edge}`}
+        x={part.x}
+        y={part.y}
+        textAnchor="middle"
+        fontFamily="sans-serif"
+        fontSize={fontSize}
+        fill={edge ?? colors.text}
+        stroke={edge}
+        strokeOpacity={0.8}
+        strokeWidth={edge && 4}
+        strokeLinejoin="round"
+      >
+        {part.text}
+      </Text>
+    )),
+  );
+}
+
 /** One floor from above to press rooms on and to zoom; fingers move it. Names show where they fit. */
 export function PlanView({
   floor,
   layout,
+  way,
   label,
   shown,
   shade,
@@ -35,6 +83,8 @@ export function PlanView({
 }: {
   floor: PlanFloor;
   layout: MapLayout;
+  /** Where the stairs of this floor go. */
+  way: Way;
   label: string;
   shown: MarkKind[];
   /** Empties the rooms the ghost never picks and takes their color. */
@@ -52,7 +102,7 @@ export function PlanView({
   const down = useRef<ComponentRef<typeof ScrollView>>(null);
   const [width, setWidth] = useState(0);
   const [step, setStep] = useState(0);
-  const { view, rooms, stairs } = draw(floor, layout.open);
+  const { view, rooms, stairs, walls } = draw(floor, layout.open);
   const fit = Math.min(width / view.width, tallest / view.height, most);
   const unit = Math.max(fit, least) * (steps[step] ?? 1);
   const size = { width: view.width * unit, height: view.height * unit };
@@ -163,7 +213,26 @@ export function PlanView({
                       </G>
                     );
                   })}
-                  <Path d={stairs} {...line} fill="none" />
+                  {stairs.map(({ path, steps, open }) => (
+                    <G key={path} opacity={open ? 1 : 0.25} pointerEvents="none">
+                      <Path
+                        d={path}
+                        fill={colors.text}
+                        fillOpacity={0.16}
+                        stroke={colors.text}
+                        strokeWidth={2 / unit}
+                      />
+                      <Path d={steps} fill="none" stroke={colors.text} strokeOpacity={0.55} strokeWidth={1 / unit} />
+                    </G>
+                  ))}
+                  <Path
+                    d={walls}
+                    fill="none"
+                    stroke={colors.muted}
+                    strokeWidth={3 / unit}
+                    strokeLinejoin="round"
+                    pointerEvents="none"
+                  />
                   {outline && (
                     <Path
                       d={outline.path}
@@ -175,32 +244,34 @@ export function PlanView({
                   )}
                 </G>
                 <G pointerEvents="none">
-                  {rooms
+                  {stairs
                     .filter(({ open }) => open)
+                    .map((flight) => {
+                      const { x, y, size: side, lines } = placeStairs(flight, t(stairSigns[way].label), unit);
+                      return (
+                        <G key={flight.path}>
+                          <G x={x} y={y}>
+                            <Rect
+                              width={side}
+                              height={side}
+                              rx={3}
+                              fill={colors.text}
+                              stroke={colors.bg}
+                              strokeWidth={1}
+                            />
+                            <Glyph icon={stairSigns[way].icon} size={side} />
+                          </G>
+                          <Name lines={lines} />
+                        </G>
+                      );
+                    })}
+                  {rooms
+                    .filter(({ open, name }) => open && !stairs.some((flight) => flight.room === name))
                     .map((room) => {
                       const { lines, marks } = place(room, marksOf(layout, room.name, shown), unit);
                       return (
                         <G key={room.name}>
-                          {/* First its edge, which keeps the name readable over the furniture. */}
-                          {[colors.bg, undefined].map((edge) =>
-                            lines.map((part) => (
-                              <Text
-                                key={`${part.y} ${edge}`}
-                                x={part.x}
-                                y={part.y}
-                                textAnchor="middle"
-                                fontFamily="sans-serif"
-                                fontSize={fontSize}
-                                fill={edge ?? colors.text}
-                                stroke={edge}
-                                strokeOpacity={0.8}
-                                strokeWidth={edge && 4}
-                                strokeLinejoin="round"
-                              >
-                                {part.text}
-                              </Text>
-                            )),
-                          )}
+                          <Name lines={lines} />
                           {marks.map((mark) => (
                             <G key={mark.kind} x={mark.x} y={mark.y}>
                               <Rect
@@ -211,21 +282,7 @@ export function PlanView({
                                 stroke={colors.bg}
                                 strokeWidth={1}
                               />
-                              <G x={mark.size * 0.14} y={mark.size * 0.14} scale={(mark.size * 0.72) / 24}>
-                                {(shapes[markKinds[mark.kind].icon as keyof typeof shapes] as Shape[]).map((shape) => {
-                                  const path = typeof shape === 'string' ? shape : shape[0];
-                                  return (
-                                    <Path
-                                      key={path}
-                                      d={path}
-                                      fill="none"
-                                      stroke={colors.bg}
-                                      strokeWidth={2.5}
-                                      strokeLinecap="square"
-                                    />
-                                  );
-                                })}
-                              </G>
+                              <Glyph icon={markKinds[mark.kind].icon} size={mark.size} />
                               {mark.count > 1 && (
                                 <Text
                                   x={mark.size * 1.22}

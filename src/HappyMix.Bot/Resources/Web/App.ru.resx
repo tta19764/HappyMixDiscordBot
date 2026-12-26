@@ -2775,7 +2775,10 @@
   <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванные и туалеты</value></data>
   <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабинеты и классы</value></data>
   <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражи и кладовые</value></data>
-  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридоры и лестницы</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридоры и холлы</value></data>
+  <data name="App_Ph_Stairs" xml:space="preserve"><value>Лестница</value></data>
+  <data name="App_Ph_StairsUp" xml:space="preserve"><value>Лестница вверх</value></data>
+  <data name="App_Ph_StairsDown" xml:space="preserve"><value>Лестница вниз</value></data>
   <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>На улице</value></data>
   <data name="App_Ph_Place_house" xml:space="preserve"><value>Дом</value></data>
   <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>
