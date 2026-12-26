@@ -28,11 +28,12 @@ import {
   type Wiki,
   type WikiFilter,
 } from './wiki';
+import { iconCredits, partIcons, pathOf, pictureOf, type WikiIcon, type WikiTone } from './wikiIcons';
 
 const nothing: WikiFilter = { find: '', kind: 'all', dlc: false };
 
 /** Jobs, items, illnesses, creatures and submarines of the game, all linked to each other. */
-export function WikiTab() {
+export default function WikiTab() {
   const { queries } = useServer();
   const query = useQuery(queries.barotraumaWiki);
   return (
@@ -51,6 +52,39 @@ const useWords = () => {
     word: (key: string) => t(`Baro_W${key}` as TextKey),
   };
 };
+
+const inks: Record<WikiTone, string> = {
+  mint: 'text-c-mint',
+  coral: 'text-c-coral',
+  slate: 'text-c-slate',
+  sky: 'text-c-sky',
+  amber: 'text-c-amber',
+  violet: 'text-c-violet',
+  pink: 'text-c-pink',
+};
+
+/** Only decoration: the name is always next to it. */
+const Drawing = ({ icon, className }: { icon: WikiIcon; className?: string }) => (
+  <svg viewBox="0 0 512 512" aria-hidden="true" className={cn('shrink-0 fill-current', className)}>
+    <path d={pathOf(icon)} />
+  </svg>
+);
+
+/** The large picture on the page of one thing. */
+function Banner({ of: { icon, tone } }: { of: ReturnType<typeof pictureOf> }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        'relative flex h-36 items-center justify-center overflow-hidden rounded-card bg-current/10',
+        inks[tone],
+      )}
+    >
+      <Drawing icon={icon} className="absolute -right-10 -bottom-20 size-64 -rotate-12 opacity-10" />
+      <Drawing icon={icon} className="size-24" />
+    </div>
+  );
+}
 
 function Pages({ data }: { data: WikiData }) {
   const { t, word } = useWords();
@@ -110,6 +144,7 @@ function Pages({ data }: { data: WikiData }) {
           value,
           label: (
             <>
+              <Drawing icon={partIcons[value]} className="size-4" />
               {word(`Part_${value}`)}{' '}
               <span className="text-caption text-text-subtle">{format.number(countOf(found, value))}</span>
             </>
@@ -135,6 +170,16 @@ function Pages({ data }: { data: WikiData }) {
       )}
       <p className="border-t border-border pt-4 text-caption text-text-subtle">
         {t('Baro_WSource', data.game, data.dlc)}. {t('Baro_WCredit')}
+        <br />
+        {t('Baro_WIcons', iconCredits.authors)}{' '}
+        <a href={iconCredits.site} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          {iconCredits.site}
+        </a>
+        ,{' '}
+        <a href={iconCredits.license} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          CC BY 3.0
+        </a>
+        .
       </p>
       <Entry wiki={wiki} path={path} setPath={setPath} />
     </div>
@@ -150,11 +195,13 @@ const tile =
 
 function Tile({
   onClick,
+  picture: { icon, tone },
   title,
   dlc,
   children,
 }: {
   onClick: () => void;
+  picture: ReturnType<typeof pictureOf>;
   title: string;
   dlc?: boolean;
   children?: ReactNode;
@@ -163,7 +210,10 @@ function Tile({
   return (
     <li className="min-w-0">
       <button type="button" onClick={onClick} className={tile}>
-        <span className="flex w-full items-start gap-2">
+        <span className="flex w-full items-center gap-2.5">
+          <span className={cn('grid size-10 shrink-0 place-items-center rounded-control bg-current/10', inks[tone])}>
+            <Drawing icon={icon} className="size-7" />
+          </span>
           <span className="min-w-0 flex-1 font-semibold wrap-anywhere">{title}</span>
           {dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
         </span>
@@ -195,7 +245,13 @@ function List({
       <Grid>
         {part === 'items' &&
           found.items.slice(0, most).map((item) => (
-            <Tile key={item.id} title={say(item.name)} dlc={item.dlc} onClick={() => show(keyOf('item', item.id))}>
+            <Tile
+              key={item.id}
+              picture={pictureOf(wiki, 'item', item.id)}
+              title={say(item.name)}
+              dlc={item.dlc}
+              onClick={() => show(keyOf('item', item.id))}
+            >
               <span className="text-small text-text-muted">
                 {[word(`Kind_${item.kind}`), priceOf(item, t, format.number)].filter(Boolean).join(' · ')}
               </span>
@@ -203,7 +259,13 @@ function List({
           ))}
         {part === 'afflictions' &&
           found.afflictions.map(({ id, name, text, dlc, cures }) => (
-            <Tile key={id} title={say(name)} dlc={dlc} onClick={() => show(keyOf('affliction', id))}>
+            <Tile
+              key={id}
+              picture={pictureOf(wiki, 'affliction', id)}
+              title={say(name)}
+              dlc={dlc}
+              onClick={() => show(keyOf('affliction', id))}
+            >
               <span className="text-small text-text-muted">{say(text)}</span>
               {cures.length > 0 && (
                 <span className="mt-auto pt-1 text-small">
@@ -220,7 +282,13 @@ function List({
           ))}
         {part === 'creatures' &&
           found.creatures.map(({ id, name, text, dlc, health, enters }) => (
-            <Tile key={id} title={say(name)} dlc={dlc} onClick={() => show(keyOf('creature', id))}>
+            <Tile
+              key={id}
+              picture={pictureOf(wiki, 'creature', id)}
+              title={say(name)}
+              dlc={dlc}
+              onClick={() => show(keyOf('creature', id))}
+            >
               <span className="text-small text-text-muted">{say(text)}</span>
               <span className="mt-auto flex flex-wrap items-center gap-2 pt-1 text-small">
                 <span>
@@ -232,7 +300,13 @@ function List({
           ))}
         {part === 'submarines' &&
           found.submarines.map(({ id, name, dlc, kind, tier, price, crewFrom, crewTo }) => (
-            <Tile key={id} title={name} dlc={dlc} onClick={() => show(keyOf('submarine', id))}>
+            <Tile
+              key={id}
+              picture={pictureOf(wiki, 'submarine', id)}
+              title={name}
+              dlc={dlc}
+              onClick={() => show(keyOf('submarine', id))}
+            >
               <span className="text-small text-text-muted">
                 {[
                   word(`Sub_${kind}`),
@@ -345,7 +419,7 @@ function Talent({ id, wiki, show, place }: { id: string; wiki: Wiki; show: (key:
   if (!talent || !at) return null;
   const recipes = talent.recipes.flatMap((item) => wiki.item(item)?.name ?? []).map(say);
   return (
-    <Tile title={say(talent.name)} onClick={() => show(keyOf('talent', id))}>
+    <Tile picture={pictureOf(wiki, 'talent', id)} title={say(talent.name)} onClick={() => show(keyOf('talent', id))}>
       {place && (
         <span className="text-caption text-text-subtle">{`${word(`Job_${at.job.id}`)} · ${say(at.tree.name)}`}</span>
       )}
@@ -369,14 +443,16 @@ function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki
     <ul className="flex flex-wrap gap-2">
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
+        const { icon, tone } = pictureOf(wiki, kind, id);
         return (
           name && (
             <li key={id}>
               <button
                 type="button"
                 onClick={() => show(keyOf(kind, id))}
-                className="min-h-9 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
+                className="flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-surface px-2.5 py-1 text-left text-small hover:border-border-hover hover:bg-hover max-md:min-h-11"
               >
+                <Drawing icon={icon} className={cn('size-5', inks[tone])} />
                 {say(name)}
               </button>
             </li>
@@ -435,6 +511,7 @@ function Entry({ wiki, path, setPath }: { wiki: Wiki; path: Key[]; setPath: (pat
               {t('Plan_Back')}
             </Button>
           )}
+          <Banner of={pictureOf(wiki, kind, id)} />
           {'dlc' in one && one.dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
           <About kind={kind} id={id} wiki={wiki} show={(next) => setPath([...path, next])} />
         </div>
