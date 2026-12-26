@@ -27,6 +27,7 @@ import { ChannelSheet } from '../ChannelSheet';
 import { useChange } from '../changes';
 import { DayLine } from '../DayLine';
 import { RankPicture } from '../games/Rank';
+import { MapBadge } from '../logos';
 import { visit } from '../pictures';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
@@ -213,6 +214,7 @@ function MapRow({ map, mark, players }: { map: TeamMap; mark: MapMark; players: 
   return (
     <View style={row}>
       <View style={line}>
+        <MapBadge name={map.name} />
         <Txt bold>{map.name}</Txt>
         <Mark mark={mark} />
         <View style={{ flex: 1, alignItems: 'flex-end' }}>
@@ -411,6 +413,7 @@ function Match({ room, busy, again }: { room: FaceitRoomPage; busy: boolean; aga
             {maps.map((map, index) => (
               <View key={map.id} style={{ ...row, gap: 4 }}>
                 <View style={line}>
+                  <MapBadge name={map.name} size={26} />
                   <Txt bold>{map.name}</Txt>
                   <Mark mark={markOf(index, maps.length, marked)} />
                 </View>

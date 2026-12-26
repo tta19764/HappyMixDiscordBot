@@ -9,6 +9,20 @@ export type Shape = string | [path: string, move: Move, turn?: number];
 const define = <K extends string>(shapes: Record<K, Shape[]>) => shapes;
 
 export const shapes = define({
+  // Types of places
+  meal: [
+    ['M5 3v5h5V3M7.5 8v13', 'tilt'],
+    ['M18 21V3c-2.5 1-4 4-4 8v3h4', 'tilt'],
+  ],
+  drink: ['M12 13v7M8 20h8', ['M5 4h14l-7 9z', 'tilt'], 'M8 7.5h8'],
+  ticket: [['M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z', 'tilt'], 'M14 7v2M14 11v2M14 15v2'],
+  museum: [['M3 9l9-5 9 5z', 'lift'], 'M5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 20h18M4 17h16'],
+  tree: [['M12 3l6 8h-3l4 6H5l4-6H6z', 'tilt'], 'M12 17v4'],
+  suitcase: [['M4 8h16v12H4z', 'pop'], ['M9 8V4h6v4', 'lift'], 'M8 8v12M16 8v12'],
+  bag: [
+    ['M5 8h14l1 12H4z', 'pop'],
+    ['M9 10V7a3 3 0 0 1 6 0v3', 'lift'],
+  ],
   share: ['M7 11H4v9h16v-9h-3', ['M12 15V4', 'lift'], ['M8 8l4-4 4 4', 'lift']],
   cut: ['M4 5h4v4H4z', 'M4 15h4v4H4z', ['M8 8l12 9', 'tilt'], ['M8 16l12-9', 'tilt']],
   // Areas

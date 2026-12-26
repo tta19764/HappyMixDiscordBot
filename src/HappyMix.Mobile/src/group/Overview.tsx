@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Pressable } from 'react-native';
 import type { GroupPage, PlanVote } from '@/api/generated';
+import { PlayedGame } from '../logos';
 import { useServer, useText } from '../server';
 import { Loaded, PersonRow, Section, Txt } from '../ui';
 import { VoteCard } from '../VoteCard';
@@ -48,7 +49,9 @@ export function Overview({ group, votes = [] }: { group: GroupPage; votes?: Plan
       <Section title={t('Grp_PlayingNow')}>
         {group.playing.length === 0 && <Txt tone="muted">{t('Grp_NobodyPlays')}</Txt>}
         {group.playing.map((play) => (
-          <PersonRow key={play.userId} id={play.userId} note={`${play.game}, ${format.duration(play.since)}`} />
+          <PersonRow key={play.userId} id={play.userId} note={`${play.game}, ${format.duration(play.since)}`}>
+            <PlayedGame url={play.imageUrl} />
+          </PersonRow>
         ))}
         {group.recent.slice(0, 5).map((play) => (
           <Txt key={`${play.userId}-${play.since}`} size="small" tone="subtle">

@@ -20,7 +20,7 @@ const card: MemberCard = {
   roles: [{ id: '9', name: 'Coach', color: null, administrator: false, look: null }],
   titles: [{ kind: 'voice', allTime: true, times: 1 }],
   free: { state: 'now', at: 22, tomorrow: false },
-  game: { name: 'Dota 2', since: '2026-12-22T18:00:00Z' },
+  game: { name: 'Dota 2', since: '2026-12-22T18:00:00Z', imageUrl: null },
   voice: { room: 'Lobby', last: null },
   groups: [{ id: 'a', name: 'Dota', imageAt: null }],
   dota: { medal: 5, stars: 4, place: null, wins: 12, losses: 8 },

@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using HappyMix.Application.Abstractions.Esports;
 using HappyMix.Application.Abstractions.Guilds;
+using HappyMix.Bot.Services;
 using HappyMix.Domain.Esports;
 using HappyMix.Infrastructure;
 using HappyMix.Infrastructure.PandaScore;
@@ -52,6 +53,23 @@ public sealed class PandaScoreClientTests
         using var provider = Build(new StubHandler(uri => Is(uri, "csgo", "running")
             ? Json(Match(1, 3216, opponent: 133943), Match(2, 133943)) : "[]"));
         Assert.Equal(1, Assert.Single((await Load(provider)).Matches).Id);
+    }
+
+    [Fact]
+    public async Task MatchesKeepTheLogosOfTeamsAndLeagues()
+    {
+        string json = Json(Match(1, 3216))
+            .Replace("\"id\":3216", "\"id\":3216,\"image_url\":\"https://cdn.test/navi.png\"", StringComparison.Ordinal)
+            .Replace("\"games\":[]", "\"games\":[],\"league\":{\"id\":5,\"name\":\"Major\",\"image_url\":\"https://cdn.test/major.png\"}", StringComparison.Ordinal);
+        using var provider = Build(new StubHandler(uri => Is(uri, "csgo", "running") ? json : "[]"));
+        var match = Assert.Single((await Load(provider)).Matches);
+        Assert.Equal("https://cdn.test/major.png", match.LeagueImageUrl);
+        Assert.Equal(["https://cdn.test/navi.png", null], match.Opponents.Select(team => team.ImageUrl));
+
+        // The post about a map shows its winner, or the league when the winner has no logo.
+        string? Shown(long winner) => DiscordMatchAnnouncementPublisher.BuildGameResultEmbed(match, new EsportsGame(10, 1, "finished", true, winner)).Thumbnail?.Url;
+        Assert.Equal("https://cdn.test/navi.png", Shown(3216));
+        Assert.Equal("https://cdn.test/major.png", Shown(999));
     }
 
     [Fact]

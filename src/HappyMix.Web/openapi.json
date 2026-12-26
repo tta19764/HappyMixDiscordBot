@@ -23365,7 +23365,8 @@
           "winnerId",
           "maps",
           "streams",
-          "bets"
+          "bets",
+          "leagueImageUrl"
         ],
         "type": "object",
         "properties": {
@@ -23454,6 +23455,12 @@
               {
                 "$ref": "#/components/schemas/SeriesBets"
               }
+            ]
+          },
+          "leagueImageUrl": {
+            "type": [
+              "null",
+              "string"
             ]
           }
         }
@@ -25511,7 +25518,8 @@
           "userId",
           "game",
           "since",
-          "until"
+          "until",
+          "imageUrl"
         ],
         "type": "object",
         "properties": {
@@ -25532,6 +25540,12 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -26329,7 +26343,8 @@
           "episode",
           "airsAt",
           "atSeason",
-          "atEpisode"
+          "atEpisode",
+          "imageUrl"
         ],
         "type": "object",
         "properties": {
@@ -26362,6 +26377,12 @@
           "atEpisode": {
             "type": "integer",
             "format": "int32"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -27084,7 +27105,8 @@
           "userId",
           "game",
           "gameSince",
-          "joinedAt"
+          "joinedAt",
+          "gameImageUrl"
         ],
         "type": "object",
         "properties": {
@@ -27111,6 +27133,12 @@
               "string"
             ],
             "format": "date-time"
+          },
+          "gameImageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -27217,7 +27245,8 @@
         "required": [
           "position",
           "label",
-          "votes"
+          "votes",
+          "imageUrl"
         ],
         "type": "object",
         "properties": {
@@ -27231,6 +27260,12 @@
           "votes": {
             "type": "integer",
             "format": "int32"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -29924,7 +29959,8 @@
       "MemberCardGame": {
         "required": [
           "name",
-          "since"
+          "since",
+          "imageUrl"
         ],
         "type": "object",
         "properties": {
@@ -29934,6 +29970,12 @@
           "since": {
             "type": "string",
             "format": "date-time"
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

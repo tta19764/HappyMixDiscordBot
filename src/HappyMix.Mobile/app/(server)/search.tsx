@@ -3,6 +3,7 @@ import { type Href, router } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
 import type { IconName } from '@/components/icons';
+import { groupImage } from '@/groups/rules';
 import { schemes, schemeText } from '@/lib/schemes';
 import { areasFor, homeHref } from '@/shell/nav';
 import { score } from '@/shell/score';
@@ -88,7 +89,7 @@ export default function Search() {
         groups.map((group) => ({
           key: group.id,
           title: group.name,
-          icon: 'groups',
+          before: <Picture id={group.id} name={group.name} url={groupImage(server.id, group)} size={26} square />,
           open: go({ pathname: '/group/[id]', params: { id: group.id } }),
           pin: `${home}/groups/${group.id}`,
         })),

@@ -5,6 +5,7 @@ import { PageHead, Tabs } from '@/admin/parts';
 import type { EsportsSeries, EsportsTeams, TeamTournament } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
+import { GameName, MapBadge } from '@/components/Logos';
 import { Badge, Bar, Card, LinkButton } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
@@ -49,7 +50,7 @@ export function EsportsPage({
             <Segments
               label={t('Es_Game')}
               value={game}
-              options={esportsGames.map((value) => ({ value, label: names[value] }))}
+              options={esportsGames.map((value) => ({ value, label: <GameName game={value} name={names[value]} /> }))}
               onChange={(value) =>
                 void navigate({
                   to: '/servers/$serverId/esports/{-$game}/{-$tab}',
@@ -279,7 +280,8 @@ function Team({
               <ul className="space-y-3">
                 {total.maps.map((map) => (
                   <li key={map.name}>
-                    <p className="mb-1 flex items-baseline gap-2 text-small">
+                    <p className="mb-1 flex items-center gap-2 text-small">
+                      <MapBadge name={map.name} className="size-7" />
                       <span className="flex-1 font-medium">{map.name}</span>
                       <span className="text-text-muted tabular-nums">
                         {map.won}–{map.lost}

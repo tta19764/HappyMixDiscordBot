@@ -7,6 +7,7 @@ import { groupImage } from '@/groups/rules';
 import { parts } from '@/people/card';
 import { behindWords } from '@/people/layout';
 import { useChange } from '../changes';
+import { RiotNotice } from '../games/Rank';
 import { Badges, NowLines, RankFacts, scoreText } from '../person';
 import { useServer, useText } from '../server';
 import { BackButton, Button, Confirm, Facts, Loaded, Picture, Screen, Section, Segments, Txt } from '../ui';
@@ -136,6 +137,7 @@ function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage
       {ranks && (
         <Section title={t('Prof_Ranks')}>
           <RankFacts card={card} />
+          {card.lol?.tier && <RiotNotice />}
         </Section>
       )}
       {rankings.length > 0 && (

@@ -10,6 +10,7 @@ using HappyMix.Application.Abstractions.Looks;
 using HappyMix.Application.Abstractions.Messaging;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Live;
 using HappyMix.Application.Roles;
 using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
@@ -83,7 +84,7 @@ public enum CardFree { Now, Later, NotToday }
 /// <param name="At">Hour of the day: until when they are free, or from when. Null for the rest of the day.</param>
 public sealed record MemberCardFree(CardFree State, double? At, bool Tomorrow);
 
-public sealed record MemberCardGame(string Name, DateTimeOffset Since);
+public sealed record MemberCardGame(string Name, DateTimeOffset Since, string? ImageUrl);
 
 /// <param name="Room">The voice channel they are in, when the viewer can see it.</param>
 /// <param name="Last">When they were last in voice.</param>
@@ -141,7 +142,7 @@ public sealed record SaveMemberCardCommand(ulong GuildId, ulong UserId, MemberCa
 public sealed record RemoveMemberPictureCommand(ulong GuildId, ulong UserId) : ICommand;
 
 internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord discord, IDashboardPreferenceStore store, IPlayTimelineStore playing,
-    IActivityStore activity, IGuildGroupStore groupStore, IAccountLinkStore accountLinks, IGroupImageStore images, ICardPictureStore pictures, IServerBackgroundStore backgrounds, ILookStore looks, IClock clock)
+    IActivityStore activity, IGuildGroupStore groupStore, IAccountLinkStore accountLinks, IGroupImageStore images, ICardPictureStore pictures, IServerBackgroundStore backgrounds, ILookStore looks, GameArtwork artwork, IClock clock)
     : IQueryHandler<GetMemberCardQuery, MemberCard?>, ICommandHandler<SaveMemberCardCommand, MemberCardChoices>,
     ICommandHandler<RemoveMemberPictureCommand>
 {
@@ -198,7 +199,8 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
             Shows("roles") ? (await sender.Send(new GetRoleBadgesQuery(guildId), cancellationToken)).Value.GetValueOrDefault(userId) ?? [] : [],
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],
             Shows("free") ? await FreeAsync(guildId, userId, defaultZone, cancellationToken) : null,
-            game is null ? null : new MemberCardGame(game.Game, game.Started),
+            game is null ? null : new MemberCardGame(game.Game, game.Started,
+                (await artwork.PicturesAsync([game.Game], cancellationToken)).GetValueOrDefault(GameArtwork.Key(game.Game))),
             viewerId != 0 && Shows("voice") ? await VoiceAsync(guildId, userId, viewerId, cancellationToken) : null,
             viewerId != 0 && Shows("groups") ? await GroupsAsync(guildId, userId, viewerId, cancellationToken) : [],
             dota, cs2, lol, mine ? choices with { Scene = scene } : null,
