@@ -25,7 +25,7 @@ public sealed class ApiPermissionTests
         "members", "members/games", "members/birthdays", "leaderboard",
         "me/games", "me/play", "me/game-accounts", "me/stats",
         "inventory", "inventory/items", "inventory/changes", "inventory/market", "inventory/alerts", "inventory/board", "inventory/queue", "parcels",
-        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file"
+        "calendar?from=2026-12-01&to=2026-12-31", "calendar/celebrations", "calendar/vacations", "places", "streaks", "barotrauma/crew", "barotrauma/mods", "barotrauma/mods/file", "barotrauma/wiki"
     ];
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>

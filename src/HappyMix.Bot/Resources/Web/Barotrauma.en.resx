@@ -18,7 +18,7 @@
   <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Mans the guns and keeps monsters off the crew.</value></data>
   <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Treats wounds, poisons and infections.</value></data>
   <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Helps everybody with a little of everything.</value></data>
-  <data name="App_Baro_Lead" xml:space="preserve"><value>Your crew and the mods everybody needs.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Your crew, its mods and a wiki.</value></data>
   <data name="App_Baro_Crew" xml:space="preserve"><value>Crew</value></data>
   <data name="App_Baro_PickLead" xml:space="preserve"><value>Tap the jobs you play, your favorite first, up to {0}. The others are what you can stand in for.</value></data>
   <data name="App_Baro_Pick" xml:space="preserve"><value>Pick {0}</value></data>
@@ -161,4 +161,93 @@
   <data name="App_Baro_SizeGb" xml:space="preserve"><value>{0} GB</value></data>
   <data name="App_Baro_ModSort" xml:space="preserve"><value>Load order: top wins</value></data>
   <data name="HelpBaro_3" xml:space="preserve"><value>Show the server's Barotrauma mods, with a list the game can load.</value></data>
+  <data name="Baro_OpenWiki" xml:space="preserve"><value>Open the wiki</value></data>
+  <data name="HelpBaro_4" xml:space="preserve"><value>Look something up in the Barotrauma wiki.</value></data>
+  <data name="HelpBaro_5" xml:space="preserve"><value>An item, a talent, an illness, a creature or a submarine.</value></data>
+  <data name="HelpBaro_6" xml:space="preserve"><value>Your Barotrauma crew, its mods and a wiki.</value></data>
+  <data name="App_Baro_Wiki" xml:space="preserve"><value>Wiki</value></data>
+  <data name="App_Baro_WLead" xml:space="preserve"><value>What to make, what to treat, whom to fear. Search in any of the three languages.</value></data>
+  <data name="App_Baro_WFind" xml:space="preserve"><value>Find in the wiki</value></data>
+  <data name="App_Baro_WPart" xml:space="preserve"><value>Part of the wiki</value></data>
+  <data name="App_Baro_WPart_jobs" xml:space="preserve"><value>Jobs and talents</value></data>
+  <data name="App_Baro_WPart_items" xml:space="preserve"><value>Items</value></data>
+  <data name="App_Baro_WPart_afflictions" xml:space="preserve"><value>Illnesses</value></data>
+  <data name="App_Baro_WPart_creatures" xml:space="preserve"><value>Creatures</value></data>
+  <data name="App_Baro_WPart_submarines" xml:space="preserve"><value>Submarines</value></data>
+  <data name="App_Baro_WPart_talents" xml:space="preserve"><value>Talents</value></data>
+  <data name="App_Baro_WDlc" xml:space="preserve"><value>Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcOnly" xml:space="preserve"><value>Only from Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcTitle" xml:space="preserve"><value>New: Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcText" xml:space="preserve"><value>The expansion of 2 December 2026: outposts of your own with farms, ranches and kitchens, the Descendants with their submarines and weapons, and stronger prosthetics.</value></data>
+  <data name="App_Baro_WDlcShow" xml:space="preserve"><value>Show what's new</value></data>
+  <data name="App_Baro_WKind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Baro_WKind_all" xml:space="preserve"><value>All kinds</value></data>
+  <data name="App_Baro_WKind_medical" xml:space="preserve"><value>Medicine</value></data>
+  <data name="App_Baro_WKind_weapon" xml:space="preserve"><value>Weapons and ammo</value></data>
+  <data name="App_Baro_WKind_diving" xml:space="preserve"><value>Diving</value></data>
+  <data name="App_Baro_WKind_material" xml:space="preserve"><value>Materials</value></data>
+  <data name="App_Baro_WKind_electrical" xml:space="preserve"><value>Electrics</value></data>
+  <data name="App_Baro_WKind_alien" xml:space="preserve"><value>Alien</value></data>
+  <data name="App_Baro_WKind_equipment" xml:space="preserve"><value>Gear and clothes</value></data>
+  <data name="App_Baro_WKind_misc" xml:space="preserve"><value>Other</value></data>
+  <data name="App_Baro_WAt_fabricator" xml:space="preserve"><value>Fabricator</value></data>
+  <data name="App_Baro_WAt_medicalfabricator" xml:space="preserve"><value>Medical fabricator</value></data>
+  <data name="App_Baro_WAt_vendingmachine" xml:space="preserve"><value>Vending machine</value></data>
+  <data name="App_Baro_WAt_electricianfabricator" xml:space="preserve"><value>Electrician's workstation</value></data>
+  <data name="App_Baro_WAt_biofuelfabricator" xml:space="preserve"><value>Biofuel fabricator</value></data>
+  <data name="App_Baro_WAt_descendantfabricator" xml:space="preserve"><value>Fabricator (Descendants)</value></data>
+  <data name="App_Baro_WAt_chefsworkstation" xml:space="preserve"><value>Chef's workstation</value></data>
+  <data name="App_Baro_WSkill_helm" xml:space="preserve"><value>Helm</value></data>
+  <data name="App_Baro_WSkill_weapons" xml:space="preserve"><value>Weapons</value></data>
+  <data name="App_Baro_WSkill_mechanical" xml:space="preserve"><value>Mechanical</value></data>
+  <data name="App_Baro_WSkill_electrical" xml:space="preserve"><value>Electrical</value></data>
+  <data name="App_Baro_WSkill_medical" xml:space="preserve"><value>Medical</value></data>
+  <data name="App_Baro_WJob_captain" xml:space="preserve"><value>Captain</value></data>
+  <data name="App_Baro_WJob_engineer" xml:space="preserve"><value>Engineer</value></data>
+  <data name="App_Baro_WJob_mechanic" xml:space="preserve"><value>Mechanic</value></data>
+  <data name="App_Baro_WJob_securityofficer" xml:space="preserve"><value>Security Officer</value></data>
+  <data name="App_Baro_WJob_medicaldoctor" xml:space="preserve"><value>Medical Doctor</value></data>
+  <data name="App_Baro_WJob_assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="App_Baro_WPrice" xml:space="preserve"><value>{0} mk</value></data>
+  <data name="App_Baro_WCost" xml:space="preserve"><value>Price</value></data>
+  <data name="App_Baro_WNotSold" xml:space="preserve"><value>Not sold in shops</value></data>
+  <data name="App_Baro_WMade" xml:space="preserve"><value>Made of</value></data>
+  <data name="App_Baro_WTime" xml:space="preserve"><value>{0} s</value></data>
+  <data name="App_Baro_WCount" xml:space="preserve"><value>makes {0}</value></data>
+  <data name="App_Baro_WLearned" xml:space="preserve"><value>Needs a talent or a blueprint</value></data>
+  <data name="App_Baro_WInto" xml:space="preserve"><value>Taken apart into</value></data>
+  <data name="App_Baro_WLottery" xml:space="preserve"><value>Only some of these, by chance</value></data>
+  <data name="App_Baro_WUsedIn" xml:space="preserve"><value>Used in</value></data>
+  <data name="App_Baro_WTaughtBy" xml:space="preserve"><value>Taught by</value></data>
+  <data name="App_Baro_WDrops" xml:space="preserve"><value>Dropped by</value></data>
+  <data name="App_Baro_WCures" xml:space="preserve"><value>Treats</value></data>
+  <data name="App_Baro_WTreat" xml:space="preserve"><value>Treated with</value></data>
+  <data name="App_Baro_WNoCure" xml:space="preserve"><value>No medicine helps</value></data>
+  <data name="App_Baro_WFrom" xml:space="preserve"><value>Comes from</value></data>
+  <data name="App_Baro_WHealth" xml:space="preserve"><value>Health</value></data>
+  <data name="App_Baro_WHull" xml:space="preserve"><value>Hit on the hull</value></data>
+  <data name="App_Baro_WEnter" xml:space="preserve"><value>Gets inside</value></data>
+  <data name="App_Baro_WYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="App_Baro_WNo" xml:space="preserve"><value>No</value></data>
+  <data name="App_Baro_WGives" xml:space="preserve"><value>Causes</value></data>
+  <data name="App_Baro_WLoot" xml:space="preserve"><value>Drops</value></data>
+  <data name="App_Baro_WSkills" xml:space="preserve"><value>Skills at the start</value></data>
+  <data name="App_Baro_WGear" xml:space="preserve"><value>Starts with</value></data>
+  <data name="App_Baro_WPick" xml:space="preserve"><value>Pick {0} of {1}</value></data>
+  <data name="App_Baro_WUnlocks" xml:space="preserve"><value>Teaches to make</value></data>
+  <data name="App_Baro_WTier" xml:space="preserve"><value>Tier {0}</value></data>
+  <data name="App_Baro_WCrew" xml:space="preserve"><value>Crew</value></data>
+  <data name="App_Baro_WCargo" xml:space="preserve"><value>Cargo crates</value></data>
+  <data name="App_Baro_WSize" xml:space="preserve"><value>Size</value></data>
+  <data name="App_Baro_WMeters" xml:space="preserve"><value>{0} × {1} m</value></data>
+  <data name="App_Baro_WGuns" xml:space="preserve"><value>Gun slots</value></data>
+  <data name="App_Baro_WSub_scout" xml:space="preserve"><value>Scout</value></data>
+  <data name="App_Baro_WSub_attack" xml:space="preserve"><value>Attack</value></data>
+  <data name="App_Baro_WSub_transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="App_Baro_WSub_shuttle" xml:space="preserve"><value>Shuttle</value></data>
+  <data name="App_Baro_WNone" xml:space="preserve"><value>Nothing like that in the wiki.</value></data>
+  <data name="App_Baro_WMore" xml:space="preserve"><value>Show more ({0})</value></data>
+  <data name="App_Baro_WFound" xml:space="preserve"><value>Found: {0}</value></data>
+  <data name="App_Baro_WSource" xml:space="preserve"><value>Facts from the game {0} and Home &amp; Harbor {1}</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma belongs to FakeFish, Undertow Games and Daedalic. The texts are HappyMix's own.</value></data>
 </root>

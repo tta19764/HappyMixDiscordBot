@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 namespace HappyMix.Bot.Interactions;
 
 /// <summary>Who plays what in Barotrauma, and the server's mods. Anyone can pick a job from the menu under the message.</summary>
-[Group("barotrauma", "Your Barotrauma crew and its mods.")]
+[Group("barotrauma", "Your Barotrauma crew, its mods and a wiki.")]
 [Discord.Interactions.RequireContext(ContextType.Guild)]
 public sealed class BarotraumaModule(ISender sender, IConfiguration configuration, IOptions<CommunityDefaults> community) : InteractionModuleBase<SocketInteractionContext>
 {
@@ -47,6 +47,20 @@ public sealed class BarotraumaModule(ISender sender, IConfiguration configuratio
         var file = (await sender.Send(new GetModFileQuery(actor, null))).Value;
         using var content = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(file.Content));
         await FollowupWithFileAsync(content, file.Name, embed: embed, components: buttons.Build(), allowedMentions: AllowedMentions.None);
+    }
+
+    [SlashCommand("wiki", "Look something up in the Barotrauma wiki.")]
+    public async Task WikiAsync([Summary("name", "An item, a talent, an illness, a creature or a submarine."), Autocomplete(typeof(BarotraumaWikiAutocomplete))] string name)
+    {
+        if (BarotraumaWiki.Embed(name, Language) is not { } embed)
+        {
+            await RespondAsync(NotificationText.Get(Language, "App_Baro_WNone"), ephemeral: true);
+            return;
+        }
+        var buttons = new ComponentBuilder();
+        if (Page(configuration, Context.Guild.Id, "/wiki") is { } address)
+            buttons.WithButton(NotificationText.Get(Language, "Baro_OpenWiki"), style: ButtonStyle.Link, url: address);
+        await RespondAsync(embed: embed, components: buttons.Build());
     }
 
     internal static string Workshop(string id) => "https://steamcommunity.com/sharedfiles/filedetails/?id=" + id;

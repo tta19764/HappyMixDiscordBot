@@ -18,7 +18,7 @@
   <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Стреляет из орудий и защищает экипаж от чудовищ.</value></data>
   <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Лечит раны, отравления и заражения.</value></data>
   <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Помогает всем и умеет всего понемногу.</value></data>
-  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш экипаж и общие моды.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш экипаж, его моды и вики.</value></data>
   <data name="App_Baro_Crew" xml:space="preserve"><value>Экипаж</value></data>
   <data name="App_Baro_PickLead" xml:space="preserve"><value>Нажмите на должности, за которые играете, начиная с любимой, до {0}. Остальные – те, кого можете подменить.</value></data>
   <data name="App_Baro_Pick" xml:space="preserve"><value>Выбрать: {0}</value></data>
@@ -161,4 +161,93 @@
   <data name="App_Baro_SizeGb" xml:space="preserve"><value>{0} ГБ</value></data>
   <data name="App_Baro_ModSort" xml:space="preserve"><value>Порядок: действует верхний</value></data>
   <data name="HelpBaro_3" xml:space="preserve"><value>Показать моды Barotrauma сервера и дать список, который загрузит игра.</value></data>
+  <data name="Baro_OpenWiki" xml:space="preserve"><value>Открыть вики</value></data>
+  <data name="HelpBaro_4" xml:space="preserve"><value>Найти что-то в вики Barotrauma.</value></data>
+  <data name="HelpBaro_5" xml:space="preserve"><value>Предмет, талант, недуг, существо или лодка.</value></data>
+  <data name="HelpBaro_6" xml:space="preserve"><value>Ваш экипаж Barotrauma, его моды и вики.</value></data>
+  <data name="App_Baro_Wiki" xml:space="preserve"><value>Вики</value></data>
+  <data name="App_Baro_WLead" xml:space="preserve"><value>Что сделать, чем лечить, кого бояться. Ищите на любом из трёх языков.</value></data>
+  <data name="App_Baro_WFind" xml:space="preserve"><value>Найти в вики</value></data>
+  <data name="App_Baro_WPart" xml:space="preserve"><value>Раздел вики</value></data>
+  <data name="App_Baro_WPart_jobs" xml:space="preserve"><value>Профессии и таланты</value></data>
+  <data name="App_Baro_WPart_items" xml:space="preserve"><value>Предметы</value></data>
+  <data name="App_Baro_WPart_afflictions" xml:space="preserve"><value>Недуги</value></data>
+  <data name="App_Baro_WPart_creatures" xml:space="preserve"><value>Существа</value></data>
+  <data name="App_Baro_WPart_submarines" xml:space="preserve"><value>Лодки</value></data>
+  <data name="App_Baro_WPart_talents" xml:space="preserve"><value>Таланты</value></data>
+  <data name="App_Baro_WDlc" xml:space="preserve"><value>Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcOnly" xml:space="preserve"><value>Только из Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcTitle" xml:space="preserve"><value>Новинка: Home &amp; Harbor</value></data>
+  <data name="App_Baro_WDlcText" xml:space="preserve"><value>Дополнение от 2 декабря 2026 года: собственные аванпосты с фермами, ранчо и кухнями, Потомки со своими лодками и оружием, а ещё более сильные протезы.</value></data>
+  <data name="App_Baro_WDlcShow" xml:space="preserve"><value>Показать новое</value></data>
+  <data name="App_Baro_WKind" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Baro_WKind_all" xml:space="preserve"><value>Все виды</value></data>
+  <data name="App_Baro_WKind_medical" xml:space="preserve"><value>Лекарства</value></data>
+  <data name="App_Baro_WKind_weapon" xml:space="preserve"><value>Оружие и боеприпасы</value></data>
+  <data name="App_Baro_WKind_diving" xml:space="preserve"><value>Погружение</value></data>
+  <data name="App_Baro_WKind_material" xml:space="preserve"><value>Материалы</value></data>
+  <data name="App_Baro_WKind_electrical" xml:space="preserve"><value>Электрика</value></data>
+  <data name="App_Baro_WKind_alien" xml:space="preserve"><value>Инопланетное</value></data>
+  <data name="App_Baro_WKind_equipment" xml:space="preserve"><value>Снаряжение и одежда</value></data>
+  <data name="App_Baro_WKind_misc" xml:space="preserve"><value>Другое</value></data>
+  <data name="App_Baro_WAt_fabricator" xml:space="preserve"><value>Фабрикатор</value></data>
+  <data name="App_Baro_WAt_medicalfabricator" xml:space="preserve"><value>Медицинский фабрикатор</value></data>
+  <data name="App_Baro_WAt_vendingmachine" xml:space="preserve"><value>Торговый автомат</value></data>
+  <data name="App_Baro_WAt_electricianfabricator" xml:space="preserve"><value>Пост электрика</value></data>
+  <data name="App_Baro_WAt_biofuelfabricator" xml:space="preserve"><value>Фабрикатор биотоплива</value></data>
+  <data name="App_Baro_WAt_descendantfabricator" xml:space="preserve"><value>Фабрикатор (Потомки)</value></data>
+  <data name="App_Baro_WAt_chefsworkstation" xml:space="preserve"><value>Пост повара</value></data>
+  <data name="App_Baro_WSkill_helm" xml:space="preserve"><value>Управление</value></data>
+  <data name="App_Baro_WSkill_weapons" xml:space="preserve"><value>Оружие</value></data>
+  <data name="App_Baro_WSkill_mechanical" xml:space="preserve"><value>Механика</value></data>
+  <data name="App_Baro_WSkill_electrical" xml:space="preserve"><value>Электрика</value></data>
+  <data name="App_Baro_WSkill_medical" xml:space="preserve"><value>Медицина</value></data>
+  <data name="App_Baro_WJob_captain" xml:space="preserve"><value>Капитан</value></data>
+  <data name="App_Baro_WJob_engineer" xml:space="preserve"><value>Инженер</value></data>
+  <data name="App_Baro_WJob_mechanic" xml:space="preserve"><value>Механик</value></data>
+  <data name="App_Baro_WJob_securityofficer" xml:space="preserve"><value>Офицер охраны</value></data>
+  <data name="App_Baro_WJob_medicaldoctor" xml:space="preserve"><value>Врач</value></data>
+  <data name="App_Baro_WJob_assistant" xml:space="preserve"><value>Ассистент</value></data>
+  <data name="App_Baro_WPrice" xml:space="preserve"><value>{0} мк</value></data>
+  <data name="App_Baro_WCost" xml:space="preserve"><value>Цена</value></data>
+  <data name="App_Baro_WNotSold" xml:space="preserve"><value>В магазинах не продают</value></data>
+  <data name="App_Baro_WMade" xml:space="preserve"><value>Делается из</value></data>
+  <data name="App_Baro_WTime" xml:space="preserve"><value>{0} с</value></data>
+  <data name="App_Baro_WCount" xml:space="preserve"><value>выходит {0}</value></data>
+  <data name="App_Baro_WLearned" xml:space="preserve"><value>Нужен талант или чертёж</value></data>
+  <data name="App_Baro_WInto" xml:space="preserve"><value>Разбирается на</value></data>
+  <data name="App_Baro_WLottery" xml:space="preserve"><value>Только что-то из этого, как повезёт</value></data>
+  <data name="App_Baro_WUsedIn" xml:space="preserve"><value>Нужно для</value></data>
+  <data name="App_Baro_WTaughtBy" xml:space="preserve"><value>Учит талант</value></data>
+  <data name="App_Baro_WDrops" xml:space="preserve"><value>Падает с</value></data>
+  <data name="App_Baro_WCures" xml:space="preserve"><value>Лечит</value></data>
+  <data name="App_Baro_WTreat" xml:space="preserve"><value>Лечится</value></data>
+  <data name="App_Baro_WNoCure" xml:space="preserve"><value>Лекарства не помогут</value></data>
+  <data name="App_Baro_WFrom" xml:space="preserve"><value>Вызывают</value></data>
+  <data name="App_Baro_WHealth" xml:space="preserve"><value>Здоровье</value></data>
+  <data name="App_Baro_WHull" xml:space="preserve"><value>Удар по корпусу</value></data>
+  <data name="App_Baro_WEnter" xml:space="preserve"><value>Забирается внутрь</value></data>
+  <data name="App_Baro_WYes" xml:space="preserve"><value>Да</value></data>
+  <data name="App_Baro_WNo" xml:space="preserve"><value>Нет</value></data>
+  <data name="App_Baro_WGives" xml:space="preserve"><value>Вызывает</value></data>
+  <data name="App_Baro_WLoot" xml:space="preserve"><value>Добыча</value></data>
+  <data name="App_Baro_WSkills" xml:space="preserve"><value>Навыки в начале</value></data>
+  <data name="App_Baro_WGear" xml:space="preserve"><value>Начинает с</value></data>
+  <data name="App_Baro_WPick" xml:space="preserve"><value>Выберите {0} из {1}</value></data>
+  <data name="App_Baro_WUnlocks" xml:space="preserve"><value>Учит делать</value></data>
+  <data name="App_Baro_WTier" xml:space="preserve"><value>Уровень {0}</value></data>
+  <data name="App_Baro_WCrew" xml:space="preserve"><value>Экипаж</value></data>
+  <data name="App_Baro_WCargo" xml:space="preserve"><value>Грузовых ящиков</value></data>
+  <data name="App_Baro_WSize" xml:space="preserve"><value>Размер</value></data>
+  <data name="App_Baro_WMeters" xml:space="preserve"><value>{0} × {1} м</value></data>
+  <data name="App_Baro_WGuns" xml:space="preserve"><value>Мест для орудий</value></data>
+  <data name="App_Baro_WSub_scout" xml:space="preserve"><value>Разведывательная</value></data>
+  <data name="App_Baro_WSub_attack" xml:space="preserve"><value>Боевая</value></data>
+  <data name="App_Baro_WSub_transport" xml:space="preserve"><value>Транспортная</value></data>
+  <data name="App_Baro_WSub_shuttle" xml:space="preserve"><value>Шаттл</value></data>
+  <data name="App_Baro_WNone" xml:space="preserve"><value>В вики нет ничего похожего.</value></data>
+  <data name="App_Baro_WMore" xml:space="preserve"><value>Показать ещё ({0})</value></data>
+  <data name="App_Baro_WFound" xml:space="preserve"><value>Найдено: {0}</value></data>
+  <data name="App_Baro_WSource" xml:space="preserve"><value>Данные из игры {0} и Home &amp; Harbor {1}</value></data>
+  <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma принадлежит FakeFish, Undertow Games и Daedalic. Тексты наши.</value></data>
 </root>

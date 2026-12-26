@@ -1442,6 +1442,67 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/barotrauma/wiki": {
+      "get": {
+        "tags": [
+          "Barotrauma"
+        ],
+        "operationId": "getBarotraumaWiki",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WikiData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/barotrauma/crew": {
       "get": {
         "tags": [
@@ -40704,6 +40765,491 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/WeeklyAvailability"
+            }
+          }
+        }
+      },
+      "WikiAffliction": {
+        "required": [
+          "id",
+          "name",
+          "text",
+          "dlc",
+          "cures",
+          "from"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "text": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "dlc": {
+            "type": "boolean"
+          },
+          "cures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "WikiCreature": {
+        "required": [
+          "id",
+          "name",
+          "text",
+          "dlc",
+          "health",
+          "hull",
+          "enters",
+          "gives",
+          "loot"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "text": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "dlc": {
+            "type": "boolean"
+          },
+          "health": {
+            "type": "number",
+            "format": "double"
+          },
+          "hull": {
+            "type": "number",
+            "format": "double"
+          },
+          "enters": {
+            "type": "boolean"
+          },
+          "gives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "loot": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "WikiData": {
+        "required": [
+          "game",
+          "dlc",
+          "jobs",
+          "talents",
+          "items",
+          "afflictions",
+          "creatures",
+          "submarines"
+        ],
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string"
+          },
+          "dlc": {
+            "type": "string"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiJob"
+            }
+          },
+          "talents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiTalent"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiItem"
+            }
+          },
+          "afflictions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiAffliction"
+            }
+          },
+          "creatures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiCreature"
+            }
+          },
+          "submarines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiSubmarine"
+            }
+          }
+        }
+      },
+      "WikiItem": {
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "dlc",
+          "price",
+          "sold",
+          "made",
+          "into",
+          "lottery"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "dlc": {
+            "type": "boolean"
+          },
+          "price": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "sold": {
+            "type": "boolean"
+          },
+          "made": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiRecipe"
+            }
+          },
+          "into": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiPart"
+            }
+          },
+          "lottery": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WikiJob": {
+        "required": [
+          "id",
+          "skills",
+          "gear",
+          "trees"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiSkill"
+            }
+          },
+          "gear": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiTree"
+            }
+          }
+        }
+      },
+      "WikiNeed": {
+        "required": [
+          "skill",
+          "level"
+        ],
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "WikiPart": {
+        "required": [
+          "of",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "WikiRecipe": {
+        "required": [
+          "at",
+          "time",
+          "count",
+          "learned",
+          "skills",
+          "from"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "time": {
+            "type": "number",
+            "format": "double"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "learned": {
+            "type": "boolean"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiNeed"
+            }
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiPart"
+            }
+          }
+        }
+      },
+      "WikiSkill": {
+        "required": [
+          "skill",
+          "from",
+          "to",
+          "main"
+        ],
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "main": {
+            "type": "boolean"
+          }
+        }
+      },
+      "WikiStep": {
+        "required": [
+          "pick",
+          "of"
+        ],
+        "type": "object",
+        "properties": {
+          "pick": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "of": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "WikiSubmarine": {
+        "required": [
+          "id",
+          "name",
+          "dlc",
+          "kind",
+          "tier",
+          "price",
+          "crewFrom",
+          "crewTo",
+          "cargo",
+          "length",
+          "height",
+          "guns"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "dlc": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "crewFrom": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "crewTo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cargo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "length": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "guns": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "WikiTalent": {
+        "required": [
+          "id",
+          "name",
+          "text",
+          "recipes"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "text": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/WikiText"
+              }
+            ]
+          },
+          "recipes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "WikiText": {
+        "required": [
+          "en",
+          "uk",
+          "ru"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "uk": {
+            "type": "string"
+          },
+          "ru": {
+            "type": "string"
+          }
+        }
+      },
+      "WikiTree": {
+        "required": [
+          "id",
+          "name",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/WikiText"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WikiStep"
             }
           }
         }

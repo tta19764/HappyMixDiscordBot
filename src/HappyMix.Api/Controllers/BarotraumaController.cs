@@ -36,6 +36,10 @@ public sealed record ModCollectionInput([MaxLength(300)] string? Link);
 [Tags("Barotrauma")]
 public sealed class BarotraumaController(ISender sender) : ApiController
 {
+    /// <summary>Jobs, talents, items, afflictions, creatures and submarines, in all three languages.</summary>
+    [HttpGet("wiki", Name = "getBarotraumaWiki")]
+    public ActionResult<WikiData> Wiki(ulong guildId) => Ok(WikiDatabase.Data);
+
     [HttpGet("crew", Name = "getCrew")]
     public async Task<ActionResult<CrewPage>> Crew(ulong guildId, CancellationToken cancellationToken) =>
         Answer(await sender.Send(new GetCrewQuery(guildId, UserId), cancellationToken));

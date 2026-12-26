@@ -4092,6 +4092,122 @@ export type WeeklyConflict = {
     alternate: Array<WeeklyAvailability>;
 };
 
+export type WikiAffliction = {
+    id: string;
+    name: WikiText;
+    text: WikiText;
+    dlc: boolean;
+    cures: Array<string>;
+    from: Array<string>;
+};
+
+export type WikiCreature = {
+    id: string;
+    name: WikiText;
+    text: WikiText;
+    dlc: boolean;
+    health: number;
+    hull: number;
+    enters: boolean;
+    gives: Array<string>;
+    loot: Array<string>;
+};
+
+export type WikiData = {
+    game: string;
+    dlc: string;
+    jobs: Array<WikiJob>;
+    talents: Array<WikiTalent>;
+    items: Array<WikiItem>;
+    afflictions: Array<WikiAffliction>;
+    creatures: Array<WikiCreature>;
+    submarines: Array<WikiSubmarine>;
+};
+
+export type WikiItem = {
+    id: string;
+    name: WikiText;
+    kind: string;
+    dlc: boolean;
+    price: null | number;
+    sold: boolean;
+    made: Array<WikiRecipe>;
+    into: Array<WikiPart>;
+    lottery: boolean;
+};
+
+export type WikiJob = {
+    id: string;
+    skills: Array<WikiSkill>;
+    gear: Array<string>;
+    trees: Array<WikiTree>;
+};
+
+export type WikiNeed = {
+    skill: string;
+    level: number;
+};
+
+export type WikiPart = {
+    of: Array<string>;
+    count: number;
+};
+
+export type WikiRecipe = {
+    at: string;
+    time: number;
+    count: number;
+    learned: boolean;
+    skills: Array<WikiNeed>;
+    from: Array<WikiPart>;
+};
+
+export type WikiSkill = {
+    skill: string;
+    from: number;
+    to: number;
+    main: boolean;
+};
+
+export type WikiStep = {
+    pick: number;
+    of: Array<string>;
+};
+
+export type WikiSubmarine = {
+    id: string;
+    name: string;
+    dlc: boolean;
+    kind: string;
+    tier: number;
+    price: number;
+    crewFrom: number;
+    crewTo: number;
+    cargo: number;
+    length: number;
+    height: number;
+    guns: number;
+};
+
+export type WikiTalent = {
+    id: string;
+    name: WikiText;
+    text: null | WikiText;
+    recipes: Array<string>;
+};
+
+export type WikiText = {
+    en: string;
+    uk: string;
+    ru: string;
+};
+
+export type WikiTree = {
+    id: string;
+    name: WikiText;
+    steps: Array<WikiStep>;
+};
+
 export type WindowConflict = {
     alternate: AvailabilityWindow;
     primary: Array<AvailabilityWindow>;
@@ -4829,6 +4945,41 @@ export type RenameBackgroundResponses = {
      */
     204: unknown;
 };
+
+export type GetBarotraumaWikiData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/wiki';
+};
+
+export type GetBarotraumaWikiErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBarotraumaWikiError = GetBarotraumaWikiErrors[keyof GetBarotraumaWikiErrors];
+
+export type GetBarotraumaWikiResponses = {
+    /**
+     * OK
+     */
+    200: WikiData;
+};
+
+export type GetBarotraumaWikiResponse = GetBarotraumaWikiResponses[keyof GetBarotraumaWikiResponses];
 
 export type GetCrewData = {
     body?: never;
