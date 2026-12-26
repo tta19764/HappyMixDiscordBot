@@ -2798,7 +2798,9 @@
   <data name="App_Hs_Checked" xml:space="preserve"><value>Проверено {0}.</value></data>
   <data name="App_Hs_Late" xml:space="preserve"><value>Изменения, которые Blizzard вносит без новой версии игры, появляются здесь позже. Среди карт хрономалии могут быть несколько таких, которые уже не предлагают.</value></data>
   <data name="App_Hs_Credit" xml:space="preserve"><value>Карты, тексты и изображения © Blizzard Entertainment, через HearthstoneJSON. HappyMix не связан с Blizzard.</value></data>
-  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>В Hearthstone нет украинского, поэтому названия и тексты карт на английском. Украинские названия типов и ключевых слов наши, а не официальные.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>В Hearthstone нет украинского, поэтому карты перевели мы. Это неофициальный перевод: английское название из игры стоит рядом, а оригинальный текст можно открыть в самой карте.</value></data>
+  <data name="App_Hs_Original" xml:space="preserve"><value>Оригинал на английском</value></data>
+  <data name="App_Hs_Untranslated" xml:space="preserve"><value>Ещё не переведено</value></data>
   <data name="App_Hs_Patch" xml:space="preserve"><value>Патч</value></data>
   <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Патч от {0}</value></data>
   <data name="App_Hs_Build" xml:space="preserve"><value>Версия игры {0}</value></data>

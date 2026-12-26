@@ -2798,7 +2798,9 @@
   <data name="App_Hs_Checked" xml:space="preserve"><value>Checked {0}.</value></data>
   <data name="App_Hs_Late" xml:space="preserve"><value>Changes that Blizzard makes without a new version of the game show up here later. A few Timewarped cards may be shown that are no longer offered.</value></data>
   <data name="App_Hs_Credit" xml:space="preserve"><value>Cards, texts and pictures © Blizzard Entertainment, by way of HearthstoneJSON. HappyMix isn’t affiliated with Blizzard.</value></data>
-  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>Hearthstone has no Ukrainian, so names and texts of cards are in English. The Ukrainian names of types and keywords are ours, not official.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>Hearthstone has no Ukrainian, so we translated the cards ourselves. The translation isn't official: the English name from the game is next to ours, and the original text is inside each card.</value></data>
+  <data name="App_Hs_Original" xml:space="preserve"><value>English original</value></data>
+  <data name="App_Hs_Untranslated" xml:space="preserve"><value>Not translated yet</value></data>
   <data name="App_Hs_Patch" xml:space="preserve"><value>Patch</value></data>
   <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Patch of {0}</value></data>
   <data name="App_Hs_Build" xml:space="preserve"><value>Game version {0}</value></data>

@@ -4,12 +4,15 @@ import type { TextKey } from '@/lib/textKey';
 import {
   type CardChoice,
   compareTexts,
+  differences,
   faceOf,
   filterCount,
   find,
   goesWith,
   keywordsIn,
   numbersChanged,
+  originalOf,
+  otherName,
   rangeText,
   readCards,
   renderOf,
@@ -18,6 +21,8 @@ import {
   toggle,
   typeName,
   typesIn,
+  untranslated,
+  wordsOf,
 } from './battlegrounds';
 
 const t = (key: TextKey) => (key === 'Hs_Type_beast' ? 'Звір' : key);
@@ -36,6 +41,7 @@ const card = (name: string, more: Partial<BattlegroundsCard> = {}, text = '', ru
   greater: null,
   en: { name, text, power: null },
   ru: { name: ru, text: '', power: null },
+  uk: null,
   ...more,
 });
 
@@ -53,6 +59,31 @@ const ring = card('Ring', { kind: 'spell', tier: 2, attack: null, health: null, 
 const hero = card('Turtle Lord', { kind: 'hero', tier: null, attack: null, health: 30, armor: 5 });
 const cards = [pirate, rat, mum, baron, amalgam, ring, hero];
 const names = (choice: CardChoice) => find(cards, choice, 'en', t).found.map(({ en }) => en.name);
+
+test('our Ukrainian is searched too and has the official name beside it; an untranslated card stays English', () => {
+  const uk = { name: 'Щур', text: 'Дайте істоті +1 до здоров’я.', power: null };
+  const ours = { ...rat, uk };
+  expect(wordsOf(ours, 'uk').name).toBe('Щур');
+  expect(originalOf(ours, 'uk')?.name).toBe('Rat');
+  expect(otherName(ours, 'uk')).toBe('Rat');
+  expect(originalOf(ours, 'ru')).toBeUndefined();
+  for (const q of ['щур', "здоров'я", 'turtle', 'ежик'])
+    expect(find([ours, mum], { q }, 'uk', t).found.map(({ en }) => en.name)).toEqual(['Rat']);
+  expect([wordsOf(mum, 'uk').name, untranslated(mum, 'uk'), untranslated(mum, 'en'), untranslated(ours, 'uk')]).toEqual(
+    ['Mum', true, false, false],
+  );
+
+  // A patch is told in Ukrainian only when both of its sides are.
+  const after = { ...ours, en: { ...ours.en, text: 'New.' }, uk: { ...uk, text: 'Дайте істоті +2 до здоров’я.' } };
+  const told = differences(ours, after, 'uk', t);
+  expect([
+    told.lang,
+    told.untranslated,
+    told.texts?.[1].filter(({ changed }) => changed).map(({ text }) => text),
+  ]).toEqual(['uk', false, ['+2']]);
+  const later = differences(ours, { ...after, uk: null }, 'uk', t);
+  expect([later.lang, later.untranslated, later.text]).toEqual(['en', true, 'New.']);
+});
 
 test('an address keeps only choices that exist, without the usual ones', () => {
   expect(

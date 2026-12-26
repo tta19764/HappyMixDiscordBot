@@ -155,6 +155,7 @@ export type BattlegroundsCard = {
     greater: null | boolean;
     en: BattlegroundsWords;
     ru: BattlegroundsWords;
+    uk?: null | BattlegroundsWords;
 };
 
 export type BattlegroundsChange = {

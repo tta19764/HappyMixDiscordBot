@@ -23,16 +23,28 @@ public sealed partial class BattlegroundsBook(IGameFeatureStore store, IBattlegr
     public const int Patches = 10, LookBack = 14;
     private readonly SemaphoreSlim reading = new(1, 1), refreshing = new(1, 1);
     private Saved? saved;
+    private Shown? shown;
     private DateTimeOffset? checkedAt;
     private bool failed;
 
     /// <param name="Oldest">The oldest pool read so far; none when looking back is finished.</param>
     private sealed record Saved(BattlegroundsPool Newest, BattlegroundsPool? Oldest, int Back, BattlegroundsPatch[] Patches);
 
+    /// <summary>What is kept with Ukrainian words added.</summary>
+    private sealed record Shown(Saved From, BattlegroundsPool Pool, BattlegroundsPatch[] Patches);
+
     public async Task<BattlegroundsState> GetAsync(CancellationToken cancellationToken)
     {
-        var now = await LoadAsync(cancellationToken);
-        return new BattlegroundsState(now?.Newest, now?.Patches ?? [], checkedAt, failed);
+        if (await LoadAsync(cancellationToken) is not { } now)
+            return new BattlegroundsState(null, [], checkedAt, failed);
+        // Ukrainian is ours and may be better in the next release, so it isn't kept with the cards.
+        if (shown is not { } known || !ReferenceEquals(known.From, now))
+            shown = known = new Shown(now, now.Newest with { Cards = now.Newest.Cards.Select(BattlegroundsUkrainian.Translate).ToArray() }, now.Patches.Select(patch => patch with
+            {
+                Changes = patch.Changes.Select(change => new BattlegroundsChange(change.Before is { } before ? BattlegroundsUkrainian.Translate(before) : null,
+                    change.After is { } after ? BattlegroundsUkrainian.Translate(after) : null)).ToArray()
+            }).ToArray());
+        return new BattlegroundsState(known.Pool, known.Patches, checkedAt, failed);
     }
 
     /// <summary>Reads what is new. Whatever was read before a failure is kept, and the next run goes on from there.</summary>

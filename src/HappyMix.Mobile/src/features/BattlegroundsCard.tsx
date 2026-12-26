@@ -11,11 +11,13 @@ import {
   keywordName,
   keywords,
   kindName,
+  originalOf,
   otherName,
   type Run,
   renderOf,
   runsOf,
   typeName,
+  untranslated,
   wordsOf,
 } from '@/features/battlegrounds';
 import { useServer, useText } from '../server';
@@ -118,6 +120,23 @@ export function Words({ runs, mark }: { runs: Run[]; mark?: 'before' | 'after' }
   ));
 }
 
+/** On a card nobody has put into Ukrainian yet. */
+export function Untranslated() {
+  const t = useText();
+  return <Badge tone="warn">{t('Hs_Untranslated')}</Badge>;
+}
+
+/** Next to our Ukrainian name, the one the game has. */
+export function OfficialName({ card }: { card: BattlegroundsCard }) {
+  const t = useText();
+  const original = originalOf(card, t.language);
+  return original ? (
+    <Txt size="small" tone="subtle">
+      {original.name}
+    </Txt>
+  ) : null;
+}
+
 /** The numbers of a card the way players say them: tier, attack/health, armor, price. */
 function Stats({ card }: { card: BattlegroundsCard }) {
   const t = useText();
@@ -155,12 +174,16 @@ function Stats({ card }: { card: BattlegroundsCard }) {
   );
 }
 
-/** A card as a picture that opens it. Heroes have only their painting, so their power is written under it. */
+/**
+ * A card as a picture that opens it. Heroes have only their painting, so their power is written under it. The pictures
+ * are never Ukrainian, so there every card has its words under it.
+ */
 export function CardTile({ card, onOpen, small }: { card: BattlegroundsCard; onOpen: () => void; small?: boolean }) {
   const t = useText();
   const colors = useColors();
   const words = wordsOf(card, t.language);
   const hero = card.kind === 'hero';
+  const said = hero || t.language === 'uk';
   return (
     <Pressable
       accessibilityRole="button"
@@ -178,14 +201,15 @@ export function CardTile({ card, onOpen, small }: { card: BattlegroundsCard; onO
       ]}
     >
       <CardPicture card={card} />
-      {hero && (
+      {said && (
         <Txt size="small" bold>
           {words.name}
         </Txt>
       )}
-      {hero && !small && (
+      {said && !small && (
         <>
-          <Stats card={card} />
+          {hero && <Stats card={card} />}
+          {untranslated(card, t.language) && <Untranslated />}
           <Txt size="small" tone="muted">
             <Words runs={runsOf(words.text)} />
           </Txt>
@@ -227,7 +251,9 @@ export function CardRow({ card, onOpen }: { card: BattlegroundsCard; onOpen: () 
         <Painting card={card} width={56} />
         <View style={{ flex: 1, gap: 3 }}>
           <Txt bold>{words.name}</Txt>
+          <OfficialName card={card} />
           <Stats card={card} />
+          {untranslated(card, t.language) && <Untranslated />}
           <Txt size="caption" tone="subtle">
             {[
               kindName(card, t),
@@ -260,6 +286,8 @@ export function CardSheet({
 }) {
   const t = useText();
   const words = wordsOf(card, t.language);
+  const original = originalOf(card, t.language);
+  const [asPrinted, setAsPrinted] = useState<string>();
   const other = otherName(card, t.language);
   const known = [...card.keywords, ...card.mentions].filter((id) => id in keywords);
   const friends = goesWith(card, cards, 6);
@@ -282,6 +310,23 @@ export function CardSheet({
           <Words runs={runsOf(words.text)} />
         </Txt>
       )}
+      {original &&
+        (original.text !== '' || original.power) &&
+        (asPrinted === card.id ? (
+          <Card style={{ padding: 12, gap: 4 }}>
+            {original.power && (
+              <Txt size="small" bold>
+                {original.power}
+              </Txt>
+            )}
+            <Txt size="small" selectable>
+              <Words runs={runsOf(original.text)} />
+            </Txt>
+          </Card>
+        ) : (
+          <Button onPress={() => setAsPrinted(card.id)}>{t('Hs_Original')}</Button>
+        ))}
+      {untranslated(card, t.language) && <Untranslated />}
       {card.duos && <Badge tone="info">{t('Hs_DuosOnly')}</Badge>}
       <Facts facts={factsOf(card, t).map(([label, value]) => [label, String(value)])} />
       {known.map((id) => (

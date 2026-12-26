@@ -162,8 +162,41 @@ internal sealed partial class HearthstoneJson(IHttpClientFactory clients) : IBat
 
     private static BattlegroundsWords Words(RawCard card, RawCard? power) => new(Tidy(card.Name), Tidy(power is null ? card.Text : power.Text), power is null ? null : Tidy(power.Name));
 
-    /// <summary>Card texts have line breaks where the card is too narrow, and "[x]" in front when they were set by hand.</summary>
-    internal static string Tidy(string? text) => Spaces().Replace((text ?? "").Replace("[x]", "", StringComparison.Ordinal).Replace("-\n", "-", StringComparison.Ordinal), " ").Trim();
+    /// <summary>
+    /// Card texts have line breaks where the card is too narrow, and "[x]" in front when they were set by hand. Some have
+    /// what they say later in a game glued on, marks inside marks, the forms of a word, like "3 |4(turn, turns)", or the
+    /// number of a type (92, Naga) where the game writes the type of this lobby.
+    /// </summary>
+    internal static string Tidy(string? text)
+    {
+        string tidy = Spaces().Replace((text ?? "").Replace("[x]", "", StringComparison.Ordinal).Replace("[d]", "", StringComparison.Ordinal).Replace("-\n", "-", StringComparison.Ordinal), " ").Trim();
+        if (tidy.Length > 40)
+            foreach (var number in Glue().Matches(tidy).Where(number => tidy.AsSpan(number.Index + number.Length).StartsWith(tidy.AsSpan(0, 12), StringComparison.Ordinal)).Take(1))
+                tidy = tidy[..number.Index].Trim();
+        tidy = Forms().Replace(tidy, match =>
+        {
+            int count = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
+            string[] forms = match.Groups[4].Value.Split(',', StringSplitOptions.TrimEntries);
+            int form = forms.Length < 3 ? (count == 1 ? 0 : 1) : BattlegroundsUkrainian.FormOf(count);
+            return match.Groups[1].Value + match.Groups[2].Value + " " + match.Groups[3].Value + forms[Math.Min(form, forms.Length - 1)];
+        });
+        tidy = AnyType().Replace(tidy, match => match.Value.StartsWith("типа", StringComparison.Ordinal) ? "одного типа"
+            : match.Groups[1].Value + (match.Groups[2].Success ? " minions of one type" : " minion of one type"));
+        int depth = 0;
+        return Bold().Replace(tidy, mark => mark.Value == "<b>" ? (depth++ == 0 ? mark.Value : "") : depth > 0 && --depth == 0 ? mark.Value : "");
+    }
+
+    [GeneratedRegex(@"(?<=[.!)>])\d+(?=\S)")]
+    private static partial Regex Glue();
+
+    [GeneratedRegex(@"(\d+)(\)?)\s*((?:</?b>)*)\s*\|4\s*\(([^)]*)\)")]
+    private static partial Regex Forms();
+
+    [GeneratedRegex(@"типа «92»|((?<=\b(\d+) )(?:random|extra)|random|next) 92\b")]
+    private static partial Regex AnyType();
+
+    [GeneratedRegex("</?b>")]
+    private static partial Regex Bold();
 
     [GeneratedRegex("href=\"(?:/v1/)?(\\d{3,})/?\"")]
     private static partial Regex BuildLink();

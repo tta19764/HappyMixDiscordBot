@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.RegularExpressions;
 using HappyMix.Api;
 using HappyMix.Api.Controllers;
 using HappyMix.Application.Abstractions;
@@ -94,6 +95,72 @@ public sealed class BattlegroundsTests
     public void BuildsAreFoundInTheFolderList() =>
         Assert.Equal([3140, 260263, 260747], HearthstoneJson.BuildsIn("""<a href="/v1/260747/">260747</a> <a href="/v1/260747/enUS/">enUS</a> <a href="/v1/3140/">3140</a> <a href="/v1/260263/">260263</a> <a href="/v1/latest/">latest</a>"""));
 
+    [Theory]
+    [InlineData("<b><b>Blood Gem</b>s</b> now.", "<b>Blood Gems</b> now.")]
+    [InlineData("On Turn 4, <b>Discover</b> two Hero Powers. <i>(3 turns left!)</i>3On Turn 4, <b>Discover</b> two Hero Powers. <i>(Done!)</i>", "On Turn 4, <b>Discover</b> two Hero Powers. <i>(3 turns left!)</i>")]
+    [InlineData("Get 2 random 92. Make the next 92 Golden.", "Get 2 random minions of one type. Make the next minion of one type Golden.")]
+    [InlineData("2 случайные карты типа «92».", "2 случайные карты одного типа.")]
+    [InlineData("Lock it for 2 |4 (turn, turns).", "Lock it for 2 turns.")]
+    [InlineData("Еще 3 |4(ход,хода,ходов)!", "Еще 3 хода!")]
+    [InlineData("Еще 11 |4(ход,хода,ходов)!", "Еще 11 ходов!")]
+    [InlineData("приме[d]няет 2 <b>|4(самоцвет,самоцвета,самоцветов)</b> к ним.", "применяет 2 <b>самоцвета</b> к ним.")]
+    [InlineData("получаете 3 <b><b>|4(самоцвет,самоцвета,самоцветов)</b>.</b>", "получаете 3 <b>самоцвета.</b>")]
+    [InlineData("вы получаете (1) |4(золотой,золотых,золотых).", "вы получаете (1) золотой.")]
+    public void TextsAreTidied(string raw, string expected) => Assert.Equal(expected, HearthstoneJson.Tidy(raw));
+
+    [Theory]
+    [InlineData("<b>Battlecry:</b> Get 2 <b>Blood Gems</b>.", "<b>Бойовий клич:</b> Отримайте 2 <b>криваві самоцвіти</b>.")]
+    [InlineData("<b>Battlecry:</b> Get 25 <b>Blood Gems</b>.", "<b>Бойовий клич:</b> Отримайте 25 <b>кривавих самоцвітів</b>.")]
+    [InlineData("Gain 1 Gold.", "Отримайте 1 золото.")]
+    [InlineData("Give a minion +7/+3.", "Дайте істоті +7/+3.")]
+    [InlineData("<b>Battlecry:</b> Eat 2 <b>Blood Gems</b>.", null)]
+    public void NumbersMayChangeButNotWords(string english, string? expected) =>
+        Assert.Equal(expected, BattlegroundsUkrainian.Translate(new BattlegroundsWords("Nobody", english))?.Text);
+
+    [Fact]
+    public void AnUnknownNameStaysEnglish()
+    {
+        Assert.Equal(new BattlegroundsWords("Nobody", "Отримайте 1 золото.", "Сила бурі"), BattlegroundsUkrainian.Translate(new BattlegroundsWords("Nobody", "Gain 1 Gold.", "Power of the Storm")));
+        Assert.Equal("Дорожній кабан", BattlegroundsUkrainian.Translate(new BattlegroundsWords("Roadboar", ""))?.Name);
+        Assert.Null(BattlegroundsUkrainian.Translate(new BattlegroundsWords("Nobody", "")));
+    }
+
+    /// <summary>The same English word is always the same Ukrainian one: what must be in a translation when the word is in the text.</summary>
+    private static readonly (string English, string Ukrainian)[] Terms =
+    [
+        ("battlecr(y|ies)", "бойов\\w+ клич"), ("deathrattle", "передсмертн\\w+ хрип"), ("start of combat", "початок бою"), ("rall(y|ies)", "бойов\\w+ раж|бойовий раж|ражі"), ("avenge", "помста"),
+        ("activate", "активація"), ("mission", "ціль"), ("spellcraft", "чародійств"), ("choose one( -| card)", "ви(бір|бором) ефекту"), ("divine shield", "божественн\\w+ щит"),
+        ("taunt", "провокаці"), ("reborn", "перерод"), ("windfury", "шаленств\\w+ вітру"), ("venomous", "токсичн"), ("resilient", "стійкіст"), ("stealth", "маскування"),
+        ("magnet", "магнет|магніт|магніч"), ("discover", "розкоп"), ("blood gems?\\b(?! barrage)", "кривав\\w+ самоцвіт"), ("bonus keyword", "бонусн\\w+ властив"),
+        ("deit(y|ies)", "божеств"), ("trinket", "аксесуар"), ("timewarp\\b", "хрономалі"), ("fodder", "пожив"), ("bount(y|ies)", "винагород"), ("dark gift", "темн\\w+ дар"),
+        ("undead", "нежит"), ("demons?\\b", "демон"), ("beasts?\\b", "звір"), ("murlocs?\\b", "мурлок"), ("naga", "наг"), ("pirates?\\b", "пірат"), ("mechs?\\b", "механізм"),
+        ("dragons?\\b", "дракон"), ("elementals?\\b", "елементал|стихій"), ("quilboar", "свинобраз"), ("aberration", "аберац"), ("health", "здоров’"), ("gold(en)?\\b", "золот"),
+        ("this game", "матч"), ("next turn", "наступного ходу"), ("teammate", "напарник"), ("left-?(most|and)", "крайн\\w+ лів"), ("adjacent", "сусідн"), ("permanent", "назавжди|постійн")
+    ];
+
+    [Fact]
+    public void EveryTranslationSaysWhatTheCardSays()
+    {
+        var wrong = new List<string>();
+        foreach (var (english, ukrainian) in BattlegroundsUkrainian.Words.Texts)
+        {
+            string plain = Regex.Replace(ukrainian, "<[^>]+>", "");
+            if (english.Count(letter => letter == '#') != plain.Count(letter => letter == '#') || english.Any(char.IsDigit) || plain.Any(char.IsDigit))
+                wrong.Add("numbers: " + english);
+            if (Regex.IsMatch(plain, "[a-zыэъё]", RegexOptions.IgnoreCase))
+                wrong.Add("letters: " + ukrainian);
+            // Forms of a word come after a number, and marks are never inside one another.
+            if (plain.Count(letter => letter == '[') != Regex.Count(ukrainian, @"(?<=#.*)\[[^\[\]|]+\|[^\[\]|]+\|[^\[\]|]+\]") || !Regex.IsMatch(ukrainian, "^([^<]|<b>[^<]*</b>|<i>([^<]|<b>[^<]*</b>)*</i>)*$"))
+                wrong.Add("marks: " + ukrainian);
+            wrong.AddRange(Terms.Where(term => Regex.IsMatch(english, $@"\b({term.English})", RegexOptions.IgnoreCase) && !Regex.IsMatch(plain, term.Ukrainian, RegexOptions.IgnoreCase))
+                .Select(term => $"{term.English}: {english} — {ukrainian}"));
+        }
+        Assert.Empty(wrong);
+        Assert.DoesNotContain(BattlegroundsUkrainian.Words.Names.Values, name => string.IsNullOrWhiteSpace(name) || Regex.IsMatch(name, "[ыэъё]", RegexOptions.IgnoreCase));
+        // Two cards with one name couldn't be told apart.
+        Assert.Equal(BattlegroundsUkrainian.Words.Names.Count, BattlegroundsUkrainian.Words.Names.Values.Distinct().Count());
+    }
+
     [Fact]
     public async Task PatchesAreFoundBackAndForthAndOldCardsStayWhenTheSourceIsDown()
     {
@@ -143,6 +210,9 @@ public sealed class BattlegroundsTests
         var patch = Assert.Single(page.Patches);
         Assert.Equal((3, 1, 1, 1), (patch.Build, patch.Added, patch.Removed, patch.Changed));
         var changes = (await client.GetFromJsonAsync<BattlegroundsPatch>(Path + "/patches/3", ApiJson.Options))!.Changes;
+        // What nobody translated yet is told apart by having no Ukrainian.
+        Assert.Equal(["Дайте істоті +5/+5.", "Дайте істоті +2/+2."], new[] { changes[0].After, changes[0].Before }.Select(card => card!.Uk?.Text));
+        Assert.Null(changes[1].After!.Uk);
         Assert.Equal((2, 5), (changes[0].Before!.Attack, changes[0].After!.Attack));
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Path + "/patches/99")).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await (await fixture.SignInAsync(null)).GetAsync(Path)).StatusCode);
@@ -211,7 +281,7 @@ public sealed class BattlegroundsTests
         public DateTimeOffset UtcNow { get; set; } = new(2026, 12, 1, 12, 0, 0, TimeSpan.Zero);
     }
 
-    private static BattlegroundsCard Card(string name, int attack = 1) => new("BG_" + name, BattlegroundsKind.Minion, 1, attack, 1, null, null, ["beast"], [], [], false, null, new(name, "Text"), new(name, "Текст"));
+    private static BattlegroundsCard Card(string name, int attack = 1) => new("BG_" + name, BattlegroundsKind.Minion, 1, attack, 1, null, null, ["beast"], [], [], false, null, new(name, name == "Axe" ? $"Give a minion +{attack}/+{attack}." : "Text"), new(name, "Текст"));
 
     /// <summary>Three builds: the second is like the first, the third has three differences.</summary>
     internal sealed class FakeSource : IBattlegroundsSource

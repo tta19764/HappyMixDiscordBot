@@ -15,11 +15,14 @@ import {
   keywordName,
   keywords,
   kindName,
+  langOf,
+  originalOf,
   otherName,
   type Run,
   renderOf,
   runsOf,
   typeName,
+  untranslated,
   wordsOf,
 } from './battlegrounds';
 
@@ -94,6 +97,12 @@ export const Words = ({ runs, mark }: { runs: Run[]; mark?: 'before' | 'after' }
     );
   });
 
+/** On a card nobody has put into Ukrainian yet. */
+export function Untranslated() {
+  const t = useText();
+  return <Badge tone="warn">{t('Hs_Untranslated')}</Badge>;
+}
+
 /** The numbers of a card the way players say them: tier, attack/health, armor, price. */
 export function Stats({ card }: { card: BattlegroundsCard }) {
   const t = useText();
@@ -132,31 +141,37 @@ export function Stats({ card }: { card: BattlegroundsCard }) {
   );
 }
 
-/** A card as a picture that opens it. Heroes have only their painting, so their power is written under it. */
+/**
+ * A card as a picture that opens it. Heroes have only their painting, so their power is written under it. The pictures
+ * are never Ukrainian, so there every card has its words under it.
+ */
 export function CardTile({ card, onOpen, small }: { card: BattlegroundsCard; onOpen: () => void; small?: boolean }) {
   const t = useText();
   const words = wordsOf(card, t.language);
+  const lang = langOf(card, t.language);
   const hero = card.kind === 'hero';
+  const said = hero || t.language === 'uk';
   return (
     <button
       type="button"
       aria-label={words.name}
       onClick={onOpen}
       className={cn(
-        'flex w-full min-w-0 flex-col rounded-card text-left motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:-translate-y-1',
-        hero && 'gap-2 border border-border bg-surface p-3 hover:border-border-hover',
+        'flex w-full min-w-0 flex-col gap-2 rounded-card text-left motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:-translate-y-1',
+        hero && 'border border-border bg-surface p-3 hover:border-border-hover',
       )}
     >
       <CardPicture card={card} className="w-full" />
-      {hero && (
+      {said && (
         <>
-          <span lang={t.language === 'ru' ? 'ru' : 'en'} className="block font-semibold wrap-anywhere">
+          <span lang={lang} className={cn('block font-semibold wrap-anywhere', !hero && 'text-small')}>
             {words.name}
           </span>
           {!small && (
             <>
-              <Stats card={card} />
-              <span lang={t.language === 'ru' ? 'ru' : 'en'} className="block text-small text-text-muted">
+              {hero && <Stats card={card} />}
+              {untranslated(card, t.language) && <Untranslated />}
+              <span lang={lang} className="block text-small text-text-muted wrap-anywhere">
                 <Words runs={runsOf(words.text)} />
               </span>
             </>
@@ -167,10 +182,22 @@ export function CardTile({ card, onOpen, small }: { card: BattlegroundsCard; onO
   );
 }
 
+/** Next to our Ukrainian name, the one the game has. */
+export function OfficialName({ card }: { card: BattlegroundsCard }) {
+  const t = useText();
+  const original = originalOf(card, t.language);
+  return original ? (
+    <span lang="en" className="block text-small text-text-subtle wrap-anywhere">
+      {original.name}
+    </span>
+  ) : null;
+}
+
 /** A card as a line: quick to read through many of them. */
 export function CardRow({ card, onOpen }: { card: BattlegroundsCard; onOpen: () => void }) {
   const t = useText();
   const words = wordsOf(card, t.language);
+  const lang = langOf(card, t.language);
   return (
     <button
       type="button"
@@ -180,11 +207,13 @@ export function CardRow({ card, onOpen }: { card: BattlegroundsCard; onOpen: () 
       <Painting card={card} className="size-14" />
       <span className="min-w-0 flex-1 space-y-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span lang={t.language === 'ru' ? 'ru' : 'en'} className="font-semibold wrap-anywhere">
+          <span lang={lang} className="font-semibold wrap-anywhere">
             {words.name}
           </span>
           <Stats card={card} />
+          {untranslated(card, t.language) && <Untranslated />}
         </span>
+        <OfficialName card={card} />
         <span className="block text-caption text-text-subtle">
           {[
             kindName(card, t),
@@ -192,7 +221,7 @@ export function CardRow({ card, onOpen }: { card: BattlegroundsCard; onOpen: () 
             ...(card.duos ? [t('Hs_Duos')] : []),
           ].join(' · ')}
         </span>
-        <span lang={t.language === 'ru' ? 'ru' : 'en'} className="block text-small text-text-muted">
+        <span lang={lang} className="block text-small text-text-muted">
           <Words runs={runsOf(words.text)} />
         </span>
       </span>
@@ -214,7 +243,8 @@ export function CardSheet({
 }) {
   const t = useText();
   const words = wordsOf(card, t.language);
-  const lang = t.language === 'ru' ? 'ru' : 'en';
+  const lang = langOf(card, t.language);
+  const original = originalOf(card, t.language);
   const other = otherName(card, t.language);
   const known = [...card.keywords, ...card.mentions].filter((id) => id in keywords);
   const friends = goesWith(card, cards);
@@ -243,10 +273,20 @@ export function CardSheet({
               </p>
             )}
             {other !== words.name && (
-              <p lang={lang === 'ru' ? 'en' : 'ru'} className="text-small text-text-subtle">
+              <p lang={t.language === 'en' ? 'ru' : 'en'} className="text-small text-text-subtle">
                 {other}
               </p>
             )}
+            {original && (original.text || original.power) && (
+              <details key={card.id} className="rounded-card bg-surface-2 px-3 text-small">
+                <summary className="cursor-pointer py-2 text-text-muted max-md:py-3">{t('Hs_Original')}</summary>
+                <p lang="en" className="pb-3">
+                  {original.power && <span className="block font-semibold">{original.power}</span>}
+                  <Words runs={runsOf(original.text)} />
+                </p>
+              </details>
+            )}
+            {untranslated(card, t.language) && <Untranslated />}
             {card.duos && <Badge tone="info">{t('Hs_DuosOnly')}</Badge>}
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">

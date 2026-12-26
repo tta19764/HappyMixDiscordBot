@@ -62,10 +62,16 @@ export const typeName = named(types);
 export const keywordName = named(keywords);
 export const keywordHint = (id: string) => `${keywords[id as keyof typeof keywords]}_Hint` as TextKey;
 
-/** Hearthstone has Russian but no Ukrainian: there the cards stay English, and only our labels are Ukrainian. */
-export const wordsOf = (card: BattlegroundsCard, language: string) => (language === 'ru' ? card.ru : card.en);
+/** The language a reader gets a card in. Ukrainian is our own, and a text that isn't translated yet stays English. */
+export const langOf = (card: BattlegroundsCard, language: string) =>
+  language === 'ru' ? 'ru' : language === 'uk' && card.uk ? 'uk' : 'en';
+export const wordsOf = (card: BattlegroundsCard, language: string) => card[langOf(card, language)] ?? card.en;
+export const untranslated = (card: BattlegroundsCard, language: string) => language === 'uk' && !card.uk;
 /** The other name of the card, for finding it in a game in another language. */
-export const otherName = (card: BattlegroundsCard, language: string) => (language === 'ru' ? card.en : card.ru).name;
+export const otherName = (card: BattlegroundsCard, language: string) => (language === 'en' ? card.ru : card.en).name;
+/** What the card really says, when a reader sees our translation. */
+export const originalOf = (card: BattlegroundsCard, language: string) =>
+  langOf(card, language) === 'uk' ? card.en : undefined;
 
 /** Our server keeps copies: the source asks sites not to show its pictures straight from it. */
 const pictureOf = (server: string, card: BattlegroundsCard, look: 'art' | 'en' | 'ru', large?: boolean) =>
@@ -247,14 +253,16 @@ const fold = (value: string) =>
     .replace(/<[^>]+>/g, '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f'’"«»:]/g, '');
+    .replace(/[\u0300-\u036f'’"«»:]/g, '')
+    .replace(/ґ/g, 'г');
 
 const folded = new WeakMap<BattlegroundsCard, { names: string; all: string }>();
 function textsOf(card: BattlegroundsCard) {
   let texts = folded.get(card);
   if (!texts) {
-    const names = fold(`${card.en.name} ${card.ru.name}`);
-    const rest = [card.en.text, card.ru.text, card.en.power, card.ru.power].join(' ');
+    const said = [card.en, card.ru, ...(card.uk ? [card.uk] : [])];
+    const names = fold(said.map(({ name }) => name).join(' '));
+    const rest = said.flatMap(({ text, power }) => [text, power]).join(' ');
     texts = { names, all: `${names} ${fold(rest)}` };
     folded.set(card, texts);
   }
@@ -517,9 +525,12 @@ export function numbersChanged(before: BattlegroundsCard, after: BattlegroundsCa
 export function differences(before: BattlegroundsCard, after: BattlegroundsCard, language: string, t: Texts) {
   const same = (one: BattlegroundsWords, two: BattlegroundsWords) =>
     one.name === two.name && one.text === two.text && one.power === two.power;
+  const said = (card: BattlegroundsCard, lang: 'en' | 'ru' | 'uk') => card[lang] ?? card.en;
+  // Both sides are in one language.
+  const own = langOf(before, language) === langOf(after, language) ? langOf(after, language) : 'en';
   // Sometimes only the English card was rewritten.
-  const inEnglish = language !== 'ru' || (same(before.ru, after.ru) && !same(before.en, after.en));
-  const [was, now] = inEnglish ? [before.en, after.en] : [before.ru, after.ru];
+  const lang = same(said(before, own), said(after, own)) && !same(before.en, after.en) ? 'en' : own;
+  const [was, now] = [said(before, lang), said(after, lang)];
   const typesOf = (card: BattlegroundsCard) => card.types.map((type) => typeName(type, t)).join(', ');
   const duosOf = (card: BattlegroundsCard) => t(card.duos ? 'Hs_DuosOnly' : 'Hs_Duos_any');
   const rows: [string, string, string][] = [
@@ -537,6 +548,7 @@ export function differences(before: BattlegroundsCard, after: BattlegroundsCard,
     rows: rows.filter(([, one, two]) => one !== two).map(([label, one, two]) => ({ label, before: one, after: two })),
     texts: was.text === now.text ? undefined : compareTexts(was.text, now.text),
     text: now.text,
-    lang: inEnglish ? 'en' : 'ru',
+    lang,
+    untranslated: language === 'uk' && lang === 'en',
   };
 }

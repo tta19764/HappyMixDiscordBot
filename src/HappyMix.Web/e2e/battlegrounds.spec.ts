@@ -93,15 +93,36 @@ test('a patch shows its cards before and after', async ({ page }) => {
   await expect(tile(page, 'Rokara')).toBeVisible();
 });
 
-test('in Russian the cards are Russian, in Ukrainian the labels are and it says why', async ({ page }) => {
+test('in Russian the cards are Russian, in Ukrainian they are in our own words with the original beside', async ({
+  page,
+}) => {
   await signIn(page, 'anna', 'ru');
   await page.goto(`${cards}?type=beast`);
   await expect(tile(page, 'Сточная крыса')).toBeVisible();
   await signIn(page, 'anna', 'uk');
   await page.goto(`${cards}?type=beast`);
-  await expect(tile(page, 'Sewer Rat')).toBeVisible();
+  await expect(page.getByText('Це неофіційний переклад')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Звірі', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('У Hearthstone немає української')).toBeVisible();
+  const rat = tile(page, 'Каналізаційний щур');
+  await expect(rat).toContainText('Прикличте черепаху 2/3 із провокацією.');
   await shot(page, 'bg-uk');
+  expect(await fits(page)).toBe(true);
+  await rat.click();
+  const sheet = page.getByRole('dialog', { name: 'Каналізаційний щур' });
+  await expect(sheet.getByText('Sewer Rat', { exact: true })).toBeVisible();
+  await sheet.getByText('Оригінал англійською').click();
+  await expect(sheet.getByText('Summon a 2/3 Turtle with')).toBeVisible();
+  await shot(page, 'bg-uk-card');
+  await page.goto(`${cards}?q=каналізаційний&view=list`);
+  await expect(page.getByRole('main').getByRole('button', { name: /Каналізаційний щур.*Sewer Rat/s })).toBeVisible();
+  await shot(page, 'bg-uk-list');
+
+  await page.goto(`${cards}/patches`);
+  const changed = (name: string) => page.getByRole('main').getByRole('listitem').filter({ hasText: name });
+  await expect(changed('Sewer Rat').locator('del').filter({ hasText: '1/2' })).toBeVisible();
+  await expect(changed('Sewer Rat').getByText('Прикличте черепаху').first()).toBeVisible();
+  // The older text of this one isn't translated, so both sides are English and it says so.
+  await expect(changed('Shiny Ring').getByText('Ще не перекладено')).toBeVisible();
+  await shot(page, 'bg-uk-patch');
   expect(await fits(page)).toBe(true);
 });

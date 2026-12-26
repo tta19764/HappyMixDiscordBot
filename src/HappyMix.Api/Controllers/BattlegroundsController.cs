@@ -6,7 +6,7 @@ namespace HappyMix.Api.Controllers;
 /// <summary>A patch in the list; its cards are asked for on their own.</summary>
 public sealed record BattlegroundsPatchRow(int Build, DateTimeOffset At, int Added, int Removed, int Changed);
 
-/// <summary>Every card of Hearthstone Battlegrounds that can be offered now, in English and Russian.</summary>
+/// <summary>Every card of Hearthstone Battlegrounds that can be offered now, in English, Russian and our own Ukrainian.</summary>
 /// <param name="Build">The game build the cards are from; none until they were read for the first time.</param>
 /// <param name="At">When the build came out.</param>
 /// <param name="CheckedAt">When the source last answered; none right after a restart.</param>

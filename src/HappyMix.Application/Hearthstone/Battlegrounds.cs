@@ -17,9 +17,10 @@ public sealed record BattlegroundsWords(string Name, string Text, string? Power 
 /// <param name="Duos">Only in Duos.</param>
 /// <param name="Greater">A greater trinket; none for other cards.</param>
 /// <param name="En">Official English words.</param>
-/// <param name="Ru">Official Russian words. Hearthstone has no Ukrainian.</param>
+/// <param name="Ru">Official Russian words.</param>
+/// <param name="Uk">Our own Ukrainian words, as Hearthstone has none; missing until this text of the card is translated.</param>
 public sealed record BattlegroundsCard(string Id, BattlegroundsKind Kind, int? Tier, int? Attack, int? Health, int? Armor, int? Cost, IReadOnlyList<string> Types,
-    IReadOnlyList<string> Keywords, IReadOnlyList<string> Mentions, bool Duos, bool? Greater, BattlegroundsWords En, BattlegroundsWords Ru)
+    IReadOnlyList<string> Keywords, IReadOnlyList<string> Mentions, bool Duos, bool? Greater, BattlegroundsWords En, BattlegroundsWords Ru, BattlegroundsWords? Uk = null)
 {
     /// <summary>Whether a player would see no difference. Russian words follow the English ones, so they don't count alone.</summary>
     public bool LooksLike(BattlegroundsCard other) => (Kind, Tier, Attack, Health, Armor, Cost, Duos, En) == (other.Kind, other.Tier, other.Attack, other.Health, other.Armor, other.Cost, other.Duos, other.En)

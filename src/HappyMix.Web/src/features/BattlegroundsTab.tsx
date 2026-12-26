@@ -73,7 +73,7 @@ function Notes({ page }: { page: BattlegroundsPage }) {
   return (
     <>
       {page.failed && <Note tone="warn">{t('Hs_Old')}</Note>}
-      {t.language === 'uk' && <Note>{t('Hs_NoUkrainian')}</Note>}
+      {t.language === 'uk' && <Note tone="warn">{t('Hs_NoUkrainian')}</Note>}
     </>
   );
 }

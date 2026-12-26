@@ -22018,6 +22018,16 @@
           },
           "ru": {
             "$ref": "#/components/schemas/BattlegroundsWords"
+          },
+          "uk": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BattlegroundsWords"
+              }
+            ]
           }
         }
       },

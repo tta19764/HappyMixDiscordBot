@@ -24,7 +24,7 @@ import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Button, Card, Empty, Input, Loaded, Segments, Txt } from '../ui';
 import { useDebounced } from '../useDebounced';
-import { CardRow, CardSheet, Painting, Tiles, Words } from './BattlegroundsCard';
+import { CardRow, CardSheet, OfficialName, Painting, Tiles, Untranslated, Words } from './BattlegroundsCard';
 import { ActiveFilters, type FilterProps, MoreFilters, TierFilter, TypeFilter } from './BattlegroundsFilters';
 import { Warning } from './parts';
 
@@ -78,11 +78,7 @@ function Notes({ page }: { page: BattlegroundsPage }) {
   return (
     <>
       {page.failed && <Warning>{t('Hs_Old')}</Warning>}
-      {t.language === 'uk' && (
-        <Txt size="small" tone="muted">
-          {t('Hs_NoUkrainian')}
-        </Txt>
-      )}
+      {t.language === 'uk' && <Warning>{t('Hs_NoUkrainian')}</Warning>}
     </>
   );
 }
@@ -280,7 +276,7 @@ function Changed({
   const t = useText();
   const colors = useColors();
   if (!before || !after) return null;
-  const { rows, texts, text } = differences(before, after, t.language, t);
+  const { rows, texts, text, untranslated } = differences(before, after, t.language, t);
   const side = (which: 'before' | 'after'): ReactNode => (
     <View style={{ flex: 1, gap: 6 }}>
       <Txt size="caption" tone="subtle">
@@ -311,9 +307,11 @@ function Changed({
         <Painting card={after} width={48} />
         <View style={{ flex: 1 }}>
           <Txt bold>{wordsOf(after, t.language).name}</Txt>
+          <OfficialName card={after} />
           <Txt size="caption" tone="subtle">
             {kindName(after, t)}
           </Txt>
+          {untranslated && <Untranslated />}
         </View>
       </Pressable>
       <View style={{ flexDirection: 'row', gap: 12, borderTopWidth: 1, borderColor: colors.border, paddingTop: 12 }}>

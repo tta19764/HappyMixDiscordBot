@@ -6,9 +6,19 @@ import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Empty, Field, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
-import { CardSheet, CardTile, Painting, Words } from './BattlegroundsCard';
+import { CardSheet, CardTile, OfficialName, Painting, Untranslated, Words } from './BattlegroundsCard';
 import { CardSearch, type FilterProps, TypeFilter } from './BattlegroundsFilters';
-import { atOnce, changeKinds, changeNames, differences, kindName, runsOf, sortChanges, wordsOf } from './battlegrounds';
+import {
+  atOnce,
+  changeKinds,
+  changeNames,
+  differences,
+  kindName,
+  langOf,
+  runsOf,
+  sortChanges,
+  wordsOf,
+} from './battlegrounds';
 
 /** What the last patches did to the cards. */
 export function Patches({ page, choice, change }: FilterProps & { page: BattlegroundsPage }) {
@@ -131,7 +141,7 @@ function Changed({
 }) {
   const t = useText();
   if (!before || !after) return null;
-  const { rows, texts, text, lang } = differences(before, after, t.language, t);
+  const { rows, texts, text, lang, untranslated } = differences(before, after, t.language, t);
   const side = (which: 'before' | 'after') => (
     <div className={cn('min-w-0 space-y-2 p-3', which === 'after' && 'border-l border-border')}>
       <h4 className="text-caption font-medium text-text-subtle">{t(which === 'before' ? 'Hs_Before' : 'Hs_After')}</h4>
@@ -157,10 +167,12 @@ function Changed({
       >
         <Painting card={after} className="size-12" />
         <span className="min-w-0">
-          <span lang={t.language === 'ru' ? 'ru' : 'en'} className="block font-semibold wrap-anywhere">
+          <span lang={langOf(after, t.language)} className="block font-semibold wrap-anywhere">
             {wordsOf(after, t.language).name}
           </span>
+          <OfficialName card={after} />
           <span className="block text-caption text-text-subtle">{kindName(after, t)}</span>
+          {untranslated && <Untranslated />}
         </span>
       </button>
       <div className="grid flex-1 grid-cols-2 border-t border-border">
