@@ -114,6 +114,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         app.MapControllers();
         app.MapHappyMixApiDocument();
         app.MapSite(fixture.folder);
+        app.MapAndroidDownload();
         app.MapGet("/test/signin/{id}", (HttpContext http, string id) => http.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, id), new Claim(ClaimTypes.Name, "user" + id)], CookieAuthenticationDefaults.AuthenticationScheme))));
         await app.Services.InitializeDatabaseAsync();

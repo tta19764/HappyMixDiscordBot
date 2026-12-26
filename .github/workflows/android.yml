@@ -1,9 +1,10 @@
 name: Android app
 
 # Builds an APK. With the secrets that tools/new-app-key.ps1 makes, it is signed with the app's own key. Without them it has
-# Expo's public test key and is only for trying the app: don't hand it out.
+# Expo's public test key and is only for trying the app: don't hand it out. A release calls this too and needs the own key.
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: ["feature/**", "fix/**"]
     paths:
@@ -37,10 +38,8 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ vars.GOOGLE_SERVICES_JSON }}
         run: printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json
-      - run: npx expo prebuild --platform android --no-install
-        env:
-          # Android takes only a higher number as an update.
-          APP_VERSION_CODE: ${{ github.run_number }}
+      # Android takes only a higher number as an update. Minutes since 1970 grow in every workflow that builds the app.
+      - run: APP_VERSION_CODE=$(($(date +%s) / 60)) npx expo prebuild --platform android --no-install
       - name: Build
         # Nearly every phone from the last years is arm64.
         run: |
@@ -56,6 +55,7 @@ jobs:
           tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
           apk="$(ls android/app/build/outputs/apk/release/*.apk)"
           if [ -z "$KEYSTORE" ]; then
+            if [ "$GITHUB_REF_TYPE" = tag ]; then echo "::error::A release needs the app's own key."; exit 1; fi
             echo "Signed with the public **test key**: only for trying the app." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

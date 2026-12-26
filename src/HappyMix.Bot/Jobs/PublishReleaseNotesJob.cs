@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Discord;
 using Discord.WebSocket;
+using HappyMix.Api;
+using HappyMix.Bot.Services;
 using Quartz;
 
 namespace HappyMix.Bot.Jobs;
@@ -53,6 +55,7 @@ public sealed class PublishReleaseNotesJob(DiscordSocketClient discord, IConfigu
                 var embed = new EmbedBuilder().WithTitle($"HappyMix {version}").WithDescription(body)
                     .WithFooter(marker).WithColor(Color.Blue).Build();
                 existing = await channel.SendMessageAsync(embed: embed, allowedMentions: AllowedMentions.None,
+                    components: index == notes[language].Length - 1 ? DownloadButton(config, language) : null,
                     options: new RequestOptions { CancelToken = context.CancellationToken });
                 posted++;
             }
@@ -66,6 +69,12 @@ public sealed class PublishReleaseNotesJob(DiscordSocketClient discord, IConfigu
     /// <summary>Whether any note of <paramref name="version"/> hasn't been recorded as posted yet.</summary>
     internal static bool HasPending(string version, int count, IReadOnlyDictionary<string, ulong> state) =>
         Enumerable.Range(0, count).Any(index => !state.ContainsKey($"{version}/{index}"));
+
+    /// <summary>Leads to the Android app that came with this release; none without the app or a site people can open.</summary>
+    internal static MessageComponent? DownloadButton(IConfiguration config, string language) =>
+        config.GetValue<bool>("Dashboard:Enabled") && Uri.TryCreate(config["Dashboard:PublicUrl"], UriKind.Absolute, out var origin) && origin.Scheme == Uri.UriSchemeHttps
+        && File.Exists(AndroidDownload.File(config))
+            ? new ComponentBuilder().WithButton(NotificationText.Get(language, "Release_Android"), style: ButtonStyle.Link, url: new Uri(origin, AndroidDownload.Path).AbsoluteUri).Build() : null;
 
     private static async Task SaveAsync(string path, Dictionary<string, ulong> state, CancellationToken ct)
     {

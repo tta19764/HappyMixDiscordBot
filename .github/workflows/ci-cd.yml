@@ -146,8 +146,14 @@ jobs:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: echo "image=ghcr.io/tta19764/happymixdiscordbot@$DIGEST" >> "$GITHUB_OUTPUT"
 
+  # The Android app of this release. The deployment puts it on the server, and the release post leads to it.
+  apk:
+    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
   deploy:
-    needs: image
+    needs: [image, apk]
     if: vars.ENABLE_PRODUCTION_DEPLOYMENT == 'true' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -162,6 +168,10 @@ jobs:
       SSH_USER: ${{ secrets.ORACLE_SSH_USER }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: happymix-android
+          path: android
       - uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
@@ -196,6 +206,7 @@ jobs:
           trap cleanup EXIT
           ssh happymix-production "umask 077; mkdir -p '$registry'"
           scp compose.production.yaml deploy/deploy.sh deploy/backup.sh "happymix-production:$release/"
+          scp android/*.apk "happymix-production:$release/happymix.apk"
           printf '%s' "$GHCR_TOKEN" | ssh happymix-production "docker --config '$registry' login ghcr.io --username '$GHCR_USER' --password-stdin"
           ssh happymix-production "DOCKER_CONFIG='$registry' bash '$release/deploy.sh' '$IMAGE' '$GITHUB_SHA' '$GITHUB_RUN_NUMBER' '$GITHUB_REF_NAME'"
       - name: Collect sanitized startup diagnostics
