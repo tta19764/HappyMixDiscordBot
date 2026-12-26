@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import { follows, inView, ownRoles, type RoleView, strongRights, views } from '@/admin/roles/model';
 import type { RolesPage as Page, RoleRow } from '@/api/generated';
 import { Advice } from '../../src/roles/Advice';
+import { Order, OrderBar, useRoleOrder } from '../../src/roles/Order';
 import { KindBadge, Note, RoleChip, RoleDot, setId, useRoleName, useSetName } from '../../src/roles/parts';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
@@ -24,7 +25,12 @@ import {
   Txt,
 } from '../../src/ui';
 
-const tabs = { roles: 'Role_Tab_Roles', people: 'Role_Tab_People', advice: 'Role_Tab_Advice' } as const;
+const tabs = {
+  roles: 'Role_Tab_Roles',
+  order: 'Role_Tab_Order',
+  people: 'Role_Tab_People',
+  advice: 'Role_Tab_Advice',
+} as const;
 type Tab = keyof typeof tabs;
 
 /** The server's Discord roles: what each one gives, who may do what, and what could be tidier. */
@@ -34,9 +40,10 @@ export default function Roles() {
   const { tab: asked = '' } = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(asked in tabs ? (asked as Tab) : 'roles');
   const query = useQuery(queries.roles);
+  const order = useRoleOrder(query.data);
   const advice = query.data?.advice.filter((item) => !item.dismissed && item.level !== 'info').length;
   return (
-    <Screen onRefresh={query.refetch}>
+    <Screen onRefresh={query.refetch} footer={tab === 'order' && order.draft && <OrderBar state={order} />}>
       <BackButton to="/more" />
       <Txt size="title">{t('Role_Title')}</Txt>
       <Txt tone="muted">{t('Role_Lead')}</Txt>
@@ -61,6 +68,8 @@ export default function Roles() {
               <People page={page} />
             ) : tab === 'advice' ? (
               <Advice page={page} />
+            ) : tab === 'order' ? (
+              <Order page={page} state={order} />
             ) : (
               <All page={page} />
             )}

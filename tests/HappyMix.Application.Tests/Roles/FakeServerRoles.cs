@@ -1,4 +1,5 @@
 using HappyMix.Application.Abstractions.Roles;
+using HappyMix.Application.Roles;
 using static HappyMix.Application.Tests.Api.ApiFixture;
 
 namespace HappyMix.Application.Tests.Roles;
@@ -21,10 +22,11 @@ internal sealed class FakeServerRoles : IServerRoles
     public Dictionary<ulong, HashSet<ulong>> Has { get; } = new() { [BotUser] = [BotRole], [Member] = [Captain], [Admin] = [Head], [Owner] = [], [Organizer] = [Moderator, SameName] };
     public HashSet<ulong> Refuses { get; } = [];
     public bool Complete { get; set; } = true;
+    public ulong OwnerId { get; set; } = Owner;
 
     public static GuildRole Role(ulong id, string name, int position, ulong rights) => new(id, name, null, position, rights, false, false, RoleOrigin.Server, 0, LongAgo);
 
-    public RoleCensus Census() => new(Server, Owner, BotUser, Roles.Values.OrderByDescending(role => role.Position).ToArray(),
+    public RoleCensus Census() => new(Server, OwnerId, BotUser, Roles.Values.OrderByDescending(role => role.Position).ThenBy(role => role.Id).ToArray(),
         Has.Select(pair => new RoleHolder(pair.Key, "User " + pair.Key, pair.Key == BotUser, pair.Value.ToArray())).ToArray(), Complete);
 
     public Task<RoleCensus?> ReadAsync(ulong guildId, bool fresh = false, CancellationToken cancellationToken = default) => Task.FromResult<RoleCensus?>(Census());
@@ -52,6 +54,23 @@ internal sealed class FakeServerRoles : IServerRoles
         Roles[roleId] = Roles[roleId] with { Position = Roles[upperId].Position - 1 };
         return Task.CompletedTask;
     }
+
+    /// <summary>Changes the roles between HappyMix's check and Discord's answer.</summary>
+    public Action? Meanwhile { get; set; }
+
+    public Task<IReadOnlyList<ulong>?> ReorderAsync(ulong guildId, ulong adminId, IReadOnlyList<ulong> before, IReadOnlyList<ulong> order, CancellationToken cancellationToken = default)
+    {
+        Meanwhile?.Invoke();
+        if (!Order().SequenceEqual(before))
+            return Task.FromResult<IReadOnlyList<ulong>?>(null);
+        int top = Roles[BotRole].Position;
+        var movable = Roles.Values.Where(role => role.Id != Server && role.Position < top).ToDictionary(role => role.Id, role => role.Position);
+        foreach (var (id, place) in RoleOrder.Places(movable, order.Skip(order.Count - movable.Count).ToArray(), top)!)
+            Roles[id] = Roles[id] with { Position = place };
+        return Task.FromResult<IReadOnlyList<ulong>?>(Order());
+    }
+
+    public ulong[] Order() => [.. Census().Roles.Where(role => role.Id != Server).Select(role => role.Id)];
 
     public Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default)
     {

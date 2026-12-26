@@ -124,6 +124,7 @@ describe('where a notification leads', () => {
     ['/settings/100/soundpad', '/sounds'],
     ['/app/servers/100/settings/members/7', { pathname: '/member-record', params: { id: '7' } }],
     ['/newcomers/100', '/membership'],
+    ['/app/servers/100/roles/order', { pathname: '/roles', params: { tab: 'order' } }],
     ['/app/servers/100/roles/advice', { pathname: '/roles', params: { tab: 'advice' } }],
     ['/app/servers/100/roles/people?member=7', { pathname: '/role-person', params: { id: '7' } }],
     [

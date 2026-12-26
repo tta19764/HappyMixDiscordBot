@@ -3700,6 +3700,20 @@
   <data name="App_Role_Block_app" xml:space="preserve"><value>An app or Discord itself manages this role</value></data>
   <data name="App_Role_Block_aboveBot" xml:space="preserve"><value>Above HappyMix’s role, so only Discord can change it</value></data>
   <data name="App_Role_Block_aboveYou" xml:space="preserve"><value>Not below your highest role, so you can’t change it</value></data>
+  <data name="App_Role_Tab_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Role_Order_Lead" xml:space="preserve"><value>How roles stand on the server: this decides the groups in the member list and the color of names. Drag a role or use its arrows, then save. Nobody’s rights change.</value></data>
+  <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Roles above HappyMix’s own can’t be moved here. To move them, put HappyMix’s role higher in Discord: Server Settings → Roles.</value></data>
+  <data name="App_Role_Order_Group" xml:space="preserve"><value>Own group</value></data>
+  <data name="App_Role_Order_Groups" xml:space="preserve"><value>Own groups</value></data>
+  <data name="App_Role_Order_Clash" xml:space="preserve"><value>This order can’t be saved: somebody would get or lose power over other people or roles. These roles can’t change places:</value></data>
+  <data name="App_Role_Order_Under" xml:space="preserve"><value>This order can’t be saved: Discord didn’t give the whole member list, so only roles below “{0}” can be moved safely.</value></data>
+  <data name="App_Role_Order_Stale" xml:space="preserve"><value>The roles changed in Discord meanwhile. Discard your changes and start again.</value></data>
+  <data name="App_Role_Order_Saved" xml:space="preserve"><value>The order is saved in Discord.</value></data>
+  <data name="App_Role_Order_LeaveBody" xml:space="preserve"><value>The new order of roles will be lost.</value></data>
+  <data name="App_Role_Lock_noRight" xml:space="preserve"><value>HappyMix has no permission to manage roles</value></data>
+  <data name="App_Role_Lock_botRole" xml:space="preserve"><value>HappyMix’s own role</value></data>
+  <data name="App_Role_Lock_aboveBot" xml:space="preserve"><value>Above HappyMix’s role</value></data>
+  <data name="App_Role_Lock_aboveYou" xml:space="preserve"><value>Not below your highest role</value></data>
   <data name="App_Role_Kind_everyone" xml:space="preserve"><value>Everyone</value></data>
   <data name="App_Role_Kind_app" xml:space="preserve"><value>App</value></data>
   <data name="App_Role_Kind_booster" xml:space="preserve"><value>Boosters</value></data>

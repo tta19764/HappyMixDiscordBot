@@ -42,7 +42,7 @@ public sealed class PreviewWorld
     ];
 
     public const ulong HelperRole = 900_000_000_000_001_020, ChatHelperRole = 900_000_000_000_001_021, LineRole = 900_000_000_000_001_022,
-        AlertsRole = 900_000_000_000_001_023, OldRole = 900_000_000_000_001_024;
+        AlertsRole = 900_000_000_000_001_023, OldRole = 900_000_000_000_001_024, FounderRole = 900_000_000_000_001_025;
 
     /// <summary>The roles of the sample game news.</summary>
     public static readonly (ulong Id, string Name)[] NewsRoles =
@@ -53,7 +53,7 @@ public sealed class PreviewWorld
     /// <summary>Who has which role from the start, by the last three digits of their id.</summary>
     private static readonly Dictionary<ulong, ulong[]> GivenRoles = new()
     {
-        [101] = [LineRole, AlertsRole, NewsRoles[1].Id], [102] = [ModeratorRole, ExtraRoles[3].Id, AlertsRole, NewsRoles[2].Id], [103] = [ExtraRoles[2].Id, AlertsRole],
+        [101] = [FounderRole, LineRole, AlertsRole, NewsRoles[1].Id], [102] = [ModeratorRole, ExtraRoles[3].Id, AlertsRole, NewsRoles[2].Id], [103] = [ExtraRoles[2].Id, AlertsRole],
         [104] = [HelperRole, NewsRoles[0].Id], [105] = [ExtraRoles[3].Id], [106] = [ChatHelperRole, LineRole], [107] = [ExtraRoles[3].Id, LineRole]
     };
 
@@ -107,22 +107,24 @@ public sealed class PreviewWorld
 
     private static List<JsonObject> SampleRoles()
     {
-        static JsonObject Role(ulong id, string name, uint color, int position, string permissions, bool managed = false) => new()
+        static JsonObject Role(ulong id, string name, uint color, int position, string permissions, bool managed = false, bool hoist = false) => new()
         {
             ["id"] = Id(id), ["name"] = name, ["color"] = color, ["colors"] = new JsonObject { ["primary_color"] = color }, ["position"] = position,
-            ["permissions"] = permissions, ["hoist"] = false, ["managed"] = managed, ["mentionable"] = true, ["flags"] = 0
+            ["permissions"] = permissions, ["hoist"] = hoist, ["managed"] = managed, ["mentionable"] = true, ["flags"] = 0
         };
         return
         [
             Role(EveryoneRole, "@everyone", 0, 0, "1071698660929"),
+            // Above HappyMix's own role, so it can't be changed or moved.
+            Role(FounderRole, "Founder", 0xF1C40F, 21, "0", hoist: true),
             Role(BotRole, "HappyMix", 0x9B59B6, 20, "8", managed: true),
-            Role(AdminRole, "Admin", 0xE74C3C, 10, "8"),
-            Role(ModeratorRole, "Moderator", 0x3498DB, 9, "1116855083142"),
+            Role(AdminRole, "Admin", 0xE74C3C, 10, "8", hoist: true),
+            Role(ModeratorRole, "Moderator", 0x3498DB, 9, "1116855083142", hoist: true),
             // For the advice on the roles page: rights that repeat a role, a line, an alert role and one nobody has.
             Role(HelperRole, "Helper", 0x1ABC9C, 8, "1099524218880"),
             Role(ChatHelperRole, "Chat helper", 0, 7, "1099524218880"),
             Role(LineRole, "─── Fun ───", 0, 6, "0"),
-            .. ExtraRoles.Select((role, index) => Role(role.Id, role.Name, role.Color, 2 + index, "0")),
+            .. ExtraRoles.Select((role, index) => Role(role.Id, role.Name, role.Color, 2 + index, "0", hoist: index > 1)),
             Role(AlertsRole, "CS2 pings", 0, 1, "0"),
             Role(OldRole, "Summer cup 2025", 0xE67E22, 1, "0"),
             .. NewsRoles.Select(role => Role(role.Id, role.Name, 0, 1, "0"))
