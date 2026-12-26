@@ -1647,6 +1647,8 @@
   <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Публикует, какие герои сейчас сильны, там, где сервер об этом просил.</value></data>
   <data name="App_Job_publish_game_news" xml:space="preserve"><value>Новости игр</value></data>
   <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Ищет новости об играх, за которыми следят, и публикует их.</value></data>
+  <data name="App_Job_read_battlegrounds" xml:space="preserve"><value>Карты «Полей сражений» Hearthstone</value></data>
+  <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Ищет новую версию игры и читает её карты.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Новые серии</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Проверяет сериалы и фильмы из списков и сообщает, когда что-то вышло.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Ссылки на клипы</value></data>
@@ -2573,6 +2575,7 @@
   <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма и матчи всех, кто делится статистикой.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ранги, матчи и чемпионы, за которых играют чаще всего.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Узнайте, что это за призрак и где от него спрятаться.</value></data>
+  <data name="App_Gf_BgLead" xml:space="preserve"><value>Все карты, которые сейчас можно встретить, и что изменили патчи.</value></data>
   <data name="App_Gf_ServerStats" xml:space="preserve"><value>Статистика сервера</value></data>
   <data name="App_Gf_Mastery" xml:space="preserve"><value>Мастерство чемпионов</value></data>
   <data name="App_Gf_Off" xml:space="preserve"><value>У бота ещё нет доступа к статистике этой игры. Владелец бота может добавить ключ.</value></data>
@@ -2666,6 +2669,146 @@
   <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Сборки игроков с высоким MMR и профессионалов на Dota2ProTracker</value></data>
   <data name="App_Meta_PostByRole" xml:space="preserve"><value>В публикации будут позиции 1–5 с этими параметрами.</value></data>
   <data name="App_Meta_PostByLane" xml:space="preserve"><value>Публикация показывает лёгкую, центральную и сложную линии из OpenDota.</value></data>
+  <data name="App_Hs_Cards" xml:space="preserve"><value>Карты</value></data>
+  <data name="App_Hs_Patches" xml:space="preserve"><value>Изменения патчей</value></data>
+  <data name="App_Hs_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Hs_Kind" xml:space="preserve"><value>Вид карты</value></data>
+  <data name="App_Hs_Kind_minion" xml:space="preserve"><value>Существа</value></data>
+  <data name="App_Hs_Kind_spell" xml:space="preserve"><value>Заклинания таверны</value></data>
+  <data name="App_Hs_Kind_hero" xml:space="preserve"><value>Герои</value></data>
+  <data name="App_Hs_Kind_timewarped" xml:space="preserve"><value>Хрономалия</value></data>
+  <data name="App_Hs_Kind_trinket" xml:space="preserve"><value>Аксессуары</value></data>
+  <data name="App_Hs_One_minion" xml:space="preserve"><value>Существо</value></data>
+  <data name="App_Hs_One_spell" xml:space="preserve"><value>Заклинание таверны</value></data>
+  <data name="App_Hs_One_hero" xml:space="preserve"><value>Герой</value></data>
+  <data name="App_Hs_One_timewarped" xml:space="preserve"><value>Хрономалия</value></data>
+  <data name="App_Hs_One_trinket" xml:space="preserve"><value>Аксессуар</value></data>
+  <data name="App_Hs_Type_aberration" xml:space="preserve"><value>Аберрации</value></data>
+  <data name="App_Hs_Type_beast" xml:space="preserve"><value>Звери</value></data>
+  <data name="App_Hs_Type_demon" xml:space="preserve"><value>Демоны</value></data>
+  <data name="App_Hs_Type_dragon" xml:space="preserve"><value>Драконы</value></data>
+  <data name="App_Hs_Type_elemental" xml:space="preserve"><value>Элементали</value></data>
+  <data name="App_Hs_Type_mech" xml:space="preserve"><value>Механизмы</value></data>
+  <data name="App_Hs_Type_murloc" xml:space="preserve"><value>Мурлоки</value></data>
+  <data name="App_Hs_Type_naga" xml:space="preserve"><value>Наги</value></data>
+  <data name="App_Hs_Type_pirate" xml:space="preserve"><value>Пираты</value></data>
+  <data name="App_Hs_Type_quilboar" xml:space="preserve"><value>Свинобразы</value></data>
+  <data name="App_Hs_Type_undead" xml:space="preserve"><value>Нежить</value></data>
+  <data name="App_Hs_Type_all" xml:space="preserve"><value>Все типы</value></data>
+  <data name="App_Hs_Word_battlecry" xml:space="preserve"><value>Боевой клич</value></data>
+  <data name="App_Hs_Word_battlecry_Hint" xml:space="preserve"><value>Бонусный эффект при разыгрывании из руки.</value></data>
+  <data name="App_Hs_Word_deathrattle" xml:space="preserve"><value>Предсмертный хрип</value></data>
+  <data name="App_Hs_Word_deathrattle_Hint" xml:space="preserve"><value>Срабатывает в момент гибели.</value></data>
+  <data name="App_Hs_Word_rally" xml:space="preserve"><value>Боевой раж</value></data>
+  <data name="App_Hs_Word_rally_Hint" xml:space="preserve"><value>Совершает действие, когда атакует.</value></data>
+  <data name="App_Hs_Word_endOfTurn" xml:space="preserve"><value>Конец хода</value></data>
+  <data name="App_Hs_Word_endOfTurn_Hint" xml:space="preserve"><value>Срабатывает, когда заканчивается ваш ход в таверне.</value></data>
+  <data name="App_Hs_Word_startOfCombat" xml:space="preserve"><value>Начало боя</value></data>
+  <data name="App_Hs_Word_startOfCombat_Hint" xml:space="preserve"><value>Бонусный эффект в начале фазы боя.</value></data>
+  <data name="App_Hs_Word_avenge" xml:space="preserve"><value>Месть</value></data>
+  <data name="App_Hs_Word_avenge_Hint" xml:space="preserve"><value>Срабатывает, когда в бою погибает определённое число ваших существ.</value></data>
+  <data name="App_Hs_Word_mission" xml:space="preserve"><value>Цель</value></data>
+  <data name="App_Hs_Word_mission_Hint" xml:space="preserve"><value>Выполните, чтобы получить разовую награду.</value></data>
+  <data name="App_Hs_Word_activate" xml:space="preserve"><value>Активация</value></data>
+  <data name="App_Hs_Word_activate_Hint" xml:space="preserve"><value>Один раз за ход щёлкните, чтобы потратить золото и активировать эффект.</value></data>
+  <data name="App_Hs_Word_discover" xml:space="preserve"><value>Раскопка</value></data>
+  <data name="App_Hs_Word_discover_Hint" xml:space="preserve"><value>Выберите одну из трёх карт и положите в руку.</value></data>
+  <data name="App_Hs_Word_chooseOne" xml:space="preserve"><value>Выберите эффект</value></data>
+  <data name="App_Hs_Word_chooseOne_Hint" xml:space="preserve"><value>Вы выбираете один из эффектов.</value></data>
+  <data name="App_Hs_Word_spellcraft" xml:space="preserve"><value>Чародейство</value></data>
+  <data name="App_Hs_Word_spellcraft_Hint" xml:space="preserve"><value>Каждый ход даёт вам временное заклинание.</value></data>
+  <data name="App_Hs_Word_magnetic" xml:space="preserve"><value>Магнетизм</value></data>
+  <data name="App_Hs_Word_magnetic_Hint" xml:space="preserve"><value>Разыграйте слева от механизма, чтобы соединить их в одно существо.</value></data>
+  <data name="App_Hs_Word_bloodGem" xml:space="preserve"><value>Кровавый самоцвет</value></data>
+  <data name="App_Hs_Word_bloodGem_Hint" xml:space="preserve"><value>Заклинание, усиливающее существо.</value></data>
+  <data name="App_Hs_Word_refresh" xml:space="preserve"><value>Обновление</value></data>
+  <data name="App_Hs_Word_refresh_Hint" xml:space="preserve"><value>Заменяет карты в таверне новыми.</value></data>
+  <data name="App_Hs_Word_pass" xml:space="preserve"><value>Передача</value></data>
+  <data name="App_Hs_Word_pass_Hint" xml:space="preserve"><value>Отправляет карту в руку союзника.</value></data>
+  <data name="App_Hs_Word_divineShield" xml:space="preserve"><value>Божественный щит</value></data>
+  <data name="App_Hs_Word_divineShield_Hint" xml:space="preserve"><value>Первый полученный урон нейтрализуется.</value></data>
+  <data name="App_Hs_Word_taunt" xml:space="preserve"><value>Провокация</value></data>
+  <data name="App_Hs_Word_taunt_Hint" xml:space="preserve"><value>Противники вынуждены атаковать это существо.</value></data>
+  <data name="App_Hs_Word_reborn" xml:space="preserve"><value>Перерождение</value></data>
+  <data name="App_Hs_Word_reborn_Hint" xml:space="preserve"><value>После первой смерти воскресает с 1 ед. здоровья.</value></data>
+  <data name="App_Hs_Word_windfury" xml:space="preserve"><value>Неистовство ветра</value></data>
+  <data name="App_Hs_Word_windfury_Hint" xml:space="preserve"><value>Атакует дважды за ход.</value></data>
+  <data name="App_Hs_Word_venomous" xml:space="preserve"><value>Токсичность</value></data>
+  <data name="App_Hs_Word_venomous_Hint" xml:space="preserve"><value>Уничтожает первое существо в каждом бою, которому наносит урон.</value></data>
+  <data name="App_Hs_Word_resilient" xml:space="preserve"><value>Стойкость</value></data>
+  <data name="App_Hs_Word_resilient_Hint" xml:space="preserve"><value>Получаемый урон от атак уменьшается вдвое.</value></data>
+  <data name="App_Hs_Word_stealth" xml:space="preserve"><value>Маскировка</value></data>
+  <data name="App_Hs_Word_stealth_Hint" xml:space="preserve"><value>Его нельзя атаковать, пока оно не атакует само.</value></data>
+  <data name="App_Hs_Tier" xml:space="preserve"><value>Уровень таверны</value></data>
+  <data name="App_Hs_TierN" xml:space="preserve"><value>Уровень таверны {0}</value></data>
+  <data name="App_Hs_Attack" xml:space="preserve"><value>Атака</value></data>
+  <data name="App_Hs_Health" xml:space="preserve"><value>Здоровье</value></data>
+  <data name="App_Hs_Armor" xml:space="preserve"><value>Броня</value></data>
+  <data name="App_Hs_Cost" xml:space="preserve"><value>Цена в золоте</value></data>
+  <data name="App_Hs_Chronum" xml:space="preserve"><value>Цена в хронуме</value></data>
+  <data name="App_Hs_Types" xml:space="preserve"><value>Типы существ</value></data>
+  <data name="App_Hs_Keywords" xml:space="preserve"><value>Ключевые слова</value></data>
+  <data name="App_Hs_Power" xml:space="preserve"><value>Сила героя</value></data>
+  <data name="App_Hs_Minor" xml:space="preserve"><value>Малая хрономалия, ход 6</value></data>
+  <data name="App_Hs_Major" xml:space="preserve"><value>Большая хрономалия, ход 9</value></data>
+  <data name="App_Hs_Lesser" xml:space="preserve"><value>Малый аксессуар</value></data>
+  <data name="App_Hs_Greater" xml:space="preserve"><value>Большой аксессуар</value></data>
+  <data name="App_Hs_Search" xml:space="preserve"><value>Название или текст на любом языке</value></data>
+  <data name="App_Hs_Filters" xml:space="preserve"><value>Больше фильтров</value></data>
+  <data name="App_Hs_FiltersHint" xml:space="preserve"><value>Карта должна подходить под все.</value></data>
+  <data name="App_Hs_Lobby" xml:space="preserve"><value>Моё лобби</value></data>
+  <data name="App_Hs_LobbyHint" xml:space="preserve"><value>Выберите типы своей игры: карты без типа тоже останутся.</value></data>
+  <data name="App_Hs_From" xml:space="preserve"><value>От</value></data>
+  <data name="App_Hs_To" xml:space="preserve"><value>До</value></data>
+  <data name="App_Hs_RangeFrom" xml:space="preserve"><value>{0}, от</value></data>
+  <data name="App_Hs_RangeTo" xml:space="preserve"><value>{0}, до</value></data>
+  <data name="App_Hs_Duos" xml:space="preserve"><value>Дуэты</value></data>
+  <data name="App_Hs_DuosOnly" xml:space="preserve"><value>Только дуэты</value></data>
+  <data name="App_Hs_Duos_any" xml:space="preserve"><value>Все карты</value></data>
+  <data name="App_Hs_Duos_no" xml:space="preserve"><value>Без дуэтов</value></data>
+  <data name="App_Hs_Clear" xml:space="preserve"><value>Очистить всё</value></data>
+  <data name="App_Hs_Remove" xml:space="preserve"><value>Убрать: {0}</value></data>
+  <data name="App_Hs_Sort" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Hs_Sort_tier" xml:space="preserve"><value>По уровню</value></data>
+  <data name="App_Hs_Sort_name" xml:space="preserve"><value>По названию</value></data>
+  <data name="App_Hs_View" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Hs_View_cards" xml:space="preserve"><value>Картинки</value></data>
+  <data name="App_Hs_View_list" xml:space="preserve"><value>Список</value></data>
+  <data name="App_Hs_Show_one" xml:space="preserve"><value>Показать {0} карту</value></data>
+  <data name="App_Hs_Show_few" xml:space="preserve"><value>Показать {0} карты</value></data>
+  <data name="App_Hs_Show_many" xml:space="preserve"><value>Показать {0} карт</value></data>
+  <data name="App_Hs_Show_other" xml:space="preserve"><value>Показать {0} карты</value></data>
+  <data name="App_Hs_Found_one" xml:space="preserve"><value>{0} карта</value></data>
+  <data name="App_Hs_Found_few" xml:space="preserve"><value>{0} карты</value></data>
+  <data name="App_Hs_Found_many" xml:space="preserve"><value>{0} карт</value></data>
+  <data name="App_Hs_Found_other" xml:space="preserve"><value>{0} карты</value></data>
+  <data name="App_Hs_None" xml:space="preserve"><value>Ни одна карта не подходит</value></data>
+  <data name="App_Hs_NoneBody" xml:space="preserve"><value>Попробуйте меньше фильтров или другое слово.</value></data>
+  <data name="App_Hs_NoneElsewhere" xml:space="preserve"><value>Но есть карты другого вида.</value></data>
+  <data name="App_Hs_GoesWith" xml:space="preserve"><value>Хорошо сочетается с</value></data>
+  <data name="App_Hs_GoesWithHint" xml:space="preserve"><value>Найдено по типам и ключевым словам в текстах, а не по результатам игр.</value></data>
+  <data name="App_Hs_Reading" xml:space="preserve"><value>Карты загружаются</value></data>
+  <data name="App_Hs_ReadingBody" xml:space="preserve"><value>В первый раз это занимает минуту-две. Страница покажет их сама.</value></data>
+  <data name="App_Hs_Old" xml:space="preserve"><value>Источник карт сейчас не отвечает, поэтому они могут быть устаревшими.</value></data>
+  <data name="App_Hs_From_Build" xml:space="preserve"><value>Карты версии игры от {0}.</value></data>
+  <data name="App_Hs_Failed" xml:space="preserve"><value>Источник карт не отвечает</value></data>
+  <data name="App_Hs_FailedBody" xml:space="preserve"><value>Карты появятся здесь сами, как только он ответит.</value></data>
+  <data name="App_Hs_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Hs_Active" xml:space="preserve"><value>Выбранные фильтры</value></data>
+  <data name="App_Hs_Checked" xml:space="preserve"><value>Проверено {0}.</value></data>
+  <data name="App_Hs_Late" xml:space="preserve"><value>Изменения, которые Blizzard вносит без новой версии игры, появляются здесь позже. Среди карт хрономалии могут быть несколько таких, которые уже не предлагают.</value></data>
+  <data name="App_Hs_Credit" xml:space="preserve"><value>Карты, тексты и изображения © Blizzard Entertainment, через HearthstoneJSON. HappyMix не связан с Blizzard.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>В Hearthstone нет украинского, поэтому названия и тексты карт на английском. Украинские названия типов и ключевых слов наши, а не официальные.</value></data>
+  <data name="App_Hs_Patch" xml:space="preserve"><value>Патч</value></data>
+  <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Патч от {0}</value></data>
+  <data name="App_Hs_Build" xml:space="preserve"><value>Версия игры {0}</value></data>
+  <data name="App_Hs_Changed" xml:space="preserve"><value>Изменённые</value></data>
+  <data name="App_Hs_Added" xml:space="preserve"><value>Добавленные</value></data>
+  <data name="App_Hs_Removed" xml:space="preserve"><value>Убранные</value></data>
+  <data name="App_Hs_Before" xml:space="preserve"><value>Было</value></data>
+  <data name="App_Hs_After" xml:space="preserve"><value>Стало</value></data>
+  <data name="App_Hs_NoPatches" xml:space="preserve"><value>Изменений пока нет</value></data>
+  <data name="App_Hs_NoPatchesBody" xml:space="preserve"><value>Здесь будет следующий патч, который изменит карты.</value></data>
   <data name="App_Ph_Finder" xml:space="preserve"><value>Найти призрака</value></data>
   <data name="App_Ph_Ghosts" xml:space="preserve"><value>Призраки</value></data>
   <data name="App_Ph_Maps" xml:space="preserve"><value>Карты</value></data>

@@ -51,6 +51,8 @@ public static class PreviewMode
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewOpenDota())));
         // STRATZ: win and pick rates of heroes, for the Dota 2 meta.
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IHeroMetaSource, PreviewHeroMeta>();
+        // Hearthstone Battlegrounds: a few dozen cards and two patches.
+        services.AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsSource, PreviewBattlegrounds>();
         // The cover of League of Legends, for groups that play it.
         if (services.LastOrDefault(service => service.ServiceType == typeof(IMediaCatalog)) is { ImplementationType: { } catalog })
             services.AddSingleton<IMediaCatalog>(provider => new PreviewMedia((IMediaCatalog)ActivatorUtilities.CreateInstance(provider, catalog)));

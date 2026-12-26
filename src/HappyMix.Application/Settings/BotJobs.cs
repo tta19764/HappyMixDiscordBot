@@ -32,6 +32,7 @@ public static class BotJobs
         new("post-esports-weeks", 60, 30, 180),
         new("post-dota-meta", 60, 30, 180),
         new("publish-game-news", 10, 10, 180),
+        new("read-battlegrounds", 60, 30, 360),
         new("watch-releases", 30, 30, 360),
         new("check-clips", 60, 30, 360),
         new("voice-habits", 360, 60, 1440),

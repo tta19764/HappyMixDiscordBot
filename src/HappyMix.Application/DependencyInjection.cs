@@ -27,6 +27,7 @@ public static class DependencyInjection
         });
         services.AddSingleton<GroupRoles>();
         services.AddSingleton<Roles.RoleBooks>();
+        services.AddSingleton<Hearthstone.BattlegroundsBook>();
         // The bot registers the deployment's own values before this.
         services.TryAddSingleton(HappyMix.Application.Abstractions.Esports.EsportsSetup.BuiltIn);
         services.TryAddSingleton<HappyMix.Application.Abstractions.Guilds.IServerRulesStore, HappyMix.Application.Abstractions.Guilds.DefaultServerRules>();

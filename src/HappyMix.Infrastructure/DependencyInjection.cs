@@ -127,6 +127,13 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("STRATZ_API");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IGameFeatureStore, SqliteGameFeatureStore>();
+        services.AddHttpClient(HappyMix.Infrastructure.Hearthstone.HearthstoneJson.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromMinutes(2);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("discord-bot/1.0");
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All });
+        services.AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsSource, HappyMix.Infrastructure.Hearthstone.HearthstoneJson>();
+        services.AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsPictures, HappyMix.Infrastructure.Hearthstone.BattlegroundsPictures>();
         services.AddSingleton<HappyMix.Application.Abstractions.Players.IRiotAccountStore, SqliteRiotAccountStore>();
         services.AddHttpClient(HappyMix.Infrastructure.Stats.RiotDirectory.HttpClientName, client =>
         {

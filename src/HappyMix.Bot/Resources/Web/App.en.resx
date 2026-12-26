@@ -1647,6 +1647,8 @@
   <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Posts which heroes do well now, where a server asked for it.</value></data>
   <data name="App_Job_publish_game_news" xml:space="preserve"><value>Game news</value></data>
   <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Looks for news about followed games and posts it.</value></data>
+  <data name="App_Job_read_battlegrounds" xml:space="preserve"><value>Hearthstone Battlegrounds cards</value></data>
+  <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Looks for a new version of the game and reads its cards.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>
@@ -2573,6 +2575,7 @@
   <data name="App_Gf_CsLead" xml:space="preserve"><value>Ranks, form and matches of everyone who shares their stats.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ranks, matches and the champions members play the most.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Find out which ghost it is, and where to hide from it.</value></data>
+  <data name="App_Gf_BgLead" xml:space="preserve"><value>Every card you can meet right now, and what patches changed.</value></data>
   <data name="App_Gf_ServerStats" xml:space="preserve"><value>Server stats</value></data>
   <data name="App_Gf_Mastery" xml:space="preserve"><value>Champion mastery</value></data>
   <data name="App_Gf_Off" xml:space="preserve"><value>The bot has no access to this game's stats yet. The bot's owner can add a key.</value></data>
@@ -2666,6 +2669,146 @@
   <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Builds of high-MMR and pro players on Dota2ProTracker</value></data>
   <data name="App_Meta_PostByRole" xml:space="preserve"><value>The post lists positions 1–5 with these choices.</value></data>
   <data name="App_Meta_PostByLane" xml:space="preserve"><value>Posts list the safe, mid and off lanes from OpenDota.</value></data>
+  <data name="App_Hs_Cards" xml:space="preserve"><value>Cards</value></data>
+  <data name="App_Hs_Patches" xml:space="preserve"><value>Patch changes</value></data>
+  <data name="App_Hs_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Hs_Kind" xml:space="preserve"><value>Kind of card</value></data>
+  <data name="App_Hs_Kind_minion" xml:space="preserve"><value>Minions</value></data>
+  <data name="App_Hs_Kind_spell" xml:space="preserve"><value>Tavern spells</value></data>
+  <data name="App_Hs_Kind_hero" xml:space="preserve"><value>Heroes</value></data>
+  <data name="App_Hs_Kind_timewarped" xml:space="preserve"><value>Timewarp</value></data>
+  <data name="App_Hs_Kind_trinket" xml:space="preserve"><value>Trinkets</value></data>
+  <data name="App_Hs_One_minion" xml:space="preserve"><value>Minion</value></data>
+  <data name="App_Hs_One_spell" xml:space="preserve"><value>Tavern spell</value></data>
+  <data name="App_Hs_One_hero" xml:space="preserve"><value>Hero</value></data>
+  <data name="App_Hs_One_timewarped" xml:space="preserve"><value>Timewarp</value></data>
+  <data name="App_Hs_One_trinket" xml:space="preserve"><value>Trinket</value></data>
+  <data name="App_Hs_Type_aberration" xml:space="preserve"><value>Aberrations</value></data>
+  <data name="App_Hs_Type_beast" xml:space="preserve"><value>Beasts</value></data>
+  <data name="App_Hs_Type_demon" xml:space="preserve"><value>Demons</value></data>
+  <data name="App_Hs_Type_dragon" xml:space="preserve"><value>Dragons</value></data>
+  <data name="App_Hs_Type_elemental" xml:space="preserve"><value>Elementals</value></data>
+  <data name="App_Hs_Type_mech" xml:space="preserve"><value>Mechs</value></data>
+  <data name="App_Hs_Type_murloc" xml:space="preserve"><value>Murlocs</value></data>
+  <data name="App_Hs_Type_naga" xml:space="preserve"><value>Naga</value></data>
+  <data name="App_Hs_Type_pirate" xml:space="preserve"><value>Pirates</value></data>
+  <data name="App_Hs_Type_quilboar" xml:space="preserve"><value>Quilboar</value></data>
+  <data name="App_Hs_Type_undead" xml:space="preserve"><value>Undead</value></data>
+  <data name="App_Hs_Type_all" xml:space="preserve"><value>All types</value></data>
+  <data name="App_Hs_Word_battlecry" xml:space="preserve"><value>Battlecry</value></data>
+  <data name="App_Hs_Word_battlecry_Hint" xml:space="preserve"><value>Does something when you play it from your hand.</value></data>
+  <data name="App_Hs_Word_deathrattle" xml:space="preserve"><value>Deathrattle</value></data>
+  <data name="App_Hs_Word_deathrattle_Hint" xml:space="preserve"><value>Does something when it dies.</value></data>
+  <data name="App_Hs_Word_rally" xml:space="preserve"><value>Rally</value></data>
+  <data name="App_Hs_Word_rally_Hint" xml:space="preserve"><value>Does something whenever it attacks.</value></data>
+  <data name="App_Hs_Word_endOfTurn" xml:space="preserve"><value>End of turn</value></data>
+  <data name="App_Hs_Word_endOfTurn_Hint" xml:space="preserve"><value>Does something when your turn in the tavern ends.</value></data>
+  <data name="App_Hs_Word_startOfCombat" xml:space="preserve"><value>Start of Combat</value></data>
+  <data name="App_Hs_Word_startOfCombat_Hint" xml:space="preserve"><value>Does something at the start of the combat phase.</value></data>
+  <data name="App_Hs_Word_avenge" xml:space="preserve"><value>Avenge</value></data>
+  <data name="App_Hs_Word_avenge_Hint" xml:space="preserve"><value>Does something after a number of your minions die in combat.</value></data>
+  <data name="App_Hs_Word_mission" xml:space="preserve"><value>Mission</value></data>
+  <data name="App_Hs_Word_mission_Hint" xml:space="preserve"><value>Complete for a one-time reward.</value></data>
+  <data name="App_Hs_Word_activate" xml:space="preserve"><value>Activate</value></data>
+  <data name="App_Hs_Word_activate_Hint" xml:space="preserve"><value>Once per turn, click to spend gold for an effect.</value></data>
+  <data name="App_Hs_Word_discover" xml:space="preserve"><value>Discover</value></data>
+  <data name="App_Hs_Word_discover_Hint" xml:space="preserve"><value>Choose one of three cards to add to your hand.</value></data>
+  <data name="App_Hs_Word_chooseOne" xml:space="preserve"><value>Choose One</value></data>
+  <data name="App_Hs_Word_chooseOne_Hint" xml:space="preserve"><value>You pick one of the effects.</value></data>
+  <data name="App_Hs_Word_spellcraft" xml:space="preserve"><value>Spellcraft</value></data>
+  <data name="App_Hs_Word_spellcraft_Hint" xml:space="preserve"><value>Gives you a temporary spell every turn.</value></data>
+  <data name="App_Hs_Word_magnetic" xml:space="preserve"><value>Magnetic</value></data>
+  <data name="App_Hs_Word_magnetic_Hint" xml:space="preserve"><value>Play it to the left of a Mech to join them into one minion.</value></data>
+  <data name="App_Hs_Word_bloodGem" xml:space="preserve"><value>Blood Gem</value></data>
+  <data name="App_Hs_Word_bloodGem_Hint" xml:space="preserve"><value>A spell that makes a minion stronger.</value></data>
+  <data name="App_Hs_Word_refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="App_Hs_Word_refresh_Hint" xml:space="preserve"><value>Replaces the tavern with new cards.</value></data>
+  <data name="App_Hs_Word_pass" xml:space="preserve"><value>Pass</value></data>
+  <data name="App_Hs_Word_pass_Hint" xml:space="preserve"><value>Sends a card to your teammate’s hand.</value></data>
+  <data name="App_Hs_Word_divineShield" xml:space="preserve"><value>Divine Shield</value></data>
+  <data name="App_Hs_Word_divineShield_Hint" xml:space="preserve"><value>The first damage it takes is ignored.</value></data>
+  <data name="App_Hs_Word_taunt" xml:space="preserve"><value>Taunt</value></data>
+  <data name="App_Hs_Word_taunt_Hint" xml:space="preserve"><value>Enemies must attack this minion.</value></data>
+  <data name="App_Hs_Word_reborn" xml:space="preserve"><value>Reborn</value></data>
+  <data name="App_Hs_Word_reborn_Hint" xml:space="preserve"><value>Comes back with 1 health the first time it dies.</value></data>
+  <data name="App_Hs_Word_windfury" xml:space="preserve"><value>Windfury</value></data>
+  <data name="App_Hs_Word_windfury_Hint" xml:space="preserve"><value>Attacks twice each turn.</value></data>
+  <data name="App_Hs_Word_venomous" xml:space="preserve"><value>Venomous</value></data>
+  <data name="App_Hs_Word_venomous_Hint" xml:space="preserve"><value>Destroys the first minion it damages in each combat.</value></data>
+  <data name="App_Hs_Word_resilient" xml:space="preserve"><value>Resilient</value></data>
+  <data name="App_Hs_Word_resilient_Hint" xml:space="preserve"><value>Takes half damage when attacked.</value></data>
+  <data name="App_Hs_Word_stealth" xml:space="preserve"><value>Stealth</value></data>
+  <data name="App_Hs_Word_stealth_Hint" xml:space="preserve"><value>Can’t be attacked until it attacks.</value></data>
+  <data name="App_Hs_Tier" xml:space="preserve"><value>Tavern tier</value></data>
+  <data name="App_Hs_TierN" xml:space="preserve"><value>Tavern tier {0}</value></data>
+  <data name="App_Hs_Attack" xml:space="preserve"><value>Attack</value></data>
+  <data name="App_Hs_Health" xml:space="preserve"><value>Health</value></data>
+  <data name="App_Hs_Armor" xml:space="preserve"><value>Armor</value></data>
+  <data name="App_Hs_Cost" xml:space="preserve"><value>Cost in gold</value></data>
+  <data name="App_Hs_Chronum" xml:space="preserve"><value>Cost in Chronum</value></data>
+  <data name="App_Hs_Types" xml:space="preserve"><value>Minion types</value></data>
+  <data name="App_Hs_Keywords" xml:space="preserve"><value>Keywords</value></data>
+  <data name="App_Hs_Power" xml:space="preserve"><value>Hero power</value></data>
+  <data name="App_Hs_Minor" xml:space="preserve"><value>Minor Timewarp, turn 6</value></data>
+  <data name="App_Hs_Major" xml:space="preserve"><value>Major Timewarp, turn 9</value></data>
+  <data name="App_Hs_Lesser" xml:space="preserve"><value>Lesser trinket</value></data>
+  <data name="App_Hs_Greater" xml:space="preserve"><value>Greater trinket</value></data>
+  <data name="App_Hs_Search" xml:space="preserve"><value>Name or text, in any language</value></data>
+  <data name="App_Hs_Filters" xml:space="preserve"><value>More filters</value></data>
+  <data name="App_Hs_FiltersHint" xml:space="preserve"><value>A card has to fit all of them.</value></data>
+  <data name="App_Hs_Lobby" xml:space="preserve"><value>My lobby</value></data>
+  <data name="App_Hs_LobbyHint" xml:space="preserve"><value>Pick the types of your game: cards without a type stay too.</value></data>
+  <data name="App_Hs_From" xml:space="preserve"><value>From</value></data>
+  <data name="App_Hs_To" xml:space="preserve"><value>To</value></data>
+  <data name="App_Hs_RangeFrom" xml:space="preserve"><value>{0}, from</value></data>
+  <data name="App_Hs_RangeTo" xml:space="preserve"><value>{0}, to</value></data>
+  <data name="App_Hs_Duos" xml:space="preserve"><value>Duos</value></data>
+  <data name="App_Hs_DuosOnly" xml:space="preserve"><value>Duos only</value></data>
+  <data name="App_Hs_Duos_any" xml:space="preserve"><value>All cards</value></data>
+  <data name="App_Hs_Duos_no" xml:space="preserve"><value>Without Duos</value></data>
+  <data name="App_Hs_Clear" xml:space="preserve"><value>Clear all</value></data>
+  <data name="App_Hs_Remove" xml:space="preserve"><value>Remove: {0}</value></data>
+  <data name="App_Hs_Sort" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Hs_Sort_tier" xml:space="preserve"><value>By tier</value></data>
+  <data name="App_Hs_Sort_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Hs_View" xml:space="preserve"><value>View</value></data>
+  <data name="App_Hs_View_cards" xml:space="preserve"><value>Pictures</value></data>
+  <data name="App_Hs_View_list" xml:space="preserve"><value>List</value></data>
+  <data name="App_Hs_Show_one" xml:space="preserve"><value>Show {0} card</value></data>
+  <data name="App_Hs_Show_few" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Show_many" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Show_other" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Found_one" xml:space="preserve"><value>{0} card</value></data>
+  <data name="App_Hs_Found_few" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_Found_many" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_Found_other" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_None" xml:space="preserve"><value>No cards fit</value></data>
+  <data name="App_Hs_NoneBody" xml:space="preserve"><value>Try fewer filters or another word.</value></data>
+  <data name="App_Hs_NoneElsewhere" xml:space="preserve"><value>But there are some of another kind.</value></data>
+  <data name="App_Hs_GoesWith" xml:space="preserve"><value>Goes well with</value></data>
+  <data name="App_Hs_GoesWithHint" xml:space="preserve"><value>Found by the types and keywords in the texts, not by results of games.</value></data>
+  <data name="App_Hs_Reading" xml:space="preserve"><value>The cards are being read</value></data>
+  <data name="App_Hs_ReadingBody" xml:space="preserve"><value>The first time takes a minute or two. The page shows them by itself.</value></data>
+  <data name="App_Hs_Old" xml:space="preserve"><value>The source of the cards doesn’t answer right now, so these may be out of date.</value></data>
+  <data name="App_Hs_From_Build" xml:space="preserve"><value>Cards of the game version from {0}.</value></data>
+  <data name="App_Hs_Failed" xml:space="preserve"><value>The source of the cards doesn’t answer</value></data>
+  <data name="App_Hs_FailedBody" xml:space="preserve"><value>They will show up here by themselves once it does.</value></data>
+  <data name="App_Hs_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Hs_Active" xml:space="preserve"><value>Chosen filters</value></data>
+  <data name="App_Hs_Checked" xml:space="preserve"><value>Checked {0}.</value></data>
+  <data name="App_Hs_Late" xml:space="preserve"><value>Changes that Blizzard makes without a new version of the game show up here later. A few Timewarped cards may be shown that are no longer offered.</value></data>
+  <data name="App_Hs_Credit" xml:space="preserve"><value>Cards, texts and pictures © Blizzard Entertainment, by way of HearthstoneJSON. HappyMix isn’t affiliated with Blizzard.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>Hearthstone has no Ukrainian, so names and texts of cards are in English. The Ukrainian names of types and keywords are ours, not official.</value></data>
+  <data name="App_Hs_Patch" xml:space="preserve"><value>Patch</value></data>
+  <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Patch of {0}</value></data>
+  <data name="App_Hs_Build" xml:space="preserve"><value>Game version {0}</value></data>
+  <data name="App_Hs_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="App_Hs_Added" xml:space="preserve"><value>Added</value></data>
+  <data name="App_Hs_Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="App_Hs_Before" xml:space="preserve"><value>Before</value></data>
+  <data name="App_Hs_After" xml:space="preserve"><value>After</value></data>
+  <data name="App_Hs_NoPatches" xml:space="preserve"><value>No changes yet</value></data>
+  <data name="App_Hs_NoPatchesBody" xml:space="preserve"><value>The next patch that changes the cards will be here.</value></data>
   <data name="App_Ph_Finder" xml:space="preserve"><value>Find the ghost</value></data>
   <data name="App_Ph_Ghosts" xml:space="preserve"><value>Ghosts</value></data>
   <data name="App_Ph_Maps" xml:space="preserve"><value>Maps</value></data>

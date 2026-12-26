@@ -5,6 +5,8 @@ import { Card, LinkButton } from '@/components/ui';
 import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { Battlegrounds } from './BattlegroundsTab';
+import type { CardChoice } from './battlegrounds';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
@@ -23,6 +25,7 @@ export function GamesPage({
   map,
   part,
   spot,
+  cards,
 }: {
   game: string | undefined;
   tab: string | undefined;
@@ -31,9 +34,15 @@ export function GamesPage({
   /** Which version of a Phasmophobia map. */
   part: string | undefined;
   spot: string | undefined;
+  /** What is looked for among the Battlegrounds cards. */
+  cards: CardChoice;
 }) {
   const game = featureGames.find((item) => item.key === key);
-  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} /> : <Games />;
+  return game ? (
+    <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} cards={cards} />
+  ) : (
+    <Games />
+  );
 }
 
 function useTabs() {
@@ -85,12 +94,14 @@ function Game({
   map,
   part,
   spot,
+  cards,
 }: {
   game: FeatureGame;
   tab: string | undefined;
   map: string | undefined;
   part: string | undefined;
   spot: string | undefined;
+  cards: CardChoice;
 }) {
   const t = useText();
   const { server } = useServer();
@@ -121,6 +132,8 @@ function Game({
       )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia tab={open} map={map} part={part} />
+      ) : game.key === 'battlegrounds' ? (
+        <Battlegrounds tab={open} choice={cards} />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

@@ -200,6 +200,7 @@ public static class DependencyInjection
             Repeat<CheckParcelsJob>("check-parcels", 2);
             Repeat<RemindStreaksJob>("remind-streaks", 1);
             Repeat<SweepPlayingJob>("sweep-playing", 3);
+            Repeat<ReadBattlegroundsJob>("read-battlegrounds", 1);
             Repeat<WatchReleasesJob>("watch-releases", 3);
             Repeat<SendBirthdayAlertsJob>("send-birthday-alerts", 3);
             Repeat<RefreshMatchesJob>("refresh-matches", 4);

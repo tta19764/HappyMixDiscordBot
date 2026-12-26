@@ -30,6 +30,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         var people = PreviewWorld.People.Select(person => person.Id).ToArray();
         ulong P(int index) => people[index];
         var now = services.GetRequiredService<IClock>().UtcNow;
+        await services.GetRequiredService<HappyMix.Application.Hearthstone.BattlegroundsBook>().RefreshAsync(stoppingToken);
         var random = new Random(7);
         // Each part fills in only when it's missing, so a preview stopped halfway through finishes on the next start.
         bool seeded = false;

@@ -1442,6 +1442,137 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/games/battlegrounds": {
+      "get": {
+        "tags": [
+          "Battlegrounds"
+        ],
+        "operationId": "getBattlegrounds",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattlegroundsPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/games/battlegrounds/patches/{build}": {
+      "get": {
+        "tags": [
+          "Battlegrounds"
+        ],
+        "operationId": "getBattlegroundsPatch",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "build",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BattlegroundsPatch"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/bot/settings": {
       "get": {
         "tags": [
@@ -21795,6 +21926,265 @@
           }
         }
       },
+      "BattlegroundsCard": {
+        "required": [
+          "id",
+          "kind",
+          "tier",
+          "attack",
+          "health",
+          "armor",
+          "cost",
+          "types",
+          "keywords",
+          "mentions",
+          "duos",
+          "greater",
+          "en",
+          "ru"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BattlegroundsKind"
+          },
+          "tier": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "attack": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "health": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "armor": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "cost": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "duos": {
+            "type": "boolean"
+          },
+          "greater": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "en": {
+            "$ref": "#/components/schemas/BattlegroundsWords"
+          },
+          "ru": {
+            "$ref": "#/components/schemas/BattlegroundsWords"
+          }
+        }
+      },
+      "BattlegroundsChange": {
+        "required": [
+          "before",
+          "after"
+        ],
+        "type": "object",
+        "properties": {
+          "before": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BattlegroundsCard"
+              }
+            ]
+          },
+          "after": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BattlegroundsCard"
+              }
+            ]
+          }
+        }
+      },
+      "BattlegroundsKind": {
+        "enum": [
+          "minion",
+          "spell",
+          "hero",
+          "timewarped",
+          "trinket"
+        ]
+      },
+      "BattlegroundsPage": {
+        "required": [
+          "build",
+          "at",
+          "checkedAt",
+          "failed",
+          "cards",
+          "patches"
+        ],
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "checkedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "failed": {
+            "type": "boolean"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattlegroundsCard"
+            }
+          },
+          "patches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattlegroundsPatchRow"
+            }
+          }
+        }
+      },
+      "BattlegroundsPatch": {
+        "required": [
+          "build",
+          "at",
+          "changes"
+        ],
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattlegroundsChange"
+            }
+          }
+        }
+      },
+      "BattlegroundsPatchRow": {
+        "required": [
+          "build",
+          "at",
+          "added",
+          "removed",
+          "changed"
+        ],
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "added": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "removed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "changed": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "BattlegroundsWords": {
+        "required": [
+          "name",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "power": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "BetInput": {
         "required": [
           "seriesId",
@@ -38948,6 +39338,9 @@
     },
     {
       "name": "Backgrounds"
+    },
+    {
+      "name": "Battlegrounds"
     },
     {
       "name": "Bot"
