@@ -3088,6 +3088,7 @@
   <data name="App_Es_Left" xml:space="preserve"><value>На цей матч можна поставити ще {0}.</value></data>
   <data name="App_Looks_Earned" xml:space="preserve"><value>Зароблені прикраси</value></data>
   <data name="App_Looks_EarnedHint" xml:space="preserve"><value>Їх не можна купити. Досягніть мети, і прикраса ваша назавжди.</value></data>
+  <data name="App_Looks_Credits" xml:space="preserve"><value>Зроблено з вільною графікою (CC0) авторів: {0}.</value></data>
   <data name="App_Looks_Progress" xml:space="preserve"><value>{0} з {1}</value></data>
   <data name="App_Looks_NotEarned" xml:space="preserve"><value>Ви ще не заробили всі ці прикраси.</value></data>
   <data name="App_Looks_NotYet" xml:space="preserve"><value>Ще не зароблено</value></data>

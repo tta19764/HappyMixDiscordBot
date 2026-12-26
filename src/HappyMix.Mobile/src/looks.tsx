@@ -1,14 +1,17 @@
+import { Image } from 'expo-image';
 import { useIsFocused } from 'expo-router';
 import { type ComponentRef, createContext, type ReactNode, use, useEffect, useId, useRef, useState } from 'react';
 import { type TextStyle, useWindowDimensions, View, type ViewStyle } from 'react-native';
-import Animated, { type CSSAnimationProperties, useReducedMotion } from 'react-native-reanimated';
-import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Animated, { type CSSAnimationProperties, steps, useReducedMotion } from 'react-native-reanimated';
+import Svg, { Defs, Line, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import type { WornLooks } from '@/api/generated';
 import { badges } from '@/looks/badges';
-import { bars, flames, size as grid, ice, leaf, leaves, pixels, runes, star, stems, thorns } from '@/looks/shapes';
+import { depths, effects, rays, type Thing, type Tint } from '@/looks/effects';
+import { frames, type Layer, room, type Turn } from '@/looks/frames';
 import { along, clear, mix } from './color';
+import { lookPictures } from './lookPictures';
 import { shineAt, slideAt } from './moving';
-import { type Colors, named, useColors } from './theme';
+import { type Colors, named, useColors, useTheme } from './theme';
 
 /*
  * What members rent or earn, drawn as on the site and moving at its pace (looks.css). A look that the app doesn't know
@@ -112,274 +115,116 @@ export function Blend({ colors, slant = false }: { colors: string[]; slant?: boo
   );
 }
 
-const middle = grid / 2;
-const at = (turn: number, away: number) =>
-  `${(middle + Math.sin(turn) * away).toFixed(2)} ${(middle - Math.cos(turn) * away).toFixed(2)}`;
-const pieces = 36;
-const arcs = Array.from({ length: pieces }, (_, index) => {
-  const turn = (index * Math.PI * 2) / pieces;
-  // Each goes a little under the next one, so no lines show between them.
-  return `M${at(turn, 54.1)}A54.1 54.1 0 0 1 ${at(turn + (Math.PI * 2) / pieces + 0.02, 54.1)}`;
-});
-const gold = ['#7d5710', '#f7dc8c', '#b98425', '#fff3c4', '#a87318', '#f3cf73', '#8a6015', '#ffe9a6', '#7d5710'];
-
-const Ring = ({ colors }: { colors: string[] }) =>
-  arcs.map((path, index) => (
-    <Path key={path} d={path} strokeWidth="8.4" fill="none" stroke={along(colors, index / pieces)} />
-  ));
-
-/** One part of a frame, which moves around the middle. */
-const Layer = ({ by, children }: { by?: Motion; children: ReactNode }) => (
-  <Move by={by} style={cover}>
-    <Svg
-      width="100%"
-      height="100%"
-      viewBox={`${middle - room / 2} ${middle - room / 2} ${room} ${room}`}
-      pointerEvents="none"
-    >
-      {children}
-    </Svg>
-  </Move>
+/** One of the pictures; with a color only its shape counts. */
+const Shown = ({ picture, tint }: { picture: string; tint?: string }) => (
+  <Image
+    source={lookPictures[picture]}
+    tintColor={tint}
+    contentFit="fill"
+    accessible={false}
+    style={{ width: '100%', height: '100%' }}
+  />
 );
 
-const Stars = ({ turns, fill }: { turns: number[]; fill: string }) =>
-  turns.map((turn) => (
-    <Path
-      key={turn}
-      d={star}
-      fill={fill}
-      stroke="#6b480a"
-      strokeWidth="1.3"
-      strokeLinejoin="round"
-      transform={`rotate(${turn} ${middle} ${middle}) translate(${middle} ${middle + 55}) scale(${turn === 0 ? 1.9 : 1.4})`}
-    />
-  ));
-const starTurns = [-56, -28, 0, 28, 56];
+/** A strip of pictures behind a window that shows one of them at a time. */
+const Strip = ({ picture, count, seconds }: { picture: string; count: number; seconds: number }) => (
+  <View style={{ flex: 1, overflow: 'hidden' }}>
+    <Move
+      by={{
+        animationName: { from: { transform: [{ translateX: '0%' }] }, to: { transform: [{ translateX: '-100%' }] } },
+        animationDuration: `${seconds}s`,
+        animationTimingFunction: steps(count),
+      }}
+      style={{ width: `${count * 100}%`, height: '100%' }}
+    >
+      <Shown picture={picture} />
+    </Move>
+  </View>
+);
 
-/** The picture is 100 wide on the frames' grid; flames reach far out of it. */
-const room = 170;
-
-function Drawing({ look }: { look: string }) {
-  const moving = use(Moving);
-  const colors = useColors();
-  const { mint, sky, pink, coral, violet, warn: amber } = colors;
-  const dark = mix(mint, '#0b2f22', 0.62);
-  switch (look) {
-    case 'frame-gold':
-      return (
-        <Layer>
-          <Ring colors={gold} />
-        </Layer>
-      );
-    case 'frame-champion':
-      return (
-        <>
-          <Layer by={spin(7)}>
-            <Ring colors={gold} />
-          </Layer>
-          <Layer>
-            <Stars turns={starTurns} fill="#fff3c9" />
-          </Layer>
-          {moving &&
-            starTurns.map((turn, index) => (
-              <Layer key={turn} by={sway({ from: { opacity: 0 }, to: { opacity: 1 } }, 1, index * -0.4)}>
-                <Stars turns={[turn]} fill="#ffbe3d" />
-              </Layer>
-            ))}
-        </>
-      );
-    case 'frame-sound':
-      return bars.map((path, group) => (
-        <Layer
-          key={path}
-          by={sway({ from: { transform: [{ scale: 1 }] }, to: { transform: [{ scale: 1.07 }] } }, 0.9, group * -0.3)}
-        >
-          <Path d={path} stroke={group === 1 ? sky : mint} strokeWidth="2.8" strokeLinecap="round" />
-        </Layer>
-      ));
-    case 'frame-spectrum':
-      return (
-        <Layer by={spin(7)}>
-          <Ring colors={[sky, violet, pink, coral, amber, mint, sky]} />
-        </Layer>
-      );
-    case 'frame-glow':
-      return (
-        <>
-          <Layer
-            by={sway(
-              {
-                from: { opacity: 0.4, transform: [{ scale: 0.96 }] },
-                to: { opacity: 1, transform: [{ scale: 1.03 }] },
-              },
-              1.8,
-            )}
-          >
-            <Circle cx={middle} cy={middle} r="56" strokeWidth="11" fill="none" stroke={clear(pink, 0.2)} />
-            <Circle cx={middle} cy={middle} r="54" strokeWidth="7" fill="none" stroke={clear(violet, 0.4)} />
-          </Layer>
-          <Layer>
-            <Circle cx={middle} cy={middle} r="51.6" strokeWidth="3.4" fill="none" stroke={violet} />
-          </Layer>
-        </>
-      );
-    case 'frame-laurel':
-      return (
-        <Layer>
-          {[1, -1].map((side) => (
-            <G key={side} transform={`translate(${middle} ${middle}) scale(${side} 1)`}>
-              {leaves.map(({ turn, inwards }) => (
-                <Path
-                  key={turn}
-                  d={leaf}
-                  fill={inwards ? dark : mint}
-                  transform={`rotate(${turn}) translate(0 54) rotate(${inwards ? 196 : 158})`}
-                />
-              ))}
-            </G>
-          ))}
-          <Circle cx={middle} cy={middle + 55} r="3.5" fill={amber} />
-        </Layer>
-      );
-    case 'frame-pixel':
-      return (
-        <Layer>
-          <Path d={pixels[0]} fill={violet} />
-          <Path d={pixels[1]} fill={sky} />
-        </Layer>
-      );
-    case 'frame-stitch':
-      return (
-        <Layer>
-          <Circle
-            cx={middle}
-            cy={middle}
-            r="54.5"
-            strokeWidth="10"
-            fill="none"
-            stroke={mix(coral, colors.surface2, 0.38)}
-          />
-          <Circle
-            cx={middle}
-            cy={middle}
-            r="54.5"
-            strokeWidth="2.6"
-            fill="none"
-            stroke={coral}
-            // 24 stitches around.
-            strokeDasharray="8.56 5.707"
-            strokeLinecap="round"
-          />
-        </Layer>
-      );
-    case 'frame-fire':
-      return flames.slice(0, moving ? 3 : 1).map(([inner, body, tip], moment) => (
-        <Layer
-          key={inner}
-          by={{
-            animationName: {
-              '0%': { opacity: 1 },
-              '33.2%': { opacity: 1 },
-              '33.3%': { opacity: 0 },
-              '100%': { opacity: 0 },
-            },
-            animationDuration: '540ms',
-            animationDelay: `${moment * 180 - 540}ms`,
-            animationTimingFunction: 'linear',
-          }}
-        >
-          <Path d={tip} fill="#d9361e" />
-          <Path d={body} fill="#f5822a" />
-          <Path d={inner} fill="#ffd257" />
-        </Layer>
-      ));
-    case 'frame-orbit':
-      return (
-        <>
-          <Layer>
-            <Circle cx={middle} cy={middle} r="55" strokeWidth="1.5" fill="none" stroke={colors.borderStrong} />
-          </Layer>
-          <Layer by={spin(7)}>
-            {[sky, pink].map((color, index) => (
-              <G key={color} transform={`rotate(${index * 180} ${middle} ${middle})`}>
-                <Path
-                  d={`M${middle - 38.9} ${middle - 38.9}A55 55 0 0 1 ${middle} 7`}
-                  stroke={clear(color, 0.45)}
-                  strokeWidth="3"
-                  fill="none"
-                />
-                <Circle cx={middle} cy="7" r="5" fill={color} />
-              </G>
-            ))}
-          </Layer>
-        </>
-      );
-    case 'frame-ice':
-      return (
-        <Layer>
-          <Path d={ice[1]} fill={sky} />
-          <Path d={ice[0]} fill={mix(sky, '#ffffff', 0.45)} />
-        </Layer>
-      );
-    case 'frame-thorns':
-      return (
-        <Layer>
-          <Path d={thorns} fill={amber} />
-          <Path d={stems[0]} fill="none" strokeWidth="2.6" stroke={dark} />
-          <Path d={stems[1]} fill="none" strokeWidth="2.6" stroke={mint} />
-        </Layer>
-      );
-    case 'frame-neon':
-      return [
-        { color: pink, r: 53, dashes: '133.2 33.3' },
-        { color: sky, r: 58, dashes: '109.33 72.88' },
-      ].map(({ color, r, dashes }, index) => (
-        <Layer key={color} by={index ? spin(11, true) : spin(7)}>
-          <Circle
-            cx={middle}
-            cy={middle}
-            r={r}
-            strokeWidth="2.6"
-            fill="none"
-            stroke={color}
-            strokeDasharray={dashes}
-            strokeLinecap="round"
-          />
-        </Layer>
-      ));
-    case 'frame-runes':
-      return (
-        <>
-          <Layer>
-            <Circle cx={middle} cy={middle} r="51.5" strokeWidth="1.4" fill="none" stroke={violet} />
-          </Layer>
-          <Move by={spin(40)} style={cover}>
-            {/* Every fourth sign fades together: 16 pictures of their own would be a lot to draw. */}
-            {[0, 1, 2, 3].map((group) => (
-              <Layer key={group} by={sway({ from: { opacity: 0.3 }, to: { opacity: 1 } }, 2.8, group * -1.4)}>
-                {runes.map(
-                  (rune, index) =>
-                    index % 4 === group && (
-                      <Path
-                        key={rune}
-                        d={rune}
-                        fill="none"
-                        stroke={violet}
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        transform={`rotate(${index * 22.5} ${middle} ${middle}) translate(${middle} 4) scale(.62)`}
-                      />
-                    ),
-                )}
-              </Layer>
-            ))}
-          </Move>
-        </>
-      );
+function turnMotion({ how, seconds, late = 0, back }: Turn): Motion {
+  switch (how) {
+    case 'spin':
+      return { ...spin(seconds, back), animationDelay: `${-late}s` };
+    case 'swing': {
+      const [from, to] = back ? ['2.2deg', '-2.2deg'] : ['-2.2deg', '2.2deg'];
+      return sway({ from: { transform: [{ rotate: from }] }, to: { transform: [{ rotate: to }] } }, seconds, -late);
+    }
+    case 'breathe':
+      return sway(breathing, seconds, -late);
+    case 'twinkle': {
+      const gone = { opacity: 0, transform: [{ scale: 0.3 }, { rotate: '-30deg' }] };
+      return {
+        animationName: {
+          '0%': gone,
+          '20%': { opacity: 1, transform: [{ scale: 1 }, { rotate: '10deg' }] },
+          '45%': gone,
+          '100%': gone,
+        },
+        animationDuration: `${seconds}s`,
+        animationDelay: `${-late}s`,
+        animationTimingFunction: 'ease-in-out',
+      };
+    }
     default:
-      return null;
+      return {
+        animationName: {
+          '0%': { opacity: 1 },
+          '61%': { opacity: 1 },
+          '62.5%': { opacity: 0.35 },
+          '64%': { opacity: 1 },
+          '65.5%': { opacity: 0.2 },
+          '67%': { opacity: 1 },
+          '92%': { opacity: 1 },
+          '95%': { opacity: 0.75 },
+          '100%': { opacity: 1 },
+        },
+        animationDuration: `${seconds}s`,
+        animationDelay: `${-late}s`,
+        animationTimingFunction: 'linear',
+      };
   }
+}
+
+const breathing = {
+  from: { opacity: 0.45, transform: [{ scale: 0.97 }] },
+  to: { opacity: 1, transform: [{ scale: 1.025 }] },
+};
+
+function FrameLayer({ layer: { picture, moves = [], strip, flip, spot } }: { layer: Layer }) {
+  let shown: ReactNode = strip ? (
+    <Strip picture={picture} {...strip} />
+  ) : (
+    <View style={{ flex: 1, transform: [{ scaleX: flip ? -1 : 1 }] }}>
+      <Shown picture={picture} />
+    </View>
+  );
+  for (const move of [...moves].reverse())
+    shown = (
+      <Move
+        by={turnMotion(move)}
+        style={{ flex: 1, transformOrigin: move.how === 'swing' ? ['50%', '84%', 0] : undefined }}
+      >
+        {shown}
+      </Move>
+    );
+  if (!spot) return <View style={cover}>{shown}</View>;
+  const turn = (spot.turn * Math.PI) / 180;
+  const at = (middle: number) => `${((room / 2 + middle - spot.size / 2) / room) * 100}%` as const;
+  const size = `${(spot.size / room) * 100}%` as const;
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: at(Math.sin(turn) * spot.away),
+        top: at(-Math.cos(turn) * spot.away),
+        width: size,
+        height: size,
+      }}
+    >
+      {shown}
+    </View>
+  );
 }
 
 /** A border around a round picture of this size. It lies over the element it is in, a little bigger. */
@@ -389,7 +234,10 @@ export function Frame({ look, size }: { look: string; size: number }) {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', top: -over, left: -over, width, height: width }}>
       <Moves style={{ flex: 1 }}>
-        <Drawing look={look} />
+        {frames[look]?.map((layer, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the layers of a frame never change places.
+          <FrameLayer key={index} layer={layer} />
+        ))}
       </Moves>
     </View>
   );
@@ -397,6 +245,7 @@ export function Frame({ look, size }: { look: string; size: number }) {
 
 export function BadgeIcon({ look, size = 18 }: { look: string; size?: number }) {
   const colors = useColors();
+  const id = `badge${useId().replace(/\W/g, '')}`;
   const badge = badges[look];
   if (!badge) return null;
   const color = named(colors, badge.color) ?? colors.text;
@@ -410,7 +259,13 @@ export function BadgeIcon({ look, size = 18 }: { look: string; size?: number }) 
       strokeLinejoin="round"
       strokeLinecap="round"
     >
-      <Path d={badge.path} fill={color} fillOpacity={0.28} />
+      <Defs>
+        <LinearGradient id={id} x1="0" y1="0" x2="0.5" y2="1">
+          <Stop offset={0} stopColor={color} stopOpacity={0.72} />
+          <Stop offset={1} stopColor={color} stopOpacity={0.14} />
+        </LinearGradient>
+      </Defs>
+      <Path d={badge.path} fill={`url(#${id})`} />
       {badge.lines && <Path d={badge.lines} fill="none" />}
     </Svg>
   );
@@ -466,19 +321,23 @@ function useRound(seconds: number) {
   return moment;
 }
 
+/** The names that move, and how long a round of each one is, in seconds. */
+const rounds: Record<string, number> = { 'name-shine': 5, 'name-spectrum': 8, 'name-legend': 6 };
+
 /** Whether something about a name moves, so that it has to be watched. */
-export const nameMoves = (worn: WornLooks | null) =>
-  !!worn?.plate || worn?.name === 'name-shine' || worn?.name === 'name-spectrum';
+export const nameMoves = (worn: WornLooks | null) => !!worn?.plate || !!(worn?.name && worn.name in rounds);
 
 /** The color of a letter by its place in the name, from 0 to 1. */
 export function useNameColor(look: string | null | undefined, onPlate: boolean) {
   const colors = useColors();
   const moving = use(Moving);
-  const seconds = moving ? (look === 'name-shine' ? 5 : look === 'name-spectrum' ? 8 : 0) : 0;
+  const seconds = (moving && look && rounds[look]) || 0;
   const moment = useRound(seconds);
   const blend = nameColors(colors, look, onPlate);
   if (!blend) return undefined;
   if (!seconds) return (place: number) => along(blend, place);
+  // A light over its own colors.
+  if (look === 'name-legend') return (place: number) => shineAt([along(blend, place), colors.text], place, moment);
   const at = look === 'name-shine' ? shineAt : slideAt;
   return (place: number) => at(blend, place, moment);
 }
@@ -502,201 +361,285 @@ export function Plate({ look, children }: { look: string | null | undefined; chi
       >
         <Blend colors={[one, two, one, two, one].map((color) => mix(color, colors.surface, 0.2))} />
       </Move>
+      {/* 12 letters wide; four of them are wider than a phone. */}
+      <Move
+        by={{
+          animationName: { from: { transform: [{ translateX: '0%' }] }, to: { transform: [{ translateX: '-25%' }] } },
+          animationDuration: '18s',
+          animationTimingFunction: 'linear',
+        }}
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: 768,
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}
+      >
+        {[0, 1, 2, 3].map((tile) => (
+          <View key={tile} style={{ width: 192, height: 29 }}>
+            <Shown picture={look as string} />
+          </View>
+        ))}
+      </Move>
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, backgroundColor: one }} />
       {children}
     </View>
   );
 }
 
-const spots = Array.from({ length: 16 }, (_, index) => ({
-  id: `spot${index}`,
-  left: `${((index * 0.618) % 1) * 100}%` as const,
-  top: ((index * 0.755) % 1) * 100,
-  scale: 0.6 + ((index * 7) % 5) / 5,
-}));
+const share = (value: number) => `${value}%` as const;
+const down = (percent: number): ViewStyle => ({ transform: [{ translateY: share(percent) }] });
 
-const moved = (x: number, y: number) => ({ transform: [{ translateX: x }, { translateY: `${y}%` as const }] });
-
-/** How one of the things moves. It is in a column as tall as the card, so its way is counted from the card. */
-function spotMotion(look: string, index: number, top: number): Motion {
-  const own: Omit<Motion, 'animationName'> = {
-    animationDuration: look === 'effect-rain' ? `${1.1 + (index % 5) / 6}s` : `${8 + ((index * 5) % 7)}s`,
-    animationDelay: `${-((index * 3.7) % 14)}s`,
-    animationTimingFunction: 'linear',
-  };
-  switch (look) {
-    case 'effect-embers':
-    case 'effect-bubbles':
+/** How a thing goes through the card. It is in a column as tall as the card, so its way is counted from the card. */
+function wayMotion({ way, seconds, late, top, drift = 0 }: Thing): Motion | undefined {
+  const own = { animationDuration: `${seconds}s`, animationDelay: `${-late}s` } as const;
+  const aside = (part: number, up: number): ViewStyle => ({
+    transform: [{ translateX: drift * part }, { translateY: share(top - up) }],
+  });
+  switch (way) {
+    case 'fall':
+      return {
+        ...own,
+        animationName: { from: down(0), to: down(100) },
+        animationTimingFunction: 'linear',
+      };
+    case 'rise':
+      return {
+        ...own,
+        animationName: { from: down(100), '70%': { ...down(30), opacity: 0.7 }, to: { ...down(0), opacity: 0 } },
+        animationTimingFunction: 'linear',
+      };
+    case 'wander':
       return {
         ...own,
         animationName: {
-          '0%': { ...moved(0, 103), opacity: 0.75 },
-          '60%': { ...moved(7.2, 47.2), opacity: 0.5 },
-          '100%': { ...moved(12, 10), opacity: 0 },
+          '0%': aside(0, 0),
+          '30%': aside(1, 7),
+          '55%': aside(0.4, 13),
+          '80%': aside(-0.6, 5),
+          '100%': aside(0, 0),
         },
-      };
-    case 'effect-rain':
-      return { ...own, animationName: { from: moved(0, -12), to: moved(0, 103) } };
-    case 'effect-fireflies':
-      return {
-        ...own,
         animationTimingFunction: 'ease-in-out',
-        animationName: {
-          '0%': { ...moved(0, top), opacity: 0.1 },
-          '25%': { ...moved(13, top - 4.5), opacity: 0.9 },
-          '50%': { ...moved(26, top - 9), opacity: 0.2 },
-          '75%': { ...moved(13, top - 4.5), opacity: 0.9 },
-          '100%': { ...moved(0, top), opacity: 0.1 },
-        },
-      };
-    case 'effect-stars':
-      return {
-        ...own,
-        animationTimingFunction: 'ease-in-out',
-        animationName: { '0%': { opacity: 1 }, '50%': { opacity: 0.18 }, '100%': { opacity: 1 } },
-      };
-    default:
-      return { ...own, animationName: { '0%': moved(0, -3), '50%': moved(8, 50), '100%': moved(0, 103) } };
-  }
-}
-
-/** One of the 16 things an effect is made of. */
-function spotStyle(look: string, colors: Colors, index: number, scale: number): ViewStyle | undefined {
-  const { sky, pink, mint, coral, warn: amber } = colors;
-  const round = (width: number): ViewStyle => ({ width, height: width, borderRadius: width / 2 });
-  switch (look) {
-    case 'effect-snow':
-      return { ...round(scale * 5), backgroundColor: clear(sky, 0.55) };
-    case 'effect-embers':
-      return {
-        width: scale * 5,
-        height: scale * 5,
-        borderRadius: 1,
-        opacity: 0.6,
-        backgroundColor: index % 3 === 2 ? amber : coral,
-      };
-    case 'effect-coins':
-      return {
-        ...round(scale * 10),
-        opacity: 0.7,
-        borderWidth: 1.5,
-        borderColor: amber,
-        backgroundColor: clear(amber, 0.4),
-      };
-    case 'effect-rain':
-      return {
-        width: 1.5,
-        height: scale * 26,
-        backgroundColor: clear(sky, 0.45),
-        transform: [{ rotate: '6deg' }],
-      };
-    case 'effect-bubbles':
-      return {
-        ...round(scale * 13),
-        borderWidth: 1.5,
-        borderColor: clear(sky, 0.55),
-        backgroundColor: clear(sky, 0.12),
-      };
-    case 'effect-leaves':
-      return {
-        width: scale * 11,
-        height: scale * 11,
-        borderTopRightRadius: scale * 11,
-        borderBottomLeftRadius: scale * 11,
-        backgroundColor: clear([mint, amber, coral][index % 3] as string, 0.6),
-      };
-    case 'effect-fireflies':
-      return { ...round(scale * 7), borderWidth: scale * 1.5, borderColor: clear(amber, 0.3), backgroundColor: amber };
-    case 'effect-confetti':
-      return {
-        width: scale * 6,
-        height: scale * 11,
-        borderRadius: 1,
-        backgroundColor: clear([mint, amber, pink, sky][index % 4] as string, 0.65),
-        transform: [{ rotate: index % 4 === 0 ? '-40deg' : '25deg' }],
       };
     default:
       return undefined;
   }
 }
 
-const wave = 'M0 28C25 40 75 40 100 28S175 14 200 28 275 40 300 28 375 14 400 28V40H0Z';
-/** Where the lines of the grid are, in percent from the horizon. */
-const depths = [0, 5, 15, 30, 52, 85, 130];
+/** What a thing does on its way. */
+function ownMotion({ own, ownSeconds = 1, late, drift = 0, turn = 0 }: Thing): Motion | undefined {
+  const time = { animationDuration: `${ownSeconds}s`, animationDelay: `${-late}s` } as const;
+  const tumbled = (x: number, more: number, over: number): ViewStyle => ({
+    transform: [
+      { perspective: 120 },
+      { translateX: x },
+      { rotate: `${turn + more}deg` },
+      { rotateX: `${over}deg` },
+      { rotateY: `${over / 2}deg` },
+    ],
+  });
+  const shot = (x: number, opacity: number): ViewStyle => ({
+    opacity,
+    transform: [{ rotate: `${turn}deg` }, { translateX: x }],
+  });
+  switch (own) {
+    case 'sway':
+      return sway(
+        {
+          from: { transform: [{ translateX: -drift }, { rotate: `${-turn}deg` }] },
+          to: { transform: [{ translateX: drift }, { rotate: `${turn}deg` }] },
+        },
+        ownSeconds,
+        -late,
+      );
+    case 'tumble':
+      // Half a turn to the side is a whole one over, so it ends as it started.
+      return {
+        ...time,
+        animationName: {
+          '0%': tumbled(-drift, 0, 0),
+          '50%': tumbled(drift, 110, 360),
+          '100%': tumbled(-drift, 0, 720),
+        },
+        animationTimingFunction: 'ease-in-out',
+      };
+    case 'twinkle':
+      return sway(
+        { from: { opacity: 0.12, transform: [{ scale: 0.65 }] }, to: { opacity: 1, transform: [{ scale: 1 }] } },
+        ownSeconds,
+        -late,
+      );
+    case 'blink':
+      return {
+        ...time,
+        animationName: {
+          '0%': { opacity: 0.08 },
+          '35%': { opacity: 1 },
+          '50%': { opacity: 1 },
+          '100%': { opacity: 0.08 },
+        },
+        animationTimingFunction: 'ease-in-out',
+      };
+    case 'shoot':
+      return {
+        ...time,
+        animationName: {
+          '0%': shot(0, 0),
+          '86%': shot(0, 0),
+          '89%': shot(drift / 3, 1),
+          '95%': shot(drift, 0),
+          '100%': shot(drift, 0),
+        },
+        animationTimingFunction: 'linear',
+      };
+    case 'splash':
+      return {
+        ...time,
+        animationName: {
+          '0%': { opacity: 1, transform: [{ scale: 0.15 }] },
+          '70%': { opacity: 0, transform: [{ scale: 1 }] },
+          '100%': { opacity: 0, transform: [{ scale: 1 }] },
+        },
+        animationTimingFunction: 'ease-out',
+      };
+    case 'breathe':
+      return sway(breathing, ownSeconds, -late);
+    default:
+      return undefined;
+  }
+}
 
-/** What someone wears behind their profile. It fills the element it is in. */
-export function Effect({ look }: { look: string }) {
+function OneThing({ thing, tint }: { thing: Thing; tint?: string }) {
+  const { picture, left, top, size, tall = 1, shown, way, own, turn = 0, strip } = thing;
+  const falls = way === 'fall';
+  const leans = falls && !own;
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        // What falls starts above the card and ends below it.
+        top: falls ? size * tall * -1.6 : 0,
+        bottom: falls ? size * tall * -0.4 : 0,
+        left: share(left),
+        width: size,
+        opacity: shown,
+        transform: leans ? [{ rotate: `${turn}deg` }] : undefined,
+      }}
+    >
+      <Move by={wayMotion(thing)} style={{ flex: 1, ...down(top) }}>
+        <Move
+          by={ownMotion(thing)}
+          style={{
+            width: size,
+            height: size * tall,
+            opacity: own === 'shoot' ? 0 : 1,
+            transform: leans ? undefined : [{ rotate: `${turn}deg` }],
+          }}
+        >
+          {strip ? <Strip picture={picture} {...strip} /> : <Shown picture={picture} tint={tint} />}
+        </Move>
+      </Move>
+    </View>
+  );
+}
+
+/** Lines that come closer: each goes to where the next one was. */
+function Floor({ colors, bright }: { colors: Colors; bright: boolean }) {
+  const top = bright ? 55 : 74;
+  return (
+    <>
+      <View
+        style={{
+          position: 'absolute',
+          left: '19%',
+          width: '62%',
+          aspectRatio: 300 / 170,
+          bottom: share(100 - top),
+          opacity: bright ? 0.7 : 0.34,
+        }}
+      >
+        <Shown picture="sun" />
+      </View>
+      <View style={[cover, { top: share(top), opacity: bright ? 0.75 : 0.45, overflow: 'hidden' }]}>
+        <Blend colors={[clear(colors.violet, 0.16), clear(colors.pink, 0.24), clear(colors.violet, 0.16)]} />
+        <View style={cover}>
+          <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {rays.map((x) => (
+              <Line key={x} x1={50} x2={x} y1={0} y2={100} stroke={colors.violet} strokeWidth={0.45} />
+            ))}
+          </Svg>
+        </View>
+        {depths.slice(1).map((next, index) => {
+          const depth = depths[index] as number;
+          return (
+            <Move
+              key={next}
+              by={{
+                animationName: { from: down(depth), to: down(next) },
+                animationDuration: '1.5s',
+                animationTimingFunction: 'linear',
+              }}
+              style={{ ...cover, ...down(depth) }}
+            >
+              <View style={{ height: 1.5, backgroundColor: colors.pink }} />
+            </Move>
+          );
+        })}
+      </View>
+    </>
+  );
+}
+
+/** What someone wears behind their profile. It fills the element it is in; behind text it is calmer than in the shop. */
+export function Effect({ look, bright = false }: { look: string; bright?: boolean }) {
   const colors = useColors();
-  if (look === 'effect-waves')
-    return (
-      <View style={[cover, { top: '55%', opacity: 0.3, overflow: 'hidden' }]} pointerEvents="none">
-        {['M0 20C25 4 75 4 100 20S175 36 200 20 275 4 300 20 375 36 400 20V40H0Z', wave].map((path, index) => (
-          <Move
-            key={path}
-            by={{
-              animationName: {
-                from: { transform: [{ translateX: '0%' }] },
-                to: { transform: [{ translateX: '-50%' }] },
-              },
-              animationDuration: '14s',
-              animationTimingFunction: 'linear',
-              animationDirection: index ? 'reverse' : 'normal',
-            }}
-            style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '200%' }}
-          >
-            <Svg width="100%" height="100%" viewBox="0 0 400 40" preserveAspectRatio="none">
-              <Path d={path} fill={clear(colors.sky, 0.5)} />
-            </Svg>
-          </Move>
-        ))}
-      </View>
-    );
-  if (look === 'effect-grid')
-    return (
-      <View style={[cover, { top: '50%', opacity: 0.4, overflow: 'hidden' }]} pointerEvents="none">
-        {/* Each line comes closer until it is where the next one was. */}
-        {depths.slice(0, -1).map((depth, index) => (
-          <Move
-            key={depth}
-            by={{
-              animationName: { from: moved(0, depth), to: moved(0, depths[index + 1] as number) },
-              animationDuration: '2.4s',
-              animationTimingFunction: 'linear',
-            }}
-            style={{ ...cover, ...moved(0, depth) }}
-          >
-            <View style={{ height: 1.5, backgroundColor: colors.pink }} />
-          </Move>
-        ))}
-        <Svg width="100%" height="100%" viewBox="0 0 100 40" preserveAspectRatio="none">
-          {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((x) => (
-            <Line key={x} x1={50 + x * 9} x2={50 + x * 24} y1="0" y2="40" stroke={colors.violet} strokeWidth={0.5} />
-          ))}
-        </Svg>
-      </View>
-    );
+  const { dark } = useTheme();
+  const scene = effects[look];
+  if (!scene) return null;
+  const tints: Record<Tint, string> = {
+    snow: dark ? mix(colors.sky, colors.text, 0.28) : mix(colors.sky, '#ffffff', 0.72),
+    sky: colors.sky,
+    mint: colors.mint,
+    amber: colors.warn,
+    coral: colors.coral,
+    pink: colors.pink,
+    violet: colors.violet,
+  };
   return (
     <View style={[cover, { overflow: 'hidden' }]} pointerEvents="none">
-      {spots.map(({ id, left, top, scale }, index) => (
+      {scene.bands?.map(({ picture, tint, height, shown, seconds, back }) => (
         <Move
-          key={id}
-          by={spotMotion(look, index, top)}
-          style={{ position: 'absolute', top: 0, bottom: 0, left, ...moved(0, top) }}
+          key={picture + height}
+          by={{
+            animationName: { from: { transform: [{ translateX: '0%' }] }, to: { transform: [{ translateX: '-50%' }] } },
+            animationDuration: `${seconds}s`,
+            animationTimingFunction: 'linear',
+            animationDirection: back ? 'reverse' : 'normal',
+          }}
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: '200%',
+            height: share(height),
+            opacity: shown,
+            flexDirection: 'row',
+          }}
         >
-          {look === 'effect-stars' ? (
-            <View style={{ opacity: 0.55 }}>
-              <Svg width={scale * 11} height={scale * 11} viewBox="0 0 100 100">
-                <Path
-                  d="M50 0L59 41L100 50L59 59L50 100L41 59L0 50L41 41Z"
-                  fill={index % 3 === 2 ? colors.sky : colors.warn}
-                />
-              </Svg>
+          {[0, 1].map((half) => (
+            <View key={half} style={{ width: '50%', height: '100%' }}>
+              <Shown picture={picture} tint={tints[tint]} />
             </View>
-          ) : (
-            <View style={spotStyle(look, colors, index, scale)} />
-          )}
+          ))}
         </Move>
       ))}
+      {scene.things.map((thing) => (
+        <OneThing key={thing.id} thing={thing} tint={thing.tint && tints[thing.tint]} />
+      ))}
+      {scene.floor && <Floor colors={colors} bright={bright} />}
     </View>
   );
 }

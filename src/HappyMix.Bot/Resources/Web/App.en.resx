@@ -3088,6 +3088,7 @@
   <data name="App_Es_Left" xml:space="preserve"><value>You can bet {0} more on this match.</value></data>
   <data name="App_Looks_Earned" xml:space="preserve"><value>Earned looks</value></data>
   <data name="App_Looks_EarnedHint" xml:space="preserve"><value>They can’t be bought. Reach the goal and the look is yours for good.</value></data>
+  <data name="App_Looks_Credits" xml:space="preserve"><value>Made with free art (CC0) by {0}.</value></data>
   <data name="App_Looks_Progress" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="App_Looks_NotEarned" xml:space="preserve"><value>You haven’t earned all of these yet.</value></data>
   <data name="App_Looks_NotYet" xml:space="preserve"><value>Not earned yet</value></data>

@@ -20,7 +20,7 @@ it('puts the frame on the picture, and the colors and the badge on the name', as
     </Worn>,
   );
   expect(container.querySelectorAll('.look-frame')).toHaveLength(1);
-  expect(container.querySelector('.look-gold')).not.toBeNull();
+  expect(container.querySelector('.look-on-gold')).not.toBeNull();
   expect(container.querySelector('.look-name-ocean')).not.toBeNull();
   expect(screen.getByTitle('Star')).toBeTruthy();
 });
