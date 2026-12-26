@@ -233,6 +233,11 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getCrew({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
     }),
+    barotraumaWiki: queryOptions({
+      queryKey: [...key, 'barotrauma-wiki'],
+      queryFn: async () => (await api.getBarotraumaWiki({ path, throwOnError: true })).data,
+      staleTime: Number.POSITIVE_INFINITY,
+    }),
     mods: (groupId?: string) =>
       queryOptions({
         queryKey: [...key, 'barotrauma', 'mods', groupId ?? null],

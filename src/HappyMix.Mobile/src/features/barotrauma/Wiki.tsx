@@ -1,0 +1,513 @@
+import { useQuery } from '@tanstack/react-query';
+import { type ReactNode, useDeferredValue, useMemo, useState } from 'react';
+import { Pressable, View } from 'react-native';
+import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
+import { sceneOf } from '@/features/barotrauma/crew';
+import {
+  countOf,
+  type EntryKind,
+  type Found,
+  type ItemKind,
+  jobOf,
+  type Key,
+  keyOf,
+  kinds,
+  openWiki,
+  type Part,
+  parts,
+  partWith,
+  search,
+  type Wiki as WikiPages,
+} from '@/features/barotrauma/wiki';
+import type { TextKey } from '@/lib/textKey';
+import { Blend, Effect, Moves } from '../../looks';
+import { Select } from '../../pickers';
+import { useServer, useText } from '../../server';
+import { useColors } from '../../theme';
+import { Badge, Bar, Button, Card, Empty, Facts, Input, Loaded, Segments, Sheet, Toggle, Txt } from '../../ui';
+
+type Show = (key: Key) => void;
+
+/** Jobs, items, illnesses, creatures and submarines of the game, all linked to each other. */
+export function Wiki() {
+  const { queries } = useServer();
+  const query = useQuery(queries.barotraumaWiki);
+  return <Loaded query={query}>{(data) => <Pages data={data} />}</Loaded>;
+}
+
+const useWords = () => {
+  const t = useText();
+  return {
+    t,
+    say: (text: WikiText) => text[t.language],
+    /** The game's words come from the server as parts of a key. */
+    word: (key: string) => t(`Baro_W${key}` as TextKey),
+  };
+};
+
+function Pages({ data }: { data: WikiData }) {
+  const { t, word } = useWords();
+  const wiki = useMemo(() => openWiki(data), [data]);
+  const [find, setFind] = useState('');
+  const [kind, setKind] = useState<ItemKind>('all');
+  const [dlc, setDlc] = useState(false);
+  const [wanted, setWanted] = useState<Part>('jobs');
+  const [path, setPath] = useState<Key[]>([]);
+  // Typing stays quick while the list catches up.
+  const text = useDeferredValue(find);
+  const found = useMemo(() => search(data, { find: text, kind, dlc }), [data, text, kind, dlc]);
+  const part = partWith(found, wanted);
+  const show = (key: Key) => setPath([...path, key]);
+  return (
+    <View style={{ gap: 16 }}>
+      <Txt tone="muted">{t('Baro_WLead')}</Txt>
+      {!dlc && find === '' && (
+        <Card style={{ gap: 10 }}>
+          <Txt bold>{t('Baro_WDlcTitle')}</Txt>
+          <Txt size="small" tone="muted">
+            {t('Baro_WDlcText')}
+          </Txt>
+          <Button onPress={() => setDlc(true)}>{t('Baro_WDlcShow')}</Button>
+        </Card>
+      )}
+      <Input label={t('Baro_WFind')} value={find} onChangeText={setFind} returnKeyType="search" />
+      <Toggle label={t('Baro_WDlcOnly')} value={dlc} onChange={setDlc} />
+      <Segments
+        value={part}
+        onChange={setWanted}
+        options={parts.map((value) => ({ value, label: `${word(`Part_${value}`)} ${countOf(found, value)}` }))}
+      />
+      {part === 'items' && (
+        <Select
+          label={t('Baro_WKind')}
+          value={kind}
+          options={(['all', ...kinds] as const).map((value) => ({ value, label: word(`Kind_${value}`) }))}
+          onChange={setKind}
+        />
+      )}
+      {countOf(found, part) === 0 ? (
+        <Empty title={t('Baro_WNone')} />
+      ) : part === 'jobs' && !text.trim() ? (
+        <Jobs wiki={wiki} show={show} />
+      ) : (
+        <List key={part + kind + dlc + text} part={part} found={found} wiki={wiki} show={show} />
+      )}
+      <Txt size="caption" tone="subtle">
+        {`${t('Baro_WSource', data.game, data.dlc)}. ${t('Baro_WCredit')}`}
+      </Txt>
+      <Entry wiki={wiki} path={path} setPath={setPath} />
+    </View>
+  );
+}
+
+function Tile({
+  onPress,
+  title,
+  dlc,
+  children,
+}: {
+  onPress: () => void;
+  title: string;
+  dlc?: boolean;
+  children?: ReactNode;
+}) {
+  const colors = useColors();
+  const t = useText();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => ({
+        gap: 5,
+        padding: 13,
+        minHeight: 48,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
+        <Txt bold style={{ flex: 1 }}>
+          {title}
+        </Txt>
+        {dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
+      </View>
+      {children}
+    </Pressable>
+  );
+}
+
+const pageSize = 30;
+
+function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: WikiPages; show: Show }) {
+  const { t, say, word } = useWords();
+  const { format } = useServer();
+  const price = usePrice();
+  const [most, setMost] = useState(pageSize);
+  const count = countOf(found, part);
+  return (
+    <View style={{ gap: 10 }}>
+      {part === 'jobs' &&
+        found.talents.slice(0, most).map(({ id }) => <Talent key={id} id={id} wiki={wiki} show={show} place />)}
+      {part === 'items' &&
+        found.items.slice(0, most).map((item) => (
+          <Tile key={item.id} title={say(item.name)} dlc={item.dlc} onPress={() => show(keyOf('item', item.id))}>
+            <Txt size="small" tone="muted">
+              {`${word(`Kind_${item.kind}`)} · ${price(item)}`}
+            </Txt>
+          </Tile>
+        ))}
+      {part === 'afflictions' &&
+        found.afflictions.slice(0, most).map(({ id, name, text, dlc, cures }) => (
+          <Tile key={id} title={say(name)} dlc={dlc} onPress={() => show(keyOf('affliction', id))}>
+            <Txt size="small" tone="muted">
+              {say(text)}
+            </Txt>
+            {cures.length > 0 && (
+              <Txt size="small">
+                {`${t('Baro_WTreat')}: ${cures
+                  .slice(0, 3)
+                  .flatMap((cure) => wiki.item(cure)?.name ?? [])
+                  .map(say)
+                  .join(', ')}`}
+              </Txt>
+            )}
+          </Tile>
+        ))}
+      {part === 'creatures' &&
+        found.creatures.slice(0, most).map(({ id, name, text, dlc, health, enters }) => (
+          <Tile key={id} title={say(name)} dlc={dlc} onPress={() => show(keyOf('creature', id))}>
+            <Txt size="small" tone="muted">
+              {say(text)}
+            </Txt>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+              <Txt size="small">{`${t('Baro_WHealth')} ${format.number(health)}`}</Txt>
+              {enters && <Badge tone="warn">{t('Baro_WEnter')}</Badge>}
+            </View>
+          </Tile>
+        ))}
+      {part === 'submarines' &&
+        found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo }) => (
+          <Tile key={id} title={name} dlc={dlc} onPress={() => show(keyOf('submarine', id))}>
+            <Txt size="small" tone="muted">
+              {[word(`Sub_${kind}`), kind !== 'shuttle' && t('Baro_WTier', tier), t('Baro_WPrice', format.number(cost))]
+                .filter(Boolean)
+                .join(' · ')}
+            </Txt>
+            <Txt size="small">{`${t('Baro_WCrew')}: ${range(crewFrom, crewTo)}`}</Txt>
+          </Tile>
+        ))}
+      {part !== 'submarines' && count > most && (
+        <Button onPress={() => setMost(most + pageSize)}>{t('Baro_WMore', count - most)}</Button>
+      )}
+    </View>
+  );
+}
+
+const range = (from: number, to: number) => (from === to ? `${to}` : `${from}–${to}`);
+
+function usePrice() {
+  const t = useText();
+  const { format } = useServer();
+  return ({ price, sold }: WikiItem) =>
+    sold && price !== null ? t('Baro_WPrice', format.number(price)) : t('Baro_WNotSold');
+}
+
+function Jobs({ wiki, show }: { wiki: WikiPages; show: Show }) {
+  const { word } = useWords();
+  const colors = useColors();
+  const [open, setOpen] = useState(wiki.jobs[0]?.id);
+  const job = wiki.jobs.find(({ id }) => id === open);
+  return (
+    <View style={{ gap: 16 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {wiki.jobs.map(({ id }) => (
+          <Pressable
+            key={id}
+            accessibilityRole="button"
+            accessibilityState={{ selected: id === open }}
+            onPress={() => setOpen(id)}
+            style={{
+              flexGrow: 1,
+              flexBasis: '45%',
+              height: 92,
+              borderRadius: 10,
+              borderWidth: id === open ? 2 : 1,
+              borderColor: id === open ? colors.brand : colors.border,
+              backgroundColor: '#050b10',
+              overflow: 'hidden',
+            }}
+          >
+            <Moves style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}>
+              <Effect look={sceneOf(jobOf(id))} />
+            </Moves>
+            <View style={{ position: 'absolute', right: 0, bottom: 0, left: 0, height: '70%', overflow: 'hidden' }}>
+              <Blend down colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.5)', 'rgba(0,0,0,0.85)']} />
+            </View>
+            <View style={{ flex: 1, justifyContent: 'flex-end', padding: 11 }}>
+              <Txt bold style={{ color: '#ffffff' }}>
+                {word(`Job_${id}`)}
+              </Txt>
+            </View>
+          </Pressable>
+        ))}
+      </View>
+      {job && <Job key={job.id} job={job} wiki={wiki} show={show} />}
+    </View>
+  );
+}
+
+function Job({ job, wiki, show }: { job: WikiJob; wiki: WikiPages; show: Show }) {
+  const { t, say, word } = useWords();
+  const colors = useColors();
+  return (
+    <>
+      <Card style={{ gap: 10 }}>
+        <Txt bold>{t('Baro_WSkills')}</Txt>
+        {job.skills.map(({ skill, from, to, main }) => (
+          <View key={skill} style={{ gap: 5 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Txt size="small" bold={main}>
+                {word(`Skill_${skill}`)}
+              </Txt>
+              <Txt size="small">{range(from, to)}</Txt>
+            </View>
+            <Bar value={to / 100} good={main} />
+          </View>
+        ))}
+      </Card>
+      <Card style={{ gap: 10 }}>
+        <Txt bold>{t('Baro_WGear')}</Txt>
+        <Links kind="item" ids={job.gear} wiki={wiki} show={show} />
+      </Card>
+      {job.trees.map(({ id, name, steps }) => (
+        <View key={id} style={{ gap: 12 }}>
+          <Txt size="heading">{say(name)}</Txt>
+          {steps.map(({ pick, of }, index) => (
+            <View key={of[0]} style={{ gap: 8, borderLeftWidth: 2, borderColor: colors.border, paddingLeft: 12 }}>
+              <Txt size="caption" tone="subtle">
+                {`${index + 1}. ${of.length > 1 ? t('Baro_WPick', pick, of.length) : ''}`}
+              </Txt>
+              {of.map((talent) => (
+                <Talent key={talent} id={talent} wiki={wiki} show={show} />
+              ))}
+            </View>
+          ))}
+        </View>
+      ))}
+    </>
+  );
+}
+
+function Talent({ id, wiki, show, place }: { id: string; wiki: WikiPages; show: Show; place?: boolean }) {
+  const { t, say, word } = useWords();
+  const talent = wiki.talent(id);
+  const at = wiki.placeOf(id);
+  if (!talent || !at) return null;
+  const recipes = talent.recipes.flatMap((item) => wiki.item(item)?.name ?? []).map(say);
+  return (
+    <Tile title={say(talent.name)} onPress={() => show(keyOf('talent', id))}>
+      {place && (
+        <Txt size="caption" tone="subtle">
+          {`${word(`Job_${at.job.id}`)} · ${say(at.tree.name)}`}
+        </Txt>
+      )}
+      {talent.text && (
+        <Txt size="small" tone="muted">
+          {say(talent.text)}
+        </Txt>
+      )}
+      {recipes.length > 0 && <Txt size="small">{`${t('Baro_WUnlocks')}: ${recipes.join(', ')}`}</Txt>}
+    </Tile>
+  );
+}
+
+/** Names that lead to their own pages. */
+function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki: WikiPages; show: Show }) {
+  const { t, say } = useWords();
+  const [all, setAll] = useState(false);
+  const shown = all ? ids : ids.slice(0, 10);
+  return (
+    <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {shown.map((id) => {
+        const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
+        return (
+          name && (
+            <Button key={id} onPress={() => show(keyOf(kind, id))}>
+              {say(name)}
+            </Button>
+          )
+        );
+      })}
+      {shown.length < ids.length && (
+        <Button kind="quiet" onPress={() => setAll(true)}>
+          {t('Baro_WMore', ids.length - shown.length)}
+        </Button>
+      )}
+    </View>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <View style={{ gap: 8 }}>
+      <Txt size="small" bold>
+        {label}
+      </Txt>
+      {children}
+    </View>
+  );
+}
+
+/** One thing, with everything it is linked to; the way back stays. */
+function Entry({ wiki, path, setPath }: { wiki: WikiPages; path: Key[]; setPath: (path: Key[]) => void }) {
+  const { t, say } = useWords();
+  const key = path.at(-1);
+  const [kind, id] = (key?.split(':') ?? []) as [EntryKind?, string?];
+  const one = kind && id ? wiki[kind](id) : undefined;
+  const title = one ? (typeof one.name === 'string' ? one.name : say(one.name)) : '';
+  return (
+    <Sheet open={!!one} close={() => setPath([])} title={title}>
+      {kind && id && one && (
+        <View key={key} style={{ gap: 18 }}>
+          {path.length > 1 && <Button onPress={() => setPath(path.slice(0, -1))}>{t('Plan_Back')}</Button>}
+          {'dlc' in one && one.dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
+          <About kind={kind} id={id} wiki={wiki} show={(next) => setPath([...path, next])} />
+        </View>
+      )}
+    </Sheet>
+  );
+}
+
+function About({ kind, id, wiki, show }: { kind: EntryKind; id: string; wiki: WikiPages; show: Show }) {
+  const { t, say, word } = useWords();
+  const { format } = useServer();
+  const price = usePrice();
+  const links = (label: string, to: EntryKind, ids: string[]) =>
+    ids.length > 0 && (
+      <Fact label={label}>
+        <Links kind={to} ids={ids} wiki={wiki} show={show} />
+      </Fact>
+    );
+  if (kind === 'item') {
+    const item = wiki.item(id);
+    if (!item) return null;
+    return (
+      <>
+        <Txt tone="muted">{`${word(`Kind_${item.kind}`)} · ${price(item)}`}</Txt>
+        {item.made
+          .filter(({ from }) => from.length > 0)
+          .map((recipe, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the ways to make it never change
+            <Fact key={index} label={`${t('Baro_WMade')} · ${word(`At_${recipe.at}`)}`}>
+              <Ingredients parts={recipe.from} wiki={wiki} show={show} />
+              <Txt size="caption" tone="subtle">
+                {[
+                  t('Baro_WTime', recipe.time),
+                  recipe.count > 1 && t('Baro_WCount', recipe.count),
+                  ...recipe.skills.map(({ skill, level }) => `${word(`Skill_${skill}`)} ${level}`),
+                  recipe.learned && t('Baro_WLearned'),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </Txt>
+            </Fact>
+          ))}
+        {item.into.length > 0 && (
+          <Fact label={t('Baro_WInto')}>
+            <Ingredients parts={item.into} wiki={wiki} show={show} />
+            {item.lottery && (
+              <Txt size="caption" tone="subtle">
+                {t('Baro_WLottery')}
+              </Txt>
+            )}
+          </Fact>
+        )}
+        {links(t('Baro_WCures'), 'affliction', wiki.cures(id))}
+        {links(t('Baro_WTaughtBy'), 'talent', wiki.taughtBy(id))}
+        {links(t('Baro_WUsedIn'), 'item', wiki.usedIn(id))}
+        {links(t('Baro_WApart'), 'item', wiki.madeFrom(id))}
+        {links(t('Baro_WDrops'), 'creature', wiki.droppedBy(id))}
+      </>
+    );
+  }
+  if (kind === 'affliction') {
+    const one = wiki.affliction(id);
+    if (!one) return null;
+    return (
+      <>
+        <Txt>{say(one.text)}</Txt>
+        {one.cures.length > 0 ? (
+          links(t('Baro_WTreat'), 'item', one.cures)
+        ) : (
+          <Txt size="small" tone="muted">
+            {t('Baro_WNoCure')}
+          </Txt>
+        )}
+        {links(t('Baro_WFrom'), 'creature', one.from)}
+      </>
+    );
+  }
+  if (kind === 'creature') {
+    const one = wiki.creature(id);
+    if (!one) return null;
+    return (
+      <>
+        <Txt>{say(one.text)}</Txt>
+        <Facts
+          facts={[
+            [t('Baro_WHealth'), format.number(one.health)],
+            [t('Baro_WHull'), one.hull > 0 ? format.number(one.hull) : '—'],
+            [t('Baro_WEnter'), t(one.enters ? 'Baro_WYes' : 'Baro_WNo')],
+          ]}
+        />
+        {links(t('Baro_WGives'), 'affliction', one.gives)}
+        {links(t('Baro_WLoot'), 'item', one.loot)}
+      </>
+    );
+  }
+  if (kind === 'talent') {
+    const one = wiki.talent(id);
+    const place = wiki.placeOf(id);
+    if (!one || !place) return null;
+    return (
+      <>
+        <Txt tone="muted">{`${word(`Job_${place.job.id}`)} · ${say(place.tree.name)}`}</Txt>
+        {one.text && <Txt>{say(one.text)}</Txt>}
+        {links(t('Baro_WUnlocks'), 'item', one.recipes)}
+      </>
+    );
+  }
+  const one = wiki.submarine(id);
+  if (!one) return null;
+  return (
+    <Facts
+      facts={[
+        [t('Baro_WKind'), word(`Sub_${one.kind}`)],
+        ...(one.kind === 'shuttle' ? [] : [[t('Baro_WTier', '').trim(), `${one.tier}`] as [string, string]]),
+        [t('Baro_WCost'), t('Baro_WPrice', format.number(one.price))],
+        [t('Baro_WCrew'), range(one.crewFrom, one.crewTo)],
+        [t('Baro_WSize'), t('Baro_WMeters', one.length, one.height)],
+        [t('Baro_WGuns'), `${one.guns}`],
+        [t('Baro_WCargo'), `${one.cargo}`],
+      ]}
+    />
+  );
+}
+
+function Ingredients({ parts: list, wiki, show }: { parts: WikiItem['into']; wiki: WikiPages; show: Show }) {
+  return (
+    <View style={{ gap: 8 }}>
+      {list.map(({ of, count }) => (
+        <View key={of.join()} style={{ flexDirection: 'row', gap: 10 }}>
+          <Txt size="small" bold style={{ minWidth: 30, paddingTop: 13, textAlign: 'right' }}>
+            {`${count} ×`}
+          </Txt>
+          <Links kind="item" ids={of} wiki={wiki} show={show} />
+        </View>
+      ))}
+    </View>
+  );
+}

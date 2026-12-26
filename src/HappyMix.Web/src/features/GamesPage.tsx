@@ -7,6 +7,7 @@ import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
 import { CrewTab } from './barotrauma/CrewTab';
 import { ModsTab } from './barotrauma/ModsTab';
+import { WikiTab } from './barotrauma/WikiTab';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
@@ -126,6 +127,8 @@ function Game({
       ) : game.key === 'barotrauma' ? (
         open === 'mods' ? (
           <ModsTab />
+        ) : open === 'wiki' ? (
+          <WikiTab />
         ) : (
           <CrewTab />
         )
