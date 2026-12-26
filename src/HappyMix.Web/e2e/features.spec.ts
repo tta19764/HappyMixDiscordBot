@@ -367,6 +367,18 @@ test('a map can be looked at and zoomed', async ({ page, isMobile }) => {
   await expect(main.getByRole('heading', { name: /^Window/ })).toBeVisible();
 });
 
+test('names of positions follow the language at once', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The language is chosen in the same way there');
+  await signIn(page, 'anna');
+  await page.goto(`${app}/games/cs2/positions?map=mirage`);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'T Ramp', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('menuitemradio', { name: 'Українська' }).click();
+  await expect(main.getByRole('button', { name: 'Т рампа', exact: true, includeHidden: true })).toBeVisible();
+  await expect(main.getByRole('button', { name: 'T Ramp', exact: true, includeHidden: true })).toHaveCount(0);
+});
+
 test('every map has its picture', async ({ page }) => {
   await signIn(page, 'anna');
   for (const [id, name] of [

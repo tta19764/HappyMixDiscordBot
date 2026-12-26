@@ -36,6 +36,7 @@ export default function More() {
   const t = useText();
   const { language, theme, othersLooks } = useSettings();
   const { server, session, person } = useServer();
+  const cache = useQueryClient();
   const bar = useBar();
   const waitingOn = useWaiting();
   const [choosing, setChoosing] = useState(false);
@@ -120,7 +121,11 @@ export default function More() {
         <Txt bold>{t('Language')}</Txt>
         <Segments
           value={language}
-          onChange={setLanguage}
+          onChange={(value) => {
+            setLanguage(value);
+            // Much of what the server sends is in the reader's language.
+            void cache.invalidateQueries();
+          }}
           options={(Object.keys(languages) as Language[]).map((value) => ({ value, label: languages[value] }))}
         />
         <Txt bold>{t('Theme')}</Txt>
