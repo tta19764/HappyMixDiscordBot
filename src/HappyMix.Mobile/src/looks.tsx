@@ -7,7 +7,7 @@ import Svg, { Defs, Line, LinearGradient, Path, Rect, Stop } from 'react-native-
 import type { WornLooks } from '@/api/generated';
 import { badges } from '@/looks/badges';
 import { depths, effects, rays, type Thing, type Tint } from '@/looks/effects';
-import { frames, type Layer, room, type Turn } from '@/looks/frames';
+import { frames, type How, type Layer, room, type Turn } from '@/looks/frames';
 import { along, clear, mix } from './color';
 import { lookPictures } from './lookPictures';
 import { shineAt, slideAt } from './moving';
@@ -150,6 +150,11 @@ function turnMotion({ how, seconds, late = 0, back }: Turn): Motion {
       const [from, to] = back ? ['2.2deg', '-2.2deg'] : ['-2.2deg', '2.2deg'];
       return sway({ from: { transform: [{ rotate: from }] }, to: { transform: [{ rotate: to }] } }, seconds, -late);
     }
+    case 'wag':
+    case 'hang': {
+      const [from, to] = back ? ['6deg', '-6deg'] : ['-6deg', '6deg'];
+      return sway({ from: { transform: [{ rotate: from }] }, to: { transform: [{ rotate: to }] } }, seconds, -late);
+    }
     case 'breathe':
       return sway(breathing, seconds, -late);
     case 'twinkle': {
@@ -191,6 +196,13 @@ const breathing = {
   to: { opacity: 1, transform: [{ scale: 1.025 }] },
 };
 
+/** What it turns around, when that isn't its middle. */
+const origins: Partial<Record<How, ViewStyle['transformOrigin']>> = {
+  swing: ['50%', '84%', 0],
+  wag: ['50%', '84%', 0],
+  hang: ['50%', 0, 0],
+};
+
 function FrameLayer({ layer: { picture, moves = [], strip, flip, spot } }: { layer: Layer }) {
   let shown: ReactNode = strip ? (
     <Strip picture={picture} {...strip} />
@@ -201,10 +213,7 @@ function FrameLayer({ layer: { picture, moves = [], strip, flip, spot } }: { lay
   );
   for (const move of [...moves].reverse())
     shown = (
-      <Move
-        by={turnMotion(move)}
-        style={{ flex: 1, transformOrigin: move.how === 'swing' ? ['50%', '84%', 0] : undefined }}
-      >
+      <Move by={turnMotion(move)} style={{ flex: 1, transformOrigin: origins[move.how] }}>
         {shown}
       </Move>
     );
@@ -282,6 +291,10 @@ const names: Record<string, ColorName[]> = {
   'name-frost': ['sky', 'violet'],
   'name-spectrum': ['coral', 'amber', 'mint', 'sky', 'violet'],
   'name-shine': ['text', 'amber', 'text'],
+  'name-aurora': ['mint', 'violet'],
+  'name-rose': ['coral', 'pink'],
+  'name-lava': ['coral', 'amber', 'pink'],
+  'name-neon': ['pink', 'violet', 'sky'],
 };
 const plates: Record<string, [ColorName, ColorName]> = {
   'plate-aurora': ['mint', 'violet'],
@@ -293,6 +306,12 @@ const plates: Record<string, [ColorName, ColorName]> = {
   'plate-sakura': ['pink', 'coral'],
   'plate-forest': ['mint', 'amber'],
   'plate-storm': ['sky', 'pink'],
+  'plate-lava': ['coral', 'amber'],
+  'plate-frost': ['sky', 'surface2'],
+  'plate-galaxy': ['violet', 'pink'],
+  'plate-circuit': ['mint', 'sky'],
+  'plate-clouds': ['sky', 'violet'],
+  'plate-hearts': ['pink', 'coral'],
 };
 /** Fonts that phones already have. */
 export const fonts: Record<string, TextStyle> = {
@@ -322,7 +341,13 @@ function useRound(seconds: number) {
 }
 
 /** The names that move, and how long a round of each one is, in seconds. */
-const rounds: Record<string, number> = { 'name-shine': 5, 'name-spectrum': 8, 'name-legend': 6 };
+const rounds: Record<string, number> = {
+  'name-shine': 5,
+  'name-spectrum': 8,
+  'name-legend': 6,
+  'name-lava': 8,
+  'name-neon': 8,
+};
 
 /** Whether something about a name moves, so that it has to be watched. */
 export const nameMoves = (worn: WornLooks | null) => !!worn?.plate || !!(worn?.name && worn.name in rounds);
@@ -394,7 +419,7 @@ const share = (value: number) => `${value}%` as const;
 const down = (percent: number): ViewStyle => ({ transform: [{ translateY: share(percent) }] });
 
 /** How a thing goes through the card. It is in a column as tall as the card, so its way is counted from the card. */
-function wayMotion({ way, seconds, late, top, drift = 0 }: Thing): Motion | undefined {
+function wayMotion({ way, seconds, late, top, back, drift = 0 }: Thing): Motion | undefined {
   const own = { animationDuration: `${seconds}s`, animationDelay: `${-late}s` } as const;
   const aside = (part: number, up: number): ViewStyle => ({
     transform: [{ translateX: drift * part }, { translateY: share(top - up) }],
@@ -411,6 +436,14 @@ function wayMotion({ way, seconds, late, top, drift = 0 }: Thing): Motion | unde
         ...own,
         animationName: { from: down(100), '70%': { ...down(30), opacity: 0.7 }, to: { ...down(0), opacity: 0 } },
         animationTimingFunction: 'linear',
+      };
+    case 'cross':
+      // Its row starts before the card and ends behind it.
+      return {
+        ...own,
+        animationName: { from: { transform: [{ translateX: '0%' }] }, to: { transform: [{ translateX: '100%' }] } },
+        animationTimingFunction: 'linear',
+        animationDirection: back ? 'reverse' : 'normal',
       };
     case 'wander':
       return {
@@ -513,7 +546,8 @@ function ownMotion({ own, ownSeconds = 1, late, drift = 0, turn = 0 }: Thing): M
 }
 
 function OneThing({ thing, tint }: { thing: Thing; tint?: string }) {
-  const { picture, left, top, size, tall = 1, shown, way, own, turn = 0, strip } = thing;
+  const { picture, left, top, size, tall = 1, shown, way, own, back, turn = 0, strip } = thing;
+  const across = way === 'cross';
   const falls = way === 'fall';
   const leans = falls && !own;
   return (
@@ -523,23 +557,31 @@ function OneThing({ thing, tint }: { thing: Thing; tint?: string }) {
         // What falls starts above the card and ends below it.
         top: falls ? size * tall * -1.6 : 0,
         bottom: falls ? size * tall * -0.4 : 0,
-        left: share(left),
-        width: size,
+        left: across ? size * -1.3 : share(left),
+        right: across ? size * -0.3 : undefined,
+        width: across ? undefined : size,
         opacity: shown,
         transform: leans ? [{ rotate: `${turn}deg` }] : undefined,
       }}
     >
-      <Move by={wayMotion(thing)} style={{ flex: 1, ...down(top) }}>
+      <Move
+        by={wayMotion(thing)}
+        style={across ? { flex: 1, transform: [{ translateX: share(left) }] } : { flex: 1, ...down(top) }}
+      >
         <Move
           by={ownMotion(thing)}
           style={{
+            position: 'absolute',
+            top: across ? share(top) : 0,
             width: size,
             height: size * tall,
             opacity: own === 'shoot' ? 0 : 1,
             transform: leans ? undefined : [{ rotate: `${turn}deg` }],
           }}
         >
-          {strip ? <Strip picture={picture} {...strip} /> : <Shown picture={picture} tint={tint} />}
+          <View style={{ flex: 1, transform: [{ scaleX: back ? -1 : 1 }] }}>
+            {strip ? <Strip picture={picture} {...strip} /> : <Shown picture={picture} tint={tint} />}
+          </View>
         </Move>
       </Move>
     </View>

@@ -36,8 +36,12 @@
   width: calc(var(--count) * 100%);
   background: 0 0 / 100% 100% no-repeat;
 }
-.look-turn-swing {
+.look-turn-swing,
+.look-turn-wag {
   transform-origin: 50% 84%;
+}
+.look-turn-hang {
+  transform-origin: 50% 0;
 }
 
 /* Mixed with the text color, so that every theme keeps them easy to read (theme.test.ts checks it). */
@@ -96,6 +100,28 @@
   --d: color-mix(in srgb, var(--hm-c-sky) var(--ink, 70%), var(--hm-text));
   --e: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
   background-image: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--d), var(--e), var(--a));
+  background-size: 200% 100%;
+}
+.look-name-aurora {
+  --from: color-mix(in srgb, var(--hm-c-mint) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
+}
+.look-name-rose {
+  --from: color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text));
+  --to: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
+}
+.look-name-lava {
+  --a: color-mix(in srgb, var(--hm-c-coral) var(--ink, 70%), var(--hm-text));
+  --b: color-mix(in srgb, var(--hm-c-amber) var(--ink, 70%), var(--hm-text));
+  --c: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
+  background-image: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--a));
+  background-size: 200% 100%;
+}
+.look-name-neon {
+  --a: color-mix(in srgb, var(--hm-c-pink) var(--ink, 70%), var(--hm-text));
+  --b: color-mix(in srgb, var(--hm-c-violet) var(--ink, 70%), var(--hm-text));
+  --c: color-mix(in srgb, var(--hm-c-sky) var(--ink, 70%), var(--hm-text));
+  background-image: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--a));
   background-size: 200% 100%;
 }
 .look-name-shine {
@@ -178,6 +204,30 @@
   --plate-1: var(--hm-c-sky);
   --plate-2: var(--hm-c-pink);
 }
+.look-plate-lava {
+  --plate-1: var(--hm-c-coral);
+  --plate-2: var(--hm-c-amber);
+}
+.look-plate-frost {
+  --plate-1: var(--hm-c-sky);
+  --plate-2: var(--hm-surface-2);
+}
+.look-plate-galaxy {
+  --plate-1: var(--hm-c-violet);
+  --plate-2: var(--hm-c-pink);
+}
+.look-plate-circuit {
+  --plate-1: var(--hm-c-mint);
+  --plate-2: var(--hm-c-sky);
+}
+.look-plate-clouds {
+  --plate-1: var(--hm-c-sky);
+  --plate-2: var(--hm-c-violet);
+}
+.look-plate-hearts {
+  --plate-1: var(--hm-c-pink);
+  --plate-2: var(--hm-c-coral);
+}
 /* The side menu has a ground of its own, dark in the light themes too, and little room: no plate there. */
 .look-side {
   --hm-text: var(--hm-side-ink);
@@ -225,10 +275,10 @@
   inset-block: 0;
   transform: translateY(var(--at));
 }
-.look-way-fall {
-  rotate: 0deg;
+.look-way-cross {
+  transform: translate(var(--from), var(--at));
 }
-.look-effect-rain .look-way-fall {
+:is(.look-effect-rain, .look-effect-thunder) .look-way-fall {
   rotate: var(--turn);
 }
 .look-own:not(.look-own-shoot) {
@@ -426,6 +476,9 @@
   .look-turn-swing.look-move {
     animation: look-swing 5s ease-in-out infinite alternate;
   }
+  :is(.look-turn-wag, .look-turn-hang).look-move {
+    animation: look-wag 2s ease-in-out infinite alternate;
+  }
   .look-turn-breathe.look-move {
     animation: look-breathe 2.4s ease-in-out infinite alternate;
   }
@@ -446,6 +499,9 @@
   }
   .look-way-wander.look-move {
     animation: look-wander 12s ease-in-out infinite;
+  }
+  .look-way-cross.look-move {
+    animation: look-cross 20s linear infinite;
   }
   .look-own-sway.look-move {
     animation: look-sway 3s ease-in-out infinite alternate;
@@ -483,7 +539,7 @@
   .look-plate.look-move {
     animation: look-pass 18s linear infinite;
   }
-  .look-name-spectrum.look-move {
+  :is(.look-name-spectrum, .look-name-lava, .look-name-neon).look-move {
     animation: look-slide 8s linear infinite;
   }
 }
@@ -553,6 +609,14 @@
   }
   to {
     transform: rotate(2.2deg);
+  }
+}
+@keyframes look-wag {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
   }
 }
 @keyframes look-breathe {
@@ -668,6 +732,14 @@
   }
   80% {
     transform: translate(calc(var(--drift) * -0.6), calc(var(--at) - 5%));
+  }
+}
+@keyframes look-cross {
+  from {
+    transform: translate(calc(var(--wide) * -1.3), var(--at));
+  }
+  to {
+    transform: translate(calc(100% + var(--wide) * 0.3), var(--at));
   }
 }
 @keyframes look-sway {

@@ -45,11 +45,11 @@ test('a member sees what a look costs and is asked nothing for trying', async ({
   await signIn(page, 'anna');
   await page.goto(`${app}/coins/looks`);
   const main = page.getByRole('main');
-  await main.getByRole('button', { name: /^Snow/ }).click();
+  await main.getByRole('button', { name: /^Snow\b/ }).click();
   await expect(main.getByRole('button', { name: 'Rent for 100 coins' })).toBeVisible();
   await expect(main.locator('.look-effect.look-effect-snow').first()).toBeAttached();
   expect(await fits(page)).toBe(true);
-  await main.getByRole('button', { name: /^Snow/ }).click();
+  await main.getByRole('button', { name: /^Snow\b/ }).click();
   await expect(main.getByRole('button', { name: 'Rent for 100 coins' })).toHaveCount(0);
 });
 
