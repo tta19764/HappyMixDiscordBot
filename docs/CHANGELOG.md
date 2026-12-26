@@ -4,7 +4,7 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
-## v0.4.1 CS2 maps with every position, GIFs for profiles and new looks
+## v0.4.1 CS2 maps with every position, profiles to share and new looks
 
 - CS2 maps (`/games/cs2/positions`): `Cs2/maps.json` has ten maps (the seven of Premier and FACEIT, Train, Overpass, Vertigo) with 308 positions in English, Ukrainian and Russian, their shapes and the part of the map. A few positions have a name but no shape yet.
 - The tab opens as a view to look at: parts of the map, names on and off, a search, and a card of the chosen place with a link to its lineups (`?map=…&spot=…`). Changing positions is behind the switch "Edit positions".
@@ -12,12 +12,14 @@ Russian). Some patch versions only fixed a release and have no section here.
 - Uploaded map pictures are gone, with their endpoints. Migration `RemoveUtilityMapImages` drops `UtilityMapImages` and clears shapes, because they were drawn on those pictures. Names and lineups stay.
 - The last FACEIT results count only as many matches as someone played; one match was shown as five losses.
 - Profile backgrounds: `MemberCardChoices` has `Layout` and `Wide` (`MemberCardLayout`: `Rest`, `Top`, `Under`, `Height`, `Dark`). Without `Wide` the profile page follows the mini profile. Cards saved before keep `Full` and `Place`; new choices fill these two for older Android apps. Rules shared with the app: `people/layout.ts`. "Place it for me" is only on the site: the app can't read a picture's colors without a new package.
-- Looks are built from baked pictures listed in `looks/frames.ts` and `looks/effects.ts`, which the site and the app share. Free CC0 art and our own; `looks/pictures/CREDITS.md` and the Looks page name the artists. Looks off the screen stop, and so does everything with reduced motion.
-- Phasmophobia: kinds of rooms have colors, icons and names (`features/rooms.ts`), plans show simple furniture (`features/furniture.ts`), maps are grouped by size, and the finder has numbered steps.
+- Shared profiles: `/p/{token}` is served without sign-in from the site's second page `guest.html`, with `og:` tags for previews. `api/v1/shared/{token}` and its `/picture` are the only API addresses that answer signed-out people; a test keeps it that way. One link per member and server (migration `AddProfileShares`); it stops working when it is turned off or its owner leaves. What someone does right now, groups, birthday and accounts are never in it.
+- "Share" and `/profile` (58 slash commands now) post the profile in Discord. Ranks are uploaded as the bot's application emojis the first time (`Resources/Ranks`, drawn by `tools/rank-icons.mjs`). Backgrounds over 9.9 MB are left out of the post, and its button needs `Dashboard:PublicUrl` with https.
+- Looks are built from baked pictures listed in `looks/frames.ts` and `looks/effects.ts`, which the site and the app share. Free CC0 art and our own; `looks/pictures/CREDITS.md` and the Looks page name the artists. Looks off the screen stop, and so does everything with reduced motion. 39 looks are new: 11 frames, 10 card effects, 6 nameplates, 8 badges and 4 name styles; the first pixel fire is back beside the newer one, now Blaze.
+- Phasmophobia: kinds of rooms have colors, icons and names (`features/rooms.ts`), plans show simple furniture (`features/furniture.ts`), stairs have walls, steps and an arrow, a thick wall shows what is indoors, maps are grouped by size, and the finder has numbered steps. Middle floors show plain stairs: the data doesn't say which go up.
 - The Dota 2 Posting page opens when the meta is posted once a week; the list of days made a Sunday that doesn't exist. A page that breaks says so, shows the error and keeps the menu.
 - Smaller fixes: hours on Home from 10 are whole numbers, Dust II has one name, roles of Dota 2 and League of Legends have names in every language, game cards have no gaps on a phone, the leaderboard's help no longer promises a month.
-- The Android app has all of it and shows its version as 0.4.1. The maps, the GIF background and Phasmophobia were tried on an Android emulator, not on a real phone.
-- One migration (`RemoveUtilityMapImages`), no new settings.
+- The Android app has all of it and shows its version as 0.4.1. It was tried on an Android emulator, not on a real phone. A shared profile was not posted in a real Discord server.
+- Two migrations (`RemoveUtilityMapImages`, `AddProfileShares`), no new settings.
 
 ## v0.3.11 Faceit for CS2 and Phasmophobia maps with plans
 
