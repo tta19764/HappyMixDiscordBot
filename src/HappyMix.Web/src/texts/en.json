@@ -4067,6 +4067,7 @@
   "Role_OnProfiles": "On profiles",
   "Role_OnlyRights": "HappyMix made it to give exactly these rights. Change them on the People tab.",
   "Role_Order_AboveBot": "Roles above HappyMix’s own can’t be moved here. To move them, put HappyMix’s role higher in Discord: Server Settings → Roles.",
+  "Role_Order_Back": "Undo",
   "Role_Order_Clash": "This order can’t be saved: somebody would get or lose power over other people or roles. These roles can’t change places:",
   "Role_Order_Group": "Own group",
   "Role_Order_Groups": "Own groups",

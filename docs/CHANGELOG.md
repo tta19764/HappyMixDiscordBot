@@ -4,6 +4,18 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.2 Anime in your language, releases in the calendar and the order of roles
+
+- "Download for Android" stands under the last release note when `Dashboard:PublicUrl` is https and the file is there. `/download/android` gives it to signed-in people who share a server with the bot. A tag builds the APK first (`android.yml` is called by `ci-cd.yml`), and the deployment puts it into the data volume as `android/happymix.apk`; it isn't in the public image or in backups. A tag without the app's own signing key fails.
+- Anime titles: `IAnimeNames` (`AnimeNameBook`) asks Hikka for Ukrainian titles and Shikimori for Russian ones, by MyAnimeList number, many at once. They are kept in the media cache for 30 days; a missing one is asked for again after a day, and a site that fails is left alone for 10 minutes. No key is needed. Shikimori asks applications to register with it; the bot isn't registered.
+- Genres are translated in the pages' own texts; a genre AniList adds later shows in English. Chinese, Taiwanese and Korean titles (`countryOfOrigin`) are hidden until the switch is on, kept in the browser or phone, except those on one's lists.
+- Releases in the calendar (`calendar/releases`): one's own list and those of one's groups, never anybody else's, also not for moderators. The job `renew-release-dates` (every 3 hours) keeps dates from TVmaze, AniList and, with `Media:TmdbApiKey`, TMDB in the media cache. A title without a known date is missing, and one with only a day has no time.
+- Order of roles (`roles/order`): everybody with a right that depends on the order is compared with every member and role before and after; any difference refuses the order and names the roles. With an incomplete member list only roles below every role with such rights move. All moves are one request; an order made from an old list is refused.
+- Barotrauma wiki icons: 226 from game-icons.net (CC BY 3.0), built by `tools/baro-icons.mjs`; authors are named on the page and in `features/barotrauma/CREDITS.md`. New entries get the icon of their kind.
+- Tests close only their own database; closing all of them sometimes broke a test that ran beside.
+- The Android app has all of it and shows its version as 0.4.2. It was tried on an Android emulator, not on a real phone. The order of roles was not tried on a real Discord server, film dates not with a real TMDB key, and the build of the APK in a release first runs with this one.
+- No migrations, no new settings.
+
 ## v0.4.1 Barotrauma, Battlegrounds, anime, CS2 maps and profiles to share
 
 - Barotrauma crew (`/games/barotrauma`, `/barotrauma crew`): one main job and up to two to stand in for. With roles switched on, the bot makes or takes a server role per job and keeps it in step. The job pictures (`crew-*.webp`) are drawn by `tools/crew-pictures.mjs`; the game's license doesn't allow using its art.

@@ -3719,6 +3719,7 @@
   <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Роли выше роли HappyMix здесь перемещать нельзя. Чтобы это изменить, поднимите роль HappyMix в Discord: Настройки сервера → Роли.</value></data>
   <data name="App_Role_Order_Group" xml:space="preserve"><value>Отдельная группа</value></data>
   <data name="App_Role_Order_Groups" xml:space="preserve"><value>Отдельные группы</value></data>
+  <data name="App_Role_Order_Back" xml:space="preserve"><value>Шаг назад</value></data>
   <data name="App_Role_Order_Clash" xml:space="preserve"><value>Этот порядок нельзя сохранить: кто-то получил бы или потерял бы власть над другими людьми или ролями. Эти роли нельзя менять местами:</value></data>
   <data name="App_Role_Order_Under" xml:space="preserve"><value>Этот порядок нельзя сохранить: Discord не дал полного списка участников, поэтому безопасно перемещать можно только роли ниже «{0}».</value></data>
   <data name="App_Role_Order_Stale" xml:space="preserve"><value>Тем временем роли в Discord изменились. Отмените свои изменения и начните заново.</value></data>

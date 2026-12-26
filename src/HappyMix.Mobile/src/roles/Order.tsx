@@ -80,7 +80,7 @@ export function OrderBar({ state }: { state: RoleOrder }) {
           {t('Set_Discard')}
         </Button>
         <Button disabled={saving || stale} style={{ flexGrow: 1 }} onPress={state.undo}>
-          {t('Undo')}
+          {t('Role_Order_Back')}
         </Button>
         <Button kind="primary" busy={saving} disabled={!allowed} style={{ flexGrow: 1 }} onPress={state.save}>
           {t('Plan_Save')}

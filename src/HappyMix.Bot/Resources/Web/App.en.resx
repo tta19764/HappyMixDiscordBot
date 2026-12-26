@@ -3719,6 +3719,7 @@
   <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Roles above HappyMix’s own can’t be moved here. To move them, put HappyMix’s role higher in Discord: Server Settings → Roles.</value></data>
   <data name="App_Role_Order_Group" xml:space="preserve"><value>Own group</value></data>
   <data name="App_Role_Order_Groups" xml:space="preserve"><value>Own groups</value></data>
+  <data name="App_Role_Order_Back" xml:space="preserve"><value>Undo</value></data>
   <data name="App_Role_Order_Clash" xml:space="preserve"><value>This order can’t be saved: somebody would get or lose power over other people or roles. These roles can’t change places:</value></data>
   <data name="App_Role_Order_Under" xml:space="preserve"><value>This order can’t be saved: Discord didn’t give the whole member list, so only roles below “{0}” can be moved safely.</value></data>
   <data name="App_Role_Order_Stale" xml:space="preserve"><value>The roles changed in Discord meanwhile. Discard your changes and start again.</value></data>

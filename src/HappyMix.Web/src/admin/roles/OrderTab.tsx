@@ -156,7 +156,7 @@ export function Order({ page }: { page: RolesPage }) {
               {t('Set_Discard')}
             </Button>
             <Button onClick={() => setDraft(withoutLastMove(draft))} disabled={save.isPending || stale}>
-              {t('Undo')}
+              {t('Role_Order_Back')}
             </Button>
             <Button
               variant="primary"
