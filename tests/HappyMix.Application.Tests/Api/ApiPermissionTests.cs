@@ -84,6 +84,8 @@ public sealed class ApiPermissionTests
         (HttpMethod.Put, "calendar/celebrations/00000000-0000-0000-0000-000000000001", new { name = "x", month = 1, day = 1 }, false),
         (HttpMethod.Delete, "calendar/celebrations/00000000-0000-0000-0000-000000000001", null, false),
         (HttpMethod.Put, "calendar/celebrations/Easter/shown", new { shown = false }, true),
+        (HttpMethod.Post, "roles/order/preview", new { before = new[] { "61", "70", "66", "67", "60", "64" }, order = new[] { "61", "70", "66", "67", "60", "64" } }, true),
+        (HttpMethod.Put, "roles/order", new { before = new[] { "61", "70", "66", "67", "60", "64" }, order = new[] { "61", "70", "66", "67", "60", "64" } }, true),
         (HttpMethod.Post, "roles", new { name = "x", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
         (HttpMethod.Put, "roles/60", new { name = "Captain", hoisted = false, mentionable = false, rights = Array.Empty<string>(), shown = "auto" }, true),
         (HttpMethod.Put, "roles/60/set", new { set = "display" }, true),

@@ -31,5 +31,5 @@ public abstract class ApiController : ControllerBase
     private protected ActionResult<TOut> Answer<TIn, TOut>(Result<TIn> result, Func<TIn, TOut> map) => result.IsSuccess ? Ok(map(result.Value)) : Refused(result.Error);
 
     private protected ObjectResult Refused(ErrorDescriptor error) =>
-        ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status422UnprocessableEntity, error.Code, Host.Translate(error.Description));
+        ApiRulesAttribute.Problem(HttpContext, StatusCodes.Status422UnprocessableEntity, error.Code, Host.Translate(error.Description, [.. error.Arguments]));
 }

@@ -194,6 +194,7 @@ export const shapes = define({
   up: ['M6 15l6-6 6 6'],
   grip: ['M9 6h1', 'M15 6h1', 'M9 12h1', 'M15 12h1', 'M9 18h1', 'M15 18h1'],
   check: [['M5 12l5 5 9-10', 'draw']],
+  lock: ['M5 11h14v9H5z', ['M8 11V8a4 4 0 0 1 8 0v3', 'lift']],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   plus: [['M12 5v14M5 12h14', 'pop']],
   minus: ['M5 12h14'],

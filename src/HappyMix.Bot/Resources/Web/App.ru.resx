@@ -3700,6 +3700,20 @@
   <data name="App_Role_Block_app" xml:space="preserve"><value>Этой ролью управляет приложение или сам Discord</value></data>
   <data name="App_Role_Block_aboveBot" xml:space="preserve"><value>Выше роли HappyMix, поэтому изменить её можно только в Discord</value></data>
   <data name="App_Role_Block_aboveYou" xml:space="preserve"><value>Не ниже вашей высшей роли, поэтому вы не можете её изменить</value></data>
+  <data name="App_Role_Tab_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Role_Order_Lead" xml:space="preserve"><value>Как роли стоят на сервере: от этого зависят группы в списке участников и цвет имён. Перетащите роль или используйте стрелки, затем сохраните. Права ни у кого не изменятся.</value></data>
+  <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Роли выше роли HappyMix здесь перемещать нельзя. Чтобы это изменить, поднимите роль HappyMix в Discord: Настройки сервера → Роли.</value></data>
+  <data name="App_Role_Order_Group" xml:space="preserve"><value>Отдельная группа</value></data>
+  <data name="App_Role_Order_Groups" xml:space="preserve"><value>Отдельные группы</value></data>
+  <data name="App_Role_Order_Clash" xml:space="preserve"><value>Этот порядок нельзя сохранить: кто-то получил бы или потерял бы власть над другими людьми или ролями. Эти роли нельзя менять местами:</value></data>
+  <data name="App_Role_Order_Under" xml:space="preserve"><value>Этот порядок нельзя сохранить: Discord не дал полного списка участников, поэтому безопасно перемещать можно только роли ниже «{0}».</value></data>
+  <data name="App_Role_Order_Stale" xml:space="preserve"><value>Тем временем роли в Discord изменились. Отмените свои изменения и начните заново.</value></data>
+  <data name="App_Role_Order_Saved" xml:space="preserve"><value>Порядок сохранён в Discord.</value></data>
+  <data name="App_Role_Order_LeaveBody" xml:space="preserve"><value>Новый порядок ролей будет потерян.</value></data>
+  <data name="App_Role_Lock_noRight" xml:space="preserve"><value>У HappyMix нет разрешения управлять ролями</value></data>
+  <data name="App_Role_Lock_botRole" xml:space="preserve"><value>Роль самого HappyMix</value></data>
+  <data name="App_Role_Lock_aboveBot" xml:space="preserve"><value>Выше роли HappyMix</value></data>
+  <data name="App_Role_Lock_aboveYou" xml:space="preserve"><value>Не ниже вашей высшей роли</value></data>
   <data name="App_Role_Kind_everyone" xml:space="preserve"><value>Все</value></data>
   <data name="App_Role_Kind_app" xml:space="preserve"><value>Приложение</value></data>
   <data name="App_Role_Kind_booster" xml:space="preserve"><value>Бустеры</value></data>

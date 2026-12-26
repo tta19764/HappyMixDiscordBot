@@ -18671,6 +18671,124 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/roles/order/preview": {
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "previewRoleOrder",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleOrderCheck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/roles/order": {
+      "put": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "setRoleOrder",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/roles/{roleId}/people": {
       "put": {
         "tags": [
@@ -37920,6 +38038,23 @@
           }
         }
       },
+      "RoleClash": {
+        "required": [
+          "higher",
+          "lower"
+        ],
+        "type": "object",
+        "properties": {
+          "higher": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "lower": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        }
+      },
       "RoleInput": {
         "required": [
           "name",
@@ -37986,6 +38121,68 @@
           "common",
           "display"
         ]
+      },
+      "RoleLock": {
+        "enum": [
+          "noRight",
+          "botRole",
+          "aboveBot",
+          "aboveYou",
+          null
+        ]
+      },
+      "RoleOrderCheck": {
+        "required": [
+          "allowed",
+          "clashes",
+          "under"
+        ],
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "clashes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleClash"
+            }
+          },
+          "under": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "RoleOrderInput": {
+        "required": [
+          "before",
+          "order"
+        ],
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        }
       },
       "RolePerson": {
         "required": [
@@ -38093,7 +38290,8 @@
           "lookChoice",
           "set",
           "strays",
-          "above"
+          "above",
+          "lock"
         ],
         "type": "object",
         "properties": {
@@ -38212,6 +38410,16 @@
               "pattern": "^[0-9]+$",
               "type": "string"
             }
+          },
+          "lock": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RoleLock"
+              }
+            ]
           }
         }
       },

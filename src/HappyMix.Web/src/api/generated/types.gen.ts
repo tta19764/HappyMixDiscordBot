@@ -3374,6 +3374,11 @@ export type RoleChangesInput = {
     remove: Array<string>;
 };
 
+export type RoleClash = {
+    higher: string;
+    lower: string;
+};
+
 export type RoleInput = {
     name: string;
     color: null | string;
@@ -3386,6 +3391,19 @@ export type RoleInput = {
 };
 
 export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'job' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
+
+export type RoleLock = 'noRight' | 'botRole' | 'aboveBot' | 'aboveYou';
+
+export type RoleOrderCheck = {
+    allowed: boolean;
+    clashes: Array<RoleClash>;
+    under: null | string;
+};
+
+export type RoleOrderInput = {
+    before: Array<string>;
+    order: Array<string>;
+};
 
 export type RolePerson = {
     userId: string;
@@ -3426,6 +3444,7 @@ export type RoleRow = {
     set: null | string;
     strays: boolean;
     above: null | string;
+    lock: null | RoleLock;
 };
 
 export type RoleShown = 'auto' | 'always' | 'never';
@@ -13313,6 +13332,58 @@ export type RaiseLabelErrors = {
 export type RaiseLabelError = RaiseLabelErrors[keyof RaiseLabelErrors];
 
 export type RaiseLabelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type PreviewRoleOrderData = {
+    body: RoleOrderInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/order/preview';
+};
+
+export type PreviewRoleOrderErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PreviewRoleOrderError = PreviewRoleOrderErrors[keyof PreviewRoleOrderErrors];
+
+export type PreviewRoleOrderResponses = {
+    /**
+     * OK
+     */
+    200: RoleOrderCheck;
+};
+
+export type PreviewRoleOrderResponse = PreviewRoleOrderResponses[keyof PreviewRoleOrderResponses];
+
+export type SetRoleOrderData = {
+    body: RoleOrderInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/order';
+};
+
+export type SetRoleOrderErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetRoleOrderError = SetRoleOrderErrors[keyof SetRoleOrderErrors];
+
+export type SetRoleOrderResponses = {
     /**
      * No Content
      */

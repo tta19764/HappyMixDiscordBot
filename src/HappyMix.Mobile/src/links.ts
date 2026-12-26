@@ -49,7 +49,7 @@ const tabs: Record<string, string[]> = {
   me: ['watchlist'],
   activity: ['members', 'channels', 'cleanup'],
   membership: ['regulars', 'members', 'guests'],
-  roles: ['people', 'advice'],
+  roles: ['order', 'people', 'advice'],
   developer: ['queues', 'limits'],
   help: ['commands'],
   inventory: ['items', 'cs2', 'dota2', 'changes', 'alerts', 'board', 'accounts'],

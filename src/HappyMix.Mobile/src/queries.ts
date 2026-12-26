@@ -383,6 +383,13 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getRoles({ path, throwOnError: true })).data,
       staleTime: 30 * seconds,
     }),
+    /** Whether the roles can stand in this order without changing anybody's rights. */
+    roleOrder: (before: string[], order: string[]) =>
+      queryOptions({
+        queryKey: [...key, 'roles', 'order', before, order],
+        queryFn: async () => (await api.previewRoleOrder({ path, body: { before, order }, throwOnError: true })).data,
+        retry: false,
+      }),
     /** What giving someone exactly these rights would change. */
     rightsPreview: (memberId: string, rights: string[]) =>
       queryOptions({
