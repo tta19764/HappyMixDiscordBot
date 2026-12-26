@@ -75,4 +75,12 @@ export const featureGames: FeatureGame[] = [
       { key: 'maps', label: 'Ph_Maps', icon: 'map' },
     ],
   },
+  {
+    key: 'barotrauma',
+    name: 'Barotrauma',
+    lead: 'Baro_Lead',
+    appId: '602960',
+    picture: null,
+    tabs: [{ label: 'Baro_Crew', icon: 'groups' }],
+  },
 ];

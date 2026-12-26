@@ -1442,6 +1442,314 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/barotrauma/crew": {
+      "get": {
+        "tags": [
+          "Barotrauma"
+        ],
+        "operationId": "getCrew",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrewPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/barotrauma/crew/me": {
+      "put": {
+        "tags": [
+          "Barotrauma"
+        ],
+        "operationId": "setMyJobs",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MyJobs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MyJobs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MyJobs"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrewRoleResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/barotrauma/crew/roles": {
+      "get": {
+        "tags": [
+          "Barotrauma"
+        ],
+        "operationId": "getCrewRoles",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrewRolesPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Barotrauma"
+        ],
+        "operationId": "saveCrewRoles",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrewRolesInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrewRolesInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrewRolesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/bot/settings": {
       "get": {
         "tags": [
@@ -23000,6 +23308,246 @@
           }
         }
       },
+      "CrewJob": {
+        "enum": [
+          "captain",
+          "engineer",
+          "mechanic",
+          "securityOfficer",
+          "medicalDoctor",
+          "assistant"
+        ]
+      },
+      "CrewJobRow": {
+        "required": [
+          "job",
+          "color",
+          "roleId",
+          "roleName"
+        ],
+        "type": "object",
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/CrewJob"
+          },
+          "color": {
+            "type": "string"
+          },
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "roleName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CrewMember": {
+        "required": [
+          "userId",
+          "jobs"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewJob"
+            }
+          }
+        }
+      },
+      "CrewPage": {
+        "required": [
+          "jobs",
+          "people",
+          "mine",
+          "mostJobs"
+        ],
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewJobRow"
+            }
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewMember"
+            }
+          },
+          "mine": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewJob"
+            }
+          },
+          "mostJobs": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CrewRoleChoice": {
+        "required": [
+          "id",
+          "name",
+          "color",
+          "channels",
+          "people"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "channels": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "people": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CrewRoleResult": {
+        "enum": [
+          "noRole",
+          "given",
+          "failed"
+        ]
+      },
+      "CrewRoleRow": {
+        "required": [
+          "job",
+          "roleId",
+          "made",
+          "color"
+        ],
+        "type": "object",
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/CrewJob"
+          },
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "made": {
+            "type": "boolean"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      },
+      "CrewRolesInput": {
+        "required": [
+          "jobs",
+          "deleteUnused"
+        ],
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewRoleWish"
+            }
+          },
+          "deleteUnused": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CrewRolesPage": {
+        "required": [
+          "canManage",
+          "jobs",
+          "choices"
+        ],
+        "type": "object",
+        "properties": {
+          "canManage": {
+            "type": "boolean"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewRoleRow"
+            }
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewRoleChoice"
+            }
+          }
+        }
+      },
+      "CrewRoleWish": {
+        "required": [
+          "job",
+          "roleId",
+          "newName"
+        ],
+        "type": "object",
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/CrewJob"
+          },
+          "roleId": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "newName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "CurrencyChoice": {
         "required": [
           "currency"
@@ -31384,6 +31932,20 @@
           }
         }
       },
+      "MyJobs": {
+        "required": [
+          "jobs"
+        ],
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrewJob"
+            }
+          }
+        }
+      },
       "MyLook": {
         "required": [
           "id",
@@ -35101,6 +35663,7 @@
           "booster",
           "group",
           "news",
+          "job",
           "personal",
           "separator",
           "staff",
@@ -35439,7 +36002,8 @@
           "news",
           "shop",
           "organizers",
-          "matchPing"
+          "matchPing",
+          "job"
         ]
       },
       "SavedRole": {
@@ -38948,6 +39512,9 @@
     },
     {
       "name": "Backgrounds"
+    },
+    {
+      "name": "Barotrauma"
     },
     {
       "name": "Bot"

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="App_Baro_Job_captain" xml:space="preserve"><value>Captain</value></data>
+  <data name="App_Baro_Job_engineer" xml:space="preserve"><value>Engineer</value></data>
+  <data name="App_Baro_Job_mechanic" xml:space="preserve"><value>Mechanic</value></data>
+  <data name="App_Baro_Job_securityOfficer" xml:space="preserve"><value>Security Officer</value></data>
+  <data name="App_Baro_Job_medicalDoctor" xml:space="preserve"><value>Medical Doctor</value></data>
+  <data name="App_Baro_Job_assistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="App_Baro_Duty_captain" xml:space="preserve"><value>Steers the submarine, reads the sonar and gives orders.</value></data>
+  <data name="App_Baro_Duty_engineer" xml:space="preserve"><value>Keeps the reactor and the wiring alive.</value></data>
+  <data name="App_Baro_Duty_mechanic" xml:space="preserve"><value>Welds leaks, runs the pumps and repairs machines.</value></data>
+  <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Mans the guns and keeps monsters off the crew.</value></data>
+  <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Treats wounds, poisons and infections.</value></data>
+  <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Helps everybody with a little of everything.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Your crew, the mods everybody needs and a guide to Europa.</value></data>
+  <data name="App_Baro_Crew" xml:space="preserve"><value>Crew</value></data>
+  <data name="App_Baro_PickLead" xml:space="preserve"><value>Tap the jobs you play, your favorite first, up to {0}. The others are what you can stand in for.</value></data>
+  <data name="App_Baro_Pick" xml:space="preserve"><value>Pick {0}</value></data>
+  <data name="App_Baro_Mine" xml:space="preserve"><value>{0}: your choice number {1}. Tap to remove it</value></data>
+  <data name="App_Baro_Main" xml:space="preserve"><value>Your job</value></data>
+  <data name="App_Baro_Spare" xml:space="preserve"><value>Can stand in</value></data>
+  <data name="App_Baro_Nobody" xml:space="preserve"><value>Nobody plays it yet</value></data>
+  <data name="App_Baro_StandIn" xml:space="preserve"><value>{0} can stand in</value></data>
+  <data name="App_Baro_Full" xml:space="preserve"><value>You already have {0} jobs. Remove one first.</value></data>
+  <data name="App_Baro_RoleFailed" xml:space="preserve"><value>Your job is saved, but Discord didn’t give you the role. An administrator can check it.</value></data>
+  <data name="App_Baro_Tonight" xml:space="preserve"><value>Who sails tonight?</value></data>
+  <data name="App_Baro_TonightLead" xml:space="preserve"><value>Take off those who aren’t playing, and HappyMix finds a place for everyone else.</value></data>
+  <data name="App_Baro_TonightEmpty" xml:space="preserve"><value>Nobody has picked a job yet. Be the first!</value></data>
+  <data name="App_Baro_Everyone" xml:space="preserve"><value>Everyone</value></data>
+  <data name="App_Baro_Missing" xml:space="preserve"><value>Missing: {0}</value></data>
+  <data name="App_Baro_Ready" xml:space="preserve"><value>Every post is filled. Dive!</value></data>
+  <data name="App_Baro_Roles" xml:space="preserve"><value>Roles in Discord</value></data>
+  <data name="App_Baro_RolesLead" xml:space="preserve"><value>Members get the role of their first job and lose it when they change it. Nothing happens in Discord until you save.</value></data>
+  <data name="App_Baro_RoleOff" xml:space="preserve"><value>No role</value></data>
+  <data name="App_Baro_RoleNew" xml:space="preserve"><value>Make a new role</value></data>
+  <data name="App_Baro_RoleName" xml:space="preserve"><value>Name of the new role</value></data>
+  <data name="App_Baro_RoleFor" xml:space="preserve"><value>Role for {0}</value></data>
+  <data name="App_Baro_RoleChannels" xml:space="preserve"><value>Opens channels that have rules for this role</value></data>
+  <data name="App_Baro_AllNew" xml:space="preserve"><value>Make all six</value></data>
+  <data name="App_Baro_AllOff" xml:space="preserve"><value>Turn all off</value></data>
+  <data name="App_Baro_Will" xml:space="preserve"><value>What will happen</value></data>
+  <data name="App_Baro_WillMake" xml:space="preserve"><value>New roles without any rights: {0}</value></data>
+  <data name="App_Baro_WillUse" xml:space="preserve"><value>Existing roles used: {0}</value></data>
+  <data name="App_Baro_WillStop" xml:space="preserve"><value>No longer given: {0}</value></data>
+  <data name="App_Baro_WillNothing" xml:space="preserve"><value>Nothing changes.</value></data>
+  <data name="App_Baro_DeleteUnused" xml:space="preserve"><value>Also delete the roles HappyMix made that are no longer given</value></data>
+  <data name="App_Baro_RolesSaved" xml:space="preserve"><value>Roles are ready</value></data>
+  <data name="App_Baro_OwnNames" xml:space="preserve"><value>The game has no Ukrainian, so names here are HappyMix’s own translation.</value></data>
+  <data name="Baro_WrongJobs" xml:space="preserve"><value>Choose up to three different jobs.</value></data>
+  <data name="Baro_WrongRole" xml:space="preserve"><value>This role can’t stand for a job: it gives rights, is used for something else, is above your role or HappyMix’s, or was chosen twice.</value></data>
+  <data name="Baro_WrongName" xml:space="preserve"><value>A role’s name takes 1 to 100 characters.</value></data>
+  <data name="Baro_CrewTitle" xml:space="preserve"><value>Barotrauma crew</value></data>
+  <data name="Baro_CrewLead" xml:space="preserve"><value>Pick your job from the menu below.</value></data>
+  <data name="Baro_PickMenu" xml:space="preserve"><value>My job</value></data>
+  <data name="Baro_NoJob" xml:space="preserve"><value>I don’t play</value></data>
+  <data name="Baro_CanStandIn" xml:space="preserve"><value>can stand in: {0}</value></data>
+  <data name="Baro_Open" xml:space="preserve"><value>Open the crew</value></data>
+  <data name="App_Role_Kind_job" xml:space="preserve"><value>Job</value></data>
+  <data name="App_Role_Kind_jobHint" xml:space="preserve"><value>People who picked this job in Barotrauma have it.</value></data>
+  <data name="App_Role_Use_job" xml:space="preserve"><value>job in Barotrauma</value></data>
+  <data name="App_Role_ByJob" xml:space="preserve"><value>Comes with the job in Barotrauma</value></data>
+  <data name="HelpBaro_1" xml:space="preserve"><value>Show the Barotrauma crew and pick your job.</value></data>
+  <data name="HelpBaro_2" xml:space="preserve"><value>Use /barotrauma crew to see who plays what and pick your job from the menu, and /barotrauma mods for the server's mod list with links. More is on the dashboard under Games.</value></data>
+  <data name="App_Baro_Empty" xml:space="preserve"><value>Nobody</value></data>
+</root>

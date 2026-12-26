@@ -5,6 +5,7 @@ import { Card, LinkButton } from '@/components/ui';
 import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { useServer } from '@/shell/ServerContext';
+import { CrewTab } from './barotrauma/CrewTab';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
 import { type FeatureGame, featureGames } from './games';
@@ -121,6 +122,8 @@ function Game({
       )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia tab={open} map={map} part={part} />
+      ) : game.key === 'barotrauma' ? (
+        <CrewTab />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

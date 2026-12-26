@@ -613,6 +613,16 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getPlaces({ path, throwOnError: true })).data,
       staleTime: 60 * seconds,
     }),
+    crew: queryOptions({
+      queryKey: [...key, 'barotrauma', 'crew'],
+      queryFn: async () => (await api.getCrew({ path, throwOnError: true })).data,
+      staleTime: 30 * seconds,
+    }),
+    crewRoles: queryOptions({
+      queryKey: [...key, 'barotrauma', 'roles'],
+      queryFn: async () => (await api.getCrewRoles({ path, throwOnError: true })).data,
+      staleTime: 10 * seconds,
+    }),
     streaks: queryOptions({
       queryKey: [...key, 'streaks'],
       queryFn: async () => (await api.getStreaks({ path, throwOnError: true })).data,

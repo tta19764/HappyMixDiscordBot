@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { type FeatureGame, featureGames } from '@/features/games';
+import { Crew } from '../../src/features/barotrauma/Crew';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -18,7 +19,7 @@ import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit'];
+const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit', 'barotrauma'];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
@@ -116,6 +117,8 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
           // A screen of its own, so going back leads to the list.
           onMap={(id) => router.push({ pathname: '/games', params: { game: game.key, tab: 'maps', map: id } })}
         />
+      ) : game.key === 'barotrauma' ? (
+        <Crew />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

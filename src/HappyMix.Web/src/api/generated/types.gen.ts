@@ -429,6 +429,61 @@ export type CommandOption = {
     required: boolean;
 };
 
+export type CrewJob = 'captain' | 'engineer' | 'mechanic' | 'securityOfficer' | 'medicalDoctor' | 'assistant';
+
+export type CrewJobRow = {
+    job: CrewJob;
+    color: string;
+    roleId: null | string;
+    roleName: null | string;
+};
+
+export type CrewMember = {
+    userId: string;
+    jobs: Array<CrewJob>;
+};
+
+export type CrewPage = {
+    jobs: Array<CrewJobRow>;
+    people: Array<CrewMember>;
+    mine: Array<CrewJob>;
+    mostJobs: number;
+};
+
+export type CrewRoleChoice = {
+    id: string;
+    name: string;
+    color: null | string;
+    channels: number;
+    people: number;
+};
+
+export type CrewRoleResult = 'noRole' | 'given' | 'failed';
+
+export type CrewRoleRow = {
+    job: CrewJob;
+    roleId: null | string;
+    made: boolean;
+    color: string;
+};
+
+export type CrewRolesInput = {
+    jobs: Array<CrewRoleWish>;
+    deleteUnused: boolean;
+};
+
+export type CrewRolesPage = {
+    canManage: boolean;
+    jobs: Array<CrewRoleRow>;
+    choices: Array<CrewRoleChoice>;
+};
+
+export type CrewRoleWish = {
+    job: CrewJob;
+    roleId: null | string;
+    newName: null | string;
+};
+
 export type CurrencyChoice = {
     currency: InventoryCurrency;
 };
@@ -2259,6 +2314,10 @@ export type MyGameMark = {
     preference: GamePreference;
 };
 
+export type MyJobs = {
+    jobs: Array<CrewJob>;
+};
+
 export type MyLook = {
     id: number;
     paidUntil: null | string;
@@ -3118,7 +3177,7 @@ export type RoleInput = {
     look?: null | string;
 };
 
-export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
+export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'job' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
 
 export type RolePerson = {
     userId: string;
@@ -3181,7 +3240,7 @@ export type RoleUse = {
     name: null | string;
 };
 
-export type RoleUseKind = 'group' | 'news' | 'shop' | 'organizers' | 'matchPing';
+export type RoleUseKind = 'group' | 'news' | 'shop' | 'organizers' | 'matchPing' | 'job';
 
 export type SavedRole = {
     id: string;
@@ -4674,6 +4733,156 @@ export type RenameBackgroundErrors = {
 export type RenameBackgroundError = RenameBackgroundErrors[keyof RenameBackgroundErrors];
 
 export type RenameBackgroundResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetCrewData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew';
+};
+
+export type GetCrewErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCrewError = GetCrewErrors[keyof GetCrewErrors];
+
+export type GetCrewResponses = {
+    /**
+     * OK
+     */
+    200: CrewPage;
+};
+
+export type GetCrewResponse = GetCrewResponses[keyof GetCrewResponses];
+
+export type SetMyJobsData = {
+    body: MyJobs;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/me';
+};
+
+export type SetMyJobsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyJobsError = SetMyJobsErrors[keyof SetMyJobsErrors];
+
+export type SetMyJobsResponses = {
+    /**
+     * OK
+     */
+    200: CrewRoleResult;
+};
+
+export type SetMyJobsResponse = SetMyJobsResponses[keyof SetMyJobsResponses];
+
+export type GetCrewRolesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/roles';
+};
+
+export type GetCrewRolesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetCrewRolesError = GetCrewRolesErrors[keyof GetCrewRolesErrors];
+
+export type GetCrewRolesResponses = {
+    /**
+     * OK
+     */
+    200: CrewRolesPage;
+};
+
+export type GetCrewRolesResponse = GetCrewRolesResponses[keyof GetCrewRolesResponses];
+
+export type SaveCrewRolesData = {
+    body: CrewRolesInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/roles';
+};
+
+export type SaveCrewRolesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveCrewRolesError = SaveCrewRolesErrors[keyof SaveCrewRolesErrors];
+
+export type SaveCrewRolesResponses = {
     /**
      * No Content
      */

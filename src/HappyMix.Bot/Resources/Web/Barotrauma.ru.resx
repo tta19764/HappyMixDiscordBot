@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="App_Baro_Job_captain" xml:space="preserve"><value>Капитан</value></data>
+  <data name="App_Baro_Job_engineer" xml:space="preserve"><value>Инженер</value></data>
+  <data name="App_Baro_Job_mechanic" xml:space="preserve"><value>Механик</value></data>
+  <data name="App_Baro_Job_securityOfficer" xml:space="preserve"><value>Офицер охраны</value></data>
+  <data name="App_Baro_Job_medicalDoctor" xml:space="preserve"><value>Врач</value></data>
+  <data name="App_Baro_Job_assistant" xml:space="preserve"><value>Помощник</value></data>
+  <data name="App_Baro_Duty_captain" xml:space="preserve"><value>Ведёт подлодку, читает сонар и отдаёт приказы.</value></data>
+  <data name="App_Baro_Duty_engineer" xml:space="preserve"><value>Следит за реактором и проводкой.</value></data>
+  <data name="App_Baro_Duty_mechanic" xml:space="preserve"><value>Заваривает пробоины, управляет помпами и чинит машины.</value></data>
+  <data name="App_Baro_Duty_securityOfficer" xml:space="preserve"><value>Стреляет из орудий и защищает экипаж от чудовищ.</value></data>
+  <data name="App_Baro_Duty_medicalDoctor" xml:space="preserve"><value>Лечит раны, отравления и заражения.</value></data>
+  <data name="App_Baro_Duty_assistant" xml:space="preserve"><value>Помогает всем и умеет всего понемногу.</value></data>
+  <data name="App_Baro_Lead" xml:space="preserve"><value>Ваш экипаж, общие моды и справочник по Европе.</value></data>
+  <data name="App_Baro_Crew" xml:space="preserve"><value>Экипаж</value></data>
+  <data name="App_Baro_PickLead" xml:space="preserve"><value>Нажмите на должности, за которые играете, начиная с любимой, до {0}. Остальные – те, кого можете подменить.</value></data>
+  <data name="App_Baro_Pick" xml:space="preserve"><value>Выбрать: {0}</value></data>
+  <data name="App_Baro_Mine" xml:space="preserve"><value>{0}: ваш выбор номер {1}. Нажмите, чтобы убрать</value></data>
+  <data name="App_Baro_Main" xml:space="preserve"><value>Ваша должность</value></data>
+  <data name="App_Baro_Spare" xml:space="preserve"><value>Можете подменить</value></data>
+  <data name="App_Baro_Nobody" xml:space="preserve"><value>Пока никто не играет</value></data>
+  <data name="App_Baro_StandIn" xml:space="preserve"><value>{0}: можно подменить</value></data>
+  <data name="App_Baro_Full" xml:space="preserve"><value>У вас уже {0} должности. Сначала уберите одну.</value></data>
+  <data name="App_Baro_RoleFailed" xml:space="preserve"><value>Должность сохранена, но Discord не дал вам роль. Администратор может это проверить.</value></data>
+  <data name="App_Baro_Tonight" xml:space="preserve"><value>Кто плывёт сегодня?</value></data>
+  <data name="App_Baro_TonightLead" xml:space="preserve"><value>Уберите тех, кто не играет, и HappyMix найдёт место остальным.</value></data>
+  <data name="App_Baro_TonightEmpty" xml:space="preserve"><value>Ещё никто не выбрал должность. Будьте первым!</value></data>
+  <data name="App_Baro_Everyone" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Baro_Missing" xml:space="preserve"><value>Не хватает: {0}</value></data>
+  <data name="App_Baro_Ready" xml:space="preserve"><value>Все посты заняты. Погружение!</value></data>
+  <data name="App_Baro_Roles" xml:space="preserve"><value>Роли в Discord</value></data>
+  <data name="App_Baro_RolesLead" xml:space="preserve"><value>Участники получают роль своей первой должности и теряют её, когда меняют выбор. В Discord ничего не изменится, пока вы не сохраните.</value></data>
+  <data name="App_Baro_RoleOff" xml:space="preserve"><value>Без роли</value></data>
+  <data name="App_Baro_RoleNew" xml:space="preserve"><value>Создать новую роль</value></data>
+  <data name="App_Baro_RoleName" xml:space="preserve"><value>Название новой роли</value></data>
+  <data name="App_Baro_RoleFor" xml:space="preserve"><value>Роль: {0}</value></data>
+  <data name="App_Baro_RoleChannels" xml:space="preserve"><value>Открывает каналы, у которых есть правила для этой роли</value></data>
+  <data name="App_Baro_AllNew" xml:space="preserve"><value>Создать все шесть</value></data>
+  <data name="App_Baro_AllOff" xml:space="preserve"><value>Выключить все</value></data>
+  <data name="App_Baro_Will" xml:space="preserve"><value>Что произойдёт</value></data>
+  <data name="App_Baro_WillMake" xml:space="preserve"><value>Новые роли без каких-либо прав: {0}</value></data>
+  <data name="App_Baro_WillUse" xml:space="preserve"><value>Используются имеющиеся роли: {0}</value></data>
+  <data name="App_Baro_WillStop" xml:space="preserve"><value>Больше не будут даваться: {0}</value></data>
+  <data name="App_Baro_WillNothing" xml:space="preserve"><value>Ничего не изменится.</value></data>
+  <data name="App_Baro_DeleteUnused" xml:space="preserve"><value>Также удалить созданные HappyMix роли, которые больше не даются</value></data>
+  <data name="App_Baro_RolesSaved" xml:space="preserve"><value>Роли готовы</value></data>
+  <data name="App_Baro_OwnNames" xml:space="preserve"><value>В игре нет украинского, поэтому названия здесь – собственный перевод HappyMix.</value></data>
+  <data name="Baro_WrongJobs" xml:space="preserve"><value>Выберите до трёх разных должностей.</value></data>
+  <data name="Baro_WrongRole" xml:space="preserve"><value>Эта роль не подходит: она даёт права, используется для другого, выше вашей или роли HappyMix либо выбрана дважды.</value></data>
+  <data name="Baro_WrongName" xml:space="preserve"><value>Название роли – от 1 до 100 символов.</value></data>
+  <data name="Baro_CrewTitle" xml:space="preserve"><value>Экипаж Barotrauma</value></data>
+  <data name="Baro_CrewLead" xml:space="preserve"><value>Выберите свою должность в меню ниже.</value></data>
+  <data name="Baro_PickMenu" xml:space="preserve"><value>Моя должность</value></data>
+  <data name="Baro_NoJob" xml:space="preserve"><value>Я не играю</value></data>
+  <data name="Baro_CanStandIn" xml:space="preserve"><value>могут подменить: {0}</value></data>
+  <data name="Baro_Open" xml:space="preserve"><value>Открыть экипаж</value></data>
+  <data name="App_Role_Kind_job" xml:space="preserve"><value>Должность</value></data>
+  <data name="App_Role_Kind_jobHint" xml:space="preserve"><value>Её имеют те, кто выбрал эту должность в Barotrauma.</value></data>
+  <data name="App_Role_Use_job" xml:space="preserve"><value>должность в Barotrauma</value></data>
+  <data name="App_Role_ByJob" xml:space="preserve"><value>Даётся вместе с должностью в Barotrauma</value></data>
+  <data name="HelpBaro_1" xml:space="preserve"><value>Показать экипаж Barotrauma и выбрать свою должность.</value></data>
+  <data name="HelpBaro_2" xml:space="preserve"><value>Команда /barotrauma crew показывает, кто на какой должности играет, и даёт выбрать свою в меню, а /barotrauma mods – список модов сервера со ссылками. Больше – на панели в разделе «Игры».</value></data>
+  <data name="App_Baro_Empty" xml:space="preserve"><value>Никого</value></data>
+</root>

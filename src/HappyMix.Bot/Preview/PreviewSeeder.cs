@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Barotrauma;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
@@ -371,6 +372,19 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 foreach (var visit in visits)
                     await places.SaveVisitAsync(new(Guid.NewGuid(), place.Id, P(visit.Who), day.AddDays(-visit.Days), visit.Stars, visit.Text, visit.With.Select(P).ToArray()), stoppingToken);
             }
+        }
+
+        // A crew for Barotrauma without anyone whose first job is to guard it.
+        var crew = services.GetRequiredService<HappyMix.Application.Abstractions.Barotrauma.ICrewStore>();
+        if ((await crew.MembersAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            foreach (var (who, jobs) in new (int, CrewJob[])[]
+                     {
+                         (0, [CrewJob.Captain, CrewJob.SecurityOfficer]), (1, [CrewJob.MedicalDoctor]), (3, [CrewJob.Engineer, CrewJob.Mechanic]),
+                         (4, [CrewJob.Mechanic]), (6, [CrewJob.Assistant, CrewJob.MedicalDoctor])
+                     })
+                await crew.SetJobsAsync(Guild, P(who), jobs, stoppingToken);
         }
 
         // Streaks of the first two people: one goes on, one has its reminders off.
