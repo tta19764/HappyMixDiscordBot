@@ -130,6 +130,10 @@ describe('where a notification leads', () => {
       '/app/servers/100/games/cs2/lineups?map=mirage',
       { pathname: '/games', params: { game: 'cs2', tab: 'lineups', map: 'mirage' } },
     ],
+    [
+      '/app/servers/100/games/battlegrounds?tier=2&type=beast&lobby=true',
+      { pathname: '/games', params: { game: 'battlegrounds', tier: '2', type: 'beast', lobby: 'true' } },
+    ],
     ['/app/servers/100/games', '/games'],
     ['/app/servers/100/help/commands', { pathname: '/help', params: { tab: 'commands' } }],
     ['/events/100/new', '/new-event'],

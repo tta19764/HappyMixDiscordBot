@@ -2,7 +2,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { type CardChoice, readCards } from '@/features/battlegrounds';
 import { type FeatureGame, featureGames } from '@/features/games';
+import { Battlegrounds } from '../../src/features/BattlegroundsTab';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -18,11 +20,12 @@ import { useServer, useText } from '../../src/server';
 import { BackButton, Button, Card, Screen, Segments, Txt } from '../../src/ui';
 
 /** What the queries of these pages start with, for pulling down. */
-const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit'];
+const fresh = ['game-stats', 'dota-meta', 'meta-posts', 'lineups', 'phasmophobia-data', 'faceit', 'battlegrounds'];
 
 /** Every game with pages of its own, or one of them. */
 export default function GamesScreen() {
-  const { game: key, tab, map } = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
+  const params = useLocalSearchParams<{ game?: string; tab?: string; map?: string }>();
+  const { game: key, tab, map } = params;
   const { queries } = useServer();
   const cache = useQueryClient();
   const game = featureGames.find((item) => item.key === key);
@@ -39,7 +42,11 @@ export default function GamesScreen() {
               : '/more'
         }
       />
-      {game ? <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} /> : <Games />}
+      {game ? (
+        <Game key={`${game.key}-${tab}-${map}`} game={game} asked={tab} wanted={map} cards={readCards(params)} />
+      ) : (
+        <Games />
+      )}
     </Screen>
   );
 }
@@ -82,7 +89,18 @@ function Games() {
   );
 }
 
-function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; wanted?: string }) {
+function Game({
+  game,
+  asked,
+  wanted,
+  cards,
+}: {
+  game: FeatureGame;
+  asked?: string;
+  wanted?: string;
+  /** What a link looks for among the Battlegrounds cards. */
+  cards: CardChoice;
+}) {
   const t = useText();
   const tabs = useTabs()(game);
   const [tab, setTab] = useState(asked);
@@ -116,6 +134,8 @@ function Game({ game, asked, wanted }: { game: FeatureGame; asked?: string; want
           // A screen of its own, so going back leads to the list.
           onMap={(id) => router.push({ pathname: '/games', params: { game: game.key, tab: 'maps', map: id } })}
         />
+      ) : game.key === 'battlegrounds' ? (
+        <Battlegrounds tab={open} asked={cards} />
       ) : open === 'meta' ? (
         <DotaMeta />
       ) : open === 'combos' ? (

@@ -47,6 +47,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public FakeEsports Matches { get; } = new();
     public FakeNews News { get; } = new();
     public FakeMeta Meta { get; } = new();
+    public Players.BattlegroundsTests.FakeSource Battlegrounds { get; } = new();
     public FakeCombos Combos { get; } = new();
     public FakeFaceit FaceitPosts { get; } = new();
     public FakeProfiles Profiles { get; } = new();
@@ -81,6 +82,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         builder.Services.AddSingleton<IEsportsTeamDirectory, Teams>().AddSingleton<IGuildMatchFeed>(fixture.Matches)
             .AddSingleton<IEsportsTeamHistory>(fixture.Matches).AddSingleton<HappyMix.Application.Abstractions.News.IGameNewsGateway>(fixture.News)
             .AddSingleton<IDotaMetaSource>(fixture.Meta).AddSingleton<IHeroMetaSource>(fixture.Meta).AddSingleton<HappyMix.Application.Phasmophobia.IGamePatches>(fixture.Meta)
+            .AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsSource>(fixture.Battlegrounds)
             .AddSingleton<IUtilityLibrary, FakeLibrary>().AddSingleton<IHeroComboPublisher>(fixture.Combos).AddSingleton<IFaceitPublisher>(fixture.FaceitPosts).AddSingleton<IProfilePublisher>(fixture.Profiles).AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatPrices>(fixture.CsFloat)
             .AddSingleton<HappyMix.Application.Abstractions.Inventory.ICsFloatListings>(fixture.Listings);
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelTracker>(fixture.Tracker)

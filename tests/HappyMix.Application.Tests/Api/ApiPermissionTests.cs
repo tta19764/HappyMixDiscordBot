@@ -19,7 +19,7 @@ public sealed class ApiPermissionTests
         "", "people", "commands", "navigation", "pins", "bar", "notices", "home/layout", "home/yours", "home/needs", "home/happening", "home/next", "home/groups", "home/week",
         "home/voice", "home/soundpad", "home/free", "home/clips", "clips?view=all", "clips/channels", "soundpad", "coins", "looks", "coins/board?period=week",
         "esports/cs2/week", "esports/dota-2/teams", "esports/cs2/stages", "anime/now", "anime/next", "anime/announced", "anime/watchlists", "news", "news/posts",
-        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
+        "games/stats/cs2", "games/dota2/meta", "games/dota2/combos?size=3&roles=1&heroes=41", "games/battlegrounds", "games/phasmophobia", "games/phasmophobia/maps", "games/cs2/faceit", "games/cs2/faceit/maps?members=1", "games/cs2/lineups",
         "events", "events/groups", "votes", "votes/form", "media?kind=game&text=", "availability/week", "availability/days", "availability/board?people=1&people=2",
         "availability/voice", "groups", "members/1/card", "members/1/profile", "me/share", "me/activity?days=7", "me/accounts",
         "members", "members/games", "members/birthdays", "leaderboard",
@@ -30,7 +30,7 @@ public sealed class ApiPermissionTests
 
     /// <summary>Reads of one thing, which these tests don't have.</summary>
     private static readonly string[] ReadsOfOne = [$"events/{Guid.Empty}", $"groups/{Guid.Empty}", $"groups/{Guid.Empty}/week", $"groups/{Guid.Empty}/stats",
-        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"parcels/{Guid.Empty}/road", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1",
+        $"groups/{Guid.Empty}/watchlist", $"groups/{Guid.Empty}/image", "members/1/card/picture", $"parcels/{Guid.Empty}/road", "backgrounds", $"backgrounds/{Guid.Empty}/picture", $"groups/{Guid.Empty}/notifications", $"events/{Guid.Empty}/notifications", "clips/none", "game-pictures/1", "games/battlegrounds/patches/1", "games/battlegrounds/pictures/none/art",
         $"soundpad/sounds/{Guid.Empty}/audio", $"soundpad/sounds/{Guid.Empty}/picture", "games/cs2/lineups/maps/mirage/image"];
 
     /// <summary>Reads for administrators only.</summary>

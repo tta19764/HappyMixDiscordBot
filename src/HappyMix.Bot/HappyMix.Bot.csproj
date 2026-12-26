@@ -22,6 +22,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Web\Login.html" LogicalName="HappyMix.Bot.Web.Login.html" />
+    <EmbeddedResource Include="Preview\battlegrounds.json" LogicalName="HappyMix.Bot.Preview.battlegrounds.json" />
+    <EmbeddedResource Include="Preview\battlegrounds-art.png" LogicalName="HappyMix.Bot.Preview.battlegrounds-art.png" />
+    <EmbeddedResource Include="Preview\battlegrounds-card.png" LogicalName="HappyMix.Bot.Preview.battlegrounds-card.png" />
     <EmbeddedResource Include="Web\Error.html" LogicalName="HappyMix.Bot.Web.Error.html" />
     <EmbeddedResource Include="Web\PhoneSignIn.html" LogicalName="HappyMix.Bot.Web.PhoneSignIn.html" />
     <!-- Dota's position icons as emojis, made from the site's by tools/position-icons.mjs. -->

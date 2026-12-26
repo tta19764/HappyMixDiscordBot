@@ -200,6 +200,60 @@ export type BackgroundsPage = {
     max: number;
 };
 
+export type BattlegroundsCard = {
+    id: string;
+    kind: BattlegroundsKind;
+    tier: null | number;
+    attack: null | number;
+    health: null | number;
+    armor: null | number;
+    cost: null | number;
+    types: Array<string>;
+    keywords: Array<string>;
+    mentions: Array<string>;
+    duos: boolean;
+    greater: null | boolean;
+    en: BattlegroundsWords;
+    ru: BattlegroundsWords;
+    uk?: null | BattlegroundsWords;
+};
+
+export type BattlegroundsChange = {
+    before: null | BattlegroundsCard;
+    after: null | BattlegroundsCard;
+};
+
+export type BattlegroundsKind = 'minion' | 'spell' | 'hero' | 'timewarped' | 'trinket';
+
+export type BattlegroundsPage = {
+    build: null | number;
+    at: null | string;
+    checkedAt: null | string;
+    failed: boolean;
+    cards: Array<BattlegroundsCard>;
+    patches: Array<BattlegroundsPatchRow>;
+};
+
+export type BattlegroundsPatch = {
+    build: number;
+    at: string;
+    changes: Array<BattlegroundsChange>;
+};
+
+export type BattlegroundsPatchRow = {
+    build: number;
+    at: string;
+    added: number;
+    removed: number;
+    changed: number;
+};
+
+export type BattlegroundsWords = {
+    name: string;
+    text: string;
+    power?: null | string;
+};
+
 export type BetInput = {
     seriesId: number;
     teamId: number;
@@ -4881,6 +4935,77 @@ export type RenameBackgroundResponses = {
      */
     204: unknown;
 };
+
+export type GetBattlegroundsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/battlegrounds';
+};
+
+export type GetBattlegroundsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBattlegroundsError = GetBattlegroundsErrors[keyof GetBattlegroundsErrors];
+
+export type GetBattlegroundsResponses = {
+    /**
+     * OK
+     */
+    200: BattlegroundsPage;
+};
+
+export type GetBattlegroundsResponse = GetBattlegroundsResponses[keyof GetBattlegroundsResponses];
+
+export type GetBattlegroundsPatchData = {
+    body?: never;
+    path: {
+        guildId: string;
+        build: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/battlegrounds/patches/{build}';
+};
+
+export type GetBattlegroundsPatchErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBattlegroundsPatchError = GetBattlegroundsPatchErrors[keyof GetBattlegroundsPatchErrors];
+
+export type GetBattlegroundsPatchResponses = {
+    /**
+     * OK
+     */
+    200: BattlegroundsPatch;
+};
+
+export type GetBattlegroundsPatchResponse = GetBattlegroundsPatchResponses[keyof GetBattlegroundsPatchResponses];
 
 export type GetBotSettingsData = {
     body?: never;

@@ -605,6 +605,19 @@ export const serverQueries = (guildId: string) => {
       queryFn: async () => (await api.getPhasmoData({ path, throwOnError: true })).data,
       staleTime: 600 * seconds,
     }),
+    battlegrounds: queryOptions({
+      queryKey: [...key, 'battlegrounds'],
+      queryFn: async () => (await api.getBattlegrounds({ path, throwOnError: true })).data,
+      staleTime: 600 * seconds,
+      // The very first time the bot is still reading them.
+      refetchInterval: (query) => (query.state.data && !query.state.data.build ? 10 * seconds : false),
+    }),
+    battlegroundsPatch: (build: number) =>
+      queryOptions({
+        queryKey: [...key, 'battlegrounds', 'patch', build],
+        queryFn: async () => (await api.getBattlegroundsPatch({ path: { ...path, build }, throwOnError: true })).data,
+        staleTime: Number.POSITIVE_INFINITY,
+      }),
     news: queryOptions({
       queryKey: [...key, 'news', 'games'],
       queryFn: async () => (await api.getNews({ path, throwOnError: true })).data,

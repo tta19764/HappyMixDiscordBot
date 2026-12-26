@@ -18,6 +18,7 @@ import { type ClipChoice, readChoice as readClipChoice } from './clips/choice';
 import { Icon } from './components/Icon';
 import { Button, LinkButton } from './components/ui';
 import { type EsportsGame, esportsGames } from './esports/games';
+import { type CardChoice, readCards } from './features/battlegrounds';
 import { type SteamOutcome, steamOutcomes } from './games/steam';
 import { type GroupView, groupViews } from './groups/rules';
 import { HomePage } from './home/HomePage';
@@ -357,15 +358,16 @@ const esports = createRoute({
 const games = createRoute({
   getParentRoute: () => server,
   path: 'games/{-$game}/{-$tab}',
-  validateSearch: (search: Record<string, unknown>): { map?: string; part?: string; spot?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { map?: string; part?: string; spot?: string } & CardChoice => ({
+    ...readCards(search),
     map: typeof search.map === 'string' && /^[a-z0-9-]{1,40}$/.test(search.map) ? search.map : undefined,
     part: typeof search.part === 'string' && /^[a-z-]{1,40}$/.test(search.part) ? search.part : undefined,
     spot: typeof search.spot === 'string' && search.spot.length <= 40 ? search.spot : undefined,
   }),
   component: page([GamesPage], () => {
     const { game, tab } = games.useParams();
-    const { map, part, spot } = games.useSearch();
-    return <GamesPage game={game} tab={tab} map={map} part={part} spot={spot} />;
+    const { map, part, spot, ...cards } = games.useSearch();
+    return <GamesPage game={game} tab={tab} map={map} part={part} spot={spot} cards={cards} />;
   }),
 });
 const news = createRoute({
