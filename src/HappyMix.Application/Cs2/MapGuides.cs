@@ -7,7 +7,7 @@ namespace HappyMix.Application.Cs2;
 /// <summary>
 /// A map we know well: the game's own radar cut to the map (<see cref="Picture"/>, WebP) and its spots with the names
 /// players really say in each language and their shapes on that picture. <see cref="Old"/> leads from names used
-/// before to the ones used now, for lineups saved with them. A few spots have a name but no shape yet.
+/// before to the ones used now, for lineups saved with them.
 /// </summary>
 public sealed record MapGuide(string Id, IReadOnlyDictionary<string, string> Old, IReadOnlyList<UtilityPosition> Spots, byte[] Picture, string Version);
 

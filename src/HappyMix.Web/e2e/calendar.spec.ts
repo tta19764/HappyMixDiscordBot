@@ -139,7 +139,11 @@ test('releases from one’s own lists are in the calendar until they are turned 
 
   await page.clock.setFixedTime(new Date(`${weekly?.date}T09:00:00Z`));
   await page.goto(`${app}/calendar`);
-  await main.locator('[aria-current="date"]').click();
+  // By its date: just after midnight the server's today is a day later than the sample's.
+  const day = new Date(`${weekly?.date}T12:00:00Z`)
+    .toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+    .replace(',', '');
+  await main.getByRole('button', { name: new RegExp(`^${day}`) }).click();
   const own = main.getByRole('listitem').filter({ hasText: 'The Last of Us' });
   await expect(own).toHaveCount(1);
   // The server's time zone is Kyiv's.

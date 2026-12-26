@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { changeLook, type LookKind, type LooksPage, type LookTile, rentLook } from '@/api/generated';
 import { artists } from '@/looks/credits';
@@ -15,8 +15,11 @@ import { BackButton, Badge, Bar, Button, Empty, IconButton, Loaded, Screen, Togg
 
 const parts = [['coins'], ['home', 'yours'], ['navigation'], ['people'], ['looks']];
 
-/** Looks to try on for free and to rent by the week. */
-export default function Looks() {
+/**
+ * Looks to try on for free and to rent by the week.
+ * @param head What stands on top when it is a tab of Coins.
+ */
+export default function Looks({ head }: { head?: ReactNode }) {
   const t = useText();
   const { server, queries } = useServer();
   const query = useQuery(queries.looks);
@@ -37,8 +40,12 @@ export default function Looks() {
         )
       }
     >
-      <BackButton to="/coins" />
-      <Txt size="title">{t('Looks_Tab')}</Txt>
+      {head ?? (
+        <>
+          <BackButton to="/coins" />
+          <Txt size="title">{t('Looks_Tab')}</Txt>
+        </>
+      )}
       <Loaded query={query}>
         {(page) =>
           page.enabled ? (
