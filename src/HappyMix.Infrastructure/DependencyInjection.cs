@@ -181,6 +181,7 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, HappyMix.Infrastructure.Media.AnimeNameBook>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates, HappyMix.Infrastructure.Media.ReleaseDates>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventStore, SqliteEventStore>();
         services.AddSingleton<IMatchAnnouncementStateFactory, SqliteMatchAnnouncementStateFactory>();
         services.AddOptions<StorageOptions>()

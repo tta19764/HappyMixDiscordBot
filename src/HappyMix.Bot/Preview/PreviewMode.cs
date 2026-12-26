@@ -59,6 +59,9 @@ public static class PreviewMode
         // AniList: this season's and the next season's anime.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewAniList())));
+        // When the titles on watchlists come out. It asks the one above, so it stays after it.
+        services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
+            options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewReleases())));
         // Steam news of the games on the Game news page.
         services.ConfigureAll<Microsoft.Extensions.Http.HttpClientFactoryOptions>(options =>
             options.HttpMessageHandlerBuilderActions.Add(builder => builder.AdditionalHandlers.Insert(0, new PreviewSteamNews())));

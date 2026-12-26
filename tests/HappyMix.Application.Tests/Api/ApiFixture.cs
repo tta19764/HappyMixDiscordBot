@@ -39,6 +39,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public Roles.FakeServerRoles Roles { get; } = new();
     public FakeJobs Jobs { get; } = new();
     public FakePushes Pushes { get; } = new();
+    public Calendar.FakeDates Dates { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
     public Barotrauma.FakeWorkshop Workshop { get; } = new();
@@ -91,8 +92,8 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>()
             .AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakNotifier>(fixture.StreakNotifier);
-        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>();
         builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, Anime.FakeNames>();
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>().AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates>(fixture.Dates);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)

@@ -1651,6 +1651,8 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Шукає нову версію гри й читає її карти.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Нові серії</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Перевіряє серіали й фільми зі списків і повідомляє, коли щось вийшло.</value></data>
+  <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Дати релізів</value></data>
+  <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Дізнається, коли виходять серії, сезони та фільми зі списків перегляду, для календаря. Про серіали й фільми запитує раз на день.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Посилання на кліпи</value></data>
   <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Перевіряє кожен кліп приблизно раз на день і ховає ті, яких уже немає.</value></data>
   <data name="App_Job_voice_habits" xml:space="preserve"><value>Звички в голосових</value></data>
@@ -3594,9 +3596,9 @@
   <data name="App_Day_HumanRights" xml:space="preserve"><value>День прав людини</value></data>
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 грудня 1948 року ООН ухвалила Загальну декларацію прав людини.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Календар</value></data>
-  <data name="App_Help_Calendar" xml:space="preserve"><value>Свята з коротким поясненням, дні народження учасників і хто коли у відпустці.</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Свята з коротким поясненням, дні народження учасників, хто коли у відпустці та релізи з ваших списків перегляду.</value></data>
   <data name="App_Help_Places" xml:space="preserve"><value>Місця, де ви були, на мапі: зірки, відгуки, ціни та хто там був.</value></data>
-  <data name="App_Calendar_Lead" xml:space="preserve"><value>Свята, дні народження та відпустки на сервері.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Свята, дні народження та відпустки на сервері, а також релізи з ваших списків перегляду.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Місяць</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Свята</value></data>
   <data name="App_Calendar_Vacations" xml:space="preserve"><value>Відпустки</value></data>
@@ -3643,6 +3645,16 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Змінити</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Видалити</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, подій: {1}</value></data>
+  <data name="App_Calendar_Releases" xml:space="preserve"><value>Релізи з моїх списків перегляду</value></data>
+  <data name="App_Calendar_ReleasesHint" xml:space="preserve"><value>З вашого списку та списків ваших груп. Кожен бачить лише своє.</value></data>
+  <data name="App_Calendar_KindSeries" xml:space="preserve"><value>Серіал</value></data>
+  <data name="App_Calendar_Episode" xml:space="preserve"><value>Серія {0}</value></data>
+  <data name="App_Calendar_Episodes" xml:space="preserve"><value>Серії {0}–{1}</value></data>
+  <data name="App_Calendar_SeasonEpisode" xml:space="preserve"><value>Сезон {0}, серія {1}</value></data>
+  <data name="App_Calendar_SeasonEpisodes" xml:space="preserve"><value>Сезон {0}, серії {1}–{2}</value></data>
+  <data name="App_Calendar_SeasonStarts" xml:space="preserve"><value>Починається сезон {0}</value></data>
+  <data name="App_Calendar_Premiere" xml:space="preserve"><value>Прем’єра</value></data>
+  <data name="App_Calendar_MoreReleases" xml:space="preserve"><value>Ще цього дня: {0}</value></data>
   <data name="App_Role_Title" xml:space="preserve"><value>Ролі та права</value></data>
   <data name="App_Help_Roles" xml:space="preserve"><value>Дивіться, хто що може на сервері, змінюйте це й прибирайте зайві ролі.</value></data>
   <data name="App_Role_Lead" xml:space="preserve"><value>Хто що може на цьому сервері. Зміни одразу потрапляють у Discord.</value></data>

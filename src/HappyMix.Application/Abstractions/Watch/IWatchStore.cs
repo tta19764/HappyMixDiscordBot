@@ -1,3 +1,5 @@
+using HappyMix.Application.Abstractions.Media;
+
 namespace HappyMix.Application.Abstractions.Watch;
 
 public enum WatchStatus { Planned = 0, Watching = 1, Watched = 2, Dropped = 3 }
@@ -74,6 +76,9 @@ public interface IWatchStore
 
     /// <summary>Series and anime with a catalog entry, planned or being watched, on every list (groups' and personal).</summary>
     Task<IReadOnlyList<WatchItem>> ListFollowedAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>The catalog entries of all titles on every list, except dropped ones.</summary>
+    Task<IReadOnlyList<MediaRef>> ListCatalogedAsync(CancellationToken cancellationToken = default);
 
     /// <summary>The episode notice settings of the given items; items without saved settings are left out.</summary>
     Task<IReadOnlyDictionary<Guid, WatchNotify>> NotifyAsync(IEnumerable<Guid> itemIds, CancellationToken cancellationToken = default);

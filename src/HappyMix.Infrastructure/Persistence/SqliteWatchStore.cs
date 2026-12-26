@@ -1,4 +1,5 @@
 using System.Globalization;
+using HappyMix.Application.Abstractions.Media;
 using HappyMix.Application.Abstractions.Watch;
 using Microsoft.EntityFrameworkCore;
 
@@ -69,6 +70,14 @@ internal sealed class SqliteWatchStore(IDbContextFactory<HappyMixDbContext> fact
                 SELECT * FROM WatchItems WHERE Kind IN ('series', 'anime') AND Source IN ('tvmaze', 'anilist') AND ExternalId IS NOT NULL
                     AND Status IN ({(int)WatchStatus.Planned}, {(int)WatchStatus.Watching})
                 """).ToListAsync(cancellationToken)).Select(ToItem).ToArray();
+    }
+
+    public async Task<IReadOnlyList<MediaRef>> ListCatalogedAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        return await db.Database.SqlQuery<MediaRef>($"""
+            SELECT DISTINCT Source, ExternalId FROM WatchItems WHERE Source IS NOT NULL AND ExternalId IS NOT NULL AND Status <> {(int)WatchStatus.Dropped}
+            """).ToListAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyDictionary<ulong, EpisodeDelivery>> DeliveriesAsync(IEnumerable<ulong> userIds, CancellationToken cancellationToken = default)
