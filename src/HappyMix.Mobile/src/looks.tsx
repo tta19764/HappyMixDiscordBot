@@ -95,14 +95,14 @@ export const useWorn = (id: string) => use(Worn)(id);
 
 const cover: ViewStyle = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 };
 
-/** Colors that blend from the left to the right, behind what is next to it. */
-export function Blend({ colors, slant = false }: { colors: string[]; slant?: boolean }) {
+/** Colors that blend from the left to the right or from the top down, behind what is next to it. */
+export function Blend({ colors, slant = false, down = false }: { colors: string[]; slant?: boolean; down?: boolean }) {
   const id = `blend${useId().replace(/\W/g, '')}`;
   return (
     <View style={cover} pointerEvents="none">
       <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
         <Defs>
-          <LinearGradient id={id} x1="0" y1="0" x2="1" y2={slant ? '1' : '0'}>
+          <LinearGradient id={id} x1="0" y1="0" x2={down ? '0' : '1'} y2={slant || down ? '1' : '0'}>
             {colors.map((color, index) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: the same color may come twice.
               <Stop key={index} offset={index / (colors.length - 1)} stopColor={color} />
@@ -540,13 +540,21 @@ function ownMotion({ own, ownSeconds = 1, late, drift = 0, turn = 0 }: Thing): M
       };
     case 'breathe':
       return sway(breathing, ownSeconds, -late);
+    case 'spin':
+      return { ...spin(ownSeconds), animationDelay: `${-late}s` };
+    case 'echo':
+      return {
+        ...time,
+        animationName: { '0%': { opacity: 1 }, '75%': { opacity: 0 }, '100%': { opacity: 0 } },
+        animationTimingFunction: 'ease-out',
+      };
     default:
       return undefined;
   }
 }
 
 function OneThing({ thing, tint }: { thing: Thing; tint?: string }) {
-  const { picture, left, top, size, tall = 1, shown, way, own, back, turn = 0, strip } = thing;
+  const { picture, left, top, size, tall = 1, shown, way, own, back, turn = 0, strip, middle } = thing;
   const across = way === 'cross';
   const falls = way === 'fall';
   const leans = falls && !own;
@@ -575,6 +583,8 @@ function OneThing({ thing, tint }: { thing: Thing; tint?: string }) {
             top: across ? share(top) : 0,
             width: size,
             height: size * tall,
+            marginLeft: middle && middle[0] - size / 2,
+            marginTop: middle && middle[1] - (size * tall) / 2,
             opacity: own === 'shoot' ? 0 : 1,
             transform: leans ? undefined : [{ rotate: `${turn}deg` }],
           }}
@@ -652,7 +662,18 @@ export function Effect({ look, bright = false }: { look: string; bright?: boolea
   };
   return (
     <View style={[cover, { overflow: 'hidden' }]} pointerEvents="none">
-      {scene.bands?.map(({ picture, tint, height, shown, seconds, back }) => (
+      {scene.ground && (
+        <View style={cover}>
+          <Image
+            source={lookPictures[scene.ground.picture]}
+            contentFit="cover"
+            contentPosition={{ left: `${scene.ground.left}%`, top: `${scene.ground.top}%` }}
+            accessible={false}
+            style={{ width: '100%', height: '100%' }}
+          />
+        </View>
+      )}
+      {scene.bands?.map(({ picture, tint, height, above = 0, shown, seconds, back }) => (
         <Move
           key={picture + height}
           by={{
@@ -663,7 +684,7 @@ export function Effect({ look, bright = false }: { look: string; bright?: boolea
           }}
           style={{
             position: 'absolute',
-            bottom: 0,
+            bottom: share(above),
             left: 0,
             width: '200%',
             height: share(height),
@@ -673,13 +694,13 @@ export function Effect({ look, bright = false }: { look: string; bright?: boolea
         >
           {[0, 1].map((half) => (
             <View key={half} style={{ width: '50%', height: '100%' }}>
-              <Shown picture={picture} tint={tints[tint]} />
+              <Shown picture={picture} tint={tint && tints[tint]} />
             </View>
           ))}
         </Move>
       ))}
       {/* The shop shows ten small cards at once, and each thing that moves takes the phone's time. */}
-      {(bright ? scene.things.slice(0, 9) : scene.things).map((thing) => (
+      {(bright && !scene.ground ? scene.things.slice(0, 9) : scene.things).map((thing) => (
         <OneThing key={thing.id} thing={thing} tint={thing.tint && tints[thing.tint]} />
       ))}
       {scene.floor && <Floor colors={colors} bright={bright} />}

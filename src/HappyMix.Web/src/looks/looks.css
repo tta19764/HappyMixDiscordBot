@@ -294,6 +294,15 @@
   width: 200%;
   mask: 0 100% / 50% 100% repeat-x;
 }
+.look-band-own {
+  background: 0 100% / 50% 100% repeat-x;
+  mask: none;
+}
+.look-ground {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+}
 .look-sun {
   position: absolute;
   bottom: 26%;
@@ -331,10 +340,10 @@
 }
 /* Small cards are read, not watched: fewer things there, and fainter ones. */
 @container (height < 15rem) {
-  .look-things {
+  .look-things:not(.look-things-all) {
     opacity: 0.6;
   }
-  .look-things > :nth-child(n + 13) {
+  .look-things:not(.look-things-all) > :nth-child(n + 13) {
     display: none;
   }
 }
@@ -428,6 +437,38 @@
   --tone: var(--hm-c-amber);
   --edge: linear-gradient(100deg, #7d5710, #f7dc8c 25%, #b98425 50%, #fff3c4 75%, #7d5710);
 }
+/* The jobs of a Barotrauma crew: under the dot is what they see at work, and it moves slowly like the water. */
+[class*="role-look-job-"] {
+  --edge: conic-gradient(
+    from var(--turn),
+    color-mix(in srgb, var(--tone) 35%, var(--hm-border)) 60%,
+    var(--tone) 88%,
+    color-mix(in srgb, var(--tone) 35%, var(--hm-border))
+  );
+  background:
+    linear-gradient(90deg, transparent 0.8rem, var(--ground) 1.3rem) padding-box,
+    var(--work) 0 36% / 3.6rem auto no-repeat padding-box,
+    linear-gradient(var(--ground), var(--ground)) padding-box,
+    var(--edge) border-box;
+}
+.role-look-job-captain {
+  --work: url("./pictures/crew-captain.webp");
+}
+.role-look-job-engineer {
+  --work: url("./pictures/crew-engineer.webp");
+}
+.role-look-job-mechanic {
+  --work: url("./pictures/crew-mechanic.webp");
+}
+.role-look-job-securityOfficer {
+  --work: url("./pictures/crew-securityOfficer.webp");
+}
+.role-look-job-medicalDoctor {
+  --work: url("./pictures/crew-medicalDoctor.webp");
+}
+.role-look-job-assistant {
+  --work: url("./pictures/crew-assistant.webp");
+}
 .role-look-spectrum {
   --edge: conic-gradient(
     from var(--turn),
@@ -450,6 +491,11 @@
 @media (prefers-reduced-motion: no-preference) {
   :is(.role-look-orbit, .role-look-spectrum).look-move {
     animation: role-turn 4s linear infinite;
+  }
+  [class*="role-look-job-"].look-move {
+    animation:
+      role-turn 6s linear infinite,
+      role-work 9s ease-in-out infinite alternate;
   }
   .role-look-shine.look-move {
     animation: role-shine 5s ease-in-out infinite;
@@ -524,6 +570,12 @@
   .look-own-breathe.look-move {
     animation: look-breathe 7s ease-in-out infinite alternate;
   }
+  .look-own-spin.look-move {
+    animation: look-turn 5s linear infinite;
+  }
+  .look-own-echo.look-move {
+    animation: look-echo 5s ease-out infinite;
+  }
   .look-band.look-move {
     animation: look-drift 14s linear infinite;
   }
@@ -547,6 +599,22 @@
 @keyframes role-turn {
   to {
     --turn: 360deg;
+  }
+}
+@keyframes role-work {
+  from {
+    background-position:
+      0 0,
+      -1.2rem 20%,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      -2.2rem 55%,
+      0 0,
+      0 0;
   }
 }
 @keyframes role-shine {
@@ -780,6 +848,15 @@
   35%,
   50% {
     opacity: 1;
+  }
+}
+@keyframes look-echo {
+  from {
+    opacity: 1;
+  }
+  75%,
+  to {
+    opacity: 0;
   }
 }
 @keyframes look-shoot {

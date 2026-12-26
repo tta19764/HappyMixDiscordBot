@@ -25,27 +25,33 @@ export interface Thing {
   seconds: number;
   late: number;
   /** What it does on its way. */
-  own?: 'sway' | 'tumble' | 'twinkle' | 'blink' | 'shoot' | 'splash' | 'breathe';
+  own?: 'sway' | 'tumble' | 'twinkle' | 'blink' | 'shoot' | 'splash' | 'breathe' | 'spin' | 'echo';
   ownSeconds?: number;
   /** How far to the side, in pixels. */
   drift?: number;
   /** How it is turned, in degrees. */
   turn?: number;
+  /** Its middle, not its corner, is at left and top, and so many pixels to the right and down from there. */
+  middle?: [number, number];
   strip?: { count: number; seconds: number };
 }
 
 /** A picture that repeats along the bottom and passes by. */
 export interface Band {
   picture: string;
-  tint: Tint;
+  tint?: Tint;
   /** In percent of the card. */
   height: number;
+  /** How high above the bottom, in percent. */
+  above?: number;
   shown: number;
   seconds: number;
   back?: boolean;
 }
 
 export interface Scene {
+  /** A picture that fills the card. The point at left and top, in percent, is there in cards of every shape. */
+  ground?: { picture: string; left: number; top: number };
   things: Thing[];
   bands?: Band[];
   /** A floor of lines that comes closer. */
@@ -106,7 +112,173 @@ const night = (count: number, lowest: number) =>
     };
   });
 
+/** The jobs of a Barotrauma crew: what each of them sees at work, around this point of the card. */
+const [workLeft, workTop] = [60, 36];
+const work = (picture: string) => ({ picture, left: workLeft, top: workTop });
+const atWork = (picture: string, size: number, more: Partial<Thing> = {}): Thing => ({
+  id: `${picture}${more.middle ?? ''}${more.late ?? ''}`,
+  picture,
+  left: workLeft,
+  top: workTop,
+  size,
+  shown: 1,
+  way: 'stay',
+  seconds: 0,
+  late: 0,
+  middle: [0, 0],
+  ...more,
+});
+/** The light of the sonar goes round in this time, and what it finds lights up as it passes. */
+const sonarSeconds = 5;
+const found = (degrees: number, far: number, size: number) => {
+  const angle = (degrees * Math.PI) / 180;
+  return atWork('soft', size, {
+    tint: 'mint',
+    middle: [round(Math.cos(angle) * far), round(Math.sin(angle) * far)],
+    own: 'echo',
+    ownSeconds: sonarSeconds,
+    late: round(sonarSeconds * (1 - degrees / 360)),
+  });
+};
+const air = (count: number, shown: number) =>
+  many(count, (index, near) => ({
+    picture: 'bubble',
+    size: 4 + near * 10,
+    shown: shown * (0.4 + near * 0.6),
+    way: 'rise',
+    seconds: 13 - near * 6,
+    own: 'sway',
+    ownSeconds: between(index + 3, 1.4, 2.8),
+    drift: 3 + near * 5,
+  }));
+
+const jobs: Record<string, Scene> = {
+  'job-captain': {
+    ground: work('crew-captain'),
+    things: [
+      atWork('crew-sonar', 178),
+      atWork('crew-sweep', 178, { own: 'spin', ownSeconds: sonarSeconds }),
+      atWork('crew-ping', 150, { own: 'splash', ownSeconds: sonarSeconds, shown: 0.55 }),
+      found(38, 40, 9),
+      found(52, 47, 6),
+      found(205, 30, 11),
+      found(300, 36, 7),
+    ],
+  },
+  'job-engineer': {
+    ground: work('crew-engineer'),
+    things: [
+      atWork('crew-core', 210, { own: 'breathe', ownSeconds: 2.6, shown: 0.75 }),
+      ...[
+        [-52, 18, 0.4, 5.3],
+        [58, 8, 2.9, 7.1],
+        [4, 34, 5.2, 8.7],
+      ].map(([x = 0, y = 0, late, ownSeconds]) =>
+        atWork('crew-arc', 104, {
+          tall: 0.6,
+          middle: [x, y],
+          own: 'blink',
+          ownSeconds,
+          late,
+          strip: { count: 6, seconds: 0.55 },
+        }),
+      ),
+      ...air(9, 0.75),
+    ],
+  },
+  'job-mechanic': {
+    ground: work('crew-mechanic'),
+    things: [
+      ...[0, 1, 2].map((index) =>
+        atWork('crew-smoke', 120 + index * 26, {
+          top: 12,
+          left: 57 + index * 4,
+          way: 'wander',
+          seconds: 11 + index * 3,
+          late: index * 4,
+          drift: 16,
+          own: 'breathe',
+          ownSeconds: 4 + index,
+          shown: 0.42,
+        }),
+      ),
+      atWork('crew-sparks', 190, { middle: [0, 11], strip: { count: 10, seconds: 0.8 } }),
+    ],
+  },
+  'job-securityOfficer': {
+    ground: work('crew-securityOfficer'),
+    things: [
+      atWork('crew-beast', 210, {
+        tall: 0.344,
+        left: 0,
+        top: 8,
+        way: 'cross',
+        back: true,
+        seconds: 34,
+        late: 15,
+        shown: 0.95,
+        middle: undefined,
+      }),
+      atWork('crew-beam', 640, { tall: 0.5, left: 96, top: 52, own: 'sway', ownSeconds: 6.5, turn: 13 }),
+      ...[
+        [12, 6.5, 0],
+        [15, 6.5, 0.16],
+        [9, 6.5, 0.32],
+        [20, 9.5, 4],
+      ].map(([turn, ownSeconds, late]) =>
+        atWork('crew-shot', 86, {
+          tall: 0.125,
+          left: 94,
+          top: 50,
+          own: 'shoot',
+          ownSeconds,
+          late,
+          turn: 180 + (turn ?? 0),
+          drift: 260,
+        }),
+      ),
+      atWork('soft', 230, { tint: 'coral', left: 100, top: 100, own: 'blink', ownSeconds: 2.4, shown: 0.34 }),
+      ...air(5, 0.4),
+    ],
+  },
+  'job-medicalDoctor': {
+    ground: work('crew-medicalDoctor'),
+    bands: [{ picture: 'crew-pulse', height: 30, above: 48, shown: 0.95, seconds: 7 }],
+    things: many(10, (index, near) => ({
+      picture: 'crew-cell',
+      top: (index * 37 + 4) % 88,
+      size: 13 + near * 30,
+      shown: 0.55 + near * 0.4,
+      way: 'cross',
+      seconds: 15 - near * 7,
+      own: 'tumble',
+      ownSeconds: between(index, 5, 9),
+      drift: 4,
+      turn: between(index + 4, -60, 60),
+    })),
+  },
+  'job-assistant': {
+    ground: work('crew-assistant'),
+    things: [
+      atWork('crew-lamp', 330, { left: 40, top: 0, own: 'sway', ownSeconds: 3.4, turn: 9 }),
+      atWork('crew-wrench', 58, {
+        tall: 0.393,
+        left: 76,
+        top: 30,
+        way: 'wander',
+        seconds: 13,
+        drift: 14,
+        own: 'tumble',
+        ownSeconds: 16,
+        turn: -30,
+      }),
+      ...air(11, 0.9),
+    ],
+  },
+};
+
 export const effects: Record<string, Scene> = {
+  ...jobs,
   'effect-snow': {
     things: many(26, (index, near) => {
       const flake = index % 3 === 0;

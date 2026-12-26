@@ -10,6 +10,10 @@ const drawn = (picture: string, tint?: Tint): Vars =>
     ? { maskImage: pictureUrl(picture), backgroundColor: `var(--look-${tint})` }
     : { backgroundImage: pictureUrl(picture) };
 
+/** Moves it by half its size, so that its middle is where its corner was. */
+const middle = ({ size, tall = 1, middle }: Thing) =>
+  middle && { marginLeft: middle[0] - size / 2, marginTop: middle[1] - (size * tall) / 2 };
+
 function One({ thing }: { thing: Thing }) {
   const { picture, tint, left, top, size, tall = 1, shown, way, seconds, late, own, ownSeconds = 0, strip } = thing;
   // What crosses goes through a row as wide as the card, the rest through a column as tall as it.
@@ -48,7 +52,13 @@ function One({ thing }: { thing: Thing }) {
     >
       <i
         className={own ? `look-own look-own-${own} look-move` : 'look-own'}
-        style={{ width: size, height: size * tall, animationDuration: `${ownSeconds}s`, animationDelay: `${-late}s` }}
+        style={{
+          width: size,
+          height: size * tall,
+          animationDuration: `${ownSeconds}s`,
+          animationDelay: `${-late}s`,
+          ...middle(thing),
+        }}
       >
         {inside}
       </i>
@@ -61,20 +71,30 @@ export function Effect({ look }: { look: string }) {
   if (!scene) return null;
   return (
     <span ref={whileSeen} aria-hidden="true" className={cn('look-effect', `look-${look}`)}>
-      {scene.bands?.map(({ picture, tint, height, shown, seconds, back }) => (
+      {scene.ground && (
+        <i
+          className="look-ground"
+          style={{
+            backgroundImage: pictureUrl(scene.ground.picture),
+            backgroundPosition: `${scene.ground.left}% ${scene.ground.top}%`,
+          }}
+        />
+      )}
+      {scene.bands?.map(({ picture, tint, height, above = 0, shown, seconds, back }) => (
         <i
           key={picture + height}
-          className="look-band look-move"
+          className={cn('look-band look-move', !tint && 'look-band-own')}
           style={{
             ...drawn(picture, tint),
             height: `${height}%`,
+            bottom: `${above}%`,
             opacity: shown,
             animationDuration: `${seconds}s`,
             animationDirection: back ? 'reverse' : undefined,
           }}
         />
       ))}
-      <span className="look-things">
+      <span className={cn('look-things', scene.ground && 'look-things-all')}>
         {scene.things.map((thing) => (
           <One key={thing.id} thing={thing} />
         ))}
