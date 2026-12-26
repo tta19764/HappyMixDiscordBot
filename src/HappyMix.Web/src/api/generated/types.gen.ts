@@ -336,6 +336,27 @@ export type CalendarBirthday = {
     date: string;
 };
 
+export type CalendarRelease = {
+    id: string;
+    source: string;
+    externalId: string;
+    kind: string;
+    title: string;
+    url: null | string;
+    imageUrl: null | string;
+    date: string;
+    at: null | string;
+    season: null | number;
+    first: null | number;
+    last: null | number;
+    lists: Array<CalendarReleaseList>;
+};
+
+export type CalendarReleaseList = {
+    groupId: string;
+    name: null | string;
+};
+
 export type CalendarView = {
     today: string;
     celebrations: Array<CelebrationCard>;
@@ -6144,6 +6165,44 @@ export type GetCalendarResponses = {
 };
 
 export type GetCalendarResponse = GetCalendarResponses[keyof GetCalendarResponses];
+
+export type GetCalendarReleasesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        from?: string;
+        to?: string;
+    };
+    url: '/api/v1/servers/{guildId}/calendar/releases';
+};
+
+export type GetCalendarReleasesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCalendarReleasesError = GetCalendarReleasesErrors[keyof GetCalendarReleasesErrors];
+
+export type GetCalendarReleasesResponses = {
+    /**
+     * OK
+     */
+    200: Array<CalendarRelease>;
+};
+
+export type GetCalendarReleasesResponse = GetCalendarReleasesResponses[keyof GetCalendarReleasesResponses];
 
 export type GetCelebrationsData = {
     body?: never;

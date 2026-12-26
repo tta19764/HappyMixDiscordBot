@@ -175,6 +175,7 @@ public static class DependencyInjection
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog, HappyMix.Infrastructure.Media.MediaCatalog>();
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, HappyMix.Infrastructure.Media.AniListSeasons>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates, HappyMix.Infrastructure.Media.ReleaseDates>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventStore, SqliteEventStore>();
         services.AddSingleton<IMatchAnnouncementStateFactory, SqliteMatchAnnouncementStateFactory>();
         services.AddOptions<StorageOptions>()

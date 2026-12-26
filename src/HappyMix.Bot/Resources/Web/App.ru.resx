@@ -1651,6 +1651,8 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Ищет новую версию игры и читает её карты.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Новые серии</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Проверяет сериалы и фильмы из списков и сообщает, когда что-то вышло.</value></data>
+  <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Даты релизов</value></data>
+  <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Узнаёт, когда выходят серии, сезоны и фильмы из списков просмотра, для календаря. О сериалах и фильмах спрашивает раз в день.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Ссылки на клипы</value></data>
   <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Проверяет каждый клип примерно раз в день и скрывает те, которых уже нет.</value></data>
   <data name="App_Job_voice_habits" xml:space="preserve"><value>Привычки в голосовых</value></data>
@@ -3594,9 +3596,9 @@
   <data name="App_Day_HumanRights" xml:space="preserve"><value>День прав человека</value></data>
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 декабря 1948 года ООН приняла Всеобщую декларацию прав человека.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Календарь</value></data>
-  <data name="App_Help_Calendar" xml:space="preserve"><value>Праздники с коротким пояснением, дни рождения участников и кто когда в отпуске.</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Праздники с коротким пояснением, дни рождения участников, кто когда в отпуске и релизы из ваших списков просмотра.</value></data>
   <data name="App_Help_Places" xml:space="preserve"><value>Места, где вы были, на карте: звёзды, отзывы, цены и кто там был.</value></data>
-  <data name="App_Calendar_Lead" xml:space="preserve"><value>Праздники, дни рождения и отпуска на сервере.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Праздники, дни рождения и отпуска на сервере, а также релизы из ваших списков просмотра.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Месяц</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Праздники</value></data>
   <data name="App_Calendar_Vacations" xml:space="preserve"><value>Отпуска</value></data>
@@ -3643,6 +3645,16 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Изменить</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Удалить</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, событий: {1}</value></data>
+  <data name="App_Calendar_Releases" xml:space="preserve"><value>Релизы из моих списков просмотра</value></data>
+  <data name="App_Calendar_ReleasesHint" xml:space="preserve"><value>Из вашего списка и списков ваших групп. Каждый видит только своё.</value></data>
+  <data name="App_Calendar_KindSeries" xml:space="preserve"><value>Сериал</value></data>
+  <data name="App_Calendar_Episode" xml:space="preserve"><value>Серия {0}</value></data>
+  <data name="App_Calendar_Episodes" xml:space="preserve"><value>Серии {0}–{1}</value></data>
+  <data name="App_Calendar_SeasonEpisode" xml:space="preserve"><value>Сезон {0}, серия {1}</value></data>
+  <data name="App_Calendar_SeasonEpisodes" xml:space="preserve"><value>Сезон {0}, серии {1}–{2}</value></data>
+  <data name="App_Calendar_SeasonStarts" xml:space="preserve"><value>Начинается сезон {0}</value></data>
+  <data name="App_Calendar_Premiere" xml:space="preserve"><value>Премьера</value></data>
+  <data name="App_Calendar_MoreReleases" xml:space="preserve"><value>Ещё в этот день: {0}</value></data>
   <data name="App_Role_Title" xml:space="preserve"><value>Роли и права</value></data>
   <data name="App_Help_Roles" xml:space="preserve"><value>Смотрите, кто что может на сервере, меняйте это и убирайте лишние роли.</value></data>
   <data name="App_Role_Lead" xml:space="preserve"><value>Кто что может на этом сервере. Изменения сразу попадают в Discord.</value></data>

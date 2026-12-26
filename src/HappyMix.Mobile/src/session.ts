@@ -17,6 +17,8 @@ interface Settings {
   theme: Theme;
   /** Whether to show what other people wear. */
   othersLooks: boolean;
+  /** Whether the calendar shows what comes out from the watchlists. */
+  releases: boolean;
 }
 
 /** What the browser is asked with; kept on the phone because Android may close the app meanwhile. */
@@ -37,6 +39,7 @@ let settings: Settings = {
   language: isLanguage(deviceLanguage) ? deviceLanguage : 'en',
   theme: 'system',
   othersLooks: true,
+  releases: true,
 };
 const listeners = new Set<() => void>();
 function update(next: Partial<Settings>) {
@@ -56,8 +59,10 @@ export const useSettings = () =>
   );
 
 export async function start() {
-  const [token, site, serverId, language, theme, looks] = await Promise.all(
-    ['token', 'site', 'server', 'language', 'theme', 'looks'].map((key) => storage.get(key).catch(() => null)),
+  const [token, site, serverId, language, theme, looks, releases] = await Promise.all(
+    ['token', 'site', 'server', 'language', 'theme', 'looks', 'releases'].map((key) =>
+      storage.get(key).catch(() => null),
+    ),
   );
   const address = site || settings.site;
   if (token && address) connect(address, token);
@@ -68,6 +73,7 @@ export async function start() {
     ...(isLanguage(language) ? { language } : {}),
     ...(isTheme(theme) ? { theme } : {}),
     othersLooks: looks !== 'off',
+    releases: releases !== 'off',
   });
 }
 
@@ -82,6 +88,10 @@ export function setTheme(theme: Theme) {
 export function setOthersLooks(othersLooks: boolean) {
   update({ othersLooks });
   void storage.set('looks', othersLooks ? 'on' : 'off');
+}
+export function setReleases(releases: boolean) {
+  update({ releases });
+  void storage.set('releases', releases ? 'on' : 'off');
 }
 export function setServer(serverId: string) {
   update({ serverId });

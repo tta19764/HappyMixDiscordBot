@@ -1651,6 +1651,8 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Looks for a new version of the game and reads its cards.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
+  <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Release dates</value></data>
+  <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Asks when episodes, seasons and films from the watchlists come out, for the calendar. Series and films are asked about once a day.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>
   <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Checks each clip about once a day, and hides those that are gone.</value></data>
   <data name="App_Job_voice_habits" xml:space="preserve"><value>Voice habits</value></data>
@@ -3594,9 +3596,9 @@
   <data name="App_Day_HumanRights" xml:space="preserve"><value>Human Rights Day</value></data>
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>The UN adopted the Universal Declaration of Human Rights on 10 December 1948.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Calendar</value></data>
-  <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, and who is on vacation when.</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Celebrations with a short explanation, members’ birthdays, who is on vacation when, and what comes out from your watchlists.</value></data>
   <data name="App_Help_Places" xml:space="preserve"><value>Places you have been to on a map, with stars, reviews, prices and who was there.</value></data>
-  <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Celebrations, birthdays and vacations of the server, and what comes out from your watchlists.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Month</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Celebrations</value></data>
   <data name="App_Calendar_Vacations" xml:space="preserve"><value>Vacations</value></data>
@@ -3643,6 +3645,16 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Change</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Remove</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, things on this day: {1}</value></data>
+  <data name="App_Calendar_Releases" xml:space="preserve"><value>Releases from my watchlists</value></data>
+  <data name="App_Calendar_ReleasesHint" xml:space="preserve"><value>From your own list and your groups’ lists. Everyone sees only theirs.</value></data>
+  <data name="App_Calendar_KindSeries" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Calendar_Episode" xml:space="preserve"><value>Episode {0}</value></data>
+  <data name="App_Calendar_Episodes" xml:space="preserve"><value>Episodes {0}–{1}</value></data>
+  <data name="App_Calendar_SeasonEpisode" xml:space="preserve"><value>Season {0}, episode {1}</value></data>
+  <data name="App_Calendar_SeasonEpisodes" xml:space="preserve"><value>Season {0}, episodes {1}–{2}</value></data>
+  <data name="App_Calendar_SeasonStarts" xml:space="preserve"><value>Season {0} starts</value></data>
+  <data name="App_Calendar_Premiere" xml:space="preserve"><value>Premiere</value></data>
+  <data name="App_Calendar_MoreReleases" xml:space="preserve"><value>More on this day: {0}</value></data>
   <data name="App_Role_Title" xml:space="preserve"><value>Roles and rights</value></data>
   <data name="App_Help_Roles" xml:space="preserve"><value>See who may do what on the server, change it, and tidy up roles nobody needs.</value></data>
   <data name="App_Role_Lead" xml:space="preserve"><value>Who may do what on this server. Changes go straight to Discord.</value></data>

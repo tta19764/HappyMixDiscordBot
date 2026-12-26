@@ -95,6 +95,9 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
 
         }
 
+        // Their dates for the calendar, without waiting for the job.
+        await sender.Send(new HappyMix.Application.Calendar.RenewReleaseDatesCommand(), stoppingToken);
+
         var coins = services.GetRequiredService<ICoinStore>();
         if (!(await coins.GetSettingsAsync(Guild, stoppingToken)).Enabled)
         {
