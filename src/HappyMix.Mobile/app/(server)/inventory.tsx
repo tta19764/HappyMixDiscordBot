@@ -26,6 +26,7 @@ import { DayLine } from '../../src/DayLine';
 import { noon, symbols } from '../../src/format';
 import { Checks } from '../../src/inventory/Checks';
 import { TradeButtons, TradeLinks } from '../../src/inventory/Trade';
+import { gameIcon } from '../../src/logos';
 import { Select } from '../../src/pickers';
 import { ItemPicture, visit } from '../../src/pictures';
 import type { ChangeChoice } from '../../src/queries';
@@ -188,7 +189,8 @@ function Overview({
       {member && <TradeButtons accounts={summary.accounts} />}
       {games.map((game) => (
         <Pressable key={game} accessibilityRole="button" onPress={() => open(game)}>
-          <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            {gameIcon(game, { size: 28 })}
             <View style={{ flex: 1 }}>
               <Txt bold>{gameNames[game]}</Txt>
               <Txt size="small" tone="subtle">
@@ -334,7 +336,7 @@ function Changes({ member }: { member: string | undefined }) {
           onChange={(game) => setChoice({ ...choice, game: game === 'all' ? undefined : game })}
           options={[
             { value: 'all' as const, label: t('Inv_All') },
-            ...games.map((value) => ({ value, label: gameNames[value] })),
+            ...games.map((value) => ({ value, label: gameNames[value], icon: gameIcon(value, { size: 18 }) })),
           ]}
         />
         <Select
@@ -443,7 +445,11 @@ function ByName({ onPick }: { onPick: (item: AlertFor) => void }) {
       <Txt size="small" tone="muted">
         {t('Inv_ByNameHint')}
       </Txt>
-      <Segments value={game} onChange={setGame} options={games.map((value) => ({ value, label: gameNames[value] }))} />
+      <Segments
+        value={game}
+        onChange={setGame}
+        options={games.map((value) => ({ value, label: gameNames[value], icon: gameIcon(value, { size: 18 }) }))}
+      />
       <Input
         label={t('Inv_MarketName')}
         value={name}

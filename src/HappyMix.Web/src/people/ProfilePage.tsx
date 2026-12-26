@@ -9,6 +9,7 @@ import { Avatar } from '@/components/Avatar';
 import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { BrandIcon } from '@/components/Logos';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
 import { Block, Confirm, Toggle } from '@/groups/parts';
 import { GroupTile, groupHref } from '@/groups/tile';
@@ -286,7 +287,8 @@ function Games({ mine }: { mine: MyProfile }) {
                 >
                   {account.name}
                 </a>
-                <span className="block text-small text-text-subtle">
+                <span className="flex items-center gap-1.5 text-small text-text-subtle">
+                  <BrandIcon of="steam" className="size-4" />
                   {['Steam', account.label, account.isMain && t('Rec_Main').toLocaleLowerCase()]
                     .filter(Boolean)
                     .join(' · ')}

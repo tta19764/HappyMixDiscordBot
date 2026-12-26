@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { countMyPlay, type MyPlay, type PlaySharing, saveMyPlay } from '@/api/generated';
+import { BrandIcon } from '@/components/Logos';
 import { Badge, Bar, Button, Card } from '@/components/ui';
 import { Block, Confirm, Toggle } from '@/groups/parts';
 import { useText } from '@/lib/useText';
@@ -30,8 +31,18 @@ export function PlayTab() {
 
 const Sources = ({ onSteam, onDiscord }: { onSteam: boolean; onDiscord: boolean }) => (
   <>
-    {onSteam && <Badge>Steam</Badge>}
-    {onDiscord && <Badge>Discord</Badge>}
+    {onSteam && (
+      <Badge>
+        <BrandIcon of="steam" className="mr-1.5 size-3.5 align-[-2px]" />
+        Steam
+      </Badge>
+    )}
+    {onDiscord && (
+      <Badge>
+        <BrandIcon of="discord" className="mr-1.5 size-3.5 align-[-2px]" />
+        Discord
+      </Badge>
+    )}
   </>
 );
 

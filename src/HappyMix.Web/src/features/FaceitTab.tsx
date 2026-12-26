@@ -14,6 +14,7 @@ import { Avatar } from '@/components/Avatar';
 import { DayLine } from '@/components/DayLine';
 import { RankPicture, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
+import { MapBadge } from '@/components/Logos';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
 import { Block } from '@/groups/parts';
 import { cn } from '@/lib/cn';
@@ -199,6 +200,7 @@ function MapRow({ map, mark, players }: { map: TeamMap; mark: MapMark; players: 
   return (
     <li className="grid gap-x-4 gap-y-2 border-t border-border px-4 py-3 first:border-t-0 md:grid-cols-[13rem_9rem_minmax(0,1fr)] md:items-center">
       <div className="flex items-center gap-2.5">
+        <MapBadge name={map.name} />
         <h3 className="font-semibold">{map.name}</h3>
         <Mark mark={mark} />
       </div>
@@ -450,6 +452,7 @@ function Match({ room, again }: { room: FaceitRoomPage; again: ReactNode }) {
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t border-border px-4 py-3 first:border-t-0 md:grid-cols-[13rem_7rem_7rem_minmax(0,1fr)]"
               >
                 <div className="flex items-center gap-2.5 max-md:col-span-2">
+                  <MapBadge name={map.name} />
                   <h3 className="font-semibold">{map.name}</h3>
                   <Mark mark={markOf(index, maps.length, marked)} />
                 </div>

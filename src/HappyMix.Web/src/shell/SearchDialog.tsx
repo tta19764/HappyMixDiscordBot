@@ -6,6 +6,7 @@ import { type ReactNode, useState } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { GroupTile } from '@/groups/tile';
 import { routeOf } from '@/lib/address';
 import { cn } from '@/lib/cn';
 import { schemes, setTheme, shownBase } from '@/lib/theme';
@@ -159,7 +160,14 @@ function Results({ close }: { close: () => void }) {
         </Command.Group>
         {groups.length > 0 && (
           <Command.Group heading={t('Search_Groups')} className={group}>
-            {groups.map((entry) => item(`/groups/${server.id}/${entry.id}`, [entry.name], icon('groups'), entry.name))}
+            {groups.map((entry) =>
+              item(
+                `/groups/${server.id}/${entry.id}`,
+                [entry.name],
+                <GroupTile server={server.id} group={entry} className="size-6" />,
+                entry.name,
+              ),
+            )}
           </Command.Group>
         )}
         {/* Long lists: only once something is typed. */}

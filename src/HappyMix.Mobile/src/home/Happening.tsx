@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import type { HomeBirthday, HomeEpisode, HomeHappening, HomeMatch, HomeTitle } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import { birthdayText, gameName, titleKeys, titleLine } from '@/home/words';
+import { MapBadge } from '../logos';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
 import { Badge, Button, Card, Icon, Picture, type Tone, Txt } from '../ui';
@@ -93,7 +95,8 @@ function MatchCard({ match }: { match: HomeMatch }) {
         {match.teams.map((team) => {
           const score = team.score ?? 0;
           return (
-            <View key={team.name} style={{ flexDirection: 'row', gap: 12 }}>
+            <View key={team.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Picture id={team.name} name={team.name} url={team.logoUrl} size={30} square />
               <Txt size="heading" lines={1} style={{ flex: 1, color: score < best ? colors.muted : colors.text }}>
                 {team.name}
               </Txt>
@@ -104,11 +107,14 @@ function MatchCard({ match }: { match: HomeMatch }) {
           );
         })}
       </Pressable>
-      <Txt size="small" tone="muted">
-        {[map || match.league, match.bet && t('Happening_Bet', t.count('Coins', match.bet.amount), match.bet.team)]
-          .filter(Boolean)
-          .join(' ')}
-      </Txt>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <MapBadge name={match.mapName} size={24} />
+        <Txt size="small" tone="muted" style={{ flex: 1 }}>
+          {[map || match.league, match.bet && t('Happening_Bet', t.count('Coins', match.bet.amount), match.bet.team)]
+            .filter(Boolean)
+            .join(' ')}
+        </Txt>
+      </View>
     </Frame>
   );
 }
@@ -118,12 +124,24 @@ function EpisodeCard({ episode }: { episode: HomeEpisode }) {
   const { format } = useServer();
   return (
     <Frame icon="clips" label={t('Happening_Episode')} badge={format.ago(episode.airsAt)} tone="info">
-      <Txt size="heading" lines={2}>
-        {t('Happening_EpisodeOut', episode.title, episode.season, episode.episode)}
-      </Txt>
-      <Txt size="small" tone="muted">
-        {t('Happening_StoppedAt', episode.groupName, episode.atSeason, episode.atEpisode)}
-      </Txt>
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        {episode.imageUrl && (
+          <Image
+            source={{ uri: episode.imageUrl }}
+            contentFit="cover"
+            accessible={false}
+            style={{ width: 56, height: 84, borderRadius: 6 }}
+          />
+        )}
+        <View style={{ flex: 1, gap: 4 }}>
+          <Txt size="heading" lines={2}>
+            {t('Happening_EpisodeOut', episode.title, episode.season, episode.episode)}
+          </Txt>
+          <Txt size="small" tone="muted">
+            {t('Happening_StoppedAt', episode.groupName, episode.atSeason, episode.atEpisode)}
+          </Txt>
+        </View>
+      </View>
       <Button
         onPress={() => router.push({ pathname: '/group/[id]', params: { id: episode.groupId, tab: 'watchlist' } })}
       >

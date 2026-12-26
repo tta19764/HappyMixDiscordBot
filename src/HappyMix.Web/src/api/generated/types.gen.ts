@@ -518,6 +518,7 @@ export type EsportsSeries = {
     maps: Array<SeriesMap>;
     streams: Array<string>;
     bets: null | SeriesBets;
+    leagueImageUrl: null | string;
 };
 
 export type EsportsStagesPage = {
@@ -969,6 +970,7 @@ export type GroupPlay = {
     game: string;
     since: string;
     until: null | string;
+    imageUrl: null | string;
 };
 
 export type GroupPosts = {
@@ -1156,6 +1158,7 @@ export type HomeEpisode = {
     airsAt: string;
     atSeason: number;
     atEpisode: number;
+    imageUrl: null | string;
 };
 
 export type HomeEvent = {
@@ -1319,6 +1322,7 @@ export type HomeVoicePerson = {
     game: null | string;
     gameSince: null | string;
     joinedAt: null | string;
+    gameImageUrl: null | string;
 };
 
 export type HomeVoiceRoom = {
@@ -1346,6 +1350,7 @@ export type HomeVoteOption = {
     position: number;
     label: string;
     votes: number;
+    imageUrl: null | string;
 };
 
 export type HomeWeekBoard = {
@@ -1938,6 +1943,7 @@ export type MemberCardFree = {
 export type MemberCardGame = {
     name: string;
     since: string;
+    imageUrl: null | string;
 };
 
 export type MemberCardGroup = {

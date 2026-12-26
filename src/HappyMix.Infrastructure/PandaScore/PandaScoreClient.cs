@@ -188,11 +188,11 @@ internal sealed record PandaScoreMatch(
         Id, Name, BeginAt, Status,
         League?.Name ?? "Unknown league", Tournament?.Name ?? "Unknown tournament",
         Opponents?.Where(slot => slot.Opponent is not null)
-            .Select(slot => new EsportsOpponent(slot.Opponent!.Id, slot.Opponent.Name, string.IsNullOrWhiteSpace(slot.Opponent.Acronym) ? null : slot.Opponent.Acronym.Trim())).ToArray() ?? [],
+            .Select(slot => new EsportsOpponent(slot.Opponent!.Id, slot.Opponent.Name, string.IsNullOrWhiteSpace(slot.Opponent.Acronym) ? null : slot.Opponent.Acronym.Trim()) { ImageUrl = slot.Opponent.ImageUrl }).ToArray() ?? [],
         Results?.Select(result => new EsportsTeamResult(result.TeamId, result.Score)).ToArray() ?? [],
         Games?.Select(item => new EsportsGame(
             item.Id, item.Position, item.Status, item.Complete, item.Winner?.Id)).ToArray() ?? [],
-        WinnerId, Tournament?.Id, game, Streams?.Select(stream => stream.RawUrl).OfType<string>().ToArray());
+        WinnerId, Tournament?.Id, game, Streams?.Select(stream => stream.RawUrl).OfType<string>().ToArray()) { LeagueImageUrl = League?.ImageUrl };
 }
 
 internal sealed record PandaScoreStream([property: JsonPropertyName("raw_url")] string? RawUrl);
@@ -204,7 +204,8 @@ internal sealed record PandaScoreTournament(
 
 internal sealed record PandaScoreNamedResource(
     [property: JsonPropertyName("id")] long Id,
-    [property: JsonPropertyName("name")] string Name);
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("image_url")] string? ImageUrl = null);
 
 internal sealed record PandaScoreOpponentSlot(
     [property: JsonPropertyName("opponent")] PandaScoreOpponent? Opponent);
@@ -212,7 +213,8 @@ internal sealed record PandaScoreOpponentSlot(
 internal sealed record PandaScoreOpponent(
     [property: JsonPropertyName("id")] long Id,
     [property: JsonPropertyName("name")] string Name,
-    [property: JsonPropertyName("acronym")] string? Acronym);
+    [property: JsonPropertyName("acronym")] string? Acronym,
+    [property: JsonPropertyName("image_url")] string? ImageUrl = null);
 
 internal sealed record PandaScoreResult(
     [property: JsonPropertyName("team_id")] long TeamId,

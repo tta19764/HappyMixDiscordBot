@@ -64,14 +64,14 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
         var silent = await playing.ListNotSharingAsync();
         var favorites = (await played.GameTimeAsync(ids.Where(id => !silent.Contains(id)).ToArray(), null, cancellationToken))
             .Where(time => time.TopGame is not null).ToDictionary(time => time.UserId);
-        var pictures = await artwork.PicturesAsync(favorites.Values.Select(time => time.TopGame!), cancellationToken);
+        var pictures = await artwork.PicturesAsync(games.Values.Select(game => game.Game).Concat(favorites.Values.Select(time => time.TopGame!)), cancellationToken);
         var ranks = new Dictionary<ulong, (HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol)>();
         foreach (ulong id in await stats.ListSharingAsync(ids))
             ranks[id] = HomeHandlers.Stats((await sender.Send(new GetMyStatsQuery(id), cancellationToken)).Value);
         var members = people.OrderBy(person => presences.Of(person.Id).State == PresenceState.Offline ? 1 : 0).ThenBy(person => person.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(person => new ServerMember(person.Id, presences.Of(person.Id).Administrator, membership.Tier(person.Id),
                 Card(person.Id).Hidden.Contains("roles") ? [] : badges.GetValueOrDefault(person.Id) ?? [], MemberCards.Titles(board, titles[person.Id], person.Id, clock.UtcNow),
-                games.GetValueOrDefault(person.Id) is { } game ? new MemberCardGame(game.Game, game.Started) : null,
+                games.GetValueOrDefault(person.Id) is { } game ? new MemberCardGame(game.Game, game.Started, pictures.GetValueOrDefault(GameArtwork.Key(game.Game))) : null,
                 rooms.TryGetValue(person.Id, out string? room) ? new MemberCardVoice(room, null)
                     : last.GetValueOrDefault(person.Id)?.When is { } when ? new MemberCardVoice(null, when) : null,
                 presences.Of(person.Id).State,

@@ -12,6 +12,7 @@ import {
 import { Avatar } from '@/components/Avatar';
 import { RankPicture, RiotNotice, rankPictures } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
+import { GameName, RoleIcon } from '@/components/Logos';
 import { Bar, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
@@ -58,7 +59,10 @@ function Stats({ group, stats }: { group: Group; stats: GroupStatsPages }) {
             label={t('Area_Games')}
             value={page.game}
             onChange={setGame}
-            options={stats.games.map((item) => ({ value: item.game, label: gameNames[item.game] }))}
+            options={stats.games.map((item) => ({
+              value: item.game,
+              label: <GameName game={item.game} name={gameNames[item.game]} />,
+            }))}
           />
         )}
         <Segments
@@ -237,8 +241,11 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
               <PersonName id={card.userId} />
             </PersonButton>
           </h3>
-          <p className="truncate text-small text-text-subtle">
-            {[card.label, card.role && roleName(t, card.role), rank.note].filter(Boolean).join(' · ')}
+          <p className="flex items-center gap-1.5 text-small text-text-subtle">
+            <RoleIcon role={card.role} className="size-4" />
+            <span className="truncate">
+              {[card.label, card.role && roleName(t, card.role), rank.note].filter(Boolean).join(' · ')}
+            </span>
           </p>
         </div>
         <span className="flex items-center gap-2 text-right text-small font-semibold">

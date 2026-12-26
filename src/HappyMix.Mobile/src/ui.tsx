@@ -1,7 +1,17 @@
 import { Image } from 'expo-image';
 import { type Href, router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { Children, type ComponentRef, createContext, type ReactNode, use, useCallback, useRef, useState } from 'react';
+import {
+  Children,
+  type ComponentRef,
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  use,
+  useCallback,
+  useRef,
+  useState,
+} from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -130,7 +140,8 @@ export function Button({
   selected?: boolean;
   busy?: boolean;
   disabled?: boolean;
-  icon?: IconName;
+  /** One of our icons, or a picture. */
+  icon?: IconName | ReactElement;
   style?: StyleProp<ViewStyle>;
 }) {
   const colors = useColors();
@@ -160,7 +171,13 @@ export function Button({
         style,
       ]}
     >
-      {busy ? <ActivityIndicator color={ink} /> : icon && <Icon name={icon} color={ink} size={18} />}
+      {busy ? (
+        <ActivityIndicator color={ink} />
+      ) : typeof icon === 'string' ? (
+        <Icon name={icon} color={ink} size={18} />
+      ) : (
+        icon
+      )}
       <Text style={[sizes.body, { color: ink, fontWeight: '500', flexShrink: 1 }]}>{children}</Text>
     </Pressable>
   );
@@ -340,7 +357,7 @@ export function Segments<V extends string>({
 }: {
   value: V | undefined;
   onChange: (value: V) => void;
-  options: { value: V; label: string; icon?: IconName; dot?: string }[];
+  options: { value: V; label: string; icon?: IconName | ReactElement; dot?: string }[];
 }) {
   const colors = useColors();
   return (
@@ -366,7 +383,11 @@ export function Segments<V extends string>({
                 backgroundColor: selected ? colors.surface2 : 'transparent',
               }}
             >
-              {option.icon && <Icon name={option.icon} size={18} color={selected ? colors.text : colors.muted} />}
+              {typeof option.icon === 'string' ? (
+                <Icon name={option.icon} size={18} color={selected ? colors.text : colors.muted} />
+              ) : (
+                option.icon
+              )}
               {option.dot && <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: option.dot }} />}
               <Txt size="small" tone={selected ? 'text' : 'muted'} bold={selected}>
                 {option.label}
@@ -510,10 +531,21 @@ export function Rows({ children }: { children: ReactNode }) {
 }
 
 /** A card with a title and, at its end, something to do. */
-export function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+export function Section({
+  title,
+  icon,
+  aside,
+  children,
+}: {
+  title: string;
+  icon?: ReactNode;
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        {icon}
         <Txt size="heading" style={{ flex: 1 }}>
           {title}
         </Txt>
@@ -758,19 +790,24 @@ export function Stepper({
 }
 
 /** What is known about something, line by line; a fact without a value is left out. */
-export function Facts({ facts }: { facts: [label: string, value: string | null | undefined | false][] }) {
+export function Facts({
+  facts,
+}: {
+  facts: [label: string, value: string | null | undefined | false, picture?: ReactNode][];
+}) {
   return (
     <View style={{ gap: 6 }}>
       {facts.map(
-        ([label, value]) =>
+        ([label, value, picture]) =>
           value && (
-            <View key={label} style={{ flexDirection: 'row', gap: 12 }}>
+            <View key={label} style={{ flexDirection: 'row', alignItems: picture ? 'center' : undefined, gap: 12 }}>
               <Txt size="small" tone="subtle" style={{ width: 120 }}>
                 {label}
               </Txt>
               <Txt size="small" style={{ flex: 1 }}>
                 {value}
               </Txt>
+              {picture}
             </View>
           ),
       )}

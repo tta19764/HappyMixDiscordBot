@@ -5,6 +5,7 @@ using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Polls;
 using HappyMix.Application.Watch;
+using HappyMix.Bot.Jobs;
 using HappyMix.Bot.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Poll = HappyMix.Application.Abstractions.Polls.Poll;
@@ -299,6 +300,17 @@ public sealed class VotesAndWatchlistTests
         Assert.Equal(["Playing", "Maybe", "Not playing", "Take back my vote"], all.OfType<ButtonComponent>().Select(button => button.Label));
         var ended = Flatten(PollMessages.BuildBuyCard(poll with { ClosedAt = Now }, "en", Now, null).Components).ToArray();
         Assert.Contains(ended.OfType<TextDisplayComponent>(), item => item.Content.Contains("1 playing · 1 maybe · 0 not playing", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void ANewEpisodeIsPostedWithThePosterOnlyWhenDiscordCanShowIt()
+    {
+        var item = new WatchItem(Guid.NewGuid(), Guild, Guid.NewGuid(), "series", "Arcane", "https://www.tvmaze.com/shows/82/arcane", "https://img.test/arcane.jpg",
+            "tvmaze", "82", WatchStatus.Watching, 2, 1, null, Kai, Now, Now, null);
+        var poster = WatchReleasesJob.Poster(item);
+        Assert.Equal(("Arcane", item.Url, item.ImageUrl), (poster?.Title, poster?.Url, poster?.Thumbnail?.Url));
+        Assert.Null(WatchReleasesJob.Poster(item with { ImageUrl = null }));
+        Assert.Null(WatchReleasesJob.Poster(item with { ImageUrl = "/poster.jpg" }));
     }
 
     [Fact]
