@@ -83,6 +83,18 @@ public static class RoleOrder
 
     private static int Rank(Dictionary<ulong, int> ranks, ulong role) => ranks.GetValueOrDefault(role);
 
+    /// <summary>The order with one role right below another one, the rest as it was. A role that already stands higher stays.</summary>
+    /// <param name="order">Highest first. When <paramref name="upper"/> isn't in it, that one stands above all of them.</param>
+    public static IReadOnlyList<ulong> Below(IReadOnlyList<ulong> order, ulong role, ulong upper)
+    {
+        int above = order.ToList().IndexOf(upper), from = order.ToList().IndexOf(role);
+        if (from <= above)
+            return order;
+        var next = order.Where(id => id != role).ToList();
+        next.Insert(above + 1, role);
+        return next;
+    }
+
     /// <summary>
     /// The positions that put roles in an order, without those that stay. They take each other's places; when some share one, Discord puts the lower id
     /// higher, and a role moves up only where that gives another order. Null when there is no room below <paramref name="limit"/>.

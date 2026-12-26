@@ -108,6 +108,22 @@ public sealed class RoleOrderTests
         Assert.Equal(changes, places is null ? null : string.Join(' ', places.OrderBy(place => place.Key).Select(place => $"{place.Key}:{place.Value}")));
     }
 
+    /// <summary>A new role comes in at the bottom, with the highest id. Nothing else may change places, however often that happens.</summary>
+    [Theory]
+    [InlineData("1:3 3:2 2:1 9:1", 9, 1, 4, "1 9 3 2", "9:3")]
+    [InlineData("1:3 3:2 2:1 9:1", 9, 3, 4, "1 3 9 2", "9:2")]
+    [InlineData("1:3 3:2 2:1 9:1", 9, 7, 5, "9 1 3 2", "1:2 9:3")]
+    [InlineData("1:3 3:2 2:1 9:1", 9, 2, 4, "1 3 2 9", "")]
+    [InlineData("5:3 1:2 4:1", 1, 5, 4, "5 1 4", "")]
+    [InlineData("5:3 1:2 4:1", 5, 1, 4, "5 1 4", "")]
+    public void OnlyTheRoleItselfMovesBelowAnother(string now, ulong role, ulong upper, int limit, string order, string changes)
+    {
+        var roles = now.Split(' ').Select(item => item.Split(':')).ToDictionary(item => ulong.Parse(item[0], Plain), item => int.Parse(item[1], Plain));
+        var next = RoleOrder.Below([.. roles.OrderByDescending(item => item.Value).ThenBy(item => item.Key).Select(item => item.Key)], role, upper);
+        Assert.Equal(order, string.Join(' ', next));
+        Assert.Equal(changes, string.Join(' ', RoleOrder.Places(roles, next, limit)!.OrderBy(place => place.Key).Select(place => $"{place.Key}:{place.Value}")));
+    }
+
     [Fact]
     public async Task AnAdministratorPutsRolesInAnotherOrder()
     {
