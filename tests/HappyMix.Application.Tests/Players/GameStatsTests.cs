@@ -201,6 +201,20 @@ public sealed class GameStatsTests
         Assert.Equal((8, 0, (double?)null), (noStats.Level, noStats.Matches, noStats.WinRate));
     }
 
+    [Theory]
+    [InlineData("1", "0", """["0","0","0","0","0"]""", "L")]
+    [InlineData("1", "0", """["0",null,null,null,null]""", "L")]
+    [InlineData("1", "1", """["0","0","0","0","1"]""", "W")]
+    [InlineData("3", "2", """["1","0","1","0","0"]""", "WLW")]
+    [InlineData("0", "0", """["0","0","0","0","0"]""", null)]
+    [InlineData("412", "218", """["1","1","0","1","0"]""", "WWLWL")]
+    public void PlacesWithoutAMatchAreNotLosses(string matches, string wins, string results, string? recent)
+    {
+        using var player = JsonDocument.Parse("""{"player_id":"abc-123","nickname":"kai"}""");
+        using var stats = JsonDocument.Parse($$"""{"lifetime":{"Matches":"{{matches}}","Recent Results":{{results}},"Wins":"{{wins}}"} }""");
+        Assert.Equal(recent, GameStatsDirectory.ParseCs2(player.RootElement, stats.RootElement).Recent);
+    }
+
     [Fact]
     public void GroupsGetCardsForTheirGamesAndIdsConvert()
     {

@@ -91,7 +91,9 @@ export const boardNames: Record<HomeWeekBoard['kind'], TextKey> = {
 /** A place's score: hours for time, a whole number for the rest. */
 export const boardScore = (format: Format, { kind }: HomeWeekBoard, score: number) =>
   kind === 'voice' || kind === 'games'
-    ? format.number(score / 3600, score < 36_000 ? 1 : 0)
+    ? score < 36_000
+      ? format.number(score / 3600, 1)
+      : format.number(Math.round(score / 3600))
     : format.number(Math.round(score));
 
 export const titleKeys: Record<HomeTitle['kind'], TextKey> = {

@@ -1,4 +1,5 @@
 import type { FoundPlace, PlaceCard, PlaceKind, VisitCard, VisitInput } from '@/api/generated';
+import type { IconName } from '@/components/icons';
 import type { TextKey } from '@/lib/textKey';
 import { metres, type Point } from './map';
 
@@ -22,6 +23,19 @@ export const placeGroups: { group: PlaceGroup; kinds: PlaceKind[] }[] = [
   { group: 'shopping', kinds: ['shop', 'mall', 'market'] },
   { group: 'other', kinds: ['other'] },
 ];
+const groupIcons: Record<PlaceGroup, IconName> = {
+  food: 'meal',
+  drinks: 'drink',
+  fun: 'ticket',
+  culture: 'museum',
+  nature: 'tree',
+  travel: 'suitcase',
+  shopping: 'bag',
+  other: 'map',
+};
+/** The icon of the group that a type is in. */
+export const kindIcon = (kind: PlaceKind) =>
+  groupIcons[placeGroups.find(({ kinds }) => kinds.includes(kind))?.group ?? 'other'];
 export const kindText = (kind: PlaceKind) => `Places_Kind_${kind}` as TextKey;
 export const groupText = (group: PlaceGroup) => `Places_Group_${group}` as TextKey;
 /** Only the groups and types that some place has, for the filter. */

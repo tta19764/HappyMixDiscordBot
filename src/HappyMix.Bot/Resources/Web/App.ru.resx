@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Не удалось загрузить эту часть.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Попробовать ещё раз</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Не удалось сохранить. Попробуйте ещё раз.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>Нет связи с HappyMix. Пробуем ещё раз…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>Нет связи с HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>Эта страница сломалась. Попробуйте ещё раз или откройте другую.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>Этот сервер недоступен</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>Вы и HappyMix должны быть его участниками.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>Пока нет серверов</value></data>
@@ -1646,6 +1647,8 @@
   <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Публикует, какие герои сейчас сильны, там, где сервер об этом просил.</value></data>
   <data name="App_Job_publish_game_news" xml:space="preserve"><value>Новости игр</value></data>
   <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Ищет новости об играх, за которыми следят, и публикует их.</value></data>
+  <data name="App_Job_read_battlegrounds" xml:space="preserve"><value>Карты «Полей сражений» Hearthstone</value></data>
+  <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Ищет новую версию игры и читает её карты.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Новые серии</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Проверяет сериалы и фильмы из списков и сообщает, когда что-то вышло.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Ссылки на клипы</value></data>
@@ -2572,6 +2575,7 @@
   <data name="App_Gf_CsLead" xml:space="preserve"><value>Ранги, форма и матчи всех, кто делится статистикой.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ранги, матчи и чемпионы, за которых играют чаще всего.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Узнайте, что это за призрак и где от него спрятаться.</value></data>
+  <data name="App_Gf_BgLead" xml:space="preserve"><value>Все карты, которые сейчас можно встретить, и что изменили патчи.</value></data>
   <data name="App_Gf_ServerStats" xml:space="preserve"><value>Статистика сервера</value></data>
   <data name="App_Gf_Mastery" xml:space="preserve"><value>Мастерство чемпионов</value></data>
   <data name="App_Gf_Off" xml:space="preserve"><value>У бота ещё нет доступа к статистике этой игры. Владелец бота может добавить ключ.</value></data>
@@ -2665,6 +2669,148 @@
   <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Сборки игроков с высоким MMR и профессионалов на Dota2ProTracker</value></data>
   <data name="App_Meta_PostByRole" xml:space="preserve"><value>В публикации будут позиции 1–5 с этими параметрами.</value></data>
   <data name="App_Meta_PostByLane" xml:space="preserve"><value>Публикация показывает лёгкую, центральную и сложную линии из OpenDota.</value></data>
+  <data name="App_Hs_Cards" xml:space="preserve"><value>Карты</value></data>
+  <data name="App_Hs_Patches" xml:space="preserve"><value>Изменения патчей</value></data>
+  <data name="App_Hs_All" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Hs_Kind" xml:space="preserve"><value>Вид карты</value></data>
+  <data name="App_Hs_Kind_minion" xml:space="preserve"><value>Существа</value></data>
+  <data name="App_Hs_Kind_spell" xml:space="preserve"><value>Заклинания таверны</value></data>
+  <data name="App_Hs_Kind_hero" xml:space="preserve"><value>Герои</value></data>
+  <data name="App_Hs_Kind_timewarped" xml:space="preserve"><value>Хрономалия</value></data>
+  <data name="App_Hs_Kind_trinket" xml:space="preserve"><value>Аксессуары</value></data>
+  <data name="App_Hs_One_minion" xml:space="preserve"><value>Существо</value></data>
+  <data name="App_Hs_One_spell" xml:space="preserve"><value>Заклинание таверны</value></data>
+  <data name="App_Hs_One_hero" xml:space="preserve"><value>Герой</value></data>
+  <data name="App_Hs_One_timewarped" xml:space="preserve"><value>Хрономалия</value></data>
+  <data name="App_Hs_One_trinket" xml:space="preserve"><value>Аксессуар</value></data>
+  <data name="App_Hs_Type_aberration" xml:space="preserve"><value>Аберрации</value></data>
+  <data name="App_Hs_Type_beast" xml:space="preserve"><value>Звери</value></data>
+  <data name="App_Hs_Type_demon" xml:space="preserve"><value>Демоны</value></data>
+  <data name="App_Hs_Type_dragon" xml:space="preserve"><value>Драконы</value></data>
+  <data name="App_Hs_Type_elemental" xml:space="preserve"><value>Элементали</value></data>
+  <data name="App_Hs_Type_mech" xml:space="preserve"><value>Механизмы</value></data>
+  <data name="App_Hs_Type_murloc" xml:space="preserve"><value>Мурлоки</value></data>
+  <data name="App_Hs_Type_naga" xml:space="preserve"><value>Наги</value></data>
+  <data name="App_Hs_Type_pirate" xml:space="preserve"><value>Пираты</value></data>
+  <data name="App_Hs_Type_quilboar" xml:space="preserve"><value>Свинобразы</value></data>
+  <data name="App_Hs_Type_undead" xml:space="preserve"><value>Нежить</value></data>
+  <data name="App_Hs_Type_all" xml:space="preserve"><value>Все типы</value></data>
+  <data name="App_Hs_Word_battlecry" xml:space="preserve"><value>Боевой клич</value></data>
+  <data name="App_Hs_Word_battlecry_Hint" xml:space="preserve"><value>Бонусный эффект при разыгрывании из руки.</value></data>
+  <data name="App_Hs_Word_deathrattle" xml:space="preserve"><value>Предсмертный хрип</value></data>
+  <data name="App_Hs_Word_deathrattle_Hint" xml:space="preserve"><value>Срабатывает в момент гибели.</value></data>
+  <data name="App_Hs_Word_rally" xml:space="preserve"><value>Боевой раж</value></data>
+  <data name="App_Hs_Word_rally_Hint" xml:space="preserve"><value>Совершает действие, когда атакует.</value></data>
+  <data name="App_Hs_Word_endOfTurn" xml:space="preserve"><value>Конец хода</value></data>
+  <data name="App_Hs_Word_endOfTurn_Hint" xml:space="preserve"><value>Срабатывает, когда заканчивается ваш ход в таверне.</value></data>
+  <data name="App_Hs_Word_startOfCombat" xml:space="preserve"><value>Начало боя</value></data>
+  <data name="App_Hs_Word_startOfCombat_Hint" xml:space="preserve"><value>Бонусный эффект в начале фазы боя.</value></data>
+  <data name="App_Hs_Word_avenge" xml:space="preserve"><value>Месть</value></data>
+  <data name="App_Hs_Word_avenge_Hint" xml:space="preserve"><value>Срабатывает, когда в бою погибает определённое число ваших существ.</value></data>
+  <data name="App_Hs_Word_mission" xml:space="preserve"><value>Цель</value></data>
+  <data name="App_Hs_Word_mission_Hint" xml:space="preserve"><value>Выполните, чтобы получить разовую награду.</value></data>
+  <data name="App_Hs_Word_activate" xml:space="preserve"><value>Активация</value></data>
+  <data name="App_Hs_Word_activate_Hint" xml:space="preserve"><value>Один раз за ход щёлкните, чтобы потратить золото и активировать эффект.</value></data>
+  <data name="App_Hs_Word_discover" xml:space="preserve"><value>Раскопка</value></data>
+  <data name="App_Hs_Word_discover_Hint" xml:space="preserve"><value>Выберите одну из трёх карт и положите в руку.</value></data>
+  <data name="App_Hs_Word_chooseOne" xml:space="preserve"><value>Выберите эффект</value></data>
+  <data name="App_Hs_Word_chooseOne_Hint" xml:space="preserve"><value>Вы выбираете один из эффектов.</value></data>
+  <data name="App_Hs_Word_spellcraft" xml:space="preserve"><value>Чародейство</value></data>
+  <data name="App_Hs_Word_spellcraft_Hint" xml:space="preserve"><value>Каждый ход даёт вам временное заклинание.</value></data>
+  <data name="App_Hs_Word_magnetic" xml:space="preserve"><value>Магнетизм</value></data>
+  <data name="App_Hs_Word_magnetic_Hint" xml:space="preserve"><value>Разыграйте слева от механизма, чтобы соединить их в одно существо.</value></data>
+  <data name="App_Hs_Word_bloodGem" xml:space="preserve"><value>Кровавый самоцвет</value></data>
+  <data name="App_Hs_Word_bloodGem_Hint" xml:space="preserve"><value>Заклинание, усиливающее существо.</value></data>
+  <data name="App_Hs_Word_refresh" xml:space="preserve"><value>Обновление</value></data>
+  <data name="App_Hs_Word_refresh_Hint" xml:space="preserve"><value>Заменяет карты в таверне новыми.</value></data>
+  <data name="App_Hs_Word_pass" xml:space="preserve"><value>Передача</value></data>
+  <data name="App_Hs_Word_pass_Hint" xml:space="preserve"><value>Отправляет карту в руку союзника.</value></data>
+  <data name="App_Hs_Word_divineShield" xml:space="preserve"><value>Божественный щит</value></data>
+  <data name="App_Hs_Word_divineShield_Hint" xml:space="preserve"><value>Первый полученный урон нейтрализуется.</value></data>
+  <data name="App_Hs_Word_taunt" xml:space="preserve"><value>Провокация</value></data>
+  <data name="App_Hs_Word_taunt_Hint" xml:space="preserve"><value>Противники вынуждены атаковать это существо.</value></data>
+  <data name="App_Hs_Word_reborn" xml:space="preserve"><value>Перерождение</value></data>
+  <data name="App_Hs_Word_reborn_Hint" xml:space="preserve"><value>После первой смерти воскресает с 1 ед. здоровья.</value></data>
+  <data name="App_Hs_Word_windfury" xml:space="preserve"><value>Неистовство ветра</value></data>
+  <data name="App_Hs_Word_windfury_Hint" xml:space="preserve"><value>Атакует дважды за ход.</value></data>
+  <data name="App_Hs_Word_venomous" xml:space="preserve"><value>Токсичность</value></data>
+  <data name="App_Hs_Word_venomous_Hint" xml:space="preserve"><value>Уничтожает первое существо в каждом бою, которому наносит урон.</value></data>
+  <data name="App_Hs_Word_resilient" xml:space="preserve"><value>Стойкость</value></data>
+  <data name="App_Hs_Word_resilient_Hint" xml:space="preserve"><value>Получаемый урон от атак уменьшается вдвое.</value></data>
+  <data name="App_Hs_Word_stealth" xml:space="preserve"><value>Маскировка</value></data>
+  <data name="App_Hs_Word_stealth_Hint" xml:space="preserve"><value>Его нельзя атаковать, пока оно не атакует само.</value></data>
+  <data name="App_Hs_Tier" xml:space="preserve"><value>Уровень таверны</value></data>
+  <data name="App_Hs_TierN" xml:space="preserve"><value>Уровень таверны {0}</value></data>
+  <data name="App_Hs_Attack" xml:space="preserve"><value>Атака</value></data>
+  <data name="App_Hs_Health" xml:space="preserve"><value>Здоровье</value></data>
+  <data name="App_Hs_Armor" xml:space="preserve"><value>Броня</value></data>
+  <data name="App_Hs_Cost" xml:space="preserve"><value>Цена в золоте</value></data>
+  <data name="App_Hs_Chronum" xml:space="preserve"><value>Цена в хронуме</value></data>
+  <data name="App_Hs_Types" xml:space="preserve"><value>Типы существ</value></data>
+  <data name="App_Hs_Keywords" xml:space="preserve"><value>Ключевые слова</value></data>
+  <data name="App_Hs_Power" xml:space="preserve"><value>Сила героя</value></data>
+  <data name="App_Hs_Minor" xml:space="preserve"><value>Малая хрономалия, ход 6</value></data>
+  <data name="App_Hs_Major" xml:space="preserve"><value>Большая хрономалия, ход 9</value></data>
+  <data name="App_Hs_Lesser" xml:space="preserve"><value>Малый аксессуар</value></data>
+  <data name="App_Hs_Greater" xml:space="preserve"><value>Большой аксессуар</value></data>
+  <data name="App_Hs_Search" xml:space="preserve"><value>Название или текст на любом языке</value></data>
+  <data name="App_Hs_Filters" xml:space="preserve"><value>Больше фильтров</value></data>
+  <data name="App_Hs_FiltersHint" xml:space="preserve"><value>Карта должна подходить под все.</value></data>
+  <data name="App_Hs_Lobby" xml:space="preserve"><value>Моё лобби</value></data>
+  <data name="App_Hs_LobbyHint" xml:space="preserve"><value>Выберите типы своей игры: карты без типа тоже останутся.</value></data>
+  <data name="App_Hs_From" xml:space="preserve"><value>От</value></data>
+  <data name="App_Hs_To" xml:space="preserve"><value>До</value></data>
+  <data name="App_Hs_RangeFrom" xml:space="preserve"><value>{0}, от</value></data>
+  <data name="App_Hs_RangeTo" xml:space="preserve"><value>{0}, до</value></data>
+  <data name="App_Hs_Duos" xml:space="preserve"><value>Дуэты</value></data>
+  <data name="App_Hs_DuosOnly" xml:space="preserve"><value>Только дуэты</value></data>
+  <data name="App_Hs_Duos_any" xml:space="preserve"><value>Все карты</value></data>
+  <data name="App_Hs_Duos_no" xml:space="preserve"><value>Без дуэтов</value></data>
+  <data name="App_Hs_Clear" xml:space="preserve"><value>Очистить всё</value></data>
+  <data name="App_Hs_Remove" xml:space="preserve"><value>Убрать: {0}</value></data>
+  <data name="App_Hs_Sort" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Hs_Sort_tier" xml:space="preserve"><value>По уровню</value></data>
+  <data name="App_Hs_Sort_name" xml:space="preserve"><value>По названию</value></data>
+  <data name="App_Hs_View" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Hs_View_cards" xml:space="preserve"><value>Картинки</value></data>
+  <data name="App_Hs_View_list" xml:space="preserve"><value>Список</value></data>
+  <data name="App_Hs_Show_one" xml:space="preserve"><value>Показать {0} карту</value></data>
+  <data name="App_Hs_Show_few" xml:space="preserve"><value>Показать {0} карты</value></data>
+  <data name="App_Hs_Show_many" xml:space="preserve"><value>Показать {0} карт</value></data>
+  <data name="App_Hs_Show_other" xml:space="preserve"><value>Показать {0} карты</value></data>
+  <data name="App_Hs_Found_one" xml:space="preserve"><value>{0} карта</value></data>
+  <data name="App_Hs_Found_few" xml:space="preserve"><value>{0} карты</value></data>
+  <data name="App_Hs_Found_many" xml:space="preserve"><value>{0} карт</value></data>
+  <data name="App_Hs_Found_other" xml:space="preserve"><value>{0} карты</value></data>
+  <data name="App_Hs_None" xml:space="preserve"><value>Ни одна карта не подходит</value></data>
+  <data name="App_Hs_NoneBody" xml:space="preserve"><value>Попробуйте меньше фильтров или другое слово.</value></data>
+  <data name="App_Hs_NoneElsewhere" xml:space="preserve"><value>Но есть карты другого вида.</value></data>
+  <data name="App_Hs_GoesWith" xml:space="preserve"><value>Хорошо сочетается с</value></data>
+  <data name="App_Hs_GoesWithHint" xml:space="preserve"><value>Найдено по типам и ключевым словам в текстах, а не по результатам игр.</value></data>
+  <data name="App_Hs_Reading" xml:space="preserve"><value>Карты загружаются</value></data>
+  <data name="App_Hs_ReadingBody" xml:space="preserve"><value>В первый раз это занимает минуту-две. Страница покажет их сама.</value></data>
+  <data name="App_Hs_Old" xml:space="preserve"><value>Источник карт сейчас не отвечает, поэтому они могут быть устаревшими.</value></data>
+  <data name="App_Hs_From_Build" xml:space="preserve"><value>Карты версии игры от {0}.</value></data>
+  <data name="App_Hs_Failed" xml:space="preserve"><value>Источник карт не отвечает</value></data>
+  <data name="App_Hs_FailedBody" xml:space="preserve"><value>Карты появятся здесь сами, как только он ответит.</value></data>
+  <data name="App_Hs_Name" xml:space="preserve"><value>Название</value></data>
+  <data name="App_Hs_Active" xml:space="preserve"><value>Выбранные фильтры</value></data>
+  <data name="App_Hs_Checked" xml:space="preserve"><value>Проверено {0}.</value></data>
+  <data name="App_Hs_Late" xml:space="preserve"><value>Изменения, которые Blizzard вносит без новой версии игры, появляются здесь позже. Среди карт хрономалии могут быть несколько таких, которые уже не предлагают.</value></data>
+  <data name="App_Hs_Credit" xml:space="preserve"><value>Карты, тексты и изображения © Blizzard Entertainment, через HearthstoneJSON. HappyMix не связан с Blizzard.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>В Hearthstone нет украинского, поэтому карты перевели мы. Это неофициальный перевод: английское название из игры стоит рядом, а оригинальный текст можно открыть в самой карте.</value></data>
+  <data name="App_Hs_Original" xml:space="preserve"><value>Оригинал на английском</value></data>
+  <data name="App_Hs_Untranslated" xml:space="preserve"><value>Ещё не переведено</value></data>
+  <data name="App_Hs_Patch" xml:space="preserve"><value>Патч</value></data>
+  <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Патч от {0}</value></data>
+  <data name="App_Hs_Build" xml:space="preserve"><value>Версия игры {0}</value></data>
+  <data name="App_Hs_Changed" xml:space="preserve"><value>Изменённые</value></data>
+  <data name="App_Hs_Added" xml:space="preserve"><value>Добавленные</value></data>
+  <data name="App_Hs_Removed" xml:space="preserve"><value>Убранные</value></data>
+  <data name="App_Hs_Before" xml:space="preserve"><value>Было</value></data>
+  <data name="App_Hs_After" xml:space="preserve"><value>Стало</value></data>
+  <data name="App_Hs_NoPatches" xml:space="preserve"><value>Изменений пока нет</value></data>
+  <data name="App_Hs_NoPatchesBody" xml:space="preserve"><value>Здесь будет следующий патч, который изменит карты.</value></data>
   <data name="App_Ph_Finder" xml:space="preserve"><value>Найти призрака</value></data>
   <data name="App_Ph_Ghosts" xml:space="preserve"><value>Призраки</value></data>
   <data name="App_Ph_Maps" xml:space="preserve"><value>Карты</value></data>
@@ -2756,6 +2902,38 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Найти карту по названию или комнате</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такой карты нет</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Отметьте улики — увидите, кто подходит</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Улики и привычки каждого</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Планы, укрытия и щитки</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Начните с улик: отметьте первую, которую найдёте.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Маленькие карты</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Мало комнат: призрака легко найти.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Средние карты</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>Больше комнат для поиска и длиннее переходы.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Большие карты</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>Больше 60 комнат: лучше идти командой.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>Такой размер в ограниченной версии</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Хороша для начала</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Маленькая и открыта с первых уровней.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>Что означают цвета</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Спальни и камеры</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Кухни и гостиные</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванные и туалеты</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабинеты и классы</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражи и кладовые</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридоры и холлы</value></data>
+  <data name="App_Ph_Stairs" xml:space="preserve"><value>Лестница</value></data>
+  <data name="App_Ph_StairsUp" xml:space="preserve"><value>Лестница вверх</value></data>
+  <data name="App_Ph_StairsDown" xml:space="preserve"><value>Лестница вниз</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>На улице</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>Дом</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Кафе</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Лагерь</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Маяк</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>Тюрьма</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>Школа</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Больница</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>Все карты</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Ограниченных версий: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Версия</value></data>
@@ -2780,7 +2958,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Этаж {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Подвал</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Домик, этаж {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные, а метка показывает комнату, а не точное место.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные. Мебель лишь показывает, что это за комната, а метка — в какой комнате вещь, а не точное место.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Комната</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Выберите комнату или нажмите её на плане</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>
@@ -2838,7 +3016,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Последний патч: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Сейчас не удалось прочитать последний патч из Steam.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Раскидки</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Позиции на картах</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Карты</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Каналы карт</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Смок</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Флешка</value></data>
@@ -2856,13 +3034,23 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Открыть на сайте</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Смотреть</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>Это видео можно посмотреть только на его сайте.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>У этой карты ещё нет изображения</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Добавить изображение</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Для этой карты нет изображения</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Ещё не отмечены на карте:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Всё на {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показать всё</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>Раскидок здесь нет</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Выберите другую сторону или гранату либо добавьте первую.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Сейчас в Premier и FACEIT</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Другие карты</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>Сторона А</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Мид</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>Сторона Б</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>Сторона Т</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>Сторона КТ</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Другие места</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Нажмите место, чтобы увидеть его раскидки. Приблизьте карту, чтобы видеть больше названий.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Добавить для {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Кидают отсюда</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>Откуда: {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Откуда, не указано</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Ждут сортировки: {0}</value></data>
@@ -2886,37 +3074,37 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Необязательно</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Выбрать на карте</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Нажмите на карту: сначала куда летит, потом откуда бросают.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Позициях на картах».</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Картах».</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Позиция сохранена</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Позиция удалена</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Нажимайте, чтобы поставить точки вокруг места, минимум 3, или протяните, чтобы нарисовать прямоугольник.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Нажмите место на карте, чтобы изменить его. Добавлять и менять позиции могут все.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Добавьте его ниже, чтобы отмечать на нём позиции.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>Его может добавить администратор. Названия можно менять уже сейчас.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Редактировать позиции</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Показывать названия</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Вся карта</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Часть карты</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Нажмите на место или выберите его в списке. Приближайте колёсиком, двумя пальцами или двойным нажатием.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Это место ещё никто не отметил на карте.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Раскидок сюда: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Раскидок отсюда: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>Посмотреть раскидки</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Её позиции могут быть только списком названий.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>Новая позиция</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Изменить позицию</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фигуры нужно минимум 3 точки.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Отмечено на карте.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Ещё не отмечено на карте.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Сохраните без фигуры, чтобы вернуть готовую.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Убрать точку</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Очистить</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Скрыть</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Найти позицию</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>Такой позиции нет</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Раскидок: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>На карте</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Не на карте</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Скрыть {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Удалить {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Её больше нельзя будет выбрать. Раскидки, которые её используют, останутся.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Изображение карты {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Изображение сверху, например радар: PNG, JPEG или WebP, до 4 МБ. Новое должно быть с тем же расположением, чтобы позиции совпадали.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Изображение сохранено</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Изображение удалено</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Заменить</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Отправляем…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Удалить изображение?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>Отмеченные позиции останутся и появятся на следующем изображении.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Выберите изображение PNG, JPEG или WebP до 4 МБ.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Выберите канал, куда присылают видео каждой карты. Новые ссылки оттуда сами появятся на сайте.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Ещё ничего не сохранено. Эти каналы угаданы по названиям: проверьте и сохраните.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>Без канала</value></data>
@@ -2992,7 +3180,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Все на сервере: кто свободен, во что играет и когда день рождения. Откройте карточку, чтобы узнать больше.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю, месяц или всё время.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю или всё время.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>Монеты вы зарабатываете активностью. Тратьте их на роли, облик и звуки и смотрите, куда они ушли. Штраф можно обжаловать.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Позовите бота в свой голосовой канал и включайте звуки за монеты. Послушать их здесь сначала можно бесплатно.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>Что видят о вас другие, ваша активность и настройки. Меняйте свой мини-профиль и его вид.</value></data>
@@ -3048,6 +3236,7 @@
   <data name="App_Es_Left" xml:space="preserve"><value>На этот матч можно поставить ещё {0}.</value></data>
   <data name="App_Looks_Earned" xml:space="preserve"><value>Заработанные украшения</value></data>
   <data name="App_Looks_EarnedHint" xml:space="preserve"><value>Их нельзя купить. Достигните цели, и украшение ваше навсегда.</value></data>
+  <data name="App_Looks_Credits" xml:space="preserve"><value>Сделано со свободной графикой (CC0) авторов: {0}.</value></data>
   <data name="App_Looks_Progress" xml:space="preserve"><value>{0} из {1}</value></data>
   <data name="App_Looks_NotEarned" xml:space="preserve"><value>Вы ещё не заработали все эти украшения.</value></data>
   <data name="App_Looks_NotYet" xml:space="preserve"><value>Ещё не заработано</value></data>
@@ -3778,6 +3967,45 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Листопад</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Светлячки</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Конфетти</value></data>
+  <data name="App_Look_frame_blaze" xml:space="preserve"><value>Живое пламя</value></data>
+  <data name="App_Look_frame_electric" xml:space="preserve"><value>Электричество</value></data>
+  <data name="App_Look_frame_galaxy" xml:space="preserve"><value>Галактика</value></data>
+  <data name="App_Look_frame_sakura" xml:space="preserve"><value>Ветка сакуры</value></data>
+  <data name="App_Look_frame_gears" xml:space="preserve"><value>Шестерёнки</value></data>
+  <data name="App_Look_frame_headset" xml:space="preserve"><value>Наушники</value></data>
+  <data name="App_Look_frame_cat" xml:space="preserve"><value>Котик</value></data>
+  <data name="App_Look_frame_wings" xml:space="preserve"><value>Крылья</value></data>
+  <data name="App_Look_frame_garland" xml:space="preserve"><value>Праздничный венок</value></data>
+  <data name="App_Look_frame_slime" xml:space="preserve"><value>Слизь</value></data>
+  <data name="App_Look_frame_moon" xml:space="preserve"><value>Полумесяц</value></data>
+  <data name="App_Look_badge_rocket" xml:space="preserve"><value>Ракета</value></data>
+  <data name="App_Look_badge_cat" xml:space="preserve"><value>Котёнок</value></data>
+  <data name="App_Look_badge_coffee" xml:space="preserve"><value>Кофе</value></data>
+  <data name="App_Look_badge_note" xml:space="preserve"><value>Нота</value></data>
+  <data name="App_Look_badge_snowflake" xml:space="preserve"><value>Снежинка</value></data>
+  <data name="App_Look_badge_sun" xml:space="preserve"><value>Солнце</value></data>
+  <data name="App_Look_badge_bomb" xml:space="preserve"><value>Бомба</value></data>
+  <data name="App_Look_badge_planet" xml:space="preserve"><value>Планета</value></data>
+  <data name="App_Look_name_aurora" xml:space="preserve"><value>Полярное сияние</value></data>
+  <data name="App_Look_name_rose" xml:space="preserve"><value>Роза</value></data>
+  <data name="App_Look_name_lava" xml:space="preserve"><value>Лава</value></data>
+  <data name="App_Look_name_neon" xml:space="preserve"><value>Неоновая вывеска</value></data>
+  <data name="App_Look_plate_lava" xml:space="preserve"><value>Лава</value></data>
+  <data name="App_Look_plate_frost" xml:space="preserve"><value>Мороз</value></data>
+  <data name="App_Look_plate_galaxy" xml:space="preserve"><value>Галактика</value></data>
+  <data name="App_Look_plate_circuit" xml:space="preserve"><value>Микросхема</value></data>
+  <data name="App_Look_plate_clouds" xml:space="preserve"><value>Облака</value></data>
+  <data name="App_Look_plate_hearts" xml:space="preserve"><value>Сердечки</value></data>
+  <data name="App_Look_effect_petals" xml:space="preserve"><value>Лепестки сакуры</value></data>
+  <data name="App_Look_effect_lanterns" xml:space="preserve"><value>Небесные фонарики</value></data>
+  <data name="App_Look_effect_fireworks" xml:space="preserve"><value>Фейерверк</value></data>
+  <data name="App_Look_effect_aurora" xml:space="preserve"><value>Северное сияние</value></data>
+  <data name="App_Look_effect_hearts" xml:space="preserve"><value>Сердечки</value></data>
+  <data name="App_Look_effect_butterflies" xml:space="preserve"><value>Бабочки</value></data>
+  <data name="App_Look_effect_fish" xml:space="preserve"><value>Аквариум</value></data>
+  <data name="App_Look_effect_code" xml:space="preserve"><value>Дождь из кода</value></data>
+  <data name="App_Look_effect_notes" xml:space="preserve"><value>Музыка</value></data>
+  <data name="App_Look_effect_thunder" xml:space="preserve"><value>Гроза</value></data>
   <data name="App_Vid_Title" xml:space="preserve"><value>Выберите нужные секунды</value></data>
   <data name="App_Vid_Lead" xml:space="preserve"><value>Из них получится движущаяся картинка без звука. Само видео останется на вашем устройстве.</value></data>
   <data name="App_Vid_Part" xml:space="preserve"><value>Часть, которая останется</value></data>
@@ -4058,4 +4286,119 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дня подряд</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} дней подряд</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дня подряд</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Лёгкая линия</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Сложная линия</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Лес</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Роумер</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Верхняя линия</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Нижняя линия</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Поддержка</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Мини-профиль</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Страница профиля</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере. Чтобы приблизить, прокрутите над ней или разведите пальцы. Стрелки, + и - тоже работают.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Перетащите картинку сверху</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Перетащите картинку за словами</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Разместить за меня</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Как в мини-профиле</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>За словами</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Другая её часть</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>Та же, размытая</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>Одна на всё</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Ничего</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Приближение за словами</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Высота яркого верха</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Затемнение за словами</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>Как она заполняет карточку</value></data>
+  <data name="App_Share_Button" xml:space="preserve"><value>Поделиться</value></data>
+  <data name="App_Share_Title" xml:space="preserve"><value>Поделиться профилем</value></data>
+  <data name="App_Share_Lead" xml:space="preserve"><value>Опубликуйте его в канале или отправьте ссылку. Страница откроется любому, даже без учётной записи.</value></data>
+  <data name="App_Share_Shows" xml:space="preserve"><value>Что видно</value></data>
+  <data name="App_Share_Places" xml:space="preserve"><value>Места в рейтинге</value></data>
+  <data name="App_Share_Never" xml:space="preserve"><value>Никогда не видно: что вы делаете сейчас, ваших групп, дня рождения, учётных записей и того, что вы скрыли в мини-профиле.</value></data>
+  <data name="App_Share_Link" xml:space="preserve"><value>Ссылка</value></data>
+  <data name="App_Share_NoLink" xml:space="preserve"><value>Ссылки ещё нет. Публикация профиля тоже её создаст.</value></data>
+  <data name="App_Share_Make" xml:space="preserve"><value>Создать ссылку</value></data>
+  <data name="App_Share_Look" xml:space="preserve"><value>Посмотреть страницу</value></data>
+  <data name="App_Share_Off" xml:space="preserve"><value>Отключить</value></data>
+  <data name="App_Share_OffAsk" xml:space="preserve"><value>Отключить ссылку?</value></data>
+  <data name="App_Share_OffHint" xml:space="preserve"><value>Она перестанет работать везде, где вы её отправили или опубликовали. Новая ссылка будет другой.</value></data>
+  <data name="App_Share_OffDone" xml:space="preserve"><value>Ссылка отключена.</value></data>
+  <data name="App_Share_Send" xml:space="preserve"><value>Отправить ссылку</value></data>
+  <data name="App_Share_Open" xml:space="preserve"><value>Открыть профиль</value></data>
+  <data name="App_Share_Done" xml:space="preserve"><value>Ваш профиль опубликован.</value></data>
+  <data name="App_Guest_On" xml:space="preserve"><value>Профиль на сервере {0}</value></data>
+  <data name="App_Guest_Gone" xml:space="preserve"><value>Эта ссылка больше не работает</value></data>
+  <data name="App_Guest_GoneHint" xml:space="preserve"><value>Владелец отключил её или покинул сервер.</value></data>
+  <data name="App_Guest_Failed" xml:space="preserve"><value>Не удалось загрузить профиль</value></data>
+  <data name="App_Guest_Reload" xml:space="preserve"><value>Попробовать ещё раз</value></data>
+  <data name="App_Guest_Member" xml:space="preserve"><value>Открыть в HappyMix</value></data>
+  <data name="App_Guest_Foot" xml:space="preserve"><value>Здесь видно только то, чем этот человек решил поделиться.</value></data>
+  <data name="App_Anime_Title" xml:space="preserve"><value>Аниме</value></data>
+  <data name="App_Help_Anime" xml:space="preserve"><value>Аниме, которое выходит сейчас, расписание новых серий по вашему времени, премьеры следующего сезона и все анонсы. Любое можно добавить в список просмотра.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Новые серии и премьеры по данным AniList.</value></data>
+  <data name="App_Anime_Now" xml:space="preserve"><value>Этот сезон</value></data>
+  <data name="App_Anime_Week" xml:space="preserve"><value>Расписание</value></data>
+  <data name="App_Anime_Next" xml:space="preserve"><value>Следующий сезон</value></data>
+  <data name="App_Anime_winter" xml:space="preserve"><value>Зима {0}</value></data>
+  <data name="App_Anime_spring" xml:space="preserve"><value>Весна {0}</value></data>
+  <data name="App_Anime_summer" xml:space="preserve"><value>Лето {0}</value></data>
+  <data name="App_Anime_autumn" xml:space="preserve"><value>Осень {0}</value></data>
+  <data name="App_Anime_View" xml:space="preserve"><value>Показать</value></data>
+  <data name="App_Anime_View_airing" xml:space="preserve"><value>Выходит</value></data>
+  <data name="App_Anime_View_finished" xml:space="preserve"><value>Завершено</value></data>
+  <data name="App_Anime_View_mine" xml:space="preserve"><value>В моих списках</value></data>
+  <data name="App_Anime_View_all" xml:space="preserve"><value>Всё</value></data>
+  <data name="App_Anime_Kind" xml:space="preserve"><value>Вид</value></data>
+  <data name="App_Anime_Kind_all" xml:space="preserve"><value>Все виды</value></data>
+  <data name="App_Anime_Kind_series" xml:space="preserve"><value>Сериалы</value></data>
+  <data name="App_Anime_Kind_shortSeries" xml:space="preserve"><value>Короткие серии</value></data>
+  <data name="App_Anime_Kind_film" xml:space="preserve"><value>Фильмы</value></data>
+  <data name="App_Anime_Kind_special" xml:space="preserve"><value>Спецвыпуски</value></data>
+  <data name="App_Anime_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Anime_Order_popular" xml:space="preserve"><value>Сначала популярные</value></data>
+  <data name="App_Anime_Order_soon" xml:space="preserve"><value>Сначала ближайшая серия</value></data>
+  <data name="App_Anime_Order_rating" xml:space="preserve"><value>Сначала с высокой оценкой</value></data>
+  <data name="App_Anime_Order_name" xml:space="preserve"><value>По названию</value></data>
+  <data name="App_Anime_Find" xml:space="preserve"><value>Найти название</value></data>
+  <data name="App_Anime_Eps_outOfTotal" xml:space="preserve"><value>Вышло серий: {0} из {1}</value></data>
+  <data name="App_Anime_Eps_out" xml:space="preserve"><value>Вышло серий: {0}, сколько будет, не объявлено</value></data>
+  <data name="App_Anime_Eps_outUnknown" xml:space="preserve"><value>Всего серий: {1}, сколько вышло, неизвестно</value></data>
+  <data name="App_Anime_Eps_unknown" xml:space="preserve"><value>Количество серий неизвестно</value></data>
+  <data name="App_Anime_Eps_total" xml:space="preserve"><value>Серий: {1}</value></data>
+  <data name="App_Anime_Eps_noTotal" xml:space="preserve"><value>Количество серий не объявлено</value></data>
+  <data name="App_Anime_Episode" xml:space="preserve"><value>Серия {0}</value></data>
+  <data name="App_Anime_EpisodeOf" xml:space="preserve"><value>Серия {0} из {1}</value></data>
+  <data name="App_Anime_NextAt" xml:space="preserve"><value>Серия {0}: {1}, {2}</value></data>
+  <data name="App_Anime_NoNext" xml:space="preserve"><value>Следующая серия: даты ещё нет</value></data>
+  <data name="App_Anime_Paused" xml:space="preserve"><value>Перерыв</value></data>
+  <data name="App_Anime_First" xml:space="preserve"><value>Премьера</value></data>
+  <data name="App_Anime_Last" xml:space="preserve"><value>Последняя серия</value></data>
+  <data name="App_Anime_IsOut" xml:space="preserve"><value>Вышла</value></data>
+  <data name="App_Anime_Started" xml:space="preserve"><value>Уже началось</value></data>
+  <data name="App_Anime_NoDay" xml:space="preserve"><value>{0}, день не объявлен</value></data>
+  <data name="App_Anime_NoDate" xml:space="preserve"><value>Даты ещё нет</value></data>
+  <data name="App_Anime_Zone" xml:space="preserve"><value>Когда серия выходит впервые, по вашему часовому поясу ({0}). Субтитры могут появиться позже.</value></data>
+  <data name="App_Anime_NoEpisodes" xml:space="preserve"><value>Новых серий нет</value></data>
+  <data name="App_Anime_Failed" xml:space="preserve"><value>AniList не отвечает</value></data>
+  <data name="App_Anime_FailedBody" xml:space="preserve"><value>Аниме берём оттуда. Попробуйте через несколько минут.</value></data>
+  <data name="App_Anime_Old" xml:space="preserve"><value>AniList сейчас не отвечает, поэтому это данные за {0}.</value></data>
+  <data name="App_Anime_None" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="App_Anime_NoneBody" xml:space="preserve"><value>Попробуйте другие фильтры.</value></data>
+  <data name="App_Anime_More" xml:space="preserve"><value>Показать ещё ({0})</value></data>
+  <data name="App_Anime_Add" xml:space="preserve"><value>Добавить в список просмотра: {0}</value></data>
+  <data name="App_Anime_AddTo" xml:space="preserve"><value>Добавить в список просмотра</value></data>
+  <data name="App_Anime_AddHint" xml:space="preserve"><value>Список сообщает о новых сериях. Список группы наполняют её организатор и модераторы.</value></data>
+  <data name="App_Anime_MyList" xml:space="preserve"><value>Мой список</value></data>
+  <data name="App_Anime_OnList" xml:space="preserve"><value>Уже в списке</value></data>
+  <data name="App_Anime_Added" xml:space="preserve"><value>Добавлено: {0}.</value></data>
+  <data name="App_Anime_Page" xml:space="preserve"><value>Открыть на AniList</value></data>
+  <data name="App_Anime_Announced" xml:space="preserve"><value>Анонсы</value></data>
+  <data name="App_Anime_AnnouncedHint" xml:space="preserve"><value>Всё, что анонсировано на AniList. Проверяется каждый день, эти данные за {0}.</value></data>
+  <data name="App_Anime_NoMonth" xml:space="preserve"><value>{0}, месяц не объявлен</value></data>
+  <data name="App_Anime_When" xml:space="preserve"><value>Когда</value></data>
+  <data name="App_Anime_When_all" xml:space="preserve"><value>Любое время</value></data>
+  <data name="App_Anime_Order_date" xml:space="preserve"><value>По дате</value></data>
 </root>

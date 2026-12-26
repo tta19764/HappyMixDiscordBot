@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { PageHead } from '@/admin/parts';
 import { markStreakDay, type StreakCard, type StreaksPage as StreaksData, unmarkStreakDay } from '@/api/generated';
 import { Icon } from '@/components/Icon';
+import { BrandIcon } from '@/components/Logos';
+import { brandOf } from '@/components/pictured';
 import { Badge, Button, Card, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { noon } from '@/lib/format';
@@ -76,7 +78,11 @@ function Streak({ streak, page, onEdit }: { streak: StreakCard; page: StreaksDat
   return (
     <Card className="flex h-full flex-col gap-4 p-4">
       <div className="flex items-start gap-3">
-        <Icon name="flame" className={cn('mt-0.5 size-6', streak.doneToday ? 'text-mint' : 'text-warn')} />
+        {brandOf(streak.name) ? (
+          <BrandIcon of={streak.name} className={cn('mt-0.5 size-6', streak.doneToday ? 'text-mint' : 'text-warn')} />
+        ) : (
+          <Icon name="flame" className={cn('mt-0.5 size-6', streak.doneToday ? 'text-mint' : 'text-warn')} />
+        )}
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold text-heading wrap-anywhere">{streak.name}</h2>
           <p className="text-text-muted">{t.count('Streaks_Days', streak.days)}</p>

@@ -7,6 +7,8 @@ export { addDays, noon } from './dates';
 
 const locales = { en: 'en-GB', uk: 'uk-UA', ru: 'ru-RU' };
 const minute = 60_000;
+/** The site's font has no ʼ, which browsers write in Ukrainian п’ятниця. */
+const plainMarks = (text: string) => text.replaceAll('\u02bc', '’');
 
 export { weekdays };
 
@@ -15,7 +17,7 @@ export function createFormat(t: T, timeZone: string) {
   const locale = locales[t.language];
   const part = (options: Intl.DateTimeFormatOptions) => {
     const format = new Intl.DateTimeFormat(locale, { ...options, timeZone });
-    return (at: string | Date) => format.format(new Date(at));
+    return (at: string | Date) => plainMarks(format.format(new Date(at)));
   };
   const time = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const weekday = part({ weekday: 'long' });
@@ -31,7 +33,7 @@ export function createFormat(t: T, timeZone: string) {
   const dateRange = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone });
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
   const weekdayOf = (style: 'long' | 'short', at: Date) =>
-    capital(new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(at));
+    capital(plainMarks(new Intl.DateTimeFormat(locale, { weekday: style, timeZone: 'UTC' }).format(at)));
 
   /** Whole days between today and the date, in the server's time zone. */
   const daysAway = (at: string | Date, now: Date) =>

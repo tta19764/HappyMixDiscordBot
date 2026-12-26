@@ -43,8 +43,9 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             string where = release.GroupName is { } group
                 ? NotificationText.Get(language, "Watch_ReleaseGroup", Format.Sanitize(group), Format.Sanitize(discord.GetGuild(item.GuildId)?.Name ?? ""))
                 : NotificationText.Get(language, "Watch_ReleaseMine");
-            string text = NotificationText.Get(language, "Watch_ReleaseDm", Format.Sanitize(item.Title), episode, where)
-                + (item.Url is { } url ? $"\n<{url}>" : "");
+            var poster = Poster(item);
+            string link = poster is null && item.Url is { } url ? $"\n<{url}>" : "";
+            string text = NotificationText.Get(language, "Watch_ReleaseDm", Format.Sanitize(item.Title), episode, where) + link;
             var mention = new List<ulong>();
             var tell = new List<(ulong Guild, ulong User)>();
             var written = new HashSet<ulong>();
@@ -58,7 +59,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
                     continue;
                 if (personal ? delivery.Personal == PersonalEpisodeMode.DmAndBell : delivery.Mode == EpisodeDeliveryMode.Dm)
                 {
-                    if (await SendAsync(user, text, cancel))
+                    if (await SendAsync(user, text, poster, cancel))
                         written.Add(user);
                 }
                 else if (!personal)
@@ -73,7 +74,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             if (mention.Count > 0 && release.GroupName is { } groupName
                 && await PostToGroupAsync(item, NotificationText.Get(language, "Watch_ReleaseChannel", Format.Sanitize(item.Title), episode,
                     Format.Sanitize(groupName), string.Join(' ', mention.Select(user => MentionUtils.MentionUser(user))))
-                    + (item.Url is { } link ? $"\n<{link}>" : ""), mention, cancel))
+                    + link, poster, mention, cancel))
                 written.UnionWith(mention);
             // Whom Discord told, in a message or by name in the group's channel, the phone doesn't tell again unless they want that.
             foreach (var (guild, user) in tell)
@@ -83,8 +84,12 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
         }
     }
 
+    /// <summary>The title with its poster, which opens its page; null when there is no poster.</summary>
+    internal static Embed? Poster(WatchItem item) => DiscordMatchAnnouncementPublisher.Picture(item.ImageUrl) is not { } picture ? null
+        : new EmbedBuilder().WithTitle(Format.Sanitize(item.Title)).WithUrl(DiscordMatchAnnouncementPublisher.Picture(item.Url)).WithThumbnailUrl(picture).Build();
+
     /// <summary>One post in the group's notification channel, pinging only the people who chose it; no channel, no post.</summary>
-    private async Task<bool> PostToGroupAsync(WatchItem item, string text, List<ulong> people, CancellationToken cancellationToken)
+    private async Task<bool> PostToGroupAsync(WatchItem item, string text, Embed? poster, List<ulong> people, CancellationToken cancellationToken)
     {
         if (await groupChannels.GetEffectiveAsync(item.GuildId, "group", item.GroupId) is not { Route: { Enabled: true, Episodes: true } route })
             return false;
@@ -93,7 +98,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             return false;
         try
         {
-            await channel.SendMessageAsync(text, allowedMentions: new AllowedMentions { UserIds = people },
+            await channel.SendMessageAsync(text, embed: poster, allowedMentions: new AllowedMentions { UserIds = people },
                 options: new RequestOptions { CancelToken = cancellationToken });
             return true;
         }
@@ -104,7 +109,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
         }
     }
 
-    private async Task<bool> SendAsync(ulong recipient, string text, CancellationToken cancellationToken)
+    private async Task<bool> SendAsync(ulong recipient, string text, Embed? poster, CancellationToken cancellationToken)
     {
         try
         {
@@ -112,7 +117,7 @@ internal sealed partial class WatchReleasesJob(DiscordSocketClient discord, ISen
             if (user is null)
                 return false;
             var channel = await user.CreateDMChannelAsync(new RequestOptions { CancelToken = cancellationToken });
-            await channel.SendMessageAsync(text, allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
+            await channel.SendMessageAsync(text, embed: poster, allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
             return true;
         }
         catch (Discord.Net.HttpException error)

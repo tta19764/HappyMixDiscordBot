@@ -7,7 +7,7 @@ const resources = join(import.meta.dirname, '../../HappyMix.Bot/Resources/Web');
 const output = join(import.meta.dirname, '../src/texts');
 const check = process.argv.includes('--check');
 
-/** Texts of the bot that the site uses too. The site's own are in App.*.resx and lose their "App_". */
+/** Texts of the bot that the site uses too. The site's own start with "App_", mostly in App.*.resx, and lose it. */
 const shared = new Set([
   'Activity_Title',
   'Availability',
@@ -54,7 +54,7 @@ for (const language of ['en', 'uk', 'ru']) {
   for (const file of readdirSync(resources).filter((name) => name.endsWith(`.${language}.resx`))) {
     const xml = readFileSync(join(resources, file), 'utf8');
     for (const [, key, value] of xml.matchAll(/<data name="([^"]+)"[^>]*>\s*<value>([^<]*)<\/value>/g)) {
-      if (file.startsWith('App.') || shared.has(key)) texts[key.replace(/^App_/, '')] = decode(value);
+      if (key.startsWith('App_') || shared.has(key)) texts[key.replace(/^App_/, '')] = decode(value);
     }
   }
   const missing = [...shared].filter((key) => !(key in texts));

@@ -3,12 +3,15 @@ import type { HomeBirthday, HomeEpisode, HomeHappening, HomeMatch, HomeTitle } f
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { MapBadge } from '@/components/Logos';
 import { Slider } from '@/components/Slider';
 import { Badge, Card, LinkButton, type Tone } from '@/components/ui';
+import { TeamLogo } from '@/esports/parts';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { PersonButton } from '@/people/PersonCard';
 import { useServer } from '@/shell/ServerContext';
+import { Poster } from './Poster';
 import { useSlidersMove } from './useSlidersMove';
 import { birthdayText, gameName, titleKeys, titleLine } from './words';
 
@@ -78,6 +81,7 @@ function MatchCard({ match }: { match: HomeMatch }) {
             key={team.name}
             className={cn('flex items-center gap-3', (team.score ?? 0) < best && 'text-text-muted')}
           >
+            <TeamLogo team={{ name: team.name, acronym: null, imageUrl: team.logoUrl }} />
             <span className="flex-1 truncate text-heading font-semibold">{team.name}</span>
             <span className={cn('font-mono text-2xl/7.5', best > 0 && team.score === best && 'text-mint')}>
               {team.score ?? 0}
@@ -85,8 +89,11 @@ function MatchCard({ match }: { match: HomeMatch }) {
           </span>
         ))}
       </a>
-      <p className="mt-auto pt-3 text-small text-text-muted">
-        {map || match.league} {match.bet && t('Happening_Bet', t.count('Coins', match.bet.amount), match.bet.team)}
+      <p className="mt-auto flex items-center gap-2 pt-3 text-small text-text-muted">
+        <MapBadge name={match.mapName} className="size-6" />
+        <span>
+          {map || match.league} {match.bet && t('Happening_Bet', t.count('Coins', match.bet.amount), match.bet.team)}
+        </span>
       </p>
     </Frame>
   );
@@ -97,12 +104,17 @@ function EpisodeCard({ episode }: { episode: HomeEpisode }) {
   const { server, format } = useServer();
   return (
     <Frame icon="clips" label={t('Happening_Episode')} badge={format.ago(episode.airsAt)} tone="info">
-      <h3 className="line-clamp-2 text-heading font-semibold">
-        {t('Happening_EpisodeOut', episode.title, episode.season, episode.episode)}
-      </h3>
-      <p className="mt-1 text-small text-text-muted">
-        {t('Happening_StoppedAt', episode.groupName, episode.atSeason, episode.atEpisode)}
-      </p>
+      <div className="flex gap-3">
+        {episode.imageUrl && <Poster url={episode.imageUrl} className="w-14" />}
+        <div className="min-w-0">
+          <h3 className="line-clamp-2 text-heading font-semibold">
+            {t('Happening_EpisodeOut', episode.title, episode.season, episode.episode)}
+          </h3>
+          <p className="mt-1 text-small text-text-muted">
+            {t('Happening_StoppedAt', episode.groupName, episode.atSeason, episode.atEpisode)}
+          </p>
+        </div>
+      </div>
       <div className="mt-auto pt-3">
         <LinkButton href={`/groups/${server.id}/${episode.groupId}#watchlist`}>{t('Happening_Watchlist')}</LinkButton>
       </div>

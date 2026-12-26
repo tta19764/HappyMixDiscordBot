@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { GroupPage as Group } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
 import { LinkButton } from '@/components/ui';
+import { GamePicture } from '@/games/GamePicture';
 import { useText } from '@/lib/useText';
 import { PersonName } from '@/looks/PersonName';
 import { PersonButton } from '@/people/PersonCard';
@@ -81,12 +82,13 @@ export function Overview({ group }: { group: Group }) {
                   <li key={play.userId}>
                     <PersonButton id={play.userId} className="group/person flex w-full items-center gap-3">
                       <Avatar id={play.userId} name={name} url={avatarUrl} />
-                      <span className="min-w-0">
+                      <span className="min-w-0 flex-1">
                         <PersonName id={play.userId} className="font-medium group-hover/person:underline" />
                         <span className="block truncate text-small text-text-subtle">
                           {play.game}, {format.duration(play.since)}
                         </span>
                       </span>
+                      {play.imageUrl && <GamePicture url={play.imageUrl} className="w-16 rounded-[3px]" />}
                     </PersonButton>
                   </li>
                 );
@@ -96,8 +98,11 @@ export function Overview({ group }: { group: Group }) {
           {group.recent.length > 0 && (
             <ul className="mt-4 space-y-1 border-t border-border pt-3 text-small text-text-subtle">
               {group.recent.slice(0, 5).map((play) => (
-                <li key={`${play.userId}-${play.since}`}>
-                  {person(play.userId).name}: {play.game}, {format.ago(play.until ?? play.since)}
+                <li key={`${play.userId}-${play.since}`} className="flex items-center gap-2">
+                  {play.imageUrl && <GamePicture url={play.imageUrl} className="w-10 rounded-[3px]" />}
+                  <span className="min-w-0">
+                    {person(play.userId).name}: {play.game}, {format.ago(play.until ?? play.since)}
+                  </span>
                 </li>
               ))}
             </ul>

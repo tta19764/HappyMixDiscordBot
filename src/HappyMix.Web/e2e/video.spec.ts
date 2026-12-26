@@ -132,7 +132,7 @@ test('a member puts some seconds of a video on their mini profile', async ({ pag
   const cut = page.getByRole('dialog', { name: 'Choose the seconds to keep' });
   await cut.getByRole('button', { name: 'Use this part' }).click();
   await expect(cut).toHaveCount(0, { timeout: 30_000 });
-  const picture = sheet.getByRole('region', { name: 'How others see it' }).locator('img[src^="blob:"]');
+  const picture = sheet.getByRole('region', { name: 'How others see it' }).locator('img[src^="blob:"]').last();
   await expect.poll(() => picture.evaluate((shown: HTMLImageElement) => shown.naturalWidth)).toBe(640);
   await sheet.getByRole('button', { name: 'Cancel' }).click();
   await expect(sheet).toHaveCount(0);

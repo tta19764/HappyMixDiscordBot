@@ -1,5 +1,6 @@
 import type {
   DotaLane,
+  MapZone,
   MechanicKind,
   MetaHeroRow,
   MetaPatch,
@@ -101,3 +102,12 @@ export const kindLooks: Record<UtilityKind, [TextKey, 'plain' | 'info' | 'warn' 
   decoy: ['Ln_decoy', 'plain'],
 };
 export const utilityKinds = Object.keys(kindLooks) as UtilityKind[];
+
+/** The parts of a Counter-Strike map; one color in every theme, because the pictures are always dark. */
+export const zoneLooks: Record<MapZone, [TextKey, string]> = {
+  a: ['Ln_Zone_A', '#f2b64b'],
+  mid: ['Ln_Zone_Mid', '#72ddb4'],
+  b: ['Ln_Zone_B', '#afa2ff'],
+  t: ['Ln_Zone_T', '#f0705a'],
+  ct: ['Ln_Zone_CT', '#6cb8f2'],
+};

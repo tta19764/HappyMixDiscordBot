@@ -49,12 +49,14 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     await sheet
       .getByLabel('Choose a picture: Background')
       .setInputFiles({ name: 'picture.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
-    await expect(preview.locator('img[src^="blob:"]')).toBeVisible();
+    // Once in the bright top and once behind the words.
+    await expect(preview.locator('img[src^="blob:"]')).toHaveCount(2);
+    await expect(preview.locator('img[src^="blob:"]').last()).toBeVisible();
     expect(await fits(page)).toBe(true);
     await sheet.getByRole('button', { name: 'Save' }).click();
     await expect(sheet).toHaveCount(0);
 
-    const image = (await openMine(page)).locator('img[src*="/card/picture?v="]');
+    const image = (await openMine(page)).locator('img[src*="/card/picture?v="]').last();
     await expect.poll(() => image.evaluate((shown: HTMLImageElement) => shown.naturalWidth)).toBe(400);
 
     // Someone else sees the words and the picture, and not the groups.
@@ -67,7 +69,7 @@ test('a member decides what their mini profile shows', async ({ page }) => {
     await page.goto(`${app}/people`);
     const tile = page.getByRole('main').getByRole('listitem').filter({ hasText: 'Anna' }).first();
     await tile.scrollIntoViewIfNeeded();
-    const shown = tile.locator('img[src*="/card/picture?v="]');
+    const shown = tile.locator('img[src*="/card/picture?v="]').last();
     await expect.poll(() => shown.evaluate((one: HTMLImageElement) => one.naturalWidth)).toBe(400);
     expect(await fits(page)).toBe(true);
     await shot(page, 'members', true);
@@ -89,17 +91,41 @@ test('a GIF moves behind the whole profile, and an administrator can take it awa
     // The preview's people have no banner in Discord.
     await expect(sheet.getByRole('switch', { name: /^Use my Discord banner/ })).toBeDisabled();
     await sheet.getByLabel('Choose a picture: Background').setInputFiles('e2e/moving.gif');
-    const mover = sheet.getByRole('img', { name: /^Drag the picture/ });
-    await mover.focus();
-    // It moves only once the picture has loaded, which nothing on the page tells.
-    const picture = mover.locator('img');
-    const middle = await picture.getAttribute('style');
-    await expect(async () => {
-      await page.keyboard.press('ArrowUp');
-      expect(await picture.getAttribute('style')).not.toBe(middle);
-    }).toPass();
-    await sheet.getByRole('slider', { name: 'Zoom' }).fill('150');
-    await sheet.getByRole('button', { name: 'Behind everything' }).click();
+    const preview = sheet.getByRole('region', { name: 'How others see it' });
+    // The top is drawn over what is behind the words, so it comes last.
+    const picture = preview.locator('img[src^="blob:"]').last();
+    const zoom = sheet.getByRole('slider', { name: 'Zoom', exact: true });
+    await zoom.fill('150');
+    await sheet.getByRole('img', { name: 'Drag the picture at the top' }).focus();
+    const start = await picture.getAttribute('style');
+    await page.keyboard.press('ArrowUp');
+    await expect(picture).not.toHaveAttribute('style', start ?? '');
+    await page.keyboard.press('+');
+    await expect(zoom).toHaveValue('165');
+    await zoom.fill('150');
+    // Behind the words it is dragged on its own.
+    const under = sheet.getByRole('img', { name: 'Drag the picture behind the words' });
+    await sheet.getByRole('slider', { name: 'Zoom behind the words' }).fill('200');
+    await under.scrollIntoViewIfNeeded();
+    const behind = preview.locator('img[src^="blob:"]').first();
+    const still = await behind.getAttribute('style');
+    const box = await under.boundingBox();
+    if (!box) throw new Error('Nothing to drag');
+    await page.mouse.move(box.x + 100, box.y + 30);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 60, box.y + 30, { steps: 3 });
+    await page.mouse.up();
+    await expect(behind).not.toHaveAttribute('style', still ?? '');
+    await sheet.getByRole('slider', { name: 'Height of the bright top' }).fill('60');
+
+    // The profile page follows until it gets something of its own.
+    await sheet.getByRole('button', { name: 'Profile page' }).click();
+    await expect(sheet.getByRole('button', { name: 'Same as the mini profile' })).toHaveCount(0);
+    await sheet.getByRole('radio', { name: 'The same, blurred' }).check();
+    await expect(sheet.getByRole('button', { name: 'Same as the mini profile' })).toBeVisible();
+    await shot(page, 'card-edit-wide');
+    await sheet.getByRole('button', { name: 'Mini profile', exact: true }).click();
+    await expect(sheet.getByRole('radio', { name: 'Another part of it' })).toBeChecked();
     const [first, second] = [
       sheet.getByRole('group', { name: 'Color', exact: true }),
       sheet.getByRole('group', { name: 'Second color' }),
@@ -112,36 +138,61 @@ test('a GIF moves behind the whole profile, and an administrator can take it awa
     await expect(sheet).toHaveCount(0);
 
     const saved = await (await page.request.get(url)).json();
-    expect(saved).toMatchObject({ color: 'violet', color2: 'coral', full: true, place: { x: 0.5, zoom: 1.5 } });
-    expect(saved.place.y).toBeLessThan(0.5);
+    expect(saved).toMatchObject({ color: 'violet', color2: 'coral', full: true, place: { zoom: 1.5 } });
+    expect(saved.layout).toMatchObject({ rest: 'part', height: 60, top: { zoom: 1.5 }, under: { zoom: 2 } });
+    expect(saved.wide).toMatchObject({ rest: 'blur' });
     const file = await page.request.get(`${url}/picture`);
     expect(file.headers()['content-type']).toBe('image/gif');
     const card = await openMine(page);
-    await expect(card.locator('img[src*="/card/picture?v="]')).toBeVisible();
+    await expect(card.locator('img[src*="/card/picture?v="]').last()).toBeVisible();
     await expect(card).toHaveCSS('opacity', '1');
     await shot(page, 'card-gif');
 
     // With less motion it stands still on its first frame.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(card.locator('canvas')).toBeVisible();
-    await expect(card.locator('img[src*="/card/picture?v="]')).toBeHidden();
+    await expect(card.locator('canvas').last()).toBeVisible();
+    await expect(card.locator('img[src*="/card/picture?v="]').last()).toBeHidden();
     await page.emulateMedia({ reducedMotion: 'no-preference' });
 
     await signIn(page);
     await page.goto(`${app}/people/${people.anna}`);
-    await expect(page.locator('main img[src*="/card/picture?v="]')).toBeVisible();
+    await expect(page.locator('main img[src*="/card/picture?v="]').last()).toBeVisible();
     expect(await fits(page)).toBe(true);
     await shot(page, 'profile-gif');
     await page.getByRole('button', { name: 'Remove their picture' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Remove their picture' }).click();
     await expect(page.locator('main img[src*="/card/picture?v="]')).toHaveCount(0);
-    expect(await (await page.request.get(url)).json()).toMatchObject({ pictureAt: null, full: false, color: 'violet' });
+    expect(await (await page.request.get(url)).json()).toMatchObject({
+      pictureAt: null,
+      full: false,
+      layout: null,
+      color: 'violet',
+    });
   } finally {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const headers = await signIn(page, 'anna');
     await page.request.put(`/api/v1/servers/${server}/card`, { headers, data: before });
     await page.request.delete(`/api/v1/servers/${server}/card/picture`, { headers });
   }
+});
+
+test('a picture made for the whole mini profile still fills it', async ({ page }) => {
+  await signIn(page, 'anna');
+  await page.goto(app);
+  await (await openMine(page)).getByRole('button', { name: 'Change' }).click();
+  const sheet = page.getByRole('dialog', { name: 'My mini profile' });
+  const tall = await page.evaluate(() => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 220, height: 450 });
+    canvas.getContext('2d')?.fillRect(0, 0, 220, 450);
+    return canvas.toDataURL('image/png').split(',')[1] ?? '';
+  });
+  await sheet
+    .getByLabel('Choose a picture: Background')
+    .setInputFiles({ name: 'made.png', mimeType: 'image/png', buffer: Buffer.from(tall, 'base64') });
+  await expect(sheet.getByRole('radio', { name: 'One picture all over' })).toBeChecked();
+  await expect(sheet.getByRole('region', { name: 'How others see it' }).locator('img[src^="blob:"]')).toHaveCount(1);
+  await sheet.getByRole('button', { name: 'Cancel' }).click();
+  await expect(sheet).toHaveCount(0);
 });
 
 test('nameplates and fonts show where people are listed', async ({ page }) => {

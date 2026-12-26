@@ -2,7 +2,8 @@ import { View } from 'react-native';
 import { evidenceLook } from '@/features/names';
 import { useText } from '../server';
 import { named, useColors } from '../theme';
-import { Icon, Txt } from '../ui';
+import { Txt } from '../ui';
+import { Sign } from './Signs';
 
 /** The site writes the colour as its own class. */
 export function useEvidenceColor() {
@@ -24,7 +25,7 @@ export function Evidence({
   const { label, icon } = evidenceLook(id);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-      <Icon name={icon} size={18} color={color(id)} />
+      <Sign icon={icon} size={24} color={color(id)} />
       <Txt size="small">{`${t(label)}${note ? ` (${note})` : ''}`}</Txt>
     </View>
   );

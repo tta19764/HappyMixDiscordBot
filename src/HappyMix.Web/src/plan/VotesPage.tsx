@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { buyExtraVotes, endVote, type PlanVote, type PlanVoteCoins } from '@/api/generated';
 import { Icon } from '@/components/Icon';
+import { MapBadge } from '@/components/Logos';
+import { votesOnMaps } from '@/components/pictured';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Bar, Button, Card, LinkButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -95,6 +97,7 @@ export function OpenVote({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins
   const lead = Math.max(...vote.options.map((option) => option.votes));
   const canClick = vote.canVote && !vote.inDiscord;
   const pictures = vote.options.some((option) => option.imageUrl);
+  const maps = votesOnMaps(vote.options);
   return (
     <Card className="p-5">
       <div className="flex items-start gap-3">
@@ -123,6 +126,7 @@ export function OpenVote({ vote, coins }: { vote: PlanVote; coins: PlanVoteCoins
                   )}
                 </span>
               )}
+              {maps && <MapBadge name={option.label} className="size-9" />}
               <span className="min-w-0 flex-1">
                 <span className="mb-1.5 flex items-center gap-2">
                   <span className="min-w-0 flex-1 text-left wrap-anywhere">{optionLabel(t, vote, option)}</span>

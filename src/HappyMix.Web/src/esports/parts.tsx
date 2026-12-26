@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { EsportsSeries, SeriesMap, SeriesTeam } from '@/api/generated';
 import { Icon } from '@/components/Icon';
+import { BrandIcon, MapBadge } from '@/components/Logos';
+import { brandOf } from '@/components/pictured';
 import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
@@ -52,6 +54,7 @@ export function MapChip({ map, teams }: { map: SeriesMap; teams: SeriesTeam[] })
   const winner = teams.find((team) => team.id === map.winnerId);
   return (
     <li className="flex items-center gap-2 rounded-control border border-border px-2 py-1 text-caption">
+      <MapBadge name={map.name} className="size-5" />
       <span className="text-text-muted">{map.name ?? t('Happening_Map', map.number)}</span>
       {map.rounds.length === 2 ? (
         <span className="font-mono">
@@ -105,6 +108,9 @@ export function SeriesCard({
       )}
     >
       <div className="flex items-start gap-3">
+        {series.leagueImageUrl && (
+          <TeamLogo team={{ name: series.league, acronym: null, imageUrl: series.leagueImageUrl }} />
+        )}
         <p className="min-w-0 flex-1 text-small text-text-muted">
           <span className="block truncate font-medium text-text">
             {[series.league, series.season].filter(Boolean).join(' ')}
@@ -200,7 +206,7 @@ export function SeriesCard({
                   rel="noreferrer"
                   className="icon-host inline-flex min-h-9.5 items-center gap-2 rounded-control border border-border-strong px-3 text-small font-medium hover:border-border-hover hover:bg-hover max-md:min-h-11"
                 >
-                  <Icon name="monitor" />
+                  {brandOf(url) ? <BrandIcon of={url} /> : <Icon name="monitor" />}
                   {t('Es_Watch')}
                   <span className="sr-only">{host(url)}</span>
                 </a>

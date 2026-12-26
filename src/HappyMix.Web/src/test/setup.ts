@@ -10,6 +10,11 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as never;
 globalThis.matchMedia ??= ((query: string) => ({
   matches: false,
   media: query,

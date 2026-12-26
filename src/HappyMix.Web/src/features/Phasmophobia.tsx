@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Fold } from '@/admin/parts';
+import { AppLink } from '@/components/AppLink';
 import { Badge } from '@/components/ui';
+import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Loaded } from '@/plan/parts';
@@ -9,7 +11,52 @@ import { useServer } from '@/shell/ServerContext';
 import { Finder } from './Finder';
 import { noNotes } from './fit';
 import { Ghosts } from './Ghosts';
+import type { GameTab } from './games';
 import { Maps } from './Maps';
+import { tabLook } from './rooms';
+import { ink, Sign } from './Signs';
+
+/** The three parts, each with what it is for; on a phone only the open one says it. */
+export function PhasmoTabs({ tabs, open }: { tabs: GameTab[]; open: string | undefined }) {
+  const t = useText();
+  const { server } = useServer();
+  return (
+    <nav aria-label="Phasmophobia" className="mb-5">
+      <ul className="grid auto-rows-fr grid-cols-3 gap-2 md:gap-3">
+        {tabs.map(({ key, label, icon }) => {
+          const { color, hint } = tabLook(key);
+          return (
+            <li key={label} className="flex min-w-0">
+              <AppLink
+                // The Maps tab leads back to all of them.
+                href={`/app/servers/${server.id}/games/phasmophobia${key ? `/${key}` : ''}`}
+                aria-label={t(label)}
+                aria-describedby={`tab-${label}`}
+                aria-current={open === key ? 'page' : undefined}
+                className={cn(
+                  'icon-host flex w-full min-w-0 items-center gap-3 rounded-card border border-border bg-surface p-3 text-text-muted transition-colors duration-120 hover:border-border-hover hover:text-text',
+                  'max-md:flex-col max-md:gap-1.5 max-md:px-1.5 max-md:py-2.5 max-md:text-center',
+                  open === key && 'border-brand text-text ring-1 ring-brand ring-inset',
+                )}
+              >
+                <Sign icon={icon} color={ink(color)} className="size-9" />
+                <span className="min-w-0">
+                  <span className="block font-semibold max-md:text-small">{t(label)}</span>
+                  <span id={`tab-${label}`} className="block text-small text-text-muted max-md:sr-only">
+                    {t(hint)}
+                  </span>
+                </span>
+              </AppLink>
+            </li>
+          );
+        })}
+      </ul>
+      <p aria-hidden="true" className="mt-2.5 text-small text-text-muted md:hidden">
+        {t(tabLook(open).hint)}
+      </p>
+    </nav>
+  );
+}
 
 export function Phasmophobia({
   tab,

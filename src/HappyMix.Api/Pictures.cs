@@ -10,9 +10,6 @@ internal static class Pictures
 {
     public const int MaxBytes = 2 * 1024 * 1024;
 
-    /// <summary>Pictures of whole maps have small writing on them.</summary>
-    public const int MaxMapBytes = 4 * 1024 * 1024;
-
     /// <summary>The most a server can allow for a moving picture.</summary>
     public const int MaxMovingBytes = LookSettings.MaxPictureMegabytes * 1024 * 1024;
 

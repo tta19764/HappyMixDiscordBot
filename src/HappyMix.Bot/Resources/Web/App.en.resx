@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Couldn’t load this part.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Try again</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Couldn’t save. Try again.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>No connection to HappyMix. Trying again…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>No connection to HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>This page broke. Try again or open another one.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>This server isn’t available</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>You and HappyMix both need to be members of it.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>No servers yet</value></data>
@@ -1646,6 +1647,8 @@
   <data name="App_Job_post_dota_meta_Hint" xml:space="preserve"><value>Posts which heroes do well now, where a server asked for it.</value></data>
   <data name="App_Job_publish_game_news" xml:space="preserve"><value>Game news</value></data>
   <data name="App_Job_publish_game_news_Hint" xml:space="preserve"><value>Looks for news about followed games and posts it.</value></data>
+  <data name="App_Job_read_battlegrounds" xml:space="preserve"><value>Hearthstone Battlegrounds cards</value></data>
+  <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Looks for a new version of the game and reads its cards.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>
@@ -2572,6 +2575,7 @@
   <data name="App_Gf_CsLead" xml:space="preserve"><value>Ranks, form and matches of everyone who shares their stats.</value></data>
   <data name="App_Gf_LolLead" xml:space="preserve"><value>Ranks, matches and the champions members play the most.</value></data>
   <data name="App_Gf_PhasmoLead" xml:space="preserve"><value>Find out which ghost it is, and where to hide from it.</value></data>
+  <data name="App_Gf_BgLead" xml:space="preserve"><value>Every card you can meet right now, and what patches changed.</value></data>
   <data name="App_Gf_ServerStats" xml:space="preserve"><value>Server stats</value></data>
   <data name="App_Gf_Mastery" xml:space="preserve"><value>Champion mastery</value></data>
   <data name="App_Gf_Off" xml:space="preserve"><value>The bot has no access to this game's stats yet. The bot's owner can add a key.</value></data>
@@ -2665,6 +2669,148 @@
   <data name="App_Meta_BuildsD2pt" xml:space="preserve"><value>Builds of high-MMR and pro players on Dota2ProTracker</value></data>
   <data name="App_Meta_PostByRole" xml:space="preserve"><value>The post lists positions 1–5 with these choices.</value></data>
   <data name="App_Meta_PostByLane" xml:space="preserve"><value>Posts list the safe, mid and off lanes from OpenDota.</value></data>
+  <data name="App_Hs_Cards" xml:space="preserve"><value>Cards</value></data>
+  <data name="App_Hs_Patches" xml:space="preserve"><value>Patch changes</value></data>
+  <data name="App_Hs_All" xml:space="preserve"><value>All</value></data>
+  <data name="App_Hs_Kind" xml:space="preserve"><value>Kind of card</value></data>
+  <data name="App_Hs_Kind_minion" xml:space="preserve"><value>Minions</value></data>
+  <data name="App_Hs_Kind_spell" xml:space="preserve"><value>Tavern spells</value></data>
+  <data name="App_Hs_Kind_hero" xml:space="preserve"><value>Heroes</value></data>
+  <data name="App_Hs_Kind_timewarped" xml:space="preserve"><value>Timewarp</value></data>
+  <data name="App_Hs_Kind_trinket" xml:space="preserve"><value>Trinkets</value></data>
+  <data name="App_Hs_One_minion" xml:space="preserve"><value>Minion</value></data>
+  <data name="App_Hs_One_spell" xml:space="preserve"><value>Tavern spell</value></data>
+  <data name="App_Hs_One_hero" xml:space="preserve"><value>Hero</value></data>
+  <data name="App_Hs_One_timewarped" xml:space="preserve"><value>Timewarp</value></data>
+  <data name="App_Hs_One_trinket" xml:space="preserve"><value>Trinket</value></data>
+  <data name="App_Hs_Type_aberration" xml:space="preserve"><value>Aberrations</value></data>
+  <data name="App_Hs_Type_beast" xml:space="preserve"><value>Beasts</value></data>
+  <data name="App_Hs_Type_demon" xml:space="preserve"><value>Demons</value></data>
+  <data name="App_Hs_Type_dragon" xml:space="preserve"><value>Dragons</value></data>
+  <data name="App_Hs_Type_elemental" xml:space="preserve"><value>Elementals</value></data>
+  <data name="App_Hs_Type_mech" xml:space="preserve"><value>Mechs</value></data>
+  <data name="App_Hs_Type_murloc" xml:space="preserve"><value>Murlocs</value></data>
+  <data name="App_Hs_Type_naga" xml:space="preserve"><value>Naga</value></data>
+  <data name="App_Hs_Type_pirate" xml:space="preserve"><value>Pirates</value></data>
+  <data name="App_Hs_Type_quilboar" xml:space="preserve"><value>Quilboar</value></data>
+  <data name="App_Hs_Type_undead" xml:space="preserve"><value>Undead</value></data>
+  <data name="App_Hs_Type_all" xml:space="preserve"><value>All types</value></data>
+  <data name="App_Hs_Word_battlecry" xml:space="preserve"><value>Battlecry</value></data>
+  <data name="App_Hs_Word_battlecry_Hint" xml:space="preserve"><value>Does something when you play it from your hand.</value></data>
+  <data name="App_Hs_Word_deathrattle" xml:space="preserve"><value>Deathrattle</value></data>
+  <data name="App_Hs_Word_deathrattle_Hint" xml:space="preserve"><value>Does something when it dies.</value></data>
+  <data name="App_Hs_Word_rally" xml:space="preserve"><value>Rally</value></data>
+  <data name="App_Hs_Word_rally_Hint" xml:space="preserve"><value>Does something whenever it attacks.</value></data>
+  <data name="App_Hs_Word_endOfTurn" xml:space="preserve"><value>End of turn</value></data>
+  <data name="App_Hs_Word_endOfTurn_Hint" xml:space="preserve"><value>Does something when your turn in the tavern ends.</value></data>
+  <data name="App_Hs_Word_startOfCombat" xml:space="preserve"><value>Start of Combat</value></data>
+  <data name="App_Hs_Word_startOfCombat_Hint" xml:space="preserve"><value>Does something at the start of the combat phase.</value></data>
+  <data name="App_Hs_Word_avenge" xml:space="preserve"><value>Avenge</value></data>
+  <data name="App_Hs_Word_avenge_Hint" xml:space="preserve"><value>Does something after a number of your minions die in combat.</value></data>
+  <data name="App_Hs_Word_mission" xml:space="preserve"><value>Mission</value></data>
+  <data name="App_Hs_Word_mission_Hint" xml:space="preserve"><value>Complete for a one-time reward.</value></data>
+  <data name="App_Hs_Word_activate" xml:space="preserve"><value>Activate</value></data>
+  <data name="App_Hs_Word_activate_Hint" xml:space="preserve"><value>Once per turn, click to spend gold for an effect.</value></data>
+  <data name="App_Hs_Word_discover" xml:space="preserve"><value>Discover</value></data>
+  <data name="App_Hs_Word_discover_Hint" xml:space="preserve"><value>Choose one of three cards to add to your hand.</value></data>
+  <data name="App_Hs_Word_chooseOne" xml:space="preserve"><value>Choose One</value></data>
+  <data name="App_Hs_Word_chooseOne_Hint" xml:space="preserve"><value>You pick one of the effects.</value></data>
+  <data name="App_Hs_Word_spellcraft" xml:space="preserve"><value>Spellcraft</value></data>
+  <data name="App_Hs_Word_spellcraft_Hint" xml:space="preserve"><value>Gives you a temporary spell every turn.</value></data>
+  <data name="App_Hs_Word_magnetic" xml:space="preserve"><value>Magnetic</value></data>
+  <data name="App_Hs_Word_magnetic_Hint" xml:space="preserve"><value>Play it to the left of a Mech to join them into one minion.</value></data>
+  <data name="App_Hs_Word_bloodGem" xml:space="preserve"><value>Blood Gem</value></data>
+  <data name="App_Hs_Word_bloodGem_Hint" xml:space="preserve"><value>A spell that makes a minion stronger.</value></data>
+  <data name="App_Hs_Word_refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="App_Hs_Word_refresh_Hint" xml:space="preserve"><value>Replaces the tavern with new cards.</value></data>
+  <data name="App_Hs_Word_pass" xml:space="preserve"><value>Pass</value></data>
+  <data name="App_Hs_Word_pass_Hint" xml:space="preserve"><value>Sends a card to your teammate’s hand.</value></data>
+  <data name="App_Hs_Word_divineShield" xml:space="preserve"><value>Divine Shield</value></data>
+  <data name="App_Hs_Word_divineShield_Hint" xml:space="preserve"><value>The first damage it takes is ignored.</value></data>
+  <data name="App_Hs_Word_taunt" xml:space="preserve"><value>Taunt</value></data>
+  <data name="App_Hs_Word_taunt_Hint" xml:space="preserve"><value>Enemies must attack this minion.</value></data>
+  <data name="App_Hs_Word_reborn" xml:space="preserve"><value>Reborn</value></data>
+  <data name="App_Hs_Word_reborn_Hint" xml:space="preserve"><value>Comes back with 1 health the first time it dies.</value></data>
+  <data name="App_Hs_Word_windfury" xml:space="preserve"><value>Windfury</value></data>
+  <data name="App_Hs_Word_windfury_Hint" xml:space="preserve"><value>Attacks twice each turn.</value></data>
+  <data name="App_Hs_Word_venomous" xml:space="preserve"><value>Venomous</value></data>
+  <data name="App_Hs_Word_venomous_Hint" xml:space="preserve"><value>Destroys the first minion it damages in each combat.</value></data>
+  <data name="App_Hs_Word_resilient" xml:space="preserve"><value>Resilient</value></data>
+  <data name="App_Hs_Word_resilient_Hint" xml:space="preserve"><value>Takes half damage when attacked.</value></data>
+  <data name="App_Hs_Word_stealth" xml:space="preserve"><value>Stealth</value></data>
+  <data name="App_Hs_Word_stealth_Hint" xml:space="preserve"><value>Can’t be attacked until it attacks.</value></data>
+  <data name="App_Hs_Tier" xml:space="preserve"><value>Tavern tier</value></data>
+  <data name="App_Hs_TierN" xml:space="preserve"><value>Tavern tier {0}</value></data>
+  <data name="App_Hs_Attack" xml:space="preserve"><value>Attack</value></data>
+  <data name="App_Hs_Health" xml:space="preserve"><value>Health</value></data>
+  <data name="App_Hs_Armor" xml:space="preserve"><value>Armor</value></data>
+  <data name="App_Hs_Cost" xml:space="preserve"><value>Cost in gold</value></data>
+  <data name="App_Hs_Chronum" xml:space="preserve"><value>Cost in Chronum</value></data>
+  <data name="App_Hs_Types" xml:space="preserve"><value>Minion types</value></data>
+  <data name="App_Hs_Keywords" xml:space="preserve"><value>Keywords</value></data>
+  <data name="App_Hs_Power" xml:space="preserve"><value>Hero power</value></data>
+  <data name="App_Hs_Minor" xml:space="preserve"><value>Minor Timewarp, turn 6</value></data>
+  <data name="App_Hs_Major" xml:space="preserve"><value>Major Timewarp, turn 9</value></data>
+  <data name="App_Hs_Lesser" xml:space="preserve"><value>Lesser trinket</value></data>
+  <data name="App_Hs_Greater" xml:space="preserve"><value>Greater trinket</value></data>
+  <data name="App_Hs_Search" xml:space="preserve"><value>Name or text, in any language</value></data>
+  <data name="App_Hs_Filters" xml:space="preserve"><value>More filters</value></data>
+  <data name="App_Hs_FiltersHint" xml:space="preserve"><value>A card has to fit all of them.</value></data>
+  <data name="App_Hs_Lobby" xml:space="preserve"><value>My lobby</value></data>
+  <data name="App_Hs_LobbyHint" xml:space="preserve"><value>Pick the types of your game: cards without a type stay too.</value></data>
+  <data name="App_Hs_From" xml:space="preserve"><value>From</value></data>
+  <data name="App_Hs_To" xml:space="preserve"><value>To</value></data>
+  <data name="App_Hs_RangeFrom" xml:space="preserve"><value>{0}, from</value></data>
+  <data name="App_Hs_RangeTo" xml:space="preserve"><value>{0}, to</value></data>
+  <data name="App_Hs_Duos" xml:space="preserve"><value>Duos</value></data>
+  <data name="App_Hs_DuosOnly" xml:space="preserve"><value>Duos only</value></data>
+  <data name="App_Hs_Duos_any" xml:space="preserve"><value>All cards</value></data>
+  <data name="App_Hs_Duos_no" xml:space="preserve"><value>Without Duos</value></data>
+  <data name="App_Hs_Clear" xml:space="preserve"><value>Clear all</value></data>
+  <data name="App_Hs_Remove" xml:space="preserve"><value>Remove: {0}</value></data>
+  <data name="App_Hs_Sort" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Hs_Sort_tier" xml:space="preserve"><value>By tier</value></data>
+  <data name="App_Hs_Sort_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Hs_View" xml:space="preserve"><value>View</value></data>
+  <data name="App_Hs_View_cards" xml:space="preserve"><value>Pictures</value></data>
+  <data name="App_Hs_View_list" xml:space="preserve"><value>List</value></data>
+  <data name="App_Hs_Show_one" xml:space="preserve"><value>Show {0} card</value></data>
+  <data name="App_Hs_Show_few" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Show_many" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Show_other" xml:space="preserve"><value>Show {0} cards</value></data>
+  <data name="App_Hs_Found_one" xml:space="preserve"><value>{0} card</value></data>
+  <data name="App_Hs_Found_few" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_Found_many" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_Found_other" xml:space="preserve"><value>{0} cards</value></data>
+  <data name="App_Hs_None" xml:space="preserve"><value>No cards fit</value></data>
+  <data name="App_Hs_NoneBody" xml:space="preserve"><value>Try fewer filters or another word.</value></data>
+  <data name="App_Hs_NoneElsewhere" xml:space="preserve"><value>But there are some of another kind.</value></data>
+  <data name="App_Hs_GoesWith" xml:space="preserve"><value>Goes well with</value></data>
+  <data name="App_Hs_GoesWithHint" xml:space="preserve"><value>Found by the types and keywords in the texts, not by results of games.</value></data>
+  <data name="App_Hs_Reading" xml:space="preserve"><value>The cards are being read</value></data>
+  <data name="App_Hs_ReadingBody" xml:space="preserve"><value>The first time takes a minute or two. The page shows them by itself.</value></data>
+  <data name="App_Hs_Old" xml:space="preserve"><value>The source of the cards doesn’t answer right now, so these may be out of date.</value></data>
+  <data name="App_Hs_From_Build" xml:space="preserve"><value>Cards of the game version from {0}.</value></data>
+  <data name="App_Hs_Failed" xml:space="preserve"><value>The source of the cards doesn’t answer</value></data>
+  <data name="App_Hs_FailedBody" xml:space="preserve"><value>They will show up here by themselves once it does.</value></data>
+  <data name="App_Hs_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="App_Hs_Active" xml:space="preserve"><value>Chosen filters</value></data>
+  <data name="App_Hs_Checked" xml:space="preserve"><value>Checked {0}.</value></data>
+  <data name="App_Hs_Late" xml:space="preserve"><value>Changes that Blizzard makes without a new version of the game show up here later. A few Timewarped cards may be shown that are no longer offered.</value></data>
+  <data name="App_Hs_Credit" xml:space="preserve"><value>Cards, texts and pictures © Blizzard Entertainment, by way of HearthstoneJSON. HappyMix isn’t affiliated with Blizzard.</value></data>
+  <data name="App_Hs_NoUkrainian" xml:space="preserve"><value>Hearthstone has no Ukrainian, so we translated the cards ourselves. The translation isn't official: the English name from the game is next to ours, and the original text is inside each card.</value></data>
+  <data name="App_Hs_Original" xml:space="preserve"><value>English original</value></data>
+  <data name="App_Hs_Untranslated" xml:space="preserve"><value>Not translated yet</value></data>
+  <data name="App_Hs_Patch" xml:space="preserve"><value>Patch</value></data>
+  <data name="App_Hs_PatchFrom" xml:space="preserve"><value>Patch of {0}</value></data>
+  <data name="App_Hs_Build" xml:space="preserve"><value>Game version {0}</value></data>
+  <data name="App_Hs_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="App_Hs_Added" xml:space="preserve"><value>Added</value></data>
+  <data name="App_Hs_Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="App_Hs_Before" xml:space="preserve"><value>Before</value></data>
+  <data name="App_Hs_After" xml:space="preserve"><value>After</value></data>
+  <data name="App_Hs_NoPatches" xml:space="preserve"><value>No changes yet</value></data>
+  <data name="App_Hs_NoPatchesBody" xml:space="preserve"><value>The next patch that changes the cards will be here.</value></data>
   <data name="App_Ph_Finder" xml:space="preserve"><value>Find the ghost</value></data>
   <data name="App_Ph_Ghosts" xml:space="preserve"><value>Ghosts</value></data>
   <data name="App_Ph_Maps" xml:space="preserve"><value>Maps</value></data>
@@ -2756,6 +2902,38 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Find a map by name or room</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>No such map</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>All</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Mark the evidence, see who fits</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Evidence and habits of each</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Plans, hiding spots, fuse boxes</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Start with the evidence: mark the first one you find.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Small maps</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Few rooms: the ghost is quick to find.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Medium maps</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>More rooms to search and longer walks.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Large maps</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>More than 60 rooms: better with a team.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>This size in a restricted version</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Good first map</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Small and open from the first levels.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>What the colors mean</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Bedrooms and cells</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Kitchens and living rooms</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Bathrooms</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Offices and classrooms</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Garages and storage</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Corridors and halls</value></data>
+  <data name="App_Ph_Stairs" xml:space="preserve"><value>Stairs</value></data>
+  <data name="App_Ph_StairsUp" xml:space="preserve"><value>Stairs up</value></data>
+  <data name="App_Ph_StairsDown" xml:space="preserve"><value>Stairs down</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>Outside</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>House</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Farmhouse</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Diner</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Camp</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Lighthouse</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>Prison</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>School</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Hospital</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>All maps</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Restricted versions: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Version</value></data>
@@ -2780,7 +2958,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Floor {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Basement</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Cabin, floor {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough, and a mark shows the room, not the exact spot.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>A simple plan of our own: sizes are rough. Furniture only shows what kind of room it is, and a mark shows the room, not the exact spot.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Room</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Choose a room, or press it on the plan</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
@@ -2838,7 +3016,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Latest patch: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>The latest patch couldn't be read from Steam right now.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Lineups</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Map positions</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Maps</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Map channels</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Smoke</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Flash</value></data>
@@ -2856,13 +3034,23 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Open on its site</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Watch</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>This video can only be watched on its site.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>This map has no picture yet</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Add a picture</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>There is no picture of this map</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Not placed on the map yet:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Everything on {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Show all</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>No lineups here</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Choose another side or grenade, or add the first one.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Premier and FACEIT now</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Other maps</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>A side</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Mid</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>B side</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>T side</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>CT side</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Other places</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Press a place to see its lineups. Zoom in to see more names.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Add one for {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Thrown from here</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>From {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Where from isn't set</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Waiting to be sorted: {0}</value></data>
@@ -2886,37 +3074,37 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Optional</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Choose on the map</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Press the map: first where it lands, then where it is thrown from.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>There is no position at that point. Write its name, or draw it under Map positions.</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>There is no position at that point. Write its name, or draw it under Maps.</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Position saved</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Position removed</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Press to put dots around the place, at least 3, or drag to draw a rectangle.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Press a place on the map to change it. Everyone can add and change positions.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Add one below to draw the positions on it.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>An administrator can add one. The names can be changed already.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Edit positions</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Show names</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Whole map</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Part of the map</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Press a place, or choose it in the list. Zoom with the mouse wheel, two fingers or a double press.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Nobody has drawn this place on the map yet.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Lineups landing here: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Lineups thrown from here: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>See the lineups</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Its positions can only be a list of names.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>New position</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Change the position</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>A shape needs at least 3 dots.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Drawn on the map.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Not drawn on the map yet.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Save without a shape to get the ready one back.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Undo a dot</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Clear</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Hide</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Find a position</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>No such position</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Lineups: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>On the map</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Not on the map</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Hide {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Remove {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Nobody can choose it any more. Lineups that use it stay.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Picture of {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>A picture from above, such as the radar: PNG, JPEG or WebP, up to 4 MB. A new one should have the same layout, so the drawn positions still fit.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Picture saved</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Picture removed</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Replace</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Sending…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Remove the picture?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>The drawn positions stay and show again with the next picture.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Choose a PNG, JPEG or WebP picture of up to 4 MB.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Choose the channel where each map's videos are posted. New links there come to the site by themselves.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Nothing is saved yet. These were guessed by their names: check them and save.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>No channel</value></data>
@@ -2992,7 +3180,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Steam news of chosen games. Subscribe to a game to be mentioned when it has news.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Every clip posted on the server in one place. Keep favourites and post one again in another channel.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Everyone on the server: who is free, what they play and when their birthday is. Open a card to see more.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Who leads by time in voice, messages, wins and more, for the week, the month or all time.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Who leads by time in voice, messages, wins and more, for the week or all time.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>You earn coins by being active. Spend them on roles, looks and sounds, and see where they went. A penalty can be appealed.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Call the bot to your voice channel and play sounds for coins. Listening here first is free.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>What others see about you, your activity and your settings. Change your mini profile and how it looks.</value></data>
@@ -3048,6 +3236,7 @@
   <data name="App_Es_Left" xml:space="preserve"><value>You can bet {0} more on this match.</value></data>
   <data name="App_Looks_Earned" xml:space="preserve"><value>Earned looks</value></data>
   <data name="App_Looks_EarnedHint" xml:space="preserve"><value>They can’t be bought. Reach the goal and the look is yours for good.</value></data>
+  <data name="App_Looks_Credits" xml:space="preserve"><value>Made with free art (CC0) by {0}.</value></data>
   <data name="App_Looks_Progress" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="App_Looks_NotEarned" xml:space="preserve"><value>You haven’t earned all of these yet.</value></data>
   <data name="App_Looks_NotYet" xml:space="preserve"><value>Not earned yet</value></data>
@@ -3778,6 +3967,45 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Falling leaves</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Fireflies</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Confetti</value></data>
+  <data name="App_Look_frame_blaze" xml:space="preserve"><value>Blaze</value></data>
+  <data name="App_Look_frame_electric" xml:space="preserve"><value>Electricity</value></data>
+  <data name="App_Look_frame_galaxy" xml:space="preserve"><value>Galaxy</value></data>
+  <data name="App_Look_frame_sakura" xml:space="preserve"><value>Sakura branch</value></data>
+  <data name="App_Look_frame_gears" xml:space="preserve"><value>Clockwork</value></data>
+  <data name="App_Look_frame_headset" xml:space="preserve"><value>Headphones</value></data>
+  <data name="App_Look_frame_cat" xml:space="preserve"><value>Cat</value></data>
+  <data name="App_Look_frame_wings" xml:space="preserve"><value>Wings</value></data>
+  <data name="App_Look_frame_garland" xml:space="preserve"><value>Festive wreath</value></data>
+  <data name="App_Look_frame_slime" xml:space="preserve"><value>Slime</value></data>
+  <data name="App_Look_frame_moon" xml:space="preserve"><value>Crescent</value></data>
+  <data name="App_Look_badge_rocket" xml:space="preserve"><value>Rocket</value></data>
+  <data name="App_Look_badge_cat" xml:space="preserve"><value>Kitten</value></data>
+  <data name="App_Look_badge_coffee" xml:space="preserve"><value>Coffee</value></data>
+  <data name="App_Look_badge_note" xml:space="preserve"><value>Note</value></data>
+  <data name="App_Look_badge_snowflake" xml:space="preserve"><value>Snowflake</value></data>
+  <data name="App_Look_badge_sun" xml:space="preserve"><value>Sun</value></data>
+  <data name="App_Look_badge_bomb" xml:space="preserve"><value>Bomb</value></data>
+  <data name="App_Look_badge_planet" xml:space="preserve"><value>Planet</value></data>
+  <data name="App_Look_name_aurora" xml:space="preserve"><value>Aurora</value></data>
+  <data name="App_Look_name_rose" xml:space="preserve"><value>Rose</value></data>
+  <data name="App_Look_name_lava" xml:space="preserve"><value>Lava</value></data>
+  <data name="App_Look_name_neon" xml:space="preserve"><value>Neon sign</value></data>
+  <data name="App_Look_plate_lava" xml:space="preserve"><value>Lava</value></data>
+  <data name="App_Look_plate_frost" xml:space="preserve"><value>Frost</value></data>
+  <data name="App_Look_plate_galaxy" xml:space="preserve"><value>Galaxy</value></data>
+  <data name="App_Look_plate_circuit" xml:space="preserve"><value>Circuit board</value></data>
+  <data name="App_Look_plate_clouds" xml:space="preserve"><value>Clouds</value></data>
+  <data name="App_Look_plate_hearts" xml:space="preserve"><value>Hearts</value></data>
+  <data name="App_Look_effect_petals" xml:space="preserve"><value>Sakura petals</value></data>
+  <data name="App_Look_effect_lanterns" xml:space="preserve"><value>Sky lanterns</value></data>
+  <data name="App_Look_effect_fireworks" xml:space="preserve"><value>Fireworks</value></data>
+  <data name="App_Look_effect_aurora" xml:space="preserve"><value>Northern lights</value></data>
+  <data name="App_Look_effect_hearts" xml:space="preserve"><value>Hearts</value></data>
+  <data name="App_Look_effect_butterflies" xml:space="preserve"><value>Butterflies</value></data>
+  <data name="App_Look_effect_fish" xml:space="preserve"><value>Aquarium</value></data>
+  <data name="App_Look_effect_code" xml:space="preserve"><value>Falling code</value></data>
+  <data name="App_Look_effect_notes" xml:space="preserve"><value>Music</value></data>
+  <data name="App_Look_effect_thunder" xml:space="preserve"><value>Thunderstorm</value></data>
   <data name="App_Vid_Title" xml:space="preserve"><value>Choose the seconds to keep</value></data>
   <data name="App_Vid_Lead" xml:space="preserve"><value>They become a moving picture without sound. The video itself stays on your device.</value></data>
   <data name="App_Vid_Part" xml:space="preserve"><value>Part to keep</value></data>
@@ -4058,4 +4286,119 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} days in a row</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} days in a row</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} days in a row</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Safe lane</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Mid lane</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Off lane</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Jungle</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Roaming</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Top</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Mid</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Bot</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Support</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Mini profile</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Profile page</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Drag the picture right on the preview. To zoom, scroll over it or pinch it. The arrow keys, + and - work too.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Drag the picture right on the preview.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Drag the picture at the top</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Drag the picture behind the words</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Place it for me</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Same as the mini profile</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>Behind the words</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Another part of it</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>The same, blurred</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>One picture all over</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Nothing</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Zoom behind the words</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Height of the bright top</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Cover behind the words</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>How it fills the card</value></data>
+  <data name="App_Share_Button" xml:space="preserve"><value>Share</value></data>
+  <data name="App_Share_Title" xml:space="preserve"><value>Share my profile</value></data>
+  <data name="App_Share_Lead" xml:space="preserve"><value>Post it in a channel or send the link. The page opens for anyone, even without an account.</value></data>
+  <data name="App_Share_Shows" xml:space="preserve"><value>What it shows</value></data>
+  <data name="App_Share_Places" xml:space="preserve"><value>Places on the leaderboard</value></data>
+  <data name="App_Share_Never" xml:space="preserve"><value>Never shown: what you do right now, your groups, birthday, accounts and anything you hid in your mini profile.</value></data>
+  <data name="App_Share_Link" xml:space="preserve"><value>Link</value></data>
+  <data name="App_Share_NoLink" xml:space="preserve"><value>There is no link yet. Posting your profile makes one too.</value></data>
+  <data name="App_Share_Make" xml:space="preserve"><value>Make a link</value></data>
+  <data name="App_Share_Look" xml:space="preserve"><value>See the page</value></data>
+  <data name="App_Share_Off" xml:space="preserve"><value>Turn off</value></data>
+  <data name="App_Share_OffAsk" xml:space="preserve"><value>Turn off the link?</value></data>
+  <data name="App_Share_OffHint" xml:space="preserve"><value>It stops working everywhere you sent or posted it. A new link will be different.</value></data>
+  <data name="App_Share_OffDone" xml:space="preserve"><value>The link is off.</value></data>
+  <data name="App_Share_Send" xml:space="preserve"><value>Send the link</value></data>
+  <data name="App_Share_Open" xml:space="preserve"><value>Open the profile</value></data>
+  <data name="App_Share_Done" xml:space="preserve"><value>Your profile is posted.</value></data>
+  <data name="App_Guest_On" xml:space="preserve"><value>Profile on {0}</value></data>
+  <data name="App_Guest_Gone" xml:space="preserve"><value>This link doesn’t work any more</value></data>
+  <data name="App_Guest_GoneHint" xml:space="preserve"><value>Its owner turned it off or left the server.</value></data>
+  <data name="App_Guest_Failed" xml:space="preserve"><value>The profile couldn’t be loaded</value></data>
+  <data name="App_Guest_Reload" xml:space="preserve"><value>Try again</value></data>
+  <data name="App_Guest_Member" xml:space="preserve"><value>Open in HappyMix</value></data>
+  <data name="App_Guest_Foot" xml:space="preserve"><value>Only what this person chose to share is shown here.</value></data>
+  <data name="App_Anime_Title" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Help_Anime" xml:space="preserve"><value>The anime airing now, a timetable of new episodes in your own time, what starts next season, and everything announced. Add any of it to a watchlist.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>New episodes and premieres, from AniList.</value></data>
+  <data name="App_Anime_Now" xml:space="preserve"><value>This season</value></data>
+  <data name="App_Anime_Week" xml:space="preserve"><value>Timetable</value></data>
+  <data name="App_Anime_Next" xml:space="preserve"><value>Next season</value></data>
+  <data name="App_Anime_winter" xml:space="preserve"><value>Winter {0}</value></data>
+  <data name="App_Anime_spring" xml:space="preserve"><value>Spring {0}</value></data>
+  <data name="App_Anime_summer" xml:space="preserve"><value>Summer {0}</value></data>
+  <data name="App_Anime_autumn" xml:space="preserve"><value>Autumn {0}</value></data>
+  <data name="App_Anime_View" xml:space="preserve"><value>Show</value></data>
+  <data name="App_Anime_View_airing" xml:space="preserve"><value>Airing now</value></data>
+  <data name="App_Anime_View_finished" xml:space="preserve"><value>Ended</value></data>
+  <data name="App_Anime_View_mine" xml:space="preserve"><value>On my lists</value></data>
+  <data name="App_Anime_View_all" xml:space="preserve"><value>All</value></data>
+  <data name="App_Anime_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="App_Anime_Kind_all" xml:space="preserve"><value>All kinds</value></data>
+  <data name="App_Anime_Kind_series" xml:space="preserve"><value>Series</value></data>
+  <data name="App_Anime_Kind_shortSeries" xml:space="preserve"><value>Short episodes</value></data>
+  <data name="App_Anime_Kind_film" xml:space="preserve"><value>Films</value></data>
+  <data name="App_Anime_Kind_special" xml:space="preserve"><value>Specials</value></data>
+  <data name="App_Anime_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="App_Anime_Order_popular" xml:space="preserve"><value>Popular first</value></data>
+  <data name="App_Anime_Order_soon" xml:space="preserve"><value>Next episode first</value></data>
+  <data name="App_Anime_Order_rating" xml:space="preserve"><value>Best rated first</value></data>
+  <data name="App_Anime_Order_name" xml:space="preserve"><value>By name</value></data>
+  <data name="App_Anime_Find" xml:space="preserve"><value>Find a title</value></data>
+  <data name="App_Anime_Eps_outOfTotal" xml:space="preserve"><value>Episodes out: {0} of {1}</value></data>
+  <data name="App_Anime_Eps_out" xml:space="preserve"><value>Episodes out: {0}, total not announced</value></data>
+  <data name="App_Anime_Eps_outUnknown" xml:space="preserve"><value>Episodes in all: {1}, how many are out isn’t known</value></data>
+  <data name="App_Anime_Eps_unknown" xml:space="preserve"><value>Number of episodes not known</value></data>
+  <data name="App_Anime_Eps_total" xml:space="preserve"><value>Episodes: {1}</value></data>
+  <data name="App_Anime_Eps_noTotal" xml:space="preserve"><value>Number of episodes not announced</value></data>
+  <data name="App_Anime_Episode" xml:space="preserve"><value>Episode {0}</value></data>
+  <data name="App_Anime_EpisodeOf" xml:space="preserve"><value>Episode {0} of {1}</value></data>
+  <data name="App_Anime_NextAt" xml:space="preserve"><value>Episode {0}: {1}, {2}</value></data>
+  <data name="App_Anime_NoNext" xml:space="preserve"><value>Next episode: no date yet</value></data>
+  <data name="App_Anime_Paused" xml:space="preserve"><value>On a break</value></data>
+  <data name="App_Anime_First" xml:space="preserve"><value>Premiere</value></data>
+  <data name="App_Anime_Last" xml:space="preserve"><value>Last episode</value></data>
+  <data name="App_Anime_IsOut" xml:space="preserve"><value>Out</value></data>
+  <data name="App_Anime_Started" xml:space="preserve"><value>Already started</value></data>
+  <data name="App_Anime_NoDay" xml:space="preserve"><value>{0}, day not announced</value></data>
+  <data name="App_Anime_NoDate" xml:space="preserve"><value>No date yet</value></data>
+  <data name="App_Anime_Zone" xml:space="preserve"><value>When an episode first airs, in your time zone ({0}). Subtitles can come later.</value></data>
+  <data name="App_Anime_NoEpisodes" xml:space="preserve"><value>No new episodes</value></data>
+  <data name="App_Anime_Failed" xml:space="preserve"><value>AniList doesn’t answer</value></data>
+  <data name="App_Anime_FailedBody" xml:space="preserve"><value>The anime comes from there. Try again in a few minutes.</value></data>
+  <data name="App_Anime_Old" xml:space="preserve"><value>AniList doesn’t answer now, so this is from {0}.</value></data>
+  <data name="App_Anime_None" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="App_Anime_NoneBody" xml:space="preserve"><value>Try other filters.</value></data>
+  <data name="App_Anime_More" xml:space="preserve"><value>Show more ({0})</value></data>
+  <data name="App_Anime_Add" xml:space="preserve"><value>Add to a watchlist: {0}</value></data>
+  <data name="App_Anime_AddTo" xml:space="preserve"><value>Add to a watchlist</value></data>
+  <data name="App_Anime_AddHint" xml:space="preserve"><value>The list tells you about new episodes. A group’s list is filled by its organizer and moderators.</value></data>
+  <data name="App_Anime_MyList" xml:space="preserve"><value>My own list</value></data>
+  <data name="App_Anime_OnList" xml:space="preserve"><value>Already on it</value></data>
+  <data name="App_Anime_Added" xml:space="preserve"><value>Added to {0}.</value></data>
+  <data name="App_Anime_Page" xml:space="preserve"><value>Open on AniList</value></data>
+  <data name="App_Anime_Announced" xml:space="preserve"><value>Announced</value></data>
+  <data name="App_Anime_AnnouncedHint" xml:space="preserve"><value>Everything announced on AniList, checked every day. This is from {0}.</value></data>
+  <data name="App_Anime_NoMonth" xml:space="preserve"><value>{0}, month not announced</value></data>
+  <data name="App_Anime_When" xml:space="preserve"><value>When</value></data>
+  <data name="App_Anime_When_all" xml:space="preserve"><value>Any time</value></data>
+  <data name="App_Anime_Order_date" xml:space="preserve"><value>By date</value></data>
 </root>

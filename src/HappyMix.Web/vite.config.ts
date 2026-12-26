@@ -10,7 +10,13 @@ export default defineConfig({
   base: '/app/',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  build: { outDir: '../HappyMix.Bot/spa', emptyOutDir: true, sourcemap: false },
+  build: {
+    outDir: '../HappyMix.Bot/spa',
+    emptyOutDir: true,
+    sourcemap: false,
+    // The second page is for guests who open someone's shared profile; the bot serves it at /p.
+    rolldownOptions: { input: ['index.html', 'guest.html'] },
+  },
   server: {
     proxy: Object.fromEntries(['/api', '/live', '/preview', '/login', '/happymix.svg'].map((path) => [path, bot])),
   },

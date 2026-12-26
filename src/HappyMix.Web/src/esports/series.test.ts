@@ -6,6 +6,7 @@ const series = (change: Partial<EsportsSeries>): EsportsSeries => ({
   id: 1,
   state: 'finished',
   league: 'Major',
+  leagueImageUrl: null,
   season: null,
   tournament: 'Playoffs',
   stage: null,

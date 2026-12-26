@@ -169,6 +169,8 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IDotaMetaPublisher, DiscordDotaMetaPublisher>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IHeroComboPublisher, DiscordHeroComboPublisher>();
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IFaceitPublisher, DiscordFaceitPublisher>();
+        services.AddSingleton<RankEmojis>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IProfilePublisher, DiscordProfilePublisher>();
         services.AddSingleton<HappyMix.Application.Abstractions.Quiet.IHeldMessageSender>(provider => provider.GetRequiredService<DiscordGroupNotifier>());
         services.AddSingleton<DiscordMatchAnnouncementPublisher>();
         services.AddSingleton<IGuildAnnouncementPublisher>(provider =>
@@ -197,7 +199,9 @@ public static class DependencyInjection
             Repeat<SteamInventoryJob>("steam-inventory", 2);
             Repeat<CheckParcelsJob>("check-parcels", 2);
             Repeat<RemindStreaksJob>("remind-streaks", 1);
+            Repeat<RefreshAnimeJob>("refresh-anime", 1);
             Repeat<SweepPlayingJob>("sweep-playing", 3);
+            Repeat<ReadBattlegroundsJob>("read-battlegrounds", 1);
             Repeat<WatchReleasesJob>("watch-releases", 3);
             Repeat<SendBirthdayAlertsJob>("send-birthday-alerts", 3);
             Repeat<RefreshMatchesJob>("refresh-matches", 4);

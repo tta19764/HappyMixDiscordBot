@@ -110,6 +110,39 @@ public sealed class MemberCardTests
     }
 
     [Fact]
+    public async Task OnePictureFillsTheMiniProfileAndTheProfileInItsOwnWay()
+    {
+        await using var fixture = await CreateAsync();
+        var (viewer, owner, admin) = (await fixture.SignInAsync(Member), await fixture.SignInAsync(Organizer), await fixture.SignInAsync(Admin));
+        async Task<HttpStatusCode> Save(MemberCardLayout? layout, MemberCardLayout? wide = null) =>
+            (await owner.PutAsJsonAsync(Base + "card", new MemberCardInput([], null, null, Full: true, Layout: layout, Wide: wide), ApiJson.Options)).StatusCode;
+        var spot = new MemberCardSpot(0.5, 0.4, 1);
+        var layout = new MemberCardLayout(CardRest.Part, spot, new MemberCardSpot(0.52, 0.38, 1.1), 54, 75);
+        var wide = layout with { Rest = CardRest.Blur, Height = 30 };
+
+        Assert.Equal(HttpStatusCode.OK, await Save(layout, wide));
+        var card = await CardAsync(viewer, Organizer);
+        Assert.Equal((layout, wide), (card.Layout, card.Wide));
+        var members = (await viewer.GetFromJsonAsync<ServerMembers>(Base + "members", ApiJson.Options))!.Members;
+        Assert.Equal(layout, members.Single(member => member.UserId == Organizer).Layout);
+
+        foreach (var wrong in new[]
+        {
+            layout with { Height = 10 }, layout with { Dark = 0 }, layout with { Top = spot with { X = 1.1 } },
+            layout with { Under = spot with { Zoom = 5 } }, layout with { Top = null! }
+        })
+        {
+            Assert.NotEqual(HttpStatusCode.OK, await Save(wrong));
+            Assert.NotEqual(HttpStatusCode.OK, await Save(layout, wrong));
+        }
+
+        // Taking the picture away leaves no choices for the next one.
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Base + $"members/{Organizer}/card/picture")).StatusCode);
+        card = await CardAsync(viewer, Organizer);
+        Assert.Equal((null, null, false), (card.Layout, card.Wide, card.Full));
+    }
+
+    [Fact]
     public async Task TheDiscordBannerShowsOnlyWhenChosenAndAnAdministratorCanTakeItAway()
     {
         await using var fixture = await CreateAsync();

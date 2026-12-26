@@ -4,6 +4,8 @@ import type { HomeInvitation, HomeJoinRequest, HomeNeeds, HomeVote } from '@/api
 import { AppLink } from '@/components/AppLink';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { MapBadge } from '@/components/Logos';
+import { votesOnMaps } from '@/components/pictured';
 import { Badge, Bar, Button, Card, LinkButton, type Tone } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
@@ -12,6 +14,7 @@ import { PersonButton } from '@/people/PersonCard';
 import { optionLabel } from '@/plan/votes';
 import { useServer } from '@/shell/ServerContext';
 import { listNeeds, type Need, useAnswer } from './needs';
+import { Poster } from './Poster';
 import { Section } from './Section';
 
 const heads: Record<Need['kind'], { icon: IconName; label: TextKey }> = {
@@ -211,6 +214,7 @@ function VoteBody({ need, vote }: { need: Need; vote: HomeVote }) {
   const voted = vote.mine.length > 0;
   const total = Math.max(1, vote.voters);
   const lead = Math.max(...vote.options.map((option) => option.votes));
+  const maps = votesOnMaps(vote.options);
   const href = `/app/servers/${server.id}/votes`;
   const outside = vote.inDiscord || vote.options.length > shownOptions;
   const send = (positions: number[]) => !voted && !isPending && mutate({ need, positions });
@@ -228,6 +232,10 @@ function VoteBody({ need, vote }: { need: Need; vote: HomeVote }) {
           const content = (
             <>
               <span className="mb-1 flex items-center gap-2 text-small">
+                {option.imageUrl && (
+                  <Poster url={option.imageUrl} className="aspect-auto h-8 w-auto max-w-14 self-center" />
+                )}
+                {maps && <MapBadge name={option.label} className="size-7" />}
                 {mine && <Icon name="check" className="size-4 text-mint" />}
                 <span className="min-w-0 flex-1 truncate text-left">{optionLabel(t, vote, option)}</span>
                 <span className="text-text-muted">{option.votes}</span>

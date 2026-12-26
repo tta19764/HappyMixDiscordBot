@@ -8,6 +8,7 @@ import {
   type UtilityKind,
   type UtilitySide,
 } from '@/api/generated';
+import { spotAt } from '@/features/lineups/shapes';
 import { kindLooks, utilityKinds } from '@/features/names';
 import { useChange } from '../../changes';
 import { visit } from '../../pictures';
@@ -16,7 +17,7 @@ import { useColors } from '../../theme';
 import { type Action, Badge, Button, Card, Confirm, Empty, IconButton, Menu, Section, Segments, Txt } from '../../ui';
 import { LineupSheet } from './LineupSheet';
 import { parts } from './Lineups';
-import { ink, MapBoard, MapShape, Placed, Throw } from './MapBoard';
+import { AllShapes, MapBoard, MapShape, Throw } from './MapBoard';
 
 const same = (one: string | null, other: string | null | undefined) =>
   one !== null && other != null && one.toLocaleLowerCase() === other.toLocaleLowerCase();
@@ -26,16 +27,16 @@ const atOnce = 20;
 const watch = (lineup: Lineup) => visit(lineup.embedUrl ?? lineup.url);
 
 /** Press a spot on the map to see what is thrown there. */
-export function Library({ page, map, onSpots }: { page: LineupsPage; map: LineupMap; onSpots: () => void }) {
+export function Library({ page, map, start }: { page: LineupsPage; map: LineupMap; start?: string | undefined }) {
   const t = useText();
   const colors = useColors();
   const { server, person, format } = useServer();
   const [side, setSide] = useState<UtilitySide | 'any'>('any');
   const [kind, setKind] = useState<UtilityKind | 'any'>('any');
-  const [spot, setSpot] = useState<string>();
+  const [spot, setSpot] = useState(start);
   const [pointed, setPointed] = useState<Lineup>();
   const [most, setMost] = useState(atOnce);
-  const [editing, setEditing] = useState<Lineup | 'new'>();
+  const [editing, setEditing] = useState<Lineup | 'new' | 'here'>();
   const [removing, setRemoving] = useState<Lineup>();
   const remove = useChange<Lineup>({
     parts,
@@ -61,6 +62,7 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
     }),
   );
   const shown = spot ? sorted.filter((lineup) => same(lineup.landing, spot)) : sorted;
+  const thrown = spot ? sorted.filter((lineup) => same(lineup.throwFrom, spot)) : [];
   const loose = map.imageUrl ? landings.filter((item) => item.shape.length === 0) : landings;
   const toggle = (name: string) => {
     setPointed(undefined);
@@ -75,6 +77,39 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
       ? [{ label: t('Ln_Remove'), icon: 'bin' as const, danger: true, onPress: () => setRemoving(lineup) }]
       : []),
   ];
+  const row = (lineup: Lineup) => (
+    <Card
+      key={lineup.id}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        padding: 12,
+        borderColor: pointed?.id === lineup.id ? colors.warn : colors.border,
+      }}
+    >
+      <IconButton icon="play" label={`${t('Ln_Watch')}: ${label(lineup.landing)}`} onPress={() => watch(lineup)} />
+      {/* Pressing the row draws the throw on the map. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected: pointed?.id === lineup.id }}
+        onPress={() => setPointed(pointed?.id === lineup.id ? undefined : lineup)}
+        style={{ flex: 1, gap: 4 }}
+      >
+        <Txt bold lines={1}>
+          {label(lineup.landing) ?? ''}
+        </Txt>
+        <Txt size="small" tone="muted" lines={1}>
+          {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
+        </Txt>
+        <View style={{ flexDirection: 'row', gap: 6 }}>
+          {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
+          <Badge>{lineup.side?.toUpperCase()}</Badge>
+        </View>
+      </Pressable>
+      <Menu label={`${t('Ln_More')}: ${label(lineup.landing)}`} actions={actions(lineup)} />
+    </Card>
+  );
   return (
     <>
       <Segments
@@ -100,10 +135,20 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
       {map.imageUrl ? (
         <MapBoard
           map={map}
-          over={landings
+          chosen={spot}
+          // The spot and everywhere it is thrown from.
+          focus={spot ? [spot, ...shown.map(({ throwFrom }) => throwFrom)].flatMap(shape) : undefined}
+          named={map.positions}
+          onPress={(point) => {
+            const found = spotAt(map.positions, point);
+            if (found) toggle(found.name);
+          }}
+          held={landings
             .filter((item) => item.shape.length > 0)
-            .map((item) => (
-              <Placed key={item.name} touchable points={item.shape}>
+            .map((item) => ({
+              ...item,
+              label: label(item.name) ?? item.name,
+              node: (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityState={{ selected: same(item.name, spot) }}
@@ -115,24 +160,25 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
                     paddingVertical: 4,
                     borderRadius: 6,
                     borderWidth: 1,
-                    borderColor: same(item.name, spot) ? ink.amber : 'rgba(255,255,255,0.4)',
-                    backgroundColor: 'rgba(0,0,0,0.75)',
+                    borderColor: 'rgba(255,255,255,0.6)',
+                    backgroundColor: same(item.name, spot) ? '#ffffff' : 'rgba(0,0,0,0.8)',
                   }}
                 >
-                  <Txt lines={1} style={{ fontSize: 11, lineHeight: 14, color: '#ffffff' }}>
+                  <Txt
+                    lines={1}
+                    style={{ fontSize: 11, lineHeight: 14, color: same(item.name, spot) ? '#000000' : '#ffffff' }}
+                  >
                     {`${label(item.name)} ${item.count}`}
                   </Txt>
                 </Pressable>
-              </Placed>
-            ))}
+              ),
+            }))}
         >
-          {landings.map((item) => (
-            <MapShape
-              key={item.name}
-              points={item.shape}
-              look={same(item.name, pointed?.landing ?? spot) ? 'chosen' : 'spot'}
-            />
-          ))}
+          <AllShapes
+            positions={map.positions}
+            look={({ name }) => (landings.some((item) => same(item.name, name)) ? 'busy' : 'plain')}
+          />
+          <MapShape points={shape(pointed?.landing ?? spot ?? null)} look="chosen" />
           {pointed && (
             <>
               <MapShape points={shape(pointed.throwFrom)} look="from" />
@@ -141,10 +187,12 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
           )}
         </MapBoard>
       ) : (
-        <Card style={{ gap: 12 }}>
-          <Txt tone="muted">{t('Ln_NoPicture')}</Txt>
-          {server.administrator && <Button onPress={onSpots}>{t('Ln_AddPicture')}</Button>}
-        </Card>
+        <Txt tone="muted">{t('Ln_NoPicture')}</Txt>
+      )}
+      {map.imageUrl && (
+        <Txt size="small" tone="muted">
+          {t('Ln_PressHint')}
+        </Txt>
       )}
       {loose.length > 0 && (
         <View style={{ gap: 8 }}>
@@ -165,40 +213,15 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
       <Txt size="heading">{`${(spot && label(spot)) || t('Ln_AllOn', map.name)} (${shown.length})`}</Txt>
       {spot && <Button onPress={() => toggle(spot)}>{t('Ln_ShowAll')}</Button>}
       {shown.length === 0 && <Empty title={t('Ln_None')} body={t('Ln_NoneBody')} />}
-      {shown.slice(0, most).map((lineup) => (
-        <Card
-          key={lineup.id}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 10,
-            padding: 12,
-            borderColor: pointed?.id === lineup.id ? colors.warn : colors.border,
-          }}
-        >
-          <IconButton icon="play" label={`${t('Ln_Watch')}: ${label(lineup.landing)}`} onPress={() => watch(lineup)} />
-          {/* Pressing the row draws the throw on the map. */}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: pointed?.id === lineup.id }}
-            onPress={() => setPointed(pointed?.id === lineup.id ? undefined : lineup)}
-            style={{ flex: 1, gap: 4 }}
-          >
-            <Txt bold lines={1}>
-              {label(lineup.landing) ?? ''}
-            </Txt>
-            <Txt size="small" tone="muted" lines={1}>
-              {lineup.throwFrom ? t('Ln_FromSpot', label(lineup.throwFrom) ?? '') : t('Ln_FromUnknown')}
-            </Txt>
-            <View style={{ flexDirection: 'row', gap: 6 }}>
-              {lineup.kind && <Badge tone={kindLooks[lineup.kind][1]}>{t(kindLooks[lineup.kind][0])}</Badge>}
-              <Badge>{lineup.side?.toUpperCase()}</Badge>
-            </View>
-          </Pressable>
-          <Menu label={`${t('Ln_More')}: ${label(lineup.landing)}`} actions={actions(lineup)} />
-        </Card>
-      ))}
+      {shown.length === 0 && spot && (
+        <Button icon="plus" onPress={() => setEditing('here')}>
+          {t('Ln_AddTo', label(spot) ?? '')}
+        </Button>
+      )}
+      {shown.slice(0, most).map(row)}
       {shown.length > most && <Button onPress={() => setMost(most + atOnce)}>{t('Nw_More')}</Button>}
+      {thrown.length > 0 && <Txt size="heading">{`${t('Ln_ThrownHere')} (${thrown.length})`}</Txt>}
+      {thrown.slice(0, atOnce).map(row)}
       {(waiting.length > 0 || elsewhere > 0) && (
         <Section title={t('Ln_Waiting', waiting.length)}>
           <Txt tone="muted">
@@ -237,10 +260,11 @@ export function Library({ page, map, onSpots }: { page: LineupsPage; map: Lineup
       )}
       {editing && (
         <LineupSheet
-          key={editing === 'new' ? editing : editing.id}
+          key={typeof editing === 'string' ? editing : editing.id}
           maps={page.maps}
           map={map.id}
-          lineup={editing === 'new' ? undefined : editing}
+          landing={editing === 'here' ? spot : undefined}
+          lineup={typeof editing === 'string' ? undefined : editing}
           close={() => setEditing(undefined)}
         />
       )}

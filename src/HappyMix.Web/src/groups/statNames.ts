@@ -86,8 +86,12 @@ export function rankOf(t: Text, format: Numbers, game: StatsGame, { dota, cs2, l
   return { name: name || t('Yours_Unranked'), note: note || null, order };
 }
 
-/** Services write roles as MIDDLE or safe_lane. */
-export const roleName = (role: string) => {
+const lanes = ['safe', 'mid', 'off', 'jungle', 'roam', 'top', 'middle', 'bottom', 'utility'];
+
+/** Services write roles as MIDDLE, safe, or 4 for a position in Dota 2. */
+export const roleName = (t: Text, role: string) => {
+  if (/^[1-5]$/.test(role)) return t(`Meta_Pos_${role}` as TextKey);
+  if (lanes.includes(role.toLowerCase())) return t(`Lane_${role.toLowerCase()}` as TextKey);
   const words = role.replaceAll('_', ' ').toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 };

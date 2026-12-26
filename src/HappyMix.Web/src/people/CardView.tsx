@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { rankName } from '@/components/rankName';
 import { Badge } from '@/components/ui';
+import { GamePicture } from '@/games/GamePicture';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
@@ -175,7 +176,12 @@ export function NowLines({
         </Line>
       )}
       {game && (
-        <Line icon="games" good note={format.duration(game.since)}>
+        <Line
+          icon="games"
+          good
+          note={format.duration(game.since)}
+          picture={game.imageUrl && <GamePicture url={game.imageUrl} className="w-14 rounded-[3px]" />}
+        >
           {t('Card_Playing', game.name)}
         </Line>
       )}
@@ -194,11 +200,13 @@ function Line({
   icon,
   good,
   note,
+  picture,
   children,
 }: {
   icon: IconName;
   good?: boolean;
   note?: ReactNode;
+  picture?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -208,6 +216,7 @@ function Line({
         {children}
         {note && <span className="text-text-subtle">, {note}</span>}
       </span>
+      {picture}
     </li>
   );
 }

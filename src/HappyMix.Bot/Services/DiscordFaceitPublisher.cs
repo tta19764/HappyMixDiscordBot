@@ -10,7 +10,7 @@ using Microsoft.Extensions.Options;
 namespace HappyMix.Bot.Services;
 
 /// <summary>Posts which maps suit a team for a member, in the community language: the team, every map with its numbers and a link to the page.</summary>
-internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord, IOptions<CommunityDefaults> community, IConfiguration configuration, TimeProvider clock,
+internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord, IOptions<CommunityDefaults> community, IConfiguration configuration, RankEmojis emojis, TimeProvider clock,
     ILogger<DiscordFaceitPublisher> logger) : IFaceitPublisher
 {
     private static readonly TimeSpan Between = TimeSpan.FromSeconds(15);
@@ -28,7 +28,8 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
             return FaceitPosted.TooSoon;
         try
         {
-            await channel.SendMessageAsync(components: Message(post, community.Value.LanguageCode, PageUrl(post.GuildId)), flags: MessageFlags.ComponentsV2,
+            var icons = await emojis.GetAsync(post.Team.Select(member => member.Profile.Level).OfType<int>().Select(Badge).Distinct(), cancellationToken);
+            await channel.SendMessageAsync(components: Message(post, community.Value.LanguageCode, icons, PageUrl(post.GuildId)), flags: MessageFlags.ComponentsV2,
                 allowedMentions: AllowedMentions.None, options: new RequestOptions { CancelToken = cancellationToken });
             return FaceitPosted.Posted;
         }
@@ -40,7 +41,7 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
         }
     }
 
-    internal static MessageComponent Message(FaceitMapsPost post, string language, string? pageUrl)
+    internal static MessageComponent Message(FaceitMapsPost post, string language, IReadOnlyDictionary<string, string> icons, string? pageUrl)
     {
         var culture = CultureInfo.GetCultureInfo(language is "uk" or "ru" ? language : "en");
         string T(string key, params object[] values) => NotificationText.Get(language, key, values);
@@ -52,7 +53,7 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
         container.AddComponent(new TextDisplayBuilder(string.Join('\n', post.Team.Select(member => $"<@{member.UserId}> · "
             + string.Join(" · ", new[]
             {
-                member.Profile.Level is { } level ? T("App_Yours_FaceitLevel", level) : null,
+                member.Profile.Level is { } level ? (icons.GetValueOrDefault(Badge(level)) is { } icon ? icon + " " : "") + T("App_Yours_FaceitLevel", level) : null,
                 member.Profile.Elo is { } own ? T("App_Yours_Elo", own.ToString("N0", culture)) : null
             }.OfType<string>().DefaultIfEmpty(T("App_Yours_FaceitNone")))))));
         container.AddComponent(new SeparatorBuilder(true, SeparatorSpacingSize.Small, null));
@@ -71,6 +72,8 @@ internal sealed partial class DiscordFaceitPublisher(DiscordSocketClient discord
             message.AddComponent(new ActionRowBuilder().WithButton(new ButtonBuilder().WithLabel(T("Polls_OpenDashboard")).WithStyle(ButtonStyle.Link).WithUrl(pageUrl)));
         return message.Build();
     }
+
+    private static string Badge(int level) => $"faceit-{level}";
 
     private string? PageUrl(ulong guildId) =>
         configuration.GetValue<bool>("Dashboard:Enabled") && Uri.TryCreate(configuration["Dashboard:PublicUrl"], UriKind.Absolute, out var site) && site.Scheme == Uri.UriSchemeHttps

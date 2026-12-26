@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import type { MembersGame, PresenceState, ServerMember, ServerMembers } from '@/api/generated';
 import { fits, type MemberView, offered } from '@/server/members';
-import { Badges, NowLines } from '../../src/person';
+import { RiotNotice } from '../../src/games/Rank';
+import { PlayedGame } from '../../src/logos';
+import { Badges, NowLines, RankFacts } from '../../src/person';
 import { BackedCard } from '../../src/profile/CardHead';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
@@ -81,6 +83,7 @@ function Everyone({ page }: { page: ServerMembers }) {
           {`+${format.number(found.length - atOnce)}`}
         </Txt>
       )}
+      {found.slice(0, atOnce).some((member) => member.lol?.tier) && <RiotNotice />}
     </>
   );
 }
@@ -101,7 +104,7 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
       accessibilityRole="link"
       onPress={() => router.push({ pathname: '/person/[id]', params: { id: member.userId } })}
     >
-      <BackedCard card={member} plain={56} tall={56}>
+      <BackedCard card={member} plain={56} tall={56} low>
         <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
           <View style={{ marginTop: -36, alignSelf: 'flex-start' }}>
             <Picture id={member.userId} name={name} url={avatarUrl} size={56} />
@@ -120,6 +123,15 @@ function Member({ member, presence }: { member: ServerMember; presence: boolean 
         </View>
         <Badges card={member} roles={3} />
         <NowLines card={member} />
+        <RankFacts card={member} placed />
+        {member.favorite && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <PlayedGame url={member.favorite.imageUrl} />
+            <Txt size="small" style={{ flex: 1 }} lines={1}>
+              {member.favorite.name}
+            </Txt>
+          </View>
+        )}
       </BackedCard>
     </Pressable>
   );

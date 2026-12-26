@@ -4,6 +4,7 @@ import {
   type BackgroundsPage,
   type MemberCard,
   type MemberCardChoices,
+  type MemberCardLayout,
   removeMyCardPicture,
   saveMyCard,
 } from '@/api/generated';
@@ -20,6 +21,10 @@ import { MovingPicture } from './Backdrop';
 import { BackgroundPicker, type Chosen, sendBackground } from './BackgroundPicker';
 import { CardView } from './CardView';
 import { asSeen, cardColors, cardPicture, colorValue, has, maxAbout, partIcons, parts, plain, sceneSrc } from './card';
+import { fromOlder, layoutFor, type Shape, suggest, withLayout } from './layout';
+import { lookAt } from './lookAt';
+import { PictureTool, Placing } from './PictureTool';
+import { ProfileHead } from './ProfileHead';
 
 /** What one's own mini profile shows, with the result right above the choices. */
 export default function EditCard({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -56,6 +61,7 @@ export default function EditCard({ open, onOpenChange }: { open: boolean; onOpen
       onOpenChange={onOpenChange}
       title={t('Card_Mine')}
       description={t('Card_Lead')}
+      wide
       footer={
         <div className="flex gap-2">
           <Button
@@ -95,123 +101,171 @@ function Choices({
 }) {
   const t = useText();
   const { server, queries } = useServer();
+  const [shape, setShape] = useState<Shape>('mini');
   const about = now.about ?? '';
   const seen = asSeen(card, now);
   const { data: backgrounds } = useQuery(queries.backgrounds);
   const saved = cardPicture(server.id, { ...card, banner: null, scene: null });
   const banner = card.rules?.discordBanner;
+  const ready = !!(seen.banner || seen.scene);
+  const unsaved = !picture || ready ? undefined : picture === 'removed' ? null : { src: picture.url, place: now.place };
+  const shown = unsaved === undefined ? cardPicture(server.id, seen) : unsaved;
+  const { data: looked } = useQuery({
+    queryKey: ['picture', shown?.src],
+    queryFn: () => lookAt(shown?.src ?? ''),
+    enabled: !!shown,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  // Choices from before there were layouts go on from the same part of the picture.
+  const mini = seen.layout ?? fromOlder({ full: seen.full, place: ready ? null : seen.place }, looked);
+  const layout = layoutFor({ ...seen, layout: mini }, shape) ?? mini;
+  const place = (next: MemberCardLayout) => onChange(withLayout(now, shape, next, mini));
+  const show = shown ? shape : 'mini';
   return (
-    <div className="space-y-6">
-      <section aria-label={t('Card_Preview')}>
+    <div className={cn('grid gap-6', show === 'mini' && 'md:grid-cols-[20rem_1fr] md:items-start md:gap-8')}>
+      <section aria-label={t('Card_Preview')} className={cn('min-w-0', show === 'mini' && 'md:sticky md:top-0')}>
         <p aria-hidden="true" className="mb-2 text-caption text-text-subtle">
           {t('Card_Preview')}
         </p>
-        <Dressed
-          id={card.userId}
-          className="mx-auto max-w-80 overflow-hidden rounded-card border border-border-strong bg-surface pb-4 shadow-float"
-        >
-          <CardView
-            card={seen}
-            still
-            picture={
-              !picture || seen.banner || seen.scene
-                ? undefined
-                : picture === 'removed'
-                  ? null
-                  : { src: picture.url, place: now.place }
-            }
+        {shown && (
+          <Segments
+            label={t('Card_Preview')}
+            value={shape}
+            options={(['mini', 'wide'] as const).map((value) => ({ value, label: t(`Card_Shape_${value}`) }))}
+            onChange={setShape}
+            fill
+            className="mb-3 md:max-w-80"
           />
-        </Dressed>
+        )}
+        <div
+          className={cn(
+            'relative isolate mx-auto overflow-hidden rounded-card border border-border-strong bg-surface shadow-float',
+            // Smaller on a phone: a finger beside it still scrolls the page.
+            show === 'mini' && 'max-w-80 max-md:[zoom:0.72]',
+          )}
+        >
+          {show === 'mini' ? (
+            <Dressed id={card.userId} className="pb-4">
+              <CardView card={seen} still picture={unsaved} />
+            </Dressed>
+          ) : (
+            <ProfileHead card={seen} picture={unsaved} heading="p" />
+          )}
+          {shown && <Placing layout={layout} picture={looked} onChange={place} />}
+        </div>
       </section>
-      <Field label={t('Card_About')} hint={t('Card_Left', maxAbout - about.length)}>
-        <input
-          value={about}
-          maxLength={maxAbout}
-          placeholder={t('Card_AboutExample')}
-          onChange={(event) => onChange({ ...now, about: event.target.value || null })}
-          className={inputClass}
+      <div className="min-w-0 space-y-6">
+        {card.rules && !ready && (
+          <BackgroundPicker
+            rules={card.rules}
+            saved={saved}
+            chosen={picture}
+            onChoose={(chosen, looked) => {
+              onPicture(chosen);
+              if (looked) {
+                const next = suggest(looked.point, looked, now.layout);
+                onChange({ ...withLayout(now, 'mini', next, next), wide: null });
+              } else {
+                // The old one comes back as it was, and without a picture there is nothing to place.
+                const { full, place, layout, wide } = (!chosen && card.mine) || { ...plain, full: now.full };
+                onChange({ ...now, full, place, layout, wide });
+              }
+            }}
+          />
+        )}
+        {shown && (
+          <PictureTool
+            card={seen}
+            picture={shown}
+            shape={shape}
+            layout={layout}
+            onChange={place}
+            onPlace={
+              looked && !seen.banner
+                ? () => place({ ...suggest(looked.point, looked, layout), rest: layout.rest })
+                : undefined
+            }
+            onFollow={shape === 'wide' && now.wide ? () => onChange({ ...now, wide: null }) : undefined}
+          />
+        )}
+        {!!backgrounds?.own.length && (
+          <SceneRadios
+            page={backgrounds}
+            value={now.scene ?? null}
+            onChange={(scene) => onChange({ ...now, scene, ...(scene && { discordBanner: false }) })}
+          />
+        )}
+        <div className="rounded-card border border-border bg-bg px-3">
+          <Toggle
+            label={t('Card_Banner')}
+            hint={t(banner ? 'Card_BannerHint' : 'Card_NoBanner')}
+            checked={!!now.discordBanner && !!banner}
+            disabled={!banner}
+            onChange={(discordBanner) => onChange({ ...now, discordBanner, ...(discordBanner && { scene: null }) })}
+          />
+        </div>
+        {!shown && (
+          <div>
+            <p aria-hidden="true" className="mb-1.5 text-small font-medium">
+              {t('Card_Where')}
+            </p>
+            <Segments
+              label={t('Card_Where')}
+              value={now.full ? 'full' : 'top'}
+              options={(['top', 'full'] as const).map((value) => ({ value, label: t(`Card_Where_${value}`) }))}
+              onChange={(value) => onChange({ ...now, full: value === 'full', layout: null, wide: null })}
+              fill
+            />
+          </div>
+        )}
+        <Field label={t('Card_About')} hint={t('Card_Left', maxAbout - about.length)}>
+          <input
+            value={about}
+            maxLength={maxAbout}
+            placeholder={t('Card_AboutExample')}
+            onChange={(event) => onChange({ ...now, about: event.target.value || null })}
+            className={inputClass}
+          />
+        </Field>
+        <Colors
+          label={t('Card_Color')}
+          none={t('Card_ColorAuto')}
+          value={now.color}
+          id={card.userId}
+          onChange={(color) => onChange({ ...now, color })}
         />
-      </Field>
-      {!!backgrounds?.own.length && (
-        <SceneRadios
-          page={backgrounds}
-          value={now.scene ?? null}
-          onChange={(scene) => onChange({ ...now, scene, ...(scene && { discordBanner: false }) })}
+        <Colors
+          label={t('Card_Color2')}
+          hint={t('Card_Color2Hint')}
+          none={t('Card_ColorNone')}
+          value={now.color2 ?? null}
+          onChange={(color2) => onChange({ ...now, color2 })}
         />
-      )}
-      {card.rules && !seen.banner && !seen.scene && (
-        <BackgroundPicker
-          rules={card.rules}
-          saved={saved}
-          chosen={picture}
-          place={now.place ?? null}
-          onChoose={(chosen) => {
-            onPicture(chosen);
-            // Another picture starts from its middle, and the old one from where it was.
-            onChange({ ...now, place: chosen ? null : (card.mine?.place ?? null) });
-          }}
-          onPlace={(place) => onChange({ ...now, place })}
-        />
-      )}
-      <div className="rounded-card border border-border bg-bg px-3">
-        <Toggle
-          label={t('Card_Banner')}
-          hint={t(banner ? 'Card_BannerHint' : 'Card_NoBanner')}
-          checked={!!now.discordBanner && !!banner}
-          disabled={!banner}
-          onChange={(discordBanner) => onChange({ ...now, discordBanner, ...(discordBanner && { scene: null }) })}
-        />
+        <fieldset>
+          <legend className="text-small font-medium">{t('Card_Shows')}</legend>
+          <p className="mt-0.5 mb-2 text-caption text-text-subtle">{t('Card_ShowsHint')}</p>
+          <ul className="space-y-2">
+            {parts.map((part) => (
+              <li key={part} className="flex items-center gap-3 rounded-card border border-border bg-bg px-3">
+                <Icon name={partIcons[part]} className="text-text-muted" />
+                <div className="min-w-0 flex-1">
+                  <Toggle
+                    label={t(`Card_${part}`)}
+                    hint={!has(card, part) && t('Card_Nothing')}
+                    checked={!now.hidden.includes(part)}
+                    onChange={(on) =>
+                      onChange({
+                        ...now,
+                        hidden: on ? now.hidden.filter((item) => item !== part) : [...now.hidden, part],
+                      })
+                    }
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
       </div>
-      <div>
-        <p aria-hidden="true" className="mb-1.5 text-small font-medium">
-          {t('Card_Where')}
-        </p>
-        <Segments
-          label={t('Card_Where')}
-          value={now.full ? 'full' : 'top'}
-          options={(['top', 'full'] as const).map((value) => ({ value, label: t(`Card_Where_${value}`) }))}
-          onChange={(value) => onChange({ ...now, full: value === 'full' })}
-          fill
-        />
-      </div>
-      <Colors
-        label={t('Card_Color')}
-        none={t('Card_ColorAuto')}
-        value={now.color}
-        id={card.userId}
-        onChange={(color) => onChange({ ...now, color })}
-      />
-      <Colors
-        label={t('Card_Color2')}
-        hint={t('Card_Color2Hint')}
-        none={t('Card_ColorNone')}
-        value={now.color2 ?? null}
-        onChange={(color2) => onChange({ ...now, color2 })}
-      />
-      <fieldset>
-        <legend className="text-small font-medium">{t('Card_Shows')}</legend>
-        <p className="mt-0.5 mb-2 text-caption text-text-subtle">{t('Card_ShowsHint')}</p>
-        <ul className="space-y-2">
-          {parts.map((part) => (
-            <li key={part} className="flex items-center gap-3 rounded-card border border-border bg-bg px-3">
-              <Icon name={partIcons[part]} className="text-text-muted" />
-              <div className="min-w-0 flex-1">
-                <Toggle
-                  label={t(`Card_${part}`)}
-                  hint={!has(card, part) && t('Card_Nothing')}
-                  checked={!now.hidden.includes(part)}
-                  onChange={(on) =>
-                    onChange({
-                      ...now,
-                      hidden: on ? now.hidden.filter((item) => item !== part) : [...now.hidden, part],
-                    })
-                  }
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </fieldset>
     </div>
   );
 }

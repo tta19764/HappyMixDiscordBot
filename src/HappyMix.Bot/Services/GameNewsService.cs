@@ -12,7 +12,7 @@ namespace HappyMix.Bot.Services;
 /// Posts new Steam news to subscription channels (run by <see cref="Jobs.PublishGameNewsJob"/>). Creating, joining and
 /// deleting subscriptions go through the game news commands; <see cref="DiscordGameNewsGateway"/> does their Discord side.
 /// </summary>
-public sealed partial class GameNewsService(IGameNewsStore store, DiscordSocketClient discord, IHttpClientFactory clients,
+public sealed partial class GameNewsService(IGameNewsStore store, DiscordSocketClient discord, IHttpClientFactory clients, SteamArt art,
     ILogger<GameNewsService> logger)
 {
     public async Task PublishAsync(CancellationToken ct)
@@ -79,6 +79,7 @@ public sealed partial class GameNewsService(IGameNewsStore store, DiscordSocketC
         if (discord.GetChannel(channelId) is not SocketTextChannel channel)
             return;
         var delivered = await store.DeliveredAsync(item, ct);
+        string? picture = null;
         foreach (var post in posts.OrderBy(post => post.Date))
         {
             var kind = Kind(post);
@@ -93,7 +94,8 @@ public sealed partial class GameNewsService(IGameNewsStore store, DiscordSocketC
                 _ => Classify(post.Title)
             };
             string description = post.Title.Length > 256 ? post.Title[..256] : post.Title;
-            var embed = new EmbedBuilder().WithTitle($"{item.Name} · {heading}").WithDescription(description)
+            picture ??= await art.HeaderAsync(item.AppId.ToString(System.Globalization.CultureInfo.InvariantCulture), ct);
+            var embed = new EmbedBuilder().WithThumbnailUrl(picture).WithTitle($"{item.Name} · {heading}").WithDescription(description)
                 .WithUrl(url.AbsoluteUri).WithColor(Color.Blue).Build();
             await channel.SendMessageAsync($"<@&{roleId}>", embed: embed,
                 allowedMentions: new AllowedMentions { RoleIds = [roleId] },

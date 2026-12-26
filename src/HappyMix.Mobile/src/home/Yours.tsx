@@ -4,6 +4,7 @@ import type { HomeYours } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import { availableItems, tileOf, type YoursItem } from '@/home/words';
 import { RankPicture } from '../games/Rank';
+import { gameIcon } from '../logos';
 import { useOpen } from '../open';
 import { useServer, useText } from '../server';
 import type { TextKey } from '../text';
@@ -53,7 +54,7 @@ function Tiles({ data, hidden }: { data: HomeYours; hidden: ReadonlySet<string> 
             })}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 }}>
-              <Icon name={icons[item]} size={18} />
+              {gameIcon(item, { size: 18 }) ?? <Icon name={icons[item]} size={18} />}
               <Txt size="caption" tone="muted" style={{ flex: 1 }}>
                 {t(`Item_${item}` as TextKey)}
               </Txt>

@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import {
   answerJoinRequest,
@@ -13,6 +14,7 @@ import {
   type HomeVoiceRoom,
   type HomeVote,
 } from '@/api/generated';
+import { votesOnMaps } from '@/components/pictured';
 import { groupImage } from '@/groups/rules';
 import { listNeeds, type Need } from '@/home/listNeeds';
 import { gameName, showsRiotRank } from '@/home/words';
@@ -26,6 +28,7 @@ import { Section } from '../../../src/home/Section';
 import { SoundpadBlock } from '../../../src/home/Soundpad';
 import { WeekBlock } from '../../../src/home/Week';
 import { YoursBlock } from '../../../src/home/Yours';
+import { MapBadge, PlayedGame } from '../../../src/logos';
 import { useServer, useText } from '../../../src/server';
 import type { TextKey } from '../../../src/text';
 import { useColors } from '../../../src/theme';
@@ -228,6 +231,7 @@ function VoteNeed({ vote }: { vote: HomeVote }) {
   const { format } = useServer();
   const send = useVote();
   const [chosen, setChosen] = useState<number[]>(vote.mine);
+  const maps = votesOnMaps(vote.options);
   const toggle = (position: number) => {
     if (!vote.multiple) return send({ vote, positions: [position] });
     setChosen(chosen.includes(position) ? chosen.filter((item) => item !== position) : [...chosen, position]);
@@ -250,6 +254,18 @@ function VoteNeed({ vote }: { vote: HomeVote }) {
           {vote.options.map((option) => (
             <Button
               key={option.position}
+              icon={
+                option.imageUrl ? (
+                  <Image
+                    source={{ uri: option.imageUrl }}
+                    contentFit="cover"
+                    accessible={false}
+                    style={{ width: 24, height: 34, borderRadius: 3 }}
+                  />
+                ) : maps ? (
+                  <MapBadge name={option.label} size={26} />
+                ) : undefined
+              }
               selected={chosen.includes(option.position)}
               onPress={() => toggle(option.position)}
             >
@@ -301,12 +317,14 @@ function NextRow({
   note,
   badge,
   tone,
+  picture,
 }: {
   at: string;
   title: string;
   note: string;
   badge?: string;
   tone?: Tone;
+  picture?: ReactNode;
 }) {
   const { format } = useServer();
   return (
@@ -319,6 +337,7 @@ function NextRow({
           {format.day(at)}
         </Txt>
       </View>
+      {picture}
       <View style={{ flex: 1, gap: 4 }}>
         <Txt bold lines={2}>
           {title}
@@ -367,6 +386,15 @@ function MatchRow({ match }: { match: HomeMatch }) {
       <NextRow
         at={match.start ?? ''}
         title={match.teams.map((team) => team.name).join(' – ')}
+        picture={
+          match.teams.some((team) => team.logoUrl) && (
+            <View style={{ gap: 4 }}>
+              {match.teams.map((team) => (
+                <Picture key={team.name} id={team.name} name={team.name} url={team.logoUrl} size={22} square />
+              ))}
+            </View>
+          )
+        }
         note={[gameName(match.game), match.league, match.bestOf && t('Next_BestOf', match.bestOf)]
           .filter(Boolean)
           .join(', ')}
@@ -442,7 +470,9 @@ function VoiceBlock() {
                   key={item.userId}
                   id={item.userId}
                   note={[item.game ?? t('Voice_Talking'), since && format.duration(since)].filter(Boolean).join(', ')}
-                />
+                >
+                  <PlayedGame url={item.gameImageUrl} />
+                </PersonRow>
               );
             })}
           </Card>

@@ -41,7 +41,7 @@ public sealed record GroupPageSuggestion(Guid Id, string Name, ulong SuggestedBy
 public sealed record GroupWantedGame(string Name, string? Provider, string? ExternalId, IReadOnlyList<ulong> Want);
 
 /// <summary>One stretch of playing; <paramref name="Until"/> is null while they still play.</summary>
-public sealed record GroupPlay(ulong UserId, string Game, DateTimeOffset Since, DateTimeOffset? Until);
+public sealed record GroupPlay(ulong UserId, string Game, DateTimeOffset Since, DateTimeOffset? Until, string? ImageUrl);
 
 /// <summary>What the member shares with this group and hears from it.</summary>
 /// <param name="Playing">The group sees what they play.</param>
@@ -108,7 +108,7 @@ public static class GroupWeeks
     }
 }
 
-internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images, IEventStore events, IMediaCatalog catalog, IClock clock)
+internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images, IEventStore events, IMediaCatalog catalog, GameArtwork artwork, IClock clock)
     : IQueryHandler<GetGroupCardsQuery, GroupList>, IQueryHandler<GetGroupPageQuery, GroupPage>, IQueryHandler<GetGroupWeekQuery, GroupWeek>
 {
     private const int PageSize = 50, MaxEvents = 8, MaxRecent = 8;
@@ -157,6 +157,9 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
         var tags = (await sender.Send(new GetGroupTagsQuery(actor.GuildId), cancellationToken)).Value.GetValueOrDefault(groupId) ?? [];
         var interest = group.CanViewRoster && await sender.Send(new GetGroupGameInterestQuery(actor, groupId), cancellationToken) is { IsSuccess: true } wishes ? wishes.Value : null;
         var live = group.CanViewRoster && await sender.Send(new GetGroupLiveQuery(actor, groupId), cancellationToken) is { IsSuccess: true } playing ? playing.Value : null;
+        var recent = live?.Recent.Where(item => item.EndedAt is not null).Take(MaxRecent).ToArray() ?? [];
+        var pictures = await artwork.PicturesAsync((live?.Playing.Select(item => item.Game) ?? []).Concat(recent.Select(item => item.Game)), cancellationToken);
+        string? Picture(string game) => pictures.GetValueOrDefault(GameArtwork.Key(game));
         bool watch = group.CanViewRoster && (tags.Any(tag => tag is "series" or "films" or "anime")
             || await sender.Send(new Watch.GetWatchlistQuery(actor, groupId), cancellationToken) is { IsSuccess: true, Value.Entries.Count: > 0 });
         var games = new List<GroupPageGame>();
@@ -173,8 +176,8 @@ internal sealed class GroupPageHandlers(ISender sender, IGroupImageStore images,
             backgrounds.TryGetValue(groupId, out var wide) ? wide : null, tags, group.Members, group.Invites, group.JoinRequests,
             group.LinkedAccounts, games, group.Suggestions.Select(item => new GroupPageSuggestion(item.Id, item.Name, item.SuggestedBy, item.At)).ToArray(),
             interest?.Popular.Select(item => new GroupWantedGame(item.Name, item.Provider, item.ExternalId, item.Want)).ToArray() ?? [],
-            live?.Playing.Select(item => new GroupPlay(item.UserId, item.Game, item.Since, null)).ToArray() ?? [],
-            live?.Recent.Where(item => item.EndedAt is not null).Take(MaxRecent).Select(item => new GroupPlay(item.UserId, item.Game, item.StartedAt, item.EndedAt)).ToArray() ?? [],
+            live?.Playing.Select(item => new GroupPlay(item.UserId, item.Game, item.Since, null, Picture(item.Game))).ToArray() ?? [],
+            recent.Select(item => new GroupPlay(item.UserId, item.Game, item.StartedAt, item.EndedAt, Picture(item.Game))).ToArray(),
             member && live is not null ? new GroupSharing(live.Share, (await sender.Send(new GetMyStatsQuery(actor.UserId), cancellationToken)).Value.Shares) : null,
             group.CanViewRoster ? GameStats.GamesOf(group.Games) : [], watch);
     }

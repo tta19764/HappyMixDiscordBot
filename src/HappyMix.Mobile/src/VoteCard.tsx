@@ -3,8 +3,10 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { buyExtraVotes, endVote, type PlanVote, type PlanVoteCoins } from '@/api/generated';
+import { votesOnMaps } from '@/components/pictured';
 import { nextChoice, winners } from '@/plan/choice';
 import { optionLabel, useChange, useVote } from './changes';
+import { MapBadge } from './logos';
 import { useServer, useText } from './server';
 import { useColors } from './theme';
 import { Badge, Bar, Button, Card, Confirm, Icon, Txt } from './ui';
@@ -29,6 +31,7 @@ export function VoteCard({
     vote.options.reduce((sum, option) => sum + option.votes, 0),
   );
   const best = winners(vote);
+  const maps = votesOnMaps(vote.options);
   const open = !ended && vote.canVote && !vote.inDiscord;
   return (
     <Card style={{ gap: 10 }}>
@@ -71,6 +74,7 @@ export function VoteCard({
               backgroundColor: pressed ? colors.surface2 : 'transparent',
             })}
           >
+            {maps && <MapBadge name={option.label} />}
             {option.imageUrl && (
               <Image source={option.imageUrl} style={{ width: 36, height: 48, borderRadius: 4 }} accessible={false} />
             )}

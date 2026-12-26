@@ -144,7 +144,7 @@ public sealed class UtilityClipTests
         var jungle = positions.Single(position => position.Name.Equals("Jungle", StringComparison.OrdinalIgnoreCase));
         Assert.True(jungle.BuiltIn);
         Assert.Equal("Джунглі", jungle.DisplayName("uk"));
-        Assert.Equal(jungle.Name, jungle.DisplayName("ru"));
+        Assert.Equal("Джангл", jungle.DisplayName("ru"));
         Assert.NotNull(jungle.Area);
         Assert.DoesNotContain(positions, position => position.Name == "Window");
         Assert.Contains(positions, position => position.Name == "Ledge" && !position.BuiltIn);
@@ -172,18 +172,5 @@ public sealed class UtilityClipTests
         Assert.DoesNotContain(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
         await store.AddPositionAsync(7, "mirage", "Jungle", 3, CancellationToken.None);
         Assert.Contains(UtilityMaps.Positions("mirage", await store.PositionsAsync(7, CancellationToken.None)), position => position.Name == "Jungle");
-    }
-
-    [Fact]
-    public async Task MapPicturesAreSavedReplacedAndRemoved()
-    {
-        using var database = await SqliteTestDatabase.CreateAsync();
-        var store = database.Services.GetRequiredService<IUtilityStore>();
-        byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4, 5];
-        await store.SetMapImageAsync(7, "mirage", "image/png", png, CancellationToken.None);
-        Assert.Equal(png, (await store.MapImageAsync(7, "mirage", CancellationToken.None))!.Data);
-        Assert.True((await store.MapImagesAsync(7, CancellationToken.None)).ContainsKey("mirage"));
-        await store.SetMapImageAsync(7, "mirage", null, null, CancellationToken.None);
-        Assert.Null(await store.MapImageAsync(7, "mirage", CancellationToken.None));
     }
 }

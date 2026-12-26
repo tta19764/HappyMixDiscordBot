@@ -143,6 +143,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithTitle($"{match.Game.DisplayName()} • {Text(match.Game, "Notify_Soon", Preferences.ReminderMinutes)}")
             .WithDescription(FormatMatchDetails(match, Language(match.Game)) + await FormatLiveTwitchLinksAsync(match, cancellationToken))
             .WithColor(Color.Orange)
+            .WithThumbnailUrl(Picture(match.LeagueImageUrl))
             .WithCurrentTimestamp();
         AddBets(embed, await BetsOnAsync(match, cancellationToken), Language(match.Game));
 
@@ -159,6 +160,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithTitle($"{match.Game.DisplayName()} • {Text(match.Game, "Notify_Started")}")
             .WithDescription(FormatMatchDetails(match, Language(match.Game)) + streams)
             .WithColor(Color.Green)
+            .WithThumbnailUrl(Picture(match.LeagueImageUrl))
             .WithCurrentTimestamp();
         AddBets(embed, await BetsOnAsync(match, cancellationToken), Language(match.Game));
         await SendAsync(embed.Build(), cancellationToken);
@@ -194,6 +196,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithDescription(NotificationText.Get(language, match.Game == Esport.CounterStrike2 ? "Notify_MapWinner" : "Notify_GameWinner", winner) + "\n" + FormatScore(match))
             .WithFooter($"{match.LeagueName} • {match.TournamentName}")
             .WithColor(Color.Gold)
+            .WithThumbnailUrl(TeamLogo(match, game.WinnerId))
             .WithCurrentTimestamp()
             .Build();
 
@@ -211,6 +214,7 @@ internal sealed class DiscordMatchAnnouncementPublisher(
             .WithDescription(Text(match.Game, "Notify_Winner", winner) + "\n" + FormatScore(match))
             .WithFooter($"{match.LeagueName} • {match.TournamentName}")
             .WithColor(Color.Green)
+            .WithThumbnailUrl(TeamLogo(match, match.WinnerId))
             .WithCurrentTimestamp();
         AddBetResults(embed, match, await BetsOnAsync(match, cancellationToken), Language(match.Game));
 
@@ -404,6 +408,13 @@ internal sealed class DiscordMatchAnnouncementPublisher(
         int secondScore = match.Results.FirstOrDefault(result => result.TeamId == teams[1].Id)?.Score ?? 0;
         return $"**{teams[0].Name}** {firstScore}–{secondScore} **{teams[1].Name}**";
     }
+
+    /// <summary>The team's logo, or else the league's; null without either.</summary>
+    private static string? TeamLogo(EsportsMatch match, long? teamId) =>
+        Picture(match.Opponents.FirstOrDefault(opponent => opponent.Id == teamId)?.ImageUrl) ?? Picture(match.LeagueImageUrl);
+
+    /// <summary>Discord refuses a whole message over an address it can't read.</summary>
+    internal static string? Picture(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var address) && address.Scheme == Uri.UriSchemeHttps ? address.AbsoluteUri : null;
 
     private static string? GetTeamName(EsportsMatch match, long? teamId) =>
         match.Opponents.FirstOrDefault(opponent => opponent.Id == teamId)?.Name;

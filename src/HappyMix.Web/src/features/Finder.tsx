@@ -12,6 +12,7 @@ import { useServer } from '@/shell/ServerContext';
 import { type Fit, type Mark, type Notes, noNotes, sort } from './fit';
 import { GhostCard, GhostSheet } from './Ghosts';
 import { difficultyNames, evidenceLook } from './names';
+import { Sign } from './Signs';
 
 /** Mark what you found and what isn't there; the ghosts that still fit stay. */
 export function Finder({
@@ -48,7 +49,7 @@ export function Finder({
   return (
     <div className="page-in grid items-start gap-5 lg:grid-cols-[minmax(20rem,26rem)_minmax(0,1fr)]">
       <div className="space-y-5 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto">
-        <Block title={t('Ph_Difficulty')} className="max-md:p-3">
+        <Block title={`1. ${t('Ph_Difficulty')}`} className="max-md:p-3">
           <select
             aria-label={t('Ph_Difficulty')}
             value={difficulty}
@@ -96,7 +97,7 @@ export function Finder({
           )}
         </Block>
         <Block
-          title={t('Ph_Evidence')}
+          title={`2. ${t('Ph_Evidence')}`}
           className="max-md:p-3"
           aside={
             <Button
@@ -107,6 +108,7 @@ export function Finder({
             </Button>
           }
         >
+          {!touched && <p className="mb-1 font-medium">{t('Ph_StartHere')}</p>}
           <p className="mb-3 text-small text-text-muted">{t('Ph_EvidenceHelp')}</p>
           <ul className="space-y-2">
             {guide.evidence.map((id) => (
@@ -153,7 +155,7 @@ export function Finder({
       </div>
       <div ref={results} className="scroll-mt-18 space-y-4 md:scroll-mt-4">
         <h2 role="status" className="text-heading font-semibold">
-          {count}
+          3. {count}
         </h2>
         {possible.length === 0 ? (
           <Empty title={t('Ph_None')} body={t('Ph_NoneBody')} />
@@ -235,7 +237,7 @@ function EvidenceRow({
         (mark === 'none' || useless) && 'opacity-60',
       )}
     >
-      <Icon name={icon} className={color} />
+      <Sign icon={icon} color={color} className="size-8" />
       <span className="min-w-0 flex-1">
         <span className={cn('block font-medium', mark === 'none' && 'line-through')}>{t(label)}</span>
         {useless && <span className="block text-caption text-text-subtle">{t('Ph_Useless')}</span>}

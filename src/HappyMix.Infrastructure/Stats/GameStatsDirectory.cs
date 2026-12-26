@@ -1149,6 +1149,20 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
         return result;
     }
 
+    /// <summary>
+    /// The last results as W and L. FACEIT always sends five, so someone with fewer matches also gets places without a
+    /// match, which look like losses. Only as many as there were matches count: those that agree with the wins.
+    /// </summary>
+    private static string RecentResults(JsonElement results, int? matches, int? wins)
+    {
+        string all = string.Concat(results.EnumerateArray().Select(result => result.ValueKind == JsonValueKind.String ? result.GetString() : result.ToString())
+            .Select(result => result switch { "1" => "W", "0" => "L", _ => "" }));
+        if (matches is not { } played || all.Length <= played)
+            return all;
+        string first = all[..played], last = all[^played..];
+        return wins is { } won && first.Count(result => result == 'W') != won && last.Count(result => result == 'W') == won ? last : first;
+    }
+
     /// <summary>A CS2 card from FACEIT's player lookup and (when it exists) the player's CS2 stats.</summary>
     internal static Cs2Profile ParseCs2(JsonElement player, JsonElement? stats)
     {
@@ -1170,8 +1184,7 @@ internal sealed partial class GameStatsDirectory(IHttpClientFactory clients, ICo
             : [];
         bool hasLife = lifetime.ValueKind == JsonValueKind.Object;
         string? recent = hasLife && lifetime.TryGetProperty("Recent Results", out var results) && results.ValueKind == JsonValueKind.Array
-            ? string.Concat(results.EnumerateArray().Select(result => (result.ValueKind == JsonValueKind.String ? result.GetString() : result.ToString()) == "1" ? 'W' : 'L'))
-            : null;
+            ? RecentResults(results, Int(lifetime, "Matches"), Int(lifetime, "Wins")) : null;
         return new Cs2Profile(Text(player, "player_id") ?? "", Text(player, "nickname") ?? "",
             hasGame ? Int(cs2, "skill_level") : null, hasGame ? Int(cs2, "faceit_elo") : null,
             lifetime.ValueKind == JsonValueKind.Object && Number(lifetime, "Matches") is { } total ? (int)total : 0,

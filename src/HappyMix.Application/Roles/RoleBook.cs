@@ -1,18 +1,20 @@
 using System.Text.RegularExpressions;
+using HappyMix.Application.Abstractions.Barotrauma;
 using HappyMix.Application.Abstractions.Coins;
 using HappyMix.Application.Abstractions.Guilds;
 using HappyMix.Application.Abstractions.News;
 using HappyMix.Application.Abstractions.Roles;
+using HappyMix.Application.Barotrauma;
 
 namespace HappyMix.Application.Roles;
 
 /// <summary>What a role is for, as far as HappyMix can tell.</summary>
-public enum RoleKind { Everyone, App, Booster, Group, News, Personal, Separator, Staff, Shop, Alerts, Access, Common, Display }
+public enum RoleKind { Everyone, App, Booster, Group, News, Job, Personal, Separator, Staff, Shop, Alerts, Access, Common, Display }
 
 /// <summary>A part of HappyMix that needs the role, so it can't be deleted here.</summary>
-public enum RoleUseKind { Group, News, Shop, Organizers, MatchPing }
+public enum RoleUseKind { Group, News, Shop, Organizers, MatchPing, Job }
 
-/// <param name="Name">The group or the game; null for the others.</param>
+/// <param name="Name">The group, the game or the job in Barotrauma; null for the others.</param>
 public sealed record RoleUse(RoleUseKind Kind, string? Name);
 
 /// <summary>A role as profiles show it.</summary>
@@ -64,7 +66,7 @@ public sealed partial class RoleBook
     public bool Label(GuildRole role) => Kind(role) is RoleKind.Shop || Kind(role) is RoleKind.Display or RoleKind.Booster && Extra(role) == 0;
 
     /// <summary>Only labels are dressed up, so that they stand out from roles that mean something.</summary>
-    public string? Look(GuildRole role) => !Label(role) ? null : Notes.Looks.GetValueOrDefault(role.Id) is { } chosen ? chosen == RoleLooks.None ? null : chosen
+    public string? Look(GuildRole role) => Uses[role.Id].FirstOrDefault(use => use.Kind == RoleUseKind.Job) is { } job ? RoleLooks.Job + job.Name : !Label(role) ? null : Notes.Looks.GetValueOrDefault(role.Id) is { } chosen ? chosen == RoleLooks.None ? null : chosen
         : Kind(role) == RoleKind.Display ? RoleLooks.Label : RoleLooks.Paid;
 
     /// <summary>The rights of the set the role follows; null when it follows none, or the set is gone.</summary>
@@ -108,6 +110,8 @@ public sealed partial class RoleBook
         // One left over from news that nobody posts any more is still a news role.
         if (uses.Contains(RoleUseKind.News) || role.Name.StartsWith(NewsPrefix, StringComparison.Ordinal))
             return RoleKind.News;
+        if (uses.Contains(RoleUseKind.Job))
+            return RoleKind.Job;
         if (Made.Contains(role))
             return RoleKind.Personal;
         if (IsSeparator(role.Name))
@@ -127,10 +131,10 @@ public sealed partial class RoleBook
     public const string NewsPrefix = "News · ";
 
     /// <summary>Whether the shop may offer it: roles that come with a group or news, or only call or divide people, decorate nobody.</summary>
-    public static bool Sells(RoleKind kind) => kind is not (RoleKind.Group or RoleKind.News or RoleKind.Alerts or RoleKind.Separator or RoleKind.Personal);
+    public static bool Sells(RoleKind kind) => kind is not (RoleKind.Group or RoleKind.News or RoleKind.Job or RoleKind.Alerts or RoleKind.Separator or RoleKind.Personal);
 
     /// <summary>Whether profiles show it when nobody decided otherwise.</summary>
-    public static bool Tells(RoleKind kind) => kind is RoleKind.Booster or RoleKind.Staff or RoleKind.Shop or RoleKind.Display;
+    public static bool Tells(RoleKind kind) => kind is RoleKind.Booster or RoleKind.Staff or RoleKind.Shop or RoleKind.Job or RoleKind.Display;
 
     public bool Shown(GuildRole role) => role.Id != Census.GuildId && (Notes.Shown.TryGetValue(role.Id, out bool chosen) ? chosen
         : Original(role.Id) is { } original ? Shown(original) : Tells(Kind(role)));
@@ -169,8 +173,8 @@ public sealed partial class RoleBook
         return adminId != Census.OwnerId && role.Id != Census.GuildId && role.Position >= (Top(adminId)?.Position ?? 0) ? RoleBlock.AboveYou : null;
     }
 
-    /// <summary>Giving and taking also leaves alone roles that follow something else: a group's members have the group's role.</summary>
-    public bool CanGive(GuildRole role, ulong adminId) => role.Id != Census.GuildId && Block(role, adminId) is null && Kind(role) != RoleKind.Group;
+    /// <summary>Giving and taking also leaves alone roles that follow something else: a group's members have the group's role, players of a job the job's.</summary>
+    public bool CanGive(GuildRole role, ulong adminId) => role.Id != Census.GuildId && Block(role, adminId) is null && Kind(role) is not (RoleKind.Group or RoleKind.Job);
 
     internal static string NameKey(string name) => string.Concat(name.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant)) is { Length: > 0 } key ? key : name.Trim();
 
@@ -190,7 +194,8 @@ public sealed partial class RoleBook
 }
 
 /// <summary>Puts a server's <see cref="RoleBook"/> together.</summary>
-internal sealed class RoleBooks(IServerRoles discord, IRoleStore store, IGuildGroupStore groups, IGameNewsStore news, ICoinStore coins, IGuildSettingsStore settings)
+internal sealed class RoleBooks(IServerRoles discord, IRoleStore store, IGuildGroupStore groups, IGameNewsStore news, ICoinStore coins, IGuildSettingsStore settings,
+    ICrewStore crew)
 {
     public async Task<RoleBook?> OpenAsync(ulong guildId, bool fresh, CancellationToken cancellationToken)
     {
@@ -206,6 +211,7 @@ internal sealed class RoleBooks(IServerRoles discord, IRoleStore store, IGuildGr
         uses.AddRange((await coins.ShopAsync(guildId, cancellationToken)).Select(item => (item.RoleId, new RoleUse(RoleUseKind.Shop, null))));
         uses.AddRange((esports?.OrganizerRoleIds ?? []).Select(id => (id, new RoleUse(RoleUseKind.Organizers, null))));
         uses.AddRange(new[] { esports?.CounterStrikePingRoleId, esports?.Dota2PingRoleId }.OfType<ulong>().Distinct().Select(id => (id, new RoleUse(RoleUseKind.MatchPing, null))));
+        uses.AddRange((await crew.RolesAsync(guildId, cancellationToken)).Select(role => (role.RoleId, new RoleUse(RoleUseKind.Job, CrewRules.Key(role.Job)))));
         var rentals = (await coins.RentalsAsync(guildId, true, cancellationToken)).Select(rental => (rental.UserId, rental.RoleId));
         return new RoleBook(census, await store.GetAsync(guildId, cancellationToken), uses.ToLookup(item => item.Role, item => item.Use), rentals);
     }

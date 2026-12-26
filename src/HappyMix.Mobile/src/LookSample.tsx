@@ -30,7 +30,7 @@ export function Sample({ look: { id, kind } }: { look: Pick<LookTile, 'id' | 'ki
         ) : kind === 'badge' ? (
           <BadgeIcon look={id} size={36} />
         ) : kind === 'effect' ? (
-          <Effect look={id} />
+          <Effect look={id} bright />
         ) : (
           <PersonName id={session.userId} size="heading" />
         )}

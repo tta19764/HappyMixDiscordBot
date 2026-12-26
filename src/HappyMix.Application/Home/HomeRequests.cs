@@ -18,6 +18,7 @@ using HappyMix.Application.Esports;
 using HappyMix.Application.Events;
 using HappyMix.Application.Guilds;
 using HappyMix.Application.Inventory;
+using HappyMix.Application.Live;
 using HappyMix.Application.Stats;
 using HappyMix.Domain.Abstractions;
 using HappyMix.Domain.Esports;
@@ -35,7 +36,8 @@ public sealed record HomeMatch(long Id, string Game, string League, IReadOnlyLis
     string? MapName, HomeBet? Bet);
 
 /// <summary>An episode that came out lately of something one of the member's groups watches.</summary>
-public sealed record HomeEpisode(Guid GroupId, string GroupName, string Title, int Season, int Episode, DateTimeOffset AirsAt, int AtSeason, int AtEpisode);
+public sealed record HomeEpisode(Guid GroupId, string GroupName, string Title, int Season, int Episode, DateTimeOffset AirsAt, int AtSeason, int AtEpisode,
+    string? ImageUrl);
 
 /// <summary>A weekly title given last week. <see cref="Value"/> is as stored: seconds, messages, or "winrate/matches".</summary>
 public sealed record HomeTitle(LeaderboardKind Kind, ulong UserId, string Value, DateOnly WeekStart);
@@ -71,7 +73,7 @@ public sealed record HomeWeekBoard(LeaderboardKind Kind, IReadOnlyList<HomeRank>
 /// <summary>The top three of each leaderboard this week, with the member's own place when they are lower.</summary>
 public sealed record GetHomeWeekQuery(ulong GuildId, ulong UserId, string DefaultTimeZone) : IQuery<IReadOnlyList<HomeWeekBoard>>;
 
-public sealed record HomeVoicePerson(ulong UserId, string? Game, DateTimeOffset? GameSince, DateTimeOffset? JoinedAt);
+public sealed record HomeVoicePerson(ulong UserId, string? Game, DateTimeOffset? GameSince, DateTimeOffset? JoinedAt, string? GameImageUrl);
 
 public sealed record HomeVoiceRoom(ulong Id, string Name, IReadOnlyList<HomeVoicePerson> People);
 
@@ -114,7 +116,7 @@ public sealed record GetHomeClipsQuery(ulong GuildId, ulong UserId) : IQuery<IRe
 /// <summary>Each block of the Home page is its own query, so a slow source holds up only its block.</summary>
 internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IClock clock, IEventStore events, IGuildGroupStore groupStore,
     IAccountLinkStore accountLinks, IGuildSettingsStore settings, IGroupImageStore images, IWatchStore watch, IMediaCatalog catalog,
-    ILeaderboardStore titles, IBirthdayStore birthdays, ICoinStore coins, IPlayTimelineStore playing, IActivityStore activity, IClipStore clips) :
+    ILeaderboardStore titles, IBirthdayStore birthdays, ICoinStore coins, IPlayTimelineStore playing, IActivityStore activity, IClipStore clips, GameArtwork artwork) :
     IQueryHandler<GetHomeHappeningQuery, HomeHappening>, IQueryHandler<GetHomeNextQuery, HomeNext>,
     IQueryHandler<GetHomeGroupsQuery, IReadOnlyList<HomeGroupCard>>, IQueryHandler<GetHomeWeekQuery, IReadOnlyList<HomeWeekBoard>>,
     IQueryHandler<GetHomeVoiceQuery, IReadOnlyList<HomeVoiceRoom>>, IQueryHandler<GetHomeFreeQuery, HomeFree>,
@@ -217,8 +219,10 @@ internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IC
             return Array.Empty<HomeVoiceRoom>();
         var now = (await playing.ListNowAsync(rooms.SelectMany(room => room.Members).ToArray())).ToDictionary(item => item.UserId);
         var joined = await activity.LastVoiceAsync(query.GuildId, cancellationToken);
+        var pictures = await artwork.PicturesAsync(now.Values.Select(item => item.Game), cancellationToken);
         return rooms.Select(room => new HomeVoiceRoom(room.Id, room.Name, room.Members.Select(id => new HomeVoicePerson(id, now.GetValueOrDefault(id)?.Game,
-            now.GetValueOrDefault(id)?.Started, joined.GetValueOrDefault(id)?.Joined)).ToArray())).ToArray();
+            now.GetValueOrDefault(id)?.Started, joined.GetValueOrDefault(id)?.Joined,
+            now.GetValueOrDefault(id) is { } play ? pictures.GetValueOrDefault(GameArtwork.Key(play.Game)) : null)).ToArray())).ToArray();
     }
 
     public async Task<Result<HomeFree>> Handle(GetHomeFreeQuery query, CancellationToken cancellationToken)
@@ -336,7 +340,7 @@ internal sealed class HomeHandlers(ISender sender, IDashboardDiscord discord, IC
                 var latest = (await catalog.EpisodesAsync(new MediaRef(source, id), now - EpisodeAge, now, patience.Token))
                     .Where(episode => episode.AirsAt <= now && (item.Kind == "anime" || episode.Season > item.Season
                         || (episode.Season == item.Season && episode.Number >= item.Episode))).MaxBy(episode => episode.AirsAt);
-                return latest is null ? null : new HomeEpisode(group.Id, group.Name, item.Title, latest.Season, latest.Number, latest.AirsAt, item.Season, item.Episode);
+                return latest is null ? null : new HomeEpisode(group.Id, group.Name, item.Title, latest.Season, latest.Number, latest.AirsAt, item.Season, item.Episode, item.ImageUrl);
             }
             catch (Exception error) when (error is HttpRequestException || (error is OperationCanceledException && !cancellationToken.IsCancellationRequested))
             {

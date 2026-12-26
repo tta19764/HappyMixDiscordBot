@@ -14,6 +14,7 @@ import { byDay, record, share, wouldPay } from '@/esports/series';
 import { useChange } from '../../src/changes';
 import { Stages } from '../../src/esports/Stages';
 import { noon } from '../../src/format';
+import { brandIcon, gameIcon } from '../../src/logos';
 import { Choice } from '../../src/pickers';
 import { useServer, useText } from '../../src/server';
 import {
@@ -60,8 +61,8 @@ export default function Esports() {
           setTeam(undefined);
         }}
         options={[
-          { value: 'cs2', label: 'CS2' },
-          { value: 'dota-2', label: 'Dota 2' },
+          { value: 'cs2', label: 'CS2', icon: gameIcon('cs2', { size: 18 }) },
+          { value: 'dota-2', label: 'Dota 2', icon: gameIcon('dota-2', { size: 18 }) },
         ]}
       />
       <Segments
@@ -220,6 +221,9 @@ function SeriesCard({
   return (
     <Card style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', gap: 10 }}>
+        {series.leagueImageUrl && (
+          <Picture id={series.league} name={series.league} url={series.leagueImageUrl} size={30} square />
+        )}
         <View style={{ flex: 1 }}>
           <Txt size="small" bold>
             {[series.league, series.season].filter(Boolean).join(' ')}
@@ -293,7 +297,11 @@ function SeriesCard({
       {(stream || (bets?.open && onBet)) && (
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {stream && (
-            <Button icon="monitor" style={{ flex: 1 }} onPress={() => void openBrowserAsync(stream)}>
+            <Button
+              icon={brandIcon(stream, { size: 18 }) ?? 'monitor'}
+              style={{ flex: 1 }}
+              onPress={() => void openBrowserAsync(stream)}
+            >
               {t('Es_Watch')}
             </Button>
           )}

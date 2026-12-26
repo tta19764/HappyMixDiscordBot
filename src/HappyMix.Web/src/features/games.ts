@@ -75,4 +75,28 @@ export const featureGames: FeatureGame[] = [
       { key: 'maps', label: 'Ph_Maps', icon: 'map' },
     ],
   },
+  {
+    key: 'battlegrounds',
+    name: 'Hearthstone Battlegrounds',
+    lead: 'Gf_BgLead',
+    appId: null,
+    picture:
+      'https://d2q63o9r0h0ohi.cloudfront.net/images/battlegrounds/OG_cards_battlegrounds-091717886c02000d9eaa3b7980b674d1c48891072b3527e5359f920d60bb9edd346b0176800065deb08f63a4ab6e60234bc4061c2f6c606762ba54c6bb69ac68.jpg',
+    tabs: [
+      { label: 'Hs_Cards', icon: 'search' },
+      { key: 'patches', label: 'Hs_Patches', icon: 'news' },
+    ],
+  },
+  {
+    key: 'barotrauma',
+    name: 'Barotrauma',
+    lead: 'Baro_Lead',
+    appId: '602960',
+    picture: null,
+    tabs: [
+      { label: 'Baro_Crew', icon: 'groups' },
+      { key: 'mods', label: 'Baro_Mods', icon: 'crate' },
+      { key: 'wiki', label: 'Baro_Wiki', icon: 'search' },
+    ],
+  },
 ];

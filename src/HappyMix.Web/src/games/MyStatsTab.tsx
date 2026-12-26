@@ -9,6 +9,7 @@ import {
 } from '@/api/generated';
 import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
+import { GameName } from '@/components/Logos';
 import { Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { MatchRow } from '@/groups/MatchRow';
 import { Block, Confirm, Toggle } from '@/groups/parts';
@@ -76,7 +77,10 @@ function Own({ stats }: { stats: MyStatsPages }) {
             setGame(next);
             setShown(8);
           }}
-          options={stats.games.map((item) => ({ value: item.game, label: gameNames[item.game] }))}
+          options={stats.games.map((item) => ({
+            value: item.game,
+            label: <GameName game={item.game} name={gameNames[item.game]} />,
+          }))}
         />
         <span className="ml-auto flex items-center gap-3 text-small text-text-subtle">
           {updated && t('Mg_Updated', format.ago(updated))}

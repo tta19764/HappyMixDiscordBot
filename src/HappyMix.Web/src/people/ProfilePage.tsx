@@ -2,34 +2,32 @@ import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Tabs } from '@/admin/parts';
-import type { HomeYours, MemberCard, MemberProfilePage, MyProfile, ProfileRanking } from '@/api/generated';
+import type { MemberCard, MemberProfilePage, MyProfile } from '@/api/generated';
 import { removeMemberPicture, saveMyStatsSharing } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
 import { Avatar } from '@/components/Avatar';
 import { RiotNotice } from '@/components/GameRank';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { BrandIcon } from '@/components/Logos';
 import { Badge, Button, Card, LinkButton } from '@/components/ui';
 import { Block, Confirm, Toggle } from '@/groups/parts';
 import { GroupTile, groupHref } from '@/groups/tile';
 import { YoursStrip } from '@/home/YoursStrip';
-import { cn } from '@/lib/cn';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
-import { Dressed } from '@/looks/Dressed';
-import { PersonName } from '@/looks/PersonName';
 import { Loaded, useChange } from '@/plan/parts';
-import { boardIcons } from '@/server/boards';
-import { useScore } from '@/server/ranking';
 import { useServer } from '@/shell/ServerContext';
-import { Backdrop, overPicture } from './Backdrop';
 import { BirthdayBlock } from './Birthday';
-import { Badges, NowLines } from './CardView';
+import { NowLines } from './CardView';
 import { has, parts } from './card';
 import { MyAccounts } from './MyAccounts';
 import { MyActivity } from './MyActivity';
 import { MyWatchlist } from './MyWatchlist';
 import { editMyCard } from './PersonCard';
+import { Places, ranksOf } from './Places';
+import { ProfileHead } from './ProfileHead';
+import { ShareSheet } from './ShareSheet';
 
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Prof_About'],
@@ -101,53 +99,46 @@ function Person({
 
 function Head({ card }: { card: MemberCard }) {
   const t = useText();
-  const { server, person, format } = useServer();
-  const { name, avatarUrl } = person(card.userId);
+  const { server, format } = useServer();
+  const [sharing, setSharing] = useState(false);
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
     <Card className="page-in mb-5 overflow-hidden">
-      <Dressed id={card.userId}>
-        <Backdrop card={card} plain="h-20 md:h-28" tall="aspect-3/1 max-h-64 w-full" />
-        <div style={overPicture(card)} className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-4 md:px-6 md:pb-5">
-          <Avatar
-            id={card.userId}
-            name={name}
-            url={avatarUrl}
-            className="relative -mt-10 size-20 text-display ring-4 ring-surface md:-mt-12 md:size-28"
-          />
-          <div className="min-w-0 flex-1 basis-60 pt-3">
-            <h1 className="text-[1.375rem]/8 font-semibold wrap-anywhere md:text-[1.75rem]/9">
-              <PersonName id={card.userId} wrap />
-            </h1>
-            {card.about && <p className="text-text-muted wrap-anywhere">{card.about}</p>}
-            <Badges card={card} roles={12} className="mt-2" />
-            {hidden.length > 0 && (
-              <p className="mt-2 text-small text-text-subtle">
-                {t('Prof_Hidden', format.list(hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase())))}
-              </p>
-            )}
-          </div>
-          <div className="flex gap-2 max-md:w-full">
-            {card.mine && (
-              <Button onClick={editMyCard} className="max-md:flex-1">
-                <Icon name="pencil" />
-                {t('Prof_Edit')}
-              </Button>
-            )}
-            {server.administrator && !card.mine && (card.pictureAt || card.banner) && <RemovePicture card={card} />}
-            {server.administrator && (
-              <LinkButton
-                href={`/app/servers/${server.id}/settings/members/${card.userId}`}
-                aria-label={t('Mem_Everything')}
-                title={t('Mem_Everything')}
-                className="px-3"
-              >
-                <Icon name="admin" />
-              </LinkButton>
-            )}
-          </div>
-        </div>
-      </Dressed>
+      <ProfileHead
+        card={card}
+        notes={
+          hidden.length > 0 && (
+            <p className="mt-2 text-small text-text-subtle">
+              {t('Prof_Hidden', format.list(hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase())))}
+            </p>
+          )
+        }
+      >
+        {card.mine && (
+          <Button onClick={editMyCard} className="max-md:flex-1">
+            <Icon name="pencil" />
+            {t('Prof_Edit')}
+          </Button>
+        )}
+        {card.mine && (
+          <Button onClick={() => setSharing(true)}>
+            <Icon name="share" />
+            {t('Share_Button')}
+          </Button>
+        )}
+        {server.administrator && !card.mine && (card.pictureAt || card.banner) && <RemovePicture card={card} />}
+        {server.administrator && (
+          <LinkButton
+            href={`/app/servers/${server.id}/settings/members/${card.userId}`}
+            aria-label={t('Mem_Everything')}
+            title={t('Mem_Everything')}
+            className="px-3"
+          >
+            <Icon name="admin" />
+          </LinkButton>
+        )}
+      </ProfileHead>
+      {sharing && <ShareSheet card={card} close={() => setSharing(false)} />}
     </Card>
   );
 }
@@ -187,18 +178,6 @@ function RemovePicture({ card }: { card: MemberCard }) {
   );
 }
 
-/** The numbers that others may see: ranks only. */
-const ranksOf = ({ dota, cs2, lol }: MemberCard): HomeYours => ({
-  coins: null,
-  coinsToday: 0,
-  items: null,
-  itemsChange: null,
-  currency: 'USD',
-  dota,
-  cs2,
-  lol,
-});
-
 function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage }) {
   const t = useText();
   const { server, queries } = useServer();
@@ -232,7 +211,11 @@ function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage
           </ul>
         </Block>
       )}
-      <Places rankings={profile.rankings} />
+      <Places rankings={profile.rankings}>
+        <Row href={`/app/servers/${server.id}/leaderboard`} icon="leaderboard">
+          {t('Prof_WholeBoard')}
+        </Row>
+      </Places>
     </>
   );
   const ranked = numbers && (['coins', 'items', 'dota', 'cs2', 'lol'] as const).some((item) => numbers[item] !== null);
@@ -261,60 +244,6 @@ function About({ card, profile }: { card: MemberCard; profile: MemberProfilePage
       )}
       {numbers?.lol?.tier && <RiotNotice />}
     </div>
-  );
-}
-
-/** Places on the server's leaderboard, this week and for all time. */
-function Places({ rankings }: { rankings: ProfileRanking[] }) {
-  const t = useText();
-  const { server } = useServer();
-  const score = useScore();
-  if (rankings.length === 0) return null;
-  return (
-    <Block title={t('Lb_Title')}>
-      <table className="-mt-2 mb-3 w-full text-small">
-        <thead>
-          <tr className="text-text-subtle">
-            <td />
-            <th scope="col" className="py-1.5 text-left font-normal">
-              {t('Prof_Week')}
-            </th>
-            <th scope="col" className="py-1.5 text-left font-normal">
-              {t('Act_Period_all')}
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border border-t border-border">
-          {rankings.map(({ kind, week, allTime }) => (
-            <tr key={kind}>
-              <th scope="row" className="py-2 pr-2 text-left font-medium">
-                <span className="flex items-center gap-2">
-                  <Icon name={boardIcons[kind]} className="size-4.5 shrink-0 text-text-subtle" />
-                  {t(`Prof_Board_${kind}`)}
-                </span>
-              </th>
-              {[week, allTime].map((place, index) => (
-                <td key={index === 0 ? 'week' : 'all'} className="py-2 pr-1 align-top tabular-nums">
-                  {place ? (
-                    <>
-                      <b className={cn('font-semibold', place.place === 1 && 'text-warn')}>#{place.place}</b>
-                      <span className="block text-caption text-text-subtle">
-                        {score(kind, place.score, place.matches)}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-text-subtle">–</span>
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <Row href={`/app/servers/${server.id}/leaderboard`} icon="leaderboard">
-        {t('Prof_WholeBoard')}
-      </Row>
-    </Block>
   );
 }
 
@@ -358,7 +287,8 @@ function Games({ mine }: { mine: MyProfile }) {
                 >
                   {account.name}
                 </a>
-                <span className="block text-small text-text-subtle">
+                <span className="flex items-center gap-1.5 text-small text-text-subtle">
+                  <BrandIcon of="steam" className="size-4" />
                   {['Steam', account.label, account.isMain && t('Rec_Main').toLocaleLowerCase()]
                     .filter(Boolean)
                     .join(' · ')}

@@ -35,7 +35,7 @@ public sealed record SeriesBets(bool Open, IReadOnlyList<TeamStake> Teams, long?
 /// <param name="Bets">Null when nobody bet and nobody can, or when the server has no coins.</param>
 public sealed record EsportsSeries(long Id, SeriesState State, string League, string? Season, string Tournament, string? Stage, string? Tier,
     DateTimeOffset? Start, DateTimeOffset? End, int? BestOf, IReadOnlyList<SeriesTeam> Teams, long? WinnerId, IReadOnlyList<SeriesMap> Maps,
-    IReadOnlyList<string> Streams, SeriesBets? Bets);
+    IReadOnlyList<string> Streams, SeriesBets? Bets, string? LeagueImageUrl);
 
 /// <param name="Balance">One's coins; null when the server has none.</param>
 /// <param name="Failed">The schedule couldn't be read.</param>
@@ -193,7 +193,7 @@ public sealed class EsportsController(ISender sender, ICoinStore coins, IEsports
                 match.WinnerId, match.Games.Where(map => map.HasResult || Running(map)).OrderBy(map => map.Position).Select(map => new SeriesMap(map.Position, map.Map, !map.HasResult,
                     map.HasResult ? map.WinnerId : null,
                     map.Rounds.Count == 0 ? [] : match.Opponents.Select(team => map.Rounds.FirstOrDefault(round => round.TeamId == team.Id)?.Score ?? 0).ToArray(), map.LengthSeconds)).ToArray(),
-                (match.StreamUrls ?? []).Where(url => Uri.TryCreate(url, UriKind.Absolute, out var address) && address.Scheme == Uri.UriSchemeHttps).ToArray(), BetsOn(match));
+                (match.StreamUrls ?? []).Where(url => Uri.TryCreate(url, UriKind.Absolute, out var address) && address.Scheme == Uri.UriSchemeHttps).ToArray(), BetsOn(match), match.LeagueImageUrl);
         }
 
         private static bool Running(EsportsGame map) => string.Equals(map.Status, "running", StringComparison.OrdinalIgnoreCase);

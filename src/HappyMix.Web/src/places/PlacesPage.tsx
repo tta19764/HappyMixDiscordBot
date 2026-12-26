@@ -14,7 +14,17 @@ import { EditPlace, EditVisit } from './EditPlace';
 import { PlaceMap } from './PlaceMap';
 import { PlaceSheet } from './PlaceSheet';
 import { Price, Stars } from './parts';
-import { everyPlace, groupText, kindText, type PlaceChoice, placesFor, priceSigns, prices, usedGroups } from './rules';
+import {
+  everyPlace,
+  groupText,
+  kindIcon,
+  kindText,
+  type PlaceChoice,
+  placesFor,
+  priceSigns,
+  prices,
+  usedGroups,
+} from './rules';
 
 /** Where the members have been, on a map, with their reviews. */
 export function PlacesPage({ open }: { open?: string }) {
@@ -155,6 +165,7 @@ function Places({ places, open, show }: { places: PlaceCard[]; open?: string; sh
                   >
                     <span className="block font-medium wrap-anywhere">{place.name}</span>
                     <span className="mt-0.5 block text-small text-text-muted">
+                      <Icon name={kindIcon(place.kind)} className="mr-1.5 inline size-4.5 align-text-bottom" />
                       {t(kindText(place.kind))}
                       {place.price && (
                         <>

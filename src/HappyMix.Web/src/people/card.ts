@@ -1,6 +1,7 @@
 import type { MemberCard, MemberCardChoices, MemberCardPlace } from '@/api/generated';
 import { colorOf } from '@/components/colorOf';
 import type { IconName } from '@/components/icons';
+import type { Laid } from './layout';
 
 export interface Background {
   src: string;
@@ -8,10 +9,7 @@ export interface Background {
 }
 
 /** What a background is made of; the list of members has it too. */
-export type Backed = Pick<
-  MemberCard,
-  'userId' | 'color' | 'color2' | 'full' | 'place' | 'pictureAt' | 'banner' | 'scene'
->;
+export type Backed = Pick<MemberCard, 'userId' | 'color' | 'color2' | 'pictureAt' | 'banner' | 'scene'> & Laid;
 
 export const parts = ['free', 'game', 'voice', 'stats', 'roles', 'titles', 'groups'] as const;
 export type CardPart = (typeof parts)[number];
@@ -47,6 +45,8 @@ export const plain: MemberCardChoices = {
   discordBanner: false,
   place: null,
   scene: null,
+  layout: null,
+  wide: null,
 };
 
 export const maxAbout = 120;
@@ -84,6 +84,7 @@ export const has = (card: MemberCard, part: CardPart) => {
 /** The card as others see it with these choices. The server leaves the hidden parts in one's own card only. */
 export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard {
   const { hidden, about, color, color2 = null, full = false, discordBanner, place = null, scene = null } = choices;
+  const { layout = null, wide = null } = choices;
   const off = (part: CardPart) => hidden.includes(part);
   return {
     ...card,
@@ -92,6 +93,8 @@ export function asSeen(card: MemberCard, choices: MemberCardChoices): MemberCard
     color2,
     full,
     place,
+    layout,
+    wide,
     scene,
     banner: discordBanner ? (card.rules?.discordBanner ?? null) : null,
     free: off('free') ? null : card.free,

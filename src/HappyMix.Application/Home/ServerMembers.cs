@@ -23,7 +23,7 @@ public sealed record FavoriteGame(string Name, string? ImageUrl, long Seconds);
 /// <param name="Color">The background of their mini profile, like everything after it.</param>
 public sealed record ServerMember(ulong UserId, bool Administrator, MemberTier Tier, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles, MemberCardGame? Game, MemberCardVoice? Voice,
     PresenceState Presence, FavoriteGame? Favorite, long VoiceSeconds, int Messages, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol,
-    string? Color, string? Color2, bool Full, MemberCardPlace? Place, DateTimeOffset? PictureAt, string? Banner, string? Scene);
+    string? Color, string? Color2, bool Full, MemberCardPlace? Place, MemberCardLayout? Layout, DateTimeOffset? PictureAt, string? Banner, string? Scene);
 
 /// <summary>Everyone on the server: regulars first when the server wants that, then who is online, then by name.</summary>
 /// <param name="ReadsPresence">Without it HappyMix can't tell who is online.</param>
@@ -64,14 +64,14 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
         var silent = await playing.ListNotSharingAsync();
         var favorites = (await played.GameTimeAsync(ids.Where(id => !silent.Contains(id)).ToArray(), null, cancellationToken))
             .Where(time => time.TopGame is not null).ToDictionary(time => time.UserId);
-        var pictures = await artwork.PicturesAsync(favorites.Values.Select(time => time.TopGame!), cancellationToken);
+        var pictures = await artwork.PicturesAsync(games.Values.Select(game => game.Game).Concat(favorites.Values.Select(time => time.TopGame!)), cancellationToken);
         var ranks = new Dictionary<ulong, (HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol)>();
         foreach (ulong id in await stats.ListSharingAsync(ids))
             ranks[id] = HomeHandlers.Stats((await sender.Send(new GetMyStatsQuery(id), cancellationToken)).Value);
         var members = people.OrderBy(person => presences.Of(person.Id).State == PresenceState.Offline ? 1 : 0).ThenBy(person => person.Name, StringComparer.CurrentCultureIgnoreCase)
             .Select(person => new ServerMember(person.Id, presences.Of(person.Id).Administrator, membership.Tier(person.Id),
                 Card(person.Id).Hidden.Contains("roles") ? [] : badges.GetValueOrDefault(person.Id) ?? [], MemberCards.Titles(board, titles[person.Id], person.Id, clock.UtcNow),
-                games.GetValueOrDefault(person.Id) is { } game ? new MemberCardGame(game.Game, game.Started) : null,
+                games.GetValueOrDefault(person.Id) is { } game ? new MemberCardGame(game.Game, game.Started, pictures.GetValueOrDefault(GameArtwork.Key(game.Game))) : null,
                 rooms.TryGetValue(person.Id, out string? room) ? new MemberCardVoice(room, null)
                     : last.GetValueOrDefault(person.Id)?.When is { } when ? new MemberCardVoice(null, when) : null,
                 presences.Of(person.Id).State,
@@ -79,7 +79,7 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
                     ? new FavoriteGame(top.TopGame!, pictures.GetValueOrDefault(GameArtwork.Key(top.TopGame!)), top.TopSeconds) : null,
                 recent.GetValueOrDefault(person.Id)?.VoiceSeconds ?? 0, recent.GetValueOrDefault(person.Id)?.Messages ?? 0,
                 ranks.GetValueOrDefault(person.Id).Dota, ranks.GetValueOrDefault(person.Id).Cs2, ranks.GetValueOrDefault(person.Id).Lol,
-                Card(person.Id).Color, Card(person.Id).Color2, Card(person.Id).Full, Card(person.Id).Place, stamps.TryGetValue(person.Id, out var changed) ? changed : null,
+                Card(person.Id).Color, Card(person.Id).Color2, Card(person.Id).Full, Card(person.Id).Place, Card(person.Id).Layout, stamps.TryGetValue(person.Id, out var changed) ? changed : null,
                 banners.GetValueOrDefault(person.Id), Card(person.Id).Scene is { } scene && scenes.Contains(scene) ? scene : null));
         return new ServerMembers(presences.Read, Days, membership.Order(members, member => member.UserId).ToArray());
     }

@@ -67,6 +67,9 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Roles.IRoleStore, SqliteRoleStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceStore, SqlitePlaceStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakStore, SqliteStreakStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.ICrewStore, SqliteCrewStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.IModStore, SqliteModStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Barotrauma.IWorkshop, HappyMix.Infrastructure.Steam.SteamWorkshop>();
         services.AddSingleton<HappyMix.Application.Abstractions.Places.IPlaceFinder, HappyMix.Infrastructure.Places.PlaceFinder>();
         services.AddHttpClient(HappyMix.Infrastructure.Places.PlaceFinder.HttpClientName, client =>
         {
@@ -93,6 +96,7 @@ public static class DependencyInjection
         services.AddSingleton<HappyMix.Application.Abstractions.Profiles.IBirthdayStore, SqliteBirthdayStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Groups.IGroupImageStore, SqliteGroupImageStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.ICardPictureStore, SqliteCardPictureStore>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IProfileShareStore, SqliteProfileShareStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Dashboard.IServerBackgroundStore, SqliteServerBackgroundStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IClipStore, SqliteClipStore>();
         services.AddSingleton<HappyMix.Application.Abstractions.Clips.IOutplayedMedia, HappyMix.Infrastructure.Clips.OutplayedMediaReader>();
@@ -126,6 +130,13 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("STRATZ_API");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Stats.IGameFeatureStore, SqliteGameFeatureStore>();
+        services.AddHttpClient(HappyMix.Infrastructure.Hearthstone.HearthstoneJson.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromMinutes(2);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("discord-bot/1.0");
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All });
+        services.AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsSource, HappyMix.Infrastructure.Hearthstone.HearthstoneJson>();
+        services.AddSingleton<HappyMix.Application.Hearthstone.IBattlegroundsPictures, HappyMix.Infrastructure.Hearthstone.BattlegroundsPictures>();
         services.AddSingleton<HappyMix.Application.Abstractions.Players.IRiotAccountStore, SqliteRiotAccountStore>();
         services.AddHttpClient(HappyMix.Infrastructure.Stats.RiotDirectory.HttpClientName, client =>
         {
@@ -163,6 +174,7 @@ public static class DependencyInjection
             client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog, HappyMix.Infrastructure.Media.MediaCatalog>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, HappyMix.Infrastructure.Media.AniListSeasons>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventStore, SqliteEventStore>();
         services.AddSingleton<IMatchAnnouncementStateFactory, SqliteMatchAnnouncementStateFactory>();
         services.AddOptions<StorageOptions>()

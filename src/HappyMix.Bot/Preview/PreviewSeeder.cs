@@ -1,3 +1,4 @@
+using HappyMix.Application.Abstractions.Barotrauma;
 using HappyMix.Application.Abstractions;
 using HappyMix.Application.Abstractions.Activity;
 using HappyMix.Application.Abstractions.Coins;
@@ -30,6 +31,7 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
         var people = PreviewWorld.People.Select(person => person.Id).ToArray();
         ulong P(int index) => people[index];
         var now = services.GetRequiredService<IClock>().UtcNow;
+        await services.GetRequiredService<HappyMix.Application.Hearthstone.BattlegroundsBook>().RefreshAsync(stoppingToken);
         var random = new Random(7);
         // Each part fills in only when it's missing, so a preview stopped halfway through finishes on the next start.
         bool seeded = false;
@@ -143,6 +145,15 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                      {
                          (1, "plate-ember"), (2, "font-hand"), (2, "plate-gold"), (3, "font-mono"), (4, "font-serif"), (5, "plate-tide"), (6, "font-caps"), (8, "plate-aurora"),
                          (9, "plate-neon"), (9, "font-wide")
+                     })
+                await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
+
+        // And these still later.
+        if ((await looks.ListAsync(Guild, stoppingToken)).All(look => look.LookId != "frame-cat"))
+            foreach (var (person, look) in new[]
+                     {
+                         (7, "frame-cat"), (7, "effect-butterflies"), (7, "name-aurora"), (10, "frame-electric"), (10, "effect-thunder"), (10, "plate-galaxy"),
+                         (11, "frame-sakura"), (11, "effect-petals"), (11, "badge-cat")
                      })
                 await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
 
@@ -362,6 +373,36 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                 foreach (var visit in visits)
                     await places.SaveVisitAsync(new(Guid.NewGuid(), place.Id, P(visit.Who), day.AddDays(-visit.Days), visit.Stars, visit.Text, visit.With.Select(P).ToArray()), stoppingToken);
             }
+        }
+
+        // A crew for Barotrauma without anyone whose first job is to guard it.
+        var crew = services.GetRequiredService<HappyMix.Application.Abstractions.Barotrauma.ICrewStore>();
+        if ((await crew.MembersAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            foreach (var (who, jobs) in new (int, CrewJob[])[]
+                     {
+                         (0, [CrewJob.Captain, CrewJob.SecurityOfficer]), (1, [CrewJob.MedicalDoctor]), (3, [CrewJob.Engineer, CrewJob.Mechanic]),
+                         (4, [CrewJob.Mechanic]), (6, [CrewJob.Assistant, CrewJob.MedicalDoctor])
+                     })
+                await crew.SetJobsAsync(Guild, P(who), jobs, stoppingToken);
+        }
+
+        // The mods everyone should have: the server's and one group's.
+        var mods = services.GetRequiredService<IModStore>();
+        if ((await mods.CountsAsync(Guild, stoppingToken)).Count == 0)
+        {
+            Seeding();
+            var list = new ModListKey(Guild, null);
+            string[] modIds = PreviewWorkshop.Mods.Take(6).Select(mod => mod.Id).ToArray();
+            await mods.AddAsync(list, modIds.Select((id, index) => new ListedMod(id, P(index % 3), now.AddDays(-9 + index))).ToArray(), stoppingToken);
+            await mods.SetCollectionAsync(list, new WorkshopPack(PreviewWorkshop.Collection, modIds[..5], now), stoppingToken);
+            foreach (int who in new[] { 0, 1, 3, 4, 6 })
+                await mods.SetOwnedAsync(Guild, P(who), modIds.Where((_, index) => index < 6 - who).ToArray(), [], stoppingToken);
+            foreach (var (mod, who, yes) in new[] { (0, 0, true), (0, 1, true), (0, 3, true), (2, 1, true), (4, 0, true), (4, 3, false), (5, 6, false) })
+                await mods.VoteAsync(list, modIds[mod], P(who), yes, stoppingToken);
+            await mods.AddNoteAsync(list, new ModNote(Guid.NewGuid(), modIds[4], P(3), "Too hard for new people. Next campaign?", now.AddDays(-2)), stoppingToken);
+            await mods.AddNoteAsync(list, new ModNote(Guid.NewGuid(), modIds[4], P(0), "Let's try it on Friday and see.", now.AddDays(-1)), stoppingToken);
         }
 
         // Streaks of the first two people: one goes on, one has its reminders off.

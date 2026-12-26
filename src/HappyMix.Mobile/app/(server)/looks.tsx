@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { changeLook, type LookKind, type LooksPage, type LookTile, rentLook } from '@/api/generated';
+import { artists } from '@/looks/credits';
 import { kinds, lookText, nothing } from '@/looks/kinds';
 import { asSeen } from '@/people/card';
 import { useChange } from '../../src/changes';
@@ -114,6 +115,9 @@ function Wardrobe({
             </View>
           ),
       )}
+      <Txt size="small" tone="subtle">
+        {t('Looks_Credits', artists)}
+      </Txt>
     </>
   );
 }

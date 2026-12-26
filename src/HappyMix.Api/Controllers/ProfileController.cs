@@ -7,6 +7,7 @@ using HappyMix.Application.Abstractions.Profiles;
 using HappyMix.Application.Abstractions.Watch;
 using HappyMix.Application.Activity;
 using HappyMix.Application.Guilds;
+using HappyMix.Application.Home;
 using HappyMix.Application.Stats;
 using HappyMix.Application.Watch;
 using HappyMix.Domain.Abstractions;
@@ -34,12 +35,6 @@ public sealed record ProfileSteam(string Name, string? Label, string Url, string
 /// <param name="EpisodeNotices">How new episodes of that list are told.</param>
 public sealed record MyProfile(IReadOnlyList<int> BirthdayAlerts, Guid WatchlistId, PersonalEpisodeMode EpisodeNotices, IReadOnlyList<ProfileSteam> Steam,
     bool SharesStats, int WantedGames, int Games);
-
-/// <param name="Score">Seconds, messages or a winrate in percent.</param>
-/// <param name="Matches">How many matches are behind a winrate.</param>
-public sealed record ProfilePlace(int Place, double Score, int Matches);
-
-public sealed record ProfileRanking(LeaderboardKind Kind, ProfilePlace? Week, ProfilePlace? AllTime);
 
 /// <summary>What the profile page adds to the mini profile.</summary>
 /// <param name="Rankings">Places on the leaderboard; only the categories with one.</param>
@@ -80,7 +75,7 @@ public sealed class ProfileController(ISender sender, IDashboardDiscord discord,
             var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), LocalTimes.FindZone(zone) ?? TimeZoneInfo.Utc).DateTime);
             birthday = ProfileBirthday.Of(saved, today, mine);
         }
-        return new MemberProfilePage(memberId, birthday, await RankingsAsync(guildId, memberId, cancellationToken), mine ? await MineAsync(guildId, cancellationToken) : null);
+        return new MemberProfilePage(memberId, birthday, (await sender.Send(new GetProfileRankingsQuery(guildId, memberId, Host.DefaultTimeZone), cancellationToken)).Value, mine ? await MineAsync(guildId, cancellationToken) : null);
     }
 
     /// <summary>One's own time in voice and messages.</summary>
@@ -154,16 +149,6 @@ public sealed class ProfileController(ISender sender, IDashboardDiscord discord,
     {
         var saved = await sender.Send(new SetStatsSharingCommand(UserId, input.Shares, guildId), cancellationToken);
         return saved.IsSuccess ? NoContent() : Refused(saved.Error);
-    }
-
-    private async Task<ProfileRanking[]> RankingsAsync(ulong guildId, ulong memberId, CancellationToken cancellationToken)
-    {
-        var people = await discord.RankedPeopleAsync(guildId, cancellationToken);
-        var board = (await sender.Send(new GetLeaderboardQuery(guildId, people, Host.DefaultTimeZone), cancellationToken)).Value;
-        ProfilePlace? Place(IReadOnlyList<LeaderboardEntry> ranking) => ranking.Index().Where(entry => entry.Item.UserId == memberId)
-            .Select(entry => new ProfilePlace(entry.Index + 1, entry.Item.Score, entry.Item.Matches)).FirstOrDefault();
-        return board.Boards.Select(kind => new ProfileRanking(kind.Kind, Place(kind.Week), Place(kind.AllTime)))
-            .Where(ranking => ranking is not { Week: null, AllTime: null }).ToArray();
     }
 
     private async Task<MyProfile> MineAsync(ulong guildId, CancellationToken cancellationToken)

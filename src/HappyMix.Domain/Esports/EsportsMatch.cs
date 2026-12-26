@@ -48,6 +48,9 @@ public sealed record EsportsMatch(
     /// <summary>The number of maps or games the series is played to (best of N), when known.</summary>
     public int? BestOf { get; init; }
 
+    /// <summary>The league's logo, when the provider has one.</summary>
+    public string? LeagueImageUrl { get; init; }
+
     /// <summary>The stage or season the tournament belongs to, like "Major 2026".</summary>
     public string? SerieName { get; init; }
 

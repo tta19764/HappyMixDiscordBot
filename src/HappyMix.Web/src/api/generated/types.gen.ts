@@ -77,6 +77,66 @@ export type AdviceInput = {
 
 export type AdviceLevel = 'risk' | 'tidy' | 'info';
 
+export type AnimeAnnouncedPage = {
+    titles: Array<AnimeCard>;
+    askedAt: null | string;
+    failed: boolean;
+};
+
+export type AnimeCard = {
+    id: string;
+    title: string;
+    otherTitle: null | string;
+    url: null | string;
+    imageUrl: null | string;
+    format: AnimeFormat;
+    state: AnimeState;
+    out: null | number;
+    total: null | number;
+    minutes: null | number;
+    next: null | AnimeNextEpisode;
+    starts: null | AnimeDay;
+    genres: Array<string>;
+    rating: null | number;
+};
+
+export type AnimeDay = {
+    year: number;
+    month: null | number;
+    day: null | number;
+};
+
+export type AnimeEpisode = {
+    animeId: string;
+    number: number;
+    at: string;
+};
+
+export type AnimeFormat = 'series' | 'shortSeries' | 'film' | 'special';
+
+export type AnimeNextEpisode = {
+    number: number;
+    at: string;
+};
+
+export type AnimeSeasonPage = {
+    season: SeasonName;
+    year: number;
+    titles: Array<AnimeCard>;
+    episodes: Array<AnimeEpisode>;
+    askedAt: null | string;
+    failed: boolean;
+};
+
+export type AnimeState = 'coming' | 'airing' | 'paused' | 'finished';
+
+export type AnimeWatchlist = {
+    groupId: string;
+    name: null | string;
+    canAdd: boolean;
+    titles: Array<string>;
+};
+
 export type AppealInput = {
     entryId: number;
 };
@@ -138,6 +198,60 @@ export type BackgroundsPage = {
     own: Array<ServerBackground>;
     megabytes: number;
     max: number;
+};
+
+export type BattlegroundsCard = {
+    id: string;
+    kind: BattlegroundsKind;
+    tier: null | number;
+    attack: null | number;
+    health: null | number;
+    armor: null | number;
+    cost: null | number;
+    types: Array<string>;
+    keywords: Array<string>;
+    mentions: Array<string>;
+    duos: boolean;
+    greater: null | boolean;
+    en: BattlegroundsWords;
+    ru: BattlegroundsWords;
+    uk?: null | BattlegroundsWords;
+};
+
+export type BattlegroundsChange = {
+    before: null | BattlegroundsCard;
+    after: null | BattlegroundsCard;
+};
+
+export type BattlegroundsKind = 'minion' | 'spell' | 'hero' | 'timewarped' | 'trinket';
+
+export type BattlegroundsPage = {
+    build: null | number;
+    at: null | string;
+    checkedAt: null | string;
+    failed: boolean;
+    cards: Array<BattlegroundsCard>;
+    patches: Array<BattlegroundsPatchRow>;
+};
+
+export type BattlegroundsPatch = {
+    build: number;
+    at: string;
+    changes: Array<BattlegroundsChange>;
+};
+
+export type BattlegroundsPatchRow = {
+    build: number;
+    at: string;
+    added: number;
+    removed: number;
+    changed: number;
+};
+
+export type BattlegroundsWords = {
+    name: string;
+    text: string;
+    power?: null | string;
 };
 
 export type BetInput = {
@@ -230,6 +344,8 @@ export type CalendarView = {
 };
 
 export type CardFree = 'now' | 'later' | 'notToday';
+
+export type CardRest = 'none' | 'whole' | 'blur' | 'part';
 
 export type CelebrationCard = {
     id: string;
@@ -374,6 +490,12 @@ export type CoinsPage = {
     bets: Array<MyBet>;
 };
 
+export type CollectionRow = {
+    id: string;
+    missing: Array<string>;
+    extra: Array<string>;
+};
+
 export type ComboHeroChoice = {
     id: number;
     name: string;
@@ -425,6 +547,61 @@ export type CommandOption = {
     name: string;
     description: string;
     required: boolean;
+};
+
+export type CrewJob = 'captain' | 'engineer' | 'mechanic' | 'securityOfficer' | 'medicalDoctor' | 'assistant';
+
+export type CrewJobRow = {
+    job: CrewJob;
+    color: string;
+    roleId: null | string;
+    roleName: null | string;
+};
+
+export type CrewMember = {
+    userId: string;
+    jobs: Array<CrewJob>;
+};
+
+export type CrewPage = {
+    jobs: Array<CrewJobRow>;
+    people: Array<CrewMember>;
+    mine: Array<CrewJob>;
+    mostJobs: number;
+};
+
+export type CrewRoleChoice = {
+    id: string;
+    name: string;
+    color: null | string;
+    channels: number;
+    people: number;
+};
+
+export type CrewRoleResult = 'noRole' | 'given' | 'failed';
+
+export type CrewRoleRow = {
+    job: CrewJob;
+    roleId: null | string;
+    made: boolean;
+    color: string;
+};
+
+export type CrewRolesInput = {
+    jobs: Array<CrewRoleWish>;
+    deleteUnused: boolean;
+};
+
+export type CrewRolesPage = {
+    canManage: boolean;
+    jobs: Array<CrewRoleRow>;
+    choices: Array<CrewRoleChoice>;
+};
+
+export type CrewRoleWish = {
+    job: CrewJob;
+    roleId: null | string;
+    newName: null | string;
 };
 
 export type CurrencyChoice = {
@@ -516,6 +693,7 @@ export type EsportsSeries = {
     maps: Array<SeriesMap>;
     streams: Array<string>;
     bets: null | SeriesBets;
+    leagueImageUrl: null | string;
 };
 
 export type EsportsStagesPage = {
@@ -967,6 +1145,7 @@ export type GroupPlay = {
     game: string;
     since: string;
     until: null | string;
+    imageUrl: null | string;
 };
 
 export type GroupPosts = {
@@ -1154,6 +1333,7 @@ export type HomeEpisode = {
     airsAt: string;
     atSeason: number;
     atEpisode: number;
+    imageUrl: null | string;
 };
 
 export type HomeEvent = {
@@ -1317,6 +1497,7 @@ export type HomeVoicePerson = {
     game: null | string;
     gameSince: null | string;
     joinedAt: null | string;
+    gameImageUrl: null | string;
 };
 
 export type HomeVoiceRoom = {
@@ -1344,6 +1525,7 @@ export type HomeVoteOption = {
     position: number;
     label: string;
     votes: number;
+    imageUrl: null | string;
 };
 
 export type HomeWeekBoard = {
@@ -1678,6 +1860,7 @@ export type LineupInput = {
 export type LineupMap = {
     id: string;
     name: string;
+    inPool: boolean;
     imageUrl: null | string;
     positions: Array<LineupPosition>;
 };
@@ -1689,6 +1872,7 @@ export type LineupPosition = {
     nameRu: null | string;
     shape: Array<ShapePoint>;
     builtIn: boolean;
+    zone: null | MapZone;
 };
 
 export type LineupsPage = {
@@ -1866,6 +2050,8 @@ export type MapLayout = {
     lightLimit?: number;
 };
 
+export type MapZone = 'a' | 'mid' | 'b' | 't' | 'ct';
+
 export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
 
 export type MediaMatch = {
@@ -1892,6 +2078,8 @@ export type MemberCard = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
+    wide: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
@@ -1917,6 +2105,8 @@ export type MemberCardChoices = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
 };
 
 export type MemberCardFree = {
@@ -1928,6 +2118,7 @@ export type MemberCardFree = {
 export type MemberCardGame = {
     name: string;
     since: string;
+    imageUrl: null | string;
 };
 
 export type MemberCardGroup = {
@@ -1945,6 +2136,16 @@ export type MemberCardInput = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
+};
+
+export type MemberCardLayout = {
+    rest: CardRest;
+    top: MemberCardSpot;
+    under: MemberCardSpot;
+    height: number;
+    dark: number;
 };
 
 export type MemberCardPlace = {
@@ -1957,6 +2158,12 @@ export type MemberCardRules = {
     movingPictures: boolean;
     megabytes: number;
     discordBanner: null | string;
+};
+
+export type MemberCardSpot = {
+    x: number;
+    y: number;
+    zoom: number;
 };
 
 export type MemberCardTitle = {
@@ -2127,6 +2334,81 @@ export type MetaSchedule = 'off' | 'daily' | 'everyTwoDays' | 'weekly';
 
 export type MetaSort = 'score' | 'winRate' | 'pickRate';
 
+export type ModCollectionInput = {
+    link: null | string;
+};
+
+export type ModFile = {
+    name: string;
+    content: string;
+};
+
+export type ModListChoice = {
+    groupId: null | string;
+    name: null | string;
+    count: number;
+};
+
+export type ModNoteInput = {
+    text: string;
+};
+
+export type ModNoteRow = {
+    id: string;
+    userId: string;
+    text: string;
+    at: string;
+    canRemove: boolean;
+};
+
+export type ModOrder = {
+    modIds: Array<string>;
+};
+
+export type ModRow = {
+    id: string;
+    title: null | string;
+    about: null | string;
+    picture: null | string;
+    author: null | string;
+    authorId: null | string;
+    size: number;
+    updatedAt: null | string;
+    tags: Array<string>;
+    needs: Array<NeededMod>;
+    gone: boolean;
+    addedBy: string;
+    for: Array<string>;
+    against: Array<string>;
+    owners: Array<string>;
+    notes: Array<ModNoteRow>;
+    canRemove: boolean;
+};
+
+export type ModsAdded = {
+    added: number;
+    already: number;
+    wrong: number;
+    left: number;
+};
+
+export type ModsInput = {
+    text: string;
+};
+
+export type ModsPage = {
+    lists: Array<ModListChoice>;
+    mods: Array<ModRow>;
+    people: Array<string>;
+    collection: null | CollectionRow;
+    me: string;
+    mostMods: number;
+};
+
+export type ModVoteInput = {
+    for: null | boolean;
+};
+
 export type MoneyIn = {
     chosen: InventoryCurrency;
     shown: InventoryCurrency;
@@ -2227,12 +2509,21 @@ export type MyGameMark = {
     preference: GamePreference;
 };
 
+export type MyJobs = {
+    jobs: Array<CrewJob>;
+};
+
 export type MyLook = {
     id: number;
     paidUntil: null | string;
     renews: boolean;
     worn: boolean;
     givenBy: null | string;
+};
+
+export type MyModsInput = {
+    have: Array<string>;
+    haveNot: Array<string>;
 };
 
 export type MyPlay = {
@@ -2253,6 +2544,11 @@ export type MyProfile = {
     sharesStats: boolean;
     wantedGames: number;
     games: number;
+};
+
+export type MyProfileShare = {
+    path: null | string;
+    parts: Array<string>;
 };
 
 export type MyRental = {
@@ -2311,6 +2607,11 @@ export type NavigationCounts = {
     groups: number;
     admin: number;
     coins: null | number;
+};
+
+export type NeededMod = {
+    id: string;
+    title: null | string;
 };
 
 export type NewAccountRequest = {
@@ -2935,10 +3236,19 @@ export type ProfilePlace = {
     matches: number;
 };
 
+export type ProfilePostInput = {
+    channelId: string;
+    parts: Array<string>;
+};
+
 export type ProfileRanking = {
     kind: LeaderboardKind;
     week: null | ProfilePlace;
     allTime: null | ProfilePlace;
+};
+
+export type ProfileShareInput = {
+    parts: Array<string>;
 };
 
 export type ProfileSteam = {
@@ -3072,7 +3382,7 @@ export type RoleInput = {
     look?: null | string;
 };
 
-export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
+export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'job' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
 
 export type RolePerson = {
     userId: string;
@@ -3135,13 +3445,15 @@ export type RoleUse = {
     name: null | string;
 };
 
-export type RoleUseKind = 'group' | 'news' | 'shop' | 'organizers' | 'matchPing';
+export type RoleUseKind = 'group' | 'news' | 'shop' | 'organizers' | 'matchPing' | 'job';
 
 export type SavedRole = {
     id: string;
 };
 
 export type ScheduleChoice = 'keepPrimary' | 'keepAlternate';
+
+export type SeasonName = 'winter' | 'spring' | 'summer' | 'autumn';
 
 export type SeriesBets = {
     open: boolean;
@@ -3216,6 +3528,7 @@ export type ServerMember = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
@@ -3310,6 +3623,16 @@ export type SettingsPage = {
 export type ShapePoint = {
     x: number;
     y: number;
+};
+
+export type SharedProfilePage = {
+    server: string;
+    serverIconUrl: null | string;
+    person: Person;
+    card: MemberCard;
+    picture: null | string;
+    rankings: Array<ProfileRanking>;
+    memberPage: null | string;
 };
 
 export type ShopPrice = {
@@ -3885,6 +4208,122 @@ export type WeeklyConflict = {
     alternate: Array<WeeklyAvailability>;
 };
 
+export type WikiAffliction = {
+    id: string;
+    name: WikiText;
+    text: WikiText;
+    dlc: boolean;
+    cures: Array<string>;
+    from: Array<string>;
+};
+
+export type WikiCreature = {
+    id: string;
+    name: WikiText;
+    text: WikiText;
+    dlc: boolean;
+    health: number;
+    hull: number;
+    enters: boolean;
+    gives: Array<string>;
+    loot: Array<string>;
+};
+
+export type WikiData = {
+    game: string;
+    dlc: string;
+    jobs: Array<WikiJob>;
+    talents: Array<WikiTalent>;
+    items: Array<WikiItem>;
+    afflictions: Array<WikiAffliction>;
+    creatures: Array<WikiCreature>;
+    submarines: Array<WikiSubmarine>;
+};
+
+export type WikiItem = {
+    id: string;
+    name: WikiText;
+    kind: string;
+    dlc: boolean;
+    price: null | number;
+    sold: boolean;
+    made: Array<WikiRecipe>;
+    into: Array<WikiPart>;
+    lottery: boolean;
+};
+
+export type WikiJob = {
+    id: string;
+    skills: Array<WikiSkill>;
+    gear: Array<string>;
+    trees: Array<WikiTree>;
+};
+
+export type WikiNeed = {
+    skill: string;
+    level: number;
+};
+
+export type WikiPart = {
+    of: Array<string>;
+    count: number;
+};
+
+export type WikiRecipe = {
+    at: string;
+    time: number;
+    count: number;
+    learned: boolean;
+    skills: Array<WikiNeed>;
+    from: Array<WikiPart>;
+};
+
+export type WikiSkill = {
+    skill: string;
+    from: number;
+    to: number;
+    main: boolean;
+};
+
+export type WikiStep = {
+    pick: number;
+    of: Array<string>;
+};
+
+export type WikiSubmarine = {
+    id: string;
+    name: string;
+    dlc: boolean;
+    kind: string;
+    tier: number;
+    price: number;
+    crewFrom: number;
+    crewTo: number;
+    cargo: number;
+    length: number;
+    height: number;
+    guns: number;
+};
+
+export type WikiTalent = {
+    id: string;
+    name: WikiText;
+    text: null | WikiText;
+    recipes: Array<string>;
+};
+
+export type WikiText = {
+    en: string;
+    uk: string;
+    ru: string;
+};
+
+export type WikiTree = {
+    id: string;
+    name: WikiText;
+    steps: Array<WikiStep>;
+};
+
 export type WindowConflict = {
     alternate: AvailabilityWindow;
     primary: Array<AvailabilityWindow>;
@@ -4164,6 +4603,146 @@ export type DeleteIdleChannelsResponses = {
 };
 
 export type DeleteIdleChannelsResponse = DeleteIdleChannelsResponses[keyof DeleteIdleChannelsResponses];
+
+export type GetAnimeNowData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/now';
+};
+
+export type GetAnimeNowErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeNowError = GetAnimeNowErrors[keyof GetAnimeNowErrors];
+
+export type GetAnimeNowResponses = {
+    /**
+     * OK
+     */
+    200: AnimeSeasonPage;
+};
+
+export type GetAnimeNowResponse = GetAnimeNowResponses[keyof GetAnimeNowResponses];
+
+export type GetAnimeNextData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/next';
+};
+
+export type GetAnimeNextErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeNextError = GetAnimeNextErrors[keyof GetAnimeNextErrors];
+
+export type GetAnimeNextResponses = {
+    /**
+     * OK
+     */
+    200: AnimeSeasonPage;
+};
+
+export type GetAnimeNextResponse = GetAnimeNextResponses[keyof GetAnimeNextResponses];
+
+export type GetAnimeAnnouncedData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/announced';
+};
+
+export type GetAnimeAnnouncedErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeAnnouncedError = GetAnimeAnnouncedErrors[keyof GetAnimeAnnouncedErrors];
+
+export type GetAnimeAnnouncedResponses = {
+    /**
+     * OK
+     */
+    200: AnimeAnnouncedPage;
+};
+
+export type GetAnimeAnnouncedResponse = GetAnimeAnnouncedResponses[keyof GetAnimeAnnouncedResponses];
+
+export type GetAnimeWatchlistsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/anime/watchlists';
+};
+
+export type GetAnimeWatchlistsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetAnimeWatchlistsError = GetAnimeWatchlistsErrors[keyof GetAnimeWatchlistsErrors];
+
+export type GetAnimeWatchlistsResponses = {
+    /**
+     * OK
+     */
+    200: Array<AnimeWatchlist>;
+};
+
+export type GetAnimeWatchlistsResponse = GetAnimeWatchlistsResponses[keyof GetAnimeWatchlistsResponses];
 
 export type GetMyWeekData = {
     body?: never;
@@ -4622,6 +5201,660 @@ export type RenameBackgroundResponses = {
      */
     204: unknown;
 };
+
+export type GetBarotraumaWikiData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/wiki';
+};
+
+export type GetBarotraumaWikiErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBarotraumaWikiError = GetBarotraumaWikiErrors[keyof GetBarotraumaWikiErrors];
+
+export type GetBarotraumaWikiResponses = {
+    /**
+     * OK
+     */
+    200: WikiData;
+};
+
+export type GetBarotraumaWikiResponse = GetBarotraumaWikiResponses[keyof GetBarotraumaWikiResponses];
+
+export type GetCrewData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew';
+};
+
+export type GetCrewErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCrewError = GetCrewErrors[keyof GetCrewErrors];
+
+export type GetCrewResponses = {
+    /**
+     * OK
+     */
+    200: CrewPage;
+};
+
+export type GetCrewResponse = GetCrewResponses[keyof GetCrewResponses];
+
+export type SetMyJobsData = {
+    body: MyJobs;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/me';
+};
+
+export type SetMyJobsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyJobsError = SetMyJobsErrors[keyof SetMyJobsErrors];
+
+export type SetMyJobsResponses = {
+    /**
+     * OK
+     */
+    200: CrewRoleResult;
+};
+
+export type SetMyJobsResponse = SetMyJobsResponses[keyof SetMyJobsResponses];
+
+export type GetCrewRolesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/roles';
+};
+
+export type GetCrewRolesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetCrewRolesError = GetCrewRolesErrors[keyof GetCrewRolesErrors];
+
+export type GetCrewRolesResponses = {
+    /**
+     * OK
+     */
+    200: CrewRolesPage;
+};
+
+export type GetCrewRolesResponse = GetCrewRolesResponses[keyof GetCrewRolesResponses];
+
+export type SaveCrewRolesData = {
+    body: CrewRolesInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/crew/roles';
+};
+
+export type SaveCrewRolesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveCrewRolesError = SaveCrewRolesErrors[keyof SaveCrewRolesErrors];
+
+export type SaveCrewRolesResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetModsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods';
+};
+
+export type GetModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetModsError = GetModsErrors[keyof GetModsErrors];
+
+export type GetModsResponses = {
+    /**
+     * OK
+     */
+    200: ModsPage;
+};
+
+export type GetModsResponse = GetModsResponses[keyof GetModsResponses];
+
+export type AddModsData = {
+    body: ModsInput;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods';
+};
+
+export type AddModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddModsError = AddModsErrors[keyof AddModsErrors];
+
+export type AddModsResponses = {
+    /**
+     * OK
+     */
+    200: ModsAdded;
+};
+
+export type AddModsResponse = AddModsResponses[keyof AddModsResponses];
+
+export type GetModFileData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/file';
+};
+
+export type GetModFileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type GetModFileError = GetModFileErrors[keyof GetModFileErrors];
+
+export type GetModFileResponses = {
+    /**
+     * OK
+     */
+    200: ModFile;
+};
+
+export type GetModFileResponse = GetModFileResponses[keyof GetModFileResponses];
+
+export type RemoveModData = {
+    body?: never;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}';
+};
+
+export type RemoveModErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveModError = RemoveModErrors[keyof RemoveModErrors];
+
+export type RemoveModResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type OrderModsData = {
+    body: ModOrder;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/order';
+};
+
+export type OrderModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type OrderModsError = OrderModsErrors[keyof OrderModsErrors];
+
+export type OrderModsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type VoteModData = {
+    body: ModVoteInput;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}/vote';
+};
+
+export type VoteModErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type VoteModError = VoteModErrors[keyof VoteModErrors];
+
+export type VoteModResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetMyModsData = {
+    body: MyModsInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/mine';
+};
+
+export type SetMyModsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetMyModsError = SetMyModsErrors[keyof SetMyModsErrors];
+
+export type SetMyModsResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type AddModNoteData = {
+    body: ModNoteInput;
+    path: {
+        guildId: string;
+        modId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/{modId}/notes';
+};
+
+export type AddModNoteErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type AddModNoteError = AddModNoteErrors[keyof AddModNoteErrors];
+
+export type AddModNoteResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type RemoveModNoteData = {
+    body?: never;
+    path: {
+        guildId: string;
+        noteId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/notes/{noteId}';
+};
+
+export type RemoveModNoteErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type RemoveModNoteError = RemoveModNoteErrors[keyof RemoveModNoteErrors];
+
+export type RemoveModNoteResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type SetModCollectionData = {
+    body: ModCollectionInput;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        groupId?: string;
+    };
+    url: '/api/v1/servers/{guildId}/barotrauma/mods/collection';
+};
+
+export type SetModCollectionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetModCollectionError = SetModCollectionErrors[keyof SetModCollectionErrors];
+
+export type SetModCollectionResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetBattlegroundsData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/battlegrounds';
+};
+
+export type GetBattlegroundsErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBattlegroundsError = GetBattlegroundsErrors[keyof GetBattlegroundsErrors];
+
+export type GetBattlegroundsResponses = {
+    /**
+     * OK
+     */
+    200: BattlegroundsPage;
+};
+
+export type GetBattlegroundsResponse = GetBattlegroundsResponses[keyof GetBattlegroundsResponses];
+
+export type GetBattlegroundsPatchData = {
+    body?: never;
+    path: {
+        guildId: string;
+        build: number;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/games/battlegrounds/patches/{build}';
+};
+
+export type GetBattlegroundsPatchErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetBattlegroundsPatchError = GetBattlegroundsPatchErrors[keyof GetBattlegroundsPatchErrors];
+
+export type GetBattlegroundsPatchResponses = {
+    /**
+     * OK
+     */
+    200: BattlegroundsPatch;
+};
+
+export type GetBattlegroundsPatchResponse = GetBattlegroundsPatchResponses[keyof GetBattlegroundsPatchResponses];
 
 export type GetBotSettingsData = {
     body?: never;
@@ -8847,40 +10080,6 @@ export type SaveLineupPositionErrors = {
 export type SaveLineupPositionError = SaveLineupPositionErrors[keyof SaveLineupPositionErrors];
 
 export type SaveLineupPositionResponses = {
-    /**
-     * No Content
-     */
-    204: unknown;
-};
-
-export type RemoveMapImageData = {
-    body?: never;
-    path: {
-        guildId: string;
-        map: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image';
-};
-
-export type RemoveMapImageErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-};
-
-export type RemoveMapImageError = RemoveMapImageErrors[keyof RemoveMapImageErrors];
-
-export type RemoveMapImageResponses = {
     /**
      * No Content
      */
@@ -13205,6 +14404,185 @@ export type BanFromSoundpadResponses = {
      */
     204: unknown;
 };
+
+export type RemoveMyProfileShareData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type RemoveMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type RemoveMyProfileShareError = RemoveMyProfileShareErrors[keyof RemoveMyProfileShareErrors];
+
+export type RemoveMyProfileShareResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetMyProfileShareData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type GetMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetMyProfileShareError = GetMyProfileShareErrors[keyof GetMyProfileShareErrors];
+
+export type GetMyProfileShareResponses = {
+    /**
+     * OK
+     */
+    200: MyProfileShare;
+};
+
+export type GetMyProfileShareResponse = GetMyProfileShareResponses[keyof GetMyProfileShareResponses];
+
+export type SaveMyProfileShareData = {
+    body: ProfileShareInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share';
+};
+
+export type SaveMyProfileShareErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SaveMyProfileShareError = SaveMyProfileShareErrors[keyof SaveMyProfileShareErrors];
+
+export type SaveMyProfileShareResponses = {
+    /**
+     * OK
+     */
+    200: MyProfileShare;
+};
+
+export type SaveMyProfileShareResponse = SaveMyProfileShareResponses[keyof SaveMyProfileShareResponses];
+
+export type PostMyProfileData = {
+    body: ProfilePostInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/me/share/posts';
+};
+
+export type PostMyProfileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PostMyProfileError = PostMyProfileErrors[keyof PostMyProfileErrors];
+
+export type PostMyProfileResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type GetSharedProfileData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/api/v1/shared/{token}';
+};
+
+export type GetSharedProfileErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetSharedProfileError = GetSharedProfileErrors[keyof GetSharedProfileErrors];
+
+export type GetSharedProfileResponses = {
+    /**
+     * OK
+     */
+    200: SharedProfilePage;
+};
+
+export type GetSharedProfileResponse = GetSharedProfileResponses[keyof GetSharedProfileResponses];
 
 export type GetSoundpadData = {
     body?: never;

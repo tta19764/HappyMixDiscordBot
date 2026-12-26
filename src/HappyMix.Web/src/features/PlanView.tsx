@@ -1,28 +1,55 @@
 import { type PointerEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MapLayout, PlanFloor } from '@/api/generated';
 import { Icon } from '@/components/Icon';
-import { type Shape, shapes } from '@/components/icons';
+import { type IconName, type Shape, shapes } from '@/components/icons';
 import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
-import { draw, fontSize, type MarkKind, markKinds, marksOf, place } from './plan';
+import { furnish } from './furniture';
+import { draw, fontSize, type MarkKind, markKinds, marksOf, place, placeStairs, stairSigns, type Way } from './plan';
+import { kindOf, roomKinds } from './rooms';
+import { ink } from './Signs';
 
 /** The least and the most pixels a cell of the plan has before it is zoomed. */
 const least = 11;
 const most = 44;
 const steps = [1, 1.5, 2.25, 3.4];
 
-const markColors: Record<MarkKind, string> = {
-  fuse: 'text-c-amber',
-  exit: 'text-c-mint',
-  hiding: 'text-c-sky',
-  cursed: 'text-c-violet',
-};
+export const markColor = (kind: MarkKind) => ink(markKinds[kind].color.replace('c-', ''));
 
-/** One floor to press rooms on, to zoom and to drag. Names show where they fit. */
+/** An icon on the solid tile of a thing. */
+const Glyph = ({ icon, size }: { icon: IconName; size: number }) => (
+  <g transform={`translate(${size * 0.14} ${size * 0.14}) scale(${(size * 0.72) / 24})`}>
+    {(shapes[icon as keyof typeof shapes] as Shape[]).map((shape) => {
+      const path = typeof shape === 'string' ? shape : shape[0];
+      return <path key={path} d={path} className="fill-none stroke-bg" strokeWidth={2.5} />;
+    })}
+  </g>
+);
+
+const Name = ({ lines }: { lines: { text: string; x: number; y: number }[] }) =>
+  lines.map((line) => (
+    <text
+      key={line.y}
+      x={line.x}
+      y={line.y}
+      textAnchor="middle"
+      fontSize={fontSize}
+      strokeWidth={4}
+      strokeLinejoin="round"
+      // Keeps the name readable over the furniture.
+      paintOrder="stroke"
+      className="fill-text stroke-sunken/80 font-medium"
+    >
+      {line.text}
+    </text>
+  ));
+
+/** One floor from above to press rooms on, to zoom and to drag. Names show where they fit. */
 export function PlanView({
   floor,
   layout,
+  way,
   label,
   shown,
   shade,
@@ -32,9 +59,11 @@ export function PlanView({
 }: {
   floor: PlanFloor;
   layout: MapLayout;
+  /** Where the stairs of this floor go. */
+  way: Way;
   label: string;
   shown: MarkKind[];
-  /** Darkens the rooms the ghost never picks. */
+  /** Empties the rooms the ghost never picks and takes their color. */
   shade: boolean;
   chosen: string | undefined;
   choose: (room: string | undefined) => void;
@@ -46,7 +75,7 @@ export function PlanView({
   const [width, setWidth] = useState(0);
   const [step, setStep] = useState(0);
   const grab = useRef<{ x: number; y: number; left: number; top: number; moved: boolean }>(undefined);
-  const { view, rooms, stairs } = draw(floor, layout.open);
+  const { view, rooms, stairs, walls } = draw(floor, layout.open);
   useEffect(() => {
     const element = frame.current;
     if (!element || typeof ResizeObserver === 'undefined') return;
@@ -145,25 +174,63 @@ export function PlanView({
             className="mx-auto block select-none"
           >
             <g transform={`scale(${unit})`}>
-              {rooms.map((room) => (
-                // biome-ignore lint/a11y/noStaticElementInteractions: the list of rooms under the plan does the same.
-                <path
-                  key={room.name}
-                  d={room.path}
-                  data-room={room.name}
-                  vectorEffect="non-scaling-stroke"
-                  onClick={room.open ? () => press(room.name) : undefined}
-                  className={cn(
-                    'fill-surface stroke-border-hover stroke-[1.5]',
-                    room.open ? 'cursor-pointer hover:fill-hover' : 'opacity-25',
-                    shade && layout.noGhost.includes(room.name) && 'fill-border-strong',
-                    chosen === room.name && 'fill-surface-2',
-                  )}
+              {rooms.map((room) => {
+                const empty = shade && layout.noGhost.includes(room.name);
+                return (
+                  <g key={room.name} className={ink(roomKinds[kindOf(room.name)].color)}>
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the list of rooms under the plan does the same. */}
+                    <path
+                      d={room.path}
+                      data-room={room.name}
+                      vectorEffect="non-scaling-stroke"
+                      onClick={room.open ? () => press(room.name) : undefined}
+                      className={cn(
+                        'stroke-border-hover stroke-[1.5] [fill-opacity:0.22]',
+                        empty ? 'fill-border-strong [fill-opacity:1]' : 'fill-current',
+                        room.open ? 'cursor-pointer hover:[fill-opacity:0.3]' : 'opacity-25',
+                        chosen === room.name && '[fill-opacity:0.32]',
+                      )}
+                    >
+                      <title>{room.name}</title>
+                    </path>
+                    {room.open && !empty && (
+                      <path
+                        d={furnish(room.name, room.inside)}
+                        data-furniture={room.name}
+                        vectorEffect="non-scaling-stroke"
+                        strokeOpacity={0.6}
+                        className="pointer-events-none fill-none stroke-current stroke-1"
+                      />
+                    )}
+                  </g>
+                );
+              })}
+              {stairs.map(({ path, steps, open, room }) => (
+                <g
+                  key={path}
+                  data-stairs={way}
+                  className={cn('text-text', !open && 'opacity-25', room && 'pointer-events-none')}
                 >
-                  <title>{room.name}</title>
-                </path>
+                  <title>{t(stairSigns[way].label)}</title>
+                  <path
+                    d={path}
+                    vectorEffect="non-scaling-stroke"
+                    className="fill-current stroke-current stroke-2 [fill-opacity:0.16]"
+                  />
+                  <path
+                    d={steps}
+                    vectorEffect="non-scaling-stroke"
+                    strokeOpacity={0.55}
+                    className="fill-none stroke-current stroke-1"
+                  />
+                </g>
               ))}
-              <path d={stairs} vectorEffect="non-scaling-stroke" className="fill-none stroke-border-hover" />
+              <path
+                d={walls}
+                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="round"
+                className="pointer-events-none fill-none stroke-text-muted stroke-3"
+              />
               {outline && (
                 <path
                   d={outline.path}
@@ -173,54 +240,48 @@ export function PlanView({
               )}
             </g>
             <g className="pointer-events-none">
-              {rooms
+              {stairs
                 .filter(({ open }) => open)
+                .map((flight) => {
+                  const { x, y, size, lines } = placeStairs(flight, t(stairSigns[way].label), unit);
+                  return (
+                    <g key={flight.path}>
+                      <g transform={`translate(${x} ${y})`} className="text-text">
+                        <rect width={size} height={size} rx={3} className="fill-current stroke-sunken stroke-1" />
+                        <Glyph icon={stairSigns[way].icon} size={size} />
+                      </g>
+                      <Name lines={lines} />
+                    </g>
+                  );
+                })}
+              {rooms
+                .filter(({ open, name }) => open && !stairs.some((flight) => flight.room === name))
                 .map((room) => {
                   const { lines, marks } = place(room, marksOf(layout, room.name, shown), unit);
                   return (
                     <g key={room.name}>
-                      {lines.map((line) => (
-                        <text
-                          key={line.y}
-                          x={line.x}
-                          y={line.y}
-                          textAnchor="middle"
-                          fontSize={fontSize}
-                          className="fill-text font-medium"
-                        >
-                          {line.text}
-                        </text>
-                      ))}
+                      <Name lines={lines} />
                       {marks.map((mark) => (
                         <g
                           key={mark.kind}
                           data-mark={mark.kind}
                           transform={`translate(${mark.x} ${mark.y})`}
-                          className={markColors[mark.kind]}
+                          className={markColor(mark.kind)}
                         >
                           <rect
                             width={mark.width}
                             height={mark.size}
                             rx={3}
-                            className="fill-bg stroke-current stroke-[1.25]"
+                            className="fill-current stroke-sunken stroke-1"
                           />
-                          <g
-                            transform={`translate(${mark.size * 0.14} ${mark.size * 0.14}) scale(${(mark.size * 0.72) / 24})`}
-                          >
-                            {(shapes[markKinds[mark.kind].icon as keyof typeof shapes] as Shape[]).map((shape) => {
-                              const path = typeof shape === 'string' ? shape : shape[0];
-                              return (
-                                <path key={path} d={path} className="fill-none stroke-current" strokeWidth={2.25} />
-                              );
-                            })}
-                          </g>
+                          <Glyph icon={markKinds[mark.kind].icon} size={mark.size} />
                           {mark.count > 1 && (
                             <text
                               x={mark.size * 1.22}
                               y={mark.size * 0.72}
                               textAnchor="middle"
                               fontSize={mark.size * 0.62}
-                              className="fill-current font-semibold"
+                              className="fill-bg font-bold"
                             >
                               {mark.count}
                             </text>
@@ -237,5 +298,3 @@ export function PlanView({
     </div>
   );
 }
-
-export const markColor = (kind: MarkKind) => markColors[kind];

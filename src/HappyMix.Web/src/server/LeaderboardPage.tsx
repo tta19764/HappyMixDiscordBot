@@ -144,12 +144,13 @@ function Leader({
       onClick={() => choose(kind)}
       className="icon-host relative isolate flex min-w-0 flex-col rounded-card border border-border bg-surface p-3 text-left transition-colors sm:p-4 duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
     >
-      {leader && <CardEffect id={leader.userId} />}
+      {leader && <CardEffect id={leader.userId} className="opacity-40" />}
       <span className="flex items-center gap-2 text-small text-text-muted">
         <Icon name={boardIcons[kind]} className="size-4.5" />
         {t(titleOf(kind, week))}
       </span>
-      <span className="my-3 flex min-h-11 w-full items-center gap-3">
+      {/* A burning frame reaches above the picture, and not up to the title. */}
+      <span className="mt-5 mb-3 flex min-h-11 w-full items-center gap-3.5">
         {leader ? (
           <>
             <Avatar

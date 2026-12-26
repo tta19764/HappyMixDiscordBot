@@ -15,6 +15,7 @@ import {
 } from '@/api/generated';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
+import { BrandIcon } from '@/components/Logos';
 import { Sheet } from '@/components/Sheet';
 import { Badge, Button, Card, IconButton, LinkButton } from '@/components/ui';
 import { ActionMenu, Confirm } from '@/groups/parts';
@@ -46,7 +47,8 @@ function Service({ name, lead, count, children }: { name: string; lead: string; 
   return (
     <Card>
       <header className="border-b border-border px-4 py-3">
-        <h2 className="flex items-baseline gap-3 text-heading font-semibold">
+        <h2 className="flex items-center gap-3 text-heading font-semibold">
+          <BrandIcon of={name} />
           <span className="flex-1">{name}</span>
           {count && <span className="text-small font-normal text-text-subtle">{count}</span>}
         </h2>

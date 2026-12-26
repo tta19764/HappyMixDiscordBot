@@ -349,6 +349,7 @@ internal sealed partial class PandaScoreTeamHistory(IHttpClientFactory httpClien
             hasTournament ? Long(tournament, "id") : null, game)
         {
             BestOf = (int?)Long(match, "number_of_games"),
+            LeagueImageUrl = league.ValueKind == JsonValueKind.Object ? Text(league, "image_url") : null,
             SerieName = match.TryGetProperty("serie", out var serie) && serie.ValueKind == JsonValueKind.Object ? Text(serie, "full_name") : null,
             Tier = hasTournament ? Text(tournament, "tier") : null,
             EndAt = Time(match, "end_at")

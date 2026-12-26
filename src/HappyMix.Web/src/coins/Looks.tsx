@@ -7,6 +7,7 @@ import { Badge, Button, Card, IconButton } from '@/components/ui';
 import { Toggle } from '@/groups/parts';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
+import { artists } from '@/looks/credits';
 import { Dressed } from '@/looks/Dressed';
 import { kinds, lookText, nothing } from '@/looks/kinds';
 import { Sample } from '@/looks/Sample';
@@ -107,6 +108,7 @@ function Wardrobe({ page }: { page: LooksPage }) {
             </ul>
           </section>
         )}
+        <p className="text-small text-text-subtle">{t('Looks_Credits', artists)}</p>
         {picked.length > 1 ? (
           <PickedAll looks={picked} balance={page.balance} leave={press} close={stop} />
         ) : (

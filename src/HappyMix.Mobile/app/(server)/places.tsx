@@ -6,6 +6,7 @@ import type { PlaceCard } from '@/api/generated';
 import {
   everyPlace,
   groupText,
+  kindIcon,
   kindText,
   type PlaceChoice,
   placesFor,
@@ -18,7 +19,8 @@ import { Select } from '../../src/pickers';
 import { PlaceMap } from '../../src/places/PlaceMap';
 import { Price, Stars } from '../../src/places/parts';
 import { useServer, useText } from '../../src/server';
-import { BackButton, Button, Empty, Input, Loaded, Rows, Screen, Txt } from '../../src/ui';
+import { useColors } from '../../src/theme';
+import { BackButton, Button, Empty, Icon, Input, Loaded, Rows, Screen, Txt } from '../../src/ui';
 
 const open = (id: string) => router.push({ pathname: '/place/[id]', params: { id } });
 
@@ -43,6 +45,7 @@ export default function Places() {
 function Found({ places }: { places: PlaceCard[] }) {
   const t = useText();
   const { person, format } = useServer();
+  const colors = useColors();
   const { height } = useWindowDimensions();
   const [choice, setChoice] = useState<PlaceChoice>(everyPlace);
   const set = (part: Partial<PlaceChoice>) => setChoice((old) => ({ ...old, ...part }));
@@ -108,20 +111,23 @@ function Found({ places }: { places: PlaceCard[] }) {
               key={place.id}
               accessibilityRole="link"
               onPress={() => open(place.id)}
-              style={{ padding: 14, gap: 2 }}
+              style={{ flexDirection: 'row', padding: 14, gap: 12 }}
             >
-              <Txt bold>{place.name}</Txt>
-              <Txt size="small" tone="muted">
-                {t(kindText(place.kind))}
-                {place.price ? ' · ' : ''}
-                {place.price ? <Price price={place.price} /> : null}
-              </Txt>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 10 }}>
-                {place.stars !== null && <Stars stars={place.stars} />}
-                <Txt size="small" tone="subtle">
-                  {t('Places_Visits', place.visits.length)}
-                  {place.visits[0] ? ` · ${format.date(noon(place.visits[0].day))}` : ''}
+              <Icon name={kindIcon(place.kind)} color={colors.muted} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt bold>{place.name}</Txt>
+                <Txt size="small" tone="muted">
+                  {t(kindText(place.kind))}
+                  {place.price ? ' · ' : ''}
+                  {place.price ? <Price price={place.price} /> : null}
                 </Txt>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 10 }}>
+                  {place.stars !== null && <Stars stars={place.stars} />}
+                  <Txt size="small" tone="subtle">
+                    {t('Places_Visits', place.visits.length)}
+                    {place.visits[0] ? ` · ${format.date(noon(place.visits[0].day))}` : ''}
+                  </Txt>
+                </View>
               </View>
             </Pressable>
           ))}
