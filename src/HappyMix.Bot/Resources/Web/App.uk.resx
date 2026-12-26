@@ -1651,6 +1651,10 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Шукає нову версію гри й читає її карти.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Нові серії</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Перевіряє серіали й фільми зі списків і повідомляє, коли щось вийшло.</value></data>
+  <data name="App_Job_refresh_anime" xml:space="preserve"><value>Аніме</value></data>
+  <data name="App_Job_refresh_anime_Hint" xml:space="preserve"><value>Щодня питає в AniList про всі анонсовані аніме, а також їхні українські та російські назви.</value></data>
+  <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Дати релізів</value></data>
+  <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Дізнається, коли виходять серії, сезони та фільми зі списків перегляду, для календаря. Про серіали й фільми запитує раз на день.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Посилання на кліпи</value></data>
   <data name="App_Job_check_clips_Hint" xml:space="preserve"><value>Перевіряє кожен кліп приблизно раз на день і ховає ті, яких уже немає.</value></data>
   <data name="App_Job_voice_habits" xml:space="preserve"><value>Звички в голосових</value></data>
@@ -3594,9 +3598,9 @@
   <data name="App_Day_HumanRights" xml:space="preserve"><value>День прав людини</value></data>
   <data name="App_DayAbout_HumanRights" xml:space="preserve"><value>10 грудня 1948 року ООН ухвалила Загальну декларацію прав людини.</value></data>
   <data name="App_Calendar_Title" xml:space="preserve"><value>Календар</value></data>
-  <data name="App_Help_Calendar" xml:space="preserve"><value>Свята з коротким поясненням, дні народження учасників і хто коли у відпустці.</value></data>
+  <data name="App_Help_Calendar" xml:space="preserve"><value>Свята з коротким поясненням, дні народження учасників, хто коли у відпустці та релізи з ваших списків перегляду.</value></data>
   <data name="App_Help_Places" xml:space="preserve"><value>Місця, де ви були, на мапі: зірки, відгуки, ціни та хто там був.</value></data>
-  <data name="App_Calendar_Lead" xml:space="preserve"><value>Свята, дні народження та відпустки на сервері.</value></data>
+  <data name="App_Calendar_Lead" xml:space="preserve"><value>Свята, дні народження та відпустки на сервері, а також релізи з ваших списків перегляду.</value></data>
   <data name="App_Calendar_Month" xml:space="preserve"><value>Місяць</value></data>
   <data name="App_Calendar_Celebrations" xml:space="preserve"><value>Свята</value></data>
   <data name="App_Calendar_Vacations" xml:space="preserve"><value>Відпустки</value></data>
@@ -3643,6 +3647,16 @@
   <data name="App_Calendar_Change" xml:space="preserve"><value>Змінити</value></data>
   <data name="App_Calendar_Remove" xml:space="preserve"><value>Видалити</value></data>
   <data name="App_Calendar_OnDay" xml:space="preserve"><value>{0}, подій: {1}</value></data>
+  <data name="App_Calendar_Releases" xml:space="preserve"><value>Релізи з моїх списків перегляду</value></data>
+  <data name="App_Calendar_ReleasesHint" xml:space="preserve"><value>З вашого списку та списків ваших груп. Кожен бачить лише своє.</value></data>
+  <data name="App_Calendar_KindSeries" xml:space="preserve"><value>Серіал</value></data>
+  <data name="App_Calendar_Episode" xml:space="preserve"><value>Серія {0}</value></data>
+  <data name="App_Calendar_Episodes" xml:space="preserve"><value>Серії {0}–{1}</value></data>
+  <data name="App_Calendar_SeasonEpisode" xml:space="preserve"><value>Сезон {0}, серія {1}</value></data>
+  <data name="App_Calendar_SeasonEpisodes" xml:space="preserve"><value>Сезон {0}, серії {1}–{2}</value></data>
+  <data name="App_Calendar_SeasonStarts" xml:space="preserve"><value>Починається сезон {0}</value></data>
+  <data name="App_Calendar_Premiere" xml:space="preserve"><value>Прем’єра</value></data>
+  <data name="App_Calendar_MoreReleases" xml:space="preserve"><value>Ще цього дня: {0}</value></data>
   <data name="App_Role_Title" xml:space="preserve"><value>Ролі та права</value></data>
   <data name="App_Help_Roles" xml:space="preserve"><value>Дивіться, хто що може на сервері, змінюйте це й прибирайте зайві ролі.</value></data>
   <data name="App_Role_Lead" xml:space="preserve"><value>Хто що може на цьому сервері. Зміни одразу потрапляють у Discord.</value></data>
@@ -3700,6 +3714,21 @@
   <data name="App_Role_Block_app" xml:space="preserve"><value>Цією роллю керує застосунок або сам Discord</value></data>
   <data name="App_Role_Block_aboveBot" xml:space="preserve"><value>Вища за роль HappyMix, тож змінити її можна лише в Discord</value></data>
   <data name="App_Role_Block_aboveYou" xml:space="preserve"><value>Не нижча за вашу найвищу роль, тож ви не можете її змінити</value></data>
+  <data name="App_Role_Tab_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="App_Role_Order_Lead" xml:space="preserve"><value>Як ролі стоять на сервері: від цього залежать групи у списку учасників і колір імен. Перетягніть роль або скористайтеся стрілками, а тоді збережіть. Права ні в кого не зміняться.</value></data>
+  <data name="App_Role_Order_AboveBot" xml:space="preserve"><value>Ролі, вищі за роль HappyMix, тут переміщати не можна. Щоб це змінити, підніміть роль HappyMix у Discord: Налаштування сервера → Ролі.</value></data>
+  <data name="App_Role_Order_Group" xml:space="preserve"><value>Окрема група</value></data>
+  <data name="App_Role_Order_Groups" xml:space="preserve"><value>Окремі групи</value></data>
+  <data name="App_Role_Order_Back" xml:space="preserve"><value>Крок назад</value></data>
+  <data name="App_Role_Order_Clash" xml:space="preserve"><value>Цей порядок не можна зберегти: хтось отримав би або втратив би владу над іншими людьми чи ролями. Ці ролі не можна міняти місцями:</value></data>
+  <data name="App_Role_Order_Under" xml:space="preserve"><value>Цей порядок не можна зберегти: Discord не дав повного списку учасників, тож безпечно переміщати можна лише ролі, нижчі за «{0}».</value></data>
+  <data name="App_Role_Order_Stale" xml:space="preserve"><value>Тим часом ролі в Discord змінилися. Скасуйте свої зміни й почніть знову.</value></data>
+  <data name="App_Role_Order_Saved" xml:space="preserve"><value>Порядок збережено в Discord.</value></data>
+  <data name="App_Role_Order_LeaveBody" xml:space="preserve"><value>Новий порядок ролей буде втрачено.</value></data>
+  <data name="App_Role_Lock_noRight" xml:space="preserve"><value>HappyMix не має дозволу керувати ролями</value></data>
+  <data name="App_Role_Lock_botRole" xml:space="preserve"><value>Роль самого HappyMix</value></data>
+  <data name="App_Role_Lock_aboveBot" xml:space="preserve"><value>Вища за роль HappyMix</value></data>
+  <data name="App_Role_Lock_aboveYou" xml:space="preserve"><value>Не нижча за вашу найвищу роль</value></data>
   <data name="App_Role_Kind_everyone" xml:space="preserve"><value>Усі</value></data>
   <data name="App_Role_Kind_app" xml:space="preserve"><value>Застосунок</value></data>
   <data name="App_Role_Kind_booster" xml:space="preserve"><value>Бустери</value></data>
@@ -4338,7 +4367,7 @@
   <data name="App_Guest_Foot" xml:space="preserve"><value>Тут видно лише те, чим ця людина вирішила поділитися.</value></data>
   <data name="App_Anime_Title" xml:space="preserve"><value>Аніме</value></data>
   <data name="App_Help_Anime" xml:space="preserve"><value>Аніме, яке виходить зараз, розклад нових серій за вашим часом, прем’єри наступного сезону та всі анонси. Будь-яке можна додати до списку перегляду.</value></data>
-  <data name="App_Anime_Lead" xml:space="preserve"><value>Нові серії та прем’єри за даними AniList.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Нові серії та прем’єри за даними AniList, українські назви — з Hikka.</value></data>
   <data name="App_Anime_Now" xml:space="preserve"><value>Цей сезон</value></data>
   <data name="App_Anime_Week" xml:space="preserve"><value>Розклад</value></data>
   <data name="App_Anime_Next" xml:space="preserve"><value>Наступний сезон</value></data>
@@ -4401,4 +4430,23 @@
   <data name="App_Anime_When" xml:space="preserve"><value>Коли</value></data>
   <data name="App_Anime_When_all" xml:space="preserve"><value>Будь-коли</value></data>
   <data name="App_Anime_Order_date" xml:space="preserve"><value>За датою</value></data>
+  <data name="App_Anime_Foreign" xml:space="preserve"><value>Показувати китайські та корейські</value></data>
+  <data name="App_Anime_Genre_Action" xml:space="preserve"><value>Екшн</value></data>
+  <data name="App_Anime_Genre_Adventure" xml:space="preserve"><value>Пригоди</value></data>
+  <data name="App_Anime_Genre_Comedy" xml:space="preserve"><value>Комедія</value></data>
+  <data name="App_Anime_Genre_Drama" xml:space="preserve"><value>Драма</value></data>
+  <data name="App_Anime_Genre_Ecchi" xml:space="preserve"><value>Етті</value></data>
+  <data name="App_Anime_Genre_Fantasy" xml:space="preserve"><value>Фентезі</value></data>
+  <data name="App_Anime_Genre_Horror" xml:space="preserve"><value>Жахи</value></data>
+  <data name="App_Anime_Genre_MahouShoujo" xml:space="preserve"><value>Дівчата-чарівниці</value></data>
+  <data name="App_Anime_Genre_Mecha" xml:space="preserve"><value>Меха</value></data>
+  <data name="App_Anime_Genre_Music" xml:space="preserve"><value>Музика</value></data>
+  <data name="App_Anime_Genre_Mystery" xml:space="preserve"><value>Детектив</value></data>
+  <data name="App_Anime_Genre_Psychological" xml:space="preserve"><value>Психологія</value></data>
+  <data name="App_Anime_Genre_Romance" xml:space="preserve"><value>Романтика</value></data>
+  <data name="App_Anime_Genre_SciFi" xml:space="preserve"><value>Наукова фантастика</value></data>
+  <data name="App_Anime_Genre_SliceOfLife" xml:space="preserve"><value>Повсякденність</value></data>
+  <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Спорт</value></data>
+  <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Надприродне</value></data>
+  <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Трилер</value></data>
 </root>

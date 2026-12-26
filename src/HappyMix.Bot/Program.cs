@@ -117,6 +117,7 @@ if (enabled)
     app.MapControllers();
     app.MapHappyMixApiDocument();
     app.MapSite(app.Environment.ContentRootPath);
+    app.MapAndroidDownload();
 }
 
 await app.Services.InitializeDatabaseAsync();

@@ -3670,6 +3670,86 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/calendar/releases": {
+      "get": {
+        "tags": [
+          "Calendar"
+        ],
+        "operationId": "getCalendarReleases",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CalendarRelease"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/calendar/celebrations": {
       "get": {
         "tags": [
@@ -18671,6 +18751,124 @@
         }
       }
     },
+    "/api/v1/servers/{guildId}/roles/order/preview": {
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "previewRoleOrder",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleOrderCheck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/servers/{guildId}/roles/order": {
+      "put": {
+        "tags": [
+          "Roles"
+        ],
+        "operationId": "setRoleOrder",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/servers/{guildId}/roles/{roleId}/people": {
       "put": {
         "tags": [
@@ -23244,7 +23442,10 @@
           "next",
           "starts",
           "genres",
-          "rating"
+          "rating",
+          "titleUk",
+          "titleRu",
+          "country"
         ],
         "type": "object",
         "properties": {
@@ -23331,6 +23532,24 @@
               "number"
             ],
             "format": "double"
+          },
+          "titleUk": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "titleRu": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "country": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -24326,6 +24545,124 @@
           "date": {
             "type": "string",
             "format": "date"
+          }
+        }
+      },
+      "CalendarRelease": {
+        "required": [
+          "id",
+          "source",
+          "externalId",
+          "kind",
+          "title",
+          "url",
+          "imageUrl",
+          "date",
+          "at",
+          "season",
+          "first",
+          "last",
+          "lists",
+          "titleUk",
+          "titleRu"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "season": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "first": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "last": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "lists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarReleaseList"
+            }
+          },
+          "titleUk": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "titleRu": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CalendarReleaseList": {
+        "required": [
+          "groupId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "groupId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -37899,6 +38236,23 @@
           }
         }
       },
+      "RoleClash": {
+        "required": [
+          "higher",
+          "lower"
+        ],
+        "type": "object",
+        "properties": {
+          "higher": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "lower": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        }
+      },
       "RoleInput": {
         "required": [
           "name",
@@ -37965,6 +38319,68 @@
           "common",
           "display"
         ]
+      },
+      "RoleLock": {
+        "enum": [
+          "noRight",
+          "botRole",
+          "aboveBot",
+          "aboveYou",
+          null
+        ]
+      },
+      "RoleOrderCheck": {
+        "required": [
+          "allowed",
+          "clashes",
+          "under"
+        ],
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "clashes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleClash"
+            }
+          },
+          "under": {
+            "pattern": "^[0-9]+$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "RoleOrderInput": {
+        "required": [
+          "before",
+          "order"
+        ],
+        "type": "object",
+        "properties": {
+          "before": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        }
       },
       "RolePerson": {
         "required": [
@@ -38072,7 +38488,8 @@
           "lookChoice",
           "set",
           "strays",
-          "above"
+          "above",
+          "lock"
         ],
         "type": "object",
         "properties": {
@@ -38191,6 +38608,16 @@
               "pattern": "^[0-9]+$",
               "type": "string"
             }
+          },
+          "lock": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RoleLock"
+              }
+            ]
           }
         }
       },

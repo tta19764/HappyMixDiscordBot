@@ -26,6 +26,10 @@ public sealed record RoleChangesInput([Required, MaxLength(100)] IReadOnlyList<u
 /// <param name="Into">The role that stays.</param>
 public sealed record MergeInput(ulong Into);
 
+/// <param name="Before">The order the list had when it was opened: every role but the one of everybody, highest first.</param>
+/// <param name="Order">The same roles in the wanted order.</param>
+public sealed record RoleOrderInput([Required, MaxLength(1000)] IReadOnlyList<ulong> Before, [Required, MaxLength(1000)] IReadOnlyList<ulong> Order);
+
 public sealed record RightsInput([Required, MaxLength(60)] IReadOnlyList<string> Rights);
 
 public sealed record AdviceInput([Required, StringLength(4000)] string Key, bool Dismissed);
@@ -70,6 +74,17 @@ public sealed class RolesController(ISender sender) : ApiController
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Raise(ulong guildId, ulong roleId, CancellationToken cancellationToken) =>
         Done(await sender.Send(new RaiseLabelCommand(guildId, UserId, roleId), cancellationToken));
+
+    /// <summary>Whether the roles can stand in this order without changing what anybody may do; nothing is changed yet.</summary>
+    [HttpPost("order/preview", Name = "previewRoleOrder")]
+    public async Task<ActionResult<RoleOrderCheck>> PreviewOrder(ulong guildId, RoleOrderInput input, CancellationToken cancellationToken) =>
+        Answer(await sender.Send(new CheckRoleOrderQuery(guildId, UserId, input.Before, input.Order), cancellationToken));
+
+    /// <summary>Puts the roles in this order in Discord. Refused when somebody would get or lose power over others.</summary>
+    [HttpPut("order", Name = "setRoleOrder")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> SetOrder(ulong guildId, RoleOrderInput input, CancellationToken cancellationToken) =>
+        Done(await sender.Send(new SetRoleOrderCommand(guildId, UserId, input.Before, input.Order), cancellationToken));
 
     [HttpPut("{roleId}/people", Name = "setRolePeople")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

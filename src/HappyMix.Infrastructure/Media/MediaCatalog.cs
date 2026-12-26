@@ -470,11 +470,11 @@ internal sealed partial class MediaCatalog(IHttpClientFactory clients, IDbContex
         return await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
     }
 
-    private static JsonElement[] Items(JsonElement element, string name) =>
+    internal static JsonElement[] Items(JsonElement element, string name) =>
         element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var array) && array.ValueKind == JsonValueKind.Array
             ? [.. array.EnumerateArray()] : [];
 
-    private static string? Text(JsonElement element, string name) =>
+    internal static string? Text(JsonElement element, string name) =>
         element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value)
             ? value.ValueKind switch
             {
@@ -485,7 +485,7 @@ internal sealed partial class MediaCatalog(IHttpClientFactory clients, IDbContex
             : null;
 
     /// <summary>A whole number, or null when the field is missing, null or not a whole number (catalogs send null for unknown values).</summary>
-    private static int? Int(JsonElement element, string name) =>
+    internal static int? Int(JsonElement element, string name) =>
         element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number
             && value.TryGetInt32(out int number) ? number : null;
 

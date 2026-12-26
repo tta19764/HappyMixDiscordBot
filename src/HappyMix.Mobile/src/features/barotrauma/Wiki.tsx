@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { type ReactNode, useDeferredValue, useMemo, useState } from 'react';
+import { memo, type ReactNode, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import type { WikiData, WikiItem, WikiJob, WikiText } from '@/api/generated';
 import { sceneOf } from '@/features/barotrauma/crew';
 import {
@@ -19,11 +20,13 @@ import {
   search,
   type Wiki as WikiPages,
 } from '@/features/barotrauma/wiki';
+import { iconCredits, partIcons, pathOf, pictureOf, type WikiIcon } from '@/features/barotrauma/wikiIcons';
 import type { TextKey } from '@/lib/textKey';
 import { Blend, Effect, Moves } from '../../looks';
 import { Select } from '../../pickers';
+import { visit } from '../../pictures';
 import { useServer, useText } from '../../server';
-import { useColors } from '../../theme';
+import { named, useColors } from '../../theme';
 import { Badge, Bar, Button, Card, Empty, Facts, Input, Loaded, Segments, Sheet, Toggle, Txt } from '../../ui';
 
 type Show = (key: Key) => void;
@@ -45,8 +48,52 @@ const useWords = () => {
   };
 };
 
+type Picture = ReturnType<typeof pictureOf>;
+
+/** Only decoration: the name is always next to it. */
+const Drawing = memo(function Drawing({ icon, color, size }: { icon: WikiIcon; color: string; size: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 512 512">
+      <Path d={pathOf(icon)} fill={color} />
+    </Svg>
+  );
+});
+
+/** A picture on a pale field of its own color. */
+function Framed({ of: { icon, tone }, size, large }: { of: Picture; size: number; large?: boolean }) {
+  const colors = useColors();
+  const color = named(colors, tone) ?? colors.text;
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        width: large ? undefined : size * 1.45,
+        height: size * 1.45,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: large ? 10 : 8,
+        overflow: 'hidden',
+      }}
+    >
+      <View
+        style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: color, opacity: 0.1 }}
+      />
+      {large && (
+        <View
+          style={{ position: 'absolute', right: -40, bottom: -80, opacity: 0.1, transform: [{ rotate: '-12deg' }] }}
+        >
+          <Drawing icon={icon} color={color} size={size * 2.6} />
+        </View>
+      )}
+      <Drawing icon={icon} color={color} size={size} />
+    </View>
+  );
+}
+
 function Pages({ data }: { data: WikiData }) {
   const { t, word } = useWords();
+  const colors = useColors();
   const wiki = useMemo(() => openWiki(data), [data]);
   const [find, setFind] = useState('');
   const [kind, setKind] = useState<ItemKind>('all');
@@ -75,7 +122,11 @@ function Pages({ data }: { data: WikiData }) {
       <Segments
         value={part}
         onChange={setWanted}
-        options={parts.map((value) => ({ value, label: `${word(`Part_${value}`)} ${countOf(found, value)}` }))}
+        options={parts.map((value) => ({
+          value,
+          label: `${word(`Part_${value}`)} ${countOf(found, value)}`,
+          icon: <Drawing icon={partIcons[value]} color={value === part ? colors.text : colors.muted} size={18} />,
+        }))}
       />
       {part === 'items' && (
         <Select
@@ -95,6 +146,17 @@ function Pages({ data }: { data: WikiData }) {
       <Txt size="caption" tone="subtle">
         {`${t('Baro_WSource', data.game, data.dlc)}. ${t('Baro_WCredit')}`}
       </Txt>
+      <Txt size="caption" tone="subtle">
+        {`${t('Baro_WIcons', iconCredits.authors)} ${iconCredits.site}, CC BY 3.0.`}
+      </Txt>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Button kind="quiet" icon="external" onPress={() => visit(iconCredits.site)}>
+          game-icons.net
+        </Button>
+        <Button kind="quiet" icon="external" onPress={() => visit(iconCredits.license)}>
+          CC BY 3.0
+        </Button>
+      </View>
       <Entry wiki={wiki} path={path} setPath={setPath} />
     </View>
   );
@@ -102,11 +164,13 @@ function Pages({ data }: { data: WikiData }) {
 
 function Tile({
   onPress,
+  picture,
   title,
   dlc,
   children,
 }: {
   onPress: () => void;
+  picture: Picture;
   title: string;
   dlc?: boolean;
   children?: ReactNode;
@@ -128,7 +192,8 @@ function Tile({
         opacity: pressed ? 0.7 : 1,
       })}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Framed of={picture} size={28} />
         <Txt bold style={{ flex: 1 }}>
           {title}
         </Txt>
@@ -153,7 +218,13 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
         found.talents.slice(0, most).map(({ id }) => <Talent key={id} id={id} wiki={wiki} show={show} place />)}
       {part === 'items' &&
         found.items.slice(0, most).map((item) => (
-          <Tile key={item.id} title={say(item.name)} dlc={item.dlc} onPress={() => show(keyOf('item', item.id))}>
+          <Tile
+            key={item.id}
+            picture={pictureOf(wiki, 'item', item.id)}
+            title={say(item.name)}
+            dlc={item.dlc}
+            onPress={() => show(keyOf('item', item.id))}
+          >
             <Txt size="small" tone="muted">
               {`${word(`Kind_${item.kind}`)} · ${price(item)}`}
             </Txt>
@@ -161,7 +232,13 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
         ))}
       {part === 'afflictions' &&
         found.afflictions.slice(0, most).map(({ id, name, text, dlc, cures }) => (
-          <Tile key={id} title={say(name)} dlc={dlc} onPress={() => show(keyOf('affliction', id))}>
+          <Tile
+            key={id}
+            picture={pictureOf(wiki, 'affliction', id)}
+            title={say(name)}
+            dlc={dlc}
+            onPress={() => show(keyOf('affliction', id))}
+          >
             <Txt size="small" tone="muted">
               {say(text)}
             </Txt>
@@ -178,7 +255,13 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
         ))}
       {part === 'creatures' &&
         found.creatures.slice(0, most).map(({ id, name, text, dlc, health, enters }) => (
-          <Tile key={id} title={say(name)} dlc={dlc} onPress={() => show(keyOf('creature', id))}>
+          <Tile
+            key={id}
+            picture={pictureOf(wiki, 'creature', id)}
+            title={say(name)}
+            dlc={dlc}
+            onPress={() => show(keyOf('creature', id))}
+          >
             <Txt size="small" tone="muted">
               {say(text)}
             </Txt>
@@ -190,7 +273,13 @@ function List({ part, found, wiki, show }: { part: Part; found: Found; wiki: Wik
         ))}
       {part === 'submarines' &&
         found.submarines.map(({ id, name, dlc, kind, tier, price: cost, crewFrom, crewTo }) => (
-          <Tile key={id} title={name} dlc={dlc} onPress={() => show(keyOf('submarine', id))}>
+          <Tile
+            key={id}
+            picture={pictureOf(wiki, 'submarine', id)}
+            title={name}
+            dlc={dlc}
+            onPress={() => show(keyOf('submarine', id))}
+          >
             <Txt size="small" tone="muted">
               {[word(`Sub_${kind}`), kind !== 'shuttle' && t('Baro_WTier', tier), t('Baro_WPrice', format.number(cost))]
                 .filter(Boolean)
@@ -308,7 +397,7 @@ function Talent({ id, wiki, show, place }: { id: string; wiki: WikiPages; show: 
   if (!talent || !at) return null;
   const recipes = talent.recipes.flatMap((item) => wiki.item(item)?.name ?? []).map(say);
   return (
-    <Tile title={say(talent.name)} onPress={() => show(keyOf('talent', id))}>
+    <Tile picture={pictureOf(wiki, 'talent', id)} title={say(talent.name)} onPress={() => show(keyOf('talent', id))}>
       {place && (
         <Txt size="caption" tone="subtle">
           {`${word(`Job_${at.job.id}`)} · ${say(at.tree.name)}`}
@@ -327,15 +416,21 @@ function Talent({ id, wiki, show, place }: { id: string; wiki: WikiPages; show: 
 /** Names that lead to their own pages. */
 function Links({ kind, ids, wiki, show }: { kind: EntryKind; ids: string[]; wiki: WikiPages; show: Show }) {
   const { t, say } = useWords();
+  const colors = useColors();
   const [all, setAll] = useState(false);
   const shown = all ? ids : ids.slice(0, 10);
   return (
     <View style={{ flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {shown.map((id) => {
         const name = kind === 'submarine' ? undefined : wiki[kind](id)?.name;
+        const { icon, tone } = pictureOf(wiki, kind, id);
         return (
           name && (
-            <Button key={id} onPress={() => show(keyOf(kind, id))}>
+            <Button
+              key={id}
+              icon={<Drawing icon={icon} color={named(colors, tone) ?? colors.text} size={20} />}
+              onPress={() => show(keyOf(kind, id))}
+            >
               {say(name)}
             </Button>
           )
@@ -373,6 +468,7 @@ function Entry({ wiki, path, setPath }: { wiki: WikiPages; path: Key[]; setPath:
       {kind && id && one && (
         <View key={key} style={{ gap: 18 }}>
           {path.length > 1 && <Button onPress={() => setPath(path.slice(0, -1))}>{t('Plan_Back')}</Button>}
+          <Framed of={pictureOf(wiki, kind, id)} size={96} large />
           {'dlc' in one && one.dlc && <Badge tone="info">{t('Baro_WDlc')}</Badge>}
           <About kind={kind} id={id} wiki={wiki} show={(next) => setPath([...path, next])} />
         </View>

@@ -175,6 +175,13 @@ public static class DependencyInjection
         });
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog, HappyMix.Infrastructure.Media.MediaCatalog>();
         services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, HappyMix.Infrastructure.Media.AniListSeasons>();
+        services.AddHttpClient(HappyMix.Infrastructure.Media.AnimeNameBook.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(15);
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("HappyMixBot/1.0");
+        });
+        services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, HappyMix.Infrastructure.Media.AnimeNameBook>();
+        services.AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates, HappyMix.Infrastructure.Media.ReleaseDates>();
         services.AddSingleton<HappyMix.Application.Abstractions.Events.IEventStore, SqliteEventStore>();
         services.AddSingleton<IMatchAnnouncementStateFactory, SqliteMatchAnnouncementStateFactory>();
         services.AddOptions<StorageOptions>()

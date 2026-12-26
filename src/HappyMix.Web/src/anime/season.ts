@@ -1,5 +1,6 @@
 import type { AnimeCard, AnimeEpisode, AnimeFormat, AnimeWatchlist } from '@/api/generated';
 import { addDays } from '@/lib/dates';
+import type { TextKey } from '@/lib/textKey';
 
 /** The rules of the Anime pages, for the site and the app. Days are dates like 2026-12-26 in the viewer's time zone. */
 
@@ -29,6 +30,55 @@ export interface Choice {
 
 /** How many titles show before "Show more". */
 export const shownAtOnce = 40;
+
+/** AniList's genres; it seldom adds one, and that shows as AniList writes it. */
+const genres: Partial<Record<string, TextKey>> = {
+  Action: 'Anime_Genre_Action',
+  Adventure: 'Anime_Genre_Adventure',
+  Comedy: 'Anime_Genre_Comedy',
+  Drama: 'Anime_Genre_Drama',
+  Ecchi: 'Anime_Genre_Ecchi',
+  Fantasy: 'Anime_Genre_Fantasy',
+  Horror: 'Anime_Genre_Horror',
+  'Mahou Shoujo': 'Anime_Genre_MahouShoujo',
+  Mecha: 'Anime_Genre_Mecha',
+  Music: 'Anime_Genre_Music',
+  Mystery: 'Anime_Genre_Mystery',
+  Psychological: 'Anime_Genre_Psychological',
+  Romance: 'Anime_Genre_Romance',
+  'Sci-Fi': 'Anime_Genre_SciFi',
+  'Slice of Life': 'Anime_Genre_SliceOfLife',
+  Sports: 'Anime_Genre_Sports',
+  Supernatural: 'Anime_Genre_Supernatural',
+  Thriller: 'Anime_Genre_Thriller',
+};
+
+export const genresOf = (title: AnimeCard, t: (key: TextKey) => string) =>
+  title.genres.map((genre) => {
+    const key = genres[genre];
+    return key ? t(key) : genre;
+  });
+
+/** The title in the viewer's language when somebody has translated it; the ones it had are then the other titles. */
+export function inLanguage(title: AnimeCard, language: string): AnimeCard {
+  const own = language === 'uk' ? title.titleUk : language === 'ru' ? title.titleRu : null;
+  if (!own || own === title.title) return title;
+  return { ...title, title: own, otherTitle: [title.title, title.otherTitle].filter(Boolean).join(' / ') };
+}
+
+const elsewhere = ['CN', 'TW', 'KR'];
+
+/** Titles in the viewer's language. Chinese and Korean ones only when asked for, or when they are on one of the viewer's lists. */
+export const forViewer = (
+  titles: AnimeCard[],
+  { language, foreign, lists }: { language: string; foreign: boolean; lists: AnimeWatchlist[] },
+) =>
+  titles
+    .filter(
+      (title) =>
+        foreign || !title.country || !elsewhere.includes(title.country) || lists.some((list) => isOn(list, title)),
+    )
+    .map((title) => inLanguage(title, language));
 
 export const isOn = (list: AnimeWatchlist, title: Pick<AnimeCard, 'id'>) => list.titles.includes(title.id);
 

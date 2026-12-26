@@ -13,11 +13,13 @@ import { useServer } from '@/shell/ServerContext';
 import { Note, PageHead, Tabs } from '../parts';
 import { Advice } from './Advice';
 import { follows, inView, ownRoles, type RoleView, strongRights, views } from './model';
+import { Order } from './OrderTab';
 import { type Dialog, KindBadge, setId, useRoleName, useSetName } from './parts';
 import { RoleDialogs } from './RoleDialogs';
 
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Role_Tab_Roles'],
+  ['order', 'Role_Tab_Order'],
   ['people', 'Role_Tab_People'],
   ['advice', 'Role_Tab_Advice'],
 ];
@@ -70,6 +72,8 @@ export function RolesPage({ tab, member }: { tab: string | undefined; member?: s
               <People page={page} show={show} />
             ) : tabKey === 'advice' ? (
               <Advice page={page} show={show} />
+            ) : tabKey === 'order' ? (
+              <Order page={page} />
             ) : (
               <Roles page={page} show={show} />
             )}

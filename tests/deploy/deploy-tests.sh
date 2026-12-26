@@ -36,6 +36,7 @@ case "$1" in
     elif [[ $* == *'stop bot'* ]]; then rm -f "$TEST_STATE/new.running";
     elif [[ $* == *'ps -q bot'* ]]; then echo new;
     else exit 3; fi;;
+  exec) if [[ $2 == -i ]]; then cat >"$TEST_STATE/app"; fi;;
   *) echo "Unexpected fake Docker command: $*" >&2; exit 3;;
 esac
 DOCKER
@@ -54,13 +55,18 @@ for scenario in success pull-fail backup-fail config-fail start-fail unhealthy o
   cp "$repo/deploy/deploy.sh" "$repo/deploy/backup.sh" "$repo/compose.production.yaml" "$release/"
   printf 'fake-runtime-values\n' >"$HAPPYMIX_ROOT/bot.env"
   chmod 600 "$HAPPYMIX_ROOT/bot.env"
+  printf 'the app' >"$release/happymix.apk"
   touch "$TEST_STATE/old.running"
   if [[ $scenario == bad-mode ]]; then chmod 644 "$HAPPYMIX_ROOT/bot.env"; fi
-  if bash "$release/deploy.sh" "$image" "$commit" 1 >"$HAPPYMIX_ROOT/output" 2>&1; then
+  if bash "$release/deploy.sh" "$image" "$commit" 1 v1.2.3 >"$HAPPYMIX_ROOT/output" 2>&1; then
     [[ $scenario == success ]] || { cat "$HAPPYMIX_ROOT/output"; exit 1; }
     test -L "$HAPPYMIX_ROOT/current"
     test "$(cat "$release/deployed-image.txt")" = "$image"
     test -s "$(cat "$release/pre-deploy-backup.txt")"
+    test "$(cat "$TEST_STATE/app")" = 'the app'
+    test ! -e "$release/happymix.apk"
+    # The post looks for the app, so the app is there first.
+    [[ $(grep -n 'happymix.apk' "$TEST_STATE/calls" | cut -d: -f1) -lt $(grep -n 'ready-release' "$TEST_STATE/calls" | cut -d: -f1) ]]
     test -f "$TEST_STATE/new.running"
     test ! -e "$TEST_STATE/old.running"
   else

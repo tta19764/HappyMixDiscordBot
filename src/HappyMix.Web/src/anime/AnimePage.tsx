@@ -6,9 +6,10 @@ import { Icon } from '@/components/Icon';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { type Format, noon, useFormatIn } from '@/lib/format';
+import { keptSwitch } from '@/lib/keptSwitch';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
-import { DayStrip, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
+import { Check, DayStrip, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { AnimeSheet } from './AnimeSheet';
 import { SlotButton, TitleCard } from './parts';
@@ -20,6 +21,7 @@ import {
   comingOrders,
   firstOf,
   formats,
+  forViewer,
   inOrder,
   isOn,
   type Order,
@@ -31,6 +33,9 @@ import {
   views,
   week,
 } from './season';
+
+/** Whether this browser shows Chinese and Korean titles too. */
+const foreignShown = keptSwitch('hm-anime-foreign', false);
 
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Anime_Now'],
@@ -50,6 +55,12 @@ export function AnimePage({ tab }: { tab: string | undefined }) {
   const next = useQuery({ ...queries.animeNext, enabled: open === 'next' });
   const [chosen, setChosen] = useState<AnimeCard>();
   const announced = useQuery({ ...queries.animeAnnounced, enabled: open === 'announced' });
+  const lists = useLists();
+  const foreign = foreignShown.useIsOn();
+  const seen = <Page extends { titles: AnimeCard[] }>(page: Page): Page => ({
+    ...page,
+    titles: forViewer(page.titles, { language: t.language, foreign, lists }),
+  });
   return (
     <>
       <PageHead title={t('Anime_Title')} lead={t('Anime_Lead')} />
@@ -59,23 +70,28 @@ export function AnimePage({ tab }: { tab: string | undefined }) {
         open={open}
         items={tabs.map(([key, label]) => ({ key, label: t(label) }))}
       />
+      <Check
+        label={t('Anime_Foreign')}
+        checked={foreign}
+        onChange={(event) => foreignShown.turn(event.target.checked)}
+      />
       {open === 'announced' ? (
         <Kept key={open} query={announced} format={format}>
           {(page, at) => (
-            <Coming titles={page.titles} hint={t('Anime_AnnouncedHint', at)} format={format} onOpen={setChosen} />
+            <Coming titles={seen(page).titles} hint={t('Anime_AnnouncedHint', at)} format={format} onOpen={setChosen} />
           )}
         </Kept>
       ) : open === 'next' ? (
         <Kept key={open} query={next} format={format}>
-          {(page) => <Coming titles={page.titles} season={page} format={format} onOpen={setChosen} />}
+          {(page) => <Coming titles={seen(page).titles} season={page} format={format} onOpen={setChosen} />}
         </Kept>
       ) : (
         <Kept key={open} query={now} format={format}>
           {(page) =>
             open === 'week' ? (
-              <Timetable page={page} format={format} onOpen={setChosen} />
+              <Timetable page={seen(page)} format={format} onOpen={setChosen} />
             ) : (
-              <ThisSeason page={page} format={format} onOpen={setChosen} />
+              <ThisSeason page={seen(page)} format={format} onOpen={setChosen} />
             )
           }
         </Kept>

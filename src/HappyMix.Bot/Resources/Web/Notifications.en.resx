@@ -58,4 +58,5 @@
   <data name="Notice_ParcelProblem" xml:space="preserve"><value>Something is wrong with the parcel {0}</value></data>
   <data name="Notice_ParcelKeyStopped" xml:space="preserve"><value>Your Nova Poshta key stopped working: add a new one</value></data>
   <data name="Notice_StreakReminder" xml:space="preserve"><value>🔥 {0}: not done today yet. Days in a row: {1}</value></data>
+  <data name="Release_Android" xml:space="preserve"><value>Download for Android</value></data>
 </root>

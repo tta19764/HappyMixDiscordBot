@@ -173,6 +173,19 @@ public sealed partial class RoleBook
         return adminId != Census.OwnerId && role.Id != Census.GuildId && role.Position >= (Top(adminId)?.Position ?? 0) ? RoleBlock.AboveYou : null;
     }
 
+    /// <summary>
+    /// Why the role can't be put elsewhere in the list; null when it can. An app's role can be moved like any other. Everything locked stands above
+    /// everything that isn't.
+    /// </summary>
+    public RoleLock? Lock(GuildRole role, ulong adminId)
+    {
+        if ((BotRights & ServerRights.ManageRoles) == 0)
+            return RoleLock.NoRight;
+        if (role.Position >= (botTop?.Position ?? 0))
+            return role == botTop ? RoleLock.BotRole : RoleLock.AboveBot;
+        return adminId != Census.OwnerId && role.Position >= (Top(adminId)?.Position ?? 0) ? RoleLock.AboveYou : null;
+    }
+
     /// <summary>Giving and taking also leaves alone roles that follow something else: a group's members have the group's role, players of a job the job's.</summary>
     public bool CanGive(GuildRole role, ulong adminId) => role.Id != Census.GuildId && Block(role, adminId) is null && Kind(role) is not (RoleKind.Group or RoleKind.Job);
 

@@ -39,6 +39,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     public Roles.FakeServerRoles Roles { get; } = new();
     public FakeJobs Jobs { get; } = new();
     public FakePushes Pushes { get; } = new();
+    public Calendar.FakeDates Dates { get; } = new();
     public FakeCsFloat CsFloat { get; } = new();
     public FakeListings Listings { get; } = new();
     public Barotrauma.FakeWorkshop Workshop { get; } = new();
@@ -91,7 +92,8 @@ internal sealed class ApiFixture : IAsyncDisposable
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.IParcelNotifier>(fixture.ParcelNotifier)
             .AddSingleton<HappyMix.Application.Abstractions.Parcels.ISecretBox, Parcels.FakeSecrets>()
             .AddSingleton<HappyMix.Application.Abstractions.Streaks.IStreakNotifier>(fixture.StreakNotifier);
-        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>();
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, Anime.FakeNames>();
+        builder.Services.AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>().AddSingleton<HappyMix.Application.Abstractions.Media.IReleaseDates>(fixture.Dates);
         builder.Services.AddSingleton<IDashboardDiscord>(fixture.Discord).AddSingleton<IApiHost, EnglishHost>()
             .AddSingleton<IGroupRoleGateway, NoRoles>().AddSingleton<IGuildMemberGateway, EveryoneIsHere>()
             .AddSingleton<HappyMix.Application.Abstractions.Roles.IServerRoles>(fixture.Roles)
@@ -114,6 +116,7 @@ internal sealed class ApiFixture : IAsyncDisposable
         app.MapControllers();
         app.MapHappyMixApiDocument();
         app.MapSite(fixture.folder);
+        app.MapAndroidDownload();
         app.MapGet("/test/signin/{id}", (HttpContext http, string id) => http.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(ClaimTypes.NameIdentifier, id), new Claim(ClaimTypes.Name, "user" + id)], CookieAuthenticationDefaults.AuthenticationScheme))));
         await app.Services.InitializeDatabaseAsync();
@@ -137,9 +140,9 @@ internal sealed class ApiFixture : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         clients.ForEach(client => client.Dispose());
+        string connection = Persistence.SqliteTestDatabase.ConnectionOf(app.Services);
         await app.DisposeAsync();
-        // Connections stay open for the next question; Windows deletes no file that is open.
-        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        Persistence.SqliteTestDatabase.CloseFiles(connection);
         // Only this fixture's own temporary folder.
         if (Directory.Exists(folder))
             Directory.Delete(folder, recursive: true);
@@ -363,7 +366,7 @@ internal sealed class ApiFixture : IAsyncDisposable
     private sealed class EnglishHost : IApiHost
     {
         public string DefaultTimeZone => "Europe/Kyiv";
-        public string Translate(string messageOrKey, params object[] arguments) => messageOrKey;
+        public string Translate(string messageOrKey, params object[] arguments) => string.Join(' ', [messageOrKey, .. arguments]);
         public IReadOnlyList<CommandGroup> Commands(bool administrator) => [new("general", "Basics", [new("help", "Shows the commands", "", [])])];
         public Task<string?> GamePictureAsync(string appId, CancellationToken cancellationToken) => Task.FromResult(appId == "730" ? "https://shared.akamai.steamstatic.com/730.jpg" : null);
     }

@@ -91,6 +91,13 @@ ln -sfn "$release" "$root/current"
 finished=true
 printf 'Deployed commit %s successfully. Database backup: %s\n' "$commit" "$backup"
 
+# The Android app goes to the data volume, where only the bot hands it out. A release works without it, so this can't fail one.
+if [[ -s $release/happymix.apk ]]; then
+  docker exec -i "$container" sh -c 'mkdir -p /app/data/android && cat > /app/data/android/happymix.tmp && mv /app/data/android/happymix.tmp /app/data/android/happymix.apk' \
+    <"$release/happymix.apk" || echo 'The Android app was not copied; the release post has no download button.' >&2
+  rm -f "$release/happymix.apk"
+fi
+
 # Publish release notes only after the deployment health checks and current link succeed.
 release_tag=${4:-}
 if [[ -n $release_tag ]]; then

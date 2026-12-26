@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import {
   type Choice,
@@ -10,6 +10,7 @@ import {
   comingOrders,
   firstOf,
   formats,
+  forViewer,
   inOrder,
   isOn,
   type Order,
@@ -26,7 +27,9 @@ import { AnimeSheet, SlotRow, TitleCard } from '../../src/anime/parts';
 import { createFormat, type Format, noon } from '../../src/format';
 import { Select } from '../../src/pickers';
 import { useServer, useText } from '../../src/server';
-import { BackButton, Button, Card, Empty, Input, Loaded, Rows, Screen, Segments, Txt } from '../../src/ui';
+import { useSettings } from '../../src/session';
+import { storage } from '../../src/storage';
+import { BackButton, Button, Card, Empty, Input, Loaded, Rows, Screen, Segments, Toggle, Txt } from '../../src/ui';
 
 const tabs = ['now', 'week', 'next', 'announced'] as const;
 type Tab = (typeof tabs)[number];
@@ -43,10 +46,20 @@ export default function Anime() {
   const next = useQuery({ ...queries.animeNext, enabled: tab === 'next' });
   const announced = useQuery({ ...queries.animeAnnounced, enabled: tab === 'announced' });
   const query = { now, week: now, next, announced }[tab];
+  const { language } = useSettings();
+  const lists = useLists();
+  const [foreign, showForeign] = useForeign();
+  const seen = <Page extends { titles: AnimeCard[] }>(page: Page): Page => ({
+    ...page,
+    titles: forViewer(page.titles, { language, foreign, lists }),
+  });
   return (
     <Screen onRefresh={query.refetch}>
       <BackButton to="/more" />
       <Txt size="title">{t('Anime_Title')}</Txt>
+      <Txt size="small" tone="muted">
+        {t('Anime_Lead')}
+      </Txt>
       <Segments
         value={tab}
         onChange={setTab}
@@ -57,23 +70,24 @@ export default function Anime() {
           { value: 'announced', label: t('Anime_Announced') },
         ]}
       />
+      <Toggle label={t('Anime_Foreign')} value={foreign} onChange={showForeign} />
       {tab === 'announced' ? (
         <Kept key={tab} query={announced} format={format}>
           {(page, at) => (
-            <Coming titles={page.titles} hint={t('Anime_AnnouncedHint', at)} format={format} onOpen={setChosen} />
+            <Coming titles={seen(page).titles} hint={t('Anime_AnnouncedHint', at)} format={format} onOpen={setChosen} />
           )}
         </Kept>
       ) : tab === 'next' ? (
         <Kept key={tab} query={next} format={format}>
-          {(page) => <Coming titles={page.titles} season={page} format={format} onOpen={setChosen} />}
+          {(page) => <Coming titles={seen(page).titles} season={page} format={format} onOpen={setChosen} />}
         </Kept>
       ) : (
         <Kept key={tab} query={now} format={format}>
           {(page) =>
             tab === 'week' ? (
-              <Timetable page={page} format={format} onOpen={setChosen} />
+              <Timetable page={seen(page)} format={format} onOpen={setChosen} />
             ) : (
-              <ThisSeason page={page} format={format} onOpen={setChosen} />
+              <ThisSeason page={seen(page)} format={format} onOpen={setChosen} />
             )
           }
         </Kept>
@@ -81,6 +95,19 @@ export default function Anime() {
       {chosen && <AnimeSheet title={chosen} format={format} close={() => setChosen(undefined)} />}
     </Screen>
   );
+}
+
+/** Whether this phone shows Chinese and Korean titles too. */
+function useForeign() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    void storage.get('anime-foreign').then((kept) => setOn(kept === 'on'));
+  }, []);
+  const change = (next: boolean) => {
+    setOn(next);
+    void storage.set('anime-foreign', next ? 'on' : 'off');
+  };
+  return [on, change] as const;
 }
 
 /** What AniList said, a word when that is old because it doesn't answer, or a button to try again when it never did. */

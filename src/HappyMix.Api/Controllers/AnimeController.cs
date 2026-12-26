@@ -15,8 +15,12 @@ public sealed record AnimeNextEpisode(int Number, DateTimeOffset At);
 /// <param name="Minutes">An episode's length.</param>
 /// <param name="Starts">The first day in Japan. The month or day is null while it isn't known.</param>
 /// <param name="Rating">Out of 10.</param>
+/// <param name="TitleUk">In Ukrainian, from Hikka; null while nobody has translated it.</param>
+/// <param name="TitleRu">In Russian, from Shikimori; null while nobody has translated it.</param>
+/// <param name="Country">Where it was made: JP, CN, KR or TW.</param>
 public sealed record AnimeCard(string Id, string Title, string? OtherTitle, string? Url, string? ImageUrl, AnimeFormat Format, AnimeState State, int? Out, int? Total, int? Minutes,
-    AnimeNextEpisode? Next, AnimeDay? Starts, IReadOnlyList<string> Genres, double? Rating);
+    AnimeNextEpisode? Next, AnimeDay? Starts, IReadOnlyList<string> Genres, double? Rating,
+    string? TitleUk, string? TitleRu, string? Country);
 
 /// <summary>A season's anime, the most popular first.</summary>
 /// <param name="Episodes">What airs from a day ago to more than a week ahead; empty for the next season.</param>
@@ -60,6 +64,6 @@ public sealed class AnimeController(ISender sender) : ApiController
     {
         var title = item.Title;
         return new AnimeCard(title.Id, title.Title, title.OtherTitle, title.Url, title.ImageUrl, title.Format, item.State, item.Out, title.Episodes, title.Minutes,
-            item.Next is { } next ? new AnimeNextEpisode(next.Number, next.At) : null, title.Starts, title.Genres, title.Rating);
+            item.Next is { } next ? new AnimeNextEpisode(next.Number, next.At) : null, title.Starts, title.Genres, title.Rating, title.Names?.Ukrainian, title.Names?.Russian, title.Country);
     }).ToArray();
 }

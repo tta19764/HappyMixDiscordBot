@@ -3,6 +3,7 @@ using Discord;
 using Discord.Net;
 using Discord.WebSocket;
 using HappyMix.Application.Abstractions.Roles;
+using HappyMix.Application.Roles;
 
 namespace HappyMix.Bot.Services;
 
@@ -66,21 +67,49 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
         return true;
     });
 
-    /// <summary>The roles between move one place down and the role takes the highest of their places, so nothing above changes.</summary>
+    /// <summary>Puts a role right below another one. The others keep their order, also those that share a place.</summary>
     private async Task PlaceAsync(SocketGuild guild, ulong adminId, ulong roleId, ulong upperId, CancellationToken cancellationToken)
     {
         // The live connection may not know a new role yet.
-        var all = ((await discord.Rest.GetGuildAsync(guild.Id, Because(guild, adminId, cancellationToken)))?.Roles ?? []).ToList();
-        if (all.Find(role => role.Id == upperId) is not { } upper || all.Find(role => role.Id == roleId) is not { } moved)
+        var all = Sorted((await discord.Rest.GetGuildAsync(guild.Id, Because(guild, adminId, cancellationToken)))?.Roles ?? [], guild.Id).ToList();
+        int top = guild.CurrentUser.Roles.Max(role => all.Find(item => item.Id == role.Id)?.Position ?? 0);
+        var movable = all.Where(role => role.Position < top).ToDictionary(role => role.Id, role => role.Position);
+        if (!movable.ContainsKey(roleId) || all.TrueForAll(role => role.Id != upperId))
             throw new ServerRoleException("The role is gone.");
-        var between = all.Where(role => role.Id != roleId && role.Position >= moved.Position && role.Position < upper.Position && role.Id != guild.Id).OrderBy(role => role.Position)
-            .ThenByDescending(role => role.Id).ToArray();
-        int[] places = between.Append(moved).Select(role => role.Position).Order().ToArray();
-        var order = between.Append(moved).Select((role, index) => (role, place: places[index])).Where(item => item.role.Position != item.place)
-            .Select(item => new ReorderRoleProperties(item.role.Id, item.place)).ToArray();
-        if (order.Length > 0)
-            await guild.ReorderRolesAsync(order, Because(guild, adminId, cancellationToken));
+        var order = RoleOrder.Below([.. all.Select(role => role.Id).Where(movable.ContainsKey)], roleId, upperId);
+        var places = RoleOrder.Places(movable, order, top) ?? throw new ServerRoleException("There is no room below HappyMix's role.");
+        if (places.Count > 0)
+            await guild.ReorderRolesAsync(places.Select(place => new ReorderRoleProperties(place.Key, place.Value)).ToArray(), Because(guild, adminId, cancellationToken));
     }
+
+    public Task<IReadOnlyList<ulong>?> ReorderAsync(ulong guildId, ulong adminId, IReadOnlyList<ulong> before, IReadOnlyList<ulong> order, CancellationToken cancellationToken = default) =>
+        RunAsync<IReadOnlyList<ulong>?>(guildId, async guild =>
+        {
+            var roles = await ReadOrderAsync();
+            if (!roles.Select(role => role.Id).SequenceEqual(before))
+                return null;
+            int top = guild.CurrentUser.Roles.Max(role => roles.Find(item => item.Id == role.Id)?.Position ?? 0);
+            var movable = roles.Where(role => role.Position < top).ToDictionary(role => role.Id, role => role.Position);
+            ulong[] wanted = [.. order.Skip(order.Count - movable.Count)];
+            if (!movable.Keys.ToHashSet().SetEquals(wanted))
+                return null;
+            var places = RoleOrder.Places(movable, wanted, top) ?? throw new ServerRoleException("There is no room below HappyMix's role.");
+            if (places.Count > 0)
+                await guild.ReorderRolesAsync(places.Select(place => new ReorderRoleProperties(place.Key, place.Value)).ToArray(), Because(guild, adminId, cancellationToken));
+            ulong[] now = [.. (await ReadOrderAsync()).Select(role => role.Id)];
+            string moved = string.Join(", ", places.Select(place => $"{place.Key} to {place.Value}"));
+            LogOrder(logger, adminId, guildId, moved);
+            // The dashboard reads roles from the live connection, which hears of the change a moment later.
+            for (int wait = 0; wait < 30 && !Sorted(guild.Roles, guildId).Select(role => role.Id).SequenceEqual(now); wait++)
+                await Task.Delay(100, cancellationToken);
+            return now;
+
+            async Task<List<IRole>> ReadOrderAsync() =>
+                [.. Sorted((await discord.Rest.GetGuildAsync(guildId, Because(guild, adminId, cancellationToken)))?.Roles ?? throw new ServerRoleException("Discord doesn't show the roles."), guildId)];
+        });
+
+    /// <summary>Highest first and without @everyone. Of two at the same place Discord puts the older one higher.</summary>
+    private static IEnumerable<IRole> Sorted(IEnumerable<IRole> roles, ulong guildId) => roles.Where(role => role.Id != guildId).OrderByDescending(role => role.Position).ThenBy(role => role.Id);
 
     public Task UpdateAsync(ulong guildId, ulong adminId, GuildRole before, RoleDraft role, CancellationToken cancellationToken = default) => RunAsync(guildId, async guild =>
     {
@@ -181,6 +210,9 @@ internal sealed partial class DiscordServerRoles(DiscordSocketClient discord, IM
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Administrator {AdminId} {What} role {RoleId} on server {GuildId}, permissions {Rights}")]
     private static partial void LogChange(ILogger logger, ulong adminId, string what, ulong roleId, ulong guildId, ulong rights);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Administrator {AdminId} changed the order of roles on server {GuildId}: [{Moved}]")]
+    private static partial void LogOrder(ILogger logger, ulong adminId, ulong guildId, string moved);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Administrator {AdminId} changed roles of member {UserId} on server {GuildId}: gave [{Added}], took [{Removed}]")]
     private static partial void LogMember(ILogger logger, ulong adminId, ulong userId, ulong guildId, string added, string removed);

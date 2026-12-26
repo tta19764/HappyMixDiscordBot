@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Offline snapshot of the entire SQLite volume, including any uncheckpointed sidecars.
+# Left out: the Android app and copies of card pictures, which come back by themselves.
 # The caller must stop every bot using this volume before calling this script.
 set -Eeuo pipefail
 umask 077
@@ -22,7 +23,7 @@ name="history-$(date -u +%Y%m%dT%H%M%S)-$$.tar.gz"
 docker run --rm --network none --user 0 --entrypoint /bin/sh \
   --mount type=volume,source=happymix-data,target=/data,readonly \
   --mount "type=bind,source=$root/backups,target=/backup" \
-  "$image" -c 'umask 077; tar -C /data -czf "/backup/$1" .; chown "$2:$3" "/backup/$1"' \
+  "$image" -c 'umask 077; tar -C /data --exclude=./android --exclude="./*-battlegrounds" -czf "/backup/$1" .; chown "$2:$3" "/backup/$1"' \
   sh "$name" "$(id -u)" "$(id -g)"
 test -s "$root/backups/$name"
 printf '%s\n' "$root/backups/$name"

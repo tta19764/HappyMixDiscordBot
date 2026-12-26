@@ -158,6 +158,7 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await main.getByRole('button', { name: /^Calyxanide/ }).click();
   await expect(sheet.getByRole('heading', { name: 'Calyxanide' })).toBeVisible();
   await expect(sheet.getByText('Made of · Medical fabricator')).toBeVisible();
+  await expect(sheet.locator('svg[viewBox="0 0 512 512"]').first()).toBeVisible();
   await shot(page, 'wiki-item');
   await sheet.getByRole('button', { name: 'Husk infection' }).click();
   await sheet.getByRole('button', { name: 'Husk Chimera' }).click();
@@ -181,4 +182,11 @@ test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => 
   await expect(main.getByRole('button', { name: /^Revolver/ })).toBeHidden();
   expect(await fits(page)).toBe(true);
   await shot(page, 'wiki-items');
+
+  // Every card has a picture, and those who drew them are named.
+  const cards = main.locator('li > button');
+  expect(await cards.count()).toBeGreaterThan(40);
+  await expect(cards.filter({ hasNot: page.locator('svg path') })).toHaveCount(0);
+  await expect(main.getByText('Icons made by Andy Meneely')).toBeVisible();
+  await expect(main.getByRole('link', { name: 'https://game-icons.net' })).toBeVisible();
 });

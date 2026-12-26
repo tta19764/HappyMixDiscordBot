@@ -4,7 +4,17 @@ import type { Tone } from '@/components/ui';
 import type { TextKey } from '@/lib/textKey';
 import type { T } from '@/lib/useText';
 
-export { addMonths, calendarParts, type Entry, entriesIn, entriesOn, pickedDate, weeksOf } from './days';
+export {
+  addMonths,
+  calendarParts,
+  dotsOf,
+  type Entry,
+  entriesIn,
+  entriesOn,
+  foldReleases,
+  pickedDate,
+  weeksOf,
+} from './days';
 
 /** HappyMix's own celebrations have texts; added ones have what was typed. */
 export const nameOf = (t: T, { id, name }: CelebrationCard) => name ?? t(`Day_${id}` as TextKey);

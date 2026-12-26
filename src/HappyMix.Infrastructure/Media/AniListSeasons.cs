@@ -15,8 +15,8 @@ namespace HappyMix.Infrastructure.Media;
 internal sealed partial class AniListSeasons(IHttpClientFactory clients, IDbContextFactory<HappyMixDbContext> factory, IClock clock, ILogger<AniListSeasons> logger) : IAnimeSeasons
 {
     /// <summary>The name in MediaCache. A new number when <see cref="AnimeList"/> changes its shape.</summary>
-    private const string CacheSource = "anilist-seasons-1";
-    private const string Fields = "id isAdult title { english romaji } format status episodes duration startDate { year month day } nextAiringEpisode { episode airingAt } "
+    private const string CacheSource = "anilist-seasons-2";
+    private const string Fields = "id idMal countryOfOrigin isAdult title { english romaji } format status episodes duration startDate { year month day } nextAiringEpisode { episode airingAt } "
         + "coverImage { large } genres averageScore popularity siteUrl";
 
     /// <summary>Titles few people follow are left out of the older ones that still air, unless they have an episode these days.</summary>
@@ -206,7 +206,7 @@ internal sealed partial class AniListSeasons(IHttpClientFactory clients, IDbCont
             Int(starts, "year") is { } year ? new AnimeDay(year, month, month is null ? null : Int(starts, "day")) : null,
             Int(next, "episode"), Int(next, "airingAt") is { } at ? DateTimeOffset.FromUnixTimeSeconds(at) : null,
             Items(anime, "genres").Select(item => item.ValueKind == JsonValueKind.String ? item.GetString() : null).OfType<string>().Take(4).ToArray(),
-            Int(anime, "averageScore") / 10.0, Int(anime, "popularity") ?? 0);
+            Int(anime, "averageScore") / 10.0, Int(anime, "popularity") ?? 0, Int(anime, "idMal"), Text(anime, "countryOfOrigin"));
     }
 
     private static JsonElement? Object(JsonElement? element, string name) =>

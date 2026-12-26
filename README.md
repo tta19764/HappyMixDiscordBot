@@ -4,7 +4,7 @@ HappyMix is a Discord bot with a web dashboard for a gaming community: it helps 
 groups and events, vote on what to play or watch, follow esports, compare game stats and see what their Steam items
 are worth. Everything works in English, Ukrainian and Russian.
 
-Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.4.1**
+Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architecture. Current version: **v0.4.2**
 (December 26, 2026).
 
 - **See what's in each release:** [release history](docs/CHANGELOG.md)
@@ -24,8 +24,8 @@ Built with .NET 10, Discord.Net, ASP.NET Core, React, SQLite and Clean Architect
 | **Games** | My games with Steam import and Want / Can / Won't marks, one play timeline from Steam and Discord, game news channels from Steam, and the top games of the server. |
 | **Stats** | Opt-in Dota 2, CS2 and League of Legends cards, games members played together, weekly summaries, a leaderboard and weekly titles. |
 | **Steam inventory** | CS2 and Dota 2 item value in USD, EUR or UAH, a daily value chart, a per-game item search with the Steam Market's filters, CS2 items at Steam or CSFloat prices, price alerts by DM and the queue of prices being refreshed. |
-| **Calendar** | Ukrainian and international celebrations with a short explanation, members' birthdays and vacations by month. Members add celebrations and their own vacations; administrators turn celebrations on and off. |
-| **Roles and rights** | Administrators see who may do what in Discord and change it: roles that follow ready sets of rights or are only for show, with animated looks, the exact rights of one member, and advice about risky, repeated and unused roles. Profiles, mini profiles and the Members page show only the roles that say something about a person. |
+| **Calendar** | Ukrainian and international celebrations with a short explanation, members' birthdays and vacations by month, and for each person when episodes, seasons and films from their own and their groups' watchlists come out. Members add celebrations and their own vacations; administrators turn celebrations on and off. |
+| **Roles and rights** | Administrators see who may do what in Discord and change it: roles that follow ready sets of rights or are only for show, with animated looks, the exact rights of one member, the order of roles in the member list (refused when it would change what somebody may do), and advice about risky, repeated and unused roles. Profiles, mini profiles and the Members page show only the roles that say something about a person. |
 | **Places** | A map (OpenStreetMap) of where members have been, with stars, reviews, prices and who was there. Places are added by a Google Maps link, a name and address, a press on the map, or one's location at that moment. Everyone on the server sees them. |
 | **Streaks** | Reminders for things a member does every day, such as a TikTok streak: the first time, how often it repeats until the member marks the day as done, and where it comes (a private message, a channel, or the app). Only the member sees the page. |
 | **Parcels** | Nova Poshta parcels by tracking number, checked every half an hour, with a DM and a bell notice when one moves, arrives or has a problem. Route details show every step of the way, past and expected. A phone adds what is inside and what to pay; the member's own API key finds new parcels by itself. Phones and keys are stored encrypted, and only the member sees the page. |

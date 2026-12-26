@@ -72,8 +72,45 @@ internal sealed partial class PreviewAniList : DelegatingHandler
 
     private static readonly Sample[] All = [.. Now, .. Later, .. Announced];
 
+    /// <summary>What Hikka and Shikimori call them. In the preview an anime has the same number on every site.</summary>
+    private static readonly Dictionary<int, (string? Ukrainian, string? Russian)> Names = new()
+    {
+        [195604] = ("Чорна конюшина - 2 сезон", "Чёрный клевер 2"),
+        [189123] = ("Блакитна скринька - 2 сезон", "Голубая шкатулка 2"),
+        [195516] = ("Монолог травниці - 3 сезон", "Монолог фармацевта 3"),
+        [178083] = ("Токійські месники: Арка війни Трьох титанів", "Токийские мстители: Битва трёх небожителей"),
+        [207191] = ("Любовне зілля для коханого", "Я ведьма, которую возлюбленный попросил создать любовное зелье"),
+        [159042] = ("Переродження мечем - 2 сезон", "О моём перерождении в меч 2"),
+        [202282] = (null, "Искажённая страна чудес: Эпизод Саванакло"),
+        [160275] = ("Зроблено в Безодні: Таємниця пробудження", "Созданный в Бездне: Тайна пробуждения"),
+        [218011] = ("Єнот і лисиця", "Тануки и лис"),
+        [21] = ("Ван Піс", "Ван-Пис"),
+        [177704] = ("Машл: Магія та м'язи - 2 сезон, 2 частина", "Магия и мускулы: Турнир трёх магий — Финальный экзамен на звание Вестника Бога"),
+        [186822] = ("Хлопець, який їй сподобався, — не хлопець", "Парень, которым она увлечена, на самом деле не парень"),
+        [189323] = ("Рубіж Шанґрі-Ла: Поціновувач ігрошлаку кидає виклик божественній грі - 3 сезон", "Рубеж Шангри-Ла: Любитель игрошлака бросает вызов топ-игре 3"),
+        [171630] = ("Ван Піс", "Ван-Пис"),
+        [197620] = (null, "Сэкиро: Без поражения"),
+        [210073] = ("Золоте божество: Арка некерованого потяга", "Золотое божество: Неуправляемый поезд"),
+        [190244] = (null, "Рандеву с жизнью F: Последнее свидание"),
+        [205907] = (null, "Пылающий огонь"),
+        [198966] = ("Дандадан - 3 сезон", "Дандадан 3"),
+        [171952] = ("Сходження в тіні: Загублене відлуння", "Восхождение в тени! Реверберация"),
+        [209939] = ("Проводжальниця Фрірен - 3 сезон", "Провожающая в последний путь Фрирен: Золотая земля"),
+        [186712] = ("Самітниця-рокерка! - 2 сезон", "Одинокий рокер! 2"),
+        [211496] = ("Каґурабачі", "Кагурабати"),
+        [195200] = ("Убивця демонів: Замок нескінченності Фільм 2", "Клинок, рассекающий демонов: Бесконечный замок 2"),
+        [204429] = ("Людина-бензопила: Арка Найманих убивць", "Человек-бензопила: Наёмные убийцы"),
+        [213846] = ("Тільки я візьму новий рівень: Поза системою", "Поднятие уровня в одиночку: За гранью системы"),
+        [174871] = (null, "Волейбол!! Против Маленького Гиганта")
+    };
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        if (request is { RequestUri.Host: "api.hikka.io" })
+            return Reply(request, new JsonArray(Names.Select(item => (JsonNode)new JsonObject { ["mal_id"] = item.Key, ["title_ua"] = item.Value.Ukrainian }).ToArray()));
+        if (request is { RequestUri.Host: "shikimori.io" })
+            return Reply(request, new JsonObject { ["data"] = new JsonObject { ["animes"] = new JsonArray(Names.Select(item =>
+                (JsonNode)new JsonObject { ["malId"] = item.Key.ToString(CultureInfo.InvariantCulture), ["russian"] = item.Value.Russian }).ToArray()) } });
         if (request is not { RequestUri.Host: "graphql.anilist.co", Content: { } content })
             return await base.SendAsync(request, cancellationToken);
         using var asked = JsonDocument.Parse(await content.ReadAsStringAsync(cancellationToken));
@@ -81,12 +118,11 @@ internal sealed partial class PreviewAniList : DelegatingHandler
         asked.RootElement.TryGetProperty("variables", out var values);
         if (Answer(query, values) is not { } data)
             return await base.SendAsync(request, cancellationToken);
-        return new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent(new JsonObject { ["data"] = data }.ToJsonString(), Encoding.UTF8, "application/json"),
-            RequestMessage = request
-        };
+        return Reply(request, new JsonObject { ["data"] = data });
     }
+
+    private static HttpResponseMessage Reply(HttpRequestMessage request, JsonNode answer) =>
+        new(HttpStatusCode.OK) { Content = new StringContent(answer.ToJsonString(), Encoding.UTF8, "application/json"), RequestMessage = request };
 
     private static JsonObject? Answer(string query, JsonElement values)
     {
@@ -129,7 +165,7 @@ internal sealed partial class PreviewAniList : DelegatingHandler
         var began = sample.Status != "NOT_YET_RELEASED" ? Start.AddDays(-7.0 * Math.Min(sample.Aired, 12)).Date : (DateTime?)null;
         return new JsonObject
         {
-            ["id"] = sample.Id, ["isAdult"] = false, ["title"] = new JsonObject { ["english"] = sample.English, ["romaji"] = sample.Romaji },
+            ["id"] = sample.Id, ["idMal"] = sample.Id, ["countryOfOrigin"] = sample.Id == 205907 ? "CN" : "JP", ["isAdult"] = false, ["title"] = new JsonObject { ["english"] = sample.English, ["romaji"] = sample.Romaji },
             ["format"] = sample.Format, ["status"] = sample.Status, ["episodes"] = sample.Episodes, ["duration"] = sample.Format == "TV_SHORT" ? 3 : sample.Format == "MOVIE" ? 71 : 24,
             ["startDate"] = new JsonObject
             {

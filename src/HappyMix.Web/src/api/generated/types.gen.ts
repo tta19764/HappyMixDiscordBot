@@ -98,6 +98,9 @@ export type AnimeCard = {
     starts: null | AnimeDay;
     genres: Array<string>;
     rating: null | number;
+    titleUk: null | string;
+    titleRu: null | string;
+    country: null | string;
 };
 
 export type AnimeDay = {
@@ -334,6 +337,29 @@ export type BusySpan = {
 export type CalendarBirthday = {
     userId: string;
     date: string;
+};
+
+export type CalendarRelease = {
+    id: string;
+    source: string;
+    externalId: string;
+    kind: string;
+    title: string;
+    url: null | string;
+    imageUrl: null | string;
+    date: string;
+    at: null | string;
+    season: null | number;
+    first: null | number;
+    last: null | number;
+    lists: Array<CalendarReleaseList>;
+    titleUk: null | string;
+    titleRu: null | string;
+};
+
+export type CalendarReleaseList = {
+    groupId: string;
+    name: null | string;
 };
 
 export type CalendarView = {
@@ -3371,6 +3397,11 @@ export type RoleChangesInput = {
     remove: Array<string>;
 };
 
+export type RoleClash = {
+    higher: string;
+    lower: string;
+};
+
 export type RoleInput = {
     name: string;
     color: null | string;
@@ -3383,6 +3414,19 @@ export type RoleInput = {
 };
 
 export type RoleKind = 'everyone' | 'app' | 'booster' | 'group' | 'news' | 'job' | 'personal' | 'separator' | 'staff' | 'shop' | 'alerts' | 'access' | 'common' | 'display';
+
+export type RoleLock = 'noRight' | 'botRole' | 'aboveBot' | 'aboveYou';
+
+export type RoleOrderCheck = {
+    allowed: boolean;
+    clashes: Array<RoleClash>;
+    under: null | string;
+};
+
+export type RoleOrderInput = {
+    before: Array<string>;
+    order: Array<string>;
+};
 
 export type RolePerson = {
     userId: string;
@@ -3423,6 +3467,7 @@ export type RoleRow = {
     set: null | string;
     strays: boolean;
     above: null | string;
+    lock: null | RoleLock;
 };
 
 export type RoleShown = 'auto' | 'always' | 'never';
@@ -6144,6 +6189,44 @@ export type GetCalendarResponses = {
 };
 
 export type GetCalendarResponse = GetCalendarResponses[keyof GetCalendarResponses];
+
+export type GetCalendarReleasesData = {
+    body?: never;
+    path: {
+        guildId: string;
+    };
+    query?: {
+        from?: string;
+        to?: string;
+    };
+    url: '/api/v1/servers/{guildId}/calendar/releases';
+};
+
+export type GetCalendarReleasesErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+};
+
+export type GetCalendarReleasesError = GetCalendarReleasesErrors[keyof GetCalendarReleasesErrors];
+
+export type GetCalendarReleasesResponses = {
+    /**
+     * OK
+     */
+    200: Array<CalendarRelease>;
+};
+
+export type GetCalendarReleasesResponse = GetCalendarReleasesResponses[keyof GetCalendarReleasesResponses];
 
 export type GetCelebrationsData = {
     body?: never;
@@ -13310,6 +13393,58 @@ export type RaiseLabelErrors = {
 export type RaiseLabelError = RaiseLabelErrors[keyof RaiseLabelErrors];
 
 export type RaiseLabelResponses = {
+    /**
+     * No Content
+     */
+    204: unknown;
+};
+
+export type PreviewRoleOrderData = {
+    body: RoleOrderInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/order/preview';
+};
+
+export type PreviewRoleOrderErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type PreviewRoleOrderError = PreviewRoleOrderErrors[keyof PreviewRoleOrderErrors];
+
+export type PreviewRoleOrderResponses = {
+    /**
+     * OK
+     */
+    200: RoleOrderCheck;
+};
+
+export type PreviewRoleOrderResponse = PreviewRoleOrderResponses[keyof PreviewRoleOrderResponses];
+
+export type SetRoleOrderData = {
+    body: RoleOrderInput;
+    path: {
+        guildId: string;
+    };
+    query?: never;
+    url: '/api/v1/servers/{guildId}/roles/order';
+};
+
+export type SetRoleOrderErrors = {
+    /**
+     * Unprocessable Entity
+     */
+    422: ProblemDetails;
+};
+
+export type SetRoleOrderError = SetRoleOrderErrors[keyof SetRoleOrderErrors];
+
+export type SetRoleOrderResponses = {
     /**
      * No Content
      */
