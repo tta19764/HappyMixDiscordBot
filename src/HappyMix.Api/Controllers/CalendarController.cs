@@ -38,8 +38,10 @@ public sealed record CalendarReleaseList(Guid GroupId, string? Name);
 /// <param name="First">The first episode of that day. Null for a film, and when only the start of a season or an anime is known.</param>
 /// <param name="Last">The last one; the same as <paramref name="First"/> for a single episode.</param>
 /// <param name="Lists">The reader's lists that have the title, one's own first.</param>
+/// <param name="TitleUk">An anime's title in Ukrainian; null while nobody has translated it.</param>
+/// <param name="TitleRu">An anime's title in Russian; null while nobody has translated it.</param>
 public sealed record CalendarRelease(string Id, string Source, string ExternalId, string Kind, string Title, string? Url, string? ImageUrl, DateOnly Date, DateTimeOffset? At,
-    int? Season, int? First, int? Last, IReadOnlyList<CalendarReleaseList> Lists);
+    int? Season, int? First, int? Last, IReadOnlyList<CalendarReleaseList> Lists, string? TitleUk, string? TitleRu);
 
 /// <param name="Vacations">Those that go on now or are to come.</param>
 public sealed record VacationList(DateOnly Today, IReadOnlyList<VacationCard> Vacations);
@@ -88,7 +90,8 @@ public sealed class CalendarController(ISender sender, IDashboardDiscord discord
         {
             var item = release.Item;
             return new CalendarRelease($"{item.Source}-{item.ExternalId}-{release.Date:yyyyMMdd}-{release.Season}-{release.First}", item.Source!, item.ExternalId!, item.Kind, item.Title,
-                item.Url, item.ImageUrl, release.Date, release.At, release.Season, release.First, release.Last, release.Lists.Select(list => new CalendarReleaseList(list.GroupId, list.Name)).ToArray());
+                item.Url, item.ImageUrl, release.Date, release.At, release.Season, release.First, release.Last, release.Lists.Select(list => new CalendarReleaseList(list.GroupId, list.Name)).ToArray(),
+                release.Names?.Ukrainian, release.Names?.Russian);
         }).ToArray());
     }
 

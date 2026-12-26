@@ -120,6 +120,18 @@ public sealed class CalendarReleasesTests
     }
 
     [Fact]
+    public async Task AnAnimeHasItsTranslatedTitle()
+    {
+        await using var fixture = await CreateAsync();
+        var own = PersonalWatchlist.IdFor(Member);
+        await AddAsync(fixture, 0, own, Anime, "Title");
+        await AddAsync(fixture, 0, own, Show, "Show");
+        fixture.Dates.Dates[Anime] = [Whole("2027-01-10")];
+        fixture.Dates.Dates[Show] = [Whole("2027-01-11")];
+        Assert.Equal([("Title", "Назва", null), ("Show", null, null)], (await GetAsync(fixture, Member)).Select(item => (item.Title, item.TitleUk, item.TitleRu)));
+    }
+
+    [Fact]
     public async Task WithoutAKnownDateThereIsNothing()
     {
         await using var fixture = await CreateAsync();

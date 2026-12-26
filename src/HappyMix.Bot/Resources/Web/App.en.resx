@@ -1651,6 +1651,8 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Looks for a new version of the game and reads its cards.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>New episodes</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Checks series and films from the lists, and tells people when something is out.</value></data>
+  <data name="App_Job_refresh_anime" xml:space="preserve"><value>Anime</value></data>
+  <data name="App_Job_refresh_anime_Hint" xml:space="preserve"><value>Asks AniList every day for all announced anime, and for their Ukrainian and Russian titles.</value></data>
   <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Release dates</value></data>
   <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Asks when episodes, seasons and films from the watchlists come out, for the calendar. Series and films are asked about once a day.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Clip links</value></data>

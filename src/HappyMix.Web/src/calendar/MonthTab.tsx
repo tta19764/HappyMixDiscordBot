@@ -26,7 +26,7 @@ import {
   nameOf,
   weeksOf,
 } from './parts';
-import { releaseKinds, whatOf } from './releases';
+import { inLanguage, releaseKinds, whatOf } from './releases';
 
 const releasesShown = keptSwitch('hm-calendar-releases');
 const nothing: CalendarRelease[] = [];
@@ -66,7 +66,7 @@ export function MonthTab() {
   const view = useQuery(queries.calendar(from, to));
   const withReleases = releasesShown.useIsOn();
   const found = useQuery({ ...queries.calendarReleases(from, to), enabled: withReleases });
-  const releases = (withReleases && found.data) || nothing;
+  const releases = withReleases && found.data ? inLanguage(found.data, t.language) : nothing;
   const show = (next: string) => {
     setMonth(next);
     setDay(undefined);

@@ -353,6 +353,8 @@ export type CalendarRelease = {
     first: null | number;
     last: null | number;
     lists: Array<CalendarReleaseList>;
+    titleUk: null | string;
+    titleRu: null | string;
 };
 
 export type CalendarReleaseList = {

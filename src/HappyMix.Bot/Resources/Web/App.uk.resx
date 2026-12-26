@@ -1651,6 +1651,8 @@
   <data name="App_Job_read_battlegrounds_Hint" xml:space="preserve"><value>Шукає нову версію гри й читає її карти.</value></data>
   <data name="App_Job_watch_releases" xml:space="preserve"><value>Нові серії</value></data>
   <data name="App_Job_watch_releases_Hint" xml:space="preserve"><value>Перевіряє серіали й фільми зі списків і повідомляє, коли щось вийшло.</value></data>
+  <data name="App_Job_refresh_anime" xml:space="preserve"><value>Аніме</value></data>
+  <data name="App_Job_refresh_anime_Hint" xml:space="preserve"><value>Щодня питає в AniList про всі анонсовані аніме, а також їхні українські та російські назви.</value></data>
   <data name="App_Job_renew_release_dates" xml:space="preserve"><value>Дати релізів</value></data>
   <data name="App_Job_renew_release_dates_Hint" xml:space="preserve"><value>Дізнається, коли виходять серії, сезони та фільми зі списків перегляду, для календаря. Про серіали й фільми запитує раз на день.</value></data>
   <data name="App_Job_check_clips" xml:space="preserve"><value>Посилання на кліпи</value></data>

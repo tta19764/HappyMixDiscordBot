@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from 'react';
 
-/** A choice this browser remembers; it is on until somebody turns it off. */
-export function keptSwitch(stored: string) {
+/** A choice this browser remembers; until somebody makes it, it is on, or as told. */
+export function keptSwitch(stored: string, first = true) {
   const listeners = new Set<() => void>();
   const read = () => {
     try {
-      return localStorage.getItem(stored) !== 'off';
+      return (localStorage.getItem(stored) ?? (first ? 'on' : 'off')) !== 'off';
     } catch {
-      return true;
+      return first;
     }
   };
   const listen = (listener: () => void) => {

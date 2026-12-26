@@ -13,6 +13,9 @@ internal sealed class FakeDates : IReleaseDates
     public Task<IReadOnlyDictionary<MediaRef, IReadOnlyList<MediaRelease>>> KnownAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyDictionary<MediaRef, IReadOnlyList<MediaRelease>>>(Dates.Where(item => titles.Contains(item.Key)).ToDictionary());
 
+    public Task<IReadOnlyDictionary<MediaRef, int>> MalIdsAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<MediaRef, int>>(titles.Where(title => title.Source == "anilist" && int.TryParse(title.ExternalId, out _)).ToDictionary(title => title, title => int.Parse(title.ExternalId, System.Globalization.CultureInfo.InvariantCulture)));
+
     public Task RenewAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken)
     {
         Renewed.AddRange(titles);

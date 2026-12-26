@@ -29,12 +29,17 @@ internal sealed partial class ReleaseDates(IHttpClientFactory clients, IDbContex
     internal TimeSpan AnimePause { get; init; } = TimeSpan.FromSeconds(2);
 
     /// <param name="Ended">Nothing more is planned.</param>
-    internal sealed record Kept(bool Ended, MediaRelease[] Releases);
+    /// <param name="MalId">An anime's number on MyAnimeList.</param>
+    internal sealed record Kept(bool Ended, MediaRelease[] Releases, int? MalId = null);
 
     private string? TmdbKey => configuration["Media:TmdbApiKey"] is { Length: > 0 } key ? key : null;
 
     public async Task<IReadOnlyDictionary<MediaRef, IReadOnlyList<MediaRelease>>> KnownAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken) =>
         (await ReadAsync(titles, cancellationToken)).ToDictionary(item => item.Key, item => (IReadOnlyList<MediaRelease>)item.Value.Kept.Releases);
+
+    public async Task<IReadOnlyDictionary<MediaRef, int>> MalIdsAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken) =>
+        (await ReadAsync(titles.Where(title => title.Source == "anilist").ToArray(), cancellationToken)).Where(item => item.Value.Kept.MalId is not null)
+            .ToDictionary(item => item.Key, item => item.Value.Kept.MalId!.Value);
 
     public void Learn(MediaRef title) => _ = Task.Run(() => RenewAsync([title], CancellationToken.None));
 
@@ -105,7 +110,7 @@ internal sealed partial class ReleaseDates(IHttpClientFactory clients, IDbContex
         int[] ids = titles.Select(title => int.Parse(title.ExternalId, CultureInfo.InvariantCulture)).ToArray();
         var now = clock.UtcNow;
         var media = await PagesAsync("query ($page: Int, $ids: [Int]) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } media(id_in: $ids, type: ANIME) "
-            + "{ id format episodes startDate { year month day } } } }", page => new { page, ids }, cancellationToken);
+            + "{ id idMal format episodes startDate { year month day } } } }", page => new { page, ids }, cancellationToken);
         await Task.Delay(AnimePause, cancellationToken);
         var schedule = await PagesAsync("query ($page: Int, $ids: [Int], $from: Int, $to: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } "
             + "airingSchedules(mediaId_in: $ids, airingAt_greater: $from, airingAt_lesser: $to, sort: TIME) { mediaId episode airingAt } } }",
@@ -175,7 +180,7 @@ internal sealed partial class ReleaseDates(IHttpClientFactory clients, IDbContex
                 && (MediaCatalog.Int(starts, "year"), MediaCatalog.Int(starts, "month"), MediaCatalog.Int(starts, "day")) is ({ } year, { } month, { } day)
                 && Day($"{year:0000}-{month:00}-{day:00}") is { } first)
                 releases.Insert(0, new MediaRelease(null, null, first, null));
-            return new Kept(false, releases.Where(item => !IsBefore(item, from)).ToArray());
+            return new Kept(false, releases.Where(item => !IsBefore(item, from)).ToArray(), MediaCatalog.Int(about, "idMal"));
         });
     }
 

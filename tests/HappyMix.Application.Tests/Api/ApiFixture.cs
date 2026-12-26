@@ -140,9 +140,9 @@ internal sealed class ApiFixture : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         clients.ForEach(client => client.Dispose());
+        string connection = Persistence.SqliteTestDatabase.ConnectionOf(app.Services);
         await app.DisposeAsync();
-        // Connections stay open for the next question; Windows deletes no file that is open.
-        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        Persistence.SqliteTestDatabase.CloseFiles(connection);
         // Only this fixture's own temporary folder.
         if (Directory.Exists(folder))
             Directory.Delete(folder, recursive: true);

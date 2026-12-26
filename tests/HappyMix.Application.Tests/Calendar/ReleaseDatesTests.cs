@@ -64,6 +64,8 @@ public sealed class ReleaseDatesTests : IDisposable
         Assert.Equal([new(null, null, new DateOnly(2027, 3, 26), null)], await OneAsync(dates, AnimeFilm));
         // Only a month is announced.
         Assert.Empty(await OneAsync(dates, Vague));
+        // The number by which other sites know it, where it has one.
+        Assert.Equal([(Weekly, 22)], (await dates.MalIdsAsync([Show, Weekly, AnimeFilm], CancellationToken.None)).Select(item => (item.Key, item.Value)));
     }
 
     [Fact]
@@ -153,7 +155,7 @@ public sealed class ReleaseDatesTests : IDisposable
                 _ when question.Contains("airingSchedules", StringComparison.Ordinal) => """{"data":{"Page":{"pageInfo":{"hasNextPage":false},"airingSchedules":[""" + Episodes + "]}}}",
                 _ => """
                     {"data":{"Page":{"pageInfo":{"hasNextPage":false},"media":[
-                      {"id":2,"format":"TV","episodes":12,"startDate":{"year":2026,"month":12,"day":22}},
+                      {"id":2,"idMal":22,"format":"TV","episodes":12,"startDate":{"year":2026,"month":12,"day":22}},
                       {"id":3,"format":"MOVIE","episodes":1,"startDate":{"year":2027,"month":3,"day":26}},
                       {"id":4,"format":"TV","episodes":null,"startDate":{"year":2027,"month":4,"day":null}}]}}}
                     """

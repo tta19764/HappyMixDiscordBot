@@ -2222,6 +2222,8 @@
   "Job_publish_release_notes_Hint": "После обновления один раз публикует, что нового.",
   "Job_read_battlegrounds": "Карты «Полей сражений» Hearthstone",
   "Job_read_battlegrounds_Hint": "Ищет новую версию игры и читает её карты.",
+  "Job_refresh_anime": "Аниме",
+  "Job_refresh_anime_Hint": "Каждый день спрашивает у AniList обо всех анонсированных аниме, а также их украинские и русские названия.",
   "Job_refresh_game_stats": "Игровая статистика",
   "Job_refresh_game_stats_Hint": "Снова читает ранги и числа тех, кто делится статистикой, самые старые первыми.",
   "Job_refresh_matches": "Совместные матчи",

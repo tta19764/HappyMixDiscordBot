@@ -26,7 +26,7 @@ import {
   pickedDate,
   weeksOf,
 } from '@/calendar/days';
-import { releaseKinds, whatOf } from '@/calendar/releases';
+import { inLanguage, releaseKinds, whatOf } from '@/calendar/releases';
 import type { IconName } from '@/components/icons';
 import { useChange } from '../../src/changes';
 import { noon } from '../../src/format';
@@ -95,7 +95,7 @@ export default function Calendar() {
   const weeks = weeksOf(month);
   const [from = month, to = month] = [weeks[0]?.[0], weeks.at(-1)?.at(-1)];
   const days = useQuery({ ...queries.calendar(from, to), enabled: view === 'month' });
-  const { releases: withReleases } = useSettings();
+  const { releases: withReleases, language } = useSettings();
   const releases = useQuery({
     ...queries.calendarReleases(from, to),
     enabled: view === 'month' && withReleases,
@@ -128,7 +128,7 @@ export default function Calendar() {
           <Month
             data={days.data}
             query={days}
-            releases={(withReleases && releases.data) || nothing}
+            releases={withReleases && releases.data ? inLanguage(releases.data, language) : nothing}
             month={month}
             setMonth={setMonth}
           />

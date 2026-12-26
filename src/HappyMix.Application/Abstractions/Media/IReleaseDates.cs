@@ -16,6 +16,9 @@ public interface IReleaseDates
     /// <summary>What is kept about these titles; those nothing is known about are left out. Asks nobody.</summary>
     Task<IReadOnlyDictionary<MediaRef, IReadOnlyList<MediaRelease>>> KnownAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken);
 
+    /// <summary>The numbers on MyAnimeList of those of the titles that are anime, as far as they are kept. Asks nobody.</summary>
+    Task<IReadOnlyDictionary<MediaRef, int>> MalIdsAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken);
+
     /// <summary>Asks about those of the titles whose answer has become old. When a catalog doesn't answer, the older dates stay.</summary>
     Task RenewAsync(IReadOnlyCollection<MediaRef> titles, CancellationToken cancellationToken);
 

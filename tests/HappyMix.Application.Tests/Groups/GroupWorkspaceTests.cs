@@ -290,11 +290,12 @@ public sealed class GroupWorkspaceTests
     public async Task UpgradingAnExistingDatabaseBackfillsDurableIdsWithoutChangingGroups()
     {
         string directory = Path.Combine(Path.GetTempPath(), "HappyMix-tests", Guid.NewGuid().ToString("N"));
-        string path = Path.Combine(directory, "groups.db");
+        string path = Path.Combine(directory, "groups.db"), connection = "";
         try
         {
             using (var legacy = BuildProvider(path))
             {
+                connection = Persistence.SqliteTestDatabase.ConnectionOf(legacy);
                 await using var context = await legacy.GetRequiredService<IDbContextFactory<HappyMixDbContext>>().CreateDbContextAsync();
                 Directory.CreateDirectory(directory);
                 await context.GetService<IMigrator>().MigrateAsync("20261114000100_AddWeeklyAvailability");
@@ -327,7 +328,7 @@ public sealed class GroupWorkspaceTests
         }
         finally
         {
-            SqliteConnection.ClearAllPools();
+            Persistence.SqliteTestDatabase.CloseFiles(connection);
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }

@@ -16,7 +16,9 @@ public sealed record ReleaseList(Guid GroupId, string? Name);
 /// <param name="At">The moment; null when only the day is known.</param>
 /// <param name="First">The first episode of that day; null for a film, and when only the start of a season or an anime is known.</param>
 /// <param name="Last">The last one; the same as <paramref name="First"/> for a single episode.</param>
-public sealed record WatchedRelease(WatchItem Item, DateOnly Date, DateTimeOffset? At, int? Season, int? First, int? Last, IReadOnlyList<ReleaseList> Lists);
+/// <param name="Names">An anime's titles in other languages.</param>
+public sealed record WatchedRelease(WatchItem Item, DateOnly Date, DateTimeOffset? At, int? Season, int? First, int? Last, IReadOnlyList<ReleaseList> Lists,
+    AnimeNames? Names = null);
 
 /// <summary>
 /// What comes out from the reader's own watchlist and the lists of groups they are in. Nobody else's: there is no way to
@@ -28,7 +30,7 @@ public sealed record GetWatchedReleasesQuery(ulong GuildId, ulong UserId, DateOn
 /// <summary>Asks the catalogs when the titles on watchlists come out, those they haven't been asked about lately.</summary>
 public sealed record RenewReleaseDatesCommand : ICommand;
 
-internal sealed class ReleaseHandlers(IWatchStore watch, IGuildGroupStore groups, IAccountLinkStore links, IReleaseDates dates)
+internal sealed class ReleaseHandlers(IWatchStore watch, IGuildGroupStore groups, IAccountLinkStore links, IReleaseDates dates, IAnimeNames names)
     : IQueryHandler<GetWatchedReleasesQuery, IReadOnlyList<WatchedRelease>>, ICommandHandler<RenewReleaseDatesCommand>
 {
     public async Task<Result<IReadOnlyList<WatchedRelease>>> Handle(GetWatchedReleasesQuery query, CancellationToken cancellationToken)
@@ -41,9 +43,14 @@ internal sealed class ReleaseHandlers(IWatchStore watch, IGuildGroupStore groups
             Add(new ReleaseList(group.Id, group.Name), await watch.ListAsync(query.GuildId, group.Id));
 
         var known = await dates.KnownAsync(titles.Keys, cancellationToken);
-        return titles.Where(title => known.ContainsKey(title.Key)).SelectMany(title => Days(known[title.Key], query.Zone)
-                .Where(day => day.Date >= query.From && day.Date <= query.To)
-                .Select(day => new WatchedRelease(title.Value.Item, day.Date, day.At, day.Season, day.First, day.Last, title.Value.Lists)))
+        var shown = titles.Where(title => known.ContainsKey(title.Key))
+            .Select(title => (title.Key, title.Value.Item, title.Value.Lists, Days: Days(known[title.Key], query.Zone).Where(day => day.Date >= query.From && day.Date <= query.To).ToArray()))
+            .Where(title => title.Days.Length > 0).ToArray();
+        var ids = await dates.MalIdsAsync(shown.Select(title => title.Key).ToArray(), cancellationToken);
+        // The job has asked for them already; only a title that was added since may be asked about here.
+        var named = await names.GetAsync(ids.Values.ToArray(), cancellationToken);
+        return shown.SelectMany(title => title.Days.Select(day => new WatchedRelease(title.Item, day.Date, day.At, day.Season, day.First, day.Last, title.Lists,
+                ids.TryGetValue(title.Key, out int id) ? named.GetValueOrDefault(id) : null)))
             // Those without a time come last in their day.
             .OrderBy(item => item.Date).ThenBy(item => item.At ?? DateTimeOffset.MaxValue).ThenBy(item => item.Item.Title, StringComparer.CurrentCultureIgnoreCase)
             .ThenBy(item => item.Season).ThenBy(item => item.First).ToArray();
@@ -60,7 +67,9 @@ internal sealed class ReleaseHandlers(IWatchStore watch, IGuildGroupStore groups
 
     public async Task<Result> Handle(RenewReleaseDatesCommand command, CancellationToken cancellationToken)
     {
-        await dates.RenewAsync(await watch.ListCatalogedAsync(cancellationToken), cancellationToken);
+        var titles = await watch.ListCatalogedAsync(cancellationToken);
+        await dates.RenewAsync(titles, cancellationToken);
+        await names.GetAsync((await dates.MalIdsAsync(titles, cancellationToken)).Values.ToArray(), cancellationToken);
         return Result.Success();
     }
 

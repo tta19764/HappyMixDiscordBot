@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { CalendarRelease, CalendarView } from '@/api/generated';
 import type { Text } from '@/lib/textKey';
 import { addMonths, dotsOf, entriesIn, entriesOn, foldReleases, weeksOf } from './parts';
-import { whatOf } from './releases';
+import { inLanguage, whatOf } from './releases';
 
 test('months go over New Year', () => {
   expect(addMonths('2026-12', 1)).toBe('2027-01');
@@ -90,4 +90,10 @@ test('a release says which episodes, or what starts', () => {
   expect(say({ first: 5, last: 6 })).toBe('Calendar_Episodes 5 6');
   expect(say({ season: 2, first: 1, last: 1 })).toBe('Calendar_SeasonEpisode 2 1');
   expect(say({ season: 2, first: 1, last: 8 })).toBe('Calendar_SeasonEpisodes 2 1 8');
+});
+
+test('an anime has its title in the viewer’s language, when there is one', () => {
+  const one = release('1', '2027-01-10', { title: 'Blue Box', titleUk: 'Блакитна скринька', titleRu: null });
+  const say = (language: string) => inLanguage([one], language)[0]?.title;
+  expect([say('uk'), say('ru'), say('en')]).toEqual(['Блакитна скринька', 'Blue Box', 'Blue Box']);
 });

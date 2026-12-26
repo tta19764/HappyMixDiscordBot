@@ -6,12 +6,12 @@ import { Icon } from '@/components/Icon';
 import { Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { type Format, noon, useFormatIn } from '@/lib/format';
+import { keptSwitch } from '@/lib/keptSwitch';
 import type { TextKey } from '@/lib/textKey';
 import { useText } from '@/lib/useText';
 import { Check, DayStrip, Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
 import { AnimeSheet } from './AnimeSheet';
-import { showForeign, useForeign } from './foreign';
 import { SlotButton, TitleCard } from './parts';
 import {
   type Choice,
@@ -34,6 +34,9 @@ import {
   week,
 } from './season';
 
+/** Whether this browser shows Chinese and Korean titles too. */
+const foreignShown = keptSwitch('hm-anime-foreign', false);
+
 const tabs: [string | undefined, TextKey][] = [
   [undefined, 'Anime_Now'],
   ['week', 'Anime_Week'],
@@ -53,7 +56,7 @@ export function AnimePage({ tab }: { tab: string | undefined }) {
   const [chosen, setChosen] = useState<AnimeCard>();
   const announced = useQuery({ ...queries.animeAnnounced, enabled: open === 'announced' });
   const lists = useLists();
-  const foreign = useForeign();
+  const foreign = foreignShown.useIsOn();
   const seen = <Page extends { titles: AnimeCard[] }>(page: Page): Page => ({
     ...page,
     titles: forViewer(page.titles, { language: t.language, foreign, lists }),
@@ -67,7 +70,11 @@ export function AnimePage({ tab }: { tab: string | undefined }) {
         open={open}
         items={tabs.map(([key, label]) => ({ key, label: t(label) }))}
       />
-      <Check label={t('Anime_Foreign')} checked={foreign} onChange={(event) => showForeign(event.target.checked)} />
+      <Check
+        label={t('Anime_Foreign')}
+        checked={foreign}
+        onChange={(event) => foreignShown.turn(event.target.checked)}
+      />
       {open === 'announced' ? (
         <Kept key={open} query={announced} format={format}>
           {(page, at) => (

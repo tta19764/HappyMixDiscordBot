@@ -24562,7 +24562,9 @@
           "season",
           "first",
           "last",
-          "lists"
+          "lists",
+          "titleUk",
+          "titleRu"
         ],
         "type": "object",
         "properties": {
@@ -24630,6 +24632,18 @@
             "items": {
               "$ref": "#/components/schemas/CalendarReleaseList"
             }
+          },
+          "titleUk": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "titleRu": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

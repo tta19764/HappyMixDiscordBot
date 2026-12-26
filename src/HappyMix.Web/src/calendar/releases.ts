@@ -9,6 +9,13 @@ export const releaseKinds: Record<string, TextKey> = {
   film: 'Watch_Film',
 };
 
+/** With an anime's title in the viewer's language, when somebody has translated it. */
+export const inLanguage = (releases: CalendarRelease[], language: string) =>
+  releases.map((release) => ({
+    ...release,
+    title: (language === 'uk' ? release.titleUk : language === 'ru' ? release.titleRu : null) || release.title,
+  }));
+
 /** Which episodes, or what starts. */
 export function whatOf(t: Text, { season, first, last }: CalendarRelease) {
   if (first === null) return season === null ? t('Calendar_Premiere') : t('Calendar_SeasonStarts', season);

@@ -2222,6 +2222,8 @@
   "Job_publish_release_notes_Hint": "After an update, posts what’s new, once.",
   "Job_read_battlegrounds": "Hearthstone Battlegrounds cards",
   "Job_read_battlegrounds_Hint": "Looks for a new version of the game and reads its cards.",
+  "Job_refresh_anime": "Anime",
+  "Job_refresh_anime_Hint": "Asks AniList every day for all announced anime, and for their Ukrainian and Russian titles.",
   "Job_refresh_game_stats": "Game stats",
   "Job_refresh_game_stats_Hint": "Reads ranks and numbers again for people who share their stats, oldest first.",
   "Job_refresh_matches": "Matches played together",
