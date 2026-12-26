@@ -250,4 +250,5 @@
   <data name="App_Baro_WFound" xml:space="preserve"><value>Найдено: {0}</value></data>
   <data name="App_Baro_WSource" xml:space="preserve"><value>Данные из игры {0} и Home &amp; Harbor {1}</value></data>
   <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma принадлежит FakeFish, Undertow Games и Daedalic. Тексты наши.</value></data>
+  <data name="App_Baro_WApart" xml:space="preserve"><value>Можно получить, разобрав</value></data>
 </root>

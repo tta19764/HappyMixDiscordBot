@@ -96,6 +96,7 @@ export const featureGames: FeatureGame[] = [
     tabs: [
       { label: 'Baro_Crew', icon: 'groups' },
       { key: 'mods', label: 'Baro_Mods', icon: 'crate' },
+      { key: 'wiki', label: 'Baro_Wiki', icon: 'search' },
     ],
   },
 ];

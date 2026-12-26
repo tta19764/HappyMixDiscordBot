@@ -208,7 +208,7 @@ function beast(id, depth = 0) {
     dlc: own.extra,
     health: scaled(health?.at.vitality, base?.health ?? 100),
     hull: Math.max(base?.hull ?? 0, ...attacks.map(({ at }) => number(at.structuredamage))),
-    enters: bones ? (bones.at.canentersubmarine ?? 'true').toLowerCase() !== 'false' : (base?.enters ?? false),
+    enters: bones ? (bones.at.canentersubmarine ?? 'true').toLowerCase() === 'true' : (base?.enters ?? false),
     gives: given.length ? given : (base?.gives ?? []),
     loot: lootIds.length ? lootIds : (base?.loot ?? []),
   };

@@ -8,6 +8,7 @@ import { useServer } from '@/shell/ServerContext';
 import { Battlegrounds } from './BattlegroundsTab';
 import { CrewTab } from './barotrauma/CrewTab';
 import { ModsTab } from './barotrauma/ModsTab';
+import { WikiTab } from './barotrauma/WikiTab';
 import type { CardChoice } from './battlegrounds';
 import { DotaMeta } from './DotaMeta';
 import { FaceitTab } from './FaceitTab';
@@ -139,6 +140,8 @@ function Game({
       ) : game.key === 'barotrauma' ? (
         open === 'mods' ? (
           <ModsTab />
+        ) : open === 'wiki' ? (
+          <WikiTab />
         ) : (
           <CrewTab />
         )

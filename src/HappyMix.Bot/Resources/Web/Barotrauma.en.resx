@@ -250,4 +250,5 @@
   <data name="App_Baro_WFound" xml:space="preserve"><value>Found: {0}</value></data>
   <data name="App_Baro_WSource" xml:space="preserve"><value>Facts from the game {0} and Home &amp; Harbor {1}</value></data>
   <data name="App_Baro_WCredit" xml:space="preserve"><value>Barotrauma belongs to FakeFish, Undertow Games and Daedalic. The texts are HappyMix's own.</value></data>
+  <data name="App_Baro_WApart" xml:space="preserve"><value>Got by taking apart</value></data>
 </root>

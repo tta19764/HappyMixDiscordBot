@@ -141,3 +141,44 @@ test('the collection is compared with the list', async ({ page }) => {
   await lists.selectOption({ index: 1 });
   await expect(main.getByText('There are no mods in this list yet.')).toBeVisible();
 });
+
+test('the wiki links jobs, items, illnesses and creatures', async ({ page }) => {
+  await signIn(page);
+  await page.goto(`${app}/games/barotrauma/wiki`);
+  const main = page.getByRole('main');
+  const sheet = page.getByRole('dialog');
+  await main.getByRole('button', { name: 'Medical Doctor', exact: true }).click();
+  await expect(main.getByRole('heading', { name: 'Xenologist' })).toBeVisible();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-jobs', true);
+
+  // A search in another language opens the part that has something.
+  const find = main.getByRole('searchbox', { name: 'Find in the wiki' });
+  await find.fill('каліксанід');
+  await main.getByRole('button', { name: /^Calyxanide/ }).click();
+  await expect(sheet.getByRole('heading', { name: 'Calyxanide' })).toBeVisible();
+  await expect(sheet.getByText('Made of · Medical fabricator')).toBeVisible();
+  await shot(page, 'wiki-item');
+  await sheet.getByRole('button', { name: 'Husk infection' }).click();
+  await sheet.getByRole('button', { name: 'Husk Chimera' }).click();
+  await expect(sheet.getByText('600')).toBeVisible();
+  await sheet.getByRole('button', { name: 'Back' }).click();
+  await expect(sheet.getByRole('heading', { name: 'Husk infection' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+
+  await find.fill('');
+  await main.getByRole('checkbox', { name: 'Only from Home & Harbor' }).check();
+  await main.getByRole('button', { name: /^Submarines/ }).click();
+  await expect(main.getByRole('button', { name: /^DAV Knuckleduster/ })).toBeVisible();
+  await expect(main.getByRole('button', { name: /^Dugong/ })).toBeHidden();
+  await main.getByRole('checkbox', { name: 'Only from Home & Harbor' }).uncheck();
+  await main.getByRole('button', { name: /^Creatures/ }).click();
+  await shot(page, 'wiki-creatures', true);
+  await main.getByRole('button', { name: /^Items/ }).click();
+  await main.getByLabel('Kind').selectOption('medical');
+  await expect(main.getByRole('button', { name: /^Bandage/ })).toBeVisible();
+  await expect(main.getByRole('button', { name: /^Revolver/ })).toBeHidden();
+  expect(await fits(page)).toBe(true);
+  await shot(page, 'wiki-items');
+});

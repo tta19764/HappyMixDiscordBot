@@ -7,6 +7,7 @@ import { type FeatureGame, featureGames } from '@/features/games';
 import { Battlegrounds } from '../../src/features/BattlegroundsTab';
 import { Crew } from '../../src/features/barotrauma/Crew';
 import { Mods } from '../../src/features/barotrauma/Mods';
+import { Wiki } from '../../src/features/barotrauma/Wiki';
 import { DotaMeta } from '../../src/features/DotaMeta';
 import { FaceitTab } from '../../src/features/FaceitTab';
 import { HeroCombos } from '../../src/features/HeroCombos';
@@ -150,6 +151,8 @@ function Game({
       ) : game.key === 'barotrauma' ? (
         open === 'mods' ? (
           <Mods />
+        ) : open === 'wiki' ? (
+          <Wiki />
         ) : (
           <Crew />
         )
