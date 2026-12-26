@@ -388,7 +388,10 @@ test('a position is drawn on the map and removed', async ({ page, isMobile }) =>
   expect(await fits(page)).toBe(true);
   await main.getByRole('button', { name: 'Save' }).click();
   await main.getByRole('button', { name, exact: true }).click();
-  await main.getByRole('button', { name: 'Remove', exact: true }).last().click();
+  const remove = main.getByRole('button', { name: 'Remove', exact: true }).last();
+  // Away from the message at the bottom, which stays while the mouse rests on it.
+  await remove.evaluate((button) => button.scrollIntoView({ block: 'center' }));
+  await remove.click();
   await page.getByRole('alertdialog').or(page.getByRole('dialog')).getByRole('button', { name: 'Remove' }).click();
   await expect(main.getByRole('button', { name, exact: true })).toHaveCount(0);
 });
