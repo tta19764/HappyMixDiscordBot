@@ -146,6 +146,15 @@ internal sealed partial class PreviewSeeder(IServiceProvider services, ILogger<P
                      })
                 await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
 
+        // And these still later.
+        if ((await looks.ListAsync(Guild, stoppingToken)).All(look => look.LookId != "frame-cat"))
+            foreach (var (person, look) in new[]
+                     {
+                         (7, "frame-cat"), (7, "effect-butterflies"), (7, "name-aurora"), (10, "frame-electric"), (10, "effect-thunder"), (10, "plate-galaxy"),
+                         (11, "frame-sakura"), (11, "effect-petals"), (11, "badge-cat")
+                     })
+                await looks.AddAsync(new LookRental(0, Guild, P(person), look, 0, now, now.AddDays(30), false, true, P(0)), [], stoppingToken);
+
         // League of Legends: Riot accounts (answered by PreviewRiot), a LoL group, and Dota 2 with LoL on the Dota squad, so a
         // group with both games shows the game switch. Sharing is turned on first, so linking fetches each card.
         var riotAccounts = services.GetRequiredService<HappyMix.Application.Abstractions.Players.IRiotAccountStore>();

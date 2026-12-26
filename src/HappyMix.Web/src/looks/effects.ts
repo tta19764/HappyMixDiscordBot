@@ -19,7 +19,9 @@ export interface Thing {
   tall?: number;
   shown: number;
   /** How it goes through the card. */
-  way: 'fall' | 'rise' | 'wander' | 'stay';
+  way: 'fall' | 'rise' | 'wander' | 'cross' | 'stay';
+  /** It crosses from the right to the left, as a mirror image. */
+  back?: boolean;
   seconds: number;
   late: number;
   /** What it does on its way. */
@@ -280,6 +282,199 @@ export const effects: Record<string, Scene> = {
         turn: between(index + 8, -80, 80),
       };
     }),
+  },
+  'effect-petals': {
+    things: many(22, (index, near) => ({
+      picture: 'petal',
+      size: 7 + near * 9,
+      shown: 0.55 + near * 0.4,
+      way: 'fall',
+      seconds: 16 - near * 6 + chance(index) * 3,
+      own: 'tumble',
+      ownSeconds: between(index + 3, 3, 5.6),
+      drift: 12 + near * 18,
+      turn: between(index + 8, -80, 80),
+    })),
+    bands: [{ picture: 'heat', tint: 'pink', height: 24, shown: 0.2, seconds: 38 }],
+  },
+  'effect-lanterns': {
+    things: [
+      ...many(12, (index, near) => ({
+        picture: 'lantern',
+        size: 10 + near * near * 26,
+        tall: 1.36,
+        shown: 0.55 + near * 0.4,
+        way: 'rise',
+        seconds: 26 - near * 10 + chance(index) * 4,
+        own: 'sway',
+        ownSeconds: between(index + 3, 3, 5),
+        drift: 3 + near * 6,
+        turn: 4,
+      })),
+      ...night(12, 60),
+    ],
+    bands: [{ picture: 'heat', tint: 'amber', height: 26, shown: 0.2, seconds: 26 }],
+  },
+  'effect-fireworks': {
+    things: [
+      ...many(9, (index) => ({
+        picture: `burst-${(index % 2) + 1}`,
+        tint: paper[(index * 5) % 6],
+        left: [8, 56, 30, 74, 2, 44, 66, 20, 84][index],
+        top: [6, 12, 34, 40, 48, 2, 26, 18, 8][index],
+        size: between(index + 2, 44, 84),
+        shown: 1,
+        way: 'stay',
+        own: 'splash',
+        seconds: 0,
+        ownSeconds: between(index + 6, 2.6, 3.8),
+        late: index * 1.37,
+      })),
+      ...night(10, 80),
+    ],
+    bands: [{ picture: 'heat', tint: 'violet', height: 30, shown: 0.2, seconds: 30 }],
+  },
+  'effect-aurora': {
+    things: night(16, 55),
+    bands: [
+      { picture: 'aurora-2', tint: 'violet', height: 100, shown: 0.42, seconds: 70, back: true },
+      { picture: 'aurora-1', tint: 'mint', height: 88, shown: 0.55, seconds: 46 },
+      { picture: 'heat', tint: 'sky', height: 22, shown: 0.16, seconds: 40 },
+    ],
+  },
+  'effect-hearts': {
+    things: many(16, (index, near) => ({
+      picture: 'heart',
+      tint: (['pink', 'coral', 'pink', 'violet'] as const)[index % 4],
+      size: 7 + near * 15,
+      shown: 0.4 + near * 0.45,
+      way: 'rise',
+      seconds: 14 - near * 5 + chance(index) * 3,
+      own: 'sway',
+      ownSeconds: between(index + 3, 1.6, 3),
+      drift: 4 + near * 8,
+      turn: 14,
+    })),
+    bands: [{ picture: 'heat', tint: 'pink', height: 28, shown: 0.2, seconds: 30 }],
+  },
+  'effect-butterflies': {
+    things: many(13, (index, near) => ({
+      picture: `butterfly-${(index % 2) + 1}`,
+      size: 14 + near * 20,
+      shown: 0.7 + near * 0.3,
+      way: 'wander',
+      seconds: between(index, 9, 16),
+      own: 'sway',
+      ownSeconds: between(index + 3, 1.2, 2.4),
+      drift: (index % 2 ? 1 : -1) * between(index + 6, 26, 60),
+      turn: 13,
+      strip: { count: 10, seconds: between(index + 1, 0.55, 0.95) },
+    })),
+    bands: [{ picture: 'weed', tint: 'mint', height: 20, shown: 0.2, seconds: 160 }],
+  },
+  'effect-fish': {
+    things: [
+      ...many(7, (index, near) => ({
+        picture: `fish-${(index % 2) + 1}`,
+        top: [14, 46, 28, 62, 6, 72, 38][index],
+        size: 20 + near * 26,
+        tall: 0.6,
+        shown: 0.6 + near * 0.35,
+        way: 'cross',
+        back: index % 3 === 1,
+        seconds: 26 - near * 10 + chance(index) * 6,
+        own: 'sway',
+        ownSeconds: between(index + 3, 2, 3.4),
+        drift: 3,
+        turn: 3,
+        strip: { count: 10, seconds: between(index + 1, 0.8, 1.3) },
+      })),
+      ...many(9, (index, near) => ({
+        picture: 'bubble',
+        size: 4 + near * 8,
+        shown: 0.5 + near * 0.3,
+        way: 'rise',
+        seconds: 13 - near * 4 + chance(index) * 3,
+        own: 'sway',
+        ownSeconds: between(index + 3, 1.6, 3),
+        drift: 3 + near * 4,
+      })),
+    ],
+    bands: [
+      { picture: 'heat', tint: 'sky', height: 60, shown: 0.2, seconds: 34 },
+      { picture: 'weed', tint: 'mint', height: 38, shown: 0.34, seconds: 150 },
+    ],
+  },
+  'effect-code': {
+    things: many(18, (index, near) => ({
+      picture: `code-${(index % 3) + 1}`,
+      tint: 'mint',
+      size: 7 + near * 5,
+      tall: 11,
+      shown: 0.25 + near * 0.55,
+      way: 'fall',
+      seconds: 10 - near * 5 + chance(index) * 2.5,
+    })),
+  },
+  'effect-notes': {
+    things: many(15, (index, near) => ({
+      picture: `note-${(index % 2) + 1}`,
+      tint: paper[index % 6],
+      size: 10 + near * 14,
+      shown: 0.45 + near * 0.45,
+      way: 'rise',
+      seconds: 13 - near * 4 + chance(index) * 3,
+      own: 'sway',
+      ownSeconds: between(index + 3, 1.1, 2),
+      drift: 6 + near * 9,
+      turn: 16,
+    })),
+    bands: [
+      { picture: 'wave-2', tint: 'violet', height: 24, shown: 0.22, seconds: 14 },
+      { picture: 'wave-1', tint: 'pink', height: 17, shown: 0.24, seconds: 9, back: true },
+    ],
+  },
+  'effect-thunder': {
+    things: [
+      // Rare and short, so that it never flickers.
+      ...many(2, (index) => ({
+        picture: 'bolt',
+        tint: 'snow',
+        left: [58, 18][index],
+        top: [4, 2][index],
+        size: [44, 34][index] as number,
+        tall: 2.36,
+        shown: 0.8,
+        way: 'stay',
+        own: 'shoot',
+        seconds: 0,
+        ownSeconds: [9, 13][index],
+        late: [7, 4][index],
+        turn: [6, -8][index],
+      })),
+      ...many(5, (index) => ({
+        picture: 'cloud',
+        tint: index % 2 ? 'violet' : 'sky',
+        top: [6, 14, 1, 20, 10][index],
+        size: [190, 130, 220, 110, 160][index] as number,
+        tall: 0.5,
+        shown: 0.3,
+        way: 'cross',
+        back: index % 2 === 1,
+        seconds: 60 + index * 13,
+      })),
+      ...many(20, (index, near) => ({
+        picture: 'drop',
+        tint: 'sky',
+        size: 1.5 + near * 1.6,
+        tall: 9.6,
+        shown: 0.22 + near * 0.42,
+        way: 'fall',
+        seconds: 1.3 - near * 0.6 + chance(index) * 0.25,
+        turn: 11,
+      })),
+    ],
+    bands: [{ picture: 'heat', tint: 'sky', height: 32, shown: 0.2, seconds: 30 }],
   },
   'effect-coins': {
     things: many(15, (index, near) => ({

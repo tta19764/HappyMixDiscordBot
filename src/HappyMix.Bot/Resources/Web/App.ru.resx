@@ -3822,6 +3822,45 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Листопад</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Светлячки</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Конфетти</value></data>
+  <data name="App_Look_frame_blaze" xml:space="preserve"><value>Живое пламя</value></data>
+  <data name="App_Look_frame_electric" xml:space="preserve"><value>Электричество</value></data>
+  <data name="App_Look_frame_galaxy" xml:space="preserve"><value>Галактика</value></data>
+  <data name="App_Look_frame_sakura" xml:space="preserve"><value>Ветка сакуры</value></data>
+  <data name="App_Look_frame_gears" xml:space="preserve"><value>Шестерёнки</value></data>
+  <data name="App_Look_frame_headset" xml:space="preserve"><value>Наушники</value></data>
+  <data name="App_Look_frame_cat" xml:space="preserve"><value>Котик</value></data>
+  <data name="App_Look_frame_wings" xml:space="preserve"><value>Крылья</value></data>
+  <data name="App_Look_frame_garland" xml:space="preserve"><value>Праздничный венок</value></data>
+  <data name="App_Look_frame_slime" xml:space="preserve"><value>Слизь</value></data>
+  <data name="App_Look_frame_moon" xml:space="preserve"><value>Полумесяц</value></data>
+  <data name="App_Look_badge_rocket" xml:space="preserve"><value>Ракета</value></data>
+  <data name="App_Look_badge_cat" xml:space="preserve"><value>Котёнок</value></data>
+  <data name="App_Look_badge_coffee" xml:space="preserve"><value>Кофе</value></data>
+  <data name="App_Look_badge_note" xml:space="preserve"><value>Нота</value></data>
+  <data name="App_Look_badge_snowflake" xml:space="preserve"><value>Снежинка</value></data>
+  <data name="App_Look_badge_sun" xml:space="preserve"><value>Солнце</value></data>
+  <data name="App_Look_badge_bomb" xml:space="preserve"><value>Бомба</value></data>
+  <data name="App_Look_badge_planet" xml:space="preserve"><value>Планета</value></data>
+  <data name="App_Look_name_aurora" xml:space="preserve"><value>Полярное сияние</value></data>
+  <data name="App_Look_name_rose" xml:space="preserve"><value>Роза</value></data>
+  <data name="App_Look_name_lava" xml:space="preserve"><value>Лава</value></data>
+  <data name="App_Look_name_neon" xml:space="preserve"><value>Неоновая вывеска</value></data>
+  <data name="App_Look_plate_lava" xml:space="preserve"><value>Лава</value></data>
+  <data name="App_Look_plate_frost" xml:space="preserve"><value>Мороз</value></data>
+  <data name="App_Look_plate_galaxy" xml:space="preserve"><value>Галактика</value></data>
+  <data name="App_Look_plate_circuit" xml:space="preserve"><value>Микросхема</value></data>
+  <data name="App_Look_plate_clouds" xml:space="preserve"><value>Облака</value></data>
+  <data name="App_Look_plate_hearts" xml:space="preserve"><value>Сердечки</value></data>
+  <data name="App_Look_effect_petals" xml:space="preserve"><value>Лепестки сакуры</value></data>
+  <data name="App_Look_effect_lanterns" xml:space="preserve"><value>Небесные фонарики</value></data>
+  <data name="App_Look_effect_fireworks" xml:space="preserve"><value>Фейерверк</value></data>
+  <data name="App_Look_effect_aurora" xml:space="preserve"><value>Северное сияние</value></data>
+  <data name="App_Look_effect_hearts" xml:space="preserve"><value>Сердечки</value></data>
+  <data name="App_Look_effect_butterflies" xml:space="preserve"><value>Бабочки</value></data>
+  <data name="App_Look_effect_fish" xml:space="preserve"><value>Аквариум</value></data>
+  <data name="App_Look_effect_code" xml:space="preserve"><value>Дождь из кода</value></data>
+  <data name="App_Look_effect_notes" xml:space="preserve"><value>Музыка</value></data>
+  <data name="App_Look_effect_thunder" xml:space="preserve"><value>Гроза</value></data>
   <data name="App_Vid_Title" xml:space="preserve"><value>Выберите нужные секунды</value></data>
   <data name="App_Vid_Lead" xml:space="preserve"><value>Из них получится движущаяся картинка без звука. Само видео останется на вашем устройстве.</value></data>
   <data name="App_Vid_Part" xml:space="preserve"><value>Часть, которая останется</value></data>

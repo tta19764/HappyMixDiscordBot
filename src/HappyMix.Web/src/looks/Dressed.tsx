@@ -12,24 +12,29 @@ const drawn = (picture: string, tint?: Tint): Vars =>
 
 function One({ thing }: { thing: Thing }) {
   const { picture, tint, left, top, size, tall = 1, shown, way, seconds, late, own, ownSeconds = 0, strip } = thing;
+  // What crosses goes through a row as wide as the card, the rest through a column as tall as it.
+  const across = way === 'cross';
+  const mirror = thing.back && '-scale-x-100';
   const image = drawn(picture, tint);
   const inside = strip ? (
-    <i className="look-window">
+    <i className={cn('look-window', mirror)}>
       <i
         className="look-strip look-move"
         style={{ ...image, '--count': strip.count, animationDuration: `${strip.seconds}s` } as Vars}
       />
     </i>
   ) : (
-    <i className="look-picture" style={image} />
+    <i className={cn('look-picture', mirror)} style={image} />
   );
   return (
     <i
       className={`look-way look-way-${way} look-move`}
       style={
         {
-          left: `${left}%`,
-          width: size,
+          left: across ? 0 : `${left}%`,
+          width: across ? '100%' : size,
+          '--from': `${left}%`,
+          '--wide': `${size}px`,
           opacity: shown,
           '--at': `${top}%`,
           '--size': `${size * tall}px`,
@@ -37,12 +42,13 @@ function One({ thing }: { thing: Thing }) {
           '--turn': `${thing.turn ?? 0}deg`,
           animationDuration: `${seconds}s`,
           animationDelay: `${-late}s`,
+          animationDirection: thing.back ? 'reverse' : undefined,
         } as Vars
       }
     >
       <i
         className={own ? `look-own look-own-${own} look-move` : 'look-own'}
-        style={{ height: size * tall, animationDuration: `${ownSeconds}s`, animationDelay: `${-late}s` }}
+        style={{ width: size, height: size * tall, animationDuration: `${ownSeconds}s`, animationDelay: `${-late}s` }}
       >
         {inside}
       </i>

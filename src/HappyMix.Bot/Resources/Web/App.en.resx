@@ -3822,6 +3822,45 @@
   <data name="App_Look_effect_leaves" xml:space="preserve"><value>Falling leaves</value></data>
   <data name="App_Look_effect_fireflies" xml:space="preserve"><value>Fireflies</value></data>
   <data name="App_Look_effect_confetti" xml:space="preserve"><value>Confetti</value></data>
+  <data name="App_Look_frame_blaze" xml:space="preserve"><value>Blaze</value></data>
+  <data name="App_Look_frame_electric" xml:space="preserve"><value>Electricity</value></data>
+  <data name="App_Look_frame_galaxy" xml:space="preserve"><value>Galaxy</value></data>
+  <data name="App_Look_frame_sakura" xml:space="preserve"><value>Sakura branch</value></data>
+  <data name="App_Look_frame_gears" xml:space="preserve"><value>Clockwork</value></data>
+  <data name="App_Look_frame_headset" xml:space="preserve"><value>Headphones</value></data>
+  <data name="App_Look_frame_cat" xml:space="preserve"><value>Cat</value></data>
+  <data name="App_Look_frame_wings" xml:space="preserve"><value>Wings</value></data>
+  <data name="App_Look_frame_garland" xml:space="preserve"><value>Festive wreath</value></data>
+  <data name="App_Look_frame_slime" xml:space="preserve"><value>Slime</value></data>
+  <data name="App_Look_frame_moon" xml:space="preserve"><value>Crescent</value></data>
+  <data name="App_Look_badge_rocket" xml:space="preserve"><value>Rocket</value></data>
+  <data name="App_Look_badge_cat" xml:space="preserve"><value>Kitten</value></data>
+  <data name="App_Look_badge_coffee" xml:space="preserve"><value>Coffee</value></data>
+  <data name="App_Look_badge_note" xml:space="preserve"><value>Note</value></data>
+  <data name="App_Look_badge_snowflake" xml:space="preserve"><value>Snowflake</value></data>
+  <data name="App_Look_badge_sun" xml:space="preserve"><value>Sun</value></data>
+  <data name="App_Look_badge_bomb" xml:space="preserve"><value>Bomb</value></data>
+  <data name="App_Look_badge_planet" xml:space="preserve"><value>Planet</value></data>
+  <data name="App_Look_name_aurora" xml:space="preserve"><value>Aurora</value></data>
+  <data name="App_Look_name_rose" xml:space="preserve"><value>Rose</value></data>
+  <data name="App_Look_name_lava" xml:space="preserve"><value>Lava</value></data>
+  <data name="App_Look_name_neon" xml:space="preserve"><value>Neon sign</value></data>
+  <data name="App_Look_plate_lava" xml:space="preserve"><value>Lava</value></data>
+  <data name="App_Look_plate_frost" xml:space="preserve"><value>Frost</value></data>
+  <data name="App_Look_plate_galaxy" xml:space="preserve"><value>Galaxy</value></data>
+  <data name="App_Look_plate_circuit" xml:space="preserve"><value>Circuit board</value></data>
+  <data name="App_Look_plate_clouds" xml:space="preserve"><value>Clouds</value></data>
+  <data name="App_Look_plate_hearts" xml:space="preserve"><value>Hearts</value></data>
+  <data name="App_Look_effect_petals" xml:space="preserve"><value>Sakura petals</value></data>
+  <data name="App_Look_effect_lanterns" xml:space="preserve"><value>Sky lanterns</value></data>
+  <data name="App_Look_effect_fireworks" xml:space="preserve"><value>Fireworks</value></data>
+  <data name="App_Look_effect_aurora" xml:space="preserve"><value>Northern lights</value></data>
+  <data name="App_Look_effect_hearts" xml:space="preserve"><value>Hearts</value></data>
+  <data name="App_Look_effect_butterflies" xml:space="preserve"><value>Butterflies</value></data>
+  <data name="App_Look_effect_fish" xml:space="preserve"><value>Aquarium</value></data>
+  <data name="App_Look_effect_code" xml:space="preserve"><value>Falling code</value></data>
+  <data name="App_Look_effect_notes" xml:space="preserve"><value>Music</value></data>
+  <data name="App_Look_effect_thunder" xml:space="preserve"><value>Thunderstorm</value></data>
   <data name="App_Vid_Title" xml:space="preserve"><value>Choose the seconds to keep</value></data>
   <data name="App_Vid_Lead" xml:space="preserve"><value>They become a moving picture without sound. The video itself stays on your device.</value></data>
   <data name="App_Vid_Part" xml:space="preserve"><value>Part to keep</value></data>
