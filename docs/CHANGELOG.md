@@ -4,6 +4,17 @@ Every release, newest first, with the technical details behind it (pages, comman
 member-facing patch notes posted in Discord are in `src/HappyMix.Bot/Releases/v*.json` (English, Ukrainian and
 Russian). Some patch versions only fixed a release and have no section here.
 
+## v0.4.3 CS2 positions put right and Looks in the app
+
+- Positions of all ten maps (`Cs2/maps.json`) were compared with the game's own zones and with lists of positions. Mirage's T Ramp was named "Palace Alley"; Car and Sandbags (Inferno) and Upper B and Lower B (Train) were swapped; Control and Radio (Nuke), Elbow (Ancient), Goose, A Cross and A Ramp (Dust II), Cubby (Cache), Truck and Short (Overpass) and others stood in a wrong place. Every position has a shape now, and missing common ones were added. `MapGuideTests` presses points of the maps and expects the right name.
+- Lineups keep the English name of their position. Mini (Nuke), Green Train and Ladder Room (Train) lead to their new names; one saved on a position whose name moved shows at the new place until its position is chosen again.
+- Ukrainian and Russian names follow lists of positions in these languages; Ukrainian ones have no number words. Some names have no source and are our own, most of them on Vertigo.
+- Changing the language asks the server again for everything that is shown, on the site and in the app; before, only notices were. Positions, evidence and others stayed in the old language until the page was loaded again.
+- Looks are a tab of Coins in the Android app, as on the site; their old address still opens them.
+- Tests: the calendar test finds its day by date, so it passes between midnight and 2:00 in Kyiv too.
+- The app shows its version as 0.4.3; the Looks tab and the change of language in it were not tried on a real phone.
+- No migrations, no new settings.
+
 ## v0.4.2 Anime in your language, releases in the calendar and the order of roles
 
 - "Download for Android" stands under the last release note when `Dashboard:PublicUrl` is https and the file is there. `/download/android` gives it to signed-in people who share a server with the bot. A tag builds the APK first (`android.yml` is called by `ci-cd.yml`), and the deployment puts it into the data volume as `android/happymix.apk`; it isn't in the public image or in backups. A tag without the app's own signing key fails.
