@@ -23,7 +23,7 @@ public sealed record FavoriteGame(string Name, string? ImageUrl, long Seconds);
 /// <param name="Color">The background of their mini profile, like everything after it.</param>
 public sealed record ServerMember(ulong UserId, bool Administrator, MemberTier Tier, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles, MemberCardGame? Game, MemberCardVoice? Voice,
     PresenceState Presence, FavoriteGame? Favorite, long VoiceSeconds, int Messages, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol,
-    string? Color, string? Color2, bool Full, MemberCardPlace? Place, DateTimeOffset? PictureAt, string? Banner, string? Scene);
+    string? Color, string? Color2, bool Full, MemberCardPlace? Place, MemberCardLayout? Layout, DateTimeOffset? PictureAt, string? Banner, string? Scene);
 
 /// <summary>Everyone on the server: regulars first when the server wants that, then who is online, then by name.</summary>
 /// <param name="ReadsPresence">Without it HappyMix can't tell who is online.</param>
@@ -79,7 +79,7 @@ internal sealed class ServerMembersHandler(ISender sender, IDashboardDiscord dis
                     ? new FavoriteGame(top.TopGame!, pictures.GetValueOrDefault(GameArtwork.Key(top.TopGame!)), top.TopSeconds) : null,
                 recent.GetValueOrDefault(person.Id)?.VoiceSeconds ?? 0, recent.GetValueOrDefault(person.Id)?.Messages ?? 0,
                 ranks.GetValueOrDefault(person.Id).Dota, ranks.GetValueOrDefault(person.Id).Cs2, ranks.GetValueOrDefault(person.Id).Lol,
-                Card(person.Id).Color, Card(person.Id).Color2, Card(person.Id).Full, Card(person.Id).Place, stamps.TryGetValue(person.Id, out var changed) ? changed : null,
+                Card(person.Id).Color, Card(person.Id).Color2, Card(person.Id).Full, Card(person.Id).Place, Card(person.Id).Layout, stamps.TryGetValue(person.Id, out var changed) ? changed : null,
                 banners.GetValueOrDefault(person.Id), Card(person.Id).Scene is { } scene && scenes.Contains(scene) ? scene : null));
         return new ServerMembers(presences.Read, Days, membership.Order(members, member => member.UserId).ToArray());
     }

@@ -159,8 +159,6 @@ public sealed class ApiPermissionTests
         (HttpMethod.Delete, $"games/cs2/lineups/{Guid.Empty}", null, false),
         (HttpMethod.Put, "games/cs2/lineups/maps/mirage/positions", new { name = "New spot", shape = Array.Empty<object>() }, false),
         (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/positions?name=Window", null, true),
-        (HttpMethod.Put, "games/cs2/lineups/maps/mirage/image", (Func<HttpContent>)(() => new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), true),
-        (HttpMethod.Delete, "games/cs2/lineups/maps/mirage/image", null, true),
         (HttpMethod.Put, "games/cs2/lineups/channels", new { maps = Array.Empty<object>() }, true),
         (HttpMethod.Post, "games/cs2/lineups/maps/mirage/channel", null, true),
         (HttpMethod.Post, "games/cs2/lineups/scan", null, true),

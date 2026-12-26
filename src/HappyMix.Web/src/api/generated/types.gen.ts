@@ -231,6 +231,8 @@ export type CalendarView = {
 
 export type CardFree = 'now' | 'later' | 'notToday';
 
+export type CardRest = 'none' | 'whole' | 'blur' | 'part';
+
 export type CelebrationCard = {
     id: string;
     kind: CelebrationKind;
@@ -1678,6 +1680,7 @@ export type LineupInput = {
 export type LineupMap = {
     id: string;
     name: string;
+    inPool: boolean;
     imageUrl: null | string;
     positions: Array<LineupPosition>;
 };
@@ -1689,6 +1692,7 @@ export type LineupPosition = {
     nameRu: null | string;
     shape: Array<ShapePoint>;
     builtIn: boolean;
+    zone: null | MapZone;
 };
 
 export type LineupsPage = {
@@ -1866,6 +1870,8 @@ export type MapLayout = {
     lightLimit?: number;
 };
 
+export type MapZone = 'a' | 'mid' | 'b' | 't' | 'ct';
+
 export type MechanicKind = 'guaranteed' | 'conditional' | 'random' | 'statistical';
 
 export type MediaMatch = {
@@ -1892,6 +1898,8 @@ export type MemberCard = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
+    wide: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
@@ -1917,6 +1925,8 @@ export type MemberCardChoices = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
 };
 
 export type MemberCardFree = {
@@ -1945,6 +1955,16 @@ export type MemberCardInput = {
     discordBanner?: boolean;
     place?: null | MemberCardPlace;
     scene?: null | string;
+    layout?: null | MemberCardLayout;
+    wide?: null | MemberCardLayout;
+};
+
+export type MemberCardLayout = {
+    rest: CardRest;
+    top: MemberCardSpot;
+    under: MemberCardSpot;
+    height: number;
+    dark: number;
 };
 
 export type MemberCardPlace = {
@@ -1957,6 +1977,12 @@ export type MemberCardRules = {
     movingPictures: boolean;
     megabytes: number;
     discordBanner: null | string;
+};
+
+export type MemberCardSpot = {
+    x: number;
+    y: number;
+    zoom: number;
 };
 
 export type MemberCardTitle = {
@@ -3216,6 +3242,7 @@ export type ServerMember = {
     color2: null | string;
     full: boolean;
     place: null | MemberCardPlace;
+    layout: null | MemberCardLayout;
     pictureAt: null | string;
     banner: null | string;
     scene: null | string;
@@ -8847,40 +8874,6 @@ export type SaveLineupPositionErrors = {
 export type SaveLineupPositionError = SaveLineupPositionErrors[keyof SaveLineupPositionErrors];
 
 export type SaveLineupPositionResponses = {
-    /**
-     * No Content
-     */
-    204: unknown;
-};
-
-export type RemoveMapImageData = {
-    body?: never;
-    path: {
-        guildId: string;
-        map: string;
-    };
-    query?: never;
-    url: '/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image';
-};
-
-export type RemoveMapImageErrors = {
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-};
-
-export type RemoveMapImageError = RemoveMapImageErrors[keyof RemoveMapImageErrors];
-
-export type RemoveMapImageResponses = {
     /**
      * No Content
      */

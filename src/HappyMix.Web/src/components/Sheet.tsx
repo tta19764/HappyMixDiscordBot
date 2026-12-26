@@ -12,12 +12,14 @@ interface SheetProps {
   description?: string;
   /** From the right on a wide screen, always from the bottom on a phone. */
   side?: 'right' | 'bottom';
+  /** Room for two columns. */
+  wide?: boolean;
   footer?: ReactNode;
   children: ReactNode;
 }
 
 /** A panel for quick edits that keeps the page in place behind it. */
-export function Sheet({ open, onOpenChange, title, description, side = 'right', footer, children }: SheetProps) {
+export function Sheet({ open, onOpenChange, title, description, side = 'right', wide, footer, children }: SheetProps) {
   const t = useText();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -29,6 +31,7 @@ export function Sheet({ open, onOpenChange, title, description, side = 'right', 
             'motion-safe:transition-transform motion-safe:duration-180 data-ending-style:translate-y-full data-starting-style:translate-y-full',
             side === 'right' &&
               'md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-105 md:rounded-none md:border-t-0 md:border-l md:data-ending-style:translate-x-full md:data-ending-style:translate-y-0 md:data-starting-style:translate-x-full md:data-starting-style:translate-y-0',
+            side === 'right' && wide && 'md:w-[min(56rem,100vw-3rem)]',
           )}
         >
           <header className="flex items-start gap-4 px-5 pt-5 pb-3">

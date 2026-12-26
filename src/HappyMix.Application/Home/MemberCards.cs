@@ -25,8 +25,10 @@ namespace HappyMix.Application.Home;
 /// <param name="DiscordBanner">Shows the banner of their Discord profile instead of a picture of their own.</param>
 /// <param name="Place">Which part of their own picture shows; null for the middle.</param>
 /// <param name="Scene">The id of one of the server's backgrounds. It takes the place of the picture and the colors.</param>
+/// <param name="Layout">How the picture fills the mini profile. It goes before <paramref name="Full"/> and <paramref name="Place"/>, which older apps still read.</param>
+/// <param name="Wide">The same for the big profile; null to follow <paramref name="Layout"/>.</param>
 public sealed record MemberCardChoices(IReadOnlyList<string> Hidden, string? About, string? Color, string? Color2 = null, bool Full = false, bool DiscordBanner = false,
-    MemberCardPlace? Place = null, string? Scene = null);
+    MemberCardPlace? Place = null, string? Scene = null, MemberCardLayout? Layout = null, MemberCardLayout? Wide = null);
 
 /// <param name="X">0 for the left side of the picture, 1 for the right.</param>
 /// <param name="Y">0 for the top, 1 for the bottom.</param>
@@ -34,6 +36,38 @@ public sealed record MemberCardChoices(IReadOnlyList<string> Hidden, string? Abo
 public sealed record MemberCardPlace(double X, double Y, double Zoom)
 {
     internal bool Valid => X is >= 0 and <= 1 && Y is >= 0 and <= 1 && Zoom is >= 1 and <= 3;
+}
+
+/// <summary>The point of a picture that stays as near to the middle as it can, so the same choice fits a frame of any shape.</summary>
+/// <param name="X">0 for the left side of the picture, 1 for the right.</param>
+/// <param name="Y">0 for the top, 1 for the bottom.</param>
+/// <param name="Zoom">1 fills the place.</param>
+public sealed record MemberCardSpot(double X, double Y, double Zoom)
+{
+    internal bool Valid => X is >= 0 and <= 1 && Y is >= 0 and <= 1 && Zoom is >= 1 and <= 4;
+}
+
+/// <summary>What is behind the words, under the bright top.</summary>
+public enum CardRest
+{
+    /// <summary>Nothing: the picture ends with the top.</summary>
+    None,
+    /// <summary>The same picture goes on.</summary>
+    Whole,
+    /// <summary>The same picture again, blurred.</summary>
+    Blur,
+    /// <summary>Another part of the picture.</summary>
+    Part
+}
+
+/// <summary>How one ordinary picture or GIF fills a card.</summary>
+/// <param name="Top">The part in the bright top.</param>
+/// <param name="Under">The part behind the words, for <see cref="CardRest.Part"/>.</param>
+/// <param name="Height">Of the bright top, in percent of the card's width.</param>
+/// <param name="Dark">How much the part behind the words is covered, in percent.</param>
+public sealed record MemberCardLayout(CardRest Rest, MemberCardSpot Top, MemberCardSpot Under, int Height, int Dark)
+{
+    internal bool Valid => Enum.IsDefined(Rest) && Top is { Valid: true } && Under is { Valid: true } && Height is >= 15 and <= 120 && Dark is >= 40 and <= 95;
 }
 
 /// <summary>What one may put on one's own card here.</summary>
@@ -68,7 +102,7 @@ public sealed record MemberCardGroup(Guid Id, string Name, DateTimeOffset? Image
 /// <param name="Mine">Set on one's own card, which comes with the hidden parts so that they can be tried out.</param>
 /// <param name="Rules">Set on one's own card too.</param>
 public sealed record MemberCard(ulong UserId, bool Administrator, MemberTier Tier, string? About, string? Color, string? Color2, bool Full, MemberCardPlace? Place,
-    DateTimeOffset? PictureAt, string? Banner, string? Scene, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles,
+    MemberCardLayout? Layout, MemberCardLayout? Wide, DateTimeOffset? PictureAt, string? Banner, string? Scene, IReadOnlyList<RoleBadge> Roles, IReadOnlyList<MemberCardTitle> Titles,
     MemberCardFree? Free, MemberCardGame? Game, MemberCardVoice? Voice, IReadOnlyList<MemberCardGroup> Groups, HomeDota? Dota, HomeCs2? Cs2, HomeLol? Lol,
     MemberCardChoices? Mine, MemberCardRules? Rules);
 
@@ -116,6 +150,7 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         string? about = choices.About is { } text ? string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)) : null;
         if (!choices.Hidden.All(MemberCards.Parts.Contains) || !MemberCards.IsColor(choices.Color) || !MemberCards.IsColor(choices.Color2)
             || about?.Length > MemberCards.MaxAbout || choices.Place is { Valid: false }
+            || choices.Layout is { Valid: false } || choices.Wide is { Valid: false }
             || choices.Scene is not null && await SceneAsync(command.GuildId, choices.Scene, cancellationToken) is null)
             return Result.Failure<MemberCardChoices>(new ErrorDescriptor("Card.Invalid", "Card_Invalid"));
         return await SaveAsync(command.GuildId, command.UserId, choices with { Hidden = choices.Hidden.Distinct().ToArray(), About = about is "" ? null : about }, cancellationToken);
@@ -125,13 +160,13 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
     {
         await pictures.SetAsync(command.GuildId, command.UserId, null, cancellationToken);
         var choices = await ChoicesAsync(command.GuildId, command.UserId, cancellationToken);
-        await SaveAsync(command.GuildId, command.UserId, choices with { DiscordBanner = false, Full = false, Place = null }, cancellationToken);
+        await SaveAsync(command.GuildId, command.UserId, choices with { DiscordBanner = false, Full = false, Place = null, Layout = null, Wide = null }, cancellationToken);
         return Result.Success();
     }
 
     private async Task<MemberCardChoices> SaveAsync(ulong guildId, ulong userId, MemberCardChoices choices, CancellationToken cancellationToken)
     {
-        bool plain = choices is { Hidden.Count: 0, About: null, Color: null, Color2: null, Full: false, DiscordBanner: false, Place: null, Scene: null };
+        bool plain = choices is { Hidden.Count: 0, About: null, Color: null, Color2: null, Full: false, DiscordBanner: false, Place: null, Scene: null, Layout: null, Wide: null };
         await store.SaveAsync(guildId, userId, Key, plain ? null : JsonSerializer.Serialize(choices), cancellationToken);
         return choices;
     }
@@ -154,7 +189,7 @@ internal sealed class MemberCardHandlers(ISender sender, IDashboardDiscord disco
         var settings = mine ? await looks.GetSettingsAsync(guildId, cancellationToken) : null;
         string? scene = await SceneAsync(guildId, choices.Scene, cancellationToken);
         var card = new MemberCard(userId, member.Administrator, (await sender.Send(new GetMembershipQuery(guildId), cancellationToken)).Value.Tier(userId),
-            choices.About, choices.Color, choices.Color2, choices.Full, choices.Place, await pictures.StampAsync(guildId, userId, cancellationToken),
+            choices.About, choices.Color, choices.Color2, choices.Full, choices.Place, choices.Layout, choices.Wide, await pictures.StampAsync(guildId, userId, cancellationToken),
             choices.DiscordBanner ? banner : null, scene,
             Shows("roles") ? (await sender.Send(new GetRoleBadgesQuery(guildId), cancellationToken)).Value.GetValueOrDefault(userId) ?? [] : [],
             Shows("titles") ? await TitlesAsync(guildId, userId, defaultZone, cancellationToken) : [],

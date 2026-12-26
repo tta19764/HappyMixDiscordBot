@@ -11,16 +11,24 @@ import { Spots } from './Spots';
 type View = 'lineups' | 'positions';
 
 /** The server's grenade videos on a map, or the names and shapes of the map's spots. */
-export function Lineups({ map, view }: { map: string | undefined; view: View }) {
+export function Lineups({ map, spot, view }: { map: string | undefined; spot: string | undefined; view: View }) {
   const { queries } = useServer();
   return (
     <Loaded query={useQuery(queries.lineups)} skeleton="h-120">
-      {(page) => <Chosen page={page} wanted={map} view={view} />}
+      {(page) => <Chosen page={page} wanted={map} spot={spot} view={view} />}
     </Loaded>
   );
 }
 
-function Chosen({ page, wanted, view }: { page: LineupsPage; wanted: string | undefined; view: View }) {
+interface Props {
+  page: LineupsPage;
+  wanted: string | undefined;
+  /** The spot whose lineups were asked for. */
+  spot: string | undefined;
+  view: View;
+}
+
+function Chosen({ page, wanted, spot, view }: Props) {
   const t = useText();
   const { server, format } = useServer();
   const navigate = useNavigate();
@@ -37,6 +45,10 @@ function Chosen({ page, wanted, view }: { page: LineupsPage; wanted: string | un
       replace: true,
       resetScroll: false,
     });
+  const groups = [
+    { title: 'Ln_Pool' as const, maps: page.maps.filter(({ inPool }) => inPool) },
+    { title: 'Ln_OtherMaps' as const, maps: page.maps.filter(({ inPool }) => !inPool) },
+  ].filter(({ maps }) => maps.length > 0);
   const count = (id: string) => (view === 'lineups' ? (counts.get(id) ?? 0) : undefined);
   return (
     <div className="page-in space-y-5">
@@ -46,34 +58,47 @@ function Chosen({ page, wanted, view }: { page: LineupsPage; wanted: string | un
         onChange={(event) => choose(event.target.value)}
         className={cn(inputClass, 'md:hidden')}
       >
-        {page.maps.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name}
-            {count(id) ? ` (${count(id)})` : ''}
-          </option>
+        {groups.map(({ title, maps }) => (
+          <optgroup key={title} label={t(title)}>
+            {maps.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+                {count(id) ? ` (${count(id)})` : ''}
+              </option>
+            ))}
+          </optgroup>
         ))}
       </select>
-      <fieldset
-        aria-label={t('Ph_Map')}
-        className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2 max-md:hidden"
-      >
-        {page.maps.map(({ id, name }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === map.id}
-            onClick={() => choose(id)}
-            className="flex min-h-11 items-center justify-center gap-2 rounded-control border border-border-strong px-2 font-medium transition-colors duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
-          >
-            {name}
-            {count(id) !== undefined && (
-              <span className="text-small text-text-subtle">{format.number(count(id) ?? 0)}</span>
-            )}
-          </button>
+      <div className="grid gap-4 max-md:hidden xl:grid-cols-[minmax(0,1fr)_auto]">
+        {groups.map(({ title, maps }) => (
+          <fieldset key={title} className="min-w-0">
+            <legend className="mb-1.5 text-small text-text-muted">{t(title)}</legend>
+            <div className="flex flex-wrap gap-2">
+              {maps.map(({ id, name, imageUrl }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={id === map.id}
+                  onClick={() => choose(id)}
+                  className="flex min-h-14 items-center gap-2 rounded-control border border-border-strong px-2.5 font-medium transition-colors duration-120 hover:border-border-hover hover:bg-hover aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand aria-pressed:ring-inset"
+                >
+                  {imageUrl && (
+                    <img
+                      src={imageUrl}
+                      alt=""
+                      className="size-10 rounded-[4px] bg-[#15171b] object-contain brightness-150"
+                    />
+                  )}
+                  {name}
+                  {!!count(id) && <span className="text-small text-text-subtle">{format.number(count(id) ?? 0)}</span>}
+                </button>
+              ))}
+            </div>
+          </fieldset>
         ))}
-      </fieldset>
+      </div>
       {view === 'lineups' ? (
-        <Library key={map.id} page={page} map={map} />
+        <Library key={`${map.id} ${spot}`} page={page} map={map} start={spot} />
       ) : (
         <Spots key={map.id} map={map} lineups={page.lineups} />
       )}

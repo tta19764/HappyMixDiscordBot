@@ -10278,72 +10278,6 @@
         }
       }
     },
-    "/api/v1/servers/{guildId}/games/cs2/lineups/maps/{map}/image": {
-      "delete": {
-        "tags": [
-          "Lineups"
-        ],
-        "operationId": "removeMapImage",
-        "parameters": [
-          {
-            "name": "guildId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "pattern": "^[0-9]+$",
-              "type": "string"
-            }
-          },
-          {
-            "name": "map",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "maxLength": 40,
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/servers/{guildId}/games/cs2/lineups/channels": {
       "get": {
         "tags": [
@@ -21877,6 +21811,14 @@
           "notToday"
         ]
       },
+      "CardRest": {
+        "enum": [
+          "none",
+          "whole",
+          "blur",
+          "part"
+        ]
+      },
       "CelebrationCard": {
         "required": [
           "id",
@@ -28306,6 +28248,7 @@
         "required": [
           "id",
           "name",
+          "inPool",
           "imageUrl",
           "positions"
         ],
@@ -28316,6 +28259,9 @@
           },
           "name": {
             "type": "string"
+          },
+          "inPool": {
+            "type": "boolean"
           },
           "imageUrl": {
             "type": [
@@ -28338,7 +28284,8 @@
           "nameUk",
           "nameRu",
           "shape",
-          "builtIn"
+          "builtIn",
+          "zone"
         ],
         "type": "object",
         "properties": {
@@ -28368,6 +28315,16 @@
           },
           "builtIn": {
             "type": "boolean"
+          },
+          "zone": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MapZone"
+              }
+            ]
           }
         }
       },
@@ -29182,6 +29139,16 @@
           }
         }
       },
+      "MapZone": {
+        "enum": [
+          "a",
+          "mid",
+          "b",
+          "t",
+          "ct",
+          null
+        ]
+      },
       "MechanicKind": {
         "enum": [
           "guaranteed",
@@ -29261,6 +29228,8 @@
           "color2",
           "full",
           "place",
+          "layout",
+          "wide",
           "pictureAt",
           "banner",
           "scene",
@@ -29316,6 +29285,26 @@
               },
               {
                 "$ref": "#/components/schemas/MemberCardPlace"
+              }
+            ]
+          },
+          "layout": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
+              }
+            ]
+          },
+          "wide": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
               }
             ]
           },
@@ -29493,6 +29482,26 @@
               "null",
               "string"
             ]
+          },
+          "layout": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
+              }
+            ]
+          },
+          "wide": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
+              }
+            ]
           }
         }
       },
@@ -29614,6 +29623,55 @@
               "null",
               "string"
             ]
+          },
+          "layout": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
+              }
+            ]
+          },
+          "wide": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
+              }
+            ]
+          }
+        }
+      },
+      "MemberCardLayout": {
+        "required": [
+          "rest",
+          "top",
+          "under",
+          "height",
+          "dark"
+        ],
+        "type": "object",
+        "properties": {
+          "rest": {
+            "$ref": "#/components/schemas/CardRest"
+          },
+          "top": {
+            "$ref": "#/components/schemas/MemberCardSpot"
+          },
+          "under": {
+            "$ref": "#/components/schemas/MemberCardSpot"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dark": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -29659,6 +29717,28 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "MemberCardSpot": {
+        "required": [
+          "x",
+          "y",
+          "zoom"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "zoom": {
+            "type": "number",
+            "format": "double"
           }
         }
       },
@@ -35186,6 +35266,7 @@
           "color2",
           "full",
           "place",
+          "layout",
           "pictureAt",
           "banner",
           "scene"
@@ -35307,6 +35388,16 @@
               },
               {
                 "$ref": "#/components/schemas/MemberCardPlace"
+              }
+            ]
+          },
+          "layout": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemberCardLayout"
               }
             ]
           },

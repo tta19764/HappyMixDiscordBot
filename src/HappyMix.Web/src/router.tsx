@@ -9,6 +9,7 @@ import {
   Outlet,
   type RouteComponent,
   redirect,
+  useRouter,
 } from '@tanstack/react-router';
 import type { ComponentProps, ReactNode } from 'react';
 import { ApiError } from './api/client';
@@ -22,6 +23,7 @@ import { type GroupView, groupViews } from './groups/rules';
 import { HomePage } from './home/HomePage';
 import { type ItemChoice, readChoice } from './inventory/filter';
 import { routeOf } from './lib/address';
+import { cn } from './lib/cn';
 import { useText } from './lib/useText';
 import type { NewEventStart } from './plan/NewEventPage';
 import type { LeaderboardSearch } from './server/LeaderboardPage';
@@ -79,7 +81,7 @@ const root = createRootRouteWithContext<{ queries: QueryClient }>()({
   // The session brings the antiforgery token that every change needs.
   beforeLoad: ({ context }) => context.queries.ensureQueryData(sessionQuery),
   notFoundComponent: NotFound,
-  errorComponent: ({ reset }) => <Failed retry={reset} />,
+  errorComponent: ({ error }) => <Failed error={error} alone />,
 });
 
 /** Old pages are sent here by the server, with their address; the browser keeps what followed its #. */
@@ -349,14 +351,15 @@ const esports = createRoute({
 const games = createRoute({
   getParentRoute: () => server,
   path: 'games/{-$game}/{-$tab}',
-  validateSearch: (search: Record<string, unknown>): { map?: string; part?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { map?: string; part?: string; spot?: string } => ({
     map: typeof search.map === 'string' && /^[a-z0-9-]{1,40}$/.test(search.map) ? search.map : undefined,
     part: typeof search.part === 'string' && /^[a-z-]{1,40}$/.test(search.part) ? search.part : undefined,
+    spot: typeof search.spot === 'string' && search.spot.length <= 40 ? search.spot : undefined,
   }),
   component: page([GamesPage], () => {
     const { game, tab } = games.useParams();
-    const { map, part } = games.useSearch();
-    return <GamesPage game={game} tab={tab} map={map} part={part} />;
+    const { map, part, spot } = games.useSearch();
+    return <GamesPage game={game} tab={tab} map={map} part={part} spot={spot} />;
   }),
 });
 const news = createRoute({
@@ -403,7 +406,7 @@ function NotFound() {
 }
 
 /** No such server, not a member of it, or a page that couldn't load. */
-function ServerFailed({ error, reset }: ErrorComponentProps) {
+function ServerFailed({ error }: ErrorComponentProps) {
   const t = useText();
   if (error instanceof ApiError && [400, 403, 404].includes(error.status))
     return (
@@ -413,19 +416,40 @@ function ServerFailed({ error, reset }: ErrorComponentProps) {
         action={<LinkButton href="/">{t('SwitchServer')}</LinkButton>}
       />
     );
-  return <Failed retry={reset} />;
+  return <Failed error={error} alone />;
 }
 
-function Failed({ retry }: { retry: () => void }) {
+/** Whether HappyMix gave no answer: the connection is down or it is being restarted. */
+const offline = (error: unknown) => error instanceof ApiError && (error.status === 0 || error.status >= 502);
+
+/** What went wrong and a way to try again. `alone`: there is no menu around it. */
+function Failed({ error, alone }: { error: unknown; alone?: boolean }) {
   const t = useText();
+  const router = useRouter();
+  const Frame = alone ? 'main' : 'div';
   return (
-    <main className="mx-auto grid min-h-dvh max-w-md content-center justify-items-start gap-4 p-6">
-      <p>{t('Error_Offline')}</p>
-      <Button onClick={retry}>
+    <Frame
+      className={cn(
+        'mx-auto grid max-w-md content-center justify-items-start gap-4',
+        alone ? 'min-h-dvh p-6' : 'min-h-[60dvh]',
+      )}
+    >
+      {offline(error) ? (
+        <p>{t('Error_Offline')}</p>
+      ) : error instanceof ApiError ? (
+        <p>{error.message || t('Error_Block')}</p>
+      ) : (
+        <>
+          <p>{t('Error_Page')}</p>
+          <p className="max-w-full break-words text-small text-text-muted">{String(error)}</p>
+        </>
+      )}
+      {/* Asks for the data again too; the error's own reset only draws the same answer once more. */}
+      <Button onClick={() => void router.invalidate()}>
         <Icon name="refresh" />
         {t('Error_Retry')}
       </Button>
-    </main>
+    </Frame>
   );
 }
 
@@ -482,6 +506,8 @@ export const createAppRouter = (queries: QueryClient) =>
     // A page whose file is still on its way: its scene, where the page will stand.
     defaultPendingComponent: PageComing,
     defaultPendingMs: 200,
+    // A page that breaks leaves the menu in place.
+    defaultErrorComponent: ({ error }) => <Failed error={error} />,
     defaultPendingMinMs: 0,
     scrollRestoration: true,
   });

@@ -6,17 +6,17 @@ import {
   type LineupMap,
   type LineupPosition,
   removeLineupPosition,
-  removeMapImage,
   type ShapePoint,
   saveLineupPosition,
 } from '@/api/generated';
-import { mostPoints, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
+import { byZone, called, mostPoints, polygon, rectangle, spotAt } from '@/features/lineups/shapes';
+import { zoneLooks } from '@/features/names';
 import { useChange } from '../../changes';
-import { type PickedPicture, pickPicture, sendFile } from '../../files';
 import { useServer, useText } from '../../server';
-import { Badge, Button, Confirm, Empty, Input, Rows, Section, Txt, useToast } from '../../ui';
+import { Badge, Button, Confirm, Empty, Input, Rows, Section, Toggle, Txt } from '../../ui';
 import { parts } from './Lineups';
-import { ink, MapBoard, MapName, MapShape, Placed } from './MapBoard';
+import { AllShapes, At, MapBoard, MapShape, thicker, ZoneDot } from './MapBoard';
+import { MapLook } from './MapLook';
 
 interface Draft {
   original: string | null;
@@ -36,8 +36,20 @@ const draftOf = (position?: LineupPosition): Draft => ({
 /** Moving less than this is a press, not a rectangle. */
 const still = 0.02;
 
+/** A map to look at, and behind a switch the same map to change. */
+export function Spots(props: { map: LineupMap; lineups: Lineup[]; onLineups: (spot: string) => void }) {
+  const t = useText();
+  const [editing, setEditing] = useState(false);
+  return (
+    <>
+      <Toggle label={t('Ln_EditSpots')} value={editing} onChange={setEditing} />
+      {editing ? <EditSpots map={props.map} lineups={props.lineups} /> : <MapLook {...props} />}
+    </>
+  );
+}
+
 /** A map's spots: their names in three languages and where they are. */
-export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
+function EditSpots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
   const t = useText();
   const { server } = useServer();
   const [draft, setDraft] = useState<Draft>();
@@ -60,10 +72,7 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       close();
     },
   });
-  const wanted = text.trim().toLocaleLowerCase();
-  const found = map.positions.filter((position) =>
-    [position.name, position.nameUk, position.nameRu].some((name) => name?.toLocaleLowerCase().includes(wanted)),
-  );
+  const found = map.positions.filter((position) => called(position, text));
   const used = (name: string) =>
     lineups.filter(
       (lineup) => lineup.map === map.id && lineup.landing?.toLocaleLowerCase() === name.toLocaleLowerCase(),
@@ -75,51 +84,40 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
       setDraft({ ...draft, shape: rectangle(from, to) });
     else if (draft.shape.length < mostPoints) setDraft({ ...draft, shape: [...draft.shape, to] });
   };
+  const others = map.positions.filter((position) => position.name !== draft?.original);
+  // Without a shape of the server's own, the ready one shows.
+  const returns = open?.builtIn;
   const few = !!draft && draft.shape.length > 0 && draft.shape.length < 3;
   return (
     <>
       {map.imageUrl ? (
         <>
           <MapBoard
-            // A press and a drawing need different handlers.
-            key={draft ? 'draw' : 'press'}
             map={map}
             onPress={(point) => {
               const spot = spotAt(map.positions, point);
               if (spot) setDraft(draftOf(spot));
             }}
             onDraw={draft && draw}
-            over={
-              <>
-                {map.positions
-                  .filter((position) => position.shape.length > 0 && position.name !== draft?.original)
-                  .map((position) => (
-                    <Placed key={position.name} points={position.shape}>
-                      <MapName faded={!!draft}>{position.label}</MapName>
-                    </Placed>
-                  ))}
-                {draft?.shape.map((point) => (
-                  <Placed key={`${point.x}-${point.y}`} points={[point]}>
-                    <View
-                      style={{
-                        width: 10,
-                        height: 10,
-                        borderRadius: 5,
-                        borderWidth: 2,
-                        borderColor: '#000000',
-                        backgroundColor: ink.amber,
-                      }}
-                    />
-                  </Placed>
-                ))}
-              </>
-            }
+            named={others}
+            faded={!!draft}
+            focus={open?.shape}
+            over={draft?.shape.map((point) => (
+              <At key={`${point.x}-${point.y}`} point={point}>
+                <View
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 5,
+                    borderWidth: 2,
+                    borderColor: '#000000',
+                    backgroundColor: '#ffffff',
+                  }}
+                />
+              </At>
+            ))}
           >
-            {map.positions
-              .filter((position) => position.name !== draft?.original)
-              .map((position) => (
-                <MapShape key={position.name} points={position.shape} look={draft ? 'plain' : 'spot'} />
-              ))}
+            <AllShapes positions={others} look={() => (draft ? 'faint' : 'plain')} />
             {draft &&
               (draft.shape.length > 2 ? (
                 <MapShape points={draft.shape} look="chosen" />
@@ -128,8 +126,8 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
                   <Polyline
                     points={polygon(draft.shape)}
                     fill="none"
-                    stroke={ink.amber}
-                    strokeWidth={2}
+                    stroke="#ffffff"
+                    strokeWidth={2 * thicker}
                     vectorEffect="non-scaling-stroke"
                   />
                 )
@@ -140,7 +138,7 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
           </Txt>
         </>
       ) : (
-        <Empty title={t('Ln_NoPicture')} body={t(server.administrator ? 'Ln_NoPictureAdmin' : 'Ln_NoPictureMember')} />
+        <Empty title={t('Ln_NoPicture')} body={t('Ln_NoPictureBody')} />
       )}
       {draft ? (
         <Section title={t(draft.original === null ? 'Ln_NewSpot' : 'Ln_EditSpot')}>
@@ -163,7 +161,15 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
           {map.imageUrl && (
             <>
               <Txt size="small" tone={few ? 'warn' : 'muted'}>
-                {t(few ? 'Ln_FewDots' : draft.shape.length > 0 ? 'Ln_Drawn' : 'Ln_NotDrawnYet')}
+                {t(
+                  few
+                    ? 'Ln_FewDots'
+                    : draft.shape.length > 0
+                      ? 'Ln_Drawn'
+                      : returns
+                        ? 'Ln_ShapeReturns'
+                        : 'Ln_NotDrawnYet',
+                )}
               </Txt>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <Button
@@ -203,32 +209,39 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
           <Button icon="plus" kind="primary" onPress={() => setDraft(draftOf())}>
             {t('Ln_NewSpot')}
           </Button>
-          {server.administrator && <MapPicture map={map} />}
           <Input label={t('Ln_FindSpot')} value={text} onChangeText={setText} />
           {found.length === 0 ? (
             <Txt tone="muted">{t('Ln_NoSpot')}</Txt>
           ) : (
-            <Rows>
-              {found.map((position) => (
-                <Pressable
-                  key={position.name}
-                  accessibilityRole="button"
-                  onPress={() => setDraft(draftOf(position))}
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, padding: 12 }}
-                >
-                  <View style={{ flex: 1 }}>
-                    <Txt>{position.label}</Txt>
-                    {position.label !== position.name && (
-                      <Txt size="caption" tone="subtle">
-                        {position.name}
-                      </Txt>
-                    )}
-                  </View>
-                  {used(position.name) > 0 && <Badge>{t('Ln_UsedBy', used(position.name))}</Badge>}
-                  {position.shape.length > 0 && <Badge tone="good">{t('Ln_OnMap')}</Badge>}
-                </Pressable>
-              ))}
-            </Rows>
+            byZone(found).map(({ zone, positions }) => (
+              <View key={zone ?? 'none'} style={{ gap: 8 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  {zone && <ZoneDot zone={zone} />}
+                  <Txt bold>{`${t(zone ? zoneLooks[zone][0] : 'Ln_NoZone')} (${positions.length})`}</Txt>
+                </View>
+                <Rows>
+                  {positions.map((position) => (
+                    <Pressable
+                      key={position.name}
+                      accessibilityRole="button"
+                      onPress={() => setDraft(draftOf(position))}
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, padding: 12 }}
+                    >
+                      <View style={{ flex: 1 }}>
+                        <Txt>{position.label}</Txt>
+                        {position.label !== position.name && (
+                          <Txt size="caption" tone="subtle">
+                            {position.name}
+                          </Txt>
+                        )}
+                      </View>
+                      {used(position.name) > 0 && <Badge>{t('Ln_UsedBy', used(position.name))}</Badge>}
+                      {map.imageUrl && position.shape.length === 0 && <Badge>{t('Ln_OffMap')}</Badge>}
+                    </Pressable>
+                  ))}
+                </Rows>
+              </View>
+            ))
           )}
         </>
       )}
@@ -242,53 +255,5 @@ export function Spots({ map, lineups }: { map: LineupMap; lineups: Lineup[] }) {
         onConfirm={() => removing && remove.mutate(removing)}
       />
     </>
-  );
-}
-
-/** For administrators: the picture everything is drawn on. */
-function MapPicture({ map }: { map: LineupMap }) {
-  const t = useText();
-  const toast = useToast();
-  const { server } = useServer();
-  const [asking, setAsking] = useState(false);
-  const upload = useChange<PickedPicture>({
-    parts,
-    send: ({ picture }) => sendFile(`/api/v1/servers/${server.id}/games/cs2/lineups/maps/${map.id}/image`, picture),
-    done: () => t('Ln_PictureSaved'),
-  });
-  const remove = useChange({
-    parts,
-    send: () => removeMapImage({ path: { guildId: server.id, map: map.id }, throwOnError: true }),
-    done: () => t('Ln_PictureRemoved'),
-    after: () => setAsking(false),
-  });
-  const pick = async () => {
-    const picked = await pickPicture({ most: 2048, megabytes: 4 });
-    if (typeof picked === 'string') toast({ text: t('Ln_BadPicture'), bad: true });
-    else if (picked) upload.mutate(picked);
-  };
-  return (
-    <Section title={t('Ln_Picture', map.name)}>
-      <Txt size="small" tone="muted">
-        {t('Ln_PictureHelp')}
-      </Txt>
-      <Button icon="picture" busy={upload.isPending} onPress={() => void pick()}>
-        {t(upload.isPending ? 'Ln_Uploading' : map.imageUrl ? 'Ln_ReplacePicture' : 'Ln_AddPicture')}
-      </Button>
-      {map.imageUrl && (
-        <Button icon="bin" kind="danger" onPress={() => setAsking(true)}>
-          {t('Ln_Remove')}
-        </Button>
-      )}
-      <Confirm
-        open={asking}
-        close={() => setAsking(false)}
-        title={t('Ln_RemovePictureTitle')}
-        body={t('Ln_RemovePictureBody')}
-        action={t('Ln_Remove')}
-        busy={remove.isPending}
-        onConfirm={() => remove.mutate()}
-      />
-    </Section>
   );
 }

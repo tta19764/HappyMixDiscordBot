@@ -1,5 +1,6 @@
 using System.Globalization;
 using HappyMix.Application.Abstractions.Utility;
+using HappyMix.Application.Cs2;
 using Microsoft.EntityFrameworkCore;
 
 namespace HappyMix.Infrastructure.Persistence;
@@ -91,12 +92,15 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
             else
                 await db.Database.ExecuteSqlInterpolatedAsync(
                     $"UPDATE UtilityPositions SET Name = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Name = {renamedFrom}", cancellationToken);
-            await db.Database.ExecuteSqlInterpolatedAsync(
-                $"UPDATE UtilityClips SET Landing = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Landing = {renamedFrom} COLLATE NOCASE",
-                cancellationToken);
-            await db.Database.ExecuteSqlInterpolatedAsync(
-                $"UPDATE UtilityClips SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {renamedFrom} COLLATE NOCASE",
-                cancellationToken);
+            foreach (string before in UtilityMaps.OldNames(map, renamedFrom).Prepend(renamedFrom))
+            {
+                await db.Database.ExecuteSqlInterpolatedAsync(
+                    $"UPDATE UtilityClips SET Landing = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND Landing = {before} COLLATE NOCASE",
+                    cancellationToken);
+                await db.Database.ExecuteSqlInterpolatedAsync(
+                    $"UPDATE UtilityClips SET ThrowFrom = {position.Name} WHERE GuildId = {guild} AND Map = {map} AND ThrowFrom = {before} COLLATE NOCASE",
+                    cancellationToken);
+            }
         }
         // The shape is the source; the box around it is kept for older readers.
         var area = position.Area;
@@ -121,37 +125,6 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
         else
             await db.Database.ExecuteSqlInterpolatedAsync(
                 $"DELETE FROM UtilityPositions WHERE GuildId = {guild} AND Map = {map} AND Name = {name}", cancellationToken);
-    }
-
-    public async Task<IReadOnlyDictionary<string, DateTimeOffset>> MapImagesAsync(ulong guildId, CancellationToken cancellationToken)
-    {
-        await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        string guild = Id(guildId);
-        return (await db.Database.SqlQuery<ImageStamp>($"SELECT Map, UpdatedUtc FROM UtilityMapImages WHERE GuildId = {guild}")
-                .ToListAsync(cancellationToken))
-            .ToDictionary(row => row.Map, row => DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
-    }
-
-    public async Task<UtilityMapImage?> MapImageAsync(ulong guildId, string map, CancellationToken cancellationToken)
-    {
-        await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        string guild = Id(guildId);
-        var row = await db.Database.SqlQuery<ImageRow>(
-            $"SELECT Map, ContentType, Data, UpdatedUtc FROM UtilityMapImages WHERE GuildId = {guild} AND Map = {map}").FirstOrDefaultAsync(cancellationToken);
-        return row is null ? null : new UtilityMapImage(row.Map, row.ContentType, row.Data, DateTimeOffset.FromUnixTimeSeconds(row.UpdatedUtc));
-    }
-
-    public async Task SetMapImageAsync(ulong guildId, string map, string? contentType, byte[]? data, CancellationToken cancellationToken)
-    {
-        await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        string guild = Id(guildId);
-        if (data is null || contentType is null)
-            await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM UtilityMapImages WHERE GuildId = {guild} AND Map = {map}", cancellationToken);
-        else
-            await db.Database.ExecuteSqlInterpolatedAsync($"""
-                INSERT INTO UtilityMapImages (GuildId, Map, ContentType, Data, UpdatedUtc) VALUES ({guild}, {map}, {contentType}, {data}, {DateTimeOffset.UtcNow.ToUnixTimeSeconds()})
-                ON CONFLICT (GuildId, Map) DO UPDATE SET ContentType = excluded.ContentType, Data = excluded.Data, UpdatedUtc = excluded.UpdatedUtc
-                """, cancellationToken);
     }
 
     public async Task<IReadOnlyList<UtilityChannel>> ChannelsAsync(ulong guildId, CancellationToken cancellationToken)
@@ -182,7 +155,5 @@ internal sealed class SqliteUtilityStore(IDbContextFactory<HappyMixDbContext> fa
         string? Landing, string? ThrowFrom, string? ChannelId, string? MessageId, string AddedBy, long AddedUtc);
     private sealed record PositionRow(string Map, string Name, string? NameUk, string? NameRu, double? X, double? Y, double? W, double? H, string? Shape,
         long Hidden);
-    private sealed record ImageStamp(string Map, long UpdatedUtc);
-    private sealed record ImageRow(string Map, string ContentType, byte[] Data, long UpdatedUtc);
     private sealed record ChannelRow(string ChannelId, string Map);
 }

@@ -1,14 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { G, Path } from 'react-native-svg';
 import type { PhasmoMap } from '@/api/generated';
+import { furnish } from '@/features/furniture';
 import { mapSizes } from '@/features/names';
 import { draw, findMaps, mainFloor } from '@/features/plan';
+import { bySize, kindOf, roomKindList, sizeLook } from '@/features/rooms';
 import { useServer, useText } from '../server';
 import { useColors } from '../theme';
-import { Badge, Card, Empty, Input, Loaded, Segments, Txt } from '../ui';
+import { Card, Empty, Input, Loaded, Segments, Txt } from '../ui';
 import { MapPage } from './MapPage';
+import { Legend, MapFacts, MapTags, SizeBars, useKindColor } from './Signs';
 
 /** Every map to look for, or one of them with its plan. */
 export function Maps({ map: id, onMap }: { map: string | undefined; onMap: (map: string) => void }) {
@@ -39,9 +42,23 @@ function List({ maps, open }: { maps: PhasmoMap[]; open: (map: string) => void }
           ...Object.entries(mapSizes).map(([value, label]) => ({ value, label: t(label) })),
         ]}
       />
+      <Legend kinds={roomKindList} />
       {found.length === 0 && <Empty title={t('Ph_NoMaps')} />}
-      {found.map((map) => (
-        <MapCard key={map.id} map={map} open={() => open(map.id)} />
+      {bySize(found).map(({ size: own, maps: group }) => (
+        <View key={own} style={{ gap: 12, paddingTop: 6 }}>
+          <View style={{ gap: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+              <SizeBars size={own} />
+              <Txt size="heading">{t(sizeLook(own).title)}</Txt>
+            </View>
+            <Txt size="small" tone="muted">
+              {t(size && size !== own ? 'Ph_SmallerPart' : sizeLook(own).hint)}
+            </Txt>
+          </View>
+          {group.map((map) => (
+            <MapCard key={map.id} map={map} open={() => open(map.id)} />
+          ))}
+        </View>
       ))}
     </>
   );
@@ -57,16 +74,12 @@ function MapCard({ map, open }: { map: PhasmoMap; open: () => void }) {
   ].filter(Boolean);
   return (
     <Pressable accessibilityRole="link" accessibilityLabel={map.name} onPress={open}>
-      <Card style={{ padding: 12, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <Card style={{ padding: 0, overflow: 'hidden' }}>
         <Thumb map={map} />
-        <View style={{ flex: 1, gap: 3 }}>
+        <View style={{ gap: 8, padding: 14 }}>
           <Txt bold>{map.name}</Txt>
-          <View style={{ flexDirection: 'row' }}>
-            <Badge>{t(mapSizes[full.size] ?? 'Ph_Size')}</Badge>
-          </View>
-          <Txt size="small" tone="muted">
-            {`${t('Ph_Rooms')}: ${full.roomCount} · ${t('Ph_Floors')}: ${full.floors} · ${t('Ph_Hiding')}: ${full.hiding.length}`}
-          </Txt>
+          <MapTags map={map} layout={full} />
+          <MapFacts layout={full} />
           {more.length > 0 && (
             <Txt size="caption" tone="subtle">
               {more.join(' · ')}
@@ -78,25 +91,42 @@ function MapCard({ map, open }: { map: PhasmoMap; open: () => void }) {
   );
 }
 
-/** The largest floor without names, to know the map by its shape. */
+const height = 150;
+
+/** The largest floor without names, to know the map by its shape and its kinds of rooms. */
 function Thumb({ map }: { map: PhasmoMap }) {
   const colors = useColors();
+  const color = useKindColor();
+  const [width, setWidth] = useState(0);
   const full = map.layouts[0];
   const floor = full && mainFloor(map, full);
   if (!floor) return null;
   const { view, rooms } = draw(floor);
-  const pixel = Math.max(view.width, view.height) / 88;
+  const pixel = Math.max(view.width / Math.max(width, 1), view.height / height);
   return (
-    <View style={{ width: 104, height: 104, padding: 8, borderRadius: 8, backgroundColor: colors.bg }}>
-      <Svg
-        width={88}
-        height={88}
-        viewBox={`${view.x - pixel} ${view.y - pixel} ${view.width + 2 * pixel} ${view.height + 2 * pixel}`}
-      >
-        {rooms.map(({ name, path }) => (
-          <Path key={name} d={path} fill={colors.surface2} stroke={colors.subtle} strokeWidth={pixel} />
-        ))}
-      </Svg>
+    <View
+      onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width - 24)}
+      style={{ height: height + 24, padding: 12, backgroundColor: colors.bg }}
+    >
+      {width > 0 && (
+        <Svg width={width} height={height} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}>
+          {rooms.map(({ name, path, inside }) => {
+            const ink = color(kindOf(name));
+            return (
+              <G key={name}>
+                <Path d={path} fill={ink} fillOpacity={0.3} stroke={colors.subtle} strokeWidth={pixel} />
+                <Path
+                  d={furnish(name, inside)}
+                  fill="none"
+                  stroke={ink}
+                  strokeOpacity={0.6}
+                  strokeWidth={0.75 * pixel}
+                />
+              </G>
+            );
+          })}
+        </Svg>
+      )}
     </View>
   );
 }

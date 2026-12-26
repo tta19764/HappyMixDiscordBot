@@ -238,7 +238,7 @@ export function PlayerCard({ game, card }: { game: StatsGame; card: GroupStatsCa
             </PersonButton>
           </h3>
           <p className="truncate text-small text-text-subtle">
-            {[card.label, card.role && roleName(card.role), rank.note].filter(Boolean).join(' · ')}
+            {[card.label, card.role && roleName(t, card.role), rank.note].filter(Boolean).join(' · ')}
           </p>
         </div>
         <span className="flex items-center gap-2 text-right text-small font-semibold">

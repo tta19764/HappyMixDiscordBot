@@ -2,14 +2,16 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { PhasmoMap } from '@/api/generated';
 import { AppLink } from '@/components/AppLink';
-import { Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { useText } from '@/lib/useText';
 import { Empty, inputClass, Loaded, Segments } from '@/plan/parts';
 import { useServer } from '@/shell/ServerContext';
+import { furnish } from './furniture';
 import { MapPage } from './MapPage';
 import { mapSizes } from './names';
 import { draw, findMaps, mainFloor } from './plan';
+import { bySize, kindOf, roomKindList, roomKinds, sizeLook } from './rooms';
+import { ink, Legend, MapFacts, MapTags, SizeBars } from './Signs';
 
 /** Every map to look for, or one of them with its plan. */
 export function Maps({ map: id, part }: { map: string | undefined; part: string | undefined }) {
@@ -50,16 +52,30 @@ function List({ maps }: { maps: PhasmoMap[] }) {
           ]}
         />
       </div>
+      <Legend kinds={roomKindList} />
       {found.length === 0 ? (
         <Empty title={t('Ph_NoMaps')} />
       ) : (
-        <ul className="grid gap-4 sm:auto-rows-fr sm:grid-cols-2 xl:grid-cols-3">
-          {found.map((map) => (
-            <li key={map.id} className="flex min-w-0">
-              <MapCard map={map} />
-            </li>
-          ))}
-        </ul>
+        bySize(found).map(({ size: own, maps: group }) => (
+          <section key={own} aria-labelledby={`maps-${own}`} className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h2 id={`maps-${own}`} className="flex items-baseline gap-2.5 text-heading font-semibold">
+                <SizeBars size={own} />
+                {t(sizeLook(own).title)}
+              </h2>
+              <p className="text-small text-text-muted">
+                {t(size && size !== own ? 'Ph_SmallerPart' : sizeLook(own).hint)}
+              </p>
+            </div>
+            <ul className="grid gap-4 sm:auto-rows-fr sm:grid-cols-2 xl:grid-cols-3">
+              {group.map((map) => (
+                <li key={map.id} className="flex min-w-0">
+                  <MapCard map={map} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )}
     </div>
   );
@@ -76,16 +92,12 @@ function MapCard({ map }: { map: PhasmoMap }) {
       className="flex w-full min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors duration-120 hover:border-border-hover"
     >
       <Thumb map={map} />
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <div className="flex items-start gap-2">
-          <h2 className="min-w-0 flex-1 font-semibold">{map.name}</h2>
-          <Badge>{t(mapSizes[full.size] ?? 'Ph_Size')}</Badge>
-        </div>
-        <p className="text-small text-text-muted">
-          {t('Ph_Rooms')}: {full.roomCount} · {t('Ph_Floors')}: {full.floors} · {t('Ph_Hiding')}: {full.hiding.length}
-        </p>
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
+        <h3 className="font-semibold">{map.name}</h3>
+        <MapTags map={map} layout={full} />
+        <MapFacts layout={full} />
         {(map.unlockLevel > 0 || map.layouts.length > 1) && (
-          <p className="text-small text-text-subtle">
+          <p className="mt-auto text-small text-text-subtle">
             {[
               map.unlockLevel > 0 && t('Ph_UnlockLevel', map.unlockLevel),
               map.layouts.length > 1 && t('Ph_Restricted', map.layouts.length - 1),
@@ -99,7 +111,7 @@ function MapCard({ map }: { map: PhasmoMap }) {
   );
 }
 
-/** The largest floor without names, to know the map by its shape. */
+/** The largest floor without names, to know the map by its shape and its kinds of rooms. */
 function Thumb({ map }: { map: PhasmoMap }) {
   const full = map.layouts[0];
   const floor = full && mainFloor(map, full);
@@ -109,15 +121,23 @@ function Thumb({ map }: { map: PhasmoMap }) {
     <svg
       aria-hidden="true"
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
-      className="h-40 w-full border-b border-border bg-sunken p-4"
+      className="h-48 w-full border-b border-border bg-sunken p-3"
     >
-      {rooms.map(({ name, path }) => (
-        <path
-          key={name}
-          d={path}
-          vectorEffect="non-scaling-stroke"
-          className="fill-surface-2 stroke-border-hover stroke-1"
-        />
+      {rooms.map(({ name, path, inside }) => (
+        <g key={name} className={ink(roomKinds[kindOf(name)].color)}>
+          <path
+            d={path}
+            vectorEffect="non-scaling-stroke"
+            fillOpacity={0.3}
+            className="fill-current stroke-border-hover stroke-1"
+          />
+          <path
+            d={furnish(name, inside)}
+            vectorEffect="non-scaling-stroke"
+            strokeOpacity={0.6}
+            className="fill-none stroke-current stroke-[0.75]"
+          />
+        </g>
       ))}
     </svg>
   );

@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Не вдалося завантажити цю частину.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Спробувати ще раз</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Не вдалося зберегти. Спробуйте ще раз.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>Немає зв’язку з HappyMix. Пробуємо ще раз…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>Немає зв’язку з HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>Ця сторінка зламалася. Спробуйте ще раз або відкрийте іншу.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>Цей сервер недоступний</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>Ви і HappyMix маєте бути його учасниками.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>Поки немає серверів</value></data>
@@ -1738,7 +1739,7 @@
   <data name="App_Prof_Now" xml:space="preserve"><value>Зараз</value></data>
   <data name="App_Prof_Ranks" xml:space="preserve"><value>Ранги в іграх</value></data>
   <data name="App_Prof_Games" xml:space="preserve"><value>Мої ігри</value></data>
-  <data name="App_Prof_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не привʼязано. Привʼяжіть його в «Моїх іграх», щоб додати бібліотеку й показувати ранги.</value></data>
+  <data name="App_Prof_NoSteam" xml:space="preserve"><value>Акаунт Steam ще не прив’язано. Прив’яжіть його в «Моїх іграх», щоб додати бібліотеку й показувати ранги.</value></data>
   <data name="App_Prof_ShareStats" xml:space="preserve"><value>Показувати мою статистику</value></data>
   <data name="App_Prof_ShareStatsHint" xml:space="preserve"><value>Ваші групи бачать ваші ранги й матчі.</value></data>
   <data name="App_Prof_StatsOn" xml:space="preserve"><value>Тепер ваші групи бачать вашу статистику.</value></data>
@@ -1785,8 +1786,8 @@
   <data name="App_Bday_Before_other" xml:space="preserve"><value>За {0} дня</value></data>
   <data name="App_Bday_Own" xml:space="preserve"><value>Інша кількість днів до</value></data>
   <data name="App_Acc_You" xml:space="preserve"><value>Ви</value></data>
-  <data name="App_Acc_None" xml:space="preserve"><value>Інших акаунтів не привʼязано.</value></data>
-  <data name="App_Acc_New" xml:space="preserve"><value>Привʼязати ще один акаунт</value></data>
+  <data name="App_Acc_None" xml:space="preserve"><value>Інших акаунтів не прив’язано.</value></data>
+  <data name="App_Acc_New" xml:space="preserve"><value>Прив’язати ще один акаунт</value></data>
   <data name="App_Acc_FromMain" xml:space="preserve"><value>Нові посилання створює ваш основний акаунт, {0}.</value></data>
   <data name="App_Acc_Step1" xml:space="preserve"><value>Створіть посилання тут.</value></data>
   <data name="App_Acc_Step2" xml:space="preserve"><value>Відкрийте його, увійшовши в Discord з іншого акаунта. Найзручніше в приватному вікні.</value></data>
@@ -1799,20 +1800,20 @@
   <data name="App_Acc_Until" xml:space="preserve"><value>Діє один раз, до {0}</value></data>
   <data name="App_Acc_Revoke" xml:space="preserve"><value>Скасувати</value></data>
   <data name="App_Acc_Revoked" xml:space="preserve"><value>Посилання більше не діє.</value></data>
-  <data name="App_Acc_Effects" xml:space="preserve"><value>Що дає привʼязка</value></data>
+  <data name="App_Acc_Effects" xml:space="preserve"><value>Що дає прив’язка</value></data>
   <data name="App_Acc_Effect1" xml:space="preserve"><value>Групи, запрошення й організаторство спільні та рахуються один раз.</value></data>
   <data name="App_Acc_Effect2" xml:space="preserve"><value>Ваші години – один розклад. Зміна з будь-якого акаунта змінює його для обох.</value></data>
-  <data name="App_Acc_Effect3" xml:space="preserve"><value>Ролі груп у Discord отримує кожен привʼязаний акаунт.</value></data>
+  <data name="App_Acc_Effect3" xml:space="preserve"><value>Ролі груп у Discord отримує кожен прив’язаний акаунт.</value></data>
   <data name="App_Acc_Effect4" xml:space="preserve"><value>Дозволи Discord ніколи не спільні: вони залежать від акаунта, з якого ви увійшли.</value></data>
   <data name="App_Acc_Effect5" xml:space="preserve"><value>Це діє лише на цьому сервері.</value></data>
-  <data name="App_Acc_Unlink" xml:space="preserve"><value>Відвʼязати</value></data>
-  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Відвʼязати {0}?</value></data>
+  <data name="App_Acc_Unlink" xml:space="preserve"><value>Відв’язати</value></data>
+  <data name="App_Acc_UnlinkAsk" xml:space="preserve"><value>Відв’язати {0}?</value></data>
   <data name="App_Acc_Unlinked" xml:space="preserve"><value>Акаунти знову окремі.</value></data>
-  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Відвʼязано, але Discord не оновив ролі груп.</value></data>
+  <data name="App_Acc_RolesFailed" xml:space="preserve"><value>Відв’язано, але Discord не оновив ролі груп.</value></data>
   <data name="App_Acc_Keeps" xml:space="preserve"><value>{0} залишається в групах</value></data>
   <data name="App_Acc_Loses" xml:space="preserve"><value>{0} втрачає групи</value></data>
   <data name="App_Acc_Organizes" xml:space="preserve"><value>{0} і далі організовує</value></data>
-  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} зберігає спільні години. {1} повертає години, що були до привʼязки.</value></data>
+  <data name="App_Acc_HoursBack" xml:space="preserve"><value>{0} зберігає спільні години. {1} повертає години, що були до прив’язки.</value></data>
   <data name="App_Prof_Board_voice" xml:space="preserve"><value>Голос</value></data>
   <data name="App_Prof_Board_messages" xml:space="preserve"><value>Повідомлення</value></data>
   <data name="App_Prof_Board_games" xml:space="preserve"><value>Ігри</value></data>
@@ -2756,6 +2757,35 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Знайти карту за назвою чи кімнатою</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такої карти немає</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>Усі</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Позначте докази — побачите, хто підходить</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Докази та звички кожного</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Плани, схованки та щитки</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Почніть із доказів: позначте перший, який знайдете.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Малі карти</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Мало кімнат: привида швидко знайти.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Середні карти</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>Більше кімнат для пошуку й довші переходи.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Великі карти</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>Понад 60 кімнат: краще йти командою.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>Такий розмір в обмеженій версії</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Добра для початку</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Мала й відкрита з перших рівнів.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>Що означають кольори</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Спальні та камери</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Кухні та вітальні</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванні й туалети</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабінети та класи</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражі та комори</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридори та сходи</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>Надворі</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>Будинок</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Кафе</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Табір</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Маяк</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>В’язниця</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>Школа</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Лікарня</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>Усі карти</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Обмежених версій: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Версія</value></data>
@@ -2780,7 +2810,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Поверх {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Підвал</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Будиночок, поверх {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш власний спрощений план: розміри приблизні, а позначка показує кімнату, а не точне місце.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш власний спрощений план: розміри приблизні. Меблі лише показують, що це за кімната, а позначка — у якій кімнаті річ, а не точне місце.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Кімната</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Виберіть кімнату або натисніть її на плані</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Наблизити</value></data>
@@ -2838,7 +2868,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Останній патч: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Зараз не вдалося прочитати останній патч зі Steam.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Розкидки</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Позиції на картах</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Карти</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Канали карт</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Смок</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Флешка</value></data>
@@ -2856,13 +2886,23 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Відкрити на сайті</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Дивитися</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>Це відео можна переглянути лише на його сайті.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Ця карта ще не має зображення</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Додати зображення</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Для цієї карти немає зображення</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Ще не позначені на карті:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Усе на {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показати все</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>Розкидок тут немає</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Виберіть іншу сторону чи гранату або додайте першу.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Зараз у Premier і FACEIT</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Інші карти</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>Сторона А</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Мід</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>Сторона Б</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>Сторона Т</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>Сторона КТ</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Інші місця</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Натисніть місце, щоб побачити його розкидки. Наблизьте карту, щоб бачити більше назв.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Додати для {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Кидають звідси</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>Звідки: {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Звідки, не вказано</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Чекають на сортування: {0}</value></data>
@@ -2886,37 +2926,37 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Необов’язково</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Вибрати на карті</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Натисніть на карту: спершу куди летить, потім звідки кидають.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>У цій точці немає позиції. Напишіть її назву або намалюйте її в «Позиціях на картах».</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>У цій точці немає позиції. Напишіть її назву або намалюйте її в «Картах».</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Позицію збережено</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Позицію видалено</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Натискайте, щоб поставити точки навколо місця, щонайменше 3, або протягніть, щоб намалювати прямокутник.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Натисніть місце на карті, щоб змінити його. Додавати й змінювати позиції можуть усі.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Додайте його нижче, щоб позначати на ньому позиції.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>Його може додати адміністратор. Назви можна змінювати вже зараз.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Редагувати позиції</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Показувати назви</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Уся карта</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Частина карти</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Натисніть на місце або виберіть його в списку. Наближуйте коліщатком, двома пальцями або подвійним натисканням.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Це місце ще ніхто не позначив на карті.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Розкидок сюди: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Розкидок звідси: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>Переглянути розкидки</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Його позиції можуть бути лише списком назв.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>Нова позиція</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Змінити позицію</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фігури потрібно щонайменше 3 точки.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Позначено на карті.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Ще не позначено на карті.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Збережіть без фігури, щоб повернути готову.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Прибрати точку</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Очистити</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Приховати</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Знайти позицію</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>Такої позиції немає</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Розкидок: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>На карті</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Не на карті</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Приховати {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Видалити {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Її більше не можна буде вибрати. Розкидки, які її використовують, залишаться.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Зображення карти {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Зображення згори, наприклад радар: PNG, JPEG або WebP, до 4 МБ. Нове має бути з тим самим розташуванням, щоб позиції збігалися.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Зображення збережено</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Зображення видалено</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Замінити</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Надсилаємо…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Видалити зображення?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>Позначені позиції залишаться й з’являться на наступному зображенні.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Виберіть зображення PNG, JPEG або WebP до 4 МБ.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Виберіть канал, куди надсилають відео кожної карти. Нові посилання звідти самі з’являтимуться на сайті.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Ще нічого не збережено. Ці канали вгадано за назвами: перевірте й збережіть.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>Без каналу</value></data>
@@ -2992,7 +3032,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Новини Steam про вибрані ігри. Підпишіться на гру, щоб вас згадували, коли є новини.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Усі кліпи, опубліковані на сервері, в одному місці. Зберігайте улюблені й публікуйте знову в іншому каналі.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Усі на сервері: хто вільний, у що грає і коли день народження. Відкрийте картку, щоб дізнатися більше.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Хто попереду за часом у голосових каналах, повідомленнями, перемогами тощо: за тиждень, місяць або весь час.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Хто попереду за часом у голосових каналах, повідомленнями, перемогами тощо: за тиждень або весь час.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>Монети ви заробляєте активністю. Витрачайте їх на ролі, вигляд і звуки та дивіться, куди вони поділися. Штраф можна оскаржити.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Покличте бота у свій голосовий канал і вмикайте звуки за монети. Послухати їх тут спершу можна безкоштовно.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>Що бачать про вас інші, ваша активність і налаштування. Змінюйте свій мініпрофіль та його вигляд.</value></data>
@@ -4059,4 +4099,30 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дні поспіль</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} днів поспіль</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дні поспіль</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Легка лінія</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Середня лінія</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Складна лінія</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Ліс</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Роумер</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Верхня лінія</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Середня лінія</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Нижня лінія</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Підтримка</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Міні-профіль</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Сторінка профілю</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Перетягуйте картинку просто на прикладі. Щоб наблизити, прокрутіть над нею або розведіть пальці. Стрілки, + і - теж працюють.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Перетягуйте картинку просто на прикладі.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Перетягніть картинку зверху</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Перетягніть картинку за словами</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Розмістити за мене</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Як у міні-профілі</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>За словами</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Інша її частина</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>Та сама, розмита</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>Одна на все</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Нічого</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Наближення за словами</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Висота яскравого верху</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Затемнення за словами</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>Як вона заповнює картку</value></data>
 </root>

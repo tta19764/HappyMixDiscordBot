@@ -11,6 +11,7 @@ import { Badge, Button, Empty, Icon, IconButton, ScrollTo, Section, Segments, To
 import { useEvidenceColor } from './Evidence';
 import { GhostCard, GhostSheet } from './Ghosts';
 import { Fold } from './parts';
+import { Sign } from './Signs';
 
 /** Mark what you found and what isn't there; the ghosts that still fit stay. */
 export function Finder({
@@ -46,6 +47,7 @@ export function Finder({
   const count = t('Ph_Possible', possible.length, guide.ghosts.length);
   return (
     <>
+      <Txt size="heading">{`1. ${t('Ph_Difficulty')}`}</Txt>
       <View style={{ flexDirection: 'row' }}>
         <Select
           label={t('Ph_Difficulty')}
@@ -73,13 +75,14 @@ export function Finder({
         </Section>
       )}
       <Section
-        title={t('Ph_Evidence')}
+        title={`2. ${t('Ph_Evidence')}`}
         aside={
           <Button disabled={!touched} onPress={() => setNotes({ ...noNotes, difficulty, custom })}>
             {t('Ph_Reset')}
           </Button>
         }
       >
+        {!touched && <Txt bold>{t('Ph_StartHere')}</Txt>}
         <Txt size="small" tone="muted">
           {t('Ph_EvidenceHelp')}
         </Txt>
@@ -129,7 +132,7 @@ export function Finder({
         </View>
       </Fold>
       <View ref={results} collapsable={false}>
-        <Txt size="heading">{count}</Txt>
+        <Txt size="heading">{`3. ${count}`}</Txt>
       </View>
       {possible.length === 0 && <Empty title={t('Ph_None')} body={t('Ph_NoneBody')} />}
       {possible.map(({ entry: { ghost }, left }) => (
@@ -212,7 +215,7 @@ function EvidenceRow({
         opacity: mark === 'none' || useless ? 0.6 : 1,
       }}
     >
-      <Icon name={icon} color={color(id)} />
+      <Sign icon={icon} color={color(id)} size={32} />
       <View style={{ flex: 1 }}>
         <Txt style={mark === 'none' && { textDecorationLine: 'line-through' }}>{t(label)}</Txt>
         {useless && (

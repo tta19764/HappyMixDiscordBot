@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import { type MemberCard, type MemberProfilePage, removeMemberPicture } from '@/api/generated';
 import { groupImage } from '@/groups/rules';
 import { parts } from '@/people/card';
+import { behindWords } from '@/people/layout';
 import { useChange } from '../changes';
 import { Badges, NowLines, RankFacts, scoreText } from '../person';
 import { useServer, useText } from '../server';
@@ -62,10 +63,10 @@ function Head({ card }: { card: MemberCard }) {
   const { server } = useServer();
   const hidden = parts.filter((part) => card.mine?.hidden.includes(part));
   return (
-    <CardHead card={card}>
+    <CardHead card={card} shape="wide">
       <Badges card={card} roles={12} />
       {hidden.length > 0 && (
-        <Txt size="small" tone={card.full ? 'text' : 'subtle'}>
+        <Txt size="small" tone={behindWords(card, 'wide') ? 'text' : 'subtle'}>
           {t('Prof_Hidden', hidden.map((part) => t(`Card_${part}`).toLocaleLowerCase()).join(', '))}
         </Txt>
       )}

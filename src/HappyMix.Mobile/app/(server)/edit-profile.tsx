@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -6,17 +7,18 @@ import {
   type BackgroundsPage,
   type MemberCard,
   type MemberCardChoices,
-  type MemberCardPlace,
+  type MemberCardLayout,
   type MemberCardRules,
   removeMyCardPicture,
   saveMyCard,
 } from '@/api/generated';
-import { frames } from '@/components/crop';
 import { asSeen, cardColors, cardPicture, has, maxAbout, partIcons, parts, plain, sceneSrc } from '@/people/card';
+import { fromOlder, layoutFor, type Shape, suggest, withLayout } from '@/people/layout';
 import { useChange } from '../../src/changes';
-import { type LocalPicture, middle, pickPicture, sendFile } from '../../src/files';
-import { PictureMover } from '../../src/PictureMover';
-import { Covering, colorValue, MiniCard } from '../../src/profile/CardHead';
+import { type LocalPicture, pickPicture, sendFile } from '../../src/files';
+import { Badges } from '../../src/person';
+import { CardHead, Covering, colorValue, MiniCard } from '../../src/profile/CardHead';
+import { PictureTool, Placing } from '../../src/profile/Placing';
 import { useServer, useText } from '../../src/server';
 import { useColors } from '../../src/theme';
 import {
@@ -85,18 +87,86 @@ function Choices({
   onPicture: (chosen: LocalPicture | 'removed' | undefined) => void;
 }) {
   const t = useText();
-  const { queries } = useServer();
+  const { server, queries } = useServer();
+  const [shape, setShape] = useState<Shape>('mini');
   const { data: backgrounds } = useQuery(queries.backgrounds);
   const about = now.about ?? '';
-  // A picture that isn't sent yet shows in its own frame below.
-  const seen = { ...asSeen(card, now), ...(chosen && { pictureAt: null }) };
+  const seen = asSeen(card, now);
   const banner = card.rules?.discordBanner;
+  const ready = !!(seen.banner || seen.scene);
+  const unsaved = !chosen || ready ? undefined : chosen === 'removed' ? null : { src: chosen.uri, place: now.place };
+  const shown = unsaved === undefined ? cardPicture(server.id, seen) : unsaved;
+  const source = useSource(shown?.src);
+  const { data: size } = useQuery({
+    queryKey: ['picture', shown?.src],
+    queryFn: async () => {
+      const { width, height } = await Image.loadAsync(source ?? '');
+      return { width, height };
+    },
+    enabled: !!source,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  // Choices from before there were layouts go on from the same part of the picture.
+  const mini = seen.layout ?? fromOlder({ full: seen.full, place: ready ? null : seen.place }, size);
+  const layout = layoutFor({ ...seen, layout: mini }, shape) ?? mini;
+  const place = (next: MemberCardLayout) => onChange(withLayout(now, shape, next, mini));
+  const over = shown && <Placing layout={layout} picture={size} onChange={place} />;
   return (
     <>
       <Txt size="small" tone="subtle">
         {t('Card_Preview')}
       </Txt>
-      <MiniCard card={seen} />
+      {shown && (
+        <Segments
+          value={shape}
+          onChange={setShape}
+          options={(['mini', 'wide'] as const).map((value) => ({ value, label: t(`Card_Shape_${value}`) }))}
+        />
+      )}
+      {shown && shape === 'wide' ? (
+        <CardHead card={seen} shape="wide" picture={unsaved} over={over}>
+          <Badges card={seen} roles={12} />
+        </CardHead>
+      ) : (
+        // Narrower than the page: a finger beside it still scrolls.
+        <View style={shown && { width: '80%', alignSelf: 'center' }}>
+          <MiniCard card={seen} picture={unsaved} over={over} />
+        </View>
+      )}
+      {card.rules && !ready && (
+        <Background
+          card={card}
+          rules={card.rules}
+          chosen={chosen}
+          onPicture={(picture) => {
+            onPicture(picture);
+            if (picture && picture !== 'removed') {
+              // Faces are mostly a little above the middle.
+              const next = suggest({ x: 0.5, y: 0.42 }, picture, now.layout);
+              onChange({ ...withLayout(now, 'mini', next, next), wide: null });
+            } else {
+              // The old one comes back as it was, and without a picture there is nothing to place.
+              const {
+                full,
+                place: older,
+                layout: before,
+                wide,
+              } = (!picture && card.mine) || { ...plain, full: now.full };
+              onChange({ ...now, full, place: older, layout: before, wide });
+            }
+          }}
+        />
+      )}
+      {shown && (
+        <Section title={t('Card_Tool')}>
+          <PictureTool
+            src={shown.src}
+            layout={layout}
+            onChange={place}
+            onFollow={shape === 'wide' && now.wide ? () => onChange({ ...now, wide: null }) : undefined}
+          />
+        </Section>
+      )}
       <Input
         label={t('Card_About')}
         hint={t('Card_Left', maxAbout - about.length)}
@@ -112,22 +182,14 @@ function Choices({
           onChange={(scene) => onChange({ ...now, scene, ...(scene && { discordBanner: false }) })}
         />
       )}
-      {card.rules && !seen.banner && !seen.scene && (
-        <Background
-          card={card}
-          rules={card.rules}
-          chosen={chosen}
-          place={now.place ?? null}
-          onPicture={onPicture}
-          onPlace={(place) => onChange({ ...now, place })}
-        />
-      )}
-      <Section title={t('Card_Where')}>
-        <Segments
-          value={now.full ? 'full' : 'top'}
-          onChange={(value) => onChange({ ...now, full: value === 'full' })}
-          options={(['top', 'full'] as const).map((value) => ({ value, label: t(`Card_Where_${value}`) }))}
-        />
+      <Section title={t(shown ? 'Card_Banner' : 'Card_Where')}>
+        {!shown && (
+          <Segments
+            value={now.full ? 'full' : 'top'}
+            onChange={(value) => onChange({ ...now, full: value === 'full', layout: null, wide: null })}
+            options={(['top', 'full'] as const).map((value) => ({ value, label: t(`Card_Where_${value}`) }))}
+          />
+        )}
         <Toggle
           label={t('Card_Banner')}
           hint={t(banner ? 'Card_BannerHint' : 'Card_NoBanner')}
@@ -177,27 +239,21 @@ function Choices({
   );
 }
 
-/** One's own picture or GIF and the part of it that shows. */
+/** One's own picture or GIF. */
 function Background({
   card,
   rules,
   chosen,
-  place,
   onPicture,
-  onPlace,
 }: {
   card: MemberCard;
   rules: MemberCardRules;
   chosen: LocalPicture | 'removed' | undefined;
-  place: MemberCardPlace | null;
   onPicture: (chosen: LocalPicture | 'removed' | undefined) => void;
-  onPlace: (place: MemberCardPlace | null) => void;
 }) {
   const t = useText();
   const toast = useToast();
-  const { server } = useServer();
-  const saved = useSource(card.pictureAt && cardPicture(server.id, { ...card, banner: null, scene: null })?.src);
-  const source = chosen ? (chosen === 'removed' ? undefined : { uri: chosen.uri }) : saved;
+  const source = chosen ? chosen !== 'removed' : !!card.pictureAt;
   const pick = async () => {
     const picked = await pickPicture({ moving: rules.movingPictures, megabytes: rules.megabytes });
     if (!picked) return;
@@ -207,22 +263,12 @@ function Background({
     }
     if (picked.stopped) toast({ text: t('Card_StillOnly') });
     onPicture(picked.picture);
-    onPlace(null);
   };
   return (
     <Section title={t('Set_Background')}>
       <Txt size="small" tone="subtle">
         {rules.movingPictures ? t('Card_MovingHint', rules.megabytes) : t('Card_PictureHint')}
       </Txt>
-      {source && (
-        <PictureMover
-          key={source.uri}
-          source={source}
-          frame={frames.card}
-          at={place ?? middle}
-          onChange={({ x, y, zoom }) => onPlace({ x, y, zoom })}
-        />
-      )}
       <Button icon="up" onPress={() => void pick()}>
         {t(source ? 'Set_Another' : 'Set_Choose')}
       </Button>

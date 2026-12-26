@@ -13,7 +13,7 @@ import { LineupChannels } from './lineups/LineupChannels';
 import { Lineups } from './lineups/Lineups';
 import { Mastery } from './Mastery';
 import { MetaPosting } from './MetaPosting';
-import { Phasmophobia } from './Phasmophobia';
+import { Phasmophobia, PhasmoTabs } from './Phasmophobia';
 import { ServerStats } from './ServerStats';
 
 /** Every game with pages of its own, or one of them. */
@@ -22,6 +22,7 @@ export function GamesPage({
   tab,
   map,
   part,
+  spot,
 }: {
   game: string | undefined;
   tab: string | undefined;
@@ -29,9 +30,10 @@ export function GamesPage({
   map: string | undefined;
   /** Which version of a Phasmophobia map. */
   part: string | undefined;
+  spot: string | undefined;
 }) {
   const game = featureGames.find((item) => item.key === key);
-  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} /> : <Games />;
+  return game ? <Game key={game.key} game={game} tab={tab} map={map} part={part} spot={spot} /> : <Games />;
 }
 
 function useTabs() {
@@ -46,7 +48,7 @@ function Games() {
   return (
     <>
       <PageHead title={t('Features_Title')} lead={t('Gf_Lead')} />
-      <ul className="page-in grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+      <ul className="page-in grid grid-cols-1 gap-4 sm:auto-rows-fr sm:grid-cols-2 2xl:grid-cols-4">
         {featureGames.map((game) => (
           <li key={game.key} className="flex min-w-0">
             <Card className="flex w-full min-w-0 flex-col overflow-hidden">
@@ -82,11 +84,13 @@ function Game({
   tab,
   map,
   part,
+  spot,
 }: {
   game: FeatureGame;
   tab: string | undefined;
   map: string | undefined;
   part: string | undefined;
+  spot: string | undefined;
 }) {
   const t = useText();
   const { server } = useServer();
@@ -104,14 +108,17 @@ function Game({
           </LinkButton>
         }
       />
-      <Tabs
-        label={game.name}
-        page={`games/${game.key}`}
-        open={open}
-        // The Maps tab of Phasmophobia leads back to all of them.
-        search={map && game.key === 'cs2' ? `?map=${map}` : ''}
-        items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
-      />
+      {game.key === 'phasmophobia' ? (
+        <PhasmoTabs tabs={tabs} open={open} />
+      ) : (
+        <Tabs
+          label={game.name}
+          page={`games/${game.key}`}
+          open={open}
+          search={map ? `?map=${map}` : ''}
+          items={tabs.map(({ key, label }) => ({ key, label: t(label) }))}
+        />
+      )}
       {game.key === 'phasmophobia' ? (
         <Phasmophobia tab={open} map={map} part={part} />
       ) : open === 'meta' ? (
@@ -123,7 +130,7 @@ function Game({
       ) : open === 'faceit' ? (
         <FaceitTab />
       ) : open === 'lineups' || open === 'positions' ? (
-        <Lineups map={map} view={open} />
+        <Lineups map={map} spot={spot} view={open} />
       ) : open === 'channels' ? (
         <LineupChannels />
       ) : open === 'mastery' ? (

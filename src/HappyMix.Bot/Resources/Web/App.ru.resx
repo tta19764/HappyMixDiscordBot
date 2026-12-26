@@ -270,7 +270,8 @@
   <data name="App_Error_Block" xml:space="preserve"><value>Не удалось загрузить эту часть.</value></data>
   <data name="App_Error_Retry" xml:space="preserve"><value>Попробовать ещё раз</value></data>
   <data name="App_Error_Save" xml:space="preserve"><value>Не удалось сохранить. Попробуйте ещё раз.</value></data>
-  <data name="App_Error_Offline" xml:space="preserve"><value>Нет связи с HappyMix. Пробуем ещё раз…</value></data>
+  <data name="App_Error_Offline" xml:space="preserve"><value>Нет связи с HappyMix.</value></data>
+  <data name="App_Error_Page" xml:space="preserve"><value>Эта страница сломалась. Попробуйте ещё раз или откройте другую.</value></data>
   <data name="App_NoServer_Title" xml:space="preserve"><value>Этот сервер недоступен</value></data>
   <data name="App_NoServer_Body" xml:space="preserve"><value>Вы и HappyMix должны быть его участниками.</value></data>
   <data name="App_NoServers_Title" xml:space="preserve"><value>Пока нет серверов</value></data>
@@ -2756,6 +2757,35 @@
   <data name="App_Ph_MapSearch" xml:space="preserve"><value>Найти карту по названию или комнате</value></data>
   <data name="App_Ph_NoMaps" xml:space="preserve"><value>Такой карты нет</value></data>
   <data name="App_Ph_AnySize" xml:space="preserve"><value>Все</value></data>
+  <data name="App_Ph_FinderHint" xml:space="preserve"><value>Отметьте улики — увидите, кто подходит</value></data>
+  <data name="App_Ph_GhostsHint" xml:space="preserve"><value>Улики и привычки каждого</value></data>
+  <data name="App_Ph_MapsHint" xml:space="preserve"><value>Планы, укрытия и щитки</value></data>
+  <data name="App_Ph_StartHere" xml:space="preserve"><value>Начните с улик: отметьте первую, которую найдёте.</value></data>
+  <data name="App_Ph_SmallMaps" xml:space="preserve"><value>Маленькие карты</value></data>
+  <data name="App_Ph_SmallHint" xml:space="preserve"><value>Мало комнат: призрака легко найти.</value></data>
+  <data name="App_Ph_MediumMaps" xml:space="preserve"><value>Средние карты</value></data>
+  <data name="App_Ph_MediumHint" xml:space="preserve"><value>Больше комнат для поиска и длиннее переходы.</value></data>
+  <data name="App_Ph_LargeMaps" xml:space="preserve"><value>Большие карты</value></data>
+  <data name="App_Ph_LargeHint" xml:space="preserve"><value>Больше 60 комнат: лучше идти командой.</value></data>
+  <data name="App_Ph_SmallerPart" xml:space="preserve"><value>Такой размер в ограниченной версии</value></data>
+  <data name="App_Ph_FirstMap" xml:space="preserve"><value>Хороша для начала</value></data>
+  <data name="App_Ph_FirstMapHelp" xml:space="preserve"><value>Маленькая и открыта с первых уровней.</value></data>
+  <data name="App_Ph_Legend" xml:space="preserve"><value>Что означают цвета</value></data>
+  <data name="App_Ph_RoomKind_sleep" xml:space="preserve"><value>Спальни и камеры</value></data>
+  <data name="App_Ph_RoomKind_living" xml:space="preserve"><value>Кухни и гостиные</value></data>
+  <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Ванные и туалеты</value></data>
+  <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Кабинеты и классы</value></data>
+  <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Гаражи и кладовые</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Коридоры и лестницы</value></data>
+  <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>На улице</value></data>
+  <data name="App_Ph_Place_house" xml:space="preserve"><value>Дом</value></data>
+  <data name="App_Ph_Place_farm" xml:space="preserve"><value>Ферма</value></data>
+  <data name="App_Ph_Place_diner" xml:space="preserve"><value>Кафе</value></data>
+  <data name="App_Ph_Place_camp" xml:space="preserve"><value>Лагерь</value></data>
+  <data name="App_Ph_Place_lighthouse" xml:space="preserve"><value>Маяк</value></data>
+  <data name="App_Ph_Place_prison" xml:space="preserve"><value>Тюрьма</value></data>
+  <data name="App_Ph_Place_school" xml:space="preserve"><value>Школа</value></data>
+  <data name="App_Ph_Place_hospital" xml:space="preserve"><value>Больница</value></data>
   <data name="App_Ph_AllMaps" xml:space="preserve"><value>Все карты</value></data>
   <data name="App_Ph_Restricted" xml:space="preserve"><value>Ограниченных версий: {0}</value></data>
   <data name="App_Ph_Layout" xml:space="preserve"><value>Версия</value></data>
@@ -2780,7 +2810,7 @@
   <data name="App_Ph_Floor" xml:space="preserve"><value>Этаж {0}</value></data>
   <data name="App_Ph_Basement" xml:space="preserve"><value>Подвал</value></data>
   <data name="App_Ph_CabinFloor" xml:space="preserve"><value>Домик, этаж {0}</value></data>
-  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные, а метка показывает комнату, а не точное место.</value></data>
+  <data name="App_Ph_PlanHelp" xml:space="preserve"><value>Наш собственный упрощённый план: размеры примерные. Мебель лишь показывает, что это за комната, а метка — в какой комнате вещь, а не точное место.</value></data>
   <data name="App_Ph_Room" xml:space="preserve"><value>Комната</value></data>
   <data name="App_Ph_ChooseRoom" xml:space="preserve"><value>Выберите комнату или нажмите её на плане</value></data>
   <data name="App_Ph_ZoomIn" xml:space="preserve"><value>Приблизить</value></data>
@@ -2838,7 +2868,7 @@
   <data name="App_Ph_DataPatch" xml:space="preserve"><value>Последний патч: {0}, {1}</value></data>
   <data name="App_Ph_DataNoPatch" xml:space="preserve"><value>Сейчас не удалось прочитать последний патч из Steam.</value></data>
   <data name="App_Ln_Lineups" xml:space="preserve"><value>Раскидки</value></data>
-  <data name="App_Ln_Spots" xml:space="preserve"><value>Позиции на картах</value></data>
+  <data name="App_Ln_Spots" xml:space="preserve"><value>Карты</value></data>
   <data name="App_Ln_Channels" xml:space="preserve"><value>Каналы карт</value></data>
   <data name="App_Ln_smoke" xml:space="preserve"><value>Смок</value></data>
   <data name="App_Ln_flash" xml:space="preserve"><value>Флешка</value></data>
@@ -2856,13 +2886,23 @@
   <data name="App_Ln_OpenSite" xml:space="preserve"><value>Открыть на сайте</value></data>
   <data name="App_Ln_Watch" xml:space="preserve"><value>Смотреть</value></data>
   <data name="App_Ln_NoPlayer" xml:space="preserve"><value>Это видео можно посмотреть только на его сайте.</value></data>
-  <data name="App_Ln_NoPicture" xml:space="preserve"><value>У этой карты ещё нет изображения</value></data>
-  <data name="App_Ln_AddPicture" xml:space="preserve"><value>Добавить изображение</value></data>
+  <data name="App_Ln_NoPicture" xml:space="preserve"><value>Для этой карты нет изображения</value></data>
   <data name="App_Ln_NotDrawn" xml:space="preserve"><value>Ещё не отмечены на карте:</value></data>
   <data name="App_Ln_AllOn" xml:space="preserve"><value>Всё на {0}</value></data>
   <data name="App_Ln_ShowAll" xml:space="preserve"><value>Показать всё</value></data>
   <data name="App_Ln_None" xml:space="preserve"><value>Раскидок здесь нет</value></data>
   <data name="App_Ln_NoneBody" xml:space="preserve"><value>Выберите другую сторону или гранату либо добавьте первую.</value></data>
+  <data name="App_Ln_Pool" xml:space="preserve"><value>Сейчас в Premier и FACEIT</value></data>
+  <data name="App_Ln_OtherMaps" xml:space="preserve"><value>Другие карты</value></data>
+  <data name="App_Ln_Zone_A" xml:space="preserve"><value>Сторона А</value></data>
+  <data name="App_Ln_Zone_Mid" xml:space="preserve"><value>Мид</value></data>
+  <data name="App_Ln_Zone_B" xml:space="preserve"><value>Сторона Б</value></data>
+  <data name="App_Ln_Zone_T" xml:space="preserve"><value>Сторона Т</value></data>
+  <data name="App_Ln_Zone_CT" xml:space="preserve"><value>Сторона КТ</value></data>
+  <data name="App_Ln_NoZone" xml:space="preserve"><value>Другие места</value></data>
+  <data name="App_Ln_PressHint" xml:space="preserve"><value>Нажмите место, чтобы увидеть его раскидки. Приблизьте карту, чтобы видеть больше названий.</value></data>
+  <data name="App_Ln_AddTo" xml:space="preserve"><value>Добавить для {0}</value></data>
+  <data name="App_Ln_ThrownHere" xml:space="preserve"><value>Кидают отсюда</value></data>
   <data name="App_Ln_FromSpot" xml:space="preserve"><value>Откуда: {0}</value></data>
   <data name="App_Ln_FromUnknown" xml:space="preserve"><value>Откуда, не указано</value></data>
   <data name="App_Ln_Waiting" xml:space="preserve"><value>Ждут сортировки: {0}</value></data>
@@ -2886,37 +2926,37 @@
   <data name="App_Ln_Optional" xml:space="preserve"><value>Необязательно</value></data>
   <data name="App_Ln_PickOnMap" xml:space="preserve"><value>Выбрать на карте</value></data>
   <data name="App_Ln_PickHint" xml:space="preserve"><value>Нажмите на карту: сначала куда летит, потом откуда бросают.</value></data>
-  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Позициях на картах».</value></data>
+  <data name="App_Ln_PickMissed" xml:space="preserve"><value>В этой точке нет позиции. Напишите её название или нарисуйте её в «Картах».</value></data>
   <data name="App_Ln_SpotSaved" xml:space="preserve"><value>Позиция сохранена</value></data>
   <data name="App_Ln_SpotRemoved" xml:space="preserve"><value>Позиция удалена</value></data>
   <data name="App_Ln_DrawHint" xml:space="preserve"><value>Нажимайте, чтобы поставить точки вокруг места, минимум 3, или протяните, чтобы нарисовать прямоугольник.</value></data>
   <data name="App_Ln_SpotsHint" xml:space="preserve"><value>Нажмите место на карте, чтобы изменить его. Добавлять и менять позиции могут все.</value></data>
-  <data name="App_Ln_NoPictureAdmin" xml:space="preserve"><value>Добавьте его ниже, чтобы отмечать на нём позиции.</value></data>
-  <data name="App_Ln_NoPictureMember" xml:space="preserve"><value>Его может добавить администратор. Названия можно менять уже сейчас.</value></data>
+  <data name="App_Ln_EditSpots" xml:space="preserve"><value>Редактировать позиции</value></data>
+  <data name="App_Ln_ShowNames" xml:space="preserve"><value>Показывать названия</value></data>
+  <data name="App_Ln_WholeMap" xml:space="preserve"><value>Вся карта</value></data>
+  <data name="App_Ln_Parts" xml:space="preserve"><value>Часть карты</value></data>
+  <data name="App_Ln_LookHint" xml:space="preserve"><value>Нажмите на место или выберите его в списке. Приближайте колёсиком, двумя пальцами или двойным нажатием.</value></data>
+  <data name="App_Ln_NoShape" xml:space="preserve"><value>Это место ещё никто не отметил на карте.</value></data>
+  <data name="App_Ln_LandsHere" xml:space="preserve"><value>Раскидок сюда: {0}</value></data>
+  <data name="App_Ln_FromHere" xml:space="preserve"><value>Раскидок отсюда: {0}</value></data>
+  <data name="App_Ln_SeeLineups" xml:space="preserve"><value>Посмотреть раскидки</value></data>
+  <data name="App_Ln_NoPictureBody" xml:space="preserve"><value>Её позиции могут быть только списком названий.</value></data>
   <data name="App_Ln_NewSpot" xml:space="preserve"><value>Новая позиция</value></data>
   <data name="App_Ln_EditSpot" xml:space="preserve"><value>Изменить позицию</value></data>
   <data name="App_Ln_FewDots" xml:space="preserve"><value>Для фигуры нужно минимум 3 точки.</value></data>
   <data name="App_Ln_Drawn" xml:space="preserve"><value>Отмечено на карте.</value></data>
   <data name="App_Ln_NotDrawnYet" xml:space="preserve"><value>Ещё не отмечено на карте.</value></data>
+  <data name="App_Ln_ShapeReturns" xml:space="preserve"><value>Сохраните без фигуры, чтобы вернуть готовую.</value></data>
   <data name="App_Ln_UndoDot" xml:space="preserve"><value>Убрать точку</value></data>
   <data name="App_Ln_ClearShape" xml:space="preserve"><value>Очистить</value></data>
   <data name="App_Ln_HideSpot" xml:space="preserve"><value>Скрыть</value></data>
   <data name="App_Ln_FindSpot" xml:space="preserve"><value>Найти позицию</value></data>
   <data name="App_Ln_NoSpot" xml:space="preserve"><value>Такой позиции нет</value></data>
   <data name="App_Ln_UsedBy" xml:space="preserve"><value>Раскидок: {0}</value></data>
-  <data name="App_Ln_OnMap" xml:space="preserve"><value>На карте</value></data>
+  <data name="App_Ln_OffMap" xml:space="preserve"><value>Не на карте</value></data>
   <data name="App_Ln_HideTitle" xml:space="preserve"><value>Скрыть {0}?</value></data>
   <data name="App_Ln_RemoveSpotTitle" xml:space="preserve"><value>Удалить {0}?</value></data>
   <data name="App_Ln_RemoveSpotBody" xml:space="preserve"><value>Её больше нельзя будет выбрать. Раскидки, которые её используют, останутся.</value></data>
-  <data name="App_Ln_Picture" xml:space="preserve"><value>Изображение карты {0}</value></data>
-  <data name="App_Ln_PictureHelp" xml:space="preserve"><value>Изображение сверху, например радар: PNG, JPEG или WebP, до 4 МБ. Новое должно быть с тем же расположением, чтобы позиции совпадали.</value></data>
-  <data name="App_Ln_PictureSaved" xml:space="preserve"><value>Изображение сохранено</value></data>
-  <data name="App_Ln_PictureRemoved" xml:space="preserve"><value>Изображение удалено</value></data>
-  <data name="App_Ln_ReplacePicture" xml:space="preserve"><value>Заменить</value></data>
-  <data name="App_Ln_Uploading" xml:space="preserve"><value>Отправляем…</value></data>
-  <data name="App_Ln_RemovePictureTitle" xml:space="preserve"><value>Удалить изображение?</value></data>
-  <data name="App_Ln_RemovePictureBody" xml:space="preserve"><value>Отмеченные позиции останутся и появятся на следующем изображении.</value></data>
-  <data name="App_Ln_BadPicture" xml:space="preserve"><value>Выберите изображение PNG, JPEG или WebP до 4 МБ.</value></data>
   <data name="App_Ln_ChannelsHelp" xml:space="preserve"><value>Выберите канал, куда присылают видео каждой карты. Новые ссылки оттуда сами появятся на сайте.</value></data>
   <data name="App_Ln_Guessed" xml:space="preserve"><value>Ещё ничего не сохранено. Эти каналы угаданы по названиям: проверьте и сохраните.</value></data>
   <data name="App_Ln_NoChannel" xml:space="preserve"><value>Без канала</value></data>
@@ -2992,7 +3032,7 @@
   <data name="App_Help_News" xml:space="preserve"><value>Новости Steam о выбранных играх. Подпишитесь на игру, чтобы вас упоминали, когда есть новости.</value></data>
   <data name="App_Help_Clips" xml:space="preserve"><value>Все клипы, опубликованные на сервере, в одном месте. Сохраняйте любимые и публикуйте снова в другом канале.</value></data>
   <data name="App_Help_Members" xml:space="preserve"><value>Все на сервере: кто свободен, во что играет и когда день рождения. Откройте карточку, чтобы узнать больше.</value></data>
-  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю, месяц или всё время.</value></data>
+  <data name="App_Help_Leaderboard" xml:space="preserve"><value>Кто впереди по времени в голосовых каналах, сообщениям, победам и прочему: за неделю или всё время.</value></data>
   <data name="App_Help_Coins" xml:space="preserve"><value>Монеты вы зарабатываете активностью. Тратьте их на роли, облик и звуки и смотрите, куда они ушли. Штраф можно обжаловать.</value></data>
   <data name="App_Help_Soundpad" xml:space="preserve"><value>Позовите бота в свой голосовой канал и включайте звуки за монеты. Послушать их здесь сначала можно бесплатно.</value></data>
   <data name="App_Help_Profile" xml:space="preserve"><value>Что видят о вас другие, ваша активность и настройки. Меняйте свой мини-профиль и его вид.</value></data>
@@ -4059,4 +4099,30 @@
   <data name="App_Streaks_Days_few" xml:space="preserve"><value>{0} дня подряд</value></data>
   <data name="App_Streaks_Days_many" xml:space="preserve"><value>{0} дней подряд</value></data>
   <data name="App_Streaks_Days_other" xml:space="preserve"><value>{0} дня подряд</value></data>
+  <data name="App_Lane_safe" xml:space="preserve"><value>Лёгкая линия</value></data>
+  <data name="App_Lane_mid" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_off" xml:space="preserve"><value>Сложная линия</value></data>
+  <data name="App_Lane_jungle" xml:space="preserve"><value>Лес</value></data>
+  <data name="App_Lane_roam" xml:space="preserve"><value>Роумер</value></data>
+  <data name="App_Lane_top" xml:space="preserve"><value>Верхняя линия</value></data>
+  <data name="App_Lane_middle" xml:space="preserve"><value>Центральная линия</value></data>
+  <data name="App_Lane_bottom" xml:space="preserve"><value>Нижняя линия</value></data>
+  <data name="App_Lane_utility" xml:space="preserve"><value>Поддержка</value></data>
+  <data name="App_Card_Shape_mini" xml:space="preserve"><value>Мини-профиль</value></data>
+  <data name="App_Card_Shape_wide" xml:space="preserve"><value>Страница профиля</value></data>
+  <data name="App_Card_ToolHint" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере. Чтобы приблизить, прокрутите над ней или разведите пальцы. Стрелки, + и - тоже работают.</value></data>
+  <data name="App_Card_ToolHintApp" xml:space="preserve"><value>Перетаскивайте картинку прямо на примере.</value></data>
+  <data name="App_Card_DragTop" xml:space="preserve"><value>Перетащите картинку сверху</value></data>
+  <data name="App_Card_DragUnder" xml:space="preserve"><value>Перетащите картинку за словами</value></data>
+  <data name="App_Card_Auto" xml:space="preserve"><value>Разместить за меня</value></data>
+  <data name="App_Card_LikeMini" xml:space="preserve"><value>Как в мини-профиле</value></data>
+  <data name="App_Card_Rest" xml:space="preserve"><value>За словами</value></data>
+  <data name="App_Card_Rest_part" xml:space="preserve"><value>Другая её часть</value></data>
+  <data name="App_Card_Rest_blur" xml:space="preserve"><value>Та же, размытая</value></data>
+  <data name="App_Card_Rest_whole" xml:space="preserve"><value>Одна на всё</value></data>
+  <data name="App_Card_Rest_none" xml:space="preserve"><value>Ничего</value></data>
+  <data name="App_Card_ZoomUnder" xml:space="preserve"><value>Приближение за словами</value></data>
+  <data name="App_Card_Height" xml:space="preserve"><value>Высота яркого верха</value></data>
+  <data name="App_Card_Dark" xml:space="preserve"><value>Затемнение за словами</value></data>
+  <data name="App_Card_Tool" xml:space="preserve"><value>Как она заполняет карточку</value></data>
 </root>

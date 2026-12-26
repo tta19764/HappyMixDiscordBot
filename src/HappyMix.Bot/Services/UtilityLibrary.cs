@@ -96,7 +96,7 @@ public sealed partial class UtilityLibrary(IUtilityStore store, IHttpClientFacto
     private async Task RememberPositionsAsync(ulong guildId, string map, ulong userId, CancellationToken ct, params string?[] names)
     {
         var known = UtilityMaps.PositionsFor(map, await store.PositionsAsync(guildId, ct));
-        foreach (string name in names.OfType<string>().Where(name => !known.Contains(name, StringComparer.OrdinalIgnoreCase)))
+        foreach (string name in names.OfType<string>().Where(name => !known.Contains(UtilityMaps.CurrentName(map, name), StringComparer.OrdinalIgnoreCase)))
             await store.AddPositionAsync(guildId, map, name, userId, ct);
     }
 
