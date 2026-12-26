@@ -23244,7 +23244,10 @@
           "next",
           "starts",
           "genres",
-          "rating"
+          "rating",
+          "titleUk",
+          "titleRu",
+          "country"
         ],
         "type": "object",
         "properties": {
@@ -23331,6 +23334,24 @@
               "number"
             ],
             "format": "double"
+          },
+          "titleUk": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "titleRu": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "country": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

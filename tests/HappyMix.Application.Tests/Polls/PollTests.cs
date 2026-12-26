@@ -312,6 +312,7 @@ public sealed class PollTests
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Coins.ICoinStore>())
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Watch.IWatchStore>())
                 .AddSingleton<HappyMix.Application.Abstractions.Media.IMediaCatalog>(fixture.Catalog).AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeSeasons, Anime.FakeSeasons>()
+                .AddSingleton<HappyMix.Application.Abstractions.Media.IAnimeNames, Anime.FakeNames>()
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Events.IEventStore>())
                 .AddSingleton<IClock>(fixture.Clock)
                 .AddSingleton(storage.GetRequiredService<HappyMix.Application.Abstractions.Players.IPlayerGameStore>())

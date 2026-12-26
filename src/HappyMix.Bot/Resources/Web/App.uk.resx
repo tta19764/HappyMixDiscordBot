@@ -4338,7 +4338,7 @@
   <data name="App_Guest_Foot" xml:space="preserve"><value>Тут видно лише те, чим ця людина вирішила поділитися.</value></data>
   <data name="App_Anime_Title" xml:space="preserve"><value>Аніме</value></data>
   <data name="App_Help_Anime" xml:space="preserve"><value>Аніме, яке виходить зараз, розклад нових серій за вашим часом, прем’єри наступного сезону та всі анонси. Будь-яке можна додати до списку перегляду.</value></data>
-  <data name="App_Anime_Lead" xml:space="preserve"><value>Нові серії та прем’єри за даними AniList.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Нові серії та прем’єри за даними AniList, українські назви — з Hikka.</value></data>
   <data name="App_Anime_Now" xml:space="preserve"><value>Цей сезон</value></data>
   <data name="App_Anime_Week" xml:space="preserve"><value>Розклад</value></data>
   <data name="App_Anime_Next" xml:space="preserve"><value>Наступний сезон</value></data>
@@ -4401,4 +4401,23 @@
   <data name="App_Anime_When" xml:space="preserve"><value>Коли</value></data>
   <data name="App_Anime_When_all" xml:space="preserve"><value>Будь-коли</value></data>
   <data name="App_Anime_Order_date" xml:space="preserve"><value>За датою</value></data>
+  <data name="App_Anime_Foreign" xml:space="preserve"><value>Показувати китайські та корейські</value></data>
+  <data name="App_Anime_Genre_Action" xml:space="preserve"><value>Екшн</value></data>
+  <data name="App_Anime_Genre_Adventure" xml:space="preserve"><value>Пригоди</value></data>
+  <data name="App_Anime_Genre_Comedy" xml:space="preserve"><value>Комедія</value></data>
+  <data name="App_Anime_Genre_Drama" xml:space="preserve"><value>Драма</value></data>
+  <data name="App_Anime_Genre_Ecchi" xml:space="preserve"><value>Етті</value></data>
+  <data name="App_Anime_Genre_Fantasy" xml:space="preserve"><value>Фентезі</value></data>
+  <data name="App_Anime_Genre_Horror" xml:space="preserve"><value>Жахи</value></data>
+  <data name="App_Anime_Genre_MahouShoujo" xml:space="preserve"><value>Дівчата-чарівниці</value></data>
+  <data name="App_Anime_Genre_Mecha" xml:space="preserve"><value>Меха</value></data>
+  <data name="App_Anime_Genre_Music" xml:space="preserve"><value>Музика</value></data>
+  <data name="App_Anime_Genre_Mystery" xml:space="preserve"><value>Детектив</value></data>
+  <data name="App_Anime_Genre_Psychological" xml:space="preserve"><value>Психологія</value></data>
+  <data name="App_Anime_Genre_Romance" xml:space="preserve"><value>Романтика</value></data>
+  <data name="App_Anime_Genre_SciFi" xml:space="preserve"><value>Наукова фантастика</value></data>
+  <data name="App_Anime_Genre_SliceOfLife" xml:space="preserve"><value>Повсякденність</value></data>
+  <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Спорт</value></data>
+  <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Надприродне</value></data>
+  <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Трилер</value></data>
 </root>

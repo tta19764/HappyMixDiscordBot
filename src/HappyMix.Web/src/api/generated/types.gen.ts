@@ -98,6 +98,9 @@ export type AnimeCard = {
     starts: null | AnimeDay;
     genres: Array<string>;
     rating: null | number;
+    titleUk: null | string;
+    titleRu: null | string;
+    country: null | string;
 };
 
 export type AnimeDay = {

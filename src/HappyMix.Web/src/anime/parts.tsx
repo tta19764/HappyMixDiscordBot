@@ -5,7 +5,7 @@ import { Badge, Bar, Card, IconButton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { type Format, noon } from '@/lib/format';
 import { useText } from '@/lib/useText';
-import { episodesOf, isOn, otherYear, type Premiere, type Slot } from './season';
+import { episodesOf, genresOf, isOn, otherYear, type Premiere, type Slot } from './season';
 
 /** An anime's poster, or the first letter of its title when there is none. */
 export function Cover({ title, className }: { title: AnimeCard; className?: string }) {
@@ -40,7 +40,7 @@ export function Facts({ title, format }: { title: AnimeCard; format: Format }) {
   const facts = [
     title.format !== 'series' && t(`Anime_Kind_${title.format}`),
     title.rating && `★ ${format.number(title.rating, 1)}`,
-    ...title.genres.slice(0, 3),
+    ...genresOf(title, t).slice(0, 3),
   ].filter(Boolean);
   return <p className="text-small text-text-subtle">{facts.join(' · ')}</p>;
 }

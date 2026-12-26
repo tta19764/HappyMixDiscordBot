@@ -5,6 +5,8 @@ import {
   coming,
   episodesOf,
   firstOf,
+  forViewer,
+  genresOf,
   inOrder,
   otherYear,
   premiere,
@@ -29,6 +31,9 @@ const card = (id: string, change: Partial<AnimeCard> = {}): AnimeCard => ({
   starts: null,
   genres: [],
   rating: null,
+  titleUk: null,
+  titleRu: null,
+  country: 'JP',
   ...change,
 });
 
@@ -196,4 +201,40 @@ test('a date of another year has its year', () => {
   expect(otherYear({ year: 2027 }, now)).toBe(' 2027');
   expect(otherYear({ year: 2026 }, now)).toBe('');
   expect(otherYear({}, now)).toBe('');
+});
+
+test('titles are in the viewer’s language, and can still be found by the others', () => {
+  const title = card('1', { title: 'Blue Box', otherTitle: 'Ao no Hako', titleUk: 'Блакитна скринька' });
+  const seen = (language: string) => forViewer([title], { language, foreign: false, lists: [] })[0];
+  expect(seen('uk')).toMatchObject({ title: 'Блакитна скринька', otherTitle: 'Blue Box / Ao no Hako' });
+  // Nobody has translated it into Russian.
+  expect(seen('ru')).toEqual(title);
+  expect(seen('en')).toEqual(title);
+  const found = choose([seen('uk') ?? title], { view: 'all', format: 'all', text: 'ao no' });
+  expect(found).toHaveLength(1);
+});
+
+test('Chinese and Korean titles show when asked for or when they are on a list', () => {
+  const titles = [
+    card('jp'),
+    card('cn', { country: 'CN' }),
+    card('kr', { country: 'KR' }),
+    card('old', { country: null }),
+  ];
+  const ids = (foreign: boolean, on: string[] = []) =>
+    forViewer(titles, {
+      language: 'en',
+      foreign,
+      lists: [{ groupId: 'g', name: null, canAdd: true, titles: on }],
+    }).map((title) => title.id);
+  expect(ids(false)).toEqual(['jp', 'old']);
+  expect(ids(false, ['kr'])).toEqual(['jp', 'kr', 'old']);
+  expect(ids(true)).toEqual(['jp', 'cn', 'kr', 'old']);
+});
+
+test('a genre that is new on AniList shows as it is', () => {
+  expect(genresOf(card('1', { genres: ['Sci-Fi', 'Cooking'] }), (key) => key)).toEqual([
+    'Anime_Genre_SciFi',
+    'Cooking',
+  ]);
 });

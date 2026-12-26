@@ -2,6 +2,13 @@ using HappyMix.Application.Abstractions.Media;
 
 namespace HappyMix.Application.Tests.Anime;
 
+/// <summary>Nobody translates anything here, so nothing asks the real sites.</summary>
+internal sealed class FakeNames : IAnimeNames
+{
+    public Task<IReadOnlyDictionary<int, AnimeNames>> GetAsync(IReadOnlyCollection<int> malIds, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyDictionary<int, AnimeNames>>(new Dictionary<int, AnimeNames>());
+}
+
 /// <summary>Seasons with one title each, so nothing asks the real AniList.</summary>
 internal sealed class FakeSeasons : IAnimeSeasons
 {

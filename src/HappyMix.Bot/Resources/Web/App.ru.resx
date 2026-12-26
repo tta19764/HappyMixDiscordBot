@@ -4338,7 +4338,7 @@
   <data name="App_Guest_Foot" xml:space="preserve"><value>Здесь видно только то, чем этот человек решил поделиться.</value></data>
   <data name="App_Anime_Title" xml:space="preserve"><value>Аниме</value></data>
   <data name="App_Help_Anime" xml:space="preserve"><value>Аниме, которое выходит сейчас, расписание новых серий по вашему времени, премьеры следующего сезона и все анонсы. Любое можно добавить в список просмотра.</value></data>
-  <data name="App_Anime_Lead" xml:space="preserve"><value>Новые серии и премьеры по данным AniList.</value></data>
+  <data name="App_Anime_Lead" xml:space="preserve"><value>Новые серии и премьеры по данным AniList, русские названия — с Shikimori.</value></data>
   <data name="App_Anime_Now" xml:space="preserve"><value>Этот сезон</value></data>
   <data name="App_Anime_Week" xml:space="preserve"><value>Расписание</value></data>
   <data name="App_Anime_Next" xml:space="preserve"><value>Следующий сезон</value></data>
@@ -4401,4 +4401,23 @@
   <data name="App_Anime_When" xml:space="preserve"><value>Когда</value></data>
   <data name="App_Anime_When_all" xml:space="preserve"><value>Любое время</value></data>
   <data name="App_Anime_Order_date" xml:space="preserve"><value>По дате</value></data>
+  <data name="App_Anime_Foreign" xml:space="preserve"><value>Показывать китайские и корейские</value></data>
+  <data name="App_Anime_Genre_Action" xml:space="preserve"><value>Экшен</value></data>
+  <data name="App_Anime_Genre_Adventure" xml:space="preserve"><value>Приключения</value></data>
+  <data name="App_Anime_Genre_Comedy" xml:space="preserve"><value>Комедия</value></data>
+  <data name="App_Anime_Genre_Drama" xml:space="preserve"><value>Драма</value></data>
+  <data name="App_Anime_Genre_Ecchi" xml:space="preserve"><value>Этти</value></data>
+  <data name="App_Anime_Genre_Fantasy" xml:space="preserve"><value>Фэнтези</value></data>
+  <data name="App_Anime_Genre_Horror" xml:space="preserve"><value>Ужасы</value></data>
+  <data name="App_Anime_Genre_MahouShoujo" xml:space="preserve"><value>Девочки-волшебницы</value></data>
+  <data name="App_Anime_Genre_Mecha" xml:space="preserve"><value>Меха</value></data>
+  <data name="App_Anime_Genre_Music" xml:space="preserve"><value>Музыка</value></data>
+  <data name="App_Anime_Genre_Mystery" xml:space="preserve"><value>Детектив</value></data>
+  <data name="App_Anime_Genre_Psychological" xml:space="preserve"><value>Психологическое</value></data>
+  <data name="App_Anime_Genre_Romance" xml:space="preserve"><value>Романтика</value></data>
+  <data name="App_Anime_Genre_SciFi" xml:space="preserve"><value>Научная фантастика</value></data>
+  <data name="App_Anime_Genre_SliceOfLife" xml:space="preserve"><value>Повседневность</value></data>
+  <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Спорт</value></data>
+  <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Сверхъестественное</value></data>
+  <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Триллер</value></data>
 </root>

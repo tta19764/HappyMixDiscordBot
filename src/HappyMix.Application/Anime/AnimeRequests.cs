@@ -31,7 +31,7 @@ public sealed record AnimeWatchlist(Guid GroupId, string? Name, bool CanAdd, IRe
 /// <summary>One's own watchlist and those of the groups one may see, with the anime on them.</summary>
 public sealed record GetAnimeWatchlistsQuery(GroupActor Actor) : IQuery<IReadOnlyList<AnimeWatchlist>>;
 
-internal sealed class AnimeHandlers(IAnimeSeasons seasons, IWatchStore watch, IGuildGroupStore groups, IAccountLinkStore links, IClock clock)
+internal sealed class AnimeHandlers(IAnimeSeasons seasons, IAnimeNames names, IWatchStore watch, IGuildGroupStore groups, IAccountLinkStore links, IClock clock)
     : IQueryHandler<GetAnimeNowQuery, AnimePage>, IQueryHandler<GetAnimeNextQuery, AnimePage>, IQueryHandler<GetAnimeAnnouncedQuery, AnimeAnnounced>,
         IQueryHandler<GetAnimeWatchlistsQuery, IReadOnlyList<AnimeWatchlist>>
 {
@@ -45,14 +45,14 @@ internal sealed class AnimeHandlers(IAnimeSeasons seasons, IWatchStore watch, IG
         if (own.List is null || all.List is null)
             return new AnimePage(season, [], [], null, true);
         var episodes = all.List.Episodes;
-        return new AnimePage(season, AnimeRules.At(clock.UtcNow, AnimeRules.Merge(own, all), episodes), episodes, own.AskedAt < all.AskedAt ? own.AskedAt : all.AskedAt, own.Failed || all.Failed);
+        return new AnimePage(season, await NamedAsync(AnimeRules.At(clock.UtcNow, AnimeRules.Merge(own, all), episodes), cancellationToken), episodes, own.AskedAt < all.AskedAt ? own.AskedAt : all.AskedAt, own.Failed || all.Failed);
     }
 
     public async Task<Result<AnimePage>> Handle(GetAnimeNextQuery query, CancellationToken cancellationToken)
     {
         var season = AnimeRules.After(AnimeRules.SeasonOf(clock.UtcNow));
         var answer = await seasons.SeasonAsync(season, cancellationToken);
-        return new AnimePage(season, AnimeRules.At(clock.UtcNow, AnimeRules.Merge(answer), []), [], answer.AskedAt, answer.Failed);
+        return new AnimePage(season, await NamedAsync(AnimeRules.At(clock.UtcNow, AnimeRules.Merge(answer), []), cancellationToken), [], answer.AskedAt, answer.Failed);
     }
 
     public async Task<Result<AnimeAnnounced>> Handle(GetAnimeAnnouncedQuery query, CancellationToken cancellationToken)
@@ -60,7 +60,7 @@ internal sealed class AnimeHandlers(IAnimeSeasons seasons, IWatchStore watch, IG
         var answer = await seasons.AnnouncedAsync(cancellationToken);
         // The answer can be a day old: what has begun since isn't only announced any more.
         var titles = AnimeRules.At(clock.UtcNow, AnimeRules.Merge(answer), []).Where(title => title.State == AnimeState.Coming).ToArray();
-        return new AnimeAnnounced(titles, answer.AskedAt, answer.Failed);
+        return new AnimeAnnounced(await NamedAsync(titles, cancellationToken), answer.AskedAt, answer.Failed);
     }
 
     public async Task<Result<IReadOnlyList<AnimeWatchlist>>> Handle(GetAnimeWatchlistsQuery query, CancellationToken cancellationToken)
@@ -76,6 +76,13 @@ internal sealed class AnimeHandlers(IAnimeSeasons seasons, IWatchStore watch, IG
                 lists.Add(new(group.Id, group.Name, manages, await TitlesAsync(actor.GuildId, group.Id)));
         }
         return lists;
+    }
+
+    /// <summary>With the Ukrainian and Russian titles that are known.</summary>
+    private async Task<IReadOnlyList<AnimeNow>> NamedAsync(IReadOnlyList<AnimeNow> titles, CancellationToken cancellationToken)
+    {
+        var known = await names.GetAsync(titles.Select(item => item.Title.MalId).OfType<int>().ToArray(), cancellationToken);
+        return titles.Select(item => item.Title.MalId is { } id && known.TryGetValue(id, out var found) ? item with { Title = item.Title with { Names = found } } : item).ToArray();
     }
 
     private async Task<string[]> TitlesAsync(ulong guild, Guid list) =>

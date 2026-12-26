@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { episodesOf, isOn, otherYear, type Premiere, premiere, type Slot } from '@/anime/season';
+import { episodesOf, genresOf, isOn, otherYear, type Premiere, premiere, type Slot } from '@/anime/season';
 import { type AnimeCard, type AnimeWatchlist, addWatchTitle } from '@/api/generated';
 import { useGroupChange } from '../changes';
 import { type Format, noon } from '../format';
@@ -40,7 +40,7 @@ function Facts({ title, format }: { title: AnimeCard; format: Format }) {
   const facts = [
     title.format !== 'series' && t(`Anime_Kind_${title.format}`),
     title.rating && `★ ${format.number(title.rating, 1)}`,
-    ...title.genres.slice(0, 3),
+    ...genresOf(title, t).slice(0, 3),
   ].filter(Boolean);
   if (facts.length === 0) return null;
   return (

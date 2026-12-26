@@ -17,8 +17,12 @@ public sealed record AnimeDay(int Year, int? Month, int? Day);
 /// <param name="OtherTitle">The Japanese title in Latin letters, when <paramref name="Title"/> is another one.</param>
 /// <param name="Episodes">How many there will be; null when nobody has said.</param>
 /// <param name="Next">The next episode, and when it airs, as of the time the catalog was asked.</param>
+/// <param name="MalId">Its number on MyAnimeList, by which other sites know it.</param>
+/// <param name="Country">Where it was made: JP, CN, KR or TW.</param>
+/// <param name="Names">Its titles in other languages, put in when somebody looks; the catalog has none.</param>
 public sealed record AnimeTitle(string Id, string Title, string? OtherTitle, string? Url, string? ImageUrl, AnimeFormat Format, AnimeState State, int? Episodes, int? Minutes,
-    AnimeDay? Starts, int? Next, DateTimeOffset? NextAt, IReadOnlyList<string> Genres, double? Rating, int Popularity);
+    AnimeDay? Starts, int? Next, DateTimeOffset? NextAt, IReadOnlyList<string> Genres, double? Rating, int Popularity,
+    int? MalId = null, string? Country = null, AnimeNames? Names = null);
 
 public sealed record AnimeEpisode(string AnimeId, int Number, DateTimeOffset At);
 

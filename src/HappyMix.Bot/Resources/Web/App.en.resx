@@ -4401,4 +4401,23 @@
   <data name="App_Anime_When" xml:space="preserve"><value>When</value></data>
   <data name="App_Anime_When_all" xml:space="preserve"><value>Any time</value></data>
   <data name="App_Anime_Order_date" xml:space="preserve"><value>By date</value></data>
+  <data name="App_Anime_Foreign" xml:space="preserve"><value>Show Chinese and Korean titles</value></data>
+  <data name="App_Anime_Genre_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="App_Anime_Genre_Adventure" xml:space="preserve"><value>Adventure</value></data>
+  <data name="App_Anime_Genre_Comedy" xml:space="preserve"><value>Comedy</value></data>
+  <data name="App_Anime_Genre_Drama" xml:space="preserve"><value>Drama</value></data>
+  <data name="App_Anime_Genre_Ecchi" xml:space="preserve"><value>Ecchi</value></data>
+  <data name="App_Anime_Genre_Fantasy" xml:space="preserve"><value>Fantasy</value></data>
+  <data name="App_Anime_Genre_Horror" xml:space="preserve"><value>Horror</value></data>
+  <data name="App_Anime_Genre_MahouShoujo" xml:space="preserve"><value>Magical girls</value></data>
+  <data name="App_Anime_Genre_Mecha" xml:space="preserve"><value>Mecha</value></data>
+  <data name="App_Anime_Genre_Music" xml:space="preserve"><value>Music</value></data>
+  <data name="App_Anime_Genre_Mystery" xml:space="preserve"><value>Mystery</value></data>
+  <data name="App_Anime_Genre_Psychological" xml:space="preserve"><value>Psychological</value></data>
+  <data name="App_Anime_Genre_Romance" xml:space="preserve"><value>Romance</value></data>
+  <data name="App_Anime_Genre_SciFi" xml:space="preserve"><value>Sci-fi</value></data>
+  <data name="App_Anime_Genre_SliceOfLife" xml:space="preserve"><value>Slice of life</value></data>
+  <data name="App_Anime_Genre_Sports" xml:space="preserve"><value>Sports</value></data>
+  <data name="App_Anime_Genre_Supernatural" xml:space="preserve"><value>Supernatural</value></data>
+  <data name="App_Anime_Genre_Thriller" xml:space="preserve"><value>Thriller</value></data>
 </root>
