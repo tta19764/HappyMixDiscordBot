@@ -4,6 +4,7 @@ import type { MapLayout, PhasmoMap } from '@/api/generated';
 import type { IconName } from '@/components/icons';
 import type { GameTab } from '@/features/games';
 import { mapSizes } from '@/features/names';
+import { stairSigns, type Way } from '@/features/plan';
 import { factsOf, isFirst, places, type RoomKind, roomKinds, sizeLook, tabLook } from '@/features/rooms';
 import { clear } from '../color';
 import { useServer, useText } from '../server';
@@ -54,8 +55,9 @@ export function KindSign({ kind, size }: { kind: RoomKind; size?: number }) {
 }
 
 /** What the colors of the rooms mean. */
-export function Legend({ kinds }: { kinds: RoomKind[] }) {
+export function Legend({ kinds, stairs }: { kinds: RoomKind[]; stairs?: Way }) {
   const t = useText();
+  const colors = useColors();
   return (
     <View accessibilityLabel={t('Ph_Legend')} style={{ ...row, flexWrap: 'wrap', columnGap: 14, rowGap: 8 }}>
       {kinds.map((kind) => (
@@ -66,6 +68,14 @@ export function Legend({ kinds }: { kinds: RoomKind[] }) {
           </Txt>
         </View>
       ))}
+      {stairs && (
+        <View style={{ ...row, gap: 7 }}>
+          <Sign solid icon={stairSigns[stairs].icon} color={colors.text} size={24} />
+          <Txt size="small" tone="muted">
+            {t(stairSigns[stairs].label)}
+          </Txt>
+        </View>
+      )}
     </View>
   );
 }

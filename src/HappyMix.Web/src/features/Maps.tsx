@@ -52,7 +52,7 @@ function List({ maps }: { maps: PhasmoMap[] }) {
           ]}
         />
       </div>
-      <Legend kinds={roomKindList} />
+      <Legend kinds={roomKindList} stairs="both" />
       {found.length === 0 ? (
         <Empty title={t('Ph_NoMaps')} />
       ) : (
@@ -116,7 +116,7 @@ function Thumb({ map }: { map: PhasmoMap }) {
   const full = map.layouts[0];
   const floor = full && mainFloor(map, full);
   if (!floor) return null;
-  const { view, rooms } = draw(floor);
+  const { view, rooms, stairs, walls } = draw(floor);
   return (
     <svg
       aria-hidden="true"
@@ -139,6 +139,23 @@ function Thumb({ map }: { map: PhasmoMap }) {
           />
         </g>
       ))}
+      {stairs.map(({ path, steps }) => (
+        <g key={path} className="text-text">
+          <path d={path} fillOpacity={0.16} className="fill-current" />
+          <path
+            d={path + steps}
+            vectorEffect="non-scaling-stroke"
+            strokeOpacity={0.7}
+            className="fill-none stroke-current stroke-[0.75]"
+          />
+        </g>
+      ))}
+      <path
+        d={walls}
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+        className="fill-none stroke-text-muted stroke-2"
+      />
     </svg>
   );
 }

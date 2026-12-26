@@ -2776,7 +2776,10 @@
   <data name="App_Ph_RoomKind_bath" xml:space="preserve"><value>Bathrooms</value></data>
   <data name="App_Ph_RoomKind_work" xml:space="preserve"><value>Offices and classrooms</value></data>
   <data name="App_Ph_RoomKind_storage" xml:space="preserve"><value>Garages and storage</value></data>
-  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Corridors and stairs</value></data>
+  <data name="App_Ph_RoomKind_hall" xml:space="preserve"><value>Corridors and halls</value></data>
+  <data name="App_Ph_Stairs" xml:space="preserve"><value>Stairs</value></data>
+  <data name="App_Ph_StairsUp" xml:space="preserve"><value>Stairs up</value></data>
+  <data name="App_Ph_StairsDown" xml:space="preserve"><value>Stairs down</value></data>
   <data name="App_Ph_RoomKind_outside" xml:space="preserve"><value>Outside</value></data>
   <data name="App_Ph_Place_house" xml:space="preserve"><value>House</value></data>
   <data name="App_Ph_Place_farm" xml:space="preserve"><value>Farmhouse</value></data>

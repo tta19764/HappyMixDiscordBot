@@ -234,6 +234,7 @@ test('a map has a plan with its floors, rooms and marks', async ({ page }) => {
   await expect(garage).toContainText('Monkey Paw');
   await expect(garage).toContainText('Garages and storage');
   await expect(plan.locator('[data-furniture="Garage"]')).toHaveCount(1);
+  await expect(plan.locator('[data-stairs="down"]')).toHaveCount(1);
   await main.getByRole('button', { name: /^Fuse box/ }).click();
   await expect(plan.locator('[data-mark="fuse"]')).toHaveCount(0);
   await main.getByRole('button', { name: 'Zoom in' }).click();
